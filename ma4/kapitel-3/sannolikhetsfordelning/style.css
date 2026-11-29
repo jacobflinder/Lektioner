@@ -1,0 +1,32 @@
+.sannolikhetsfordelning :is(.math-givens, .math-steps) { justify-items: start; }
+.sannolikhetsfordelning .slide:has(.answer[open]) .practice { display: none; }
+.sannolikhetsfordelning .split > * { min-width: 0; }
+.sannolikhetsfordelning .modellvarde {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.sannolikhetsfordelning .modellvarde p { margin: 0; }
+.sannolikhetsfordelning .areafigur svg { max-height: 212px; }
+.areafigur figcaption { text-align: center; }
+.areafigur text { font-size: 17px; }
+.areafigur :is(.rutnat, .axel, .kurva) { fill: none; }
+.areafigur .rutnat { stroke: #cbded6; }
+.areafigur .axel { stroke: #345a56; stroke-width: 1.55; }
+.areafigur .kurva { stroke: #08705c; stroke-width: 3; }
+.areafigur .over { fill: #d7eee4; stroke: #49806e; }
+.areafigur .under { fill: #f5e3c3; stroke: #8e5728; }
+.areafigur .punkt { fill: #245379; stroke: #fff; stroke-width: 1.5; }
+.areafigur :is(.areamark, .xmark) { paint-order: stroke; stroke: #fff; stroke-width: 2px; }
+.sannolikhetsfordelning .verktyg { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.sannolikhetsfordelning code { overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  .sannolikhetsfordelning .slide { grid-template-columns: minmax(0, 1fr); }
+  .sannolikhetsfordelning h1 { overflow-wrap: anywhere; }
+  .sannolikhetsfordelning #start h1 { font-size: 1.6rem; }
+  .sannolikhetsfordelning math[display="block"] { font-size: 1em; }
+  .sannolikhetsfordelning .practice-fields { min-width: 0; }
+}
