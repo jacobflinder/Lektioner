@@ -23,3 +23,10 @@
 .areafigur :is(.areamark, .xmark) { paint-order: stroke; stroke: #fff; stroke-width: 2px; }
 .sannolikhetsfordelning .verktyg { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .sannolikhetsfordelning code { overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  .sannolikhetsfordelning .slide { grid-template-columns: minmax(0, 1fr); }
+  .sannolikhetsfordelning h1 { overflow-wrap: anywhere; }
+  .sannolikhetsfordelning #start h1 { font-size: 1.6rem; }
+  .sannolikhetsfordelning math[display="block"] { font-size: 1em; }
+  .sannolikhetsfordelning .practice-fields { min-width: 0; }
+}
