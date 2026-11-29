@@ -1,0 +1,47 @@
+.arean-mellan-tva-kurvor :is(.math-givens, .math-steps) { justify-items: start; }
+.arean-mellan-tva-kurvor .slide:has(.answer[open]) .practice { display: none; }
+.arean-mellan-tva-kurvor .split > * { min-width: 0; }
+.arean-mellan-tva-kurvor .modellvarde {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.arean-mellan-tva-kurvor .modellvarde p { margin: 0; }
+.arean-mellan-tva-kurvor .areafigur svg { max-height: 216px; }
+.areafigur figcaption { text-align: center; }
+.areafigur text { font-size: 17px; }
+.areafigur :is(.rutnat, .axel, .kurva, .andrakurva, .tredjekurva) { fill: none; }
+.areafigur .rutnat { stroke: #cbded6; }
+.areafigur .axel { stroke: #345a56; stroke-width: 1.55; }
+.areafigur .kurva { stroke: #08705c; stroke-width: 3; }
+.areafigur .over { fill: #d7eee4; stroke: #49806e; }
+.areafigur .under { fill: #f5e3c3; stroke: #8e5728; }
+.areafigur .punkt { fill: #245379; stroke: #fff; stroke-width: 1.5; }
+.areafigur :is(.areamark, .xmark) { paint-order: stroke; stroke: #fff; stroke-width: 2px; }
+@media (min-width: 1280px) {
+  .arean-mellan-tva-kurvor :is(#byte, #tre, #din-tur) .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  }
+  .arean-mellan-tva-kurvor .calculation-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.areafigur .andrakurva { stroke: #375d91; stroke-width: 3; stroke-dasharray: 8 3; }
+.areafigur .tredjekurva { stroke: #9d5821; stroke-width: 3; stroke-dasharray: 2 4; stroke-linecap: round; }
+.areafigur .etikett-f { fill: #096652; }
+.areafigur .etikett-g { fill: #2e4f7c; }
+.areafigur .etikett-h { fill: #894512; }
+#desmos-ram {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 59vh, 640px);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+#desmos-demo:not([open]) #desmos-ram { display: none; }
+.arean-mellan-tva-kurvor .arbetsgang { padding-left: 1.4em; }
