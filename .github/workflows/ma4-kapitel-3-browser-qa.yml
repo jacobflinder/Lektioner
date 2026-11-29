@@ -47,6 +47,7 @@ jobs:
           node ma4/kapitel-3/qa/integralberakningar.cjs
           node ma4/kapitel-3/qa/area-under-x-axeln.cjs
           node ma4/kapitel-3/qa/arean-mellan-tva-kurvor.cjs
+          node ma4/kapitel-3/qa/integraler-och-storheter.cjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -57,3 +58,4 @@ jobs:
             /tmp/ma4-integralberakningar-qa
             /tmp/ma4-area-under-x-axeln-qa
             /tmp/ma4-arean-mellan-tva-kurvor-qa
+            /tmp/ma4-integraler-och-storheter-qa
