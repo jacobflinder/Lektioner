@@ -1,0 +1,41 @@
+.rotationsvolymer :is(.math-givens, .math-steps) { justify-items: start; }
+.rotationsvolymer .slide:has(.answer[open]) .practice { display: none; }
+.rotationsvolymer .split > * { min-width: 0; }
+.rotationsvolymer .modellvarde {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.rotationsvolymer .rotfigur svg { max-height: 216px; }
+.rotationsvolymer .rotfigur figcaption { text-align: center; }
+.rotfigur text { font-size: 17px; }
+.rotfigur :is(.axel, .profil, .spegel, .guide) { fill: none; }
+.rotfigur .axel { stroke: #345a56; stroke-width: 1.7; }
+.rotfigur .kropp { fill: #e1efe9; }
+.rotfigur .profil { stroke: #08705c; stroke-width: 3; }
+.rotfigur .spegel { stroke: #568477; stroke-dasharray: 7 4; stroke-width: 2; }
+.rotfigur .guide { stroke: #365e8d; stroke-width: 1.8; stroke-dasharray: 4 3; }
+.rotfigur .skiva { fill: #c7dcf4; stroke: #365e8d; stroke-width: 2; }
+.rotfigur .radie { stroke: #183752; stroke-width: 2.6; }
+.rotfigur .centrum { fill: #183752; }
+.rotfigur .hal { fill: var(--paper); stroke: #365e8d; stroke-width: 2; }
+.rotfigur .rot-label { fill: #183752; paint-order: stroke; stroke: #f2f7f5; stroke-width: 3px; }
+.rotationsvolymer #jamfor .card { display: grid; gap: .65rem; }
+@media (max-width: 580px) {
+  .rotationsvolymer .slide { grid-template-columns: minmax(0, 1fr); }
+  .rotationsvolymer h1 { overflow-wrap: anywhere; }
+  .rotationsvolymer .practice-fields { min-width: 0; }
+}
+@media (min-width: 1280px) {
+  .rotationsvolymer :is(#kring-x, #kring-y) .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  }
+  .rotationsvolymer .calculation-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+  }
+}
