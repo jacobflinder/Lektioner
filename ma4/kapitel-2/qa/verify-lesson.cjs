@@ -43,7 +43,7 @@ async function confirmChoice(slide, choice, mobile) {
   assert.match(await response.innerText(), correction);
 }
 
-exports.verifyLesson = async ({ slug, route, choices, answers, book, bookInstruction = "två av nivåerna", inspect }) => {
+exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = 'kapitel-2', bookInstruction = "två av nivåerna", inspect }) => {
   const evidence = `/tmp/ma4-${slug}-qa`;
   await fs.mkdir(evidence, { recursive: true });
   const browser = await chromium.launch({
@@ -55,7 +55,7 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, bookInstruc
       const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      assert.ok((await page.goto(`${site}/ma4/kapitel-2/`)).ok());
+      assert.ok((await page.goto(`${site}/ma4/${chapter}/`)).ok());
       await page.locator(`a[href="${slug}/"]`).click();
       const jump = page.locator('#jump');
       await jump.locator('option').nth(route.length - 1).waitFor({ state: 'attached' });
