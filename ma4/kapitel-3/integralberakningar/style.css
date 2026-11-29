@@ -1,0 +1,30 @@
+.integralberakningar .math-givens,
+.integralberakningar .math-steps { justify-items: start; }
+.integralberakningar .slide:has(.answer[open]) .practice { display: none; }
+.integralberakningar .split > * { min-width: 0; }
+.integralberakningar .modellvarde {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.integralberakningar .integral-graf svg { max-height: 235px; }
+.integralberakningar .integral-graf figcaption { text-align: center; }
+.integralberakningar .integral-graf text { font-size: 17px; }
+.integralberakningar .integral-graf :is(.rutnat, .axel, .kurva) { fill: none; }
+.integralberakningar .integral-graf .rutnat { stroke: #cbded6; }
+.integralberakningar .integral-graf .axel { stroke: #345a56; stroke-width: 1.55; }
+.integralberakningar .integral-graf .kurva { stroke: #08705c; stroke-width: 3; }
+.integralberakningar .integral-graf .area { fill: #d7eee4; stroke: #49806e; }
+.integralberakningar .integral-graf .rektangel { fill: #d9e7fb; fill-opacity: .75; stroke: #456596; stroke-width: 1.1; }
+.integralberakningar .integral-graf .trapets { fill: #f5e3c3; stroke: #8e5728; stroke-width: 1.8; }
+.integralberakningar .integral-graf .fylld { fill: #08705c; stroke: #fff; stroke-width: 1.5; }
+.integralberakningar .estimatgrafer .integral-graf svg { max-height: 157px; }
+.integralberakningar .verktyg { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+.integralberakningar code { overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  .integralberakningar .integralmodell { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .integralberakningar .estimatgrafer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
