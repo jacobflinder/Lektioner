@@ -9,7 +9,7 @@ const evidence = process.env.MA4_ADD_QA_SCREENSHOTS || '/tmp/ma4-shift-qa';
 const sizes = [[390, 844], [768, 900], [1280, 800], [1920, 1080]];
 const order = ['start', 'vertikal', 'horisontell', 'faktorisera', 'aktivitet', 'las-av', 'sin-eller-cos', 'din-tur', 'socrative', 'bokarbete', 'mal'];
 const replies = {
-  start: ['1', '2', /adderas efter/, /ökar med 3/],
+  start: ['1', '2', /adderas efter/, /B anger mittlinjens höjd/],
   vertikal: ['1', '2', /största värdet av cos x/i, /högsta punkten/],
   horisontell: ['2', '1', /gör summan/, /60° åt vänster/],
   faktorisera: ['1', '2', /Dela både 3x/, /20°/],
@@ -21,17 +21,33 @@ function near(a, b, tolerance = 1e-9) {
   assert.ok(Math.abs(a - b) < tolerance, `${a} ≠ ${b}`);
 }
 
+async function assertEquation(slide, expected) {
+  const layout = await slide.locator('#shift-equation').evaluate(equation => ({
+    math: equation.textContent.replace(/\s|\u2061/g, ''),
+    bottom: equation.getBoundingClientRect().bottom,
+    controls: equation.closest('.graph-tool').querySelector('.graph-controls').getBoundingClientRect().top
+  }));
+  assert.equal(layout.math, expected);
+  assert.ok(layout.bottom <= layout.controls, 'Ekvationen ska synas före reglagen');
+}
+
 async function verifyActivity(slide) {
+  await assertEquation(slide, 'y=1·sin(1·(x+0°))+0');
   const a = slide.locator('#shift-a');
   const k = slide.locator('#shift-k');
   const v = slide.locator('#shift-v');
-  const b = slide.locator('#shift-b');
+  const b = slide.getByRole('combobox', { name: 'B – höjdförskjutning', exact: true });
+  assert.equal(await b.getAttribute('id'), 'shift-b');
+  for (const name of ['A – amplitudfaktor', 'k – vinkelfaktor', 'v – vinkeltillägg (grader)']) {
+    assert.ok(await slide.getByRole('combobox', { name, exact: true }).isVisible());
+  }
   await a.selectOption('-2');
   await k.selectOption('1.5');
   await b.selectOption('2');
   const plot = slide.locator('#verktyg-graf');
   for (const offset of [-60, 0, 30, 60]) {
     await v.selectOption(String(offset));
+    await assertEquation(slide, `y=−2·sin(1,5·(x${offset < 0 ? '−' : '+'}${Math.abs(offset)}°))+2`);
     const readout = await slide.locator('#shift-result').innerText();
     assert.match(readout, /Amplitud 2. Period 240°. Mittlinje y = 2/);
     if (offset) assert.ok(readout.includes(`${Math.abs(offset)}° åt ${offset > 0 ? 'vänster' : 'höger'}`));
@@ -49,6 +65,10 @@ async function verifyActivity(slide) {
       near(pairs[i][1], 103 - 73 * expected / 6, .006);
     }
   }
+  await a.selectOption('2');
+  await v.selectOption('-30');
+  await b.selectOption('-1');
+  await assertEquation(slide, 'y=2·sin(1,5·(x−30°))−1');
 }
 
 async function inspectLayout(page, slide, id, width, height) {
@@ -105,9 +125,29 @@ async function main() {
           assert.match(await status.innerText(), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
+        if (id === 'start') {
+          const equations = slide.locator('.math-givens math');
+          const relation = await equations.evaluateAll(nodes => nodes.map(el => el.textContent.replace(/\s|\u2061/g, '')));
+          assert.deepEqual(relation, ['y=Asin(k(x+v))+B', 'y=Acos(k(x+v))+B']);
+          const names = slide.locator('.parametrar');
+          assert.deepEqual(await names.locator('dt').allTextContents(), [
+            'A – amplitudfaktor', 'k – vinkelfaktor', 'v – vinkeltillägg', 'B – höjdförskjutning'
+          ]);
+          assert.equal(await slide.locator('math mn').count(), 0, 'Sambandsbilden ska föregå de numeriska exemplen');
+          const finalEquation = await equations.last().boundingBox();
+          const definition = await names.boundingBox();
+          const question = await slide.locator('.task').boundingBox();
+          assert.ok(finalEquation.y + finalEquation.height <= definition.y);
+          assert.ok(definition.y + definition.height <= question.y);
+        }
+        if (id === 'vertikal') {
+          const example = await slide.locator(':scope > .math-givens math').textContent();
+          assert.equal(example.replace(/\s|\u2061/g, ''), 'y=cosx−2');
+          assert.match(await slide.innerText(), /B = −2/);
+        }
         if (id === 'aktivitet') {
           await verifyActivity(slide);
-          assert.equal(await slide.getByRole('link').getAttribute('href'), 'https://www.geogebra.org/m/tphudvak');
+          assert.equal(await slide.getByRole('link').getAttribute('href'), 'https://www.geogebra.org/m/vazwneyw');
         }
         if (id === 'socrative') {
           assert.equal(await slide.getByRole('heading', { level: 2 }).innerText(), '405. Ma4 ... Kurvor - förskjuta ...');
@@ -143,6 +183,7 @@ async function main() {
       assert.equal(await page.locator('#shift-a').inputValue(), '1');
       assert.equal(await page.locator('#shift-v').inputValue(), '0');
       assert.equal(await page.locator('#shift-b').inputValue(), '0');
+      await assertEquation(page.locator('#aktivitet'), 'y=1·sin(1·(x+0°))+0');
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}×${height}: elva bilder, fasförskjutning, mittlinje, Socrative och bokarbete`);
       await page.close();
