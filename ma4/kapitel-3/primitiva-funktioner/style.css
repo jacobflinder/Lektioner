@@ -1,0 +1,33 @@
+.primitiva .math-givens,
+.primitiva .math-steps { justify-items: start; }
+.primitiva .slide:has(.answer[open]) .practice { display: none; }
+.primitiva .familjemodell > * { min-width: 0; }
+.primitiva .aktuell {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.primitiva .regeltabell { max-width: 48rem; }
+.primitiva .regelbord td { padding: .28rem .3rem; }
+.primitiva .regelbord math { margin: 0; }
+.primitiva .modell-lage { width: 100%; }
+.primitiva .primitiv-graf figcaption { text-align: center; padding: .2rem .45rem; }
+.primitiva .primitiv-graf svg { max-height: 255px; }
+.primitiva .primitiv-graf text { font-size: 17px; }
+.primitiva .primitiv-graf :is(.rutnat, .axel, .kurva, .tangent, .referens) { fill: none; }
+.primitiva .primitiv-graf .rutnat { stroke: #c6d8d3; }
+.primitiva .primitiv-graf .axel { stroke: #345a56; stroke-width: 1.6; }
+.primitiva .primitiv-graf .kurva { stroke: #08705c; stroke-width: 3; }
+.primitiva .primitiv-graf .tangent { stroke: #974313; stroke-width: 2.3; stroke-dasharray: 2 4; }
+.primitiva .primitiv-graf .referens { stroke: #465785; stroke-width: 2; stroke-dasharray: 6 4; }
+.primitiva .primitiv-graf .fylld { fill: #08705c; stroke: white; stroke-width: 1.5; }
+@media (min-width: 1024px) {
+  .primitiva .familjemodell { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+}
+.primitiva .regelochprova > * { min-width: 0; }
+@media (min-width: 1024px) {
+  .primitiva .regelochprova { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
