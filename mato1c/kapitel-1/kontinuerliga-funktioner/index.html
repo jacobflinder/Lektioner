@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kontinuerliga funktioner · Matematik – fortsättning, nivå 1c</title>
+  <link rel="stylesheet" href="../lektion.css">
+  <script src="../lektion.js" defer></script>
+  <style>.jämförelse {display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))} .kedja math {font-size:1.12em}</style>
+</head>
+<body>
+<header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
+<main>
+<section class="slide">
+<h1>Kontinuerliga funktioner</h1>
+<p>s. 62–64</p>
+<p class="fraga">Minns grafen till en funktion där värdena närmar sig olika höjd från vänster och från höger. Vad kan du säga om gränsvärdet i skarven? Tänk själv och jämför i par.</p>
+<details><summary>Visa återkoppling</summary>
+<p>Det tvåsidiga gränsvärdet saknas eftersom de ensidiga gränsvärdena skiljer sig.</p>
+</details>
+<h2>Efter lektionen ska du kunna</h2>
+<ol><li>Skilja en kontinuerlig modell från en diskret modell i ett prisexempel.</li><li>Förklara hur definitionsmängden avgör var du prövar kontinuitet.</li><li>Avgöra kontinuitet i en skarv med gränsvärden och funktionsvärde.</li></ol>
+</section>
+<section class="slide">
+<h1>Kilopris och styckpris</h1>
+<p>En handlare säljer äpplen efter vikt. En annan säljer dem styckvis.</p>
+<p class="fraga">Vad betyder 2,5 på den vågräta axeln i vardera modellen? Skissa priset som funktion av vikt respektive antal.</p>
+<details><summary>Visa återkoppling</summary>
+<p>2,5 kg är en möjlig vikt. Prisgrafen vid fast kilopris blir sammanhängande. I styckmodellen är antalet heltal, så prisgrafen består av separata punkter. Jämför de två graferna med din skiss.</p>
+</details>
+</section>
+<section class="slide">
+<h1>Sammanhängande graf och hopp</h1>
+<div class="jämförelse"><figure><svg viewBox="0 0 250 145" role="img" aria-label="Grafen möts vid a"><path class="axlar" d="M20 120H238M35 130V10"/><path d="M127 119V26" stroke="#526a7a" stroke-dasharray="4 4"/><polyline points="49,101 127,69"/><polyline points="127,69 217,32"/><circle cx="127" cy="69" r="4" fill="#08776d"/><text x="123" y="139">a</text><text x="230" y="112">x</text><text x="21" y="20">y</text></svg><figcaption>Samma värde från vänster och höger</figcaption></figure><figure><svg viewBox="0 0 250 145" role="img" aria-label="Grafen hoppar vid a"><path class="axlar" d="M20 120H238M35 130V10"/><path d="M127 119V26" stroke="#526a7a" stroke-dasharray="4 4"/><polyline points="49,101 127,69"/><polyline points="127,90 217,32"/><circle cx="127" cy="69" r="4" fill="#08776d"/><circle cx="127" cy="90" r="4" fill="white" stroke="#08776d" stroke-width="2"/><text x="123" y="139">a</text><text x="230" y="112">x</text><text x="21" y="20">y</text></svg><figcaption>Olika värden från vänster och höger</figcaption></figure></div>
+<p class="fraga">I båda graferna ingår skarven i definitionsmängden. Följ grafen fram till skarven från båda håll. Vilken funktion är kontinuerlig där?</p>
+<details><summary>Visa återkoppling</summary>
+<p>Den vänstra funktionen är kontinuerlig i skarven. Den högra har ett hopp där. Den fyllda punkten visar funktionsvärdet. Den öppna punkten visar var den högra grenen närmar sig skarven.</p><p>Polynomfunktioner är kontinuerliga. Ett hopp hindrar funktionen från att ha en derivata i den punkten.</p>
+</details>
+</section>
+<section class="slide">
+<h1>Gränsvärdet ska vara funktionsvärdet</h1>
+<p>För att en funktion ska vara kontinuerlig i <math><mi>a</mi></math> ska <math><mi>a</mi></math> ingå i definitionsmängden och <math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></math>.</p>
+<p>Inuti ett intervall undersöker du båda sidor. I en ändpunkt närmar du dig från den sida där funktionen är definierad.</p>
+<p class="fraga">Grafen närmar sig 4 från båda sidor om a, men den fyllda punkten vid a ligger på höjden 6. Är funktionen kontinuerlig i a?</p>
+<details><summary>Visa återkoppling</summary>
+<p>Gränsvärdet är 4 och <math><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>6</mn></math>. Funktionen är diskontinuerlig i punkten.</p>
+</details>
+</section>
+<section class="slide">
+<h1>Vilken regel gäller vid skarven?</h1>
+<p><math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>{</mo><mtable columnalign="left"><mtr><mtd><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mtd><mtd><mi>x</mi><mo>&lt;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mi>x</mi><mo>+</mo><mn>3</mn></mtd><mtd><mi>x</mi><mo>≥</mo><mn>2</mn></mtd></mtr></mtable></math></p>
+<p class="fraga">Bestäm de båda ensidiga gränsvärdena och funktionsvärdet i skarven. Är funktionen kontinuerlig där?</p>
+<details><summary>Visa återkoppling</summary>
+<div class="kedja">
+<div><math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></math></div>
+<div><math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math></div>
+<div><math><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math></div>
+<p>Båda sidor närmar sig 5, som också är funktionsvärdet. Funktionen är kontinuerlig i skarven.</p></div>
+</details>
+</section>
+<section class="slide">
+<h1>Var är funktionen definierad?</h1>
+<p>I förra passet såg du att reciprokfunktionen har två grenar.</p>
+<p class="fraga">Är <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></math> kontinuerlig på sin definitionsmängd? Motivera med vad som händer på vardera sidan om noll.</p>
+<details><summary>Visa återkoppling</summary>
+<p>Noll ligger utanför definitionsmängden. Funktionen är kontinuerlig på vart och ett av de två intervallen där den är definierad, <math><mi>x</mi><mo>&lt;</mo><mn>0</mn></math> och <math><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>.</p>
+</details>
+</section>
+<section class="slide">
+<h1>Bokarbete</h1>
+<p>Gör samtliga uppgifter på minst två hela nivåer på s. 64.</p>
+<dl><dt>Nivå 1</dt><dd>1434–1438</dd><dt>Nivå 2</dt><dd>1439–1441</dd><dt>Nivå 3</dt><dd>1442–1443</dd></dl>
+</section>
+<section class="slide">
+<h1>Uppgifter som tränar målen</h1>
+<p>Gör först samtliga uppgifter på minst två hela nivåer enligt föregående bild. Använd sedan kopplingarna när du väljer vad du behöver öva mer på.</p>
+<ol><li><strong>Skilja kontinuerlig och diskret modell</strong><br>1434–1435.</li><li><strong>Använda definitionsmängden</strong><br>1434a, 1439a–b, 1440–1441.</li><li><strong>Undersöka kontinuitet med gränsvärde och funktionsvärde</strong><br>1434b, 1435–1438, 1439c–d, 1440–1443.</li></ol>
+<p>En uppgift kan träna flera mål.</p>
+</section>
+<section class="slide">
+<h1>Utcheckning</h1>
+<ol><li>Vilken modell är diskret, pris per kilo eller pris per styck? Motivera med ett tillåtet eller otillåtet mellanvärde.</li><li>Varför prövar vi kontinuitet endast för värden i definitionsmängden?</li><li>En funktion har gränsvärdet 3 från båda håll kring en skarv. Funktionsvärdet i skarven är 2. Vad säger det om kontinuiteten?</li></ol>
+<details><summary>Visa återkoppling</summary>
+<ol><li>Vid styckpris tar modellen bara hela antal, till exempel 2 eller 3 äpplen.</li><li>Kontinuitet i punkten kräver ett funktionsvärde där.</li><li>Funktionen är diskontinuerlig i skarven eftersom gränsvärdet 3 skiljer sig från funktionsvärdet 2.</li></ol>
+</details>
+</section>
+</main>
+<nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>
+</body>
+</html>
