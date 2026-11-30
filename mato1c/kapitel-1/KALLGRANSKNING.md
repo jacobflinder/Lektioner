@@ -77,3 +77,18 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Originalets markerade rotuppgift. Kontroll av rotens uttryck och att noll ingår i värdemängden | Bild 8 och 10. Egna tal och båda ändpunkter kontrollerade. |
 | Original-PDF: styckvis definierad funktion och villkor för att delarna ska mötas | Bild 11. Extra med en egen funktion och synliga mellanled. |
 | Årets bokarbete på s. 30–31 | Bild 9. Nivå 1 är 1203–1211, nivå 2 är 1212–1215 och nivå 3 är 1216. Minst två hela nivåer. Äldre uppgiftsnummer och förberedelsegenomgångar hör till den äldre planeringen. NOKflex-exemplens metoder bevaras i egna uppgifter. Originalet har inget Socrative-pass. |
+
+## Lektion 7 · Polynomfunktioner
+
+Årets planering (vecka 36, fredag) och s. 33–39 styr omfattningen. Arbetsgången är jämförd med tavla, original-PDF och transkription från 220915 samt polynomrepetitionen från 220822.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Polynom av olika grad, funktionens nollställen och ekvationens rötter | Bild 1–2 och 5. Egen återkallningsfråga, ny grafisk kontroll och exempel på grafer av grad 0–4. |
+| Originalets pq-formel, nollställena ordnade från vänster och övergång till faktorform | Bild 2–3. Sammanhängande räkneled med egna tal och jämförelse av funktioner med samma nollställen. |
+| Originalets parabel, vertex, symmetrilinje, lika stora funktionsvärden på lika avstånd, nollställen och tecknet framför andragradstermen | Bild 4. Två jämförbara kurvor och en streckad symmetrilinje. Visa först uppgiften och låt eleverna motivera i par före lösningen. |
+| Bokens nollställen för tredjegrad, grafisk eller symbolisk kontroll och bestämning av koefficient med hjälp av en extra punkt | Bild 6–7. Algebraiskt visas först utbrytning, sedan konjugatregeln och nollproduktmetoden. I det omvända problemet avläses nollställen och en extra punkt används för att bestämma k. Egna formler. |
+| Årets bokarbete på s. 37–39 | Bild 8. Nivå 1 är 1219–1228, nivå 2 är 1229–1238 och nivå 3 är 1239–1242. Minst två hela nivåer enligt årets planering. |
+| Individuell återkoppling till de tre målen | Bild 9 kontrollerar grad och antal nollställen, nollställeberäkning och faktorform med bestämt k. |
+| Originalets k-form, enpunktsform och allmän form | Bild 10 som repetition med en egen linje. |
+| 220915 har också exponential- och potensfunktioner, en exponentiell modell och en äldre läsanvisning inför derivata | Dessa ämnen behandlas i sina respektive moment. Bokuppgifter och nästa moment följer årets planering. Originalets korta inledning om vad som händer i skolan var knuten till inspelningstillfället. Inget Socrative-pass i underlaget. |
