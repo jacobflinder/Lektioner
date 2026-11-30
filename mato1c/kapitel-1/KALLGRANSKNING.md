@@ -165,3 +165,7 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Bokens tangent parallell med given linje | Bild 5 och 9. Bestäm k, sätt in tangentpunkten och lös ut m. |
 | Årets bokarbete och utcheckning | Bild 8–9. S. 56–57, nivå 1 (1404–1410), nivå 2 (1411–1414), nivå 3 (1415–1418). Minst två hela nivåer. |
 | Originalets folkmängd, sträcka–tid och derivatanotation | Bild 10 använder originalets sträcka–tid-typ med egna tal och enheter. Folkmängdens förändringshastighet och derivatans beteckningar tillhör planeringens senare derivatapass. Formell gränsvärdesnotation kommer på s. 58–61. |
+
+## Gränsvärde
+
+220921 i original-PDF, film och transkription ger förkortningen vid två, samma kvot vid oändligheten, reciprokfunktionen från båda håll och mindmapens tre metoder. Tabellen förbereder originalets algebra. Veckokollens gamla datum och dåvarande boksidor ersätts av aktuell planering. Planeringen anger minst två hela nivåer på s. 60–61. Nivåerna kontrollerades mot bokens färgmarkeringar. Enskild slutkontroll följer de tre målen.

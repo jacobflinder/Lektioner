@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 12);
+      assert.equal(await page.locator('main li a').count(), 13);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
@@ -34,6 +34,7 @@ const { chromium } = require('playwright');
         ['ekvationer-och-rationella-uttryck', 11],
         ['multiplicera-och-dividera-rationella-uttryck', 11],
         ['tangent-och-sekant', 10],
+        ['gransvarde', 9],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -95,7 +96,7 @@ const { chromium } = require('playwright');
             assert.equal(await steps.locator('msup').count(), 1);
             assert.equal(await steps.locator('mfrac').count(), 6);
           }
-          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant'].includes(slug)) {
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {
             assert.equal(await slide.locator('math mtext').count(), 0);
           }
           if (slug === 'multiplicera-och-dividera-rationella-uttryck' && index === 8) {
@@ -119,18 +120,25 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1404–1410', '1411–1414', '1415–1418']);
             assert.match(await slide.innerText(), /minst två hela nivåer/);
           }
+          if (slug === 'gransvarde' && index === 6) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1421–1425', '1426–1431', '1432']);
+          }
+          if (slug === 'gransvarde' && index === 7) {
+            assert.match(await slide.innerText(), /1430/);
+            assert.match(await slide.innerText(), /1423, 1425, 1428/);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant'].includes(slug)) {
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {
             assert(await slide.evaluate(element => {
               const right = element.getBoundingClientRect().right;
               return [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= right + 1);
             }));
           }
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6, 'multiplicera-och-dividera-rationella-uttryck': 5, 'tangent-och-sekant': 6 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6, 'multiplicera-och-dividera-rationella-uttryck': 5, 'tangent-och-sekant': 6, gransvarde: 3 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }
