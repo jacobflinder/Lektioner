@@ -72,6 +72,10 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1304–1308', '1309–1314', '1315']);
             assert.match(await slide.innerText(), /minst två hela nivåer/);
           }
+          if (slug === 'rationella-uttryck' && index === 5) {
+            assert.equal(await slide.locator('svg .graf').count(), 2);
+            assert.equal(await slide.locator('svg .hjalplinje').evaluate(line => getComputedStyle(line).fill), 'none');
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
