@@ -45,3 +45,19 @@ S. 20–23 kontrollerades i årets bok. På s. 22–23 är nivå 1 uppgift 1165�
 | Årets bokarbete, återkoppling och läxor | Bild 8 och 9 i båda passen. Första passet minst två hela nivåer, andra passet alla tre. Äldre NOKflex-exempel motsvaras av egna uppgifter med återkoppling. Originalen har inget Socrative-pass. Äldre boknummer, förberedelsefilm och äldre veckokoll hör till den äldre planeringen. |
 
 Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan bokordning. Årets planering anger ingen ny sida eller uppgift för extrapasset.
+
+## Lektion 5 · Absolutbelopp
+
+Årets planering placerar absolutbelopp efter de två ekvationspassen. Originalets matematik lästes mot tavlan i filmen, PDF:en och transkriptionen från 220824. Bokavsnittet är verifierat i den aktuella upplagan.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Filmtavlan ca 06:00–12:00. Absolutbelopp som avstånd från 0, två symmetriska tal, lodräta streck, båda ordningarna mellan två punkter, definition och teckenfall med uttryck | Bild 1–4. Bevarat med egna tal, tallinje, explicit gränsfall och återkoppling först efter tänketid. Vid 0 är absolutbeloppet 0, i enlighet med definitionen. |
+| Originalets räkneexempel med summa och differens av två absolutbelopp | Bild 2. Bevarat med egna tal. Minustecken utanför beloppet visas också, som stöd inför bokens första nivå. |
+| S. 26–27. Lös med avstånd, lös algebraiskt i båda fallen, kontrollera rötterna | Bild 5 och 7. Bevarad arbetsgång med nya exempel. |
+| S. 27–28. Olikhet som avstånd, gränspunkter och intervall | Bild 6 och 9. Nya exempel och tydlig skillnad mellan öppen och sluten gräns. |
+| Originalets jämna exponenter, kvadratrötter i produkt och separat hantering av en summa | Bild 1 och 10. Bevarat som återkallning och extra repetition inom aktuell bokordning. |
+| Originalets division med negativa exponenter och omskrivning till gemensam bas | Bild 11. Bevarat som extra repetition, med synliga mellanled och egna tal. |
+| Originalets tillämpning med att tolka funktionsvärdet för publik och biljettpris, sätta in och tolka resultatet i personer | Bild 12. Bevarat som extra repetition med egen modell. |
+| Årets planering och s. 28 | Bild 8. Nivå 1 är 1186–1191, nivå 2 är 1192–1196 och nivå 3 är 1197. Minst två hela nivåer. |
+| Ursprunglig mindmap, föreslagen NOKflex-aktivitet och äldre läsanvisning | Överblicken ingår i bild 1–4. Filmen skjuter uttryckligen upp den föreslagna NOKflex-aktiviteten till senare och visar inget Socrative-pass. Bokhänvisningarna följer årets planering. |

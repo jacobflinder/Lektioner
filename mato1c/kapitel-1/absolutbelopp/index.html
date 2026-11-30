@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Absolutbelopp · Matematik – fortsättning, nivå 1c</title>
+  <link rel="stylesheet" href="../lektion.css">
+  <script src="../lektion.js" defer></script>
+  <style>
+    .tallinje { max-width: 34rem; margin: .75rem 0; }
+    .tallinje .avstand { stroke: #08776d; stroke-width: 3; }
+    .tallinje .punkt { fill: #08776d; }
+    .tallinje text { font-size: 17px; text-anchor: middle; }
+  </style>
+</head>
+<body>
+<header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
+<main>
+  <section class="slide">
+    <h1>Absolutbelopp</h1>
+    <p>Lektion 5 · s. 26–28</p>
+    <p class="fraga">I förra lektionen fick vi ibland två lösningar när vi tog kvadratroten. Skriv alla lösningar till x<sup>2</sup> = 36. Vad har lösningarna gemensamt på tallinjen? Tänk själv och jämför i par.</p>
+    <h2>Efter lektionen ska du kunna</h2>
+    <ol>
+      <li>Beräkna absolutbelopp och tolka dem som avstånd.</li>
+      <li>Skriva ett absolutbelopp i två fall beroende på tecknet inuti.</li>
+      <li>Lösa ekvationer och enkla olikheter med absolutbelopp.</li>
+    </ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>x = ±√36 = ±6. Båda ligger på avstånd 6 från 0, på var sin sida.</div></div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Avståndet från noll</h1>
+    <p>Absolutbeloppet av ett tal är talets avstånd från 0. Vi skriver det med två lodräta streck, till exempel |a|.</p>
+    <div class="kedja">
+      <div>|a| = a om a ≥ 0.</div>
+      <div>|a| = −a om a &lt; 0.</div>
+    </div>
+    <p class="fraga">Beräkna |−6| + |−2| och |−6| − |−2|. Beräkna sedan −|−6|. Vilket minustecken står utanför beloppstecknen?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>−6 och 6 ligger på samma avstånd från 0, så |−6| = |6| = 6.</div>
+      <div>|−6| + |−2| = 6 + 2 = 8.</div>
+      <div>|−6| − |−2| = 6 − 2 = 4.</div>
+      <div>−|−6| = −6. Minustecknet utanför beloppet står kvar.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Avståndet mellan två punkter</h1>
+    <p>Avståndet mellan x och 5 är |x − 5|. Om du byter ordning på punkterna får du samma avstånd, |5 − x|.</p>
+    <figure class="tallinje">
+      <svg viewBox="0 0 420 88" role="img" aria-label="Tallinje med en markering vid 1 och en vid 5.">
+        <path class="axlar" d="M16 42H404l-8-5m8 5-8 5 M42 36v12m56-12v12m56-12v12m56-12v12m56-12v12m56-12v12m56-12v12"/>
+        <circle class="punkt" cx="98" cy="42" r="5"/>
+        <circle class="punkt" cx="322" cy="42" r="5"/>
+        <text x="42" y="72">0</text><text x="98" y="72">1</text><text x="322" y="72">5</text>
+      </svg>
+    </figure>
+    <p class="fraga">Beräkna avståndet mellan 1 och 5 med båda uttrycken. Vilket avstånd får du om x är 7?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>|1 − 5| = |−4| = 4 och |5 − 1| = |4| = 4.</div>
+      <div>|7 − 5| = |2| = 2.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Dela upp i två teckenfall</h1>
+    <p>Börja med att sätta uttrycket inuti beloppstecknen lika med noll. För uttrycket x + 4 är x + 4 negativt till vänster om nollstället och positivt till höger. Noll hör till fallet där uttrycket är större än eller lika med noll.</p>
+    <p class="fraga">Skriv |x + 4| utan beloppstecken, en rad för varje fall. Kontrollera med x = −6 och x = −4.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>x + 4 ≥ 0 ger x ≥ −4. Då är |x + 4| = x + 4.</div>
+      <div>x + 4 &lt; 0 ger x &lt; −4. Då är |x + 4| = −(x + 4) = −x − 4.</div>
+      <div>x = −6 ger |−6 + 4| = |−2| = 2. Formeln −x − 4 ger −(−6) − 4 = 2.</div>
+      <div>x = −4 ger |−4 + 4| = |0| = 0.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Lös en ekvation på tallinjen och algebraiskt</h1>
+    <p class="fraga">Lös |x − 4| = 5. Markera först vilka punkter som ligger på avstånd 5 från 4 på en egen tallinje. Skriv sedan de två teckenfallen och kontrollera rötterna.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <figure class="tallinje">
+        <svg viewBox="0 0 440 100" role="img" aria-label="Punkterna −1 och 9 ligger på avstånd 5 från mittpunkten 4.">
+          <path class="axlar" d="M16 59H426l-8-5m8 5-8 5 M26 54v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10m32-10v10"/>
+          <path class="avstand" fill="none" d="M58 44V34H218V44 M218 34H378V44"/>
+          <circle class="punkt" cx="58" cy="59" r="5"/><circle class="punkt" cx="378" cy="59" r="5"/>
+          <text x="138" y="26">5</text><text x="298" y="26">5</text>
+          <text x="58" y="90">−1</text><text x="218" y="90">4</text><text x="378" y="90">9</text>
+        </svg>
+      </figure>
+      <div><strong>Fall 1, x ≥ 4.</strong> Då ger x − 4 = 5 att x = 9. Talet ingår i fallet och |9 − 4| = 5.</div>
+      <div><strong>Fall 2, x &lt; 4.</strong> Då ger −(x − 4) = 5 att −x + 4 = 5, alltså −x = 1 och x = −1. Talet ingår i fallet och |−1 − 4| = 5.</div>
+      <div>Lösningarna är x = −1 och x = 9.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Vilka punkter ligger tillräckligt nära?</h1>
+    <p class="fraga">Vilka x uppfyller |x − 2| &lt; 6? Markera först gränspunkterna på papper. Vad ändras om vi skriver ≤ i stället?</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>Vi söker avstånd från 2. Gränserna ligger vid 2 − 6 = −4 och 2 + 6 = 8.</div>
+      <figure class="tallinje">
+        <svg viewBox="0 0 440 95" role="img" aria-label="Öppet intervall på tallinjen från −4 till 8, med mittpunkten 2 markerad.">
+          <path class="axlar" d="M16 44H426l-8-5m8 5-8 5 M40 38v12 M220 38v12 M400 38v12"/>
+          <path class="avstand" d="M40 44H400"/>
+          <circle cx="40" cy="44" r="5" fill="white" stroke="#08776d" stroke-width="2"/>
+          <circle cx="400" cy="44" r="5" fill="white" stroke="#08776d" stroke-width="2"/>
+          <text x="40" y="75">−4</text><text x="220" y="75">2</text><text x="400" y="75">8</text>
+        </svg>
+      </figure>
+      <div>Med &lt; får vi −4 &lt; x &lt; 8. Gränspunkterna ligger exakt 6 steg från 2.</div>
+      <div>Med ≤ ingår även gränspunkterna. Då får vi −4 ≤ x ≤ 8.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>När x står i båda leden</h1>
+    <p class="fraga">Lös |3x| = x + 8. Börja med att avgöra när 3x ≥ 0. Kontrollera sedan att varje rot ligger i rätt teckenfall.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div><strong>Fall 1, x ≥ 0.</strong> Om 3x ≥ 0 är |3x| = 3x.</div>
+      <div>3x = x + 8 ger 2x = 8 och x = 4.</div>
+      <div>4 ≥ 0 och |3 · 4| = 12 = 4 + 8.</div>
+      <div><strong>Fall 2, x &lt; 0.</strong> Om 3x &lt; 0 är |3x| = −3x.</div>
+      <div>−3x = x + 8 ger −4x = 8 och x = −2.</div>
+      <div>−2 &lt; 0 och |3 · (−2)| = 6 = −2 + 8.</div>
+      <div>Lösningarna är x = −2 och x = 4.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Bokarbete</h1>
+    <p><strong>S. 28.</strong> Gör alla uppgifter och deluppgifter på minst två hela nivåer.</p>
+    <dl class="nivaer">
+      <div><dt>Nivå 1</dt><dd>1186–1191</dd></div>
+      <div><dt>Nivå 2</dt><dd>1192–1196</dd></div>
+      <div><dt>Nivå 3</dt><dd>1197</dd></div>
+    </dl>
+    <p>Arbeta först enskilt. Vid ekvationer med flera fall, kontrollera om varje rot ligger i det intervall där du räknade fram den.</p>
+    <p>Slutför dina valda nivåer före nästa lektion.</p>
+  </section>
+
+  <section class="slide">
+    <h1>Utcheckning</h1>
+    <ol>
+      <li>Skriv avståndet mellan x och −2 med beloppstecken. Beräkna avståndet när x = −5.</li>
+      <li>Skriv |x − 8| utan beloppstecken när x &lt; 8.</li>
+      <li>Lös |x − 6| = 2 och |x − 6| ≤ 2.</li>
+    </ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Avståndet är |x − (−2)| = |x + 2|. Vid x = −5 är det |−5 + 2| = |−3| = 3.</div>
+      <div>När x &lt; 8 är x − 8 &lt; 0, så |x − 8| = −(x − 8) = 8 − x.</div>
+      <div>Gränspunkterna är 6 − 2 = 4 och 6 + 2 = 8.</div>
+      <div>Ekvationen har lösningarna x = 4 och x = 8. Olikhetens lösning är 4 ≤ x ≤ 8.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Extra · Rotuttryck och absolutbelopp</h1>
+    <p>För a, b ≥ 0 gäller √a · √b = √(ab), eftersom a<sup>1/2</sup> · b<sup>1/2</sup> = (ab)<sup>1/2</sup>. En summa av rötter kan inte slås ihop med den regeln.</p>
+    <p class="fraga">Beräkna √3 · √12 och (√3)<sup>2</sup> + √12 · √12. Lös sedan x<sup>4</sup> = 81 och förklara hur det skiljer sig från att beräkna √((−3)<sup>2</sup>).</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>√3 · √12 = √(3 · 12) = √36 = 6.</div>
+      <div>(√3)<sup>2</sup> + √12 · √12 = 3 + (√12)<sup>2</sup> = 3 + 12 = 15.</div>
+      <div>x = ±81<sup>1/4</sup> = ±3. Exponenten 4 är jämn och både 3 och −3 uppfyller ekvationen.</div>
+      <div>√((−3)<sup>2</sup>) = √9 = 3. Kvadratroten är icke-negativ, så √(x<sup>2</sup>) = |x| för alla reella x.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Extra · Repetera potenslagarna</h1>
+    <p>Med samma bas subtraherar vi exponenterna vid division. För a ≠ 0 gäller a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup> och 1/a<sup>n</sup> = a<sup>−n</sup>.</p>
+    <p class="fraga">Förenkla (3ab)<sup>2</sup>/(3ab<sup>−2</sup>) för a, b ≠ 0. Förenkla sedan (9<sup>5/2</sup> · 27<sup>n+1</sup>)/3<sup>3n</sup> genom att skriva om med basen 3.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>(3ab)<sup>2</sup>/(3ab<sup>−2</sup>) = (3<sup>2</sup> · a<sup>2</sup> · b<sup>2</sup>)/(3 · a · b<sup>−2</sup>)</div>
+      <div>= 3<sup>2−1</sup> · a<sup>2−1</sup> · b<sup>2−(−2)</sup> = 3ab<sup>4</sup>.</div>
+      <div>9 = 3<sup>2</sup> och 27 = 3<sup>3</sup>.</div>
+      <div>(9<sup>5/2</sup> · 27<sup>n+1</sup>)/3<sup>3n</sup> = (3<sup>2·(5/2)</sup> · 3<sup>3(n+1)</sup>)/3<sup>3n</sup></div>
+      <div>= 3<sup>5+3n+3−3n</sup> = 3<sup>8</sup> = 6 561.</div>
+    </div></details>
+  </section>
+  <section class="slide">
+    <h1>Extra · Tolka ett funktionsvärde</h1>
+    <p>Antalet åskådare på en match uppskattas med N(p) = 1 800 − 12p, där p är biljettpriset i kronor.</p>
+    <p class="fraga">Beskriv först med ord vad N(125) betyder. Beräkna värdet och tolka svaret.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>N(125) är det uppskattade antalet åskådare när biljettpriset är 125 kr.</div>
+      <div>N(125) = 1 800 − 12 · 125 = 1 800 − 1 500 = 300.</div>
+      <div>Vid biljettpriset 125 kr väntas 300 åskådare.</div>
+    </div></details>
+  </section>
+</main>
+<nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>
+</body>
+</html>

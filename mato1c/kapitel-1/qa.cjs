@@ -20,12 +20,13 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 4);
+      assert.equal(await page.locator('main li a').count(), 5);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
         ['ekvationer', 10],
         ['ekvationer-och-faktorisering', 10],
+        ['absolutbelopp', 12],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -46,12 +47,16 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1165–1173', '1174–1178', '1179–1182']);
             assert.match(await slide.textContent(), slug === 'ekvationer' ? /minst två hela nivåer/ : /alla tre nivåerna/);
           }
+          if (slug === 'absolutbelopp' && index === 7) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1186–1191', '1192–1196', '1197']);
+            assert.match(await slide.textContent(), /minst två hela nivåer/);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }
