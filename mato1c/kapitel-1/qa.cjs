@@ -20,13 +20,14 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 5);
+      assert.equal(await page.locator('main li a').count(), 6);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
         ['ekvationer', 10],
         ['ekvationer-och-faktorisering', 10],
         ['absolutbelopp', 12],
+        ['funktioner', 11],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -51,12 +52,19 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1186–1191', '1192–1196', '1197']);
             assert.match(await slide.textContent(), /minst två hela nivåer/);
           }
+          if (slug === 'funktioner' && index === 8) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1203–1211', '1212–1215', '1216']);
+            assert.match(await slide.textContent(), /minst två hela nivåer/);
+          }
+          if (slug === 'funktioner' && index === 4) {
+            assert.equal(await slide.locator('svg .graf-f, svg .graf-g').count(), 2);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }

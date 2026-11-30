@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Funktioner · Matematik – fortsättning, nivå 1c</title>
+  <link rel="stylesheet" href="../lektion.css">
+  <script src="../lektion.js" defer></script>
+  <style>
+    .diagrampar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; max-width: 47rem; }
+    .funktionsgraf { max-width: 32rem; margin-block: .7rem; }
+    .funktionsgraf svg, .diagrampar svg { max-height: none; }
+    .stodlinje { stroke: #6b7280; stroke-dasharray: 5 4; stroke-width: 1.5; }
+    .graf-f { fill: none; stroke: #08776d; stroke-width: 3; }
+    .graf-g { fill: none; stroke: #723d8c; stroke-width: 3; stroke-dasharray: 7 4; }
+    .punkt-f { fill: #08776d; }
+    .oppen-punkt { fill: white; stroke: #08776d; stroke-width: 2.5; }
+    .vardetabell { border-collapse: collapse; margin: .7rem 0; }
+    .vardetabell :is(th,td) { border: 1px solid #a4b8c8; padding: .35rem .7rem; text-align: center; }
+    @media (max-width: 470px) { .diagrampar figure { padding: .3rem; } }
+  </style>
+</head>
+<body>
+<header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
+<main>
+  <section class="slide">
+    <h1>Funktioner</h1>
+    <p>Lektion 6 · s. 29–31</p>
+    <p class="fraga">Du kan köpa äpplen styckvis eller efter vikt. Vilka x-värden kan du använda i varje modell för priset? Skriv ett exempel och jämför i par.</p>
+    <h2>Efter lektionen ska du kunna</h2>
+    <ol><li>Avgöra om en graf visar en funktion och skilja diskreta värden från en sammanhängande graf.</li><li>Bestämma funktionsvärden från en graf, en tabell eller en formel.</li><li>Bestämma och motivera definitionsmängd och värdemängd.</li></ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Vid styckpris betyder x antalet äpplen, så till exempel 0, 1 och 2 är möjliga värden. Vid kilopris betyder x vikten i kg, så även exempelvis 1,5 går att använda.</div></div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Ett tillåtet x-värde ger exakt ett y-värde</h1>
+    <p>En funktion är en regel som ger exakt ett värde f(x) för varje tillåtet x. Definitionsmängden D<sub>f</sub> är alla tillåtna x-värden. Värdemängden V<sub>f</sub> är alla värden som f(x) faktiskt kan få.</p>
+    <p>Vid vertikaltestet tittar du om någon lodrät linje träffar grafen på mer än ett ställe.</p>
+    <div class="diagrampar">
+      <figure><svg viewBox="0 0 260 146" role="img" aria-label="En uppåtgående kurva och en streckad lodrät linje."><path class="axlar" d="M14 77H247 M126 134V14"/><text x="243" y="72">x</text><text x="134" y="20">y</text><path class="stodlinje" d="M171 18V132"/><path class="graf-f" d="M43 119 Q112 116 213 28"/></svg><figcaption>Graf A</figcaption></figure>
+      <figure><svg viewBox="0 0 260 146" role="img" aria-label="En sidvänd kurva och en streckad lodrät linje."><path class="axlar" d="M14 77H247 M126 134V14"/><text x="243" y="72">x</text><text x="134" y="20">y</text><path class="stodlinje" d="M171 18V132"/><path class="graf-f" d="M229 21 Q12 77 229 130"/></svg><figcaption>Graf B</figcaption></figure>
+    </div>
+    <p class="fraga">Vilken graf kan visa y som funktion av x? Förklara med den streckade linjen.</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Graf A visar en funktion. Varje lodrät linje träffar dess graf högst en gång. Graf B ger två olika y-värden vid det markerade x-värdet.</div></div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Sammanhängande graf eller enskilda punkter</h1>
+    <p>Antalet äpplen kan bara anta vissa värden. Då är modellen diskret. När vikten kan variera längs ett helt intervall och priset ändras utan hopp har viktmodellen en kontinuerlig graf.</p>
+    <div class="diagrampar">
+      <figure><svg viewBox="0 0 260 146" role="img" aria-label="Priset vid heltalen noll, ett, två, tre och fyra äpplen visas som enskilda punkter."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="axlar" d="M79 119v6 M124 119v6 M169 119v6 M214 119v6"/><text x="27" y="140">0</text><text x="74" y="140">1</text><text x="119" y="140">2</text><text x="164" y="140">3</text><text x="209" y="140">4</text><circle class="punkt-f" cx="34" cy="122" r="4.4"/><circle class="punkt-f" cx="79" cy="102" r="4.4"/><circle class="punkt-f" cx="124" cy="82" r="4.4"/><circle class="punkt-f" cx="169" cy="62" r="4.4"/><circle class="punkt-f" cx="214" cy="42" r="4.4"/></svg><figcaption>A · x är antal äpplen.</figcaption></figure>
+      <figure><svg viewBox="0 0 260 146" role="img" aria-label="Priset som funktion av vikten från noll till fyra kilogram visas som ett sammanhängande linjesegment."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="axlar" d="M79 119v6 M124 119v6 M169 119v6 M214 119v6"/><text x="27" y="140">0</text><text x="74" y="140">1</text><text x="119" y="140">2</text><text x="164" y="140">3</text><text x="209" y="140">4</text><path class="graf-f" d="M34 122L214 42"/></svg><figcaption>B · x är vikt i kg.</figcaption></figure>
+    </div>
+    <p class="fraga">I vilken graf kan du läsa av ett värde vid x = 1,5? Kan en funktion som har alla x-värden mellan två gränser ändå ha ett hopp?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>B innehåller x = 1,5. I A ligger x = 1,5 mellan två tillåtna värden. En formel i sig avgör inte vilka x som modellen tillåter.</div>
+      <figure class="funktionsgraf"><svg viewBox="0 0 260 146" role="img" aria-label="En linje med en öppen ändpunkt, följd av en linje på högre höjd med en fylld punkt vid samma x-värde."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="stodlinje" d="M125 24v98"/><path class="graf-f" d="M34 113l91-25 M125 64l89-25"/><circle class="oppen-punkt" cx="125" cy="88" r="4"/><circle class="punkt-f" cx="125" cy="64" r="4"/></svg></figure>
+      <div>Ja. Priset kan till exempel hoppa när en fast avgift börjar gälla vid en viktgräns. Vid ett hopp kan funktionen inte vara deriverbar just i hoppunkten. Det återkommer senare i kursen.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Formel, tabell och graf visar samma regel</h1>
+    <p>Om f(x) = 2x − 4 anger f(3) vilket värde vi får när vi sätter in 3. I en tabell läser vi av värdet under x = 3. I ett diagram kan vi följa x = 3 upp eller ned till grafen och läsa av y.</p>
+    <table class="vardetabell"><caption>Värdetabell för f</caption><tbody>
+      <tr><th scope="row">x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th scope="row">f(x)</th><td>−4</td><td>−2</td><td>0</td><td>2</td></tr>
+    </tbody></table>
+    <p class="fraga">Läs av f(3) och kontrollera med formeln. Vilket x-värde ger f(x) = 0 enligt tabellen?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>f(3) = 2 · 3 − 4 = 2. I tabellen ser vi att f(2) = 0.</div></div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Läs av två funktioner i ett diagram</h1>
+    <p>Den gröna, heldragna grafen visar f(x) = x<sup>2</sup> − 1. Den lila, streckade grafen visar g(x) = x + 1. Båda formlerna får användas för alla reella x.</p>
+    <figure class="funktionsgraf"><svg viewBox="0 0 410 250" role="img" aria-label="Koordinatsystem med en grön heldragen parabel och en lila streckad linje."><defs><clipPath id="lasruta"><rect x="38" y="23" width="338" height="217"/></clipPath></defs><path class="axlar" d="M38 174H380l-8-5m8 5-8 5 M189 239V18l-5 8m5-8 5 8"/><text x="380" y="193">x</text><text x="199" y="19">y</text><text x="174" y="192">0</text><path class="axlar" d="M73 170v8"/><text x="73" y="194" text-anchor="middle">−2</text><path class="axlar" d="M131 170v8"/><text x="131" y="194" text-anchor="middle">−1</text><path class="axlar" d="M247 170v8"/><text x="247" y="194" text-anchor="middle">1</text><path class="axlar" d="M305 170v8"/><text x="305" y="194" text-anchor="middle">2</text><path class="axlar" d="M363 170v8"/><text x="363" y="194" text-anchor="middle">3</text><path class="axlar" d="M185 230h8"/><text x="178" y="234" text-anchor="end">−2</text><path class="axlar" d="M185 202h8"/><text x="178" y="206" text-anchor="end">−1</text><path class="axlar" d="M185 146h8"/><text x="178" y="150" text-anchor="end">1</text><path class="axlar" d="M185 118h8"/><text x="178" y="122" text-anchor="end">2</text><path class="axlar" d="M185 90h8"/><text x="178" y="94" text-anchor="end">3</text><path class="axlar" d="M185 62h8"/><text x="178" y="66" text-anchor="end">4</text><path class="axlar" d="M185 34h8"/><text x="178" y="38" text-anchor="end">5</text><g clip-path="url(#lasruta)"><path class="graf-f" d="M15 -50 Q189 454 363 -50"/><path class="graf-g" d="M15 230 L421 34"/></g></svg></figure>
+    <p class="fraga">Läs av f(0), lös f(x) = g(x) grafiskt och ange värdemängden för respektive funktion.</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>f(0) = −1. Läs där f skär y-axeln.</div>
+      <div>Graferna skär varandra vid x = −1 och x = 2. Där är funktionernas y-värden lika.</div>
+      <div>Parabelns lägsta y-värde är −1, så V<sub>f</sub> är y ≥ −1. Linjen fortsätter åt båda håll, så V<sub>g</sub> är alla reella tal.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Subtrahera hela funktionsvärdet</h1>
+    <div class="kedja"><div>f(x) = 4x − 1</div><div>g(x) = x<sup>2</sup> + 2x</div></div>
+    <p class="fraga">Bestäm f(2) − g(2) och g(b) − f(b). Sätt det värde som subtraheras inom parentes innan du förenklar.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>f(2) − g(2) = (4 · 2 − 1) − (2<sup>2</sup> + 2 · 2) = 7 − 8 = −1.</div>
+      <div>g(b) − f(b) = (b<sup>2</sup> + 2b) − (4b − 1)</div>
+      <div>= b<sup>2</sup> + 2b − 4b + 1 = b<sup>2</sup> − 2b + 1.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Sätt in hela uttrycket</h1>
+    <p>Ersätt varje x i formeln med hela argumentet. Sätt argumentet inom parentes innan du utvecklar.</p>
+    <div class="kedja"><div>f(x) = 2x − 1</div><div>g(x) = x<sup>2</sup> − 5</div></div>
+    <p class="fraga">Bestäm f(a + h) och g(a + 3). Visa i vilken rad du använder kvadreringsregeln.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>f(a + h) = 2(a + h) − 1 = 2a + 2h − 1.</div>
+      <div>g(a + 3) = (a + 3)<sup>2</sup> − 5</div>
+      <div>= a<sup>2</sup> + 2 · a · 3 + 3<sup>2</sup> − 5</div>
+      <div>= a<sup>2</sup> + 6a + 4.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Definitionsmängd och värdemängd för en rot</h1>
+    <p>En reell kvadratrot kräver att uttrycket under rottecknet är större än eller lika med noll. Själva kvadratroten är också större än eller lika med noll.</p>
+    <p class="fraga">Bestäm definitionsmängd och värdemängd för r(x) = √(x + 5). Vilket x-värde ger det minsta funktionsvärdet?</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>x + 5 ≥ 0 ger x ≥ −5. Alltså är D<sub>r</sub> alla x ≥ −5.</div>
+      <div>r(−5) = √0 = 0. När x växer kan x + 5 anta varje icke-negativt värde, och därför kan även r(x) anta varje icke-negativt värde.</div>
+      <div>V<sub>r</sub> är alla y ≥ 0.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Bokarbete</h1>
+    <p><strong>S. 30–31.</strong> Gör alla uppgifter och deluppgifter på minst två hela nivåer.</p>
+    <dl class="nivaer"><div><dt>Nivå 1</dt><dd>1203–1211</dd></div><div><dt>Nivå 2</dt><dd>1212–1215</dd></div><div><dt>Nivå 3</dt><dd>1216</dd></div></dl>
+    <p>Arbeta enskilt först. Sätt ut parenteser vid insättning och visa hur du läser av graferna. Slutför dina valda nivåer före nästa lektion.</p>
+  </section>
+
+  <section class="slide">
+    <h1>Utcheckning</h1>
+    <ol>
+      <li>En graf innehåller både (2, 3) och (2, 5). Kan y vara en funktion av x? Motivera.</li>
+      <li>Om h(x) = x<sup>2</sup> − 2, bestäm h(b − 1) med ett utvecklat mellanled.</li>
+      <li>Bestäm definitionsmängd och värdemängd för k(x) = √(x − 2).</li>
+    </ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Nej. x = 2 skulle ge två olika y-värden.</div>
+      <div>h(b − 1) = (b − 1)<sup>2</sup> − 2 = b<sup>2</sup> − 2b + 1 − 2 = b<sup>2</sup> − 2b − 1.</div>
+      <div>x − 2 ≥ 0 ger x ≥ 2. Värdemängden är y ≥ 0, och vid x = 2 är k(2) = 0.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Extra · Två formler för samma funktion</h1>
+    <p>En funktion kan ha olika regler på olika delar av definitionsmängden. Använd den regel som gäller för det x-värde du sätter in.</p>
+    <div class="kedja"><div>F(x) = x<sup>2</sup> när x ≤ 2.</div><div>F(x) = 3x + a när x &gt; 2.</div></div>
+    <p class="fraga">Bestäm F(−1) + F(3). För vilket värde på a möts grafens delar utan hopp vid x = 2?</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>F(−1) = (−1)<sup>2</sup> = 1. F(3) = 3 · 3 + a = 9 + a.</div>
+      <div>F(−1) + F(3) = 1 + 9 + a = 10 + a.</div>
+      <div>Vid x = 2 ger vänster regel 2<sup>2</sup> = 4. När x närmar sig 2 från höger närmar sig den andra delen 3 · 2 + a = 6 + a.</div>
+      <div>Delarna möts precis när 4 = 6 + a, alltså a = −2.</div>
+    </div></details>
+  </section>
+</main>
+<nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>
+</body>
+</html>
