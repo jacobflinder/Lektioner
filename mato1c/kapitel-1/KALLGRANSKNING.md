@@ -106,3 +106,18 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Årets bokarbete | Bild 8. S. 42–43, nivå 1 är 1304–1308, nivå 2 är 1309–1314 och nivå 3 är 1315. Minst två hela nivåer. |
 | Original-PDF med bränsleåtgång och pris | Bild 10 som fördjupning med egna tal. Samma beräkningskedja med insättning, enheter, kostnad och lösning för avstånd. |
 | Originalets mindmap-uppgift med pq-formel, faktorform, förkortning och bibehållet definitionsvillkor. Förlängning med x och förkortning genom utbrytning, konjugatregeln och potensfaktorer | Behandlas i nästa pass enligt årets indelning, på s. 44–47. Definitionsvillkoret introduceras här. Originalets numrerade uppgifter och länkar till förberedelsevideor tillhör den äldre planeringen. Inget Socrative-pass förekommer i originalet. |
+
+## Förkorta rationella uttryck · s. 44–47
+
+Årets planering (vecka 37, torsdag) styr stoffet. Kontroll mot 220907 och 220908, inklusive film, PDF och transkription. Räknemetoder och exempeltyper är bevarade med nya uttryck där metoden är densamma.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| 220908:s inledning med ett försök att stryka en term i en summa | Bild 1 och 10. Eleverna skiljer term från faktor i en kort startfråga med återkoppling. Bilden från det äldre materialet ersätts av egna uttryck. |
+| 220907:s gemensamma faktorer i tal och potenser samt villkor från ursprungsnämnaren | Bild 2–3 och 8. Utbrytning och förkortning visas med mellanled. Alla uteslutna värden finns kvar. |
+| 220907:s mindmapexempel med andragradstäljare | Bild 4. Samma följd med pq-formel, rötter, faktorform, förkortning och ursprungligt villkor. |
+| 220907:s tre konjugatexempel, s. 44–45 med ombytta tecken och s. 45 med kvadreringsregeln | Bild 5, 6 och 8. Konjugatregeln åt båda håll i täljare och nämnare. Faktorn i en omvänd differens och en kvadrerad binomfaktor syns i mellanleden. |
+| 220907:s förlängning och uteslutet värde efter förlängning | Bild 7 och 10. Förlängning med både konstant och variabel, med tydliga villkor för likheten. |
+| 220908:s whiteboardgrupper som turas om att skriva | Bild 8. Samma arbetssätt med uppgifter från det aktuella stoffet och fördröjd återkoppling. |
+| Årets bokarbete och avslutande kontroll | Bild 9–10. S. 46–47 med nivå 1 (1320–1328), nivå 2 (1329–1337) och nivå 3 (1338–1343). Minst två hela nivåer. Parenteskonventionen för digital inmatning finns i bild 9. |
+| 220908:s minsta gemensamma nämnare, addition och subtraktion, multiplikation och division samt äldre uppgiftsnummer | Stoffet ligger i följande pass enligt årets planering. Inget Socrative-pass i originalet. |

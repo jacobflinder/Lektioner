@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 8);
+      assert.equal(await page.locator('main li a').count(), 9);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
@@ -30,6 +30,7 @@ const { chromium } = require('playwright');
         ['funktioner', 11],
         ['polynomfunktioner', 10],
         ['rationella-uttryck', 10],
+        ['forkorta-rationella-uttryck', 10],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -76,12 +77,16 @@ const { chromium } = require('playwright');
             assert.equal(await slide.locator('svg .graf').count(), 2);
             assert.equal(await slide.locator('svg .hjalplinje').evaluate(line => getComputedStyle(line).fill), 'none');
           }
+          if (slug === 'forkorta-rationella-uttryck' && index === 8) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1320–1328', '1329–1337', '1338–1343']);
+            assert.match(await slide.innerText(), /minst två hela nivåer/);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }
