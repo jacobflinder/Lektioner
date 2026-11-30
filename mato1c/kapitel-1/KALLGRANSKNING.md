@@ -169,3 +169,26 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 ## Gränsvärde
 
 220921 i original-PDF, film och transkription ger förkortningen vid två, samma kvot vid oändligheten, reciprokfunktionen från båda håll och mindmapens tre metoder. Tabellen förbereder originalets algebra. Veckokollens gamla datum och dåvarande boksidor ersätts av aktuell planering. Planeringen anger minst två hela nivåer på s. 60–61. Nivåerna kontrollerades mot bokens färgmarkeringar. Enskild slutkontroll följer de tre målen.
+
+## Kontinuerliga funktioner · s. 62–64
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Originalets styckpris och kilopris, diskret respektive kontinuerlig modell | Bild 2–3 med eget äppelexempel och grafer. |
+| Originalets sammanhängande graf, hopp och polynomfunktioners kontinuitet | Bild 3. Kopplingen till deriverbarhet i en hoppunkt finns i återkopplingen. |
+| Filmens definition av funktion, lodrät linje, funktionsvärden, sammansatt argument samt definitions- och värdemängd | Redan behandlat i Funktioner, s. 29–31, bild 2–8, enligt årets bokordning. Inget av dessa moment introduceras som ny metod här. |
+| Bokens prövning med definitionsmängd, ensidiga gränsvärden och funktionsvärde | Bild 4–6. Nytt stoff i årets pass, med svar efter elevens försök. |
+| Bokarbete och individuell utcheckning | Bild 7–9. S. 64, nivå 1 (1434–1438), nivå 2 (1439–1441), nivå 3 (1442–1443). Minst två hela nivåer. Bild 8 kopplar uppgifterna till målen. |
+| Originalets mindmap och förberedelsefilmer inför nästa pass | Ämnesinnehållet ingår på bilderna. Lärarens senare beslut tar bort separat mindmap och filmer som inte är begreppsdemo. |
+
+## Repetition inför provet
+
+Originalets Extra räknestuga 220928 anger veckokoll och repetition. Årets planering har repetition före provet i vecka 39. Separat mindmap har utgått enligt lärarens senare beslut.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Repetition av tidigare metoder och elevens val av övningsbehov | Bild 1–7 och lektionsarbete på bild 8. Egna uppgifter från kapitel 1. |
+| Algebra och rationella uttryck | Bild 2–5 samt valbara bokintervall på bild 8–9. |
+| Sekant och tangent, fullständigt lutningsresonemang | Bild 6. Tangentens lutning beräknas när den andra punkten närmar sig, före återkoppling. |
+| Gränsvärde och kontinuitet | Bild 5 och 7 med funktionsvärde skilt från gränsvärde. |
+| Bokarbete och individuell kontroll | Bild 8–10. Eleverna väljer uppgifter för repetition och prövar tre mål enskilt på sista bilden. |
