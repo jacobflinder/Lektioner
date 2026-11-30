@@ -6,7 +6,10 @@
   <title>Förkorta rationella uttryck · Matematik – fortsättning, nivå 1c</title>
   <link rel="stylesheet" href="../lektion.css">
   <script src="../lektion.js" defer></script>
-  <style>math { vertical-align: middle; white-space: nowrap; }</style>
+  <style>math { font-size: 1.08em; vertical-align: baseline; }
+    .kedja math { font-size: 1.2em; }
+    .berakningsrad math { white-space: nowrap; }
+    .berakningsrad + .berakningsrad { padding-inline-start: .72em; }</style>
 </head>
 <body>
 <header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
@@ -14,92 +17,95 @@
   <section class="slide">
     <h1>Förkorta rationella uttryck</h1>
     <p>s. 44–47</p>
-    <p class="fraga">Vilket uttryck kan du förkorta med x, <math><mfrac><mtext>x(x + 2)</mtext><mtext>x</mtext></mfrac></math> eller <math><mfrac><mtext>x + 2</mtext><mtext>x</mtext></mfrac></math>? Skriv vad som är en gemensam faktor och jämför i par.</p>
+    <p class="fraga">Vilket uttryck kan du förkorta med <math><mi>x</mi></math>, <math><mfrac><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math> eller <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>? Skriv vad som är en gemensam faktor och jämför i par.</p>
     <h2>Efter lektionen ska du kunna</h2>
     <ol><li>Skilja en gemensam faktor från en term i en summa.</li><li>Faktorisera och förkorta så långt det går och ange de ursprungliga villkoren.</li><li>Förlänga med ett tal eller uttryck som är skilt från noll.</li></ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>I det första uttrycket är x en faktor i hela täljaren och hela nämnaren. Division med x ger x + 2 för x ≠ 0.</div>
-      <div>I andra uttrycket är x en term i täljaren x + 2. Hela täljaren har inte x som faktor.</div>
+      <div>I det första uttrycket är <math><mi>x</mi></math> en faktor i hela täljaren och hela nämnaren. Division med <math><mi>x</mi></math> ger <math><mi>x</mi><mo>+</mo><mn>2</mn></math> för <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</div>
+      <div>I andra uttrycket är <math><mi>x</mi></math> en term i täljaren <math><mi>x</mi><mo>+</mo><mn>2</mn></math>. Hela täljaren har inte <math><mi>x</mi></math> som faktor.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Förkorta med en gemensam faktor</h1>
     <p>Vid förkortning dividerar du täljaren och nämnaren med samma gemensamma faktor. Faktorn måste vara skild från noll. Skriv först de villkor som kommer från den ursprungliga nämnaren.</p>
-    <p class="fraga">Förkorta <math><mfrac><mtext>6x + 18</mtext><mtext>12x</mtext></mfrac></math> så långt det går. Börja med att bryta ut en faktor ur täljaren.</p>
+    <p class="fraga">Förkorta <math><mfrac><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>18</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac></math> så långt det går. Börja med att bryta ut en faktor ur täljaren.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>12x ≠ 0 ger x ≠ 0.</div>
-      <div>Skriv både täljaren och nämnaren som produkter. <math><mfrac><mtext>6x + 18</mtext><mtext>12x</mtext></mfrac></math> = <math><mfrac><mtext>6(x + 3)</mtext><mtext>6 · 2x</mtext></mfrac></math>.</div>
-      <div>Dividera täljare och nämnare med 6. Då får vi <math><mfrac><mtext>x + 3</mtext><mtext>2x</mtext></mfrac></math>, där x ≠ 0.</div>
-      <div>Det finns ingen gemensam faktor kvar. x i täljaren ingår i summan x + 3.</div>
+      <div><math><mn>12</mn><mi>x</mi><mo>≠</mo><mn>0</mn></math> ger <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</div>
+      <div>Skriv både täljaren och nämnaren som produkter. <math><mfrac><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>18</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mn>6</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></mfrac></math>.</div>
+      <div>Dividera täljare och nämnare med 6. Då får vi <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></math>, där <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</div>
+      <div>Det finns ingen gemensam faktor kvar. <math><mi>x</mi></math> i täljaren ingår i summan <math><mi>x</mi><mo>+</mo><mn>3</mn></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Förkorta tal och potensfaktorer</h1>
-    <p class="fraga">Förkorta <math><mfrac><mtext>12ab³</mtext><mtext>30a³b</mtext></mfrac></math> så långt som möjligt. Skriv först vilka värden som gör ursprungsnämnaren noll.</p>
+    <p class="fraga">Förkorta <math><mfrac><mrow><mn>12</mn><mi>a</mi><msup><mi>b</mi><mn>3</mn></msup></mrow><mrow><mn>30</mn><msup><mi>a</mi><mn>3</mn></msup><mi>b</mi></mrow></mfrac></math> så långt som möjligt. Skriv först vilka värden som gör ursprungsnämnaren noll.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>Nämnaren är 30a³b. Alltså måste a ≠ 0 och b ≠ 0.</div>
-      <div><math><mfrac><mtext>12ab³</mtext><mtext>30a³b</mtext></mfrac></math> = <math><mfrac><mtext>6ab · 2b²</mtext><mtext>6ab · 5a²</mtext></mfrac></math>.</div>
-      <div>Förkorta med 6ab. Kvar blir <math><mfrac><mtext>2b²</mtext><mtext>5a²</mtext></mfrac></math>, där a ≠ 0 och b ≠ 0. Villkoret b ≠ 0 gäller även efter att faktorn b har förkortats bort ur nämnaren.</div>
+      <div>Nämnaren är <math><mn>30</mn><msup><mi>a</mi><mn>3</mn></msup><mi>b</mi></math>. Alltså måste <math><mi>a</mi><mo>≠</mo><mn>0</mn></math> och <math><mi>b</mi><mo>≠</mo><mn>0</mn></math>.</div>
+      <div><math><mfrac><mrow><mn>12</mn><mi>a</mi><msup><mi>b</mi><mn>3</mn></msup></mrow><mrow><mn>30</mn><msup><mi>a</mi><mn>3</mn></msup><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mi>a</mi><mi>b</mi><mo>·</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>6</mn><mi>a</mi><mi>b</mi><mo>·</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></math>.</div>
+      <div>Förkorta med <math><mn>6</mn><mi>a</mi><mi>b</mi></math>. Kvar blir <math><mfrac><mrow><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></math>, där <math><mi>a</mi><mo>≠</mo><mn>0</mn></math> och <math><mi>b</mi><mo>≠</mo><mn>0</mn></math>. Villkoret <math><mi>b</mi><mo>≠</mo><mn>0</mn></math> gäller även efter att faktorn <math><mi>b</mi></math> har förkortats bort ur nämnaren.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Faktorisera med hjälp av rötterna</h1>
-    <p>För en andragradstäljare med koefficienten 1 framför x² kan du lösa ekvationen med pq-formeln. Rötterna x₁ och x₂ ger faktorformen (x − x₁)(x − x₂).</p>
-    <p class="fraga">Förenkla <math><mfrac><mtext>x² − 7x + 10</mtext><mtext>x − 5</mtext></mfrac></math>. Varför måste ett x-värde uteslutas även när svaret har blivit ett polynom?</p>
+    <p>För en andragradstäljare med koefficienten 1 framför <math><msup><mi>x</mi><mn>2</mn></msup></math> kan du lösa ekvationen med <math><mi>p</mi><mi>q</mi></math>-formeln. Rötterna <math><msub><mi>x</mi><mn>1</mn></msub></math> och <math><msub><mi>x</mi><mn>2</mn></msub></math> ger faktorformen <math><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo></mrow></math>.</p>
+    <p class="fraga">Förenkla <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac></math>. Varför måste ett <math><mi>x</mi></math>-värde uteslutas även när svaret har blivit ett polynom?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>Ursprungsnämnaren ger x ≠ 5.</div>
-      <div>Lös x² − 7x + 10 = 0.</div>
-      <div>x = 7/2 ± √[(7/2)² − 10] = 7/2 ± √(9/4) = 7/2 ± 3/2.</div>
-      <div>Rötterna är 2 och 5. Täljaren är därför (x − 2)(x − 5).</div>
-      <div><math><mfrac><mtext>x² − 7x + 10</mtext><mtext>x − 5</mtext></mfrac></math> = <math><mfrac><mtext>(x − 2)(x − 5)</mtext><mtext>x − 5</mtext></mfrac></math> = x − 2 för x ≠ 5. När x = 5 är ursprungsnämnaren fortfarande noll.</div>
+      <div>Ursprungsnämnaren ger <math><mi>x</mi><mo>≠</mo><mn>5</mn></math>.</div>
+      <div>Lös <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn><mo>=</mo><mn>0</mn></math>.</div>
+      <div class="berakningsrad"><math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>10</mn></mrow></msqrt></math></div>
+      <div class="berakningsrad"><math><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><mfrac><mrow><mn>9</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt></math></div>
+      <div class="berakningsrad"><math><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></div>
+      <div>Rötterna är 2 och 5. Täljaren är därför <math><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>.</div>
+      <div><math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></math> för <math><mi>x</mi><mo>≠</mo><mn>5</mn></math>. När <math><mi>x</mi><mo>=</mo><mn>5</mn></math> är ursprungsnämnaren fortfarande noll.</div>
     </div></details>
   </section>
 
   <section class="slide">
-    <h1>Använd konjugatregeln åt båda håll</h1>
-    <p>Konjugatregeln ger a² − b² = (a + b)(a − b). Leta efter två kvadrater med ett minustecken mellan dem i den del av bråket som behöver faktoriseras.</p>
-    <p class="fraga">Förenkla a) <math><mfrac><mtext>64 − x²</mtext><mtext>8 − x</mtext></mfrac></math> och b) <math><mfrac><mtext>x + 9</mtext><mtext>x² − 81</mtext></mfrac></math>. Ange vilka x-värden som är uteslutna i varje uttryck.</p>
+    <h1>Faktorisera med konjugatregeln</h1>
+    <p>Konjugatregeln ger <math><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow></math>. Leta efter två kvadrater med ett minustecken mellan dem i den del av bråket som behöver faktoriseras.</p>
+    <p class="fraga">Förenkla a) <math><mfrac><mrow><mn>64</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math> och b) <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn></mrow></mfrac></math>. Ange vilka <math><mi>x</mi></math>-värden som är uteslutna i varje uttryck.</p>
     <details><summary>Visa lösningarna</summary><div class="kedja">
-      <div>a) 8 − x ≠ 0 ger x ≠ 8. <math><mfrac><mtext>64 − x²</mtext><mtext>8 − x</mtext></mfrac></math> = <math><mfrac><mtext>(8 + x)(8 − x)</mtext><mtext>8 − x</mtext></mfrac></math> = 8 + x.</div>
-      <div>b) x² − 81 = (x + 9)(x − 9), alltså måste x ≠ −9 och x ≠ 9.</div>
-      <div><math><mfrac><mtext>x + 9</mtext><mtext>x² − 81</mtext></mfrac></math> = <math><mfrac><mtext>x + 9</mtext><mtext>(x + 9)(x − 9)</mtext></mfrac></math> = <math><mfrac><mtext>1</mtext><mtext>x − 9</mtext></mfrac></math>. Båda villkoren gäller fortfarande.</div>
+      <div>a) <math><mn>8</mn><mo>−</mo><mi>x</mi><mo>≠</mo><mn>0</mn></math> ger <math><mi>x</mi><mo>≠</mo><mn>8</mn></math>. <math><mfrac><mrow><mn>64</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mn>8</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>8</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mn>8</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mn>8</mn><mo>+</mo><mi>x</mi></math>.</div>
+      <div>b) <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo>)</mo></mrow></math>, alltså måste <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>9</mn></math> och <math><mi>x</mi><mo>≠</mo><mn>9</mn></math>.</div>
+      <div><math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>9</mn></mrow></mfrac></math>. Båda villkoren gäller fortfarande.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Bryt ut minustecknet</h1>
-    <p>I en summa kan termerna byta plats. För en differens gäller a − b = −(b − a). När du vänder på en differens behöver du därför bryta ut −1.</p>
-    <p class="fraga">Förenkla <math><mfrac><mtext>10 − 2x</mtext><mtext>x(x − 5)</mtext></mfrac></math> och <math><mfrac><mtext>(x − 5)²</mtext><mtext>5 − x</mtext></mfrac></math>. Skriv ut steget där uttrycken får en gemensam faktor.</p>
+    <p>I en summa kan termerna byta plats. För en differens gäller <math><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow></math>. När du vänder på en differens behöver du därför bryta ut <math><mo>−</mo><mn>1</mn></math>.</p>
+    <p class="fraga">Förenkla <math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math> och <math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math>. Skriv ut steget där uttrycken får en gemensam faktor.</p>
     <details><summary>Visa lösningarna</summary><div class="kedja">
-      <div>I första uttrycket gäller x ≠ 0 och x ≠ 5. Täljaren är 10 − 2x = 2(5 − x) = −2(x − 5).</div>
-      <div><math><mfrac><mtext>10 − 2x</mtext><mtext>x(x − 5)</mtext></mfrac></math> = <math><mfrac><mtext>−2(x − 5)</mtext><mtext>x(x − 5)</mtext></mfrac></math> = <math><mfrac><mtext>−2</mtext><mtext>x</mtext></mfrac></math>.</div>
-      <div>I andra uttrycket gäller x ≠ 5. Skriv om nämnaren 5 − x = −(x − 5).</div>
-      <div><math><mfrac><mtext>(x − 5)²</mtext><mtext>5 − x</mtext></mfrac></math> = <math><mfrac><mtext>(x − 5)(x − 5)</mtext><mtext>−(x − 5)</mtext></mfrac></math> = −(x − 5) = 5 − x.</div>
+      <div>I första uttrycket gäller <math><mi>x</mi><mo>≠</mo><mn>0</mn></math> och <math><mi>x</mi><mo>≠</mo><mn>5</mn></math>. Täljaren är <math><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mn>5</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>.</div>
+      <div><math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>.</div>
+      <div>I andra uttrycket gäller <math><mi>x</mi><mo>≠</mo><mn>5</mn></math>. Skriv om nämnaren <math><mn>5</mn><mo>−</mo><mi>x</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>.</div>
+      <div><math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math></div>
+      <div><math><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn><mo>−</mo><mi>x</mi></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Förläng täljare och nämnare</h1>
     <p>Vid förlängning multiplicerar du både täljaren och nämnaren med samma tal eller uttryck. Värdet är detsamma där både ursprungsnämnaren och förlängningsfaktorn är skilda från noll.</p>
-    <p class="fraga">Förläng <math><mfrac><mtext>5</mtext><mtext>x − 4</mtext></mfrac></math> först med 3 och sedan, från ursprungsbråket, med x. Vilka villkor gäller i de två fallen?</p>
+    <p class="fraga">Förläng <math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac></math> först med 3 och sedan, från ursprungsbråket, med <math><mi>x</mi></math>. Vilka villkor gäller i de två fallen?</p>
     <details><summary>Visa lösningarna</summary><div class="kedja">
-      <div>Med 3 får vi <math><mfrac><mtext>5</mtext><mtext>x − 4</mtext></mfrac></math> = <math><mfrac><mtext>3 · 5</mtext><mtext>3(x − 4)</mtext></mfrac></math> = <math><mfrac><mtext>15</mtext><mtext>3x − 12</mtext></mfrac></math>, där x ≠ 4.</div>
-      <div>Med x får vi <math><mfrac><mtext>5</mtext><mtext>x − 4</mtext></mfrac></math> = <math><mfrac><mtext>x · 5</mtext><mtext>x(x − 4)</mtext></mfrac></math> = <math><mfrac><mtext>5x</mtext><mtext>x² − 4x</mtext></mfrac></math>.</div>
-      <div>Ursprungsnämnaren kräver x ≠ 4. För förlängningen med x måste också x ≠ 0.</div>
+      <div>Med 3 får vi <math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>5</mn></mrow><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>15</mn></mrow><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></mfrac></math>, där <math><mi>x</mi><mo>≠</mo><mn>4</mn></math>.</div>
+      <div>Med <math><mi>x</mi></math> får vi <math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>·</mo><mn>5</mn></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math>.</div>
+      <div>Ursprungsnämnaren kräver <math><mi>x</mi><mo>≠</mo><mn>4</mn></math>. För förlängningen med <math><mi>x</mi></math> måste också <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Öva på whiteboard</h1>
     <p>Arbeta i par eller små grupper. Bestäm villkoren först. En person skriver och en annan motiverar vilka faktorer som får förkortas. Byt roller i nästa uppgift.</p>
-    <p class="fraga">a) <math><mfrac><mtext>8x³</mtext><mtext>4x² + 20x</mtext></mfrac></math> &nbsp; b) <math><mfrac><mtext>x² + 8x + 16</mtext><mtext>x² − 16</mtext></mfrac></math></p>
+    <p class="fraga">a) <math><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi></mrow></mfrac></math> &nbsp; b) <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>16</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn></mrow></mfrac></math></p>
     <details><summary>Visa lösningarna</summary><div class="kedja">
-      <div>a) 4x² + 20x = 4x(x + 5) ger x ≠ 0 och x ≠ −5. <math><mfrac><mtext>8x³</mtext><mtext>4x² + 20x</mtext></mfrac></math> = <math><mfrac><mtext>4x · 2x²</mtext><mtext>4x(x + 5)</mtext></mfrac></math> = <math><mfrac><mtext>2x²</mtext><mtext>x + 5</mtext></mfrac></math>.</div>
-      <div>b) Konjugatregeln ger x² − 16 = (x + 4)(x − 4), så x ≠ −4 och x ≠ 4.</div>
-      <div>Första kvadreringsregeln baklänges ger x² + 8x + 16 = (x + 4)². <math><mfrac><mtext>x² + 8x + 16</mtext><mtext>x² − 16</mtext></mfrac></math> = <math><mfrac><mtext>(x + 4)(x + 4)</mtext><mtext>(x + 4)(x − 4)</mtext></mfrac></math> = <math><mfrac><mtext>x + 4</mtext><mtext>x − 4</mtext></mfrac></math>.</div>
+      <div>a) <math><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi><mo>=</mo><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></math> ger <math><mi>x</mi><mo>≠</mo><mn>0</mn></math> och <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>5</mn></math>. <math><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mo>·</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mfrac></math>.</div>
+      <div>b) Konjugatregeln ger <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></math>, så <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>4</mn></math> och <math><mi>x</mi><mo>≠</mo><mn>4</mn></math>.</div>
+      <div>Första kvadreringsregeln baklänges ger <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>16</mn><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup></math>. <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>16</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac></math>.</div>
     </div></details>
   </section>
 
@@ -113,12 +119,13 @@
   <section class="slide">
     <h1>Utcheckning</h1>
     <p>Svara enskilt innan du öppnar återkopplingen.</p>
-    <ol><li>Kan du förkorta <math><mfrac><mtext>x² + 3</mtext><mtext>x²</mtext></mfrac></math> med x² som gemensam faktor i hela täljaren och nämnaren? Motivera.</li><li>Förenkla <math><mfrac><mtext>x² − 36</mtext><mtext>x − 6</mtext></mfrac></math> och ange villkoret.</li><li>Förläng <math><mfrac><mtext>3</mtext><mtext>x + 1</mtext></mfrac></math> med x och ange villkoren.</li></ol>
+    <ol><li>Kan du förkorta <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math> med <math><msup><mi>x</mi><mn>2</mn></msup></math> som gemensam faktor i hela täljaren och nämnaren? Motivera.</li><li>Förenkla <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>36</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac></math> och ange villkoret.</li><li>Förläng <math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math> med <math><mi>x</mi></math> och ange villkoren.</li></ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>Nej. Uttrycket x² + 3 är en summa där x² bara är en term. Täljaren har inte x² som gemensam polynomfaktor.</div>
-      <div><math><mfrac><mtext>x² − 36</mtext><mtext>x − 6</mtext></mfrac></math> = <math><mfrac><mtext>(x + 6)(x − 6)</mtext><mtext>x − 6</mtext></mfrac></math> = x + 6 för x ≠ 6.</div>
-      <div><math><mfrac><mtext>3</mtext><mtext>x + 1</mtext></mfrac></math> = <math><mfrac><mtext>3x</mtext><mtext>x(x + 1)</mtext></mfrac></math> = <math><mfrac><mtext>3x</mtext><mtext>x² + x</mtext></mfrac></math> för x ≠ −1 och x ≠ 0.</div>
+      <div>Nej. Uttrycket <math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></math> är en summa där <math><msup><mi>x</mi><mn>2</mn></msup></math> bara är en term. Täljaren har inte <math><msup><mi>x</mi><mn>2</mn></msup></math> som gemensam polynomfaktor.</div>
+      <div><math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>36</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>+</mo><mn>6</mn></math> för <math><mi>x</mi><mo>≠</mo><mn>6</mn></math>.</div>
+      <div><math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow></mfrac></math> för <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>1</mn></math> och <math><mi>x</mi><mo>≠</mo><mn>0</mn></math>.</div>
     </div></details>
+    <p><a href="../ekvationer-och-rationella-uttryck/">Nästa lektion · Ekvationer och rationella uttryck</a></p>
   </section>
 </main>
 <nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>

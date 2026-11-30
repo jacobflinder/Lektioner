@@ -121,3 +121,18 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | 220908:s whiteboardgrupper som turas om att skriva | Bild 8. Samma arbetssätt med uppgifter från det aktuella stoffet och fördröjd återkoppling. |
 | Årets bokarbete och avslutande kontroll | Bild 9–10. S. 46–47 med nivå 1 (1320–1328), nivå 2 (1329–1337) och nivå 3 (1338–1343). Minst två hela nivåer. Parenteskonventionen för digital inmatning finns i bild 9. |
 | 220908:s minsta gemensamma nämnare, addition och subtraktion, multiplikation och division samt äldre uppgiftsnummer | Stoffet ligger i följande pass enligt årets planering. Inget Socrative-pass i originalet. |
+
+## Ekvationer och rationella uttryck · s. 48–51
+
+Årets planering (vecka 37, fredag) och s. 48–51 styr stoff och uppgifter. Underlaget från 220908 sammanför ekvationer, addition, subtraktion, multiplikation och division. Sammanfattningsrutan och tavlans additionsexempel har kontrollerats mot transkriptionen.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Originalets tavla med vanlig bråkräkning, lika nämnare, förlängning av en eller båda termer samt addition av en flerdelad täljare | Bild 1–4. Egna exempel med samma räkneordning och utskrivna faktorer. Minustecknet framför en täljare med flera termer visas med parentes enligt s. 49. |
+| Originalets och bokens MGN, även när nämnarna har delade faktorer | Bild 3 och 7. Faktorer och högsta nödvändiga potens visas före användningen. |
+| Originalets sammanfattning. Förläng termer i uttryck och multiplicera alla termer i båda led i en ekvation | Bild 2–8. Två operationer motiveras var för sig och jämförs i en whiteboarduppgift. |
+| Bokens algebraiskt lösta ekvationer och originalets krav att ange uteslutna värden | Bild 5–7 och 10. Villkor före MGN, varje term visas multiplicerad och rötter kontrolleras mot ursprungsekvationen. |
+| Originalets whiteboardgrupper som turas om | Bild 8. Paren byter vem som skriver och vem som motiverar steget. |
+| Bokens jämförelse av grafisk, symbolhanterande och algebraisk lösning | Bild 9 och 11. Grafen för vardera led, avläsning av skärningar och egen algebraisk kontroll. Symbolhanterande kontroll finns kvar i bokarbetet och som alternativ i extrasliden. |
+| Årets bokarbete | Bild 9. S. 50–51. Nivå 1 är 1348–1354, nivå 2 är 1355–1362 och nivå 3 är 1363–1365. Minst två hela nivåer. |
+| Originalets multiplikation och division av rationella uttryck samt äldre läsanvisning | Multiplikation och division hör till nästa pass på s. 52–54 i årets planering. Äldre uppgiftsnummer har ersatts med de aktuella. Inget Socrative-pass i originalet. |
