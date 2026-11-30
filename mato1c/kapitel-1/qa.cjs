@@ -86,11 +86,27 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1348–1354', '1355–1362', '1363–1365']);
             assert.match(await slide.innerText(), /minst två hela nivåer/);
           }
+          if (slug === 'forkorta-rationella-uttryck' && index === 3) {
+            const steps = slide.locator('.berakningsrad');
+            assert.equal(await steps.count(), 3);
+            assert.equal(await steps.locator('msqrt').count(), 2);
+            assert.equal(await steps.locator('msup').count(), 1);
+            assert.equal(await steps.locator('mfrac').count(), 6);
+          }
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck'].includes(slug)) {
+            assert.equal(await slide.locator('math mtext').count(), 0);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck'].includes(slug)) {
+            assert(await slide.evaluate(element => {
+              const right = element.getBoundingClientRect().right;
+              return [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= right + 1);
+            }));
+          }
           const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
