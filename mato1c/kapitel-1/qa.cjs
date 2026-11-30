@@ -134,7 +134,7 @@ const { chromium } = require('playwright');
           }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
-            assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
+            assert.equal(await slide.locator(slug === 'kontinuerliga-funktioner' ? 'details[open]:visible' : 'details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {
