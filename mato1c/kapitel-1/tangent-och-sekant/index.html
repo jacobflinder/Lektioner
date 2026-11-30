@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tangent och sekant · Matematik – fortsättning, nivå 1c</title>
+  <link rel="stylesheet" href="../lektion.css">
+  <script src="../lektion.js" defer></script>
+  <style>
+    math { font-size: 1.08em; }
+    .kedja math { font-size: 1.15em; }
+    .rad, .grafreglage { display: flex; gap: .6rem 1rem; flex-wrap: wrap; align-items: center; }
+    .grafreglage output { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .lutningsfigur { max-width: 26rem; margin-block: .55rem; }
+    .lutningsfigur svg { max-height: none; }
+    .lutningsfigur text { paint-order: stroke; stroke: white; stroke-width: 2px; }
+    .rutnat, .kurva, .sekant, .tangent, .triangel { fill: none; }
+    .rutnat { stroke: #d6e2eb; }
+    .kurva { stroke: #274f90; stroke-width: 3; }
+    .sekant { stroke: #08776d; stroke-width: 2.5; }
+    .tangent { stroke: #763985; stroke-width: 2.5; stroke-dasharray: 6 4; }
+    .triangel { stroke: #677d8e; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .punkt { fill: #18364d; stroke: white; stroke-width: 1; }
+  </style>
+  <script src="sekant.js" defer></script>
+</head>
+<body>
+<header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
+<main>
+  <section class="slide">
+    <h1>Tangent och sekant</h1>
+    <p>s. 55–57</p>
+    <p class="fraga">En rät linje går genom <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo></math> och <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>)</mo></math>. Vilken lutning har linjen? Skriv ändringen i varje led och jämför i par.</p>
+    <h2>Efter lektionen ska du kunna</h2>
+    <ol><li>Skilja en sekant genom två punkter från en tangent i en punkt.</li><li>Beräkna en sekants lutning som kurvans medellutning över ett intervall.</li><li>Bestämma en tangents lutning och ekvation när du känner en punkt och en parallell linje.</li></ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math></div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Två punkter eller lutningen i en punkt</h1>
+    <p>En sekant är en rät linje genom två olika punkter på kurvan. Tangenten i en punkt är en rät linje genom punkten med samma lutning som kurvan har där.</p>
+    <figure class="lutningsfigur">
+      <svg viewBox="0 0 350 240" role="img" aria-label="En parabel med punkterna P vid (2, 2) och Q vid (4, 8). En heldragen linje går genom båda punkterna. Den streckade linjen går genom P.">
+        <defs><clipPath id="fast-plot"><rect x="45" y="20" width="274" height="187"/></clipPath></defs>
+        <path class="rutnat" d="M112 203V20 M178 203V20 M244 203V20 M310 203V20 M46 165H319 M46 127H319 M46 89H319 M46 51H319"/>
+        <path class="axlar" d="M39 203H326m-6-4 6 4-6 4 M46 209V17l-4 6m4-6 4 6"/>
+        <text x="330" y="207">x</text><text x="52" y="20">y</text>
+        <text text-anchor="middle" x="46" y="223">0</text><text text-anchor="middle" x="112" y="223">1</text><text text-anchor="middle" x="178" y="223">2</text><text text-anchor="middle" x="244" y="223">3</text><text text-anchor="middle" x="310" y="223">4</text>
+        <text text-anchor="end" x="38" y="169">2</text><text text-anchor="end" x="38" y="131">4</text><text text-anchor="end" x="38" y="93">6</text><text text-anchor="end" x="38" y="55">8</text>
+        <g clip-path="url(#fast-plot)">
+          <path class="kurva" d="M46 203 L50.23 202.96 L54.46 202.84 L58.68 202.65 L62.91 202.38 L67.14 202.03 L71.37 201.6 L75.6 201.09 L79.82 200.5 L84.05 199.84 L88.28 199.1 L92.51 198.28 L96.74 197.39 L100.97 196.41 L105.19 195.36 L109.42 194.23 L113.65 193.02 L117.88 191.73 L122.11 190.37 L126.33 188.93 L130.56 187.4 L134.79 185.81 L139.02 184.13 L143.25 182.38 L147.47 180.54 L151.7 178.63 L155.93 176.64 L160.16 174.58 L164.39 172.43 L168.62 170.21 L172.84 167.91 L177.07 165.53 L181.3 163.08 L185.53 160.54 L189.76 157.93 L193.98 155.24 L198.21 152.47 L202.44 149.63 L206.67 146.7 L210.9 143.7 L215.13 140.62 L219.35 137.46 L223.58 134.23 L227.81 130.91 L232.04 127.52 L236.27 124.05 L240.49 120.5 L244.72 116.88 L248.95 113.17 L253.18 109.39 L257.41 105.53 L261.63 101.59 L265.86 97.58 L270.09 93.48 L274.32 89.31 L278.55 85.06 L282.77 80.73 L287 76.33 L291.23 71.84 L295.46 67.28 L299.69 62.64 L303.92 57.93 L308.14 53.13 L312.37 48.26 L316.6 43.31"/>
+          <path class="sekant" d="M46 279L316.6 45.3"/>
+          <path class="tangent" d="M46 241L316.6 85.2"/>
+          
+        </g>
+        <circle class="punkt" cx="178" cy="165" r="4"/>
+        <circle class="punkt" cx="310" cy="51" r="4"/>
+        <text x="165" y="184">P</text><text x="317" y="44">Q</text>
+      </svg>
+      <figcaption>Den blå kurvan och två räta linjer genom P.</figcaption>
+    </figure>
+    <p class="fraga">Vilken linje går genom både <math><mi>P</mi></math> och <math><mi>Q</mi></math>? Vilken visar kurvans lutning just i <math><mi>P</mi></math>?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Sekanten går genom <math><mi>P</mi></math> och <math><mi>Q</mi></math>. Den streckade tangenten visar lutningen i <math><mi>P</mi></math>.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Lutningen hos en rät linje</h1>
+    <p>En icke-lodrät linje kan skrivas <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></math>. Talet <math><mi>k</mi></math> är lutningen och <math><mi>m</mi></math> är värdet där linjen skär y-axeln. Parallella icke-lodräta linjer har samma <math><mi>k</mi></math>.</p>
+    <p class="fraga">Avgör vilka linjer som är parallella. Vilken linje lutar nedåt? Var skär den y-axeln?</p>
+    <div class="rad"><math><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></math> <math><mi>y</mi><mo>=</mo><mo>−</mo><mi>x</mi><mo>+</mo><mn>4</mn></math> <math><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math></div>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Första och tredje linjen har <math><mi>k</mi><mo>=</mo><mn>2</mn></math> och är parallella. Den andra har <math><mi>k</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> och lutar nedåt. Dess <math><mi>m</mi><mo>=</mo><mn>4</mn></math>.</div>
+      <div>När <math><mi>k</mi><mo>=</mo><mn>0</mn></math> är linjen vågrät. En lodrät linje skrivs <math><mi>x</mi><mo>=</mo><mi>a</mi></math> och saknar definierad lutning.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Sekantens lutning är medellutningen</h1>
+    <p>Beräkna ändringen i y-led och dividera med ändringen i x-led. Använd samma punktordning i täljaren och nämnaren.</p>
+    <p><math><mi>k</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></math></p>
+    <p class="fraga">Kurvan har funktionen <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Bestäm medellutningen från <math><mi>x</mi><mo>=</mo><mn>1</mn></math> till <math><mi>x</mi><mo>=</mo><mn>3</mn></math>. Förklara tecknet.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div><math><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>7</mn></math> och <math><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>9</mn><mo>=</mo><mo>−</mo><mn>1</mn></math>.</div>
+      <div><math><mi>k</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn><mo>−</mo><mn>7</mn></mrow><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>8</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4</mn></math></div>
+      <div>Funktionsvärdet minskar, så medellutningen är negativ.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Bestäm tangentens ekvation</h1>
+    <p>Om tangenten är parallell med en känd linje använder du den linjens lutning. Sätt sedan in tangentpunktens koordinater i <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></math> och lös ut <math><mi>m</mi></math>.</p>
+    <p class="fraga">Tangenten går genom <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo></math> och är parallell med <math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></math>. Bestäm tangentens ekvation.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>Tangenten har <math><mi>k</mi><mo>=</mo><mo>−</mo><mn>2</mn></math>. Ekvationen är <math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>m</mi></math>.</div>
+      <div><math><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>+</mo><mi>m</mi></math></div>
+      <div><math><mn>3</mn><mo>=</mo><mo>−</mo><mn>4</mn><mo>+</mo><mi>m</mi></math></div>
+      <div><math><mi>m</mi><mo>=</mo><mn>7</mn></math></div>
+      <div>Alltså <math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>7</mn></math>.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Skriv ändringen i x-led som h</h1>
+    <p>Om den första punktens x-koordinat är <math><mi>x</mi></math> och den andra är <math><mi>x</mi><mo>+</mo><mi>h</mi></math>, är ändringen i x-led <math><mi>h</mi></math>.</p>
+    <p>Sekantens lutning är <math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></math>, där <math><mi>h</mi><mo>≠</mo><mn>0</mn></math>.</p>
+    <p class="fraga">Vilka är x-koordinaterna om <math><mi>x</mi><mo>=</mo><mn>2</mn></math> och <math><mi>h</mi><mo>=</mo><mn>0,5</mn></math>? Vad händer med punkterna när <math><mi>h</mi></math> närmar sig noll?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Den andra punkten ligger vid <math><mi>x</mi><mo>+</mo><mi>h</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0,5</mn><mo>=</mo><mn>2,5</mn></math>. När avståndet minskar kommer den närmare <math><mi>x</mi><mo>=</mo><mn>2</mn></math>. Vi behöver fortfarande två olika punkter för att beräkna sekantens lutning.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Flytta Q närmare P</h1>
+    <p>Kurvan är <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math> och <math><mi>P</mi></math> ligger kvar vid <math><mi>x</mi><mo>=</mo><mn>2</mn></math>.</p>
+    <p class="fraga">Förutsäg vad sekantens lutning närmar sig. Flytta sedan <math><mi>Q</mi></math> mot <math><mi>P</mi></math> från båda sidor.</p>
+    <div class="grafreglage">
+      <label for="h-steg">Ändring i x-led <math><mi>h</mi></math></label>
+      <select id="h-steg"><option value="-2">−2</option><option value="-1">−1</option><option value="-0.5">−0,5</option><option value="-0.25">−0,25</option><option value="0.25">0,25</option><option value="0.5">0,5</option><option value="1">1</option><option value="2" selected>2</option></select>
+      <output id="lutningsvarde" for="h-steg" aria-live="polite"><math><msub><mi>x</mi><mi>Q</mi></msub><mo>=</mo><mn id="q-x">4</mn></math> <math><msub><mi>k</mi><mi>sekant</mi></msub><mo>=</mo><mn id="sekant-k">3</mn></math></output>
+    </div>
+    <figure class="lutningsfigur">
+      <svg viewBox="0 0 350 240" role="img" aria-label="En parabel med en fast punkt P och en flyttbar punkt Q. Sekanten går genom P och Q.">
+        <defs><clipPath id="rorlig-plot"><rect x="45" y="20" width="274" height="187"/></clipPath></defs>
+        <path class="rutnat" d="M112 203V20 M178 203V20 M244 203V20 M310 203V20 M46 165H319 M46 127H319 M46 89H319 M46 51H319"/>
+        <path class="axlar" d="M39 203H326m-6-4 6 4-6 4 M46 209V17l-4 6m4-6 4 6"/>
+        <text x="330" y="207">x</text><text x="52" y="20">y</text>
+        <text text-anchor="middle" x="46" y="223">0</text><text text-anchor="middle" x="112" y="223">1</text><text text-anchor="middle" x="178" y="223">2</text><text text-anchor="middle" x="244" y="223">3</text><text text-anchor="middle" x="310" y="223">4</text>
+        <text text-anchor="end" x="38" y="169">2</text><text text-anchor="end" x="38" y="131">4</text><text text-anchor="end" x="38" y="93">6</text><text text-anchor="end" x="38" y="55">8</text>
+        <g clip-path="url(#rorlig-plot)">
+          <path class="kurva" d="M46 203 L50.23 202.96 L54.46 202.84 L58.68 202.65 L62.91 202.38 L67.14 202.03 L71.37 201.6 L75.6 201.09 L79.82 200.5 L84.05 199.84 L88.28 199.1 L92.51 198.28 L96.74 197.39 L100.97 196.41 L105.19 195.36 L109.42 194.23 L113.65 193.02 L117.88 191.73 L122.11 190.37 L126.33 188.93 L130.56 187.4 L134.79 185.81 L139.02 184.13 L143.25 182.38 L147.47 180.54 L151.7 178.63 L155.93 176.64 L160.16 174.58 L164.39 172.43 L168.62 170.21 L172.84 167.91 L177.07 165.53 L181.3 163.08 L185.53 160.54 L189.76 157.93 L193.98 155.24 L198.21 152.47 L202.44 149.63 L206.67 146.7 L210.9 143.7 L215.13 140.62 L219.35 137.46 L223.58 134.23 L227.81 130.91 L232.04 127.52 L236.27 124.05 L240.49 120.5 L244.72 116.88 L248.95 113.17 L253.18 109.39 L257.41 105.53 L261.63 101.59 L265.86 97.58 L270.09 93.48 L274.32 89.31 L278.55 85.06 L282.77 80.73 L287 76.33 L291.23 71.84 L295.46 67.28 L299.69 62.64 L303.92 57.93 L308.14 53.13 L312.37 48.26 L316.6 43.31"/>
+          <path class="sekant" id="sekantlinje" d="M46 279L316.6 45.3"/>
+          <path class="tangent" id="tangentlinje" style="display:none" d="M46 241L316.6 85.2"/>
+          <path class="triangel" id="lutningstriangel" d="M178 165H310V51"/>
+        </g>
+        <circle class="punkt" cx="178" cy="165" r="4"/>
+        <circle class="punkt" id="punkt-q" cx="310" cy="51" r="4"/>
+        <text x="165" y="184">P</text><text id="marke-q" x="317" y="44">Q</text>
+      </svg>
+      <figcaption>Den gröna linjen är sekanten. Triangelns vågräta sträcka visar ändringen i x, den lodräta ändringen i y.</figcaption>
+    </figure>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Från höger är sekantens lutning över 2. Från vänster är den under 2. När <math><mi>h</mi></math> närmar sig noll närmar sig lutningen 2. Den streckade linjen visar tangenten i <math><mi>P</mi></math>.</div>
+      <div>Vid <math><mi>h</mi><mo>=</mo><mn>0</mn></math> sammanfaller punkterna och differenskvoten innebär division med noll.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Bokarbete</h1>
+    <p><strong>S. 56–57.</strong> Gör alla uppgifter och deluppgifter på minst två hela nivåer.</p>
+    <dl class="nivaer"><div><dt>Nivå 1</dt><dd>1404–1410</dd></div><div><dt>Nivå 2</dt><dd>1411–1414</dd></div><div><dt>Nivå 3</dt><dd>1415–1418</dd></div></dl>
+    <p>Markera de två punkterna när du räknar på en sekant. Visa tangentpunkten och hur du får fram lutningen när du räknar på en tangent.</p>
+  </section>
+
+  <section class="slide">
+    <h1>Utcheckning</h1>
+    <p>Svara enskilt innan du öppnar återkopplingen.</p>
+    <ol><li>Vilken linje beskriver lutningen i en punkt? Vilken beskriver medellutningen över ett intervall?</li><li>Beräkna medellutningen för <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> från <math><mi>x</mi><mo>=</mo><mn>2</mn></math> till <math><mi>x</mi><mo>=</mo><mn>4</mn></math>.</li><li>Bestäm ekvationen för tangenten genom <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>)</mo></math> om den är parallell med linjen <math><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>5</mn></math>.</li></ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Tangenten ger lutningen i en punkt. Sekanten ger medellutningen över ett intervall.</div>
+      <div><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>16</mn><mo>−</mo><mn>4</mn></mrow><mrow><mn>4</mn><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>6</mn></math></div>
+      <div>Tangenten har <math><mi>k</mi><mo>=</mo><mn>3</mn></math>. <math><mn>4</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>1</mn><mo>+</mo><mi>m</mi></math> ger <math><mi>m</mi><mo>=</mo><mn>1</mn></math>. Ekvationen är <math><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Extra · Medellutning med enhet</h1>
+    <p>På en sträcka–tid-graf ger sekantens lutning medelhastigheten under tidsintervallet.</p>
+    <p class="fraga">Efter 2 sekunder har ett föremål färdats 5 meter. Efter 6 sekunder har det färdats 21 meter. Bestäm medelhastigheten. Vad skulle tangenten vid 6 sekunder beskriva?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div><math><mfrac><mrow><mi>Δ</mi><mi>s</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>21</mn><mo>−</mo><mn>5</mn></mrow><mrow><mn>6</mn><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math> meter per sekund.</div>
+      <div>Tangentens lutning vid 6 sekunder beskriver hastigheten vid just den tidpunkten.</div>
+    </div></details>
+  </section>
+</main>
+<nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>
+</body>
+</html>

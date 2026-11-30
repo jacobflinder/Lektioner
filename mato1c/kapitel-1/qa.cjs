@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 11);
+      assert.equal(await page.locator('main li a').count(), 12);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
@@ -33,6 +33,7 @@ const { chromium } = require('playwright');
         ['forkorta-rationella-uttryck', 10],
         ['ekvationer-och-rationella-uttryck', 11],
         ['multiplicera-och-dividera-rationella-uttryck', 11],
+        ['tangent-och-sekant', 10],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -94,7 +95,7 @@ const { chromium } = require('playwright');
             assert.equal(await steps.locator('msup').count(), 1);
             assert.equal(await steps.locator('mfrac').count(), 6);
           }
-          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck'].includes(slug)) {
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant'].includes(slug)) {
             assert.equal(await slide.locator('math mtext').count(), 0);
           }
           if (slug === 'multiplicera-och-dividera-rationella-uttryck' && index === 8) {
@@ -104,18 +105,32 @@ const { chromium } = require('playwright');
           if (slug === 'multiplicera-och-dividera-rationella-uttryck' && index === 5) {
             assert.equal(await slide.locator('p.fraga math mfrac mfrac').count(), 2);
           }
+          if (slug === 'tangent-och-sekant' && index === 6) {
+            const h = slide.locator('#h-steg');
+            assert.equal(await slide.locator('#tangentlinje').isVisible(), false);
+            assert.equal(await h.locator('option[value="0"]').count(), 0);
+            for (const [step, k, x] of [['2', '3', '310'], ['-1', '1,5', '112'], ['0.25', '2,125', '194.5']]) {
+              await h.selectOption(step);
+              assert.equal(await slide.locator('#sekant-k').textContent(), k);
+              assert.equal(await slide.locator('#punkt-q').getAttribute('cx'), x);
+            }
+          }
+          if (slug === 'tangent-och-sekant' && index === 7) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1404–1410', '1411–1414', '1415–1418']);
+            assert.match(await slide.innerText(), /minst två hela nivåer/);
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck'].includes(slug)) {
+          if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant'].includes(slug)) {
             assert(await slide.evaluate(element => {
               const right = element.getBoundingClientRect().right;
               return [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= right + 1);
             }));
           }
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6, 'multiplicera-och-dividera-rationella-uttryck': 5 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6, 'multiplicera-och-dividera-rationella-uttryck': 5, 'tangent-och-sekant': 6 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }
