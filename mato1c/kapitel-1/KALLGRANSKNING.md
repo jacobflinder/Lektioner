@@ -180,3 +180,15 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Bokens prövning med definitionsmängd, ensidiga gränsvärden och funktionsvärde | Bild 4–6. Nytt stoff i årets pass, med svar efter elevens försök. |
 | Bokarbete och individuell utcheckning | Bild 7–9. S. 64, nivå 1 (1434–1438), nivå 2 (1439–1441), nivå 3 (1442–1443). Minst två hela nivåer. Bild 8 kopplar uppgifterna till målen. |
 | Originalets mindmap och förberedelsefilmer inför nästa pass | Ämnesinnehållet ingår på bilderna. Lärarens senare beslut tar bort separat mindmap och filmer som inte är begreppsdemo. |
+
+## Repetition inför provet
+
+Originalets Extra räknestuga 220928 anger veckokoll och repetition. Årets planering har repetition före provet i vecka 39. Separat mindmap har utgått enligt lärarens senare beslut.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Repetition av tidigare metoder och elevens val av övningsbehov | Bild 1–7 och lektionsarbete på bild 8. Egna uppgifter från kapitel 1. |
+| Algebra och rationella uttryck | Bild 2–5 samt valbara bokintervall på bild 8–9. |
+| Sekant och tangent, fullständigt lutningsresonemang | Bild 6. Tangentens lutning beräknas när den andra punkten närmar sig, före återkoppling. |
+| Gränsvärde och kontinuitet | Bild 5 och 7 med funktionsvärde skilt från gränsvärde. |
+| Bokarbete och individuell kontroll | Bild 8–10. Eleverna väljer uppgifter för repetition och prövar tre mål enskilt på sista bilden. |
