@@ -61,3 +61,19 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Originalets tillämpning med att tolka funktionsvärdet för publik och biljettpris, sätta in och tolka resultatet i personer | Bild 12. Bevarat som extra repetition med egen modell. |
 | Årets planering och s. 28 | Bild 8. Nivå 1 är 1186–1191, nivå 2 är 1192–1196 och nivå 3 är 1197. Minst två hela nivåer. |
 | Ursprunglig mindmap, föreslagen NOKflex-aktivitet och äldre läsanvisning | Överblicken ingår i bild 1–4. Filmen skjuter uttryckligen upp den föreslagna NOKflex-aktiviteten till senare och visar inget Socrative-pass. Bokhänvisningarna följer årets planering. |
+
+## Lektion 6 · Funktioner
+
+Årets planering (vecka 36, torsdag) och aktuella s. 29–31 styr omfånget. Tavla, original-PDF och transkription från 220914 styr arbetsgången.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Originalets vardagsexempel med hela förpackningar, styckpris och kilopris | Bild 1 och 3. Bevarad jämförelse med äpplen och tydliga x-enheter. Räknat antal modelleras med enskilda punkter, vikt med sammanhängande sträcka. Antal sittordningar nämns i filmen som ett exempel för en senare kurs. |
+| Originalets funktionsdefinition, definitions- och värdemängd samt vertikaltest | Bild 2. Bevarad definition och två jämförbara diagram. Facit visas efter elevens motivering. |
+| Originalets sammanhängande respektive bruten graf och sambandet mellan hopp och deriverbarhet | Bild 3 och 11. Diskret definitionsmängd och hopp hålls isär, och hoppet visas med korrekta ändpunkter. |
+| Årets bok s. 29–30. Formel, tabell, graf, skärningar och värdemängder | Bild 4–5. Nya tal och egna grafer. |
+| Originalets numeriska och symboliska differenser av funktionsvärden | Bild 6. Samma parentessteg och teckenbyten med egna funktioner. |
+| Originalets f(a + h) och kvadrering av insatt uttryck | Bild 7 och 10. Bevarad insättning följd av utveckling. |
+| Originalets markerade rotuppgift. Kontroll av rotens uttryck och att noll ingår i värdemängden | Bild 8 och 10. Egna tal och båda ändpunkter kontrollerade. |
+| Original-PDF: styckvis definierad funktion och villkor för att delarna ska mötas | Bild 11. Extra med en egen funktion och synliga mellanled. |
+| Årets bokarbete på s. 30–31 | Bild 9. Nivå 1 är 1203–1211, nivå 2 är 1212–1215 och nivå 3 är 1216. Minst två hela nivåer. Äldre uppgiftsnummer och förberedelsegenomgångar hör till den äldre planeringen. NOKflex-exemplens metoder bevaras i egna uppgifter. Originalet har inget Socrative-pass. |
