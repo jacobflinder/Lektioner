@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 7);
+      assert.equal(await page.locator('main li a').count(), 8);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
@@ -29,6 +29,7 @@ const { chromium } = require('playwright');
         ['absolutbelopp', 12],
         ['funktioner', 11],
         ['polynomfunktioner', 10],
+        ['rationella-uttryck', 10],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -64,12 +65,23 @@ const { chromium } = require('playwright');
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1219–1228', '1229–1238', '1239–1242']);
             assert.match(await slide.textContent(), /minst två hela nivåer/);
           }
+          if (index === 0) {
+            assert.doesNotMatch(await slide.innerText(), /Lektion\s+\d+/i);
+          }
+          if (slug === 'rationella-uttryck' && index === 7) {
+            assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1304–1308', '1309–1314', '1315']);
+            assert.match(await slide.innerText(), /minst två hela nivåer/);
+          }
+          if (slug === 'rationella-uttryck' && index === 5) {
+            assert.equal(await slide.locator('svg .graf').count(), 2);
+            assert.equal(await slide.locator('svg .hjalplinje').evaluate(line => getComputedStyle(line).fill), 'none');
+          }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
             assert.equal(await slide.locator('details[open] .kedja:visible').count(), 1);
           }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3 };
+          const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
             await page.screenshot({ path: screenshotDir + '/' + slug + '-' + viewport.width + '.png', fullPage: true });
           }
