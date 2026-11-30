@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ekvationer och rationella uttryck · Matematik – fortsättning, nivå 1c</title>
+  <link rel="stylesheet" href="../lektion.css">
+  <script src="../lektion.js" defer></script>
+  <style>
+    math { vertical-align: middle; white-space: nowrap; }
+    .jamforelse { max-width: 27rem; margin-block: .55rem; }
+    .jamforelse svg { max-height: none; }
+    .jamforelse text { paint-order: stroke; stroke: white; stroke-width: 2.5px; }
+    .rutnat { stroke: #d6e2eb; stroke-width: 1; fill: none; }
+    .vanstergraf, .hogergraf { stroke-width: 2.8; fill: none; }
+    .vanstergraf { stroke: #08776d; }
+    .hogergraf { stroke: #723d8c; stroke-dasharray: 6 4; }
+  </style>
+</head>
+<body>
+<header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
+<main>
+  <section class="slide">
+    <h1>Ekvationer och rationella uttryck</h1>
+    <p>s. 48–51</p>
+    <p class="fraga">Hur kan du skriva <math><mfrac><mtext>3</mtext><mtext>5</mtext></mfrac></math> − <math><mfrac><mtext>1</mtext><mtext>10</mtext></mfrac></math> som ett bråk? Skriv vilket bråk du förlänger och med vad. Jämför i par.</p>
+    <h2>Efter lektionen ska du kunna</h2>
+    <ol><li>Hitta en minsta gemensam nämnare och använda den för att addera eller subtrahera rationella uttryck.</li><li>Lösa en ekvation genom att multiplicera alla termer i båda leden med MGN.</li><li>Ange de ursprungliga definitionsvillkoren och sortera bort rötter som bryter mot dem.</li></ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div><math><mfrac><mtext>3</mtext><mtext>5</mtext></mfrac></math> = <math><mfrac><mtext>2 · 3</mtext><mtext>2 · 5</mtext></mfrac></math> = <math><mfrac><mtext>6</mtext><mtext>10</mtext></mfrac></math>. Differensen är <math><mfrac><mtext>6 − 1</mtext><mtext>10</mtext></mfrac></math> = <math><mfrac><mtext>5</mtext><mtext>10</mtext></mfrac></math> = <math><mfrac><mtext>1</mtext><mtext>2</mtext></mfrac></math>.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Gemensam nämnare först</h1>
+    <p>När nämnarna är lika räknar du med täljarna och behåller nämnaren. När nämnarna är olika förlänger du först de bråk som behöver få en gemensam nämnare.</p>
+    <p class="fraga">Skriv som ett bråk. a) <math><mfrac><mtext>2</mtext><mtext>x + 3</mtext></mfrac></math> + <math><mfrac><mtext>x</mtext><mtext>x + 3</mtext></mfrac></math> &nbsp; b) <math><mfrac><mtext>5</mtext><mtext>6x</mtext></mfrac></math> − <math><mfrac><mtext>1</mtext><mtext>4x</mtext></mfrac></math>.</p>
+    <details><summary>Visa lösningarna</summary><div class="kedja">
+      <div>a) <math><mfrac><mtext>2</mtext><mtext>x + 3</mtext></mfrac></math> + <math><mfrac><mtext>x</mtext><mtext>x + 3</mtext></mfrac></math> = <math><mfrac><mtext>x + 2</mtext><mtext>x + 3</mtext></mfrac></math>, x ≠ −3.</div>
+      <div>b) 12x är en minsta gemensam nämnare. Förläng första bråket med 2 och andra med 3.</div>
+      <div><math><mfrac><mtext>2 · 5</mtext><mtext>2 · 6x</mtext></mfrac></math> − <math><mfrac><mtext>3 · 1</mtext><mtext>3 · 4x</mtext></mfrac></math> = <math><mfrac><mtext>10</mtext><mtext>12x</mtext></mfrac></math> − <math><mfrac><mtext>3</mtext><mtext>12x</mtext></mfrac></math> = <math><mfrac><mtext>7</mtext><mtext>12x</mtext></mfrac></math>, x ≠ 0.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Hitta en minsta gemensam nämnare</h1>
+    <p>MGN står för minsta gemensamma nämnare. Faktorisera nämnarna. Ta med de faktorer som räcker för att varje nämnare ska dela MGN. Om en faktor finns upprepad tar du den högsta potensen som behövs.</p>
+    <p class="fraga">Bestäm en MGN till <math><mfrac><mtext>1</mtext><mtext>6x</mtext></mfrac></math>, <math><mfrac><mtext>1</mtext><mtext>x²</mtext></mfrac></math> och <math><mfrac><mtext>1</mtext><mtext>x + 4</mtext></mfrac></math>. Vilka x-värden måste uteslutas?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Nämnarna har faktorerna 6 · x, x · x respektive x + 4. Vi behöver 6, två faktorer x och en faktor x + 4.</div>
+      <div>MGN är 6x²(x + 4). De tre förlängningsfaktorerna skulle vara x(x + 4), 6(x + 4) och 6x².</div>
+      <div>Ursprungsnämnarna ger x ≠ 0 och x ≠ −4.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Behåll parentesen vid subtraktion</h1>
+    <p>Skriv ett helt tal som ett bråk genom att först sätta nämnaren till 1. När en täljare med flera termer ska subtraheras, sätt hela täljaren inom parentes.</p>
+    <p class="fraga">Skriv <math><mfrac><mtext>1</mtext><mtext>3y</mtext></mfrac></math> + <math><mfrac><mtext>y − 2</mtext><mtext>y</mtext></mfrac></math> som ett bråk. Gör sedan samma sak med 2 − <math><mfrac><mtext>7 − x</mtext><mtext>x</mtext></mfrac></math>.</p>
+    <details><summary>Visa lösningarna</summary><div class="kedja">
+      <div><math><mfrac><mtext>1</mtext><mtext>3y</mtext></mfrac></math> + <math><mfrac><mtext>3(y − 2)</mtext><mtext>3y</mtext></mfrac></math> = <math><mfrac><mtext>1 + 3(y − 2)</mtext><mtext>3y</mtext></mfrac></math></div>
+      <div>= <math><mfrac><mtext>1 + 3y − 6</mtext><mtext>3y</mtext></mfrac></math> = <math><mfrac><mtext>3y − 5</mtext><mtext>3y</mtext></mfrac></math>, y ≠ 0.</div>
+      <div>2 − <math><mfrac><mtext>7 − x</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>2x</mtext><mtext>x</mtext></mfrac></math> − <math><mfrac><mtext>7 − x</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>2x − (7 − x)</mtext><mtext>x</mtext></mfrac></math></div>
+      <div>= <math><mfrac><mtext>2x − 7 + x</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>3x − 7</mtext><mtext>x</mtext></mfrac></math>, x ≠ 0.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Multiplicera varje term med MGN</h1>
+    <p>För en ekvation skriver vi först vilka x-värden som är tillåtna. På den mängden är MGN skild från noll. Multiplicera <strong>alla termer i båda leden</strong> med MGN, lös den nya ekvationen och kontrollera rötterna mot villkoren.</p>
+    <p class="fraga">Lös <math><mfrac><mtext>x</mtext><mtext>3</mtext></mfrac></math> + <math><mfrac><mtext>2</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>1</mtext><mtext>x</mtext></mfrac></math>. Skriv ut multiplikationen före förkortningen.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>x ≠ 0. MGN är 3x.</div>
+      <div><math><mfrac><mtext>3x · x</mtext><mtext>3</mtext></mfrac></math> + <math><mfrac><mtext>3x · 2</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>3x · 1</mtext><mtext>x</mtext></mfrac></math></div>
+      <div>x² + 6 = 3</div>
+      <div>x² = −3. Ekvationen saknar reella lösningar.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>En rot kan vara utesluten</h1>
+    <p class="fraga">Lös <math><mfrac><mtext>x + 3</mtext><mtext>2x</mtext></mfrac></math> + <math><mfrac><mtext>x</mtext><mtext>4</mtext></mfrac></math> = <math><mfrac><mtext>6 − x</mtext><mtext>4x</mtext></mfrac></math>. Skriv villkoret innan du multiplicerar. Vilka av rötterna är lösningar till ursprungsekvationen?</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>x ≠ 0. MGN är 4x.</div>
+      <div><math><mfrac><mtext>4x(x + 3)</mtext><mtext>2x</mtext></mfrac></math> + <math><mfrac><mtext>4x · x</mtext><mtext>4</mtext></mfrac></math> = <math><mfrac><mtext>4x(6 − x)</mtext><mtext>4x</mtext></mfrac></math></div>
+      <div>2(x + 3) + x² = 6 − x</div>
+      <div>2x + 6 + x² = 6 − x</div>
+      <div>x² + 3x = 0 ⇔ x(x + 3) = 0</div>
+      <div>Den nya ekvationen har rötterna 0 och −3. x = 0 bryter mot villkoret. Ursprungsekvationens enda lösning är x = −3.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Faktorisera nämnarna före MGN</h1>
+    <p class="fraga">Lös <math><mfrac><mtext>2</mtext><mtext>x − 2</mtext></mfrac></math> + <math><mfrac><mtext>1</mtext><mtext>x + 2</mtext></mfrac></math> = <math><mfrac><mtext>1</mtext><mtext>x² − 4</mtext></mfrac></math>. Förklara varför produkten av alla tre nämnarna inte behövs.</p>
+    <details><summary>Visa lösningen</summary><div class="kedja">
+      <div>x² − 4 = (x − 2)(x + 2), så x ≠ 2 och x ≠ −2.</div>
+      <div>MGN är (x − 2)(x + 2). Den innehåller redan båda de enklare nämnarna.</div>
+      <div><math><mfrac><mtext>2(x − 2)(x + 2)</mtext><mtext>x − 2</mtext></mfrac></math> + <math><mfrac><mtext>(x − 2)(x + 2)</mtext><mtext>x + 2</mtext></mfrac></math></div>
+      <div>= <math><mfrac><mtext>(x − 2)(x + 2)</mtext><mtext>(x − 2)(x + 2)</mtext></mfrac></math></div>
+      <div>2(x + 2) + (x − 2) = 1</div>
+      <div>2x + 4 + x − 2 = 1</div>
+      <div>3x + 2 = 1, alltså x = <math><mfrac><mtext>−1</mtext><mtext>3</mtext></mfrac></math>. Roten uppfyller båda villkoren.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Öva på whiteboard</h1>
+    <p>Jobba i par. Den ena skriver villkor och MGN. Den andra motiverar vilket steg som ändras när en förenkling blir en ekvation. Byt vem som skriver mellan a och b.</p>
+    <p class="fraga">a) Förenkla <math><mfrac><mtext>2</mtext><mtext>3x</mtext></mfrac></math> + <math><mfrac><mtext>x + 1</mtext><mtext>x</mtext></mfrac></math>.<br>b) Lös <math><mfrac><mtext>2</mtext><mtext>3x</mtext></mfrac></math> + <math><mfrac><mtext>x + 1</mtext><mtext>x</mtext></mfrac></math> = 2.</p>
+    <details><summary>Visa lösningarna</summary><div class="kedja">
+      <div>a) Med x ≠ 0 får vi <math><mfrac><mtext>2</mtext><mtext>3x</mtext></mfrac></math> + <math><mfrac><mtext>3(x + 1)</mtext><mtext>3x</mtext></mfrac></math> = <math><mfrac><mtext>2 + 3(x + 1)</mtext><mtext>3x</mtext></mfrac></math> = <math><mfrac><mtext>3x + 5</mtext><mtext>3x</mtext></mfrac></math>.</div>
+      <div>b) Med x ≠ 0 multiplicerar vi alla termer med 3x.</div>
+      <div><math><mfrac><mtext>3x · 2</mtext><mtext>3x</mtext></mfrac></math> + <math><mfrac><mtext>3x(x + 1)</mtext><mtext>x</mtext></mfrac></math> = 3x · 2</div>
+      <div>2 + 3(x + 1) = 6x</div>
+      <div>3x + 5 = 6x ger x = <math><mfrac><mtext>5</mtext><mtext>3</mtext></mfrac></math>. Värdet är tillåtet.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Bokarbete</h1>
+    <p><strong>S. 50–51.</strong> Gör alla uppgifter och deluppgifter på minst två hela nivåer.</p>
+    <dl class="nivaer"><div><dt>Nivå 1</dt><dd>1348–1354</dd></div><div><dt>Nivå 2</dt><dd>1355–1362</dd></div><div><dt>Nivå 3</dt><dd>1363–1365</dd></div></dl>
+    <p>Markera villkoren och MGN i din lösning. När boken frågar efter en grafisk eller symbolhanterande kontroll, skriv hela täljare och nämnare inom parentes i verktyget.</p>
+  </section>
+
+  <section class="slide">
+    <h1>Utcheckning</h1>
+    <p>Svara enskilt innan du öppnar återkopplingen.</p>
+    <ol><li>Skriv <math><mfrac><mtext>1</mtext><mtext>4x</mtext></mfrac></math> + <math><mfrac><mtext>2</mtext><mtext>6x</mtext></mfrac></math> som ett bråk. Vilken MGN använder du?</li><li>Lös <math><mfrac><mtext>x</mtext><mtext>2</mtext></mfrac></math> + <math><mfrac><mtext>1</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>1</mtext><mtext>x</mtext></mfrac></math>. Multiplicera alla termer med MGN.</li><li>Vilket villkor behöver du kontrollera i den andra uppgiften? Finns det någon tillåten lösning?</li></ol>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>MGN är 12x. <math><mfrac><mtext>1</mtext><mtext>4x</mtext></mfrac></math> + <math><mfrac><mtext>2</mtext><mtext>6x</mtext></mfrac></math> = <math><mfrac><mtext>3 + 4</mtext><mtext>12x</mtext></mfrac></math> = <math><mfrac><mtext>7</mtext><mtext>12x</mtext></mfrac></math>, x ≠ 0.</div>
+      <div><math><mfrac><mtext>2x · x</mtext><mtext>2</mtext></mfrac></math> + <math><mfrac><mtext>2x · 1</mtext><mtext>x</mtext></mfrac></math> = <math><mfrac><mtext>2x · 1</mtext><mtext>x</mtext></mfrac></math> ger x² + 2 = 2. Alltså x² = 0 och x = 0.</div>
+      <div>Ursprungsekvationen kräver x ≠ 0. Roten är utesluten, så ekvationen saknar lösning.</div>
+    </div></details>
+  </section>
+
+  <section class="slide">
+    <h1>Extra · Kontrollera rötterna grafiskt</h1>
+    <p>Rita vänsterledet och högerledet som två funktioner. Lösningarna är x-koordinaterna där graferna möts och båda funktionerna är definierade.</p>
+    <p><math><mfrac><mtext>x</mtext><mtext>4</mtext></mfrac></math> + <math><mfrac><mtext>3</mtext><mtext>x</mtext></mfrac></math> = x</p>
+    <figure class="jamforelse"><svg viewBox="0 0 350 247" role="img" aria-label="Räta linjen y = x och grafen för vänsterledet. Graferna skär varandra vid minus två och två på x-axelns skala.">
+      <path class="rutnat" d="M51 24V220 M82 24V220 M113 24V220 M144 24V220 M206 24V220 M237 24V220 M268 24V220 M299 24V220 M38 214H312 M38 191H312 M38 168H312 M38 145H312 M38 99H312 M38 76H312 M38 53H312 M38 30H312"/>
+      <path class="axlar" d="M28 122H322m-6-4 6 4-6 4 M175 226V17l-4 6m4-6 4 6"/><text x="325" y="119">x</text><text x="181" y="19">y</text>
+      <path class="hogergraf" d="M44.79999999999998 218.60000000000002L305.20000000000005 25.39999999999999"/>
+      <path class="vanstergraf" d="M43.25 162.67 L44.95 162.57 L46.64 162.47 L48.34 162.38 L50.03 162.30 L51.73 162.22 L53.42 162.14 L55.12 162.08 L56.81 162.02 L58.51 161.97 L60.20 161.93 L61.90 161.89 L63.59 161.86 L65.29 161.85 L66.98 161.84 L68.68 161.84 L70.38 161.85 L72.07 161.87 L73.77 161.91 L75.46 161.95 L77.16 162.01 L78.85 162.08 L80.55 162.17 L82.24 162.27 L83.94 162.38 L85.63 162.51 L87.33 162.66 L89.02 162.83 L90.72 163.01 L92.41 163.22 L94.11 163.45 L95.80 163.70 L97.50 163.97 L99.20 164.28 L100.89 164.61 L102.59 164.97 L104.28 165.36 L105.98 165.79 L107.67 166.26 L109.37 166.76 L111.06 167.31 L112.76 167.91 L114.45 168.56 L116.15 169.26 L117.84 170.03 L119.54 170.85 L121.23 171.76 L122.93 172.74 L124.63 173.81 L126.32 174.97 L128.02 176.24 L129.71 177.63 L131.41 179.15 L133.10 180.82 L134.80 182.66 L136.49 184.69 L138.19 186.93 L139.88 189.42 L141.58 192.20 L143.27 195.30 L144.97 198.80 L146.66 202.74 L148.36 207.23 L150.05 212.37 L151.75 218.31"/><path class="vanstergraf" d="M198.25 25.69 L199.95 31.63 L201.64 36.77 L203.34 41.26 L205.03 45.20 L206.73 48.70 L208.42 51.80 L210.12 54.58 L211.81 57.07 L213.51 59.31 L215.20 61.34 L216.90 63.18 L218.59 64.85 L220.29 66.37 L221.98 67.76 L223.68 69.03 L225.38 70.19 L227.07 71.26 L228.77 72.24 L230.46 73.15 L232.16 73.97 L233.85 74.74 L235.55 75.44 L237.24 76.09 L238.94 76.69 L240.63 77.24 L242.33 77.74 L244.02 78.21 L245.72 78.64 L247.41 79.03 L249.11 79.39 L250.80 79.72 L252.50 80.03 L254.20 80.30 L255.89 80.55 L257.59 80.78 L259.28 80.99 L260.98 81.17 L262.67 81.34 L264.37 81.49 L266.06 81.62 L267.76 81.73 L269.45 81.83 L271.15 81.92 L272.84 81.99 L274.54 82.05 L276.23 82.09 L277.93 82.13 L279.63 82.15 L281.32 82.16 L283.02 82.16 L284.71 82.15 L286.41 82.14 L288.10 82.11 L289.80 82.07 L291.49 82.03 L293.19 81.98 L294.88 81.92 L296.58 81.86 L298.27 81.78 L299.97 81.70 L301.66 81.62 L303.36 81.53 L305.05 81.43 L306.75 81.33"/>
+      <text x="51" y="140" text-anchor="middle">−4</text><text x="82" y="140" text-anchor="middle">−3</text><text x="113" y="140" text-anchor="middle">−2</text><text x="144" y="140" text-anchor="middle">−1</text><text x="168" y="140" text-anchor="middle">0</text><text x="206" y="140" text-anchor="middle">1</text><text x="237" y="140" text-anchor="middle">2</text><text x="268" y="140" text-anchor="middle">3</text><text x="299" y="140" text-anchor="middle">4</text>
+      <text x="165" y="218" text-anchor="end">−4</text><text x="165" y="172" text-anchor="end">−2</text><text x="165" y="80" text-anchor="end">2</text><text x="165" y="34" text-anchor="end">4</text>
+    </svg><figcaption>Heldragen kurva visar vänsterledet. Streckad linje visar högerledet.</figcaption></figure>
+    <p class="fraga">Läs av x-koordinaterna där graferna möts. Kontrollera sedan genom att lösa ekvationen algebraiskt eller med ett symbolhanterande verktyg.</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja">
+      <div>Graferna möts vid x = −2 och x = 2. Ursprungsekvationen kräver x ≠ 0.</div>
+      <div><math><mfrac><mtext>4x · x</mtext><mtext>4</mtext></mfrac></math> + <math><mfrac><mtext>4x · 3</mtext><mtext>x</mtext></mfrac></math> = 4x · x</div>
+      <div>x² + 12 = 4x²</div>
+      <div>3x² = 12 ⇒ x² = 4</div>
+      <div>Båda rötterna, −2 och 2, är tillåtna. Ett symbolhanterande verktyg ska ge samma två värden.</div>
+    </div></details>
+  </section>
+</main>
+<nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav>
+</body>
+</html>
