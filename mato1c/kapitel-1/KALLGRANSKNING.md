@@ -151,3 +151,17 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Originalets whiteboardgrupper och skrivväxling | Bild 8 med en produkt och en division för att synliggöra skillnaden i villkoren. |
 | Årets bokarbete och individuell utcheckning | Bild 9–10. S. 53–54. Nivå 1 är 1368–1374, nivå 2 är 1375–1383 och nivå 3 är 1384–1389. Minst två hela nivåer. |
 | Äldre uppgiftsnummer och sammanfattning om addition, subtraktion och MGN | Ersatt av årets uppgiftsnummer. Addition, subtraktion och MGN behandlas i föregående pass. Inget Socrative-pass förekommer i originalet. |
+
+## Tangent och sekant · s. 55–57
+
+Årets planering och läroboken styr passets omfattning. Original-PDF, film, transkription och mindmap från 220919 har använts för lärarens arbetsgång.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Bokens repetition av k-form, positiv, negativ, vågrät och lodrät linje samt parallellitet | Bild 1, 3 och 5. Egna exempel och fullständig lösning via insättning. |
+| Originalets P och Q, sekantens lutning, horisontell och lodrät skillnad | Bild 2, 4 och 7. Figurer med fast P, rörlig Q och lutningstriangel. |
+| Originalets ändringskvot, medellutning och tangentens lutning i en punkt | Bild 4, 6, 7, 9 och 10. Samma skillnad mellan intervall och punkt. |
+| Originalets h-notation och närmande utan division med noll | Bild 6–7. En elevstyrd graf med tillåtna h-värden från båda håll. Tangenten visas med återkopplingen. |
+| Bokens tangent parallell med given linje | Bild 5 och 9. Bestäm k, sätt in tangentpunkten och lös ut m. |
+| Årets bokarbete och utcheckning | Bild 8–9. S. 56–57, nivå 1 (1404–1410), nivå 2 (1411–1414), nivå 3 (1415–1418). Minst två hela nivåer. |
+| Originalets folkmängd, sträcka–tid och derivatanotation | Bild 10 använder originalets sträcka–tid-typ med egna tal och enheter. Folkmängdens förändringshastighet och derivatans beteckningar tillhör planeringens senare derivatapass. Formell gränsvärdesnotation kommer på s. 58–61. |
