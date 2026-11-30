@@ -92,3 +92,17 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Individuell återkoppling till de tre målen | Bild 9 kontrollerar grad och antal nollställen, nollställeberäkning och faktorform med bestämt k. |
 | Originalets k-form, enpunktsform och allmän form | Bild 10 som repetition med en egen linje. |
 | 220915 har också exponential- och potensfunktioner, en exponentiell modell och en äldre läsanvisning inför derivata | Dessa ämnen behandlas i sina respektive moment. Bokuppgifter och nästa moment följer årets planering. Originalets korta inledning om vad som händer i skolan var knuten till inspelningstillfället. Inget Socrative-pass i underlaget. |
+
+## Rationella uttryck · s. 41–43
+
+Årets planering (vecka 37, tisdag) skiljer definition och definitionsmängd från förkortning och förlängning (s. 44–47). Kontroll mot PDF, transkription och tavelfilm från 220907.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Originalets kvot av två polynom och regeln om nämnaren | Bild 1–2. Bevarat samband med bråkräkning. Skillnaden mellan noll i täljaren och noll i nämnaren prövas med egna tal. ℝ avser de reella talen, vilket den automatiska transkriptionen misstolkar. |
+| Originalets typuppgift om otillåtna x-värden med utbrytning i nämnaren | Bild 3. Samma utbrytning och nollproduktmetod med egna tal och med båda uteslutna värdena angivna. |
+| S. 41. Sätt nämnaren lika med noll. Lös med utbrytning och pq-formeln eller konstatera att ekvationen saknar reella rötter | Bild 3–5. Egna uttryck och fullständiga mellanled. |
+| S. 42–43. Insättning, avläsning och konstruktion av uttryck | Bild 6–7, 9. Samma uppgift prövas algebraiskt och grafiskt. Originalets digitala parenteskonvention finns i bild 7. |
+| Årets bokarbete | Bild 8. S. 42–43, nivå 1 är 1304–1308, nivå 2 är 1309–1314 och nivå 3 är 1315. Minst två hela nivåer. |
+| Original-PDF med bränsleåtgång och pris | Bild 10 som fördjupning med egna tal. Samma beräkningskedja med insättning, enheter, kostnad och lösning för avstånd. |
+| Originalets mindmap-uppgift med pq-formel, faktorform, förkortning och bibehållet definitionsvillkor. Förlängning med x och förkortning genom utbrytning, konjugatregeln och potensfaktorer | Behandlas i nästa pass enligt årets indelning, på s. 44–47. Definitionsvillkoret introduceras här. Originalets numrerade uppgifter och länkar till förberedelsevideor tillhör den äldre planeringen. Inget Socrative-pass förekommer i originalet. |
