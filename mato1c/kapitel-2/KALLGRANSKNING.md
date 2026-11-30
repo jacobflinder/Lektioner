@@ -1,0 +1,29 @@
+# Källgranskning · kapitel 2
+
+## Ändringskvoter · s. 76–80
+
+Original-PDF, film och transkription från 220919 samt årets planering och bok ligger till grund för lektionen.
+
+| Ursprungligt moment | Plats i webblektionen |
+| --- | --- |
+| Folkmängd i tabell, total förändring och förändring per år | Bild 2 med egna tal och samma enhetstolkning. |
+| Ändringskvot som Δy/Δx och lutningen på sekanten genom P och Q | Bild 2–3 med sträcka som funktion av tid och synliga koordinater före beräkningen. |
+| Lärarens omskrivning med x+h, f(x+h) och h som intervallbredd | Bild 4 med samtliga mellanled och h ≠ 0. |
+| Genomsnittlig hastighet från sträcka och tid | Bild 3 och 5. |
+| Jämförelse mellan intervall, konstant lutning och närmande mot tangent | Bild 6–7. Derivatans värde och notation introduceras i det följande passet enligt årets lektionsindelning. |
+| Mindmap och genomgångsfilmer inför följande pass | Innehållet ingår i lektionsbilderna. Lärarens senare beslut tar bort separat mindmap och filmer som inte är begreppsdemo. |
+| Bokarbete och individuell slutkontroll | Bild 8–10. S. 79–80, nivå 1 (2104–2112), nivå 2 (2113–2115), nivå 3 (2116). Alla uppgifter på minst två hela nivåer. Bild 9 kopplar uppgifter till de tre målen. |
+
+Den äldre originallektionen tog även upp derivatans introduktion i samma pass. Årets planering har ett separat pass för Begreppet derivata på s. 81–85. Det innehållet följs upp där.
+
+## Begreppet derivata · s. 81–85
+
+| Ursprungligt moment | Plats i webblektionen |
+| --- | --- |
+| Originalets sekant jämfört med tangent och lutning i en punkt | Bild 1–3 och 6. Samma avläsning på tangentens två punkter och tydlig skillnad mot intervallets medelvärde. |
+| Primnotation och derivatans värde | Bild 2–3 före första numeriska tillämpningen. |
+| Originalets teckentolkning och bokens grafer | Bild 4, med funktionsvärde och derivatavärde åtskilda. |
+| Temperatur och annan förändringshastighet med enheter | Bild 5–6, egna exempel och både momentant och genomsnittligt värde. |
+| Originalets senare numeriska metoder och formell definition | Behandlas i följande separata pass enligt årets planering. |
+| Mindmap och förberedelsefilmer | Ämnesinnehållet finns i webblektionen. Separat mindmap och icke-demofilmer utgår enligt lärarens senare beslut. |
+| Bokarbete och slutkontroll | Bild 7–9. Samtliga uppgifter i nivå 1 (2120–2127) och nivå 2 (2128–2133) på s. 83–85. Bild 8 kopplar uppgifter till målen. |
