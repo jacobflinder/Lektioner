@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       page.on('pageerror', error => errors.push(error.message));
       const chapter = base + '/mato1c/kapitel-1/';
       await page.goto(chapter);
-      assert.equal(await page.locator('main li a').count(), 13);
+      assert.equal(await page.locator('main li a').count(), 14);
       for (const [slug, count] of [
         ['introduktion', 10],
         ['polynom-och-rakneregler', 8],
@@ -34,7 +34,8 @@ const { chromium } = require('playwright');
         ['ekvationer-och-rationella-uttryck', 11],
         ['multiplicera-och-dividera-rationella-uttryck', 11],
         ['tangent-och-sekant', 10],
-        ['gransvarde', 8],
+        ['gransvarde', 9],
+        ['kontinuerliga-funktioner', 9],
       ]) {
         await page.goto(chapter + slug + '/');
         const jump = page.locator('#jump');
@@ -122,6 +123,14 @@ const { chromium } = require('playwright');
           }
           if (slug === 'gransvarde' && index === 6) {
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1421–1425', '1426–1431', '1432']);
+          }
+          if (slug === 'gransvarde' && index === 7) {
+            assert.match(await slide.innerText(), /1430/);
+            assert.match(await slide.innerText(), /1423, 1425, 1428/);
+          }
+          if (slug === 'kontinuerliga-funktioner' && index === 7) {
+            assert.match(await slide.innerText(), /1434–1435/);
+            assert.match(await slide.innerText(), /1440–1443/);
           }
           for (const control of await slide.locator('summary').all()) {
             await control.click();
