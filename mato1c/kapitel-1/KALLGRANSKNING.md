@@ -136,3 +136,18 @@ Extrapasset före ekvationerna hade tidigare repetition med stoff från en annan
 | Bokens jämförelse av grafisk, symbolhanterande och algebraisk lösning | Bild 9 och 11. Grafen för vardera led, avläsning av skärningar och egen algebraisk kontroll. Symbolhanterande kontroll finns kvar i bokarbetet och som alternativ i extrasliden. |
 | Årets bokarbete | Bild 9. S. 50–51. Nivå 1 är 1348–1354, nivå 2 är 1355–1362 och nivå 3 är 1363–1365. Minst två hela nivåer. |
 | Originalets multiplikation och division av rationella uttryck samt äldre läsanvisning | Multiplikation och division hör till nästa pass på s. 52–54 i årets planering. Äldre uppgiftsnummer har ersatts med de aktuella. Inget Socrative-pass i originalet. |
+
+## Multiplicera och dividera rationella uttryck · s. 52–54
+
+Årets planering och s. 52–54 styr innehåll och uppgifter. Innehållet i PDF, film och transkription från 220908 har jämförts med webblektionen.
+
+| Källa och innehåll | Plats i webblektionen |
+| --- | --- |
+| Originalets produkt på ett bråkstreck, numeriska faktorer och potensfaktorer, förkortning och definitionsvillkor | Bild 1–2 och 10. Samma räknesteg med egna tal. |
+| Originalets multiplikation av en hel täljare med parentes | Bild 3. Utveckling och bedömning av om en gemensam faktor finns kvar. |
+| Originalets invertering av det andra bråket och förkortning av gemensamma faktorer | Bild 4–5 och 8. Först visas regeln, sedan den egna tillämpningen. Villkor från båda nämnarna och från divisorns värde anges. |
+| Originalets längre division med konjugatregeln och förkortning av tal, potens och binom | Bild 6. Samma metod och samtliga mellanled. Den äldre tavellösningen kompletteras med villkoren från båda nämnarna och divisorn. |
+| Bokens exponent minus ett och förenkling av en täljare med flera delbråk | Bild 7 och 11, med egna uttryck. Förkortning efter MGN i täljaren och symbolhanterande kontroll finns i extraövningen. |
+| Originalets whiteboardgrupper och skrivväxling | Bild 8 med en produkt och en division för att synliggöra skillnaden i villkoren. |
+| Årets bokarbete och individuell utcheckning | Bild 9–10. S. 53–54. Nivå 1 är 1368–1374, nivå 2 är 1375–1383 och nivå 3 är 1384–1389. Minst två hela nivåer. |
+| Äldre uppgiftsnummer och sammanfattning om addition, subtraktion och MGN | Ersatt av årets uppgiftsnummer. Addition, subtraktion och MGN behandlas i föregående pass. Inget Socrative-pass förekommer i originalet. |
