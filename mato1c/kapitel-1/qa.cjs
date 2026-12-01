@@ -53,6 +53,7 @@ const { chromium } = require('playwright');
           if (slug === 'introduktion') {
             assert.equal(await slide.locator('sup, sub').count(), 0);
             assert.equal(await slide.locator('math mtext').count(), 0);
+            assert(await slide.evaluate(el=>[...el.querySelectorAll('math mi, math mn, math mo')].every(e=>e.children.length===0)));
             if ([3,5,6,7,9].includes(index)) assert(await slide.locator('math').count() > 0);
             if (index === 5) {
               assert(await slide.locator('mfrac').count() >= 2);
@@ -163,7 +164,7 @@ const { chromium } = require('playwright');
           if (slug === 'introduktion') {
             assert(await slide.evaluate(el=>[...el.querySelectorAll('math')].every(m=>{
               const a=el.getBoundingClientRect(),b=m.getBoundingClientRect();
-              return b.left>=a.left-1 && b.right<=a.right+1 && m.namespaceURI==='http://www.w3.org/1998/Math/MathML';
+              const figure=m.closest('figure'); const c=figure?.getBoundingClientRect(); return b.left>=a.left-1 && b.right<=a.right+1 && (!c || (b.left>=c.left-1 && b.right<=c.right+1)) && m.namespaceURI==='http://www.w3.org/1998/Math/MathML';
             })));
             await page.screenshot({path:screenshotDir+'/introduktion-'+viewport.width+'-'+(index+1)+'-aterkoppling.png',fullPage:true});
           }
