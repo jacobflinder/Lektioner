@@ -39,6 +39,17 @@ const lessons = [
             await detail.locator('summary').click();
             assert.notEqual(await detail.getAttribute('open'), null);
           }
+          const content = await slide.innerText();
+          if (slug === 'potensfunktioner' && i === 2) assert.match(content, /h ≠ 0/);
+          if (slug === 'tangenter-och-derivata' && i === 5) {
+            assert.match(content, /6x² = 6/);
+            assert.match(content, /f\(−1\) = 2\(−1\)³/);
+          }
+          if (slug === 'exponentialfunktioner-och-logaritmer' && i === 7) {
+            assert.match(content, /500e/);
+            assert.match(content, /ln\(1,02\)/);
+          }
+          if (slug === 'tillampningar' && i === 5) assert.match(content, /27 m²\/år/);
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
