@@ -24,7 +24,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: LESSON_SLUG=compton-parbildning-annihilation SLIDE_COUNT=13 node fy2/kapitel-4/qa/concept-browser.cjs
+      - run: LESSON_SLUG=compton-parbildning-annihilation SLIDE_COUNT=12 node fy2/kapitel-4/qa/concept-browser.cjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:
