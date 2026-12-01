@@ -24,7 +24,7 @@
 | **Två av Jacobs genomräknade exempel** från originalets tavla | 7, 8 | Fullständigt bevarad räkneordning och mellanled, fråga innan facit |
 | Exempel A: d=2,0 µm, L=136 cm, 66 cm mellan två symmetriska maxima → 33 cm, tan α=33/136, α=13,6°, λ≈470 nm | 7 | Bevarat; jämför längre IR och kortare violett ljus |
 | Exempel B: 600 spalter/mm, λ=636 nm, andra ordningen, L=200 cm; d=10⁻³/600, α≈49,7°, x≈236 cm | 8 | Bevarat; full enhets- och trigonometrikedja |
-| **4) Socrative** `Fy2 402. Interferens ...`, `SOC-38484959` | 9 | Bevaras med exakt den text som står i PDF. **Öppen kontroll:** Original-PDF har bokstavliga tre punkter i quiznamnet, så ett längre namn kan inte verifieras. Användarens krav att inte förkorta titel innebär publiceringsstopp till fullständigt namn är känt. |
+| **4) Socrative** `Fy2 402. Interferens ...`, `SOC-38484959` | 9 | Bevarat. Jacob bekräftade uttryckligen 1 december 2026 att namnet är precis som det står i PDF och att SOC-numret ska ingå i samma namnrad. Därför visas `Fy2 402. Interferens ... SOC-38484959` utan påhittad fortsättning. |
 | **5) Bokarbete 410–420**, s. 223–229 | 9 | Bevarat komplett uppgiftsintervall |
 | **6) Nästa lektion Diffraktion** och förberedelse 421–423 | 9 | Bevarat, tydligt avgränsat som nästa moment |
 | **7) Gemensam avslutning** | 10 | Tre kontrollerbara mål med individuell exitkontroll och möjlig klassdiskussion |
@@ -39,7 +39,7 @@
 
 ## Publiceringsgrind
 
-- [ ] Kontrollera fullständigt Socrative-namn; endast `Fy2 402. Interferens ...` finns i PDF. Ett okänt längre namn får inte påstås verifierat.
-- [ ] Samtliga reglage, uträkningar, navigering, reset, återkoppling och mobil/projector-rendering i test.
-- [ ] Original-kartans varje rad avstämda efter produktion.
-- [ ] Publicera bara när osäkert centralt innehåll och namngivningskrav är lösta.
+- [x] Socrative-namnet är bekräftat av Jacob. Namn och `SOC-38484959` står tillsammans.
+- [x] Samtliga reglage, uträkningar, navigering, återställning, återkoppling och mobil-/projektorvisning testade i GitHub Actions (lyckad körning 46688870175, 390/768/1280/1920 px).
+- [x] Original-kartans varje rad avstämd efter produktion och visuell kontroll av alla tio slides.
+- [x] Osäkerheten kring Socrative är undanröjd enligt lärarens uttryckliga beslut; ny publiceringskontroll efter denna ändring.
