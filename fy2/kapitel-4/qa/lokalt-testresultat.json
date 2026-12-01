@@ -1,0 +1,54 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "slides": 10,
+    "no_horizontal_overflow": true,
+    "math_bounds": true,
+    "reveal_and_simulation_tests": true,
+    "errors": [],
+    "projector_no_vertical_overflow": null,
+    "reset_all_tested": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "slides": 10,
+    "no_horizontal_overflow": true,
+    "math_bounds": true,
+    "reveal_and_simulation_tests": true,
+    "errors": [],
+    "projector_no_vertical_overflow": null,
+    "reset_all_tested": true
+  },
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "slides": 10,
+    "no_horizontal_overflow": true,
+    "math_bounds": true,
+    "reveal_and_simulation_tests": true,
+    "errors": [],
+    "projector_no_vertical_overflow": null,
+    "reset_all_tested": true
+  },
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "slides": 10,
+    "no_horizontal_overflow": true,
+    "math_bounds": true,
+    "reveal_and_simulation_tests": true,
+    "errors": [],
+    "projector_no_vertical_overflow": true,
+    "reset_all_tested": true
+  }
+]
