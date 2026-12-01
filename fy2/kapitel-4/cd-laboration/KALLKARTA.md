@@ -16,3 +16,6 @@ Underlag: `Original-PDF/240207 UNDERSöKNING AV CD[1] NaTe21.pdf`, `Original-PDF
 Fysikkontroll: n i d sin α = nλ betyder ordning; Δs = 2h i del B. Originalets skiss visar laser mot CD:n nära normalriktningen och två reflekterade maxima på väggen bakom lasern. α är vinkeln från den centrala reflekterade riktningen. tan α = y/L och den angivna gitterekvationen gäller för denna nära normala uppställning. Läraren kontrollerar riktningen i den gemensamma uppställningen före mätning; snett infall ger en annan relation.
 
 Status: utkast; klassens uppställning är beskriven utifrån originalet och lärarens precisering. Browser-QA återstår före publicering.
+
+## Publiceringsförberedelse 2026-12-01
+Tidigare granskade skriftliga underlag och lärarens beslut styr fortfarande den gemensamma laborationen. De interna originalhänvisningarna har tagits bort från elevvyn. Figur och instruktioner förtydligar L, y, α och vinkelrätt infall; inga mätvärden har hittats på. Samma gitterekvation och del B/C har bevarats, med semantiska bråk i den första beräkningskedjan och avstämning mot tre mål. Vid del B anges den idealiserade beräkningsmodellens antaganden; ingen ändrad metod. Original-PDF:erna kunde inte återöppnas i denna omgång, varför tidigare källkarta är underlag för riktad slutgranskning. Browser-QA och publiceringskontroll återstår.
