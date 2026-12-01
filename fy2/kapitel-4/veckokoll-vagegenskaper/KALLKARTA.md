@@ -9,3 +9,7 @@ Källa: `240215 Veckokoll NaTe21.pdf` och planens V07–V11. Originalets tomma f
 - Bild 5: Förberedelse inför Andra chansen före nästa ämneslektion; originalets elevlänk till temperaturstrålning – Nästa.
 
 Funktion: individuellt veckokoll och efterföljande återkoppling, inte en genomgång eller ett facit. Inga påhittade provuppgifter, koder eller gamla datum. Status: utkast, browser-QA återstår.
+
+
+## Riktad slutgranskning 2026-12-01
+Elevtexter rensade från källnotiser; repetitionslänkar och uppgiftsnummer bevarade. Veckokoll förblir ett separat bedömningstillfälle. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterad källgranskning bibehålls. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.

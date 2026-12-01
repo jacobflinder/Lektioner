@@ -9,3 +9,7 @@ Källa: `240201 Extra Räknestuga Na21.pdf`, `240208 Extra Räknestuga Na21.pdf`
 - Bild 5: Självbedöm – Avslut.
 
 Funktion: räknestuga och förberedelse inför veckokoll/Andra chansen, inte en ny ämnesgenomgång. Inga påhittade provuppgifter eller gamla datum. Filmens instruktion att arbeta klart i Impuls och sedan i Kunskapsmatrisen bevaras. Status: utkast, browser-QA återstår.
+
+
+## Riktad slutgranskning 2026-12-01
+Elevtexter rensade från källnotiser; repetitionslänkar och uppgiftsnummer bevarade. Veckokoll förblir ett separat bedömningstillfälle. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterad källgranskning bibehålls. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.

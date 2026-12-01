@@ -11,3 +11,7 @@ Underlag: `Original-PDF/Kap 5 mind map och grupparbetesområden Na23.pdf`, båda
 | Samtidigt arbete med Andra chansen | Bild 6 | Bevarat utan inaktuella datum |
 
 Tre individuellt kontrollerbara mål på bild 2 följs upp på bild 6. Status: källgranskat grupparbetsupplägg; aktuellt kapitel 5-bokunderlag saknas, så sidintervallen anges uttryckligen som original-PDF:ens hänvisningar. Browser-QA återstår.
+
+
+## Riktad slutgranskning 2026-12-01
+Interna källnotiser borttagna; sju ämnesområden och redovisningsform oförändrade. STOPP: bokens kapitel 5 saknas fortfarande; sidintervallen måste verifieras före publicering. Browser-QA återstår.
