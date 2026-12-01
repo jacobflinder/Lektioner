@@ -43,3 +43,20 @@ Lärarbeslut: etablerad metodstandard, med tidigare original som norm. 261006-PD
 | Individuell slutkontroll | Bild 10, tre frågor som prövar de tre målen |
 
 Bokens exempel återges inte med samma tal. Den tidigare extra differenskvotsbilden utgår ur detta repetitionspass; derivatans definition finns i föregående lektion. Browser-QA i fyra skärmstorlekar är ett obligatoriskt steg före sammanslagning. Kapitelindex ändras enbart för detta pass. Planeringen lämnas orörd.
+
+## Derivatan av potensfunktioner · s. 104–106
+
+221005 Derivatan av potensfunktioner Na21a.pdf, s. 1–4, och aktuell lärobok s. 104–106. Originalets konjugatbevis, ordning, numeriska deriveringsmetoder och grafiska representation är styrande; egna exempel enligt projektbeslut.
+
+| Moment | Webb |
+| --- | --- |
+| Repetition av konstant faktor och potensregel för heltal | Bild 1 |
+| Differenskvoten, konjugatförlängning, h-förkortning före gränsvärdet | Bild 2; exakt originalordning, både bråk och negativ exponent |
+| Allmän potensregel för reella exponenter och x > 0, jämförelse med rotbeviset | Bild 3–4 |
+| Negativa och brutna exponenter | Bild 5–7, omskrivning före derivering |
+| Ändringskvot, två derivatavärden och intervall för givna lutningar | Bild 8, korrekta separata frågor och en beräknad sekant- och tangentfigur |
+| Definition med kvadratisk funktion och konstant faktor, samt linjär funktion | Bild 9–10, egna tal, samtliga avgörande mellanled från s. 3–4 |
+| Bokarbete | Bild 11; s. 106: 2234–2239, 2240–2243, 2244–2246, minst två hela nivåer |
+| Självständig slutkontroll | Bild 12 |
+
+S. 2 i originalet har ändrad frågeställning; webbens ändringskvot över ett intervall, derivatans värden och intervall där derivatan ligger mellan givna tal skiljs matematiskt åt. Mindmap och instruktionsfilm utgår. 12 bilder för att bevara de två tidigare definitionsberäkningarna. Ingen transkription tillgänglig; PDF:s handskrivna beräkningar läsbara. Planeringen lämnas orörd.
