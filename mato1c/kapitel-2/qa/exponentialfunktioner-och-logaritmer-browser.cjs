@@ -38,9 +38,18 @@ const lessons = [['exponentialfunktioner-och-logaritmer', 13]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
+          assert.equal(await slide.locator('.eq:not(:has(> math))').count(), 0, 'Each formula must have native MathML');
+          assert.equal(await slide.locator('sup, sub, .frac').count(), 0, 'No imitation math');
+          if (i === 2) {
+            assert.equal(await slide.locator('math[aria-label="f(x)=C·e^kx"]').count(), 1);
+            assert.equal(await slide.locator('math[aria-label="f′(x)=C·k·e^kx"]').count(), 1);
+            assert.equal(await slide.locator('math[aria-label="f′(x)=C·k·e^kx"] msup').count(), 2);
+            assert.equal(await slide.locator('math[aria-label="g′(x)=(−2)·(−1)·e^−x"]').count(), 1);
+          }
+          if (i === 4 || i === 5 || i === 9) assert(await slide.locator('math mfrac').count() > 0);
           if (i === 1 || i === 3) assert(await slide.locator('.reveal-graph').isVisible());
           if (i === 4) assert.match(content, /0,347/);
-          if (i === 7) assert.match(content, /2 ln 3/);
+          if (i === 7) assert(await slide.locator('math').evaluateAll(nodes => nodes.some(el => el.getAttribute('aria-label').includes('2·ln 3·3^2x'))));
           if (i === 8) assert.match(content, /0,9608/);
           if (i === 10) assert.match(content, /317\. Ma3c \.\.\. Derivata 10 \.\.\. Talet e mm \.\.\. SOC-36060013/);
           if (i === 11) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2317–2326','2327–2335','2336–2338','2343–2352','2353–2357','2358–2360','2363–2370','2371–2379','2380–2381']);
@@ -48,7 +57,7 @@ const lessons = [['exponentialfunktioner-och-logaritmer', 13]];
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl')];
+            const elements = [...slide.querySelectorAll('.eq, math, dl')].filter(el => el.getClientRects().length);
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {
