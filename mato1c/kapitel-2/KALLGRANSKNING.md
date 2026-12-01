@@ -27,3 +27,19 @@ Den äldre originallektionen tog även upp derivatans introduktion i samma pass.
 | Originalets senare numeriska metoder och formell definition | Behandlas i följande separata pass enligt årets planering. |
 | Mindmap och förberedelsefilmer | Ämnesinnehållet finns i webblektionen. Separat mindmap och icke-demofilmer utgår enligt lärarens senare beslut. |
 | Bokarbete och slutkontroll | Bild 7–9. Samtliga uppgifter i nivå 1 (2120–2127) och nivå 2 (2128–2133) på s. 83–85. Bild 8 kopplar uppgifter till målen. |
+
+## Mer om derivatan av polynomfunktioner · s. 99–100
+
+Lärarbeslut: etablerad metodstandard, med tidigare original som norm. 261006-PDF är jämförelsematerial. Källgranskning: 261006 s. 1, aktuella boksidor 99–100, tidigare termvisa deriveringsmetoder i 221005 och 221006. Ingen separat mindmap eller förberedelsefilm, inget Socrative i jämförelselektionen.
+
+| Moment | Webb |
+| --- | --- |
+| Konstant, faktor, termvis derivering | Bild 1–2, bevarad metod och egna exempel |
+| Utveckling av parenteser före derivering | Bild 3–4 och 8, alla betydelsebärande led |
+| Olika skrivsätt, beräkning av derivatans värde | Bild 5, egna tal, samma beräkningsordning |
+| Derivatan noll, horisontell tangent, punktens koordinater | Bild 6, exakt beräknad parabel och tangent som visas först vid återkoppling |
+| Bråkkoefficienter och konstant parameter | Bild 7, dela upp i termer, derivera, förenkla |
+| Bokarbete | Bild 9, s. 100 nivå 1 2219–2223, nivå 2 2224–2228, nivå 3 2229–2231. Alla uppgifter på minst två hela nivåer. |
+| Individuell slutkontroll | Bild 10, tre frågor som prövar de tre målen |
+
+Bokens exempel återges inte med samma tal. Den tidigare extra differenskvotsbilden utgår ur detta repetitionspass; derivatans definition finns i föregående lektion. Browser-QA i fyra skärmstorlekar är ett obligatoriskt steg före sammanslagning. Kapitelindex ändras enbart för detta pass. Planeringen lämnas orörd.
