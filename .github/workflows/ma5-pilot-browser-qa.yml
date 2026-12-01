@@ -1,0 +1,36 @@
+name: Ma5 pilot browser QA
+on:
+  push:
+    paths:
+      - 'ma5/**'
+      - '.github/workflows/ma5-pilot-browser-qa.yml'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/**'
+      - 'ma4/kapitel-1/assets/practice.*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ma5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start site
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma5-http.log 2>&1 &
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma5/kapitel-1/ > /dev/null
+      - name: Check seven lesson drafts
+        run: node ma5/kapitel-1/qa/pilot.cjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ma5-pilot-screenshots
+          path: /tmp/ma5-pilot-qa
