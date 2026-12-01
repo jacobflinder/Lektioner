@@ -6,6 +6,17 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const html=path.resolve(__dirname,'../interferens-spalt-gitter/index.html');
 const url=process.env.QA_URL||pathToFileURL(html).href;
+// Käll- och bygganteckningar hör hemma i QA-dokumentation, inte i elevbilderna.
+for(const file of [html,path.resolve(__dirname,'../elektromagnetiska-vagor/index.html')]){
+ const markup=fs.readFileSync(file,'utf8')
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'')
+  .replace(/<!--[\s\S]*?-->/g,'');
+ assert.doesNotMatch(markup,/\b(?:Jacobs|originaldemo|originalexemplen|originalets ordning)\b/i,
+  'Intern käll- eller författarnotis i elevmaterial: '+path.basename(path.dirname(file)));
+}
+assert.match(fs.readFileSync(html,'utf8'),/SOC-38484959/);
+assert.match(fs.readFileSync(html,'utf8'),/https:\/\/youtu\.be\/wEeBNXoy29c/);
 const out=process.env.QA_OUTPUT||path.resolve(process.cwd(),'fy2-kap4-interferens-qa');
 fs.mkdirSync(out,{recursive:true});
 const report=[];

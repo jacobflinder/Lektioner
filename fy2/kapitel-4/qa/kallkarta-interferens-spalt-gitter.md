@@ -43,3 +43,10 @@
 - [x] Samtliga reglage, uträkningar, navigering, återställning, återkoppling och mobil-/projektorvisning testade i GitHub Actions (lyckad körning 46688870175, 390/768/1280/1920 px).
 - [x] Original-kartans varje rad avstämd efter produktion och visuell kontroll av alla tio slides.
 - [x] Osäkerheten kring Socrative är undanröjd enligt lärarens uttryckliga beslut; ny publiceringskontroll efter denna ändring.
+
+## Eftergranskning av elevspråket, 1 december 2026
+
+- Lektion 2 bild 1, 6, 7, 8 och 10: sju formuleringar som hänvisade till originalet/Jacob togs bort eller byttes till elevnära rubriker. Demolänken, uppgifterna och samtliga lösningsled behölls.
+- Lektion 2 bild 3 och 5: tekniska figurreservationer kortades till tydliga förklaringar av vad skisserna faktiskt visar. Introduktionsordning, simulering och resultat är oförändrade.
+- Lektion 1 bild 2 och 4: överflödig pennliknelsekommentar ströks, och vågmodellens begränsning formulerades kortare med bevarad information om vinkelrätt infall, ungefärliga brytningsindex och att reflektion inte visas.
+- Automatiskt elevspråkstest tillagt för båda lektionerna, utöver befintliga interaktions- och viewporttester.
