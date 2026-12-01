@@ -27,6 +27,7 @@ const { chromium } = require('playwright');
         const slide = page.locator('.slide:not([hidden])');
         assert.equal(await slide.count(), 1);
         assert.equal(await page.locator('#progress').textContent(), `${index + 1} / 8`);
+        await page.screenshot({ path: `${output}/${viewport.width}-${index + 1}-fraga.png`, fullPage: true });
         for (const detail of await slide.locator('details').all()) {
           assert.equal(await detail.getAttribute('open'), null);
           await detail.locator('summary').click();
@@ -44,7 +45,7 @@ const { chromium } = require('playwright');
         assert(geometry.documentWidth <= viewport.width + 1, `Horizontal overflow on slide ${index + 1} at ${viewport.width}px`);
         assert(geometry.mathFits, `Math outside slide ${index + 1} at ${viewport.width}px`);
         assert(geometry.figureFits, `Figure/table outside slide ${index + 1} at ${viewport.width}px`);
-        await page.screenshot({ path: `${output}/${viewport.width}-${index + 1}.png`, fullPage: true });
+        await page.screenshot({ path: `${output}/${viewport.width}-${index + 1}-aterkoppling.png`, fullPage: true });
       }
       await page.locator('#jump').selectOption('0');
       assert.equal(await page.locator('details[open]').count(), 0);
