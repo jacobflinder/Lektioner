@@ -1,0 +1,58 @@
+(()=>{
+ const descriptions={
+  'brytningslagen':['Förutsäg: när infallsvinkeln ökar, vad händer med brytningsvinkeln i glas?','Infallsvinkel i','0','65','35','°'],
+  'temperaturstralning':['Förutsäg: var hamnar våglängden vid kurvans maximum när T ökar?','Temperatur T','3000','7000','4500',' K'],
+  'fotoelektrisk-effekt':['Förutsäg: vid vilken våglängd slutar elektroner lämna modellmetallen?','Våglängd λ','300','750','650',' nm'],
+  'compton-parbildning-annihilation':['Förutsäg: vad händer med fotonens energi när den sprids mot en elektron?','Spridningsvinkel','30','150','80','°'],
+  'rontgen':['Förutsäg: hur ändras kortaste våglängden när spänningen ökar?','Spänning U','20','100','33',' kV'],
+  'partiklars-vagegenskaper':['Förutsäg: hur ändras elektronens de Broglie-våglängd när hastigheten ökar?','Elektronens fart','1','10','3',' · 10⁶ m/s'],
+  'atomens-elektronstruktur':['Förutsäg: vilken foton får du när väte går från n till n = 2?','Övre nivå n','3','6','3',''],
+  'kvanttal-pauliprincipen':['Förutsäg: hur många elektroner ryms i samma orbital?','Försök lägga in elektroner','0','3','1','']};
+ const ns='http://www.w3.org/2000/svg';const svg=(body)=>`<svg class="stage" viewBox="0 0 800 260" role="img" aria-label="Reglerbar schematisk fysikmodell">${body}</svg>`;
+ const fmt=n=>n.toFixed(2).replace('.',',');
+ for(const root of document.querySelectorAll('.model')){
+  const type=root.dataset.model,d=descriptions[type];if(!d)continue;
+  root.innerHTML=`<div class="spaced"><p class="question">${d[0]}</p><label class="controls">${d[1]}: <output></output><input type="range" min="${d[2]}" max="${d[3]}" value="${d[4]}" step="1"></label><div class="picture"></div><button class="model-answer" aria-expanded="false">Visa återkoppling</button><p class="card reveal model-result" aria-live="polite"></p></div>`;
+  const input=root.querySelector('input'),out=root.querySelector('output'),picture=root.querySelector('.picture'),result=root.querySelector('.model-result'),button=root.querySelector('button');let revealed=false;
+  function draw(){const v=+input.value;out.textContent=v+d[5];let body='',answer='';
+   if(type==='brytningslagen'){
+    const b=Math.asin(Math.sin(v*Math.PI/180)/1.50)*180/Math.PI,x=400-115*Math.tan(v*Math.PI/180),z=400+115*Math.tan(b*Math.PI/180);
+    body=`<path d="M45 130H755M400 15V245" stroke="#8da9c0" stroke-width="2"/><path d="M${x} 15L400 130L${z} 245" fill="none" stroke="#ffd184" stroke-width="4"/><text x="80" y="60" fill="white">luft n₁ = 1,00</text><text x="80" y="210" fill="white">glas n₂ = 1,50</text><text x="415" y="58" fill="white">normal</text>`;
+    answer=`n₁ sin i = n₂ sin b. För i = ${v}° är b ≈ ${fmt(b)}°. Strålen bryts mot normalen (b &lt; i).`;
+   }else if(type==='temperaturstralning'){
+    const peak=2.898e6/v,x=80+(peak-350)/650*630;
+    const h=6.62607015e-34,c=299792458,k=1.380649e-23;
+    const B=nm=>{let m=nm*1e-9;return 1/(Math.pow(m,5)*Math.expm1(h*c/(m*k*v)))};
+    const max=B(peak),pts=[];for(let nm=350;nm<=1000;nm+=5)pts.push(`${80+(nm-350)/650*630},${190-143*B(nm)/max}`);
+    body=`<path d="M80 190H720" stroke="#a5bad0" stroke-width="2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="4"/><path d="M${x} 35V190" stroke="#ffd184" stroke-width="3" stroke-dasharray="7 7"/><text x="80" y="230" fill="white">350 nm</text><text x="610" y="230" fill="white">1000 nm</text><text x="${Math.min(x+15,580)}" y="70" fill="#ffda92">λₘₐₓ</text><text x="90" y="28" fill="white">normaliserad profil</text>`;
+    answer=`Wiens lag: λₘₐₓ T = 2,898 · 10⁻³ m·K. Vid ${v} K är λₘₐₓ ≈ ${Math.round(peak)} nm. Varmare ger kortare λₘₐₓ.`;
+   }else if(type==='fotoelektrisk-effekt'){
+    const energy=1240/v,kin=Math.max(0,energy-2),emit=energy>=2;
+    body=`<path d="M360 75V195" stroke="#95dfe5" stroke-width="13"/><path d="M80 130H330" stroke="#ffd184" stroke-width="4"/><text x="85" y="92" fill="white">foton</text><text x="350" y="226" fill="white">modellmetall, W = 2,0 eV</text>${emit?'<circle cx="555" cy="130" r="10" fill="#91e7ee"/><text x="530" y="92" fill="white">e⁻</text>':''}`;
+    answer=emit?`E = hc/λ ≈ ${fmt(energy)} eV. Eₖ,max = E − W ≈ ${fmt(kin)} eV: elektroner kan lämna metallen.`:`E ≈ ${fmt(energy)} eV &lt; W = 2,0 eV: ingen fotoemission. Tröskelvåglängden i denna idealiserade modell är 620 nm.`;
+   }else if(type==='compton-parbildning-annihilation'){
+    const rad=v*Math.PI/180,x=390+160*Math.cos(rad),y=130-160*Math.sin(rad);
+    body=`<path d="M60 130H390" stroke="#ffd184" stroke-width="4"/><circle cx="390" cy="130" r="10" fill="#8fe0ea"/><path d="M390 130L${x} ${y}" stroke="#ffd184" stroke-width="4"/><path d="M390 130L590 205" stroke="#8fe0ea" stroke-width="4"/><text x="90" y="100" fill="white">foton före</text><text x="${x>390?Math.min(x+10,620):Math.max(x-110,100)}" y="${Math.max(y-10,25)}" fill="white">foton efter</text><text x="540" y="240" fill="white">elektron</text>`;
+    answer='Den spridda fotonen överför energi och rörelsemängd till elektronen: f₂ &lt; f₁ och λ₂ &gt; λ₁. Rörelsemängd är en vektor; bilden är schematisk.';
+   }else if(type==='rontgen'){
+    const lam=1.23984/v;
+    body=`<path d="M80 135H400" stroke="#94dce7" stroke-width="4"/><path d="M410 45V220" stroke="#ffe0a2" stroke-width="14"/><path d="M430 130L650 60M430 130L650 190" stroke="#ffd184" stroke-width="3"/><text x="90" y="105" fill="white">e⁻, eU</text><text x="385" y="35" fill="white">anod</text><text x="580" y="235" fill="white">fotoner</text>`;
+    answer=`eU = hc/λₘᵢₙ. Vid ${v} kV är λₘᵢₙ ≈ ${fmt(lam)} nm. Högre U ger kortare gränsvåglängd.`;
+   }else if(type==='partiklars-vagegenskaper'){
+    const lam=6.62607015e-34/(9.1093837e-31*v*1e6)*1e9,period=Math.max(26,Math.min(190,190*lam/.73)),points=[];
+    for(let x=45;x<=750;x+=3)points.push(`${x},${130-48*Math.sin((x-45)*2*Math.PI/period)}`);
+    body=`<polyline points="${points.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="4"/><text x="55" y="220" fill="white">schematisk våg vid samma längdskala</text>`;
+    answer=`p = mv och λ = h/p = h/(mv). Vid ${v} · 10⁶ m/s är λ ≈ ${fmt(lam)} nm (icke-relativistiskt).`;
+   }else if(type==='atomens-elektronstruktur'){
+    const delta=13.6*(1/4-1/(v*v)),lam=1239.841984/delta;
+    body=`<path d="M140 195H650M140 65H650" stroke="#91dce7" stroke-width="3"/><path d="M450 70V190" stroke="#ffd184" stroke-width="5"/><text x="160" y="55" fill="white">n = ${v}</text><text x="160" y="185" fill="white">n = 2</text><text x="470" y="130" fill="white">foton ut</text>`;
+    answer=`Eₙ = −13,6 eV/n². ΔE = E${v} − E₂ ≈ ${fmt(delta)} eV och λ = hc/ΔE ≈ ${Math.round(lam)} nm.`;
+   }else if(type==='kvanttal-pauliprincipen'){
+    body=`<rect x="300" y="55" width="200" height="155" fill="none" stroke="#9ce4ed" stroke-width="4"/><text x="345" y="155" fill="white" font-size="70">${v>=1?'↑':''}${v>=2?'↓':''}</text><text x="345" y="245" fill="white">en orbital</text>`;
+    answer=v===3?'En tredje elektron får inte samma orbital: de två möjliga spinnvärdena är upptagna.':`${v} elektron${v===1?'':'er'} visade. Högst två i samma orbital, med olika spinn; två elektroner får inte samma fyra kvanttal.`;
+   }
+   picture.innerHTML=svg(body);if(revealed)result.innerHTML=answer;
+  }
+  input.addEventListener('input',draw);button.onclick=()=>{revealed=!revealed;result.classList.toggle('show',revealed);button.setAttribute('aria-expanded',String(revealed));button.textContent=revealed?'Dölj återkoppling':'Visa återkoppling';draw()};draw();
+ }
+})();
