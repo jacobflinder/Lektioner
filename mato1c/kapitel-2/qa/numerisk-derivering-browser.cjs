@@ -58,6 +58,11 @@ const { chromium } = require('playwright');
       assert.deepEqual(await page.locator('.slide:not([hidden]) dd').allTextContents(), ['2137–2142', '2143–2146', '2147']);
       await page.locator('#jump').selectOption('7');
       assert.match(await page.locator('.slide:not([hidden])').innerText(), /Utcheckning/);
+      await page.locator('#jump').selectOption('2');
+      await page.locator('.slide:not([hidden]) summary').click();
+      assert(await page.locator('.slide:not([hidden]) dd math').first().evaluate(element => parseFloat(getComputedStyle(element).fontSize) >= 25));
+      await page.locator('#jump').selectOption('3');
+      assert(await page.locator('.slide:not([hidden]) th').first().evaluate(element => parseFloat(getComputedStyle(element).paddingRight) >= 8));
       assert.deepEqual(errors, []);
       await page.close();
     }
