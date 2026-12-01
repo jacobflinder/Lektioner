@@ -24,7 +24,9 @@
     .intro{font-size:1.03rem;max-width:760px}
     .status{display:inline-flex;align-items:center;gap:7px;color:#0c594e;background:#e4f6ed;border:1px solid #9ed5be;border-radius:20px;padding:4px 11px;font-size:.82rem;font-weight:750;margin:7px 0 0}
     main{padding-block:26px 56px}
-    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:25px}
+    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;margin-bottom:25px}
+    .overview>.panel:nth-child(2){grid-column:2;grid-row:1 / 3}
+    .overview>.instruction{grid-column:1;grid-row:2;margin-bottom:0}
     .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #17314908}
     .panel .eyebrow{color:var(--teal);margin:0 0 8px}
     .panel h2{margin:0 0 8px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.25}
@@ -81,7 +83,7 @@
     .building{display:inline-block;border:1px solid #c8d7e2;background:#f0f4f7;color:#486777;border-radius:7px;padding:3px 9px;margin:7px 0 0;font-weight:750;font-size:.82rem}
     .source-note{font-size:.82rem!important;color:#5a7180!important;font-style:italic}
     .footnote{color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.6}
-    @media(max-width:850px){.overview{grid-template-columns:1fr}}
+    @media(max-width:850px){.overview{grid-template-columns:1fr}.overview>.panel:nth-child(2),.overview>.instruction{grid-column:auto;grid-row:auto}}
     @media(max-width:720px){.overview{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1060px)}.week summary{padding:15px;display:grid;grid-template-columns:auto 1fr auto;column-gap:9px}.week-number{min-width:0}.week-theme{grid-column:1 / 3}.current-pill{grid-row:1;grid-column:2;justify-self:start}.items{padding-inline:15px}.lesson{grid-template-columns:1fr;gap:1px}.date{padding:0}.panel{padding:19px}}
     @media(max-width:380px){.week summary{grid-template-columns:1fr auto}.current-pill{grid-row:2;grid-column:1;justify-self:start}.week-theme{grid-row:3;grid-column:1 / 3}.week summary::after{grid-column:2;grid-row:1}.quick-nav a,.quick-nav button{font-size:.85rem;padding:8px 10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -115,12 +117,12 @@
         </ol>
         <p class="assessment-note">Datum kan ändras – följ alltid lärarens senaste besked.</p>
       </section>
+      <section class="instruction" aria-label="Arbeta i boken">
+        <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
+        <p>Det du inte hinner på lektionen arbetar du vidare med hemma. Läxan ska vara klar före nästa lektion.</p>
+        <p class="small">Tryck på en lektionslänk för att öppna materialet. Där länken saknas står det <strong>Under uppbyggnad</strong>; bokarbetet ingår ändå i planeringen.</p>
+      </section>
     </div>
-    <section class="instruction" aria-label="Arbeta i boken">
-      <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
-      <p>Det du inte hinner på lektionen arbetar du vidare med hemma. Läxan ska vara klar före nästa lektion.</p>
-      <p class="small">Tryck på en lektionslänk för att öppna materialet. Där länken saknas står det <strong>Under uppbyggnad</strong>; bokarbetet ingår ändå i planeringen.</p>
-    </section>
     <div class="section-heading">
       <h2 id="weeks-title">Vecka för vecka</h2>
       <p>Tryck på en vecka för att visa eller dölja lektionerna.</p>

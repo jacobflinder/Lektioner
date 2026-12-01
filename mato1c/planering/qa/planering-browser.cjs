@@ -28,6 +28,7 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(res.status(), 200, 'Planning page must load');
       assert.equal(await page.locator('.week').count(), data.weeks.length);
       assert.equal(await page.locator('.lesson').count(), data.weeks.reduce((sum,w)=>sum+w.items.length,0));
+      assert.equal(await page.locator('.overview > .instruction').count(), 1, 'Bookwork stays visible beside the exam overview');
       assert.equal(await page.locator('.lesson .building').count(), 0);
       assert.equal(await page.locator('.links a').count(), 50);
       assert.equal(await page.getByText('Uppgiftsnummer meddelas', {exact:false}).count(), 0);
