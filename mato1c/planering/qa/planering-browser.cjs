@@ -34,13 +34,13 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(await page.locator('#v2026-41 .lesson').count(), 3);
       const independent = page.locator('#v2026-41 .lesson').filter({ hasText: 'Tangenter och derivata' });
       assert.equal(await independent.count(), 1);
-      assert.match(await independent.innerText(), /fre 9 okt/i);
-      assert.match(await independent.innerText(), /107–109/);
-      assert.match(await independent.innerText(), /Under uppbyggnad/);
+      assert.match(await independent.textContent(), /fre 9 okt/i);
+      assert.match(await independent.textContent(), /107–109/);
+      assert.match(await independent.textContent(), /Under uppbyggnad/);
       assert.equal(await page.locator('#v2026-42 .lesson').count(), 2, '13 October is one lesson with three subtopics');
       assert.equal(await page.locator('#v2026-37 .lesson').count(), 3, '8 September is one combined lesson');
       assert.equal(await page.locator('#v2026-37 .lesson').first().locator('.links a').count(), 2);
-      assert.equal(await page.locator('#v2026-38 .assessment h3').innerText(), 'Gruppkoll');
+      assert.equal(await page.locator('#v2026-38 .assessment h3').textContent(), 'Gruppkoll');
 
       await page.locator('#toggle-all').click();
       assert.equal(await page.locator('.week[open]').count(), data.weeks.length);
