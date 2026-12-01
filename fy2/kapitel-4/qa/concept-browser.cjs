@@ -29,10 +29,11 @@ const expected=Number(process.env.SLIDE_COUNT||12);
    }
    const model=page.locator('.slide.active .model');
    if(await model.count()){
-    await model.locator('input').fill(slug==='temperaturstralning'?'6000':'50');
+    await model.locator('input').fill(slug==='temperaturstralning'?'6000':slug==='fotoelektrisk-effekt'?'500':'50');
     await model.locator('button').click();
     const result=await model.locator('.model-result').innerText();
     if(slug==='temperaturstralning'&&!result.includes('483 nm'))throw Error(`Wien-modellen fel: ${result}`);
+    if(slug==='fotoelektrisk-effekt'&&(!result.includes('2,48 eV')||!result.includes('0,48 eV')))throw Error(`Fotoeffektmodellen fel: ${result}`);
     await page.screenshot({path:`${output}/${w}x${h}-modell-svar.png`});
    }
   }

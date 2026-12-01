@@ -28,8 +28,8 @@
     answer=`Wiens lag: λₘₐₓ T = 2,898 · 10⁻³ m·K. Vid ${v} K är λₘₐₓ ≈ ${Math.round(peak)} nm. Varmare ger kortare λₘₐₓ.`;
    }else if(type==='fotoelektrisk-effekt'){
     const energy=1240/v,kin=Math.max(0,energy-2),emit=energy>=2;
-    body=`<path d="M360 75V195" stroke="#95dfe5" stroke-width="13"/><path d="M80 130H330" stroke="#ffd184" stroke-width="4"/><text x="85" y="92" fill="white">foton</text><text x="350" y="226" fill="white">modellmetall, W = 2,0 eV</text>${emit?'<circle cx="555" cy="130" r="10" fill="#91e7ee"/><text x="530" y="92" fill="white">e⁻</text>':''}`;
-    answer=emit?`E = hc/λ ≈ ${fmt(energy)} eV. Eₖ,max = E − W ≈ ${fmt(kin)} eV: elektroner kan lämna metallen.`:`E ≈ ${fmt(energy)} eV &lt; W = 2,0 eV: ingen fotoemission. Tröskelvåglängden i denna idealiserade modell är 620 nm.`;
+    body=`<path d="M360 75V195" stroke="#95dfe5" stroke-width="13"/><path d="M80 130H330" stroke="#ffd184" stroke-width="4"/><text x="85" y="92" fill="white">foton</text><text x="350" y="226" fill="white">modellmetall, Wᵤ = 2,0 eV</text>${emit?'<circle cx="555" cy="130" r="10" fill="#91e7ee"/><text x="530" y="92" fill="white">e⁻</text>':''}`;
+    answer=emit?`Wᵢₙ = hc/λ ≈ ${fmt(energy)} eV. Wₖ,max = Wᵢₙ − Wᵤ ≈ ${fmt(kin)} eV: elektroner kan lämna metallen.`:`Wᵢₙ ≈ ${fmt(energy)} eV &lt; Wᵤ = 2,0 eV: ingen fotoemission. Tröskelvåglängden i denna idealiserade modell är 620 nm.`;
    }else if(type==='compton-parbildning-annihilation'){
     const rad=v*Math.PI/180,x=390+160*Math.cos(rad),y=130-160*Math.sin(rad);
     body=`<path d="M60 130H390" stroke="#ffd184" stroke-width="4"/><circle cx="390" cy="130" r="10" fill="#8fe0ea"/><path d="M390 130L${x} ${y}" stroke="#ffd184" stroke-width="4"/><path d="M390 130L590 205" stroke="#8fe0ea" stroke-width="4"/><text x="90" y="100" fill="white">foton före</text><text x="${x>390?Math.min(x+10,620):Math.max(x-110,100)}" y="${Math.max(y-10,25)}" fill="white">foton efter</text><text x="540" y="240" fill="white">elektron</text>`;
