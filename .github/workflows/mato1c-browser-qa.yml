@@ -117,6 +117,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/deriveringsregler-browser.cjs
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/mer-om-polynom-browser.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/potensfunktioner-browser.cjs
       - name: Upload derivation rules images
         if: always()
         uses: actions/upload-artifact@v4
@@ -125,6 +126,7 @@ jobs:
           path: |
             mato1c-qa-screenshots/kapitel-2/deriveringsregler/
             mato1c-qa-screenshots/kapitel-2/mer-om-polynom/
+            mato1c-qa-screenshots/kapitel-2/potensfunktioner/
           retention-days: 7
 
   classroom-and-repetition:
