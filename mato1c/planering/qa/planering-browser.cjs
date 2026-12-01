@@ -25,7 +25,9 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(res.status(), 200, 'Planning page must load');
       assert.equal(await page.locator('.week').count(), data.weeks.length);
       assert.equal(await page.locator('.lesson').count(), data.weeks.reduce((sum,w)=>sum+w.items.length,0));
-      assert.equal(await page.locator('.lesson .building').count(), 7);
+      assert.equal(await page.locator('.lesson .building').count(), 0);
+      assert.equal(await page.locator('.links a').count(), 50);
+      assert.equal(await page.getByText('Uppgiftsnummer meddelas', {exact:false}).count(), 0);
       assert.equal(await page.locator('.links a').count(), data.weeks.flatMap(w=>w.items).reduce((sum,i)=>sum+(i.links?.length||0),0));
       for(const w of data.weeks) for(const [idx,item] of w.items.entries()){
         const row=page.locator(`#pass-${w.year}-${w.week}-${idx+1}`);
@@ -42,7 +44,8 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(await independent.count(), 1);
       assert.match(await independent.textContent(), /fre 9 okt/i);
       assert.match(await independent.textContent(), /107–109/);
-      assert.match(await independent.textContent(), /Under uppbyggnad/);
+      assert.match(await independent.textContent(), /2249–2256[\s\S]*2257–2259[\s\S]*2260–2262/);
+      assert.equal(await independent.locator('.links a').getAttribute('href'), '../kapitel-2/tangenter-och-derivata/');
       assert.equal(await page.locator('#v2026-42 .lesson').count(), 2, '13 October is one lesson with three subtopics');
       assert.equal(await page.locator('#v2026-37 .lesson').count(), 3, '8 September is one combined lesson');
       assert.equal(await page.locator('#v2026-37 .lesson').first().locator('.links a').count(), 2);
@@ -69,6 +72,10 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
     const request = await browser.newPage();
     const realLesson = await request.goto(`${baseURL}/mato1c/kapitel-3/primitiva-funktioner/`);
     assert.equal(realLesson.status(), 200, 'Linked lesson should be published at its target path');
+    for(const href of ["kapitel-2/derivatans-definition/","kapitel-2/deriveringsregler/","kapitel-2/mer-om-polynom/","kapitel-2/potensfunktioner/","kapitel-2/tangenter-och-derivata/","kapitel-2/exponentialfunktioner-och-logaritmer/","kapitel-2/tillampningar/"]) {
+      const result = await request.goto(`${baseURL}/mato1c/${href}`);
+      assert.equal(result.status(), 200, `New planning link must load: ${href}`);
+    }
     await request.close();
     console.log('Ma3c planning QA passed at 390, 768, 1280 and 1920 px.');
   } finally {
