@@ -1,0 +1,241 @@
+:root {
+  color-scheme: light;
+  --ink: #172338;
+  --muted: #4c5e75;
+  --link: #205fa9;
+  --border: #d7e2ee;
+  --background: #f5f7fb;
+  --panel: #fff;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.17em;
+}
+
+a:hover {
+  color: #15467f;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 2.5rem, 66rem);
+  margin-inline: auto;
+}
+
+.intro {
+  background: #eaf1fa;
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.75rem 2rem;
+}
+
+.back {
+  font-size: 0.9375rem;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: clamp(1.9rem, 4.3vw, 3rem);
+}
+
+.class {
+  margin-block: 0 0.75rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.book-instructions {
+  max-width: 65ch;
+  margin-block: 0 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font-weight: 650;
+}
+
+.term {
+  margin-block: 2.25rem;
+}
+
+.term + .term {
+  border-top: 1px solid var(--border);
+  padding-top: 2.25rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-block: 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-block: 1.75rem 0.75rem;
+}
+
+h4 {
+  margin: 0;
+  padding: 0.625rem 0.95rem;
+  background: #eaf1fa;
+  font-size: 1rem;
+}
+
+[id] {
+  scroll-margin-top: 1rem;
+}
+
+.section-note {
+  margin-block: 0 0.875rem;
+  color: var(--muted);
+}
+
+.week {
+  margin-bottom: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  overflow: clip;
+}
+
+.week ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.week li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) minmax(10rem, 16rem);
+  align-items: start;
+  gap: 0.25rem 0.85rem;
+  padding: 0.75rem 0.95rem;
+}
+
+.week li + li {
+  border-top: 1px solid var(--border);
+}
+
+.topic, .book {
+  overflow-wrap: anywhere;
+}
+
+.topic strong {
+  font-weight: 670;
+}
+
+.day, .note, .book {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.day {
+  font-weight: 650;
+}
+
+.day time {
+  display: block;
+  font-weight: 400;
+}
+
+.note, .book span {
+  display: block;
+}
+
+.extra {
+  background: #fff7e4;
+}
+
+.prov {
+  background: #edf5ff;
+}
+
+footer {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 44rem) {
+  .week li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .book {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 25rem) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .week li {
+    grid-template-columns: 1fr;
+  }
+
+  .day:empty {
+    display: none;
+  }
+
+  .day time {
+    display: inline;
+    margin-left: 0.25rem;
+  }
+
+  .book {
+    grid-column: auto;
+  }
+}
+
+@media print {
+  :root, .intro, h4, .extra, .prov {
+    background: #fff;
+    color: #000;
+  }
+
+  nav, .back, footer {
+    display: none;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .week {
+    break-inside: avoid;
+  }
+
+  h2, h3 {
+    break-after: avoid;
+  }
+}

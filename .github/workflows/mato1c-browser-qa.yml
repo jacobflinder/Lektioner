@@ -10,6 +10,90 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  course-planning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify schedule data and browser layout
+        run: |
+          node mato1c/planering/build.cjs
+          git diff --exit-code -- mato1c/planering/index.html
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-planering-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/planering/ >/dev/null && break; sleep 1; done
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/planering/qa/planering-browser.cjs
+      - name: Upload planning screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ma3c-course-planning-visual-review
+          path: mato1c-qa-screenshots/planering/
+          retention-days: 7
+
+  numerical-derivative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render numerical differentiation in four widths
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-numerical-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/numerisk-derivering-browser.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/derivatans-definition-browser.cjs
+      - name: Upload numerical differentiation images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ma3c-numerical-derivative-images
+          path: mato1c-qa-screenshots/kapitel-2/numerisk-derivering/
+          retention-days: 7
+
+  derivative-definition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render derivative definition in four widths
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-definition-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/derivatans-definition-browser.cjs
+      - name: Upload derivative definition images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ma3c-derivative-definition-images
+          path: mato1c-qa-screenshots/kapitel-2/derivatans-definition/
+          retention-days: 7
+
   classroom-and-repetition:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -33,6 +117,8 @@ jobs:
       - name: Verify navigation, interactivity, responsivity and screenshots
         run: |
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-1/qa.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/numerisk-derivering-browser.cjs
           node mato1c/kapitel-4/qa/source-fidelity.cjs
           node mato1c/kapitel-4/qa/next-three-fidelity.cjs
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-4/qa/chapter4-browser.cjs

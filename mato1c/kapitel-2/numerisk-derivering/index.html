@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="sv">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numerisk derivering · Kapitel 2</title><link rel="stylesheet" href="../../kapitel-1/lektion.css"><script src="../../kapitel-1/lektion.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numerisk derivering · Kapitel 2</title><link rel="stylesheet" href="../../kapitel-1/lektion.css"><script src="../../kapitel-1/lektion.js" defer></script><style>
+table { width: min(100%, 34rem); border-collapse: collapse; margin: .8rem 0; }
+th, td { padding: .45rem .55rem; text-align: center; border-bottom: 1px solid #cbdce6; }
+th:first-child { text-align: left; }
+details dd { margin: .15rem 0 .6rem; }
+details dd math, details li math { display: inline-block; font-size: 1.6rem; margin: .2rem 0 .45rem; }
+.exit-chain { font-size: 1.35rem; }
+.exit-chain math { font-size: 1.8rem; vertical-align: middle; }
+</style></head>
 <body><header><a href="../">← Kapitel 2</a><span>Matematik – fortsättning, nivå 1c</span></header><main>
 <section class="slide">
 <h1>Numerisk derivering och digitala verktyg</h1>
@@ -24,14 +32,14 @@
 </section>
 <section class="slide">
 <h1>Kontrollera med digitalt verktyg</h1>
-<p>Använd <a href="https://www.geogebra.org/calculator">GeoGebra</a>. Skriv <code>f(x) = x^2</code> och sedan <code>f′(3)</code> med verktygets primtecken.</p><p class="fraga">Vilket värde visar verktyget? Jämför med de två framåtkvoterna.</p><details><summary>Visa återkoppling</summary><p>GeoGebra ger <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>. Med steget 0,01 ligger framåtkvoten närmare derivatan än med steget 0,1. En central differenskvot används för uppskattning. För att undersöka deriverbarhet i en skarv behöver du jämföra gränsvärdena från de två sidorna.</p></details><ul><li><a href="https://youtu.be/2bF4fWEC0XY">Derivera funktioner med GeoGebra</a></li><li><a href="https://youtu.be/ROgHTmB16uE">GeoGebra: tangenter, derivata och integraler</a></li></ul>
+<p>Använd <a href="https://www.geogebra.org/calculator">GeoGebra</a>. Skriv <code>f(x) = x^2</code> och sedan <code>f′(3)</code> med verktygets primtecken.</p><p class="fraga">Vilket värde visar verktyget? Jämför med de två framåtkvoterna.</p><details><summary>Visa återkoppling</summary><p>GeoGebra ger <math><mi>f</mi><mo>′</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></math>. Med steget 0,01 ligger framåtkvoten närmare derivatan än med steget 0,1. En central differenskvot används för uppskattning. För att undersöka deriverbarhet i en skarv behöver du jämföra gränsvärdena från de två sidorna.</p></details>
 </section>
 <section class="slide">
 <h1>Bokarbete</h1>
-<p>Gör samtliga uppgifter på minst två hela nivåer på s. 89.</p><dl><dt>Nivå 1</dt><dd>2137–2142</dd><dt>Nivå 2</dt><dd>2143–2146</dd><dt>Nivå 3</dt><dd>2147</dd></dl>
+<p>Gör samtliga uppgifter på minst två hela nivåer på s. 89.</p><dl><dt>Nivå 1</dt><dd>2137–2142</dd><dt>Nivå 2</dt><dd>2143–2146</dd><dt>Nivå 3</dt><dd>2147</dd></dl><p>Inför nästa lektion: inga nya uppgifter.</p>
 </section>
 <section class="slide">
 <h1>Utcheckning</h1>
-<ol><li>Du vill uppskatta derivatan vid 5 med steget 0,2. Vilka x-värden väljer du framåt, bakåt och centralt?</li><li>Anta att tabellen ger 12,1 vid 4,8 och 13,3 vid 5,2. Beräkna den centrala differenskvoten.</li><li>Hur kan du kontrollera ditt närmevärde i GeoGebra om funktionsuttrycket är känt?</li></ol><details><summary>Visa återkoppling</summary><ol><li>Framåt 5 och 5,2. Bakåt 4,8 och 5. Centralt 4,8 och 5,2.</li><li><math><mfrac><mrow><mn>13,3</mn><mo>−</mo><mn>12,1</mn></mrow><mrow><mn>5,2</mn><mo>−</mo><mn>4,8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,2</mn></mrow><mrow><mn>0,4</mn></mrow></mfrac><mo>=</mo><mn>3</mn></math></li><li>Mata in funktionen och läs av derivatavärdet vid 5.</li></ol></details>
+<ol><li>Du vill uppskatta derivatan vid 5 med steget 0,2. Vilka x-värden väljer du framåt, bakåt och centralt?</li><li>Anta att tabellen ger 12,1 vid 4,8 och 13,3 vid 5,2. Beräkna den centrala differenskvoten.</li><li>Hur kan du kontrollera ditt närmevärde i GeoGebra om funktionsuttrycket är känt?</li></ol><details><summary>Visa återkoppling</summary><ol><li>Framåt 5 och 5,2. Bakåt 4,8 och 5. Centralt 4,8 och 5,2.</li><li><div class="kedja exit-chain"><div><math><mfrac><mrow><mn>13,3</mn><mo>−</mo><mn>12,1</mn></mrow><mrow><mn>5,2</mn><mo>−</mo><mn>4,8</mn></mrow></mfrac></math></div><div>= <math><mfrac><mrow><mn>1,2</mn></mrow><mrow><mn>0,4</mn></mrow></mfrac></math></div><div>= 3</div></div></li><li>Mata in funktionen och läs av derivatavärdet vid 5.</li></ol></details>
 </section>
 </main><nav aria-label="Lektionsnavigation"><button id="prev" type="button">Föregående</button><span id="progress" aria-live="polite"></span><label for="jump">Gå till</label><select id="jump"></select><button id="next" type="button">Nästa bild</button></nav></body></html>
