@@ -1,0 +1,39 @@
+# Ma5 27 — pilot: källkarta och granskningsplan
+Status: påbörjat utkast, EJ slutgranskat eller publicerat. Källor: 2026-PDF:er (aktuella uppgifter), 2024-filmer/transkriberingar (metod). Videobilder ej verifierade; binomialsatsen saknar MP4 men har transkript. Källkartan måste kompletteras efter filmgranskning. P = planerat bevarande; D = planerad didaktisk förbättring; A = avvikelse eller tolkningsfråga, blockerar slutgodkännande tills hanterad.
+
+## Gemensamma krav
+AGENTS.md och granskning/figurer-interaktioner-instruktion.md gäller även denna pilot, med kursens egen norm. Tre kontrollerbara mål; startfråga; uppgift före facit; explicit tänketid; fullständig lösningskedja på samma bild som figur; definition före tillämpning; elevaktivitet med meningsfull återkoppling; inga nya Socrative-koder; inga parallella mindmaps. NOKflex: samtliga angivna uppgifter på minst 3 av 5 nivåer. Äldre filmers nummer ersätts av aktuella PDF-nummer. Lektionsfilmer är källor, inte elevaktiviteter. Fredagsmys i binomial-PDF behöver bedömas separat, ej en matematisk demo. Äldre prov-/gruppuppgifter och datum ska inte återanvändas som aktuella utan kontroll.
+
+## Forskningsgrund
+- IES, Organizing Instruction and Study to Improve Student Learning: https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published — återkallning, fördelad repetition, worked examples växlade med problemlösning, konkret–abstrakt representation.
+- Weinstein m.fl. (2018), Teaching the science of learning: https://doi.org/10.1186/s41235-017-0087-y — retrieval, spacing, interleaving, elaboration, concrete examples, dual coding.
+- Rittle-Johnson m.fl. (2017), Comparing multiple strategies: https://doi.org/10.1007/s11858-017-0853-9 — jämför metoder särskilt när åtminstone en metod behärskas; visuellt samordnad presentation.
+- Classroom meta-analysis (2026): https://doi.org/10.1007/s10648-026-10225-5 — effekter av repetition och blandning är kontextberoende; ska inte betraktas som garanti för lärande.
+Designbeslut: kort återkallning före lösning, tydlig lärarmodell, därefter minskat stöd; interaktiva modeller ska ändra just den matematiskt relevanta variabeln. Figurer visar inte uppgiftens svar i förväg. Effekt på faktiska elever behöver prövas separat.
+
+## 1 Introduktion
+P: sannolikhetsrepetition Ma1c; diskret kontra kontinuerligt (äpplen, styckpris/kg); 20 elever/54 platser, välj platser och fördela elever, lämnas som framtida fråga; kursens inriktning och inlärningsfokus; KM Q7ZET1; nästa lådprincipen https://nokflex.nok.se/3340/genomgang/3365. D: kort förkunskapskontroll om utfall och sannolikhet; fysisk elevfråga om sittplatser. A: aktuell giltighet av KM-kod och veckokollsplan inte verifierad; inga gamla bedömningsdatum kopieras.
+
+## 2 Lådprincipen
+P: poker 52·51·50·49·48/(5·4·3·2·1), sorteringar; båda satserna n+1 och n·k+1; 2 lådor/3 föremål; 10 personer/3 rutor, n=3, 10=3k+1, k=3; minst 4 personer i någon ruta, fördelning 4,3,3, fyra hörn och 2 m sida; gemensamma uppgifter och avslutning; 1101–1113; nästa https://nokflex.nok.se/3340/genomgang/3366. D: fördela föremål och förutsäg; separata stegen modell–beräkning–geometri. A: 2 m slutsats gäller kvadratiska rutor med idealiserade punktpersoner och balanserad fördelning; lådprincipen garanterar minst fyra, inte exakt fyra i godtycklig fördelning.
+
+## 3 Multiplikations- och additionsprincipen
+P: Logik/Panik med 4 byxor, 3 tröjor, 2 munspray; 4·3·2=24; PDF:s eller-fall 4·2·2 + 4·3·1 − 4·2·1 = 16+12−8=20; 20/24=5/6; Venndiagram. Film: och-fall 4·2·1=8, 8/24=1/3; båda antas likformiga. P: stödexempel 1132 binärt 256=2^8; 1123 priser 2·5−1=9 (fullständig boktext saknas); 1127b 17·15+9·13; 1128b 16·2+1=33; 1122b,c 5·3·4=60 och 5·3+5·4+3·4=47. 1114–1128; nästa https://nokflex.nok.se/3340/genomgang/3368. D: samma kläduppsättningar visas med markering av överlapp efter förutsägelse. A: filmens och och PDF:ens eller är olika villkor; inte ersätta varandra; använd båda med tydligt angivna villkor.
+
+## 4 Permutationer
+P: ordning/utan repetition; glasskulor som diskussionsfråga; 33!; 25 av 32 platser enligt PDF (film 28 av 32), P(n,k)=n!/(n−k)!; P(9,3)=9!/(9−3)!=9!/6!=9·8·7·6!/6!=504; 0!=1 motiveras av P(n,n); abc, abb med b1,b2, aabbb med a1,a2,b1,b2,b3 och kopior; 3!, 3!/2!, 5!/(2!3!); Desmos; 24·23/2=276 handskakningar; 12·12=144 danspar; tävlingsrad 8,56,336,1680; 1129–1143; nästa https://nokflex.nok.se/3340/genomgang/3374. D: elev–stol-val, synliggör kopior med etiketter; förkortning i full kedja. A: äldre filmens närvaro och uppgiftsnummer avviker; behåll PDF:s huvudexempel, filmvariation kan vara extra.
+
+## 5 Kombinationer
+P: utan ordning/utan repetition; poker P(52,5)/5!, C(n,k)=binomial(n,k)=n!/[k!(n−k)!]; symmetri, välja 5/välja bort 47; taco 7 över 3=35 med förkortning; 10 över 3 och 10 över 7 båda 120; fest Nils/Sally 10 över 7 + 2 över 1 · 10 över 6 = 540, även filmens komplementmetod 12 över 7 − 10 över 5; nPr/nCr digitalt, för hand först; 1158 falltabell (4,6)…(8,2) och summa 860728; 1159, 1162 övriga stödanteckningar; 1144–1155; nästa sannolikhetsrepetition https://nokflex.nok.se/3340/genomgang/3377 och komb/sannolikhet https://nokflex.nok.se/3340/genomgang/3379. D: samma pokerhand i olika ordning, välj/välj bort. A: 1162:s fyrfält med repetition har fel index givet konventionen n typer/k val; se nästa lektion. Fullständiga boktexter till numrerade stödexempel saknas.
+
+## 6 Kombinatorik och sannolikhetslära (två filmgenomgångar)
+P: utfall/händelse/utfallsrum/slumpförsök/sannolikhet/likformig fördelning, beroende/komplementhändelse, träddiagram, produkt längs väg och summa över vägar; 6 sköna/8 obekväma strumpor, fyra väljs, exakt två sköna: (6 över 2)(8 över 2)/(14 över 4), fakultetsuttryck, ca 0,42; nCr/Desmos. Fyrfältstabell ordning och repetition; klassificera NOKflex-uppgifter i tabellen; tre stolar med/utan skillnad, roterbar skiva, höger/vänster; poker kåk/fyrtal och Tema Poker. 1156–1165, 1166–1174 samt Tema Poker; nästa https://nokflex.nok.se/3340/genomgang/3386. D: klassificering innan formler används i nya blandade exempel; strumpor synkroniserade med gynnsamma/totala. A: med n typer, k val är kombination med repetition (n+k−1 över k) = (n+k−1 över n−1), inte (n+k−1 över k−1) som originalets tabell anger. Om n=7, k=4 blir 10 över 4=210 (inte 10 över 3). Tre olika personer på tre identiska stolar: 1 endast om samtliga tilldelningar betraktas likvärdiga (endast vilka personer som sitter); om endast rotationer identifieras blir 3!/3=2. Särskilda märkta stolar ger 3!=6. Filmens reservation om grannar bevaras. För n^k får k vara större än n. Ingen avvikelse döljs.
+
+## 7 Binomialsatsen
+P: inlärningsfokus, koppling till kvadreringsregeln; val av b i n faktorer, n över 0=1; binomialsatsen med n över k a^(n−k)b^k; Pascals triangel byggs från rad n=0, kantettor, två summander; jämför tal och binomialkoefficienter, Pascals formel; (a−2b)^12 = (a+(−2b))^12, tre första termer a^12, −24a^11b, 264a^10b², udda/jämn exponent för tecken; (2x+y)^5 tredje termen med två metoder, 5 över 2 · (2x)^3 y²=80x³y², rad n=5 tredje kolumnen; KM lotteri (20×500,80×50,400 nit), exakt 1150 med 2,3,5 lotter, GeoGebra decimaler, ≈0,0053; 1183–1194; nästa veckokoll. D: triangel byggs stegvis, koppla till faktorval och jämför metoder först efter modellering. A: MP4 saknas; transkriberade felsägningar om exponenter och 4·66 korrigeras enligt PDF. Veckokolls omfattning för 2027 ej bekräftad. Fredagsmys-länk finns i PDF men ska inte läggas in som ämnesdemo utan kontroll.
+
+## QA före publicering
+1. Varje källpunkt kontrolleras mot faktisk webblektion och markeras bevarad/förbättrad/avvikelse.
+2. Oberoende räknekontroll, samtliga visuella modeller och förutsägelse före facit.
+3. Browser QA 390×844, 768, 1280×800, 1920×1080; keyboard, touch, synlig matematik, inte färg ensam, fungerande arbetsvy och navigation.
+4. Kontroll av NOKflex, KM, länkar och klassrumsvy. Ingen publicering utan granskning och verifierad Pages-deploy.
