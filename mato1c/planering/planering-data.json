@@ -1,0 +1,133 @@
+{
+  "course": "Matematik – fortsättning, nivå 1c",
+  "academicYear": "2026/2027",
+  "chapters": {
+    "1": "Algebra och funktioner",
+    "2": "Derivata",
+    "3": "Kurvor, derivator och integraler",
+    "4": "Trigonometri"
+  },
+  "weeks": [
+    {"year":2026,"week":34,"chapter":1,"items":[
+      {"date":"2026-08-18","title":"Introduktion","pages":"10–15","tasks":"Två hela nivåer på s. 11–12 och s. 14–15","links":[["Öppna lektionen","kapitel-1/introduktion/"]]},
+      {"date":"2026-08-20","title":"Polynom och räkneregler","pages":"17–19","tasks":"Minst två hela nivåer på s. 19","links":[["Öppna lektionen","kapitel-1/polynom-och-rakneregler/"]]},
+      {"date":"2026-08-21","title":"Extra tid","kind":"note"}
+    ]},
+    {"year":2026,"week":35,"chapter":1,"items":[
+      {"date":"2026-08-25","title":"Ekvationer – första passet","pages":"20–23","tasks":"Minst två hela nivåer på s. 22–23","links":[["Öppna lektionen","kapitel-1/ekvationer/"]]},
+      {"date":"2026-08-27","title":"Ekvationer – andra passet","pages":"20–23","tasks":"Alla tre nivåer på s. 22–23","links":[["Öppna lektionen","kapitel-1/ekvationer-och-faktorisering/"]]},
+      {"date":"2026-08-28","title":"Absolutbelopp","pages":"26–28","tasks":"Minst två hela nivåer på s. 28","links":[["Öppna lektionen","kapitel-1/absolutbelopp/"]]}
+    ]},
+    {"year":2026,"week":36,"chapter":1,"items":[
+      {"date":null,"title":"Extra tid","kind":"note","note":"Datum behöver bekräftas utifrån höstens ändringar."},
+      {"date":null,"title":"Funktioner","pages":"29–31","tasks":"Minst två hela nivåer på s. 30–31","links":[["Öppna lektionen","kapitel-1/funktioner/"]],"note":"Datum behöver bekräftas utifrån höstens ändringar."},
+      {"date":"2026-09-01","title":"Polynomfunktioner","pages":"33–39","tasks":"Minst två hela nivåer på s. 37–39","links":[["Öppna lektionen","kapitel-1/polynomfunktioner/"]]},
+      {"date":"2026-09-03","title":"Rationella uttryck","pages":"41–43","tasks":"Minst två hela nivåer på s. 42–43","links":[["Öppna lektionen","kapitel-1/rationella-uttryck/"]]},
+      {"date":"2026-09-04","title":"Förkorta rationella uttryck","pages":"44–47","tasks":"Minst två hela nivåer på s. 46–47","links":[["Öppna lektionen","kapitel-1/forkorta-rationella-uttryck/"]]}
+    ]},
+    {"year":2026,"week":37,"chapter":1,"items":[
+      {"date":"2026-09-08","title":"Ekvationer och rationella uttryck · Multiplicera och dividera rationella uttryck","pages":"48–54","tasks":"Minst två hela nivåer på s. 50–51 och s. 53–54","links":[["Ekvationer och rationella uttryck","kapitel-1/ekvationer-och-rationella-uttryck/"],["Multiplicera och dividera","kapitel-1/multiplicera-och-dividera-rationella-uttryck/"]]},
+      {"date":"2026-09-10","title":"Tangent, sekant och gränsvärde","pages":"55–57","tasks":"Minst två hela nivåer på s. 56–57","links":[["Öppna lektionen","kapitel-1/tangent-och-sekant/"]]},
+      {"date":"2026-09-11","title":"Gränsvärde","pages":"58–61","tasks":"Minst två hela nivåer på s. 60–61","links":[["Öppna lektionen","kapitel-1/gransvarde/"]]}
+    ]},
+    {"year":2026,"week":38,"chapter":1,"items":[
+      {"date":"2026-09-15","title":"Kontinuerliga funktioner","pages":"62–64","tasks":"Minst två hela nivåer på s. 64","links":[["Öppna lektionen","kapitel-1/kontinuerliga-funktioner/"]]},
+      {"date":null,"title":"Studiedag enligt tidigare veckoplan","kind":"note","note":"Det är oklart om studiedagen kvarstår efter de handskrivna ändringarna."},
+      {"date":"2026-09-17","title":"Repetition inför gruppkoll","kind":"review","links":[["Öppna repetitionen","kapitel-1/repetition-infor-provet/"]]},
+      {"date":"2026-09-18","title":"Gruppkoll","kind":"assessment","note":"I förlagan är ordet prov överstruket och ersatt med gruppkoll."}
+    ]},
+    {"year":2026,"week":39,"chapter":2,"items":[
+      {"date":"2026-09-24","title":"Ändringskvoter","pages":"76–80","tasks":"Minst två hela nivåer på s. 79–80","links":[["Öppna lektionen","kapitel-2/andringskvoter/"]]},
+      {"date":"2026-09-25","title":"Begreppet derivata","pages":"81–85","tasks":"Minst två hela nivåer på s. 83–85","links":[["Öppna lektionen","kapitel-2/begreppet-derivata/"]]}
+    ]},
+    {"year":2026,"week":40,"chapter":2,"items":[
+      {"date":"2026-09-29","title":"Numerisk derivering och digitala verktyg","pages":"86–89","tasks":"Minst två hela nivåer på s. 89","links":[["Öppna lektionen","kapitel-2/numerisk-derivering/"]]},
+      {"date":"2026-10-01","title":"Derivatans definition","pages":"92–94","tasks":"Minst två hela nivåer på s. 93–94"},
+      {"date":"2026-10-02","title":"Deriveringsregler","pages":"95–98","tasks":"Minst två hela nivåer på s. 98"}
+    ]},
+    {"year":2026,"week":41,"chapter":2,"items":[
+      {"date":"2026-10-06","title":"Mer om derivatan av polynomfunktioner","pages":"99–100","tasks":"Minst två hela nivåer på s. 100"},
+      {"date":"2026-10-08","title":"Derivatan av potensfunktioner","pages":"104–106","tasks":"Minst två hela nivåer på s. 106"},
+      {"date":"2026-10-09","title":"Tangenter och derivata","pages":"107–109","tasks":"Uppgifter meddelas. Momentet är en egen lektion enligt den handskrivna ändringen."}
+    ]},
+    {"year":2026,"week":42,"chapter":2,"items":[
+      {"date":"2026-10-13","title":"Exponentialfunktioner och naturliga logaritmer","pages":"115–124","topics":["Exponentialfunktionen eˣ, s. 115–118","Naturliga logaritmer, s. 119–121","Exponentialfunktionen aˣ, s. 122–124"],"tasks":"Minst två hela nivåer på s. 117–118, s. 120–121 och s. 123–124"},
+      {"date":"2026-10-16","title":"Extra tid","kind":"note"}
+    ]},
+    {"year":2026,"week":43,"chapter":2,"items":[
+      {"date":"2026-10-20","title":"Tillämpningar","pages":"125–128","tasks":"Minst två hela nivåer på s. 127–128"},
+      {"date":"2026-10-22","title":"Extra tid","kind":"note"},
+      {"date":"2026-10-23","title":"Prov – derivata","kind":"assessment"}
+    ]},
+    {"year":2026,"week":44,"chapter":0,"label":"Höstlov","items":[{"date":null,"title":"Höstlov","kind":"holiday"}]},
+    {"year":2026,"week":45,"chapter":3,"items":[
+      {"date":"2026-11-03","title":"Växande och avtagande","pages":"142","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/vaxande-och-avtagande/"]]},
+      {"date":"2026-11-05","title":"Extrempunkter och terrasspunkter","pages":"145","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/extrempunkter-och-terrasspunkter/"]]},
+      {"date":"2026-11-06","title":"Andraderivatan","pages":"149","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/andraderivatan/"]]}
+    ]},
+    {"year":2026,"week":46,"chapter":3,"items":[
+      {"date":"2026-11-10","title":"Andraderivatan och funktionens graf","pages":"150","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/andraderivatans-roll-for-grafen/"]]},
+      {"date":"2026-11-12","title":"Funktionens graf och derivatornas grafer","pages":"153","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/funktionens-graf-och-derivatornas-grafer/"]]},
+      {"date":"2026-11-13","title":"Största och minsta värde","pages":"158","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/storsta-och-minsta-varde/"]]}
+    ]},
+    {"year":2026,"week":47,"chapter":3,"items":[
+      {"date":"2026-11-17","title":"Extremvärdesproblem med polynomfunktioner","pages":"162","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/extremvardesproblem-polynomfunktioner/"]]},
+      {"date":"2026-11-19","title":"Extremvärdesproblem med modellering och fler extremvärdesproblem","pages":"166 och 171","tasks":"Minst två hela nivåer för vart och ett av momenten","links":[["Öppna lektionen","kapitel-3/modellering-och-fler-extremvardesproblem/"]]},
+      {"date":"2026-11-20","title":"Blandade problem","pages":"173","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/blandade-problem/"]]}
+    ]},
+    {"year":2026,"week":48,"chapter":3,"items":[
+      {"date":"2026-11-24","title":"Deriverbarhet","pages":"177","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/deriverbarhet/"]]},
+      {"date":"2026-11-26","title":"Extra tid","kind":"note"},
+      {"date":"2026-11-27","title":"Prov – derivatans tillämpningar","kind":"assessment"}
+    ]},
+    {"year":2026,"week":49,"chapter":3,"items":[
+      {"date":"2026-12-01","title":"Primitiva funktioner","pages":"179","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/primitiva-funktioner/"]]},
+      {"date":"2026-12-03","title":"Primitiva funktioner med villkor","pages":"182","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/primitiva-funktioner-med-villkor/"]]},
+      {"date":"2026-12-04","title":"Integral och area","pages":"184","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/integraler-och-area/"]]}
+    ]},
+    {"year":2026,"week":50,"chapter":3,"items":[
+      {"date":"2026-12-08","title":"Integralberäkning med primitiv funktion","pages":"190","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/integralberakning-med-primitiv-funktion/"]]},
+      {"date":"2026-12-10","title":"Mer om integraler","pages":"196","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/mer-om-integraler/"]]},
+      {"date":"2026-12-11","title":"Tillämpningar och problemlösning","pages":"200","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-3/tillampningar-av-integraler/"]]}
+    ]},
+    {"year":2026,"week":51,"chapter":3,"items":[
+      {"date":"2026-12-15","title":"Extra tid / repetition","kind":"review"},
+      {"date":"2026-12-17","title":"Prov – integraler","kind":"assessment"}
+    ]},
+    {"year":2027,"week":2,"chapter":4,"items":[
+      {"date":"2027-01-12","title":"Trigonometri i rätvinkliga trianglar – repetition","pages":"218","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/ratvinkliga-trianglar/"]]},
+      {"date":"2027-01-14","title":"Några exakta trigonometriska värden","pages":"221","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/exakta-trigonometriska-varden/"]]},
+      {"date":"2027-01-15","title":"Enhetscirkeln","pages":"222","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/enhetscirkeln/"]]}
+    ]},
+    {"year":2027,"week":3,"chapter":4,"items":[
+      {"date":"2027-01-19","title":"Trigonometriska ekvationer","pages":"228","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/trigonometriska-ekvationer/"]]},
+      {"date":"2027-01-21","title":"Extra tid","kind":"note"},
+      {"date":"2027-01-22","title":"Areasatsen","pages":"231","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/areasatsen/"]]}
+    ]},
+    {"year":2027,"week":4,"chapter":4,"items":[
+      {"date":"2027-01-26","title":"Sinussatsen","pages":"234","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/sinussatsen/"]]},
+      {"date":"2027-01-28","title":"När ger sinussatsen två fall?","pages":"236","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/sinussatsens-tva-fall/"]]},
+      {"date":"2027-01-29","title":"Cosinussatsen","pages":"240","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/cosinussatsen/"]]}
+    ]},
+    {"year":2027,"week":5,"chapter":4,"items":[
+      {"date":"2027-02-02","title":"Tillämpningar och problemlösning","pages":"244","tasks":"Minst två hela nivåer","links":[["Öppna lektionen","kapitel-4/tillampningar-och-problemlosning/"]]},
+      {"date":"2027-02-04","title":"Extra tid","kind":"note"},
+      {"date":"2027-02-05","title":"Prov – trigonometri","kind":"assessment"}
+    ]},
+    {"year":2027,"week":6,"chapter":0,"label":"Andra chansen","items":[
+      {"date":"2027-02-09","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-11","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-12","title":"Andra chansen – trigonometri","kind":"assessment"}
+    ]},
+    {"year":2027,"week":7,"chapter":0,"label":"Andra chansen","items":[
+      {"date":"2027-02-16","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-18","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-19","title":"Andra chansen – integraler","kind":"assessment"}
+    ]},
+    {"year":2027,"week":8,"chapter":0,"label":"Andra chansen","items":[
+      {"date":"2027-02-23","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-25","title":"Innehåll meddelas","kind":"note"},
+      {"date":"2027-02-26","title":"Andra chansen – derivata","kind":"assessment"}
+    ]}
+  ]
+}

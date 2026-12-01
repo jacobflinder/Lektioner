@@ -1,0 +1,71 @@
+/* Ma3c course-planning browser regression: local site from repository root. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const data = require('../planering-data.json');
+const baseURL = process.env.QA_BASE_URL || 'http://127.0.0.1:8123';
+const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-screenshots/planering');
+
+(async () => {
+  fs.mkdirSync(screenshotDir, { recursive: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ['--no-sandbox']
+  });
+  try {
+    for (const [width, height] of [[390,844],[768,1024],[1280,800],[1920,1080]]) {
+      const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+      await page.clock.install({ time: new Date('2026-12-01T10:00:00+01:00') });
+      const errors = [];
+      page.on('pageerror', err => errors.push(err.message));
+      const res = await page.goto(`${baseURL}/mato1c/planering/`, { waitUntil: 'networkidle' });
+      assert.equal(res.status(), 200, 'Planning page must load');
+      assert.equal(await page.locator('.week').count(), data.weeks.length);
+      assert.equal(await page.locator('.lesson').count(), data.weeks.reduce((sum,w)=>sum+w.items.length,0));
+      assert.equal(await page.locator('.lesson .building').count(), 7);
+      assert.equal(await page.locator('.links a').count(), 43);
+      assert.equal(await page.locator('.week.is-current').count(), 1);
+      assert.equal(await page.locator('#v2026-49').getAttribute('open'), '');
+      assert.match(await page.locator('#now-title').innerText(), /Vecka 49/);
+      assert.match(await page.locator('#next-title').innerText(), /Prov – integraler/);
+      assert.equal(await page.locator('#v2026-41 .lesson').count(), 3);
+      const independent = page.locator('#v2026-41 .lesson').filter({ hasText: 'Tangenter och derivata' });
+      assert.equal(await independent.count(), 1);
+      assert.match(await independent.innerText(), /fre 9 okt/i);
+      assert.match(await independent.innerText(), /107–109/);
+      assert.match(await independent.innerText(), /Under uppbyggnad/);
+      assert.equal(await page.locator('#v2026-42 .lesson').count(), 2, '13 October is one lesson with three subtopics');
+      assert.equal(await page.locator('#v2026-37 .lesson').count(), 3, '8 September is one combined lesson');
+      assert.equal(await page.locator('#v2026-37 .lesson').first().locator('.links a').count(), 2);
+      assert.equal(await page.locator('#v2026-38 .assessment h3').innerText(), 'Gruppkoll');
+
+      await page.locator('#toggle-all').click();
+      assert.equal(await page.locator('.week[open]').count(), data.weeks.length);
+      const overflow = await page.evaluate(() => ({
+        content: document.documentElement.scrollWidth,
+        viewport: window.innerWidth
+      }));
+      assert(overflow.content <= overflow.viewport + 2, `Horizontal overflow at ${width}px: ${JSON.stringify(overflow)}`);
+      await page.screenshot({path:path.join(screenshotDir, `planering-${width}.png`),fullPage:true});
+
+      await page.locator('#toggle-all').click();
+      assert.equal(await page.locator('.week[open]').count(), 0);
+      await page.locator('#now-link').click();
+      assert.equal(await page.locator('#v2026-49').getAttribute('open'), '', 'Current-week hero must open its week');
+      await page.locator('a[href="#v2027-2"]').click();
+      assert.equal(await page.locator('#v2027-2').getAttribute('open'), '');
+      assert.deepEqual(errors, [], `Browser errors at ${width}px`);
+      await page.close();
+    }
+    const request = await browser.newPage();
+    const realLesson = await request.goto(`${baseURL}/mato1c/kapitel-3/primitiva-funktioner/`);
+    assert.equal(realLesson.status(), 200, 'Linked lesson should be published at its target path');
+    await request.close();
+    console.log('Ma3c planning QA passed at 390, 768, 1280 and 1920 px.');
+  } finally {
+    await browser.close();
+  }
+})().catch(err => { console.error(err); process.exitCode = 1; });
