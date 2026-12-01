@@ -50,6 +50,19 @@ const { chromium } = require('playwright');
           if (slug === 'polynom-och-rakneregler' && index === 6) {
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1145–1151', '1152–1156', '1157–1159']);
           }
+          if (slug === 'introduktion') {
+            assert.equal(await slide.locator('sup, sub').count(), 0);
+            assert.equal(await slide.locator('math mtext').count(), 0);
+            assert(await slide.evaluate(el=>[...el.querySelectorAll('math mi, math mn, math mo')].every(e=>e.children.length===0)));
+            if ([3,5,6,7,9].includes(index)) assert(await slide.locator('math').count() > 0);
+            if (index === 5) {
+              assert(await slide.locator('mfrac').count() >= 2);
+              assert(await slide.locator('msup').count() >= 4);
+            }
+            if (index === 4) assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1104–1114','1115–1120','1121']);
+            if (index === 8) assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1125–1135','1136–1139','1140–1141']);
+            await page.screenshot({path:screenshotDir+'/introduktion-'+viewport.width+'-'+(index+1)+'-fraga.png',fullPage:true});
+          }
           if (slug === 'introduktion' && index === 6) {
             assert.equal(await slide.locator('svg .skalstreck').count(), 4);
           }
@@ -147,6 +160,13 @@ const { chromium } = require('playwright');
               const right = element.getBoundingClientRect().right;
               return [...element.querySelectorAll('math')].every(math => math.getBoundingClientRect().right <= right + 1);
             }));
+          }
+          if (slug === 'introduktion') {
+            assert(await slide.evaluate(el=>[...el.querySelectorAll('math')].every(m=>{
+              const a=el.getBoundingClientRect(),b=m.getBoundingClientRect();
+              const figure=m.closest('figure'); const c=figure?.getBoundingClientRect(); return b.left>=a.left-1 && b.right<=a.right+1 && (!c || (b.left>=c.left-1 && b.right<=c.right+1)) && m.namespaceURI==='http://www.w3.org/1998/Math/MathML';
+            })));
+            await page.screenshot({path:screenshotDir+'/introduktion-'+viewport.width+'-'+(index+1)+'-aterkoppling.png',fullPage:true});
           }
           const evidenceSlides = { introduktion: 6, 'polynom-och-rakneregler': 6, ekvationer: 4, 'ekvationer-och-faktorisering': 6, absolutbelopp: 4, funktioner: 4, polynomfunktioner: 3, 'rationella-uttryck': 5, 'forkorta-rationella-uttryck': 4, 'ekvationer-och-rationella-uttryck': 6, 'multiplicera-och-dividera-rationella-uttryck': 5, 'tangent-och-sekant': 6, gransvarde: 3 };
           if (index === evidenceSlides[slug] && [390, 1920].includes(viewport.width)) {
