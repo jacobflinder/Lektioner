@@ -16,7 +16,7 @@ const fs=require('fs');
     if(await page.locator('.slide.active').count()!==1)throw Error('Navigering saknas');
     for(let i=0;i<7;i++){
       await page.locator('.slide').evaluateAll((els,active)=>els.forEach((el,j)=>el.classList.toggle('active',j===active)),i);
-      if(await page.locator('.slide.active .reveal.show').count())throw Error('Svar syns för tidigt');
+      if(await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error('Svar syns för tidigt');
       const docWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
       if(docWidth>w+1)throw Error(`Horisontellt spill i bild ${i+1}: ${docWidth} > ${w}`);
       const bounds=await page.locator('.slide.active').boundingBox();
@@ -25,7 +25,7 @@ const fs=require('fs');
       const show=page.locator('.slide.active .show');
       if(await show.count()){
         await show.first().click();
-        if(!await page.locator('.slide.active .reveal.show').count())throw Error(`Svar saknas i bild ${i+1}`);
+        if(!await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error(`Svar saknas i bild ${i+1}`);
         await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}-svar.png`});
       }
     }

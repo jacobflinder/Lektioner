@@ -12,7 +12,7 @@ const fs=require('fs');
     if(!await page.locator('link[rel=stylesheet]').evaluate(el=>!!el.sheet))throw Error('Stilmall saknas');
     for(let i=0;i<13;i++){
       await page.locator('.slide').evaluateAll((els,active)=>els.forEach((el,j)=>el.classList.toggle('active',j===active)),i);
-      if(await page.locator('.slide.active .reveal.show').count())throw Error('Återkoppling syns för tidigt');
+      if(await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error('Återkoppling syns för tidigt');
       const docWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
       if(docWidth>w+1)throw Error(`Horisontellt spill i bild ${i+1}: ${docWidth} > ${w}`);
       const bounds=await page.locator('.slide.active').boundingBox();
@@ -21,7 +21,7 @@ const fs=require('fs');
       const show=page.locator('.slide.active .show');
       if(await show.count()){
         await show.first().click();
-        if(!await page.locator('.slide.active .reveal.show').count())throw Error(`Återkoppling saknas i bild ${i+1}`);
+        if(!await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error(`Återkoppling saknas i bild ${i+1}`);
         await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}-svar.png`});
       }
       const model=page.locator('.slide.active .model');
