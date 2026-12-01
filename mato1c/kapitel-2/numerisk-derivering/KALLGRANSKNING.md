@@ -4,7 +4,7 @@ Underlag: Jacobs PDF **221019 Numerisk och grafisk derivering Na21a** och tillh�
 
 | Originalets innehåll eller beslut | Webbplats | Bedömning |
 | --- | --- | --- |
-| GeoGebra-demonstrationen `ynfezmhf` | Bild 2 | Bevarad länk och förutsägelse före prövning. Att länken fungerar i aktuell webbläsare återstår att verifiera. |
+| GeoGebra-demonstrationen `ynfezmhf` | Bild 2 | Bevarad länk och förutsägelse före prövning. Adressen svarar med GeoGebras material med titeln ”Främre Bakre Central differenskvot”; själva interaktionen i den externa demon är ännu inte granskad. |
 | Differenskvot framåt från `a` till `a+h` och bakåt från `a−h` till `a` | Bild 3; utcheckning bild 8 | Bevarat, med lika steg markerade i figur och korrekt nämnare `h`. |
 | Central differenskvot med punkter på ömse sidor om `a` | Bild 2–4 och 8 | Bevarad metod. Nämnaren `2h` härleds innan tabellberäkningen. |
 | Exempel 2503: närmevärde till derivatan vid tabellens mittpunkt med ett steg åt vardera hållet | Bild 4 | Didaktiskt förbättrad genom en egen tabell och synliga led: val av två värden, differenskvot, insättning, beräkning och tolkning. |
@@ -13,4 +13,4 @@ Underlag: Jacobs PDF **221019 Numerisk och grafisk derivering Na21a** och tillh�
 | Arbete på tre nivåer i bok; minst två hela nivåer enligt kursbeslut | Bild 7 | Anpassat till aktuell bok: 2137–2142, 2143–2146, 2147. Uppgiftsnummer behöver kontrolleras direkt mot aktuell boksida före publicering. |
 | Inga nya uppgifter inför nästa lektion; två instruktionsfilmer om GeoGebra i äldre original | Bild 7 anger inga nya uppgifter | Filmerna är inte demonstrationer av ett matematiskt begrepp och utgår enligt Jacobs senare beslut om filmer i webblektioner. GeoGebra-demon på bild 2 är ett annat, numrerat originalmoment och bevaras. |
 
-**Slutgranskning:** Algebra och decimalberäkningarna på bild 4, 5 och 8 är kontrollerade mot de angivna värdena. Den centrala kvoten på bild 4 är `(6,9−5,7)/(3,1−2,9)=6`; på bild 8 är `(13,3−12,1)/(5,2−4,8)=3`. Åtta bilder innehåller tre mål, elevfrågor före svar, bokarbete och individuell utcheckning. Browser-QA kör fyra visningsbredder, varje bild och återkoppling samt sparar skärmbilder. **STOPP före publicering:** granska de faktiska skärmbilderna, kontrollera GeoGebra-demon och jämför s. 89 med aktuellt bokunderlag.
+**Slutgranskning:** Algebra och decimalberäkningarna på bild 4, 5 och 8 är kontrollerade mot de angivna värdena. Den centrala kvoten på bild 4 är `(6,9−5,7)/(3,1−2,9)=6`; på bild 8 är `(13,3−12,1)/(5,2−4,8)=3`. Åtta bilder innehåller tre mål, elevfrågor före svar, bokarbete och individuell utcheckning. Browser-QA kör fyra visningsbredder, varje bild och återkoppling samt sparar skärmbilder. Mobilbilderna för tabell, metoder och utcheckning har granskats visuellt efter rättning. **STOPP före publicering:** kontrollera den externa GeoGebra-demons funktion och jämför s. 89 med aktuellt bokunderlag.
