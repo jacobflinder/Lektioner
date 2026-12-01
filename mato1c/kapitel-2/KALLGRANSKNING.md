@@ -60,3 +60,21 @@ Bokens exempel återges inte med samma tal. Den tidigare extra differenskvotsbil
 | Självständig slutkontroll | Bild 12 |
 
 S. 2 i originalet har ändrad frågeställning; webbens ändringskvot över ett intervall, derivatans värden och intervall där derivatan ligger mellan givna tal skiljs matematiskt åt. Mindmap och instruktionsfilm utgår. 12 bilder för att bevara de två tidigare definitionsberäkningarna. Ingen transkription tillgänglig; PDF:s handskrivna beräkningar läsbara. Planeringen lämnas orörd.
+
+## Tangenter och derivata · s. 107–109
+
+Källor: 221006 Fortsättning från föregående två lektioner Na21a.pdf, s. 1–3 och aktuella boksidor 107–109. Originalets Socrative-titel och kod är avlästa ordagrant inklusive de tre punkterna som avdelare. Inga påhittade titlar eller rumskoder. Egna tal i exemplen; originalets metod, decimalnotation och ordning bevaras.
+
+| Moment | Webb |
+| --- | --- |
+| Punkt och k=f′(x₁); enpunktsform och k-form | Bild 1–2: introduktion före tillämpning |
+| Omskrivning av rot till potens, derivera, insättning och båda tangentformerna | Bild 3, komplett lösning på samma bild som grafen |
+| Originalets Socrative-frågor 1–2: given punkt respektive given lutning | Bild 4–5, grafiska och algebraiska representationer med egna tal |
+| Fråga 3: grafavläsning f′(x)=0 | Bild 6, avläsning först, kontroll algebraiskt |
+| Fråga 4: tangent till rotfunktion | Bild 7, enpunktsformen och decimalnotation |
+| Fråga 5: kulans hastighet v=s′ | Bild 8, ursprunglig metod, egna tal och schematisk figur |
+| Socrative | Bild 9: 308. Ma3c ... Derivata och tangent 2 ... SOC-41800247, exakt från PDF. Fem frågor, enskilt–par–klass. |
+| Repetition i bok/Kunskapsmatris | Bild 10, aktuell bok s. 108–109: 2249–2256, 2257–2259, 2260–2262; minst två hela nivåer. |
+| Individuell slutkontroll | Bild 11, samtliga mål. |
+
+Alla centrala matematiska originalmoment bevarade; inga instruktionsfilmer. Transkription saknas men PDF:s handskrivna mellanled är läsbara. Figurerna beräknas från funktionerna och deras derivator; resultat/tangenter visas först vid återkoppling. Planering orörd.
