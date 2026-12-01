@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#086f80">
+  <meta name="description" content="Fysik 2, kapitel 4: interaktiv lektion om interferens i dubbelspalt och gitter, med Jacobs exempel och elevfrågor.">
+  <title>Interferens i spalt och gitter · Fysik 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lesson.js" defer></script>
+</head>
+<body>
+<header>
+ <span class="eyebrow">Fysik 2 · Vågor och partiklar</span>
+ <label class="note">Lektionsbild <select id="jump" aria-label="Välj lektionsbild"></select></label>
+ <button id="resetAll" class="note">Börja om lektionen</button>
+</header>
+<div class="progress" aria-hidden="true"><div id="bar"></div></div>
+<main>
+ <section class="slide" data-title="Interferens i spalt och gitter">
+  <div class="eyebrow">01 · Start och demonstration</div>
+  <h1>Interferens i spalt och gitter</h1>
+  <div class="two">
+   <div>
+    <div class="question"><h3>Vad händer med ljuspunkterna?</h3><p>Vi lyser genom samma gitter med en <strong>röd</strong> och en <strong>grön</strong> laser. Förutsäg: vilken färg får störst avstånd mellan centralmax och första sidomaximum?</p></div>
+    <button class="reveal" aria-expanded="false">Visa efter att alla har valt</button>
+    <div class="answer" hidden><p><strong>Rött ljus.</strong> Rött har längre våglängd än grönt. Vid samma gitteravstånd och ordning behövs större avlänkningsvinkel. Vi ska förklara varför med gitterekvationen.</p></div>
+    <p><a href="https://youtu.be/wEeBNXoy29c" target="_blank" rel="noopener noreferrer">Originaldemo: röd och grön laser i gitter</a></p>
+    <p class="note">Numrerad demonstration i Jacobs original. Jämför först med din förutsägelse.</p>
+   </div>
+   <div class="panel">
+    <h3>Efter lektionen ska du kunna</h3>
+    <div class="goal"><span class="tag">Mål 1</span><p>Förklara diffraktion och hur ljusmaxima och ljusminima uppkommer.</p></div>
+    <div class="goal"><span class="tag">Mål 2</span><p>Använda <span class="formula small">d sin α<sub>k</sub> = kλ</span> för att bestämma våglängd eller vinkel.</p></div>
+    <div class="goal"><span class="tag">Mål 3</span><p>Beräkna avståndet till ett ljusmaximum på en skärm.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Vad minns du om interferens?">
+  <div class="eyebrow">02 · Återkallning</div>
+  <h2>Från två högtalare till två spalter</h2>
+  <div class="two">
+   <div>
+    <div class="question"><h3>Vi har redan sett detta med ljud och vattenvågor.</h3><p>Varför finns det platser där ljudet blir <strong>starkare</strong> och andra där det nästan försvinner?</p></div>
+    <button class="reveal" aria-expanded="false">Visa vägskillnaden</button>
+    <div class="answer" hidden>
+     <p>Vågorna samverkar. Om en topp möter en topp förstärks de. Om en topp möter en dal kan de släcka ut varandra.</p>
+     <p class="formula">Vägskillnad: Δs = s<sub>2</sub> − s<sub>1</sub></p>
+     <p>För konstruktiv interferens från två vågor i fas gäller Δs = <span class="mathvar">k</span>λ, där <span class="mathvar">k</span> = 0, 1, 2, … när s<sub>2</sub> är den längre vägen.</p>
+    </div>
+   </div>
+   <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="recapTitle recapDesc">
+     <title id="recapTitle">Två vågkällor och två olika väglängder till punkt P</title>
+     <desc id="recapDesc">Två källor A och B till vänster. Sträckan från B till P är längre än sträckan från A till P. Skillnaden mellan vägarna betecknas delta s.</desc>
+     <line x1="120" y1="70" x2="568" y2="135" stroke="#1b90a3" stroke-width="3"/>
+     <line x1="120" y1="245" x2="568" y2="135" stroke="#d1872b" stroke-width="3"/>
+     <circle cx="120" cy="70" r="13" fill="#1b90a3"/><circle cx="120" cy="245" r="13" fill="#d1872b"/>
+     <circle cx="568" cy="135" r="9" fill="#153e4c"/>
+     <text x="88" y="58">A</text><text x="87" y="269">B</text><text x="581" y="126">P</text>
+     <text x="326" y="78" fill="#1b90a3">s₁</text><text x="336" y="228" fill="#d1872b">s₂</text>
+     <rect x="248" y="138" width="175" height="48" rx="8" fill="#eef7f7" stroke="#cbdde1"/>
+     <text x="268" y="169" font-size="21">Δs = s₂ − s₁</text>
+     <text x="82" y="292" font-size="13">Samma frekvens och fast fasförhållande</text>
+    </svg>
+    <p class="caption">Vägskillnaden Δs avgör om vågorna förstärker eller släcker varandra.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Diffraktion och interferens">
+  <div class="eyebrow">03 · Begrepp före formler</div>
+  <h2>Diffraktion och interferens</h2>
+  <div class="two">
+   <div class="panel">
+    <h3>Diffraktion – en öppning</h3>
+    <p>Enligt <strong>Huygens princip</strong> sprider sig vågen vidare från en öppning, ungefär som från nya vågkällor.</p>
+    <h3>Interferens – två öppningar</h3>
+    <p>Vågorna från de två spalterna läggs ihop enligt <strong>superpositionsprincipen</strong>. Ljust och mörkt uppstår på olika platser.</p>
+    <div class="question"><p>Vilken företeelse förklarar spridningen efter <em>en</em> spalt? Vilken förklarar de omväxlande ljusa och mörka banden efter <em>två</em> spalter?</p></div>
+    <button class="reveal" aria-expanded="false">Visa skillnaden</button>
+    <div class="answer" hidden><p><strong>Diffraktion</strong> efter öppningen. <strong>Interferens</strong> när vågorna från båda öppningarna samverkar.</p></div>
+   </div>
+   <div class="figure">
+    <svg viewBox="0 0 660 292" role="img" aria-labelledby="huygensTitle huygensDesc">
+     <title id="huygensTitle">Huygens princip med en och två öppningar</title>
+     <desc id="huygensDesc">Till vänster en öppning med cirkelvågor bakom, till höger två öppningar med överlappande cirkelvågor och ljusa och mörka band på skärmen.</desc>
+     <text x="86" y="24">En öppning</text><text x="416" y="24">Två öppningar</text>
+     <path d="M75 48V127 M75 156V265 M383 48V113 M383 129V173 M383 189V265" stroke="#263f47" stroke-width="11" fill="none"/>
+     <g stroke="#239caf" stroke-width="2" fill="none" opacity=".8">
+      <path d="M75 131Q160 46 160 145Q160 241 75 145" />
+      <path d="M75 131Q235 -29 235 145Q235 319 75 145" />
+      <path d="M75 131Q292 -82 292 145Q292 372 75 145" />
+     </g>
+     <g stroke="#239caf" stroke-width="1.8" fill="none" opacity=".75">
+      <circle cx="386" cy="121" r="47"/><circle cx="386" cy="181" r="47"/>
+      <circle cx="386" cy="121" r="84"/><circle cx="386" cy="181" r="84"/>
+      <circle cx="386" cy="121" r="122"/><circle cx="386" cy="181" r="122"/>
+     </g>
+     <path d="M624 38V256" stroke="#5d7781" stroke-width="7"/>
+     <g stroke="#e9b33a" stroke-width="7"><path d="M624 81h17M624 111h17M624 151h17M624 191h17M624 221h17"/></g>
+     <text x="540" y="281" font-size="12">Ljus / mörker</text>
+    </svg>
+    <p class="caption">Skisser av vågfronter, inte en exakt beräkning av intensiteten.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Youngs dubbelspalt">
+  <div class="eyebrow">04 · Youngs dubbelspalt, 1801</div>
+  <h2>Var ligger de ljusa banden?</h2>
+  <div class="two">
+   <div>
+    <p>De två spalterna fungerar som vågkällor med samma frekvens och fast fasförhållande.</p>
+    <p><span class="badge">Definitioner</span> <span class="mathvar">d</span> är <strong>avståndet mellan spalternas mittpunkter</strong>, α<sub>k</sub> avlänkningsvinkeln från centralriktningen, <span class="mathvar">k</span> ordningsnumret och λ våglängden.</p>
+    <div class="panel">
+     <div class="step">Vägskillnad mot en avlägsen punkt</div>
+     <div class="formula">Δs ≈ d sin α<sub>k</sub></div>
+     <div class="step">Ljusmaximum när Δs = kλ</div>
+     <div class="formula big"><strong>d sin α<sub>k</sub> = kλ</strong></div>
+     <p class="note"><span class="mathvar">k</span> = 0 ger centralmax. På båda sidor finns maxima av ordning 1, 2, 3, … när de är möjliga.</p>
+    </div>
+    <div class="question"><p>Varför är det ljust rakt fram, vid centralmax?</p></div>
+    <button class="reveal" aria-expanded="false">Visa förklaringen</button>
+    <div class="answer" hidden>Vägskillnaden är 0. Vågorna anländer i fas och förstärker varandra (k = 0).</div>
+   </div>
+   <div class="figure">
+    <svg viewBox="0 0 660 298" role="img" aria-labelledby="youngTitle youngDesc">
+     <title id="youngTitle">Dubbelspalt med centralmax, första och andra ordningens maxima</title>
+     <desc id="youngDesc">Två spalter till vänster, en skärm till höger. Centralmax rakt fram, första och andra ordningens maxima symmetriskt. Avlänkningsvinkeln alfa mäts från centralriktningen.</desc>
+     <path d="M120 32V109 M120 130V176 M120 197V276" stroke="#263f47" stroke-width="11" fill="none"/>
+     <path d="M120 120L575 68 M120 120L575 147 M120 188L575 147 M120 188L575 234" stroke="#cf7b24" stroke-width="2.2" fill="none" opacity=".82"/>
+     <path d="M118 154H576" stroke="#5e7884" stroke-width="1.7" stroke-dasharray="6 5"/>
+     <path d="M575 28V278" stroke="#435e67" stroke-width="7"/>
+     <g fill="#e2a72c"><circle cx="575" cy="45" r="8"/><circle cx="575" cy="95" r="8"/><circle cx="575" cy="154" r="10"/><circle cx="575" cy="213" r="8"/><circle cx="575" cy="263" r="8"/></g>
+     <path d="M95 120h-13v68h13" stroke="#147d8d" stroke-width="2" fill="none"/>
+     <path d="M156 154A38 38 0 0 0 155 145" stroke="#147d8d" stroke-width="3" fill="none"/>
+     <text x="58" y="160" font-size="18">d</text><text x="173" y="146" font-size="18">α₁</text>
+     <text x="590" y="49">k=2</text><text x="590" y="99">k=1</text>
+     <text x="589" y="158">k=0</text><text x="590" y="217">k=1</text><text x="590" y="266">k=2</text>
+    </svg>
+    <p class="caption">Principskiss: α mäts mot riktningen för centralmax, inte mot själva spalten.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Gitter, färg och maxima">
+  <div class="eyebrow">05 · Undersök själv</div>
+  <h2>Varför sprids rött och grönt olika?</h2>
+  <div class="two">
+   <div class="panel">
+    <p>I ett <strong>gitter</strong> finns många tätt placerade spalter. Samma maxvillkor gäller, men de ljusa maxima blir tydligare och smalare.</p>
+    <div class="question"><p>Ökar avlänkningsvinkeln eller minskar den om vi ökar avståndet <span class="mathvar">d</span> mellan spalterna? Förutsäg innan du provar.</p></div>
+    <button class="reveal" aria-expanded="false">Visa fysiken</button>
+    <div class="answer" hidden><span class="formula">sin α<sub>k</sub> = kλ / d</span><p>När <span class="mathvar">d</span> ökar blir α<sub>k</sub> mindre (för samma k och λ). När λ ökar blir α<sub>k</sub> större.</p></div>
+    <div class="controls"><span class="note">Välj ljus:</span><button class="colorbtn" type="button" data-wavelength="650" data-selected="true">Rött · 650 nm</button><button class="colorbtn" type="button" data-wavelength="532" data-selected="false">Grönt · 532 nm</button></div>
+    <div class="controlgrid"><label for="density">Gittertäthet: <strong id="densityOut">600</strong> spalter/mm<input id="density" type="range" min="300" max="800" step="50" value="600"></label><div><span class="tag">Avstånd till skärm</span><p style="margin:.2em 0" class="formula">L = 2,00 m</p></div></div>
+    <button id="showSim" class="primary" type="button">Visa mönstret efter förutsägelsen</button>
+   </div>
+   <div class="panel">
+    <div class="readouts" aria-live="polite">
+     <span>λ = <strong id="lambdaOut">650</strong> nm</span>
+     <span>d = <strong id="dOut">1,67</strong> µm</span>
+    </div>
+    <div class="sim-figure" hidden id="simFigure">
+     <svg viewBox="0 0 650 335" role="img" aria-labelledby="simTitle simDesc">
+      <title id="simTitle">Simulerade avstånd till ljusmaxima på en skärm två meter från gittret</title>
+      <desc id="simDesc">Beräknade positioner för centralmax samt maximalt första och andra ordningen på båda sidor, om de ligger inom det visade området.</desc>
+      <path d="M62 167H515" class="axis dashed"/><path d="M515 32V302" class="axis"/>
+      <path d="M505 32h20M505 77h20M505 122h20M505 167h20M505 212h20M505 257h20M505 302h20" stroke="#9bb0b7" stroke-width="1"/>
+      <text x="531" y="36">+300 cm</text><text x="531" y="80">+200 cm</text><text x="531" y="125">+100 cm</text><text x="531" y="173">0</text><text x="531" y="216">−100 cm</text><text x="531" y="261">−200 cm</text><text x="531" y="306">−300 cm</text>
+      <path id="simRays" fill="none" stroke="#bd3838" stroke-width="1.8"></path>
+      <g id="simDots"></g><path d="M61 151V183" stroke="#153e4c" stroke-width="9"/>
+      <text x="24" y="202" font-size="12">Gitter</text><text x="470" y="22" font-size="12">Skärm</text>
+     </svg>
+     <p class="caption" id="simStatus" aria-live="polite"></p>
+    </div>
+    <p class="note">Modellen beräknar <strong>maximas lägen</strong> med gitterekvationen och geometrin. Den visar inte den fullständiga intensitetsfördelningen. Endast k = 0, 1 och 2 visas; maxima utanför ±300 cm ligger utanför skissen.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Från gitter till skärm">
+  <div class="eyebrow">06 · Metoden före räkning</div>
+  <h2>Gitterkonstant och avstånd på skärmen</h2>
+  <div class="two">
+   <div>
+    <h3>Från spalter per millimeter till meter per spalt</h3>
+    <div class="formula">d = <span style="display:inline-block;text-align:center;vertical-align:middle"><span style="display:block;border-bottom:1px solid;padding:0 6px">10<sup>−3</sup> m</span><span style="display:block">antal spalter per mm</span></span></div>
+    <p class="note">d är <strong>avståndet mellan spalterna</strong>, inte spaltöppningens bredd.</p>
+    <h3>Från vinkel till skärmläge</h3>
+    <div class="formula big">tan α<sub>k</sub> = x<sub>k</sub> / L</div>
+    <div class="formula">x<sub>k</sub> = L tan α<sub>k</sub></div>
+    <p><span class="mathvar">L</span>: avståndet gitter–skärm. <span class="mathvar">x<sub>k</sub></span>: avståndet från centralmax till det eftersökta maximumet.</p>
+    <div class="question"><p>Varför använder vi <strong>sinus</strong> för gitterekvationen och <strong>tangens</strong> för skärmavståndet?</p></div>
+    <button class="reveal" aria-expanded="false">Visa sambandet</button>
+    <div class="answer" hidden>Gitterekvationen kommer från vägskillnaden d sin α. I den rätvinkliga triangeln på skärmen är tan α = motstående katet / närliggande katet = x / L.</div>
+   </div>
+   <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="geoTitle geoDesc">
+     <title id="geoTitle">Rätvinklig triangel mellan gitter, centralmax och första ordningens maximum</title>
+     <desc id="geoDesc">Ett gitter till vänster, en skärm till höger på avstånd L. Strålen till ett maximum bildar vinkeln alfa med centralriktningen. Höjden x är motstående katet.</desc>
+     <path d="M82 34V267M522 32V266" stroke="#586f78" stroke-width="9"/>
+     <path d="M85 227H521" class="axis dashed"/><path d="M85 227L522 62" class="ray"/>
+     <path d="M503 227v-21h19" fill="none" stroke="#526d77" stroke-width="2"/>
+     <path d="M126 227A43 43 0 0 0 122 210" fill="none" stroke="#147e8e" stroke-width="3"/>
+     <path d="M543 65h18V225h-18" fill="none" stroke="#147e8e" stroke-width="2"/>
+     <path d="M85 265H522" stroke="#8ba9ae" stroke-width="1.6"/>
+     <text x="120" y="207" font-size="20">αₖ</text><text x="315" y="290" font-size="20">L</text>
+     <text x="573" y="148" font-size="21">xₖ</text><text x="35" y="284">Gitter</text><text x="488" y="22">Skärm</text>
+     <circle cx="522" cy="227" r="7" fill="#bdad9e"/><circle cx="522" cy="62" r="8" fill="#e2a72c"/>
+    </svg>
+    <p class="caption">Samma uppställning används i båda originalexemplen.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Exempel 1: bestäm våglängden">
+  <div class="eyebrow">07 · Jacobs första exempel</div>
+  <h2>Vilken våglängd har det violetta ljuset?</h2>
+  <div class="two">
+   <div>
+    <div class="question"><p>Vitt ljus träffar ett gitter med <span class="formula small">d = 2,0 · 10<sup>−6</sup> m</span>. Skärmen är <strong>136 cm</strong> bort. Avståndet mellan de symmetriska maxima av första ordningen för det violetta ljuset är <strong>66 cm</strong>.</p><p><strong>Bestäm λ.</strong> Börja med triangeln. Vad är motstående kateten?</p></div>
+    <div class="figure">
+     <svg viewBox="0 0 635 240" role="img" aria-labelledby="ex1Title">
+      <title id="ex1Title">Symmetriska violetta maxima 66 centimeter från varandra; avståndet till centralmax är 33 centimeter</title>
+      <path d="M76 22V225M538 20V227" stroke="#647b83" stroke-width="7"/>
+      <path d="M79 122H538" stroke="#8099a1" stroke-dasharray="6 5" stroke-width="2"/>
+      <path d="M79 122L538 50 M79 122L538 194" stroke="#714bcd" stroke-width="2.7"/>
+      <circle cx="538" cy="50" r="8" fill="#714bcd"/><circle cx="538" cy="122" r="8" fill="#e3bc45"/><circle cx="538" cy="194" r="8" fill="#714bcd"/>
+      <path d="M556 52h15V192h-15" stroke="#714bcd" stroke-width="2" fill="none"/>
+      <path d="M492 52h-13V121h13" stroke="#147e8e" stroke-width="2" fill="none"/>
+      <text x="574" y="129" font-size="18">66 cm</text><text x="396" y="89" font-size="18">33 cm</text>
+      <text x="255" y="154">136 cm</text><text x="88" y="202" font-size="12">d = 2,0 µm</text>
+     </svg>
+    </div>
+   </div>
+   <div>
+    <button class="reveal primary" aria-expanded="false">Visa Jacobs lösningskedja</button>
+    <div class="answer" hidden>
+     <div class="chain formula small">
+      <div>x = 66 / 2 = 33 cm</div>
+      <div>tan α<sub>1</sub> = 33 / 136</div>
+      <div>α<sub>1</sub> = arctan(33 / 136) ≈ 13,6°</div>
+      <div>d sin α<sub>1</sub> = 1 · λ</div>
+      <div>λ = 2,0 · 10<sup>−6</sup> · sin 13,6° m</div>
+      <div><strong>λ ≈ 4,7 · 10<sup>−7</sup> m ≈ 470 nm</strong></div>
+     </div>
+     <p class="hint">Kontroll: violett har kortare våglängd och avlänkas mindre än infrarött vid samma gitter och ordning.</p>
+    </div>
+    <div class="panel"><h3>Viktigt att se</h3><p><strong>66 cm</strong> går mellan två symmetriska maxima. Triangeln till <em>ett</em> maximum har därför motstående kateten <strong>33 cm</strong>.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Exempel 2: avstånd på skärm">
+  <div class="eyebrow">08 · Jacobs andra exempel</div>
+  <h2>Hur långt från centralmax hamnar andra ordningen?</h2>
+  <div class="two">
+   <div>
+    <div class="question"><p>En laser har våglängden <strong>636 nm</strong>. Gittret har <strong>600 spalter/mm</strong>. Skärmen står <strong>200 cm</strong> bort. Beräkna skärmavståndet <span class="mathvar">x</span> till andra ordningens ljusmaximum (<span class="mathvar">k</span> = 2).</p><p>Räkna <strong>först ut d</strong>, sedan vinkeln α<sub>2</sub> och sist avståndet x.</p></div>
+    <div class="figure">
+     <svg viewBox="0 0 620 224" role="img" aria-labelledby="ex2Title">
+      <title id="ex2Title">Laser, gitter och skärm 200 centimeter bort med stråle till andra ordningens maximum</title>
+      <path d="M92 20V207M516 20V206" stroke="#536f79" stroke-width="8"/>
+      <path d="M93 169H516" stroke="#627c86" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M94 169L516 45" stroke="#c43b3b" stroke-width="3"/>
+      <path d="M140 169A48 48 0 0 0 136 155" fill="none" stroke="#0a7d8f" stroke-width="3"/>
+      <path d="M532 46h13v121h-13" stroke="#0a7d8f" stroke-width="2" fill="none"/>
+      <circle cx="516" cy="45" r="8" fill="#ca3e3e"/><circle cx="516" cy="169" r="7" fill="#e5bd45"/>
+      <text x="143" y="157">α₂</text><text x="301" y="191">200 cm</text><text x="558" y="112">x = ?</text>
+      <text x="25" y="217">Gitter</text><text x="482" y="17">Skärm</text>
+     </svg>
+    </div>
+   </div>
+   <div>
+    <button class="reveal primary" aria-expanded="false">Visa hela lösningskedjan</button>
+    <div class="answer" hidden>
+     <div class="chain formula small">
+      <div>d = 10<sup>−3</sup> / 600 m ≈ 1,667 · 10<sup>−6</sup> m</div>
+      <div>λ = 636 · 10<sup>−9</sup> m, &nbsp; k = 2</div>
+      <div>d sin α<sub>2</sub> = 2λ</div>
+      <div>sin α<sub>2</sub> = 2λ / d</div>
+      <div>α<sub>2</sub> = arcsin((2 · 636 · 10<sup>−9</sup>)/(1,667 · 10<sup>−6</sup>)) ≈ 49,7°</div>
+      <div>tan α<sub>2</sub> = x / 200</div>
+      <div>x = 200 · tan 49,7° ≈ <strong>236 cm</strong></div>
+     </div>
+    </div>
+    <p class="note">Här är det avståndet från <strong>centralmax</strong> till ett maximum av andra ordningen som efterfrågas, inte avståndet mellan två sidomaxima.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Mindmap, Socrative och bokarbete">
+  <div class="eyebrow">09 · Sammanfatta och arbeta</div>
+  <h2>Från begrepp till eget arbete</h2>
+  <div class="two">
+   <div class="panel">
+    <h3>Gemensam begreppsöversikt</h3>
+    <p>Fyll muntligt i sambanden. Säg också hur de märks i försöket.</p>
+    <ul class="microlist">
+     <li><strong>Huygens princip</strong> → diffraktion i en öppning.</li>
+     <li><strong>Superposition</strong> → interferens mellan vågor.</li>
+     <li><strong>Youngs dubbelspalt</strong> → centralmax och ordningstal.</li>
+     <li><strong>Gitterkonstanten d</strong> → avstånd mellan spalter.</li>
+     <li><strong>Gitterekvationen</strong> → <span class="formula small">d sin α<sub>k</sub> = kλ</span>.</li>
+    </ul>
+    <div class="question"><p>Vad händer med α<sub>1</sub> om λ ökar medan d är oförändrat?</p></div>
+    <button class="reveal" aria-expanded="false">Visa återkoppling</button>
+    <div class="answer" hidden>Vinkeln ökar, så länge ljusmaximum kan uppkomma. Det stämmer med röd och grön laser i demon.</div>
+   </div>
+   <div class="panel">
+    <h3>Socrative</h3>
+    <p><strong>Fy2 402. Interferens ... SOC-38484959</strong></p>
+    <p class="note">Först själv, jämför sedan resonemang i par och återkoppla gemensamt.</p>
+    <h3>Läs och räkna</h3>
+    <p><strong>Impuls 2: s. 223–229, samtliga uppgifter 410–420.</strong></p>
+    <p class="note">Fortsätt arbeta med uppgifterna; redovisa tanke och enheter, inte enbart svar.</p>
+    <h3>Nästa innehållslektion</h3>
+    <p><strong>Diffraktion</strong>, s. 230–234 (inte Doppler på s. 231). Förbered uppgifter 421–423 (ej 424–427).</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide" data-title="Vad kan du nu?">
+  <div class="eyebrow">10 · Individuell slutkontroll</div>
+  <h2>Vad kan du nu?</h2>
+  <p>Svara först på papper. Kontrollera sedan ett mål i taget och markera vad du vill träna vidare.</p>
+  <div class="tasks">
+   <div class="panel">
+    <span class="tag">Mål 1 · Förklara</span>
+    <h3>Varför blir det ljust och mörkt?</h3>
+    <p>Beskriv diffraktion, interferens och skillnaden mellan ljusmax och ljusmin.</p>
+    <button class="reveal" aria-expanded="false">Visa kriterier</button>
+    <div class="answer" hidden>Öppningarna sprider vågorna. Vågorna samverkar; i fas ger förstärkning, i motfas kan ge utsläckning.</div>
+   </div>
+   <div class="panel">
+    <span class="tag">Mål 2 · Använd formeln</span>
+    <h3>Räkna vinkeln</h3>
+    <p>För d = 2,0 µm och λ = 500 nm, beräkna α<sub>1</sub>.</p>
+    <button class="reveal" aria-expanded="false">Visa lösningen</button>
+    <div class="answer" hidden><span class="formula small">sin α₁ = λ/d = 0,25</span><p><strong>α₁ ≈ 14,5°.</strong></p></div>
+   </div>
+   <div class="panel">
+    <span class="tag">Mål 3 · Tolka avstånd</span>
+    <h3>Vilken sträcka är x?</h3>
+    <p>Vad betecknar x i <span class="formula small">tan α₁ = x/L</span>? Vilken färg hamnar längst bort om d och L är lika?</p>
+    <button class="reveal" aria-expanded="false">Visa kriterier</button>
+    <div class="answer" hidden>x är avståndet från centralmax på skärmen. Rött får större α och därmed större x än grönt.</div>
+   </div>
+  </div>
+  <p class="source-note">Originalets ordning, metoder, demo och exempel är bevarade; interaktiva bilder hjälper dig att pröva samma samband.</p>
+ </section>
+</main>
+<footer>
+ <button id="prev" type="button">← Föregående</button>
+ <span class="navcount" id="counter" aria-live="polite">1 / 10</span>
+ <button id="next" type="button" class="primary">Nästa →</button>
+ <nav id="dots" class="dots" aria-label="Navigering"></nav>
+</footer>
+</body>
+</html>

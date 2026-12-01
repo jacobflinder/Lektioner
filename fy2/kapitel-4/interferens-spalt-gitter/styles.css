@@ -1,0 +1,106 @@
+:root{color-scheme:light;--ink:#163743;--muted:#526d77;--teal:#086f80;--line:#cbdde1;--bg:#edf4f5;--warm:#fff4d9;--orange:#d97818;--red:#bd3838;--green:#168c68;font:clamp(17px,1.3vw,23px)/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg)}
+header,footer{max-width:1640px;margin:auto;padding:10px clamp(14px,2.4vw,36px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}
+main{max-width:1640px;margin:0 auto;padding:0 clamp(10px,2vw,32px)}
+a{color:var(--teal);font-weight:680}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8a21d;outline-offset:3px}
+button,select,input{font:inherit;color:var(--ink)}
+button,select{background:white;border:1px solid var(--line);border-radius:11px;padding:.42em .76em;cursor:pointer}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.42;cursor:default}
+.eyebrow{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:840;color:var(--teal)}
+.note,.caption{font-size:.8rem;color:var(--muted)}
+.caption{margin:.25em 0}
+.progress{height:4px;background:var(--line)}
+.progress>div{height:100%;width:10%;background:var(--teal);transition:width .15s}
+section.slide{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 38px #1737420c;padding:clamp(19px,2.6vw,40px);min-height:min(67vh,750px)}
+section.slide[hidden],.answer[hidden],.sim-figure[hidden]{display:none!important}
+h1,h2,h3,p{margin:0 0 .58em}
+h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.04;letter-spacing:-.04em}
+h2{font-size:clamp(1.7rem,3vw,2.75rem);line-height:1.12;letter-spacing:-.03em}
+h3{font-size:1.15rem;line-height:1.24}
+p{max-width:73ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.3vw,34px);align-items:start}
+.wide{grid-column:1/-1}
+.panel{min-width:0;background:#f4f8f9;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,1.65vw,22px)}
+.question{border-left:4px solid #d3922f;background:var(--warm);border-radius:9px;padding:12px 16px;margin:.6em 0}
+.question p:last-child{margin:0}
+.answer{background:#e8f4f2;border-left:4px solid var(--teal);border-radius:9px;padding:10px 15px;margin:.5em 0}
+.answer p:last-child{margin:0}
+.reveal{margin:.4em 0}
+.chip{display:inline-block;font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 10px;margin:1px}
+.goal{border-bottom:1px solid var(--line);padding:.5em 0}
+.goal:last-child{border:0}
+.goal p{margin:.25em 0}
+.tag{font-size:.77rem;font-weight:830;letter-spacing:.02em;color:var(--teal)}
+.formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:clamp(1.17rem,1.65vw,1.5rem);line-height:1.5;white-space:normal;overflow-wrap:normal}
+.formula.big{font-size:clamp(1.45rem,2.2vw,1.95rem)}
+.formula.small{font-size:clamp(1.06rem,1.4vw,1.4rem)}
+.chain{display:grid;gap:2px}
+.chain>div{padding:.12em 0;border-bottom:1px solid #d5e7e6}
+.chain>div:last-child{border:0}
+.mathvar{font-style:italic}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:.5em 0}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.controlgrid label{display:block;font-weight:650;font-size:.89rem}
+.controlgrid input{margin-top:7px}
+.readouts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.89rem;font-variant-numeric:tabular-nums}
+.readouts>span{white-space:nowrap}
+.colorbtn[data-selected=true]{border:2px solid currentColor;padding:calc(.42em - 1px) calc(.76em - 1px)}
+.colorbtn[data-wavelength="650"]{color:var(--red)}
+.colorbtn[data-wavelength="532"]{color:var(--green)}
+svg{width:100%;height:auto;max-height:238px;display:block}
+svg text{font:14px system-ui,-apple-system,sans-serif;fill:var(--ink)}
+.figure{background:white;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+.figure svg{max-height:240px}
+.figure .caption{padding:0 8px}
+.axis{stroke:#5f7c88;stroke-width:2}
+.ray{stroke:#cf7b24;stroke-width:2.5;fill:none}
+.dashed{stroke-dasharray:6 6}
+.wavecircle{stroke:#239caf;stroke-width:1.5;fill:none;opacity:.7}
+.wave-animate .wavecircle{animation:ripple 3.5s ease-in-out infinite alternate}
+.wave-animate .wavecircle:nth-of-type(even){animation-delay:.7s}
+@keyframes ripple{from{stroke-opacity:.18;stroke-width:1}to{stroke-opacity:.85;stroke-width:2.3}}
+.step{font-weight:750;color:var(--teal);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.workbox{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}
+.workbox h3{margin-bottom:.4em}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tasks .panel{background:white}
+.tasks .answer{font-size:.89rem}
+.badge{font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:6px;background:#e1eeee;color:#086f80;padding:2px 6px}
+.hint{font-size:.82rem;color:#355764}
+.microlist{margin:.35em 0;padding-left:1.2em}
+.microlist li{margin:.22em 0}
+footer{justify-content:space-between}
+.navcount{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots button{width:31px;height:31px;padding:0;font-size:14px}
+.dots [aria-current=true]{background:var(--teal);color:white}
+.source-note{margin-top:9px;color:var(--muted);font-size:.78rem}
+@media(min-width:1050px){
+ :root{font:clamp(17px,1.16vw,22px)/1.33 system-ui,-apple-system,sans-serif}
+ section.slide{min-height:0;padding:clamp(20px,1.65vw,32px)}
+ h1,h2,h3,p{margin-bottom:.44em}
+ .panel{padding:14px}
+ .question{margin:.35em 0;padding:9px 13px}
+ .answer{margin:.3em 0;padding:8px 12px}
+ .goal{padding:.34em 0}
+ svg,.figure svg{max-height:208px}
+ .tasks .panel{padding:12px}
+ .chain{gap:0}
+}
+@media(max-width:850px){
+ .two,.tasks{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ section.slide{min-height:0;border-radius:14px}
+ .controlgrid{grid-template-columns:1fr}
+ svg,.figure svg{max-height:none}
+ .tasks{gap:10px}
+ header,footer{padding:10px 12px}
+ .dots{order:3;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
