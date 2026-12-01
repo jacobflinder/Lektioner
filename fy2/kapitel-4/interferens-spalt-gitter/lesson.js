@@ -1,0 +1,145 @@
+(() => {
+ 'use strict';
+ const slides = Array.from(document.querySelectorAll('section.slide'));
+ const jump = document.getElementById('jump');
+ const dots = document.getElementById('dots');
+ const prev = document.getElementById('prev');
+ const next = document.getElementById('next');
+ const counter = document.getElementById('counter');
+ const bar = document.getElementById('bar');
+ let current = 0;
+ let wavelength = 650;
+
+ const fmt = (n, decimals = 1) => n.toFixed(decimals).replace('.', ',');
+ const svgNS = 'http://www.w3.org/2000/svg';
+
+ function go(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((s, i) => { s.hidden = i !== current; });
+  jump.value = String(current);
+  dots.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === current ? 'true' : 'false'));
+  counter.textContent = String(current + 1) + ' / ' + String(slides.length);
+  bar.style.width = (100 * (current + 1) / slides.length) + '%';
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  window.scrollTo({top: 0, behavior: 'instant'});
+ }
+
+ function initNavigation() {
+  slides.forEach((slide, i) => {
+   const title = slide.dataset.title || 'Bild ' + (i + 1);
+   const option = document.createElement('option');
+   option.value = String(i);
+   option.textContent = String(i + 1) + '. ' + title;
+   jump.appendChild(option);
+   const b = document.createElement('button');
+   b.type = 'button';
+   b.textContent = String(i + 1);
+   b.setAttribute('aria-label', 'Bild ' + (i + 1));
+   b.addEventListener('click', () => go(i));
+   dots.appendChild(b);
+  });
+  jump.addEventListener('change', () => go(Number(jump.value)));
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  document.addEventListener('keydown', (event) => {
+   const element = document.activeElement;
+   if (element && /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(element.tagName)) return;
+   if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); go(current + 1); }
+   if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); go(current - 1); }
+  });
+ }
+
+ function initReveals() {
+  document.querySelectorAll('button.reveal').forEach(button => {
+   const answer = button.nextElementSibling;
+   if (!answer || !answer.classList.contains('answer')) throw new Error('Facit saknar rätt placering');
+   button.addEventListener('click', () => {
+    answer.hidden = !answer.hidden;
+    button.setAttribute('aria-expanded', String(!answer.hidden));
+    button.textContent = answer.hidden ? button.dataset.closedText : 'Dölj återkoppling';
+   });
+   button.dataset.closedText = button.textContent;
+  });
+ }
+
+ function svgNode(tag, attrs, body) {
+  const node = document.createElementNS(svgNS, tag);
+  Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+  if (body !== undefined) node.textContent = body;
+  return node;
+ }
+
+ function drawPattern() {
+  const N = Number(document.getElementById('density').value);
+  const dNm = 1e6 / N;
+  document.getElementById('densityOut').textContent = String(N);
+  document.getElementById('lambdaOut').textContent = String(wavelength);
+  document.getElementById('dOut').textContent = fmt(dNm / 1000, 2);
+  const g = document.getElementById('simDots');
+  const rays = document.getElementById('simRays');
+  const color = wavelength === 650 ? '#bd3838' : '#168c68';
+  rays.setAttribute('stroke', color);
+  g.replaceChildren();
+  let rayPath = '';
+  const shown = [];
+  const missing = [];
+  for (let k = 0; k <= 2; k++) {
+   const ratio = k * wavelength / dNm;
+   if (ratio >= 1) { missing.push(k); continue; }
+   const angle = Math.asin(ratio);
+   const xCm = 200 * Math.tan(angle);
+   if (xCm > 300) { missing.push(k); continue; }
+   shown.push(k);
+   for (const sign of k === 0 ? [1] : [-1, 1]) {
+    const y = 167 - sign * xCm * .45;
+    rayPath += 'M 62 167 L 515 ' + y.toFixed(2) + ' ';
+    g.appendChild(svgNode('circle', {cx:515,cy:y.toFixed(2),r:k===0?8:7,fill:k===0?'#e1ba45':color}));
+    g.appendChild(svgNode('text', {x:449,y:(y-8).toFixed(2),'font-size':12,fill:color}, 'k=' + (sign < 0 ? '−' : '+') + k));
+   }
+  }
+  rays.setAttribute('d', rayPath);
+  const max1 = Math.asin(wavelength / dNm);
+  const x1 = 200 * Math.tan(max1);
+  document.getElementById('simStatus').textContent =
+   'Första ordningen: α₁ = ' + fmt(max1 * 180/Math.PI) + '°, x₁ = ' + fmt(x1) +
+   ' cm. ' + (missing.length ? 'En del högre maxima finns inte eller ligger utanför den ritade skärmen.' : 'Maxima av ordning 0–2 ligger inom skissen.');
+ }
+
+ function setColor(n) {
+  wavelength = n;
+  document.querySelectorAll('.colorbtn').forEach(b=>b.setAttribute('data-selected', String(Number(b.dataset.wavelength)===n)));
+  drawPattern();
+ }
+
+ function initSimulation() {
+  document.querySelectorAll('.colorbtn').forEach(b=>b.addEventListener('click', () => setColor(Number(b.dataset.wavelength))));
+  document.getElementById('density').addEventListener('input', drawPattern);
+  const button = document.getElementById('showSim');
+  const figure = document.getElementById('simFigure');
+  button.addEventListener('click', () => {
+   figure.hidden = !figure.hidden;
+   button.textContent = figure.hidden ? 'Visa mönstret efter förutsägelsen' : 'Dölj mönstret och pröva igen';
+  });
+  drawPattern();
+ }
+
+ function reset() {
+  slides.forEach(slide=>slide.querySelectorAll('.answer').forEach(answer=>answer.hidden=true));
+  document.querySelectorAll('button.reveal').forEach(b=>{
+   b.setAttribute('aria-expanded','false');
+   b.textContent=b.dataset.closedText;
+  });
+  document.getElementById('density').value='600';
+  setColor(650);
+  document.getElementById('simFigure').hidden = true;
+  document.getElementById('showSim').textContent = 'Visa mönstret efter förutsägelsen';
+  go(0);
+ }
+
+ initNavigation();
+ initReveals();
+ initSimulation();
+ document.getElementById('resetAll').addEventListener('click', reset);
+ go(0);
+})();

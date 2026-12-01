@@ -28,10 +28,15 @@ jobs:
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/fy2-kap4-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/fy2/kapitel-4/ >/dev/null && break; sleep 1; done
-      - run: node fy2/kapitel-4/qa/elektromagnetiska-vagor.cjs
+      - run: |
+          node fy2/kapitel-4/qa/elektromagnetiska-vagor.cjs
+          node fy2/kapitel-4/qa/interferens-spalt-gitter.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: fy2-kapitel-4-browser-evidence
-          path: fy2-kap4-qa/
+          path: |
+            fy2-kap4-qa/
+            fy2-kap4-interferens-qa/
           retention-days: 14
+
