@@ -78,3 +78,21 @@ Källor: 221006 Fortsättning från föregående två lektioner Na21a.pdf, s. 1�
 | Individuell slutkontroll | Bild 11, samtliga mål. |
 
 Alla centrala matematiska originalmoment bevarade; inga instruktionsfilmer. Transkription saknas men PDF:s handskrivna mellanled är läsbara. Figurerna beräknas från funktionerna och deras derivator; resultat/tangenter visas först vid återkoppling. Planering orörd.
+
+## Exponentialfunktioner och naturliga logaritmer · s. 115–124
+
+Källor: 221012 e, naturliga logaritmer, andra baser Na21a.pdf s. 1, samt aktuella boksidor 115–124. Lärarens matematiska standard bevaras: eˣ, e^(kx), ln, omskrivning av bas, derivering av aˣ. Originalets handskrivna omskrivning med 10 och lg 2 finns kvar före motsvarande e-form. Den korta PDF:n visar inte alla filmens detaljer; transkription saknas. Kompletterande exempel följer samma metod och aktuellt bokstoff, egna tal. Ingen separat mindmap eller förberedelsefilm; länken till sång/raritet ingår inte som begreppsdemo.
+
+| Originalmoment | Webb |
+| --- | --- |
+| f(x)=eˣ, f′(x)=eˣ | Bild 2, regel före tillämpning, korrekt graf och tangent |
+| Derivatan av e^(kx), konstant faktor | Bild 3, termvis derivering i kombinationsexempel |
+| Naturlig logaritm, ln-ekvationer och logaritmlagar | Bild 4–6, grafiskt samband samt algebraiska lösningar |
+| Omskrivning 2=10^(lg 2), 2ˣ=10^(x lg 2), sedan aˣ=e^(x ln a) | Bild 7 |
+| Derivatan av aˣ och a^(kx), omskrivning mellan C·aˣ och C·e^(kx) | Bild 8–9 |
+| Exponentialekvation med annan bas | Bild 10 |
+| Socrative | Bild 11: 317. Ma3c ... Derivata 10 ... Talet e mm ... SOC-36060013, ordagrant från PDF; enskilt–par–klass |
+| Bokarbete | Bild 12: s. 117–118 nivå 1 2317–2326, nivå 2 2327–2335, nivå 3 2336–2338; s. 120–121 2343–2352, 2353–2357, 2358–2360; s. 123–124 2363–2370, 2371–2379, 2380–2381. Minst två hela nivåer per delavsnitt. |
+| Individuell slutkontroll | Bild 13, tre frågor för tre mål |
+
+13 bilder totalt för att behålla de tre delområdena. Nivåerna avlästa från aktuella boksidor, inte äldre uppgiftsnummer. Planeringen oförändrad.

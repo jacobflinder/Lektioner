@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + '/mato1c/kapitel-2/');
-      assert.equal(await page.locator('main li a').count(), 8);
+      assert.equal(await page.locator('main li a').count(), 9);
       await page.goto(base + '/mato1c/kapitel-2/andringskvoter/');
       const slides = page.locator('.slide');
       assert.equal(await slides.count(), 10);
