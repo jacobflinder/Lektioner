@@ -15,7 +15,8 @@ const fs=require('fs');
     if(!await page.locator('link[rel=stylesheet]').evaluate(el=>el.sheet))throw Error('Stilmall saknas');
     if(await page.locator('.slide.active').count()!==1)throw Error('Navigering saknas');
     for(let i=0;i<7;i++){
-      await page.locator('.slide').evaluateAll((els,active)=>els.forEach((el,j)=>el.classList.toggle('active',j===active)),i);
+      if(i>0)await page.locator('#next').click();
+      if(await page.locator('#count').textContent()!==`${i+1} / 7`)throw Error('Navigering fel');
       if(await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error('Svar syns för tidigt');
       const docWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
       if(docWidth>w+1)throw Error(`Horisontellt spill i bild ${i+1}: ${docWidth} > ${w}`);
@@ -26,9 +27,12 @@ const fs=require('fs');
       if(await show.count()){
         await show.first().click();
         if(!await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error(`Svar saknas i bild ${i+1}`);
+        if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Horisontellt spill i facit');
         await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}-svar.png`});
       }
     }
+    if(/originalets|originalet|mindmap|utkast/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
+    if(await page.locator('math').count()!==4)throw Error('Matematik saknas');
     if(errors.length)throw Error(errors.join('\n'));
     await page.close();console.log(`${w}x${h}: CD-lektionens 7 bilder och svar kontrollerade`);
   }
