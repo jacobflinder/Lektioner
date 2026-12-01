@@ -41,3 +41,6 @@ Ingen Socrative finns i originalet för denna lektion. Filmfilen med lektionsins
 - [ ] Relevant CI och publicerad Pages-version verifierade på samma commit.
 
 Status: **utkast tills browser-QA och publicering är verifierade**.
+
+## Förnyad publiceringsgranskning 2026-12-01
+Tidigare film-, PDF- och bokgranskning ovan är underlag för riktade rättningar. Elevens parallella mindmap och nästa lektions film är borttagna enligt senare lärarbeslut; aktuell repetitionslänk kvar. Interna källnotiser är borttagna. Lösningskedjorna döljs nu faktiskt även före klick (CSS-regel rättad), och testet kontrollerar synlighet och verklig navigering. Streckade hjälplinjer markerar riktningar till minima, inte ljusstrålar. Ingen ändring av metod, demo, mätvärden, uppgifter eller mål. Originalfilerna kunde inte återöppnas i denna nya granskning; tidigare detaljerad källkarta gäller. Ny browser-QA och visuell slutkontroll återstår före officiell publicering.
