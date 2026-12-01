@@ -62,7 +62,6 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-numerical-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/numerisk-derivering-browser.cjs
-          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/derivatans-definition-browser.cjs
       - name: Upload numerical differentiation images
         if: always()
         uses: actions/upload-artifact@v4
@@ -98,6 +97,33 @@ jobs:
           path: mato1c-qa-screenshots/kapitel-2/derivatans-definition/
           retention-days: 7
 
+  derivation-rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render derivation rules in four widths
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-rules-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/deriveringsregler-browser.cjs
+      - name: Upload derivation rules images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ma3c-derivation-rules-images
+          path: mato1c-qa-screenshots/kapitel-2/deriveringsregler/
+          retention-days: 7
+
   classroom-and-repetition:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -123,6 +149,8 @@ jobs:
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-1/qa.cjs
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa.cjs
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/numerisk-derivering-browser.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/derivatans-definition-browser.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/deriveringsregler-browser.cjs
           node mato1c/kapitel-4/qa/source-fidelity.cjs
           node mato1c/kapitel-4/qa/next-three-fidelity.cjs
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-4/qa/chapter4-browser.cjs
