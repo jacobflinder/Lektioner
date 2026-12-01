@@ -234,9 +234,8 @@
         },
         {
           "date": "2026-09-18",
-          "title": "Gruppkoll",
-          "kind": "assessment",
-          "note": "I förlagan är ordet prov överstruket och ersatt med gruppkoll."
+          "title": "Veckokoll – gruppkoll",
+          "kind": "assessment"
         }
       ]
     },
@@ -410,7 +409,7 @@
         },
         {
           "date": "2026-10-23",
-          "title": "Prov – derivata",
+          "title": "Veckokoll – derivata (delvis parvis)",
           "kind": "assessment"
         }
       ]
@@ -581,7 +580,7 @@
         },
         {
           "date": "2026-11-27",
-          "title": "Prov – derivatans tillämpningar",
+          "title": "Veckokoll – derivatans tillämpningar",
           "kind": "assessment"
         }
       ]
@@ -684,7 +683,7 @@
         },
         {
           "date": "2026-12-17",
-          "title": "Prov – integraler",
+          "title": "Veckokoll – integraler",
           "kind": "assessment"
         }
       ]
@@ -835,7 +834,7 @@
         },
         {
           "date": "2027-02-05",
-          "title": "Prov – trigonometri",
+          "title": "Veckokoll – trigonometri",
           "kind": "assessment"
         }
       ]

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122d44">
-  <meta name="description" content="Veckoplanering, bokuppgifter, webblektioner och prov i Matematik – fortsättning nivå 1c, läsåret 2026/2027.">
+  <meta name="description" content="Veckoplanering, bokuppgifter, webblektioner och veckokoll i Matematik – fortsättning nivå 1c, läsåret 2026/2027.">
   <title>Kursplanering 2026/2027 · Matematik – fortsättning nivå 1c</title>
   <style>
     :root{color-scheme:light;--ink:#173149;--deep:#122d44;--teal:#08796d;--teal-soft:#e0f3ed;--muted:#49677a;--line:#d6e2ea;--surface:#fff;--bg:#edf3f7}
@@ -110,9 +110,9 @@
       </section>
       <section class="panel" aria-labelledby="next-title">
         <p class="eyebrow">Planerade kontroller</p>
-        <h2 id="next-title">Prov och andra chansen</h2>
+        <h2 id="next-title">Veckokoll och Andra chansen</h2>
         <p id="next-text" class="assessment-summary" role="status">Kontrollerar nästa tillfälle …</p>
-        <ol class="assessment-list" aria-label="Alla prov och andra chansen i datumordning">
+        <ol class="assessment-list" aria-label="Alla veckokoll och Andra chansen i datumordning">
           <!-- ASSESSMENTS -->
         </ol>
         <p class="assessment-note">Datum kan ändras – följ alltid lärarens senaste besked.</p>
@@ -173,7 +173,7 @@
       upcoming.querySelector('a').setAttribute('aria-current','step');
       document.getElementById('next-text').textContent='Nästa i ordningen: '+upcoming.querySelector('.assessment-name').textContent;
     }else{
-      document.getElementById('next-text').textContent='Alla planerade prov och andra chansen har passerat.';
+      document.getElementById('next-text').textContent='Alla planerade veckokoll och Andra chansen har passerat.';
     }
     const toggle=document.getElementById('toggle-all');
     toggle.addEventListener('click',()=>{
