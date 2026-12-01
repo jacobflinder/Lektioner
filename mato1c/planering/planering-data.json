@@ -292,13 +292,25 @@
           "date": "2026-10-01",
           "title": "Derivatans definition",
           "pages": "92–94",
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 93–94."
+          "tasks": "Nivå 1: 2149–2152\nNivå 2: 2153–2156\nNivå 3: 2157–2160",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/derivatans-definition/"
+            ]
+          ]
         },
         {
           "date": "2026-10-02",
           "title": "Deriveringsregler",
           "pages": "95–98",
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 98."
+          "tasks": "Nivå 1: 2204–2211\nNivå 2: 2212–2213\nNivå 3: 2214–2215",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/deriveringsregler/"
+            ]
+          ]
         }
       ]
     },
@@ -311,19 +323,37 @@
           "date": "2026-10-06",
           "title": "Mer om derivatan av polynomfunktioner",
           "pages": "99–100",
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 100."
+          "tasks": "Nivå 1: 2219–2223\nNivå 2: 2224–2228\nNivå 3: 2229–2231",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/mer-om-polynom/"
+            ]
+          ]
         },
         {
           "date": "2026-10-08",
           "title": "Derivatan av potensfunktioner",
           "pages": "104–106",
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 106."
+          "tasks": "Nivå 1: 2234–2239\nNivå 2: 2240–2243\nNivå 3: 2244–2246",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/potensfunktioner/"
+            ]
+          ]
         },
         {
           "date": "2026-10-09",
           "title": "Tangenter och derivata",
           "pages": "107–109",
-          "tasks": "Uppgiftsnummer meddelas."
+          "tasks": "Nivå 1: 2249–2256\nNivå 2: 2257–2259\nNivå 3: 2260–2262",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/tangenter-och-derivata/"
+            ]
+          ]
         }
       ]
     },
@@ -341,7 +371,13 @@
             "Naturliga logaritmer, s. 119–121",
             "Exponentialfunktionen aˣ, s. 122–124"
           ],
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 117–118, s. 120–121 och s. 123–124."
+          "tasks": "Exponentialfunktionen eˣ (s. 117–118)\nNivå 1: 2317–2326\nNivå 2: 2327–2335\nNivå 3: 2336–2338\nNaturliga logaritmer (s. 120–121)\nNivå 1: 2343–2352\nNivå 2: 2353–2357\nNivå 3: 2358–2360\nExponentialfunktionen aˣ (s. 123–124)\nNivå 1: 2363–2370\nNivå 2: 2371–2379\nNivå 3: 2380–2381",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/exponentialfunktioner-och-logaritmer/"
+            ]
+          ]
         },
         {
           "date": "2026-10-16",
@@ -359,7 +395,13 @@
           "date": "2026-10-20",
           "title": "Tillämpningar",
           "pages": "125–128",
-          "tasks": "Uppgiftsnummer meddelas. Uppgiftssidor: s. 127–128."
+          "tasks": "Nivå 1: 2384–2389\nNivå 2: 2390–2395\nNivå 3: 2396–2398",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/tillampningar/"
+            ]
+          ]
         },
         {
           "date": "2026-10-22",
