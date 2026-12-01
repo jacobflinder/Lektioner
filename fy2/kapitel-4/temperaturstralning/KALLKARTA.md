@@ -26,3 +26,8 @@ Filmens tavla vid 13–16 minuter visar den varmare kurvan högre med större ar
 
 ## Riktad slutgranskning 2026-12-01
 Generiska parallella begreppsanteckningen utgår enligt lärarbeslut; övriga ämnesmoment bevaras. Modellen kommer efter synlig teori. Interna elevtexter och nästa lektions genomgångslänk tas bort. Bildnummer från äldre källkarta till denna revision: 1→1, 2→2, 3→3, 6→4, 7→5, 8→6, 9→7, 5→8, 10→9, 11→10, 12→11. Generisk bild 4 utgår. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterade källkontroller gäller. Full källgranskning och Socrative-beteckningar måste verifieras där underlag saknas. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.
+
+
+### Komplettering mot handskriven kapitelmindmap
+Återfört från kapitelmindmap: strålning vid T > 0 K, jämförelse med den klassiska förutsägelsen samt Plancks kvanthypotes. Kurvjämförelsens figur och fullständig originalfilm måste ännu kontrolleras.
+Ingen publiceringsstatus ändrad; nya webbläsartester och visuell kontroll krävs.
