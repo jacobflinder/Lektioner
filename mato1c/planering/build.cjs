@@ -65,7 +65,17 @@ ${items}
 
 const schedule = data.weeks.map(renderWeek).join('\n');
 if (data.weeks.length !== 25) throw Error(`Expected 25 source weeks, got ${data.weeks.length}`);
-if (!template.includes('<!-- SCHEDULE -->')) throw Error('Missing schedule placeholder');
-const html = template.replace('<!-- SCHEDULE -->', schedule);
+const assessments = data.weeks.flatMap(week => week.items
+  .filter(item => item.kind === 'assessment' && /^(Prov|Andra chansen) – /.test(item.title))
+  .map(item => ({ ...item, year: week.year, week: week.week })));
+if (assessments.some(item => !item.date)) throw Error('Exam without a confirmed date');
+assessments.sort((a, b) => a.date.localeCompare(b.date));
+if (new Set(assessments.map(item => item.date)).size !== assessments.length) throw Error('Duplicate exam date');
+const shortDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+const assessmentList = assessments.map(item => `          <li class="assessment-entry" data-date="${escape(item.date)}">
+            <a href="#v${item.year}-${item.week}"><time datetime="${escape(item.date)}">${escape(shortDate.format(new Date(`${item.date}T12:00:00Z`)))} <span>${item.year}</span></time><span class="assessment-name">${escape(item.title)}</span><span class="next-tag" hidden>Nästa</span></a>
+          </li>`).join('\n');
+if (!template.includes('<!-- SCHEDULE -->') || !template.includes('<!-- ASSESSMENTS -->')) throw Error('Missing schedule or assessment placeholder');
+const html = template.replace('<!-- SCHEDULE -->', schedule).replace('<!-- ASSESSMENTS -->', assessmentList);
 fs.writeFileSync(path.join(root, 'index.html'), html);
-console.log(`Built Ma3c schedule: ${data.weeks.length} weeks, ${lessonCount} entries, ${linkCount} verified links, ${missingCount} web lessons under construction.`);
+console.log(`Built Ma3c schedule: ${data.weeks.length} weeks, ${lessonCount} entries, ${assessments.length} individual exams/retries, ${linkCount} verified links, ${missingCount} web lessons under construction.`);

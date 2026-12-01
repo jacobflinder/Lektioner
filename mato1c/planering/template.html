@@ -24,7 +24,9 @@
     .intro{font-size:1.03rem;max-width:760px}
     .status{display:inline-flex;align-items:center;gap:7px;color:#0c594e;background:#e4f6ed;border:1px solid #9ed5be;border-radius:20px;padding:4px 11px;font-size:.82rem;font-weight:750;margin:7px 0 0}
     main{padding-block:26px 56px}
-    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:25px}
+    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;margin-bottom:25px}
+    .overview>.panel:nth-child(2){grid-column:2;grid-row:1 / 3}
+    .overview>.instruction{grid-column:1;grid-row:2;margin-bottom:0}
     .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #17314908}
     .panel .eyebrow{color:var(--teal);margin:0 0 8px}
     .panel h2{margin:0 0 8px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.25}
@@ -32,6 +34,20 @@
     .panel .btn{display:inline-block;background:var(--deep);color:#fff;border-radius:9px;padding:10px 14px;text-decoration:none;font-weight:720;margin-top:12px}
     .panel .btn:hover{background:#234f69}
     .panel .label{font-weight:750;color:var(--ink)}
+    .assessment-summary{font-size:.92rem;font-weight:720;color:var(--ink)!important;margin:4px 0 12px!important}
+    .assessment-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+    .assessment-entry{border-radius:8px}
+    .assessment-entry a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;border:1px solid transparent;color:var(--ink);text-decoration:none;font-size:.88rem;line-height:1.35}
+    .assessment-entry a:hover{background:#f1f8f8;border-color:#c3dfda}
+    .assessment-entry time{font-weight:750;line-height:1.1;color:var(--muted)}
+    .assessment-entry time span{display:block;font-size:.76rem;font-weight:500;margin-top:3px}
+    .assessment-name{min-width:0;font-weight:650}
+    .assessment-entry.is-past a{color:#657c8b}
+    .assessment-entry.is-past .assessment-name{text-decoration:line-through;text-decoration-color:#adc0c9}
+    .assessment-entry.is-next a{background:#e0f3ed;border:1px solid #68baa8;box-shadow:inset 4px 0 #08796d}
+    .assessment-entry.is-next time,.assessment-entry.is-next .assessment-name{color:#07574c}
+    .next-tag{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;font-weight:850;color:#07574c;white-space:nowrap}
+    .assessment-note{font-size:.79rem!important;margin-top:12px!important}
     .instruction{padding:18px 22px;background:#e5f1f3;border-left:4px solid var(--teal);border-radius:8px;margin-bottom:20px}
     .instruction p{margin:3px 0}
     .instruction .small{color:var(--muted);font-size:.92rem;margin-top:7px}
@@ -67,6 +83,7 @@
     .building{display:inline-block;border:1px solid #c8d7e2;background:#f0f4f7;color:#486777;border-radius:7px;padding:3px 9px;margin:7px 0 0;font-weight:750;font-size:.82rem}
     .source-note{font-size:.82rem!important;color:#5a7180!important;font-style:italic}
     .footnote{color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.6}
+    @media(max-width:850px){.overview{grid-template-columns:1fr}.overview>.panel:nth-child(2),.overview>.instruction{grid-column:auto;grid-row:auto}}
     @media(max-width:720px){.overview{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1060px)}.week summary{padding:15px;display:grid;grid-template-columns:auto 1fr auto;column-gap:9px}.week-number{min-width:0}.week-theme{grid-column:1 / 3}.current-pill{grid-row:1;grid-column:2;justify-self:start}.items{padding-inline:15px}.lesson{grid-template-columns:1fr;gap:1px}.date{padding:0}.panel{padding:19px}}
     @media(max-width:380px){.week summary{grid-template-columns:1fr auto}.current-pill{grid-row:2;grid-column:1;justify-self:start}.week-theme{grid-row:3;grid-column:1 / 3}.week summary::after{grid-column:2;grid-row:1}.quick-nav a,.quick-nav button{font-size:.85rem;padding:8px 10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -92,17 +109,20 @@
         <a id="now-link" class="btn" href="#v2026-34">Visa kursens början</a>
       </section>
       <section class="panel" aria-labelledby="next-title">
-        <p class="eyebrow">Planerad kontroll</p>
+        <p class="eyebrow">Planerade kontroller</p>
         <h2 id="next-title">Prov och andra chansen</h2>
-        <p id="next-text">Se alla planerade kontroller i veckoplaneringen.</p>
-        <p class="small">Datum kan ändras – följ alltid lärarens senaste besked.</p>
+        <p id="next-text" class="assessment-summary" role="status">Kontrollerar nästa tillfälle …</p>
+        <ol class="assessment-list" aria-label="Alla prov och andra chansen i datumordning">
+          <!-- ASSESSMENTS -->
+        </ol>
+        <p class="assessment-note">Datum kan ändras – följ alltid lärarens senaste besked.</p>
+      </section>
+      <section class="instruction" aria-label="Arbeta i boken">
+        <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
+        <p>Det du inte hinner på lektionen arbetar du vidare med hemma. Läxan ska vara klar före nästa lektion.</p>
+        <p class="small">Tryck på en lektionslänk för att öppna materialet. Där länken saknas står det <strong>Under uppbyggnad</strong>; bokarbetet ingår ändå i planeringen.</p>
       </section>
     </div>
-    <section class="instruction" aria-label="Arbeta i boken">
-      <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
-      <p>Det du inte hinner på lektionen arbetar du vidare med hemma. Läxan ska vara klar före nästa lektion.</p>
-      <p class="small">Tryck på en lektionslänk för att öppna materialet. Där länken saknas står det <strong>Under uppbyggnad</strong>; bokarbetet ingår ändå i planeringen.</p>
-    </section>
     <div class="section-heading">
       <h2 id="weeks-title">Vecka för vecka</h2>
       <p>Tryck på en vecka för att visa eller dölja lektionerna.</p>
@@ -142,10 +162,18 @@
       const jump=document.getElementById('jump-current');jump.hidden=false;
       jump.addEventListener('click',()=>{current.open=true;current.scrollIntoView({block:'start'});});
     }
-    const upcoming=[...document.querySelectorAll('.lesson.assessment[data-date]')].find(row=>Date.parse(row.dataset.date+'T00:00:00Z')>=today);
+    const assessments=[...document.querySelectorAll('.assessment-entry[data-date]')];
+    const upcoming=assessments.find(row=>Date.parse(row.dataset.date+'T00:00:00Z')>=today);
+    assessments.forEach(row=>{
+      if(Date.parse(row.dataset.date+'T00:00:00Z')<today)row.classList.add('is-past');
+    });
     if(upcoming){
-      document.getElementById('next-title').textContent=upcoming.querySelector('h3').textContent;
-      document.getElementById('next-text').textContent=upcoming.querySelector('.date').textContent;
+      upcoming.classList.add('is-next');
+      upcoming.querySelector('.next-tag').hidden=false;
+      upcoming.querySelector('a').setAttribute('aria-current','step');
+      document.getElementById('next-text').textContent='Nästa i ordningen: '+upcoming.querySelector('.assessment-name').textContent;
+    }else{
+      document.getElementById('next-text').textContent='Alla planerade prov och andra chansen har passerat.';
     }
     const toggle=document.getElementById('toggle-all');
     toggle.addEventListener('click',()=>{

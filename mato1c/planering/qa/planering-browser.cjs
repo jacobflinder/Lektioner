@@ -5,6 +5,9 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const data = require('../planering-data.json');
+const individualExams = data.weeks.flatMap(week => week.items
+  .filter(item => item.kind === 'assessment' && /^(Prov|Andra chansen) – /.test(item.title))
+  .map(item => item.date)).sort();
 const baseURL = process.env.QA_BASE_URL || 'http://127.0.0.1:8123';
 const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-screenshots/planering');
 
@@ -25,6 +28,7 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(res.status(), 200, 'Planning page must load');
       assert.equal(await page.locator('.week').count(), data.weeks.length);
       assert.equal(await page.locator('.lesson').count(), data.weeks.reduce((sum,w)=>sum+w.items.length,0));
+      assert.equal(await page.locator('.overview > .instruction').count(), 1, 'Bookwork stays visible beside the exam overview');
       assert.equal(await page.locator('.lesson .building').count(), 0);
       assert.equal(await page.locator('.links a').count(), 50);
       assert.equal(await page.getByText('Uppgiftsnummer meddelas', {exact:false}).count(), 0);
@@ -38,7 +42,16 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(await page.locator('.week.is-current').count(), 1);
       assert.equal(await page.locator('#v2026-49').getAttribute('open'), '');
       assert.match(await page.locator('#now-title').innerText(), /Vecka 49/);
-      assert.match(await page.locator('#next-title').innerText(), /Prov – integraler/);
+      assert.equal(await page.locator('#next-title').innerText(), 'Prov och andra chansen');
+      assert.deepEqual(await page.locator('.assessment-entry').evaluateAll(rows => rows.map(row => row.dataset.date)), individualExams);
+      assert.equal(await page.locator('.assessment-entry').count(), 7);
+      assert.equal(await page.locator('.assessment-entry.is-past').count(), 2);
+      assert.equal(await page.locator('.assessment-entry.is-next').count(), 1);
+      assert.equal(await page.locator('.assessment-entry.is-next .next-tag:visible').count(), 1);
+      assert.match(await page.locator('.assessment-entry.is-next').innerText(), /Prov – integraler/);
+      assert.match(await page.locator('#next-text').innerText(), /Nästa i ordningen: Prov – integraler/);
+      assert.equal(await page.locator('.assessment-entry.is-next a').getAttribute('aria-current'), 'step');
+      assert.equal(await page.locator('.assessment-list').getByText('Gruppkoll').count(), 0);
       assert.equal(await page.locator('#v2026-41 .lesson').count(), 3);
       const independent = page.locator('#v2026-41 .lesson').filter({ hasText: 'Tangenter och derivata' });
       assert.equal(await independent.count(), 1);
@@ -51,6 +64,9 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(await page.locator('#v2026-37 .lesson').first().locator('.links a').count(), 2);
       assert.equal(await page.locator('#v2026-38 .assessment h3').textContent(), 'Gruppkoll');
 
+      await page.screenshot({path:path.join(screenshotDir, `planering-oversikt-${width}.png`)});
+      await page.locator('.assessment-entry.is-next a').click();
+      assert.equal(await page.locator('#v2026-51').getAttribute('open'), '', 'Exam link must reveal its week');
       await page.locator('#toggle-all').click();
       assert.equal(await page.locator('.week[open]').count(), data.weeks.length);
       const overflow = await page.evaluate(() => ({
@@ -69,6 +85,26 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.deepEqual(errors, [], `Browser errors at ${width}px`);
       await page.close();
     }
+    for (const [date, title, pastCount] of [
+      ['2026-10-23T12:00:00+02:00', 'Prov – derivata', 0],
+      ['2026-12-17T12:00:00+01:00', 'Prov – integraler', 2],
+      ['2027-02-12T12:00:00+01:00', 'Andra chansen – trigonometri', 4]
+    ]) {
+      const page = await browser.newPage();
+      await page.clock.install({ time: new Date(date) });
+      await page.goto(`${baseURL}/mato1c/planering/`);
+      assert.equal(await page.locator('.assessment-entry.is-past').count(), pastCount, 'Past assessments on ' + date);
+      assert.equal(await page.locator('.assessment-entry.is-next').count(), 1, 'Single next event on ' + date);
+      assert.match(await page.locator('.assessment-entry.is-next .assessment-name').innerText(), new RegExp(title));
+      await page.close();
+    }
+    const finished = await browser.newPage();
+    await finished.clock.install({ time: new Date('2027-02-27T12:00:00+01:00') });
+    await finished.goto(`${baseURL}/mato1c/planering/`);
+    assert.equal(await finished.locator('.assessment-entry.is-next').count(), 0);
+    assert.equal(await finished.locator('.assessment-entry.is-past').count(), 7);
+    assert.match(await finished.locator('#next-text').innerText(), /Alla planerade prov.*har passerat/);
+    await finished.close();
     const request = await browser.newPage();
     const realLesson = await request.goto(`${baseURL}/mato1c/kapitel-3/primitiva-funktioner/`);
     assert.equal(realLesson.status(), 200, 'Linked lesson should be published at its target path');
