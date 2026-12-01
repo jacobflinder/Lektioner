@@ -3,7 +3,7 @@ const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [
   ['mer-om-polynom', 10],
-  ['potensfunktioner', 10],
+  ['potensfunktioner', 12],
   ['tangenter-och-derivata', 13],
   ['exponentialfunktioner-och-logaritmer', 13],
   ['tillampningar', 10],
@@ -57,6 +57,8 @@ const lessons = [
             assert.match(content, /2396–2398/);
           }
           if (slug === 'tillampningar' && i === 5) assert(await slide.locator('.tangent').isVisible());
+          if (slug === 'potensfunktioner' && i === 7) assert(await slide.locator('.tangenter').isVisible());
+          if (slug === 'potensfunktioner' && i === 10) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2234–2239','2240–2243','2244–2246']);
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
