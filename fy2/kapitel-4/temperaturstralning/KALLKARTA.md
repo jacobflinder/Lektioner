@@ -22,3 +22,7 @@ Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte 
 Filmens tavla vid 13–16 minuter visar den varmare kurvan högre med större area och kortare `λₘₐₓ`, därefter `M = P/A`, `M = σT⁴` och Wiens lag. Stefan–Boltzmanns lag saknades i första utkastet men är nu tillbaka på bild 8 före Wien. Filmens handskrivna enhet för `σ` är ofullständig; bokens `W/(m²·K⁴)` används. Den extra digitala kurvan är normaliserad och visar därför inte ändringen i emittans; originalets PhET-demo används för höjd och area. Formler och beräkningsled visas med frågan före återkopplingen.
 
 **Status:** Utkast. Fullständig film-, PDF-, ämnes- och browsergranskning krävs före publicering.
+
+
+## Riktad slutgranskning 2026-12-01
+Generiska parallella begreppsanteckningen utgår enligt lärarbeslut; övriga ämnesmoment bevaras. Modellen kommer efter synlig teori. Interna elevtexter och nästa lektions genomgångslänk tas bort. Bildnummer från äldre källkarta till denna revision: 1→1, 2→2, 3→3, 6→4, 7→5, 8→6, 9→7, 5→8, 10→9, 11→10, 12→11. Generisk bild 4 utgår. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterade källkontroller gäller. Full källgranskning och Socrative-beteckningar måste verifieras där underlag saknas. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.

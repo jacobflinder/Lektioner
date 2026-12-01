@@ -19,3 +19,7 @@ Bokarbete och läxa: bild 12. Individuell kontroll: bild 13.
 Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Ingen egen Socrative har skapats.
 
 **Status:** Film och PDF jämförda, bokuppgifter 457–465 visuellt verifierade på s. 263; browser-QA och publiceringskontroll återstår. Originalets p=h/λ, f₁→f₂, parbildning, annihilation, 1919-koppling och gemensamma instuderingsarbete ligger i samma följd. Fysikförtydligande: rörelsemängd summeras som vektorer; vid parbildning anges kärnans rekyl.
+
+
+## Riktad slutgranskning 2026-12-01
+Generiska parallella begreppsanteckningen utgår enligt lärarbeslut; övriga ämnesmoment bevaras. Modellen kommer efter synlig teori. Interna elevtexter och nästa lektions genomgångslänk tas bort. Bildnummer från äldre källkarta till denna revision: 1→1, 2→2, 5→3, 6→4, 7→5, 4→6, 8→7, 9→8, 10→9, 11→10, 12→11, 13→12. Generisk bild 3 utgår. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterade källkontroller gäller. Full källgranskning och Socrative-beteckningar måste verifieras där underlag saknas. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.

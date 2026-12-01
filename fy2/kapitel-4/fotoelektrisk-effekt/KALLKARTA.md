@@ -18,3 +18,7 @@ Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
 Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Originalets hela beteckning: **Fy2 406. Värmestrålning och fotoelektrisk effekt ... SOC-39109038** (bild 11). Ingen egen Socrative har skapats. Bokuppgifter 449–456 verifierade visuellt på tryckt s. 257. Filmens tavla kontrollerad vid cirka 15:50; grafens U-axel och symboler styrde ändringarna.
 
 **Status:** Källgranskad; browser-QA och publiceringskontroll återstår.
+
+
+## Riktad slutgranskning 2026-12-01
+Generiska parallella begreppsanteckningen utgår enligt lärarbeslut; övriga ämnesmoment bevaras. Modellen kommer efter synlig teori. Interna elevtexter och nästa lektions genomgångslänk tas bort. Bildnummer från äldre källkarta till denna revision: 1→1, 2→2, 3→3, 6→4, 7→5, 8→6, 5→7, 9→8, 10→9, 11→10, 12→11. Generisk bild 4 utgår. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterade källkontroller gäller. Full källgranskning och Socrative-beteckningar måste verifieras där underlag saknas. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.
