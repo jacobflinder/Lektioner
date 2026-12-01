@@ -96,3 +96,21 @@ Källor: 221012 e, naturliga logaritmer, andra baser Na21a.pdf s. 1, samt aktuel
 | Individuell slutkontroll | Bild 13, tre frågor för tre mål |
 
 13 bilder totalt för att behålla de tre delområdena. Nivåerna avlästa från aktuella boksidor, inte äldre uppgiftsnummer. Planeringen oförändrad.
+
+## Tillämpningar och problemlösning · s. 125–128
+
+Källor: 221013 Tillämpningar och problemlösning Na21a.pdf s. 1–4, aktuell bok s. 125–128. Originalets vattenväxtexempel, fyra modelleringssteg, tangentbild och två beräkningar styr. Egna tal (160 m² vid år 0, 240 m² vid år 5, sökt värde vid år 12) används i stället för bokens exempel. Den centrala metoden är oförändrad. Tidigare tillägg om fördubbling, dammens gräns och avtagande modeller tas bort: de ingår inte i 221013-originalets genomgång. Ingen separat mindmap eller förberedelsefilm; ingen Socrative i originalet. Transkription saknas men PDF:s handskrivna beräkningar är läsbara.
+
+| Originalmoment | Webb |
+| --- | --- |
+| Sammanfattning av deriveringsregler | Bild 2, skillnad x som bas och exponent |
+| Skapa funktion, två givna funktionsvärden, graf, C·aˣ och C·e^(kx) | Bild 3, startvärde och ekvation |
+| Steg 2–3: isolera exponentialpotensen, ta ln på båda sidor, lös k | Bild 4, varje avgörande mellanled |
+| Steg 4: återgå till funktionen, sätt in tidpunkt, tre gällande siffror | Bild 5: exakt k, 423 m² |
+| Derivera med e-regeln, sätt in tidpunkt, två gällande siffror, tangent och enhet | Bild 6: 34 m²/år, tangent visas vid återkoppling; både kurvans koordinater och tangentens lutning testas |
+| Skilj storlek från ändringshastighet | Bild 7 |
+| Självständigt exempel med samma lösningsmetod | Bild 8 |
+| Bokarbete | Bild 9: s. 127–128 nivå 1 2384–2389, nivå 2 2390–2395, nivå 3 2396–2398; minst två hela nivåer. |
+| Slutkontroll av tre mål | Bild 10 |
+
+Exakta ln-uttryck behålls till sista numeriska beräkningen för att undvika avrundningsfel. Originalets modell- och deriveringsordning bevaras. Alla uppgifter på valda nivåer tilldelas; 2394 är inte en kopierad webblösning. 10 bilder. Planeringen oförändrad.
