@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122d44">
+  <meta name="description" content="Veckoplanering, bokuppgifter, webblektioner och prov i Matematik – fortsättning nivå 1c, läsåret 2026/2027.">
+  <title>Kursplanering 2026/2027 · Matematik – fortsättning nivå 1c</title>
+  <style>
+    :root{color-scheme:light;--ink:#173149;--deep:#122d44;--teal:#08796d;--teal-soft:#e0f3ed;--muted:#49677a;--line:#d6e2ea;--surface:#fff;--bg:#edf3f7}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#086a85;text-underline-offset:.2em}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #21b7a0;outline-offset:3px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1060px,100% - 40px);margin-inline:auto}
+    header{background:linear-gradient(112deg,#122d44 0%,#1b4962 100%);color:white;padding:28px 0 42px}
+    header a{color:#e0f9f4;font-size:.95rem}
+    header p{margin:7px 0;color:#d9ebf4}
+    .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.77rem}
+    header .eyebrow{color:#89dbc9;margin-top:30px}
+    h1{font-size:clamp(2rem,4.7vw,3.35rem);line-height:1.13;letter-spacing:-.03em;margin:10px 0 12px}
+    .intro{font-size:1.03rem;max-width:760px}
+    .status{display:inline-flex;align-items:center;gap:7px;color:#0c594e;background:#e4f6ed;border:1px solid #9ed5be;border-radius:20px;padding:4px 11px;font-size:.82rem;font-weight:750;margin:7px 0 0}
+    main{padding-block:26px 56px}
+    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:25px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #17314908}
+    .panel .eyebrow{color:var(--teal);margin:0 0 8px}
+    .panel h2{margin:0 0 8px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.25}
+    .panel p{margin:6px 0;color:var(--muted)}
+    .panel .btn{display:inline-block;background:var(--deep);color:#fff;border-radius:9px;padding:10px 14px;text-decoration:none;font-weight:720;margin-top:12px}
+    .panel .btn:hover{background:#234f69}
+    .panel .label{font-weight:750;color:var(--ink)}
+    .instruction{padding:18px 22px;background:#e5f1f3;border-left:4px solid var(--teal);border-radius:8px;margin-bottom:20px}
+    .instruction p{margin:3px 0}
+    .instruction .small{color:var(--muted);font-size:.92rem;margin-top:7px}
+    .section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+    .section-heading h2{font-size:1.55rem;letter-spacing:-.02em;margin:0}
+    .section-heading p{margin:0;color:var(--muted);font-size:.93rem}
+    .quick-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 22px}
+    .quick-nav a,.quick-nav button{border:1px solid #bdd0d9;background:#fff;color:var(--ink);border-radius:9px;padding:10px 13px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none}
+    .quick-nav a:hover,.quick-nav button:hover{border-color:var(--teal);background:#f4fffb}
+    .week{background:#fff;border:1px solid var(--line);border-radius:13px;margin:10px 0;overflow:hidden;scroll-margin-top:15px}
+    .week.is-current{border:2px solid var(--teal);box-shadow:0 0 0 3px #08796d18}
+    .week summary{padding:17px 20px;cursor:pointer;list-style:none;display:flex;gap:18px;align-items:center}
+    .week summary::-webkit-details-marker{display:none}
+    .week summary::after{content:"+";font-size:1.5rem;line-height:1;color:#547283;margin-left:auto}
+    .week[open] summary::after{content:"−"}
+    .week-number{font-size:1.08rem;font-weight:800;min-width:115px}
+    .week-year{font-size:.85rem;font-weight:500;color:var(--muted)}
+    .week-theme{font-size:.96rem;color:var(--muted)}
+    .current-pill{background:var(--teal-soft);color:#07574c;border-radius:50px;padding:4px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+    .items{padding:0 20px 6px}
+    .lesson{display:grid;grid-template-columns:132px minmax(0,1fr);gap:17px;padding:15px 0;border-top:1px solid #e0e9ee}
+    .lesson.assessment{border-left:4px solid #bb8846;padding-left:13px;background:linear-gradient(90deg,#fffbf3,transparent)}
+    .lesson.holiday{color:var(--muted)}
+    .date{font-size:.9rem;color:var(--muted);font-weight:700;padding-top:3px}
+    .lesson h3{margin:0 0 5px;font-size:1.05rem;line-height:1.36;letter-spacing:-.01em}
+    .lesson p{margin:4px 0;color:#385970;font-size:.93rem}
+    .lesson .tasks{color:var(--ink)}
+    .subject-list{margin:7px 0 7px;padding-left:21px;font-size:.93rem;color:#385970}
+    .subject-list li{margin:2px 0}
+    .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .links a{display:inline-block;padding:6px 10px;border-radius:7px;background:#e2f4f0;border:1px solid #b1dbd3;color:#075e56;font-size:.89rem;font-weight:740;text-decoration:none}
+    .links a:hover{background:#c9eae2;text-decoration:underline}
+    .building{display:inline-block;border:1px solid #c8d7e2;background:#f0f4f7;color:#486777;border-radius:7px;padding:3px 9px;margin:7px 0 0;font-weight:750;font-size:.82rem}
+    .source-note{font-size:.82rem!important;color:#5a7180!important;font-style:italic}
+    .footnote{color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.6}
+    @media(max-width:720px){.overview{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1060px)}.week summary{padding:15px;display:grid;grid-template-columns:auto 1fr auto;column-gap:9px}.week-number{min-width:0}.week-theme{grid-column:1 / 3}.current-pill{grid-row:1;grid-column:2;justify-self:start}.items{padding-inline:15px}.lesson{grid-template-columns:1fr;gap:1px}.date{padding:0}.panel{padding:19px}}
+    @media(max-width:380px){.week summary{grid-template-columns:1fr auto}.current-pill{grid-row:2;grid-column:1;justify-self:start}.week-theme{grid-row:3;grid-column:1 / 3}.week summary::after{grid-column:2;grid-row:1}.quick-nav a,.quick-nav button{font-size:.85rem;padding:8px 10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}header{background:white;color:black;padding:10px 0}header a,.quick-nav,.panel .btn{display:none}.overview{display:none}.week{break-inside:avoid}.items{display:block!important}.week summary::after{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="../">Tillbaka till kursbiblioteket</a>
+      <p class="eyebrow">Matematik · fortsättning nivå 1c</p>
+      <h1>Kursplanering 2026/2027</h1>
+      <p class="intro">Alla veckor, webblektioner, boksidor, uppgifter och planerade kontroller – från algebra till trigonometri.</p>
+      <span class="status">Preliminär planering</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview" aria-label="Översikt">
+      <section class="panel" aria-labelledby="now-title">
+        <p class="eyebrow">Hitta rätt vecka</p>
+        <h2 id="now-title">Hela kursen på ett ställe</h2>
+        <p id="now-text">Välj ett kapitel eller en vecka i planeringen nedan.</p>
+        <a id="now-link" class="btn" href="#v2026-34">Visa kursens början</a>
+      </section>
+      <section class="panel" aria-labelledby="next-title">
+        <p class="eyebrow">Planerad kontroll</p>
+        <h2 id="next-title">Prov och andra chansen</h2>
+        <p id="next-text">Se alla planerade kontroller i veckoplaneringen.</p>
+        <p class="small">Datum kan ändras – följ alltid lärarens senaste besked.</p>
+      </section>
+    </div>
+    <section class="instruction" aria-label="Arbeta i boken">
+      <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
+      <p>Det du inte hinner på lektionen arbetar du vidare med hemma. Läxan ska vara klar före nästa lektion.</p>
+      <p class="small">Tryck på en lektionslänk för att öppna materialet. Där länken saknas står det <strong>Under uppbyggnad</strong>; bokarbetet ingår ändå i planeringen.</p>
+    </section>
+    <div class="section-heading">
+      <h2 id="weeks-title">Vecka för vecka</h2>
+      <p>Tryck på en vecka för att visa eller dölja lektionerna.</p>
+    </div>
+    <nav class="quick-nav" aria-label="Hoppa mellan kursens delar">
+      <button id="jump-current" type="button" hidden>Aktuell vecka</button>
+      <a href="#v2026-34">Kapitel 1</a>
+      <a href="#v2026-39">Kapitel 2</a>
+      <a href="#v2026-45">Kapitel 3</a>
+      <a href="#v2027-2">Kapitel 4</a>
+      <a href="#v2027-6">Andra chansen</a>
+      <button id="toggle-all" type="button" aria-pressed="false">Öppna alla</button>
+    </nav>
+    <section class="schedule" aria-labelledby="weeks-title">
+      <!-- SCHEDULE -->
+    </section>
+    <p class="footnote">Förlagan är Jacobs fyrsidiga kursplanering. Handskrivna datum har företräde. För tidiga höstpass där förlagan inte entydigt ger ett datum står detta uttryckligen. Övriga dagar och tider är preliminära och kan justeras under kursens gång.</p>
+  </main>
+  <script>
+  (()=>{
+    const all=[...document.querySelectorAll('.week')];
+    const now=new Date();
+    const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+    const part=key=>Number(parts.find(p=>p.type===key).value);
+    const today=Date.UTC(part('year'),part('month')-1,part('day'));
+    const d=new Date(today); d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+    const year=d.getUTCFullYear();
+    const week=Math.ceil((((d-new Date(Date.UTC(year,0,1)))/86400000)+1)/7);
+    const current=all.find(w=>Number(w.dataset.year)===year&&Number(w.dataset.week)===week);
+    if(current){
+      all.forEach(w=>w.open=false);
+      current.open=true;
+      current.classList.add('is-current');
+      current.querySelector('.current-pill').hidden=false;
+      document.getElementById('now-title').textContent='Vecka '+week;
+      document.getElementById('now-text').textContent=current.querySelector('.week-theme').textContent+' – öppna veckans lektioner och uppgifter.';
+      const link=document.getElementById('now-link');link.textContent='Visa aktuell vecka';link.href='#'+current.id;
+      const jump=document.getElementById('jump-current');jump.hidden=false;
+      jump.addEventListener('click',()=>{current.open=true;current.scrollIntoView({block:'start'});});
+    }
+    const upcoming=[...document.querySelectorAll('.lesson.assessment[data-date]')].find(row=>Date.parse(row.dataset.date+'T00:00:00Z')>=today);
+    if(upcoming){
+      document.getElementById('next-title').textContent=upcoming.querySelector('h3').textContent;
+      document.getElementById('next-text').textContent=upcoming.querySelector('.date').textContent;
+    }
+    const toggle=document.getElementById('toggle-all');
+    toggle.addEventListener('click',()=>{
+      const shouldOpen=all.some(w=>!w.open);
+      all.forEach(w=>w.open=shouldOpen);
+      toggle.textContent=shouldOpen?'Stäng alla':'Öppna alla';
+      toggle.setAttribute('aria-pressed',String(shouldOpen));
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+      const target=document.getElementById(a.hash.slice(1));if(target)target.open=true;
+    }));
+    const hashTarget=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(hashTarget&&hashTarget.matches('details'))hashTarget.open=true;
+    window.addEventListener('beforeprint',()=>all.forEach(w=>w.open=true));
+  })();
+  </script>
+</body>
+</html>
