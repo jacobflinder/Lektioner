@@ -2,11 +2,11 @@ const assert = require('node:assert/strict');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [
-  ['mer-om-polynom', 11],
+  ['mer-om-polynom', 10],
   ['potensfunktioner', 10],
   ['tangenter-och-derivata', 13],
   ['exponentialfunktioner-och-logaritmer', 13],
-  ['tillampningar', 12],
+  ['tillampningar', 10],
 ];
 (async () => {
   const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8123';
@@ -49,13 +49,14 @@ const lessons = [
             assert.match(content, /500e/);
             assert.match(content, /ln\(1,02\)/);
           }
-          if (slug === 'tillampningar' && i === 5) assert.match(content, /21,7 m²\/år/);
+          if (slug === 'tillampningar' && i === 5) assert.match(content, /34 m²\/år/);
           if (slug === 'exponentialfunktioner-och-logaritmer' && i === 11) assert.match(content, /2363–2370 \/ 2371–2379 \/ 2380–2381/);
-          if (slug === 'tillampningar' && i === 10) {
+          if (slug === 'tillampningar' && i === 8) {
             assert.match(content, /2384–2389/);
             assert.match(content, /2390–2395/);
             assert.match(content, /2396–2398/);
           }
+          if (slug === 'tillampningar' && i === 5) assert(await slide.locator('.tangent').isVisible());
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
