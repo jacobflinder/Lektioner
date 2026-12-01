@@ -116,12 +116,15 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/ma3c-rules-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/kapitel-2/ >/dev/null && break; sleep 1; done
           QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/deriveringsregler-browser.cjs
+          QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-2/qa/mer-om-polynom-browser.cjs
       - name: Upload derivation rules images
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ma3c-derivation-rules-images
-          path: mato1c-qa-screenshots/kapitel-2/deriveringsregler/
+          path: |
+            mato1c-qa-screenshots/kapitel-2/deriveringsregler/
+            mato1c-qa-screenshots/kapitel-2/mer-om-polynom/
           retention-days: 7
 
   classroom-and-repetition:
