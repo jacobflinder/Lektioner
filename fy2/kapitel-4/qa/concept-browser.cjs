@@ -36,6 +36,7 @@ const expected=Number(process.env.SLIDE_COUNT||12);
     if(slug==='temperaturstralning'&&!result.includes('483 nm'))throw Error(`Wien-modellen fel: ${result}`);
     if(slug==='fotoelektrisk-effekt'&&(!result.includes('2,48 eV')||!result.includes('0,48 eV')))throw Error(`Fotoeffektmodellen fel: ${result}`);
     if(slug==='partiklars-vagegenskaper'&&!result.includes('0,15 nm'))throw Error(`de Broglie-modellen fel: ${result}`);
+    if(slug==='atomens-elektronstruktur'&&!result.includes('656 nm'))throw Error(`Balmer-modellen fel: ${result}`);
     await page.screenshot({path:`${output}/${w}x${h}-modell-svar.png`});
    }
   }
