@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#086f80">
-  <meta name="description" content="Fysik 2, kapitel 4: interaktiv lektion om interferens i dubbelspalt och gitter, med Jacobs exempel och elevfrågor.">
+  <meta name="description" content="Fysik 2, kapitel 4: interaktiv lektion om interferens i dubbelspalt och gitter, med beräkningar och elevfrågor.">
   <title>Interferens i spalt och gitter · Fysik 2</title>
   <link rel="stylesheet" href="styles.css">
   <script src="lesson.js" defer></script>
@@ -25,8 +25,7 @@
     <div class="question"><h3>Vad händer med ljuspunkterna?</h3><p>Vi lyser genom samma gitter med en <strong>röd</strong> och en <strong>grön</strong> laser. Förutsäg: vilken färg får störst avstånd mellan centralmax och första sidomaximum?</p></div>
     <button class="reveal" aria-expanded="false">Visa efter att alla har valt</button>
     <div class="answer" hidden><p><strong>Rött ljus.</strong> Rött har längre våglängd än grönt. Vid samma gitteravstånd och ordning behövs större avlänkningsvinkel. Vi ska förklara varför med gitterekvationen.</p></div>
-    <p><a href="https://youtu.be/wEeBNXoy29c" target="_blank" rel="noopener noreferrer">Originaldemo: röd och grön laser i gitter</a></p>
-    <p class="note">Numrerad demonstration i Jacobs original. Jämför först med din förutsägelse.</p>
+    <p><a href="https://youtu.be/wEeBNXoy29c" target="_blank" rel="noopener noreferrer">Demonstration: röd och grön laser i gitter</a></p>
    </div>
    <div class="panel">
     <h3>Efter lektionen ska du kunna</h3>
@@ -70,7 +69,7 @@
  </section>
 
  <section class="slide" data-title="Diffraktion och interferens">
-  <div class="eyebrow">03 · Begrepp före formler</div>
+  <div class="eyebrow">03 · Vågegenskaper</div>
   <h2>Diffraktion och interferens</h2>
   <div class="two">
    <div class="panel">
@@ -102,7 +101,7 @@
      <g stroke="#e9b33a" stroke-width="7"><path d="M624 81h17M624 111h17M624 151h17M624 191h17M624 221h17"/></g>
      <text x="540" y="281" font-size="12">Ljus / mörker</text>
     </svg>
-    <p class="caption">Skisser av vågfronter, inte en exakt beräkning av intensiteten.</p>
+    <p class="caption">Principskiss av vågfronter.</p>
    </div>
   </div>
  </section>
@@ -176,13 +175,13 @@
      </svg>
      <p class="caption" id="simStatus" aria-live="polite"></p>
     </div>
-    <p class="note">Modellen beräknar <strong>maximas lägen</strong> med gitterekvationen och geometrin. Den visar inte den fullständiga intensitetsfördelningen. Endast k = 0, 1 och 2 visas; maxima utanför ±300 cm ligger utanför skissen.</p>
+    <p class="note">Skissen visar <strong>var maxima hamnar</strong>, inte ljusstyrkan mellan dem. Den visar ordning 0–2; maxima utanför skärmen syns inte.</p>
    </div>
   </div>
  </section>
 
  <section class="slide" data-title="Från gitter till skärm">
-  <div class="eyebrow">06 · Metoden före räkning</div>
+  <div class="eyebrow">06 · Räkna med gitter</div>
   <h2>Gitterkonstant och avstånd på skärmen</h2>
   <div class="two">
    <div>
@@ -211,13 +210,12 @@
      <text x="573" y="148" font-size="21">xₖ</text><text x="35" y="284">Gitter</text><text x="488" y="22">Skärm</text>
      <circle cx="522" cy="227" r="7" fill="#bdad9e"/><circle cx="522" cy="62" r="8" fill="#e2a72c"/>
     </svg>
-    <p class="caption">Samma uppställning används i båda originalexemplen.</p>
    </div>
   </div>
  </section>
 
  <section class="slide" data-title="Exempel 1: bestäm våglängden">
-  <div class="eyebrow">07 · Jacobs första exempel</div>
+  <div class="eyebrow">07 · Exempel 1</div>
   <h2>Vilken våglängd har det violetta ljuset?</h2>
   <div class="two">
    <div>
@@ -237,7 +235,7 @@
     </div>
    </div>
    <div>
-    <button class="reveal primary" aria-expanded="false">Visa Jacobs lösningskedja</button>
+    <button class="reveal primary" aria-expanded="false">Visa hela lösningen</button>
     <div class="answer" hidden>
      <div class="chain formula small">
       <div>x = 66 / 2 = 33 cm</div>
@@ -255,7 +253,7 @@
  </section>
 
  <section class="slide" data-title="Exempel 2: avstånd på skärm">
-  <div class="eyebrow">08 · Jacobs andra exempel</div>
+  <div class="eyebrow">08 · Exempel 2</div>
   <h2>Hur långt från centralmax hamnar andra ordningen?</h2>
   <div class="two">
    <div>
@@ -350,7 +348,6 @@
     <div class="answer" hidden>x är avståndet från centralmax på skärmen. Rött får större α och därmed större x än grönt.</div>
    </div>
   </div>
-  <p class="source-note">Originalets ordning, metoder, demo och exempel är bevarade; interaktiva bilder hjälper dig att pröva samma samband.</p>
  </section>
 </main>
 <footer>
