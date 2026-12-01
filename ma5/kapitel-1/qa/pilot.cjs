@@ -31,6 +31,8 @@ async function checkControls(page,lesson) {
   } else if(lesson==='binomialsatsen') {
     await jump(page,'pascal'); for(let i=0;i<5;i++) await page.locator('#pascal-next').click();
     assert.deepEqual(await page.locator('#triangle .r').last().locator('.co').allTextContents(),['1','5','10','10','5','1']);
+    await page.locator('#pascal-notation').click(); assert.equal(await page.locator('#pascal-notation').getAttribute('aria-pressed'),'true'); assert.deepEqual(await page.locator('#triangle .r').last().locator('.co math').evaluateAll(nodes=>nodes.map(m=>[...m.querySelectorAll('mn')].map(n=>n.textContent))),[['5','0'],['5','1'],['5','2'],['5','3'],['5','4'],['5','5']]);
+    await page.locator('#pascal-notation').click(); assert.deepEqual(await page.locator('#triangle .r').last().locator('.co').allTextContents(),['1','5','10','10','5','1']);
     await page.locator('#pascal-reset').click(); assert.equal(await page.locator('#triangle .r').count(),1);
   }
 }
@@ -49,7 +51,6 @@ try { for(const [width,height] of sizes) {
   assert((await page.locator('#arbete').innerText()).includes(ranges[i]));
   if(i)assert.match(await page.locator('#arbete').innerText(),/minst 3 av 5 nivåer/);
   if(i===5)assert.match(await page.locator('#arbete').innerText(),/1166–1174[\s\S]*Tema Poker/);
-  await checkControls(page,lesson);
   for(const id of ids) {
     await jump(page,id);
     assert.equal(await page.locator('.slide:visible details[open]').count(),0);
@@ -62,6 +63,29 @@ try { for(const [width,height] of sizes) {
     }
     if(await answers.count()) await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-answers.png',fullPage:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' answer overflow at '+width);
+  }
+  await checkControls(page,lesson);
+  if(width>=1280) {
+    await page.reload({waitUntil:'networkidle'});
+    await page.locator('#mode').click();
+    assert.equal(await page.locator('#mode').getAttribute('aria-pressed'),'true');
+    for(const id of ids) {
+      await jump(page,id);
+      assert.equal(await page.locator('.slide:visible details[open]').count(),0);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' classroom overflow at '+width);
+      const figures=await page.locator('.slide:visible svg:visible').evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {bottom:r.bottom,top:r.top};}));
+      for(const f of figures)assert(f.bottom<=height+2&&f.top>=0,lesson+'/'+id+' classroom figure outside viewport at '+width+': '+JSON.stringify(f));
+      await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-classroom.png',fullPage:true});
+      const answers=page.locator('.slide:visible details');
+      for(let j=0;j<await answers.count();j++) {
+        const answer=answers.nth(j);
+        await answer.locator('summary').click();
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' classroom answer overflow at '+width);
+      }
+      if(await answers.count())await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-classroom-answers.png',fullPage:true});
+    }
+    await page.locator('#mode').click();
+    assert.equal(await page.locator('#mode').getAttribute('aria-pressed'),'false');
   }
  }
  assert.deepEqual(errors,[]);await page.close();
