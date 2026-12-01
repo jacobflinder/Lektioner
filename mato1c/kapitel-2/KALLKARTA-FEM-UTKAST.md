@@ -32,3 +32,30 @@ Samtliga fem HTML-utkast (50 lektionsbilder) lästa i arbetsgrenen. Föregående
 | Tillämpningar | Bild 3–8 och 10: beräkningskedjor med exponentialmodell, ln, värde och ändringshastighet. | Bild 2: potensregelns giltighetsvillkor förtydligat. Bild 6: slutvärdet beräknas från föregående exakta uttryck, inte från avrundad area. Aktuella uppgiftsnummer och nivåer s. 126–128, samt övriga originalmoment, ej verifierade. |
 
 Sökning i projektets och bibliotekets filer samt tidigare arbetskontext gav inte tillgång till de fyra 2022-originalens PDF:er/transkriptioner eller de efterfrågade aktuella boksidorna. Den äldre källkartan är inte en ersättning för själva källorna. Inga uppgiftsnummer, Socrative-namn eller originalmoment har därför fyllts i på gissning. Kontrollera även läxa och uppgiftskoppling till respektive mål när boksidorna är tillgängliga. Ingen av de fem har godkänts för publicering. Efter källgranskning och omtestning måste samtliga fem godkännas innan stegvis publicering börjar.
+
+## Källkomplettering 2026-12-01 — efter lärarens nya beslut
+
+Läraren godkänner etablerad egen standard för Mer om derivatan av polynomfunktioner; ett separat original krävs inte. Materialet från 261006 är en jämförelsekälla, inte normerande; metoder sammanvägs främst från andra original. 261006-filen har inte kunnat identifieras i denna sessions källor. Boken styr stoff och uppgiftsnummer, inte den matematiska normen.
+
+De uppladdade skanningarna 92-101.pdf och 104-128.pdf har granskats visuellt; nivågränserna är avlästa från de tryckta nivåmarkeringarna, inte extrapolerade.
+
+| Avsnitt | Uppgiftssidor | Nivå 1 | Nivå 2 | Nivå 3 |
+| --- | --- | --- | --- | --- |
+| Mer om polynom | 100 | 2219–2223 | 2224–2228 | 2229–2231 |
+| Potensfunktioner | 106 | 2234–2239 | 2240–2243 | 2244–2246 |
+| Tangenter och derivata | 108–109 | 2249–2256 | 2257–2259 | 2260–2262 |
+| eˣ | 117–118 | 2317–2326 | 2327–2335 | 2336–2338 |
+| ln | 120–121 | 2343–2352 | 2353–2357 | 2358–2360 |
+| aˣ | 123–124 | 2363–2370 | 2371–2379 | 2380–2381 |
+| Tillämpningar | 127–128 | 2384–2389 | 2390–2395 | 2396–2398 |
+
+### Original till webb — kompletterade moment
+
+- 221005 PDF s. 1: konjugatförlängning och förkortning före gränsvärde, därefter jämförelse med potensregeln: potenslektion bild 2–4 (ordningen återställd). S. 2: ändringskvot, derivatans värde i två punkter, intervall av tangentlutningar: bild 8; den ändrade frågeställningen i originalet förklaras utan att kalla en momentan lutning för en ändringskvot. S. 3–4: numeriska gränsvärdesberäkningar med en konstant faktor och en linjär funktion; polynomlektionen bild 9 återtar metoden med ett eget exempel, men det linjära exemplet är fortfarande inte separat återgivet. Mindmap och instruktionsfilm utgår enligt senare beslut.
+- 221006 PDF s. 1: skriv om roten till potens, derivera, bestäm k, jämför enpunktsform och k-form; tangentlektion bild 2–4, med decimalnotation enligt tavlan. S. 2: lutning vid given punkt och sök två punkter med given lutning, bild 6–7. S. 3: horisontell tangent, tangent till rotfunktion och hastighet som derivata av sträcka, bild 8–10. Socrative bild 11 återger originalets ordalydelse 308. Ma3c ... Derivata och tangent 2 ... SOC-41800247 och handskrivet rum LRJ. Fem frågor enligt källan. Bokens uppgifter och Kunskapsmatrisen bild 12.
+- 221012 PDF s. 1: eˣ sin egen derivata, omskrivning med bas 10 (2 = 10^lg 2), de tre kursdelarna eˣ, ln och aˣ, samt Socrative 317. Ma3c ... Derivata 10 ... Talet e mm ... SOC-36060013, rum LRJ. Bild 2–11. Bokens metod för ln-ekvation, a^(kx) och ekvation med annan bas kompletterad med egna tal. Ingen sång eller mindmap.
+- Tillämpningar: nuvarande bok 2394 är samma vattenväxtuppgift som det äldre utkastet återger. Egna tal används därför i webben; tillagda delmoment: när en given area uppnås och när en viss ökningstakt är omöjlig inom dammens begränsning, bild 7–8. Negativ k med halvering i bild 9 stöds av bok s. 125–126; detta är en preliminär komplettering, inte påstått verifierat originalinnehåll. Originalet 221013 PDF/transkription saknas fortfarande.
+
+### Status
+
+Bokintervall verifierade. 221005, 221006 och 221012 PDF:er granskade (tillgängliga transkriptioner saknas fortfarande). Socrative-namn och ID återges som i de två PDF:erna; eventuella utelämnade delar i de tryckta tre punkterna kan inte bekräftas från källan. Nya exempel är egna tal; samtliga ändrade lösningar och nya browser-assertioner behöver sluttestas. Ingen publicering; fullständig metodkontroll av tillämpningsoriginal, kontroll av fullständiga Socrative-titlar, målkopplingar och browser-QA återstår. Huvudgren och planering orörda.

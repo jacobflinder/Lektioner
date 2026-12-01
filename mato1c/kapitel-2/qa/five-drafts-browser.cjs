@@ -2,11 +2,11 @@ const assert = require('node:assert/strict');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [
-  ['mer-om-polynom', 9],
-  ['potensfunktioner', 9],
-  ['tangenter-och-derivata', 10],
-  ['exponentialfunktioner-och-logaritmer', 12],
-  ['tillampningar', 10],
+  ['mer-om-polynom', 11],
+  ['potensfunktioner', 10],
+  ['tangenter-och-derivata', 13],
+  ['exponentialfunktioner-och-logaritmer', 13],
+  ['tillampningar', 12],
 ];
 (async () => {
   const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8123';
@@ -40,8 +40,8 @@ const lessons = [
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
-          if (slug === 'potensfunktioner' && i === 2) assert.match(content, /h ≠ 0/);
-          if (slug === 'tangenter-och-derivata' && i === 5) {
+          if (slug === 'potensfunktioner' && i === 1) assert.match(content, /h ≠ 0/);
+          if (slug === 'tangenter-och-derivata' && i === 6) {
             assert.match(content, /6x² = 6/);
             assert.match(content, /f\(−1\) = 2\(−1\)³/);
           }
@@ -49,7 +49,13 @@ const lessons = [
             assert.match(content, /500e/);
             assert.match(content, /ln\(1,02\)/);
           }
-          if (slug === 'tillampningar' && i === 5) assert.match(content, /27 m²\/år/);
+          if (slug === 'tillampningar' && i === 5) assert.match(content, /21,7 m²\/år/);
+          if (slug === 'exponentialfunktioner-och-logaritmer' && i === 11) assert.match(content, /2363–2370 \/ 2371–2379 \/ 2380–2381/);
+          if (slug === 'tillampningar' && i === 10) {
+            assert.match(content, /2384–2389/);
+            assert.match(content, /2390–2395/);
+            assert.match(content, /2396–2398/);
+          }
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
