@@ -26,7 +26,13 @@ const screenshotDir = path.resolve(process.env.QA_SCREENSHOT_DIR || 'mato1c-qa-s
       assert.equal(await page.locator('.week').count(), data.weeks.length);
       assert.equal(await page.locator('.lesson').count(), data.weeks.reduce((sum,w)=>sum+w.items.length,0));
       assert.equal(await page.locator('.lesson .building').count(), 7);
-      assert.equal(await page.locator('.links a').count(), 43);
+      assert.equal(await page.locator('.links a').count(), data.weeks.flatMap(w=>w.items).reduce((sum,i)=>sum+(i.links?.length||0),0));
+      for(const w of data.weeks) for(const [idx,item] of w.items.entries()){
+        const row=page.locator(`#pass-${w.year}-${w.week}-${idx+1}`);
+        if(item.pages) assert.equal(await row.locator('.pages').textContent(), 'Boksidor: '+item.pages);
+        if(item.tasks) assert.equal(await row.locator('.tasks').textContent(), 'Uppgifter: '+item.tasks);
+      }
+      assert.match(await page.locator('#v2027-2 .lesson').first().textContent(), /218–220[\s\S]*4101–4106[\s\S]*4107–4109[\s\S]*4110–4111/);
       assert.equal(await page.locator('.week.is-current').count(), 1);
       assert.equal(await page.locator('#v2026-49').getAttribute('open'), '');
       assert.match(await page.locator('#now-title').innerText(), /Vecka 49/);
