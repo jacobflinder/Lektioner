@@ -66,7 +66,7 @@ ${items}
 const schedule = data.weeks.map(renderWeek).join('\n');
 if (data.weeks.length !== 25) throw Error(`Expected 25 source weeks, got ${data.weeks.length}`);
 const assessments = data.weeks.flatMap(week => week.items
-  .filter(item => item.kind === 'assessment' && /^(Prov|Andra chansen) – /.test(item.title))
+  .filter(item => item.kind === 'assessment')
   .map(item => ({ ...item, year: week.year, week: week.week })));
 if (assessments.some(item => !item.date)) throw Error('Exam without a confirmed date');
 assessments.sort((a, b) => a.date.localeCompare(b.date));
@@ -78,4 +78,4 @@ const assessmentList = assessments.map(item => `          <li class="assessment-
 if (!template.includes('<!-- SCHEDULE -->') || !template.includes('<!-- ASSESSMENTS -->')) throw Error('Missing schedule or assessment placeholder');
 const html = template.replace('<!-- SCHEDULE -->', schedule).replace('<!-- ASSESSMENTS -->', assessmentList);
 fs.writeFileSync(path.join(root, 'index.html'), html);
-console.log(`Built Ma3c schedule: ${data.weeks.length} weeks, ${lessonCount} entries, ${assessments.length} individual exams/retries, ${linkCount} verified links, ${missingCount} web lessons under construction.`);
+console.log(`Built Ma3c schedule: ${data.weeks.length} weeks, ${lessonCount} entries, ${assessments.length} assessment occasions, ${linkCount} verified links, ${missingCount} web lessons under construction.`);
