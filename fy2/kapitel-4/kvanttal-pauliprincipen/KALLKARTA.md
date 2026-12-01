@@ -18,3 +18,7 @@ Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
 Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Originalets hela Socrative **Fy2 411. Atomspektrum och kvanttal ... SOC-39644039** finns på bild 11; ingen ny Socrative har skapats.
 
 **Status:** Originalfilm och PDF granskade; browser-QA återstår. Originalets n=1,2,3 och l=0…n−1 med 1s, 2s/2p, 3s/3p/3d finns på bild 8; spinn och Pauli följer. Solvay 1927 och grupparbetsövergång ligger på avslutningen. Planens s. 280–282 och originalets s. 285 redovisas utan påhittade uppgiftsnummer.
+
+
+## Riktad slutgranskning 2026-12-01
+Generiska parallella begreppsanteckningen utgår enligt lärarbeslut; övriga ämnesmoment bevaras. Modellen kommer efter synlig teori. Interna elevtexter och nästa lektions genomgångslänk tas bort. Bildnummer från äldre källkarta till denna revision: 1→1, 2→2, 3→3, 6→4, 7→5, 8→6, 9→7, 5→8, 10→9, 11→10, 12→11. Generisk bild 4 utgår. Svaret för n=3 döljs tills eleverna tänkt. STOPP: bild av Solvaykonferensen från originalet saknas som tillgänglig bildfil. Originalkällorna har inte kunnat återöppnas i denna arbetsyta; tidigare dokumenterade källkontroller gäller. Full källgranskning och Socrative-beteckningar måste verifieras där underlag saknas. Browser-QA och publiceringskontroll återstår. Ingen indexering ännu.
