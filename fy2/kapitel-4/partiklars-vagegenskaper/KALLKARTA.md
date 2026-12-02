@@ -1,20 +1,19 @@
 # Partiklars vågegenskaper – källkarta
 
-Original-PDF: `240326 Partiklars vågegenskaper NaTe21.pdf`. Film/transkription: `240326 Partiklars vågegenskaper Fy2 2308.mp4`. Plan och bok: s. 269–273, uppgift 472–479.
+Original-PDF: `240326 Partiklars vågegenskaper NaTe21.pdf`. Film och transkription: motsvarande `240326`-filer. Plan och bok: s. 269–273, uppgift 472–479.
 
-| Originalmoment | Elevbild | Bedömning |
-| --- | --- | --- |
-| Gemensam mindmap/begreppsbild | 4 | Bevarad elevhandling |
-| Digital reglerbar modell för samma begrepp | 5 | Didaktiskt tillägg; facit bakom klick |
-| Dr Quantum-filmen som begreppsdemo | 3 | Bevarat och ordnat som fråga före återkoppling |
-| Enskilda träffar och interferens | 6 | Bevarat och ordnat som fråga före återkoppling |
-| Smal spalt och Heisenbergs osäkerhet | 7 | Bevarat och ordnat som fråga före återkoppling |
-| Thomsons och Rutherfords modeller | 8 | Bevarat och ordnat som fråga före återkoppling |
-| Bohrs energinivåer som brygga | 9 | Bevarat och ordnat som fråga före återkoppling |
-| de Broglies λ = h/p | 10 | Bevarat och ordnat som fråga före återkoppling |
+| Betydelsebärande originalmoment | Bild | Bedömning |
+| --- | ---: | --- |
+| Dr Quantum som begreppsdemo; en elektron jämfört med många | 3 | Fråga och film före återkoppling |
+| Enskilda träffar och interferensmönster | 4 | Skiljer registrering från fördelning |
+| Bred/smal spalt och Heisenbergs riktningsosäkerhet | 5 | Spaltöppning, spridningsvinklar och riktningar kontrollerade |
+| Thomsons jämna laddning och Rutherfords kärna | 6 | Guldfolieobservation före slutsats |
+| Bohrs bestämda energier som brygga | 7 | Fotonenergi vid övergång bevarad |
+| de Broglie: p = mv, λ = h/p = h/(mv) | 8 | Begränsat till icke-relativistiskt fall; fördubblat p beräknas i led |
+| Reglerbar modell efter samband | 9 | Samma skala och period som varierar proportionellt med λ |
+| Bok s. 269–273, uppgift 472–479; `Fy2 408. Materievågor ... SOC-39503371` | 10 | Nummer och kod från original; enskilt, par, klass |
+| Tre individuella målfrågor | 11 | Kopplade till mönster, spalt och de Broglie |
 
-Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
+Den generiska parallella mindmapbilden och förberedelselänken utgår enligt senare kursbeslut. Videogenomgången från källmappen används för metodkontroll; originalets begreppsdemo visas för eleverna. Ingen ny laboration eller Socrative har skapats.
 
-Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Originalets hela Socrative **Fy2 408. Materievågor ... SOC-39503371** finns på bild 11; ingen ny Socrative har skapats.
-
-**Status:** Film och PDF jämförda; browser-QA återstår. Originalfilmen går från Dr Quantum via osäkerhetstanken och Thomson/Rutherford/Bohr till de Broglie, vilket styr bildföljden. Transkriptionens osäkra formulering av osäkerhetsrelationen används inte som beräkningsformel. Uppgift 472–479 verifierade på s. 273 i boken.
+**Kontroll:** källkarta granskad mot original, film och bok; webbläsartest och publiceringskontroll krävs.

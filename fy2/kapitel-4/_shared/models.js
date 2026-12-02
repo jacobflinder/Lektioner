@@ -40,9 +40,9 @@
     body=`<path d="M80 135H400" stroke="#94dce7" stroke-width="4"/><path d="M410 45V220" stroke="#ffe0a2" stroke-width="14"/><path d="M430 130L650 60M430 130L650 190" stroke="#ffd184" stroke-width="3"/><text x="90" y="105" fill="white">e⁻, eU</text><text x="385" y="35" fill="white">anod</text><text x="580" y="235" fill="white">fotoner</text>`;
     answer=`eU = hc/λₘᵢₙ. Vid ${v} kV är λₘᵢₙ ≈ ${lam.toPrecision(3).replace('.',',')} nm. Högre U ger kortare gränsvåglängd.`;
    }else if(type==='partiklars-vagegenskaper'){
-    const lam=6.62607015e-34/(9.1093837e-31*v*1e6)*1e9,period=Math.max(26,Math.min(190,190*lam/.73)),points=[];
-    for(let x=45;x<=750;x+=3)points.push(`${x},${130-48*Math.sin((x-45)*2*Math.PI/period)}`);
-    body=`<polyline points="${points.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="4"/><text x="55" y="220" fill="white">schematisk våg vid samma längdskala</text>`;
+    const lam=6.62607015e-34/(9.1093837e-31*v*1e6)*1e9,period=190*lam/.727389,points=[];
+    for(let x=45;x<=750;x+=1)points.push(`${x},${130-48*Math.sin((x-45)*2*Math.PI/period)}`);
+    body=`<polyline data-period="${period}" points="${points.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="3"/><text x="55" y="220" fill="white">våglängd vid samma längdskala</text>`;
     answer=`p = mv och λ = h/p = h/(mv). Vid ${v} · 10⁶ m/s är λ ≈ ${fmt(lam)} nm (icke-relativistiskt).`;
    }else if(type==='atomens-elektronstruktur'){
     const delta=13.6*(1/4-1/(v*v)),lam=1239.841984/delta;
