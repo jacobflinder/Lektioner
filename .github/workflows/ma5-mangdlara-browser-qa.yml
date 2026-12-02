@@ -1,0 +1,42 @@
+name: Ma5 mängdlära browser QA
+
+on:
+  push:
+    paths:
+      - 'ma5/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/style.css'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/lesson.js'
+      - '.github/workflows/ma5-mangdlara-browser-qa.yml'
+  pull_request:
+    paths:
+      - 'ma5/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/style.css'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/lesson.js'
+      - '.github/workflows/ma5-mangdlara-browser-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mangdlara:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MA5_SCREENSHOTS: /tmp/ma5-mangdlara-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify the lessons and course overview
+        run: node ma5/kapitel-1/qa/mangdlara.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-mangdlara-screenshots
+          path: /tmp/ma5-mangdlara-qa

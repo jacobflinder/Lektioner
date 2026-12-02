@@ -1,0 +1,291 @@
+.slide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide > *, .set-split > * {
+  min-width: 0;
+}
+
+.slide p, .slide li {
+  max-width: 83ch;
+}
+
+.set-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.sets-figure, .single-set {
+  display: grid;
+  gap: .35rem;
+  justify-items: center;
+}
+
+.sets-figure figcaption, .single-set figcaption {
+  color: var(--muted);
+  font-size: .92em;
+  text-align: center;
+}
+
+.venn {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #f7faf9;
+}
+
+.venn.three {
+  aspect-ratio: 1.5;
+}
+
+.circle {
+  position: absolute;
+  top: 54%;
+  left: 35%;
+  width: 43%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #296656;
+  border-radius: 50%;
+  background: #53b59d1c;
+}
+
+.circle.c1 {
+  left: 65%;
+  border-color: #3b5f99;
+  background: #71a0ff21;
+}
+
+.venn.separate .circle {
+  left: 26%;
+  width: 34%;
+}
+
+.venn.separate .c1 {
+  left: 74%;
+}
+
+.venn.three .circle {
+  top: 39%;
+  left: 36%;
+  width: 45%;
+}
+
+.venn.three .c1 {
+  left: 64%;
+}
+
+.venn.three .c2 {
+  top: 63%;
+  left: 50%;
+  border-color: #935a18;
+  background: #f0ad422b;
+}
+
+.circle-name, .region {
+  position: absolute;
+  z-index: 1;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.circle-name {
+  font-size: .78rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.venn.three .circle-name:first-of-type {
+  left: 13%;
+}
+
+.region {
+  width: max-content;
+  max-width: 18%;
+  padding: .18em .25em;
+  border-radius: .25em;
+  background: #ffffffed;
+  color: var(--ink);
+  overflow-wrap: normal;
+  font-size: clamp(.68rem, 1.1vw, .95rem);
+  font-weight: 650;
+}
+
+.classroom .region {
+  font-size: clamp(.72rem, 1.1vw, 1rem);
+}
+
+.set-ring {
+  display: grid;
+  place-content: center;
+  gap: .6rem;
+  width: min(100%, 12rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-light);
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.set-ring span {
+  word-spacing: .24em;
+}
+
+.set-lists, .terms {
+  display: grid;
+  gap: .35rem;
+}
+
+.set-lists div, .terms div {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: .6rem;
+  padding: .35rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+
+.set-lists dt, .terms dt {
+  font-weight: 700;
+}
+
+.step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.step-controls button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.step-description:has(.step-message:not([hidden])) {
+  min-height: 2.8em;
+}
+
+.math-steps {
+  justify-items: start;
+  gap: .45rem;
+  max-width: 100%;
+}
+
+math[display="block"] {
+  margin: 0;
+}
+
+.example-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.jump-link {
+  color: var(--accent);
+  text-align: left;
+}
+
+.nest, .nest div {
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  padding: .2rem .65rem;
+  border: 2px solid var(--accent);
+  border-radius: .8rem;
+  background: #e6f4ee;
+}
+
+.hair-comparison {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem;
+  text-align: center;
+}
+
+.hair {
+  position: relative;
+  overflow: hidden;
+  width: min(90%, 7rem);
+  margin: .25rem auto;
+  aspect-ratio: 1.15;
+  border: 2px solid var(--ink);
+  border-radius: 48% 48% 41% 41%;
+  background: #f4e3d2;
+}
+
+.hair::before {
+  position: absolute;
+  inset: 0;
+  background: #344557;
+  content: "";
+}
+
+.hair.crown::before {
+  clip-path: inset(0 0 58% 0);
+}
+
+.hair.sides::before {
+  clip-path: inset(42% 0 0 0);
+}
+
+@media (max-width: 620px) {
+  .set-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .set-lists div {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+
+  .venn.three {
+    aspect-ratio: 1.37;
+  }
+
+  .venn .circle-name {
+    font-size: .69rem;
+  }
+}
+
+.diagram-key {
+  padding-inline-start: 1.55rem;
+}
+
+.hair:not(.crown, .sides, .full)::before {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .classroom {
+    font-size: 1.32rem;
+  }
+
+  .classroom .venn {
+    max-width: 28rem;
+  }
+
+  .classroom .circle-name, .classroom .region {
+    font-size: .96rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .classroom .venn {
+    max-width: 32rem;
+  }
+}

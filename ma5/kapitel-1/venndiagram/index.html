@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venndiagram · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../mangdlara.css">
+  <script src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
+  <script src="../mangdlara.js" defer></script>
+</head>
+<body>
+  <header class="lesson-header">
+  <div class="wrap"><a href="../">Kapitel 1 · Mängdlära</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button>
+  </div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label><select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+  <h1 id="start-title" tabindex="-1">Venndiagram</h1>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn two">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div><span class="circle-name" style="--x:15%;--y:18%">Verklighet</span><span class="circle-name" style="--x:85%;--y:18%">Magi</span><span class="region" style="--x:50%;--y:52%">Fysik</span>
+  </div>
+  <figcaption>En lekfull illustration av en överlappning.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p>Ett venndiagram visar sambandet mellan två eller tre mängder. Med fler mängder blir det svårare att läsa. Diagrammet har fått sitt namn av den brittiske logikern John Venn (1834–1923).</p>
+  <p class="task">Peka ut överlappningen. Vilket ord använde vi för den vid förra lektionen?</p>
+  <details class="answer">
+  <summary>Visa begreppet</summary>
+  <div class="answer-body">
+  <p>Överlappningen visar <strong>snittet</strong>.</p>
+  </div>
+  </details>
+  </div>
+  </div>
+  <h2>Efter lektionen ska du kunna</h2>
+  <ol>
+  <li>Avläsa grundmängd, delmängder och disjunkta mängder.</li>
+  <li>Placera element i ett venndiagram med tre mängder, från mitten och utåt.</li>
+  <li>Beräkna unionens kardinalitet med PIE och förklara varför trippelsnittet läggs till.</li>
+  </ol>
+</section>
+<section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
+  <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Trianglar och rektanglar</h1>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn separate">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div><span class="circle-name" style="--x:26%;--y:13%">A</span><span class="circle-name" style="--x:74%;--y:13%">B</span><span class="region" style="--x:96%;--y:8%">G</span>
+  </div>
+  <figcaption>G = månghörningar. A = trianglar. B = rektanglar.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p class="task">Kan en månghörning ligga i både A och B? Motivera. I vilken av mängderna hör kvadraterna hemma?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p>En triangel har tre hörn och en rektangel har fyra. Inget element ligger i båda. Mängderna är <strong>disjunkta</strong>.</p>
+  <div class="math-steps"><math display="block"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math>
+  </div>
+  <p><math><mrow><mo>∅</mo></mrow></math> är den tomma mängden. Kvadraterna ligger i B, eftersom alla kvadrater är rektanglar.</p>
+  <figure class="sets-figure">
+  <div class="nest">Parallellogram<div>Rektanglar<div>Kvadrater</div>
+  </div>
+  </div>
+  <figcaption>Varje kvadrat är en rektangel, och varje rektangel är en parallellogram.</figcaption>
+  </figure>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="tolka-tva" aria-labelledby="tolka-tva-title">
+  <h1 id="tolka-tva-title" tabindex="-1">Tolka två eller tre mängder</h1>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn separate">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div><span class="circle-name" style="--x:26%;--y:13%">Förstår</span><span class="circle-name" style="--x:74%;--y:13%">Förstår inte</span>
+  </div>
+  <figcaption>Två grupper utifrån vem som förstår venndiagram.</figcaption>
+  </figure>
+  <p class="task">Varför ligger cirklarna isär?</p>
+  <details class="answer">
+  <summary>Visa förklaringen</summary>
+  <div class="answer-body">
+  <p>Grupperna är disjunkta. Inom samma indelning kan en person inte både förstå och inte förstå venndiagram.</p>
+  </div>
+  </details>
+  </div>
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">Gör bra</span><span class="circle-name" style="--x:89%;--y:15%">Vill göra</span><span class="circle-name" style="--x:50%;--y:93%">Kan få betalt</span><span class="region" style="--x:50%;--y:25%">1</span><span class="region" style="--x:35%;--y:53%">2</span><span class="region" style="--x:65%;--y:53%">3</span><span class="region" style="--x:50%;--y:44%">4</span>
+  </div>
+  <figcaption>Yrkesval · Efter Bud Caddell</figcaption>
+  </figure>
+  <ol class="diagram-key">
+  <li>Gör bra och vill göra. Hur kan vi få betalt?</li>
+  <li>Gör bra och kan få betalt. Öva på att säga nej.</li>
+  <li>Vill göra och kan få betalt. Öva för att bli bättre.</li>
+  <li>Alla tre. Här möts förmåga, vilja och möjlighet att få betalt.</li>
+  </ol>
+  </div>
+  </div>
+</section>
+<section class="slide" id="tolka-tre" aria-labelledby="tolka-tre-title">
+  <h1 id="tolka-tre-title" tabindex="-1">Tre mängder · Vad visar mitten?</h1>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">Bankrånare</span><span class="circle-name" style="--x:89%;--y:15%">DJ:ar</span><span class="circle-name" style="--x:50%;--y:93%">Predikanter</span>
+  </div>
+  </figure>
+  </div>
+  <div class="work">
+  <p class="task">Placera ”Upp med händerna” i regionen för alla tre. Var skriver du ”Alla ner på golvet” om frasen delas av bankrånare och DJ:ar?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">Bankrånare</span><span class="circle-name" style="--x:89%;--y:15%">DJ:ar</span><span class="circle-name" style="--x:50%;--y:93%">Predikanter</span><span class="region" style="--x:50%;--y:25%">2</span><span class="region" style="--x:35%;--y:53%">3</span><span class="region" style="--x:65%;--y:53%">4</span><span class="region" style="--x:50%;--y:44%">1</span>
+  </div>
+  </figure>
+  <ol class="diagram-key">
+  <li>”Upp med händerna” står i trippelsnittet.</li>
+  <li>”Alla ner på golvet” delas av bankrånare och DJ:ar.</li>
+  <li>”Ge mig era pengar” delas av bankrånare och predikanter.</li>
+  <li>”Är ni med mig?” delas av DJ:ar och predikanter.</li>
+  </ol>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="exempel-2a" aria-labelledby="exempel-2a-title">
+  <h1 id="exempel-2a-title" tabindex="-1">Exempel 2 a · Placera serierna i diagrammet</h1>
+  <dl class="set-lists">
+  <div>
+  <dt>Pelle · P</dt>
+  <dd>{Russian Doll, Dogs, Vänner, Breaking Bad}</dd>
+  </div>
+  <div>
+  <dt>Lisa · L</dt>
+  <dd>{The Crown, Russian Doll, Vänner, La Casa de Papel}</dd>
+  </div>
+  <div>
+  <dt>Vera · V</dt>
+  <dd>{Vänner, Smurfarna, Dogs, The Crown}</dd>
+  </div>
+  </dl>
+  <div data-stepper>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" style="--x:50%;--y:44%" data-reveal="1" hidden>Vänner</span><span class="region" style="--x:50%;--y:25%" data-reveal="2" hidden>The Crown</span><span class="region" style="--x:65%;--y:53%" data-reveal="3" hidden>Russian Doll</span><span class="region" style="--x:35%;--y:53%" data-reveal="4" hidden>Dogs</span><span class="region" style="--x:27%;--y:34%" data-reveal="5" hidden>Smurfarna</span><span class="region" style="--x:73%;--y:34%" data-reveal="6" hidden>La Casa de Papel</span><span class="region" style="--x:50%;--y:76%" data-reveal="7" hidden>Breaking Bad</span>
+  </div>
+  </figure>
+  </div>
+  <div class="work">
+  <p class="task">Rita tre cirklar på papper. Placera varje serie i en enda region. Börja med alla tre, fortsätt med två i taget och avsluta med serier som bara en person vill se.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p>Kontrollera en region i taget mot ditt diagram.</p>
+  <div class="step-controls"><button type="button" data-advance>Visa nästa steg</button><button type="button" data-reset>Återställ</button><span data-progress role="status"></span>
+  </div>
+  <div class="step-description" aria-live="polite">
+  <p class="step-message" data-message="1" hidden><math><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>∩</mo><mi>V</mi></mrow></math> innehåller Vänner. Börja i mitten: titeln finns i alla tre listor.</p>
+  <p class="step-message" data-message="2" hidden><math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>P</mi></mrow></math> innehåller The Crown. Vänner ligger redan i mitten.</p>
+  <p class="step-message" data-message="3" hidden><math><mrow><mo>(</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>V</mi></mrow></math> innehåller Russian Doll.</p>
+  <p class="step-message" data-message="4" hidden><math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>)</mo><mo>∖</mo><mi>L</mi></mrow></math> innehåller Dogs.</p>
+  <p class="step-message" data-message="5" hidden><math><mrow><mi>V</mi><mo>∖</mo><mo>(</mo><mi>L</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math> innehåller Smurfarna.</p>
+  <p class="step-message" data-message="6" hidden><math><mrow><mi>L</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math> innehåller La Casa de Papel.</p>
+  <p class="step-message" data-message="7" hidden><math><mrow><mi>P</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>L</mi><mo>)</mo></mrow></math> innehåller Breaking Bad. Varje titel står i exakt en region.</p>
+  </div>
+  </div>
+  </details>
+  </div>
+  </div>
+  </div>
+</section>
+<section class="slide" id="rakna-regioner" aria-labelledby="rakna-regioner-title">
+  <h1 id="rakna-regioner-title" tabindex="-1">Exempel 2 a · Räkna regionerna</h1>
+  <p class="task">Använd ditt färdiga diagram. Hur många olika serier vill minst en av de tre se? Motivera varför det går att räkna region för region.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
+  </div>
+  </figure>
+  </div>
+  <div class="work">
+  <p>Det finns en titel i varje fylld region. Eftersom regionerna inte överlappar varandra räknas varje titel precis en gång. Det blir sju olika serier.</p>
+  <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>|</mo><mo>=</mo><mn>7</mn></mrow></math>
+  </div>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-2b" aria-labelledby="exempel-2b-title">
+  <h1 id="exempel-2b-title" tabindex="-1">Exempel 2 b · Beräkna unionen med PIE</h1>
+  <p>Med två mängder drar vi av snittet en gång:</p>
+  <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>
+  </div>
+  <p class="task">Använd listorna och ditt diagram. Vad händer med en titel som ligger i alla tre listor om du först adderar listornas längder och sedan drar av alla tre parsnitt?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="venn three">
+  <div class="circle c0" aria-hidden="true">
+  </div>
+  <div class="circle c1" aria-hidden="true">
+  </div>
+  <div class="circle c2" aria-hidden="true">
+  </div><span class="circle-name" style="--x:11%;--y:15%">V · Vera</span><span class="circle-name" style="--x:89%;--y:15%">L · Lisa</span><span class="circle-name" style="--x:50%;--y:93%">P · Pelle</span><span class="region" style="--x:50%;--y:44%">Vänner</span><span class="region" style="--x:50%;--y:25%">The Crown</span><span class="region" style="--x:65%;--y:53%">Russian Doll</span><span class="region" style="--x:35%;--y:53%">Dogs</span><span class="region" style="--x:27%;--y:34%">Smurfarna</span><span class="region" style="--x:73%;--y:34%">La Casa de Papel</span><span class="region" style="--x:50%;--y:76%">Breaking Bad</span>
+  </div>
+  </figure>
+  </div>
+  <div class="work">
+  <p>Varje lista har fyra titlar och varje parsnitt har två. Vänner räknas tre gånger när listorna adderas och tas bort tre gånger när parsnitten subtraheras. Lägg tillbaka trippelsnittet en gång.</p>
+  <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>P</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>+</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math><math display="block"><mrow><mo>=</mo><mn>12</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>
+  </div>
+  <p>Diagrammet ger en direkt kontroll när titlarna är kända. När uppgiften ger antal i stället för titlar kan vi använda PIE direkt.</p>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="eget-arbete" aria-labelledby="eget-arbete-title">
+  <h1 id="eget-arbete-title" tabindex="-1">Eget arbete i NOKflex</h1>
+  <p class="book-range">1223–1230 i NOKflex</p>
+  <p class="task">Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+  <p><a href="https://nokflex.nok.se/3340/genomgang/3390">Öppna lektionens avsnitt i NOKflex</a>
+  </p>
+  <p>Inför veckokollet har vi räknestuga den 12 februari.</p>
+  <p>Nästa veckokoll i mängdlära är 15 februari enligt <a href="../../planering/#v2027-7">VT 2027-planeringen</a>.</p>
+  <details class="answer">
+  <summary>Visa eller dölj sammanfattningen</summary>
+  <div class="answer-body">
+  <ul>
+  <li>Disjunkta mängder har tomt snitt.</li>
+  <li>Fyll ett venndiagram med tre mängder inifrån och ut.</li>
+  <li>PIE: addera mängdernas kardinaliteter, subtrahera parsnitten och addera trippelsnittet.</li>
+  </ul>
+  </div>
+  </details>
+  <h2>Repetera genomgången</h2>
+  <ul class="example-links">
+  <li><button type="button" class="jump-link" data-slide="exempel-1">Exempel 1 · Trianglar och rektanglar</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-2a">Exempel 2 a · Placera serierna</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-2b">Exempel 2 b · Beräkna unionen</button>
+  </li>
+  </ul>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+  <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
+  <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
+  <ol>
+  <li>Vad är snittet mellan trianglar och rektanglar i grundmängden månghörningar?</li>
+  <li>Var placerar du The Crown i seriediagrammet? Motivera med listorna.</li>
+  <li>Varför adderar vi trippelsnittet i PIE?</li>
+  </ol>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <ol>
+  <li><math><mrow><mo>∅</mo></mrow></math>. En triangel har tre hörn och en rektangel fyra.</li>
+  <li>I <math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>P</mi></mrow></math>, eftersom Vera och Lisa har den i sina listor.</li>
+  <li>En titel i tre listor har redan lagts till tre gånger och dragits bort tre gånger. Den måste läggas till en gång.</li>
+  </ol>
+  </div>
+  </details>
+</section>
+  </main>
+</body>
+</html>
