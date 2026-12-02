@@ -1,0 +1,29 @@
+name: Ma5 talfoljder browser QA
+on:
+  push:
+    paths:
+      - 'ma5/kapitel-2/talfoljder/**'
+      - '.github/workflows/ma5-talfoljder-browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MA5_TALFOLJDER_SCREENSHOTS: /tmp/ma5-seq-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: node ma5/kapitel-2/talfoljder/qa/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-talfoljder-screenshots
+          path: /tmp/ma5-seq-qa
