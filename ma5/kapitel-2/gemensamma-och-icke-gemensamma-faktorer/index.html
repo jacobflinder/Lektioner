@@ -181,7 +181,8 @@
   <div class="horse-track" aria-hidden="true"><span></span>
   </div><output>Vid 2031</output>
   </div>
-      <label>Tid sedan starten: <output data-time>0 s</output><input type="range" min="0" max="1440" step="1" value="0"></label>
+      <div class="horse-time"><label for="horse-time">Tid sedan starten</label><output data-time for="horse-time">0 s</output><input id="horse-time" type="range" min="0" max="1440" step="1" value="0">
+  </div>
       <div class="step-controls"><button type="button" data-shift="-1">−1 s</button><button type="button" data-shift="1">+1 s</button><button type="button" data-clear>Återställ</button>
   </div>
       <p data-meeting role="status">Alla står vid 2031 vid starten.</p>

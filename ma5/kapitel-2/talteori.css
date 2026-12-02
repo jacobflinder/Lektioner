@@ -194,12 +194,19 @@
   background: var(--accent);
 }
 
-.horse-model label {
+.horse-time {
   display: grid;
-  gap: .15rem;
+  grid-template-columns: auto 1fr;
+  gap: .15rem .65rem;
+}
+
+.horse-time output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 
 .horse-model input {
+  grid-column: 1 / -1;
   width: 100%;
   min-height: 2rem;
   margin: 0;

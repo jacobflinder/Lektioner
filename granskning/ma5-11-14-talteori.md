@@ -16,7 +16,7 @@ Underlag: original-PDF 260209 (en sida), tillhörande film 240208 i bildsekvense
 | Undersök 107: testa 2, 3, 5, 7 och närliggande multiplar av 7 | 7 | Bevarat och försett med ett valbart test efter eget försök. |
 | NOKflex 2101–2114 och individuell målkontroll | 8–9 | Bevarat arbetskrav och tre individuella kontrollfrågor. |
 
-Kontroll: 15 732 = 4 · 9 · 437, 437 = 19 · 23, och 10² < 107 < 11². Talet 107 ligger mellan 105 och 112 och inget av primtalen 2, 3, 5 och 7 delar det. Figurbehov: faktorpar på bild 5 och systematisk testning på bild 7. Övriga samband visas med separata symbolrader eller tabell. Filmens utvikning om kodning är bakgrund till faktoriseringssvårighet. Enigmas konstruktion grundades på rotorer och påståendet om dess primtalsfaktorisering återges inte.
+Kontroll: 15 732 = 4 · 9 · 437, 437 = 19 · 23, och 10² < 107 < 11². Talet 107 ligger mellan 105 och 112 och inget av primtalen 2, 3, 5 och 7 delar det. Figurbehov: faktorpar på bild 5 och systematisk testning på bild 7. Övriga samband visas med separata symbolrader eller tabell. Filmens utvikning om kodning är bakgrund till faktoriseringssvårighet. Enigmas konstruktion grundades på rotorer och påståendet om dess primtalsfaktorisering återges inte. [Bletchley Parks lärarmaterial om Enigma](https://bletchleypark.org.uk/wp-content/uploads/2021/10/teachers-notes-ks3-2019.pdf#page=3)
 
 ## 12 · Gemensamma och icke gemensamma faktorer · 18 februari
 
