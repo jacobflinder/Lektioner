@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mängder – grundbegrepp · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../mangdlara.css">
+  <script src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
+  <script src="../mangdlara.js" defer></script>
+</head>
+<body>
+  <header class="lesson-header">
+  <div class="wrap"><a href="../">Kapitel 1 · Mängdlära</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button>
+  </div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label><select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+  <h1 id="start-title" tabindex="-1">Mängder – grundbegrepp</h1>
+  <p class="task">Tänk tillbaka på kombinatoriken. I en klass med fyra elever ska två utses till en grupp. Blir gruppen en annan om namnen skrivs i omvänd ordning?</p>
+  <details class="answer">
+  <summary>Visa sambandet</summary>
+  <div class="answer-body">
+  <p>Nej. I en grupp med samma två elever spelar ordningen ingen roll. På samma sätt avgörs en mängd av vilka element den innehåller.</p>
+  </div>
+  </details>
+  <h2>Efter lektionen ska du kunna</h2>
+  <ol>
+  <li>Avgöra om en beskrivning är väldefinierad och motivera varför.</li>
+  <li>Växla mellan lista och mängdbyggare och ange kardinalitet när mängden är ändlig.</li>
+  <li>Förklara varför delmängderna ger summan av en rad i Pascals triangel.</li>
+  </ol>
+  <p><a href="https://quizlet.com/529075540/learn">Träna mängdbegreppen i Quizlet</a> (inloggning krävs)</p>
+</section>
+<section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
+  <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Vilka mängder är väldefinierade?</h1>
+  <p>En mängd är en samling <strong>element</strong>. En beskrivning är <strong>väldefinierad</strong> om den avgör entydigt om något tillhör mängden.</p>
+  <ol type="A">
+  <li>Alla månader med 31 dagar.</li>
+  <li>Alla rika personer i Sverige.</li>
+  <li>Alla heltal större än 12.</li>
+  <li>Alla rektanglar med omkretsen 24 cm.</li>
+  </ol>
+  <p class="task">Välj först enskilt. Motivera sedan för en kamrat med hjälp av kriteriet för medlemskap.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p><strong>A, C och D.</strong> Januari, mars, maj, juli, augusti, oktober och december har 31 dagar. För C kan vi kontrollera att talet är ett heltal och större än 12. För D kan vi kontrollera att figuren är en rektangel och att dess omkrets är 24 cm.</p>
+  <p>B behöver en entydig definition av ”rik”. Avser vi pengar eller till exempel upplevelser? Vilken gräns gäller i så fall?</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="mangdbyggaren" aria-labelledby="mangdbyggaren-title">
+  <h1 id="mangdbyggaren-title" tabindex="-1">Exempel 1 · Skriv en regel för heltalen</h1>
+  <p>I mängdbyggaren <math><mrow><mo>{</mo><mi>x</mi><mo>|</mo><mo>…</mo><mo>}</mo></mrow></math> anger klamrarna en mängd, <math><mrow><mi>x</mi></mrow></math> står för ett element och strecket läses <strong>sådant att</strong>. <math><mrow><mo>∈</mo></mrow></math> betyder <strong>tillhör</strong>. Här är <math><mrow><mi>ℕ</mi><mo>=</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math> mängden av naturliga tal.</p>
+  <p class="task">Utgå från ”alla heltal större än 12”. Hur skriver vi regeln med mängdbyggaren? Pröva 12 och 13 mot ditt villkor.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="math-steps"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mi>x</mi><mo>&gt;</mo><mn>12</mn><mo>}</mo></mrow></math>
+  </div>
+  <p>Alla heltal större än 12 är naturliga, så <math><mrow><mi>ℕ</mi></mrow></math> räcker här. Talet 12 uppfyller inte villkoret <math><mrow><mi>x</mi><mo>&gt;</mo><mn>12</mn></mrow></math>. Talet 13 uppfyller det.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-2a" aria-labelledby="exempel-2a-title">
+  <h1 id="exempel-2a-title" tabindex="-1">Exempel 2 a · Från diagram till mängdbyggare</h1>
+  <p>Kardinaliteten <math><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math> är antalet olika element i B.</p>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="single-set">
+  <div class="set-ring"><strong>B</strong><span>1 2 3 4 5 6</span>
+  </div>
+  <figcaption>Mängddiagram för B</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p class="task">Skriv B med mängdbyggaren och bestäm |B|.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math><math display="block"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>6</mn><mo>}</mo></mrow></math>
+  </div>
+  <p>Talen är naturliga och ändpunkterna ska vara med. I NOKflex kan du också skriva <math><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>7</mn></mrow></math> för samma naturliga tal.</p>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="exempel-2b" aria-labelledby="exempel-2b-title">
+  <h1 id="exempel-2b-title" tabindex="-1">Exempel 2 b · En mängd som fortsätter</h1>
+  <div class="math-steps"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mn>5</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>20</mn><mo>,</mo><mn>25</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>
+  </div>
+  <p class="task">Skriv A med mängdbyggaren. Vad kan du säga om kardinaliteten?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p>Talen är delbara med 5. Låt <math><mrow><mi>n</mi></mrow></math> vara ett naturligt tal och låt <math><mrow><mi>x</mi></mrow></math> vara det element som regeln ger. Uttrycket <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> börjar på 1 eftersom <math><mrow><mi>n</mi></mrow></math> börjar på 0.</p>
+  <div class="math-steps"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>=</mo><mn>5</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo>}</mo></mrow></math><math display="block"><mrow><mn>5</mn><mo>(</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>5</mn><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>10</mn></mrow></math>
+  </div>
+  <p>Regeln ger en ny positiv multipel av 5 för varje nytt värde på n. Mängden har oändligt många element.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
+  <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Skriv elementen i storleksordning</h1>
+  <div class="split set-split">
+  <div class="work">
+  <p><strong>a.</strong> A består av alla jämna heltal större än 100. Ange de fyra första.</p>
+  <details class="answer">
+  <summary>Visa lösning a</summary>
+  <div class="answer-body">
+  <p>Det första är 102. Fortsätt med steg om 2.</p>
+  <div class="math-steps"><math display="block"><mrow><mo>{</mo><mn>102</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>108</mn><mo>}</mo></mrow></math>
+  </div>
+  </div>
+  </details>
+  </div>
+  <div class="work">
+  <p><strong>b.</strong> B består av lösningarna till <math><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>. Lös på papper och skriv B i storleksordning.</p>
+  <details class="answer">
+  <summary>Visa lösning b</summary>
+  <div class="answer-body">
+  <p>Subtrahera <math><mrow><mn>4</mn><mi>x</mi></mrow></math>, bryt ut <math><mrow><mi>x</mi></mrow></math> och faktorisera skillnaden mellan två kvadrater.</p>
+  <div class="math-steps"><math display="block"><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math><math display="block"><mrow><mi>x</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math><math display="block"><mrow><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>
+  </div>
+  <p>Med nollproduktmetoden blir rötterna <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math>, <math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math> och <math><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow></math>.</p>
+  <div class="math-steps"><math display="block"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>}</mo></mrow></math>
+  </div>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="exempel-4" aria-labelledby="exempel-4-title">
+  <h1 id="exempel-4-title" tabindex="-1">Exempel 4 · Pascals triangel och delmängder</h1>
+  <p>En <strong>delmängd</strong> består av element som alla tillhör den ursprungliga mängden. Vi kan välja ut några i klassen, hela klassen eller ingen alls. Om vi inte väljer någon får vi den tomma mängden <math><mrow><mo>∅</mo></mrow></math>.</p>
+  <div class="math-steps"><math display="block"><mrow><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mo>…</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>n</mi></mfrac><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></math>
+  </div>
+  <p class="task">Rad n är raden med koefficienterna för n val. Utgå från en klass med n elever. Förklara vad vänsterledet och högerledet räknar.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <p><strong>Vänsterledet.</strong> <math><mrow><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mrow></math> räknar delmängder med <math><mrow><mi>k</mi></mrow></math> av de <math><mrow><mi>n</mi></mrow></math> eleverna. Lägg ihop valen av 0, 1, …, n elever så får vi alla delmängder.</p>
+  <p><strong>Högerledet.</strong> För var och en av de <math><mrow><mi>n</mi></mrow></math> eleverna väljer vi ”med” eller ”utan”. Multiplikationsprincipen ger <math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math> delmängder.</p>
+  <p>Båda leden räknar samma delmängder. Därför är de lika.</p>
+  </div>
+  <div class="work">
+  <div class="subset-model">
+  <p>Tre elever kallas A, B och C. Börja med att själv lista delmängderna av en storlek.</p>
+  <div class="step-controls"><button type="button" data-subset="0" aria-pressed="false">0 elever</button><button type="button" data-subset="1" aria-pressed="false">1 elev</button><button type="button" data-subset="2" aria-pressed="false">2 elever</button><button type="button" data-subset="3" aria-pressed="false">3 elever</button><button type="button" data-reset-subsets>Återställ</button>
+  </div>
+  <div aria-live="polite">
+  <p data-subset-result="0" hidden>Den tomma mängden <math><mrow><mo>∅</mo></mrow></math>.</p>
+  <p data-subset-result="1" hidden>{A}, {B} och {C}.</p>
+  <p data-subset-result="2" hidden>{A, B}, {A, C} och {B, C}.</p>
+  <p data-subset-result="3" hidden>{A, B, C}.</p>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-5" aria-labelledby="exempel-5-title">
+  <h1 id="exempel-5-title" tabindex="-1">Exempel 5 · Två frisyrer</h1>
+  <p>Komplement är det som ligger utanför en mängd inom den givna grundmängden. Snitt betyder <strong>båda</strong>. Union betyder <strong>minst en</strong>.</p>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="sets-figure">
+  <div class="hair-comparison">
+  <div>
+  <div class="hair crown" aria-hidden="true">
+  </div>A · hår på hjässan</div>
+  <div>
+  <div class="hair sides" aria-hidden="true">
+  </div>B · hår runt sidorna</div>
+  </div>
+  <figcaption>Grundmängden U är hela den schematiska hårytan.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p class="task">Använd modellen. Hur ser A:s komplement, snittet av A och B och deras union ut?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="math-steps"><math display="block"><mrow><msup><mi>A</mi><mi>c</mi></msup><mo>=</mo><mi>B</mi></mrow></math><math display="block"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math><math display="block"><mrow><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>0</mn></mrow></math><math display="block"><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mi>U</mi></mrow></math>
+  </div>
+  <figure class="sets-figure">
+  <div class="hair-comparison">
+  <div>
+  <div class="hair" aria-hidden="true">
+  </div>Snitt · inget hår</div>
+  <div>
+  <div class="hair full" aria-hidden="true">
+  </div>Union · hela hårytan</div>
+  </div>
+  </figure>
+  <p>Ingenting i modellen ligger i båda regionerna. Tillsammans täcker de hela grundmängden.</p>
+  <p>Om A är det du pluggat på och B det som kommer på veckokollet, vad betyder det då att en fråga ligger i snittet? Den finns i båda mängderna.</p>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="eget-arbete" aria-labelledby="eget-arbete-title">
+  <h1 id="eget-arbete-title" tabindex="-1">Eget arbete i NOKflex</h1>
+  <p class="book-range">1201–1213 i NOKflex</p>
+  <p class="task">Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+  <p><a href="https://nokflex.nok.se/3340/genomgang/3388">Öppna lektionens avsnitt i NOKflex</a>
+  </p>
+  <p><a href="https://quizlet.com/529075540/learn">Begreppsträning i Quizlet</a> (inloggning krävs)</p>
+  <p>Nästa veckokoll i mängdlära är 15 februari enligt <a href="../../planering/#v2027-7">VT 2027-planeringen</a>.</p>
+  <details class="answer">
+  <summary>Visa eller dölj sammanfattningen</summary>
+  <div class="answer-body">
+  <ul>
+  <li>En väldefinierad mängd har ett entydigt villkor för medlemskap.</li>
+  <li>Mängdbyggaren beskriver elementen med en regel, och kardinalitet anger hur många element det finns.</li>
+  <li>Varje delmängd hör till exakt en storlek. Pascals rad räknar delmängderna storlek för storlek.</li>
+  </ul>
+  </div>
+  </details>
+  <h2>Repetera genomgången</h2>
+  <ul class="example-links">
+  <li><button type="button" class="jump-link" data-slide="exempel-1">Exempel 1 · Väldefinierade mängder</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-2a">Exempel 2 · Mängdbyggaren</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-3">Exempel 3 · Lista elementen</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-4">Exempel 4 · Pascals triangel</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-5">Exempel 5 · Två frisyrer</button>
+  </li>
+  </ul>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+  <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
+  <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
+  <ol>
+  <li>Varför räcker ”alla rika personer i Sverige” inte för att avgöra om en person tillhör mängden?</li>
+  <li>Skriv B med talen 1 till 6 med mängdbyggaren. Ange |B|.</li>
+  <li>Varför kan både Pascals rad och <math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math> räkna samma delmängder?</li>
+  </ol>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <ol>
+  <li>Vi behöver ange vad ”rik” betyder och vilket kriterium som ska gälla.</li>
+  <li><math><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>6</mn><mo>}</mo></mrow></math> och <math><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math>.</li>
+  <li>Raden räknar delmängderna efter storlek. Potensen räknar två val för varje element, med eller utan.</li>
+  </ol>
+  </div>
+  </details>
+</section>
+  </main>
+</body>
+</html>
