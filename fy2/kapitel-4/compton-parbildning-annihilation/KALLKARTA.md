@@ -1,21 +1,20 @@
 # Comptoneffekt, parbildning och annihilation – källkarta
 
-Original-PDF: `240313 Comptoneffekt Parbildning och Annihilation NaTe21.pdf`. Film/transkription: `240313 Comptoneffekt Parbildning och Annihilation Fy2 2308.mp4`. Plan och bok: s. 258–263, uppgift 457–465 enligt planeringen.
+Källor: `240313 Comptoneffekt Parbildning och Annihilation NaTe21.pdf`, motsvarande film och transkription, planeringen samt skannad lärobok s. 258–263. Uppgift 457–465 finns på s. 263.
 
-| Originalmoment | Elevbild | Bedömning |
-| --- | --- | --- |
-| Gemensam mindmap/begreppsbild | 3 | Bevarad elevhandling |
-| Digital reglerbar modell för samma begrepp | 4 | Didaktiskt tillägg; facit bakom klick |
-| Fotonens p = h/λ | 5 | Bevarat och ordnat som fråga före återkoppling |
-| Comptonspridning | 6 | Bevarat och ordnat som fråga före återkoppling |
-| Energi- och rörelsemängdsbevarande | 7 | Bevarat och ordnat som fråga före återkoppling |
-| Parbildning och E = mc² | 8 | Bevarat och ordnat som fråga före återkoppling |
-| Annihilation | 9 | Bevarat och ordnat som fråga före återkoppling |
-| 1919: stjärnljus nära solen | 10 | Bevarat och ordnat som fråga före återkoppling |
-| Gemensamt arbete med bokens instuderingsfrågor | 11 | Bevarat och ordnat som fråga före återkoppling |
+| Originalmoment | Bild i revisionen | Kontroll |
+| --- | ---: | --- |
+| Fotonens p = h/λ från föregående lektion | 3 | Bevarad utgångspunkt |
+| Comptons experiment 1923, inkommande och spridd foton, rekylelektron | 4 | Filmens figur och begrepp |
+| W₁ = W₂ + Wₖ, f₂ < f₁, λ₂ > λ₁ och vektorsumma för p | 5 | Fullständigt bevarande, riktningar i figur |
+| Extra vinkelmodell efter teori | 6 | Korrekt fotonenergi vid 511 keV och rekylvektor; ingen ny elevmetod krävs |
+| Parbildning vid kärna, e⁻ och e⁺, vilomassaenergi | 7 | Kärnrekyl och enhet 1,022 MeV kontrollerade |
+| Annihilation med två motriktade fotoner | 8 | Före/efter visas separat |
+| 1919 års stjärnljusböjning nära solen | 9 | Figuren justerad så strålen böjs mot solen |
+| Gemensamma instuderingsfrågor s. 258–263 | 10 | Huvudaktivitet enligt original-PDF |
+| Bokuppgifter 457–465, ingen Socrative i originalet | 11 | Ingen ny Socrative skapad |
+| Individuell slutkontroll | 12 | Tre mål följs upp |
 
-Bokarbete och läxa: bild 12. Individuell kontroll: bild 13.
+Generisk parallell mindmapbild och förberedelselänk utgår enligt senare kursbeslut. Originalets begrepp och arbetsordning är kvar.
 
-Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Ingen egen Socrative har skapats.
-
-**Status:** Film och PDF jämförda, bokuppgifter 457–465 visuellt verifierade på s. 263; browser-QA och publiceringskontroll återstår. Originalets p=h/λ, f₁→f₂, parbildning, annihilation, 1919-koppling och gemensamma instuderingsarbete ligger i samma följd. Fysikförtydligande: rörelsemängd summeras som vektorer; vid parbildning anges kärnans rekyl.
+**Kontroll:** Filmens tavla, original-PDF och bokuppgifter jämförda. Webbläsartest i fyra format och publiceringskontroll krävs för revisionen.
