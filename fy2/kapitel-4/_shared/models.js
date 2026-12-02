@@ -3,7 +3,7 @@
   'brytningslagen':['Förutsäg: när infallsvinkeln ökar, vad händer med brytningsvinkeln i glas?','Infallsvinkel i','0','65','35','°'],
   'temperaturstralning':['Förutsäg: var hamnar våglängden vid kurvans maximum när T ökar?','Temperatur T','3000','7000','4500',' K'],
   'fotoelektrisk-effekt':['Förutsäg: vid vilken våglängd slutar elektroner lämna modellmetallen?','Våglängd λ','300','750','650',' nm'],
-  'compton-parbildning-annihilation':['Förutsäg: vad händer med fotonens energi när den sprids mot en elektron?','Spridningsvinkel','30','150','80','°'],
+  'compton-parbildning-annihilation':['Förutsäg: när spridningsvinkeln ökar, vad händer med den spridda fotonens energi?','Spridningsvinkel','30','150','80','°'],
   'rontgen':['Förutsäg: hur ändras kortaste våglängden när spänningen ökar?','Spänning U','20','100','33',' kV'],
   'partiklars-vagegenskaper':['Förutsäg: hur ändras elektronens de Broglie-våglängd när hastigheten ökar?','Elektronens fart','1','10','3',' · 10⁶ m/s'],
   'atomens-elektronstruktur':['Förutsäg: vilken foton får du när väte går från n till n = 2?','Övre nivå n','3','6','3',''],
