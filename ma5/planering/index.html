@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122d44">
+  <meta name="description" content="Veckoplanering, NOKflex, webblektioner och veckokoll i Matematik – fördjupning, nivå 1, läsåret 2026/2027.">
+  <title>Kursplanering 2026/2027 · Matematik – fördjupning, nivå 1</title>
+  <style>
+    :root{color-scheme:light;--ink:#173149;--deep:#122d44;--teal:#08796d;--teal-soft:#e0f3ed;--muted:#49677a;--line:#d6e2ea;--surface:#fff;--bg:#edf3f7}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#086a85;text-underline-offset:.2em}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #21b7a0;outline-offset:3px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1060px,100% - 40px);margin-inline:auto}
+    header{background:linear-gradient(112deg,#122d44 0%,#1b4962 100%);color:white;padding:28px 0 42px}
+    header a{color:#e0f9f4;font-size:.95rem}
+    header p{margin:7px 0;color:#d9ebf4}
+    .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.77rem}
+    header .eyebrow{color:#89dbc9;margin-top:30px}
+    h1{font-size:clamp(2rem,4.7vw,3.35rem);line-height:1.13;letter-spacing:-.03em;margin:10px 0 12px}
+    .intro{font-size:1.03rem;max-width:760px}
+    .status{display:inline-flex;align-items:center;gap:7px;color:#0c594e;background:#e4f6ed;border:1px solid #9ed5be;border-radius:20px;padding:4px 11px;font-size:.82rem;font-weight:750;margin:7px 0 0}
+    main{padding-block:26px 56px}
+    .overview{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start;margin-bottom:25px}
+    .overview>.panel:nth-child(2){grid-column:2;grid-row:1 / 3}
+    .overview>.instruction{grid-column:1;grid-row:2;margin-bottom:0}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #17314908}
+    .panel .eyebrow{color:var(--teal);margin:0 0 8px}
+    .panel h2{margin:0 0 8px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.25}
+    .panel p{margin:6px 0;color:var(--muted)}
+    .panel .btn{display:inline-block;background:var(--deep);color:#fff;border-radius:9px;padding:10px 14px;text-decoration:none;font-weight:720;margin-top:12px}
+    .panel .btn:hover{background:#234f69}
+    .panel .label{font-weight:750;color:var(--ink)}
+    .assessment-summary{font-size:.92rem;font-weight:720;color:var(--ink)!important;margin:4px 0 12px!important}
+    .assessment-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+    .assessment-entry{border-radius:8px}
+    .assessment-entry a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;border:1px solid transparent;color:var(--ink);text-decoration:none;font-size:.88rem;line-height:1.35}
+    .assessment-entry a:hover{background:#f1f8f8;border-color:#c3dfda}
+    .assessment-entry time{font-weight:750;line-height:1.1;color:var(--muted)}
+    .assessment-entry time span{display:block;font-size:.76rem;font-weight:500;margin-top:3px}
+    .assessment-name{min-width:0;font-weight:650}
+    .assessment-entry.is-past a{color:#657c8b}
+    .assessment-entry.is-past .assessment-name{text-decoration:line-through;text-decoration-color:#adc0c9}
+    .assessment-entry.is-next a{background:#e0f3ed;border:1px solid #68baa8;box-shadow:inset 4px 0 #08796d}
+    .assessment-entry.is-next time,.assessment-entry.is-next .assessment-name{color:#07574c}
+    .next-tag{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;font-weight:850;color:#07574c;white-space:nowrap}
+    .assessment-note{font-size:.79rem!important;margin-top:12px!important}
+    .instruction{padding:18px 22px;background:#e5f1f3;border-left:4px solid var(--teal);border-radius:8px;margin-bottom:20px}
+    .instruction p{margin:3px 0}
+    .instruction .small{color:var(--muted);font-size:.92rem;margin-top:7px}
+    .section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+    .section-heading h2{font-size:1.55rem;letter-spacing:-.02em;margin:0}
+    .section-heading p{margin:0;color:var(--muted);font-size:.93rem}
+    .quick-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 22px}
+    .quick-nav a,.quick-nav button{border:1px solid #bdd0d9;background:#fff;color:var(--ink);border-radius:9px;padding:10px 13px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none}
+    .quick-nav a:hover,.quick-nav button:hover{border-color:var(--teal);background:#f4fffb}
+    .week{background:#fff;border:1px solid var(--line);border-radius:13px;margin:10px 0;overflow:hidden;scroll-margin-top:15px}
+    .week.is-current{border:2px solid var(--teal);box-shadow:0 0 0 3px #08796d18}
+    .week summary{padding:17px 20px;cursor:pointer;list-style:none;display:flex;gap:18px;align-items:center}
+    .week summary::-webkit-details-marker{display:none}
+    .week summary::after{content:"+";font-size:1.5rem;line-height:1;color:#547283;margin-left:auto}
+    .week[open] summary::after{content:"−"}
+    .week-number{font-size:1.08rem;font-weight:800;min-width:115px}
+    .week-year{font-size:.85rem;font-weight:500;color:var(--muted)}
+    .week-theme{font-size:.96rem;color:var(--muted)}
+    .current-pill{background:var(--teal-soft);color:#07574c;border-radius:50px;padding:4px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+    .items{padding:0 20px 6px}
+    .lesson{display:grid;grid-template-columns:132px minmax(0,1fr);gap:17px;padding:15px 0;border-top:1px solid #e0e9ee}
+    .lesson.assessment{border-left:4px solid #bb8846;padding-left:13px;background:linear-gradient(90deg,#fffbf3,transparent)}
+    .lesson.holiday{color:var(--muted)}
+    .date{font-size:.9rem;color:var(--muted);font-weight:700;padding-top:3px}
+    .lesson h3{margin:0 0 5px;font-size:1.05rem;line-height:1.36;letter-spacing:-.01em}
+    .lesson p{margin:4px 0;color:#385970;font-size:.93rem}
+    .lesson .tasks{color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+    .subject-list{margin:7px 0 7px;padding-left:21px;font-size:.93rem;color:#385970}
+    .subject-list li{margin:2px 0}
+    .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .links a{display:inline-block;padding:6px 10px;border-radius:7px;background:#e2f4f0;border:1px solid #b1dbd3;color:#075e56;font-size:.89rem;font-weight:740;text-decoration:none}
+    .links a:hover{background:#c9eae2;text-decoration:underline}
+    .building{display:inline-block;border:1px solid #c8d7e2;background:#f0f4f7;color:#486777;border-radius:7px;padding:3px 9px;margin:7px 0 0;font-weight:750;font-size:.82rem}
+    .source-note{font-size:.82rem!important;color:#5a7180!important;font-style:italic}
+    .footnote{color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.6}
+    @media(max-width:850px){.overview{grid-template-columns:1fr}.overview>.panel:nth-child(2),.overview>.instruction{grid-column:auto;grid-row:auto}}
+    @media(max-width:720px){.overview{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1060px)}.week summary{padding:15px;display:grid;grid-template-columns:auto 1fr auto;column-gap:9px}.week-number{min-width:0}.week-theme{grid-column:1 / 3}.current-pill{grid-row:1;grid-column:2;justify-self:start}.items{padding-inline:15px}.lesson{grid-template-columns:1fr;gap:1px}.date{padding:0}.panel{padding:19px}}
+    @media(max-width:380px){.week summary{grid-template-columns:1fr auto}.current-pill{grid-row:2;grid-column:1;justify-self:start}.week-theme{grid-row:3;grid-column:1 / 3}.week summary::after{grid-column:2;grid-row:1}.quick-nav a,.quick-nav button{font-size:.85rem;padding:8px 10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:white}header{background:white;color:black;padding:10px 0}header a,.quick-nav,.panel .btn{display:none}.overview{display:none}.week{break-inside:avoid}.items{display:block!important}.week summary::after{display:none}}
+  .assessment-entry.is-conditional a{border:1px dashed #bb8846}.lesson.conditional{border-left-style:dashed}.schedule-note{font-size:.9rem}.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.times div{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.86rem}.times strong{display:block;color:var(--ink)}@media(max-width:380px){.times{grid-template-columns:1fr}.assessment-entry a{grid-template-columns:62px minmax(0,1fr) auto;gap:4px;padding-inline:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">Tillbaka till kursbiblioteket</a><p class="eyebrow">Matematik · fördjupning nivå 1 · Ma5 · NaTe24</p><h1>Kursplanering VT 2027</h1><p class="intro">Veckor, webblektioner, NOKflex, veckokoll, Andra chansen och grupparbete.</p><span class="status">Preliminär planering · kursstart 18 januari</span></div></header>
+<main class="wrap"><div class="overview" aria-label="Översikt">
+<section class="panel" aria-labelledby="now-title"><p class="eyebrow">Hitta rätt vecka</p><h2 id="now-title">Hela kursen på ett ställe</h2><p id="now-text">Välj ett kapitel eller en vecka i planeringen nedan.</p><a id="now-link" class="btn" href="#v2027-3">Visa kursens början</a><div class="times" aria-label="Ordinarie lektionsschema"><div><strong>Måndag</strong>08.10–09.20 · sal 2027</div><div><strong>Tisdag</strong>08.30–09.40 · sal 2035</div><div><strong>Torsdag</strong>10.10–11.20 · sal 2032</div><div><strong>Fredag</strong>10.40–11.50 · sal 2032</div></div></section>
+<section class="panel" aria-labelledby="next-title"><p class="eyebrow">Planerade kontroller</p><h2 id="next-title">Veckokoll och Andra chansen</h2><p id="next-text" class="assessment-summary" role="status">Kontrollerar nästa tillfälle …</p><ol class="assessment-list" aria-label="Bedömningstillfällen i datumordning">
+<li class="assessment-entry" data-date="2027-02-04"><a href="#v2027-5"><time datetime="2027-02-04">4 feb.<span>v. 5</span></time><span class="assessment-name">Veckokoll – kombinatorik</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-02-12"><a href="#v2027-6"><time datetime="2027-02-12">12 feb.<span>v. 6</span></time><span class="assessment-name">Veckokoll – mängdlära</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-02-23"><a href="#v2027-8"><time datetime="2027-02-23">23 feb.<span>v. 8</span></time><span class="assessment-name">Veckokoll – talteori</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-03-19"><a href="#v2027-11"><time datetime="2027-03-19">19 mars<span>v. 11</span></time><span class="assessment-name">Veckokoll – talföljder</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-04-08"><a href="#v2027-14"><time datetime="2027-04-08">8 apr.<span>v. 14</span></time><span class="assessment-name">Veckokoll – bevis och induktionsbevis</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-04-20"><a href="#v2027-16"><time datetime="2027-04-20">20 apr.<span>v. 16</span></time><span class="assessment-name">Veckokoll – derivator och integraler (par)</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry is-conditional" data-date="2027-05-04" data-conditional="true"><a href="#v2027-18"><time datetime="2027-05-04">4 maj<span>v. 18</span></time><span class="assessment-name">Veckokoll – differentialekvationer (vid behov)</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-05-11"><a href="#v2027-19"><time datetime="2027-05-11">11 maj<span>v. 19</span></time><span class="assessment-name">Andra chansen 1</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-05-14"><a href="#v2027-19"><time datetime="2027-05-14">14 maj<span>v. 19</span></time><span class="assessment-name">Andra chansen 2</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-05-25"><a href="#v2027-21"><time datetime="2027-05-25">25 maj<span>v. 21</span></time><span class="assessment-name">Andra chansen 3</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry" data-date="2027-05-28"><a href="#v2027-21"><time datetime="2027-05-28">28 maj<span>v. 21</span></time><span class="assessment-name">Andra chansen 4</span><span class="next-tag" hidden>Nästa</span></a></li>
+<li class="assessment-entry is-conditional" data-date="2027-06-01" data-conditional="true"><a href="#v2027-22"><time datetime="2027-06-01">1 juni<span>v. 22</span></time><span class="assessment-name">Eventuell Tredje chansen</span><span class="next-tag" hidden>Nästa</span></a></li>
+</ol><p class="assessment-note">Andra chansen för induktionsbevis sker löpande. Veckokoll för differentialekvationer och Tredje chansen är inte obligatoriskt inplanerade utan genomförs vid behov respektive om tiden räcker. Följ lärarens senaste besked.</p></section>
+<section class="instruction" aria-label="Bokarbete"><p><strong>NOKflex:</strong> Gör samtliga angivna uppgifter på <strong>minst tre av fem nivåer</strong>. Uppgifter som inte är angivna meddelas vid lektionen.</p><p>För moment med särskilt material följer du lärarens instruktioner. Lektionsmaterial under produktion markeras nedan.</p><p class="small">Grupparbete med fördjupad problemlösning efter differentialekvationerna genomförs parallellt med individuell förberedelse inför Andra chansen.</p></section></div>
+<div class="section-heading"><h2 id="weeks-title">Vecka för vecka</h2><p>Tryck på en vecka för att visa eller dölja lektionerna.</p></div>
+<nav class="quick-nav" aria-label="Hoppa mellan kursens delar"><button id="jump-current" type="button" hidden>Aktuell vecka</button><a href="#v2027-3">Kapitel 1</a><a href="#v2027-7">Kapitel 2</a><a href="#v2027-15">Kapitel 3</a><a href="#v2027-16">Kapitel 4</a><a href="#v2027-19">Grupparbete och Andra chansen</a><a href="#v2027-22">Tredje chansen</a><button id="toggle-all" type="button" aria-pressed="false">Öppna alla</button></nav>
+<section class="schedule" aria-labelledby="weeks-title">
+<details class="week" id="v2027-3" data-year="2027" data-week="3" open><summary><span class="week-number">Vecka 3 <span class="week-year">2027</span></span><span class="week-theme">Kombinatorik</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-01-18" id="pass-2027-3-1"><div class="date"><time datetime="2027-01-18">mån 18 jan.</time></div><div><h3>Introduktion Ma5</h3><p class="tasks"><strong>Arbete:</strong> Repetera sannolikhetslära. Kontrollera tillgång till NOKflex.</p><div class="links"><a href="../kapitel-1/introduktion/">Öppna lektionen</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-19" id="pass-2027-3-2"><div class="date"><time datetime="2027-01-19">tis 19 jan.</time></div><div><h3>Lådprincipen</h3><p class="tasks"><strong>NOKflex:</strong> 1101–1113</p><div class="links"><a href="../kapitel-1/ladprincipen/">Öppna lektionen</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-21" id="pass-2027-3-3"><div class="date"><time datetime="2027-01-21">tors 21 jan.</time></div><div><h3>Multiplikations- och additionsprincipen</h3><p class="tasks"><strong>NOKflex:</strong> 1114–1128</p><div class="links"><a href="../kapitel-1/multiplikations-och-additionsprincipen/">Öppna lektionen</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-22" id="pass-2027-3-4"><div class="date"><time datetime="2027-01-22">fre 22 jan.</time></div><div><h3>Permutationer</h3><p class="tasks"><strong>NOKflex:</strong> 1129–1143</p><div class="links"><a href="../kapitel-1/permutationer/">Öppna lektionen</a></div></div></article></div></details>
+<details class="week" id="v2027-4" data-year="2027" data-week="4"><summary><span class="week-number">Vecka 4 <span class="week-year">2027</span></span><span class="week-theme">Kombinatorik</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-01-25" id="pass-2027-4-1"><div class="date"><time datetime="2027-01-25">mån 25 jan.</time></div><div><h3>Kombinationer</h3><p class="tasks"><strong>NOKflex:</strong> 1144–1155</p><div class="links"><a href="../kapitel-1/kombinationer/">Öppna lektionen</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-26" id="pass-2027-4-2"><div class="date"><time datetime="2027-01-26">tis 26 jan.</time></div><div><h3>Kommer du ihåg sannolikhetsläran?</h3><p class="tasks"><strong>NOKflex:</strong> 1156–1165</p><div class="links"><a href="../kapitel-1/kombinatorik-och-sannolikhetslara/">Öppna lektionen</a><a href="https://nokflex.nok.se/3340/genomgang/3377">Repetition i NOKflex</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-28" id="pass-2027-4-3"><div class="date"><time datetime="2027-01-28">tors 28 jan.</time></div><div><h3>Kombinatorik och sannolikhetslära</h3><p class="tasks"><strong>NOKflex:</strong> 1166–1174; Tema Poker</p><div class="links"><a href="../kapitel-1/kombinatorik-och-sannolikhetslara/">Öppna lektionen</a></div></div></article>
+<article class="lesson lesson" data-date="2027-01-29" id="pass-2027-4-4"><div class="date"><time datetime="2027-01-29">fre 29 jan.</time></div><div><h3>Binomialsatsen</h3><p class="tasks"><strong>NOKflex:</strong> 1183–1194</p><div class="links"><a href="../kapitel-1/binomialsatsen/">Öppna lektionen</a></div></div></article></div></details>
+<details class="week" id="v2027-5" data-year="2027" data-week="5"><summary><span class="week-number">Vecka 5 <span class="week-year">2027</span></span><span class="week-theme">Kombinatorik → mängdlära</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson holiday" data-date="2027-02-01" id="pass-2027-5-1"><div class="date"><time datetime="2027-02-01">mån 1 feb.</time></div><div><h3>Studiedag</h3></div></article>
+<article class="lesson review" data-date="2027-02-02" id="pass-2027-5-2"><div class="date"><time datetime="2027-02-02">tis 2 feb.</time></div><div><h3>Räknestuga</h3></div></article>
+<article class="lesson assessment" data-date="2027-02-04" id="pass-2027-5-3"><div class="date"><time datetime="2027-02-04">tors 4 feb.</time></div><div><h3>Veckokoll – kombinatorik</h3></div></article>
+<article class="lesson lesson" data-date="2027-02-05" id="pass-2027-5-4"><div class="date"><time datetime="2027-02-05">fre 5 feb.</time></div><div><h3>Mängder – grundbegrepp</h3><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-6" data-year="2027" data-week="6"><summary><span class="week-number">Vecka 6 <span class="week-year">2027</span></span><span class="week-theme">Mängdlära</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-02-08" id="pass-2027-6-1"><div class="date"><time datetime="2027-02-08">mån 8 feb.</time></div><div><h3>Mängdoperatorer</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-02-09" id="pass-2027-6-2"><div class="date"><time datetime="2027-02-09">tis 9 feb.</time></div><div><h3>Venndiagram</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson review" data-date="2027-02-11" id="pass-2027-6-3"><div class="date"><time datetime="2027-02-11">tors 11 feb.</time></div><div><h3>Räknestuga</h3></div></article>
+<article class="lesson assessment" data-date="2027-02-12" id="pass-2027-6-4"><div class="date"><time datetime="2027-02-12">fre 12 feb.</time></div><div><h3>Veckokoll – mängdlära</h3></div></article></div></details>
+<details class="week" id="v2027-7" data-year="2027" data-week="7"><summary><span class="week-number">Vecka 7 <span class="week-year">2027</span></span><span class="week-theme">Talteori</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-02-15" id="pass-2027-7-1"><div class="date"><time datetime="2027-02-15">mån 15 feb.</time></div><div><h3>Delbarhet och primtal</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-02-16" id="pass-2027-7-2"><div class="date"><time datetime="2027-02-16">tis 16 feb.</time></div><div><h3>Gemensamma och icke gemensamma faktorer</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-02-18" id="pass-2027-7-3"><div class="date"><time datetime="2027-02-18">tors 18 feb.</time></div><div><h3>Kongruens och moduloräkning</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-02-19" id="pass-2027-7-4"><div class="date"><time datetime="2027-02-19">fre 19 feb.</time></div><div><h3>Talsystem med olika baser</h3><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-8" data-year="2027" data-week="8"><summary><span class="week-number">Vecka 8 <span class="week-year">2027</span></span><span class="week-theme">Talteori</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson review" data-date="2027-02-22" id="pass-2027-8-1"><div class="date"><time datetime="2027-02-22">mån 22 feb.</time></div><div><h3>Räknestuga</h3></div></article>
+<article class="lesson assessment" data-date="2027-02-23" id="pass-2027-8-2"><div class="date"><time datetime="2027-02-23">tis 23 feb.</time></div><div><h3>Veckokoll – talteori</h3></div></article>
+<article class="lesson note" data-date="2027-02-25" id="pass-2027-8-3"><div class="date"><time datetime="2027-02-25">tors 25 feb.</time></div><div><h3>Extra tid</h3></div></article>
+<article class="lesson note" data-date="2027-02-26" id="pass-2027-8-4"><div class="date"><time datetime="2027-02-26">fre 26 feb.</time></div><div><h3>Extra tid</h3></div></article></div></details>
+<details class="week" id="v2027-9" data-year="2027" data-week="9"><summary><span class="week-number">Vecka 9 <span class="week-year">2027</span></span><span class="week-theme">Sportlov</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson holiday" data-date="2027-03-01" id="pass-2027-9-1"><div class="date">Hela veckan</div><div><h3>Sportlov</h3></div></article></div></details>
+<details class="week" id="v2027-10" data-year="2027" data-week="10"><summary><span class="week-number">Vecka 10 <span class="week-year">2027</span></span><span class="week-theme">Talföljder</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-03-08" id="pass-2027-10-1"><div class="date"><time datetime="2027-03-08">mån 8 mars</time></div><div><h3>Talföljder – inledning</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-03-09" id="pass-2027-10-2"><div class="date"><time datetime="2027-03-09">tis 9 mars</time></div><div><h3>Rekursionsformler</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-03-11" id="pass-2027-10-3"><div class="date"><time datetime="2027-03-11">tors 11 mars</time></div><div><h3>Aritmetiska talföljder</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-03-12" id="pass-2027-10-4"><div class="date"><time datetime="2027-03-12">fre 12 mars</time></div><div><h3>Geometriska talföljder</h3><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-11" data-year="2027" data-week="11"><summary><span class="week-number">Vecka 11 <span class="week-year">2027</span></span><span class="week-theme">Talföljder</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-03-15" id="pass-2027-11-1"><div class="date"><time datetime="2027-03-15">mån 15 mars</time></div><div><h3>Ekonomiska, natur- och samhällsvetenskapliga tillämpningar</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson note" data-date="2027-03-16" id="pass-2027-11-2"><div class="date"><time datetime="2027-03-16">tis 16 mars</time></div><div><h3>Extra tid inför NP</h3></div></article>
+<article class="lesson holiday" data-date="2027-03-18" id="pass-2027-11-3"><div class="date"><time datetime="2027-03-18">tors 18 mars</time></div><div><h3>Nationellt prov – Svenska 3/SVA 3</h3></div></article>
+<article class="lesson assessment" data-date="2027-03-19" id="pass-2027-11-4"><div class="date"><time datetime="2027-03-19">fre 19 mars</time></div><div><h3>Veckokoll – talföljder</h3></div></article></div></details>
+<details class="week" id="v2027-12" data-year="2027" data-week="12"><summary><span class="week-number">Vecka 12 <span class="week-year">2027</span></span><span class="week-theme">Bevis och bevismetoder</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-03-22" id="pass-2027-12-1"><div class="date"><time datetime="2027-03-22">mån 22 mars</time></div><div><h3>Direkta bevis</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-03-23" id="pass-2027-12-2"><div class="date"><time datetime="2027-03-23">tis 23 mars</time></div><div><h3>Indirekta bevis</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-03-25" id="pass-2027-12-3"><div class="date"><time datetime="2027-03-25">tors 25 mars</time></div><div><h3>Induktionsbevis</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson holiday" data-date="2027-03-26" id="pass-2027-12-4"><div class="date"><time datetime="2027-03-26">fre 26 mars</time></div><div><h3>Långfredag</h3></div></article></div></details>
+<details class="week" id="v2027-13" data-year="2027" data-week="13"><summary><span class="week-number">Vecka 13 <span class="week-year">2027</span></span><span class="week-theme">Påsklov</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson holiday" data-date="2027-03-29" id="pass-2027-13-1"><div class="date">Hela veckan</div><div><h3>Påsklov</h3></div></article></div></details>
+<details class="week" id="v2027-14" data-year="2027" data-week="14"><summary><span class="week-number">Vecka 14 <span class="week-year">2027</span></span><span class="week-theme">Bevis och bevismetoder</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson review" data-date="2027-04-05" id="pass-2027-14-1"><div class="date"><time datetime="2027-04-05">mån 5 apr.</time></div><div><h3>Räknestuga</h3></div></article>
+<article class="lesson review" data-date="2027-04-06" id="pass-2027-14-2"><div class="date"><time datetime="2027-04-06">tis 6 apr.</time></div><div><h3>Räknestuga</h3></div></article>
+<article class="lesson assessment" data-date="2027-04-08" id="pass-2027-14-3"><div class="date"><time datetime="2027-04-08">tors 8 apr.</time></div><div><h3>Veckokoll – bevis och induktionsbevis</h3></div></article>
+<article class="lesson note" data-date="2027-04-09" id="pass-2027-14-4"><div class="date"><time datetime="2027-04-09">fre 9 apr.</time></div><div><h3>Extra tid</h3></div></article></div></details>
+<details class="week" id="v2027-15" data-year="2027" data-week="15"><summary><span class="week-number">Vecka 15 <span class="week-year">2027</span></span><span class="week-theme">Derivator och integraler</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-04-12" id="pass-2027-15-1"><div class="date"><time datetime="2027-04-12">mån 12 apr.</time></div><div><h3>Repetition av derivator</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-13" id="pass-2027-15-2"><div class="date"><time datetime="2027-04-13">tis 13 apr.</time></div><div><h3>Implicit derivering</h3><p class="tasks"><strong>Arbete:</strong> Se kursens material.</p><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-15" id="pass-2027-15-3"><div class="date"><time datetime="2027-04-15">tors 15 apr.</time></div><div><h3>Partiell integration</h3><p class="tasks"><strong>Arbete:</strong> Se kursens material.</p><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-16" id="pass-2027-15-4"><div class="date"><time datetime="2027-04-16">fre 16 apr.</time></div><div><h3>Integrering med substitution</h3><p class="tasks"><strong>Arbete:</strong> Se kursens material.</p><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-16" data-year="2027" data-week="16"><summary><span class="week-number">Vecka 16 <span class="week-year">2027</span></span><span class="week-theme">Derivator och integraler → differentialekvationer</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson review" data-date="2027-04-19" id="pass-2027-16-1"><div class="date"><time datetime="2027-04-19">mån 19 apr.</time></div><div><h3>Räknestuga</h3><p>Se kursens material.</p></div></article>
+<article class="lesson assessment" data-date="2027-04-20" id="pass-2027-16-2"><div class="date"><time datetime="2027-04-20">tis 20 apr.</time></div><div><h3>Veckokoll – derivator och integraler (par)</h3></div></article>
+<article class="lesson lesson" data-date="2027-04-22" id="pass-2027-16-3"><div class="date"><time datetime="2027-04-22">tors 22 apr.</time></div><div><h3>Differentialekvationer och primitiva funktioner</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-23" id="pass-2027-16-4"><div class="date"><time datetime="2027-04-23">fre 23 apr.</time></div><div><h3>Verifiering av en lösning</h3><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-17" data-year="2027" data-week="17"><summary><span class="week-number">Vecka 17 <span class="week-year">2027</span></span><span class="week-theme">Differentialekvationer</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson lesson" data-date="2027-04-26" id="pass-2027-17-1"><div class="date"><time datetime="2027-04-26">mån 26 apr.</time></div><div><h3>Differentialekvationer y′ + ay = 0</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-27" id="pass-2027-17-2"><div class="date"><time datetime="2027-04-27">tis 27 apr.</time></div><div><h3>Den inhomogena ekvationen – första ordningen</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-29" id="pass-2027-17-3"><div class="date"><time datetime="2027-04-29">tors 29 apr.</time></div><div><h3>Andra ordningens differentialekvation</h3><span class="building">Webblektion under produktion</span></div></article>
+<article class="lesson lesson" data-date="2027-04-30" id="pass-2027-17-4"><div class="date"><time datetime="2027-04-30">fre 30 apr.</time></div><div><h3>Den inhomogena ekvationen – andra ordningen</h3><span class="building">Webblektion under produktion</span></div></article></div></details>
+<details class="week" id="v2027-18" data-year="2027" data-week="18"><summary><span class="week-number">Vecka 18 <span class="week-year">2027</span></span><span class="week-theme">Differentialekvationer → grupparbete</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson review" data-date="2027-05-03" id="pass-2027-18-1"><div class="date"><time datetime="2027-05-03">mån 3 maj</time></div><div><h3>Räknestuga – differentialekvationer</h3></div></article>
+<article class="lesson assessment conditional" data-date="2027-05-04" id="pass-2027-18-2"><div class="date"><time datetime="2027-05-04">tis 4 maj</time></div><div><h3>Veckokoll – differentialekvationer (vid behov)</h3><p>Annars startar grupparbetet – fördjupad problemlösning.</p></div></article>
+<article class="lesson holiday" data-date="2027-05-06" id="pass-2027-18-3"><div class="date"><time datetime="2027-05-06">tors 6 maj</time></div><div><h3>Kristi himmelsfärdsdag</h3></div></article>
+<article class="lesson holiday" data-date="2027-05-07" id="pass-2027-18-4"><div class="date"><time datetime="2027-05-07">fre 7 maj</time></div><div><h3>Klämdag</h3></div></article></div></details>
+<details class="week" id="v2027-19" data-year="2027" data-week="19"><summary><span class="week-number">Vecka 19 <span class="week-year">2027</span></span><span class="week-theme">Grupparbete och Andra chansen</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson note" data-date="2027-05-10" id="pass-2027-19-1"><div class="date"><time datetime="2027-05-10">mån 10 maj</time></div><div><h3>Grupparbete – introduktion och förberedelser</h3></div></article>
+<article class="lesson assessment" data-date="2027-05-11" id="pass-2027-19-2"><div class="date"><time datetime="2027-05-11">tis 11 maj</time></div><div><h3>Andra chansen 1</h3><p>Moment meddelas.</p></div></article>
+<article class="lesson note" data-date="2027-05-13" id="pass-2027-19-3"><div class="date"><time datetime="2027-05-13">tors 13 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen</h3></div></article>
+<article class="lesson assessment" data-date="2027-05-14" id="pass-2027-19-4"><div class="date"><time datetime="2027-05-14">fre 14 maj</time></div><div><h3>Andra chansen 2</h3><p>Moment meddelas.</p></div></article></div></details>
+<details class="week" id="v2027-20" data-year="2027" data-week="20"><summary><span class="week-number">Vecka 20 <span class="week-year">2027</span></span><span class="week-theme">Grupparbete och NP-reserv</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson note" data-date="2027-05-17" id="pass-2027-20-1"><div class="date"><time datetime="2027-05-17">mån 17 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning</h3></div></article>
+<article class="lesson note" data-date="2027-05-18" id="pass-2027-20-2"><div class="date"><time datetime="2027-05-18">tis 18 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning / NP-reserv</h3></div></article>
+<article class="lesson note" data-date="2027-05-20" id="pass-2027-20-3"><div class="date"><time datetime="2027-05-20">tors 20 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning / NP-reserv</h3></div></article>
+<article class="lesson note" data-date="2027-05-21" id="pass-2027-20-4"><div class="date"><time datetime="2027-05-21">fre 21 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning / NP-reserv</h3></div></article></div></details>
+<details class="week" id="v2027-21" data-year="2027" data-week="21"><summary><span class="week-number">Vecka 21 <span class="week-year">2027</span></span><span class="week-theme">Grupparbete och Andra chansen</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson note" data-date="2027-05-24" id="pass-2027-21-1"><div class="date"><time datetime="2027-05-24">mån 24 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen</h3></div></article>
+<article class="lesson assessment" data-date="2027-05-25" id="pass-2027-21-2"><div class="date"><time datetime="2027-05-25">tis 25 maj</time></div><div><h3>Andra chansen 3</h3><p>Moment meddelas.</p></div></article>
+<article class="lesson note" data-date="2027-05-27" id="pass-2027-21-3"><div class="date"><time datetime="2027-05-27">tors 27 maj</time></div><div><h3>Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen</h3></div></article>
+<article class="lesson assessment" data-date="2027-05-28" id="pass-2027-21-4"><div class="date"><time datetime="2027-05-28">fre 28 maj</time></div><div><h3>Andra chansen 4</h3><p>Moment meddelas.</p></div></article></div></details>
+<details class="week" id="v2027-22" data-year="2027" data-week="22"><summary><span class="week-number">Vecka 22 <span class="week-year">2027</span></span><span class="week-theme">Avslutning och kompletteringar</span><span class="current-pill" hidden>Aktuell vecka</span></summary><div class="items"><article class="lesson note" data-date="2027-05-31" id="pass-2027-22-1"><div class="date"><time datetime="2027-05-31">mån 31 maj</time></div><div><h3>Kompletteringsdag</h3></div></article>
+<article class="lesson assessment conditional" data-date="2027-06-01" id="pass-2027-22-2"><div class="date"><time datetime="2027-06-01">tis 1 juni</time></div><div><h3>Eventuell Tredje chansen</h3><p>På ett moment, om tiden räcker.</p></div></article>
+<article class="lesson note" data-date="2027-06-03" id="pass-2027-22-3"><div class="date"><time datetime="2027-06-03">tors 3 juni</time></div><div><h3>Avslutning av grupparbetet</h3></div></article></div></details>
+</section><p class="footnote">Planeringen kan ändras. NP-reserv innebär inte automatiskt att lektionen ställs in.</p></main>
+<script>
+  (()=>{
+    const all=[...document.querySelectorAll('.week')];
+    const now=new Date();
+    const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+    const part=key=>Number(parts.find(p=>p.type===key).value);
+    const today=Date.UTC(part('year'),part('month')-1,part('day'));
+    const d=new Date(today); d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+    const year=d.getUTCFullYear();
+    const week=Math.ceil((((d-new Date(Date.UTC(year,0,1)))/86400000)+1)/7);
+    const current=all.find(w=>Number(w.dataset.year)===year&&Number(w.dataset.week)===week);
+    if(current){
+      all.forEach(w=>w.open=false);
+      current.open=true;
+      current.classList.add('is-current');
+      current.querySelector('.current-pill').hidden=false;
+      document.getElementById('now-title').textContent='Vecka '+week;
+      document.getElementById('now-text').textContent=current.querySelector('.week-theme').textContent+' – öppna veckans lektioner och uppgifter.';
+      const link=document.getElementById('now-link');link.textContent='Visa aktuell vecka';link.href='#'+current.id;
+      const jump=document.getElementById('jump-current');jump.hidden=false;
+      jump.addEventListener('click',()=>{current.open=true;current.scrollIntoView({block:'start'});});
+    }
+    const assessments=[...document.querySelectorAll('.assessment-entry[data-date]')];
+    const upcoming=assessments.find(row=>row.dataset.conditional!=='true'&&Date.parse(row.dataset.date+'T00:00:00Z')>=today);
+    assessments.forEach(row=>{
+      if(Date.parse(row.dataset.date+'T00:00:00Z')<today)row.classList.add('is-past');
+    });
+    if(upcoming){
+      upcoming.classList.add('is-next');
+      upcoming.querySelector('.next-tag').hidden=false;
+      upcoming.querySelector('a').setAttribute('aria-current','step');
+      document.getElementById('next-text').textContent='Nästa i ordningen: '+upcoming.querySelector('.assessment-name').textContent;
+    }else{
+      document.getElementById('next-text').textContent='Inga fler fasta bedömningstillfällen i planeringen.';
+    }
+    const toggle=document.getElementById('toggle-all');
+    toggle.addEventListener('click',()=>{
+      const shouldOpen=all.some(w=>!w.open);
+      all.forEach(w=>w.open=shouldOpen);
+      toggle.textContent=shouldOpen?'Stäng alla':'Öppna alla';
+      toggle.setAttribute('aria-pressed',String(shouldOpen));
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+      const target=document.getElementById(a.hash.slice(1));if(target)target.open=true;
+    }));
+    const hashTarget=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(hashTarget&&hashTarget.matches('details'))hashTarget.open=true;
+    window.addEventListener('beforeprint',()=>all.forEach(w=>w.open=true));
+  })();
+  </script>
+</body></html>
