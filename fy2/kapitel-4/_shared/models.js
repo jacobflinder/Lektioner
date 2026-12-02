@@ -45,8 +45,8 @@
     body=`<polyline data-period="${period}" points="${points.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="3"/><text x="55" y="220" fill="white">våglängd vid samma längdskala</text>`;
     answer=`p = mv och λ = h/p = h/(mv). Vid ${v} · 10⁶ m/s är λ ≈ ${fmt(lam)} nm (icke-relativistiskt).`;
    }else if(type==='atomens-elektronstruktur'){
-    const delta=13.6*(1/4-1/(v*v)),lam=1239.841984/delta;
-    body=`<path d="M140 195H650M140 65H650" stroke="#91dce7" stroke-width="3"/><path d="M450 70V190" stroke="#ffd184" stroke-width="5"/><text x="160" y="55" fill="white">n = ${v}</text><text x="160" y="185" fill="white">n = 2</text><text x="470" y="130" fill="white">foton ut</text>`;
+    const delta=13.6*(1/4-1/(v*v)),lam=1239.841984/delta,upper=195-45*delta;
+    body=`<path d="M140 195H650M140 ${upper}H650" stroke="#91dce7" stroke-width="3"/><path data-gap="${delta}" d="M450 ${upper+3}V190M443 180l7 10 7-10" fill="none" stroke="#ffd184" stroke-width="4"/><text x="160" y="${upper-10}" fill="white">n = ${v}</text><text x="160" y="185" fill="white">n = 2</text><text x="470" y="${(195+upper)/2}" fill="white">foton ut</text>`;
     answer=`Eₙ = −13,6 eV/n². ΔE = E${v} − E₂ ≈ ${fmt(delta)} eV och λ = hc/ΔE ≈ ${Math.round(lam)} nm.`;
    }else if(type==='kvanttal-pauliprincipen'){
     body=`<rect x="300" y="55" width="200" height="155" fill="none" stroke="#9ce4ed" stroke-width="4"/><text x="345" y="155" fill="white" font-size="70">${v>=1?'↑':''}${v>=2?'↓':''}</text><text x="345" y="245" fill="white">en orbital</text>`;
