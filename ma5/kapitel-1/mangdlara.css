@@ -289,3 +289,24 @@ math[display="block"] {
     max-width: 32rem;
   }
 }
+
+@media (min-width: 1000px) {
+  .polygon-answer {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .polygon-answer figcaption {
+    font-size: .88em;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .classroom #exempel-2b .answer-body .venn.three {
+    max-width: 26rem;
+  }
+
+  .classroom #exempel-2b .answer-body {
+    font-size: .96em;
+  }
+}

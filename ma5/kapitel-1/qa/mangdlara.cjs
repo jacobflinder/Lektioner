@@ -56,16 +56,14 @@ async function inspectSlide(page, prefix, id, width, height, classroom) {
     assert.equal(await slide.locator('[data-reveal]:visible').count(), await slide.locator('[data-reveal]').count());
   }
   await assertLayout(page, `${prefix} ${id} efter facit`);
-  if (classroom && width >= 1280) {
-    for (const figure of await slide.locator('figure:visible').all()) {
-      // Return to the top, independent of Playwright scrolling to a control.
-      await page.evaluate(() => window.scrollTo(0, 0));
-      const position = await figure.boundingBox();
-      assert(position.y + position.height <= height + 1, `${prefix} ${id}: figur nedanför skärmen`);
-    }
-  }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${prefix}-${id}-solution.png`, fullPage: true });
+  if (classroom && width >= 1280) {
+    for (const figure of await slide.locator('figure:visible').all()) {
+      const position = await figure.boundingBox();
+      assert(position.y + position.height <= height + 1, `${prefix} ${id}: figur nedanför skärmen (${position.y + position.height}px)`);
+    }
+  }
 }
 
 async function verifyModel(page, chapter) {
