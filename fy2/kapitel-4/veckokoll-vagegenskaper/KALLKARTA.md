@@ -8,4 +8,4 @@ Källa: `240215 Veckokoll NaTe21.pdf` och planens V07–V11. Originalets tomma f
 - Bild 4: Återkoppling – Efteråt.
 - Bild 5: Förberedelse inför Andra chansen före nästa ämneslektion; originalets elevlänk till temperaturstrålning – Nästa.
 
-Funktion: individuellt veckokoll och efterföljande återkoppling, inte en genomgång eller ett facit. Inga påhittade provuppgifter, koder eller gamla datum. Status: utkast, browser-QA återstår.
+Funktion: individuellt veckokoll och efterföljande återkoppling, inte en genomgång eller ett facit. Inga påhittade provuppgifter, koder eller gamla datum. Status: källkartlagd; browser-QA körs vid varje ändring i GitHub Actions.
