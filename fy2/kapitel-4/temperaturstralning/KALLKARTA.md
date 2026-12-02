@@ -1,24 +1,19 @@
 # Temperaturstrålning och ljus som partikel – källkarta
 
-Original-PDF: `240307 Ljus är en partikel, svartkroppsstrålning NaTe21.pdf`. Film/transkription: `240307 Ljus är en partikel, svartkroppsstrålning Fy2 2308.mp4`. Plan och bok: s. 235–240, uppgift 428–437. Bokuppslagen 236–239 visar kurva, emittans, Stefan–Boltzmanns lag och Wiens lag; uppgifterna 428–437 står på s. 240.
+Källor: `240307 Ljus är en partikel, svartkroppsstrålning NaTe21.pdf`, motsvarande film och transkription, planeringen samt skannad lärobok s. 235–240 (uppgift 428–437).
 
-| Originalmoment | Elevbild | Bedömning |
-| --- | --- | --- |
-| Gemensam mindmap/begreppsbild | 4 | Bevarad elevhandling |
-| Digital reglerbar modell för samma begrepp | 5 | Didaktiskt tillägg; facit bakom klick |
-| PhET svartkroppsstrålning | 3 | Bevarat och ordnat som fråga före återkoppling |
-| Plancks kvantypotes och E = hf | 6 | Bevarat och ordnat som fråga före återkoppling |
-| Kurvans topp, area och emittans | 7 | Bevarat och ordnat som fråga före återkoppling |
-| Stefan–Boltzmanns lag | 8 | Bevarat och ordnat som fråga före återkoppling |
-| Wiens lag | 9 | Bevarat och ordnat som fråga före återkoppling |
-| Våg- och partikelbeskrivning | 10 | Bevarat och ordnat som fråga före återkoppling |
-| Originalets hela Socrative-namn `Fy2 404. Värmestrålning ... SOC-39057973` | 11 | Bevarat inklusive de tre punkterna och hela koden |
-| Nästa lektions elevlänk till fotoelektrisk effekt | 11 | Bevarad enligt PDF och plan |
+| Originalmoment | Bild i revisionen | Kontroll |
+| --- | ---: | --- |
+| Svartkroppsdemo i PhET; eleverna förutsäger kurvan | 3 | Originalets begreppsdemo bevarad |
+| Temperaturstrålning vid T > 0 K, klassisk förutsägelse, Plancks kvantypotes och E = hf | 4 | Handskriven kapitelkarta och film jämförda |
+| Kurvans topp, höjd, area och emittans | 5 | Fråga före återkoppling |
+| M = P/A, M = σT⁴ och SI-enhet för σ | 6 | Filmens tavla jämförd; bokens W/(m²·K⁴) korrigerar ofullständig handskriven enhet |
+| Wiens λₘₐₓT och riktningen när T ökar | 7 | Samband och enheter kontrollerade |
+| Extra normaliserad modell efter teori | 8 | Kurvhöjden används inte för emittans; PhET för area/höjd |
+| Våg- och partikelkoppling | 9 | Bevarad |
+| Bok 428–437 och `Fy2 404. Värmestrålning ... SOC-39057973` | 10 | Hela namnet inklusive SOC-kod kontrollerat i original-PDF |
+| Tre individuella målkontroller | 11 | Mål 1–3 återkopplas |
 
-Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
+Generisk parallell mindmapbild och förberedelselänk utgår enligt senare kursbeslut; kvanthypotesen och originalets fysikmoment ligger kvar. Inga nya Socrative har skapats.
 
-Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Ingen egen Socrative har skapats.
-
-Filmens tavla vid 13–16 minuter visar den varmare kurvan högre med större area och kortare `λₘₐₓ`, därefter `M = P/A`, `M = σT⁴` och Wiens lag. Stefan–Boltzmanns lag saknades i första utkastet men är nu tillbaka på bild 8 före Wien. Filmens handskrivna enhet för `σ` är ofullständig; bokens `W/(m²·K⁴)` används. Den extra digitala kurvan är normaliserad och visar därför inte ändringen i emittans; originalets PhET-demo används för höjd och area. Formler och beräkningsled visas med frågan före återkopplingen.
-
-**Status:** Utkast. Fullständig film-, PDF-, ämnes- och browsergranskning krävs före publicering.
+**Kontroll:** Original-PDF, filmens tavla och kurvförklaring samt aktuellt bokunderlag är jämförda. Webbläsartest i fyra format och publiceringskontroll krävs för revisionen.
