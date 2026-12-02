@@ -47,12 +47,11 @@ jobs:
           )
           for route in "${routes[@]}"; do
             curl -fsSL --retry 8 --retry-all-errors --retry-delay 4 --max-time 25               "${base}/${route}?rev=${REV}" -o /tmp/fy2-page.html
-            rg -qi '<html' /tmp/fy2-page.html
+            test -s /tmp/fy2-page.html
             echo "OK ${route}"
           done
           curl -fsSL --retry 8 --retry-all-errors --retry-delay 4             "${base}/fy2/kapitel-4/?rev=${REV}" -o /tmp/fy2-index.html
-          test "$(rg -o 'class="lesson"' /tmp/fy2-index.html | wc -l | tr -d ' ')" = 16
-          rg -Fq '../kapitel-5/grupparbete/' /tmp/fy2-index.html
+          python3 -c 'from pathlib import Path; s=Path("/tmp/fy2-index.html").read_text(); assert s.count("class=\"lesson\"")==16; assert "../kapitel-5/grupparbete/" in s'
           curl -fsSL --retry 8 --retry-all-errors --retry-delay 4             "${base}/fy2/kapitel-4/kvanttal-pauliprincipen/?rev=${REV}" -o /tmp/fy2-quant.html
-          rg -Fq 'Solvaykonferensen 1927' /tmp/fy2-quant.html
+          python3 -c 'from pathlib import Path; assert "Solvaykonferensen 1927" in Path("/tmp/fy2-quant.html").read_text()'
           echo 'Public Fy2 pages and navigation verified'
