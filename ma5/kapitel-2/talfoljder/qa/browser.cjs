@@ -50,7 +50,7 @@ async function testModels(page,slug){
  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined});
  try{
   const nav=await browser.newPage();await nav.goto(pathToFileURL(path.resolve(root,'../../planering/index.html')).href);
-  for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-2/talfoljder/'+slug+'/');assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
+  for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-2/talfoljder/'+slug+'/');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator('summary').click();assert(await row.locator('.tasks').isVisible());assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
   await nav.close();
   for(const [slug,count,range] of lessons)for(const [w,h] of screens){
    const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<800});const errors=[];
