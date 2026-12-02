@@ -159,14 +159,14 @@
 </section>
 <section class="slide" id="prova-varvtider" aria-labelledby="prova-varvtider-title">
   <h1 id="prova-varvtider-title" tabindex="-1">Exempel 3 · Kontrollera mötet vid 2031</h1>
-  <p class="task">Använd din beräknade tid. Förutsäg vem som är tillbaka vid 2031 efter 60 sekunder och när alla tre möts igen efter första mötet.</p>
+  <p class="task">Vem är tillbaka efter 60 s? När möts alla igen efter första mötet? Förutsäg innan du provar.</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
   <figure class="tal-figure horse-model" data-horses>
-      <figcaption>Ett varv går från arbetsrum 2031 till Salt och Peppar och tillbaka.</figcaption>
+      <figcaption>Ett varv går från 2031 till Salt och Peppar och tillbaka.</figcaption>
       <div class="horse-ends" aria-hidden="true"><span>2031</span><span>Salt och Peppar</span>
   </div>
       <div class="horse-row" data-period="90"><strong>Martin · 90 s</strong>
@@ -181,9 +181,11 @@
   <div class="horse-track" aria-hidden="true"><span></span>
   </div><output>Vid 2031</output>
   </div>
-      <div class="horse-time"><label for="horse-time">Tid sedan starten</label><output data-time for="horse-time">0 s</output><input id="horse-time" type="range" min="0" max="1440" step="1" value="0">
+      <div class="horse-controls">
+  <div class="horse-time"><label for="horse-time">Tid sedan starten</label><output data-time for="horse-time">0 s</output><input id="horse-time" type="range" min="0" max="1440" step="1" value="0">
   </div>
       <div class="step-controls"><button type="button" data-shift="-1">−1 s</button><button type="button" data-shift="1">+1 s</button><button type="button" data-clear>Återställ</button>
+  </div>
   </div>
       <p data-meeting role="status">Alla står vid 2031 vid starten.</p>
     </figure>
