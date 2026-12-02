@@ -44,3 +44,19 @@ Status: **utkast tills browser-QA och publicering är verifierade**.
 
 ## Förnyad publiceringsgranskning 2026-12-01
 Tidigare film-, PDF- och bokgranskning ovan är underlag för riktade rättningar. Elevens parallella mindmap och nästa lektions film är borttagna enligt senare lärarbeslut; aktuell repetitionslänk kvar. Interna källnotiser är borttagna. Lösningskedjorna döljs nu faktiskt även före klick (CSS-regel rättad), och testet kontrollerar synlighet och verklig navigering. Streckade hjälplinjer markerar riktningar till minima, inte ljusstrålar. Ingen ändring av metod, demo, mätvärden, uppgifter eller mål. Originalfilerna kunde inte återöppnas i denna nya granskning; tidigare detaljerad källkarta gäller. Ny browser-QA och visuell slutkontroll återstår före officiell publicering.
+
+## Lärarens korrigering 2026-12-02 – levande klassrumsmätning och tavellösning
+Dagens elevers hårstrån mäts och beräkningar görs på tavlan med stöd av webblektionens härledda formler. Historiska mätdata i källkartan ovan utgör dokumentation, inte elevinnehåll. De tas bort helt ur lektionen inklusive slutkontrollen. Ingen digital inmatning eller automatisk beräkning införs.
+
+| Originalmoment | Ny plats | Status |
+|---|---|---|
+| Förutsäg tunnare/tjockare hårstrå | 1 | Bevarat |
+| Laser, två hårstrån, markera första minima och mät L samt 2y | 2–3 | Bevarat; mätvärden tas under passet |
+| Minima jämfört med maxima, enkelspaltsvillkor och Babinet | 3–4 | Bevarat |
+| Mättriangel, halvering av bredd, tan α=y/L, α=arctan(y/L), d sin α=kλ, d=kλ/sin α, k=1 | 5 | Samlad figur och komplett symbolisk härledning |
+| Två beräkningar och jämförelse | 6 | Samma metod med dagens värden på tavlan, enligt uttryckligt lärarbeslut |
+| Läsning och bokuppgifter | 7 | Oförändrat |
+| Slutkontroll | 8 | Dagens data i stället för historiska värden |
+| Interaktiv intensitetsprofil | 9 | Frivillig repetition; tydligt avskilda syntetiska modellvärden, inte mätdata |
+
+Ämneskontroll: α mäts från centralaxeln, y är halva bredden mellan minima, L mäts från hårstrået till skärmen. Första minimum k=1. Full beräkningskedja med arctan och sin bevarad; ingen småvinkelapproximation eller annan elevmetod tillagd. Vinkeln behålls oavrundad för att undvika avrundningsfel. Tidigare källkontroll av film/PDF och bokuppgifter återanvänds; originalfilerna kunde inte återöppnas i denna riktade revision. Ny browser-QA och visuell kontroll krävs före publicering.
