@@ -271,3 +271,22 @@
     min-height: 1.65rem;
   }
 }
+
+.horse-controls {
+  display: grid;
+  gap: .45rem;
+}
+
+@media (min-width: 1000px) {
+  .horse-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .6rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .clock-face {
+    width: 10.5rem;
+  }
+}
