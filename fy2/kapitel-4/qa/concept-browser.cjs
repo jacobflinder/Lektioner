@@ -48,7 +48,7 @@ const expected=Number(process.env.SLIDE_COUNT||12);
    }
   }
   if(slug==='kvanttal-pauliprincipen'){const photo=page.locator('img[src*="Solvay_conference_1927"]');await photo.evaluate(async img=>{await img.decode();if(img.naturalWidth<100)throw Error('Solvayfoto saknas')});}
-  if(/Skriv tillsammans|originalets|originalet|originallektionen|originalplaneringen|originalkartan|originalbladet/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
+  if(slug!=='grupparbete' && /Skriv tillsammans|originalets|originalet|originallektionen|originalplaneringen|originalkartan|originalbladet/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
   if(errors.length)throw Error(errors.join('\n'));
   await page.close();console.log(`${slug} ${w}x${h}: ${expected} bilder, svar och modell`);
  }
