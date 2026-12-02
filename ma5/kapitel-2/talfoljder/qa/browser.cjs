@@ -1,0 +1,72 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const lessons=[['inledning',11,'2201–2215','2027-03-08'],['rekursionsformler',9,'2216–2234','2027-03-09'],['aritmetiska',8,'2235–2246','2027-03-11'],['geometriska',11,'2247–2261','2027-03-12'],['tillampningar',8,'2262–2276','2027-03-15']];
+const screens=[[390,844],[768,900],[1280,800],[1920,1080]];
+const output=process.env.MA5_TALFOLJDER_SCREENSHOTS||path.join(require('node:os').tmpdir(),'ma5-seq-qa');
+const root=path.resolve(__dirname,'..');
+async function choose(page,id){await page.locator('#jump').selectOption(id);const slide=page.locator('.slide:visible');assert.equal(await slide.getAttribute('id'),id);return slide}
+async function inspect(page,slide,label,open,classroom,w){
+ const r=await slide.evaluate(s=>{
+  const shown=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('details:not([open])')&&!e.closest('[hidden]');
+  const rects=[...s.querySelectorAll('math,figure,svg,table,button,.seq-grid,.seq-timeline,.seq-model,.seq-bar')].filter(shown);
+  const bad=rects.filter(e=>{let b=e.getBoundingClientRect();return b.left < -1 || b.right > window.innerWidth+1});
+  const below=rects.filter(e=>e.matches('figure,svg,.seq-grid,.seq-timeline,.seq-bar')&&e.getBoundingClientRect().bottom>window.innerHeight+1);
+  return {scroll:document.documentElement.scrollWidth>window.innerWidth+1,overflow:bad.map(e=>e.outerHTML.slice(0,120)),below:below.map(e=>e.outerHTML.slice(0,120))};
+ });
+ assert(!r.scroll,label+': horizontal page overflow');
+ assert.deepEqual(r.overflow,[],label+': content outside viewport');
+ if(classroom&&w>=1280)assert.deepEqual(r.below,[],label+': figure below classroom viewport');
+ for(const a of await slide.locator('details > .answer-body').all())assert.equal(await a.isVisible(),open,label+': answer visibility');
+}
+async function testModels(page,slug){
+ if(slug==='inledning'){
+  const slide=await choose(page,'start'),model=slide.locator('[data-hanoi]');
+  await model.locator('select').selectOption('2');
+  const move=async(a,b)=>{await model.locator('[data-peg="'+a+'"]').click();await model.locator('[data-peg="'+b+'"]').click()};
+  await move(0,1);await move(0,1);assert.match(await model.locator('output').innerText(),/större bricka/);
+  await move(0,2);await move(1,2);assert.match(await model.locator('output').innerText(),/Drag: 3.*Alla brickor/);
+  await model.locator('[data-reset]').click();assert.match(await model.locator('output').innerText(),/Drag: 0/);
+ }
+ if(slug==='rekursionsformler'){
+  const slide=await choose(page,'plus-tre');await slide.locator('summary').click();const model=slide.locator('[data-steps]');
+  assert.equal(await model.locator('[data-step]:visible').count(),0);
+  for(let i=1;i<=5;i++){await model.locator('[data-forward]').click();assert.equal(await model.locator('[data-step]:visible').count(),i)}
+  await model.locator('[data-reset]').click();assert.equal(await model.locator('[data-step]:visible').count(),0);
+ }
+ if(slug==='geometriska'){
+  const slide=await choose(page,'grans');await slide.locator('summary').click();const model=slide.locator('[data-halves]');
+  assert.match(await model.locator('output').innerText(),/Termer: 1.*Summa: 1/);
+  await model.locator('[data-forward]').click();assert.match(await model.locator('output').innerText(),/Termer: 2.*Summa: 1,5/);
+  await model.locator('[data-forward]').click();assert.match(await model.locator('output').innerText(),/Termer: 3.*Summa: 1,75/);
+  await model.locator('[data-reset]').click();assert.match(await model.locator('output').innerText(),/Termer: 1.*Summa: 1/);
+ }
+}
+(async()=>{
+ await fs.mkdir(output,{recursive:true});
+ const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined});
+ try{
+  const nav=await browser.newPage();await nav.goto(pathToFileURL(path.resolve(root,'../../planering/index.html')).href);
+  for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-2/talfoljder/'+slug+'/');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator('summary').click();assert(await row.locator('.tasks').isVisible());assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
+  await nav.close();
+  for(const [slug,count,range] of lessons)for(const [w,h] of screens){
+   const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<800});const errors=[];
+   page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()));
+   await page.goto(pathToFileURL(path.join(root,slug,'index.html')).href);
+   const ids=await page.locator('#jump option').evaluateAll(a=>a.map(e=>e.value));assert.equal(ids.length,count);
+   await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#jump').inputValue(),ids[1]);await page.keyboard.press('ArrowLeft');
+   const work=await choose(page,'eget-arbete');assert.equal(await work.locator('.book-range').innerText(),range+' i NOKflex');assert.equal(await work.locator('.task').innerText(),'Gör alla angivna uppgifter på minst 3 av 5 nivåer.');
+   const jump=work.locator('[data-slide]').first(),target=await jump.getAttribute('data-slide');if(w===390)await jump.tap();else await jump.click();assert.equal(await page.locator('#jump').inputValue(),target);
+   for(const classroom of [false,true]){if(classroom)await page.locator('#mode').click();assert.equal(await page.locator('#mode').getAttribute('aria-pressed'),String(classroom));
+    for(const id of ids){const slide=await choose(page,id);const label=slug+'-'+w+'-'+(classroom?'classroom':'regular')+'-'+id;await inspect(page,slide,label,false,classroom,w);await page.screenshot({path:path.join(output,label+'-start.png'),fullPage:true});
+     for(const t of await slide.locator('details > summary').all())await t.click();for(const m of await slide.locator('[data-steps]:visible').all()){const b=m.locator('[data-forward]');while(await b.isEnabled())await b.click()}
+     await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(output,label+'-answer.png'),fullPage:true});await inspect(page,slide,label,true,classroom,w);
+    }
+   }
+   await testModels(page,slug);assert.deepEqual(errors,[]);await page.close();console.log(slug+' '+w+'×'+h+' OK');
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
