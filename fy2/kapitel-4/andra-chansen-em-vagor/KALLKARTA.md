@@ -8,4 +8,4 @@ Källa: planens V08–V10 och `240208 Extra Räknestuga Na21.pdf`. Den senare ge
 - Bild 4: Enligt lärarens besked – Redovisning.
 - Bild 5: Nästa steg – Avslut.
 
-Funktion: förberedelse inför och redovisning vid Andra chansen enligt lärarens aktuella besked; ingen alternativ ämneslektion. Inga påhittade provuppgifter, former eller datum. Status: utkast, browser-QA återstår.
+Funktion: förberedelse inför och redovisning vid Andra chansen enligt lärarens aktuella besked; ingen alternativ ämneslektion. Inga påhittade provuppgifter, former eller datum. Status: källkartlagd; browser-QA körs vid varje ändring i GitHub Actions.
