@@ -8,4 +8,4 @@ Källa: 240320 Veckokoll NaTe21.pdf (tre skannade sidor). Originalets uppgift 96
 - Bild 4: Återkoppla – Efteråt.
 - Bild 5: Välj en fråga – Nästa steg.
 
-Funktion: egen repetitions-, bedömnings- eller kompletteringsaktivitet. Inga påhittade provuppgifter eller datum. Originalbladet delas ut av läraren. Sidan anger inte nya provuppgifter eller datum; facit används efter elevens eget försök. Status: källgranskad, browser-QA återstår.
+Funktion: egen repetitions-, bedömnings- eller kompletteringsaktivitet. Inga påhittade provuppgifter eller datum. Originalbladet delas ut av läraren. Sidan anger inte nya provuppgifter eller datum; facit används efter elevens eget försök. Status: källgranskad; browser-QA körs vid varje ändring i GitHub Actions.
