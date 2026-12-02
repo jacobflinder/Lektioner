@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
-const lessons=[['elektriska-falt',9],['magnetism',10],['raknestuga',7],['strom-ger-magnetfalt',19],['spolar-och-solenoider',15],['laddade-partiklar',19],['jordens-magnetfalt',15],['induktion',24],['raknestuga-kraft-jordfalt',4],['demonstrationer-elektromagnetism',6]];
+const lessons=[['elektriska-falt',9],['magnetism',10],['raknestuga',7],['strom-ger-magnetfalt',19],['spolar-och-solenoider',15],['laddade-partiklar',19],['jordens-magnetfalt',13],['induktion',24],['raknestuga-kraft-jordfalt',4],['demonstrationer-elektromagnetism',6]];
 const base=process.env.FY2_URL||'http://127.0.0.1:8123/fy2/kapitel-3/';
 const dir='fy2-qa-screenshots';fs.mkdirSync(dir,{recursive:true});
 const errors=[],warnings=[];function check(ok,msg){if(!ok)errors.push(msg)}

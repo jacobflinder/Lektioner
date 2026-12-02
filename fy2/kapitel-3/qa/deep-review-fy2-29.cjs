@@ -1,4 +1,4 @@
-/* Fy2 29/41 Jordens magnetfält – complete 15-slide independent browser audit.
+/* Fy2 29/41 Jordens magnetfält – complete 13-slide independent browser audit.
    Inspect actual SVG vectors, MathML layout, hidden scaffolds and responsive views. */
 'use strict';
 const {chromium}=require('playwright'),fs=require('node:fs');
@@ -15,7 +15,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  page.on('request',r=>{if(!r.url().startsWith(root+'/')&&!r.url().startsWith('data:'))outside.push(r.url())});
- const go=async(n)=>{await page.locator('#jump').selectOption(String(n-1));test((await page.locator('#counter').innerText()).trim()===n+' / 15','counter '+n);test(await page.locator('.slide.active').count()===1,'one slide active '+n)};
+ const go=async(n)=>{await page.locator('#jump').selectOption(String(n-1));test((await page.locator('#counter').innerText()).trim()===n+' / 13','counter '+n);test(await page.locator('.slide.active').count()===1,'one slide active '+n)};
  const sc=()=>page.locator('.slide.active');
  const step=async(n)=>{for(let j=0;j<n;j++)await page.locator('#step').click()};
  const reset=async()=>page.locator('#reset').click();
@@ -32,10 +32,10 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
  try{
   const response=await page.goto(url,{waitUntil:'networkidle',timeout:25000});
   test(response?.status()===200,'HTTP 200');
-  test(await page.locator('#slides>.slide').count()===15,'all fifteen original lesson slides');
+  test(await page.locator('#slides>.slide').count()===13,'thirteen revised lesson slides');
   const titles=await page.locator('#slides>.slide').evaluateAll(a=>a.map(x=>x.dataset.title));
-  const original=['Måste en laddning påverkas?','Parallell rörelse','Vad visar kompassen?','Jordens magnetfält','Två vinklar i två plan','Fältets komponenter','Spole och kompass – förutsäg','När spolens fält ökar','Kompassens vinkel','Hur mycket vrids kompassen?','Tre steg till avvikelsen','Från mätning till jordfält','Från komponent till hela fältet','Jordfältet och partiklar','Arbeta med boken och avsluta'];
-  for(let i=0;i<15;i++)test(titles[i]===original[i],'source title preserved '+(i+1));
+  const original=['Måste en laddning påverkas?','Parallell rörelse','Vad visar kompassen?','Jordens magnetfält','Två vinklar i två plan','Fältets komponenter','Hur mycket vrids kompassen?','Kompassens vinkel','Tre steg till avvikelsen','Från mätning till jordfält','Från komponent till hela fältet','Jordfältet och partiklar','Arbeta med boken och avsluta'];
+  for(let i=0;i<13;i++)test(titles[i]===original[i],'source title preserved '+(i+1));
   test(await page.locator('script[data-fy2-bundled]').count()===4,'self-contained HTML script bundles present');
   test(await page.locator('#class[aria-pressed="true"]').count()===1,'classroom mode defaults');
   // 1 & 2: an aligned proton travels along B => magnetic force is exactly zero.
@@ -52,30 +52,40 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(close(1.602176634e-19*2e5*50e-6*Math.sin(Math.PI),0,1e-25),'independently zero cross product at 180 degrees');
   // 3: learning targets: three unrelated angles not confused.
   await go(3);for(const phrase of ['inklination','missvisning','horisontell','spole'])test((await sc().innerText()).includes(phrase),'learning goal '+phrase);
-  // 4: field lines go from geographic south to geographic north outside earth, dip down in Sweden.
-  await go(4);test(await sc().locator('svg path[d^="M310 335"]').count()===6,'six physical dipole field paths preserved');
-  for(const d of await sc().locator('svg path[d^="M310 335"]').evaluateAll(a=>a.map(x=>x.getAttribute('d'))))test(d.endsWith('310 50'),'northward outside-field line endpoint');
-  test((await sc().innerText()).includes('nedåt')&&(await sc().innerText()).includes('geografiska nordområdet'),'dip in Sweden and geographic northern field-line entry stated');
-  const globeCaption=sc().locator('.earth-globe-caption'),globeSvg=sc().locator('.diagram svg');
-  test(await globeCaption.count()===1,'real caption separated from dipole SVG');
-  const globeBox=await globeSvg.boundingBox(),captionBox=await globeCaption.boundingBox();
-  test(!!globeBox&&!!captionBox&&captionBox.y>=globeBox.y+globeBox.height-1,'geographic south label not overlapped by dipole caveat');
-
-  const earthNames=await sc().locator('svg text').allTextContents();
-  test(earthNames.includes('Geografiskt N')&&earthNames.includes('Geografiskt S'),'globally labelled geographic poles');
-  test((await sc().innerText()).includes('magnetisk sydpol'),'magnetic south pole in dipole analogy explained');
-  const fieldTips=await sc().locator('svg [data-earth-field-arrow]').evaluateAll(es=>es.map(e=>({d:e.getAttribute('d'),marker:e.getAttribute('marker-end')})));
-  test(fieldTips.length===6,'all six separate field lines show directional tangent arrows');
-  for(let k=0;k<6;k++){
-    const d=fieldTips[k]?.d||'',m=d.match(/^M([0-9.-]+) ([0-9.-]+)L([0-9.-]+) ([0-9.-]+)$/),v=m?[+m[3]-m[1],+m[4]-m[2]]:null;
-    const curves=[[[310,335],[148,356],[107.5,63],[310,50]],[[310,335],[472,356],[512.5,63],[310,50]],[[310,335],[103.6,356],[52,63],[310,50]],[[310,335],[516.4,356],[568,63],[310,50]],[[310,335],[61.6,356],[-.5,63],[310,50]],[[310,335],[558.4,356],[620.5,63],[310,50]]];
-    const [P0,P1,P2,P3]=curves[k],t=[.44,.44,.52,.52,.61,.61][k],u=1-t;
-    const dx=3*u*u*(P1[0]-P0[0])+6*u*t*(P2[0]-P1[0])+3*t*t*(P3[0]-P2[0]);
-    const dy=3*u*u*(P1[1]-P0[1])+6*u*t*(P2[1]-P1[1])+3*t*t*(P3[1]-P2[1]);
-    const cross=v?Math.abs(dx*v[1]-dy*v[0])/(Math.hypot(dx,dy)*Math.hypot(...v)):Infinity;
-    test(!!v&&v[1]<0&&dx*v[0]+dy*v[1]>0&&cross<.001&&fieldTips[k].marker==='url(#earth-field-head)',
-      'field arrow '+k+' is in northward tangent direction of the correct SVG curve');
+  // 4: verify the actual dipole geometry, local tangency and both polar boundary conditions.
+  await go(4);
+  const geom=await sc().locator('svg').evaluate(svg=>{
+    const surf=svg.querySelector('[data-earth-surface]');
+    const cx=+surf.getAttribute('cx'),cy=+surf.getAttribute('cy'),R=+surf.getAttribute('r');
+    const pt=(el,t)=>{const p=el.getPointAtLength(t*el.getTotalLength());return {x:p.x,y:p.y}};
+    const lines=[...svg.querySelectorAll('[data-dipole-line]')].map(el=>({L:+el.dataset.dipoleLine,side:+el.dataset.side,points:Array.from({length:41},(_,i)=>pt(el,i/40))}));
+    const vec=el=>({a:pt(el,0),b:pt(el,1),marker:el.getAttribute('marker-end')||el.parentElement.getAttribute('marker-end')});
+    return {cx,cy,R,lines,north:vec(svg.querySelector('[data-pole-vector=north]')),south:vec(svg.querySelector('[data-pole-vector=south]')),equator:vec(svg.querySelector('[data-equator-vector]')),arrows:[...svg.querySelectorAll('[data-earth-field-arrow]')].map(el=>({id:el.dataset.earthFieldArrow,...vec(el)}))};
+  });
+  const {cx,cy,R,lines}=geom;
+  const radius=p=>Math.hypot(p.x-cx,p.y-cy);
+  test(lines.length===6,'six distinct ideal dipole field lines');
+  for(const l of lines){
+    const first=l.points[0],last=l.points.at(-1);
+    test(close(radius(first),R,.01)&&close(radius(last),R,.01)&&first.y>cy&&last.y<cy,'field line exits south and enters north at Earth surface');
+    test(l.points.every(p=>radius(p)>=R-.02&&Math.sign(p.x-cx)===l.side),'exterior field curve remains on correct side of sphere');
+    test(l.points.every(p=>Math.abs(radius(p)**3/l.L-(p.x-cx)**2)<12),'sampled SVG follows physical dipole relation r=L sin²θ');
+    test(Math.abs(l.points[20].x-(cx+l.side*l.L))<.1&&Math.abs(l.points[20].y-cy)<.1,'field line at magnetic equator');
   }
+  test(new Set(lines.map(l=>l.points[0].x.toFixed(2))).size===6,'field lines do not all originate at a single pole');
+  for(const a of geom.arrows){
+    const [L,side]=a.id.split(',').map(Number);
+    test(close(a.a.x,cx+side*L,.01)&&close(a.b.x,a.a.x,.01)&&a.b.y<a.a.y&&close((a.b.y+a.a.y)/2,cy,.01)&&a.marker==='url(#earth-field-head)','arrow tangent to dipole at equator and directed northward');
+  }
+  test(close(geom.north.a.x,cx)&&close(geom.north.b.x,cx)&&close(geom.north.b.y,cy-R)&&geom.north.a.y<geom.north.b.y&&!!geom.north.marker,'north pole field strictly vertical into surface');
+  test(close(geom.south.a.x,cx)&&close(geom.south.b.x,cx)&&close(geom.south.a.y,cy+R)&&geom.south.b.y>geom.south.a.y&&!!geom.south.marker,'south pole field strictly vertical out of surface');
+  test(close(geom.equator.a.x,cx+R)&&close(geom.equator.a.y,cy)&&close(geom.equator.b.x,geom.equator.a.x)&&geom.equator.b.y<cy,'equator field is tangent to Earth and points north');
+  const fieldText=await sc().innerText();
+  test(fieldText.includes('Bₕ = 0')&&fieldText.includes('|Bᵥ| = B')&&fieldText.includes('Bₕ = B')&&fieldText.includes('Bᵥ = 0'),'polar and equatorial component cases explicit');
+  test(fieldText.includes('magnetisk sydpol')&&fieldText.includes('nedåt')&&fieldText.includes('geografiska'),'pole terminology, Swedish inclination and geographic distinction preserved');
+  const globeCaption=sc().locator('.earth-globe-caption'),globeSvg=sc().locator('.diagram svg');
+  const globeBox=await globeSvg.boundingBox(),captionBox=await globeCaption.boundingBox();
+  test(!!globeBox&&!!captionBox&&captionBox.y>=globeBox.y+globeBox.height-1,'caption separated from diagram');
   // 5: separate top and side diagrams, orientation and accessible figures.
   await go(5);test(await sc().locator('.earth-angle-comparison svg').count()===2,'two distinct plane figures');
   test((await sc().innerText()).includes('horisontalplanet')&&(await sc().innerText()).includes('vertikalplanet'),'declination vs inclination axes explicit');
@@ -120,14 +130,19 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   }
   await reset();test((await page.locator('#earth-components-result').innerText()).includes('Förutsäg'),'decomposition reset hides calculation');
   // 7: real classroom coil experiment and correct right-hand rule.
-  await go(7);test((await sc().innerText()).includes('cirkelformad')&&(await sc().innerText()).includes('högerhandsregeln'),'coil geometry and conventional-current grip rule');
-  test((await sc().innerText()).includes('Genomför experimentet'),'physical classroom compass experiment preserved');
+  await go(7);test((await sc().innerText()).includes('cirkelformad')&&(await sc().innerText()).toLowerCase().includes('övningsexempel'),'coil geometry in the actual exercise');
+  test(!/demo|genomför experimentet|genomför försöket/i.test(await sc().innerText()),'no invented physical classroom demonstration');
+  for(const word of ['42','73','3 varv','12 cm','1,5 A'])test((await sc().innerText()).includes(word),'original exercise data '+word);
   test(await page.locator('#earth-compass-predict svg path[fill="#cf453b"]').count()===0,'prediction diagram conceals red compass needle');
   test(await page.locator('#earth-compass-predict [data-actual-coil]').count()===1,'actual CIRCULAR winding shown from the coil axis');
   test(await page.locator('#earth-compass-predict [data-coil-top-view]').count()===1,'north–south plane of vertical coil in top view');
   test((await page.locator('#earth-compass-predict').textContent()).includes('Spolens vertikala plan'),'physical setup expressly connects sketch and demonstration');
   // 8: independent vector geometry, sign and 90 degree limit.
-  await go(8);await reset();test(await page.locator('#earth-compass svg path[fill="#cf453b"]').count()===0,'red needle hidden until deliberate reveal');
+  await go(8);await reset();test(!await page.locator('#earth-compass').isVisible(),'optional simulation hidden in classroom');
+  test((await sc().innerText()).includes('motstående katet')&&(await sc().innerText()).includes('närliggande katet'),'tangent relation explained before computation');
+  test(!(await page.locator('#earth-triangle').innerText()).includes('75,4'),'schematic triangle does not disclose answer');
+  await page.locator('#repetition').click();await sc().locator('details.earth-optional summary').click();test(await page.locator('#earth-compass').isVisible(),'simulation accessible only as optional repetition');
+  test(await page.locator('#earth-compass svg path[fill="#cf453b"]').count()===0,'red needle hidden until deliberate reveal');
   test(!(await page.locator('#earth-compass-result').innerText()).includes('67,7'),'numeric alpha hidden before question');
   await page.locator('#earth-compass-show').click();
   const Bh=42*Math.cos(73*Math.PI/180);
@@ -164,13 +179,10 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(close(special.plus,90)&&close(special.minus,-90),'east and west limit for zero B_h but nonzero B_coil');
   await page.locator('#earth-compass-show').click();test(await page.locator('#earth-compass svg path[fill="#cf453b"]').count()===0,'hide result removes red needle');
   await reset();test((await page.locator('#earth-coil').inputValue())==='0','reset returns coil field to zero');
-  // 9: all three angles and the ideal circular-coil model explained.
-  await go(9);test((await sc().innerText()).includes('motstående katet')&&(await sc().innerText()).includes('närliggande katet'),'tangent ratio from right triangle');
-  test((await sc().innerText()).includes('cirkelformad spole'),'coil-center approximation stated');
-  test(await page.locator('#earth-triangle svg path[fill="#cf453b"]').count()===1,'color coded N/S compass figure visible only on feedback slide');
-  // 10 & 11: 42 μT, 73°, 3 turns, 12 cm diameter, 1.5 A, all algebra.
-  await go(10);const question=await sc().innerText();for(const word of ['42','73','3 varv','12 cm','1,5 A'])test(question.includes(word),'original data in independent calculation '+word);
-  await go(11);await reset();
+  await page.locator('#class').click();
+  test(!await page.locator('#earth-compass').isVisible(),'optional model stays out of classroom path');
+  // 9: original worked exercise, all original algebra and staged feedback.
+  await go(9);await reset();
   test(await sc().locator('.answer').count()===4,'three calculations and result figure are independently concealed');
   test(!await page.locator('#earth-example-compass').isVisible(),'solution needle does not leak');
   test(!await sc().locator('.earth-solution-step').first().isVisible(),'first numerical step concealed');
@@ -196,14 +208,14 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(mathStages>=10,'all substitution and results in independent semantic equations');
   await reset();test(!await page.locator('#earth-example-compass').isVisible(),'reset hides every intermediate answer and final figure');
   // 12: reversed problem has no pre-solved red needle, still shows vector scaffolding.
-  await go(12);test(await page.locator('#earth-example-reverse svg path[fill="#cf453b"]').count()===0,'slide 12 prediction is not visually answered');
+  await go(10);test(await page.locator('#earth-example-reverse svg path[fill="#cf453b"]').count()===0,'slide 12 prediction is not visually answered');
   test(await page.locator('#earth-example-reverse svg [data-unknown-Bh]').count()===1,'the unknown horizontal component is actually UNKNOWN in question rendering');
   test(await page.locator('#earth-example-reverse svg path[stroke="#263e52"]').count()===0,'no prematurely determined resultant vector leaks Bh=18');
   test((await page.locator('#earth-example-reverse svg').textContent()).includes('Bₕ = ?'),'unknown shown as a question mark instead of solution-sized vector');
   test((await sc().innerText()).includes('18 μT')&&(await sc().innerText()).includes('45°')&&(await sc().innerText()).includes('60°'),'original reverse givens kept');
   test(!(await sc().innerText()).includes('36 μT'),'reverse conclusion not prematurely exposed');
   // 13: B_h from tan alpha, B from cos i; two staged answers and delayed figure.
-  await go(13);await reset();
+  await go(11);await reset();
   test(await sc().locator('.answer').count()===3,'reverse solution has two math steps and final illustration');
   test(!await page.locator('#earth-example-reverse-answer').isVisible(),'reverse answer hidden on arrival');
   await step(1);test((await sc().locator('.earth-solution-step').first().innerText()).includes('18'),'B_h=18 after stage1');
@@ -217,12 +229,12 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(red!==null&&close(red.cx-320,68/Math.sqrt(2),.05)&&close(red.cy-207,-68/Math.sqrt(2),.05),'reverse red north tip has true 45 degree angle');
   await reset();test(!await page.locator('#earth-example-reverse-answer').isVisible(),'reset conceals solved figure');
   // 14: magnetic force orthogonal to v does no work.
-  await go(14);test(!(await sc().innerText()).includes('ögonblickliga effekt'),'magnetic force explanation withheld');
+  await go(12);test(!(await sc().innerText()).includes('ögonblickliga effekt'),'magnetic force explanation withheld');
   await sc().locator('button[data-reveal]').click();test((await sc().innerText()).includes('ändra riktningen')&&(await sc().innerText()).includes('hastighetens belopp'),'field changes direction not speed in isolation');
   test(await sc().locator('.answer math').count()===1,'power dot product expressed in real MathML');
   await reset();test(!await sc().locator('.answer').isVisible(),'slide14 feedback resets');
   // 15: source book and class exit unchanged.
-  await go(15);const end=(await sc().innerText());
+  await go(13);const end=(await sc().innerText());
   for(const word of ['167–170','351–357','171–182','Visa vad du kan','inklinations']){} // content verified below
   for(const word of ['167–170','351–357','171–182','Visa vad du kan','inklinationen'])test(end.includes(word),'original book/exit content '+word);
   test(!await sc().locator('.answer').isVisible(),'exit answer initially concealed');
@@ -240,28 +252,27 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   // Visually capture every slide with all relevant answer states in three viewports.
   for(const v of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'tablet',width:768,height:900},{name:'classroom-1280',width:1280,height:800},{name:'projector',width:1920,height:1080}]){
    await page.setViewportSize({width:v.width,height:v.height});
-   for(let n=1;n<=15;n++){
+   for(let n=1;n<=13;n++){
     await go(n);await reset();
     if(n===6)await page.locator('#earth-components-reveal').click();
-    if(n===8){await set('earth-coil',30);await page.locator('#earth-compass-show').click()}
-    if(n===11)await step(4);
-    if(n===13)await step(3);
-    if(n===14||n===15)await sc().locator('button[data-reveal]').click();
+    if(n===9)await step(4);
+    if(n===11)await step(3);
+    if(n===12||n===13)await sc().locator('button[data-reveal]').click();
     const width=await page.evaluate(()=>({viewport:innerWidth,page:document.documentElement.scrollWidth}));
     test(width.page<=width.viewport+2,'no horizontal page clipping '+v.name+' '+n+': '+JSON.stringify(width));
     test(await sc().isVisible(),'slide renders '+v.name+' '+n);
     if(n===6){const count=await page.locator('.slide.active .earth-component-card').count();test(count===2,'separate horizontal/vertical component formula cards displayed '+v.name); const layout=await node('.slide.active .earth-component-card .math-sm math');test(layout.length>=4&&layout.some(r=>r.bottom>r.y),'readable native component MathML '+v.name);}
-    if(n===11){const rect=await node('.slide.active .earth-solution-step .earth-math-stages math');test(rect.length>=2,'visible correct MathML algebra at '+v.name)}
-    if(n===8){const t=await tip('#earth-compass svg path[fill="#cf453b"]');test(!!t&&t.cx>(v.width<=550?190:320)&&t.cy<207,'visible correct red north tip at '+v.name)}
-    if(v.name==='projector'&&[6,11,13].includes(n)){const h=await page.evaluate(()=>document.documentElement.scrollHeight);test(h<=1120,'worked example '+n+' projector height '+h+' px (1080px viewport)');}
-    if([1,2,4,6,7,8,9,11,13].includes(n)){
+    if(n===9){const rect=await node('.slide.active .earth-solution-step .earth-math-stages math');test(rect.length>=2,'visible correct MathML algebra at '+v.name)}
+    if(n===9){const t=await tip('#earth-example-compass svg path[fill="#cf453b"]');test(!!t&&t.cx>(v.width<=550?190:320)&&t.cy<207,'visible correct red north tip at '+v.name)}
+    if(v.name==='projector'&&[6,9,11].includes(n)){const h=await page.evaluate(()=>document.documentElement.scrollHeight);test(h<=1120,'worked example '+n+' projector height '+h+' px (1080px viewport)');}
+    if([1,2,4,6,7,8,9,10,11].includes(n)){
      const figure=await sc().locator('svg').first().boundingBox();
      test(!!figure&&figure.width>=120&&figure.height>=75,'core physical SVG visually sizeable '+v.name+' slide '+n);
     }
 
-    if(v.width===390&&[1,2,6,7,8,12].includes(n)){
+    if(v.width===390&&[1,2,6,7,10].includes(n)){
      const expected= n===7?null:n<=2?'0 0 390 245':n===6?'0 0 390 340':'0 0 390 370';
-     const id={1:'#earth-proton-question',2:'#earth-proton-feedback',6:'#earth-components',7:'#earth-compass-predict',8:'#earth-compass',12:'#earth-example-reverse'}[n];
+     const id={1:'#earth-proton-question',2:'#earth-proton-feedback',6:'#earth-components',7:'#earth-compass-predict',10:'#earth-example-reverse'}[n];
      if(expected)test((await page.locator(id+' svg').first().getAttribute('viewBox'))===expected,'phone-specific full-resolution SVG '+n);
      if(n===7){
       test(await page.locator(id+' svg').count()===2,'orthographic coil views stack separately on phone');
@@ -282,7 +293,8 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
    test(bounds.every(t=>t.x>=0&&t.y>=0&&t.x+t.w<=690&&t.y+t.h<=340),'component labels within SVG bounds at i='+inc);
    await screenshot('inclination-'+String(inc).padStart(2,'0'));
   }
-  await go(8);
+  await go(8);await page.locator('#repetition').click();
+  if(!await sc().locator('details.earth-optional').evaluate(el=>el.open))await sc().locator('details.earth-optional summary').click();
   for(const b of [-75,-30,0,30,75]){
    await set('earth-coil',b);
    if((await page.locator('#earth-compass-show').innerText()).includes('Visa'))await page.locator('#earth-compass-show').click();
