@@ -1,0 +1,40 @@
+name: Ma5 talteori browser QA
+
+on:
+  push:
+    paths:
+      - 'ma5/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/**'
+      - '.github/workflows/ma5-talteori-browser-qa.yml'
+  pull_request:
+    paths:
+      - 'ma5/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/**'
+      - '.github/workflows/ma5-talteori-browser-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  talteori:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MA5_TALTEORI_SCREENSHOTS: /tmp/ma5-tal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify the lessons and course navigation
+        run: node ma5/kapitel-2/qa/talteori.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-talteori-screenshots
+          path: /tmp/ma5-tal-qa
