@@ -97,7 +97,17 @@ $("earth-compass-show").onclick=()=>{compassShown=!compassShown;drawCompass()};
 function resetCompass(){compassShown=false;$("earth-coil").value=0;drawCompass()}
 $("earth-compass-reset").onclick=resetCompass;
 $("earth-compass").closest(".slide").addEventListener("lesson:reset",resetCompass);
-$("earth-triangle").innerHTML=compass(Bh,47.1,true).html;
+function fieldTriangle(){
+ const ox=90,oy=245,tx=290,ty=105;
+ return S(A(ox,oy,ox,ty,'#087d96',4)+A(ox,oy,tx,oy,'#bd704b',4)+
+ '<path d="M90 105H290V245" stroke="#90aab4" stroke-width="2" stroke-dasharray="6 5" fill="none"/>'+
+ A(ox,oy,tx,ty,'#263e52',4)+
+ '<path data-alpha-arc d="M90 204 A41 41 0 0 1 123.59 221.49" stroke="#956a31" stroke-width="2.5" fill="none"/>'+
+ T(101,94,'Bₕ','#087d96',20)+T(169,274,'Bsp','#bd704b',20)+T(209,132,'Bres','#263e52',20)+T(122,195,'α','#956a31',23)+
+ T(18,30,'SETT UPPIFRÅN','#31596b',16)+T(20,318,'Schematisk fälttriangel','#476b79',16),
+ 390,340,'Horisontell fälttriangel. Jordfältets horisontella komponent uppåt, spolens fält åt sidan och deras vektorsumma. Vinkeln alfa mäts från jordfältets horisontella komponent. Pilarna är schematiska.');
+}
+$("earth-triangle").innerHTML=fieldTriangle();
 const solB=mu0*3*1.5/(2*.06)*1e6;
 $("earth-example-compass").innerHTML=compass(Bh,solB,true).html;
 /* Prediction-only plot: B_h is the UNKNOWN of this inverse problem.
@@ -121,7 +131,7 @@ resetComponents();resetCompass();
 /* Responsive diagrams re-render when the lesson changes between phone, tablet and projector. */
 window.addEventListener('resize',()=>{
  drawComponents();drawCompass();
- $("earth-triangle").innerHTML=compass(Bh,47.1,true).html;
+ $("earth-triangle").innerHTML=fieldTriangle();
  $("earth-example-compass").innerHTML=compass(Bh,solB,true).html;
  $("earth-example-reverse").innerHTML=compassWithUnknownBh();
  $("earth-example-reverse-answer").innerHTML=compass(18,18,true).html;
