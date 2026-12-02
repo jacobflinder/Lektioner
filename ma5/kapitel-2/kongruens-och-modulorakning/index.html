@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kongruens och moduloräkning · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../../kapitel-1/mangdlara.css">
+  <link rel="stylesheet" href="../talteori.css">
+  <script src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
+  <script src="../../kapitel-1/mangdlara.js" defer></script>
+  <script src="../talteori.js" defer></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">2.1 Talteori</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label><select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+  <h1 id="start-title" tabindex="-1">Kongruens och moduloräkning</h1>
+  <p class="task">Dela 32 och 2 med 10 i huvudet. Vad har divisionerna gemensamt? Tänk enskilt och jämför med en kamrat.</p>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mn>32</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>2</mn><mo>=</mo><mn>0</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math>
+  </div>
+  <p>Båda ger resten 2. Skillnaden mellan 32 och 2 är 30, som är delbar med 10.</p>
+  </div>
+  </details>
+  <h2>Efter lektionen ska du kunna</h2>
+  <ol>
+  <li>Förklara vad modulo och kongruens betyder och skilja en rest från en kongruent representant.</li>
+  <li>Använda räknelagarna för att förenkla uttryck och motivera delbarhet.</li>
+  <li>Bestämma ett läge i en återkommande cykel med hjälp av en rest.</li>
+  </ol>
+</section>
+<section class="slide" id="definition" aria-labelledby="definition-title">
+  <h1 id="definition-title" tabindex="-1">Kongruenta heltal och restklasser</h1>
+  <p>Låt <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> vara ett heltal. Heltalen <math><mrow><mi>a</mi></mrow></math> och <math><mrow><mi>b</mi></mrow></math> är <strong>kongruenta modulo n</strong> om differensen <math><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></math> är delbar med <math><mrow><mi>n</mi></mrow></math>. Då ger <math><mrow><mi>a</mi></mrow></math> och <math><mrow><mi>b</mi></mrow></math> samma rest vid division med <math><mrow><mi>n</mi></mrow></math> och hör till samma restklass.</p>
+  <div class="tal-math"><math display="block"><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo><mo>⇔</mo><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow></math><math display="block"><mrow><mn>32</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>10</mn><mo>)</mo></mrow></math>
+  </div>
+  <p>Uttrycket ”32 mod 10” anger resten, alltså 2. En rest vid division med <math><mrow><mi>n</mi></mrow></math> uppfyller <math><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>n</mi></mrow></math>. Tal som <math><mrow><mo>−</mo><mn>1</mn></mrow></math> kan däremot användas som kongruenta representanter i beräkningar.</p>
+</section>
+<section class="slide" id="raknelagar" aria-labelledby="raknelagar-title">
+  <h1 id="raknelagar-title" tabindex="-1">Fyra räknelagar</h1>
+  <p>Om <math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> och <math><mrow><mi>c</mi><mo>≡</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> för ett heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> får vi byta ut talen mot kongruenta tal i följande beräkningar.</p>
+  <table class="numbers ">
+  <caption>Räknelagar för kongruens</caption><thead>
+  <tr><th scope="col">Lag</th><th scope="col">Samband</th>
+  </tr></thead><tbody>
+  <tr><td>1 · Summa</td><td><math><mrow><mi>a</mi><mo>+</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math></td>
+  </tr>
+  <tr><td>2 · Produkt</td><td><math><mrow><mi>a</mi><mo>·</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>·</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math></td>
+  </tr>
+  <tr><td>3 · Heltalsfaktor</td><td><math><mrow><mi>k</mi><mo>·</mo><mi>a</mi><mo>≡</mo><mi>k</mi><mo>·</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> för alla heltal <math><mrow><mi>k</mi></mrow></math></td>
+  </tr>
+  <tr><td>4 · Potens</td><td><math><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> för alla positiva heltal <math><mrow><mi>m</mi></mrow></math></td>
+  </tr></tbody>
+  </table>
+  <p class="task">Tolka lag 3 med <math><mrow><mn>3</mn><mo>≡</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>2</mn><mo>)</mo></mrow></math> och <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>. Använd sedan lag 4 på <math><mrow><mn>6</mn><mo>≡</mo><mn>11</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>5</mn><mo>)</mo></mrow></math> med exponenten 45.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>6</mn><mo>≡</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>2</mn><mo>)</mo></mrow></math><math display="block"><mrow><msup><mn>6</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>11</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>1</mn><mn>45</mn></msup><mo>=</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>5</mn><mo>)</mo></mrow></math>
+  </div>
+  <p>6 och 10 har båda rest 0 modulo 2. Både 6 och 11 har rest 1 modulo 5.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
+  <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Läs symbolerna</h1>
+  <p class="task">Förklara notationerna med ord. Vilken visar resten och vilken jämför två heltal?</p>
+  <div class="tal-math"><math display="block"><mrow><mn>28</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><mn>14</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>6</mn><mo>)</mo></mrow></math>
+  </div>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mn>28</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>1</mn></mrow></math><math display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>2</mn><mo>=</mo><mn>0</mn><mo>·</mo><mn>6</mn><mo>+</mo><mn>2</mn></mrow></math>
+  </div>
+  <p>I det första uttrycket är resten vid division med 3 lika med 1. I det andra har 14 och 2 samma rest vid division med 6.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-2" aria-labelledby="exempel-2-title">
+  <h1 id="exempel-2-title" tabindex="-1">Exempel 2 · Byt till enklare tal</h1>
+  <p class="task">Beräkna minsta icke-negativa rest i a–c. Skriv ut mellanleden och välj rätt räknelag.</p>
+  <div class="example-parts">
+  <div class="work">
+  <p>a.</p><math display="block"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo></mrow></math>
+  <details class="answer">
+  <summary>Visa a</summary>
+  <div class="answer-body">
+  <p>Lag 1. <math><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>, <math><mrow><mn>36</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>1</mn></mrow></math> och <math><mrow><mn>80</mn><mo>=</mo><mn>11</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>3</mn></mrow></math>.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math><math display="block"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>≡</mo><mn>4</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo></mrow></math>
+  </div>
+  </div>
+  </details>
+  </div>
+  <div class="work">
+  <p>b.</p><math display="block"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo></mrow></math>
+  <details class="answer">
+  <summary>Visa b</summary>
+  <div class="answer-body">
+  <p>Lag 2. 62 och 17 ger båda resten 2.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>≡</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo></mrow></math>
+  </div>
+  <p>Som i genomgången kan vi även använda <math><mrow><mn>62</mn><mo>=</mo><mn>63</mn><mo>−</mo><mn>1</mn></mrow></math> och <math><mrow><mn>17</mn><mo>=</mo><mn>18</mn><mo>−</mo><mn>1</mn></mrow></math>. Båda är kongruenta med −1, så produkten är kongruent med <math><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>.</p>
+  </div>
+  </details>
+  </div>
+  <div class="work">
+  <p>c.</p><math display="block"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>
+  <details class="answer">
+  <summary>Visa c</summary>
+  <div class="answer-body">
+  <p>Lag 4. <math><mrow><mn>13</mn><mo>=</mo><mn>11</mn><mo>+</mo><mn>2</mn></mrow></math>.</p>
+  <div class="tal-math"><math display="block"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>≡</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>
+  </div>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
+  <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Förklara siffersumman</h1>
+  <p class="task">Visa att 8 523 är delbart med 3 om siffersumman är det. Börja med att skriva talet i utvecklad form.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p>9, 99 och 999 är delbara med 3. Därför gäller <math><mrow><mn>1 000</mn><mo>≡</mo><mn>100</mn><mo>≡</mo><mn>10</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo></mrow></math>.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>8 523</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>1 000</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>100</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>3</mn></mrow></math>
+  </div>
+  <p>Byt varje positionsvärde mot 1 i kongruensen modulo 3.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>3</mn></mrow></math><math display="block"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow></math><math display="block"><mrow><mn>8 523</mn><mo>≡</mo><mn>18</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo></mrow></math>
+  </div>
+  <p>Siffersumman 18 är delbar med 3. Därför är också 8 523 delbart med 3.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-4" aria-labelledby="exempel-4-title">
+  <h1 id="exempel-4-title" tabindex="-1">Exempel 4 · Använd −1 som representant</h1>
+  <p class="task">Visa att <math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></math> är delbart med 8 för alla positiva jämna heltal <math><mrow><mi>n</mi></mrow></math>. Vilket litet tal är 47 kongruent med modulo 8?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p><math><mrow><mn>47</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>8</mn><mo>−</mo><mn>1</mn></mrow></math>. Vi kan därför använda −1 i potenslagen.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>47</mn><mo>≡</mo><mn>7</mn><mo>≡</mo><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>8</mn><mo>)</mo></mrow></math><math display="block"><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>8</mn><mo>)</mo></mrow></math><math display="block"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>
+  </div>
+  <p>Eftersom <math><mrow><mi>n</mi></mrow></math> är jämnt är <math><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>1</mn></mrow></math>. Därför är <math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>8</mn><mo>)</mo></mrow></math>, vilket visar delbarheten.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-5" aria-labelledby="exempel-5-title">
+  <h1 id="exempel-5-title" tabindex="-1">Exempel 5 · Visa att kongruens är transitiv</h1>
+  <p>Låt <math><mrow><mi>a</mi></mrow></math>, <math><mrow><mi>b</mi></mrow></math> och <math><mrow><mi>c</mi></mrow></math> vara heltal och låt <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> vara ett heltal. Anta <math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> och <math><mrow><mi>b</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>.</p>
+  <p class="task">Visa att <math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>. Använd definitionen och skriv båda differenserna som multipler.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <p>Första antagandet ger <math><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>. Det andra ger <math><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>. Eftersom båda differenserna är delbara med <math><mrow><mi>n</mi></mrow></math> finns heltal <math><mrow><mi>k</mi></mrow></math> och <math><mrow><mi>l</mi></mrow></math> sådana att</p>
+  <div class="tal-math"><math display="block"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math><math display="block"><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math><math display="block"><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math><math display="block"><mrow><mi>c</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>
+  </div>
+  </div>
+  <div class="work">
+  <div class="tal-math"><math display="block"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>)</mo></mrow></math><math display="block"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math><math display="block"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math>
+  </div>
+  <p>Eftersom <math><mrow><mi>k</mi><mo>+</mo><mi>l</mi></mrow></math> är ett heltal är <math><mrow><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow></math>. Per definition följer <math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>.</p>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-6" aria-labelledby="exempel-6-title">
+  <h1 id="exempel-6-title" tabindex="-1">Exempel 6 · Veckodagen efter 114 dagar</h1>
+  <div class="split set-split">
+  <div class="work">
+  <figure class="tal-figure">
+  <ol start="0" class="week-cycle">
+  <li><span>0</span>måndag</li>
+  <li><span>1</span>tisdag</li>
+  <li><span>2</span>onsdag</li>
+  <li><span>3</span>torsdag</li>
+  <li><span>4</span>fredag</li>
+  <li><span>5</span>lördag</li>
+  <li><span>6</span>söndag</li>
+  </ol>
+  <figcaption>Efter söndag börjar veckans cykel om på måndag.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p>I exemplet är det måndag och det är 114 dagar till studenten.</p>
+  <p class="task">Vilken veckodag blir det? Skriv antalet dagar som hela veckor plus en rest och använd figuren.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mn>114</mn><mo>=</mo><mn>7</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>
+  </div>
+  <p>De 16 hela veckorna leder tillbaka till måndag. Två dagar till ger <strong>onsdag</strong>.</p>
+  </div>
+  </details>
+  </div>
+  </div>
+</section>
+<section class="slide" id="exempel-7" aria-labelledby="exempel-7-title">
+  <h1 id="exempel-7-title" tabindex="-1">Exempel 7 · Klockan om 1 000 timmar</h1>
+  <p>Utgå från kl. 1 på en tolvtimmarsklocka.</p>
+  <p class="task">Vad visar klockan om 1 000 timmar? Bestäm resten för hand innan du visar lösningen.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="tal-figure clock-model" data-clock>
+  <div class="clock-face" aria-hidden="true"><span data-hour="1" style="--x:69.0000%;--y:17.0910%" aria-current="true">1</span><span data-hour="2" style="--x:82.9090%;--y:31.0000%">2</span><span data-hour="3" style="--x:88.0000%;--y:50.0000%">3</span><span data-hour="4" style="--x:82.9090%;--y:69.0000%">4</span><span data-hour="5" style="--x:69.0000%;--y:82.9090%">5</span><span data-hour="6" style="--x:50.0000%;--y:88.0000%">6</span><span data-hour="7" style="--x:31.0000%;--y:82.9090%">7</span><span data-hour="8" style="--x:17.0910%;--y:69.0000%">8</span><span data-hour="9" style="--x:12.0000%;--y:50.0000%">9</span><span data-hour="10" style="--x:17.0910%;--y:31.0000%">10</span><span data-hour="11" style="--x:31.0000%;--y:17.0910%">11</span><span data-hour="12" style="--x:50.0000%;--y:12.0000%">12</span>
+  </div>
+  <figcaption>Start kl. 1. Ett helt varv är 12 timmar.</figcaption>
+  <div class="step-controls"><button type="button" data-clock-next>Gå fram en timme</button><button type="button" data-clear>Återställ</button>
+  </div>
+  <p role="status">0 timmar framåt · klockan 1</p>
+  </figure>
+  </div>
+  <div class="work">
+  <div class="tal-math"><math display="block"><mrow><mn>1 000</mn><mo>=</mo><mn>12</mn><mo>·</mo><mn>83</mn><mo>+</mo><mn>4</mn></mrow></math><math display="block"><mrow><mn>1 000</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>12</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math><math display="block"><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math>
+  </div>
+  <p>83 hela varv leder tillbaka till 1. Fyra timmar framåt ger <strong>kl. 5</strong>.</p>
+  </div>
+  </div>
+  </div>
+  </details>
+  <p>Öppna sedan <a href="https://nokflex.nok.se/3340">NOKflex</a> och lös uppgift 2138 gemensamt.</p>
+</section>
+<section class="slide" id="eget-arbete" aria-labelledby="eget-arbete-title">
+  <h1 id="eget-arbete-title" tabindex="-1">Eget arbete i NOKflex</h1>
+  <p class="book-range">2128–2150 i NOKflex</p>
+  <p class="task">Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+  <p><a href="https://nokflex.nok.se/3340">Öppna kursen i NOKflex</a>
+  </p>
+  <p>Räkna för hand. Använd en vanlig miniräknare för enskilda divisioner vid behov.</p>
+  <p>Veckokollet i talteori är torsdag 25 februari kl. 10.10–11.20 enligt <a href="../../planering/#v2027-8">VT 2027-planeringen</a>.</p>
+  <details class="answer">
+  <summary>Visa eller dölj sammanfattningen</summary>
+  <div class="answer-body">
+  <ul>
+  <li>Kongruenta heltal har samma rest och deras differens är delbar med modulen.</li>
+  <li>Byt till enklare kongruenta tal vid addition, multiplikation och potenser.</li>
+  <li>I en cykel anger resten hur långt du går efter alla hela varv.</li>
+  </ul>
+  </div>
+  </details>
+  <h2>Repetera genomgången</h2>
+  <ul class="example-links">
+  <li><button type="button" class="jump-link" data-slide="exempel-1">Exempel 1 · Tolka notation</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-2">Exempel 2 · Räknelagar</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-3">Exempel 3 · Siffersumman</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-4">Exempel 4 · Potens</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-5">Exempel 5 · Transitivitet</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-6">Exempel 6 · Veckodag</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-7">Exempel 7 · Klocka</button>
+  </li>
+  </ul>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+  <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
+  <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
+  <ol>
+  <li>Varför kan <math><mrow><mo>−</mo><mn>1</mn></mrow></math> byta plats med 7 i en kongruens modulo 8? Vilket av talen är den vanliga resten?</li>
+  <li>Vilken räknelag gör att du kan byta 13 mot 2 i <math><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>?</li>
+  <li>Vad säger resten 2 i <math><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math> om veckodagen från måndag?</li>
+  </ol>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <ol>
+  <li>Differensen är 8. Resten är 7, eftersom den ligger mellan 0 och 7.</li>
+  <li>Potenslagen. <math><mrow><mn>13</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math> ger <math><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>≡</mo><msup><mn>2</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>.</li>
+  <li>Gå två dagar från måndag. Det blir onsdag.</li>
+  </ol>
+  </div>
+  </details>
+</section>
+  </main>
+</body>
+</html>

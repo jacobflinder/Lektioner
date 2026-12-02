@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemensamma och icke gemensamma faktorer · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../../kapitel-1/mangdlara.css">
+  <link rel="stylesheet" href="../talteori.css">
+  <script src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
+  <script src="../../kapitel-1/mangdlara.js" defer></script>
+  <script src="../talteori.js" defer></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">2.1 Talteori</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label><select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+  <h1 id="start-title" tabindex="-1">Gemensamma och icke gemensamma faktorer</h1>
+  <p class="task">Primtalsfaktorisera 12 och 18. Vilka primfaktorer kan du para ihop en och en?</p>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <p><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>, <math><mrow><mn>18</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn></mrow></math>. En tvåa och en trea kan paras ihop.</p>
+  </div>
+  </details>
+  <h2>Efter lektionen ska du kunna</h2>
+  <ol>
+  <li>Bestämma största gemensamma delare genom att para ihop primfaktorer.</li>
+  <li>Bestämma minsta gemensamma multipel och förklara hur gemensamma och omatchade faktorer räknas.</li>
+  <li>Använda minsta gemensamma multipel för att avgöra när flera perioder sammanfaller.</li>
+  </ol>
+</section>
+<section class="slide" id="begrepp" aria-labelledby="begrepp-title">
+  <h1 id="begrepp-title" tabindex="-1">Största delaren och minsta multipeln</h1>
+  <p>Den största positiva delaren till båda talen är deras <strong>största gemensamma delare</strong> (SGD). <strong>Största gemensamma faktor</strong> (SGF) betyder samma sak.</p>
+  <p>Den minsta <em>positiva</em> multipeln av båda talen är deras <strong>minsta gemensamma multipel</strong> (MGM).</p>
+  <p class="task">Bestäm MGM först för 2 och 3 och sedan för 2 och 4. Varför ger produkten av de två talen rätt i det första fallet?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>
+  </div>
+  <p>2 och 3 saknar gemensam primfaktor. För 2 och 4 räcker 4, eftersom det redan är en multipel av 2.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
+  <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Största gemensamma delare</h1>
+  <p class="task">Vilken är den största gemensamma delaren till 48 och 60? Faktorisera båda talen och para ihop likadana primfaktorer.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="tal-figure">
+  <table class="numbers factor-table for-sgd">
+  <caption>Matcha primfaktorerna</caption><thead>
+  <tr><th scope="col">Tal</th><th scope="col" colspan="6">Primfaktorer</th>
+  </tr></thead><tbody>
+  <tr><th scope="row">48</th><td class="unpaired">2<small>utan par</small></td><td class="unpaired">2<small>utan par</small></td><td class="paired">2<small>par 1</small></td><td class="paired">2<small>par 2</small></td><td class="paired">3<small>par 3</small></td><td aria-label="Ingen faktor">–</td>
+  </tr>
+  <tr><th scope="row">60</th><td aria-label="Ingen faktor">–</td><td aria-label="Ingen faktor">–</td><td class="paired">2<small>par 1</small></td><td class="paired">2<small>par 2</small></td><td class="paired">3<small>par 3</small></td><td class="unpaired">5<small>utan par</small></td>
+  </tr></tbody>
+  </table>
+  <figcaption>Samma parnummer i båda raderna visar två matchade faktorer.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <div class="example-parts">
+  <div class="work">
+  <div class="tal-math"><math display="block"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>24</mn></mrow></math><math display="block"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>8</mn><mo>·</mo><mn>3</mn></mrow></math><math display="block"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>
+  </div>
+  </div>
+  <div class="work">
+  <div class="tal-math"><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>30</mn></mrow></math><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>10</mn></mrow></math><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>
+  </div>
+  </div>
+  </div>
+  <div class="tal-math"><math display="block"><mrow><mi>SGF</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>
+  </div>
+  <p>Ta med båda tvåorna och trean som kan paras ihop. De återstående faktorerna saknar en partner i det andra talet.</p>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="relativt-prima" aria-labelledby="relativt-prima-title">
+  <h1 id="relativt-prima-title" tabindex="-1">När SGD är 1</h1>
+  <p>Om <math><mrow><mi>SGF</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math> är talen <math><mrow><mi>a</mi></mrow></math> och <math><mrow><mi>b</mi></mrow></math> <strong>relativt prima</strong>. Då har de ingen gemensam primfaktor.</p>
+  <p class="task">Måste båda talen vara primtal? Undersök 15 och 14.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="tal-math"><math display="block"><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math><math display="block"><mrow><mi>SGD</mi><mo>(</mo><mn>15</mn><mo>,</mo><mn>14</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>
+  </div>
+  <p>Varken 15 eller 14 är primtal. De är relativt prima eftersom de saknar gemensamma primfaktorer.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-2" aria-labelledby="exempel-2-title">
+  <h1 id="exempel-2-title" tabindex="-1">Exempel 2 · Minsta gemensamma multipel</h1>
+  <p>96 är en multipel av 48, eftersom <math><mrow><mn>96</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>48</mn></mrow></math>.</p>
+  <p class="task">Hitta den minsta positiva multipeln av både 48 och 60. Använd primfaktorerna från Exempel 1.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="tal-figure">
+  <table class="numbers factor-table for-mgm">
+  <caption>Räkna varje matchat par en gång</caption><thead>
+  <tr><th scope="col">Tal</th><th scope="col" colspan="6">Primfaktorer</th>
+  </tr></thead><tbody>
+  <tr><th scope="row">48</th><td class="unpaired">2<small>utan par</small></td><td class="unpaired">2<small>utan par</small></td><td class="paired">2<small>par 1</small></td><td class="paired">2<small>par 2</small></td><td class="paired">3<small>par 3</small></td><td aria-label="Ingen faktor">–</td>
+  </tr>
+  <tr><th scope="row">60</th><td aria-label="Ingen faktor">–</td><td aria-label="Ingen faktor">–</td><td class="paired">2<small>par 1</small></td><td class="paired">2<small>par 2</small></td><td class="paired">3<small>par 3</small></td><td class="unpaired">5<small>utan par</small></td>
+  </tr></tbody>
+  </table>
+  <figcaption>Samma parnummer i båda raderna visar två matchade faktorer.</figcaption>
+  </figure>
+  </div>
+  <div class="work">
+  <p>En multipel av 48 måste innehålla fyra tvåor och en trea. En multipel av 60 måste innehålla två tvåor, en trea och en femma. Alla omatchade faktorer tas med. Varje matchat par räknas en gång.</p>
+  <div class="tal-math"><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>240</mn></mrow></math>
+  </div>
+  <p>120 är en multipel av 60 men räcker inte för 48 eftersom faktoriseringen bara innehåller tre tvåor.</p>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
+  <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Käpphästträning</h1>
+  <p>Jacob, Martin och Jonas startar samtidigt i arbetsrum 2031. Varje varv går till Salt och Peppar och tillbaka. Martin skrittar på 90 s, Jacob travar på 80 s och Jonas galopperar på 60 s. De slutar när alla tre möts vid 2031 igen. Då bjuder Martin på espresso.</p>
+  <ul class="periods">
+  <li>Martin · 90 s per varv</li>
+  <li>Jacob · 80 s per varv</li>
+  <li>Jonas · 60 s per varv</li>
+  </ul>
+  <p class="task">Hur länge varar träningen? Räkna för hand och jämför med en kamrat. Varför söker vi en multipel?</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <p>Tiden måste vara en multipel av var och en av de tre varvtiderna. Eftersom vi söker första mötet efter start behövs den minsta positiva gemensamma multipeln.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>90</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>80</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math><math display="block"><mrow><mn>60</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>
+  </div>
+  <p>Vi behöver fyra tvåor för 80, två treor för 90 och en femma. Det räcker också för 60.</p>
+  <div class="tal-math"><math display="block"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>
+  </div>
+  <p>Första mötet sker efter <strong>720 s = 12 minuter</strong>.</p>
+  </div>
+  </details>
+</section>
+<section class="slide" id="prova-varvtider" aria-labelledby="prova-varvtider-title">
+  <h1 id="prova-varvtider-title" tabindex="-1">Exempel 3 · Kontrollera mötet vid 2031</h1>
+  <p class="task">Använd din beräknade tid. Förutsäg vem som är tillbaka vid 2031 efter 60 sekunder och när alla tre möts igen efter första mötet.</p>
+  <details class="answer">
+  <summary>Visa lösningen</summary>
+  <div class="answer-body">
+  <div class="split set-split">
+  <div class="work">
+  <figure class="tal-figure horse-model" data-horses>
+      <figcaption>Ett varv går från arbetsrum 2031 till Salt och Peppar och tillbaka.</figcaption>
+      <div class="horse-ends" aria-hidden="true"><span>2031</span><span>Salt och Peppar</span>
+  </div>
+      <div class="horse-row" data-period="90"><strong>Martin · 90 s</strong>
+  <div class="horse-track" aria-hidden="true"><span></span>
+  </div><output>Vid 2031</output>
+  </div>
+  <div class="horse-row" data-period="80"><strong>Jacob · 80 s</strong>
+  <div class="horse-track" aria-hidden="true"><span></span>
+  </div><output>Vid 2031</output>
+  </div>
+  <div class="horse-row" data-period="60"><strong>Jonas · 60 s</strong>
+  <div class="horse-track" aria-hidden="true"><span></span>
+  </div><output>Vid 2031</output>
+  </div>
+      <label>Tid sedan starten: <output data-time>0 s</output><input type="range" min="0" max="1440" step="1" value="0"></label>
+      <div class="step-controls"><button type="button" data-shift="-1">−1 s</button><button type="button" data-shift="1">+1 s</button><button type="button" data-clear>Återställ</button>
+  </div>
+      <p data-meeting role="status">Alla står vid 2031 vid starten.</p>
+    </figure>
+  </div>
+  <div class="work">
+  <p>Dra tidsreglaget för att pröva din tid. Varje markör rör sig från 2031 till Salt och Peppar och tillbaka.</p>
+  <p>Efter 60 s är bara Jonas tillbaka. Vid 720 s har Martin gjort 8 varv, Jacob 9 och Jonas 12. Nästa gemensamma tid är <math><mrow><mn>2</mn><mo>·</mo><mn>720</mn><mo>=</mo><mn>1 440</mn></mrow></math> s.</p>
+  <p><a href="https://www.geogebra.org/classic/e9jm9jfr">Öppna käpphästmodellen i GeoGebra</a>
+  </p>
+  </div>
+  </div>
+  </div>
+  </details>
+</section>
+<section class="slide" id="eget-arbete" aria-labelledby="eget-arbete-title">
+  <h1 id="eget-arbete-title" tabindex="-1">Eget arbete i NOKflex</h1>
+  <p class="book-range">2115–2127 i NOKflex</p>
+  <p class="task">Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+  <p><a href="https://nokflex.nok.se/3340">Öppna kursen i NOKflex</a>
+  </p>
+  <p>Använd en vanlig miniräknare för enskilda divisioner. Visa primtalsfaktoriseringen och faktorvalet för hand.</p>
+  <p>Veckokollet i talteori är torsdag 25 februari kl. 10.10–11.20 enligt <a href="../../planering/#v2027-8">VT 2027-planeringen</a>.</p>
+  <details class="answer">
+  <summary>Visa eller dölj sammanfattningen</summary>
+  <div class="answer-body">
+  <ul>
+  <li>SGD: multiplicera de primfaktorer du kan para ihop.</li>
+  <li>MGM: använd ett exemplar per matchat par och alla omatchade faktorer.</li>
+  <li>Vid återkommande händelser är första gemensamma positiva tidpunkten en MGM.</li>
+  </ul>
+  </div>
+  </details>
+  <h2>Repetera genomgången</h2>
+  <ul class="example-links">
+  <li><button type="button" class="jump-link" data-slide="exempel-1">Exempel 1 · SGD</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-2">Exempel 2 · MGM</button>
+  </li>
+  <li><button type="button" class="jump-link" data-slide="exempel-3">Exempel 3 · Käpphästar</button>
+  </li>
+  </ul>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+  <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
+  <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
+  <ol>
+  <li>Varför får bara två tvåor ingå i SGD för 48 och 60?</li>
+  <li>Vilka primfaktorer ingår i deras MGM?</li>
+  <li>Varför är 90 + 80 + 60 ingen metod för att hitta nästa gemensamma start?</li>
+  </ol>
+  <details class="answer">
+  <summary>Visa återkoppling</summary>
+  <div class="answer-body">
+  <ol>
+  <li>60 har bara två tvåor, så de andra två tvåorna i 48 får ingen partner.</li>
+  <li>Fyra tvåor, en trea och en femma. Produkten är 240.</li>
+  <li>Tiden måste vara en multipel av varje varvtid. Att addera varven säkerställer inte att någon kommit tillbaka.</li>
+  </ol>
+  </div>
+  </details>
+</section>
+  </main>
+</body>
+</html>

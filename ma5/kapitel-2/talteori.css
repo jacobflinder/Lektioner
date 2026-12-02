@@ -1,0 +1,266 @@
+.tal-math {
+  display: grid;
+  gap: .38rem;
+  justify-items: start;
+  min-width: 0;
+}
+
+.tal-figure {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .45rem;
+  min-width: 0;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #f7faf8;
+}
+
+.tal-figure figcaption {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: .92em;
+}
+
+.example-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.example-parts > .work {
+  flex: 1 1 16rem;
+}
+
+.numbers {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.numbers caption {
+  padding: .25rem .4rem;
+  font-weight: 720;
+  text-align: left;
+}
+
+.numbers th, .numbers td {
+  border: 1px solid var(--line);
+  padding: .32rem .48rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.numbers th {
+  background: #e9f4f0;
+}
+
+.term-lines {
+  display: grid;
+  gap: .35rem;
+}
+
+.term-lines > div {
+  display: grid;
+  grid-template-columns: 2rem auto;
+  gap: .4rem;
+}
+
+.term-lines dt {
+  font-weight: 700;
+}
+
+.factor-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  text-align: center;
+}
+
+.factor-pair span {
+  display: grid;
+  align-content: center;
+  min-width: 4.25rem;
+  padding: .35rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
+}
+
+.factor-pair strong {
+  font-size: 1.35em;
+}
+
+.factor-pair small, .factor-table small {
+  display: block;
+  font-size: .68em;
+  line-height: 1.12;
+}
+
+.factor-table td, .factor-table th {
+  padding: .32rem .25rem;
+  text-align: center;
+}
+
+.factor-table td {
+  width: 14.28%;
+}
+
+.factor-table td.paired {
+  background: #e1efea;
+  font-weight: 720;
+}
+
+.factor-table.for-mgm td.unpaired {
+  background: #f5ebd6;
+  font-weight: 720;
+}
+
+.periods, .week-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.periods li, .week-cycle li {
+  padding: .3rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #edf5f1;
+}
+
+.week-cycle li {
+  display: flex;
+  gap: .35rem;
+  align-items: baseline;
+}
+
+.week-cycle span {
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.tal-model {
+  display: grid;
+  gap: .45rem;
+}
+
+.horse-model {
+  justify-items: stretch;
+  font-size: .91em;
+}
+
+.horse-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.horse-row {
+  display: grid;
+  grid-template-columns: minmax(8ch, 1fr) minmax(4rem, 2fr) minmax(8ch, 1fr);
+  align-items: center;
+  gap: .55rem;
+  padding: .18rem .3rem;
+}
+
+.horse-row output {
+  text-align: right;
+}
+
+.horse-track {
+  position: relative;
+  height: .3rem;
+  margin-inline: .35rem;
+  border-radius: 2px;
+  background: #8ca79e;
+}
+
+.horse-track span {
+  position: absolute;
+  top: 50%;
+  left: var(--position, 0%);
+  width: 1rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  outline: 1px solid var(--ink);
+  background: var(--accent);
+}
+
+.horse-model label {
+  display: grid;
+  gap: .15rem;
+}
+
+.horse-model input {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.clock-model {
+  justify-items: center;
+  text-align: center;
+}
+
+.clock-face {
+  position: relative;
+  width: min(100%, 12rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #ebf4ef;
+}
+
+.clock-face span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  min-width: 1.6em;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-face span[aria-current="true"] {
+  outline: 2px solid var(--ink);
+  background: white;
+  font-weight: 800;
+}
+
+@media (max-width: 620px) {
+  .tal-figure {
+    padding: .35rem;
+  }
+
+  .example-parts > .work {
+    flex-basis: 100%;
+  }
+
+  .horse-row {
+    grid-template-columns: minmax(7ch, 1fr) minmax(3rem, 1.6fr) minmax(7ch, 1fr);
+    gap: .35rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .horse-model {
+    gap: .3rem;
+  }
+
+  .horse-model figcaption {
+    font-size: .88em;
+  }
+
+  .horse-model input {
+    min-height: 1.65rem;
+  }
+}
