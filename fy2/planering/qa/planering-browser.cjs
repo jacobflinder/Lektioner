@@ -1,0 +1,62 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+const data=require('../planering-data.json');
+const base=process.env.QA_BASE_URL||'http://127.0.0.1:8123';
+const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
+(async()=>{
+ fs.mkdirSync(shots,{recursive:true});
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+  for(const [w,h] of [[390,844],[768,1024],[1280,800],[1920,1080]]){
+   const page=await browser.newPage({viewport:{width:w,height:h}});
+   await page.clock.install({time:new Date('2026-12-02T10:00:00+01:00')});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const res=await page.goto(base+'/fy2/planering/',{waitUntil:'networkidle'});
+   assert.equal(res.status(),200);
+   assert.equal(await page.locator('.week').count(),40);
+   assert.equal(await page.locator('.lesson').count(),72);
+   assert.equal(await page.locator('.assessment-entry').count(),11);
+   assert.equal(await page.locator('.lesson .building').count(),18);
+   assert.equal(await page.locator('.links a').count(),30);
+   assert.equal(await page.locator('.week.is-current').count(),1);
+   assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
+   assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
+   assert.match(await page.locator('#next-text').innerText(),/vecka 50/);
+   assert.equal(await page.locator('.assessment-entry.is-next').count(),1);
+   assert.match(await page.locator('#v2026-34').textContent(),/under produktion[\s\S]*Teams/);
+   assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
+   assert.equal(await page.locator('#v2026-46 .building').count(),0);
+   assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
+   assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);
+   assert.match(await page.locator('#v2027-16').textContent(),/läser sitt område själva/);
+   const staticLinks=await page.locator('.links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+   assert(staticLinks.every(href=>/^\.\.\/kapitel-[345]\/[a-z0-9-]+\/$/.test(href)));
+   await page.screenshot({path:path.join(shots,'oversikt-'+w+'.png')});
+   await page.locator('#toggle-all').click();
+   assert.equal(await page.locator('.week[open]').count(),40);
+   const size=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+   assert(size[0]<=size[1]+2,'Horizontal overflow '+size.join('/'));
+   await page.screenshot({path:path.join(shots,'alla-veckor-'+w+'.png'),fullPage:true});
+   await page.locator('#toggle-all').click();
+   await page.locator('#now-link').click();
+   assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
+   await page.locator('a[href="#v2027-4"]').click();
+   assert.equal(await page.locator('#v2027-4').getAttribute('open'),'');
+   await page.locator('.assessment-entry.is-next a').click();
+   assert.equal(await page.locator('#v2026-50').getAttribute('open'),'');
+   assert.deepEqual(errors,[]);
+   await page.close();
+  }
+  const linkPage=await browser.newPage();
+  const routes=new Set(data.weeks.flatMap(w=>w.items.flatMap(i=>(i.links||[]).map(l=>l[1]))));
+  for(const href of routes){
+   const response=await linkPage.goto(base+'/fy2/'+href);
+   assert.equal(response.status(),200,'Linked lesson missing: '+href);
+  }
+  await linkPage.close();
+  console.log('Fy2 planering: four viewports, 40 weeks, 11 controls and '+routes.size+' real lesson routes passed');
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exit(1)});
+
