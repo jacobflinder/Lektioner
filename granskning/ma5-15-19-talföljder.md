@@ -63,3 +63,6 @@ Fem utkast sparade på arbetsgrenen. Lektion 15: 11 bilder, 16: 9, 17: 8, 18: 11
 6. Ingen elevprövning ännu.
 
 **Status: utkast skapade, granskning pågår. Inte publicerade eller slutgodkända.**
+
+## Publiceringsbeslut 2026-12-02
+Läraren begär att lektionerna publiceras först. Denna version förs därför över till main som preliminärt publicerad undervisningsversion, inte som slutgodkänd. Den återstående källgranskningen, filmjämförelsen och visuella/tekniska granskningen ska dokumenteras separat. Det första browser-QA-felet gällde en stängd planeringsvecka; testet är rättat, men den nya körningen har inte slutverifierats. Extra och veckokoll har inte egna webblektioner. Läraren visar själv veckokollets länk.
