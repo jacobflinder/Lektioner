@@ -8,4 +8,4 @@ Källa: `240201 Extra Räknestuga Na21.pdf`, `240208 Extra Räknestuga Na21.pdf`
 - Bild 4: Bok först, därefter Kunskapsmatrisen; läraren och vikarie kan besvara frågor – Eget arbete.
 - Bild 5: Självbedöm – Avslut.
 
-Funktion: räknestuga och förberedelse inför veckokoll/Andra chansen, inte en ny ämnesgenomgång. Inga påhittade provuppgifter eller gamla datum. Filmens instruktion att arbeta klart i Impuls och sedan i Kunskapsmatrisen bevaras. Status: utkast, browser-QA återstår.
+Funktion: räknestuga och förberedelse inför veckokoll/Andra chansen, inte en ny ämnesgenomgång. Inga påhittade provuppgifter eller gamla datum. Filmens instruktion att arbeta klart i Impuls och sedan i Kunskapsmatrisen bevaras. Status: källkartlagd; browser-QA körs vid varje ändring i GitHub Actions.
