@@ -88,7 +88,9 @@
     @media(max-width:380px){.week summary{grid-template-columns:1fr auto}.current-pill{grid-row:2;grid-column:1;justify-self:start}.week-theme{grid-row:3;grid-column:1 / 3}.week summary::after{grid-column:2;grid-row:1}.quick-nav a,.quick-nav button{font-size:.85rem;padding:8px 10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     @media print{body{background:white}header{background:white;color:black;padding:10px 0}header a,.quick-nav,.panel .btn{display:none}.overview{display:none}.week{break-inside:avoid}.items{display:block!important}.week summary::after{display:none}}
-  </style>
+  
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.times div{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.86rem}.times strong{display:block;color:var(--ink)}.times .schedule-period{grid-column:1/-1;color:var(--muted);font-size:.82rem;margin:2px 0}.assessment-meta{display:block;font-size:.78rem;color:var(--muted);font-weight:500;line-height:1.35;margin-top:3px}.assessment-location{font-size:.85rem;color:var(--muted);margin:4px 0}.assessment-entry a{grid-template-columns:76px minmax(0,1fr) auto}.assessment-entry.is-past .assessment-meta{text-decoration:none}.lesson .date .assessment-meta{font-weight:500}@media(max-width:380px){.times{grid-template-columns:1fr}.assessment-entry a{grid-template-columns:65px minmax(0,1fr) auto;gap:4px;padding-inline:5px}}
+</style>
 </head>
 <body>
   <header>
@@ -106,36 +108,37 @@
         <p class="eyebrow">Hitta rätt vecka</p>
         <h2 id="now-title">Hela kursen på ett ställe</h2>
         <p id="now-text">Välj ett kapitel eller en vecka i planeringen nedan.</p>
-        <a id="now-link" class="btn" href="#v2026-34">Visa kursens början</a>
+        <a id="now-link" class="btn" href="#v2026-34">Visa kursens början</a><div class="times" aria-label="Ordinarie lektionsschema"><div><strong>Tisdag</strong>Tid och sal meddelas</div><div><strong>Torsdag</strong>Tid och sal meddelas</div><div><strong>Fredag</strong>Tid och sal meddelas</div><p class="schedule-period">Ordinarie lektionsdagar fram till sportlovet. Särskilda skrivtider anges vid bedömningstillfällena.</p></div>
       </section>
       <section class="panel" aria-labelledby="next-title">
         <p class="eyebrow">Planerade kontroller</p>
-        <h2 id="next-title">Prov och andra chansen</h2>
+        <h2 id="next-title">Veckokoll, prov och Andra chansen</h2>
         <p id="next-text" class="assessment-summary" role="status">Kontrollerar nästa tillfälle …</p>
         <ol class="assessment-list" aria-label="Alla prov och andra chansen i datumordning">
+<li class="assessment-entry" data-date="2026-09-18"><a href="#v2026-38"><time datetime="2026-09-18">18 sep.<span>2026</span></time><span class="assessment-name">Gruppkoll<span class="assessment-meta">Klockslag meddelas · Sal meddelas</span></span><span class="next-tag" hidden>Nästa</span></a></li>
                     <li class="assessment-entry" data-date="2026-10-23">
-            <a href="#v2026-43"><time datetime="2026-10-23">23 okt. <span>2026</span></time><span class="assessment-name">Prov – derivata</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2026-43"><time datetime="2026-10-23">23 okt. <span>2026</span></time><span class="assessment-name">Prov – derivata<span class="assessment-meta">Klockslag meddelas · Skrivsalen</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2026-11-27">
-            <a href="#v2026-48"><time datetime="2026-11-27">27 nov. <span>2026</span></time><span class="assessment-name">Prov – derivatans tillämpningar</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2026-48"><time datetime="2026-11-27">27 nov. <span>2026</span></time><span class="assessment-name">Prov – derivatans tillämpningar<span class="assessment-meta">Klockslag meddelas · Skrivsalen</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2026-12-17">
-            <a href="#v2026-51"><time datetime="2026-12-17">17 dec. <span>2026</span></time><span class="assessment-name">Prov – integraler</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2026-51"><time datetime="2026-12-17">17 dec. <span>2026</span></time><span class="assessment-name">Prov – integraler<span class="assessment-meta">Klockslag meddelas · Skrivsalen</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2027-02-05">
-            <a href="#v2027-5"><time datetime="2027-02-05">5 feb. <span>2027</span></time><span class="assessment-name">Prov – trigonometri</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2027-5"><time datetime="2027-02-05">5 feb. <span>2027</span></time><span class="assessment-name">Prov – trigonometri<span class="assessment-meta">Klockslag meddelas · Skrivsalen</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2027-02-12">
-            <a href="#v2027-6"><time datetime="2027-02-12">12 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – trigonometri</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2027-6"><time datetime="2027-02-12">12 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – trigonometri<span class="assessment-meta">Klockslag meddelas · Sal meddelas</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2027-02-19">
-            <a href="#v2027-7"><time datetime="2027-02-19">19 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – integraler</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2027-7"><time datetime="2027-02-19">19 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – integraler<span class="assessment-meta">Klockslag meddelas · Sal meddelas</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
           <li class="assessment-entry" data-date="2027-02-26">
-            <a href="#v2027-8"><time datetime="2027-02-26">26 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – derivata</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#v2027-8"><time datetime="2027-02-26">26 feb. <span>2027</span></time><span class="assessment-name">Andra chansen – derivata<span class="assessment-meta">Klockslag meddelas · Sal meddelas</span></span><span class="next-tag" hidden>Nästa</span></a>
           </li>
         </ol>
-        <p class="assessment-note">Datum kan ändras – följ alltid lärarens senaste besked.</p>
+        <p class="assessment-note">Enskilda veckokoll och prov genomförs i skrivsalen. Gruppkoll och Andra chansen har separat plats- och tidsinformation. Datum kan ändras – följ alltid lärarens senaste besked.</p>
       </section>
       <section class="instruction" aria-label="Arbeta i boken">
         <p><strong>Bokarbete:</strong> Gör alla uppgifter och deluppgifter på <strong>minst två hela nivåer</strong>, om inte annat står vid lektionen.</p>
@@ -290,7 +293,7 @@ Välj efter repetitionsbehov.</p><div class="links" aria-label="Webblektioner"><
         </article>
         <article class="lesson assessment" data-date="2026-09-18" id="pass-2026-38-4">
           <div class="date"><time datetime="2026-09-18">fre 18 sep.</time></div>
-          <div><h3>Gruppkoll</h3><p class="source-note">I förlagan är ordet prov överstruket och ersatt med gruppkoll.</p></div>
+          <div><h3>Gruppkoll</h3><p class="assessment-location">Klockslag och sal meddelas</p><p class="source-note">I förlagan är ordet prov överstruket och ersatt med gruppkoll.</p></div>
         </article>
         </div>
       </details>
@@ -396,7 +399,7 @@ Nivå 3: 2396–2398</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2026-10-23" id="pass-2026-43-3">
           <div class="date"><time datetime="2026-10-23">fre 23 okt.</time></div>
-          <div><h3>Prov – derivata</h3></div>
+          <div><h3>Prov – derivata</h3><p class="assessment-location">Skrivsalen · klockslag meddelas</p></div>
         </article>
         </div>
       </details>
@@ -497,7 +500,7 @@ Nivå 3: 3276–3277</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2026-11-27" id="pass-2026-48-3">
           <div class="date"><time datetime="2026-11-27">fre 27 nov.</time></div>
-          <div><h3>Prov – derivatans tillämpningar</h3></div>
+          <div><h3>Prov – derivatans tillämpningar</h3><p class="assessment-location">Skrivsalen · klockslag meddelas</p></div>
         </article>
         </div>
       </details>
@@ -556,7 +559,7 @@ Nivå 3: 3394–3395</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2026-12-17" id="pass-2026-51-2">
           <div class="date"><time datetime="2026-12-17">tors 17 dec.</time></div>
-          <div><h3>Prov – integraler</h3></div>
+          <div><h3>Prov – integraler</h3><p class="assessment-location">Skrivsalen · klockslag meddelas</p></div>
         </article>
         </div>
       </details>
@@ -642,7 +645,7 @@ Nivå 3: 4370–4372</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2027-02-05" id="pass-2027-5-3">
           <div class="date"><time datetime="2027-02-05">fre 5 feb.</time></div>
-          <div><h3>Prov – trigonometri</h3></div>
+          <div><h3>Prov – trigonometri</h3><p class="assessment-location">Skrivsalen · klockslag meddelas</p></div>
         </article>
         </div>
       </details>
@@ -659,7 +662,7 @@ Nivå 3: 4370–4372</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2027-02-12" id="pass-2027-6-3">
           <div class="date"><time datetime="2027-02-12">fre 12 feb.</time></div>
-          <div><h3>Andra chansen – trigonometri</h3></div>
+          <div><h3>Andra chansen – trigonometri</h3><p class="assessment-location">Klockslag och sal meddelas</p></div>
         </article>
         </div>
       </details>
@@ -676,7 +679,7 @@ Nivå 3: 4370–4372</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2027-02-19" id="pass-2027-7-3">
           <div class="date"><time datetime="2027-02-19">fre 19 feb.</time></div>
-          <div><h3>Andra chansen – integraler</h3></div>
+          <div><h3>Andra chansen – integraler</h3><p class="assessment-location">Klockslag och sal meddelas</p></div>
         </article>
         </div>
       </details>
@@ -693,7 +696,7 @@ Nivå 3: 4370–4372</p><div class="links" aria-label="Webblektioner"><a href=".
         </article>
         <article class="lesson assessment" data-date="2027-02-26" id="pass-2027-8-3">
           <div class="date"><time datetime="2027-02-26">fre 26 feb.</time></div>
-          <div><h3>Andra chansen – derivata</h3></div>
+          <div><h3>Andra chansen – derivata</h3><p class="assessment-location">Klockslag och sal meddelas</p></div>
         </article>
         </div>
       </details>
