@@ -1,13 +1,15 @@
-# Kapitel 5 – grupparbete
+# Kapitel 5 – grupparbete: källkarta
 
-Underlag: `Original-PDF/Kap 5 mind map och grupparbetesområden Na23.pdf`, båda sidorna visuellt lästa, samt `Transkriptioner/240409 Andra chansen och grupparbete Fy2 2308.txt` för arbetsform och redovisning. Kapitel 5 saknas i `Lärobok/`; planens V16–V21 saknar preciserat stoff. Sidintervallen på elevsidan är därför käll-PDF:ens hänvisningar, ännu inte bekräftade mot aktuell bok.
+Underlag: `Original-PDF/Kap 5 mind map och grupparbetsområden Na23.pdf`, båda sidorna, samt `240409 Andra chansen och grupparbete` (film och transkription) för arbetsform och redovisning. Kapitel 5 saknas i det aktuella bokunderlaget och planen V16–V21 anger inte en komplett sid- och uppgiftslista. Sidintervallen kommer därför från käll-PDF och bekräftas av läraren mot klassens bok innan arbetet börjar.
 
-| Originalmoment | Elevsida | Status |
-| --- | --- | --- |
-| Sju områden och deras sidintervall | Bild 3 | Bevarat som kort orientering, inga färdiga ämnesgenomgångar |
-| Eleverna läser själva, även andra källor än boken | Bild 2, 4 | Bevarat |
-| Poster med tvärgruppsredovisning | Bild 1, 5 | Bevarat |
-| Flera presentationer ska kunna ses samtidigt; ingen gemensam PowerPointföreläsning | Bild 5 | Bevarat från filmens arbetsinstruktion |
-| Samtidigt arbete med Andra chansen | Bild 6 | Bevarat utan inaktuella datum |
+| Originalmoment | Bild | Bedömning |
+| --- | ---: | --- |
+| Sju områden och originalets sidintervall | 3 | Kort orientering; inga färdiga ämnesgenomgångar |
+| Eleverna läser själva och jämför gärna flera källor | 2, 4 | Bevarad elevhandling |
+| Välj begriplig figur, förklara symboler, axlar och enheter | 4 | Tydligare stöd för självständig läsning |
+| Poster och tvärgruppsredovisning | 1, 5 | Bevarat |
+| Flera presentationer kan ses samtidigt; ingen gemensam PowerPoint | 5 | Bevarat från filmens arbetsinstruktion |
+| Arbetet samordnas med Andra chansen enligt aktuellt besked | 6 | Inaktuella datum utelämnade |
+| Tre individuellt kontrollerbara mål | 2, 6 | Eleven återger eget område, svar och idé från annan grupp |
 
-Tre individuellt kontrollerbara mål på bild 2 följs upp på bild 6. Status: källgranskat grupparbetsupplägg; aktuellt kapitel 5-bokunderlag saknas, så sidintervallen anges uttryckligen som original-PDF:ens hänvisningar. Browser-QA återstår.
+Ingen ny ämneslektion, laboration eller Socrative har skapats. Den aktuella bokens kapitel 5 saknas fortfarande: sidhänvisningarna är förslag från originalets arbetskarta, inte verifierade bokuppgifter. Kontrollera mot kursboken innan elevgrupperna får siduppdrag.
