@@ -39,3 +39,27 @@ Status: källanalys, utkast. Underlag: de fem uppladdade original-PDF:erna dater
 | 19 | 8–9 | NOKflex 2262–2276; tre individuella mål | B |
 
 Figurer ska inte avslöja svar före avsiktlig återkoppling. Externa undervisningsdemonstrationer i lektion 15 bevaras. Lärobokens uppgiftsnummer hämtas från PDF, inte äldre transkript. Inga nya Socrative-koder. Ingen mindmap. Filmgranskning och visuell QA kvarstår; ingen publicering på main innan övriga blockerande fel är åtgärdade.
+
+
+## Implementationsstatus 2026-12-02
+
+Fem utkast sparade på arbetsgrenen. Lektion 15: 11 bilder, 16: 9, 17: 8, 18: 11, 19: 8 (47 totalt). Kursindex, talföljdsindex och planering är länkade på arbetsgrenen. I lektion 19 ligger sparandet på bild 2, medicineringsmodellen på bild 3, annuitetslånet på bild 4–6, eget arbete och avslutning på bild 7–8; dessa ersätter de preliminära bildnumren ovan.
+
+### Genomförda kontroller
+
+- Statisk kontroll av alla fem HTML-filer från GitHub: unika slide-ID:n, alla genomgångslänkar pekar på existerande slide-ID:n, rätt uppgiftsintervall och obligatorisk instruktion, alla facitdetaljer stängda i källan och balanserade math-element. Detta är inte ett webbläsartest.
+- Oberoende räkning: sparande 22 927,75862294148 kr, kumulativ dos 39,9609375 g, annuitet 151 685,08852760983 kr, geometriska summor 1 464 843 och 47,90625 = 1533/32, förskjuten summa 504. Den medicinska uppgiften är tydligt märkt som en matematisk modell.
+- Källbaserade demonstrationer: Chalmers Hanoi, tandpetarfilm och korvreklam finns i lektion 15. Länkarnas funktion i extern tjänst är ännu inte verifierad. Filmtranskriptionens historiska årtal har inte kopierats okritiskt.
+- Inget hemligt bedömningsmaterial eller bedömningslänk har överförts. Extra och veckokoll har ingen egen webblektion.
+- Avgränsade talföljdskomponenter och QA-script skapade. Browser-QA konfigurerad för fyra storlekar samt klassrums- och standardläge, men körresultat ej godkända i denna granskning.
+
+### Öppet före publicering
+
+1. Kontrollera samtliga källpunkter rad för rad mot faktisk elevversion; slutgranskning A–D är inte klar.
+2. Kontrollera externa demonstrationslänkar och uppspelningsfunktion. NOKflex-åtkomst med elevkonto är inte verifierad.
+3. Kör browser-QA och åtgärda fel. Inspektera faktiska skärmdumpar i fyra storlekar, inklusive alla relevanta interaktioner och svar i klassrumsläge. Kontrollera att längre lösningskedjor och figurer ryms, inte enbart att sidan kan scrollas.
+4. Regressionstesta berörda navigationer och tidigare Ma5-lektioner.
+5. Först när övriga blockerande fel är åtgärdade: publicera till main och verifiera GitHub Pages. Filmer jämförs separat efter publicering enligt lärarens beslut.
+6. Ingen elevprövning ännu.
+
+**Status: utkast skapade, granskning pågår. Inte publicerade eller slutgodkända.**
