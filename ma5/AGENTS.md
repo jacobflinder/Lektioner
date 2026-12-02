@@ -14,3 +14,7 @@ Gäller samtliga filer under ma5/ samt arbetet med kursens lektionsplanering, sk
 - Arbeta i undervisningsordning enligt lärarens mandat. Ändra inte andra kurser utan uppdrag. Verifiera Actions och Pages efter publicering; publicering är inte bevis på källtrohet eller lärandeeffekt.
 
 De sju redan publicerade pilotlektionerna ska också omgranskas mot 1.0. En grön tidigare testomgång är inte ett fullständigt godkännande enligt de nya kraven.
+
+## Undervisningsmaterial och bedömningssekretess
+
+Lärarbeslut 2026-12-02: webblektioner skapas för undervisningstillfällen där eleverna ska lära nytt innehåll. Extra, räknestugor och veckokoll ligger endast i planeringen. Hemliga bedömningslänkar och bedömningsuppgifter eller lösningar får aldrig överföras till GitHub, inte heller i källkod, QA, kommentarer eller lärarstöd. Individuella formativa målkontroller får inte hämtas från veckokollen. För just talföljderna 15–19 har läraren godkänt att Codex jämför filmerna i en separat granskning efter publicering; original-PDF och transkribering ska användas och övriga kvalitetsgrindar gäller före publicering.
