@@ -1,0 +1,786 @@
+{
+  "course": "Fysik, nivå 2",
+  "academicYear": "2026/2027",
+  "chapters": {
+    "1": "Rörelse och krafter",
+    "2": "Ljud och andra mekaniska vågor",
+    "3": "Elektromagnetism",
+    "4": "Vågor och partiklar",
+    "5": "Grupparbete om universum"
+  },
+  "weeks": [
+    {
+      "year": 2026,
+      "week": 33,
+      "chapter": 0,
+      "label": "Kursstart",
+      "items": [
+        {
+          "title": "Planen anger ännu inga lektionsmoment",
+          "kind": "note"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 34,
+      "chapter": 1,
+      "items": [
+        {
+          "title": "Kraftmoment och vad väger påsen?",
+          "tasks": "Läxa 101–111"
+        },
+        {
+          "title": "Tyngdpunkt och laboration om moment",
+          "note": "Fortsätt med uppgifterna från föregående lektion."
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 35,
+      "chapter": 1,
+      "items": [
+        {
+          "title": "Räkning av läxan och cirkulär centralrörelse",
+          "tasks": "Läxa 112–122"
+        },
+        {
+          "title": "Cirkulär centralrörelse fortsätter – Nisse-blad",
+          "note": "Fortsättning med fler uppgifter."
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 36,
+      "chapter": 1,
+      "items": [
+        {
+          "title": "Gravitation och Keplers lagar",
+          "tasks": "Läxa 123–129"
+        },
+        {
+          "title": "Gravitation och Keplers lagar fortsätter"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 37,
+      "chapter": 1,
+      "items": [
+        {
+          "title": "Vertikalt och horisontellt kast",
+          "tasks": "Läxa 130–138"
+        },
+        {
+          "title": "Snett kast"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 38,
+      "chapter": 1,
+      "items": [
+        {
+          "title": "Gemensam laboration"
+        },
+        {
+          "title": "Veckokoll – kast",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 39,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Hookes lag",
+          "tasks": "Läxa 201–208"
+        },
+        {
+          "title": "Harmoniska svängningar – introduktion",
+          "tasks": "Läxa 209–217"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 40,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Harmoniska svängningar fortsätter"
+        },
+        {
+          "title": "Stationslaboration: pendlar och resonans",
+          "pages": "70–74",
+          "tasks": "Läxa 218–229"
+        },
+        {
+          "title": "Veckokoll",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 41,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Vågrörelser och stående våg i sträng",
+          "tasks": "Läxa 230–238; inte 239–240"
+        },
+        {
+          "title": "Ljudvågor och stående våg i pipa",
+          "tasks": "Läxa 241–248"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 42,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Räknestugor måndag och torsdag",
+          "kind": "workshop"
+        },
+        {
+          "title": "Veckokoll",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 43,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Ljud och hörsel; brytningslagen och Huygens princip",
+          "pages": "91–106",
+          "note": "Ljud och hörsel s. 91–103 är en orienterande del."
+        },
+        {
+          "title": "Vågor och interferens",
+          "pages": "106–115",
+          "tasks": "Uppgift 268"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 44,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 45,
+      "chapter": 2,
+      "items": [
+        {
+          "title": "Vågor och återkoppling på veckokollen",
+          "pages": "104–115"
+        },
+        {
+          "title": "Veckokoll – mekaniska vågor",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 46,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Elektriska fält och kaströrelse i fält",
+          "tasks": "Läxa 301–309",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/elektriska-falt/"
+            ]
+          ]
+        },
+        {
+          "title": "Magnetism: magnetiskt flöde och flödestäthet",
+          "tasks": "Läxa 323, 324, 326, 330, 331",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/magnetism/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 47,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Ström ger magnetfält och lång rak ledare",
+          "tasks": "Läxa 325–334",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/strom-ger-magnetfalt/"
+            ]
+          ]
+        },
+        {
+          "title": "Extra tid",
+          "kind": "note"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 48,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Spolar",
+          "tasks": "Läxa 335–342",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/spolar-och-solenoider/"
+            ]
+          ]
+        },
+        {
+          "title": "Veckokoll",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 49,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Jordens magnetfält",
+          "pages": "167–170",
+          "tasks": "Läxa 351–357",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/jordens-magnetfalt/"
+            ]
+          ]
+        },
+        {
+          "title": "Laddade partiklar i magnetfält",
+          "pages": "162 och 164–166",
+          "tasks": "Läxa 343–350; Halleffekten ingår inte",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/laddade-partiklar/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 50,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Räknestugor måndag och tisdag",
+          "kind": "workshop",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/raknestuga-kraft-jordfalt/"
+            ]
+          ]
+        },
+        {
+          "title": "Veckokoll onsdag",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 51,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Extratid för eventuell anpassning till nationellt prov i Ma4",
+          "kind": "note"
+        },
+        {
+          "title": "Avslutningsdag torsdag",
+          "kind": "note"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "week": 52,
+      "chapter": 0,
+      "label": "Jullov",
+      "items": [
+        {
+          "title": "Jullov",
+          "kind": "holiday"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 2,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Extra tid för gymnasiearbetet",
+          "kind": "note"
+        },
+        {
+          "title": "Induktion: induktionslagen på två sätt",
+          "tasks": "Läxa 358–366",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/induktion/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 3,
+      "chapter": 3,
+      "items": [
+        {
+          "title": "Induktionslagen fortsätter",
+          "pages": "173–182, inte 180",
+          "tasks": "358–366",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/induktion/"
+            ]
+          ]
+        },
+        {
+          "title": "Veckokoll – induktion",
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 4,
+      "chapter": 3,
+      "label": "Elektromagnetism → vågor och partiklar",
+      "items": [
+        {
+          "title": "Växelström och effektivvärde",
+          "tasks": "Läxa 373–379",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-3/avslutning-elektromagnetism/"
+            ]
+          ]
+        },
+        {
+          "title": "Elektromagnetiska vågor",
+          "pages": "217–222",
+          "tasks": "Läxa 401–409",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/elektromagnetiska-vagor/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 5,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Interferens i spalt och gitter",
+          "pages": "223–229",
+          "tasks": "Läxa 410–420",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/interferens-spalt-gitter/"
+            ]
+          ]
+        },
+        {
+          "title": "Diffraktion",
+          "pages": "230 och 232–234; doppler på s. 231 ingår inte",
+          "tasks": "Läxa 421–423; inte 424–427",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/diffraktion/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 6,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Studiedag måndag",
+          "kind": "holiday"
+        },
+        {
+          "title": "Gemensam laboration med CD och DVD",
+          "note": "Bestäm spåravstånd och laserpennans våglängd med gemensamma mätvärden.",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/cd-laboration/"
+            ]
+          ]
+        },
+        {
+          "title": "Brytningslagen för ljus",
+          "pages": "241–245",
+          "tasks": "Läxa 438–442",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/brytningslagen/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 7,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Räknestuga",
+          "kind": "workshop",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/raknestuga-v7-v8/"
+            ]
+          ]
+        },
+        {
+          "title": "Veckokoll – elektromagnetiska vågor",
+          "kind": "assessment",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/veckokoll-vagegenskaper/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 8,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Förberedelse inför Andra chansen – elektromagnetiska vågor",
+          "kind": "workshop",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/andra-chansen-em-vagor/"
+            ]
+          ]
+        },
+        {
+          "title": "Fortsatt förberedelse inför Andra chansen",
+          "kind": "workshop",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/andra-chansen-em-vagor/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 9,
+      "chapter": 0,
+      "label": "Sportlov",
+      "items": [
+        {
+          "title": "Sportlov",
+          "kind": "holiday"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 10,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Förberedelse inför Andra chansen",
+          "kind": "workshop",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/andra-chansen-em-vagor/"
+            ]
+          ]
+        },
+        {
+          "title": "Andra chansen – elektromagnetiska vågor",
+          "kind": "assessment",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/andra-chansen-em-vagor/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 11,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Temperaturstrålning och ljus som partikel",
+          "pages": "235–240",
+          "tasks": "Läxa 428–437",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/temperaturstralning/"
+            ]
+          ]
+        },
+        {
+          "title": "Fotoelektrisk effekt",
+          "pages": "252–257",
+          "tasks": "449–456",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/fotoelektrisk-effekt/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 12,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Comptoneffekt, parbildning och annihilation",
+          "pages": "258–263",
+          "tasks": "457–465",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/compton-parbildning-annihilation/"
+            ]
+          ]
+        },
+        {
+          "title": "Veckokoll – fotoelektrisk effekt",
+          "kind": "assessment",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/veckokoll-fotoeffekt/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 13,
+      "chapter": 0,
+      "label": "Påsklov",
+      "items": [
+        {
+          "title": "Påsklov",
+          "kind": "holiday"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 14,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Röntgenstrålning",
+          "pages": "264–265 och 267–268; inte s. 266",
+          "tasks": "466, 467, 469; inte 468, 470, 471",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/rontgen/"
+            ]
+          ]
+        },
+        {
+          "title": "Partiklars vågegenskaper och de Broglie",
+          "pages": "269–273",
+          "tasks": "472–479",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/partiklars-vagegenskaper/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 15,
+      "chapter": 4,
+      "items": [
+        {
+          "title": "Atomens elektronstruktur och spektrum",
+          "pages": "274–285",
+          "tasks": "480–487 och 488–492",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/atomens-elektronstruktur/"
+            ]
+          ]
+        },
+        {
+          "title": "Kvanttal och Pauliprincipen",
+          "pages": "280–282",
+          "note": "Uppgifter på s. 285 enligt lärarens anvisning.",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-4/kvanttal-pauliprincipen/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 16,
+      "chapter": 5,
+      "label": "Vågor och partiklar → grupparbete",
+      "items": [
+        {
+          "title": "Veckokoll",
+          "kind": "assessment",
+          "note": "Innehåll och dag meddelas av läraren."
+        },
+        {
+          "title": "Andra chansen-förberedelse och grupparbete startar",
+          "links": [
+            [
+              "Öppna grupparbetet",
+              "kapitel-5/grupparbete/"
+            ]
+          ],
+          "note": "Eleverna läser sitt område själva; läraren bekräftar sidintervallen mot aktuell bok."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 17,
+      "chapter": 5,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note",
+          "note": "Grupparbetet startar vecka 16; följ lärarens besked för fortsättningen."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 18,
+      "chapter": 5,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note",
+          "note": "Grupparbetet startar vecka 16; följ lärarens besked för fortsättningen."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 19,
+      "chapter": 5,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note",
+          "note": "Grupparbetet startar vecka 16; följ lärarens besked för fortsättningen."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 20,
+      "chapter": 5,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note",
+          "note": "Grupparbetet startar vecka 16; följ lärarens besked för fortsättningen."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "week": 21,
+      "chapter": 5,
+      "items": [
+        {
+          "title": "Inga lektionsdetaljer angivna i källplanen",
+          "kind": "note",
+          "note": "Grupparbetet startar vecka 16; följ lärarens besked för fortsättningen."
+        }
+      ]
+    }
+  ]
+}
