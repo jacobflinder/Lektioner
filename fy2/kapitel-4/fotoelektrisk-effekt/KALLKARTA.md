@@ -1,20 +1,19 @@
 # Fotoelektrisk effekt – källkarta
 
-Original-PDF: `240312 Fotoelektrisk effekt NaTe21.pdf`. Film/transkription: `240312 Fotoelektrisk effekt Fy2 2308.mp4`. Plan och bok: s. 252–257, uppgift 449–456.
+Källor: `240312 Fotoelektrisk effekt NaTe21.pdf`, motsvarande film och transkription, planeringen samt skannad lärobok s. 252–257, uppgift 449–456 på s. 257.
 
-| Originalmoment | Elevbild | Bedömning |
-| --- | --- | --- |
-| Gemensam mindmap/begreppsbild | 4 | Bevarad elevhandling |
-| Digital reglerbar modell för samma begrepp | 5 | Didaktiskt tillägg; facit bakom klick |
-| PhET med natrium, rött ljus och hög intensitet | 3 | Bevarat och ordnat som fråga före återkoppling |
-| Frekvens, intensitet och material | 6 | Bevarat och ordnat som fråga före återkoppling |
-| Tröskelfrekvens och utträdesarbete | 7 | Bevarat och ordnat som fråga före återkoppling |
-| Energibalans hf = Wᵤ + Wₖ | 8 | Bevarat och ordnat som fråga före återkoppling |
-| Bromsspänning U(f), lutning h/e | 9 | Bevarat och ordnat som fråga före återkoppling |
-| Fotonens rörelsemängd p = h/λ | 10 | Bevarat och ordnat som fråga före återkoppling |
+| Originalmoment | Bild i revisionen | Kontroll |
+| --- | ---: | --- |
+| PhET: natrium, rött ljus med hög intensitet, sedan kortare våglängd | 3 | Demo och elevens förutsägelse bevarade |
+| Intensitet, frekvens och materialets tröskel | 4 | En storhet i taget, svar efter försök |
+| Utträdesarbete Wᵤ = hf₀ | 5 | Tavlans beteckning |
+| Wᵢₙ = Wᵤ + Wₖ och hf = hf₀ + mv²/2 | 6 | Fullständig energikedja |
+| Reglerbar modell efter samband | 7 | Didaktiskt tillägg; facit bakom klick |
+| Originalets U(f)-graf: tre metaller, trösklar, lutning h/e | 8 | Energin eU(f) har lutningen h; båda tydligt åtskilda |
+| Fotonens p = h/λ som brygga till Compton | 9 | Filmens avslutning bevarad |
+| Bok 449–456 och `Fy2 406. Värmestrålning och fotoelektrisk effekt ... SOC-39109038` | 10 | Hela namn/nummer/kod verifierade i PDF |
+| Individuell kontroll mot tre elevmål | 11 | Mål 1–3 återkopplas |
 
-Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
+Generisk parallell mindmapbild och nästa lektions förberedelsefilm utgår enligt senare kursbeslut; källfilmens fysikaliska metod och den numrerade PhET-demon är kvar.
 
-Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Originalets hela beteckning: **Fy2 406. Värmestrålning och fotoelektrisk effekt ... SOC-39109038** (bild 11). Ingen egen Socrative har skapats. Bokuppgifter 449–456 verifierade visuellt på tryckt s. 257. Filmens tavla kontrollerad vid cirka 15:50; grafens U-axel och symboler styrde ändringarna.
-
-**Status:** Källgranskad; browser-QA och publiceringskontroll återstår.
+**Kontroll:** Filmens tavla, U(f)-graf och fotonens rörelsemängd jämförda med PDF och aktuell bok. Webbläsartest i fyra format och publiceringskontroll krävs för revisionen.
