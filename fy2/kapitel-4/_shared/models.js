@@ -18,7 +18,7 @@
    if(type==='brytningslagen'){
     const b=Math.asin(Math.sin(v*Math.PI/180)/1.50)*180/Math.PI,x=400-115*Math.tan(v*Math.PI/180),z=400+115*Math.tan(b*Math.PI/180);
     body=`<path d="M45 130H755M400 15V245" stroke="#8da9c0" stroke-width="2"/><path d="M${x} 15L400 130L${z} 245" fill="none" stroke="#ffd184" stroke-width="4"/><text x="80" y="60" fill="white">luft n₁ = 1,00</text><text x="80" y="210" fill="white">glas n₂ = 1,50</text><text x="415" y="58" fill="white">normal</text>`;
-    answer=`n₁ sin i = n₂ sin b. För i = ${v}° är b ≈ ${fmt(b)}°. Strålen bryts mot normalen (b &lt; i).`;
+    answer=`n₁ sin i = n₂ sin b. För i = ${v}° är b ≈ ${fmt(b)}°. ${v===0?'Vid vinkelrätt infall ändras inte riktningen.':'Strålen bryts mot normalen (b &lt; i).'}`;
    }else if(type==='temperaturstralning'){
     const peak=2.898e6/v,x=80+(peak-350)/650*630;
     const h=6.62607015e-34,c=299792458,k=1.380649e-23;
