@@ -60,3 +60,5 @@ Dagens elevers hårstrån mäts och beräkningar görs på tavlan med stöd av w
 | Interaktiv intensitetsprofil | 9 | Frivillig repetition; tydligt avskilda syntetiska modellvärden, inte mätdata |
 
 Ämneskontroll: α mäts från centralaxeln, y är halva bredden mellan minima, L mäts från hårstrået till skärmen. Första minimum k=1. Full beräkningskedja med arctan och sin bevarad; ingen småvinkelapproximation eller annan elevmetod tillagd. Vinkeln behålls oavrundad för att undvika avrundningsfel. Tidigare källkontroll av film/PDF och bokuppgifter återanvänds; originalfilerna kunde inte återöppnas i denna riktade revision. Ny browser-QA och visuell kontroll krävs före publicering.
+
+Mätfiguren återkommer även på tavlans referensbild (6), tillsammans med de tre slutsambanden. Halveringen skrivs som y = uppmätt bredd / 2. Ingen elevinmatning.
