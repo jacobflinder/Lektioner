@@ -1,20 +1,20 @@
 # Röntgenstrålning – källkarta
 
-Original-PDF: `240321 Röntgen NaTe21.pdf`. Film/transkription: `240321 Röntgen Fy2 2308.mp4`. Plan och bok: s. 264–268 utom s. 266; uppgift 466, 467 och 469.
+Källor: `240321 Röntgen NaTe21.pdf`, motsvarande film och transkription, planeringen samt skannad lärobok s. 264–268.
 
-| Originalmoment | Elevbild | Bedömning |
-| --- | --- | --- |
-| Gemensam mindmap/begreppsbild | 4 | Bevarad elevhandling |
-| Digital reglerbar modell för samma begrepp | 5 | Didaktiskt tillägg; facit bakom klick |
-| Historisk tidslinje 1895–1905 | 3 | Bevarat och ordnat som fråga före återkoppling |
-| Originalets röntgenanimation | 6 | Bevarat och ordnat som fråga före återkoppling |
-| Röntgenrör och elektronenergi | 7 | Bevarat och ordnat som fråga före återkoppling |
-| Broms- och karakteristisk strålning; spektrum med gräns och linjer | 8 | Filmens och bokens representation återskapad som schematisk figur före facit |
-| Kortaste våglängden | 9 | Bevarat och ordnat som fråga före återkoppling |
-| 33 kV-beräkningen | 10 | Bevarat och ordnat som fråga före återkoppling |
+| Originalmoment | Bild i revisionen | Kontroll |
+| --- | ---: | --- |
+| 1895–1905 års upptäckter och jämförelse med fotoeffekt | 3 | Filmens historiska inledning |
+| Originalets röntgenanimation | 4 | Begreppsdemo före svar |
+| Elektroner accelereras av U, bromsas i anod och fotoner lämnar | 5 | Riktningar och eU kontrollerade |
+| Kontinuerlig bromsstrålning och materialets karakteristiska linjer | 6 | Bokens spektrum med λₘᵢₙ före facit |
+| eU = hc/λₘᵢₙ och λₘᵢₙ = hc/(eU) | 7 | Alla avgörande led på samma bild |
+| Reglerbar modell efter samband | 8 | Tre värdesiffror i gränsvåglängden |
+| Filmens 33 kV-beräkning | 9 | 5,29·10⁻¹⁵ J och 0,0376 nm med SI-led |
+| Bok s. 264–265 och 267–268; uppgift 466, 467, 469 | 10 | S. 266 och 468, 470, 471 uttryckligen uteslutna; bokens s. 268 kontrollerad |
+| `Fy2 407. Compton, parbild, annih, röntgen ... SOC-39412576` | 10 | Hela namn/nummer/kod i original-PDF |
+| Individuell slutkontroll | 11 | Tre mål följs upp |
 
-Bokarbete och läxa: bild 11. Individuell kontroll: bild 12.
+Generisk parallell mindmapbild och förberedelselänk utgår enligt senare kursbeslut. Inga nya Socrative har skapats.
 
-Originalets videogenomgång är förberedelse, inte en klassrumsdemo, där inte originalet uttryckligen anger annat. Originalets hela Socrative **Fy2 407. Compton, parbild, annih, röntgen ... SOC-39412576** finns på bild 11; följ upp svåra frågor efteråt. Ingen ny Socrative har skapats.
-
-**Status:** Original-PDF, filmens begrepp och bok s. 264–268 kontrollerade; browser-QA återstår. S. 266 och uppgift 468, 470, 471 ingår inte. Uppgift 466, 467 och 469 verifierade på s. 268. Filmens 33 kV-beräkning visas med fullständiga SI-led på bild 10.
+**Kontroll:** PDF, filmtavlans 33 kV-exempel och aktuellt bokunderlag är jämförda. Webbläsartest i fyra format och publiceringskontroll krävs för revisionen.
