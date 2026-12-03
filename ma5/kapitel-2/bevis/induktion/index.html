@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Induktionsbevis · Ma5</title>
+  <link rel="stylesheet" href="../../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../bevis.css">
+  <script defer src="../../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
+  <script defer src="../bevis.js"></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">Bevis</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label>
+      <select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+<h1 id="start-title" tabindex="-1">Induktionsbevis</h1>
+<p class="task">En talföljd börjar på 3 och ökar med 5. Skriv de fyra första termerna, med a₀ som första term. Vilken sluten formel verkar passa?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Termerna är 3, 8, 13 och 18. Formeln aₙ = 3 + 5n stämmer för dessa fyra termer. Vi ska visa att den gäller för alla heltal n ≥ 0.</p>
+</div></details>
+<h2>Mål</h2>
+<ol>
+<li>Välj rätt basfall och formulera ett induktionsantagande.</li>
+<li>Visa en sluten formel från en rekursiv regel och dela upp en summa i gamla termer och en ny.</li>
+<li>Använd ett induktionsantagande i ett delbarhetsbevis och formulera slutsatsen.</li>
+</ol>
+</section>
+<section class="slide" id="princip" aria-labelledby="princip-title">
+<h1 id="princip-title" tabindex="-1">Induktionsprincipen</h1>
+<p><math><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math> betecknar påståendet vi vill visa för heltalen från ett startvärde <math><mrow><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>. Här använder vi p för ett godtyckligt heltal i samma område.</p>
+<div class="proof-columns"><div>
+<dl class="proof-notes">
+<div><dt>1. Basfall</dt><dd>Visa att påståendet gäller för första tillåtna n, alltså <math><mrow><mi>n</mi><mo>=</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>.</dd></div>
+<div><dt>2. Induktionsantagande</dt><dd>Anta att påståendet gäller för <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi></mrow></math>, där <math><mrow><mi>p</mi><mo>≥</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>.</dd></div>
+<div><dt>3. Induktionssteg</dt><dd>Använd antagandet och visa att påståendet gäller för <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>.</dd></div>
+<div><dt>4. Slutsats</dt><dd>Basfallet och induktionssteget visar att påståendet gäller för varje heltal <math><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>.</dd></div>
+</dl>
+</div><div>
+<p class="task">Om P(0) är visat och steget från P(p) till P(p + 1) fungerar för varje p ≥ 0, vad blir nästa fall vi får och varför?</p>
+<details class="answer"><summary>Visa hur fallen följer</summary><div class="answer-body">
+<figure class="proof-model" data-induction>
+  <figcaption>Följ hur ett visat fall ger nästa.</figcaption>
+  <div class="proof-chain">
+    <span data-case>P(0) ○</span><span data-case>P(1) ○</span><span data-case>P(2) ○</span><span data-case>P(3) ○</span>
+  </div>
+  <div class="proof-controls">
+    <button type="button" data-prove-next>Visa basfallet</button>
+    <button type="button" data-reset-proof disabled>Återställ</button>
+  </div>
+  <output aria-live="polite">Börja med att visa basfallet.</output>
+</figure>
+</div></details>
+</div></div>
+</section>
+<section class="slide" id="rekursion-1" aria-labelledby="rekursion-1-title">
+<h1 id="rekursion-1-title" tabindex="-1">Exempel 1 – rekursion</h1>
+<p class="task">Visa att den rekursiva regeln ger <math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math> för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>. Skriv först vad du ska visa för <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>.</p>
+<dl class="proof-notes">
+<div><dt>Startvärde</dt><dd><math><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math></dd></div>
+<div><dt>Rekursiv regel</dt><dd><math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math></dd></div>
+</dl>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="proof-steps">
+<div><h2>1. Basfall</h2><p>Kontrollera <math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>. Den slutna formeln ger</p><div class="proof-math">
+<math display="block"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>0</mn><mo>=</mo><mn>3</mn><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>
+</div></div>
+<div><h2>2. Induktionsantagande</h2><p>Anta att formeln gäller för ett godtyckligt heltal <math><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>p</mi></mrow></math>
+</div></div>
+<div><h2>3. Induktionssteg</h2><p>Målet är <math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>. Börja med den rekursiva regeln och ersätt sedan <math><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math> med uttrycket från antagandet.</p><div class="proof-math">
+<math display="block"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>p</mi><mo>+</mo><mn>5</mn></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+</div></div>
+<div><h2>4. Slutsats</h2><p>Basfallet och steget visar att <math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math> för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>. □</p></div>
+</div>
+</div></details>
+</section>
+<section class="slide" id="notation" aria-labelledby="notation-title">
+<h1 id="notation-title" tabindex="-1">Samma summa på två sätt</h1>
+<p>Skriv summan term för term eller med summatecknet Σ. Index k anger vilken term vi tittar på, från 1 till n. Uttrycket k(k + 1) ger värdet på den termen.</p>
+<div class="proof-math">
+<math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+</div>
+<p class="task">Vilka två delar får du om en summa går till p + 1 och du bryter ut den sista termen? Skriv på båda sätten.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Den tidigare summan går till p, så dess sista term är p(p + 1). Den nya termen får du genom att sätta k = p + 1.</p><div class="proof-math">
+<math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
+</div>
+</div></details>
+</section>
+<section class="slide" id="summa" aria-labelledby="summa-title">
+<h1 id="summa-title" tabindex="-1">Exempel 2 – summa</h1>
+<p class="task">Visa summaformeln för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. Skriv först den nya termen när <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>.</p>
+<div class="proof-math">
+<math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+</div>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="proof-steps">
+<div><h2>1. Basfall</h2><p>För <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> har vi bara första termen. Båda leden är 2.</p><div class="proof-math">
+<math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>
+</div></div>
+<div><h2>2. Induktionsantagande</h2><p>Anta att formeln gäller när <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi></mrow></math>, där <math><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+</div></div>
+<div><h2>3. Induktionssteg</h2><p>Den utskrivna summan till p får en ny term. Samma uppdelning med summatecken blir</p><div class="proof-math">
+<math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
+</div><p>Använd antagandet på den gamla summan, skriv med gemensam nämnare och faktorisera.</p><div class="proof-math">
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
+</div></div>
+<div><h2>4. Slutsats</h2><p>Det sista uttrycket är formeln för <math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>. Med basfallet är formeln visad för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. □</p></div>
+</div>
+</div></details>
+</section>
+<section class="slide" id="delbarhet" aria-labelledby="delbarhet-title">
+<h1 id="delbarhet-title" tabindex="-1">Exempel 3 – delbarhet</h1>
+<p class="task">Visa med induktion att <math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. Hur kan du få fram uttrycket från induktionsantagandet när n ökar med 1?</p>
+<p><math><mrow><mn>3</mn><mo>∣</mo><mi>x</mi></mrow></math> betyder att x kan skrivas som 3 gånger ett heltal.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="proof-steps">
+<div><h2>1. Basfall</h2><p>Kontrollera <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>. Tre är en multipel av 3.</p><div class="proof-math">
+<math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>·</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>
+</div></div>
+<div><h2>2. Induktionsantagande</h2><p>Anta att <math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> för ett godtyckligt heltal <math><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow></math>. Då finns ett heltal k sådant att</p><div class="proof-math">
+<math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn><mi>k</mi></mrow></math>
+</div></div>
+<div><h2>3. Induktionssteg</h2><p>Skriv om nästa uttryck så att samma del dyker upp. Ersätt den sedan med 3k.</p><div class="proof-math">
+<math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mn>3</mn><mi>k</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>3</mn><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mi>k</mi><mo>)</mo></mrow></math>
+</div><p>Sätt <math><mrow><mi>q</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mi>k</mi></mrow></math>. Eftersom q är ett heltal är <math><mrow><mn>3</mn><mi>q</mi></mrow></math> delbart med 3.</p></div>
+<div><h2>4. Slutsats</h2><p>Därmed är <math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> visat för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. □</p></div>
+</div>
+</div></details>
+</section>
+<section class="slide" id="metodval" aria-labelledby="metodval-title">
+<h1 id="metodval-title" tabindex="-1">Hitta vad du kan återanvända</h1>
+<p class="task">Säg först till en kamrat var induktionsantagandet används i varje typ av bevis.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<dl class="proof-notes">
+<div><dt>Rekursion</dt><dd>Den rekursiva regeln uttrycker aₚ₊₁ med aₚ. Byt ut aₚ mot det antagna uttrycket.</dd></div>
+<div><dt>Summa</dt><dd>Dela upp summan i summan till p och en ny term. Byt ut summan till p mot uttrycket i antagandet.</dd></div>
+<div><dt>Delbarhet</dt><dd>Skriv om nästa uttryck så att delen som är delbar enligt antagandet syns. Faktorisera ut delaren.</dd></div>
+</dl>
+</div></details>
+<p><a href="exempel/">Fler exempel med lösningar</a></p>
+</section>
+<section class="slide" id="arbete" aria-labelledby="arbete-title">
+<h1 id="arbete-title" tabindex="-1">Eget arbete</h1>
+<div class="work">
+<p><a href="https://nokflex.nok.se/13287/lista/13801">Öppna NOKflex</a></p>
+<p class="task"><strong>NOKflex 2401–2413.</strong> Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+<p>På räknestugan fortsätter ni i grupp med uppgifterna 2401–2413. Gå sedan vidare till övningsuppgifterna i Kunskapsmatrisen med kod <strong>Q8LFWX</strong>.</p>
+<p><a href="exempel/">Fler exempel med lösningar</a></p>
+<details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body"><ol>
+<li>Visa första tillåtna fallet.</li>
+<li>Anta påståendet för ett godtyckligt p i området.</li>
+<li>Visa påståendet för p + 1 med hjälp av antagandet.</li>
+<li>Avsluta med var påståendet därmed gäller.</li>
+</ol></div></details>
+<p><a href="../../../planering/#v2027-14">Se datum för veckokollet i planeringen</a></p>
+</div>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+<h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
+<p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
+<ol>
+<li>Vilket basfall använder du för en följd som börjar vid a₀ och för en summa vars första term har index 1?</li>
+<li>Om <math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>, vilket uttryck byter du ut? Vilken ny term tillkommer i <math><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>?</li>
+<li>Uttrycket <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> har skrivits <math><mrow><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>. Hur använder du antagandet, och för vilka n gäller slutsatsen i exempel 3?</li>
+</ol>
+<details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
+<ol>
+<li>Använd n = 0 för följden och n = 1 för summan. Antagandet görs för ett godtyckligt p inom respektive område.</li>
+<li>Ersätt aₚ med formeln för aₚ ur antagandet. Den nya summatermen är (p + 1)(p + 2).</li>
+<li>Ersätt <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> med 3k, där k är ett heltal. Nu är båda termer delbara med 3. Basfallet n = 1 och steget ger resultatet för alla heltal n ≥ 1.</li>
+</ol>
+</div></details>
+</section>
+  </main>
+</body>
+</html>

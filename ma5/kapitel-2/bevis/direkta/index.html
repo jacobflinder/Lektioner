@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direkta bevis · Ma5</title>
+  <link rel="stylesheet" href="../../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../bevis.css">
+  <script defer src="../../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
+  <script defer src="../bevis.js"></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">Bevis</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label>
+      <select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+<h1 id="start-title" tabindex="-1">Direkta bevis</h1>
+<p class="task">Är summan av ett udda och ett jämnt heltal alltid udda? Testa ett exempel med ett negativt tal. Vad visar ditt exempel?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Till exempel är −3 + 8 = 5. Det visar att påståendet stämmer för det valda talparet. För att visa att det alltid gäller behövs ett resonemang för godtyckliga heltal.</p>
+</div></details>
+<h2>Mål</h2>
+<ol>
+<li>Dela upp ett påstående i förutsättning och slutsats.</li>
+<li>Skriv godtyckliga jämna och udda heltal med heltalsparametrar.</li>
+<li>Genomför och avsluta ett direkt bevis.</li>
+</ol>
+</section>
+<section class="slide" id="metod" aria-labelledby="metod-title">
+<h1 id="metod-title" tabindex="-1">Vad gör ett bevis direkt?</h1>
+<p>Ett direkt bevis utgår från en förutsättning och härleder slutsatsen i logiska steg.</p>
+<dl class="proof-notes">
+<div><dt>Förutsättning, P</dt><dd>Det vi får använda som givet.</dd></div>
+<div><dt>Slutsats, Q</dt><dd>Det vi ska visa.</dd></div>
+</dl>
+<div class="proof-math">
+<math display="block"><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>
+</div>
+<p>I det här momentet arbetar vi med direkta bevis, indirekta bevis och induktionsbevis.</p>
+<p class="task">Dela upp påståendet ”Summan av ett udda och ett jämnt heltal är udda” i förutsättning och slutsats.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Förutsättningen är att det ena heltalet är udda och det andra jämnt. Slutsatsen är att summan är udda.</p>
+</div></details>
+</section>
+<section class="slide" id="heltal" aria-labelledby="heltal-title">
+<h1 id="heltal-title" tabindex="-1">Jämna och udda heltal</h1>
+<dl class="proof-notes">
+<div><dt>Jämnt heltal</dt><dd><math><mrow><mn>2</mn><mi>k</mi></mrow></math> där <math><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</dd></div>
+<div><dt>Udda heltal</dt><dd><math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> där <math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</dd></div>
+</dl>
+<p>ℤ är mängden av alla heltal, även noll och negativa tal. Använd olika parametrar när heltalen får väljas oberoende av varandra.</p>
+<p class="task">Skriv −6 och −3 i de två formerna. Vilka parametrar får du?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="proof-math">
+<math display="block"><mrow><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>−</mo><mn>3</mn><mo>=</mo><mn>2</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>
+</div>
+</div></details>
+</section>
+<section class="slide" id="summan" aria-labelledby="summan-title">
+<h1 id="summan-title" tabindex="-1">Exempel 1 – summan av ett jämnt och ett udda tal</h1>
+<p class="task">Visa att summan av ett jämnt och ett udda heltal är udda. Skriv båda talen i allmän form och förenkla summan.</p>
+
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Låt <math><mrow><mn>2</mn><mi>k</mi></mrow></math> vara jämnt och <math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> vara udda, där <math><mrow><mi>k</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>
+</div><p>Sätt <math><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mo>+</mo><mi>n</mi></mrow></math>. Summan av två heltal är ett heltal, så <math><mrow><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo>)</mo><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>
+</div><p>Summan är alltså udda. □</p>
+</div></details>
+</section>
+<section class="slide" id="produkten" aria-labelledby="produkten-title">
+<h1 id="produkten-title" tabindex="-1">Exempel 2 – produkten av två udda heltal</h1>
+<p class="task">Visa att produkten av två udda heltal är udda. Skriv talen med två olika heltalsparametrar.</p>
+
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Låt <math><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> och <math><mrow><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>, där <math><mrow><mi>k</mi><mo>,</mo><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>4</mn><mi>k</mi><mi>m</mi><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><mn>2</mn><mi>k</mi><mi>m</mi><mo>+</mo><mi>k</mi><mo>+</mo><mi>m</mi><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>
+</div><p>Sätt <math><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi><mi>m</mi><mo>+</mo><mi>k</mi><mo>+</mo><mi>m</mi></mrow></math>. Eftersom <math><mrow><mi>k</mi></mrow></math> och <math><mrow><mi>m</mi></mrow></math> är heltal är <math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
+<math display="block"><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>
+</div><p>Produkten är alltså udda. □</p>
+</div></details>
+</section>
+<section class="slide" id="slutsats" aria-labelledby="slutsats-title">
+<h1 id="slutsats-title" tabindex="-1">Från algebra till slutsats</h1>
+<p>Knyt den sista raden till det som skulle visas. I exemplen visar formen 2 gånger ett heltal plus 1 varför resultatet är udda. Avsluta med □ eller skriv ”vilket skulle visas”.</p>
+<p class="task">Förklara för en kamrat varför det behöver stå att m är ett heltal i uttrycket 2m + 1.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Om m kan vara vilket reellt tal som helst kan 2m + 1 exempelvis bli 2 när m = ½. Formen beskriver udda heltal när m är ett heltal.</p>
+</div></details>
+</section>
+<section class="slide" id="arbete" aria-labelledby="arbete-title">
+<h1 id="arbete-title" tabindex="-1">Eget arbete</h1>
+<div class="work">
+<p><a href="https://nokflex.nok.se/13287/lista/13801">Öppna NOKflex</a></p>
+<p class="task"><strong>NOKflex 2301–2311.</strong> Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
+<p>Till nästa lektion, se NOKflex-genomgången om indirekta bevis.</p>
+
+<details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body"><ol>
+<li>Utgå från förutsättningen och härled slutsatsen.</li>
+<li>Skriv jämna och udda heltal som 2k respektive 2k + 1, där k är ett heltal.</li>
+<li>Motivera varför det förenklade uttrycket har rätt form och formulera slutsatsen.</li>
+</ol></div></details>
+<p><a href="../../../planering/#v2027-14">Se datum för veckokollet i planeringen</a></p>
+</div>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+<h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
+<p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
+<ol>
+<li>Vad är förutsättningen och slutsatsen i ”om två heltal är jämna, så är summan jämn”?</li>
+<li>Hur skriver du två godtyckliga jämna heltal?</li>
+<li>Avsluta beviset genom att faktorisera summan och motivera slutsatsen.</li>
+</ol>
+<details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
+<ol>
+<li>Förutsättningen är att båda heltalen är jämna. Slutsatsen är att summan är jämn.</li>
+<li>Skriv 2k och 2m, där k och m är heltal.</li>
+<li>2k + 2m = 2(k + m). Eftersom k + m är ett heltal är summan jämn. □</li>
+</ol>
+</div></details>
+</section>
+  </main>
+</body>
+</html>
