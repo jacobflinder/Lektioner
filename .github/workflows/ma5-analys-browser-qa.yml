@@ -1,0 +1,28 @@
+name: Ma5 derivator och integraler browser QA
+
+on:
+  pull_request:
+    paths:
+      - 'ma5/kapitel-3/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/**'
+      - '.github/workflows/ma5-analys-browser-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ma5/kapitel-3/**'
+      - 'ma4/kapitel-1/trigonometri-och-trianglar/**'
+      - '.github/workflows/ma5-analys-browser-qa.yml'
+
+jobs:
+  analys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/ma5-analys playwright
+      - run: /tmp/ma5-analys/node_modules/.bin/playwright install --with-deps chromium
+      - run: node ma5/kapitel-3/qa/browser.cjs
+        env:
+          NODE_PATH: /tmp/ma5-analys/node_modules

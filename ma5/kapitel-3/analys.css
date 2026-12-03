@@ -1,0 +1,171 @@
+.slide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide > *, .analys-columns > * {
+  min-width: 0;
+}
+
+.slide h1 {
+  overflow-wrap: anywhere;
+}
+
+.analys-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+}
+
+.analys-math {
+  display: grid;
+  justify-items: start;
+  gap: .22rem;
+  min-width: 0;
+}
+
+.analys-math math[display="block"] {
+  margin: 0;
+  font-size: 1.03em;
+}
+
+.analys-notes {
+  display: grid;
+  gap: .5rem;
+}
+
+.analys-notes > div {
+  padding: .45rem .65rem;
+  border-left: 3px solid var(--accent);
+  background: #edf5f1;
+}
+
+.analys-notes dt,
+.analys-table th {
+  font-weight: 700;
+}
+
+.analys-table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 38rem;
+}
+
+.analys-table th,
+.analys-table td {
+  padding: .35rem .55rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.analys-table th {
+  background: var(--accent-light);
+}
+
+.analys-figure {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+
+.analys-figure svg {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  border-radius: .3rem;
+  background: #f4f9f6;
+}
+
+.analys-figure figcaption {
+  font-size: .88em;
+  color: var(--muted);
+}
+
+.analys-figure svg text {
+  fill: var(--ink);
+  font: 16px system-ui, sans-serif;
+}
+
+.analys-figure svg .axis {
+  fill: none;
+  stroke: #536e79;
+}
+
+.analys-figure svg .curve {
+  fill: none;
+  stroke: #145c88;
+  stroke-width: 2.5;
+}
+
+.analys-figure svg .highlight {
+  fill: none;
+  stroke: #a64c27;
+  stroke-width: 2;
+}
+
+.analys-figure svg .marked {
+  fill: #a64c27;
+  stroke: white;
+  stroke-width: 1;
+}
+
+.analys-figure svg .water {
+  fill: #d7ecf2;
+  stroke: #145c88;
+}
+
+.analys-slider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+}
+
+.analys-slider input {
+  flex: 1;
+  min-width: 7rem;
+  accent-color: var(--accent);
+}
+
+.analys-tangent {
+  visibility: hidden;
+}
+
+#ellips:has(details[open]) .analys-tangent {
+  visibility: visible;
+}
+
+@media (min-width: 740px) {
+  .analys-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .analys-math math[display="block"] {
+    font-size: .95em;
+  }
+}
+
+.analys-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  align-items: start;
+}
+
+@media (min-width: 740px) {
+  .analys-example {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: .85rem;
+  }
+
+  .analys-example > figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

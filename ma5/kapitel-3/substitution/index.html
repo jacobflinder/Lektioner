@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrering med substitution · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../analys.css">
+  <script defer src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
+  <script defer src="../analys.js"></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">Derivator och integraler</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label>
+      <select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+<h1 id="start-title" tabindex="-1">Integrering med substitution</h1>
+<p class="task">Titta på faktorerna 2x och e upphöjt till x². Var kan du hitta en inre funktion och dess derivata?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Den inre funktionen är x². Dess derivata är 2x och finns som faktor. Då kan hela integralen skrivas med variabeln u = x².</p>
+</div></details>
+<h2>Mål</h2>
+<ol>
+<li>Välja en inre funktion u och skriva om differentialen.</li>
+<li>Integrera efter variabelbytet och återgå till x där det behövs.</li>
+<li>Byta integrationsgränser när en bestämd integral skrivs i u.</li>
+</ol>
+</section>
+<section class="slide" id="metod" aria-labelledby="metod-title">
+<h1 id="metod-title" tabindex="-1">Kedjeregeln baklänges</h1>
+<p>Sätt f = F′. När vi deriverar en sammansättning multiplicerar vi med den inre derivatan. Samma samband kan läsas baklänges för integrering.</p>
+<div class="analys-math">
+<math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+<math display="block"><mrow><mo>∫</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>
+</div>
+<dl class="analys-notes">
+<div><dt>1. Välj u</dt><dd>Identifiera den inre funktionen u(x).</dd></div>
+<div><dt>2. Skriv om differentialen</dt><dd><math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>. Ersätt hela faktorn u′(x)dx med du.</dd></div>
+<div><dt>3. Integrera i u</dt><dd>Använd u och du i hela integralen. Återgå till x i svaret vid obestämd integral.</dd></div>
+</dl>
+</section>
+<section class="slide" id="exponent" aria-labelledby="exponent-title">
+<h1 id="exponent-title" tabindex="-1">Exempel 1 – en exponentialfunktion</h1>
+<p class="task">Bestäm integralen av 2x gånger e upphöjt till x². Vilka delar byts ut när vi går från x till u?</p>
+
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-columns"><div><div class="analys-math">
+<math display="block"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>
+<math display="block"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>
+</div><p>Ersätt först exponenten med u. Faktorn 2x dx ersätts sedan av du.</p></div><div><div class="analys-math">
+<math display="block"><mrow><mo>∫</mo><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>·</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mi>d</mi><mi>u</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>
+</div></div></div>
+</div></details>
+</section>
+<section class="slide" id="potens" aria-labelledby="potens-title">
+<h1 id="potens-title" tabindex="-1">Exempel 2 – en potens (5074)</h1>
+<p class="task">Bestäm integralen av (2x + 3) gånger (x² + 3x)³. Markera den inre funktionen och den faktor som hör till differentialen.</p>
+
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-columns"><div><div class="analys-math">
+<math display="block"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>
+<math display="block"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
+</div></div><div><div class="analys-math">
+<math display="block"><mrow><mo>∫</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><msup><mo>)</mo><mrow><mn>3</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mo>∫</mo><msup><mi>u</mi><mrow><mn>3</mn></mrow></msup><mi>d</mi><mi>u</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><msup><mo>)</mo><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>
+</div></div></div>
+</div></details>
+</section>
+<section class="slide" id="granser" aria-labelledby="granser-title">
+<h1 id="granser-title" tabindex="-1">Byt även gränserna</h1>
+<p>I en bestämd integral kan du fortsätta hela vägen i u genom att beräkna u vid båda x-gränserna. Alternativt bestämmer du en primitiv funktion i u, skriver tillbaka den i x och använder de ursprungliga x-gränserna.</p>
+<div class="analys-math">
+<math display="block"><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>u</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>u</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo><mi>d</mi><mi>u</mi></mrow></math>
+</div>
+<p class="task">Om u(x) = 1 + x² och x går från 0 till 1, vilka blir ändpunkternas värden i u?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mi>u</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>0</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mi>u</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn></mrow></math>
+</div>
+</div></details>
+</section>
+<section class="slide" id="bestamd" aria-labelledby="bestamd-title">
+<h1 id="bestamd-title" tabindex="-1">Exempel 3 – en bestämd integral (5075 c)</h1>
+<p class="task">Bestäm den bestämda integralen nedan. Gör variabelbytet och skriv de nya gränserna innan du integrerar.</p>
+<div class="analys-math">
+<math display="block"><mrow><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mn>2</mn><mi>x</mi><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mi>d</mi><mi>x</mi></mrow></math>
+</div>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-columns"><div><div class="analys-math">
+<math display="block"><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>
+<math display="block"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mi>u</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>0</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mi>u</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn></mrow></math>
+</div><p>När integralen skrivs i u använder vi 1 och 2 som gränser.</p></div><div><div class="analys-math">
+<math display="block"><mrow><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mn>2</mn><mi>x</mi><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msqrt><mrow><mi>u</mi></mrow></msqrt><mi>d</mi><mi>u</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><msubsup><mrow><mo>[</mo><mrow><mfrac><mrow><mn>2</mn><msup><mi>u</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><msup><mn>2</mn><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><msup><mn>1</mn><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
+</div></div></div>
+</div></details>
+</section>
+<section class="slide" id="atergang" aria-labelledby="atergang-title">
+<h1 id="atergang-title" tabindex="-1">Samma integral med x-gränser</h1>
+<p class="task">I exempel 3 kan du i stället återgå till x innan du sätter in gränserna. Vad måste du skriva om då?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mi>u</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
+<math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><msup><mo>)</mo><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
+<math display="block"><mrow><msubsup><mrow><mo>[</mo><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><msup><mo>)</mo><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
+</div><p>Den primitiva funktionen är nu skriven i x. Därför använder vi x = 0 och x = 1.</p>
+</div></details>
+</section>
+<section class="slide" id="arbete" aria-labelledby="arbete-title">
+<h1 id="arbete-title" tabindex="-1">Eget arbete</h1>
+<div class="work">
+<p><a href="https://teams.microsoft.com/">Öppna Teams</a></p>
+<p class="task">Teams → Filer → Kursmaterial → Integrering med substitution. Lös 5074–5079.</p>
+<p>Inför det parvisa veckokollet, välj uppgifter ni arbetat med. Lös dem, jämför lösningarna och ge varandra återkoppling.</p>
+<p><a href="https://youtu.be/XbCRlnWnDwk">Variabelsubstitution i integraler</a> · <a href="https://youtu.be/Yn2OH9a6_bs">Integrering med substitutionsmetoden</a></p>
+<details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body">
+<ol>
+<li>Hitta u och kontrollera att den inre derivatan passar som faktor.</li>
+<li>Skriv om hela integralen med u och du.</li>
+<li>Vid obestämd integral, återgå till x. Vid bestämd integral, matcha gränserna med variabeln.</li>
+</ol>
+</div></details>
+<p><a href="../../planering/#v2027-16">Se datum för veckokollet i planeringen</a></p>
+</div>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+<h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
+<p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
+<ol>
+<li>I produkten 3x²(1 + x³)⁴, vad väljer du som u och vad blir du?</li>
+<li>Bestäm en primitiv funktion till produkten och kontrollera den genom derivering.</li>
+<li>Om x går från 0 till 2 i samma integral, vilka blir gränserna i u?</li>
+</ol>
+<details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
+<ol>
+<li>u = 1 + x³, så du = 3x² dx.</li>
+<li>En primitiv funktion är (1 + x³)⁵/5. Kedjeregeln ger tillbaka 3x²(1 + x³)⁴.</li>
+<li>u(0) = 1 och u(2) = 9.</li>
+</ol>
+</div></details>
+</section>
+  </main>
+</body>
+</html>
