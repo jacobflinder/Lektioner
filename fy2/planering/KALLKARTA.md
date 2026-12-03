@@ -17,3 +17,6 @@ Planens kalender ger **veckonummer, inte bekräftade lektionsdatum**. Panelen f�
 
 Källfilmens länkar är förberedelse för läraren om inte planeringen anger något annat; planeringssidan länkar eleverna till befintliga webblektioner. Kapitel 1–2:s ännu opublicerade lektionsmaterial hänvisas till Teams utan påhittad Teams-URL.
 
+
+## Lärarbeslut 2026-12-03
+Vecka 49: Laddade partiklar i magnetfält före Jordens magnetfält. Respektive läxa, sidhänvisning och undantag följer lektionen. Inga andra veckor ändras.
