@@ -1,0 +1,257 @@
+(() => {
+  'use strict';
+
+  const number = value => '<mn>' + value + '</mn>';
+  const op = value => '<mo>' + value + '</mo>';
+  const variable = value => '<mi>' + value + '</mi>';
+  const unit = value => '<mi mathvariant="normal">' + value + '</mi>';
+  const power = (base, exponent) => '<msup>' + base + '<mrow>' + exponent + '</mrow></msup>';
+  const ten = exponent => power(number(10), exponent < 0 ? op('−') + number(-exponent) : number(exponent));
+  const exponentDifference = power(number(10), number(6) + op('−') + number(3));
+  const frac = (top, bottom) => '<mfrac><mrow>' + top + '</mrow><mrow>' + bottom + '</mrow></mfrac>';
+  const math = content => '<div class="si-math"><math display="block"><mrow>' + content + '</mrow></math></div>';
+  const smallMath = content => '<math><mrow>' + content + '</mrow></math>';
+  const eq = (...terms) => math(terms.join(op('=')));
+  const product = (...terms) => terms.join(op('·'));
+  const space = '<mspace width=".24em"></mspace>';
+  const measure = (value, units) => number(value) + space + units;
+  const speedUnit = frac(unit('m'), unit('s'));
+  const metres = value => measure(value, unit('m'));
+
+  const units = [
+    ['Längd', 'meter', 'm'],
+    ['Massa', 'kilogram', 'kg'],
+    ['Tid', 'sekund', 's'],
+    ['Elektrisk ström', 'ampere', 'A'],
+    ['Temperatur', 'kelvin', 'K'],
+    ['Substansmängd', 'mol', 'mol'],
+    ['Ljusstyrka', 'candela', 'cd']
+  ];
+  const prefixes = [
+    ['peta', 'P', 15], ['tera', 'T', 12], ['giga', 'G', 9], ['mega', 'M', 6],
+    ['kilo', 'k', 3], ['hekto', 'h', 2], ['deka', 'da', 1], ['Utan prefix', '—', 0],
+    ['deci', 'd', -1], ['centi', 'c', -2], ['milli', 'm', -3], ['mikro', 'µ', -6],
+    ['nano', 'n', -9], ['piko', 'p', -12], ['femto', 'f', -15], ['atto', 'a', -18]
+  ];
+  const prefixTable = list => table(['Prefix', 'Symbol', 'Faktor'],
+    list.map(([name, symbol, exponent]) => [name, symbol, smallMath(ten(exponent))])
+  );
+
+  function table(headings, rows) {
+    return '<table class="unit-table"><thead><tr>' +
+      headings.map(heading => '<th scope="col">' + heading + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      rows.map(([heading, ...cells]) => '<tr><th scope="row">' + heading + '</th>' +
+        cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  const modelShapes = {
+    length: ['Längd', 'En sträcka som är 1 dm lång', 'M56 96H224 M56 86v20m168-20v20', '1 dm', '10 cm'],
+    area: ['Area', 'En kvadrat med sidan 1 dm', 'M86 29h108v108H86z', '1 dm²', '10 cm · 10 cm = 100 cm²'],
+    volume: ['Volym', 'En kub med kanten 1 dm', 'M73 53h104v90H73z M73 53l33-24h104v90l-33 24 M177 53l33-24', '1 dm³', '10 cm · 10 cm · 10 cm = 1 000 cm³']
+  };
+
+  const modelView = `<div class="panel si-model" id="dimension-model" role="group" aria-label="Omvandla längd, area eller volym">
+    <div class="mode-selectors" role="group" aria-label="Välj storhet">
+      <button type="button" data-shape="length" aria-pressed="true">Längd</button>
+      <button type="button" data-shape="area" aria-pressed="false">Area</button>
+      <button type="button" data-shape="volume" aria-pressed="false">Volym</button>
+    </div>
+    <figure>
+      <svg viewBox="0 0 280 172" role="img" aria-labelledby="dimension-title">
+        <title id="dimension-title">En sträcka som är 1 dm lång</title>
+        <g fill="#e1f3f5" stroke="#146b7b" stroke-width="3" stroke-linejoin="round"><path d="M56 96H224 M56 86v20m168-20v20"/></g>
+        <text x="140" y="165" text-anchor="middle" fill="#173b48" font-family="system-ui" font-size="16">1 dm</text>
+      </svg>
+      <figcaption>Tänk först. Omvandla <strong data-given>1 dm</strong> till motsvarande enhet med centimeter.</figcaption>
+    </figure>
+    <button class="primary" type="button" data-check-dimension>Visa omvandlingen</button>
+    <output aria-live="polite"></output>
+  </div>`;
+
+  const goals = [
+    'Skilja mellan storhet, mätetal och enhet och förklara hur en härledd enhet bildas.',
+    'Skriva mätvärden med grundpotensform eller prefix och ange antalet värdesiffror.',
+    'Omvandla till passande enheter och beräkna en sträcka med hastighet och tid.'
+  ];
+  const data = {
+    title: 'SI-systemet',
+    subject: 'Fysik nivå 1b',
+    chapter: 'Kapitel 2 · Fysikens grunder',
+    source: '',
+    pages: [
+      {
+        title: 'Mått som går att jämföra',
+        label: 'Start och mål',
+        body: `<p>Ta fram fysikboken. Tänk enskilt och skriv på papper.</p>
+          <div class="question">Hur mycket är ${smallMath(ten(3))} som vanligt tal? Vad betyder en negativ exponent i ${smallMath(ten(-3))}?</div>
+          <h2>Efter lektionen kan du</h2><ol>${goals.map(goal => '<li>' + goal + '</li>').join('')}</ol>`,
+        steps: [`<p>${smallMath(ten(3))} är tusen. ${smallMath(ten(-3))} är en tusendel. Jämför hur en tiopotens kan beskriva både stora och små mätetal.</p>`]
+      },
+      {
+        title: 'Sju grundenheter',
+        label: 'SI-systemet',
+        body: `<p>SI är ett internationellt enhetssystem som infördes 1960. Det ger oss gemensamma mått för att beskriva och jämföra mätningar.</p>
+          <h2>Härledda enheter</h2>
+          <p>En area bygger på två längder och mäts i m². En volym bygger på tre längder och mäts i m³. Hastighet är sträcka delad med tid.</p>
+          ${eq(variable('v'), frac(variable('s'), variable('t')))}
+          <p><i>s</i> står här för sträcka och <i>t</i> för tid. Symbolen s efter ett mätetal betyder sekunder. Hastighetens enhet bildas av meter och sekund.</p>
+          ${math(speedUnit)}
+          <p>Kelvin är grundenheten för temperatur. I vardagen används ofta grader Celsius.</p>`,
+        side: table(['Storhet', 'Grundenhet', 'Symbol'], units)
+      },
+      {
+        title: 'Prefix visar en faktor',
+        label: 'Stora och små tal',
+        body: `<p>Ett prefix skrivs framför enheten och motsvarar en tiopotens. Upphöjt till noll ger faktorn ett, alltså enheten utan prefix.</p>
+          <p>Skilj mellan stora och små bokstäver. M står för mega och m framför en enhet står för milli. I ms är m ett prefix. I m/s är m enheten meter.</p>
+          <div class="question">Säg högt hur du läser beteckningen Mm/s. Vilket tecken är prefixet?</div>`,
+        side: prefixTable(prefixes.filter(([, , exponent]) => [9, 6, 3, 0, -3, -6, -9].includes(exponent))) +
+          `<details class="reference"><summary>Fler prefix</summary>${prefixTable(prefixes.filter(([, , exponent]) => ![9, 6, 3, 0, -3, -6, -9].includes(exponent)))}</details>`,
+        steps: ['<p>Megameter per sekund. M är prefixet mega och m är enheten meter.</p>']
+      },
+      {
+        title: 'Hur långt hinner ljuset?',
+        label: 'Räkna med SI-enheter',
+        body: `<div class="question">Hur långt hinner ljuset på 0,10 ms om hastigheten är 300 Mm/s?</div>
+          <p>Räkna på papper. Byt ut milli och mega mot tiopotenser, skriv sambandet för sträckan och jämför sedan mellanleden i par.</p>
+          ${eq(variable('s'), product(variable('v'), variable('t')))}`,
+        side: `<figure class="panel light-route">
+          <div class="route" aria-hidden="true"><span>Start</span><span class="beam"></span><span>Slut</span></div>
+          <figcaption>Ljusets väg under tidsintervallet. Figuren är schematisk.</figcaption>
+        </figure>`,
+        steps: [
+          `<div class="calculation">
+            ${eq(variable('t'), measure('0,10', unit('ms')), product(number('0,10'), ten(-3)) + space + unit('s'))}
+            ${eq(variable('v'), measure(300, frac(unit('Mm'), unit('s'))), product(number(300), ten(6)) + space + speedUnit)}
+          </div>`,
+          `<div class="calculation">
+            ${eq(variable('s'), product(variable('v'), variable('t')))}
+            ${math(op('=') + product(number(300), ten(6), number('0,10'), ten(-3)) + space + unit('m'))}
+            ${math(op('=') + product(number(300), number('0,10'), ten(6), ten(-3)) + space + unit('m'))}
+            ${math(op('=') + product(number(30), exponentDifference) + space + unit('m'))}
+            ${math(op('=') + product(number(30), ten(3)) + space + unit('m'))}
+            ${math(op('=') + metres('30 000') + op('=') + measure(30, unit('km')))}
+          </div><p>Sekunderna förkortas bort i hastighet gånger tid. Ljuset hinner 30 km.</p>`
+        ]
+      },
+      {
+        title: 'Vilken fysik beskriver rörelsen?',
+        label: 'Fysikens modeller',
+        body: `<p>Storlek och fart hjälper oss att välja modell. Klassisk fysik beskriver till exempel en boll som rullar. När farter närmar sig ljusets fart behövs relativitetsteori. På atomär och subatomär skala behövs kvantfysik.</p>
+          <p>Aristoteles studerade rörelse. Galilei och Newton utvecklade den klassiska beskrivningen. Einstein presenterade den speciella relativitetsteorin 1905.</p>
+          <div class="question">Var i tabellen hör en rullande boll hemma? Motivera med två egenskaper.</div>`,
+        side: table(['Fart och storlek', 'Mycket litet', 'Större föremål'], [
+          ['Långt under ljusfarten', 'Kvantfysik', 'Klassisk fysik'],
+          ['Nära ljusfarten', 'Relativistisk kvantfysik', 'Relativitetsteori']
+        ]),
+        steps: ['<p>En boll är ett större föremål med en fart långt under ljusets. Klassisk fysik ger en fungerande modell för dess rörelse.</p>']
+      },
+      {
+        title: 'Storhet, mätetal och enhet',
+        label: 'Läs ett mätvärde',
+        body: `<p>En fysikalisk storhet är något vi kan mäta, till exempel längd eller tid. Ett mätvärde för en längd kan skrivas så här.</p>
+          ${eq(variable('ℓ'), metres(3))}
+          <dl class="math-labels">
+            <div><dt>ℓ</dt><dd>Storhet</dd></div><div><dt>3</dt><dd>Mätetal</dd></div><div><dt>m</dt><dd>Enhet</dd></div>
+          </dl>
+          <p>Ledande nollor visar talets storleksordning. I de här decimaltalen räknar vi värdesiffrorna från den första siffran som är skild från noll. En nolla sist kan visa hur noggrant vi mätt.</p>
+          <div class="question">Hur många värdesiffror har 0,0052 g, 0,00520 g och 0,00502 g? Stryk under de siffror som räknas.</div>`,
+        steps: [`<ul>
+          <li>0,00<strong>52</strong> g har två värdesiffror.</li>
+          <li>0,00<strong>520</strong> g har tre värdesiffror. Den sista nollan visar en mer finfördelad avläsning än i 0,0052 g.</li>
+          <li>0,00<strong>502</strong> g har tre värdesiffror. Nollan mellan 5 och 2 räknas.</li>
+        </ul>`]
+      },
+      {
+        title: 'Grundpotensform och prefix',
+        label: 'Samma värde på olika sätt',
+        body: `<p>På grundpotensform skriver vi ett positivt mätetal som ett tal från 1 upp till 10, multiplicerat med en tiopotens. Behåll enheten i varje led.</p>
+          <div class="question">Skriv 0,0052 g och 1 500 m på grundpotensform. Skriv sedan båda mätvärdena med ett passande prefix.</div>
+          <p>Flytta decimaltecknet så att det står efter den första siffran som är skild från noll. Bestäm sedan hur tiopotensen ska kompensera för flytten.</p>`,
+        steps: [
+          `<p>Tre steg åt höger gör faktorn tusen gånger större. Multiplicera därför med en tusendel. Prefixet milli betyder en tusendel.</p>
+          ${eq(measure('0,0052', unit('g')), product(number('5,2'), ten(-3)) + space + unit('g'), measure('5,2', unit('mg')))}`,
+          `<p>Tre steg åt vänster gör faktorn tusen gånger mindre. Multiplicera därför med tusen. Prefixet kilo betyder tusen.</p>
+          ${eq(metres('1 500'), product(number('1,5'), ten(3)) + space + unit('m'), measure('1,5', unit('km')))}`
+        ]
+      },
+      {
+        title: 'Från längd till area och volym',
+        label: 'Inför bokarbetet',
+        body: `<p>En decimeter är tio centimeter. Tänk dig först en sträcka, sedan en kvadrat med samma sida och till sist en kub med samma kant.</p>
+          <p class="question">Hur förändras omvandlingen när du behöver räkna i två eller tre riktningar? Skriv först vad du tror och kontrollera sedan.</p>
+          <p>En liter är samma volym som en kub med kanten en decimeter.</p>`,
+        side: modelView,
+        teacher: 'Låt eleverna jämföra faktorn 10 med 100 och 1 000. Be dem peka ut hur många riktningar de räknar i.'
+      },
+      {
+        title: 'Stora och små tal i Socrative',
+        label: 'Gemensam övning',
+        body: `<p><strong>Fy1 · 201. Stora och små tal samt SI-enheter</strong></p>
+          <p>Aktivitetskod <strong>SOC-32254388</strong>. När läraren har startat aktiviteten, öppna <a href="https://b.socrative.com/login/student/">Socrative för elever</a> och ange rum <strong>LRJ</strong>.</p>
+          <ol><li>Försök själv och skriv din motivering.</li><li>Jämför med en kamrat om ni tänker olika.</li><li>Efteråt går vi igenom frågor där svaren skiljer sig. Visa hur ni läste prefixet och hur enheten följde med.</li></ol>`
+      },
+      {
+        title: 'Arbeta i boken',
+        label: 'Fysikens grunder',
+        body: `<p>Läs s. 18–23. Gör <strong>alla uppgifter 201–207</strong> på s. 23. Börja med 201–202 om enhetsomvandlingar och gå sedan vidare till 203–207. Gör klart resten hemma till tisdag.</p>
+          <p>Inför nästa lektion kan du se <a href="https://youtu.be/7h5fS8NQA8Y">genomgången om densitet</a>.</p>
+          <details class="reference" id="work-summary"><summary>Visa eller dölj sammanfattningen</summary><ul>
+            <li>Ett mätvärde behöver både mätetal och enhet.</li>
+            <li>Byt prefixet mot dess tiopotens och låt enheten följa med i beräkningen.</li>
+            <li>För area och volym används längdens omvandlingsfaktor i två respektive tre riktningar.</li>
+            <li>Vid konstant hastighet får vi sträckan genom s = v · t.</li>
+          </ul></details>`
+      },
+      {
+        title: 'Vad kan du visa på egen hand?',
+        label: 'Individuell avstämning',
+        body: `<p>Svara enskilt på papper. Visa mellanleden i den sista uppgiften.</p>
+          <ol>
+            <li>Peka ut storhet, mätetal och enhet i ℓ = 3 m. Vilka grundenheter bildar m/s?</li>
+            <li>Skriv 0,00520 g på grundpotensform och med ett prefix. Hur många värdesiffror har mätvärdet?</li>
+            <li>En vagn håller farten 2,0 m/s i 250 ms. Hur långt rör den sig?</li>
+          </ol>`,
+        steps: [
+          '<p>ℓ betecknar längden, 3 är mätetalet och m är enheten meter. Meter och sekund bildar m/s.</p>',
+          `<p>Tre värdesiffror. Behåll den avslutande nollan i båda skrivsätten.</p>
+          ${eq(measure('0,00520', unit('g')), product(number('5,20'), ten(-3)) + space + unit('g'), measure('5,20', unit('mg')))}`,
+          `<div class="calculation">
+            ${eq(variable('t'), measure(250, unit('ms')), product(number(250), ten(-3)) + space + unit('s'), measure('0,250', unit('s')))}
+            ${eq(variable('s'), product(variable('v'), variable('t')), product(measure('2,0', speedUnit), measure('0,250', unit('s'))), metres('0,50'))}
+          </div><p>Vagnen rör sig 0,50 m.</p>`
+        ]
+      }
+    ]
+  };
+
+  document.querySelector('#lesson-data').textContent = JSON.stringify(data);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const model = document.querySelector('#dimension-model');
+    const buttons = Array.from(model.querySelectorAll('[data-shape]'));
+    const output = model.querySelector('output');
+    const check = model.querySelector('[data-check-dimension]');
+    let shape = 'length';
+
+    function choose(nextShape) {
+      shape = nextShape;
+      const [, title, path, given] = modelShapes[shape];
+      model.querySelector('svg title').textContent = title;
+      model.querySelector('svg path').setAttribute('d', path);
+      model.querySelector('[data-given]').textContent = given;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shape === shape)));
+      output.textContent = '';
+    }
+
+    buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.shape)));
+    check.addEventListener('click', () => { output.textContent = modelShapes[shape][3] + ' = ' + modelShapes[shape][4]; });
+    model.closest('.slide').addEventListener('lesson:reset', () => choose('length'));
+
+    const work = document.querySelector('#work-summary');
+    work.closest('.slide').addEventListener('lesson:reset', () => { work.open = false; });
+    const extraPrefixes = document.querySelector('#bild-3 details');
+    extraPrefixes.closest('.slide').addEventListener('lesson:reset', () => { extraPrefixes.open = false; });
+  });
+})();
