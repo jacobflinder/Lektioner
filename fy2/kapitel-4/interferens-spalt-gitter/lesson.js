@@ -141,5 +141,12 @@
  initReveals();
  initSimulation();
  document.getElementById('resetAll').addEventListener('click', reset);
+ function openLinkedSlide(){
+  const id=location.hash.slice(1);
+  const target=slides.findIndex(s=>s.id && s.id===id);
+  if(target>=0)go(target);
+ }
  go(0);
+ openLinkedSlide();
+ window.addEventListener('hashchange',openLinkedSlide);
 })();

@@ -76,7 +76,7 @@
     <h3>Diffraktion – en öppning</h3>
     <p>Enligt <strong>Huygens princip</strong> sprider sig vågen vidare från en öppning, ungefär som från nya vågkällor.</p>
     <h3>Interferens – två öppningar</h3>
-    <p>Vågorna från de två spalterna läggs ihop enligt <strong>superpositionsprincipen</strong>. Ljust och mörkt uppstår på olika platser.</p>
+    <p>Vågorna från de två spalterna läggs ihop enligt <strong>superpositionsprincipen</strong>. I fas förstärker de varandra. Vid motsatt fas kan de släcka ut varandra helt om amplituderna är lika. Ljust och mörkt uppstår på olika platser.</p>
     <div class="question"><p>Vilken företeelse förklarar spridningen efter <em>en</em> spalt? Vilken förklarar de omväxlande ljusa och mörka banden efter <em>två</em> spalter?</p></div>
     <button class="reveal" aria-expanded="false">Visa skillnaden</button>
     <div class="answer" hidden><p><strong>Diffraktion</strong> efter öppningen. <strong>Interferens</strong> när vågorna från båda öppningarna samverkar.</p></div>
@@ -106,42 +106,14 @@
   </div>
  </section>
 
- <section class="slide" data-title="Youngs dubbelspalt">
+ <section class="slide" id="gitterekvation" data-title="Youngs dubbelspalt">
   <div class="eyebrow">04 · Youngs dubbelspalt, 1801</div>
   <h2>Var ligger de ljusa banden?</h2>
-  <div class="two">
-   <div>
-    <p>De två spalterna fungerar som vågkällor med samma frekvens och fast fasförhållande.</p>
-    <p><span class="badge">Definitioner</span> <span class="mathvar">d</span> är <strong>avståndet mellan spalternas mittpunkter</strong>, α<sub>k</sub> avlänkningsvinkeln från centralriktningen, <span class="mathvar">k</span> ordningsnumret och λ våglängden.</p>
-    <div class="panel">
-     <div class="step">Vägskillnad mot en avlägsen punkt</div>
-     <div class="formula">Δs ≈ d sin α<sub>k</sub></div>
-     <div class="step">Ljusmaximum när Δs = kλ</div>
-     <div class="formula big"><strong>d sin α<sub>k</sub> = kλ</strong></div>
-     <p class="note"><span class="mathvar">k</span> = 0 ger centralmax. På båda sidor finns maxima av ordning 1, 2, 3, … när de är möjliga.</p>
-    </div>
-    <div class="question"><p>Varför är det ljust rakt fram, vid centralmax?</p></div>
-    <button class="reveal" aria-expanded="false">Visa förklaringen</button>
-    <div class="answer" hidden>Vägskillnaden är 0. Vågorna anländer i fas och förstärker varandra (k = 0).</div>
-   </div>
-   <div class="figure">
-    <svg viewBox="0 0 660 298" role="img" aria-labelledby="youngTitle youngDesc">
-     <title id="youngTitle">Dubbelspalt med centralmax, första och andra ordningens maxima</title>
-     <desc id="youngDesc">Två spalter till vänster, en skärm till höger. Centralmax rakt fram, första och andra ordningens maxima symmetriskt. Avlänkningsvinkeln alfa mäts från centralriktningen.</desc>
-     <path d="M120 32V109 M120 130V176 M120 197V276" stroke="#263f47" stroke-width="11" fill="none"/>
-     <path d="M120 120L575 68 M120 120L575 147 M120 188L575 147 M120 188L575 234" stroke="#cf7b24" stroke-width="2.2" fill="none" opacity=".82"/>
-     <path d="M118 154H576" stroke="#5e7884" stroke-width="1.7" stroke-dasharray="6 5"/>
-     <path d="M575 28V278" stroke="#435e67" stroke-width="7"/>
-     <g fill="#e2a72c"><circle cx="575" cy="45" r="8"/><circle cx="575" cy="95" r="8"/><circle cx="575" cy="154" r="10"/><circle cx="575" cy="213" r="8"/><circle cx="575" cy="263" r="8"/></g>
-     <path d="M95 120h-13v68h13" stroke="#147d8d" stroke-width="2" fill="none"/>
-     <path d="M156 154A38 38 0 0 0 155 145" stroke="#147d8d" stroke-width="3" fill="none"/>
-     <text x="58" y="160" font-size="18">d</text><text x="173" y="146" font-size="18">α₁</text>
-     <text x="590" y="49">k=2</text><text x="590" y="99">k=1</text>
-     <text x="589" y="158">k=0</text><text x="590" y="217">k=1</text><text x="590" y="266">k=2</text>
-    </svg>
-    <p class="caption">Principskiss: α mäts mot riktningen för centralmax, inte mot själva spalten.</p>
-   </div>
-  </div>
+  <div class="question"><p>Varför är det ljust rakt fram, vid centralmax? Förklara med vägskillnaden.</p></div>
+  <button class="reveal" aria-expanded="false">Visa förklaringen</button>
+  <div class="answer" hidden>Vägskillnaden är 0. Vågorna anländer i fas och förstärker varandra (k = 0).</div>
+  <div class="review-layout"><!-- review:gitterekvation --><p>Vid vinkelrätt infall är vågorna i fas vid spalterna. d är avståndet mellan spalternas mittpunkter, αₖ vinkeln från centralriktningen, k ordningen och λ våglängden.</p><div class="review-math"><math display="block"><mrow><mi>sin</mi><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>s</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mo>Δ</mo><mi>s</mi><mo>≈</mo><mi>d</mi><mi>sin</mi><msub><mi>α</mi><mi>k</mi></msub></mrow></math></div><p>Vågorna förstärker varandra när vägskillnaden är ett helt antal våglängder.</p><div class="review-math"><math display="block"><mrow><mo>Δ</mo><mi>s</mi><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math><math display="block"><mrow><mi>d</mi><mi>sin</mi><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math></div><p>k = 0 ger centralmax. Vid samma k och d ger större λ större vinkel; vid samma k och λ ger större d mindre vinkel.</p><figure class="review-figure"><svg viewBox="0 0 360 245" role="img" aria-label="Två spalter A och B med avstånd d. Parallella strålar går snett uppåt. En vinkelrät hjälplinje från A träffar strålen från B i C. Sträckan BC är vägskillnaden delta s."><g stroke-width="2.1" fill="none" stroke="#516c78"><path d="M66 70V202" stroke-dasharray="4 4"/><path d="M48 70H40V202H48"/><path d="M66 202H222" stroke-dasharray="5 5"/><path d="M66 70L123.16 169" stroke-dasharray="5 4"/></g><g stroke="#08796d" stroke-width="2.8" fill="none"><path d="M66 70L176.85 6"/><path d="M66 202L326 51.89"/></g><path d="M66 202L123.16 169" stroke="#bb681c" stroke-width="4"/><path d="M118.16 160.34L126.82 155.34L131.82 164" stroke="#516c78" stroke-width="1.5" fill="none"/><path d="M103 202A37 37 0 0 0 98.04 183.5" stroke="#08796d" stroke-width="2" fill="none"/><path d="M66 96A26 26 0 0 0 79 92.52" stroke="#08796d" stroke-width="2" fill="none"/><g fill="#173149"><circle cx="66" cy="70" r="4"/><circle cx="66" cy="202" r="4"/><circle cx="123.16" cy="169" r="3"/><g font-family="system-ui,sans-serif" font-size="13"><text x="54" y="58">A</text><text x="54" y="222">B</text><text x="128" y="184">C</text><text x="24" y="140">d</text><text x="104" y="194">αₖ</text><text x="79" y="110">αₖ</text><text x="74" y="179" fill="#9b4f12">Δs</text><text x="216" y="218">centralriktning</text><text x="194" y="61">mot ett maximum</text></g></g></svg><figcaption>För en avlägsen skärm kan strålarna betraktas som parallella. Hjälplinjen AC är vinkelrät mot strålarna; BC är vägskillnaden Δs.</figcaption></figure><!-- /review:gitterekvation --></div>
+  <p class="note">På båda sidor finns maxima av ordning 1, 2, 3, … när de är möjliga.</p>
  </section>
 
  <section class="slide" data-title="Gitter, färg och maxima">
@@ -180,38 +152,14 @@
   </div>
  </section>
 
- <section class="slide" data-title="Från gitter till skärm">
+ <section class="slide" id="gitter-skarm" data-title="Från gitter till skärm">
   <div class="eyebrow">06 · Räkna med gitter</div>
   <h2>Gitterkonstant och avstånd på skärmen</h2>
-  <div class="two">
-   <div>
-    <h3>Från spalter per millimeter till meter per spalt</h3>
-    <div class="formula">d = <span style="display:inline-block;text-align:center;vertical-align:middle"><span style="display:block;border-bottom:1px solid;padding:0 6px">10<sup>−3</sup> m</span><span style="display:block">antal spalter per mm</span></span></div>
-    <p class="note">d är <strong>avståndet mellan spalterna</strong>, inte spaltöppningens bredd.</p>
-    <h3>Från vinkel till skärmläge</h3>
-    <div class="formula big">tan α<sub>k</sub> = x<sub>k</sub> / L</div>
-    <div class="formula">x<sub>k</sub> = L tan α<sub>k</sub></div>
-    <p><span class="mathvar">L</span>: avståndet gitter–skärm. <span class="mathvar">x<sub>k</sub></span>: avståndet från centralmax till det eftersökta maximumet.</p>
-    <div class="question"><p>Varför använder vi <strong>sinus</strong> för gitterekvationen och <strong>tangens</strong> för skärmavståndet?</p></div>
-    <button class="reveal" aria-expanded="false">Visa sambandet</button>
-    <div class="answer" hidden>Gitterekvationen kommer från vägskillnaden d sin α. I den rätvinkliga triangeln på skärmen är tan α = motstående katet / närliggande katet = x / L.</div>
-   </div>
-   <div class="figure">
-    <svg viewBox="0 0 640 300" role="img" aria-labelledby="geoTitle geoDesc">
-     <title id="geoTitle">Rätvinklig triangel mellan gitter, centralmax och första ordningens maximum</title>
-     <desc id="geoDesc">Ett gitter till vänster, en skärm till höger på avstånd L. Strålen till ett maximum bildar vinkeln alfa med centralriktningen. Höjden x är motstående katet.</desc>
-     <path d="M82 34V267M522 32V266" stroke="#586f78" stroke-width="9"/>
-     <path d="M85 227H521" class="axis dashed"/><path d="M85 227L522 62" class="ray"/>
-     <path d="M503 227v-21h19" fill="none" stroke="#526d77" stroke-width="2"/>
-     <path d="M126 227A43 43 0 0 0 122 210" fill="none" stroke="#147e8e" stroke-width="3"/>
-     <path d="M543 65h18V225h-18" fill="none" stroke="#147e8e" stroke-width="2"/>
-     <path d="M85 265H522" stroke="#8ba9ae" stroke-width="1.6"/>
-     <text x="120" y="207" font-size="20">αₖ</text><text x="315" y="290" font-size="20">L</text>
-     <text x="573" y="148" font-size="21">xₖ</text><text x="35" y="284">Gitter</text><text x="488" y="22">Skärm</text>
-     <circle cx="522" cy="227" r="7" fill="#bdad9e"/><circle cx="522" cy="62" r="8" fill="#e2a72c"/>
-    </svg>
-   </div>
-  </div>
+  <div class="review-layout"><!-- review:gitter-skarm --><p>Om antalet spalter per millimeter är känt, delas längden 1 mm med antalet spalter:</p><div class="review-math"><math display="block"><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mtext>m</mtext></mrow><mrow><mtext>spalter per mm</mtext></mrow></mfrac></mrow></math></div><p>Beräkna därefter vinkeln med gitterekvationen. I den rätvinkliga triangeln är xₖ motstående katet och L närliggande katet.</p><div class="review-math"><math display="block"><mrow><mi>tan</mi><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>k</mi></msub></mrow><mrow><mi>L</mi></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>L</mi><mi>tan</mi><msub><mi>α</mi><mi>k</mi></msub></mrow></math></div><figure class="review-figure"><svg viewBox="0 0 360 205" role="img" aria-label="Gitter och skärm: avstånd L längs centralriktningen, x n från centralmax till maximum och vinkel alfa n vid gittret."><g stroke="#516c78" stroke-width="2.3" fill="none"><path d="M40 23V164M267 23V164" stroke-width="6"/><path d="M40 140H267" stroke-dasharray="5 4"/><path d="M252 140V125H267"/><path d="M40 176H267M40 171V181M267 171V181"/><path d="M281 47H290V140H281"/></g><path d="M40 140L267 47" stroke="#bb681c" stroke-width="3"/><path d="M83 140A43 43 0 0 0 79.78 123.7" fill="none" stroke="#08796d" stroke-width="2.1"/><circle cx="267" cy="47" r="5" fill="#bb681c"/><circle cx="267" cy="140" r="5" fill="#08796d"/><g fill="#173149" font-family="system-ui,sans-serif" font-size="14"><text x="90" y="128">αₖ</text><text x="150" y="194">L</text><text x="298" y="99">xₖ</text><text x="15" y="19">Gitter</text><text x="241" y="19">Skärm</text><text x="175" y="38">maximum</text><text x="166" y="157">centralmax</text></g></svg><figcaption>Skärmen är vinkelrät mot centralriktningen. xₖ är avståndet till ett maximum, inte mellan två sidomaxima.</figcaption></figure><!-- /review:gitter-skarm --></div>
+  <p class="note">d är avståndet mellan spalterna, inte spaltöppningens bredd.</p>
+  <div class="question"><p>Varför använder vi <strong>sinus</strong> för gitterekvationen och <strong>tangens</strong> för skärmavståndet?</p></div>
+  <button class="reveal" aria-expanded="false">Visa sambandet</button>
+  <div class="answer" hidden>Gitterekvationen kommer från vägskillnaden d sin α. I den rätvinkliga triangeln på skärmen är tan α = motstående katet / närliggande katet = x / L.</div>
  </section>
 
  <section class="slide" data-title="Exempel 1: bestäm våglängden">

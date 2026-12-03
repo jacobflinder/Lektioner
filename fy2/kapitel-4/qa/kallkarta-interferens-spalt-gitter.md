@@ -50,3 +50,13 @@
 - Lektion 2 bild 3 och 5: tekniska figurreservationer kortades till tydliga förklaringar av vad skisserna faktiskt visar. Introduktionsordning, simulering och resultat är oförändrade.
 - Lektion 1 bild 2 och 4: överflödig pennliknelsekommentar ströks, och vågmodellens begränsning formulerades kortare med bevarad information om vinkelrätt infall, ungefärliga brytningsindex och att reflektion inte visas.
 - Automatiskt elevspråkstest tillagt för båda lektionerna, utöver befintliga interaktions- och viewporttester.
+
+## Utkast 2026-12-03: motiveringar och Veckokoll
+
+- Original-PDF s. 2–3 och transkriptionen om Youngs dubbelspalt, vägskillnad, parallell approximation, röd/grön laser och de två tavellösningarna har lästs på nytt. Den tryckta formeln i originalet använder k, den handskrivna beräkningen n. Befintlig webblektion använder k, vilket bibehålls konsekvent i detta utkast (ingen ny beräkningsmetod).
+- Bild 3: fysikalisk skillnad mellan superposition i fas och motfas förtydligad; fullständig utsläckning kräver lika amplitud.
+- Bild 4: korrekt, ny geometrisk figur med d, Δs, αₖ, parallella strålar och vinkelrät hjälplinje, full förklaringskedja från sinus till maxvillkor. Vinkelrätt infall och avlägsen skärm uttryckligen angivna. Centralmaxfrågan, ordningstal och övrigt innehåll bevaras.
+- Bild 6: sambandet mellan gittertäthet, vinkel och skärmläge samt korrekt rätvinklig figur. Övriga åtta bilder, de två exemplens räkneordning, demo, Socrative, bokarbete, återkoppling och tio bilder totalt kvar.
+- Planering v7 och v10: samma två repetitionspunkter genereras från markerade utdrag i själva lektionen; inga provuppgifter, inga nya kontrolltillfällen och inget påstående om full provavgränsning. Övriga delområden i v7 (EM-vågor, diffraktion, CD/DVD-lab, brytningslag samt eventuell övrig undervisning enligt original) är inte genomgångna i detta utkast.
+- Direktlänkar till de två befintliga bilderna. Regressionstest för stängda startlägen, en öppen punkt per kontroll, identiska MathML-uttryck, direktlänk och overflow i fyra storlekar. Befintliga testkrav bibehållna.
+- STATUS: utkast, EJ slutgodkänt. Ny faktisk visuell granskning, filmkontroll, övriga källor och CI krävs före publicering. Tidigare testresultat gäller inte denna revision.

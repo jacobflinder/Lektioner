@@ -104,3 +104,15 @@ footer{justify-content:space-between}
  .dots{order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Reusable physical explanation; the same marked content is rendered in the course plan. */
+.review-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px;align-items:start}
+.review-layout>p,.review-layout>.review-math{grid-column:1;margin-bottom:.35em}
+.review-layout>.review-figure{grid-column:2;grid-row:1 / span 6;align-self:start;margin:0}
+.review-figure{margin:.5em 0;min-width:0}
+.review-figure svg{width:100%;height:auto;max-height:300px}
+.review-figure svg text{font:13px system-ui,sans-serif}
+.review-figure figcaption{font-size:.8rem;color:var(--muted);margin:.35em 0}
+.review-math{display:grid;gap:4px;min-width:0;margin:.35em 0}
+.review-math math{font-size:clamp(1rem,1.5vw,1.35rem);max-width:100%;margin:0}
+@media(max-width:850px){.review-layout{display:block}.review-layout>.review-figure{margin:.6em 0}.review-figure svg{max-height:none}}

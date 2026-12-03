@@ -46,6 +46,38 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('#v2027-4').getAttribute('open'),'');
    await page.locator('.assessment-entry.is-next a').click();
    assert.equal(await page.locator('#v2026-50').getAttribute('open'),'');
+   // Review at the existing Veckokoll and Andra chansen positions.
+   for(const week of [7,10]){
+    await page.goto(base+'/fy2/planering/#v2027-'+week);
+    const row=page.locator('#pass-2027-'+week+'-2');
+    const topics=row.locator('.assessment-topic');
+    assert.equal(await topics.count(),2);
+    assert.equal(await topics.locator('summary:visible').count(),2);
+    assert.equal(await topics.locator('a:visible').count(),0);
+    await row.screenshot({path:path.join(shots,'repetition-v'+week+'-'+w+'.png')});
+    await topics.nth(0).locator('summary').click();
+    assert.equal(await topics.locator('a:visible').count(),1);
+    await topics.nth(1).locator('summary').click();
+    assert.equal(await topics.nth(0).getAttribute('open'),null);
+    assert.equal(await topics.locator('a:visible').count(),1);
+    await topics.nth(1).locator('summary').click();
+    assert.equal(await topics.locator('a:visible').count(),0);
+    for(const [i,id] of ['gitterekvation','gitter-skarm'].entries()){
+     if(i)await page.goto(base+'/fy2/planering/#v2027-'+week);
+     const topic=topics.nth(i);
+     await topic.locator('summary').click();
+     const before=await topic.locator('.assessment-explanation math').evaluateAll(ms=>ms.map(m=>m.textContent));
+     assert.equal(before.length,[4,3][i]);
+     assert(await topic.locator('svg').isVisible());
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+     await topic.screenshot({path:path.join(shots,'repetition-v'+week+'-'+id+'-'+w+'.png')});
+     await topic.locator('a').click();
+     assert.equal(await page.locator('.slide:visible').getAttribute('id'),id);
+     const after=await page.locator('#'+id+' .review-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
+     assert.deepEqual(before,after);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    }
+   }
    assert.deepEqual(errors,[]);
    await page.close();
   }
