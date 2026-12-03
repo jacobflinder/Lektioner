@@ -1,0 +1,123 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const viewports = [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1280, height: 800 },
+  { width: 1920, height: 1080 }
+];
+const base = (process.env.FY1_BASE_URL || 'http://127.0.0.1:8123').replace(/\/?$/, '/');
+
+async function assertFits(slide) {
+  const clipped = await slide.evaluate(active => {
+    const bad = Array.from(active.querySelectorAll('math, table, svg')).filter(element => {
+      const rect = element.getBoundingClientRect();
+      return rect.width && (rect.left < -1 || rect.right > innerWidth + 1 || element.scrollWidth > element.clientWidth + 2);
+    }).map(element => element.tagName + ' ' + element.textContent.trim().slice(0, 100));
+    if (document.documentElement.scrollWidth > innerWidth + 1) bad.push('slide');
+    return bad;
+  });
+  assert.deepEqual(clipped, [], 'Horisontell klippning i ' + await slide.locator('h1').innerText());
+}
+
+function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
+  return (async () => {
+    const output = path.join(process.env.FY1_SCREENSHOTS || 'fy1-qa-screenshots', slug);
+    await fs.mkdir(output, { recursive: true });
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || undefined });
+    try {
+      for (const viewport of viewports) {
+        const page = await browser.newPage({ viewport, hasTouch: viewport.width < 800, reducedMotion: 'reduce' });
+        try {
+          const errors = [];
+          page.on('pageerror', error => errors.push(error.message));
+          page.on('response', response => {
+            if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
+          });
+          const url = new URL('fy1/kapitel-2/' + slug + '/', base).href;
+          assert((await page.goto(url)).ok(), url);
+          assert.equal(await page.locator('#classmode').getAttribute('aria-pressed'), 'true');
+          assert.equal(await page.locator('#jump option').count(), pages);
+
+          const slide = page.locator('.slide.active');
+          const startGoals = await slide.locator('.opening-goals li').allTextContents();
+          assert.equal(startGoals.length, 3);
+          const go = number => page.locator('#jump').selectOption(String(number - 1));
+          const shot = name => page.screenshot({ path: path.join(output, viewport.width + '-' + name + '.png'), fullPage: true });
+
+          for (let number = 1; number <= pages; number++) {
+            await go(number);
+            assert.equal(await page.locator('#counter').innerText(), number + ' / ' + pages);
+            assert.equal(await slide.locator('.step.open').count(), 0);
+            await assertFits(slide);
+            await shot('bild-' + number + '-start');
+            const steps = await slide.locator('.step').count();
+            for (let index = 0; index < steps; index++) {
+              await page.locator('#step').click();
+              assert.equal(await slide.locator('.step.open').count(), index + 1);
+            }
+            if (steps) {
+              await assertFits(slide);
+              await shot('bild-' + number + '-svar');
+              await page.locator('#reset').click();
+              assert.equal(await slide.locator('.step.open').count(), 0);
+            }
+          }
+
+          await go(pages - 1);
+          assert.equal(await slide.locator('h1').innerText(), 'Arbeta i boken');
+          assert((await slide.textContent()).includes('alla uppgifter ' + exercises));
+          assert((await slide.textContent()).includes(bookPages));
+          const summary = slide.locator('details');
+          assert.equal(await summary.evaluate(element => element.open), false);
+          await summary.locator('summary').click();
+          assert.equal(await summary.evaluate(element => element.open), true);
+          await page.locator('#reset').click();
+          assert.equal(await summary.evaluate(element => element.open), false);
+
+          await page.locator('h1:visible').click();
+          await page.keyboard.press('ArrowRight');
+          assert.equal(await slide.locator('h1').innerText(), 'Stäm av lektionsmålen');
+          assert.deepEqual(await slide.locator('.goal-text').allTextContents(), startGoals);
+          const reviews = slide.locator('.goal-review > li');
+          assert.equal(await reviews.count(), 3);
+          for (const [index, label] of labels.entries()) {
+            assert.match(await reviews.nth(index).innerText(), label);
+          }
+
+          await check({ page, slide, go, shot });
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+        console.log(slug + ': ' + viewport.width + ' × ' + viewport.height + ' OK');
+      }
+
+      const schedule = await browser.newPage();
+      try {
+        assert((await schedule.goto(new URL('fy1/planering/', base).href)).ok());
+        const entry = schedule.locator('[data-date="' + date + '"]');
+        assert.match(await entry.textContent(), new RegExp(exercises));
+        assert.equal(await entry.locator('.building').count(), 0);
+        const link = entry.locator('a[href="../kapitel-2/' + slug + '/"]');
+        assert.equal(await link.count(), 1);
+        await entry.evaluate(row => { row.closest('details').open = true; });
+        await link.click();
+        await schedule.waitForURL(new URL('fy1/kapitel-2/' + slug + '/', base).href);
+        assert.equal(await schedule.locator('#jump option').count(), pages);
+      } finally {
+        await schedule.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  })().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = lesson;

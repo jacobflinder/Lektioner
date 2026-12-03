@@ -39,6 +39,7 @@ jobs:
           failed=0
           for script in \
             fy1/kapitel-2/qa/si-systemet.cjs \
+            fy1/kapitel-2/qa/lesson-*.cjs \
             fy1/kapitel-9/qa/standardmodellen-qa.cjs \
             fy1/kapitel-9/qa/elektromagnetisk-stralning-qa.cjs \
             fy1/kapitel-9/qa/isotoper-och-nuklider-qa.cjs \
