@@ -1,0 +1,75 @@
+.source-note, body:not(:has(.slide.active .step:not(.open))) #step { display: none; }
+.crumbs { margin: 0; }
+.stage { padding: clamp(16px, 2.7vw, 36px); }
+.page-title { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+.body-copy > :last-child, .side > :last-child { margin-bottom: 0; }
+.step > :first-child { margin-top: 0; }
+.step > :last-child { margin-bottom: 0; }
+
+.unit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.unit-table :is(th, td) {
+  padding: .3rem .46rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.unit-table thead th { background: var(--pale); }
+.unit-table tbody th { font-weight: 580; }
+.reference { margin: .6rem 0 0; }
+.reference summary { cursor: pointer; font-weight: 700; }
+.reference[open] summary { margin-bottom: .45rem; }
+
+.si-math {
+  margin: .44rem 0;
+  font-size: 1.14em;
+}
+.si-math math { margin: 0; }
+.si-math math[display="block"] { text-align: start; }
+.calculation {
+  display: grid;
+  gap: .38rem;
+}
+.calculation .si-math { margin: 0; }
+.math-labels { margin: 0 0 .65rem; }
+.math-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.math-labels > div {
+  padding: .35rem;
+  text-align: center;
+  background: var(--pale);
+  border-radius: .4rem;
+}
+.math-labels dd { margin: 0; font-size: .86em; }
+.math-labels dt { font-weight: 730; }
+
+.light-route { margin: 0; padding: 1rem; }
+.light-route .route {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: .4rem 0 .7rem;
+}
+.light-route .beam { flex: 1; border-top: 3px dashed var(--accent); }
+.si-model { padding: .8rem 1rem; margin: 0; }
+.si-model .mode-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.si-model button[aria-pressed="true"] { border-color: var(--accent); background: #d5edf1; }
+.si-model figure { margin: .6rem 0; }
+.si-model svg { width: min(100%, 290px); height: auto; display: block; margin-inline: auto; }
+.si-model figcaption, .si-model output { display: block; margin: .45rem 0; }
+.si-model output:empty { display: none; }
+.si-model output { padding: .55rem; background: var(--ok); border-radius: .45rem; }
+
+@media (max-width: 430px) {
+  .unit-table :is(th, td) { padding-inline: .27rem; }
+  .end-controls .group > button { padding: .5rem .55rem; font-size: .9rem; }
+}
