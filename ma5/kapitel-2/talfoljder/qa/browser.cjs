@@ -59,6 +59,32 @@ async function testModels(page,slug){
   const nav=await browser.newPage();await nav.goto(pathToFileURL(path.resolve(root,'../../planering/index.html')).href);
   for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-2/talfoljder/'+slug+'/');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator('summary').click();assert(await row.locator('.tasks').isVisible());assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
   await nav.close();
+  // Repetition at the actual weekly-check position: each link opens the relevant lesson image.
+  const reviewLinks=["aritmetiska/#formel","aritmetiska/#motivering-summa","geometriska/#formel","geometriska/#motivering-summa"];
+  for(const [w,h] of screens){
+   const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<800});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const planUrl=pathToFileURL(path.resolve(root,'../../planering/index.html')).href;
+   await page.goto(planUrl);
+   await page.locator('.assessment-entry[data-date="2027-03-19"] a').click();
+   const assessment=page.locator('#pass-2027-11-4');
+   const links=assessment.locator('.assessment-topics a');
+   assert.equal(await links.count(),4);
+   assert(await assessment.isVisible());
+   assert(await links.first().isVisible());
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
+   await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-'+w+'.png')});
+   for(const [i,link] of reviewLinks.entries()){
+    if(i>0)await page.goto(planUrl+'#v2027-11');
+    assert.equal(await links.nth(i).getAttribute('href'),'../kapitel-2/talfoljder/'+link);
+    await links.nth(i).click();
+    const proof=link.includes('motivering-summa');
+    assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
+    if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
+   }
+   assert.deepEqual(errors,[]);await page.close();
+  }
   for(const [slug,count,range] of lessons)for(const [w,h] of screens){
    const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<800});const errors=[];
    page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()));
