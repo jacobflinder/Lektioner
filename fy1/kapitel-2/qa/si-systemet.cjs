@@ -41,6 +41,8 @@ async function checkLesson(browser, viewport) {
     assert.equal(await page.locator('#jump option').count(), 11);
     assert.equal(await page.locator('.slide.active h1').innerText(), 'Mått som går att jämföra');
     const active = page.locator('.slide.active');
+    const openingGoals = await active.locator('ol > li').allTextContents();
+    assert.equal(openingGoals.length, 3);
     const go = number => page.locator('#jump').selectOption(String(number - 1));
 
     for (let number = 1; number <= 11; number++) {
@@ -123,6 +125,11 @@ async function checkLesson(browser, viewport) {
     await page.locator('h1:visible').click();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#counter').innerText(), '11 / 11');
+    const review = active.locator('.goal-review > li');
+    assert.deepEqual(await review.locator('.goal-text').allTextContents(), openingGoals);
+    assert.match(await review.nth(0).innerText(), /206.*204–205/);
+    assert.match(await review.nth(1).innerText(), /201–205 och 207.*Värdesiffrorna/s);
+    assert.match(await review.nth(2).innerText(), /201a, 202b och 202g.*beräknar sträckan/s);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
