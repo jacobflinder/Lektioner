@@ -1,0 +1,27 @@
+name: Ma4 repetition browser QA
+on:
+  push:
+    paths:
+      - 'ma4/**'
+      - '.github/workflows/ma4-repetition-browser-qa.yml'
+  pull_request:
+    paths:
+      - 'ma4/**'
+      - '.github/workflows/ma4-repetition-browser-qa.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/ma4-repetition-http.log 2>&1 &
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma4/planering/ > /dev/null
+          node ma4/planering/qa/repetition.cjs

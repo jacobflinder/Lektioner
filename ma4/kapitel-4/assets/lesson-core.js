@@ -68,3 +68,6 @@ document.querySelectorAll('[data-decision]').forEach(box=>{
 });
 go(0);window.lessonCore={go,slides};
 })();
+// Stable direct links from the course plan.
+function showLinkedComplexSlide(){const target=document.getElementById(location.hash.slice(1));const index=slides.indexOf(target);if(index>=0)go(index)}
+window.addEventListener('hashchange',showLinkedComplexSlide);showLinkedComplexSlide();

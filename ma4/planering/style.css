@@ -239,3 +239,24 @@ footer {
     break-after: avoid;
   }
 }
+
+/* Repetition vid bedömningstillfällen – rubrik och beskrivning syns, matematiken fälls ut. */
+.week .prov .topic{grid-column:2/-1;min-width:0}
+.repetition{margin:.75rem 0 0;max-width:48rem}
+.repetition-label{margin:.25rem 0 .4rem;font-size:.92rem}
+.repetition-label span,.repetition-description{display:block;color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.45}
+.repetition-topic{border-top:1px solid var(--border)}
+.repetition-topic summary,.repetition-chapter>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.65rem;justify-content:space-between;padding:.75rem .25rem;line-height:1.4}
+.repetition-topic summary::-webkit-details-marker,.repetition-chapter>summary::-webkit-details-marker{display:none}
+.repetition-topic summary::after,.repetition-chapter>summary::after{content:"";flex:0 0 9px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 .4rem .3rem 0}
+.repetition-topic[open]>summary::after,.repetition-chapter[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+.repetition-topic summary:focus-visible,.repetition-chapter>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.repetition-body{padding-bottom:.8rem;min-width:0}
+.repetition-math{padding:.75rem;border-radius:.5rem;background:#fff;min-width:0}
+.repetition-math p{margin:.25rem 0 .75rem;line-height:1.5;font-size:.94rem}
+.repetition-math math{font-size:clamp(.85rem,2.7vw,1.08rem);display:block;margin:.65rem auto;max-width:100%;min-width:0}
+.repetition-body a{display:inline-block;margin-top:.4rem;font-size:.875rem}
+.repetition-overview>p{font-size:.9rem;color:var(--muted)}
+.repetition-chapter{border-top:1px solid var(--border);margin-top:.35rem}
+.repetition-chapter>summary{font-weight:650}
+@media(max-width:25rem){.week .prov .topic{grid-column:1/-1}.repetition-math{padding:.45rem}.repetition-math math{font-size:.85rem}}

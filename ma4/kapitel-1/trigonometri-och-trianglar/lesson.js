@@ -62,3 +62,11 @@ mode.addEventListener('click', () => {
 });
 
 show(current, false);
+
+// A direct link to a named lesson image never changes the default start view.
+function showLinkedSlide() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (slides.includes(target)) show(target, false);
+}
+window.addEventListener('hashchange', showLinkedSlide);
+showLinkedSlide();
