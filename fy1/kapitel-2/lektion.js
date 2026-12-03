@@ -22,11 +22,11 @@
       <tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${first}</th>${rest.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
-  function publish({ title, goals, start, activity, book, connect }) {
+  function publish({ title, chapter = 'Kapitel 2 · Fysikens grunder', goals, start, activity, book, connect }) {
     const data = {
       title,
       subject: 'Fysik nivå 1b',
-      chapter: 'Kapitel 2 · Fysikens grunder',
+      chapter,
       source: '',
       pages: [
         {

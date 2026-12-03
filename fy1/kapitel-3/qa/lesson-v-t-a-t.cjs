@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+
+lesson({
+  chapter: 'kapitel-3', slug: 'v-t-och-a-t-grafer', date: '2026-02-13', pages: 9,
+  exercises: '342–351 och 352–355', bookPages: 's. 71–73', labels: [/342–348/, /342, 344–346/, /352–355/],
+  async check({ page, slide, go, shot }) {
+    await go(2);
+    assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
+    await page.locator('#step').click();
+    assert(await slide.locator('svg').isVisible());
+    await go(5);
+    for(let i=0;i<3;i++) await page.locator('#step').click();
+    assert.match(await slide.innerText(), /12.*24.*36/s);
+    await go(6);
+    await page.locator('#step').click();
+    assert.match(await slide.locator('.step.open').innerText(), /10.*−6.*4/s);
+    await go(7);
+    const model=slide.locator('#linked-motion');
+    const area=model.locator('#vt-area'), secondArea=model.locator('#at-area');
+    assert(await area.isHidden());
+    assert(await secondArea.isHidden());
+    await model.getByRole('button',{name:'Visa de två areorna'}).click();
+    assert(await area.isVisible());
+    assert(await secondArea.isVisible());
+    assert.match(await model.locator('output').innerText(), /12 m.*6 m\/s/);
+    const firstArea=await area.getAttribute('points');
+    await model.getByRole('slider').fill('4');
+    assert.notEqual(await area.getAttribute('points'),firstArea);
+    assert.match(await model.locator('output').innerText(), /36 m.*12 m\/s/);
+    await shot('bada-areorna');
+    await page.locator('#reset').click();
+    assert(await area.isHidden());
+    assert.equal(await model.getByRole('slider').inputValue(),'2');
+  }
+});
