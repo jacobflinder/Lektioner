@@ -66,3 +66,9 @@ Fem utkast sparade på arbetsgrenen. Lektion 15: 11 bilder, 16: 9, 17: 8, 18: 11
 
 ## Publiceringsbeslut 2026-12-02
 Läraren begär att lektionerna publiceras först. Denna version förs därför över till main som preliminärt publicerad undervisningsversion, inte som slutgodkänd. Den återstående källgranskningen, filmjämförelsen och visuella/tekniska granskningen ska dokumenteras separat. Det första browser-QA-felet gällde en stängd planeringsvecka; testet är rättat, men den nya körningen har inte slutverifierats. Extra och veckokoll har inte egna webblektioner. Läraren visar själv veckokollets länk.
+
+## Filmgranskning och rättelser 2026-12-03
+
+Codex jämförde de fem publicerade elevversionerna med bildserier från samtliga originalfilmer och original-PDF:erna. Enskilda filmrutor kontrollerades vid centrala beräkningar. Oberoende räkning bekräftade facitsvaren, inklusive 504 i den förskjutna geometriska summan. Filmens tavla visar 504 vid 22:36.
+
+Kaninmodellen förtydligar att ett par som föds i månad m får sitt första nya par i månad m+2 och varför de två föregående antalen adderas. Delsummodellen visar exakta värden för alla tio steg och webbläsartestet verifierar samtliga. Halveringsexemplet visar de båda likvärdiga formerna av summaformeln från filmen (08:55) och förklarar valet av positiv nämnare. Stapeln och uträkningen visas sida vid sida i bred vy. Annuitetens mellanled med multiplikation av båda led skrivs om på kortare rader för att vara läsbara även på mobil.

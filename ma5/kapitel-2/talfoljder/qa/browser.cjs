@@ -12,9 +12,9 @@ async function choose(page,id){await page.locator('#jump').selectOption(id);cons
 async function inspect(page,slide,label,open,classroom,w){
  const r=await slide.evaluate(s=>{
   const shown=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('details:not([open])')&&!e.closest('[hidden]');
-  const rects=[...s.querySelectorAll('math,figure,svg,table,button,.seq-grid,.seq-timeline,.seq-model,.seq-bar')].filter(shown);
+  const rects=[...s.querySelectorAll('math,figure,svg,table,button,.seq-grid,.seq-timeline,.seq-model,.seq-bar,.seq-rabbit-months')].filter(shown);
   const bad=rects.filter(e=>{let b=e.getBoundingClientRect();return b.left < -1 || b.right > window.innerWidth+1});
-  const below=rects.filter(e=>e.matches('figure,svg,.seq-grid,.seq-timeline,.seq-bar')&&e.getBoundingClientRect().bottom>window.innerHeight+1);
+  const below=rects.filter(e=>e.matches('figure,svg,.seq-grid,.seq-timeline,.seq-bar,.seq-rabbit-months')&&e.getBoundingClientRect().bottom>window.innerHeight+1);
   return {scroll:document.documentElement.scrollWidth>window.innerWidth+1,overflow:bad.map(e=>e.outerHTML.slice(0,120)),below:below.map(e=>e.outerHTML.slice(0,120))};
  });
  assert(!r.scroll,label+': horizontal page overflow');
@@ -39,10 +39,17 @@ async function testModels(page,slug){
  }
  if(slug==='geometriska'){
   const slide=await choose(page,'grans');await slide.locator('summary').click();const model=slide.locator('[data-halves]');
-  assert.match(await model.locator('output').innerText(),/Termer: 1.*Summa: 1/);
-  await model.locator('[data-forward]').click();assert.match(await model.locator('output').innerText(),/Termer: 2.*Summa: 1,5/);
-  await model.locator('[data-forward]').click();assert.match(await model.locator('output').innerText(),/Termer: 3.*Summa: 1,75/);
-  await model.locator('[data-reset]').click();assert.match(await model.locator('output').innerText(),/Termer: 1.*Summa: 1/);
+  const sums = ['1', '1,5', '1,75', '1,875', '1,9375', '1,96875', '1,984375', '1,9921875', '1,99609375', '1,998046875'];
+  const add = model.locator('[data-forward]');
+  const value = model.locator('output');
+  for (const [index, sum] of sums.entries()) {
+   if (index > 0) await add.click();
+   assert.equal(await value.innerText(), `Termer: ${index + 1} · Summa: ${sum}`);
+  }
+  assert(await add.isDisabled());
+  await model.locator('[data-reset]').click();
+  assert.equal(await value.innerText(), 'Termer: 1 · Summa: 1');
+  assert(await add.isEnabled());
  }
 }
 (async()=>{
