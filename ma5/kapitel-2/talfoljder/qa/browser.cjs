@@ -60,7 +60,7 @@ async function testModels(page,slug){
   for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-2/talfoljder/'+slug+'/');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator(':scope > summary').click();assert(await row.locator('.tasks').isVisible());assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
   await nav.close();
   // Repetition at the actual weekly-check position: each link opens the relevant lesson image.
-  const reviewLinks=["aritmetiska/#formel","aritmetiska/#motivering-summa","geometriska/#formel","geometriska/#motivering-summa"];
+  const reviewLinks=["aritmetiska/index.html#formel","aritmetiska/index.html#motivering-summa","geometriska/index.html#formel","geometriska/index.html#motivering-summa"];
   for(const [w,h] of screens){
    const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<800});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
