@@ -1,0 +1,224 @@
+(() => {
+  'use strict';
+
+  const { n, v, o, u, f, p, ten, quantity: q, math, eq, mul, question, table, publish } = window.Fy1Chapter2;
+  const rho = v('ρ'), mass = v('m'), volume = v('V');
+  const cm3 = p(u('cm'), n(3)), dm3 = p(u('dm'), n(3)), m3 = p(u('m'), n(3));
+  const gcm3 = f(u('g'), cm3), gdm3 = f(u('g'), dm3), kgdm3 = f(u('kg'), dm3), kgm3 = f(u('kg'), m3);
+  const ms = f(u('m'), u('s')), mmin = f(u('m'), u('min')), mh = f(u('m'), u('h')), kmh = f(u('km'), u('h'));
+  const densityLaw = eq(rho, f(mass, volume));
+  const graphAxes = { left: 56, right: 403, top: 24, bottom: 232 };
+  const graphX = value => graphAxes.left + (graphAxes.right - graphAxes.left) * value / 50;
+  const graphY = value => graphAxes.bottom - (graphAxes.bottom - graphAxes.top) * value / 150;
+  const materials = { water: { label: 'Vatten', density: 1 }, aluminum: { label: 'Aluminium', density: 2.7 } };
+  const ticks = Array.from({ length: 6 }, (_, index) => {
+    const x = graphX(index * 10);
+    const y = graphY(index * 30);
+    return `<path d="M${x} 24V232 M56 ${y}H403" stroke="#cfdee3"/>
+      <text x="${x}" y="253" text-anchor="middle">${index * 10}</text>
+      <text x="47" y="${y + 4}" text-anchor="end">${index * 30}</text>`;
+  }).join('');
+
+  const graph = `<div class="panel chapter-model" id="density-model">
+    <div class="fields">
+      <div><label for="density-material">Material</label><select id="density-material">
+        <option value="water">Vatten</option><option value="aluminum" selected>Aluminium</option>
+      </select></div>
+      <div><label for="density-volume">Volym <span id="density-volume-value">10 cm³</span></label>
+        <input id="density-volume" type="range" min="0" max="50" value="10" step="5" aria-valuetext="10 kubikcentimeter"></div>
+    </div>
+    <svg viewBox="0 0 426 281" role="img" aria-labelledby="density-graph-name density-graph-description">
+      <title id="density-graph-name">Massa som funktion av volym</title>
+      <desc id="density-graph-description">Axlar för massa i gram och volym i kubikcentimeter. Modellen visas när du väljer att pröva.</desc>
+      <g fill="#173b48" font-family="system-ui" font-size="13">
+        ${ticks}
+        <path d="M56 24V232H403" stroke="#1b4350" stroke-width="2" fill="none"/>
+        <text x="56" y="16">m (g)</text><text x="403" y="274" text-anchor="end">V (cm³)</text>
+      </g>
+      <line id="density-line" x1="56" y1="232" x2="403" y2="232" stroke="#08788b" stroke-width="3" hidden="hidden"/>
+      <circle id="density-point" r="6" fill="#ad531c" stroke="#fff" stroke-width="2" hidden="hidden"/>
+    </svg>
+    <button class="primary" type="button" id="density-reveal">Pröva i modellen</button>
+    <output id="density-result" aria-live="polite"></output>
+  </div>`;
+
+  const goals = [
+    {
+      text: 'Förklara vad densitet betyder och jämföra material med hjälp av densitet.',
+      exercises: '214 och 217 jämför och förklarar densitet. 220 prövar påståenden om massa, volym och densitet.',
+      check: 'Två lika stora bitar består av olika material. Hur kan du avgöra vilken som har högre densitet?',
+      answer: '<p>Jämför massorna. Vid samma volym har biten med större massa större massa per volymenhet.</p>'
+    },
+    {
+      text: 'Beräkna densitet, massa eller volym och använda enheter som passar ihop.',
+      exercises: '215–216, 218–219 och 221–223 tränar beräkningar och enhetsbyten.',
+      check: 'En metallbit har volymen 30 cm³ och massan 81 g. Beräkna densiteten i g/cm³ och kg/m³.',
+      answer: eq(rho, f(mass, volume), f(q(81, u('g')), q(30, cm3))) + eq(rho, q('2,7', gcm3), q('2 700', kgm3))
+    },
+    {
+      text: 'Tolka densitet som lutningen i ett diagram över massa och volym.',
+      exercises: '219 ger underlag till ett par volym och massa. I diagramövningen på den här lektionen arbetar du med flera par och tolkar lutningen.',
+      check: 'I en graf ökar massan med 54 g när volymen ökar med 20 cm³. Vad är densiteten?',
+      answer: `<p>Använd ändringen i massa och ändringen i volym.</p>${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(54, u('g')), q(20, cm3)), q('2,7', gcm3))}`
+    }
+  ];
+
+  const activity = [
+    {
+      title: 'Hastighetens enheter',
+      label: 'Repetition',
+      body: `<p>Vid konstant hastighet är sträckan <i>s</i>, hastigheten <i>v</i> och tiden <i>t</i>. Då gäller sambandet</p>
+        ${eq(v('s'), mul(v('v'), v('t')))}
+        ${question('Hur kommer man från 1 m/s till km/h via en minut och en timme? Omvandla sedan 90 km/h till m/s.')}`,
+      steps: [
+        `<p>På en minut hinner vi 60 meter. På en timme hinner vi 60 gånger så långt.</p>
+         ${eq(q(1, ms), q(60, mmin))}
+         ${eq(q(60, mmin), mul(n(60), n(60)) + mh, q('3 600', mh))}
+         ${eq(q('3 600', mh), q('3,6', kmh))}`,
+        `<p>Från m/s till km/h multiplicerar vi med 3,6. I andra riktningen delar vi med 3,6.</p>
+         ${eq(q(90, kmh), f(n(90), n('3,6')) + ms, q(25, ms))}
+         <p>Som jämförelse motsvarar ett 100-meterslopp på ungefär 10 s en medelhastighet på ungefär 10 m/s eller 36 km/h.</p>`
+      ]
+    },
+    {
+      title: 'Värdesiffror och prefix',
+      label: 'Repetition',
+      body: question('Avrunda 2,3456 till tre värdesiffror. Skriv sedan 48 ns på grundpotensform i sekunder. Jämför dina två svar med en kamrat.'),
+      steps: [
+        `<p>Behåll de tre första siffrorna. Nästa siffra, 5, gör att du avrundar uppåt.</p>${math(n('2,3456') + o('≈') + n('2,35'))}`,
+        `<p>Nano betyder 10⁻⁹. När faktorn 48 skrivs som 4,8 · 10 förs den extra tiopotensen över till exponenten.</p>
+         ${eq(q(48, u('ns')), mul(n(48), ten(-9)) + u('s'))}
+         ${eq(mul(n(48), ten(-9)) + u('s'), mul(n('4,8'), n(10), ten(-9)) + u('s'))}
+         ${eq(mul(n('4,8'), n(10), ten(-9)) + u('s'), mul(n('4,8'), ten(-8)) + u('s'))}
+         <p>Om den första faktorn i stället blir tio gånger större minskar exponenten med ett.</p>
+         ${eq(mul(n('0,3'), ten(3)), mul(n(3), ten(2)))}`
+      ]
+    },
+    {
+      title: 'Massa per volym',
+      label: 'Densitet',
+      body: `<p>Densitet är massa per volymenhet. Vi skriver <i>ρ</i> (rå) för densiteten, <i>m</i> för massan och <i>V</i> för volymen. Lägg märke till stort <i>V</i> för volym och litet <i>v</i> för hastighet.</p>
+        ${densityLaw}<p>Aluminium har densiteten ungefär 2,7 g/cm³ och vatten ungefär 1,0 g/cm³. Vattnets densitet varierar bland annat med temperatur och salthalt.</p>
+        ${question('En kubikdecimeter är en liter. Hur stor del av en liter är en kubikcentimeter?')}`,
+      steps: [`${eq(q(1, dm3), q(1, u('l')), q('1 000', cm3))}
+        ${eq(q(1, cm3), q(1, u('ml')), q('0,001', u('l')))}`]
+    },
+    {
+      title: 'Byt enhet för densitet',
+      label: 'Enhetsomvandling',
+      body: `<p>Om samma material fyller 1 000 cm³ är både volymen och massan 1 000 gånger större än för 1 cm³. Förhållandet mellan dem är detsamma.</p>
+        ${question('Aluminium har densiteten 2,7 g/cm³. Skriv värdet först i kg/dm³ och sedan i kg/m³. Använd vatten som kontroll.')}`,
+      steps: [
+        `<p>1 dm³ är 1 000 cm³. Byt sedan 2 700 g mot 2,7 kg.</p>
+        ${eq(q('2,7', gcm3), q('2 700', gdm3), q('2,7', kgdm3))}
+        <p>En kubikmeter innehåller 1 000 kubikdecimeter. Då blir massan per kubikmeter 1 000 gånger större.</p>
+        ${eq(q('2,7', kgdm3), q('2 700', kgm3))}
+        ${eq(q('1,0', gcm3), q('1,0', kgdm3), q('1 000', kgm3))}`
+      ]
+    },
+    {
+      title: 'Räkna med densitet',
+      label: 'Från samma samband',
+      body: `<p>Utgå från definitionen. Om vi multiplicerar båda leden med <i>V</i> får vi massan. Om vi sedan delar båda leden med <i>ρ</i> får vi volymen.</p>
+        ${eq(mul(rho, volume), mul(f(mass, volume), volume), mass)}
+        ${eq(mass, mul(rho, volume))}
+        ${eq(f(mass, rho), f(mul(rho, volume), rho), volume)}
+        ${eq(volume, f(mass, rho))}
+        ${question('Vilken form passar när du har vägt en metallbit och vill beräkna dess volym? Motivera med den sökta storheten.')}`,
+      steps: ['<p>Volymen är sökt. Dela den uppmätta massan med metallens densitet. Med massa i gram och densitet i g/cm³ blir volymen i cm³.</p>']
+    },
+    {
+      title: 'När börjar grafen i origo?',
+      label: 'Proportionalitet',
+      body: `<p>För samma material gäller <i>m</i> = <i>ρ</i> · <i>V</i>. Med volym på x-axeln och massa på y-axeln motsvarar det <i>y</i> = <i>k</i> · <i>x</i>, där lutningen <i>k</i> är densiteten.</p>
+        ${question('Potatis kostar 12,90 kr/kg och en taxi tar en startavgift. Vilken av prisgraferna har samma form som massans graf mot volym?')}`,
+      steps: ['<p>Potatisen. Noll kilogram kostar noll kronor. För ett material motsvarar noll volym också noll massa. Taxins startavgift ger ett pris redan vid noll körd sträcka.</p>']
+    },
+    {
+      title: 'Lutningen visar densiteten',
+      label: 'Enskilt, par, alla',
+      body: `<ol>
+        <li><b>Enskilt.</b> Förutsäg massan för 10 och 20 cm³ aluminium. Skriv vad som bör hända med densiteten.</li>
+        <li><b>Par.</b> Jämför era skäl. Pröva i modellen och byt sedan till vatten vid samma volym. Vilken linje är brantast?</li>
+        <li><b>Alla.</b> Förklara vad lutningen betyder. Peka ut en ändring på vardera axeln.</li></ol>
+        <p>Modellen visar idealvärden. Verkliga mätpunkter kan ligga på båda sidor om den anpassade linjen.</p>`,
+      side: graph,
+      steps: [`<p>För aluminium ger ytterligare 10 cm³ ytterligare 27 g. Kvoten av ändringarna är lutningen.</p>
+        ${eq(rho, f(o('Δ') + mass, o('Δ') + volume), f(q(27, u('g')), q(10, cm3)), q('2,7', gcm3))}
+        <p>Aluminiumlinjen är brantare än vattenlinjen. När vi dubblar volymen av samma material dubblas massan och densiteten är densamma.</p>`]
+    },
+    {
+      title: 'Mät densiteten på riktigt',
+      label: 'Gruppaktivitet',
+      body: `<p>Hämta metallvikter, linjal och våg. Mät och väg tillsammans. Använd flera vikter av samma material om ni har det.</p>
+        <ol><li>Nollställ vågen och skriv massan i gram.</li>
+        <li>Mät viktens mått i centimeter och beräkna volymen för dess form. Upprepa mätningen och jämför era avläsningar.</li>
+        <li>Rita en punkt per vikt med volymen på x-axeln och massan på y-axeln. Jämför <i>m</i>/<i>V</i> från olika vikter eller uppskatta lutningen på en linje genom origo.</li></ol>
+        <p>Studera hur en linje kan anpassas till mätpunkter i demon <a href="https://youtu.be/_KYfeXgzp3c">Bestäm densitet med regression med Desmos</a>.</p>`,
+      side: table(['Anteckna', 'Enhet'], [['Volym, V', 'cm³'], ['Massa, m', 'g'], ['Densitet, ρ', 'g/cm³']])
+    }
+  ];
+
+  function connect() {
+    const model = document.querySelector('#density-model');
+    const material = model.querySelector('select');
+    const size = model.querySelector('input');
+    const volumeLabel = model.querySelector('#density-volume-value');
+    const line = model.querySelector('#density-line');
+    const point = model.querySelector('#density-point');
+    const description = model.querySelector('desc');
+    const result = model.querySelector('output');
+    const button = model.querySelector('button');
+    const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
+    let revealed = false;
+
+    function update() {
+      const currentVolume = Number(size.value);
+      const { label, density } = materials[material.value];
+      const currentMass = currentVolume * density;
+      volumeLabel.textContent = currentVolume + ' cm³';
+      size.setAttribute('aria-valuetext', currentVolume + ' kubikcentimeter');
+      line.toggleAttribute('hidden', !revealed);
+      point.toggleAttribute('hidden', !revealed);
+      button.textContent = revealed ? 'Dölj modellens svar' : 'Pröva i modellen';
+      if (revealed) {
+        line.setAttribute('y2', graphY(50 * density));
+        point.setAttribute('cx', graphX(currentVolume));
+        point.setAttribute('cy', graphY(currentMass));
+        result.textContent = `${label}: ${currentVolume} cm³ ger ${format.format(currentMass)} g. Lutning ${format.format(density)} g/cm³.`;
+        description.textContent = 'En rät linje genom origo. ' + result.textContent;
+      } else {
+        result.textContent = '';
+        description.textContent = 'Axlar för massa i gram och volym i kubikcentimeter. Linjen och mätpunkten visas när du prövar modellen.';
+      }
+    }
+
+    button.addEventListener('click', () => { revealed = !revealed; update(); });
+    size.addEventListener('input', update);
+    material.addEventListener('change', () => { revealed = false; update(); });
+    model.closest('.slide').addEventListener('lesson:reset', () => {
+      material.value = 'aluminum';
+      size.value = '10';
+      revealed = false;
+      update();
+    });
+    update();
+  }
+
+  publish({
+    title: 'Densitet',
+    goals,
+    start: {
+      title: 'Samma storlek, olika massa',
+      body: '<p>Tänk dig två klossar som är lika stora, en av trä och en av metall. Tänk enskilt och skriv vad en våg skulle visa och varför.</p>',
+      steps: ['<p>Klossarna har samma volym. Klossen med större massa har större densitet. Vilken kloss det är beror på vilka material vi valt.</p>']
+    },
+    activity,
+    book: {
+      exercisePages: 's. 28',
+      body: '<p>Läs s. 26–28. Gör <strong>alla uppgifter 214–223</strong> på s. 28. Börja med 214–219 och fortsätt med 220–223. Gör klart resten hemma.</p><p>Inför nästa lektion kan du se <a href="https://youtu.be/hGL4-QOJRc8">Mätnoggrannhet och värdesiffror</a>.</p>',
+      summary: ['Densitet är massa delad med volym.', '1 g/cm³ = 1 kg/dm³ = 1 000 kg/m³.', 'Massan är densiteten gånger volymen. I ett diagram med massa mot volym är lutningen densiteten.']
+    },
+    connect
+  });
+})();

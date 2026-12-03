@@ -1,0 +1,38 @@
+.source-note { display: none; }
+body:not(:has(.slide.active .step:not(.open))) #step { display: none; }
+.crumbs { margin: 0; }
+.stage { padding: clamp(16px, 2.7vw, 37px); }
+.page-title { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+.body-copy > :last-child, .side > :last-child, .step > :last-child { margin-bottom: 0; }
+.step > :first-child { margin-top: 0; }
+.chapter-math { margin: .52rem 0; font-size: 1.13em; }
+.chapter-math math { margin: 0; }
+.chapter-math + .chapter-math { margin-top: .75rem; }
+.chapter-table { width: 100%; border-collapse: collapse; }
+.chapter-table :is(td, th) { padding: .38rem .48rem; border-bottom: 1px solid var(--border); text-align: left; }
+.chapter-table th { background: var(--pale); font-weight: 680; }
+.chapter-details { margin: .8rem 0; }
+.chapter-details summary { font-weight: 700; cursor: pointer; }
+.goal-review > li { padding: .25rem 0 .45rem .25rem; }
+.goal-review > li + li { border-top: 1px solid var(--border); }
+.goal-review p { margin: .25rem 0 0; }
+.goal-review p:first-of-type { color: #365b65; }
+.chapter-figure { margin: 0; padding: .8rem; }
+.chapter-figure svg { display: block; width: 100%; height: auto; }
+.chapter-figure figcaption { margin-top: .5rem; }
+.chapter-model { margin: 0; }
+.chapter-model .fields { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .55rem 1rem; }
+.chapter-model .fields label { display: block; font-weight: 650; }
+.chapter-model select { max-width: 100%; }
+.chapter-model input[type="range"] { width: min(230px, 100%); accent-color: var(--accent); display: block; cursor: pointer; min-height: 28px; }
+.chapter-model svg { display: block; width: 100%; height: auto; }
+.chapter-model output { display: block; min-height: 1.6em; margin: .4rem 0 0; }
+.chapter-model [hidden] { display: none; }
+.chapter-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.35rem; }
+.chapter-columns > * { min-width: 0; }
+@media (max-width: 760px) {
+  .chapter-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .chapter-table :is(td, th) { padding-inline: .27rem; }
+}
