@@ -71,12 +71,26 @@ async function testModels(page,slug){
    const links=assessment.locator('.assessment-topics a');
    assert.equal(await links.count(),4);
    assert(await assessment.isVisible());
-   assert(await links.first().isVisible());
+   const topics=assessment.locator('.assessment-topic');
+   assert.equal(await topics.count(),4);
+   assert.equal(await topics.locator('summary:visible').count(),4);
+   assert.equal(await topics.locator('a:visible').count(),0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
    await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-'+w+'.png')});
+   await topics.nth(0).locator('summary').click();
+   await topics.nth(1).locator('summary').click();
+   assert.equal(await topics.locator('a:visible').count(),1);
+   assert.equal(await topics.nth(0).getAttribute('open'),null);
+   await topics.nth(1).locator('summary').click();
+   assert.equal(await topics.locator('a:visible').count(),0);
    for(const [i,link] of reviewLinks.entries()){
     if(i>0)await page.goto(planUrl+'#v2027-11');
+    await topics.nth(i).locator('summary').click();
+    assert(await links.nth(i).isVisible());
+    assert.equal(await topics.locator('a:visible').count(),1);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
     assert.equal(await links.nth(i).getAttribute('href'),'../kapitel-2/talfoljder/'+link);
+    if(i===1)await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-oppet-'+w+'.png')});
     await links.nth(i).click();
     const proof=link.includes('motivering-summa');
     assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
