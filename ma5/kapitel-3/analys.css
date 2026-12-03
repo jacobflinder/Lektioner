@@ -6,6 +6,10 @@
   min-width: 0;
 }
 
+.slide h1 {
+  overflow-wrap: anywhere;
+}
+
 .analys-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
