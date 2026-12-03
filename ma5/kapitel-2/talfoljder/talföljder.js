@@ -44,3 +44,25 @@ for (const root of document.querySelectorAll('[data-halves]')) {
   });
   draw();
 }
+
+// Direktlänkar till begrepp och motiveringar i talföljdslektionerna.
+function showTalföljdTarget(hash) {
+  const target = document.getElementById(hash.slice(1));
+  const slide = target?.closest('.slide');
+  const picker = document.querySelector('#jump');
+  if (!slide || !picker) return false;
+  picker.value = slide.id;
+  picker.dispatchEvent(new Event('change', { bubbles: true }));
+  const answer = target.closest('details');
+  if (answer) answer.open = true;
+  return true;
+}
+window.addEventListener('hashchange', () => showTalföljdTarget(location.hash));
+for (const link of document.querySelectorAll('.slide a[href^="#"]')) {
+  link.addEventListener('click', event => {
+    if (!showTalföljdTarget(link.hash)) return;
+    event.preventDefault();
+    history.replaceState(null, '', link.hash);
+  });
+}
+if (location.hash) showTalföljdTarget(location.hash);

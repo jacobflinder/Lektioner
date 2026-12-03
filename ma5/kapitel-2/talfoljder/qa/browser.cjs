@@ -73,6 +73,19 @@ async function testModels(page,slug){
      await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(output,label+'-answer.png'),fullPage:true});await inspect(page,slide,label,true,classroom,w);
     }
    }
+   if (['aritmetiska','geometriska'].includes(slug)) {
+    const proof=await choose(page,'summa');const rationale=proof.locator('#motivering-summa');assert.equal(await rationale.count(),1);
+    assert.equal(await rationale.locator('.answer-body').isVisible(),false);
+    await rationale.locator('summary').click();assert(await rationale.locator('.answer-body').isVisible());
+    assert.equal(await rationale.locator('math').count(),slug==='aritmetiska'?4:5);
+    const review=await choose(page,'eget-arbete');await review.locator('summary').click();
+    await review.locator('a[href="#motivering-summa"]').click();
+    assert.equal(await page.locator('#jump').inputValue(),'summa');
+    assert(await rationale.locator('.answer-body').isVisible());
+    await page.goto(pathToFileURL(path.join(root,slug,'index.html')).href+'#motivering-summa');
+    assert.equal(await page.locator('#jump').inputValue(),'summa');
+    assert(await page.locator('#motivering-summa .answer-body').isVisible());
+   }
    await testModels(page,slug);assert.deepEqual(errors,[]);await page.close();console.log(slug+' '+w+'×'+h+' OK');
   }
  }finally{await browser.close()}
