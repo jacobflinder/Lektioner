@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implicit derivering · Ma5</title>
+  <link rel="stylesheet" href="../../../ma4/kapitel-1/trigonometri-och-trianglar/style.css">
+  <link rel="stylesheet" href="../analys.css">
+  <script defer src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
+  <script defer src="../analys.js"></script>
+</head>
+<body>
+  <header class="lesson-header"><div class="wrap"><a href="../">Derivator och integraler</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
+  <main class="wrap">
+    <nav class="navigation" aria-label="Lektionsbilder">
+      <button type="button" id="previous">Föregående</button>
+      <label for="jump" class="visually-hidden">Välj lektionsbild</label>
+      <select id="jump"></select>
+      <button type="button" id="next">Nästa</button>
+      <output id="progress" aria-live="polite"></output>
+    </nav>
+<section class="slide" id="start" aria-labelledby="start-title">
+<h1 id="start-title" tabindex="-1">Implicit derivering</h1>
+<p class="task">Kan en hel cirkel beskrivas som en enda funktion y av x? Vad händer med den övre och undre delen om du väljer ett x nära mitten?</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Många x-värden på cirkeln motsvarar två olika y-värden. En del av cirkeln kan ändå beskrivas lokalt som y = y(x). Då kan vi derivera sambandet direkt.</p>
+</div></details>
+<h2>Mål</h2>
+<ol>
+<li>Derivera en implicit ekvation med avseende på x.</li>
+<li>Bestäm y′ i en angiven punkt.</li>
+<li>Använd kedjeregeln för förändringshastigheter och ange svaret med rätt enhet.</li>
+</ol>
+</section>
+<section class="slide" id="metod" aria-labelledby="metod-title">
+<h1 id="metod-title" tabindex="-1">Derivera ekvationen direkt</h1>
+<p>En ekvation kan bestämma y som funktion av x i närheten av en punkt, även när y är besvärligt att lösa ut. Derivera båda leden med avseende på x och behandla varje y som y(x).</p>
+<div class="analys-math">
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>y</mi><mo>′</mo></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>
+</div>
+<p>Kedjeregeln ger en faktor y′ när y är den inre funktionen. Derivera term för term. Produkt- och kvotregeln används när ett uttryck har den formen.</p>
+<p>Repetera gärna <a href="https://youtu.be/vlkIFxB_74Y">Implicit derivering – introduktion</a>.</p>
+</section>
+<section class="slide" id="termer" aria-labelledby="termer-title">
+<h1 id="termer-title" tabindex="-1">Hitta den inre derivatan</h1>
+<p class="task">Hur deriveras y², x² och e upphöjt till −y med avseende på x? Skriv den inre derivatan där den behövs.</p>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>)</mo></mrow></math>
+</div><p>Det är derivatan av −y som ger −y′.</p>
+</div></details>
+</section>
+<section class="slide" id="origo" aria-labelledby="origo-title">
+<h1 id="origo-title" tabindex="-1">Exempel 1 – bestäm lutningen i origo</h1>
+<p class="task">Sambandet nedan definierar y(x) nära (0, 0). Bestäm y′(0). Derivera först hela ekvationen och sätt sedan in punktens koordinater.</p>
+<div class="analys-math">
+<math display="block"><mrow><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup></mrow></math>
+</div>
+<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo><mo>+</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>)</mo></mrow></math>
+<math display="block"><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo></mrow></math>
+<math display="block"><mrow><mn>1</mn><mo>=</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>
+<math display="block"><mrow><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>
+</div>
+</div></details>
+</section>
+<section class="slide" id="hastighet" aria-labelledby="hastighet-title">
+<h1 id="hastighet-title" tabindex="-1">När storheterna beror på tiden</h1>
+<p>Om radien är en funktion av tiden t, så betecknar dr/dt radien förändring per tidsenhet. På samma sätt betecknar dV/dt hur volymen ändras.</p>
+<div class="analys-math">
+<math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mi>r</mi><mo>(</mo><mi>t</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mo>=</mo><mn>2</mn><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>·</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>
+</div>
+<p>En konstant faktor kan stå kvar vid deriveringen. Om två faktorer båda beror på tiden använder vi också produktregeln.</p>
+</section>
+<section class="slide" id="kran" aria-labelledby="kran-title">
+<h1 id="kran-title" tabindex="-1">Exempel 2 – vätskan från en kran</h1>
+<div class="analys-example"><div><p class="task">I Teamsuppgift 5011 täcker vätskan en cirkulär yta med konstant höjd 4,0 mm. Kranen tillför 2,0 dl per minut. Hur snabbt växer radien när den är 0,25 m? Räkna först på papper och jämför i par.</p></div><figure class="analys-figure"><svg viewBox="0 0 300 185" role="img" aria-label="Schemabild av cirkulär vätskeyta med konstant djup"><path class="axis" d="M75 26h46v25h-17V39H75z"/><circle cx="113" cy="59" r="3" class="marked"/><circle cx="113" cy="70" r="3" class="marked"/><path class="water" d="M36 112v21c0 34 174 34 174 0v-21z"/><ellipse class="water" cx="123" cy="112" rx="87" ry="27"/><line class="highlight" x1="123" y1="112" x2="210" y2="112"/><circle class="marked" cx="123" cy="112" r="3"/><text x="160" y="106">r</text><path class="axis" d="M225 112v21m-5-21h10m-10 21h10"/><text x="234" y="128">h</text></svg><figcaption>Radien r växer medan vätskenivån h hålls konstant.</figcaption></figure><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup><mi>h</mi></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>π</mi><mo>·</mo><mn>2</mn><mi>r</mi><mo>·</mo><mi>h</mi><mo>·</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><mrow><mi>π</mi><mo>·</mo><mn>2</mn><mi>r</mi><mo>·</mo><mi>h</mi></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mi>h</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn><mspace width=".2em"/><mtext>cm</mtext></mrow></math>
+<math display="block"><mrow><mi>r</mi><mo>=</mo><mn>25</mn><mspace width=".2em"/><mtext>cm</mtext></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>200</mn><mspace width=".2em"/><mtext>cm³/min</mtext></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>200</mn></mrow><mrow><mi>π</mi><mo>·</mo><mn>2</mn><mo>·</mo><mn>25</mn><mo>·</mo><mn>0</mn><mo>,</mo><mn>4</mn></mrow></mfrac></mrow></math>
+</div><p>Volymtillväxten 2,0 dl/min = 0,20 dm³/min = 200 cm³/min. Radien växer med cirka 3,2 cm/min.</p>
+</div></details></div>
+</section>
+<section class="slide" id="arbete" aria-labelledby="arbete-title">
+<h1 id="arbete-title" tabindex="-1">Eget arbete</h1>
+<div class="work">
+<p><a href="https://teams.microsoft.com/">Öppna Teams</a></p>
+<p class="task">Teams → Filer → Kursmaterial → Implicit derivering. Lös 5011 gemensamt. Arbeta sedan med 5012, 5013, 5014 och 5017 i grupp.</p>
+<p>Inför nästa lektion, se <a href="https://youtu.be/M-nWQSTvHnI">Ma5 Partiell integration</a>.</p>
+<p>Om ni fastnar finns <button type="button" data-jump="bil">ledtråd till 5012</button> och <button type="button" data-jump="ellips">ledtråd till 5013</button>.</p>
+<details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body">
+<ol>
+<li>Behandla y som y(x) när du deriverar båda leden.</li>
+<li>Sätt in punktens värden efter deriveringen.</li>
+<li>Skilj mellan vad som varierar och vad som är konstant vid förändring över tid.</li>
+</ol>
+</div></details>
+<p><a href="../../planering/#v2027-16">Se datum för veckokollet i planeringen</a></p>
+</div>
+</section>
+<section class="slide" id="avslutning" aria-labelledby="avslutning-title">
+<h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
+<p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
+<ol>
+<li>Varför får man faktorn y′ när man deriverar y² med avseende på x?</li>
+<li>Bestäm y′ vid (1, 2) på kurvan x² + y² = 5.</li>
+<li>Radien i en cirkel ökar med 3 cm/s. Hur snabbt växer arean när radien är 2 cm?</li>
+</ol>
+<details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
+<ol>
+<li>y beror på x. Kedjeregeln ger 2y · y′.</li>
+<li>2x + 2y · y′ = 0, så y′ = −x/y = −1/2 vid punkten.</li>
+<li>A = πr² och dA/dt = 2πr · dr/dt = 12π cm²/s.</li>
+</ol>
+</div></details>
+</section>
+<section class="slide" id="bil" aria-labelledby="bil-title">
+<h1 id="bil-title" tabindex="-1">Exempel 3 – stöd till 5012</h1>
+<div class="analys-example"><div><p class="task">Utgå från uppgiften i Teams. Rita in de två kateterna och avståndet c. Fundera på vilken sida som är konstant och vilken hastighet du redan känner till.</p></div><figure class="analys-figure"><svg viewBox="0 0 300 130" role="img" aria-label="Rätvinklig triangel med vägens sträcka som horisontell katet"><path class="axis" d="M53 37h192L53 93zM53 47h10V37"/><circle class="marked" cx="53" cy="93" r="4"/><circle class="marked" cx="245" cy="37" r="4"/><text x="25" y="69">a</text><text x="141" y="31">b</text><text x="152" y="80">c</text><text x="29" y="117">A</text><text x="230" y="23">Bil</text></svg><figcaption>Kateten a är fast. Sträckan b och avståndet c ändras när bilen rör sig.</figcaption></figure><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>c</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+<math display="block"><mrow><mn>2</mn><mi>a</mi><mi>a</mi><mo>′</mo><mo>+</mo><mn>2</mn><mi>b</mi><mi>b</mi><mo>′</mo><mo>=</mo><mn>2</mn><mi>c</mi><mi>c</mi><mo>′</mo></mrow></math>
+<math display="block"><mrow><mi>a</mi><mo>′</mo><mo>=</mo><mn>0</mn></mrow></math>
+<math display="block"><mrow><mi>c</mi><mo>′</mo><mo>=</mo><mfrac><mrow><mi>b</mi><mi>b</mi><mo>′</mo></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mi>b</mi><mo>′</mo><mo>=</mo><mn>72</mn><mspace width=".2em"/><mtext>km/h</mtext><mo>=</mo><mn>20</mn><mspace width=".2em"/><mtext>m/s</mtext></mrow></math>
+<math display="block"><mrow><mi>b</mi><mo>=</mo><mn>6</mn><mo>·</mo><mn>20</mn><mo>=</mo><mn>120</mn><mspace width=".2em"/><mtext>m</mtext></mrow></math>
+<math display="block"><mrow><mi>c</mi><mo>=</mo><msqrt><mrow><msup><mn>35</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mn>120</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>=</mo><mn>125</mn><mspace width=".2em"/><mtext>m</mtext></mrow></math>
+<math display="block"><mrow><mi>c</mi><mo>′</mo><mo>=</mo><mfrac><mrow><mn>120</mn><mo>·</mo><mn>20</mn></mrow><mrow><mn>125</mn></mrow></mfrac><mo>=</mo><mn>19</mn><mo>,</mo><mn>2</mn><mspace width=".2em"/><mtext>m/s</mtext></mrow></math>
+</div>
+</div></details></div>
+<button type="button" data-jump="arbete">Tillbaka till eget arbete</button>
+</section>
+<section class="slide" id="ellips" aria-labelledby="ellips-title">
+<h1 id="ellips-title" tabindex="-1">Exempel 4 – stöd till 5013</h1>
+<div class="analys-example"><div><p class="task">Öppna uppgiften i Teams och försök själv. Derivera ellipsens ekvation implicit och använd enpunktsformen för tangenten i (√3, 2).</p><div class="analys-math">
+<math display="block"><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>(</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>
+</div></div><figure class="analys-figure"><svg viewBox="0 0 300 240" role="img" aria-label="Ellips med den markerade punkten (√3, 2)"><path class="axis" d="M57 120H276 M150 229V12"/><ellipse class="curve" cx="150" cy="120" rx="50" ry="100"/><path class="analys-tangent highlight" d="M177.5 15.26L225.75 182.41"/><circle class="marked" cx="193.30" cy="70" r="4.5"/><text x="200" y="67">(√3, 2)</text><text x="270" y="112">x</text><text x="155" y="16">y</text></svg><figcaption>Punkten (√3, 2) ligger på ellipsen.</figcaption></figure><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div class="analys-math">
+<math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>
+<math display="block"><mrow><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>y</mi><mi>y</mi><mo>′</mo></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>
+<math display="block"><mrow><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>y</mi><mo>′</mo></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>
+<math display="block"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>
+<math display="block"><mrow><mi>y</mi><mo>−</mo><mn>2</mn><mo>=</mo><mo>−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>(</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow></math>
+<math display="block"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>x</mi><mo>+</mo><mn>8</mn></mrow></math>
+</div>
+</div></details></div>
+<button type="button" data-jump="arbete">Tillbaka till eget arbete</button>
+</section>
+<section class="slide" id="fordjupning" aria-labelledby="fordjupning-title">
+<h1 id="fordjupning-title" tabindex="-1">Film om implicit derivering och förändringshastigheter</h1>
+<p><a href="https://youtu.be/xQ5S11mft78">Implicit Differentiation and Related Rates – musikvideo</a></p>
+<p>Leta efter tillfällena där flera storheter förändras samtidigt. Jämför med vätskan från kranen.</p>
+</section>
+  </main>
+</body>
+</html>
