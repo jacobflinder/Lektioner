@@ -46,6 +46,11 @@
   border-radius: .4rem;
 }
 .math-labels dd { margin: 0; font-size: .86em; }
+.goal-review > li { padding: .35rem 0 .58rem .25rem; }
+.goal-review > li + li { border-top: 1px solid var(--border); }
+.goal-review p { margin: .25rem 0 0; }
+.goal-review p:first-of-type { color: #365b65; }
+
 .math-labels dt { font-weight: 730; }
 
 .light-route { margin: 0; padding: 1rem; }

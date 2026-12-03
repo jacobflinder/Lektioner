@@ -70,9 +70,21 @@
   </div>`;
 
   const goals = [
-    'Skilja mellan storhet, mätetal och enhet och förklara hur en härledd enhet bildas.',
-    'Skriva mätvärden med grundpotensform eller prefix och ange antalet värdesiffror.',
-    'Omvandla till passande enheter och beräkna en sträcka med hastighet och tid.'
+    {
+      text: 'Skilja mellan storhet, mätetal och enhet och förklara hur en härledd enhet bildas.',
+      exercises: '206 tränar SI-enheter. 204–205 använder härledda enheter för area och volym.',
+      check: 'Peka ut storhet, mätetal och enhet i ℓ = 3 m. Vilka grundenheter bildar m/s?'
+    },
+    {
+      text: 'Skriva mätvärden med grundpotensform eller prefix och ange antalet värdesiffror.',
+      exercises: '201–205 och 207 tränar prefix och tiopotenser. Värdesiffrorna kontrollerar du i frågan nedan.',
+      check: 'Skriv 0,00520 g på grundpotensform och med ett prefix. Hur många värdesiffror har mätvärdet?'
+    },
+    {
+      text: 'Omvandla till passande enheter och beräkna en sträcka med hastighet och tid.',
+      exercises: '201a, 202b och 202g tränar tidsomvandling. Du beräknar sträckan i frågan nedan.',
+      check: 'En vagn håller farten 2,0 m/s i 250 ms. Hur långt rör den sig?'
+    }
   ];
   const data = {
     title: 'SI-systemet',
@@ -85,7 +97,7 @@
         label: 'Start och mål',
         body: `<p>Ta fram fysikboken. Tänk enskilt och skriv på papper.</p>
           <div class="question">Hur mycket är ${smallMath(ten(3))} som vanligt tal? Vad betyder en negativ exponent i ${smallMath(ten(-3))}?</div>
-          <h2>Efter lektionen kan du</h2><ol>${goals.map(goal => '<li>' + goal + '</li>').join('')}</ol>`,
+          <h2>Efter lektionen kan du</h2><ol>${goals.map(goal => '<li>' + goal.text + '</li>').join('')}</ol>`,
         steps: [`<p>${smallMath(ten(3))} är tusen. ${smallMath(ten(-3))} är en tusendel. Jämför hur en tiopotens kan beskriva både stora och små mätetal.</p>`]
       },
       {
@@ -205,13 +217,15 @@
           </ul></details>`
       },
       {
-        title: 'Vad kan du visa på egen hand?',
+        title: 'Stäm av lektionsmålen',
         label: 'Individuell avstämning',
-        body: `<p>Svara enskilt på papper. Visa mellanleden i den sista uppgiften.</p>
-          <ol>
-            <li>Peka ut storhet, mätetal och enhet i ℓ = 3 m. Vilka grundenheter bildar m/s?</li>
-            <li>Skriv 0,00520 g på grundpotensform och med ett prefix. Hur många värdesiffror har mätvärdet?</li>
-            <li>En vagn håller farten 2,0 m/s i 250 ms. Hur långt rör den sig?</li>
+        body: `<p>Svara enskilt på papper. Visa mellanleden i den sista uppgiften. Bokuppgifterna står på s. 23.</p>
+          <ol class="goal-review">
+            ${goals.map(goal => `<li>
+              <strong class="goal-text">${goal.text}</strong>
+              <p><b>Bokuppgifter</b> · ${goal.exercises}</p>
+              <p>${goal.check}</p>
+            </li>`).join('')}
           </ol>`,
         steps: [
           '<p>ℓ betecknar längden, 3 är mätetalet och m är enheten meter. Meter och sekund bildar m/s.</p>',
