@@ -15,3 +15,18 @@
  .classroom .diff-figure{gap:.25rem;padding:.4rem}
  .classroom .diff-figure svg{width:min(100%,22rem)}
 }
+
+/* The longest characteristic-root formula needs a full-width cell on phones. */
+@media(max-width:580px){
+ #rotfall .diff-table,#rotfall .diff-table tbody{display:block;width:100%}
+ #rotfall .diff-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #rotfall .diff-table tr{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:.4rem;border:1px solid var(--line);border-radius:.35rem}
+ #rotfall .diff-table td{min-width:0;border:0;padding:.35rem}
+ #rotfall .diff-table td:first-child{background:var(--accent-light);font-weight:600}
+}
+@media(min-width:1000px){
+ .classroom #rotfall{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .classroom #rotfall>h1,.classroom #rotfall>p:first-of-type{grid-column:1/-1}
+ .classroom #rotfall>.diff-table{grid-column:1;grid-row:3/5}
+ .classroom #rotfall>.task,.classroom #rotfall>.answer{grid-column:2}
+}
