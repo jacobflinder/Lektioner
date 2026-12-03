@@ -1,0 +1,141 @@
+.slide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide > *, .proof-columns > * {
+  min-width: 0;
+}
+
+.proof-columns, .proof-steps {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.proof-math {
+  display: grid;
+  gap: .3rem;
+  justify-items: start;
+  margin-block: .25rem;
+}
+
+.proof-math math[display="block"] {
+  margin: 0;
+  font-size: 1.05em;
+}
+
+.proof-notes {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+}
+
+.proof-notes > div {
+  padding: .5rem .7rem;
+  border-left: 3px solid var(--accent);
+  background: #edf5f1;
+}
+
+.proof-notes dt,
+.proof-steps summary {
+  font-weight: 700;
+}
+
+.proof-notes dd {
+  margin: .15rem 0 0;
+}
+
+.proof-steps > details {
+  padding: .35rem .55rem;
+  border-left: 2px solid var(--line);
+}
+
+.proof-steps > details[open] {
+  border-color: var(--accent);
+}
+
+.proof-steps h2 {
+  font-size: 1em;
+  margin-bottom: .15rem;
+}
+
+.proof-steps p {
+  margin-block: .2rem;
+}
+
+.proof-model {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.proof-chain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: .25rem;
+  align-items: stretch;
+  justify-content: start;
+}
+
+.proof-chain span {
+  display: grid;
+  place-items: center;
+  min-width: 2.7rem;
+  min-height: 2.2rem;
+  padding-inline: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+
+.proof-chain span[data-proved] {
+  border-color: var(--accent);
+  background: #daeee5;
+}
+
+.proof-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.proof-model output {
+  display: block;
+}
+
+@media (min-width: 740px) {
+  .proof-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .proof-steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .answer-body:has(.proof-steps) {
+    padding-inline: .4rem;
+  }
+
+  .proof-steps > details {
+    padding-inline: .35rem;
+  }
+
+  .proof-math math[display="block"] {
+    font-size: .96em;
+  }
+}
+
+#princip .task {
+  margin-bottom: .55rem;
+}
+
+@media (max-width: 480px) {
+  .proof-steps > details .proof-math math[display="block"] {
+    font-size: .9em;
+  }
+}
