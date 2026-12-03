@@ -41,7 +41,7 @@ async function testGraphs(page,ids){
  for(const id of ids){const slide=await choose(page,id);for(const t of await slide.locator('details>summary').all())await t.click();for(const g of await slide.locator('[data-diff-graph]').all()){
   const kind=await g.getAttribute('data-diff-graph'),input=g.locator('input'),out=g.locator('output'),curve=g.locator('.curve'),orig=await input.inputValue(),init=await curve.getAttribute('d');
   assert(init&&init.length>100);assert(cases[kind],kind);
-  for(const [v,re] of cases[kind]){await input.fill(v);assert.match(await out.innerText(),re,kind+' at '+v);assert(!(await curve.getAttribute('d')).includes('NaN'))}
+  for(const [v,re] of cases[kind]){await input.fill(v);assert.match((await out.innerText()).replace(/−/g,'-'),re,kind+' at '+v);assert(!(await curve.getAttribute('d')).includes('NaN'))}
   await g.locator('button').click();assert.equal(await input.inputValue(),orig);assert.equal(await curve.getAttribute('d'),init);
   for(const t of await slide.locator('details[open]>summary').all())await t.click();
   assert.equal(await input.inputValue(),orig);
