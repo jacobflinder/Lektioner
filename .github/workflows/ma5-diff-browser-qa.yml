@@ -1,0 +1,31 @@
+name: Ma5 differentialekvationer browser QA
+on:
+  push:
+    paths:
+      - 'ma5/kapitel-4/**'
+      - 'ma5/planering/**'
+      - 'ma5/index.html'
+      - '.github/workflows/ma5-diff-browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      MA5_DIFF_SCREENSHOTS: /tmp/ma5-diff-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: node ma5/kapitel-4/qa/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-diff-screenshots
+          path: /tmp/ma5-diff-qa
