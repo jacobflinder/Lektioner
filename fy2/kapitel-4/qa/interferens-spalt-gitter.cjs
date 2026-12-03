@@ -65,6 +65,12 @@ const parseSv=s=>Number(s.match(/[0-9]+(?:,[0-9]+)?/)?.[0].replace(',','.')||'Na
   }
   assert.deepEqual(errors,[]);
   assert(await page.locator('#next').isDisabled());
+  for(const [id,count] of [['gitterekvation',4],['gitter-skarm',3]]){
+   await page.goto(url+'#'+id);
+   assert.equal(await page.locator('.slide:visible').getAttribute('id'),id);
+   assert.equal(await page.locator('#'+id+' .review-math math:visible').count(),count);
+   assert.equal(await page.locator('#'+id+' .answer:visible').count(),0);
+  }
   await page.locator('#resetAll').click();
   assert.equal(await page.locator('#counter').innerText(),'1 / 10');
   assert.equal(await page.locator('.answer:visible').count(),0);

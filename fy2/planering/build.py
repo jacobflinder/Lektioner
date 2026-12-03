@@ -12,6 +12,33 @@ data = json.loads((root / "planering-data.json").read_text(encoding="utf-8"))
 template = (root / "template.html").read_text(encoding="utf-8")
 esc = lambda value: html.escape(str(value), quote=True)
 
+
+def review_markup(item, key, index):
+    group = item.get("review_group")
+    if not group:
+        return ""
+    if item.get("kind") != "assessment":
+        raise ValueError(f"Review group belongs at an existing assessment: {key}-{index}")
+    config = data["review_groups"][group]
+    chunks = []
+    for topic in config["topics"]:
+        lesson = topic["lesson"]
+        anchor = topic["id"]
+        if not re.fullmatch(r"kapitel-[345]/[a-z0-9-]+/", lesson) or not re.fullmatch(r"[a-z0-9-]+", anchor):
+            raise ValueError(f"Invalid review link: {lesson}#{anchor}")
+        content = (repo / lesson / "index.html").read_text(encoding="utf-8")
+        opening = f"<!-- review:{anchor} -->"
+        closing = f"<!-- /review:{anchor} -->"
+        if content.count(opening) != 1 or content.count(closing) != 1 or f'id="{anchor}"' not in content:
+            raise ValueError(f"Missing/ambiguous source excerpt {lesson}#{anchor}")
+        explanation = content.split(opening, 1)[1].split(closing, 1)[0]
+        if not explanation.strip():
+            raise ValueError(f"Empty source excerpt {lesson}#{anchor}")
+        chunks.append(f'<details class="assessment-topic" name="veckokoll-{key}-{index}"><summary><span class="assessment-topic-label"><strong>{esc(topic["title"])}</strong><span>{esc(topic["description"])}</span></span></summary>'
+                      f'<div class="assessment-topic-body"><div class="assessment-explanation">{explanation}</div>'
+                      f'<a href="../{esc(lesson)}#{esc(anchor)}">Öppna i lektionen</a></div></details>')
+    return f'<p><strong>{esc(config["heading"])}</strong> Klicka på ett samband för att läsa mer.</p><div class="assessment-topics">{"".join(chunks)}</div><p class="source-note">{esc(config["note"])}</p>'
+
 if len(data["weeks"]) != 40:
     raise ValueError("The source plan should contain 40 represented weeks")
 
@@ -52,6 +79,8 @@ for week in data["weeks"]:
         if lesson_links:
             contents = "".join(f'<a href="../{esc(href)}">{esc(name)}</a>' for name, href in lesson_links)
             details.append(f'<div class="links" aria-label="Webblektioner">{contents}</div>')
+        if item.get("review_group"):
+            details.append(review_markup(item, key, index))
         if building:
             details.append('<span class="building">Webblektion under produktion · lektionsmaterial finns tills vidare i Teams</span>')
         label = {"assessment": "Kontroll", "workshop": "Arbete", "holiday": "Lov", "note": "Planeringsnotis"}.get(kind, f"Moment {index}")

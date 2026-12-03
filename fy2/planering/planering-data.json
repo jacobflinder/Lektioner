@@ -502,7 +502,8 @@
               "Öppna lektionen",
               "kapitel-4/veckokoll-vagegenskaper/"
             ]
-          ]
+          ],
+          "review_group": "em-vagor-gitter"
         }
       ]
     },
@@ -568,7 +569,8 @@
               "Öppna lektionen",
               "kapitel-4/andra-chansen-em-vagor/"
             ]
-          ]
+          ],
+          "review_group": "em-vagor-gitter"
         }
       ]
     },
@@ -782,5 +784,25 @@
         }
       ]
     }
-  ]
+  ],
+  "review_groups": {
+    "em-vagor-gitter": {
+      "heading": "Repetition: interferens i spalt och gitter.",
+      "note": "Del av undervisningsområdet. Det här är inte en fullständig provavgränsning.",
+      "topics": [
+        {
+          "id": "gitterekvation",
+          "title": "Gitterekvationen",
+          "description": "Motivera ljusmaxima med vägskillnaden och förutsäg hur vinkeln ändras.",
+          "lesson": "kapitel-4/interferens-spalt-gitter/"
+        },
+        {
+          "id": "gitter-skarm",
+          "title": "Gitterkonstant och skärmavstånd",
+          "description": "Räkna från spalter per millimeter till vinkel och avstånd från centralmax.",
+          "lesson": "kapitel-4/interferens-spalt-gitter/"
+        }
+      ]
+    }
+  }
 }
