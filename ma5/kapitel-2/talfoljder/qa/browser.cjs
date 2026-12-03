@@ -75,6 +75,8 @@ async function testModels(page,slug){
    assert.equal(await topics.count(),4);
    assert.equal(await topics.locator('summary:visible').count(),4);
    assert.equal(await topics.locator('a:visible').count(),0);
+   assert.equal(await topics.locator('.assessment-topic-label > span:visible').count(),4);
+   assert.equal(await topics.locator('.assessment-explanation math:visible').count(),0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
    await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-'+w+'.png')});
    await topics.nth(0).locator('summary').click();
@@ -88,6 +90,11 @@ async function testModels(page,slug){
     await topics.nth(i).locator('summary').click();
     assert(await links.nth(i).isVisible());
     assert.equal(await topics.locator('a:visible').count(),1);
+    const inlineMath=await topics.nth(i).locator('.assessment-explanation math:visible').evaluateAll(ms=>ms.map(m=>m.textContent));
+    assert.equal(inlineMath.length,[1,4,1,5][i]);
+    assert.equal(await topics.locator('.assessment-explanation:visible').count(),1);
+    assert(await topics.nth(i).locator('.assessment-explanation p').first().isVisible());
+    assert.equal(await topics.nth(i).locator('.assessment-explanation math').evaluateAll(ms=>ms.some(m=>m.getBoundingClientRect().right>innerWidth)),false);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
     assert.equal(await links.nth(i).getAttribute('href'),'../kapitel-2/talfoljder/'+link);
     if(i===1)await assessment.screenshot({path:path.join(output,'veckokoll-talfoljder-oppet-'+w+'.png')});
@@ -95,6 +102,8 @@ async function testModels(page,slug){
     const proof=link.includes('motivering-summa');
     assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
     if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
+    const lessonMath=await page.locator(proof?'#motivering-summa math':'#formel > .seq-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
+    assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
    }
    assert.deepEqual(errors,[]);await page.close();
