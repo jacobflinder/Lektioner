@@ -7,3 +7,11 @@
 .lesson-header .wrap>a{min-width:0;overflow-wrap:anywhere}
 .lesson-header #mode{max-width:100%;flex-shrink:0}
 @media(max-width:580px){.navigation{grid-template-columns:repeat(2,minmax(0,1fr))}.navigation>*{min-width:0;max-width:100%}.navigation button{white-space:normal}.lesson-header .wrap{flex-wrap:wrap}.classroom .lesson-header .wrap>a{flex:1 1 9rem}.classroom .lesson-header #mode{flex:0 1 auto}}
+
+/* At the prescribed 1280 × 800 classroom size, reclaim vertical space without shrinking text or equations. Keep graphs near their native SVG width. */
+@media (min-width:1000px) and (max-height:900px){
+ .classroom .slide{gap:.5rem;padding:1rem 1.3rem}
+ .classroom .navigation{margin-block:.5rem}
+ .classroom .diff-figure{gap:.25rem;padding:.4rem}
+ .classroom .diff-figure svg{width:min(100%,22rem)}
+}
