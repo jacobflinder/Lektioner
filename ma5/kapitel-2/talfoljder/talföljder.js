@@ -6,4 +6,41 @@ for(const root of document.querySelectorAll('[data-hanoi]')){
  pegs.forEach((p,i)=>p.addEventListener('click',()=>{if(selected===null){if(stacks[i].length)selected=i;draw();return}if(selected===i){selected=null;draw();return}const from=stacks[selected],to=stacks[i],d=from.at(-1);selected=null;if(to.length&&to.at(-1)<d){draw('En större bricka får inte läggas på en mindre. Drag: '+moves);return}to.push(from.pop());moves++;draw()}));n.addEventListener('change',reset);root.querySelector('[data-reset]').addEventListener('click',reset);reset()
 }
 for(const root of document.querySelectorAll('[data-steps]')){const steps=[...root.querySelectorAll('[data-step]')],out=root.querySelector('output');let i=0;function render(){steps.forEach((s,j)=>s.hidden=j>=i);out.textContent=i+' av '+steps.length;root.querySelector('[data-forward]').disabled=i===steps.length}root.querySelector('[data-forward]').addEventListener('click',()=>{i++;render()});root.querySelector('[data-reset]').addEventListener('click',()=>{i=0;render()});root.closest('details')?.addEventListener('toggle',()=>{if(!root.closest('details').open){i=0;render()}});render()}
-for(const root of document.querySelectorAll('[data-halves]')){let n=1;const out=root.querySelector('output'),bar=root.querySelector('.seq-bar');function draw(){bar.replaceChildren();for(let i=0;i<n;i++){let s=document.createElement('span');s.style.width=(50/2**i)+'%';s.setAttribute('aria-label',String(1/2**i));bar.append(s)}out.textContent='Termer: '+n+' · Summa: '+(2-2**(1-n)).toLocaleString('sv-SE');root.querySelector('[data-forward]').disabled=n>=10}root.querySelector('[data-forward]').addEventListener('click',()=>{n++;draw()});root.querySelector('[data-reset]').addEventListener('click',()=>{n=1;draw()});root.closest('details')?.addEventListener('toggle',()=>{if(!root.closest('details').open){n=1;draw()}});draw()}
+for (const root of document.querySelectorAll('[data-halves]')) {
+  const maxTerms = 10;
+  const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: maxTerms - 1 });
+  const output = root.querySelector('output');
+  const bar = root.querySelector('.seq-bar');
+  const add = root.querySelector('[data-forward]');
+  const answer = root.closest('details');
+  let terms = 1;
+
+  function draw() {
+    bar.replaceChildren();
+    for (let i = 0; i < terms; i++) {
+      const term = 2 ** -i;
+      const segment = document.createElement('span');
+      segment.style.width = `${50 * term}%`;
+      segment.setAttribute('aria-label', format.format(term));
+      bar.append(segment);
+    }
+    const sum = 2 - 2 ** (1 - terms);
+    output.textContent = `Termer: ${terms} · Summa: ${format.format(sum)}`;
+    add.disabled = terms >= maxTerms;
+  }
+
+  function reset() {
+    terms = 1;
+    draw();
+  }
+
+  add.addEventListener('click', () => {
+    terms++;
+    draw();
+  });
+  root.querySelector('[data-reset]').addEventListener('click', reset);
+  answer?.addEventListener('toggle', () => {
+    if (!answer.open) reset();
+  });
+  draw();
+}

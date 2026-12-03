@@ -1,1 +1,36 @@
 .seq-row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}.seq-row span{border:1px solid var(--line);border-radius:.5rem;padding:.3rem .6rem;background:#edf5f1}.seq-row b{color:var(--accent)}.seq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.seq-peg{min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:linear-gradient(90deg,transparent 48%,#64748b 48%,#64748b 52%,transparent 52%);border-bottom:5px solid #64748b}.seq-disk{height:20px;border:1px solid #172338;border-radius:4px;text-align:center;background:#d6e8f4;color:#172338;line-height:18px;font-size:.8rem}.seq-peg[aria-pressed=true]{outline:3px solid #0b7868}.seq-dots{display:grid;justify-items:center;gap:6px}.seq-dots div{display:flex;gap:10px}.seq-dots i{width:12px;height:12px;border-radius:50%;background:#167567}.seq-timeline{display:flex;flex-wrap:wrap;gap:.4rem}.seq-timeline span{padding:.35rem;border-bottom:3px solid #167567}.seq-bar{display:flex;height:2rem;border:1px solid #172338;max-width:100%;margin:.5rem 0}.seq-bar span{border-right:1px solid white;background:#167567}.seq-math{display:grid;gap:.3rem;justify-items:start;min-width:0}.seq-math math{max-width:100%}.seq-model{padding:.5rem;border:1px solid var(--line);border-radius:.6rem}.seq-model button{margin:.15rem}.seq-model output{display:block}.seq-model svg{width:min(100%,360px);height:auto}.seq-model .seq-peg{width:100%;padding:0}.seq-model .seq-peg:focus-visible{outline:3px solid #0b7868}
+.seq-rabbit-layout, .seq-rabbit-months {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.seq-rabbit-months .seq-row {
+  margin-block: .25rem;
+}
+
+.seq-rabbit-months .seq-row span {
+  padding: .18rem .45rem;
+}
+
+@media (min-width: 700px) {
+  .seq-rabbit-months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .seq-rabbit-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    gap: 1.25rem;
+  }
+
+  .seq-rabbit-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seq-rabbit-months .seq-row {
+    margin: .25rem 0;
+  }
+}
