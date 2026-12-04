@@ -62,3 +62,7 @@ mode.addEventListener('click', () => {
 });
 
 show(current, false);
+
+// Direct repetition links select the requested existing lesson image.
+function showLinkedSlide(){const target=document.getElementById(location.hash.slice(1));if(slides.includes(target))show(target,false)}
+window.addEventListener('hashchange',showLinkedSlide);showLinkedSlide();
