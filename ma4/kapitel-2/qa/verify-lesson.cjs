@@ -81,13 +81,24 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
         });
         await screenshot('fore');
         if (await answer.count()) {
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details.answer > summary').press('Enter');
           assert.ok(await answer.isVisible());
           const calculation = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');
           for (const expression of answers[id] || []) assert.match(calculation, expression);
           await page.evaluate(() => window.scrollTo(0, 0));
           await checkLayout(slide, width, height);
           await screenshot('facit');
+        }
+        if (chapter === 'kapitel-3' && await slide.locator(':scope > .proof-extension').count()) {
+          if (await answer.isVisible()) await slide.locator('details.answer > summary').press('Enter');
+          const proof = slide.locator(':scope > .proof-extension');
+          await proof.locator('summary').press('Enter');
+          assert.ok(await proof.locator('math').first().isVisible());
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await checkLayout(slide, width, height);
+          if (width >= 1280) assert.ok(await proof.evaluate(node => node.getBoundingClientRect().bottom <= innerHeight), `${id}: beviset ryms inte i klassrumsläget`);
+          await screenshot('bevis');
+          await proof.locator('summary').press('Enter');
         }
       }
       assert.ok(await page.locator('#next').isDisabled());

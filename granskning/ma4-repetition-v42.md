@@ -19,3 +19,5 @@
 | Rotationsvolymer – skivmetoden | rotationsvolymer#skiva |
 | Rotation kring x- och y-axeln | rotationsvolymer#kring-y |
 | Rotationsvolymer – ringar | rotationsvolymer#ring |
+
+Första QA-körningen av lektionsbilderna fångade en för bred summary-selektor efter tillägget. Selektorn preciserad till ursprunglig återkoppling och tilläggsbevis testas separat, även med nederkant i klassrumsläge. Huvudsatsens bevis får två kolumner på projektorn och en på mobilen.
