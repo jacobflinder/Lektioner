@@ -185,7 +185,7 @@
     const toggle=document.getElementById('toggle-all');
     toggle.addEventListener('click',()=>{const open=all.some(w=>!w.open);all.forEach(w=>w.open=open);toggle.textContent=open?'Stäng alla':'Öppna alla';toggle.setAttribute('aria-pressed',String(open));});
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=document.getElementById(a.hash.slice(1));if(target?.matches('details'))target.open=true;}));
-    const hashTarget=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hashTarget?.matches('details'))hashTarget.open=true;
+    function openHashWeek(){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target?.matches('details.week')){target.open=true;target.scrollIntoView({block:'start'});}}window.addEventListener('hashchange',openHashWeek);openHashWeek();
     window.addEventListener('beforeprint',()=>all.forEach(w=>w.open=true));
   })();
   </script>
