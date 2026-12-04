@@ -6,6 +6,22 @@ lesson({
   exercises:'433–440 och 441–447', bookPages:'s. 113 och 117–118', courseLink:true,
   labels:[/433–440/, /441–446/, /442–447/],
   async check({page, slide, go, shot}) {
+    async function checkCupArrows(weight, normal, length) {
+      async function coordinates(arrow) {
+        return arrow.locator('line').evaluate(line => [line.x1, line.y1, line.x2, line.y2]
+          .map(coordinate => coordinate.baseVal.value));
+      }
+      const [wx, wy, wxEnd, wyEnd] = await coordinates(weight);
+      const [nx, ny, nxEnd, nyEnd] = await coordinates(normal);
+      assert.equal(wx, wxEnd);
+      assert.equal(nx, nxEnd);
+      assert(nx - wx >= 10, 'Kraftpilarna måste synas var för sig');
+      assert.equal(wyEnd - wy, length);
+      assert.equal(ny - nyEnd, length);
+    }
+
+    await go(1);
+    await checkCupArrows(slide.locator('#cup-claim-weight'), slide.locator('#cup-claim-normal'), 64);
     await go(3);
     const model = slide.locator('#support-case');
     const cup = model.locator('#support-forces-cup-up'), table = model.locator('#support-forces-table-weight');
@@ -13,6 +29,8 @@ lesson({
     assert(await cup.isHidden());
     await show.click();
     assert(await cup.isVisible());
+    await checkCupArrows(model.locator('#support-forces-cup-down'), cup, 32);
+    await shot('koppens-krafter');
     assert(await table.isHidden());
     await model.getByRole('combobox').selectOption('table');
     assert(await cup.isHidden());
