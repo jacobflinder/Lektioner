@@ -15,6 +15,10 @@ Gäller samtliga befintliga och nya webblektioner i Fysik 2 / Fysik nivå 2, ink
 - Tre informationsnivåer: överblick över förmågor, förståelse av samband direkt i planeringen, fördjupning i befintlig lektion/demo/exempel. Håll ord, figur och matematik samman. Undvik formelbanker, långa felanalyser och irrelevanta specialfall. Använd lektionens fysik som källa; verifiera identisk notation, modellvillkor och beräkningsmetod i båda vyerna.
 - Andra chansen anges enbart som ”Andra chansen” vid sin befintliga position, utan eget repetitionsblock, upprepad sammanfattning, formelsamling eller härledning. Repetitionsunderlaget finns redan vid första chansen. Bevara datum, klockslag och plats. Uppfinn inte avgränsningar eller skapa nya bedömningstillfällen.
 
+## Härledningar (lärarbeslut 2026-12-04)
+
+- Sammanfattningar ska innehålla fullständiga matematiska eller geometriska härledningar av samband som kan härledas med kursens redan etablerade kunskaper. Visa utgångssamband, insättning, betydelsebärande mellanled och slutsats. Definitioner förklaras, grundläggande naturlagar motiveras med observationer och modeller. Inför inte högre matematik eller konkurrerande metoder utan verifierat originalstöd. Om en full härledning kräver ännu inte undervisad teori, ange modellens villkor och motivera fysikaliskt i stället; dokumentera gränsen.
+
 ## Publiceringsgrind
 
 Arbeta område för område. Kontrollera original-till-webb-kartan, fullständighet, fysik/matematik, metoder, tecken, riktningar, skalor, figurer, modellvillkor, mellanled, naturlig placering, kognitiv belastning och tänketid. Kontrollera planeringens oförändrade schemadata och samstämmighet med lektionen. Regressionstesta stängt startläge, exklusiv öppning, länkmål, eventuella öppnade motiveringar, matematik och overflow. Inspektera faktiska renderade vyer för mobil, surfplatta, dator och projektor. Kör relevanta befintliga QA-kommandon; grön CI ensam räcker inte. Bevara parallellt arbete, verifiera Pages efter publicering och redovisa utfört, kvarstående samt blockerande kontroller. En obestämd central avvikelse eller saknat nödvändigt originalunderlag blockerar färdigstatus och publicering.
