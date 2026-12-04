@@ -8,7 +8,7 @@
   const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
   const decimal = value => format.format(value);
 
-  function graph({ id, title, xMax, yMin = 0, yMax, xTicks, yTicks, yLabel, path = [], overlay = '' }) {
+  function graph({ id, title, xMax, yMin = 0, yMax, xTicks, yTicks, yLabel, xLabel = 't (s)', path = [], overlay = '' }) {
     const x = t => 55 + t / xMax * 335;
     const y = value => 194 - (value - yMin) / (yMax - yMin) * 167;
     const zero = y(0);
@@ -20,7 +20,7 @@
       <g fill="#173b48" font-family="system-ui" font-size="15">
         <g stroke="#c9dce2" stroke-width="1">${grid.replaceAll('<text ', '<text stroke="none" ')}</g>
         <path d="M55 27V194 M55 ${zero}H390" stroke="#173b48" stroke-width="2"/>
-        <text x="55" y="18">${yLabel}</text><text x="390" y="237" text-anchor="end">t (s)</text>
+        <text x="55" y="18">${yLabel}</text><text x="390" y="237" text-anchor="end">${xLabel}</text>
       </g>
       ${typeof overlay === 'function' ? overlay({ x, y, poly, zero }) : overlay}
       ${path.length ? `<polyline points="${poly(path)}" fill="none" stroke="#08788b" stroke-width="3.6" stroke-linejoin="round"/>` : ''}
