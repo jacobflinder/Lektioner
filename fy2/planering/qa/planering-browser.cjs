@@ -52,7 +52,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    await page.goto(base+'/fy2/planering/#v2026-50');
    const topics=page.locator('#pass-2026-50-2 .assessment-topic');
    assert.equal(await topics.count(),13);
-   assert.equal(await topics.nth(0).locator('math').count(),9);
+   assert.equal(await topics.nth(0).locator('math').count(),10);
    assert.match(await topics.nth(12).textContent(),/arctan/);
    assert.equal(await topics.locator('summary:visible').count(),13);
    assert.equal(await page.locator('.assessment-topic[open]').count(),0);
