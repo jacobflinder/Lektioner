@@ -1,6 +1,23 @@
 (() => {
   'use strict';
-  const { question, picture, diagram, socrative, decimal, publish } = window.Fy1Force;
+  const { question, picture, diagram, socrative, decimal, publish, n, v, u, o, f, p, sub, eq, mul, quantity } = window.Fy1Force;
+  const videoTitle = 'Highest air bag dive';
+  const videoId = '3KwyftaLT-k';
+  const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+  const m = v('m'), g = v('g'), h = v('h');
+  const speedAt = i => sub(v('v'), i);
+  const energyAt = i => sub(v('E'), i);
+  const square = base => p(base, n(2));
+  const rootOf = value => `<msqrt>${value}</msqrt>`;
+  const meters = u('m'), feet = u('fot'), seconds = u('s');
+  const speedUnit = f(meters, seconds), gravityUnit = f(meters, square(seconds));
+  const kinetic = speed => f(m + square(speed), n(2));
+  const film = `<div class="airbag-film">
+    <div id="airbag-player" class="airbag-player">
+      <button type="button" class="primary"><span aria-hidden="true">▶</span> Spela ${videoTitle}</button>
+    </div>
+    <p><a href="${watchUrl}" target="_blank" rel="noopener">Öppna ${videoTitle} på YouTube</a></p>
+  </div>`;
   const box = picture(diagram({
     id:'kinetic-box',title:'En låda startar i vila och accelererar åt höger under sträckan Δs',origin:[91,105],height:183,
     backdrop:`<path d="M38 131H362 M91 151v13h194v-13" fill="none" stroke="#69868e" stroke-width="2"/>
@@ -39,12 +56,12 @@
   const airbag = `<div id="fall-energy" class="panel chapter-model">
     <svg viewBox="0 0 396 236" role="img" aria-labelledby="fall-energy-title">
       <title id="fall-energy-title">Fallet från plattformen till luftkuddens ovansida. Energistaplar kan visas för den valda höjden.</title>
-      <path d="M29 39H147 M56 39v163 M104 40v140 M99 44l5-4 5 4 M99 176l5 4 5-4 M88 184H373" fill="none" stroke="#69868e" stroke-width="2"/>
+      <path d="M29 39H147 M104 40v144 M99 44l5-4 5 4 M99 176l5 4 5-4 M88 184H373" fill="none" stroke="#69868e" stroke-width="2"/>
       <path d="M147 39V180" fill="none" stroke="#69868e" stroke-width="1.5" stroke-dasharray="4 5"/>
       <rect x="114" y="184" width="67" height="22" rx="10" fill="#c7e1e8" stroke="#08788b" stroke-width="2"/>
       <circle id="fall-position" cx="147" cy="39" r="8" fill="#173b48"/>
       <g fill="#173b48" font-family="system-ui" font-size="16">
-        <text x="27" y="26">Start</text><text x="10" y="108">342 fot</text><text x="113" y="224">Luftkudde</text><text x="267" y="204">h = 0</text>
+        <text x="27" y="26">Start</text><text x="36" y="108">342 fot</text><text x="113" y="224">Luftkudde</text><text x="267" y="204">h = 0</text>
         <text x="274" y="43">Energi</text><text x="238" y="170">Eₚ</text><text x="324" y="170">Eₖ</text>
       </g>
       <path d="M212 147h149" stroke="#69868e" stroke-width="2"/>
@@ -58,7 +75,33 @@
     <output aria-live="polite"></output>
   </div>`;
 
+  function connectVideo() {
+    const host = document.querySelector('#airbag-player');
+    const slide = host.closest('.slide');
+    const play = host.querySelector('button');
+    function stop() {
+      host.querySelector('iframe')?.remove();
+      play.hidden = false;
+    }
+    play.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.title = videoTitle;
+      frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      play.hidden = true;
+      host.append(frame);
+      frame.focus();
+    });
+    slide.addEventListener('lesson:reset', stop);
+    new MutationObserver(() => {
+      if (!slide.classList.contains('active')) stop();
+    }).observe(slide, {attributes:true, attributeFilter:['class']});
+  }
+
   function connect() {
+    connectVideo();
     const speed = document.querySelector('#speed-energy'), speedInput = speed.querySelector('input');
     const speedButton = speed.querySelector('button');
     function updateSpeed() {
@@ -143,22 +186,44 @@
         body:`<p>Bilarna har samma massa. Pilarna visar fart. Staplarna visar rörelseenergi när du öppnar kontrollen.</p>${question('Ställ den andra bilen på dubbla farten. Sätt in v₂ = 2v₁ i Eₖ. Gissa hur lång den andra energistapeln blir och visa staplarna.')}`,
         side:speedPanel,
         steps:['<p>E<sub>k,1</sub> = mv<sub>1</sub>²/2 och v<sub>2</sub> = 2v<sub>1</sub>.</p><p>E<sub>k,2</sub> = m(2v<sub>1</sub>)²/2 = 2² · mv<sub>1</sub>²/2 = 4E<sub>k,1</sub>.</p>']},
-      {title:'Flytta markören genom fallet',label:'Förutsäg och pröva',
-        body:`<p>E<sub>p</sub> = mgh. Mekanisk energi är E<sub>p</sub> + E<sub>k</sub>. Den bevaras om vi försummar luftmotståndet under fallet. Energi kan omvandlas mellan former. Systemets totala energi bevaras.</p>${question('Klicka längs fallinjen eller använd reglaget. Förutsäg var energistaplarna är lika höga. Visa energin och förklara vad som händer med summan.')}`,
+      {title:'Se hoppet mot luftkudden',label:'Film och observation',
+        body:`${question('Följ Stig från plattformen till luftkudden. När är farten störst? Var befinner han sig då?')}${film}`},
+      {title:'Hur ändras energin under fallet?',label:'Förutsäg och pröva',
+        body:`<p>Lägesenergin är <i>E</i><sub>p</sub> = <i>mgh</i>. Summan <i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> bevaras när vi försummar luftmotståndet.</p>${question('Hitta läget i figuren där du såg störst fart i filmen. Förutsäg sedan var energistaplarna är lika höga. Klicka längs fallinjen och visa energin för att kontrollera.')}`,
         side:airbag},
       {title:'Farten precis före luftkudden',label:'Genomarbetat originalexempel',
-        body:`<p>Kranen lyfter den som hoppar. Starten är 342 fot ovanför luftkudden och 1 fot = 0,3048 m. Startfarten är noll. Sätt h = 0 vid kuddens ovansida.</p>${question('Rita de två lägena och märk ut vilken energiform som finns i varje. Skriv energisambandet innan du räknar ut farten.')}`,
+        body:`<p>Fallet från plattformen till luftkudden är 342 fot. Sätt nollnivån vid kuddens ovansida och försumma luftmotståndet.</p>
+          <div class="chapter-columns fall-givens">${eq(quantity(1,feet),quantity('0,3048',meters))}${eq(g,quantity('9,8',gravityUnit))}</div>
+          ${question('Märk ut energiformen i de två lägena. Skriv energisambandet och beräkna farten precis före luftkudden.')}`,
         side:picture(`<svg viewBox="0 0 396 156" role="img" aria-label="Läge 1 vid plattformen, 342 fot över luftkudden. Läge 2 precis före luftkudden, där nivån är noll.">
           <path d="M46 34h94 M61 34v98 M162 36v75 M171 36h-18 M171 111h-18 M86 115h102" fill="none" stroke="#69868e" stroke-width="2"/>
           <rect x="104" y="115" width="70" height="16" rx="7" fill="#c7e1e8" stroke="#08788b" stroke-width="2"/>
           <circle cx="132" cy="24" r="6" fill="#173b48"/><circle cx="132" cy="103" r="6" fill="#173b48"/>
           <g fill="#173b48" font-family="system-ui" font-size="16"><text x="185" y="32">Läge 1 · v₁ = 0</text><text x="176" y="77">342 fot</text><text x="193" y="117">Läge 2 · h₂ = 0</text></g>
-        </svg>`, 'Beräkna farten i läge 2, precis före kontakten.'),
-        steps:['<p>h = 342 · 0,3048 m = 104,2416 m.</p><p>E<sub>1</sub> = mgh och E<sub>2</sub> = mv²/2.</p>','<p>E<sub>1</sub> = E<sub>2</sub> ger mgh = mv²/2.</p><p>Förkorta m och multiplicera båda led med 2. Då blir 2gh = v².</p>','<p>v = √(2gh) = √(2 · 9,8 · 104,2416) m/s ≈ 45 m/s.</p><p>Luftmotståndet gör den verkliga farten lägre. En del av den mekaniska energin omvandlas till bland annat termisk energi.</p>']},
+        </svg>`, 'Sökt fart är v₂ i läge 2.'),
+        steps:[
+          `<div class="fall-calculation"><p><strong>Omvandla höjden.</strong></p>
+            ${eq(h,mul(quantity(342,feet),quantity('0,3048',f(meters,feet))))}
+            ${eq(h,quantity('104,2416',meters))}</div>`,
+          `<div class="fall-calculation"><p><strong>Jämför energin i de två lägena.</strong></p>
+            <div class="chapter-columns fall-states">
+              <div><p>Läge 1 · På plattformen</p>${eq(energyAt(1),m+g+h)}</div>
+              <div><p>Läge 2 · Vid luftkudden</p>${eq(energyAt(2),kinetic(speedAt(2)))}</div>
+            </div>
+            ${eq(energyAt(1),energyAt(2))}
+            ${eq(m+g+h,kinetic(speedAt(2)))}
+            <p>Förkorta med <i>m</i> och multiplicera båda leden med 2.</p>
+            ${eq(n(2)+g+h,square(speedAt(2)))}</div>`,
+          `<div class="fall-calculation"><p><strong>Lös ut farten.</strong></p>
+            ${eq(speedAt(2),rootOf(n(2)+g+h))}
+            ${eq(speedAt(2),rootOf(mul(n(2),n('9,8'),n('104,2416')))+'<mspace width=".24em"/>'+speedUnit)}
+            <div class="fall-answer">${eq(speedAt(2)+o('≈')+quantity(45,speedUnit))}</div>
+            <p>Med luftmotstånd överförs en del av den mekaniska energin till omgivningen. Farten före luftkudden blir lägre.</p></div>`
+        ]},
       socrative('502. Energiprincipen','SOC-34458172')
     ],
     book:{exercisePages:'s. 174',body:'<p>Läs s. 168–174 och gör <strong>alla uppgifter 515–524</strong> på s. 174. Börja med 515–517 och fortsätt med 518–524. Rita gärna före och efter och markera nollnivån där lägesenergin ändras. Gör klart återstående arbete hemma.</p><p>Repetera med <a href="https://youtu.be/7jbLIwLAawk">Lägesenergi</a> eller <a href="https://youtu.be/NDS9sxD1sAw">Rörelseenergi och energiprincipen</a>.</p>',
-      summary:[[3,'Härled Eₖ = mv²/2 från arbetet.'],[5,'En dubblerad fart ger fyra gånger så stor rörelseenergi.'],[6,'Mekanisk energi är summan av läges- och rörelseenergi.'],[7,'Skriv energin i två lägen och välj nollnivå.']]},
+      summary:[[3,'Härled Eₖ = mv²/2 från arbetet.'],[5,'En dubblerad fart ger fyra gånger så stor rörelseenergi.'],[7,'Mekanisk energi är summan av läges- och rörelseenergi.'],[8,'Skriv energin i två lägen och välj nollnivå.']]},
     connect
   });
 })();
