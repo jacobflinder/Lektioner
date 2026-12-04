@@ -1,2 +1,32 @@
 .diff-math{display:grid;gap:.45rem;justify-items:start;min-width:0}.diff-math math[display=block]{margin:0;max-width:100%;font-size:1.04em}.diff-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;align-items:start}.diff-columns>*{min-width:0}.diff-table{width:100%;border-collapse:collapse}.diff-table th,.diff-table td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:middle}.diff-table th{background:var(--accent-light)}.diff-figure{display:grid;gap:.35rem;margin:0;padding:.5rem;border:1px solid var(--line);border-radius:.5rem}.diff-figure svg{width:min(100%,26rem);height:auto;display:block;background:#f4f9f6}.diff-figure svg text{font:12px system-ui;fill:#172338}.diff-figure svg .axis{stroke:#637c87;stroke-width:1;fill:none}.diff-figure svg .curve{stroke:#145c88;stroke-width:2.6;fill:none}.diff-figure svg .reference{stroke:#a64c27;stroke-width:1.6;stroke-dasharray:6 4;fill:none}.diff-figure figcaption{font-size:.87em;color:var(--muted)}.diff-control{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.diff-control input{flex:1;min-width:7rem;accent-color:var(--accent)}.diff-figure output{font-variant-numeric:tabular-nums}.diff-steps{display:grid;gap:.45rem}.diff-steps>div{border-left:3px solid var(--accent);padding-left:.6rem}.diff-stepbuttons{display:flex;flex-wrap:wrap;gap:.4rem}.diff-match{border-bottom:2px solid #145c88}.diff-match2{border-bottom:2px dashed #a64c27}.diff-math .wide{overflow-wrap:anywhere}@media(min-width:740px){.diff-columns{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}@media(max-width:460px){.diff-math math[display=block]{font-size:.95em}.diff-table td,.diff-table th{padding:.25rem}}
 .diff-math .diff-continuation{margin-left:1.2em}.slide{grid-template-columns:minmax(0,1fr)}.slide>*{min-width:0}.slide h1{overflow-wrap:anywhere}.diff-table math{max-width:100%}
+
+/* Keep long lesson names and navigation controls within narrow viewports. */
+.navigation{grid-template-columns:auto minmax(0,1fr) auto auto;min-width:0}
+.navigation select{min-width:0;width:100%;max-width:100%}
+.lesson-header .wrap>a{min-width:0;overflow-wrap:anywhere}
+.lesson-header #mode{max-width:100%;flex-shrink:0}
+@media(max-width:580px){.navigation{grid-template-columns:repeat(2,minmax(0,1fr))}.navigation>*{min-width:0;max-width:100%}.navigation button{white-space:normal}.lesson-header .wrap{flex-wrap:wrap}.classroom .lesson-header .wrap>a{flex:1 1 9rem}.classroom .lesson-header #mode{flex:0 1 auto}}
+
+/* At the prescribed 1280 × 800 classroom size, reclaim vertical space without shrinking text or equations. Keep graphs near their native SVG width. */
+@media (min-width:1000px) and (max-height:900px){
+ .classroom .slide{gap:.5rem;padding:1rem 1.3rem}
+ .classroom .navigation{margin-block:.5rem}
+ .classroom .diff-figure{gap:.25rem;padding:.4rem}
+ .classroom .diff-figure svg{width:min(100%,22rem)}
+}
+
+/* The longest characteristic-root formula needs a full-width cell on phones. */
+@media(max-width:580px){
+ #rotfall .diff-table,#rotfall .diff-table tbody{display:block;width:100%}
+ #rotfall .diff-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #rotfall .diff-table tr{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:.4rem;border:1px solid var(--line);border-radius:.35rem}
+ #rotfall .diff-table td{min-width:0;border:0;padding:.35rem}
+ #rotfall .diff-table td:first-child{background:var(--accent-light);font-weight:600}
+}
+@media(min-width:1000px){
+ .classroom #rotfall{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .classroom #rotfall>h1,.classroom #rotfall>p:first-of-type{grid-column:1/-1}
+ .classroom #rotfall>.diff-table{grid-column:1;grid-row:3/5}
+ .classroom #rotfall>.task,.classroom #rotfall>.answer{grid-column:2}
+}

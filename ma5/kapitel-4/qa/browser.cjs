@@ -21,9 +21,9 @@ async function inspect(page,slide,label,open,classroom,w){
   const rects=[...s.querySelectorAll('math,figure,svg,table,button')].filter(shown);
   const bad=rects.filter(e=>{let b=e.getBoundingClientRect();return b.left < -1 || b.right > window.innerWidth+1});
   const below=rects.filter(e=>e.matches('figure,svg')&&e.getBoundingClientRect().bottom>window.innerHeight+1);
-  return {scroll:document.documentElement.scrollWidth>window.innerWidth+1,overflow:bad.map(e=>e.outerHTML.slice(0,120)),below:below.map(e=>e.outerHTML.slice(0,120))};
+  return {scroll:document.documentElement.scrollWidth>window.innerWidth+1,overflow:bad.map(e=>e.outerHTML.slice(0,120)),below:below.map(e=>e.outerHTML.slice(0,120)),pageOverflow:[...document.querySelectorAll('body *')].filter(shown).filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.left< -1||b.right>innerWidth+1)}).map(e=>({tag:e.tagName,id:e.id,cls:e.getAttribute('class'),right:Math.round(e.getBoundingClientRect().right)})).slice(0,15)};
  });
- assert(!r.scroll,label+': horizontal page overflow');
+ assert(!r.scroll,label+': horizontal page overflow '+JSON.stringify(r.pageOverflow));
  assert.deepEqual(r.overflow,[],label+': content outside viewport');
  if(classroom&&w>=1280)assert.deepEqual(r.below,[],label+': figure below classroom viewport');
  for(const a of await slide.locator('details > .answer-body').all())assert.equal(await a.isVisible(),open,label+': answer visibility');
@@ -41,7 +41,7 @@ async function testGraphs(page,ids){
  for(const id of ids){const slide=await choose(page,id);for(const t of await slide.locator('details>summary').all())await t.click();for(const g of await slide.locator('[data-diff-graph]').all()){
   const kind=await g.getAttribute('data-diff-graph'),input=g.locator('input'),out=g.locator('output'),curve=g.locator('.curve'),orig=await input.inputValue(),init=await curve.getAttribute('d');
   assert(init&&init.length>100);assert(cases[kind],kind);
-  for(const [v,re] of cases[kind]){await input.fill(v);assert.match(await out.innerText(),re,kind+' at '+v);assert(!(await curve.getAttribute('d')).includes('NaN'))}
+  for(const [v,re] of cases[kind]){await input.fill(v);assert.match((await out.innerText()).replace(/−/g,'-'),re,kind+' at '+v);assert(!(await curve.getAttribute('d')).includes('NaN'))}
   await g.locator('button').click();assert.equal(await input.inputValue(),orig);assert.equal(await curve.getAttribute('d'),init);
   for(const t of await slide.locator('details[open]>summary').all())await t.click();
   assert.equal(await input.inputValue(),orig);
@@ -52,7 +52,7 @@ async function testGraphs(page,ids){
  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined});
  try{
   const nav=await browser.newPage();await nav.goto(pathToFileURL(path.resolve(root,'../planering/index.html')).href);
-  for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator('summary').click();assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-4/'+slug+'/');assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
+  for(const [slug,count,range,date] of lessons){const row=nav.locator('article[data-date="'+date+'"]');const week=row.locator('xpath=ancestor::details[1]');if(await week.getAttribute('open')===null)await week.locator(':scope > summary').click();assert.equal(await row.locator('a').getAttribute('href'),'../kapitel-4/'+slug+'/');assert.match(await row.locator('.tasks').innerText(),new RegExp(range))}
   await nav.goto(pathToFileURL(path.join(root,'index.html')).href);
   assert.deepEqual(await nav.locator('ol li a').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),lessons.map(l=>l[0]+'/'));
   await nav.close();
