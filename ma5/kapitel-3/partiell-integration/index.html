@@ -23,7 +23,7 @@
 <h1 id="start-title" tabindex="-1">Partiell integration</h1>
 <p class="task">Vilka två termer får du när du deriverar produkten x cos x? Varför kan det vara användbart när du vill integrera en produkt?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Derivatan är cos x − x sin x. En av termerna kan lösas ut, vilket kopplar integralen av x sin x till en enklare integral.</p>
+<p>Derivatan är <math><mrow><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mi>x</mi><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math>. En av termerna kan lösas ut, vilket kopplar integralen av x sin x till en enklare integral.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -34,7 +34,7 @@
 </section>
 <section class="slide" id="regel" aria-labelledby="regel-title">
 <h1 id="regel-title" tabindex="-1">Produktregeln baklänges</h1>
-<p>Sätt F′ = f. Derivera Fg med produktregeln på papper och lös ut termen fg.</p>
+<p>Sätt <math><mrow><mi>F</mi><mo>′</mo><mo>=</mo><mi>f</mi></mrow></math>. Derivera Fg med produktregeln på papper och lös ut termen fg.</p>
 <div class="analys-math">
 <math display="block"><mrow><mo>(</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 </div>
@@ -88,7 +88,7 @@
 </section>
 <section class="slide" id="logaritm" aria-labelledby="logaritm-title">
 <h1 id="logaritm-title" tabindex="-1">Exempel 2 – logaritmen deriveras bort</h1>
-<p class="task">Bestäm integralen av x² ln x för x > 0. Vilken faktor väljer du som g?</p>
+<p class="task">Bestäm integralen av <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">ln</mi><mi>x</mi></mrow></math> för <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Vilken faktor väljer du som g?</p>
 
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-columns"><div><div class="analys-math">
@@ -96,7 +96,7 @@
 <math display="block"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
 <math display="block"><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>
-</div><p>När ln x deriveras försvinner logaritmen i integralen. Förenkla x³/x till x².</p></div><div><div class="analys-math">
+</div><p>När ln x deriveras försvinner logaritmen i integralen. Förenkla <math><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> till <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>.</p></div><div><div class="analys-math">
 <math display="block"><mrow><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>
@@ -131,7 +131,7 @@
 <math display="block"><mrow><mo>=</mo><mi>A</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>
 </div>
 <p>Efter två partiella integrationer kan den ursprungliga integralen dyka upp igen. Om den återkommer med minustecken, samla de två lika integralerna på samma sida och dela med 2.</p>
-<p class="task">Anta att två partiella integrationer ger I = B − I. Lös ut I.</p>
+<p class="task">Anta att två partiella integrationer ger <math><mrow><mi>I</mi><mo>=</mo><mi>B</mi><mo>−</mo><mi>I</mi></mrow></math>. Lös ut I.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mn>2</mn><mi>I</mi><mo>=</mo><mi>B</mi></mrow></math>
@@ -149,7 +149,7 @@
 <details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body">
 <ol>
 <li>Välj vilken faktor som ska deriveras och vilken du ska integrera.</li>
-<li>Skriv Fg − ∫Fg′ dx och kontrollera om den nya integralen är enklare.</li>
+<li>Skriv <math><mrow><mi>F</mi><mi>g</mi><mo>−</mo><mo>∫</mo><mi>F</mi><mi>g</mi><mo>′</mo><mi>d</mi><mi>x</mi></mrow></math> och kontrollera om den nya integralen är enklare.</li>
 <li>Skriv + C i slutsvaret vid obestämd integral.</li>
 </ol>
 </div></details>
@@ -161,13 +161,13 @@
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
 <li>Vilken deriveringsregel ligger bakom partiell integration?</li>
-<li>Vilken faktor skulle du derivera i produkten x² ln x, och varför?</li>
-<li>Vilket blir tecknet framför sin x när du förenklar −x cos x − ∫(−cos x) dx? Vad behöver du lägga till efter integreringen?</li>
+<li>Vilken faktor skulle du derivera i produkten <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">ln</mi><mi>x</mi></mrow></math>, och varför?</li>
+<li>Vilket blir tecknet framför sin x när du förenklar <math><mrow><mo>−</mo><mi>x</mi><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mo>∫</mo><mo>(</mo><mo>−</mo><mi mathvariant="normal">cos</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>? Vad behöver du lägga till efter integreringen?</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Produktregeln.</li>
-<li>ln x. Derivatan 1/x gör att logaritmen försvinner ur den nya integralen.</li>
+<li>ln x. Derivatan <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> gör att logaritmen försvinner ur den nya integralen.</li>
 <li>Plus, eftersom du subtraherar −sin x. Lägg till integrationskonstanten C.</li>
 </ol>
 </div></details>

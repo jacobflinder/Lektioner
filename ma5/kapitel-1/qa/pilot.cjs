@@ -26,6 +26,20 @@ async function checkControls(page,lesson) {
     await jump(page,'start'); const before=await page.locator('#cards div').allTextContents(); await page.locator('#rotate').click(); assert.deepEqual(await page.locator('#cards div').allTextContents(),before.slice(1).concat(before[0]));
     await jump(page,'taco'); for(let i=0;i<4;i++)await page.locator('[data-taco]').nth(i).click(); assert.equal(await page.locator('[data-taco][aria-pressed=true]').count(),3);
   } else if(lesson==='kombinatorik-och-sannolikhetslara') {
+    await jump(page,'start'); await page.locator('#start summary').click();
+    const poker=page.locator('#start .math-steps math');
+    assert.equal(await poker.count(),1);
+    assert.deepEqual(await poker.locator('mfrac:not([linethickness="0"]) > mrow').allTextContents(),['52!','5!·47!']);
+    for(const id of ['trad','strumpor','berakning','stolar','avslut']) {
+      await jump(page,id);
+      for(const summary of await page.locator('.slide:visible details summary').all()) await summary.click();
+      const fractions=page.locator('.slide:visible details math mfrac:not([linethickness="0"])');
+      if(id!=='strumpor') assert(await fractions.count()>0,id+' missing proper fractions');
+      assert.equal(await page.locator('.slide:visible p.eq').count(),0);
+      assert.equal(await page.locator('.slide:visible details math mo').evaluateAll(nodes=>nodes.some(n=>n.textContent==='/')),false);
+      const overflow=await page.locator('.slide:visible math:visible').evaluateAll(nodes=>nodes.filter(n=>n.scrollWidth>n.clientWidth+2&&n.clientWidth>0).map(n=>n.textContent));
+      assert.deepEqual(overflow,[],id+' math clipped');
+    }
     await jump(page,'strumpor'); for(const i of [0,1,6,7]) await page.locator('[data-sock]').nth(i).click();
     assert.match(await page.locator('#sock-status').textContent(),/Urvalet uppfyller händelsen/); await page.locator('#sock-reset').click(); assert.equal(await page.locator('[data-sock][aria-pressed=true]').count(),0);
   } else if(lesson==='binomialsatsen') {
@@ -63,6 +77,10 @@ try { for(const [width,height] of sizes) {
     }
     if(await answers.count()) await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-answers.png',fullPage:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' answer overflow at '+width);
+  }
+  if(['multiplikations-och-additionsprincipen','permutationer','kombinationer','kombinatorik-och-sannolikhetslara','binomialsatsen'].includes(lesson)) {
+    assert.equal(await page.locator('p.eq').count(),0,lesson+' plaintext calculation rows');
+    assert.equal(await page.locator('math mo').evaluateAll(nodes=>nodes.some(n=>n.textContent==='/')),false,lesson+' slash inside math');
   }
   await checkControls(page,lesson);
   if(width>=1280) {

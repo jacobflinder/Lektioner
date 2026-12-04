@@ -23,7 +23,7 @@
 <h1 id="start-title" tabindex="-1">Implicit derivering</h1>
 <p class="task">Kan en hel cirkel beskrivas som en enda funktion y av x? Vad händer med den övre och undre delen om du väljer ett x nära mitten?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Många x-värden på cirkeln motsvarar två olika y-värden. En del av cirkeln kan ändå beskrivas lokalt som y = y(x). Då kan vi derivera sambandet direkt.</p>
+<p>Många x-värden på cirkeln motsvarar två olika y-värden. En del av cirkeln kan ändå beskrivas lokalt som <math><mrow><mi>y</mi><mo>=</mo><mi>y</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>. Då kan vi derivera sambandet direkt.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -44,7 +44,7 @@
 </section>
 <section class="slide" id="termer" aria-labelledby="termer-title">
 <h1 id="termer-title" tabindex="-1">Hitta den inre derivatan</h1>
-<p class="task">Hur deriveras y², x² och e upphöjt till −y med avseende på x? Skriv den inre derivatan där den behövs.</p>
+<p class="task">Hur deriveras <math><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math>, <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> och <math><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup></mrow></math> med avseende på x? Skriv den inre derivatan där den behövs.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo></mrow></math>
@@ -70,7 +70,7 @@
 </section>
 <section class="slide" id="hastighet" aria-labelledby="hastighet-title">
 <h1 id="hastighet-title" tabindex="-1">När storheterna beror på tiden</h1>
-<p>Om radien är en funktion av tiden t, så betecknar dr/dt radien förändring per tidsenhet. På samma sätt betecknar dV/dt hur volymen ändras.</p>
+<p>Om radien är en funktion av tiden t, så betecknar <math><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math> radien förändring per tidsenhet. På samma sätt betecknar <math><mrow><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math> hur volymen ändras.</p>
 <div class="analys-math">
 <math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mi>r</mi><mo>(</mo><mi>t</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mo>=</mo><mn>2</mn><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>·</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>
 </div>
@@ -111,15 +111,15 @@
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
-<li>Varför får man faktorn y′ när man deriverar y² med avseende på x?</li>
-<li>Bestäm y′ vid (1, 2) på kurvan x² + y² = 5.</li>
+<li>Varför får man faktorn y′ när man deriverar <math><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math> med avseende på x?</li>
+<li>Bestäm y′ vid (1, 2) på kurvan <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>5</mn></mrow></math>.</li>
 <li>Radien i en cirkel ökar med 3 cm/s. Hur snabbt växer arean när radien är 2 cm?</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
-<li>y beror på x. Kedjeregeln ger 2y · y′.</li>
-<li>2x + 2y · y′ = 0, så y′ = −x/y = −1/2 vid punkten.</li>
-<li>A = πr² och dA/dt = 2πr · dr/dt = 12π cm²/s.</li>
+<li>y beror på x. Kedjeregeln ger <math><mrow><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo></mrow></math>.</li>
+<li><math><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo><mo>=</mo><mn>0</mn></mrow></math>, så <math><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>y</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> vid punkten.</li>
+<li><math><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math> och <math><mrow><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>·</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>12</mn><mi>π</mi></mrow></math> cm²/s.</li>
 </ol>
 </div></details>
 </section>
@@ -141,9 +141,9 @@
 </section>
 <section class="slide" id="ellips" aria-labelledby="ellips-title">
 <h1 id="ellips-title" tabindex="-1">Exempel 4 – stöd till 5013</h1>
-<div class="analys-example"><div><p class="task">Öppna uppgiften i Teams och försök själv. Derivera ellipsens ekvation implicit och använd enpunktsformen för tangenten i (√3, 2).</p><div class="analys-math">
+<div class="analys-example"><div><p class="task">Öppna uppgiften i Teams och försök själv. Derivera ellipsens ekvation implicit och använd enpunktsformen för tangenten i <math><mrow><mo>(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math>.</p><div class="analys-math">
 <math display="block"><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>(</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>
-</div></div><figure class="analys-figure"><svg viewBox="0 0 300 240" role="img" aria-label="Ellips med den markerade punkten (√3, 2)"><path class="axis" d="M57 120H276 M150 229V12"/><ellipse class="curve" cx="150" cy="120" rx="50" ry="100"/><path class="analys-tangent highlight" d="M177.5 15.26L225.75 182.41"/><circle class="marked" cx="193.30" cy="70" r="4.5"/><text x="200" y="67">(√3, 2)</text><text x="270" y="112">x</text><text x="155" y="16">y</text></svg><figcaption>Punkten (√3, 2) ligger på ellipsen.</figcaption></figure><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+</div></div><figure class="analys-figure"><svg viewBox="0 0 300 240" role="img" aria-label="Ellips med den markerade punkten (√3, 2)"><path class="axis" d="M57 120H276 M150 229V12"/><ellipse class="curve" cx="150" cy="120" rx="50" ry="100"/><path class="analys-tangent highlight" d="M177.5 15.26L225.75 182.41"/><circle class="marked" cx="193.30" cy="70" r="4.5"/><text x="200" y="67">(√3, 2)</text><text x="270" y="112">x</text><text x="155" y="16">y</text></svg><figcaption>Punkten <math><mrow><mo>(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>,</mo><mn>2</mn><mo>)</mo></mrow></math> ligger på ellipsen.</figcaption></figure><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>
 <math display="block"><mrow><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>y</mi><mi>y</mi><mo>′</mo></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>

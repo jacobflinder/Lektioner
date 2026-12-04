@@ -21,9 +21,9 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Integrering med substitution</h1>
-<p class="task">Titta på faktorerna 2x och e upphöjt till x². Var kan du hitta en inre funktion och dess derivata?</p>
+<p class="task">Titta på faktorerna 2x och <math><mrow><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math>. Var kan du hitta en inre funktion och dess derivata?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Den inre funktionen är x². Dess derivata är 2x och finns som faktor. Då kan hela integralen skrivas med variabeln u = x².</p>
+<p>Den inre funktionen är <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. Dess derivata är 2x och finns som faktor. Då kan hela integralen skrivas med variabeln <math><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -34,7 +34,7 @@
 </section>
 <section class="slide" id="metod" aria-labelledby="metod-title">
 <h1 id="metod-title" tabindex="-1">Kedjeregeln baklänges</h1>
-<p>Sätt f = F′. När vi deriverar en sammansättning multiplicerar vi med den inre derivatan. Samma samband kan läsas baklänges för integrering.</p>
+<p>Sätt <math><mrow><mi>f</mi><mo>=</mo><mi>F</mi><mo>′</mo></mrow></math>. När vi deriverar en sammansättning multiplicerar vi med den inre derivatan. Samma samband kan läsas baklänges för integrering.</p>
 <div class="analys-math">
 <math display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>∫</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>
@@ -47,7 +47,7 @@
 </section>
 <section class="slide" id="exponent" aria-labelledby="exponent-title">
 <h1 id="exponent-title" tabindex="-1">Exempel 1 – en exponentialfunktion</h1>
-<p class="task">Bestäm integralen av 2x gånger e upphöjt till x². Vilka delar byts ut när vi går från x till u?</p>
+<p class="task">Bestäm integralen av <math><mrow><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math>. Vilka delar byts ut när vi går från x till u?</p>
 
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-columns"><div><div class="analys-math">
@@ -64,7 +64,7 @@
 </section>
 <section class="slide" id="potens" aria-labelledby="potens-title">
 <h1 id="potens-title" tabindex="-1">Exempel 2 – en potens (5074)</h1>
-<p class="task">Bestäm integralen av (2x + 3) gånger (x² + 3x)³. Markera den inre funktionen och den faktor som hör till differentialen.</p>
+<p class="task">Bestäm integralen av <math><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><msup><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup></mrow></math>. Markera den inre funktionen och den faktor som hör till differentialen.</p>
 
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-columns"><div><div class="analys-math">
@@ -72,10 +72,10 @@
 <math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>
 <math display="block"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 </div></div><div><div class="analys-math">
-<math display="block"><mrow><mo>∫</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><msup><mo>)</mo><mrow><mn>3</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>
+<math display="block"><mrow><mo>∫</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mo>∫</mo><msup><mi>u</mi><mrow><mn>3</mn></mrow></msup><mi>d</mi><mi>u</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>
-<math display="block"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><msup><mo>)</mo><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>
+<math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>
 </div></div></div>
 </div></details>
 </section>
@@ -86,7 +86,7 @@
 <math display="block"><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>u</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>u</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo><mi>d</mi><mi>u</mi></mrow></math>
 </div>
-<p class="task">Om u(x) = 1 + x² och x går från 0 till 1, vilka blir ändpunkternas värden i u?</p>
+<p class="task">Om <math><mrow><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> och x går från 0 till 1, vilka blir ändpunkternas värden i u?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>u</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>0</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>
@@ -122,8 +122,8 @@
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mi>u</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
-<math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><msup><mo>)</mo><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
-<math display="block"><mrow><msubsup><mrow><mo>[</mo><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><msup><mo>)</mo><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow></math>
+<math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
+<math display="block"><mrow><msubsup><mrow><mo>[</mo><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
 </div><p>Den primitiva funktionen är nu skriven i x. Därför använder vi x = 0 och x = 1.</p>
 </div></details>
@@ -149,15 +149,15 @@
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
-<li>I produkten 3x²(1 + x³)⁴, vad väljer du som u och vad blir du?</li>
+<li>I produkten <math><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>, vad väljer du som u och vad blir du?</li>
 <li>Bestäm en primitiv funktion till produkten och kontrollera den genom derivering.</li>
 <li>Om x går från 0 till 2 i samma integral, vilka blir gränserna i u?</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
-<li>u = 1 + x³, så du = 3x² dx.</li>
-<li>En primitiv funktion är (1 + x³)⁵/5. Kedjeregeln ger tillbaka 3x²(1 + x³)⁴.</li>
-<li>u(0) = 1 och u(2) = 9.</li>
+<li><math><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></math>, så <math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mi>d</mi><mi>x</mi></mrow></math>.</li>
+<li>En primitiv funktion är <math><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>)</mo></mrow><mn>5</mn></msup></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math>. Kedjeregeln ger tillbaka <math><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>.</li>
+<li><math><mrow><mi>u</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math> och <math><mrow><mi>u</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>9</mn></mrow></math>.</li>
 </ol>
 </div></details>
 </section>
