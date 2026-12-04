@@ -78,6 +78,10 @@ try { for(const [width,height] of sizes) {
     if(await answers.count()) await page.screenshot({path:out+'/'+lesson+'-'+width+'-'+id+'-answers.png',fullPage:true});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,lesson+'/'+id+' answer overflow at '+width);
   }
+  if(['multiplikations-och-additionsprincipen','permutationer','kombinationer','kombinatorik-och-sannolikhetslara','binomialsatsen'].includes(lesson)) {
+    assert.equal(await page.locator('p.eq').count(),0,lesson+' plaintext calculation rows');
+    assert.equal(await page.locator('math mo').evaluateAll(nodes=>nodes.some(n=>n.textContent==='/')),false,lesson+' slash inside math');
+  }
   await checkControls(page,lesson);
   if(width>=1280) {
     await page.reload({waitUntil:'networkidle'});
