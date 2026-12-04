@@ -100,6 +100,22 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     await review.nth(count-1).locator('summary').click();
     assert.equal(await block.locator('.assessment-topic[open]').count(),0);
    }
+   await page.goto(base+'/fy2/planering/#v2026-45');
+   const mechanical=page.locator('#pass-2026-45-2 .assessment-topic');
+   assert.equal(await mechanical.count(),6);
+   await mechanical.first().locator('summary').waitFor({state:'visible'});
+   assert.equal(await mechanical.locator('summary:visible').count(),6);
+   assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),0);
+   assert.equal(await page.locator('#pass-2026-45-2 a').count(),0);
+   for(let j=0;j<6;j++){
+    await mechanical.nth(j).locator('summary').click();
+    assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),1);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    assert.equal(await mechanical.nth(j).evaluate(el=>[...el.querySelectorAll('math,svg')].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right+2)),true);
+    await mechanical.nth(j).screenshot({path:path.join(shots,'v45-topic-'+j+'-'+w+'.png')});
+   }
+   await mechanical.nth(5).locator('summary').click();
+   assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),0);
    assert.deepEqual(errors,[]);
    await page.close();
   }
