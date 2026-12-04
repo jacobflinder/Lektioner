@@ -23,7 +23,7 @@
 <h1 id="start-title" tabindex="-1">Repetition av derivator</h1>
 <p class="task">Vilken information om en graf får du av derivatan i en punkt? Ge ett exempel på en funktion där du kan förutse tecknet på derivatan.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Derivatan är tangentens lutning i punkten. Exempelvis är lutningen positiv för f(x) = x² där x > 0.</p>
+<p>Derivatan är tangentens lutning i punkten. Exempelvis är lutningen positiv för <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> där <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -43,14 +43,14 @@
 </section>
 <section class="slide" id="sekant" aria-labelledby="sekant-title">
 <h1 id="sekant-title" tabindex="-1">Exempel 1 – från sekant till tangent</h1>
-<p class="task">Betrakta f(x) = x² vid a = 1. Vad händer med sekantens lutning när h närmar sig 0 från höger och från vänster?</p>
+<p class="task">Betrakta <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> vid <math><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow></math>. Vad händer med sekantens lutning när h närmar sig 0 från höger och från vänster?</p>
 
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-columns"><div><div class="analys-math">
 <math display="block"><mrow><mfrac><mrow><mi>f</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>+</mo><mi>h</mi></mrow></math>
-</div><p>Sista likheten gäller för h ≠ 0. När h går mot 0 från båda håll går lutningen mot 2, så f′(1) = 2. Välj h nära 0 på båda sidor i modellen.</p></div><figure class="analys-figure" data-secant>
+</div><p>Sista likheten gäller för <math><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>. När h går mot 0 från båda håll går lutningen mot 2, så <math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>. Välj h nära 0 på båda sidor i modellen.</p></div><figure class="analys-figure" data-secant>
 <svg viewBox="0 0 295 192" role="img" aria-labelledby="sekant-figur">
 <title id="sekant-figur">Parabeln y = x² med en fast punkt vid x = 1 och en rörlig andra punkt.</title>
 <path class="axis" d="M22 164H277 M40 175V20"/>
@@ -70,43 +70,43 @@
 <section class="slide" id="regler" aria-labelledby="regler-title">
 <h1 id="regler-title" tabindex="-1">Derivator av grundfunktioner</h1>
 <div class="analys-columns"><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><msup><mi>x</mi><mrow><mi>k</mi></mrow></msup></mrow></math></td><td><math><mrow><mi>k</mi><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></td></tr><tr><td><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math></td><td><math><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></td></tr><tr><td><math><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></td><td><math><mrow><mi>k</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></td></tr><tr><td><math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math></td><td><math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mi>ln</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math></td></tr></tbody></table><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mo>−</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>tan</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math></td></tr></tbody></table></div>
-<p>Använd reglerna där uttrycken är definierade och deriverbara. För 1/x krävs x ≠ 0, för ln x krävs x > 0 och för aˣ krävs a > 0. För allmän reell exponent k gäller potensregeln för x > 0. Vinklar anges i radianer.</p>
+<p>Använd reglerna där uttrycken är definierade och deriverbara. För <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> krävs <math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>, för ln x krävs <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och för <math><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> krävs <math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. För allmän reell exponent k gäller potensregeln för <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Vinklar anges i radianer.</p>
 </section>
 <section class="slide" id="kombinera" aria-labelledby="kombinera-title">
 <h1 id="kombinera-title" tabindex="-1">Summa, konstant faktor, produkt och kvot</h1>
 <div class="analys-columns"><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>k</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>k</mi><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr></tbody></table><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math></td><td><math><mrow><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></td></tr></tbody></table></div>
 <p>Kvotregeln kräver g(x) ≠ 0.</p>
-<p class="task">Välj regel och derivera x² sin x på papper.</p>
+<p class="task">Välj regel och derivera <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math> på papper.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
-</div><p>Produktregeln ger en term där sin x deriveras och en där x² deriveras.</p>
+</div><p>Produktregeln ger en term där sin x deriveras och en där <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> deriveras.</p>
 </div></details>
 </section>
 <section class="slide" id="andra" aria-labelledby="andra-title">
 <h1 id="andra-title" tabindex="-1">Första och andra derivatan</h1>
-<p>Andraderivatan är derivatan av förstaderivatan. Den beskriver hur lutningen förändras. Om f′(a) = 0 indikerar positiv andraderivata en lokal minimipunkt och negativ andraderivata en lokal maximipunkt.</p>
+<p>Andraderivatan är derivatan av förstaderivatan. Den beskriver hur lutningen förändras. Om <math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math> indikerar positiv andraderivata en lokal minimipunkt och negativ andraderivata en lokal maximipunkt.</p>
 <div class="analys-math">
 <math display="block"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>D</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>d</mi><mrow><mn>2</mn></mrow></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi>D</mi><mrow><mn>2</mn></mrow></msup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 </div>
-<p class="task">Bestäm förstaderivatan och andraderivatan för f(x) = x³ − 3x. Klassificera de stationära punkterna.</p>
+<p class="task">Bestäm förstaderivatan och andraderivatan för <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>. Klassificera de stationära punkterna.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn></mrow></math>
 <math display="block"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow></math>
 <math display="block"><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mi>x</mi></mrow></math>
-</div><p>Vid x = −1 är andraderivatan negativ, alltså lokal maximipunkt. Vid x = 1 är den positiv, alltså lokal minimipunkt.</p>
+</div><p>Vid <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> är andraderivatan negativ, alltså lokal maximipunkt. Vid <math><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math> är den positiv, alltså lokal minimipunkt.</p>
 </div></details>
 </section>
 <section class="slide" id="kedja" aria-labelledby="kedja-title">
 <h1 id="kedja-title" tabindex="-1">Kedjeregeln</h1>
-<p>Skriv den sammansatta funktionen som y = f(u) och den inre funktionen som u = g(x). Derivera den yttre funktionen och multiplicera med den inre derivatan.</p>
+<p>Skriv den sammansatta funktionen som <math><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math> och den inre funktionen som <math><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>. Derivera den yttre funktionen och multiplicera med den inre derivatan.</p>
 <div class="analys-math">
 <math display="block"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math>
 </div>
-<p class="task">Skriv  e upphöjt till x² som en sammansättning. Bestäm derivatan.</p>
+<p class="task">Skriv  <math><mrow><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math> som en sammansättning. Bestäm derivatan.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
@@ -138,15 +138,15 @@
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
-<li>Varför får man inte sätta h = 0 i differenskvoten?</li>
-<li>Derivera sin(x²) och förklara var faktorn 2x kommer ifrån.</li>
-<li>Bestäm f″(0) för f(x) = x² och klassificera den stationära punkten.</li>
+<li>Varför får man inte sätta <math><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math> i differenskvoten?</li>
+<li>Derivera <math><mrow><mi mathvariant="normal">sin</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow></math> och förklara var faktorn 2x kommer ifrån.</li>
+<li>Bestäm <math><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> för <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> och klassificera den stationära punkten.</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Nämnaren skulle bli 0. Vi undersöker i stället gränsvärdet.</li>
-<li>Derivatan är cos(x²) · 2x. Faktorn 2x är den inre derivatan.</li>
-<li>f′(0) = 0 och f″(0) = 2 > 0, så punkten är en lokal minimipunkt.</li>
+<li>Derivatan är <math><mrow><mi mathvariant="normal">cos</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>. Faktorn 2x är den inre derivatan.</li>
+<li><math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math> och <math><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>&gt;</mo><mn>0</mn></mrow></math>, så punkten är en lokal minimipunkt.</li>
 </ol>
 </div></details>
 </section>
