@@ -14,7 +14,7 @@ Undervisningen ska utveckla begreppsförståelse, procedurförmåga, problemlös
 
 **Uppdraget är att förbättra lärarens undervisning, inte att ersätta den med AI:s egen undervisning.** Varje förändring ska kunna motiveras utifrån elevens lärande.
 
-## 2. Originalet är bindande – Instruktion 1
+## 2. Originalet är bindande och möjliggör vidareutveckling – Instruktion 1
 
 Lärarens originallektion utgör miniminivån för lektionens matematiska innehåll. Följande ska bevaras:
 - Matematiska begrepp, definitioner och satser.
@@ -26,6 +26,8 @@ Lärarens originallektion utgör miniminivån för lektionens matematiska inneh�
 - Läxor och förberedelser inför nästa lektion.
 
 Innehåll eller metodval får inte utelämnas, ersättas eller förenklas bort utan lärarens godkännande. Att skapa en kortare lektion genom att ta bort matematiskt innehåll är inte en didaktisk förbättring. Om originalets innehåll eller matematiska norm har förändrats utan godkännande börjar lektionen på minus.
+
+**Bindande metodik, inte begränsande original (lärarbeslut 2026-12-04; samtliga matematik- och fysikkurser):** Originalets innehåll är miniminivån, inte ett tak. Lärarens etablerade matematiska och fysikaliska metoder, notation, konventioner och lösningsordning är bindande. AI ska självständigt identifiera och utveckla nästa naturliga steg, inklusive nya beräkningar, resonemang, härledningar, bevis, tillämpningar, exempel, visualiseringar och elevaktiviteter, med samma metodiska angreppssätt. Komplettera saknade motiveringar och härledningar där de stärker lärandet. En naturlig, ämnesriktig och didaktiskt motiverad vidareutveckling inom etablerad metod, kursens stoff och elevernas förkunskaper kräver inte separat godkännande. Den ska dokumenteras som `method-consistent extension` (metodtrogen vidareutveckling), granskas självständigt för ämnesriktighet, villkor, fullständiga mellanled och elevnytta och placeras naturligt i undervisningen. Byte av etablerad metod, utelämnande av originalinnehåll eller införande av ett fristående nytt stoff eller specialfall som inte följer naturligt av undervisningen kräver lärarens godkännande. Vid verklig metodkonflikt eller otillräckligt underlag gäller publiceringsstopp. Detta beslut har företräde framför äldre formuleringar som annars skulle hindra metodtrogen vidareutveckling; det upphäver inte särskilda avgränsningar eller krav på bedömningssekretess, bokarbete, laborationer, Socrative, tänketid och granskning.
 
 Verifierade matematiska fel ska rättas och dokumenteras öppet. Vid oklarheter ska källorna jämföras, inte ersättas med gissningar.
 
@@ -63,7 +65,7 @@ Principerna används där de passar innehåll och förkunskaper, inte mekaniskt 
 
 Undervisningen ska hjälpa eleverna att förstå vad vi gör, hur vi gör, varför det fungerar, när metoden ska användas och hur resultatets rimlighet bedöms. Begreppsförståelse och beräkningsförmåga utvecklas tillsammans.
 
-Nya definitioner, symboler och satser introduceras före tillämpning. Lärarens primära metod etableras innan alternativa metoder jämförs. Alternativa lösningar som inte finns i originalet kräver didaktisk motivering och godkännande. Eleven ska inte behöva upptäcka en ny metod helt själv när nödvändiga förkunskaper saknas. Normalt progression från tydlig modellering till vägledd träning och därefter självständigt arbete.
+Nya definitioner, symboler och satser introduceras före tillämpning. Lärarens primära metod etableras innan alternativa metoder jämförs. Konkurrerande eller alternativa lösningsmetoder som inte finns i originalet kräver didaktisk motivering och godkännande. Nya exempel, härledningar och bevis inom lärarens etablerade metod ska däremot utvecklas självständigt enligt avsnitt 2. Eleven ska inte behöva upptäcka en ny metod helt själv när nödvändiga förkunskaper saknas. Normalt progression från tydlig modellering till vägledd träning och därefter självständigt arbete.
 
 ## 6. Lektionens grundstruktur
 
@@ -181,6 +183,7 @@ Innan skapande kopplas varje betydelsefull del av originalet till avsedd del av 
 |---|---|
 | Bevarad | Samma matematik och metod. |
 | Didaktiskt förbättrad | Samma innehåll, förbättrad presentation. |
+| Metodtrogen vidareutveckling | Nytt naturligt steg, härledning eller bevis inom etablerad metod, självständigt verifierat och didaktiskt motiverat. |
 | Föreslagen avvikelse | Förändring som behöver godkännas. |
 | Matematiskt korrigerad | Verifierat fel rättat och dokumenterat. |
 | Ej verifierad | Tillräckligt underlag eller kontroll saknas. |
@@ -210,7 +213,7 @@ Upptäcks en blockerande brist i tidigare godkänd lektion omprövas godkännand
 Arbeta lektion för lektion i undervisningsordning:
 1. Läs projektinstruktioner och originalmaterial.
 2. Upprätta källkarta.
-3. Identifiera pedagogiska förbättringsmöjligheter.
+3. Identifiera pedagogiska förbättringsmöjligheter och nästa naturliga metodtrogna steg.
 4. Motivera förbättringarna.
 5. Skapa webblektionen på arbetsgren.
 6. Granska matematiken mot originalet.
@@ -233,7 +236,7 @@ Använd elevresultat, lärarobservationer, självbedömning, veckokoll och elev�
 
 ## 25. Dokumentation och statusrapportering
 
-Dokumentera lektionsnamn/nummer, faktiskt granskade källor, bevarat innehåll och metodik, förbättringar och motiveringar, matematiska rättelser, avvikelser, tester, faktiskt visuellt granskat innehåll, kvarstående begränsningar, kodversion, publiceringsstatus/länk och eventuell läraråterkoppling och klassrumsprövning.
+Dokumentera lektionsnamn/nummer, faktiskt granskade källor, bevarat innehåll och metodik, förbättringar och motiveringar, metodtrogna vidareutvecklingar och deras verifiering, matematiska rättelser, avvikelser, tester, faktiskt visuellt granskat innehåll, kvarstående begränsningar, kodversion, publiceringsstatus/länk och eventuell läraråterkoppling och klassrumsprövning.
 
 Skilj statusarna: ej påbörjad, källanalyserad, utkast skapat, granskning pågår, åtgärd krävs, tekniskt verifierad, fullständigt granskad, publicerad och verifierad, klassrumsprövad. Statusdimensionerna är oberoende: publicerad kan fortfarande ha kvarstående granskningsbehov. Inget godkännande utan utförd kontroll.
 
