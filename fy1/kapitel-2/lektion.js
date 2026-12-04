@@ -36,16 +36,16 @@
         },
         ...activity,
         {
-          title: 'Arbeta i boken',
+          title: book.title ?? 'Arbeta i boken',
           label: 'Elevarbete',
           body: book.body + `<details class="chapter-details" id="work-summary"><summary>Visa eller dölj sammanfattningen</summary><ul>${book.summary.map(item => `<li>${item}</li>`).join('')}</ul></details>`
         },
         {
           title: 'Stäm av lektionsmålen',
           label: 'Individuell avstämning',
-          body: `<p>Svara enskilt på papper. Uppgifterna under målen finns på ${book.exercisePages}.</p>
+          body: `<p>${book.exitIntro ?? `Svara enskilt på papper. Uppgifterna under målen finns på ${book.exercisePages}.`}</p>
             <ol class="goal-review">${goals.map(goal => `<li><strong class="goal-text">${goal.text}</strong>
-              <p><b>Bokuppgifter</b> · ${goal.exercises}</p><p>${goal.check}</p></li>`).join('')}</ol>`,
+              <p><b>${book.goalReferenceLabel ?? 'Bokuppgifter'}</b> · ${goal.exercises}</p><p>${goal.check}</p></li>`).join('')}</ol>`,
           steps: goals.map(goal => goal.answer)
         }
       ]
