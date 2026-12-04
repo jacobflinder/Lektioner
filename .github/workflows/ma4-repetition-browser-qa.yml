@@ -28,6 +28,7 @@ jobs:
           node ma4/planering/qa/termin.cjs
           node ma4/planering/qa/kapitel2.cjs
           node ma4/planering/qa/kapitel3.cjs
+          node ma4/planering/qa/kapitel4.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

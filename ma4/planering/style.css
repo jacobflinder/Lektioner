@@ -266,3 +266,8 @@ footer {
 
 .rep-group{margin:.65rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.rep-group>summary{cursor:pointer;padding:.7rem 0;font-weight:650}.rep-group>.repetition{margin:0}
 .term-repetition .exact-table:has(th:nth-child(2):last-child) th,.term-repetition .exact-table:has(th:nth-child(2):last-child) td{width:50%}
+
+/* Kapitelsammanfattning utan nytt prov. */
+.week li:has(.chapter4-repetition) .topic{grid-column:2/-1;min-width:0}
+.rep-chair table{table-layout:fixed;font-family:"Cambria Math",Georgia,serif;font-size:clamp(.65rem,2.4vw,1.05rem)}.rep-chair td{border:0;padding:.3rem .1rem;white-space:nowrap;text-align:right}.rep-chair .chair-q{text-align:right;border-bottom:2px solid #274d66;color:#205fa9;font-weight:650}.rep-chair .chair-d{border-left:2px solid #274d66}.rep-chair .chair-product{color:#a45b0b}.rep-chair .chair-rest td:not(:last-child){border-top:1px solid #b8c5d0;color:#087e6b}.rep-formula{min-width:0}
+@media(max-width:25rem){.week li:has(.chapter4-repetition) .topic{grid-column:1/-1}.rep-chair td{font-size:.64rem}}

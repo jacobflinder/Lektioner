@@ -1,0 +1,1 @@
+'use strict';(()=>{function linked(){const slides=[...document.querySelectorAll('.slide')];const target=document.getElementById(location.hash.slice(1));const i=slides.indexOf(target);const jump=document.getElementById('jump');if(i>=0&&jump){jump.value=String(i);jump.dispatchEvent(new Event('change',{bubbles:true}))}}window.addEventListener('hashchange',linked);linked()})();
