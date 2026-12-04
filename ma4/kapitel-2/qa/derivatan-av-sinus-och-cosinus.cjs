@@ -142,7 +142,7 @@ async function main() {
         const save = suffix => page.screenshot({ path: path.join(evidence, `${width}-${id}-${suffix}.png`), fullPage: width < 1280 });
         await save('fore');
         if (await answer.count()) {
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details.answer > summary').press('Enter');
           await page.evaluate(() => window.scrollTo(0, 0));
           assert.ok(await answer.isVisible());
           const math = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');

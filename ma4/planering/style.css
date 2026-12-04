@@ -263,3 +263,6 @@ footer {
 
 .repetition-math .exact-table th:last-child,.repetition-math .exact-table td:last-child{width:30%;overflow-wrap:anywhere}
 .repetition-math .exact-table th:first-child,.repetition-math .exact-table td:first-child{width:18%}
+
+.rep-group{margin:.65rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.rep-group>summary{cursor:pointer;padding:.7rem 0;font-weight:650}.rep-group>.repetition{margin:0}
+.term-repetition .exact-table:has(th:nth-child(2):last-child) th,.term-repetition .exact-table:has(th:nth-child(2):last-child) td{width:50%}
