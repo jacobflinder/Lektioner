@@ -19,7 +19,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
    assert.equal(await page.locator('.lesson .building').count(),18);
-   assert.equal(await page.locator('.links a').count(),29);
+   assert.equal(await page.locator('.links a').count(),27);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -81,6 +81,41 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    }
    await induction.nth(6).locator('summary').click();
    assert.equal(await page.locator('#pass-2027-3-2 .assessment-topic[open]').count(),0);
+   for(const [week,count] of [[7,10],[12,6]]){
+    await page.goto(base+'/fy2/planering/#v2027-'+week);
+    const block=page.locator('#pass-2027-'+week+'-2');
+    const review=block.locator('.assessment-topic');
+    assert.equal(await review.count(),count);
+    await review.first().locator('summary').waitFor({state:'visible'});
+    assert.equal(await review.locator('summary:visible').count(),count);
+    assert.equal(await block.locator('.assessment-topic[open]').count(),0);
+    assert.equal(await block.locator('a').count(),0);
+    for(let j=0;j<count;j++){
+     await review.nth(j).locator('summary').click();
+     assert.equal(await block.locator('.assessment-topic[open]').count(),1);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+     assert.equal(await review.nth(j).evaluate(el=>[...el.querySelectorAll('math,svg')].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right+2)),true);
+     await review.nth(j).screenshot({path:path.join(shots,'v'+week+'-topic-'+j+'-'+w+'.png')});
+    }
+    await review.nth(count-1).locator('summary').click();
+    assert.equal(await block.locator('.assessment-topic[open]').count(),0);
+   }
+   await page.goto(base+'/fy2/planering/#v2026-45');
+   const mechanical=page.locator('#pass-2026-45-2 .assessment-topic');
+   assert.equal(await mechanical.count(),6);
+   await mechanical.first().locator('summary').waitFor({state:'visible'});
+   assert.equal(await mechanical.locator('summary:visible').count(),6);
+   assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),0);
+   assert.equal(await page.locator('#pass-2026-45-2 a').count(),0);
+   for(let j=0;j<6;j++){
+    await mechanical.nth(j).locator('summary').click();
+    assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),1);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    assert.equal(await mechanical.nth(j).evaluate(el=>[...el.querySelectorAll('math,svg')].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right+2)),true);
+    await mechanical.nth(j).screenshot({path:path.join(shots,'v45-topic-'+j+'-'+w+'.png')});
+   }
+   await mechanical.nth(5).locator('summary').click();
+   assert.equal(await page.locator('#pass-2026-45-2 .assessment-topic[open]').count(),0);
    assert.deepEqual(errors,[]);
    await page.close();
   }
