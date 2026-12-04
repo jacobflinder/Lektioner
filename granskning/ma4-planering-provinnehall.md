@@ -1,0 +1,3 @@
+# Ma4 – kompakt provplanering
+
+Lärarbeslut 4 december 2026: kapitel 3-provet före rubriken Komplexa tal; hela provinnehållet dolt tills eleven öppnar det. Vecka 42 delas visuellt vid kapitelbytet utan att datum, veckodagar, lektioner eller uppgifter ändras. Sex stängda huvudreglage för v13, v21, v38, v42, v48 och NP. De 77 befintliga kunskapspunkternas HTML är byte-för-byte oförändrad. Direktlänken #np-repetition öppnar NP automatiskt. Övriga veckolänkar visar ordinarie provrad och innehållsreglage. Tidigare test av alla kunskapspunkter och lektionslänkar bevarat med explicit öppning av yttre reglage. Ny QA för standardstängt, öppning/stängning och korrekt kapitelordning.
