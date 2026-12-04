@@ -25,6 +25,7 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/ma4-repetition-http.log 2>&1 &
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma4/planering/ > /dev/null
           node ma4/planering/qa/repetition.cjs
+          node ma4/planering/qa/termin.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -165,6 +165,7 @@ async function main() {
             assert.equal(await extra.locator('math').count(), 11);
             assert.ok(await extra.locator('math').first().isVisible());
             await inspectLayout(page, slide, id, width, height);
+            if (width >= 1280) assert.ok(await extra.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'samtliga tilläggsbevis ryms i klassrumsläge');
             await save(`${id}-ovriga-formler`);
             await extra.locator('summary').click();
           }

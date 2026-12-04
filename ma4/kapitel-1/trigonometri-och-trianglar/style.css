@@ -128,3 +128,13 @@ ol { padding-left: 1.4rem; }
   .card { padding: .65rem; }
   .ratio-list div { grid-template-columns: minmax(0, 1fr) 6.3rem; }
 }
+
+/* När ett långt bevis öppnas i klassrumsläge får det hela bildens bredd.
+   Stäng beviset för att återgå till uppgiften och figuren. */
+@media (min-width: 1000px) {
+  .classroom .slide:has(.proof-extension[open]) .split { display:block; }
+  .classroom .slide:has(.proof-extension[open]) .split > :not(:has(.proof-extension[open])) { display:none; }
+  .classroom .slide:has(.proof-extension[open]) .split > .work > :not(.proof-extension) { display:none; }
+  .classroom .proof-extension[open] .math-steps { max-width: 62rem; margin-inline:auto; gap:.1rem; }
+  .classroom .proof-extension[open] .math-steps p { margin:.25rem 0; }
+}

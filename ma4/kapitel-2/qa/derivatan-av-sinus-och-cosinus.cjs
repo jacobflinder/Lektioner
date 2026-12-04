@@ -142,7 +142,7 @@ async function main() {
         const save = suffix => page.screenshot({ path: path.join(evidence, `${width}-${id}-${suffix}.png`), fullPage: width < 1280 });
         await save('fore');
         if (await answer.count()) {
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details.answer > summary').press('Enter');
           await page.evaluate(() => window.scrollTo(0, 0));
           assert.ok(await answer.isVisible());
           const math = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');
@@ -152,6 +152,17 @@ async function main() {
           if (id === 'din-tur') assert.match(math, /y=−2x\+5/);
           await inspectLayout(slide, width, height);
           await save('facit');
+          if (id === 'gransvarden') {
+            await slide.locator('details.answer > summary').click();
+            const proof = slide.locator('.proof-extension');
+            await proof.locator('summary').click();
+            assert.equal(await proof.locator('math').count(), 7);
+            assert.ok(await proof.locator('math').first().isVisible());
+            await inspectLayout(slide, width, height);
+            if (width >= 1280) assert.ok(await proof.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'hela cosinusbeviset ryms i klassrumsläge');
+            await save('cosinusbevis');
+            await proof.locator('summary').click();
+          }
         }
       }
       await jump.selectOption('lutning');
