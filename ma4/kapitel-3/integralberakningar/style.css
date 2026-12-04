@@ -28,3 +28,10 @@
   .integralberakningar .integralmodell { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
   .integralberakningar .estimatgrafer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Beviset är ett frivilligt läsläge – återställ ordinarie bild när det stängs. */
+.proof-extension>summary{color:var(--accent);font-weight:700;cursor:pointer}
+@media (min-width:1000px){.classroom .slide:has(> .proof-extension[open]) > :not(h1):not(.proof-extension){display:none}.classroom .slide > .proof-extension[open] .math-steps{max-width:none;min-width:0;margin:0}.classroom .slide > .proof-extension[open] math{max-width:100%;font-size:1em}}
+
+.proof-columns{display:grid;gap:1.2rem}.proof-columns .diagram{margin:0 auto;max-width:340px}.proof-columns .diagram svg text{font-size:12px;fill:revert;font-weight:400}.proof-columns .diagram svg{max-height:195px;width:100%;height:auto}
+@media(min-width:1000px){.classroom .proof-columns{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.classroom .proof-columns .diagram svg{max-height:175px}.classroom .proof-columns p{font-size:.94em;line-height:1.35}}
