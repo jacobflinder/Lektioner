@@ -52,6 +52,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    await page.goto(base+'/fy2/planering/#v2026-50');
    const topics=page.locator('#pass-2026-50-2 .assessment-topic');
    assert.equal(await topics.count(),13);
+   assert.equal(await topics.nth(0).locator('math').count(),9);
+   assert.match(await topics.nth(12).textContent(),/arctan/);
    assert.equal(await topics.locator('summary:visible').count(),13);
    assert.equal(await page.locator('.assessment-topic[open]').count(),0);
    for(let j=0;j<13;j++){
@@ -66,6 +68,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    await page.goto(base+'/fy2/planering/#v2027-3');
    const induction=page.locator('#pass-2027-3-2 .assessment-topic');
    assert.equal(await induction.count(),7);
+   assert.equal(await induction.nth(1).locator('math').count(),4);
+   assert.match(await induction.nth(2).textContent(),/seriekopplade/);
    await induction.first().locator('summary').waitFor({state:'visible'});
    assert.equal(await induction.locator('summary:visible').count(),7);
    assert.equal(await page.locator('#pass-2027-3-2 .assessment-topic[open]').count(),0);
