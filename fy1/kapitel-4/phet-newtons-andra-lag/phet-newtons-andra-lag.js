@@ -81,14 +81,14 @@
         title:'Ställ in PhET',
         label:'Förberedelse i par',
         body:`<ol><li>Använd dator och öppna <a href="${simulation}">PhET: Kraft och rörelse – Grunder</a>. Välj fliken Acceleration.</li>
-          <li>Visa krafter, summan av krafterna, värden, massa, hastighet och acceleration. Dra flickan på 40 kg till banan och pausa.</li>
+          <li>Slå på Krafter, Summan av krafter, Värden, Massor, Fart och Acceleration. Ta bort startlådan från banan. Dra dit flickan och kontrollera att den totala massan är 40 kg. Pausa simuleringen.</li>
           <li>Ställ in den påskjutande kraften på 150 N. Börja med låg men synlig friktion så att flickan verkligen börjar glida. Behåll samma inställning under hela mätserien.</li></ol>
           ${question('Kontrollera med en kort provkörning. Läs av nettokraften när flickan glider. Kommer 150 N eller nettokraften att bestämma accelerationen?')}`
       },
       {
         title:'1 · Mät tider till 5–40 m/s',
         label:'Mät och anteckna',
-        body:`<p>En elev startar körningen, den andra tar tid. Starta från vila för varje målhastighet och använd samma massa, kraft och friktionsinställning. Återställ i PhET när det behövs och kontrollera inställningarna före nästa mätning.</p>
+        body:`<p>En elev startar körningen, den andra tar tid. Starta från vila för varje målhastighet och använd samma massa, kraft och friktionsinställning. Efter en återställning kontrollerar ni att bara flickan är på banan och att kraften är 150 N.</p>
           ${table(['Målhastighet (m/s)','Tid (s)'],[5,10,15,20,25,30,35,40].map(speed=>[String(speed),'—']))}
           ${question('Upprepa minst en mätning. Hur stor skillnad får ni mellan era försök? Vid 40 m/s, anteckna tidpunkten när mätaren först når gränsen.')}`
       },

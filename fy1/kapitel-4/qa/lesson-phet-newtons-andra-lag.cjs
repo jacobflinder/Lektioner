@@ -7,7 +7,7 @@ lesson({
   workTitle:'Lämna in laboration 13', courseLink:true, labels:[/Labbuppgift 1–2/, /Labbuppgift 3/, /Labbuppgift 4 a–c/],
   async check({page, slide, go, shot}) {
     await go(2);
-    assert.match(await slide.innerText(),/40 kg.*150 N/s);
+    assert.match(await slide.innerText(),/Ta bort startlådan.*40 kg.*150 N/s);
     assert.match(await slide.getByRole('link',{name:/PhET/}).getAttribute('href'),/phet\.colorado\.edu/);
     await go(3);
     assert.deepEqual(await slide.locator('tbody th').allTextContents(),['5','10','15','20','25','30','35','40']);
