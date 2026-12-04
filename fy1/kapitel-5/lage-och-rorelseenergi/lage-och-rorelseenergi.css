@@ -1,0 +1,24 @@
+.airbag-film { max-width: 760px; margin-inline: auto; }
+.airbag-player {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border-radius: 12px;
+  background: #173b48;
+  overflow: hidden;
+}
+.airbag-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.airbag-film p { margin: .55rem 0 0; }
+.fall-givens { margin: .5rem 0; }
+.fall-givens .chapter-math { margin: 0; }
+.fall-states { margin: 0 0 .65rem; max-width: 38rem; }
+.fall-states > div { background: #fff; padding: .55rem .8rem; border-radius: 8px; }
+.fall-states p { margin: 0; }
+.fall-answer { display: inline-block; padding: 0 .7rem; margin-top: .2rem; border: 1px solid #36876b; border-radius: 8px; background: #fff; }
+.airbag-player button span { margin-right: .25em; }
+.fall-calculation .chapter-math { width: fit-content; max-width: 100%; }
+.fall-calculation > :first-child { margin-top: 0; }
+.fall-calculation > :last-child { margin-bottom: 0; }
