@@ -39,3 +39,7 @@ Ma5-specific non-negotiables: original methods and mathematical content are the 
 - mato1c/ contains Ma3c / Matematik – fortsättning nivå 1c, not Matematik 1c. Keep these courses distinct.
 - Visually separate independent equations, given values, and mathematical statements. Never put two complete equations (for example `u = 1 − 3i` and `z = −3 + 2i`) into the same `.math` element or rely on `&nbsp;`/plain spaces: the MathML formatter may collapse them into an ambiguous string. Use separate semantic math blocks; in Ma4 use `.math-givens` with at least 16px vertical spacing. Validate actual rendered distance at desktop and 390px mobile widths and inspect screenshots before considering a lesson reviewed.
 - For every electrical circuit SVG, verify **actual conductor-to-terminal contact** in rendered geometry: wire endpoints must meet both battery plates and component terminals, not merely come close; no opaque masking shape may hide a required junction. Verify no unintended short-circuit or bypass path. Add a browser geometry regression across mobile/tablet/desktop/projector sizes and inspect the rendered figure before approval. Element presence and green functional tests alone are insufficient.
+
+### Ma4: Repetition vid koll – ingen dubblering
+
+Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter undervisningens progression. Upprepa inte samma repetitionspunkter vid senare koll; hänvisa kort till tidigare koll när det är relevant. Kapitel 4 får en egen sammanfattning även utan prov.
