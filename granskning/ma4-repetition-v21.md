@@ -16,3 +16,5 @@ Kapitel 1 och avsnitt 2.1, enligt befintlig plan. Återanvänder tolv punkter fr
 | Deriveringsregler och andraderivata | kapitel-2/deriveringsregler-repetition#regler |
 | Derivatan av sinus och cosinus | kapitel-2/derivatan-av-sinus-och-cosinus#skillnadskvot |
 | Kedjeregeln | kapitel-2/kedjeregeln#bevis |
+
+Visuell kontroll av tolv mobilkort från 47301987551. Efterföljande komplettering: explicit märkning sinus/cosinus/tangens i radianlösningar, korrigerad MathML-struktur i originalets gränsvärdesbevis, geometriskt bevis och fullständigare mellanled i en egen repetitionspunkt samt separat QA för cosinusbeviset. Sammanlagt 13 nya punkter plus v13:s 12.

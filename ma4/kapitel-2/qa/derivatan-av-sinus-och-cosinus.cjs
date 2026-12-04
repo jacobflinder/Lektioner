@@ -152,6 +152,16 @@ async function main() {
           if (id === 'din-tur') assert.match(math, /y=−2x\+5/);
           await inspectLayout(slide, width, height);
           await save('facit');
+          if (id === 'gransvarden') {
+            await slide.locator('details.answer > summary').click();
+            const proof = slide.locator('.proof-extension');
+            await proof.locator('summary').click();
+            assert.equal(await proof.locator('math').count(), 7);
+            assert.ok(await proof.locator('math').first().isVisible());
+            await inspectLayout(slide, width, height);
+            await save('cosinusbevis');
+            await proof.locator('summary').click();
+          }
         }
       }
       await jump.selectOption('lutning');
