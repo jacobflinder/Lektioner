@@ -67,4 +67,5 @@ document.querySelectorAll('[data-decision]').forEach(box=>{
  });
 });
 go(0);window.lessonCore={go,slides};
+function linkedSlide(){const target=document.getElementById(location.hash.slice(1));const j=slides.indexOf(target);if(j>=0)go(j)}window.addEventListener('hashchange',linkedSlide);linkedSlide();
 })();
