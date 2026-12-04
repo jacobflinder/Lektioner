@@ -562,15 +562,8 @@
           ]
         },
         {
-          "title": "Andra chansen – elektromagnetiska vågor",
-          "kind": "assessment",
-          "links": [
-            [
-              "Öppna lektionen",
-              "kapitel-4/andra-chansen-em-vagor/"
-            ]
-          ],
-          "review_group": "em-vagor-gitter"
+          "title": "Andra chansen",
+          "kind": "assessment"
         }
       ]
     },
