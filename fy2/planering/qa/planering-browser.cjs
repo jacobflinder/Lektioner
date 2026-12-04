@@ -66,6 +66,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    await page.goto(base+'/fy2/planering/#v2027-3');
    const induction=page.locator('#pass-2027-3-2 .assessment-topic');
    assert.equal(await induction.count(),7);
+   await induction.first().locator('summary').waitFor({state:'visible'});
    assert.equal(await induction.locator('summary:visible').count(),7);
    assert.equal(await page.locator('#pass-2027-3-2 .assessment-topic[open]').count(),0);
    for(let j=0;j<7;j++){
