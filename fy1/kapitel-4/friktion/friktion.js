@@ -1,0 +1,165 @@
+(() => {
+  'use strict';
+  const { question, picture, diagram, table, publish, decimal, n, u, v, o, f, sub, eq, math } = window.Fy1Force;
+  const F = v('F'), friction = sub(F,'fr'), normal = sub(F,'N'), pull = sub(F,'d'), weight = sub(F,'g');
+  const pullX = sub(F,'d,x'), pullY = sub(F,'d,y'), net = sub(F,'res');
+  const a = v('α'), mu = v('μ'), plus = o('+'), minus = o('−');
+  const cosine = pull + u('cos') + a, sine = pull + u('sin') + a;
+  const frontGraph = picture(diagram({
+    id:'sled-forces',title:'Krafter på en pulka som dras snett uppåt med konstant hastighet',
+    origin:[186,109],height:224,
+    backdrop:`<path d="M37 145H359 M107 132Q154 153 240 136L265 123" fill="none" stroke="#69868e" stroke-width="3"/>`,
+    vectors:[
+      {to:[186,193],label:'Tyngdkraft',at:[195,198],kind:'opposing'},
+      {from:[186,143],to:[186,67],label:'Normalkraft',at:[83,69]},
+      {from:[250,131],to:[297,92],label:'Dragkraft',at:[286,84]},
+      {from:[173,142],to:[115,142],label:'Friktion',at:[111,163],kind:'opposing'}
+    ]
+  }), 'Färg, pilar och namn skiljer krafterna åt. Pilarna visar riktning schematiskt.');
+  const components = `<div id="sled-angle" class="panel chapter-model">
+    ${diagram({
+      id:'sled-triangle',title:'Dragkraften och dess komposanter längs x- och y-axeln',
+      origin:[65,179],height:217,
+      backdrop:'<path d="M65 179H373 M65 179V28" fill="none" stroke="#69868e" stroke-width="1.5"/><text x="379" y="185" fill="#173b48" font-family="system-ui" font-size="16">x</text><text x="53" y="27" fill="#173b48" font-family="system-ui" font-size="16">y</text>',
+      vectors:[
+        {to:[199,67],label:'2 N',at:[125,98],name:'main'},
+        {to:[199,179],label:'Fₓ',at:[118,202],name:'x',hidden:true,kind:'resultant'},
+        {from:[199,179],to:[199,67],label:'Fᵧ',at:[210,115],name:'y',hidden:true,kind:'opposing'}
+      ]
+    })}
+    <label for="sled-pull-angle">Vinkel över marken <span id="sled-pull-label">40°</span></label>
+    <input id="sled-pull-angle" type="range" min="0" max="60" step="10" value="40">
+    <button class="primary" type="button" aria-expanded="false">Visa komposanterna</button>
+    <output aria-live="polite"></output>
+  </div>`;
+
+  function connect() {
+    const model = document.querySelector('#sled-angle'), range = model.querySelector('input');
+    const button = model.querySelector('button'), output = model.querySelector('output');
+    const pullArrow = model.querySelector('#sled-triangle-main');
+    const xArrow = model.querySelector('#sled-triangle-x'), yArrow = model.querySelector('#sled-triangle-y');
+    let shown = false;
+
+    function update() {
+      const degrees = Number(range.value), theta = degrees * Math.PI / 180;
+      const xForce = 2 * Math.cos(theta), yForce = 2 * Math.sin(theta);
+      const xEnd = 65 + 84 * xForce, yEnd = 179 - 84 * yForce;
+      const set = (group, coordinates) => {
+        for (const [name,val] of Object.entries(coordinates)) group.querySelector('line').setAttribute(name,val);
+      };
+
+      set(pullArrow,{x2:xEnd,y2:yEnd});
+      set(xArrow,{x2:xEnd});
+      set(yArrow,{x1:xEnd,x2:xEnd,y2:yEnd});
+      pullArrow.querySelector('text').setAttribute('x', 46 + 42 * xForce);
+      pullArrow.querySelector('text').setAttribute('y', 161 - 42 * yForce);
+      yArrow.querySelector('text').setAttribute('x', xEnd + 11);
+      yArrow.querySelector('text').setAttribute('y', 181 - 42 * yForce);
+      xArrow.toggleAttribute('hidden', !shown);
+      yArrow.toggleAttribute('hidden', !shown || degrees === 0);
+      model.querySelector('#sled-pull-label').textContent = degrees + '°';
+      range.setAttribute('aria-valuetext', degrees + ' grader');
+      button.setAttribute('aria-expanded', shown);
+      button.textContent = shown ? 'Dölj komposanterna' : 'Visa komposanterna';
+      output.textContent = shown
+        ? `Horisontellt ${decimal(xForce)} N. Uppåt ${decimal(yForce)} N. Normalkraften blir ${decimal(1.5 * 9.82 - yForce)} N om pulkan ligger kvar på marken.`
+        : '';
+    }
+    range.addEventListener('input', () => { shown = false; update(); });
+    button.addEventListener('click', () => { shown = !shown; update(); });
+    model.closest('.slide').addEventListener('lesson:reset', () => { shown = false; range.value = '40'; update(); });
+    update();
+  }
+
+  publish({
+    chapter:'Kapitel 4 · Kraft',
+    title:'Friktion',
+    goals:[
+      {
+        text:'Förklara friktionens riktning och skilja mellan vilofriktion och glidfriktion.',
+        exercises:'460 c, 462 och 465.',
+        check:'En låda står stilla när du ökar en horisontell skjutkraft från 10 N till 15 N. Hur ändras vilofriktionen?',
+        answer:'<p>Den motriktade vilofriktionen ökar från 10 N till 15 N så länge lådan fortfarande står stilla.</p>'
+      },
+      {
+        text:'Bestämma glidfriktionskraften eller friktionstalet med normalkraften.',
+        exercises:'460–464.',
+        check:'En kropp glider med F<sub>N</sub> = 100 N och μ = 0,25. Hur stor är glidfriktionen?',
+        answer:'<p>F<sub>fr</sub> = μF<sub>N</sub> = 0,25 · 100 N = 25 N, riktad mot glidningen.</p>'
+      },
+      {
+        text:'Dela upp ett snett drag i komposanter och använda Newtons lagar i båda riktningarna.',
+        exercises:'Originalets sneda pulkaexempel. Tillämpa metoden med kraftbalans i 460, 462 och 464.',
+        check:'Vad händer med normalkraften om du drar snett uppåt i stället för horisontellt, medan pulkan stannar på marken?',
+        answer:'<p>Den uppåtriktade komposanten av dragkraften tar över en del av stödet. Normalkraften minskar.</p>'
+      }
+    ],
+    start:{
+      title:'Vilken kraft bromsar pulkan?',
+      body:question('En pulka glider framåt på plan snö. Rita krafterna först med ett horisontellt snöre och sedan med ett snett uppåtriktat snöre. Vilken pil behöver ändra längd?')
+    },
+    activity:[
+      {
+        title:'Friktion före och under glidning',
+        label:'Förutsäg och förklara',
+        body:`<p>Friktion motverkar att två ytor glider i förhållande till varandra. Vilofriktionen anpassar sig upp till ett maxvärde. För glidning använder vi F<sub>fr</sub> = μF<sub>N</sub>. μ är enhetslöst och beror på bland annat material och ytförhållanden.</p>
+          ${table(['Materialpar','Exempel på μ'],[['Is mot is','0,03'],['Skida mot snö','0,05'],['Trä mot trä','0,3'],['Gummi mot betong','0,8']])}
+          ${question('Rangordna glidfriktionen vid samma normalkraft. Förklara varför det kan krävas större kraft för att sätta en bokhylla i rörelse än för att hålla den i jämn rörelse.')}`,
+        steps:['<p>Större μ ger större glidfriktion när normalkraften är densamma. Vilofriktionens maxvärde är ofta större än glidfriktionen. Värdena i tabellen är ungefärliga och kan bero på till exempel temperatur och fukt.</p>']
+      },
+      {
+        title:'Följ upp friktionen i Socrative',
+        label:'Förklara i par',
+        body:`<p>Följ upp <strong>Fy1 · 404a. Friktion och lutande plan</strong>, <strong>SOC-40123554</strong>. Om du behöver svara, öppna <a href="https://b.socrative.com/login/student/">Socrative för elever</a> när läraren startat aktiviteten i LRJ.</p>
+          ${question('Välj en fråga där två i gruppen resonerade olika. Rita vilken väg föremålet skulle glida på ett nästan friktionsfritt underlag. Använd bilden för att motivera friktionens riktning.')}`
+      },
+      {
+        title:'Horisontellt drag med jämn fart',
+        label:'Återkalla kraftjämvikten',
+        body:`<p>En kälke med massan 6,0 kg dras horisontellt med 12 N och rör sig med konstant hastighet. Underlaget är plant.</p>
+          ${question('Bestäm normalkraft och glidfriktion. Vilket antagande gör att dragkraften direkt ger friktionskraftens belopp?')}`,
+        steps:['<p>F<sub>N</sub> = mg ≈ 59 N i höjdled. I x-led är accelerationen noll, så F<sub>fr</sub> = 12 N. Då är μ = F<sub>fr</sub>/F<sub>N</sub> ≈ 0,20.</p>']
+      },
+      {
+        title:'Pulkan dras snett uppåt',
+        label:'Genomarbetat originalexempel',
+        body:`<p>Pulkan väger 1,5 kg. Dragkraften F<sub>d</sub> är 2,0 N och verkar 40° över snön. Pulkan glider med konstant hastighet. Välj x horisontellt framåt och y lodrätt uppåt. Rita först de fyra krafterna.</p>
+          ${question('Vilken dragkomposant minskar normalkraften? Identifiera närliggande och motstående katet. Varför blir summan av krafterna noll i både x- och y-led?')}`,
+        side:frontGraph,
+        steps:[`${eq(pullY,sine)}${eq(pullX,cosine)}
+          <p>Konstant hastighet längs marken och ingen vertikal rörelse ger a<sub>x</sub> = a<sub>y</sub> = 0.</p>`]
+      },
+      {
+        title:'Räkna först i y-led, sedan i x-led',
+        label:'Fortsättning på exemplet',
+        body:`<p>Använd samma pulka. F<sub>d,y</sub> = F<sub>d</sub> sin α och F<sub>d,x</sub> = F<sub>d</sub> cos α. Bestäm F<sub>N</sub> först och använd sedan F<sub>fr</sub> = μF<sub>N</sub>.</p>
+          ${question('Lös ut μ innan du sätter in tal. Pröva sedan i figuren hur en annan vinkel skulle påverka uppåtriktad komposant och normalkraft vid samma dragkraft.')}`,
+        side:components,
+        steps:[
+          `${eq(sub(net,'y'), normal + plus + pullY + minus + weight,n(0))}
+          ${eq(normal,weight + minus + pullY,weight + minus + sine)}
+          ${eq(friction,mu + o('(') + weight + minus + sine + o(')'))}`,
+          `${eq(sub(net,'x'),pullX + minus + friction,n(0))}
+          ${eq(friction,pullX,cosine)}
+          ${eq(cosine,mu + o('(') + weight + minus + sine + o(')'))}`,
+          `${eq(mu,f(cosine,weight + minus + sine))}
+          <p>Med F<sub>d</sub> = 2,0 N, m = 1,5 kg och α = 40° blir uttrycket (2,0 cos 40°)/(1,5 · 9,82 − 2,0 sin 40°).</p>
+          ${math(mu + o('≈') + n('0,11'))}<p>Avrunda först i sista steget. Täljaren och nämnaren mäts i newton, så μ saknar enhet.</p>`
+        ]
+      },
+      {
+        title:'Vilken kraft får lasten att följa med?',
+        label:'Elevernas tur',
+        body:`<p>En last ligger på ett flak som accelererar framåt. Lasten glider ännu inte. Friktionen mellan flak och last behövs för att lasten ska accelerera tillsammans med flaket.</p>
+          ${question('Åt vilket håll verkar friktionen på lasten? Vad händer vid gränsen där den maximala vilofriktionen inte längre räcker?')}`,
+        steps:['<p>Utan friktion skulle flaket röra sig framåt under lasten. Friktionen på lasten verkar därför framåt. Gränsen nås när ma blir lika stort som den maximala vilofriktionen. Därefter börjar lasten glida i förhållande till flaket.</p>']
+      }
+    ],
+    book:{
+      exercisePages:'s. 130',
+      body:'<p>Läs s. 127–130 och gör <strong>alla uppgifter 460–465</strong> på s. 130. Rita krafterna och välj positiv riktning innan du räknar. Gör klart resten hemma.</p><p>Repetera gärna med <a href="https://youtu.be/RbEoB8k7s2o">Friktion</a>. Nästa pass handlar om lutande plan. Repetera hur en kraft delas upp i två komposanter.</p>',
+      summary:[[2,'Glidfriktionen beskrivs med F<sub>fr</sub> = μF<sub>N</sub>.'],[5,'En sned dragkraft delas upp med sinus och cosinus.'],[6,'Beräkna normalkraften i y-led innan den sätts in i friktionsuttrycket.']]
+    },
+    connect
+  });
+})();

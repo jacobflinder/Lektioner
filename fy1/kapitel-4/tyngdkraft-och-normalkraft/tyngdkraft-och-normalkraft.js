@@ -1,0 +1,152 @@
+(() => {
+  'use strict';
+  const { question, picture, diagram, publish } = window.Fy1Force;
+
+  const tableScene = `<path d="M56 119H341 M95 119v73 M301 119v73 M38 192h318" fill="none" stroke="#69868e" stroke-width="4"/>
+    <path d="M171 80h54l-7 39h-38Z" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>
+    <path d="M225 85h10q13 0 10 11-2 10-22 10" fill="none" stroke="#08788b" stroke-width="3"/>`;
+  const openingFigure = picture(diagram({
+    id:'cup-claim', title:'Två kraftpilar med samma längd på en kopp i vila',
+    origin:[198,99], backdrop:tableScene, height:218,
+    vectors:[
+      {to:[198,163],label:'Tyngdkraft',at:[211,165]},
+      {from:[198,119],to:[198,55],label:'Normalkraft',at:[211,61],kind:'opposing'}
+    ]
+  }), 'En elev säger att pilarna är motkrafter enligt Newtons tredje lag.');
+  const selection = `<div id="support-case" class="panel chapter-model">
+    ${diagram({
+      id:'support-forces',title:'Välj kopp eller bord. Kraftpilarna visas efter ditt eget försök.',
+      origin:[-10,-10],backdrop:tableScene,height:220,
+      vectors:[
+        {from:[198,99],to:[198,131],label:'Jorden på koppen',at:[208,148],name:'cup-down',hidden:true,kind:'opposing'},
+        {from:[198,119],to:[198,87],label:'Bordet på koppen',at:[210,70],name:'cup-up',hidden:true},
+        {from:[198,119],to:[198,151],label:'Koppen på bordet',at:[212,148],name:'table-contact',hidden:true,kind:'opposing'},
+        {from:[181,119],to:[181,183],label:'Jorden på bordet',at:[193,176],name:'table-weight',hidden:true,kind:'opposing'},
+        {from:[95,192],to:[95,144],label:'Golvets stöd',at:[39,211],name:'left',hidden:true},
+        {from:[301,192],to:[301,144],label:'Golvets stöd',at:[259,211],name:'right',hidden:true}
+      ]
+    })}
+    <label for="support-body">Föremålet du ritar krafter på</label>
+    <select id="support-body"><option value="cup">Koppen</option><option value="table">Bordet</option></select>
+    <button class="primary" type="button" aria-expanded="false">Visa krafterna</button>
+    <output aria-live="polite"></output>
+  </div>`;
+  const carPair = picture(`<svg viewBox="0 0 396 203" role="img" aria-label="Två bilar på 200 gram kopplade med en lätt tråd över en bordskant med trissa">
+    <path d="M36 102H291v79 M60 102v79" fill="none" stroke="#69868e" stroke-width="3"/>
+    <circle cx="289" cy="93" r="13" fill="#d9e8ed" stroke="#69868e" stroke-width="2"/>
+    <path d="M152 77h137a16 16 0 0 1 16 16v43" fill="none" stroke="#173b48" stroke-width="2"/>
+    <g fill="#08788b"><path d="M83 94V81l14-4 9-9h24l10 9 12 4v13Z"/><circle cx="99" cy="97" r="6"/><circle cx="134" cy="97" r="6"/></g>
+    <g transform="translate(321 125) rotate(90)" fill="#ad531c"><path d="M11 24V10l9-2 6-7h17l8 7 11 2v14Z"/><circle cx="23" cy="26" r="5"/><circle cx="52" cy="26" r="5"/></g>
+    <g fill="#173b48" font-family="system-ui" font-size="16"><text x="84" y="52">200 g</text><text x="327" y="157">200 g</text></g>
+  </svg>`, 'Modellen har en lätt tråd och en trissa där friktion och tröghet kan försummas.');
+
+  function connect() {
+    const model = document.querySelector('#support-case'), select = model.querySelector('select');
+    const button = model.querySelector('button'), output = model.querySelector('output');
+    const components = {
+      cup: ['cup-down','cup-up'],
+      table: ['table-contact','table-weight','left','right']
+    };
+    let shown = false;
+
+    function update() {
+      for (const [body, arrows] of Object.entries(components)) {
+        for (const arrow of arrows) model.querySelector('#support-forces-' + arrow).toggleAttribute('hidden', !shown || select.value !== body);
+      }
+      button.setAttribute('aria-expanded', shown);
+      button.textContent = shown ? 'Dölj krafterna' : 'Visa krafterna';
+      output.textContent = !shown ? '' : select.value === 'cup'
+        ? 'Tyngdkraften och normalkraften verkar båda på koppen.'
+        : 'Golvets två stödkrafter balanserar bordets egen tyngd och koppens nedåtriktade kontaktkraft.';
+    }
+
+    select.addEventListener('change', () => { shown = false; update(); });
+    button.addEventListener('click', () => { shown = !shown; update(); });
+    model.closest('.slide').addEventListener('lesson:reset', () => { shown = false; select.value = 'cup'; update(); });
+    update();
+  }
+
+  publish({
+    chapter:'Kapitel 4 · Kraft',
+    title:'Tyngdkraft och normalkraft',
+    goals:[
+      {
+        text:'Beräkna tyngdkraften och skilja den från föremålets massa.',
+        exercises:'433–440 och 445.',
+        check:'Hur stor är tyngdkraften på ett föremål med massan 5,0 kg nära jordytan?',
+        answer:'<p>F<sub>g</sub> = mg = 5,0 kg · 9,82 N/kg ≈ 49 N, riktad nedåt.</p>'
+      },
+      {
+        text:'Rita normalkraften på rätt föremål och skilja kraftjämvikt från ett kraftpar.',
+        exercises:'441–446.',
+        check:'En kopp står på ett bord. Vilken är motkraften till bordets normalkraft på koppen?',
+        answer:'<p>Koppens kontaktkraft på bordet, riktad nedåt. Koppens tyngdkraft bildar ett kraftpar med koppens gravitationskraft på jorden.</p>'
+      },
+      {
+        text:'Använda Newtons lagar för att bestämma en stöd- eller snörkraft.',
+        exercises:'439–440 och 442–447. Originalexemplet med bilarna.',
+        check:'En väska har tyngdkraften 100 N och dras lodrätt uppåt med 30 N medan den står kvar i vila. Vilken normalkraft verkar?',
+        answer:'<p>F<sub>N</sub> + 30 N − 100 N = 0. Normalkraften är 70 N uppåt.</p>'
+      }
+    ],
+    start:{
+      title:'Hitta felet i kraftfiguren',
+      body:question('Peka ut vad som stämmer i figuren och vad som behöver rättas i elevens förklaring. Skriv vem som utövar varje kraft och på vilket föremål den verkar.'),
+      side:openingFigure,
+      steps:['<p>Pilarna på koppen är rätt som jämviktskrafter. Ett kraftpar enligt tredje lagen verkar på två olika föremål. Här verkar båda på koppen.</p>']
+    },
+    activity:[
+      {
+        title:'Massa och tyngdkraft',
+        label:'Förutsäg och beräkna',
+        body:`<p>Tyngdkraften pekar lodrätt nedåt nära jordytan. Vi ritar den från masscentrum. Tyngdkraftens belopp är F<sub>g</sub> = mg. g ≈ 9,82 m/s² = 9,82 N/kg här på jorden och ungefär 1,6 N/kg på månen.</p>
+          ${question('Två föremål med olika massor faller fritt. Vilket påverkas av störst tyngdkraft och vilket får störst acceleration? Förklara med kraftlagen.')}`,
+        steps:['<p>Föremålet med större massa har större tyngdkraft. När luftmotståndet försummas blir ändå a = F<sub>g</sub>/m = mg/m = g för båda.</p>']
+      },
+      {
+        title:'Välj föremålet först',
+        label:'Genomarbetat exempel · uppgift 441 a–b',
+        body:`<p>Normalkraft är en kontaktkraft vinkelrät mot stödytan. Den verkar där föremål och underlag har kontakt. När koppen står i vila på ett horisontellt bord balanserar bordets normalkraft koppens tyngd.</p>
+          ${question('Byt system från kopp till bord. Rita krafterna på bordet innan du visar modellen. Vilka pilar måste du ta bort från din första figur och vilka ska du lägga till?')}`,
+        side:selection
+      },
+      {
+        title:'Följ upp kraftparen',
+        label:'Socrative och parförklaring',
+        body:`<p>Följ upp <strong>Fy1 · 403. Krafter i vardagen</strong>, <strong>SOC-39702713</strong>. Om du behöver svara, öppna <a href="https://b.socrative.com/login/student/">Socrative för elever</a> när läraren startat aktiviteten i LRJ.</p>
+          ${question('Motivera om kraft och motkraft alltid verkar på var sitt föremål. Rita sedan ett kraftpar mellan koppen och jorden och ett mellan koppen och bordet.')}`,
+        steps:['<p>I gravitationsparet drar jorden i koppen och koppen i jorden. I kontaktparet trycker bordet upp på koppen och koppen ner på bordet. I respektive par har krafterna samma belopp och motsatt riktning längs samma linje.</p>']
+      },
+      {
+        title:'Två bilar när den ena hålls fast',
+        label:'Genomarbetat originalexempel',
+        body:`<p>Bilarna väger 200 g vardera. Bilen på bordet hålls fast. Välj den hängande bilen som system och uppåt som positiv riktning.</p>
+          ${question('Rita dess två krafter och bestäm kraften i snöret med tröghetslagen.')}`,
+        side:carPair,
+        steps:['<p>För den hängande bilen gäller F<sub>res</sub> = F<sub>s</sub> − mg = 0.</p><p>Lägg till mg på båda sidor: F<sub>s</sub> = mg = 0,200 kg · 9,82 m/s² ≈ 2,0 N.</p>']
+      },
+      {
+        title:'När bilarna släpps',
+        label:'Elevernas tur',
+        body:`<p>Välj åt höger för bilen på bordet och nedåt för den hängande bilen. Tråden håller ihop rörelsen så att accelerationerna har samma belopp. I idealmodellen har spännkraften samma belopp längs tråden.</p>
+          ${question('Skriv Newtons andra lag för varje bil. Sätt in uttrycket för ma från bilen på bordet i ekvationen för den hängande bilen. Hur ändras snörkraften?')}`,
+        side:carPair,
+        steps:['<p>På bordet: F<sub>s</sub> = ma. För den hängande bilen: mg − F<sub>s</sub> = ma.</p>',
+          '<p>Sätt in ma = F<sub>s</sub>: mg − F<sub>s</sub> = F<sub>s</sub>. Alltså mg = 2F<sub>s</sub>.</p><p>F<sub>s</sub> = mg/2 ≈ 0,98 N. Spännkraften blir hälften av vad den var när bilen hölls fast.</p>']
+      },
+      {
+        title:'Hur mycket visar vågen?',
+        label:'Tänk, jämför, dela',
+        body:`<p>Vågen under en person visar en avläsning som bygger på personens kontaktkraft på vågen. Den är lika stor som vågens normalkraft på personen.</p>
+          ${question('En hiss åker uppåt och bromsar. Är normalkraften större, lika stor eller mindre än tyngdkraften? Förutsäg själv och jämför sedan era pilar i par.')}`,
+        steps:['<p>Hissen accelererar nedåt när den bromsar på väg upp. Då är F<sub>N</sub> − mg &lt; 0 med uppåt som plus, så vågens normalkraft och avläsning minskar.</p>']
+      }
+    ],
+    book:{
+      exercisePages:'s. 113 och 117–118',
+      body:'<p>Läs s. 109–118 och gör <strong>alla uppgifter 433–440 och 441–447</strong> på s. 113 och 117–118. Markera 441 a–b om du gjorde dem under genomgången och slutför övriga delar. Gör klart resten hemma.</p><p>Till nästa pass behöver du dator och laddare. Repetera vid behov med <a href="https://youtu.be/lbOyl3CwZhM">Tyngdkraft och normalkraft</a>.</p>',
+      summary:[[2,'Tyngdkraften är F<sub>g</sub> = mg och verkar nedåt.'],[3,'Normalkraften är vinkelrät mot stödytan.'],[4,'Kraft och motkraft verkar på olika föremål.'],[7,'Normalkraften kan ändras även när massan och tyngdkraften är konstanta.']]
+    },
+    connect
+  });
+})();
