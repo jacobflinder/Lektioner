@@ -1,0 +1,45 @@
+const assert = require('node:assert/strict');
+const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+
+lesson({
+  chapter: 'kapitel-3', slug: 's-t-graf', date: '2026-02-06', pages: 10,
+  exercises: '319–328', bookPages: 's. 56–57', labels: [/319, 321/, /319–321/, /322–323/],
+  async check({ page, slide, go, shot }) {
+    await go(2);
+    assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
+    const model = slide.locator('#walk-model');
+    const line = model.locator('#walk-marker-line');
+    const point = model.locator('#walk-marker-point');
+    assert(await point.isHidden());
+    const slider = model.getByRole('slider');
+    await slider.fill('2');
+    assert.equal(await model.locator('output').innerText(), '');
+    await model.getByRole('button',{name:'Visa läget'}).click();
+    assert(await point.isVisible());
+    assert.equal(await line.getAttribute('hidden'), null);
+    assert.match(await model.locator('output').innerText(), /2 s.*0,9 m/);
+    const atTwo = Number(await line.getAttribute('x1'));
+    await slider.fill('7');
+    assert(Number(await line.getAttribute('x1')) > atTwo);
+    assert.match(await model.locator('output').innerText(), /7 s.*1 m/);
+    await shot('ga-grafen');
+    await page.locator('#reset').click();
+    assert(await point.isHidden());
+    assert.equal(await slider.inputValue(),'0');
+
+    await go(3);
+    await page.locator('#step').click();
+    assert.match(await slide.locator('.step.open').innerText(), /0,5.*−0,2/s);
+    await go(5);
+    const tangent = slide.locator('#st-tangent');
+    assert(await tangent.isHidden());
+    await slide.getByRole('button',{name:'Visa tangenten'}).click();
+    assert(await tangent.isVisible());
+    assert.match(await slide.locator('output').innerText(), /2,5 s; 10,0 m.*7,0 s; 17,5 m/s);
+    await page.locator('#step').click();
+    assert.match(await slide.locator('.step.open').innerText(), /7,5.*4,5.*1,7/s);
+    await shot('tangent');
+    await go(8);
+    assert.match(await slide.innerText(), /202\. S-t-graf.*SOC-32582299.*LRJ/s);
+  }
+});

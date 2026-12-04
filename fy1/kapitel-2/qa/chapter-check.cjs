@@ -23,7 +23,7 @@ async function assertFits(slide) {
   assert.deepEqual(clipped, [], 'Horisontell klippning i ' + await slide.locator('h1').innerText());
 }
 
-function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
+function lesson({ chapter = 'kapitel-2', slug, date, pages, exercises, bookPages, labels, check, bookRequirement = 'alla uppgifter' }) {
   return (async () => {
     const output = path.join(process.env.FY1_SCREENSHOTS || 'fy1-qa-screenshots', slug);
     await fs.mkdir(output, { recursive: true });
@@ -37,7 +37,7 @@ function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
           page.on('response', response => {
             if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
           });
-          const url = new URL('fy1/kapitel-2/' + slug + '/', base).href;
+          const url = new URL('fy1/' + chapter + '/' + slug + '/', base).href;
           assert((await page.goto(url)).ok(), url);
           assert.equal(await page.locator('#classmode').getAttribute('aria-pressed'), 'true');
           assert.equal(await page.locator('#jump option').count(), pages);
@@ -45,6 +45,15 @@ function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
           const slide = page.locator('.slide.active');
           const startGoals = await slide.locator('.opening-goals li').allTextContents();
           assert.equal(startGoals.length, 3);
+          if (chapter === 'kapitel-3') {
+            const activities = await page.locator('.slide').evaluateAll(slides => slides.map(current =>
+              Boolean(current.querySelector('.question, .goal-review')) ||
+              /Enskilt|Försök själv|Öppna uppgift|uppgifter bland|alla uppgifter/i.test(current.textContent)
+            ));
+            assert(activities.every((active, index) => active || index === 0 || activities[index - 1]),
+              'Två bilder i följd saknar en elevaktivitet');
+          }
+
           const go = number => page.locator('#jump').selectOption(String(number - 1));
           const shot = name => page.screenshot({ path: path.join(output, viewport.width + '-' + name + '.png'), fullPage: true });
 
@@ -69,12 +78,30 @@ function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
 
           await go(pages - 1);
           assert.equal(await slide.locator('h1').innerText(), 'Arbeta i boken');
-          assert((await slide.textContent()).includes('alla uppgifter ' + exercises));
+          assert((await slide.textContent()).includes(bookRequirement + ' ' + exercises));
           assert((await slide.textContent()).includes(bookPages));
           const summary = slide.locator('details');
           assert.equal(await summary.evaluate(element => element.open), false);
           await summary.locator('summary').click();
           assert.equal(await summary.evaluate(element => element.open), true);
+          if (chapter === 'kapitel-3') {
+            const links = summary.locator('a');
+            const destinations = await links.evaluateAll(items => items.map(link => link.getAttribute('href')));
+            assert(destinations.length >= 3);
+            assert(destinations.every(target => /^#bild-\d+$/.test(target) && Number(target.slice(6)) < pages - 1));
+            const first = destinations[0];
+            await links.first().click();
+            await page.waitForURL(new URL(first, page.url()).href);
+            await page.locator(first + '.active').waitFor({ state: 'visible' });
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await page.reload();
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await go(pages - 1);
+            await summary.locator('summary').click();
+            await links.first().click();
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await go(pages - 1);
+          }
           await page.locator('#reset').click();
           assert.equal(await summary.evaluate(element => element.open), false);
 
@@ -102,11 +129,11 @@ function lesson({ slug, date, pages, exercises, bookPages, labels, check }) {
         const entry = schedule.locator('[data-date="' + date + '"]');
         assert.match(await entry.textContent(), new RegExp(exercises));
         assert.equal(await entry.locator('.building').count(), 0);
-        const link = entry.locator('a[href="../kapitel-2/' + slug + '/"]');
+        const link = entry.locator('a[href="../' + chapter + '/' + slug + '/"]');
         assert.equal(await link.count(), 1);
         await entry.evaluate(row => { row.closest('details').open = true; });
         await link.click();
-        await schedule.waitForURL(new URL('fy1/kapitel-2/' + slug + '/', base).href);
+        await schedule.waitForURL(new URL('fy1/' + chapter + '/' + slug + '/', base).href);
         assert.equal(await schedule.locator('#jump option').count(), pages);
       } finally {
         await schedule.close();
