@@ -101,7 +101,7 @@
     book:{
       exercisePages:'s. 98–99, 103–104 och 149',
       body:'<p>Gör klart de redan tilldelade <strong>uppgifterna 401–425</strong> på s. 98–99 och 103–104. Markera en uppgift du kan motivera och en du vill ställa en fråga om.</p><p>När du är klar kan du använda 488–489 på s. 149 för vidare träning. Välj i 489 en situation med krafter ni redan har arbetat med.</p>',
-      summary:[[2,'Fᵍ = mg. Samma massa har olika tyngd på jorden och månen.'],[3,'Lutningen i v–t är accelerationen. Arean är förflyttningen.'],[4,'Kraftresultanten är noll vid oförändrad hastighet och pekar annars åt accelerationens håll.']]
+      summary:[[2,'F<sub>g</sub> = mg. Samma massa har olika tyngd på jorden och månen.'],[3,'Lutningen i v–t är accelerationen. Arean är förflyttningen.'],[4,'Kraftresultanten är noll vid oförändrad hastighet och pekar annars åt accelerationens håll.']]
     },
     connect
   });
