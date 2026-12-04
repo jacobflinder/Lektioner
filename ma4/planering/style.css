@@ -260,3 +260,6 @@ footer {
 .rep-figure{margin:.4rem auto .7rem;max-width:400px}.rep-figure svg{width:100%;height:auto;display:block}
 .repetition-math table{border-collapse:collapse;width:100%;font-size:.85rem;table-layout:fixed}.repetition-math th,.repetition-math td{border:1px solid var(--border);padding:.25rem;text-align:center}.repetition-math td math{margin:0;font-size:.85rem}.repetition-body a{display:inline-block;margin-top:.4rem;font-size:.875rem}
 @media(max-width:25rem){.week .prov .topic{grid-column:1/-1}.repetition-math{padding:.45rem}.repetition-math math{font-size:.85rem}.repetition-math td,.repetition-math th{padding:.15rem;font-size:.75rem}}
+
+.repetition-math .exact-table th:last-child,.repetition-math .exact-table td:last-child{width:30%;overflow-wrap:anywhere}
+.repetition-math .exact-table th:first-child,.repetition-math .exact-table td:first-child{width:18%}

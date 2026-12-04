@@ -20,3 +20,5 @@ Avgränsning: undervisningen v10–12, inte en lista över faktiska provuppgifte
 Figurer genererade från gemensam geometri (enhetscirkel r=82 i figurkoordinater, radier och punkter från sinus/cosinus; specialtrianglar i proportion). Kontrollera textplacering, matematikbredd och länkar i faktisk renderad vy. Lektionsfilerna är oförändrade förutom hash-navigering. Fullständig filmjämförelse och visuell slutkontroll återstår.
 
 Övrig kurs: v21 terminskoll (kap 1 + 2.1); v36 parprov (derivata); v38 prov kap 2; v42 prov kap 3; v48 kap 4 sammanfattning, inte nytt prov. Separata etapper; ej del av denna publicering.
+
+2026-12-04: Exakta värden har transponerats till fyra kolumner för att undvika mobilbreddsfelet. Ny komplettering enligt lärarbeslut: härled cosinus av summa samt sinus av skillnad och summa från den befintliga cosinusformeln, symmetrier och komplementvinkeln. Samma komplettering i lektionen och repetitionen; ursprungligt kordabevis oförändrat.

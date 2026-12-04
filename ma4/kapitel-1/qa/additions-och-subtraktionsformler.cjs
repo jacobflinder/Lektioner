@@ -154,10 +154,20 @@ async function main() {
         const solution = slide.locator('.answer-body');
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details.answer > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           await inspectLayout(page, slide, id, width, height);
           await save(`${id}-facit`);
+          if (id === 'bevis') {
+            await slide.locator('details.answer > summary').click();
+            const extra = slide.locator('.proof-extension');
+            await extra.locator('summary').click();
+            assert.equal(await extra.locator('math').count(), 11);
+            assert.ok(await extra.locator('math').first().isVisible());
+            await inspectLayout(page, slide, id, width, height);
+            await save(`${id}-ovriga-formler`);
+            await extra.locator('summary').click();
+          }
         }
         if (id !== 'mal') await page.locator('#next').click();
       }
