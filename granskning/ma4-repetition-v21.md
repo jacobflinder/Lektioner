@@ -18,3 +18,5 @@ Kapitel 1 och avsnitt 2.1, enligt befintlig plan. Återanvänder tolv punkter fr
 | Kedjeregeln | kapitel-2/kedjeregeln#bevis |
 
 Visuell kontroll av tolv mobilkort från 47301987551. Efterföljande komplettering: explicit märkning sinus/cosinus/tangens i radianlösningar, korrigerad MathML-struktur i originalets gränsvärdesbevis, geometriskt bevis och fullständigare mellanled i en egen repetitionspunkt samt separat QA för cosinusbeviset. Sammanlagt 13 nya punkter plus v13:s 12.
+
+Visuell kontroll av cosinusbevisets lektionsbild visade att slutet låg under projektorns 800 px höjd. Klassrumsläget växlar därför till hela bredden när ett längre tilläggsbevis öppnas och återställer ursprungsvyn när det stängs. QA omfattar nu uttryckligen bevisets nedre kant vid projektorstorlek. Samma lösning för additionsformlernas kompletterande bevis.

@@ -159,6 +159,7 @@ async function main() {
             assert.equal(await proof.locator('math').count(), 7);
             assert.ok(await proof.locator('math').first().isVisible());
             await inspectLayout(slide, width, height);
+            if (width >= 1280) assert.ok(await proof.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'hela cosinusbeviset ryms i klassrumsläge');
             await save('cosinusbevis');
             await proof.locator('summary').click();
           }
