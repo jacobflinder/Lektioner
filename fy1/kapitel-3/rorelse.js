@@ -37,6 +37,43 @@
     };
   }
 
-  const publish = lesson => content.publish({ chapter: 'Kapitel 3 · Rörelse', ...lesson });
+  function connectSummary() {
+    const summary = document.querySelector('#work-summary');
+
+    function openSlide() {
+      const match = /^#bild-(\d+)$/.exec(window.location.hash);
+      const slide = match && document.getElementById('bild-' + match[1]);
+      if (!slide) return;
+      window.Fy1Lesson.show(Number(match[1]) - 1);
+      const heading = slide.querySelector('h1');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+
+    summary.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#bild-"]');
+      if (link?.hash === window.location.hash) {
+        event.preventDefault();
+        openSlide();
+      }
+    });
+    window.addEventListener('hashchange', openSlide);
+    openSlide();
+  }
+
+  function publish({ book, connect, ...lesson }) {
+    content.publish({
+      chapter: 'Kapitel 3 · Rörelse',
+      ...lesson,
+      book: {
+        ...book,
+        summary: book.summary.map(([number, text]) => `<a href="#bild-${number}">${text}</a>`)
+      },
+      connect() {
+        connect?.();
+        connectSummary();
+      }
+    });
+  }
   window.Fy1Motion = { ...content, graph, socrative, publish, decimal, speed, acceleration, seconds: s, meters: m };
 })();

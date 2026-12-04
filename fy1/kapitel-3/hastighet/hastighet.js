@@ -127,7 +127,11 @@
     book:{
       exercisePages:'s. 50–51',
       body:'<p>Läs s. 47–51 och använd SI-tabellen på s. 20 vid behov. Välj <strong>några uppgifter bland 301–318</strong> på s. 50–51. Välj både en räkneuppgift om hastighet och en där riktningen påverkar svaret.</p><p>Jobba runt en whiteboard i grupp. Turas om att skriva. De andra gör egna anteckningar och motiverar stegen tillsammans. Inför nästa pass kan du se <a href="https://youtu.be/2Qpcj8fGD64">Läge-tid-graf</a>.</p>',
-      summary:['Sträckan följer vägen. Förflyttningen har riktning från start till mål.','För konstant hastighet från start gäller s = v·t.','Lägg ihop hastigheter i samma referenssystem med riktning och tecken.']
+      summary: [
+        [2, 'Sträckan följer vägen. Förflyttningen har riktning från start till mål.'],
+        [5, 'För konstant hastighet från start gäller s = v·t.'],
+        [4, 'Lägg ihop hastigheter i samma referenssystem med riktning och tecken.']
+      ]
     }
   });
 })();

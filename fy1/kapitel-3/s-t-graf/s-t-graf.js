@@ -162,7 +162,11 @@
     book:{
       exercisePages:'s. 56–57',
       body:'<p>Läs s. 52–57. Gör <strong>alla uppgifter 319–328</strong> på s. 56–57. Börja med raka grafavsnitt och fortsätt med krökta grafer. Gör klart resten hemma.</p><p>Inför nästa lektion kan du se <a href="https://youtu.be/pEx7usftf8E">Acceleration</a> och demon <a href="https://youtu.be/gaC3aHpOi-I">Fritt fall</a>.</p>',
-      summary:['En horisontell s–t-graf betyder oförändrat läge.','Medelhastigheten är ändring i läge delad med ändring i tid.','Tangentens lutning ger momentan hastighet.']
+      summary: [
+        [2, 'En horisontell s–t-graf betyder oförändrat läge.'],
+        [3, 'Medelhastigheten är ändring i läge delad med ändring i tid.'],
+        [5, 'Tangentens lutning ger momentan hastighet.']
+      ]
     },
     connect
   });

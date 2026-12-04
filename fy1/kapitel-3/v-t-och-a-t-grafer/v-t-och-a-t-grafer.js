@@ -162,7 +162,12 @@
     book:{
       exercisePages:'s. 71–73 och 76',
       body:'<p>Läs v–t-avsnittet på s. 63–72 och a–t-avsnittet på s. 74–76. Gör <strong>alla uppgifter 342–351 och 352–355</strong>. v–t-uppgifterna står på s. 71–73, a–t-uppgifterna på s. 76.</p><p>Rita figur, skriv givet och sökt, välj samband och kontrollera att svaret är rimligt. Gör klart resten hemma.</p><p>Repetera med <a href="https://youtu.be/uotOGiOCP2M">Hastighet-tid-graf</a> eller <a href="https://youtu.be/1pI8b_B59Sk">Arean under v-t-grafen</a> inför arbetet med vagnen och den senare genomgången av konstant acceleration.</p>',
-      summary:['v–t: höjden är hastighet, lutningen acceleration och arean med tecken förflyttning.','a–t: höjden är acceleration och arean med tecken hastighetsändring.','En rektangel plus en triangel är en användbar uppdelning när hastigheten ändras linjärt.']
+      summary: [
+        [3, 'I v–t-grafen är höjden hastighet och lutningen acceleration.'],
+        [4, 'I v–t-grafen ger arean med tecken förflyttningen.'],
+        [6, 'I a–t-grafen är höjden acceleration och arean med tecken hastighetsändring.'],
+        [5, 'Dela arean i en rektangel och en triangel när hastigheten ändras linjärt.']
+      ]
     },
     connect
   });

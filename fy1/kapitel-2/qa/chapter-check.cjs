@@ -84,6 +84,24 @@ function lesson({ chapter = 'kapitel-2', slug, date, pages, exercises, bookPages
           assert.equal(await summary.evaluate(element => element.open), false);
           await summary.locator('summary').click();
           assert.equal(await summary.evaluate(element => element.open), true);
+          if (chapter === 'kapitel-3') {
+            const links = summary.locator('a');
+            const destinations = await links.evaluateAll(items => items.map(link => link.getAttribute('href')));
+            assert(destinations.length >= 3);
+            assert(destinations.every(target => /^#bild-\d+$/.test(target) && Number(target.slice(6)) < pages - 1));
+            const first = destinations[0];
+            await links.first().click();
+            await page.waitForURL(new URL(first, page.url()).href);
+            await page.locator(first + '.active').waitFor({ state: 'visible' });
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await page.reload();
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await go(pages - 1);
+            await summary.locator('summary').click();
+            await links.first().click();
+            assert.equal(await slide.getAttribute('id'), first.slice(1));
+            await go(pages - 1);
+          }
           await page.locator('#reset').click();
           assert.equal(await summary.evaluate(element => element.open), false);
 

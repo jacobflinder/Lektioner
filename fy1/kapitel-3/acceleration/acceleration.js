@@ -115,7 +115,11 @@
     book:{
       exercisePages:'s. 62',
       body:'<p>Läs s. 58–62. Gör <strong>alla uppgifter 329–341</strong> på s. 62. Markera 330 om du löste den på bilden Elevernas tur. Gör klart resten hemma.</p><p>Inför nästa lektion kan du se <a href="https://youtu.be/uotOGiOCP2M">Hastighet-tid-graf</a> och <a href="https://youtu.be/1pI8b_B59Sk">Arean under v-t-grafen</a>.</p>',
-      summary:['Medelaccelerationen är Δv/Δt. Enheten är m/s².','Hastighetens och accelerationens tecken utgår från vald positiv riktning.','I fritt fall nära jordytan är accelerationen cirka 9,82 m/s² nedåt.']
+      summary: [
+        [4, 'Medelaccelerationen är Δv/Δt. Enheten är m/s².'],
+        [5, 'Hastighetens och accelerationens tecken utgår från vald positiv riktning.'],
+        [6, 'I fritt fall nära jordytan är accelerationen cirka 9,82 m/s² nedåt.']
+      ]
     },
     connect
   });

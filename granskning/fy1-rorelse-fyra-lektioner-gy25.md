@@ -48,3 +48,5 @@ En separat mindmap ersätts av genomgångsbilderna. Öppning och avslutning dela
 Beräkningarna kontrollerades oberoende för de båda fotbollsvärdena, förflyttningen 5 m, målgrafens lutningar 0,5 och −0,2 m/s, tangentens lutning cirka 1,7 m/s, accelerationsproblemen, fallmodellen och areorna. I den nya boken har uppgift 302 andra värden än i originalet. Den ursprungliga uträkningen följs därför av den aktuella uppgiften som Elevernas tur.
 
 Alla fyra elevversioner granskades i Chromium vid 390 × 844, 768 × 1024, 1280 × 800 och 1920 × 1080. Testerna öppnar varje lektionsbild, visar stegvis återkoppling, kontrollerar att modeller samt bokarbete kan återställas och följer samtliga lektionslänkar från den lokala webbplaneringen. Fysiska demonstrationer och externa Socrative-pass återstår att genomföra i klassrummet. De fyra lektionerna finns på arbetsgrenen för granskning.
+
+Arbetsvyns sammanfattningar leder direkt till den genomgångsbild som förklarar respektive samband. Länkarna kan även öppnas direkt och behåller den avsedda bilden vid omladdning.
