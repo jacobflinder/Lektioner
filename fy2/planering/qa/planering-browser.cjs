@@ -49,6 +49,19 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    await page.goto(base+'/fy2/planering/#v2027-10');
    assert.equal(await page.locator('#pass-2027-10-2 h3').textContent(),'Andra chansen');
    assert.equal(await page.locator('#pass-2027-10-2 .assessment-topic, #pass-2027-10-2 a').count(),0);
+   await page.goto(base+'/fy2/planering/#v2026-50');
+   const topics=page.locator('#pass-2026-50-2 .assessment-topic');
+   assert.equal(await topics.count(),13);
+   assert.equal(await topics.locator('summary:visible').count(),13);
+   assert.equal(await page.locator('.assessment-topic[open]').count(),0);
+   for(let j=0;j<13;j++){
+    await topics.nth(j).locator('summary').click();
+    assert.equal(await page.locator('.assessment-topic[open]').count(),1);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    await topics.nth(j).screenshot({path:path.join(shots,'v50-topic-'+j+'-'+w+'.png')});
+   }
+   await page.goto(base+'/fy2/planering/#v2027-10');
+   assert.equal(await page.locator('#pass-2027-10-2 .assessment-topic').count(),0);
    assert.deepEqual(errors,[]);
    await page.close();
   }
