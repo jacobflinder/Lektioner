@@ -5,6 +5,8 @@ lesson({
   chapter: 'kapitel-3', slug: 'konstant-acceleration', date: '2026-02-20', pages: 10,
   exercises: '356–367', bookPages: 's. 81–82', courseLink: true, labels: [/356–362/, /356–363/, /364–365/],
   async check({ page, slide, go, shot }) {
+    await go(2);
+    assert((await slide.locator('.chapter-math math').allTextContents()).includes('v=v0+at'));
     await go(3);
     const model = slide.locator('#uniform-area');
     const rectangle = model.locator('#start-rectangle'), triangle = model.locator('#change-triangle');

@@ -7,7 +7,7 @@
   const difference = velocity + minus + v0;
   const sum = velocity + plus + v0;
   const frictionlessFall = eq(velocity, v0 + minus + g + t) + eq(s, v0 + t + minus + f(g + squared(t), n(2)));
-  const speedLaw = eq(velocity, v0 + a + t);
+  const speedLaw = eq(velocity, v0 + plus + a + t);
   const positionLaw = eq(s, v0 + t + plus + f(a + squared(t), n(2)));
   const timeLaw = eq(t, f(difference, a));
   const noTimeLaw = eq(n(2) + a + s, squared(velocity) + minus + squared(v0));
