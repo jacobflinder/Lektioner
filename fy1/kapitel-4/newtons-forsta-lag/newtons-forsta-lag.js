@@ -1,0 +1,188 @@
+(() => {
+  'use strict';
+  const { n, u, v, o, f, sub, quantity: q, eq, math, mul, question, picture, diagram, rect, socrative, publish } = window.Fy1Force;
+  const F = v('F'), F1 = sub(F, '1'), F2 = sub(F, '2'), res = sub(F, 'res'), weight = sub(F, 'g');
+  const lift = sub(F, 'lyft'), Fx = sub(F, 'x'), Fy = sub(F, 'y');
+  const alpha = v('α'), plus = o('+'), minus = o('−'), m = v('m'), g = v('g');
+  const N = u('N'), fCos = F + u('cos') + alpha, fSin = F + u('sin') + alpha;
+  const blockDiagram = diagram({
+    id: 'block-forces', title: 'Krafter på en kloss på ett horisontellt bord',
+    backdrop: `<path d="M40 143H354" stroke="#69868e" stroke-width="2"/>${rect(162, 86, 72, 57, 'rx="5" fill="#d9e8ed"')}`,
+    vectors: [
+      { to: [198, 187], label: 'Tyngdkraft Fg', at: [208, 187] },
+      { to: [198, 35], label: 'Normalkraft FN', at: [208, 37] },
+      { to: [306, 111], label: 'Dragkraft', at: [260, 100], name: 'pull', hidden: true },
+      { to: [90, 111], label: 'Friktion', at: [90, 100], kind: 'opposing', name: 'drag', hidden: true }
+    ]
+  });
+  const blockModel = `<div class="panel chapter-model" id="block-model">${blockDiagram}
+    <label for="block-state">Klossens situation</label>
+    <select id="block-state">
+      <option value="rest">Stilla utan drag</option><option value="steady">Dras med konstant hastighet</option><option value="released">Glider efter att draget upphört</option>
+    </select>
+    <button class="primary" type="button" aria-expanded="false">Visa horisontella krafter</button>
+    <output aria-live="polite"></output>
+  </div>`;
+  const component = picture(diagram({
+    id: 'component-angle', title: 'Kraft på 100 N i vinkel 32 grader från positiv x-riktning',
+    origin: [82, 176],
+    height: 215,
+    extra: `<path d="M82 176H352 M82 176V39 M82 176m52 0a52 52 0 0 0-7.9-27.6 M288 47V176H82" fill="none" stroke="#69868e" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g fill="#173b48" font-family="system-ui" font-size="15"><text x="359" y="181">x</text><text x="67" y="39">y</text><text x="137" y="165">32°</text><text x="178" y="197">Fₓ</text></g>`,
+    vectors: [{ to: [288, 47], label: '100 N', at: [213, 59] }]
+  }), 'Vinkeln mäts från x-led. Den horisontella komposanten är närliggande katet.');
+  const addFigure = picture(diagram({
+    id: 'parallel-forces', title: 'Två krafter åt höger på 40 N och 90 N',
+    height: 178, origin: [79, 91],
+    vectors: [
+      { from: [79, 82], to: [167, 82], label: '40 N', at: [116, 69] },
+      { from: [79, 100], to: [277, 100], label: '90 N', at: [220, 125], kind: 'opposing' }
+    ]
+  }), 'Pilarna är förskjutna något i höjd för att båda ska synas. De verkar åt samma håll.');
+  const floatFigure = picture(diagram({
+    id: 'pool-forces', title: 'Person som flyter stilla, med given tyngdkraft nedåt',
+    backdrop: `<path d="M33 106Q48 98 63 106T93 106T123 106T153 106T183 106T213 106T243 106T273 106T303 106T333 106T363 106" stroke="#74a7b6" stroke-width="2" fill="none"/>
+      <path d="M142 110Q187 92 254 109" stroke="#69868e" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="267" cy="102" r="8" fill="#69868e"/>`,
+    vectors: [{ to: [198, 184], label: '500 N', at: [210, 178] }]
+  }), 'Paula flyter stilla. Lägg till den andra kraften på din egen skiss.');
+  const floatAnswer = picture(diagram({
+    id: 'pool-answer', title: 'Paulas tyngdkraft nedåt och vattnets lika stora lyftkraft uppåt',
+    height: 190,
+    origin: [198, 95],
+    vectors: [
+      { to: [198, 155], label: 'Tyngdkraft 500 N', at: [212, 155] },
+      { to: [198, 35], label: 'Lyftkraft 500 N', at: [212, 40], kind: 'opposing' }
+    ]
+  }), 'Krafterna är lika stora och motriktade.');
+
+  function connect() {
+    const model = document.querySelector('#block-model');
+    const select = model.querySelector('select');
+    const button = model.querySelector('button');
+    const output = model.querySelector('output');
+    const pull = model.querySelector('#block-forces-pull');
+    const drag = model.querySelector('#block-forces-drag');
+    const feedback = {
+      rest: 'Ingen horisontell kraft behövs. Tyngdkraft och normalkraft tar ut varandra.',
+      steady: 'Drag och friktion är lika stora och motriktade. Kraftresultanten är noll.',
+      released: 'Dragkraften har upphört. Den kvarvarande friktionen pekar bakåt och bromsar klossen.'
+    };
+    let shown = false;
+
+    function update() {
+      pull.toggleAttribute('hidden', !shown || select.value !== 'steady');
+      drag.toggleAttribute('hidden', !shown || select.value === 'rest');
+      output.textContent = shown ? feedback[select.value] : '';
+      button.textContent = shown ? 'Dölj horisontella krafter' : 'Visa horisontella krafter';
+      button.setAttribute('aria-expanded', shown);
+    }
+    select.addEventListener('change', () => { shown = false; update(); });
+    button.addEventListener('click', () => { shown = !shown; update(); });
+    model.closest('.slide').addEventListener('lesson:reset', () => { shown = false; select.selectedIndex = 0; update(); });
+    update();
+  }
+
+  publish({
+    chapter: 'Kapitel 4 · Kraft',
+    title: 'Krafter och Newtons första lag',
+    goals: [
+      {
+        text: 'Rita och namnge krafter som verkar på samma föremål.',
+        exercises: '401–405 och 408–409.',
+        check: 'Rita krafterna på en stillastående kloss på ett plant bord när ingen drar i den.',
+        answer: '<p>Tyngdkraften verkar nedåt och normalkraften uppåt. Rita lika långa pilar. Det verkar ingen horisontell kraft i den här situationen.</p>'
+      },
+      {
+        text: 'Beräkna en kraftresultant och dela upp en kraft i komposanter.',
+        exercises: '401, 403 och 408–411.',
+        check: 'Två krafter på 6 N och 8 N verkar vinkelrätt. Hur stor är resultanten?',
+        answer: '<p>Rita krafterna i skala och lägg till diagonalen. Pythagoras ger √(6² + 8²) N = 10 N.</p>'
+      },
+      {
+        text: 'Använda Newtons första lag för att avgöra om hastigheten ändras.',
+        exercises: '402 och 404–409.',
+        check: 'En puck glider i rak linje. Vad händer med hastigheten om kraftresultanten är noll?',
+        answer: '<p>Pucken behåller sin hastighet, både fart och riktning.</p>'
+      }
+    ],
+    start: {
+      title: 'Behövs en kraft för att fortsätta?',
+      body: `<p>Lyssna på <a href="https://youtu.be/yUp4W9htmuY">Fysikmys 1 – Newtons rörelselagar</a>. Vi börjar med den första lagen.</p>
+        ${question('Skriv vad du tror händer när en kloss knuffas igång och handen sedan släpper. Rita bara de krafter du tror verkar efter knuffen.')}`
+    },
+    activity: [
+      {
+        title: 'Dra en kloss med dynamometern',
+        label: 'Lärardemo och EPA',
+        body: `<p>Ta fram träkloss med plexiglas- och lädersida, dynamometer och en vikt på 500 g. Dra horisontellt. Pröva vardera sidan med och utan vikten. Läs av dragkraften när klossen precis börjar röra sig.</p>
+          ${question('Enskilt: rangordna de fyra fallen. Par: motivera vilka jämförelser som faktiskt isolerar ytan respektive massan. Alla: jämför era förutsägelser med de fyra avläsningarna.')}`,
+        steps: ['<p>Jämför klossen med och utan vikt på samma yta. Jämför sedan läder och plexiglas med samma massa. I originalets försök behövdes ett större drag med läder nedåt och när en vikt lades på.</p>']
+      },
+      {
+        title: 'Rita krafterna på klossen',
+        label: 'Förutsäg och pröva',
+        body: `<p>En kraft har storlek och riktning och mäts i newton (N). Tyngdkraften Fg = mg verkar nedåt från masscentrum. Bordets normalkraft FN verkar vinkelrätt mot bordet. Vid horisontellt drag balanserar de varandra här.</p>
+          <p>Friktion motverkar glidning eller tendensen till glidning. Vid glidning beskriver Ffr = μFN modellen. μ = 0,12 betyder 12 procent av normalkraften.</p>
+          ${question('Rita de horisontella krafterna i vart och ett av modellens tre lägen. Öppna för att jämföra. Skulle kraftpilarna ändras om klossen fortsatte åt höger men bromsade?')}`,
+        side: blockModel
+      },
+      {
+        title: 'Från tankeförsök till tröghetslagen',
+        label: 'Förklara en observation',
+        body: `<p>Aristoteles utgick från vardagsrörelse. Galilei studerade bland annat rörelse på lutande plan. Newton beskrev rörelse med lagarna i <i>Principia</i>. Vid mycket höga hastigheter behövs Einsteins relativitetsteori.</p>
+          <p>Kraftresultanten är vektorsumman av alla krafter på föremålet. När den är noll förblir föremålet i vila eller rör sig med konstant hastighet. Det är Newtons första lag, tröghetslagen.</p>
+          ${question('Samma tänkta knuff ges åt en luftkuddepuck och åt ett föremål långt ute i rymden. Vad behövs för att de ska fortsätta? Vad måste hända för att de ska bromsa?')}`,
+        steps: ['<p>Så länge kraftresultanten är noll fortsätter rörelsen. Luftkudden minskar kontakten med underlaget, liksom svävningen hos maglev minskar kontakten med rälsen. En raketmotor kan ge en kraft mot rörelsen. Krafter kan ändra fart, riktning, rotation eller form.</p>']
+      },
+      {
+        title: 'Lägg ihop krafter',
+        label: 'Genomarbetat exempel · uppgift 401',
+        body: `<p>Vid vektoraddition flyttar du en kopia av en pil utan att vrida den. Lägg svansen vid den första pilens spets eller använd parallellogrammens diagonal. Två krafter åt samma håll kan adderas direkt. Vid rät vinkel kan du använda Pythagoras.</p>
+          ${question('Rita resultanten till 40 N och 90 N åt höger. Vad skulle ändras om 40 N i stället var riktad åt vänster?')}`,
+        side: addFigure,
+        steps: [`${eq(res, F1 + plus + F2, q(40, N) + plus + q(90, N), q(130, N))}
+          <p>Resultanten är 130 N åt höger. I det andra fallet blir den 90 − 40 = 50 N åt höger.</p>`]
+      },
+      {
+        title: 'En person flyter stilla',
+        label: 'Uppgift 402',
+        body: `<p>Två krafter verkar på Paula. Tyngdkraften är 500 N nedåt. Välj uppåt som positiv riktning.</p>
+          ${question('Använd tröghetslagen. Rita den andra kraften i samma skala och motivera både längd och riktning.')}`,
+        side: floatFigure,
+        steps: [`<div class="chapter-columns"><div>${eq(res, lift + minus + weight, q(0, N))}${eq(lift, weight, q(500, N))}
+          <p>Vattnets lyftkraft är 500 N uppåt. Pilarna blir lika långa.</p></div>${floatAnswer}</div>`]
+      },
+      {
+        title: 'Dela upp en sned kraft',
+        label: 'Genomarbetat exempel · uppgift 403',
+        body: `<p>Komposanterna Fₓ och Fᵧ ger tillsammans samma kraft. Vid vinkeln α från x-led är Fₓ den närliggande kateten och Fᵧ den motstående. Cosinus är närliggande/hypotenusa. Sinus är motstående/hypotenusa. Tangens är motstående/närliggande.</p>
+          ${question('Välj sinus eller cosinus för att få den horisontella komposanten i figuren. Förklara ditt val innan du räknar.')}`,
+        side: component,
+        steps: [`${eq(u('cos') + alpha, f(Fx, F))}
+          ${eq(Fx, fCos, mul(q(100, N), u('cos') + n(32) + o('°')))}
+          ${math(Fx + o('≈') + q(85, N))}
+          ${eq(Fy, fSin)}
+          <p>Den horisontella komposanten är ungefär 85 N åt höger. <a href="https://youtu.be/v2Ma2dSEQMM">Repetera trigonometri inför Newtons lagar</a>.</p>`]
+      },
+      {
+        ...socrative('401. Kraft', 'SOC-33325325'),
+        body: `${socrative('401. Kraft', 'SOC-33325325').body}
+          <p>Instuderingsfråga från originalet. Samma tyngdkraft som för 60 kg på jorden ska uppnås på månen, där g ≈ 1,6 m/s². Vilken massa behövs?</p>`,
+        steps: [`${eq(weight, mul(q(60, u('kg')), q('9,82', u('m/s²'))), q('589,2', N))}
+          ${eq(m, f(weight, g), f(q('589,2', N), q('1,6', u('m/s²'))))}
+          <p>Massan blir ungefär 370 kg på månen.</p>`]
+      }
+    ],
+    book: {
+      exercisePages: 's. 98–99',
+      body: '<p>Läs s. 90–99 och gör <strong>alla uppgifter 401–411</strong> på s. 98–99. Markera 401–403 om du gjort dem under genomgången. Börja med en kraftfigur och välj vilken riktning som är positiv. Gör klart resten hemma.</p>',
+      summary: [
+        [3, 'Rita varje kraft med riktning och storlek och ange vad som utövar den.'],
+        [4, 'Noll resultant ger oförändrad hastighet.'],
+        [5, 'Addera krafter som vektorer.'],
+        [7, 'Från x-axeln blir Fₓ = F cos α och Fᵧ = F sin α.']
+      ]
+    },
+    connect
+  });
+})();
