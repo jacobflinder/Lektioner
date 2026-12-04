@@ -5,6 +5,7 @@ on:
       - "fy1/kapitel-2/**"
       - "fy1/kapitel-3/**"
       - "fy1/kapitel-4/**"
+      - "fy1/kapitel-5/**"
       - "fy1/kapitel-8/**"
       - "fy1/kapitel-9/**"
       - "fy1/gemensamt/**"
@@ -45,6 +46,7 @@ jobs:
             fy1/kapitel-2/qa/lesson-*.cjs \
             fy1/kapitel-3/qa/lesson-*.cjs \
             fy1/kapitel-4/qa/lesson-*.cjs \
+            fy1/kapitel-5/qa/lesson-*.cjs \
             fy1/kapitel-9/qa/standardmodellen-qa.cjs \
             fy1/kapitel-9/qa/elektromagnetisk-stralning-qa.cjs \
             fy1/kapitel-9/qa/isotoper-och-nuklider-qa.cjs \
