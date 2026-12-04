@@ -19,7 +19,7 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
    assert.equal(await page.locator('.lesson .building').count(),18);
-   assert.equal(await page.locator('.links a').count(),30);
+   assert.equal(await page.locator('.links a').count(),29);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -46,6 +46,9 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('#v2027-4').getAttribute('open'),'');
    await page.locator('.assessment-entry.is-next a').click();
    assert.equal(await page.locator('#v2026-50').getAttribute('open'),'');
+   await page.goto(base+'/fy2/planering/#v2027-10');
+   assert.equal(await page.locator('#pass-2027-10-2 h3').textContent(),'Andra chansen');
+   assert.equal(await page.locator('#pass-2027-10-2 .assessment-topic, #pass-2027-10-2 a').count(),0);
    assert.deepEqual(errors,[]);
    await page.close();
   }
