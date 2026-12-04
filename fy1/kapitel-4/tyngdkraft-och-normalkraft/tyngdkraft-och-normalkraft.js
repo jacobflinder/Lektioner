@@ -7,10 +7,11 @@
     <path d="M225 85h10q13 0 10 11-2 10-22 10" fill="none" stroke="#08788b" stroke-width="3"/>`;
   const openingFigure = picture(diagram({
     id:'cup-claim', title:'Två kraftpilar med samma längd på en kopp i vila',
-    origin:[198,99], backdrop:tableScene, height:218,
+    origin:[198,99], height:218,
+    backdrop:tableScene + '<path d="M191 99h7 M198 119h7" fill="none" stroke="#69868e" stroke-width="1.5" stroke-dasharray="2 2"/>',
     vectors:[
-      {to:[198,163],label:'Tyngdkraft',at:[211,165]},
-      {from:[198,119],to:[198,55],label:'Normalkraft',at:[211,61],kind:'opposing'}
+      {from:[191,99],to:[191,163],label:'Tyngdkraft',at:[205,165],name:'weight'},
+      {from:[205,119],to:[205,55],label:'Normalkraft',at:[219,61],name:'normal',kind:'opposing'}
     ]
   }), 'En elev säger att pilarna är motkrafter enligt Newtons tredje lag.');
   const selection = `<div id="support-case" class="panel chapter-model">
@@ -18,8 +19,8 @@
       id:'support-forces',title:'Välj kopp eller bord. Kraftpilarna visas efter ditt eget försök.',
       origin:[-10,-10],backdrop:tableScene,height:220,
       vectors:[
-        {from:[198,99],to:[198,131],label:'Jorden på koppen',at:[208,148],name:'cup-down',hidden:true,kind:'opposing'},
-        {from:[198,119],to:[198,87],label:'Bordet på koppen',at:[210,70],name:'cup-up',hidden:true},
+        {from:[191,99],to:[191,131],label:'Jorden på koppen',at:[208,148],name:'cup-down',hidden:true,kind:'opposing'},
+        {from:[205,119],to:[205,87],label:'Bordet på koppen',at:[210,70],name:'cup-up',hidden:true},
         {from:[198,119],to:[198,151],label:'Koppen på bordet',at:[212,148],name:'table-contact',hidden:true,kind:'opposing'},
         {from:[181,119],to:[181,183],label:'Jorden på bordet',at:[193,176],name:'table-weight',hidden:true,kind:'opposing'},
         {from:[95,192],to:[95,144],label:'Golvets stöd',at:[39,211],name:'left',hidden:true},
