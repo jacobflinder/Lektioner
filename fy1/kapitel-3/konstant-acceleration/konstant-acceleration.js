@@ -28,6 +28,8 @@
       <polyline id="uniform-line" fill="none" stroke="#08788b" stroke-width="4"/>`
   });
   const areaModel = `<div class="panel chapter-model" id="uniform-area">${area.svg}
+    <svg id="uniform-track" viewBox="0 0 408 68" role="img" aria-label="Vagnens förflyttning från start på en rak bana">
+<g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 36H378" stroke="#173b48" stroke-width="2"/><path d="M30 32v9" stroke="#173b48"/><text x="30" y="55" text-anchor="middle">0</text><path d="M117 32v9" stroke="#173b48"/><text x="117" y="55" text-anchor="middle">6</text><path d="M204 32v9" stroke="#173b48"/><text x="204" y="55" text-anchor="middle">12</text><path d="M291 32v9" stroke="#173b48"/><text x="291" y="55" text-anchor="middle">18</text><path d="M378 32v9" stroke="#173b48"/><text x="378" y="55" text-anchor="middle">24</text><text x="403" y="55" text-anchor="end">m</text><g id="uniform-track-cart" hidden><rect x="-18" y="17" width="36" height="14" rx="3" fill="#08788b"/><circle cx="-11" cy="32" r="4" fill="#173b48"/><circle cx="11" cy="32" r="4" fill="#173b48"/></g></g></svg>
     <label for="uniform-start">Starthastighet</label>
     <select id="uniform-start"><option value="4">4 m/s</option><option value="0">0 m/s</option></select>
     <button class="primary" type="button" aria-expanded="false">Visa area och sträcka</button>
@@ -50,6 +52,7 @@
       triangle.setAttribute('points', area.poly([[0, initial], [3, initial], [3, final]]));
       rectangle.toggleAttribute('hidden', !shown || initial === 0);
       triangle.toggleAttribute('hidden', !shown);
+      const cart=model.querySelector('#uniform-track-cart');cart.toggleAttribute('hidden',!shown);cart.setAttribute('transform','translate('+(30+348*(3*initial+9)/24)+' 0)');
       button.setAttribute('aria-expanded', shown);
       button.textContent = shown ? 'Dölj area och sträcka' : 'Visa area och sträcka';
       output.textContent = shown ? `Rektangel ${3 * initial} m. Triangel 9 m. Sträcka ${3 * initial + 9} m.` : '';
@@ -112,6 +115,7 @@
         body: `<p>När luftmotståndet är försumbart är accelerationen riktad nedåt. Väljer vi uppåt som positivt får vi a = −g, med g ≈ 9,82 m/s². Då blir <i>s</i> lägesändringen från start.</p>
           ${frictionlessFall}
           ${question('En sten släpps från vila vid ett stup. Efter 2 s, vad blir lägesändringen och hastigheten? Vad betyder tecknen för djup och fart?')}`,
+        side: "<figure id=\"constant-fall-cliff\" class=\"panel chapter-figure\" style=\"margin:0\"><svg viewBox=\"0 0 408 150\" role=\"img\" aria-label=\"Sten vid kanten av ett stup, positiv riktning uppåt och acceleration nedåt\"><g font-family=\"system-ui\" font-size=\"15\" fill=\"#173b48\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M18 45H172V139H390\" fill=\"none\" stroke=\"#173b48\" stroke-width=\"3\"/><path d=\"M18 45H172V139H18Z\" fill=\"#d9e3e5\"/><circle cx=\"190\" cy=\"45\" r=\"8\" fill=\"#08788b\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M198 45H366\" stroke=\"#9ab4be\" stroke-dasharray=\"5 4\"/><text x=\"275\" y=\"34\" text-anchor=\"middle\">s = 0 vid start</text><path d=\"M344 121V72l-6 10m6-10 6 10\" stroke=\"#08788b\" stroke-width=\"3\" fill=\"none\"/><text x=\"355\" y=\"82\">+</text><path d=\"M226 66v42l-6-10m6 10 6-10\" fill=\"none\" stroke=\"#a6541e\" stroke-width=\"3\"/><text x=\"238\" y=\"102\">a = −g</text></g></svg><figcaption>Positiv riktning uppåt; stenen släpps från vila vid nollnivån.</figcaption></figure>",
         steps: [`${eq(velocity, q(0, speed) + minus + mul(q('9,82', acceleration), q(2, seconds)), q('−19,64', speed))}
           ${eq(s, f(mul(q('−9,82', acceleration), squared(paren(q(2, seconds)))), n(2)), q('−19,64', meters))}
           <p>Stenen är ungefär 20 m under startpunkten och farten är ungefär 20 m/s nedåt.</p>`]
@@ -122,6 +126,7 @@
         body: `<p>Vid konstant acceleration kan vi koppla start- och sluthastighet till förflyttning utan att först räkna ut tiden.</p>
           ${noTimeLaw}
           ${question('Ett flygplan ska från 0 till 340 km/h på 1,0 km. Markera givet och sökt. Vilken storhet behöver du omvandla, och vilket samband innehåller allt du behöver?')}`,
+        side: "<figure id=\"constant-runway\" class=\"panel chapter-figure\" style=\"margin:0\"><svg viewBox=\"0 0 408 158\" role=\"img\" aria-label=\"Flygplan på rak bana med 1,0 kilometer mellan start och slut. Starthastighet noll och sluthastighet 340 kilometer per timme.\"><g font-family=\"system-ui\" font-size=\"15\" fill=\"#173b48\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M22 83H386 M22 102H386\" stroke=\"#173b48\" stroke-width=\"2\"/><g fill=\"#dceff4\" stroke=\"#08788b\" stroke-width=\"2\"><path d=\"M33 72l18-9 30-2 13-10 10 1-7 10 26 1 11 5-11 5H51Z\"/><path d=\"M273 72l18-9 30-2 13-10 10 1-7 10 26 1 11 5-11 5h-72Z\"/></g><text x=\"32\" y=\"28\">v₀ = 0</text><text x=\"382\" y=\"28\" text-anchor=\"end\">v = 340 km/h</text><path d=\"M83 111v17 M323 111v17 M83 120H323\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"203\" y=\"146\" text-anchor=\"middle\">s = 1,0 km</text></g></svg><figcaption>Start och slut; tiden är inte given.</figcaption></figure>",
         steps: [`<p>340 km/h ≈ 94,44 m/s och 1,0 km = 1 000 m. Sök a.</p>
           ${eq(a, f(squared(velocity) + minus + squared(v0), n(2) + s))}
           ${eq(a, f(squared(paren(q('94,44', speed))) + minus + squared(paren(q(0, speed))), mul(n(2), q('1 000', meters))))}
