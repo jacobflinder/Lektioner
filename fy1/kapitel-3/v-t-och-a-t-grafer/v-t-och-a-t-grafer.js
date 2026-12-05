@@ -37,7 +37,7 @@
       <input id="linked-time" type="range" min="0" max="4" value="2" step="0.5">
     </div></div>
     <div class="chapter-columns">${linkedV.svg}${linkedA.svg}</div>
-    <svg id="linked-track" viewBox="0 0 408 68" role="img" aria-label="Vagnens förflyttning från start på en rak bana">
+    <svg id="linked-track" style="width:min(100%,520px);margin-inline:auto" viewBox="0 0 408 68" role="img" aria-label="Vagnens förflyttning från start på en rak bana">
 <g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 36H378" stroke="#173b48" stroke-width="2"/>
 <path d="M30 32v9" stroke="#173b48"/><text x="30" y="55" text-anchor="middle">0</text><path d="M146 32v9" stroke="#173b48"/><text x="146" y="55" text-anchor="middle">12</text><path d="M262 32v9" stroke="#173b48"/><text x="262" y="55" text-anchor="middle">24</text><path d="M378 32v9" stroke="#173b48"/><text x="378" y="55" text-anchor="middle">36</text><text x="403" y="55" text-anchor="end">m</text><g id="linked-track-cart" hidden><g transform="translate(0 36)"><rect x="-18" y="-19" width="36" height="14" rx="3" fill="#08788b"/><circle cx="-11" cy="-4" r="4" fill="#173b48"/><circle cx="11" cy="-4" r="4" fill="#173b48"/></g></g></g></svg>
     <button class="primary" type="button">Visa de två areorna</button>
