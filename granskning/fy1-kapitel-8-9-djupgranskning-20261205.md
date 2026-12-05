@@ -41,3 +41,6 @@ Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder
 
 ## Lärarbeslut: direkt visuell respons
 9.6 bild 8: stråle, skärmtjocklek och grafpunkt visas och ändras direkt vid varje reglageändring. Endast exakt beräknat procentvärde kräver aktiv visning. Regressionen verifierar synlig geometri innan klick på facit, samt återställning. Detta ersätter tidigare krav att dölja själva grafen. Browser-QA och bildinspektion kvarstår.
+
+## 9.2 och 9.5 – ytterligare konkret visuell respons
+9.2: efter teorin om fotonenergi, ny våglängdsmodell med våg på fast rumsskala, frekvens- och energistapel, gemensamt fysikaliskt tillstånd; värden separat. 9.5: befintliga tärningskast visas även direkt som observerade punkter i samma graf som förväntad sönderfallskurva, reset rensar utfallet. Inga nya lektionsbilder, inga ursprungliga uppgifter eller lösningssteg borttagna. 9.1 och 9.3:s befintliga valknappar ger redan direkt visuell respons i koden, men fullständig QA återstår. Ändringarna är inte slutverifierade.

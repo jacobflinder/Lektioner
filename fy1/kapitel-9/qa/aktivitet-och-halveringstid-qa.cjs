@@ -85,13 +85,16 @@ console.log('Fy1 9.5 source, goal, original order, physical constants and all as
       await page.evaluate(()=>{Math.random=()=>.25}); // 2 on every die: all decay
       await page.locator('#dice-roll').click();
       assert.equal(await page.locator('#dice-history tr').count(),2,'one row per round');
+    assert.equal(await page.locator('#dice-plot circle[data-round="1"]').getAttribute('data-count'),'0','plotted actual decay count');
       assert.match(await page.locator('#dice-status').innerText(),/Kvar: 0 av 20/);
       assert.equal(await page.locator('#dice-roll').isDisabled(),true);
       await page.screenshot({path:path.join(dir,vp.width+'-dice-all-decayed.png'),fullPage:true});
       await page.locator('#dice-reset').click();
+    assert.equal(await page.locator('#dice-plot circle').count(),1,'reset clears observed graph');
       await page.evaluate(()=>{Math.random=()=>0}); // 1 on every die: none decays
       await page.locator('#dice-roll').click();
       assert.match(await page.locator('#dice-status').innerText(),/Kvar: 20 av 20/);
+    assert.equal(await page.locator('#dice-plot circle[data-round="1"]').getAttribute('data-count'),'20','no-decay trial is plotted immediately');
       await page.selectOption('#jump','2');
       await page.selectOption('#jump','1');
       assert.match(await page.locator('#dice-status').innerText(),/Omgångar:|Kvar: 20 av 20/,'slide navigation resets dice');

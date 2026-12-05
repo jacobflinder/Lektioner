@@ -72,3 +72,5 @@
   .risk-grid,.assignment-grid{grid-template-columns:1fr}.assignment-grid section:last-child{grid-column:auto}.wave-figure text{font-size:21px}.body-copy{font-size:1rem}.goal-card{padding:12px}
 }
 @media print{.spectrum-bands button{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.em-wave-model{border:1px solid #c8dce2;border-radius:12px;padding:14px;margin:12px 0;background:#f3f9fa}.em-wave-model h2{font-size:1.15rem;margin:0 0 6px}.em-wave-model input{display:block;width:100%;margin:12px 0;accent-color:#147d96}.em-wave-model svg{width:100%;max-width:460px;display:block;margin:auto}.em-wave-model [hidden]{display:none!important}
