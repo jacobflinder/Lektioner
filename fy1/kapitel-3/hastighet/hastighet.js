@@ -10,7 +10,7 @@
     <title id="turn-title">Från start tre meter åt höger och därefter fyra meter upp, i rät vinkel. Streckad diagonal från start till mål.</title>
     <defs><marker id="turn-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#08788b"/></marker></defs>
     <path d="M86 200H206V40" fill="none" stroke="#08788b" stroke-width="4" marker-end="url(#turn-arrow)"/>
-    <path d="M86 200L206 40" fill="none" stroke="#984c18" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M86 200L206 40" fill="none" stroke="#984c18" stroke-width="3" stroke-dasharray="6 5"/><path d="M193 46L206 40L204 54" fill="none" stroke="#984c18" stroke-width="3"/>
     <path d="M190 200v-16h16" fill="none" stroke="#173b48" stroke-width="2"/>
     <g fill="#173b48" font-family="system-ui" font-size="16"><text x="50" y="221">Start</text><text x="219" y="43">Mål</text>
       <text x="131" y="225">3 m</text><text x="218" y="122">4 m</text><text x="127" y="111">c</text></g>
@@ -27,7 +27,29 @@
     xMax:4, yMax:20, xTicks:[0,1,2,3,4], yTicks:[0,5,10,15,20], yLabel:'s (m)', path:[[0,0],[4,20]]
   });
 
+  function connect() {
+    const model=document.querySelector('#relative-train');
+    const select=model.querySelector('select'), button=model.querySelector('button'), result=model.querySelector('output');
+    const ground=model.querySelector('#train-ground'), arrow=model.querySelector('#train-ground-arrow');
+    let shown=false;
+    function update(){
+      const forward=Number(select.value)===1, speed=15+(forward?5:-5), tip=138+6*speed;
+      model.querySelector('#train-relative-forward').toggleAttribute('hidden',!forward);
+      model.querySelector('#train-relative-backward').toggleAttribute('hidden',forward);
+      ground.toggleAttribute('hidden',!shown);
+      arrow.setAttribute('d','M138 155H'+tip+' m-9-5 9 5-9 5');
+      model.querySelector('#train-ground-label').textContent=speed+' m/s';
+      result.textContent=shown?'15 '+(forward?'+':'−')+' 5 = '+speed+' m/s framåt mot marken.':'';
+      button.textContent=shown?'Dölj mot marken':'Visa mot marken';
+    }
+    select.addEventListener('change',()=>{shown=false;update();});
+    button.addEventListener('click',()=>{shown=!shown;update();});
+    model.closest('.slide').addEventListener('lesson:reset',()=>{shown=false;select.value='1';update();});
+    update();
+  }
+
   publish({
+    connect,
     title: 'Hastighet',
     goals: [
       {
@@ -72,12 +94,14 @@
         body:`<ol><li><b>Enskilt.</b> Rita A, fem rutor åt höger och tio uppåt. Rita B, tio åt höger och fem nedåt. Förutsäg summan i x- och y-led.</li>
           <li><b>Par.</b> Öppna <a href="https://phet.colorado.edu/en/simulations/vector-addition">PhET Vector Addition</a> och välj det tvådimensionella läget. Lägg B:s svans vid A:s spets. Slå på <em>Sum</em> när ni vill kontrollera.</li>
           <li><b>Alla.</b> Förklara var summans pil börjar och slutar. Vad händer med en vektors storlek och riktning när den bara flyttas?</li></ol>`,
+        side:"<figure class=\"panel chapter-figure\" id=\"speed-vector-setup\" style=\"margin:0\"><svg viewBox=\"0 0 408 230\" role=\"img\" aria-label=\"Två vektorer med samma skala och utgångspunkt. A fem rutor höger tio upp. B tio höger fem ned.\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#c9dce2\" stroke-width=\"1\"><path d=\"M84 24V204\"/><path d=\"M96 24V204\"/><path d=\"M108 24V204\"/><path d=\"M120 24V204\"/><path d=\"M132 24V204\"/><path d=\"M144 24V204\"/><path d=\"M156 24V204\"/><path d=\"M168 24V204\"/><path d=\"M180 24V204\"/><path d=\"M192 24V204\"/><path d=\"M204 24V204\"/><path d=\"M216 24V204\"/><path d=\"M228 24V204\"/><path d=\"M240 24V204\"/><path d=\"M252 24V204\"/><path d=\"M264 24V204\"/><path d=\"M84 24H264\"/><path d=\"M84 36H264\"/><path d=\"M84 48H264\"/><path d=\"M84 60H264\"/><path d=\"M84 72H264\"/><path d=\"M84 84H264\"/><path d=\"M84 96H264\"/><path d=\"M84 108H264\"/><path d=\"M84 120H264\"/><path d=\"M84 132H264\"/><path d=\"M84 144H264\"/><path d=\"M84 156H264\"/><path d=\"M84 168H264\"/><path d=\"M84 180H264\"/><path d=\"M84 192H264\"/><path d=\"M84 204H264\"/></g><path d=\"M60 144H304 M84 216V12\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"310\" y=\"149\">x</text><text x=\"70\" y=\"15\">y</text><text x=\"67\" y=\"159\">0</text><path d=\"M84 144L144 24 M144.32709946442688 32.99405392136225L144 24L136.60849718425408 29.134752781275836\" fill=\"none\" stroke=\"#08788b\" stroke-width=\"3.8\"/><path d=\"M84 144L204 204 M195.00594607863775 204.32709946442688L204 204L198.86524721872416 196.60849718425408\" fill=\"none\" stroke=\"#a6541e\" stroke-width=\"3.8\"/><text x=\"151\" y=\"31\">A (5, 10)</text><text x=\"213\" y=\"204\">B (10, −5)</text></g></svg><figcaption>Båda pilarna har samma skala. Rita sedan spets mot svans som i PhET.</figcaption></figure>",
         steps:['<p>Summan har 5 + 10 = 15 rutor åt höger och 10 − 5 = 5 uppåt. Den går från A:s svans till B:s spets. Att bara flytta en pil ändrar varken dess storlek eller riktning.</p>']
       },
       {
         title:'Fart på tåget',
         label:'Välj positiv riktning',
         body:question('Ett tåg går framåt med 15 m/s. En person springer i vagnen med farten 5 m/s. Vilken hastighet har personen till marken om hen springer framåt respektive bakåt? Rita två pilar i varje fall.'),
+        side:"<div class=\"panel chapter-model\" id=\"relative-train\" style=\"margin:0\">\n<svg viewBox=\"0 0 408 178\" role=\"img\" aria-label=\"Person i en tågvagn. Pilen över tåget visar tågets fart, pilen i vagnen visar personens rörelse relativt vagnen.\">\n<g font-family=\"system-ui\" font-size=\"15\" fill=\"#173b48\">\n<rect x=\"45\" y=\"48\" width=\"318\" height=\"76\" rx=\"10\" fill=\"#dceff4\" stroke=\"#08788b\" stroke-width=\"2\"/>\n<path d=\"M22 138H386\" stroke=\"#173b48\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"130\" r=\"8\" fill=\"#173b48\"/><circle cx=\"320\" cy=\"130\" r=\"8\" fill=\"#173b48\"/>\n<path d=\"M68 58h44v26H68z M128 58h44v26h-44z M236 58h44v26h-44z M296 58h44v26h-44z\" stroke=\"#08788b\" fill=\"white\"/>\n<g transform=\"translate(204 119)\" stroke=\"#173b48\" stroke-width=\"2.7\" fill=\"none\"><circle cx=\"0\" cy=\"-30\" r=\"6\" fill=\"#dceff4\"/><path d=\"M0 -24v14 M-9 -18L0 -22 9 -15 M0 -10l-8 10 M0 -10l8 10\"/></g><path d=\"M154 30L244 30 M236.10175694298664 34.31482984743783L244 30L236.10175694298664 25.685170152562172\" fill=\"none\" stroke=\"#08788b\" stroke-width=\"3\"/><text x=\"199\" y=\"20\" text-anchor=\"middle\">Tåg: 15 m/s</text>\n<g id=\"train-relative-forward\"><path d=\"M204 77L234 77 M226.10175694298664 81.31482984743782L234 77L226.10175694298664 72.68517015256218\" fill=\"none\" stroke=\"#a6541e\" stroke-width=\"3\"/><text x=\"240\" y=\"81\" font-size=\"13\">5 m/s</text></g>\n<g id=\"train-relative-backward\" hidden><path d=\"M204 77L174 77 M181.89824305701336 72.68517015256216L174 77L181.89824305701336 81.31482984743782\" fill=\"none\" stroke=\"#a6541e\" stroke-width=\"3\"/><text x=\"168\" y=\"81\" font-size=\"13\" text-anchor=\"end\">5 m/s</text></g>\n<g id=\"train-ground\" hidden><path id=\"train-ground-arrow\" stroke=\"#a6541e\" stroke-width=\"3\" fill=\"none\"/><text x=\"22\" y=\"169\">Mot marken:</text><text x=\"386\" y=\"169\" text-anchor=\"end\" id=\"train-ground-label\"></text></g>\n</g></svg>\n<label for=\"train-direction\">Personen springer</label>\n<select id=\"train-direction\"><option value=\"1\">framåt i tåget</option><option value=\"-1\">bakåt i tåget</option></select>\n<button class=\"primary\" type=\"button\" id=\"train-check\">Visa mot marken</button><output aria-live=\"polite\"></output></div>",
         steps:['<p>Framåt på tåget ger 15 + 5 = 20 m/s framåt mot marken. Bakåt på tåget ger 15 − 5 = 10 m/s framåt mot marken. Ange alltid vad hastigheten är relativ till.</p>']
       },
       {
@@ -96,6 +120,7 @@
         body:`<p>Ställ två telefoner med Phyphox akustiska stoppur några meter från varandra. Mät avståndet <i>d</i>. Starta experimentet på båda. Gör först en kort handklapp nära den ena mobilen och sedan en nära den andra.</p>
           ${question('Vilken mobil hör varje klapp först? Vilket uppmätt tidsintervall bör bli längre?')}`
           + '<p>Jämför telefonernas tidsvärden. Se <a href="https://phyphox.org/experiment/speed-of-sound/">Phyphox instruktion för ljudhastighet</a>.</p>',
+        side:"<figure class=\"panel chapter-figure\" id=\"speed-sound-setup\" style=\"margin:0\"><svg viewBox=\"0 0 408 155\" role=\"img\" aria-label=\"Två telefoner på samma linje, en klapp nära vardera telefon. Avstånd d mellan telefonerna.\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 91H392\" stroke=\"#9ab4be\" stroke-width=\"1.5\" stroke-dasharray=\"5 5\"/><g stroke=\"#173b48\" stroke-width=\"2\" fill=\"#dceff4\"><rect x=\"58\" y=\"28\" width=\"48\" height=\"78\" rx=\"7\"/><rect x=\"302\" y=\"28\" width=\"48\" height=\"78\" rx=\"7\"/><rect x=\"64\" y=\"37\" width=\"36\" height=\"55\" rx=\"3\" fill=\"white\"/><rect x=\"308\" y=\"37\" width=\"36\" height=\"55\" rx=\"3\" fill=\"white\"/></g><text x=\"82\" y=\"64\" text-anchor=\"middle\" font-size=\"13\">A</text><text x=\"326\" y=\"64\" text-anchor=\"middle\" font-size=\"13\">B</text><g stroke=\"#a6541e\" stroke-width=\"2\" fill=\"none\"><path d=\"M22 48l14 7m-14 3 14 2m-13 12 13-7M386 48l-14 7m14 3-14 2m13 12-13-7\"/></g><text x=\"23\" y=\"22\">Klapp 1</text><text x=\"385\" y=\"22\" text-anchor=\"end\">Klapp 2</text><path d=\"M82 112v14 M326 112v14 M82 119H326\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"204\" y=\"142\" text-anchor=\"middle\">d</text></g></svg><figcaption>Mät d mellan mikrofonerna. Figuren visar uppställningen, inte tidsutfallet.</figcaption></figure>",
         steps:[`<p>Mobilen vid första klappen startar först och stannar sist. Skillnaden mellan mättiderna <i>Δt</i> motsvarar ljudets färd två gånger mellan telefonerna.</p>
         ${eq(velocity,f(mul(n(2),v('d')),o('Δ')+time))}`]
       },
