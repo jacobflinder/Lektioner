@@ -85,3 +85,5 @@
   .step{display:block!important}
   #bild-9.slide{display:block!important}
 }
+
+.beta-model{padding:12px;border:1px solid #c8dce2;border-radius:12px;background:#f3f9fa;margin:12px 0}.beta-model svg{width:100%;max-width:520px;display:block;margin:auto}.beta-actions{display:flex;gap:8px;flex-wrap:wrap}.beta-actions button[aria-pressed=true]{background:#146d80;color:white}

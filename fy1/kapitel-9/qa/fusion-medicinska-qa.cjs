@@ -135,7 +135,7 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
        assert.ok(await frame.locator('#run').isDisabled(),'run gated before selection');
        if(slug==='fusion-och-fission'){
         if(idx===3){await frame.locator('#setting').selectOption('2');await frame.locator('#answers button[data-choice="2"]').click()}
-        else {await frame.locator('#setting').selectOption('high');await frame.locator('#answers button[data-choice="1"]').click()}
+        else {await frame.locator('#setting').selectOption('low');const low=await frame.locator('[data-motion-arrow="left"]').getAttribute('d');await frame.locator('#setting').selectOption('high');assert.notEqual(await frame.locator('[data-motion-arrow="left"]').getAttribute('d'),low,'motion arrows respond to energy selection');assert.ok(await frame.locator('#result').isHidden());await frame.locator('#answers button[data-choice="1"]').click()}
         await frame.locator('#run').click();assert.ok(await frame.locator('#result').isVisible());
        }else{
         const modes=['xray','ct','mri','pet','gamma'];
@@ -144,7 +144,7 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
          for(let answer=0;answer<3;answer++){
           await frame.locator('#answers button[data-choice="'+answer+'"]').click();
           assert.ok(await frame.locator('#feedback').isHidden(),'no feedback before reveal: '+mode+' answer '+answer);
-          for(let step=0;step<3;step++)await frame.locator('#run').click();
+          for(let step=0;step<3;step++){await frame.locator('#run').click();if(mode==='pet'&&step===1){const hits=await frame.locator('[data-pet-hit]').evaluateAll(nodes=>nodes.map(n=>[+n.getAttribute('cx'),+n.getAttribute('cy')]));assert.equal(hits.length,2);for(const [x,y] of hits)assert.ok(Math.abs(Math.hypot(x-350,y-165)-146)<1e-8,'PET detector hit on detector ring');const [a,b]=hits;assert.ok(Math.abs((a[0]-351)*(b[1]-155)-(a[1]-155)*(b[0]-351))<1e-8,'opposed photon paths');}}
           assert.ok(await frame.locator('#feedback').isVisible(),'feedback '+mode+' answer '+answer);
           assert.ok((await frame.locator('#feedback').innerText()).length>40,'meaningful explanation '+mode+' answer '+answer);
           assert.equal(await frame.locator('#step').innerText(),'Steg 3 av 3');

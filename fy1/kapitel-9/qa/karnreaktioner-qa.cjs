@@ -103,6 +103,10 @@ console.log('Fy1 9.4 static source, number, three-goal and 70-minute checks: PAS
         assert.deepEqual(widths.offscreenMath,[],vp.width+' slide '+(i+1)+' offscreen math '+JSON.stringify(widths));
         await page.screenshot({path:path.join(output,vp.width+'-slide-'+String(i+1).padStart(2,'0')+'.png'),fullPage:true});
       }
+      await page.selectOption('#jump','3');
+      await page.locator('[data-beta="plus"]').click();assert.equal(await page.locator('#beta-before-label').textContent(),'p');assert.equal(await page.locator('#beta-after-label').textContent(),'n');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁺');assert.equal(await page.locator('#beta-neutrino').textContent(),'νₑ');
+      await page.locator('[data-beta="minus"]').click();assert.equal(await page.locator('#beta-after-label').textContent(),'p');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁻');
+      await page.locator('#reset').click();assert.equal(await page.locator('[data-beta="minus"]').getAttribute('aria-pressed'),'true');
       await page.selectOption('#jump','8');
       for(let j=0;j<6;j++)await page.locator('#step').click();
       assert.equal(await page.locator('.slide.active .step.open').count(),6,'Deuterium stages all accessible');

@@ -47,3 +47,6 @@ Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder
 
 ## 9.1, 9.3, 9.7, 9.9 – riktade visuella rättelser
 9.1 kvarkarnas färger följer vald proton/neutron. 9.3 vald energiövergång markeras direkt i båda figurerna. 9.7 tidigare normaliserade dosstaplar döljer ändringar av absorberad dos och strålslag; två fasta märkta skalor (0–100 mSv respektive 0–12 mSv) reagerar direkt och exakta beräkningar är dolda. Lektionsreset återställer dosmodellen. 9.9 vald doskurva betonas direkt medan återkoppling är dold. 9.5 tärningsgraf responsiv. Nya tester för visuella tillstånd. Fullständig original- och renderad bildkontroll återstår.
+
+## 9.4, 9.8 och 9.9 – ytterligare metodtrogen vidareutveckling
+9.4: direkt valbar partikelbokföring för beta-minus/beta-plus i befintlig teoribild. 9.8: val av relativ rörelseenergi syns i fusionens schematiska rörelsepilar utan att reaktionssvaret röjs. 9.9: PET-fotonerna slutar nu geometriskt på den ritade detektorringen; CT visar detektor mitt emot källan och rotationspil. Lektionsreset återställer inbäddade modeller. Nya QA kontrollerar betapartiklar, rörelsepilar och verkliga PET-geometrin. Alla nio lektioner har nu riktade kodändringar, men detta är inte en fullständig ämnes-/originalkontroll eller visuell slutgranskning.
