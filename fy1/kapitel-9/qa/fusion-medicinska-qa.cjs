@@ -137,6 +137,14 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
         if(idx===3){await frame.locator('#setting').selectOption('2');await frame.locator('#answers button[data-choice="2"]').click()}
         else {await frame.locator('#setting').selectOption('low');const low=await frame.locator('[data-motion-arrow="left"]').getAttribute('d');await frame.locator('#setting').selectOption('high');assert.notEqual(await frame.locator('[data-motion-arrow="left"]').getAttribute('d'),low,'motion arrows respond to energy selection');assert.ok(await frame.locator('#result').isHidden());await frame.locator('#answers button[data-choice="1"]').click()}
         await frame.locator('#run').click();assert.ok(await frame.locator('#result').isVisible());
+        const sums=async()=>frame.locator('#reaction-drawing [data-mass]').evaluateAll(nodes=>nodes.reduce((s,n)=>[s[0]+Number(n.getAttribute('data-mass')),s[1]+Number(n.getAttribute('data-charge'))],[0,0]));
+        for(const stage of [0,1,2]){
+         await frame.locator('#reaction-stage').fill(String(stage));
+         assert.deepEqual(await sums(),idx===3?[236,92]:[4,2],'reaction conserves nucleon number and charge');
+        }
+        assert.equal(await frame.locator('#reaction-drawing [data-mass]').count(),idx===3?5:2,'illustrated reaction products');
+        if(idx===6){await frame.locator('#setting').selectOption('low');assert.equal(await frame.locator('#reaction-drawing [data-mass="2"]').count(),2,'lower energy immediately changes selected outcome');assert.ok(await frame.locator('#result').isHidden(),'separate prediction feedback reset');}
+        await frame.locator('#reset').click();assert.equal(await frame.locator('#reaction-stage').inputValue(),'0','reaction model resets');
        }else{
         const modes=['xray','ct','mri','pet','gamma'];
         for(const mode of modes){

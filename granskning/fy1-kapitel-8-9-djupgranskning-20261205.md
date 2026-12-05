@@ -50,3 +50,6 @@ Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder
 
 ## 9.4, 9.8 och 9.9 – ytterligare metodtrogen vidareutveckling
 9.4: direkt valbar partikelbokföring för beta-minus/beta-plus i befintlig teoribild. 9.8: val av relativ rörelseenergi syns i fusionens schematiska rörelsepilar utan att reaktionssvaret röjs. 9.9: PET-fotonerna slutar nu geometriskt på den ritade detektorringen; CT visar detektor mitt emot källan och rotationspil. Lektionsreset återställer inbäddade modeller. Nya QA kontrollerar betapartiklar, rörelsepilar och verkliga PET-geometrin. Alla nio lektioner har nu riktade kodändringar, men detta är inte en fullständig ämnes-/originalkontroll eller visuell slutgranskning.
+
+## 9.8 – kärnornas förändring som eget interaktivt förlopp
+Befintlig fissions-/fusionsdemo kompletterad med ett direktverkande trestegsreglage före–möte–efter för en enskild kärnreaktion. Fission: n + U-235 → U-236* → Kr-92 + Ba-141 + 3n (ett möjligt utfall, inte universellt). Fusion: två deuteriumkärnor → möte → He-3 + n i ett valt gynnsamt fall, annars två separata D. Energiinställning ändrar figuren direkt, separat förutsägelse/återkoppling kvar. Ingen originalbild eller lösningsrad borttagen. Test utökat med A/Z-bevarande i varje tillstånd, ändrat energiutfall och reset. Originalkontroll och faktisk bild-QA återstår.
