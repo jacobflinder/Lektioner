@@ -38,7 +38,7 @@
         <li><b>Par.</b> Jämför och välj en mätning som ni kan upprepa på samma sätt.</li>
         <li><b>Alla.</b> Föreslå vad klassen kan mäta. Motivera vilken enhet och vilket instrument som passar.</li></ol>
         <p>I SI finns också elektrisk ström, substansmängd och ljusstyrka. Deras grundenheter är ampere, mol och candela.</p>`,
-      side: table(['Storhet', 'Grundenhet'], [['Längd', 'meter (m)'], ['Tid', 'sekund (s)'], ['Massa', 'kilogram (kg)'], ['Temperatur', 'kelvin (K)']]),
+      side: table(['Storhet', 'Grundenhet'], [['Längd', 'meter (m)'], ['Tid', 'sekund (s)'], ['Massa', 'kilogram (kg)'], ['Temperatur', 'kelvin (K)']]) + "<div id=\"instrument-choice\" class=\"panel\" style=\"margin:10px 0 0;padding:10px\"><strong>Pröva ditt verktygsval</strong><div style=\"display:flex;flex-wrap:wrap;gap:6px;margin:6px 0\"><label>Storhet <select id=\"instrument-quantity\"><option value=\"length\">Längd</option><option value=\"time\">Tid</option><option value=\"mass\">Massa</option><option value=\"temperature\">Temperatur</option></select></label><label>Instrument <select id=\"instrument-tool\"><option value=\"\">Välj</option><option value=\"ruler\">Linjal</option><option value=\"watch\">Tidtagarur</option><option value=\"scale\">Våg</option><option value=\"thermometer\">Termometer</option></select></label></div><button class=\"primary\" type=\"button\" id=\"instrument-check\">Kontrollera</button><output id=\"instrument-result\" style=\"display:block;margin-top:6px\" aria-live=\"polite\"></output></div>",
       steps: ['<p>Jämför exempelvis ett nyckelkort med linjal, tid mellan två valda händelser med tidtagarur, massa på en våg och vattentemperatur med termometer. En termometer kan visa grader Celsius även om SI-grundenheten är kelvin.</p>']
     },
     {
@@ -51,7 +51,8 @@
           <li><b>Massa.</b> Nollställ vågen och väg ett valt föremål, till exempel en chipspåse.</li>
           <li><b>Temperatur.</b> Mät exempelvis vatten i en bägare. Vänta tills termometerns avläsning stabiliseras.</li>
         </ol>
-        <p>Anteckna föremål eller händelse, instrument, storhet, mätetal och enhet. Upprepa en mätning och jämför resultaten.</p>`
+        <p>Anteckna föremål eller händelse, instrument, storhet, mätetal och enhet. Upprepa en mätning och jämför resultaten.</p>`,
+      side: "<figure id=\"measurement-instruments\" class=\"panel chapter-figure\" style=\"margin:0;padding:12px\"><svg viewBox=\"0 0 400 295\" role=\"img\" aria-label=\"Fyra mätuppställningar: kort vid linjal, stoppur, påse på våg och termometer i vatten\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"16\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><rect x=\"18\" y=\"35\" width=\"110\" height=\"45\" rx=\"4\" fill=\"#b7cfd5\" stroke=\"#146b7b\" stroke-width=\"2\"/><rect x=\"18\" y=\"86\" width=\"148\" height=\"24\" fill=\"#f3e1b4\" stroke=\"#173b48\"/><line x1=\"18\" y1=\"86\" x2=\"18\" y2=\"101\" stroke=\"#173b48\"/><line x1=\"28\" y1=\"86\" x2=\"28\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"38\" y1=\"86\" x2=\"38\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"48\" y1=\"86\" x2=\"48\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"58\" y1=\"86\" x2=\"58\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"68\" y1=\"86\" x2=\"68\" y2=\"101\" stroke=\"#173b48\"/><line x1=\"78\" y1=\"86\" x2=\"78\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"88\" y1=\"86\" x2=\"88\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"98\" y1=\"86\" x2=\"98\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"108\" y1=\"86\" x2=\"108\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"118\" y1=\"86\" x2=\"118\" y2=\"101\" stroke=\"#173b48\"/><line x1=\"128\" y1=\"86\" x2=\"128\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"138\" y1=\"86\" x2=\"138\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"148\" y1=\"86\" x2=\"148\" y2=\"94\" stroke=\"#173b48\"/><line x1=\"158\" y1=\"86\" x2=\"158\" y2=\"94\" stroke=\"#173b48\"/><text x=\"93\" y=\"132\" text-anchor=\"middle\">Längd</text></g><g><circle cx=\"300\" cy=\"72\" r=\"45\" fill=\"#fff\" stroke=\"#146b7b\" stroke-width=\"3\"/><rect x=\"291\" y=\"16\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#b7cfd5\" stroke=\"#173b48\"/><path d=\"M300 37v6 M300 101v6 M265 72h6 M329 72h6 M300 72l18 -18\" stroke=\"#173b48\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"72\" r=\"3\" fill=\"#173b48\"/><text x=\"300\" y=\"132\" text-anchor=\"middle\">Tid</text></g><g><path d=\"M45 166l14 -9h69l14 9-9 54H54z\" fill=\"#e2bb8a\" stroke=\"#173b48\" stroke-width=\"2\"/><rect x=\"24\" y=\"221\" width=\"144\" height=\"38\" rx=\"8\" fill=\"#b7cfd5\" stroke=\"#146b7b\" stroke-width=\"2\"/><rect x=\"64\" y=\"231\" width=\"64\" height=\"18\" rx=\"3\" fill=\"white\" stroke=\"#173b48\"/><text x=\"96\" y=\"245\" text-anchor=\"middle\" font-size=\"12\">g</text><text x=\"96\" y=\"281\" text-anchor=\"middle\">Massa</text></g><g><path d=\"M247 178v72h106v-72\" fill=\"#fff\" stroke=\"#146b7b\" stroke-width=\"2\"/><path d=\"M249 205h102v43H249z\" fill=\"#b6dce7\"/><rect x=\"292\" y=\"151\" width=\"15\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#173b48\" stroke-width=\"2\"/><path d=\"M299.5 188v40\" stroke=\"#a04715\" stroke-width=\"4\"/><circle cx=\"299.5\" cy=\"231\" r=\"8\" fill=\"#a04715\"/><text x=\"300\" y=\"281\" text-anchor=\"middle\">Temperatur</text></g></g></svg><figcaption style=\"margin-top:8px\">De fyra mätningar ni gör. Uppställningarna är schematiska.</figcaption></figure>"
     },
     {
       title: 'Redovisa era mätvärden',
@@ -86,6 +87,18 @@
     }
   ];
 
+  function connect(){
+    const model=document.querySelector('#instrument-choice');
+    const quantity=model.querySelector('#instrument-quantity');
+    const tool=model.querySelector('#instrument-tool');
+    const output=model.querySelector('output');
+    const matches={length:['ruler','Linjal: välj en skala som passar föremålets längd.'],time:['watch','Tidtagarur: bestäm start- och stopphändelser.'],mass:['scale','Våg: nollställ innan du väger.'],temperature:['thermometer','Termometer: vänta på stabil avläsning.']};
+    const clear=()=>{output.textContent='';};
+    quantity.addEventListener('change',clear);tool.addEventListener('change',clear);
+    model.querySelector('button').addEventListener('click',()=>{const [correct,reason]=matches[quantity.value];output.textContent=tool.value===correct?'Rätt. '+reason:tool.value?'Pröva igen. Vilken storhet kan instrumentet mäta?':'Välj först ett instrument.';});
+    model.closest('.slide').addEventListener('lesson:reset',()=>{quantity.value='length';tool.value='';clear();});
+  }
+
   publish({
     title: 'Konsten att lösa uppgifter – storheter och enheter',
     goals,
@@ -95,6 +108,7 @@
       steps: ['<p>Du behöver veta vilken storhet som mättes och vilken enhet som hör till 8,5. För att bedöma resultatet behöver du också veta hur mätningen gjordes.</p>']
     },
     activity,
+    connect,
     book: {
       exercisePages: 's. 40',
       body: '<p>Läs s. 36–40. Gör <strong>alla uppgifter 238–246</strong> på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma.</p><p>Om du behöver repetera ett tidigare moment, gå tillbaka till en redan gjord uppgift om SI-enheter, densitet eller mätnoggrannhet.</p><p>Inför nästa lektion kan du se <a href="https://youtu.be/XXc--6Td2m4">Rörelse – introduktion</a>. Nästa pass handlar om hastighet, s. 20 och 47–51, med några uppgifter bland 301–318.</p>',
