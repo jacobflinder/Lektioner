@@ -309,6 +309,13 @@ fs.mkdirSync(OUT,{recursive:true});
       '230V branch watt labels do not overlap wires or resistor symbols '+name+'/'+JSON.stringify(spacing));
     }
     if(n===8){
+     if(width>=1180){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const region of ['.model-controls','.model-button','.drawing svg','.energy-flow svg']){
+       const box=await battery().locator(region).boundingBox();
+       check(!!box&&box.y>=0&&box.y+box.height<=height+2,'model visible without scrolling '+name+' '+region+' '+JSON.stringify(box));
+      }
+     }
      const gap=await voltmeterSpacing();
      check(gap>=4,'dynamic voltmeter must visibly clear R, not touch it '+name+'/'+gap);
     }
