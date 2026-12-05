@@ -167,7 +167,9 @@ fs.mkdirSync(OUT,{recursive:true});
     'original physical illustration actually present on slide '+n);
   for(const n of [3,8])
    check(source.pages[n-1].model==='effekt'+(n===3?'power':'internal')&&
-    await page.locator('#bild-'+n+' .model-root svg').count()===1,'live SVG model on '+n);
+    await page.locator('#bild-'+n+' .model-root .drawing svg').count()===1&&
+    await page.locator('#bild-'+n+' .model-root .energy-flow svg').count()===(n===8?1:0)&&
+    await page.locator('#bild-'+n+' .model-root svg').count()===(n===8?2:1),'live SVG model and energy diagram on '+n);
   check(!source.pages[10].side&&!source.pages[10].model,'bookwork is not displaced by a diagram');
   check(source.pages[1].body.includes('Enskilt 30 s')&&source.pages[1].body.includes('säkerheten'),
    'teacher-controlled real immersion-heater demo and prediction');
