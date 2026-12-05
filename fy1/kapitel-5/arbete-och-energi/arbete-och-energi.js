@@ -12,18 +12,7 @@
     <button class="primary" type="button" aria-expanded="false">Visa arean och arbetet</button>
     <output aria-live="polite"></output>
   </div>`;
-  const forceFigure = picture(diagram({
-    id:'work-drag',title:'Pulkan dras snett uppåt men förflyttas horisontellt',
-    origin:[118,131],height:202,
-    backdrop:`<path d="M37 151H360 M55 146q35 16 84 1" stroke="#69868e" stroke-width="3" fill="none"/>
-      <path d="M118 131H234V64" fill="none" stroke="#69868e" stroke-width="2" stroke-dasharray="4 4"/>
-      <path d="M168 131a50 50 0 0 0-7-25" stroke="#69868e" stroke-width="2" fill="none"/>
-      <text x="170" y="117" fill="#173b48" font-family="system-ui" font-size="16">30°</text>`,
-    vectors:[
-      {to:[234,64],label:'30 N',at:[234,50]},
-      {from:[150,172],to:[277,172],label:'Förflyttning 5,0 m',at:[158,195],kind:'opposing'}
-    ]
-  }), 'Vinkeln ligger mellan dragkraften och förflyttningen.');
+  const forceFigure = "<div id=\"work-drag\" class=\"panel chapter-model\">\n  <label for=\"work-drag-angle-control\">Dragkraftens vinkel: <strong id=\"work-drag-angle-value\">30°</strong></label>\n  <input id=\"work-drag-angle-control\" type=\"range\" min=\"0\" max=\"90\" step=\"5\" value=\"30\">\n  <svg viewBox=\"0 0 396 282\" role=\"img\" aria-labelledby=\"work-drag-title\">\n    <title id=\"work-drag-title\">Pulka med konstant dragkraft, horisontell och vertikal komposant samt arbete vid horisontell förflyttning</title>\n    <defs>\n      <marker id=\"work-drag-force-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#173b48\"/></marker>\n      <marker id=\"work-drag-x-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#08788b\"/></marker>\n      <marker id=\"work-drag-y-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#ad531c\"/></marker>\n      <marker id=\"work-drag-move-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#38734c\"/></marker>\n    </defs>\n    <g font-family=\"system-ui,sans-serif\" fill=\"#173b48\">\n      <text x=\"14\" y=\"16\" font-size=\"13\">Samma dragkraft: 30 N</text>\n      <text x=\"255\" y=\"34\" font-size=\"13\" fill=\"#08788b\">Fₛ = längs marken</text>\n      <text x=\"255\" y=\"52\" font-size=\"13\" fill=\"#ad531c\">Fᵧ = uppåt</text>\n      <path d=\"M15 169H381\" stroke=\"#69868e\" stroke-width=\"2\"/>\n      <path d=\"M29 151q43 24 98 0l11-8\" stroke=\"#69868e\" stroke-width=\"3\" fill=\"none\"/>\n      <rect x=\"41\" y=\"113\" width=\"69\" height=\"38\" rx=\"6\" fill=\"#c7e1e8\" stroke=\"#173b48\" stroke-width=\"1.5\"/>\n      <path id=\"work-drag-projection\" stroke=\"#78909b\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" fill=\"none\"/>\n      <path id=\"work-drag-angle\" stroke=\"#78909b\" stroke-width=\"1.4\" fill=\"none\"/>\n      <line id=\"work-drag-horizontal\" x1=\"120\" y1=\"145\" stroke=\"#08788b\" stroke-width=\"4\" marker-end=\"url(#work-drag-x-head)\"/>\n      <line id=\"work-drag-vertical\" x1=\"120\" y1=\"145\" stroke=\"#ad531c\" stroke-width=\"4\" marker-end=\"url(#work-drag-y-head)\"/>\n      <line id=\"work-drag-force\" x1=\"120\" y1=\"145\" stroke=\"#173b48\" stroke-width=\"2.5\" marker-end=\"url(#work-drag-force-head)\"/>\n      <circle cx=\"120\" cy=\"145\" r=\"3\" fill=\"#173b48\"/>\n      <text id=\"work-drag-force-label\" font-size=\"14\">F</text>\n      <text id=\"work-drag-angle-label\" font-size=\"12\">α</text>\n      <path d=\"M137 182H300\" stroke=\"#38734c\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#work-drag-move-head)\"/>\n      <text x=\"218\" y=\"197\" text-anchor=\"middle\" fill=\"#38734c\" font-size=\"13\">Förflyttning 5 m</text>\n      <text x=\"12\" y=\"220\" font-size=\"13\">Fₛ</text><rect x=\"123\" y=\"208\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"work-drag-bar-x\" x=\"123\" y=\"208\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#08788b\"/><text x=\"335\" y=\"220\" font-size=\"12\">30 N</text>\n      <text x=\"12\" y=\"244\" font-size=\"13\">Fᵧ</text><rect x=\"123\" y=\"232\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"work-drag-bar-y\" x=\"123\" y=\"232\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#ad531c\"/><text x=\"335\" y=\"244\" font-size=\"12\">30 N</text>\n      <text x=\"12\" y=\"268\" font-size=\"13\">Arbete W</text><rect x=\"123\" y=\"256\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"work-drag-bar-work\" x=\"123\" y=\"256\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#38734c\"/><text x=\"335\" y=\"268\" font-size=\"12\">150 J</text>\n    </g>\n  </svg>\n  <small>Pilarna Fₛ och Fᵧ är komposanter av samma dragkraft, inte extra krafter. Staplarna har fasta skalor; den lodräta komposanten uträttar inget arbete vid horisontell förflyttning.</small>\n  <button class=\"primary\" type=\"button\" aria-expanded=\"false\">Visa beräkningen</button>\n  <output aria-live=\"polite\"></output>\n </div>";
   const ramps = picture(`<svg viewBox="0 0 396 190" role="img" aria-label="En lång och en kort ramp når samma höjd">
     <path d="M28 140H368 M40 140l198-78h66l52 78" fill="none" stroke="#69868e" stroke-width="3"/>
     <path d="M40 140l198-78 M304 62l52 78" fill="none" stroke="#08788b" stroke-width="5"/>
@@ -65,7 +54,40 @@
     </g>
   </svg>`, 'Peka ut vilka två längder som beror på var nollnivån ligger.');
 
+
+  function connectPull() {
+    const panel=document.querySelector('#work-drag'), input=panel.querySelector('input'), button=panel.querySelector('button'), result=panel.querySelector('output');
+    const get=key=>panel.querySelector('#work-drag-'+key);
+    let shown=false;
+    const fmt=n=>Number(n.toFixed(2)).toLocaleString('sv-SE',{maximumFractionDigits:2});
+    function update(){
+      const degrees=Number(input.value), rad=degrees*Math.PI/180;
+      const cos=degrees===90?0:Math.cos(rad), sin=degrees===0?0:Math.sin(rad);
+      const ox=120,oy=145,L=112,x=ox+L*cos,y=oy-L*sin;
+      const endpoint=(key,x2,y2,visible=true)=>{const a=get(key);a.setAttribute('x2',x2);a.setAttribute('y2',y2);a.toggleAttribute('hidden',!visible);};
+      endpoint('force',x,y);
+      endpoint('horizontal',x,oy,cos!==0);
+      endpoint('vertical',ox,y,sin!==0);
+      get('projection').setAttribute('d',degrees===0||degrees===90?'':'M'+ox+' '+y+'H'+x+'V'+oy);
+      get('angle').setAttribute('d',degrees===0?'':'M'+(ox+26)+' '+oy+'A26 26 0 0 0 '+(ox+26*cos)+' '+(oy-26*sin));
+      get('force-label').setAttribute('x',x+8);get('force-label').setAttribute('y',Math.max(28,y-8));
+      get('angle-label').setAttribute('x',ox+38*Math.cos(rad/2));get('angle-label').setAttribute('y',oy-38*Math.sin(rad/2)-5);
+      get('bar-x').setAttribute('width',205*cos);
+      get('bar-y').setAttribute('width',205*sin);
+      get('bar-work').setAttribute('width',205*cos);
+      get('angle-value').textContent=degrees+'°';input.setAttribute('aria-valuetext',degrees+' grader');
+      button.setAttribute('aria-expanded',shown);
+      button.textContent=shown?'Dölj beräkningen':'Visa beräkningen';
+      result.textContent=shown?'Fₛ = 30 cos '+degrees+'° N ≈ '+fmt(30*cos)+' N. Fᵧ = 30 sin '+degrees+'° N ≈ '+fmt(30*sin)+' N. W = Fₛ · Δs = 30 · cos '+degrees+'° · '+fmt(5)+' J ≈ '+fmt(150*cos)+' J.':'';
+    }
+    input.addEventListener('input',()=>{shown=false;update();});
+    button.addEventListener('click',()=>{shown=!shown;update();});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{input.value='30';shown=false;update();});
+    update();
+  }
+
   function connect() {
+    connectPull();
     const model = document.querySelector('#work-model'), select = model.querySelector('select');
     const button = model.querySelector('button'), output = model.querySelector('output');
     const curve = model.querySelector('#work-line'), area = model.querySelector('#work-area');
@@ -130,7 +152,7 @@
       {
         title:'En pulka dras med snett snöre',
         label:'Genomarbetat exempel',
-        body:`<p>Använd kraften, vinkeln och förflyttningen i figuren.</p>
+        body:`<p>Räkneexemplet gäller en dragkraft på 30 N, vinkeln 30° och förflyttningen 5,0 m. Beräkna först med dessa värden. Ändra sedan vinkeln i modellen och jämför.</p>
           ${question('Rita kraftens komposant längs marken och beräkna den först. Använd sedan den komposanten för att bestämma arbetet.')}`,
         side:forceFigure,
         steps:['<p>F<sub>s</sub> = F cos α = 30 N · cos 30° ≈ 26 N.</p><p>W = F<sub>s</sub>Δs = 30 N · cos 30° · 5,0 m ≈ 130 Nm.</p>']
