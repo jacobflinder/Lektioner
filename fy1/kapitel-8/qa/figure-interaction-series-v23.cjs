@@ -108,7 +108,7 @@ fs.mkdirSync(OUT,{recursive:true});
   check(lesson.pages.length===11&&await page.locator('.slide').count()===11,'all 11 lesson slides preserved');
   check(lesson.pages[7].body.includes('SOC-37285032')&&lesson.pages[7].body.includes('903'),'original Socrative retained');
   check(lesson.pages[8].body.includes('829–838')&&lesson.pages[8].body.includes('834')&&lesson.pages[8].body.includes('835')
-   &&lesson.pages[8].body.includes('281–293'),'book tasks and page references retained');
+   &&lesson.pages[8].body.includes('281–293')&&lesson.pages[8].body.includes('Gör alla uppgifter 829–838. Det som inte hinns under lektionen blir läxa.'),'book tasks, page references and mandatory homework retained');
   check(lesson.pages[9].body.includes('294–299')&&lesson.pages[9].body.includes('gröna rutorna'),
    'next reading and green boxes retained');
   check(lesson.pages[8].body.includes('v23-summary')&&lesson.pages[8].body.includes('<math'),
