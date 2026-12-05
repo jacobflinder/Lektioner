@@ -80,6 +80,22 @@
     button.addEventListener('click',()=>{shown=!shown;update();});
     panel.closest('.slide').addEventListener('lesson:reset',()=>{shown=false;select.value='15';update();});
     update();
+    const model=document.querySelector('#incline-friction-model'), choice=model.querySelector('select'), show=model.querySelector('button'), result=model.querySelector('output');
+    let visible=false;
+    function drawArrow(x,y,tip){if(tip===x)return '';return 'M'+x+' '+y+'H'+tip+' m'+(tip>x?-7:7)+' -4 '+(tip>x?7:-7)+' 4 '+(tip>x?-7:7)+' 4';}
+    function updateFriction(){
+      const fr=Number(choice.value), net=5-fr;
+      model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(198,69,198-20*fr));
+      model.querySelector('#incline-ff-label').textContent='Friktion '+fr+' N';
+      model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
+      model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(198,124,198+20*net));
+      model.querySelector('#incline-result-label').textContent='Fᵣₑₛ = '+String(net).replace('-','−')+' N';
+      result.textContent=visible?(net>0?'Farten ökar utför.':net===0?'Farten är konstant.':'Klossen bromsar medan den glider utför.'):'';
+      show.setAttribute('aria-expanded',visible);show.textContent=visible?'Dölj resultanten':'Visa resultanten';
+    }
+    choice.addEventListener('change',()=>{visible=false;updateFriction();});
+    show.addEventListener('click',()=>{visible=!visible;updateFriction();});
+    model.closest('.slide').addEventListener('lesson:reset',()=>{visible=false;choice.value='3';updateFriction();});updateFriction();
   }
 
   publish({
@@ -121,6 +137,7 @@
       {
         title:'Jämför krafterna längs planet',
         label:'Tänk, jämför, dela',
+        side: "<div class=\"panel chapter-model\" id=\"incline-friction-model\"><svg id=\"incline-friction-svg\" viewBox=\"0 0 396 158\" role=\"img\" aria-label=\"Kraftkomposant utför och friktion uppför längs planet, uträtad koordinataxel\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 88L372 88\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"167\" y=\"52\" width=\"62\" height=\"35\" rx=\"3\" fill=\"#dcecf0\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M198 69L298 69 M291.0574465625788 72.9750411027499L298 69L291.0574465625788 65.0249588972501\" stroke=\"#08788b\" stroke-width=\"3\" fill=\"none\"/><text x=\"256\" y=\"51\" text-anchor=\"middle\">Fₓ = 5 N</text><path id=\"incline-ff-arrow\" stroke=\"#ad531c\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-ff-label\" x=\"85\" y=\"51\" text-anchor=\"middle\"></text><path d=\"M245 22L315 22 M308.0574465625788 25.975041102749895L315 22L308.0574465625788 18.024958897250105\" stroke=\"#173b48\" stroke-width=\"3\" fill=\"none\"/><text x=\"235\" y=\"16\" font-size=\"13\">v utför</text><g id=\"incline-result-group\" hidden><path id=\"incline-result-arrow\" stroke=\"#314b88\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-result-label\" x=\"198\" y=\"148\" text-anchor=\"middle\"></text></g><text x=\"198\" y=\"109\" text-anchor=\"middle\" font-size=\"12\">Axeln längs planet · utför är positivt</text></g></svg><label for=\"incline-friction-choice\">Glidfriktion i exemplet</label><select id=\"incline-friction-choice\"><option value=\"3\">3 N</option><option value=\"5\">5 N</option><option value=\"7\">7 N</option></select><button class=\"primary\" type=\"button\" aria-expanded=\"false\">Visa resultanten</button><output aria-live=\"polite\"></output></div>",
         body:`<p>För en kloss som redan glider nedåt verkar friktionen uppåt. Välj positiv riktning utför.</p>
           ${question('Förutsäg vad som händer med farten i tre lägen. Friktionen är mindre än, lika stor som eller större än mg sin α. Motivera med tecknet på kraftresultanten.')}`,
         steps:['<p>F<sub>res</sub> = mg sin α − F<sub>fr</sub>. Positiv resultant ger ökande fart utför. Noll ger konstant hastighet. Negativ resultant bromsar klossen. En kloss som från början står still kan bli kvar med hjälp av vilofriktion.</p>']

@@ -9,11 +9,13 @@
         ${rect(63,96,72,49,'rx="7" fill="#b9dae3" stroke="#08788b"')}
         ${rect(209,96,72,49,'rx="7" fill="#edcebd" stroke="#ad531c"')}
         <g fill="#173b48" font-family="system-ui" font-size="16"><text x="73" y="126">Bakre</text><text x="216" y="126">Främre</text>
-        <text x="68" y="172">3,0 kg</text><text x="219" y="172">2,0 kg</text></g>`,
+        <text x="68" y="192">3,0 kg</text><text x="219" y="192">2,0 kg</text></g>`,
       vectors:[
         {from:[281,114],to:[345,114],label:'Drag',at:[290,102],name:'pull'},
-        {from:[135,116],to:[171,116],label:'Fₛ',at:[144,103],name:'rope-behind',hidden:true,kind:'resultant'},
-        {from:[209,116],to:[173,116],label:'Fₛ',at:[184,103],name:'rope-front',hidden:true,kind:'resultant'}
+        {from:[99,145],to:[81,145],label:'6 N',at:[58,163],kind:'opposing',name:'friction-back'},
+        {from:[245,145],to:[233,145],label:'4 N',at:[222,163],kind:'opposing',name:'friction-front'},
+        {from:[135,109],to:[171,109],label:'Fₛ',at:[144,96],name:'rope-behind',hidden:true,kind:'resultant'},
+        {from:[209,123],to:[173,123],label:'Fₛ',at:[184,142],name:'rope-front',hidden:true,kind:'resultant'}
       ]
     })}
     <label for="pair-drag">Yttre dragkraft på främre kälken</label>
@@ -50,7 +52,7 @@
       model.querySelector('#sled-pair-pull line').setAttribute('x2',281+force*3);
       rope.forEach((arrow,index) => {
         arrow.toggleAttribute('hidden',!shown);
-        arrow.querySelector('line').setAttribute('x2',index === 0 ? 135 + tension*2.3 : 209 - tension*2.3);
+        arrow.querySelector('line').setAttribute('x2',index === 0 ? 135 + tension*3 : 209 - tension*3);
       });
       button.textContent = shown ? 'Dölj svaret' : 'Visa accelerationen och snörkraften';
       button.setAttribute('aria-expanded',shown);
@@ -94,6 +96,7 @@
       {
         title:'Börja med figuren',
         label:'Arbeta två och två',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-system-comparison\" viewBox=\"0 0 396 185\" role=\"img\" aria-label=\"Två kälkar med en tråd, först båda inramade som system och sedan den bakre inramad\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"198\" y=\"20\" text-anchor=\"middle\">System A: båda</text><g fill=\"#dcecf0\" stroke=\"#173b48\"><rect x=\"63\" y=\"40\" width=\"65\" height=\"31\" rx=\"3\"/><rect x=\"251\" y=\"40\" width=\"65\" height=\"31\" rx=\"3\"/><rect x=\"63\" y=\"131\" width=\"65\" height=\"31\" rx=\"3\"/><rect x=\"251\" y=\"131\" width=\"65\" height=\"31\" rx=\"3\"/></g><path d=\"M128 55H251 M128 146H251\" stroke=\"#173b48\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#314b88\" stroke-width=\"2\" stroke-dasharray=\"5 4\"><rect x=\"48\" y=\"29\" width=\"284\" height=\"54\" rx=\"5\"/><rect x=\"48\" y=\"120\" width=\"95\" height=\"54\" rx=\"5\"/></g><text x=\"198\" y=\"110\" text-anchor=\"middle\">System B: bakre</text></g></svg><figcaption>Samma uppställning, olika systemgränser. Vilka krafter korsar gränsen?</figcaption></figure>",
         body:`<p>Följ ordningen figur → givet → sökt → formel → svar. Markera systemgränsen och rita bara de krafter som verkar på det valda systemet. Lägg till riktning och enhet i slutsatsen.</p>
           ${question('Jämför två figurer för samma situation. Hitta en kraft som ska tas bort när man väljer ett annat föremål. Förklara om det är en intern eller extern kraft efter bytet.')}`
       },
