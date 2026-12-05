@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Elastiska och oelastiska stötar · Fysik nivå 1b</title>
+  <link rel="stylesheet" href="../../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../kapitel-2/lektion.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">Fysik nivå 1b<span id="site-title"></span></div>
+      <div class="toolbar" role="group" aria-label="Visningsläge">
+        <button id="classmode" type="button" aria-pressed="true">Klassrum</button>
+        <button id="repeatmode" type="button" aria-pressed="false">Repetition</button>
+        <button id="teacher-toggle" type="button" aria-pressed="false">Lärarnotiser</button>
+        <button id="fullscreen" type="button">Helskärm</button>
+        <a id="teacher-link" hidden>Lärarstöd</a>
+      </div>
+    </header>
+    <p class="crumbs"><a href="../../planering/#v2026-36">Till kursplaneringen</a></p>
+    <main class="stage" id="stage"></main>
+    <nav class="end-controls" aria-label="Lektionsnavigering">
+      <div class="group">
+        <button id="prev" type="button">Föregående</button>
+        <button id="step" class="primary" type="button">Visa nästa steg</button>
+        <button id="next" type="button">Nästa bild</button>
+        <button id="reset" type="button">Återställ bilden</button>
+      </div>
+      <div class="group">
+        <label for="jump">Gå till bild</label>
+        <select id="jump"></select>
+        <span class="count" id="counter"></span>
+      </div>
+    </nav>
+  </div>
+  <script type="application/json" id="lesson-data"></script>
+  <script src="../../kapitel-2/lektion.js"></script>
+  <script src="../../kapitel-3/rorelse.js"></script>
+  <script src="../../kapitel-4/kraftdiagram.js"></script>
+  <script src="elastiska-och-oelastiska-stotar.js"></script>
+  <script src="../../gemensamt/app.js"></script>
+</body>
+</html>
