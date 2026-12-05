@@ -12,7 +12,7 @@
   const pointGraph = `<div class="panel chapter-model" id="walk-model">
     ${walks.svg}
     <svg id="walk-physical" viewBox="0 0 408 82" role="img" aria-label="Sensor och en gångsträcka i samma längdskala som läge-tid-grafen">
-<g font-family="system-ui" font-size="14" fill="#173b48"><rect x="9" y="20" width="22" height="34" rx="4" fill="#dceff4" stroke="#08788b" stroke-width="2"/><path d="M31 25q12 12 0 24m4-28q18 17 0 34" stroke="#08788b" fill="none"/><path d="M52 56H372" stroke="#173b48" stroke-width="2"/>
+<g font-family="system-ui" font-size="14" fill="#173b48"><rect x="30" y="20" width="22" height="34" rx="4" fill="#dceff4" stroke="#08788b" stroke-width="2"/><path d="M52 25q12 12 0 24m4-28q18 17 0 34" stroke="#08788b" fill="none"/><path d="M52 56H372" stroke="#173b48" stroke-width="2"/>
 <path d="M52 52v9" stroke="#173b48"/><text x="52" y="76" text-anchor="middle">0</text><path d="M132 52v9" stroke="#173b48"/><text x="132" y="76" text-anchor="middle">0,4</text><path d="M212 52v9" stroke="#173b48"/><text x="212" y="76" text-anchor="middle">0,8</text><path d="M292 52v9" stroke="#173b48"/><text x="292" y="76" text-anchor="middle">1,2</text><path d="M372 52v9" stroke="#173b48"/><text x="372" y="76" text-anchor="middle">1,6</text><text x="392" y="76" text-anchor="end">m</text>
 <g id="walk-person" hidden><g transform="translate(0 56)" stroke="#173b48" stroke-width="2.7" fill="none"><circle cx="0" cy="-30" r="6" fill="#dceff4"/><path d="M0 -24v14 M-9 -18L0 -22 9 -15 M0 -10l-8 10 M0 -10l8 10"/></g></g><text x="8" y="13">Sensor</text></g></svg>
     <label for="walk-time">Tid <span id="walk-time-label">0 s</span></label>
