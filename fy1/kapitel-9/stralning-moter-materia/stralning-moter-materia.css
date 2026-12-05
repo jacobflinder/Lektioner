@@ -68,3 +68,24 @@
   .book-reference-page strong{font-size:2rem}
   .step .reveal-step .math-block{font-size:1.09rem}
 }
+
+/* ResizeObserver sets the height to the actual model content, avoiding nested scrolling. */
+.sim-frame{min-height:0}
+
+.attenuation-model input[type=range]{display:block;width:100%;margin:12px 0;accent-color:#08768b}.att-beam,.att-graph{display:block;width:100%;max-width:440px;margin:12px auto;height:auto}.attenuation-model [hidden]{display:none!important}.attenuation-model button{white-space:normal}
+
+/* The live beam and graph must be visible together, before the worked solution. */
+#bild-8 .attenuation-model{margin-top:0}
+@media(min-width:1180px){
+ #bild-8 .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+ #bild-8 .attenuation-model{padding:12px 14px}
+ #bild-8 .attenuation-model>p{margin:6px 0;line-height:1.35}
+ #bild-8 .att-beam{max-width:330px;margin:6px auto}
+ #bild-8 .att-graph{max-width:340px;margin:6px auto}
+ #bild-8 .attenuation-model input[type=range]{margin:6px 0}
+ #bild-8 #att-result{margin:6px 0 0}
+}
+@media(min-width:1180px) and (max-height:850px){
+ #bild-8 .att-beam{max-width:290px}
+ #bild-8 .att-graph{max-width:300px}
+}

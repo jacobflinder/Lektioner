@@ -1,5 +1,9 @@
 /* Fix each iframe height to its actual document content, including late feedback. */
 (()=>{'use strict';
+
+ document.querySelectorAll('iframe.embedded-demo').forEach(frame=>{
+   frame.closest('.slide')?.addEventListener('lesson:reset',()=>frame.contentDocument?.getElementById('reset')?.click());
+ });
  document.querySelectorAll('iframe.embedded-demo').forEach(frame=>frame.addEventListener('load',()=>{
    frame.contentWindow?.postMessage({type:'fy1-request-demo-height'},location.origin);
  }));

@@ -106,6 +106,9 @@ console.log('9.7 source, 70 minutes, original method, choices and 962–973: PAS
       await frame.locator('#rad').selectOption('proton');
       await frame.locator('#organ').selectOption('liver');
       await frame.locator('#dose').selectOption('3');
+      assert.equal(await frame.locator('#barh').evaluate(el=>parseFloat(el.style.width)),15,'H on fixed 100 mSv scale updates directly');
+      assert.ok(Math.abs(await frame.locator('#bare').evaluate(el=>parseFloat(el.style.width))-5)<1e-8,'effective dose on fixed 12 mSv scale updates directly');
+      assert.equal(await frame.locator('#result').isVisible(),false,'exact result still hidden');
       assert.equal(await frame.locator('#reveal').isDisabled(),true,'parameters reset feedback');
       await frame.locator('#answers-h button[data-choice="more"]').click();
       await frame.locator('#answers-e button[data-choice="same"]').click();

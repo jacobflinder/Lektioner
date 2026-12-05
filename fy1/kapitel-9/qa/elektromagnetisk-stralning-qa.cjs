@@ -128,7 +128,20 @@ console.log('Static chapter/source/physics checks: OK');
    assert.match(await page.locator('.spectrum-result').innerText(),/Radiovågor/);
    await page.locator('#reset').click();
    assert.match(await page.locator('.spectrum-result').innerText(),/Välj ett område/);
-   await page.selectOption('#jump','7');
+   await page.selectOption('#jump','5');
+      const wave=page.locator('.slide.active .em-wave-model');
+      assert.ok(await wave.isVisible(),'wave and photon energy model visible');
+      for(const lambda of [300,600,900]){
+       await wave.locator('#em-lambda').fill(String(lambda));
+       const freq=299792458/(lambda*1e-9),energy=6.62607015e-34*freq/1.602176634e-19;
+       assert.ok(await wave.locator('#em-numeric').isHidden());
+       assert.ok(Math.abs(Number(await wave.locator('#em-frequency-bar').getAttribute('width'))-310*freq/1e15)<1e-8);
+       assert.ok(Math.abs(Number(await wave.locator('#em-energy-bar').getAttribute('width'))-310*energy/5)<1e-8);
+       assert.ok(await wave.locator('#em-wave-path').isVisible());
+       await wave.locator('#em-values').click();assert.ok(await wave.locator('#em-numeric').isVisible());
+      }
+      await page.locator('#reset').click();assert.equal(await wave.locator('#em-lambda').inputValue(),'600');assert.ok(await wave.locator('#em-numeric').isHidden());
+      await page.selectOption('#jump','7');
    assert.equal(await page.locator('.slide.active .step.open').count(),0);
    for(let i=0;i<4;i++)await page.locator('#step').click();
    assert.equal(await page.locator('.slide.active .step.open').count(),4);

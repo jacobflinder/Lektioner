@@ -40,7 +40,7 @@
       '<div class="dice-actions"><button type="button" id="dice-roll" class="primary">Kasta kvarvarande tärningar</button><button type="button" id="dice-reset">Börja om med 20</button><span id="dice-round">Omgång 0</span></div>' +
       '<div id="dice-tiles" class="dice-tiles" role="img" aria-label="20 tärningar, ännu inte kastade"></div>' +
       '<div id="dice-status" class="dice-status" aria-live="polite"></div>' +
-      '<table class="dice-table"><thead><tr><th>Omgång</th><th>Observerat kvar</th><th>Förväntat kvar</th></tr></thead><tbody id="dice-history"></tbody></table></div>' +
+      '<table class="dice-table"><thead><tr><th>Omgång</th><th>Observerat kvar</th><th>Förväntat kvar</th></tr></thead><tbody id="dice-history"></tbody></table><svg id="dice-graph" viewBox="0 0 360 225" role="img" aria-label="Observerat antal kvarvarande tärningar jämfört med förväntat exponentiellt sönderfall"><g id="dice-plot"></g></svg><p class="small-context">Blå punkter: faktiskt kastresultat. Streckad kurva: förväntat antal 20 · 0,5<sup>n</sup>. Slumpen gör att de inte måste sammanfalla.</p></div>' +
       q('Blev det precis 10 kvar efter första omgången? Varför kan resultaten skilja sig mellan två försök?'),
       ['Varje enskilt kast är slumpmässigt. <b>10 av 20 är ett medelvärde</b>, inte en garanti. Med fler tärningar blir andelen vanligen jämnare.'],
       'Kasta fysiskt 20 tärningar med jämn siffra som sönderfall och plocka bort dem efter varje kast. Den digitala demonstrationen är exakt samma regel vid brist på material.', 'Originalfilm 230911, fysiska 20 tärningar'),

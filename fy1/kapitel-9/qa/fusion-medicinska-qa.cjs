@@ -5,6 +5,21 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const base=path.resolve(__dirname,'..');
 function lesson(slug){const folder=path.join(base,slug);let raw='';const content=fs.readFileSync(path.join(folder,'lektion.js'),'utf8');vm.runInNewContext(content,{document:{getElementById:()=>({set textContent(v){raw=v}})}});return {folder,pages:JSON.parse(raw).pages}}
 const a=lesson('fusion-och-fission'),b=lesson('medicinska-metoder');
+assert.equal((a.pages[7].body.match(/<mprescripts\/>/g)||[]).length,4,'each fusion reactant/product uses left scripts');
+
+async function verifyNuclearNotation(page, context) {
+  const count=await page.locator('.slide.active mmultiscripts:visible').count();
+  const problems=await page.locator('.slide.active mmultiscripts:visible').evaluateAll(nodes=>nodes.flatMap(node=>{
+    const [base,marker,lower,upper]=node.children;
+    if(!base||marker?.localName!=='mprescripts'||!lower||!upper)return ['missing pre-scripts'];
+    const b=base.getBoundingClientRect(),l=lower.getBoundingClientRect(),u=upper.getBoundingClientRect();
+    const cy=r=>(r.top+r.bottom)/2;
+    return l.width>0&&u.width>0&&b.width>0&&l.right<=b.left+1&&u.right<=b.left+1&&cy(u)<cy(b)&&cy(l)>cy(b)?[]:[node.textContent];
+  }));
+  assert.deepEqual(problems,[],context+' actual nuclide index geometry');
+  return count;
+}
+
 assert.ok(b.pages.every(p=>!/verifierat teoristöd/.test([p.title,p.label,p.body].join(' '))),'Book-task instructions must not expose verification metadata');
 for(const [s,x] of [['9.8',a],['9.9',b]]){
  assert.equal(x.pages.length,s==='9.8'?10:11,s+' required slide count');
@@ -81,6 +96,8 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
     for(let idx=0;idx<x.pages.length;idx++){
       await page.locator('#jump').selectOption(String(idx));
       if((slug==='fusion-och-fission'&&idx===7)){
+       assert.equal(await verifyNuclearNotation(page,width+' fusion equation'),4,'all four symbols have correct visible nuclide geometry');
+       await page.screenshot({path:path.join(dir,slug+'-'+width+'-nuclear-notation-before-reveal.png'),fullPage:true});
        for(let j=0;j<6;j++)await page.locator('#step').click();
        assert.equal(await page.locator('.slide.active .step.open').count(),6);
        const overflowing=await page.locator('.slide.active .step.open .math-block').evaluateAll(nodes=>nodes.map((e,i)=>({i,excess:e.scrollWidth-e.clientWidth})).filter(x=>x.excess>3));
@@ -100,6 +117,7 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
         for(const method of ['electron','gamma','proton']){
          await dose.locator('#methods button[data-method="'+method+'"]').click();
          assert.ok(await dose.locator('#feedback').isHidden(),'no dose feedback before reveal '+scenario+'/'+method);
+         assert.match(await dose.locator('#'+method).getAttribute('class'),/chosen/,'selected curve immediately emphasized');
          await dose.locator('#run').click();
          assert.ok(await dose.locator('#feedback').isVisible(),'dose feedback '+scenario+'/'+method);
          assert.ok((await dose.locator('#feedback').innerText()).length>60,'specific dose explanation '+scenario+'/'+method);
@@ -117,8 +135,16 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
        assert.ok(await frame.locator('#run').isDisabled(),'run gated before selection');
        if(slug==='fusion-och-fission'){
         if(idx===3){await frame.locator('#setting').selectOption('2');await frame.locator('#answers button[data-choice="2"]').click()}
-        else {await frame.locator('#setting').selectOption('high');await frame.locator('#answers button[data-choice="1"]').click()}
+        else {await frame.locator('#setting').selectOption('low');const low=await frame.locator('[data-motion-arrow="left"]').getAttribute('d');await frame.locator('#setting').selectOption('high');assert.notEqual(await frame.locator('[data-motion-arrow="left"]').getAttribute('d'),low,'motion arrows respond to energy selection');assert.ok(await frame.locator('#result').isHidden());await frame.locator('#answers button[data-choice="1"]').click()}
         await frame.locator('#run').click();assert.ok(await frame.locator('#result').isVisible());
+        const sums=async()=>frame.locator('#reaction-drawing [data-mass]').evaluateAll(nodes=>nodes.reduce((s,n)=>[s[0]+Number(n.getAttribute('data-mass')),s[1]+Number(n.getAttribute('data-charge'))],[0,0]));
+        for(const stage of [0,1,2]){
+         await frame.locator('#reaction-stage').fill(String(stage));
+         assert.deepEqual(await sums(),idx===3?[236,92]:[4,2],'reaction conserves nucleon number and charge');
+        }
+        assert.equal(await frame.locator('#reaction-drawing [data-mass]').count(),idx===3?5:2,'illustrated reaction products');
+        if(idx===6){await frame.locator('#setting').selectOption('low');assert.equal(await frame.locator('#reaction-drawing [data-mass="2"]').count(),2,'lower energy immediately changes selected outcome');assert.ok(await frame.locator('#result').isHidden(),'separate prediction feedback reset');}
+        await frame.locator('#reset').click();assert.equal(await frame.locator('#reaction-stage').inputValue(),'0','reaction model resets');
        }else{
         const modes=['xray','ct','mri','pet','gamma'];
         for(const mode of modes){
@@ -126,7 +152,7 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
          for(let answer=0;answer<3;answer++){
           await frame.locator('#answers button[data-choice="'+answer+'"]').click();
           assert.ok(await frame.locator('#feedback').isHidden(),'no feedback before reveal: '+mode+' answer '+answer);
-          for(let step=0;step<3;step++)await frame.locator('#run').click();
+          for(let step=0;step<3;step++){await frame.locator('#run').click();if(mode==='pet'&&step===1){const hits=await frame.locator('[data-pet-hit]').evaluateAll(nodes=>nodes.map(n=>[+n.getAttribute('cx'),+n.getAttribute('cy')]));assert.equal(hits.length,2);for(const [x,y] of hits)assert.ok(Math.abs(Math.hypot(x-350,y-165)-146)<1e-8,'PET detector hit on detector ring');const [a,b]=hits;assert.ok(Math.abs((a[0]-351)*(b[1]-155)-(a[1]-155)*(b[0]-351))<1e-8,'opposed photon paths');}}
           assert.ok(await frame.locator('#feedback').isVisible(),'feedback '+mode+' answer '+answer);
           assert.ok((await frame.locator('#feedback').innerText()).length>40,'meaningful explanation '+mode+' answer '+answer);
           assert.equal(await frame.locator('#step').innerText(),'Steg 3 av 3');

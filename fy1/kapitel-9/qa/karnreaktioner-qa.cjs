@@ -9,6 +9,21 @@ const js = fs.readFileSync(source, 'utf8');
 const tag = {textContent:''};
 vm.runInNewContext(js, {document:{getElementById:()=>tag}}, {timeout:2000});
 const data = JSON.parse(tag.textContent);
+assert.ok(data.pages[2].body.includes('<mprescripts/>'),'nuclear equation uses left scripts');
+
+async function verifyNuclearNotation(page, context) {
+  const count=await page.locator('.slide.active mmultiscripts:visible').count();
+  const problems=await page.locator('.slide.active mmultiscripts:visible').evaluateAll(nodes=>nodes.flatMap(node=>{
+    const [base,marker,lower,upper]=node.children;
+    if(!base||marker?.localName!=='mprescripts'||!lower||!upper)return ['missing pre-scripts'];
+    const b=base.getBoundingClientRect(),l=lower.getBoundingClientRect(),u=upper.getBoundingClientRect();
+    const cy=r=>(r.top+r.bottom)/2;
+    return l.width>0&&u.width>0&&b.width>0&&l.right<=b.left+1&&u.right<=b.left+1&&cy(u)<cy(b)&&cy(l)>cy(b)?[]:[node.textContent];
+  }));
+  assert.deepEqual(problems,[],context+' actual nuclide index geometry');
+  return count;
+}
+
 assert.ok(data.pages.every(p=>!/Jacobs metod|Jacobs exempel|Jacobs tavellösning|På projektorn/.test([p.title,p.label,p.body].join(' '))),'Teacher and projector metadata stay out of student slides');
 assert.ok(!/8\s*α\s*\+\s*6\s*β/.test(data.pages[11].label),'Uran-to-lead exercise label must not reveal the answer');
 const bodies = data.pages.map(p => p.body);
@@ -74,6 +89,8 @@ console.log('Fy1 9.4 static source, number, three-goal and 70-minute checks: PAS
       assert.equal(await page.locator('.source-note:visible').count(),0);
       for(let i=0;i<14;i++){
         await page.selectOption('#jump',String(i));
+        const nuclearCount=await verifyNuclearNotation(page,vp.width+' slide '+(i+1));
+        if(i===2)assert.ok(nuclearCount>=1,'alpha exercise actually shows nuclear notation');
         const widths=await page.evaluate(()=>{
           const active=document.querySelector('.slide.active');
           const visible=[...active.querySelectorAll('.math-block')].filter(el=>el.getClientRects().length);
@@ -86,6 +103,10 @@ console.log('Fy1 9.4 static source, number, three-goal and 70-minute checks: PAS
         assert.deepEqual(widths.offscreenMath,[],vp.width+' slide '+(i+1)+' offscreen math '+JSON.stringify(widths));
         await page.screenshot({path:path.join(output,vp.width+'-slide-'+String(i+1).padStart(2,'0')+'.png'),fullPage:true});
       }
+      await page.selectOption('#jump','3');
+      await page.locator('[data-beta="plus"]').click();assert.equal(await page.locator('#beta-before-label').textContent(),'p');assert.equal(await page.locator('#beta-after-label').textContent(),'n');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁺');assert.equal(await page.locator('#beta-neutrino').textContent(),'νₑ');
+      await page.locator('[data-beta="minus"]').click();assert.equal(await page.locator('#beta-after-label').textContent(),'p');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁻');
+      await page.locator('#reset').click();assert.equal(await page.locator('[data-beta="minus"]').getAttribute('aria-pressed'),'true');
       await page.selectOption('#jump','8');
       for(let j=0;j<6;j++)await page.locator('#step').click();
       assert.equal(await page.locator('.slide.active .step.open').count(),6,'Deuterium stages all accessible');
@@ -103,6 +124,7 @@ console.log('Fy1 9.4 static source, number, three-goal and 70-minute checks: PAS
       assert.match(await page.locator('.slide.active .quiz .feedback').innerText(),/Rätt/,'Correct gamma choice verified');
       await page.selectOption('#jump','11');
       for(let j=0;j<3;j++)await page.locator('#step').click();
+      await verifyNuclearNotation(page,vp.width+' revealed uranium solution');
       assert.equal(await page.locator('.slide.active .step.open').count(),3,'Uranium stages all accessible');
       await page.screenshot({path:path.join(output,vp.width+'-uranium-all-steps.png'),fullPage:true});
       await page.selectOption('#jump','12');
