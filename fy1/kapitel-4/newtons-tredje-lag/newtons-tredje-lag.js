@@ -18,6 +18,7 @@
   });
   const firstScene = picture(scene({ id:'space-start', hidden:true }), 'Kim knuffar Robin mot dörren.');
   const pairModel = `<div class="panel chapter-model" id="pair-model">${scene({ id:'pair', hidden:true })}
+    <svg id="pair-accel-svg" viewBox="0 0 396 47" role="img" aria-label="Accelerationerna på Kim och Robin på en separat gemensam skala"><g id="pair-accelerations" hidden font-family="system-ui" font-size="13" fill="#173b48"><text x="48" y="17">a (Kim)</text><text x="270" y="17">a (Robin)</text><path id="pair-kim-a" stroke="#314b88" stroke-width="3" fill="none"/><path id="pair-robin-a" stroke="#314b88" stroke-width="3" fill="none"/></g></svg>
     <label for="pair-mass">Robins massa <span id="pair-mass-label">60</span> kg</label>
     <input id="pair-mass" type="range" min="40" max="120" step="20" value="60">
     <button class="primary" type="button" aria-expanded="false">Visa de två krafterna</button>
@@ -27,7 +28,7 @@
     <path d="M35 88H361" stroke="#69868e" stroke-dasharray="4 4" stroke-width="2"/>
     <rect x="45" y="62" width="104" height="51" rx="6" fill="#b9dce4" stroke="#08788b" stroke-width="2"/>
     <rect x="247" y="62" width="104" height="51" rx="6" fill="#edcebd" stroke="#ad531c" stroke-width="2"/>
-    <path d="M149 88h17l5-8 7 16 7-16 7 16 7-16 7 16 7-16 7 16 6-8h21" fill="none" stroke="#173b48" stroke-width="3"/>
+    <path d="M149 88h17l5-8 7 16 7-16 7 16 7-16 7 16 7-16 7 16 6-8H247" fill="none" stroke="#173b48" stroke-width="3"/>
     <g fill="#173b48" font-family="system-ui" font-size="17" text-anchor="middle"><text x="97" y="55">Sensor A</text><text x="299" y="55">Sensor B</text></g>
   </svg>`, 'Nollställ de båda sensorerna före dragningen.');
   const forceSamples = [[0,0],[1,0],[2,2],[3,3],[4,2],[5,0],[6,0]];
@@ -50,6 +51,10 @@
       model.querySelector('#pair-mass-label').textContent = robin;
       range.setAttribute('aria-valuetext', robin + ' kilogram');
       for (const arrow of arrows) arrow.toggleAttribute('hidden', !revealed);
+      model.querySelector('#pair-accelerations').toggleAttribute('hidden',!revealed);
+      const kimTip=123-45, robinTip=264+45*60/robin;
+      model.querySelector('#pair-kim-a').setAttribute('d','M123 33H'+kimTip+' m7-4 -7 4 7 4');
+      model.querySelector('#pair-robin-a').setAttribute('d','M264 33H'+robinTip+' m-7-4 7 4-7 4');
       button.setAttribute('aria-expanded', revealed);
       button.textContent = revealed ? 'Dölj de två krafterna' : 'Visa de två krafterna';
       output.textContent = revealed ? `Båda krafterna är 60 N. Kim accelererar 1 m/s² åt vänster. Robin accelererar ${decimal(60 / robin)} m/s² åt höger.` : '';
@@ -112,6 +117,7 @@
       {
         title:'Vems kraft är det?',
         label:'Rita på två kroppar',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-hand-table\" viewBox=\"0 0 396 166\" role=\"img\" aria-label=\"Hand trycker mot ett bord. Två avgränsade föremål med samma kontaktpunkt.\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"99\" y=\"24\" text-anchor=\"middle\">Handen</text><text x=\"294\" y=\"24\" text-anchor=\"middle\">Bordet</text><path d=\"M62 65v-17q0-12 9-12t9 11v9h47q9 0 9 10v12q0 12-10 12H76q-14 0-14-13Z\" fill=\"#eacbb3\" stroke=\"#173b48\" stroke-width=\"2\"/><path d=\"M29 91H169\" stroke=\"#69868e\" stroke-dasharray=\"5 4\" stroke-width=\"2\"/><rect x=\"223\" y=\"91\" width=\"142\" height=\"13\" fill=\"#dcecf0\" stroke=\"#173b48\"/><path d=\"M246 104v28 M342 104v28\" stroke=\"#173b48\" stroke-width=\"3\"/><circle cx=\"99\" cy=\"91\" r=\"4\" fill=\"#ad531c\"/><circle cx=\"294\" cy=\"91\" r=\"4\" fill=\"#ad531c\"/><text x=\"99\" y=\"151\" text-anchor=\"middle\" font-size=\"13\">Kraft på handen?</text><text x=\"294\" y=\"151\" text-anchor=\"middle\" font-size=\"13\">Kraft på bordet?</text></g></svg><figcaption>Rita en pil i varje figur från kontakten. Ange från vem och på vem.</figcaption></figure>",
         body:`<p>Tryck handen mot bordet. Rita handen och bordet i två separata figurer. Tänk på ordningen figur → givet → sökt → formel → svar när du förklarar.</p>
           ${question('Vilken kropp påverkas av handens kraft? Var ritar du motkraften? Jämför med två krafter som balanserar varandra på en stillastående bok.')}`,
         steps:['<p>Handen trycker ned på bordet. Bordet trycker upp på handen. På boken verkar tyngdkraften och bordets normalkraft, men motkraften till normalkraften är bokens nedåtriktade kontaktkraft på bordet.</p>']
@@ -119,6 +125,7 @@
       {
         title:'Vad händer när du tar stöd?',
         label:'Elevernas tur',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-wall-swim\" viewBox=\"0 0 396 166\" role=\"img\" aria-label=\"Simmare och person på rullskridskor vid en vägg\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 86Q35 79 53 86T89 86T125 86T161 86T197 86\" stroke=\"#08788b\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"65\" r=\"10\" fill=\"#eacbb3\" stroke=\"#173b48\"/><path d=\"M135 76l-53 13-30-13m62 9-5 24-25 8\" stroke=\"#173b48\" stroke-width=\"5\" fill=\"none\"/><path d=\"M354 28V129\" stroke=\"#173b48\" stroke-width=\"5\"/><circle cx=\"284\" cy=\"53\" r=\"10\" fill=\"#eacbb3\" stroke=\"#173b48\"/><path d=\"M284 64v28l-13 25m13-25 14 25m-14-43 70 4\" stroke=\"#173b48\" stroke-width=\"4\" fill=\"none\"/><path d=\"M257 122h26m10 0h26\" stroke=\"#08788b\" stroke-width=\"6\"/><circle cx=\"262\" cy=\"128\" r=\"3\" fill=\"#173b48\"/><circle cx=\"278\" cy=\"128\" r=\"3\" fill=\"#173b48\"/><circle cx=\"298\" cy=\"128\" r=\"3\" fill=\"#173b48\"/><circle cx=\"314\" cy=\"128\" r=\"3\" fill=\"#173b48\"/><text x=\"99\" y=\"153\" text-anchor=\"middle\">Vatten / simmare</text><text x=\"294\" y=\"153\" text-anchor=\"middle\">Vägg / person</text></g></svg><figcaption>Markera kraftparet. Vilken kraft verkar på den som ska röra sig?</figcaption></figure>",
         body:`<p>Välj ett exempel: en simmare tar ett simtag eller någon som står på rullskridskor knuffar mot en vägg. Tänk dig situationen och rita kraftparet.</p>
           ${question('Beskriv båda krafterna med orden från och på. Vilken kraft ändrar personens rörelse? Förklara för en kamrat med den andra situationen.')}`,
         steps:['<p>Simmaren trycker vatten bakåt och vattnet verkar framåt på simmaren. Personen på rullskridskor trycker på väggen. Väggens kraft på personen är riktad bort från väggen.</p>']
