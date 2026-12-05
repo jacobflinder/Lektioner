@@ -41,7 +41,7 @@ async function shot(page,viewport,name) {
         const dimension=page.locator('#dimension-model');
         for(const [shape,label,count,answer] of [['length','1 dm',9,/10 cm$/],['area','1 dm²',18,/100 cm²$/],['volume','1 dm³',54,/1 000 cm³$/]]){
           await dimension.locator('[data-shape="'+shape+'"]').click();
-          assert.equal(await dimension.locator('svg text').innerText(),label);
+          assert.equal(await dimension.locator('svg text').textContent(),label);
           assert.equal(await dimension.locator('#dimension-grid line').count(),count);
           assert.equal(await dimension.locator('output').innerText(),'');
           await dimension.locator('[data-check-dimension]').click();
@@ -49,7 +49,7 @@ async function shot(page,viewport,name) {
           await shot(page,viewport,'dimension-'+shape);
         }
         await page.locator('#reset').click();
-        assert.equal(await dimension.locator('svg text').innerText(),'1 dm');
+        assert.equal(await dimension.locator('svg text').textContent(),'1 dm');
         assert.equal(await dimension.locator('output').innerText(),'');
 
         await open('densitet');
