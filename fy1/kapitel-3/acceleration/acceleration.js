@@ -27,7 +27,7 @@
   function connect() {
     const model=document.querySelector('#fall-model');
     const range=model.querySelector('input'), button=model.querySelector('button'), result=model.querySelector('output');
-    const line=model.querySelector('line'), point=model.querySelector('circle');
+    const line=model.querySelector('#fall-graph-line'), point=model.querySelector('#fall-graph-point');
     let shown=false;
     function update() {
       const t=Number(range.value), velocity=9.82*t, distance=9.82*t*t/2;
