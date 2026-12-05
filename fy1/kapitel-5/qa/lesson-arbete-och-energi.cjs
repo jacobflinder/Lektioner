@@ -5,6 +5,37 @@ lesson({
   chapter:'kapitel-5', slug:'arbete-och-energi', date:'2026-05-19', pages:10,
   exercises:'501–514', bookPages:'s. 167', courseLink:true, labels:[/502–504/, /507–512/, /513–514/],
   async check({page, slide, go, shot}) {
+    await go(3);
+
+    const pullModel=slide.locator('#work-drag'), slider=pullModel.getByRole('slider'), reveal=pullModel.getByRole('button',{name:'Visa beräkningen'});
+    const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+    const value=async(key,attr)=>Number(await pullModel.locator('#work-drag-'+key).getAttribute(attr));
+    assert.equal(await slider.inputValue(),'30');
+    for(const angle of [0,30,45,60,90]){
+      await slider.fill(String(angle));
+      const cos=angle===90?0:Math.cos(angle*Math.PI/180),sin=angle===0?0:Math.sin(angle*Math.PI/180);
+      near(await value('force','x2'),120+112*cos);
+      near(await value('force','y2'),145-112*sin);
+      near(Math.hypot((await value('force','x2'))-120,(await value('force','y2'))-145),112);
+      near(await value('horizontal','x2'),120+112*cos);
+      near(await value('vertical','y2'),145-112*sin);
+      near(await value('bar-x','width'),205*cos);
+      near(await value('bar-y','width'),205*sin);
+      near(await value('bar-work','width'),205*cos);
+      assert.equal(await pullModel.locator('#work-drag-horizontal').isHidden(),angle===90);
+      assert.equal(await pullModel.locator('#work-drag-vertical').isHidden(),angle===0);
+      assert.equal(await pullModel.locator('output').innerText(),'');
+      await reveal.click();
+      const result=await pullModel.locator('output').innerText();
+      const expected=Number((150*cos).toFixed(2)).toLocaleString('sv-SE',{maximumFractionDigits:2});
+      assert.ok(result.includes('J ≈ '+expected+' J'),result);
+      await shot('dragvinkel-'+angle);
+    }
+    await page.locator('#reset').click();
+    assert.equal(await slider.inputValue(),'30');
+    assert.equal(await pullModel.locator('output').innerText(),'');
+    assert.equal(await reveal.getAttribute('aria-expanded'),'false');
+
     await go(4);
     const model=slide.locator('#work-model'), area=model.locator('#work-area');
     const show=model.getByRole('button',{name:'Visa arean och arbetet'});
