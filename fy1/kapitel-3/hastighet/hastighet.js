@@ -10,7 +10,7 @@
     <title id="turn-title">Från start tre meter åt höger och därefter fyra meter upp, i rät vinkel. Streckad diagonal från start till mål.</title>
     <defs><marker id="turn-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#08788b"/></marker></defs>
     <path d="M86 200H206V40" fill="none" stroke="#08788b" stroke-width="4" marker-end="url(#turn-arrow)"/>
-    <path d="M86 200L206 40" fill="none" stroke="#984c18" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M86 200L206 40" fill="none" stroke="#984c18" stroke-width="3" stroke-dasharray="6 5"/><path d="M193 46L206 40L204 54" fill="none" stroke="#984c18" stroke-width="3"/>
     <path d="M190 200v-16h16" fill="none" stroke="#173b48" stroke-width="2"/>
     <g fill="#173b48" font-family="system-ui" font-size="16"><text x="50" y="221">Start</text><text x="219" y="43">Mål</text>
       <text x="131" y="225">3 m</text><text x="218" y="122">4 m</text><text x="127" y="111">c</text></g>
