@@ -68,3 +68,6 @@
   .book-reference-page strong{font-size:2rem}
   .step .reveal-step .math-block{font-size:1.09rem}
 }
+
+/* ResizeObserver sets the height to the actual model content, avoiding nested scrolling. */
+.sim-frame{min-height:0}

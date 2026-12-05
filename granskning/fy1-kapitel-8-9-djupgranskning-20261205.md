@@ -29,3 +29,9 @@ Referens för denna inventering: main `367653a3690eab1b764df75793a4b2f6cb115b14`
 - Lästa historiska källkartor för 9.3, 9.4, 9.8; inte en ny direkt kontroll av originalen. Befintliga browser-QA kompletteras med kontroll av faktisk renderad geometri i fyra storlekar. Befintliga testkrav bibehålls. Lokal Chromium-prototyp bekräftar stöd för vänsterindex, men är inte verifiering av lektionerna.
 - Kapitel 9:s översikt märker 9.8–9.9 som teknisk slutgranskning. Källkartornas historiska klarmarkering och faktisk nuvarande status måste särskiljas.
 - Fullständiga lektions- och modellversioner, samtliga bildnummer, fynd/åtgärder och skärmbilder ska loggas successivt; detta är en första avgränsad rättelse, inte fullständig granskning.
+
+## 9.6 – konkreta nya fynd och rättelser
+- Inbäddad GM-demo: skärmens vänsterkant varierar med tjockleken, men partiklar stoppades vid fast x=356. Stoppet följer nu faktisk skärmgeometri. Ingen skärm betyder full schematisk transmission, tjockleksreglaget är då inaktivt.
+- Modellens animering lämnade partiklar frusna på skärmen efter tio sekunder och återställning av lektionsbilden återställde inte iframe-modellen. Rättat, inklusive stopp vid bildbyte och dynamisk iframe-höjd. Förväntad kvalitativ modellrespons skiljs från faktiskt simulerade pulser.
+- Bild 3: ogiltig HTML med div i p i återkopplingen rättad. Bild 8: förtydligat att exponentiell dämpning avser primärstrålning utan bidrag från spridda fotoner. Inga givna tal, uppgifter eller lösningsled ändrade.
+- Ny egen 9.6-suite i befintliga workflow: fyra storlekar, alla 10 bilder, alla svarsalternativ, fulla lösningssteg, GM-förutsägelse, stopp, komplett körning, reset, bildbyte och screenshots. Testresultat och faktisk bildinspektion kvarstår. Historisk KALLKONTROLL läst; originalen inte återlästa.

@@ -1,0 +1,73 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const base=path.resolve(__dirname,'../stralning-moter-materia'),tag={textContent:''};
+vm.runInNewContext(fs.readFileSync(path.join(base,'stralning-moter-materia.js'),'utf8'),{document:{getElementById:()=>tag}});
+const data=JSON.parse(tag.textContent);
+assert.equal(data.pages.length,10);
+assert.equal(data.goals.length,3);
+assert.equal(data.pages[6].steps.length,3);
+assert.equal(data.pages[7].steps.length,4);
+for(let n=951;n<=961;n++)assert.ok(data.pages[8].body.includes(String(n)),'assigned task '+n);
+assert.ok(Math.abs(2e10*1.602e-19-3.204e-9)<1e-14);
+assert.ok(Math.abs(Math.exp(-.063*10)-.533)<.001);
+const model=fs.readFileSync(path.join(base,'demo.html'),'utf8');
+new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
+(async()=>{
+ const {chromium}=require('playwright'),browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const out=path.resolve(__dirname,'../../../fy1-qa-screenshots/stralning-moter-materia');fs.mkdirSync(out,{recursive:true});
+ try{for(const [width,height] of [[390,844],[768,1024],[1280,800],[1920,1080]]){
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8123/fy1/kapitel-9/stralning-moter-materia/',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('.slide').count(),10);
+  for(let i=0;i<10;i++){
+   await page.selectOption('#jump',String(i));
+   const metrics=await page.evaluate(()=>({w:document.documentElement.scrollWidth,v:innerWidth}));
+   assert.ok(metrics.w<=metrics.v+2,'horizontal overflow '+width+' slide '+(i+1));
+   if(i===5)await page.waitForFunction(()=>{const f=document.querySelector('.slide.active iframe');return f&&f.contentDocument?.body&&f.clientHeight>=f.contentDocument.body.getBoundingClientRect().height;});
+   await page.screenshot({path:path.join(out,width+'-slide-'+(i+1)+'.png'),fullPage:true});
+   const q=page.locator('.slide.active .quiz');
+   if(await q.count()){
+    const toggle=q.locator('.feedback-toggle');assert.ok(await toggle.isDisabled(),'thinking before choice');
+    for(let n=0;n<data.pages[i].quiz.options.length;n++){
+     await q.locator('[data-choice="'+n+'"]').click();
+     if((await toggle.innerText())!=='Dölj återkoppling')await toggle.click();
+     assert.equal(await q.locator('.feedback').innerText(),data.pages[i].quiz.explanations[n]);
+    }
+    await page.locator('#reset').click();assert.ok(await toggle.isDisabled());
+   }
+   if(i===6||i===7){
+    for(let j=0;j<data.pages[i].steps.length;j++)await page.locator('#step').click();
+    assert.equal(await page.locator('.slide.active .step.open').count(),data.pages[i].steps.length);
+    assert.deepEqual(await page.locator('.slide.active .math-block:visible').evaluateAll(a=>a.filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>e.textContent)),[]);
+    await page.screenshot({path:path.join(out,width+'-solution-'+(i+1)+'.png'),fullPage:true});
+    await page.locator('#reset').click();assert.equal(await page.locator('.slide.active .step.open').count(),0);
+   }
+  }
+  await page.selectOption('#jump','5');const frame=page.frameLocator('.slide.active iframe');
+  assert.ok(await frame.locator('#run').isDisabled());
+  await frame.locator('[data-mat="none"]').click();assert.ok(await frame.locator('#thick').isDisabled());assert.ok(await frame.locator('#shield').isHidden());
+  await frame.locator('[data-mat="paper"]').click();assert.ok(await frame.locator('#thick').isEnabled());
+  for(const rad of ['alpha','beta','gamma']){
+   await frame.locator('[data-rad="'+rad+'"]').click();assert.ok(await frame.locator('#run').isDisabled());
+   await frame.locator('[data-pred="less"]').click();assert.ok(await frame.locator('#run').isEnabled());
+   await frame.locator('#run').click();assert.ok(await frame.locator('#stop').isEnabled());
+   await frame.locator('#stop').click();assert.ok(await frame.locator('#stop').isDisabled());
+  }
+  await frame.locator('[data-rad="gamma"]').click();await frame.locator('[data-mat="lead"]').click();
+  await frame.locator('[data-pred="less"]').click();await frame.locator('#run').click();
+  await frame.locator('#run').filter({hasText:'Kör igen'}).waitFor({timeout:30000});
+  assert.equal(await frame.locator('#time').innerText(),'10,0 s');
+  assert.equal(await frame.locator('#passlabel').innerText(),'Delvis');
+  assert.ok(Number(await frame.locator('#count').innerText())>=Number(await frame.locator('#back').innerText()));
+  assert.equal(await frame.locator('#particles circle').count(),0,'no frozen particles after experiment');
+  await page.screenshot({path:path.join(out,width+'-gm-complete.png'),fullPage:true});
+  await page.locator('#reset').click();assert.equal(await frame.locator('#count').innerText(),'0');assert.ok(await frame.locator('#run').isDisabled());
+  await frame.locator('[data-pred="less"]').click();await frame.locator('#run').click();
+  await page.selectOption('#jump','6');await page.selectOption('#jump','5');
+  assert.ok(await frame.locator('#run').isDisabled(),'navigation resets model');
+  assert.equal(await frame.locator('#time').innerText(),'0,0 s');
+  assert.deepEqual(errors,[],'no JS errors');
+  await page.close();
+ }}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
