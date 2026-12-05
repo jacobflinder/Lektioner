@@ -47,6 +47,13 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
   await page.selectOption('#jump','7');
   const att=page.locator('.slide.active .attenuation-model');
   assert.ok(await att.locator('#att-feedback').isVisible(),'graph visible immediately');
+  if(width>=1180){
+   await page.evaluate(()=>window.scrollTo(0,0));
+   for(const selector of ['#att-x','.att-beam','.att-graph']){
+    const box=await att.locator(selector).boundingBox();
+    assert.ok(box&&box.y>=0&&box.y+box.height<=height+2,'attenuation visible without scrolling '+width+' '+selector+' '+JSON.stringify(box));
+   }
+  }
   assert.ok(await att.locator('#att-result').isHidden(),'exact numerical answer hidden');
   for(const x of [0,10,20,30]){
    await att.locator('#att-x').fill(String(x));
