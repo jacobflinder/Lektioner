@@ -23,7 +23,8 @@
     ${diagram({
       id: 'crate', title: 'Horisontella krafter på en låda i filmens mätfall',
       backdrop: `<path d="M37 142H359" stroke="#69868e" stroke-width="2"/>${rect(165, 82, 66, 60, 'rx="5" fill="#d9e8ed"')}`,
-      height: 190,
+      height: 224,
+      extra: '<g id="crate-acceleration" hidden><path id="crate-a-arrow" fill="none" stroke="#314b88" stroke-width="3"/><text id="crate-a-text" x="30" y="212" font-family="system-ui" font-size="14" fill="#173b48"></text></g>',
       vectors: [
         { to: [275, 111], label: 'Tryck', at: [247, 80], name: 'push' },
         { to: [125, 111], label: 'Friktion', at: [48, 80], kind: 'opposing', name: 'friction' },
@@ -96,6 +97,10 @@
       frictionArrow.querySelector('text').textContent = current.friction + ' N';
       resultant.querySelector('line').setAttribute('x2', 198 + net * scale);
       resultant.toggleAttribute('hidden', !shown || net === 0);
+      const accel=net/current.mass, group=model.querySelector('#crate-acceleration'), tip=214+42*accel;
+      group.toggleAttribute('hidden',!shown);
+      model.querySelector('#crate-a-arrow').setAttribute('d',accel===0?'':'M214 207H'+tip+' m-7-4 7 4-7 4');
+      model.querySelector('#crate-a-text').textContent='a = '+decimal(accel)+' m/s²';
       result.textContent = shown ? `Fᵣₑₛ = ${current.push} − ${current.friction} = ${net} N. a = ${net} N / ${current.mass} kg ≈ ${decimal(net / current.mass)} m/s².` : '';
       button.textContent = shown ? 'Dölj resultant och acceleration' : 'Visa resultant och acceleration';
       button.setAttribute('aria-expanded', shown);
@@ -156,6 +161,7 @@
       {
         title: 'Kraftlagen',
         label: 'Sätt ord på sambandet',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-roundabout\" viewBox=\"0 0 396 198\" role=\"img\" aria-label=\"Bil på en cirkelbana sedd uppifrån. Hastigheten har olika riktning vid två punkter.\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"190\" cy=\"106\" r=\"72\" stroke=\"#69868e\" stroke-width=\"21\" fill=\"none\"/><circle cx=\"190\" cy=\"106\" r=\"72\" stroke=\"white\" stroke-width=\"1.4\" stroke-dasharray=\"6 5\" fill=\"none\"/><circle cx=\"190\" cy=\"106\" r=\"3\" fill=\"#173b48\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"176\" y=\"23\" width=\"28\" height=\"21\" rx=\"3\" fill=\"#08788b\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"251\" y=\"92\" width=\"21\" height=\"28\" rx=\"3\" fill=\"#08788b\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M207 34L265 34 M258.0574465625788 37.97504110274989L265 34L258.0574465625788 30.024958897250105\" stroke=\"#ad531c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M262 123L262 181 M258.0249588972501 174.0574465625788L262 181L265.9750411027499 174.0574465625788\" stroke=\"#ad531c\" stroke-width=\"3\" fill=\"none\"/><text x=\"271\" y=\"29\" >v</text><text x=\"274\" y=\"177\" >v</text><text x=\"190\" y=\"101\" text-anchor=\"middle\" font-size=\"13\">Centrum</text></g></svg><figcaption>Samma fart, två olika hastighetsriktningar. Rita accelerationen själv.</figcaption></figure>",
         body: `<p>Newtons andra lag, kraftlagen, kopplar kraftresultanten till föremålets massa och acceleration. Accelerationen har samma riktning som kraftresultanten. En kraft kan ändra farten, riktningen eller båda.</p>
           ${law}${solveA}${eq(q(1, N), q(1, u('kg') + o('·') + acceleration))}
           <p>Tyngdkraften nära jorden är Fg = mg, där g ≈ 9,82 m/s². På ett plant bord utan vertikal acceleration balanserar normalkraften tyngdkraften.</p>
