@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+
+lesson({
+  chapter:'kapitel-5',slug:'extra-ovning-energi',date:'2026-06-02',pages:8,
+  exercises:'501–532',bookPages:'s. 167, 174 och 179',courseLink:true,labels:[/506, 510/,/515–518/,/525–532/],
+  bookRequirement:'tidigare tilldelade uppgifterna',
+  async check({page,slide,go,shot}) {
+    await go(2);
+    const ramps = slide.locator('#review-ramps'), show = ramps.getByRole('button',{name:'Visa kraft och arbete'});
+    const arrow = ramps.locator('#ramp-force');
+    assert(await arrow.isHidden());
+    await show.click();
+    assert.match(await ramps.locator('output').innerText(),/30 N.*120 J/);
+    await ramps.getByRole('combobox').selectOption('short');
+    assert(await arrow.isHidden());
+    await show.click();
+    assert.match(await ramps.locator('output').innerText(),/60 N.*120 J/);
+    await shot('kort-ramp');
+
+    await go(3);
+    const spring = slide.locator('#extra-spring');
+    await spring.getByRole('button',{name:'Markera arbetet i grafen'}).click();
+    assert.match(await spring.locator('output').innerText(),/0,5 J/);
+    await spring.getByRole('slider').fill('20');
+    await spring.getByRole('button',{name:'Markera arbetet i grafen'}).click();
+    assert.match(await spring.locator('output').innerText(),/2 J/);
+    await shot('dubblerad-fjaderforlangning');
+
+    await go(4);
+    const pendulum = slide.locator('#review-pendulum'), slider = pendulum.getByRole('slider');
+    const reveal = pendulum.getByRole('button',{name:'Visa energistaplarna'});
+    await reveal.click();
+    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 100 %.*Rörelseenergi 0 %/);
+    await slider.fill('0');
+    await reveal.click();
+    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 0 %.*Rörelseenergi 100 %/);
+    assert.equal(await pendulum.locator('#pendulum-bob').getAttribute('cy'),'165');
+    await shot('pendel-i-botten');
+    await slider.fill('45');
+    await reveal.click();
+    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 100 %.*Rörelseenergi 0 %/);
+    await page.locator('#reset').click();
+    assert.equal(await slider.inputValue(),'-45');
+  }
+});
