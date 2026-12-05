@@ -14,6 +14,9 @@ button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:.9rem;color:#3659
 #result{display:none}.feedback{padding:13px;background:#edf7f1;border-left:4px solid #378c66;border-radius:11px;margin:10px 0}
 @media(max-width:720px){.layout{grid-template-columns:1fr}body{padding:8px}.card{padding:12px}.diagram{max-height:220px}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+
+/* At projection widths, keep the silhouette and both live scales in one row. */
+@media(min-width:900px){main{max-width:1200px}.layout{grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:12px}.card{padding:12px}.layout>section:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-items:start;gap:8px 12px}.layout>section:last-child>h2,.layout>section:last-child>#result,.layout>section:last-child>#blind{grid-column:1/-1}.layout>section:last-child>.diagram{grid-column:1;max-height:none}.layout>section:last-child>#dose-scales{grid-column:2;margin-top:0!important}.layout>section:last-child>#dose-scales .note{margin:6px 0;padding:7px}.layout>section:last-child>#blind{margin:0}main>.note{margin:0 0 8px;padding:8px 12px}}
 </style></head><body><main><p class="note"><b>Idealiserad visualisering.</b> Vi anger redan absorberad dos till ett valt organ. Modellen visar beräkningen av ekvivalent och effektiv dos, inte hur strålningen når kroppen eller någon individuell riskprognos.</p>
 <div class="layout">
 <section class="card"><h2>1 · Välj samma absorberade dos, ändra två faktorer</h2>
