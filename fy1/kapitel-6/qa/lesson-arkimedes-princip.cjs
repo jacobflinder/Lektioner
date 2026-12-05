@@ -1,0 +1,27 @@
+const assert = require('node:assert/strict');
+const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+
+lesson({
+  chapter:'kapitel-6',slug:'arkimedes-princip',date:'2026-09-14',pages:10,exercises:'625–639',bookPages:'s. 218–219',courseLink:true,
+  labels:[/625, 626 a–b/,/632, 634–635/,/626 c, 627–629/],
+  async check({page,slide,go,shot}) {
+    await go(4);
+    const model=slide.locator('#immersion-model'), share=model.getByRole('slider');
+    const lift=model.locator('#immersion-force');
+    await share.fill('50');
+    assert(await lift.isHidden());
+    await model.getByRole('button',{name:'Visa lyftkraften och utslagen'}).click();
+    assert(await lift.isVisible());
+    assert.match(await model.locator('output').innerText(),/4,91 N.*9,82 N.*4,91 N/);
+    assert.equal(await model.locator('#immersion-block').getAttribute('y'),'104');
+    await share.fill('100');
+    assert.match(await model.locator('output').innerText(),/9,82 N.*4,91 N.*9,82 N/);
+    assert.equal(await model.locator('#immersion-block').getAttribute('y'),'130');
+    await shot('kula-och-vag');
+    await page.locator('#reset').click();
+    assert(await lift.isHidden());
+    assert.equal(await share.inputValue(),'0');
+    await go(8);
+    assert.match(await slide.innerText(),/604\. Arkimedes princip mm.*SOC-35909611/s);
+  }
+});
