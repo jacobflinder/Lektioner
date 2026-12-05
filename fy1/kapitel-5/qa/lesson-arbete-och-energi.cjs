@@ -28,7 +28,8 @@ lesson({
       await reveal.click();
       const result=await pullModel.locator('output').innerText();
       const expected=Number((150*cos).toFixed(2)).toLocaleString('sv-SE',{maximumFractionDigits:2});
-      assert.ok(result.includes('J ≈ '+expected+' J'),result);
+      assert.equal(await pullModel.locator('output math').count(),3);
+      assert.ok((await pullModel.locator('output math').last().textContent()).replace(/\s/g,'').endsWith('≈'+expected.replace(/\s/g,'')+'J'),result);
       await shot('dragvinkel-'+angle);
     }
     await page.locator('#reset').click();
