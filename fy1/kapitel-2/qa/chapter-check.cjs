@@ -130,7 +130,7 @@ function lesson({
       const schedule = await browser.newPage();
       try {
         assert((await schedule.goto(new URL('fy1/planering/', base).href)).ok());
-        const entry = schedule.locator('[data-date="' + date + '"]');
+        const entry = schedule.locator('article.lesson[data-date="' + date + '"]');
         assert.match(await entry.textContent(), new RegExp(exercises));
         assert.equal(await entry.locator('.building').count(), 0);
         const link = entry.locator('a[href="../' + chapter + '/' + slug + '/"]');
