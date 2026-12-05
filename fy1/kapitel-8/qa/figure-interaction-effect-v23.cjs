@@ -207,7 +207,18 @@ fs.mkdirSync(OUT,{recursive:true});
   const initial=await readBattery();
   check(initial.a===null&&initial.b===null&&initial.equations===0,'battery answer bars hidden before prediction');
   check(initial.volmeter&&initial.branch,'real voltmeter across R, no electrical short');
-  await change('emf',12);check((await readBattery()).a!==null&&(await readBattery()).equations===0,'voltage division responds before calculation');await battery().locator('.reset-model').click();
+  await change('emf',12);check((await readBattery()).a!==null&&(await readBattery()).equations===0,'voltage division responds before calculation');
+  for(const [emf,r,R] of [[6,1,5],[12,.5,1],[12,3,1],[2,3,10]]){
+   await change('emf',emf);await change('r',r);await change('R',R);
+   const I=emf/(r+R), expected={input:emf*I,internal:r*I*I,external:R*I*I};
+   for(const [id,P] of Object.entries(expected)){
+    const bar=battery().locator('[data-energy-flow="'+id+'"]');
+    check(Math.abs(Number(await bar.getAttribute('width'))-360*P/96)<1e-8,'live energy conversion '+id);
+   }
+   check(Math.abs(expected.input-expected.internal-expected.external)<1e-8,'energy conservation');
+   check((await readBattery()).equations===0,'exact calculation remains hidden');
+  }
+  await battery().locator('.reset-model').click();
   await battery().locator('.reveal-model').click();
   for(const [emf,r,R] of [[6,1,5],[6,1,2],[2,.5,1],[12,3,10],[12,.5,1]]){
    await change('emf',emf);await change('r',r);await change('R',R);

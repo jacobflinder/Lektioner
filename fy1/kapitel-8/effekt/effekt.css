@@ -57,3 +57,5 @@
  .effect-math-stack{gap:20px}
  .effect-equation math,.effect-model .model-result .effect-model-equation math{font-size:1.05rem}
 }
+
+.effect-model .energy-flow{margin:12px 0;padding:12px;border:1px solid #c8dce2;border-radius:12px;background:#f3f9fa}.effect-model .energy-flow[hidden]{display:none!important}.effect-model .energy-flow h3{margin:0 0 6px;font-size:1.05rem}.effect-model .energy-flow svg{display:block;width:100%;height:auto;max-width:550px;margin:auto}
