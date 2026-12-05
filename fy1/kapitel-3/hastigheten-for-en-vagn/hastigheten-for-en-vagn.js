@@ -28,6 +28,9 @@
       <circle id="cart-after" r="6" fill="#ad531c" stroke="white" stroke-width="2" hidden="hidden"/>`
   });
   const model = `<div class="panel chapter-model" id="cart-interval">${sample.svg}
+    <svg id="cart-interval-track" viewBox="0 0 408 84" role="img" aria-label="Samma bana med två mätpositioner runt 60 centimeter">
+<g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 40H378 M204 11V45" stroke="#173b48" stroke-width="2"/><path d="M30 34v12 M378 34v12" stroke="#173b48" stroke-width="2"/><text x="30" y="61" text-anchor="middle">0</text><text x="204" y="61" text-anchor="middle">60</text><text x="378" y="61" text-anchor="middle">120 cm</text>
+<g id="cart-interval-before" hidden><circle cy="40" r="6" fill="#a6541e" stroke="white" stroke-width="2"/><text y="20" text-anchor="middle">s₁</text></g><g id="cart-interval-after" hidden><circle cy="40" r="6" fill="#08788b" stroke="white" stroke-width="2"/><text y="20" text-anchor="middle">s₂</text></g></g></svg>
     <label for="cart-width">Intervall runt passagen</label>
     <select id="cart-width"><option value="0.8">0,2–1,8 s</option><option value="0.4">0,6–1,4 s</option><option value="0.2">0,8–1,2 s</option><option value="0.1">0,9–1,1 s</option></select>
     <button class="primary" type="button" aria-expanded="false">Visa mätpunkterna</button>
@@ -56,6 +59,7 @@
         line.setAttribute('y' + (i + 1), y);
       });
       line.toggleAttribute('hidden', !revealed);
+      ['before','after'].forEach((key,i)=>{const point=panel.querySelector('#cart-interval-'+key);point.toggleAttribute('hidden',!revealed);point.setAttribute('transform','translate('+(30+348*[before,after][i]/1.2)+' 0)');});
       button.setAttribute('aria-expanded', revealed);
       button.textContent = revealed ? 'Dölj mätpunkterna' : 'Visa mätpunkterna';
       result.textContent = revealed
