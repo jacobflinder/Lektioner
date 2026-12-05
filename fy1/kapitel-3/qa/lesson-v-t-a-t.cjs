@@ -7,8 +7,11 @@ lesson({
   async check({ page, slide, go, shot }) {
     await go(2);
     assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
+    assert(await slide.locator('#vt-ramp-setup svg').isVisible());
+    assert(await slide.locator('.step svg').isHidden());
+    await shot('vagnens-bana');
     await page.locator('#step').click();
-    assert(await slide.locator('svg').isVisible());
+    assert(await slide.locator('.step.open svg').isVisible());
     await go(5);
     for(let i=0;i<3;i++) await page.locator('#step').click();
     assert.match(await slide.innerText(), /12.*24.*36/s);
@@ -20,17 +23,23 @@ lesson({
     const area=model.locator('#vt-area'), secondArea=model.locator('#at-area');
     assert(await area.isHidden());
     assert(await secondArea.isHidden());
+    const cart=model.locator('#linked-track-cart');
+    assert(await cart.isHidden());
     await model.getByRole('button',{name:'Visa de två areorna'}).click();
     assert(await area.isVisible());
     assert(await secondArea.isVisible());
     assert.match(await model.locator('output').innerText(), /12 m.*6 m\/s/);
+    assert(await cart.isVisible());
+    assert.equal(await cart.getAttribute('transform'),'translate(146 0)');
     const firstArea=await area.getAttribute('points');
     await model.getByRole('slider').fill('4');
     assert.notEqual(await area.getAttribute('points'),firstArea);
     assert.match(await model.locator('output').innerText(), /36 m.*12 m\/s/);
+    assert.equal(await cart.getAttribute('transform'),'translate(378 0)');
     await shot('bada-areorna');
     await page.locator('#reset').click();
     assert(await area.isHidden());
     assert.equal(await model.getByRole('slider').inputValue(),'2');
+    assert(await cart.isHidden());
   }
 });
