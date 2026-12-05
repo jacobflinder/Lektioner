@@ -10,12 +10,12 @@
     backdrop: `<path d="M40 143H354" stroke="#69868e" stroke-width="2"/>${rect(162, 86, 72, 57, 'rx="5" fill="#d9e8ed"')}`,
     vectors: [
       { to: [198, 187], label: 'Tyngdkraft Fg', at: [208, 187] },
-      { from: [198, 143], to: [198, 67], label: 'Normalkraft FN', at: [208, 67] },
+      { from: [210, 143], to: [210, 67], label: 'Normalkraft FN', at: [220, 67] },
       { to: [306, 111], label: 'Dragkraft', at: [260, 100], name: 'pull', hidden: true },
       { to: [90, 111], label: 'Friktion', at: [90, 100], kind: 'opposing', name: 'drag', hidden: true }
     ]
   });
-  const blockModel = `<div class="panel chapter-model" id="block-model">${blockDiagram}
+  const blockModel = `<div class="panel chapter-model" id="block-model">${blockDiagram}<small>De lodräta pilarna är förskjutna något i sidled för att båda ska synas. De verkar längs samma lodlinje i modellen.</small>
     <svg id="block-motion-track" viewBox="0 0 396 70" role="img" aria-label="Lägen med lika långa tidsintervall i en schematisk rörelsemodell" style="display:block;width:100%;height:auto"><g fill="#173b48" font-family="system-ui,sans-serif" font-size="15" stroke-linecap="round" stroke-linejoin="round"><path d="M26 35L370 35" stroke="#9ab4be" stroke-width="1.5" fill="none" /><g id="block-motion-dots" hidden></g><text x="198" y="61" text-anchor="middle" font-size="13">Lika långa tidsintervall</text></g></svg>
     <label for="block-state">Klossens situation</label>
     <select id="block-state">
@@ -75,7 +75,7 @@
       drag.toggleAttribute('hidden', !shown || select.value === 'rest');
       const dots=model.querySelector('#block-motion-dots');
       const positions={rest:[62],steady:[62,132,202,272],released:[62,152,214,248]}[select.value];
-      dots.innerHTML=positions.map((x,i)=>'<circle cx="'+x+'" cy="35" r="6" fill="#08788b" stroke="#173b48"/><text x="'+x+'" y="19" text-anchor="middle" font-size="12">'+(i===0?'0':i)+'</text>').join('');
+      dots.innerHTML=positions.map((x,i)=>'<circle cx="'+x+'" cy="35" r="6" fill="#08788b" stroke="#173b48"/><text x="'+x+'" y="19" text-anchor="middle" font-size="12">'+(select.value==='rest'?'0–3':i)+'</text>').join('');
       dots.toggleAttribute('hidden',!shown);
       output.textContent = shown ? feedback[select.value] : '';
       button.textContent = shown ? 'Dölj horisontella krafter' : 'Visa horisontella krafter';
