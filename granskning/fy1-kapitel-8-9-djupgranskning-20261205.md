@@ -44,3 +44,6 @@ Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder
 
 ## 9.2 och 9.5 – ytterligare konkret visuell respons
 9.2: efter teorin om fotonenergi, ny våglängdsmodell med våg på fast rumsskala, frekvens- och energistapel, gemensamt fysikaliskt tillstånd; värden separat. 9.5: befintliga tärningskast visas även direkt som observerade punkter i samma graf som förväntad sönderfallskurva, reset rensar utfallet. Inga nya lektionsbilder, inga ursprungliga uppgifter eller lösningssteg borttagna. 9.1 och 9.3:s befintliga valknappar ger redan direkt visuell respons i koden, men fullständig QA återstår. Ändringarna är inte slutverifierade.
+
+## 9.1, 9.3, 9.7, 9.9 – riktade visuella rättelser
+9.1 kvarkarnas färger följer vald proton/neutron. 9.3 vald energiövergång markeras direkt i båda figurerna. 9.7 tidigare normaliserade dosstaplar döljer ändringar av absorberad dos och strålslag; två fasta märkta skalor (0–100 mSv respektive 0–12 mSv) reagerar direkt och exakta beräkningar är dolda. Lektionsreset återställer dosmodellen. 9.9 vald doskurva betonas direkt medan återkoppling är dold. 9.5 tärningsgraf responsiv. Nya tester för visuella tillstånd. Fullständig original- och renderad bildkontroll återstår.

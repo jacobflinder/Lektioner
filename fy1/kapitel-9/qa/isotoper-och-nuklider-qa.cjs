@@ -140,11 +140,14 @@ console.log('Fy1 9.3 static, source and numerical controls: PASS');
     if(vp.width===390){assert.equal(await page.locator('.slide.active .mobile-level-svg:visible').count(),1,'mobile diagram visible');}
     else{assert.equal(await page.locator('.slide.active .mobile-level-svg:visible').count(),0,'desktop uses full-size diagram');}
     await page.locator('[data-transition="B"]').click();
+    assert.equal(await page.locator('.level-svg:visible [data-arrow-transition="B"][data-selected="true"]').count(),1,'chosen B is highlighted in the visible diagram');
     assert.match(await page.locator('.transition-feedback').innerText(),/150 keV/);
     await page.locator('[data-transition="C"]').click();
+    assert.equal(await page.locator('.level-svg:visible [data-arrow-transition="C"][data-selected="true"]').count(),1,'chosen C is highlighted');
     assert.match(await page.locator('.transition-feedback').innerText(),/50 keV/);
     await page.locator('#reset').click();
     assert.match(await page.locator('.transition-feedback').innerText(),/Förutsäg energiskillnaden/);
+    assert.equal(await page.locator('[data-arrow-transition][data-selected="true"]').count(),0,'reset removes highlight');
     await page.screenshot({path:path.join(out,vp.width+'-gamma-levels.png'),fullPage:true});
     await page.selectOption('#jump','7');
     for(let i=0;i<4;i++)await page.locator('#step').click();

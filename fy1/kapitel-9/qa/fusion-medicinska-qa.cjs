@@ -117,6 +117,7 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
         for(const method of ['electron','gamma','proton']){
          await dose.locator('#methods button[data-method="'+method+'"]').click();
          assert.ok(await dose.locator('#feedback').isHidden(),'no dose feedback before reveal '+scenario+'/'+method);
+         assert.match(await dose.locator('#'+method).getAttribute('class'),/chosen/,'selected curve immediately emphasized');
          await dose.locator('#run').click();
          assert.ok(await dose.locator('#feedback').isVisible(),'dose feedback '+scenario+'/'+method);
          assert.ok((await dose.locator('#feedback').innerText()).length>60,'specific dose explanation '+scenario+'/'+method);

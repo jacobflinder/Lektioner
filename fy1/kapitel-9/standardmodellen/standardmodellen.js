@@ -17,7 +17,7 @@ const diagram=`<div class="particle-box" aria-label="Bygg upp proton eller neutr
   <svg class="particle-diagram" viewBox="0 0 420 222" role="img" aria-label="Tre valenskvarkar i en partikel, förbundna schematiskt">
     <ellipse cx="210" cy="106" rx="178" ry="96" fill="#e2f2f6" stroke="#a9cfd8" stroke-width="3"/>
     <path d="M150 88 Q205 40 270 88 M150 92 Q138 150 205 170 M268 95 Q280 148 210 170" fill="none" stroke="#d29b58" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 7"/>
-    <circle cx="140" cy="75" r="39" fill="#0a7c93"/><circle cx="282" cy="75" r="39" fill="#0a7c93"/><circle cx="210" cy="172" r="39" fill="#b46b42"/>
+    <circle data-quark-fill="0" cx="140" cy="75" r="39" fill="#0a7c93"/><circle data-quark-fill="1" cx="282" cy="75" r="39" fill="#0a7c93"/><circle data-quark-fill="2" cx="210" cy="172" r="39" fill="#b46b42"/>
     <g font-family="system-ui" font-size="34" font-weight="800" text-anchor="middle" fill="white"><text x="140" y="87" id="quark-one">u</text><text x="282" y="87" id="quark-two">u</text><text x="210" y="184" id="quark-three">d</text></g>
   </svg>
   <div class="particle-result" id="particle-result" aria-live="polite"><strong>Räkna först själv.</strong><p>Välj därefter Proton eller Neutron för att kontrollera din laddningssumma.</p></div>
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const quarks=['quark-one','quark-two','quark-three'].map(id=>document.getElementById(id));
   const render=(proton,reveal)=>{
     root.querySelectorAll('button[data-particle]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.particle==='proton')===proton)));
-    (proton?['u','u','d']:['u','d','d']).forEach((q,i)=>quarks[i].textContent=q);
+    (proton?['u','u','d']:['u','d','d']).forEach((q,i)=>{quarks[i].textContent=q;root.querySelector('[data-quark-fill="'+i+'"]').setAttribute('fill',q==='u'?'#0a7c93':'#b46b42');});
     label.innerHTML=!reveal?'<strong>Räkna först själv.</strong><p>Välj därefter Proton eller Neutron för att kontrollera din laddningssumma.</p>':proton?'<strong>Proton: uud</strong>'+protonCharge:'<strong>Neutron: udd</strong>'+neutronCharge;
   };
   root.querySelectorAll('button[data-particle]').forEach(button=>button.addEventListener('click',()=>render(button.dataset.particle==='proton',true)));
