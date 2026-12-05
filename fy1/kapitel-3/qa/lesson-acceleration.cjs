@@ -5,6 +5,7 @@ lesson({
   chapter: 'kapitel-3', slug: 'acceleration', date: '2026-02-10', pages: 9,
   exercises: '329–341', bookPages: 's. 62', labels: [/329–333/, /329–333/, /334–335/],
   async check({ page, slide, go, shot }) {
+    await go(1);
     assert(await slide.locator('#fall-start svg').isVisible());
     await shot('slapp-fran-samma-hojd');
     await go(2);
