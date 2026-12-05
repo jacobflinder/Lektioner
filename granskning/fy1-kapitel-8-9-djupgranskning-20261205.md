@@ -1,0 +1,31 @@
+# Fy1 kapitel 8–9 – påbörjad ny djupgranskning 2026-12-05
+
+Referens för denna inventering: main `367653a3690eab1b764df75793a4b2f6cb115b14`. Tidigare publicering/källkontroller är inte nya slutgodkännanden. Direkt tillgång till originalmaterial och renderad lektions-QA återstår. Ingen annan kurs eller kapitel 2–7 ändras.
+
+## Lektionsregister (status vid inventering)
+
+| Lektion | HTML-blob vid inventering | Ny granskning |
+|---|---|---|
+| 8.1 Coulombs lag | f761f405112cf9328e0b12790fe5ea0017ad4e10 | Inventerad |
+| 8.2 Elektriska kretsar | b4d9f84ce007f9b138e9916bf296a71a7122f037 | Inventerad |
+| 8.3 Serie- och parallellkoppling | 8f83df3cba264ac6ad5595d525dcc5fa6cc94257 | Inventerad |
+| 8.4 Elektrisk effekt | 8865883d299cc961187a4401649d78ff61dcc020 | Inventerad |
+| 8.5 Elektriska fält | 1ddb39de753c5df5604ed30592a7bd21c3f14c66 | Inventerad |
+| 8.6 Potential | ae91fceb4e90a9daf8103d3ae759b6bcab7ff5c2 | Inventerad |
+| 9.1 Standardmodellen | 53b94d59ab0fc5719898e37727bfd5d5d32cdfa1 | Inventerad, första källkodsläsning |
+| 9.2 Elektromagnetisk strålning | e7c3cc5d1846574b41e71a9df6b5d6f016670997 | Inventerad, första källkodsläsning |
+| 9.3 Isotoper och nuklider | dba62e28e30f429f23d36358599d5381d8aaf705 | Notationsfel åtgärdas i utkast, QA återstår |
+| 9.4 Kärnreaktioner | 28464fbb60d893be61320c3e6993ce6706843dbe | Notationsfel åtgärdas i utkast, QA återstår |
+| 9.5 Aktivitet och halveringstid | 7cc5b895e0018fb279d69b0b6cac2c38f9e9c26b | Inventerad, första källkodsläsning |
+| 9.6 Strålning möter materia | 0ca77063f5c885ede03f6972f2403a527cbe5390 | Inventerad; separat komplett browser-QA behöver verifieras, saknas i aktuella workflow-listan |
+| 9.7 Stråldoser | 4b7a0a03a73887a5f9ef8225b1c58334ba61cfef | Inventerad, första källkodsläsning |
+| 9.8 Fusion och fission | a7f45277d5b625a32f1405ae8f02f401ad1e648d | Notationsfel åtgärdas i utkast, QA återstår |
+| 9.9 Medicinska metoder | e58276d64e5e4e982111cf5eb44aedfec9bfcd9a | Inventerad, första källkodsläsning |
+
+## Konkret fel i 9.3, 9.4 och 9.8
+- 9.3 bild 2: nuklidsymbolen X samt kol-14 i återkopplingen använde msubsup (högerplacerade index).
+- 9.4: gemensam nuc-helper använde msubsup för kärnreaktionerna. Masstal och atomnummer ska vara vänsterplacerade.
+- 9.8 bild 8: samma fel för D+D → He-3+n. Rättat med mmultiscripts/mprescripts, utan ändrade tal eller metod.
+- Lästa historiska källkartor för 9.3, 9.4, 9.8; inte en ny direkt kontroll av originalen. Befintliga browser-QA kompletteras med kontroll av faktisk renderad geometri i fyra storlekar. Befintliga testkrav bibehålls. Lokal Chromium-prototyp bekräftar stöd för vänsterindex, men är inte verifiering av lektionerna.
+- Kapitel 9:s översikt märker 9.8–9.9 som teknisk slutgranskning. Källkartornas historiska klarmarkering och faktisk nuvarande status måste särskiljas.
+- Fullständiga lektions- och modellversioner, samtliga bildnummer, fynd/åtgärder och skärmbilder ska loggas successivt; detta är en första avgränsad rättelse, inte fullständig granskning.

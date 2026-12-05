@@ -10,7 +10,7 @@
     : '<mtext>' + value + '</mtext>';
   const op = value => '<mo>' + value + '</mo>';
   const index = value => /^[-+−]?\d+$/.test(String(value)) ? mn(value) : mi(value);
-  const nuc = (sym, mass, charge) => '<msubsup><mi mathvariant="normal">' + sym + '</mi>' + index(charge) + index(mass) + '</msubsup>';
+  const nuc = (sym, mass, charge) => '<mmultiscripts><mi mathvariant="normal">' + sym + '</mi><mprescripts/>' + index(charge) + index(mass) + '</mmultiscripts>';
   const sub = (name, index) => '<msub>' + mi(name) + tx(index) + '</msub>';
   const power = (base, expo) => '<msup>' + base + mn(expo) + '</msup>';
   const f = (top, bottom) => '<mfrac><mrow>' + top + '</mrow><mrow>' + bottom + '</mrow></mfrac>';

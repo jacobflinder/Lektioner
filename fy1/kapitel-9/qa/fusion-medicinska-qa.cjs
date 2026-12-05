@@ -5,6 +5,21 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const base=path.resolve(__dirname,'..');
 function lesson(slug){const folder=path.join(base,slug);let raw='';const content=fs.readFileSync(path.join(folder,'lektion.js'),'utf8');vm.runInNewContext(content,{document:{getElementById:()=>({set textContent(v){raw=v}})}});return {folder,pages:JSON.parse(raw).pages}}
 const a=lesson('fusion-och-fission'),b=lesson('medicinska-metoder');
+assert.equal((a.pages[7].body.match(/<mprescripts\/>/g)||[]).length,4,'each fusion reactant/product uses left scripts');
+
+async function verifyNuclearNotation(page, context) {
+  const count=await page.locator('.slide.active mmultiscripts:visible').count();
+  const problems=await page.locator('.slide.active mmultiscripts:visible').evaluateAll(nodes=>nodes.flatMap(node=>{
+    const [base,marker,lower,upper]=node.children;
+    if(!base||marker?.localName!=='mprescripts'||!lower||!upper)return ['missing pre-scripts'];
+    const b=base.getBoundingClientRect(),l=lower.getBoundingClientRect(),u=upper.getBoundingClientRect();
+    const cy=r=>(r.top+r.bottom)/2;
+    return l.width>0&&u.width>0&&b.width>0&&l.right<=b.left+1&&u.right<=b.left+1&&cy(u)<cy(b)&&cy(l)>cy(b)?[]:[node.textContent];
+  }));
+  assert.deepEqual(problems,[],context+' actual nuclide index geometry');
+  return count;
+}
+
 assert.ok(b.pages.every(p=>!/verifierat teoristöd/.test([p.title,p.label,p.body].join(' '))),'Book-task instructions must not expose verification metadata');
 for(const [s,x] of [['9.8',a],['9.9',b]]){
  assert.equal(x.pages.length,s==='9.8'?10:11,s+' required slide count');
@@ -81,6 +96,8 @@ console.log('9.8/9.9 STATIC: valid pages, original fusion method, 25 verified nu
     for(let idx=0;idx<x.pages.length;idx++){
       await page.locator('#jump').selectOption(String(idx));
       if((slug==='fusion-och-fission'&&idx===7)){
+       assert.equal(await verifyNuclearNotation(page,width+' fusion equation'),4,'all four symbols have correct visible nuclide geometry');
+       await page.screenshot({path:path.join(dir,slug+'-'+width+'-nuclear-notation-before-reveal.png'),fullPage:true});
        for(let j=0;j<6;j++)await page.locator('#step').click();
        assert.equal(await page.locator('.slide.active .step.open').count(),6);
        const overflowing=await page.locator('.slide.active .step.open .math-block').evaluateAll(nodes=>nodes.map((e,i)=>({i,excess:e.scrollWidth-e.clientWidth})).filter(x=>x.excess>3));
