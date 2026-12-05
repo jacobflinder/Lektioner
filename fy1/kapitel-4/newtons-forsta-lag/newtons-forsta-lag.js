@@ -10,12 +10,13 @@
     backdrop: `<path d="M40 143H354" stroke="#69868e" stroke-width="2"/>${rect(162, 86, 72, 57, 'rx="5" fill="#d9e8ed"')}`,
     vectors: [
       { to: [198, 187], label: 'Tyngdkraft Fg', at: [208, 187] },
-      { to: [198, 35], label: 'Normalkraft FN', at: [208, 37] },
+      { from: [198, 143], to: [198, 67], label: 'Normalkraft FN', at: [208, 67] },
       { to: [306, 111], label: 'Dragkraft', at: [260, 100], name: 'pull', hidden: true },
       { to: [90, 111], label: 'Friktion', at: [90, 100], kind: 'opposing', name: 'drag', hidden: true }
     ]
   });
   const blockModel = `<div class="panel chapter-model" id="block-model">${blockDiagram}
+    <svg id="block-motion-track" viewBox="0 0 396 70" role="img" aria-label="Lägen med lika långa tidsintervall i en schematisk rörelsemodell" style="display:block;width:100%;height:auto"><g fill="#173b48" font-family="system-ui,sans-serif" font-size="15" stroke-linecap="round" stroke-linejoin="round"><path d="M26 35L370 35" stroke="#9ab4be" stroke-width="1.5" fill="none" /><g id="block-motion-dots" hidden></g><text x="198" y="61" text-anchor="middle" font-size="13">Lika långa tidsintervall</text></g></svg>
     <label for="block-state">Klossens situation</label>
     <select id="block-state">
       <option value="rest">Stilla utan drag</option><option value="steady">Dras med konstant hastighet</option><option value="released">Glider efter att draget upphört</option>
@@ -72,6 +73,10 @@
     function update() {
       pull.toggleAttribute('hidden', !shown || select.value !== 'steady');
       drag.toggleAttribute('hidden', !shown || select.value === 'rest');
+      const dots=model.querySelector('#block-motion-dots');
+      const positions={rest:[62],steady:[62,132,202,272],released:[62,152,214,248]}[select.value];
+      dots.innerHTML=positions.map((x,i)=>'<circle cx="'+x+'" cy="35" r="6" fill="#08788b" stroke="#173b48"/><text x="'+x+'" y="19" text-anchor="middle" font-size="12">'+(i===0?'0':i)+'</text>').join('');
+      dots.toggleAttribute('hidden',!shown);
       output.textContent = shown ? feedback[select.value] : '';
       button.textContent = shown ? 'Dölj horisontella krafter' : 'Visa horisontella krafter';
       button.setAttribute('aria-expanded', shown);
@@ -114,6 +119,7 @@
       {
         title: 'Dra en kloss med dynamometern',
         label: 'Lärardemo och EPA',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-block-demo\" viewBox=\"0 0 396 150\" role=\"img\" aria-label=\"Träkloss med två olika undersidor, en extra vikt och en dynamometer som drar horisontellt\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 115L375 115\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"54\" y=\"75\" width=\"120\" height=\"40\" rx=\"3\" fill=\"#e4c69f\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"108\" width=\"120\" height=\"7\" rx=\"3\" fill=\"#a76c47\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"89\" y=\"42\" width=\"50\" height=\"33\" rx=\"3\" fill=\"#9eb1ba\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"114\" y=\"63\" text-anchor=\"middle\" font-size=\"13\">500 g</text><path d=\"M174 96L214 96\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"214\" y=\"83\" width=\"100\" height=\"26\" rx=\"3\" fill=\"#e7f2f4\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M225 85L225 98\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M239 85L239 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M253 85L253 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M267 85L267 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M281 85L281 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M295 85L295 98\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M314 96L367 96\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><text x=\"114\" y=\"132\" text-anchor=\"middle\">Läder / plexiglas</text><text x=\"264\" y=\"65\" text-anchor=\"middle\">Dynamometer</text><text x=\"114\" y=\"25\" text-anchor=\"middle\">Med / utan vikt</text></g></svg><figcaption>Dra längs bordet. Jämför samma yta med och utan vikt, och olika ytor vid samma massa.</figcaption></figure>",
         body: `<p>Ta fram träkloss med plexiglas- och lädersida, dynamometer och en vikt på 500 g. Dra horisontellt. Pröva vardera sidan med och utan vikten. Läs av dragkraften när klossen precis börjar röra sig.</p>
           ${question('Enskilt: rangordna de fyra fallen. Par: motivera vilka jämförelser som faktiskt isolerar ytan respektive massan. Alla: jämför era förutsägelser med de fyra avläsningarna.')}`,
         steps: ['<p>Jämför klossen med och utan vikt på samma yta. Jämför sedan läder och plexiglas med samma massa. I originalets försök behövdes ett större drag med läder nedåt och när en vikt lades på.</p>']
