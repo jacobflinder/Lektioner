@@ -15,7 +15,7 @@ async function shot(page,viewport,name) {
   const active=page.locator('.slide.active');
   const bad=await active.locator('svg:visible').evaluateAll(svgs=>svgs.filter(el=>{
     const r=el.getBoundingClientRect();
-    return r.left<0||r.right>innerWidth+1||r.width<=0||r.height<=0;
+    return r.left<0||r.right>innerWidth+1||r.width<=0||r.height<=0||(innerWidth>=1280&&r.bottom>innerHeight+1);
   }).length);
   assert.equal(bad,0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -37,6 +37,10 @@ async function shot(page,viewport,name) {
         assert(await page.locator('.light-route svg').isVisible());
         assert(!(await page.getByText('Ljuset hinner 30 km.').isVisible()));
         await shot(page,viewport,'ljuspuls');
+        await go(page,5);
+        assert(await page.locator('#physics-model-ball').isVisible());
+        assert.equal(await page.locator('.slide.active .step.open').count(),0);
+        await shot(page,viewport,'fysikens-modeller');
         await go(page,8);
         const dimension=page.locator('#dimension-model');
         for(const [shape,label,count,answer] of [['length','1 dm',9,/10 cm$/],['area','1 dm²',18,/100 cm²$/],['volume','1 dm³',54,/1 000 cm³$/]]){
