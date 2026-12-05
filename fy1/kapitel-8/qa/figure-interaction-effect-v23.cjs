@@ -175,7 +175,7 @@ fs.mkdirSync(OUT,{recursive:true});
    source.pages[5].quiz.correct===1,'five-step P=UI derivation and two original quiz answers');
   check(source.pages[5].body.includes('10 A')&&source.pages[5].body.includes('230 V')&&
    source.pages[5].body.includes('säkringsutlösning'),'10A mains-safety/overload caveat retained');
-  check(source.pages[9].body.includes('SOC-37285324'),'exact original Socrative code retained');
+  check(source.pages[9].body.includes('SOC-37285324')&&source.pages[9].body.includes('904b. Effekt i resistor'),'original Socrative activity number, name and code retained');
   check(source.pages[10].body.includes('839–850')&&source.pages[10].body.includes('298–299')&&
    source.pages[10].body.includes('294–297')&&source.pages[10].body.includes('gröna rutorna'),
    'book references, reading and homework preserved');

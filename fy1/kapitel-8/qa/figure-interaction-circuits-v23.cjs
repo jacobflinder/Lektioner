@@ -93,6 +93,8 @@ const sizes=[
    verify(lesson.pages[6].body.includes('812–828')&&lesson.pages[6].body.includes('814 → 819 → 822 → 824'),'original book exercises and priorities preserved');
    verify(lesson.pages[6].body.includes('270–278')&&lesson.pages[6].body.includes('gröna rutorna'),'reading and green reference boxes preserved');
    verify(lesson.pages[8].body.includes('phet.colorado.edu'),'original separate PhET activity preserved');
+   verify(['rörliga laddningsbärare','få lättrörliga laddningsbärare','ledningsförmågan kan påverkas','noll resistans under rätt villkor','Amperemeter','Voltmeter'].every(v=>lesson.pages[8].body.includes(v)),'all original reference explanations remain visible to the pupil');
+   verify(lesson.pages[6].body.includes('Alla uppgifter ska göras')&&lesson.pages[6].body.includes('blir läxa'),'all assigned exercises required');
    verify(!JSON.stringify(lesson.pages).includes('Socrative'),'no invented Socrative');
    verify(lesson.pages[6].time.includes('25'),'25 minute protected book work preserved');
 
