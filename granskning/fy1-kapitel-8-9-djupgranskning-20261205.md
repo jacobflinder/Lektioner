@@ -35,3 +35,6 @@ Referens för denna inventering: main `367653a3690eab1b764df75793a4b2f6cb115b14`
 - Modellens animering lämnade partiklar frusna på skärmen efter tio sekunder och återställning av lektionsbilden återställde inte iframe-modellen. Rättat, inklusive stopp vid bildbyte och dynamisk iframe-höjd. Förväntad kvalitativ modellrespons skiljs från faktiskt simulerade pulser.
 - Bild 3: ogiltig HTML med div i p i återkopplingen rättad. Bild 8: förtydligat att exponentiell dämpning avser primärstrålning utan bidrag från spridda fotoner. Inga givna tal, uppgifter eller lösningsled ändrade.
 - Ny egen 9.6-suite i befintliga workflow: fyra storlekar, alla 10 bilder, alla svarsalternativ, fulla lösningssteg, GM-förutsägelse, stopp, komplett körning, reset, bildbyte och screenshots. Testresultat och faktisk bildinspektion kvarstår. Historisk KALLKONTROLL läst; originalen inte återlästa.
+
+## Ny visuell och interaktiv vidareutveckling – 9.6 bild 8
+Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder exakt samma μ=0,063 mm⁻¹. Reglage 0–30 mm, ändrad tjocklek döljer återkoppling tills eleven förutspått; efter aktiv visning motsvarar strålbredd, grafpunkt och procent samma e^(−μx). Ingen ny bild eller borttaget beräkningsled. Regressionen testar 0/10/20/30 mm, geometri och återställning i fyra storlekar. Faktisk visuell QA och Actions-resultat återstår.

@@ -71,3 +71,5 @@
 
 /* ResizeObserver sets the height to the actual model content, avoiding nested scrolling. */
 .sim-frame{min-height:0}
+
+.attenuation-model input[type=range]{display:block;width:100%;margin:12px 0;accent-color:#08768b}.att-beam,.att-graph{display:block;width:100%;max-width:440px;margin:12px auto;height:auto}.attenuation-model [hidden]{display:none!important}.attenuation-model button{white-space:normal}

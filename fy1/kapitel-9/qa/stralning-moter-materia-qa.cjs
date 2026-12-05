@@ -44,6 +44,26 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
     await page.locator('#reset').click();assert.equal(await page.locator('.slide.active .step.open').count(),0);
    }
   }
+  await page.selectOption('#jump','7');
+  const att=page.locator('.slide.active .attenuation-model');
+  assert.ok(await att.locator('#att-feedback').isHidden(),'attenuation graph hidden before prediction');
+  for(const x of [0,10,20,30]){
+   await att.locator('#att-x').fill(String(x));
+   assert.ok(await att.locator('#att-feedback').isHidden());
+   await att.locator('#att-reveal').click();
+   assert.ok(await att.locator('#att-feedback').isVisible());
+   const expected=Math.exp(-.063*x);
+   const v=await att.locator('#att-out').getAttribute('stroke-width');
+   assert.ok(Math.abs(Number(v)-16*expected)<1e-8);
+   assert.ok(Math.abs(Number(await att.locator('#att-point').getAttribute('cy'))-(175-150*expected))<1e-8);
+   assert.ok(Math.abs(Number(await att.locator('#att-point').getAttribute('cx'))-(50+260*x/30))<1e-8);
+   assert.equal(Number(await att.locator('#att-out').getAttribute('x1')),135+3*x);
+   assert.match(await att.locator('#att-result').innerText(),new RegExp((100*expected).toFixed(1).replace('.',',')));
+   await page.screenshot({path:path.join(out,width+'-attenuation-'+x+'.png'),fullPage:true});
+   await att.locator('#att-reveal').click();
+  }
+  await page.locator('#reset').click();assert.equal(await att.locator('#att-x').inputValue(),'10');
+  assert.ok(await att.locator('#att-feedback').isHidden());
   await page.selectOption('#jump','5');const frame=page.frameLocator('.slide.active iframe');
   assert.ok(await frame.locator('#run').isDisabled());
   await frame.locator('[data-mat="none"]').click();assert.ok(await frame.locator('#thick').isDisabled());assert.ok(await frame.locator('#shield').isHidden());
