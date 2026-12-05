@@ -9,12 +9,15 @@ lesson({
     await go(2);
     const model = slide.locator('#rep-lamp-meter'), bar = model.locator('#lamp-a-area');
     assert(await bar.isHidden());
-    await model.getByRole('button',{name:'Visa energin i grafen'}).click();
+    await model.getByRole('button',{name:'Markera A'}).click();
     assert.match(await model.locator('output').innerText(),/32 Wh.*80 Wh/);
     const initialArea = await bar.getAttribute('points');
     await model.getByRole('slider').fill('8');
     assert.notEqual(await bar.getAttribute('points'),initialArea);
     assert.match(await model.locator('output').innerText(),/64 Wh.*160 Wh/);
+    await model.getByRole('button',{name:'Markera B'}).click();
+    assert(await bar.isHidden());
+    assert(await model.locator('#lamp-b-area').isVisible());
     await shot('effektgraf-och-energi');
     await page.locator('#reset').click();
     assert(await bar.isHidden());

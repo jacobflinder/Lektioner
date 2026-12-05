@@ -11,7 +11,7 @@
     <p><strong style="color:#08788b">A · 8 W</strong> &nbsp; <strong style="color:#9c4617">B · 20 W</strong></p>
     <label for="lamp-hours">Lystid <strong id="rep-lamp-hours"></strong></label>
     <input id="lamp-hours" type="range" min="1" max="8" value="4">
-    <button class="primary" type="button" aria-expanded="false">Visa energin i grafen</button>
+    <div class="fields"><button type="button" data-lamp="a" aria-pressed="false">Markera A</button><button type="button" data-lamp="b" aria-pressed="false">Markera B</button></div>
     <output aria-live="polite"></output></div>`;
   const power = `<div id="rep-lamp-parts" class="panel chapter-model">
     <svg viewBox="0 0 402 166" role="img" aria-label="Två staplar med samma skala. Lamporna avger lika mycket ljuseffekt men använder 8 respektive 20 watt.">
@@ -28,8 +28,10 @@
     <output aria-live="polite"></output></div>`;
 
   function connect() {
-    const panel = document.querySelector('#rep-lamp-meter'), slider = panel.querySelector('input'), show = panel.querySelector('button');
-    function update(shown) {
+    const panel = document.querySelector('#rep-lamp-meter'), slider = panel.querySelector('input');
+    const buttons = panel.querySelectorAll('button[data-lamp]');
+    let selected = '';
+    function update() {
       const dt = Number(slider.value);
       panel.querySelector('#rep-lamp-hours').textContent = `${dt} h`;
       slider.setAttribute('aria-valuetext',`${dt} timmar`);
@@ -37,16 +39,18 @@
         panel.querySelector(`#lamp-${lamp}-line`).setAttribute('points',schedule.poly([[0,watts],[dt,watts]]));
         const area = panel.querySelector(`#lamp-${lamp}-area`);
         area.setAttribute('points',schedule.poly([[0,0],[0,watts],[dt,watts],[dt,0]]));
-        area.toggleAttribute('hidden',!shown);
+        area.toggleAttribute('hidden',selected !== lamp);
       }
-      show.setAttribute('aria-expanded',shown);
-      show.textContent = shown ? 'Dölj energin' : 'Visa energin i grafen';
-      panel.querySelector('output').textContent = shown ? `A använder ${8*dt} Wh och B använder ${20*dt} Wh. B använder ${decimal(20/8)} gånger så mycket energi.` : '';
+      for (const button of buttons) button.setAttribute('aria-pressed',selected === button.dataset.lamp);
+      panel.querySelector('output').textContent = selected ? `A använder ${8*dt} Wh och B använder ${20*dt} Wh. B använder ${decimal(20/8)} gånger så mycket energi.` : '';
     }
-    slider.addEventListener('input',()=>update(show.getAttribute('aria-expanded') === 'true'));
-    show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='4'; update(false);});
-    update(false);
+    slider.addEventListener('input',update);
+    for (const button of buttons) button.addEventListener('click',()=>{
+      selected = selected === button.dataset.lamp ? '' : button.dataset.lamp;
+      update();
+    });
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='4'; selected=''; update();});
+    update();
 
     const parts = document.querySelector('#rep-lamp-parts'), split = parts.querySelector('button');
     function updateSplit(shown) {
@@ -69,7 +73,7 @@
     start:{title:'Samma ljuseffekt, olika elförbrukning',body:question('Två tänkta lampor avger vardera 4 W ljuseffekt och används lika länge. Hur kan den ena använda mer el? Skriv en förutsägelse.')},
     activity:[
       {title:'Tiden ändrar energianvändningen',label:'Läs effektgrafen',
-        body:`<p>Grafen visar tillförd effekt. Vid konstant effekt ger rektangelns höjd gånger bredd energin i Wh.</p>${eq(E,P+o('·')+t)}${question('Ställ in fyra timmar. Beräkna energin för båda lamporna och visa sedan ytorna. Öka till åtta timmar och förklara vad som ändras.')}`,side:meter,
+        body:`<p>Grafen visar tillförd effekt. Vid konstant effekt ger rektangelns höjd gånger bredd energin i Wh.</p>${eq(E,P+o('·')+t)}${question('Ställ in fyra timmar. Beräkna energin för båda lamporna och markera sedan ytorna en i taget. Öka till åtta timmar och förklara vad som ändras.')}`,side:meter,
         steps:[`${eq(sub(E,'A'),quantity(8,watt)+o('·')+quantity(4,hours),quantity(32,wh))}${eq(sub(E,'B'),quantity(20,watt)+o('·')+quantity(4,hours),quantity(80,wh))}`]},
       {title:'Varför skiljer sig verkningsgraden?',label:'Jämför delarna i stapeln',
         body:`<p>Ljus är den nyttiga effekten i det här fallet. Verkningsgrad är nyttig effekt delad med tillförd effekt.</p>${eq(eta,f(sub(P,'n'),sub(P,'t')))}${question('Vilken del blir lika lång i båda staplarna? Beräkna båda verkningsgraderna och kontrollera sedan fördelningen.')}`,side:power,
