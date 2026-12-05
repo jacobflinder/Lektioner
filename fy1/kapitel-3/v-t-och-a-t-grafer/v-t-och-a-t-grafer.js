@@ -37,6 +37,9 @@
       <input id="linked-time" type="range" min="0" max="4" value="2" step="0.5">
     </div></div>
     <div class="chapter-columns">${linkedV.svg}${linkedA.svg}</div>
+    <svg id="linked-track" viewBox="0 0 408 68" role="img" aria-label="Vagnens förflyttning från start på en rak bana">
+<g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 36H378" stroke="#173b48" stroke-width="2"/>
+<path d="M30 32v9" stroke="#173b48"/><text x="30" y="55" text-anchor="middle">0</text><path d="M146 32v9" stroke="#173b48"/><text x="146" y="55" text-anchor="middle">12</text><path d="M262 32v9" stroke="#173b48"/><text x="262" y="55" text-anchor="middle">24</text><path d="M378 32v9" stroke="#173b48"/><text x="378" y="55" text-anchor="middle">36</text><text x="403" y="55" text-anchor="end">m</text><g id="linked-track-cart" hidden><g transform="translate(0 36)"><rect x="-18" y="-19" width="36" height="14" rx="3" fill="#08788b"/><circle cx="-11" cy="-4" r="4" fill="#173b48"/><circle cx="11" cy="-4" r="4" fill="#173b48"/></g></g></g></svg>
     <button class="primary" type="button">Visa de två areorna</button>
     <output aria-live="polite"></output>
   </div>`;
@@ -54,6 +57,8 @@
       vArea.toggleAttribute('hidden',!shown); aArea.toggleAttribute('hidden',!shown);
       vArea.setAttribute('points',linkedV.poly([[0,0],[0,3],[t,3+change],[t,0]]));
       aArea.setAttribute('points',linkedA.poly([[0,0],[0,3],[t,3],[t,0]]));
+      const cart=model.querySelector('#linked-track-cart');
+      cart.toggleAttribute('hidden',!shown);cart.setAttribute('transform','translate('+(30+348*displacement/36)+' 0)');
       button.textContent=shown?'Dölj de två areorna':'Visa de två areorna';
       output.textContent=shown?`Från 0 till ${decimal(t)} s: läget ändras ${decimal(displacement)} m och hastigheten ändras ${decimal(change)} m/s.`:'';
     }
@@ -98,6 +103,7 @@
          <ol><li><b>Enskilt.</b> Skissa grafen för en vagn som skickas upp, vänder och rullar ner.</li>
           <li><b>Par.</b> Jämför tecknet på hastighet och acceleration före och efter vändningen.</li>
           <li><b>Alla.</b> Läraren sätter igång mätningen och skickar upp vagnen försiktigt. Jämför grafen mellan ivägskick och ankomst. Bortse från själva stöten mot stoppet.</li></ol>`,
+        side:"<figure class=\"panel chapter-figure\" id=\"vt-ramp-setup\" style=\"margin:0\"><svg viewBox=\"0 0 408 156\" role=\"img\" aria-label=\"Sensorvagn på en lutande bana, positiv riktning uppför\" style=\"display:block;width:100%;height:auto\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 115L354 48 354 115Z\" fill=\"#dceff4\" stroke=\"#08788b\" stroke-width=\"2\"/><path d=\"M30 116H384\" stroke=\"#173b48\" stroke-width=\"2\"/><rect x=\"22\" y=\"85\" width=\"28\" height=\"29\" rx=\"4\" fill=\"#c3d6dc\" stroke=\"#173b48\" stroke-width=\"2\"/><path d=\"M50 86l32 0m-32 10 32-6m-32 16 32-16\" fill=\"none\" stroke=\"#08788b\" stroke-dasharray=\"4 3\"/><g transform=\"translate(121 100) rotate(-12.5)\"><g transform=\"translate(0 0)\"><rect x=\"-18\" y=\"-19\" width=\"36\" height=\"14\" rx=\"3\" fill=\"#08788b\"/><circle cx=\"-11\" cy=\"-4\" r=\"4\" fill=\"#173b48\"/><circle cx=\"11\" cy=\"-4\" r=\"4\" fill=\"#173b48\"/></g></g><path d=\"M134 63L263 34\" stroke=\"#a6541e\" stroke-width=\"3\" fill=\"none\"/><path d=\"M253 31l10 3-7 8\" stroke=\"#a6541e\" stroke-width=\"3\" fill=\"none\"/><text x=\"210\" y=\"23\" text-anchor=\"middle\">Positiv riktning</text><text x=\"18\" y=\"142\">Sensor</text><text x=\"374\" y=\"142\" text-anchor=\"end\">Svag lutning</text></g></svg><figcaption>Skicka vagnen uppför. Rita din förutsägelse innan vi visar mätkurvan.</figcaption></figure>",
         steps:[`<p>I den ideala grafen är hastigheten först positiv, sedan noll och sist negativ. Även vid vändningen är accelerationen riktad nedför banan. På den svaga lutningen är beloppet mindre än vid fritt fall.</p>${picture(cart.svg,'Idealiserad graf mellan ivägskick och ankomst.')}`]
       },
       {
