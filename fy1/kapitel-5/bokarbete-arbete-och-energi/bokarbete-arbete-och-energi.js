@@ -2,28 +2,7 @@
   'use strict';
   const { question, graph, picture, decimal, publish } = window.Fy1Force;
   const links = '../arbete-och-energi/';
-  const pull = `<div id="review-pull" class="panel chapter-model">
-    <svg viewBox="0 0 396 197" role="img" aria-labelledby="review-pull-title">
-      <title id="review-pull-title">En pulka dras med en kraft som kan riktas från vågrätt till lodrätt</title>
-      <defs>
-        <marker id="review-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5Z" fill="#08788b"/></marker>
-        <marker id="review-motion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#ad531c"/></marker>
-      </defs>
-      <path d="M26 143h338 M46 130q39 26 88 0" fill="none" stroke="#69868e" stroke-width="3"/>
-      <rect x="58" y="96" width="56" height="31" rx="8" fill="#c7e1e8" stroke="#08788b" stroke-width="2"/>
-      <path id="review-angle" fill="none" stroke="#69868e" stroke-width="1.5"/>
-      <path id="review-projection" fill="none" stroke="#314b88" stroke-width="2" stroke-dasharray="5 5" hidden/>
-      <line id="review-force" x1="129" y1="121" stroke="#08788b" stroke-width="4" marker-end="url(#review-arrow)"/>
-      <path d="M86 162h194" fill="none" stroke="#ad531c" stroke-width="3" marker-end="url(#review-motion)"/>
-      <g fill="#173b48" font-family="system-ui" font-size="16">
-        <text id="review-force-label">20 N</text><text x="142" y="188">Förflyttning 3,0 m</text>
-      </g>
-    </svg>
-    <label for="review-angle-control">Dragkraftens vinkel <strong id="review-angle-value"></strong></label>
-    <input id="review-angle-control" type="range" min="0" max="90" step="15" value="0">
-    <button class="primary" type="button" aria-expanded="false">Visa komposanten och arbetet</button>
-    <output aria-live="polite"></output>
-  </div>`;
+  const pull = "<div id=\"review-pull\" class=\"panel chapter-model\">\n  <label for=\"review-pull-angle-control\">Dragkraftens vinkel: <strong id=\"review-pull-angle-value\">0°</strong></label>\n  <input id=\"review-pull-angle-control\" type=\"range\" min=\"0\" max=\"90\" step=\"5\" value=\"0\">\n  <svg viewBox=\"0 0 396 282\" role=\"img\" aria-labelledby=\"review-pull-title\">\n    <title id=\"review-pull-title\">Pulka med konstant dragkraft, horisontell och vertikal komposant samt arbete vid horisontell förflyttning</title>\n    <defs>\n      <marker id=\"review-pull-force-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#173b48\"/></marker>\n      <marker id=\"review-pull-x-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#08788b\"/></marker>\n      <marker id=\"review-pull-y-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#ad531c\"/></marker>\n      <marker id=\"review-pull-move-head\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5 0 10Z\" fill=\"#38734c\"/></marker>\n    </defs>\n    <g font-family=\"system-ui,sans-serif\" fill=\"#173b48\">\n      <text x=\"14\" y=\"16\" font-size=\"13\">Samma dragkraft: 20 N</text>\n      <text x=\"255\" y=\"34\" font-size=\"13\" fill=\"#08788b\">Fₛ = längs marken</text>\n      <text x=\"255\" y=\"52\" font-size=\"13\" fill=\"#ad531c\">Fᵧ = uppåt</text>\n      <path d=\"M15 169H381\" stroke=\"#69868e\" stroke-width=\"2\"/>\n      <path d=\"M29 151q43 24 98 0l11-8\" stroke=\"#69868e\" stroke-width=\"3\" fill=\"none\"/>\n      <rect x=\"41\" y=\"113\" width=\"69\" height=\"38\" rx=\"6\" fill=\"#c7e1e8\" stroke=\"#173b48\" stroke-width=\"1.5\"/>\n      <path id=\"review-pull-projection\" stroke=\"#78909b\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" fill=\"none\"/>\n      <path id=\"review-pull-angle\" stroke=\"#78909b\" stroke-width=\"1.4\" fill=\"none\"/>\n      <line id=\"review-pull-horizontal\" x1=\"120\" y1=\"145\" stroke=\"#08788b\" stroke-width=\"4\" marker-end=\"url(#review-pull-x-head)\"/>\n      <line id=\"review-pull-vertical\" x1=\"120\" y1=\"145\" stroke=\"#ad531c\" stroke-width=\"4\" marker-end=\"url(#review-pull-y-head)\"/>\n      <line id=\"review-pull-force\" x1=\"120\" y1=\"145\" stroke=\"#173b48\" stroke-width=\"2.5\" marker-end=\"url(#review-pull-force-head)\"/>\n      <circle cx=\"120\" cy=\"145\" r=\"3\" fill=\"#173b48\"/>\n      <text id=\"review-pull-force-label\" font-size=\"14\">F</text>\n      <text id=\"review-pull-angle-label\" font-size=\"12\">α</text>\n      <path d=\"M137 182H300\" stroke=\"#38734c\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#review-pull-move-head)\"/>\n      <text x=\"218\" y=\"197\" text-anchor=\"middle\" fill=\"#38734c\" font-size=\"13\">Förflyttning 3 m</text>\n      <text x=\"12\" y=\"220\" font-size=\"13\">Fₛ</text><rect x=\"123\" y=\"208\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"review-pull-bar-x\" x=\"123\" y=\"208\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#08788b\"/><text x=\"335\" y=\"220\" font-size=\"12\">20 N</text>\n      <text x=\"12\" y=\"244\" font-size=\"13\">Fᵧ</text><rect x=\"123\" y=\"232\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"review-pull-bar-y\" x=\"123\" y=\"232\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#ad531c\"/><text x=\"335\" y=\"244\" font-size=\"12\">20 N</text>\n      <text x=\"12\" y=\"268\" font-size=\"13\">Arbete W</text><rect x=\"123\" y=\"256\" width=\"205\" height=\"13\" rx=\"3\" fill=\"#dce8eb\"/><rect id=\"review-pull-bar-work\" x=\"123\" y=\"256\" width=\"0\" height=\"13\" rx=\"3\" fill=\"#38734c\"/><text x=\"335\" y=\"268\" font-size=\"12\">60 J</text>\n    </g>\n  </svg>\n  <small>Pilarna Fₛ och Fᵧ är komposanter av samma dragkraft, inte extra krafter. Staplarna har fasta skalor; den lodräta komposanten uträttar inget arbete vid horisontell förflyttning.</small>\n  <button class=\"primary\" type=\"button\" aria-expanded=\"false\">Visa beräkningen</button>\n  <output aria-live=\"polite\"></output>\n </div>";
   const spring = graph({
     id:'review-spring-graph',title:'Kraften stiger från 0 till 16 N när fjädern förlängs 0,20 m',
     xMax:.2,yMax:16,xTicks:[0,.05,.1,.15,.2],yTicks:[0,4,8,12,16],xLabel:'s (m)',yLabel:'Fₛ (N)',path:[[0,0],[.2,16]],
@@ -42,37 +21,40 @@
     <g fill="#173b48" font-family="system-ui" font-size="16"><text x="60" y="147">0,50 m</text><text x="248" y="121">1,50 m</text><text x="35" y="190">Golv</text></g>
   </svg>`, 'Båda höjderna är mätta från golvet.');
 
-  function connect() {
-    const panel = document.querySelector('#review-pull');
-    const input = panel.querySelector('input'), answer = panel.querySelector('button');
-    const arrow = panel.querySelector('#review-force'), label = panel.querySelector('#review-force-label');
-    const guide = panel.querySelector('#review-projection'), arc = panel.querySelector('#review-angle');
-    const angleReadout = panel.querySelector('#review-angle-value'), result = panel.querySelector('output');
-    let showWork = false;
 
-    function updatePull() {
-      const degrees = Number(input.value), alpha = degrees * Math.PI / 180;
-      const cos = degrees === 90 ? 0 : Math.cos(alpha), sin = Math.sin(alpha);
-      const x = 129 + 103 * cos, y = 121 - 103 * sin;
-      arrow.setAttribute('x2', x);
-      arrow.setAttribute('y2', y);
-      label.setAttribute('x', x + 9);
-      label.setAttribute('y', Math.max(23,y - 9));
-      guide.setAttribute('d', `M${x} ${y}V121H129`);
-      guide.toggleAttribute('hidden', !showWork || degrees === 0 || degrees === 90);
-      arc.setAttribute('d',degrees ? `M161 121A32 32 0 0 0 ${129 + 32*cos} ${121 - 32*sin}` : '');
-      angleReadout.textContent = `${degrees}°`;
-      input.setAttribute('aria-valuetext', `${degrees} grader`);
-      answer.setAttribute('aria-expanded', showWork);
-      answer.textContent = showWork ? 'Dölj komposanten och arbetet' : 'Visa komposanten och arbetet';
-      result.textContent = showWork ? `Fₛ = ${decimal(20*cos)} N. W = ${decimal(60*cos)} J.` : '';
+  function connectPull() {
+    const panel=document.querySelector('#review-pull'), input=panel.querySelector('input'), button=panel.querySelector('button'), result=panel.querySelector('output');
+    const get=key=>panel.querySelector('#review-pull-'+key);
+    let shown=false;
+    const fmt=n=>Number(n.toFixed(2)).toLocaleString('sv-SE',{maximumFractionDigits:2});
+    function update(){
+      const degrees=Number(input.value), rad=degrees*Math.PI/180;
+      const cos=degrees===90?0:Math.cos(rad), sin=degrees===0?0:Math.sin(rad);
+      const ox=120,oy=145,L=112,x=ox+L*cos,y=oy-L*sin;
+      const endpoint=(key,x2,y2,visible=true)=>{const a=get(key);a.setAttribute('x2',x2);a.setAttribute('y2',y2);a.toggleAttribute('hidden',!visible);};
+      endpoint('force',x,y);
+      endpoint('horizontal',x,oy,cos!==0);
+      endpoint('vertical',ox,y,sin!==0);
+      get('projection').setAttribute('d',degrees===0||degrees===90?'':'M'+ox+' '+y+'H'+x+'V'+oy);
+      get('angle').setAttribute('d',degrees===0?'':'M'+(ox+26)+' '+oy+'A26 26 0 0 0 '+(ox+26*cos)+' '+(oy-26*sin));
+      get('force-label').setAttribute('x',x+8);get('force-label').setAttribute('y',Math.max(28,y-8));
+      get('angle-label').setAttribute('x',ox+38*Math.cos(rad/2));get('angle-label').setAttribute('y',oy-38*Math.sin(rad/2)-5);
+      get('bar-x').setAttribute('width',205*cos);
+      get('bar-y').setAttribute('width',205*sin);
+      get('bar-work').setAttribute('width',205*cos);
+      get('angle-value').textContent=degrees+'°';input.setAttribute('aria-valuetext',degrees+' grader');
+      button.setAttribute('aria-expanded',shown);
+      button.textContent=shown?'Dölj beräkningen':'Visa beräkningen';
+      result.textContent=shown?'Fₛ = 20 cos '+degrees+'° N ≈ '+fmt(20*cos)+' N. Fᵧ = 20 sin '+degrees+'° N ≈ '+fmt(20*sin)+' N. W = Fₛ · Δs = 20 · cos '+degrees+'° · '+fmt(3)+' J ≈ '+fmt(60*cos)+' J.':'';
     }
+    input.addEventListener('input',()=>{shown=false;update();});
+    button.addEventListener('click',()=>{shown=!shown;update();});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{input.value='0';shown=false;update();});
+    update();
+  }
 
-    input.addEventListener('input', () => { showWork = false; updatePull(); });
-    answer.addEventListener('click', () => { showWork = !showWork; updatePull(); });
-    panel.closest('.slide').addEventListener('lesson:reset', () => { input.value = '0'; showWork = false; updatePull(); });
-    updatePull();
-
+  function connect() {
+    connectPull();
     const springPanel = document.querySelector('#review-spring'), shade = springPanel.querySelector('button');
     function updateArea(visible) {
       springPanel.querySelector('#review-spring-area').toggleAttribute('hidden', !visible);
@@ -95,7 +77,7 @@
     start:{title:'Var fastnar du?',body:question('Öppna s. 167. Välj en av dina uppgifter och ringa in det du vill träna på. Är det dragriktningen, grafen eller höjdskillnaden?')},
     activity:[
       {title:'Vrid dragkraften',label:'Förutsäg och pröva',
-        body:`<p>Arbetet är W = F<sub>s</sub>Δs. Den bruna pilen visar förflyttningen.</p>${question('Ställ in 0°, 60° och 90°. Förutsäg arbetet i varje läge och visa sedan kraftens komposant för att kontrollera.')}`,
+        body:`<p>Arbetet är W = F<sub>s</sub>Δs. Den gröna pilen visar förflyttningen.</p>${question('Ställ in 0°, 60° och 90°. Förutsäg arbetet i varje läge och visa sedan beräkningen för att kontrollera.')}`,
         side:pull},
       {title:'Hitta arbetet i grafen',label:'Rita och kontrollera',
         body:`<p>Grafen visar kraft i newton mot förlängning i meter. Arean under linjen ger arbetet.</p>${question('Rita av grafen och markera var du hittar arbetet. Beräkna arean och tryck sedan på Markera arean.')}`,
