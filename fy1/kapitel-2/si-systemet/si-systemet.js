@@ -61,6 +61,7 @@
       <svg viewBox="0 0 280 172" role="img" aria-labelledby="dimension-title">
         <title id="dimension-title">En sträcka som är 1 dm lång</title>
         <g fill="#e1f3f5" stroke="#146b7b" stroke-width="3" stroke-linejoin="round"><path d="M56 96H224 M56 86v20m168-20v20"/></g>
+        <g id="dimension-grid" stroke="#146b7b" stroke-width="0.8"></g>
         <text x="140" y="165" text-anchor="middle" fill="#173b48" font-family="system-ui" font-size="16">1 dm</text>
       </svg>
       <figcaption>Tänk först. Omvandla <strong data-given>1 dm</strong> till motsvarande enhet med centimeter.</figcaption>
@@ -129,8 +130,7 @@
           <p>Räkna på papper. Byt ut milli och mega mot tiopotenser, skriv sambandet för sträckan och jämför sedan mellanleden i par.</p>
           ${eq(variable('s'), product(variable('v'), variable('t')))}`,
         side: `<figure class="panel light-route">
-          <div class="route" aria-hidden="true"><span>Start</span><span class="beam"></span><span>Slut</span></div>
-          <figcaption>Ljusets väg under tidsintervallet. Figuren är schematisk.</figcaption>
+          <svg viewBox="0 0 400 180" role="img" aria-label="Ljuspuls från en sändare mot en mottagare" style="display:block;width:100%;height:auto"><g font-family="system-ui,sans-serif" font-size="16" fill="#173b48" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="44" width="76" height="52" rx="8" fill="#dceff4" stroke="#146b7b" stroke-width="2"/><circle cx="94" cy="70" r="8" fill="#fff" stroke="#173b48" stroke-width="2"/><rect x="306" y="44" width="76" height="52" rx="8" fill="#dceff4" stroke="#146b7b" stroke-width="2"/><circle cx="306" cy="70" r="8" fill="#fff" stroke="#173b48" stroke-width="2"/><path d="M103 70H294" stroke="#a04715" stroke-width="4" stroke-dasharray="8 5"/><path d="M280 62l14 8-14 8" fill="none" stroke="#a04715" stroke-width="3"/><text x="55" y="120" text-anchor="middle">Sändare</text><text x="345" y="120" text-anchor="middle">Mottagare</text><path d="M102 143H298 M102 137v12 M298 137v12" stroke="#173b48" stroke-width="2"/><text x="200" y="166" text-anchor="middle">s = ?</text></g></svg><figcaption style="margin-top:8px">Schematisk ljuspuls. Avståndet är det du ska beräkna.</figcaption>
         </figure>`,
         steps: [
           `<div class="calculation">
@@ -255,6 +255,16 @@
       model.querySelector('svg title').textContent = title;
       model.querySelector('svg path').setAttribute('d', path);
       model.querySelector('[data-given]').textContent = given;
+      model.querySelector('svg text').textContent = given;
+      const lines = [];
+      const line = (x1,y1,x2,y2) => lines.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>');
+      for(let i=1;i<10;i++) {
+        const t=i/10;
+        if(shape==='length') line(56+168*t,91,56+168*t,101);
+        if(shape==='area') {line(86+108*t,29,86+108*t,137);line(86,29+108*t,194,29+108*t);}
+        if(shape==='volume') {line(73+104*t,53,73+104*t,143);line(73,53+90*t,177,53+90*t);line(73+104*t,53,106+104*t,29);line(73+33*t,53-24*t,177+33*t,53-24*t);line(177,53+90*t,210,29+90*t);line(177+33*t,53-24*t,177+33*t,143-24*t);}
+      }
+      model.querySelector('#dimension-grid').innerHTML=lines.join('');
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shape === shape)));
       output.textContent = '';
     }
@@ -262,6 +272,7 @@
     buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.shape)));
     check.addEventListener('click', () => { output.textContent = modelShapes[shape][3] + ' = ' + modelShapes[shape][4]; });
     model.closest('.slide').addEventListener('lesson:reset', () => choose('length'));
+    choose('length');
 
     const work = document.querySelector('#work-summary');
     work.closest('.slide').addEventListener('lesson:reset', () => { work.open = false; });
