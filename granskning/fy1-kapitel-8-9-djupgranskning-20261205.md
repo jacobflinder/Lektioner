@@ -38,3 +38,6 @@ Referens för denna inventering: main `367653a3690eab1b764df75793a4b2f6cb115b14`
 
 ## Ny visuell och interaktiv vidareutveckling – 9.6 bild 8
 Befintlig dämpningsberäkning har fått en skärm- och grafmodell som använder exakt samma μ=0,063 mm⁻¹. Reglage 0–30 mm, ändrad tjocklek döljer återkoppling tills eleven förutspått; efter aktiv visning motsvarar strålbredd, grafpunkt och procent samma e^(−μx). Ingen ny bild eller borttaget beräkningsled. Regressionen testar 0/10/20/30 mm, geometri och återställning i fyra storlekar. Faktisk visuell QA och Actions-resultat återstår.
+
+## Lärarbeslut: direkt visuell respons
+9.6 bild 8: stråle, skärmtjocklek och grafpunkt visas och ändras direkt vid varje reglageändring. Endast exakt beräknat procentvärde kräver aktiv visning. Regressionen verifierar synlig geometri innan klick på facit, samt återställning. Detta ersätter tidigare krav att dölja själva grafen. Browser-QA och bildinspektion kvarstår.

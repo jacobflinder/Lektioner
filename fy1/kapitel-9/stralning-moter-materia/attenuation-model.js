@@ -10,10 +10,10 @@ get('att-screen-label').setAttribute('x',135+1.5*x);get('att-screen-label').text
 get('att-out').setAttribute('x1',end);get('att-out').setAttribute('stroke-width',16*t);
 get('att-point').setAttribute('cx',gx(x));get('att-point').setAttribute('cy',gy(x));
 get('att-guides').setAttribute('d','M50 '+gy(x)+' H'+gx(x)+' V175');
-get('att-beam-result').style.display=reveal?'':'none';get('att-question').style.display=reveal?'none':'';
-feedback.hidden=!reveal;button.setAttribute('aria-expanded',String(reveal));
+get('att-beam-result').style.display='';get('att-question').style.display='none';
+feedback.hidden=false;get('att-result').hidden=!reveal;button.setAttribute('aria-expanded',String(reveal));
 get('att-result').textContent=reveal?'Vid '+x+' mm passerar '+(100*t).toFixed(1).replace('.',',')+' % av primärstrålningen.':'';
-button.textContent=reveal?'Dölj dämpning och graf':'Visa dämpning och graf';}
-input.addEventListener('input',()=>render(false));button.addEventListener('click',()=>render(feedback.hidden));
+button.textContent=reveal?'Dölj beräknat värde':'Visa beräknat värde';}
+input.addEventListener('input',()=>render(false));button.addEventListener('click',()=>render(get('att-result').hidden));
 slide.addEventListener('lesson:reset',()=>{input.value=10;render(false)});render(false);
 })();
