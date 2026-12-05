@@ -74,3 +74,6 @@
 @media print{.spectrum-bands button{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .em-wave-model{border:1px solid #c8dce2;border-radius:12px;padding:14px;margin:12px 0;background:#f3f9fa}.em-wave-model h2{font-size:1.15rem;margin:0 0 6px}.em-wave-model input{display:block;width:100%;margin:12px 0;accent-color:#147d96}.em-wave-model svg{width:100%;max-width:460px;display:block;margin:auto}.em-wave-model [hidden]{display:none!important}
+
+/* Place the live wavelength model alongside the unchanged derivation. */
+@media(min-width:1180px){.slide .side:has(.em-wave-model){align-self:start}.em-wave-model{margin-top:0}.em-wave-model svg{max-width:420px}.em-wave-model p{margin:6px 0}.em-wave-model input{margin:8px 0}}
