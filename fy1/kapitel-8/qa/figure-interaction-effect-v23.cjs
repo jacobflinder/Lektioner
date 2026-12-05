@@ -167,7 +167,9 @@ fs.mkdirSync(OUT,{recursive:true});
     'original physical illustration actually present on slide '+n);
   for(const n of [3,8])
    check(source.pages[n-1].model==='effekt'+(n===3?'power':'internal')&&
-    await page.locator('#bild-'+n+' .model-root svg').count()===1,'live SVG model on '+n);
+    await page.locator('#bild-'+n+' .model-root .drawing svg').count()===1&&
+    await page.locator('#bild-'+n+' .model-root .energy-flow svg').count()===(n===8?1:0)&&
+    await page.locator('#bild-'+n+' .model-root svg').count()===(n===8?2:1),'live SVG model and energy diagram on '+n);
   check(!source.pages[10].side&&!source.pages[10].model,'bookwork is not displaced by a diagram');
   check(source.pages[1].body.includes('Enskilt 30 s')&&source.pages[1].body.includes('säkerheten'),
    'teacher-controlled real immersion-heater demo and prediction');
@@ -175,7 +177,7 @@ fs.mkdirSync(OUT,{recursive:true});
    source.pages[5].quiz.correct===1,'five-step P=UI derivation and two original quiz answers');
   check(source.pages[5].body.includes('10 A')&&source.pages[5].body.includes('230 V')&&
    source.pages[5].body.includes('säkringsutlösning'),'10A mains-safety/overload caveat retained');
-  check(source.pages[9].body.includes('SOC-37285324'),'exact original Socrative code retained');
+  check(source.pages[9].body.includes('SOC-37285324')&&source.pages[9].body.includes('904b. Effekt i resistor'),'original Socrative activity number, name and code retained');
   check(source.pages[10].body.includes('839–850')&&source.pages[10].body.includes('298–299')&&
    source.pages[10].body.includes('294–297')&&source.pages[10].body.includes('gröna rutorna'),
    'book references, reading and homework preserved');
@@ -190,6 +192,7 @@ fs.mkdirSync(OUT,{recursive:true});
   // compare physically scaled bar geometry with independently computed values.
   await go(3);
   check((await readPower()).a===null&&(await readPower()).equations===0,'power answers genuinely concealed');
+  await change('time',20);check((await readPower()).a!==null&&(await readPower()).equations===0,'energy bar responds directly before calculation');await power().locator('.reset-model').click();
   await power().locator('.reveal-model').click();
   for(const [p1,p2,t] of [[500,1000,10],[1500,1500,30],[100,1500,0],[100,1500,30],[1500,100,1]]){
    await change('p1',p1);await change('p2',p2);await change('time',t);
@@ -206,6 +209,18 @@ fs.mkdirSync(OUT,{recursive:true});
   const initial=await readBattery();
   check(initial.a===null&&initial.b===null&&initial.equations===0,'battery answer bars hidden before prediction');
   check(initial.volmeter&&initial.branch,'real voltmeter across R, no electrical short');
+  await change('emf',12);check((await readBattery()).a!==null&&(await readBattery()).equations===0,'voltage division responds before calculation');
+  for(const [emf,r,R] of [[6,1,5],[12,.5,1],[12,3,1],[2,3,10]]){
+   await change('emf',emf);await change('r',r);await change('R',R);
+   const I=emf/(r+R), expected={input:emf*I,internal:r*I*I,external:R*I*I};
+   for(const [id,P] of Object.entries(expected)){
+    const bar=battery().locator('[data-energy-flow="'+id+'"]');
+    check(Math.abs(Number(await bar.getAttribute('width'))-360*P/96)<1e-8,'live energy conversion '+id);
+   }
+   check(Math.abs(expected.input-expected.internal-expected.external)<1e-8,'energy conservation');
+   check((await readBattery()).equations===0,'exact calculation remains hidden');
+  }
+  await battery().locator('.reset-model').click();
   await battery().locator('.reveal-model').click();
   for(const [emf,r,R] of [[6,1,5],[6,1,2],[2,.5,1],[12,3,10],[12,.5,1]]){
    await change('emf',emf);await change('r',r);await change('R',R);
@@ -294,6 +309,13 @@ fs.mkdirSync(OUT,{recursive:true});
       '230V branch watt labels do not overlap wires or resistor symbols '+name+'/'+JSON.stringify(spacing));
     }
     if(n===8){
+     if(width>=1180){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const region of ['.model-controls','.model-button','.drawing svg','.energy-flow svg']){
+       const box=await battery().locator(region).boundingBox();
+       check(!!box&&box.y>=0&&box.y+box.height<=height+2,'model visible without scrolling '+name+' '+region+' '+JSON.stringify(box));
+      }
+     }
      const gap=await voltmeterSpacing();
      check(gap>=4,'dynamic voltmeter must visibly clear R, not touch it '+name+'/'+gap);
     }
