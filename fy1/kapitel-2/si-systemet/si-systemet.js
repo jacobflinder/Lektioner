@@ -156,7 +156,22 @@
         side: table(['Fart och storlek', 'Mycket litet', 'Större föremål'], [
           ['Långt under ljusfarten', 'Kvantfysik', 'Klassisk fysik'],
           ['Nära ljusfarten', 'Relativistisk kvantfysik', 'Relativitetsteori']
-        ]),
+        ]) + `<figure id="physics-model-ball" class="panel" style="margin:10px 0 0;padding:10px">
+          <svg viewBox="0 0 400 150" role="img" aria-label="Rullande boll vid två tidpunkter. Bollens diameter visar storlek och dess förflyttning under en viss tid ger fart." style="display:block;width:100%;height:auto">
+            <g font-family="system-ui,sans-serif" font-size="15" fill="#173b48">
+              <path d="M22 104H378" stroke="#173b48" stroke-width="2"/>
+              <circle cx="92" cy="74" r="30" fill="#dceff4" stroke="#146b7b" stroke-width="2"/>
+              <path d="M70 54l22 20 24-19M92 74v30M62 74h60" fill="none" stroke="#146b7b" stroke-width="1.5"/>
+              <circle cx="292" cy="74" r="30" fill="none" stroke="#146b7b" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M54 44v60M48 44h12M48 104h12" stroke="#a04715" stroke-width="2"/>
+              <text x="54" y="34" text-anchor="middle">Storlek</text>
+              <path d="M126 74h130m-10-6 10 6-10 6" fill="none" stroke="#a04715" stroke-width="3"/>
+              <text x="192" y="62" text-anchor="middle">Rörelse</text>
+              <text x="92" y="127" text-anchor="middle">Först</text><text x="292" y="127" text-anchor="middle">Sedan</text>
+            </g>
+          </svg>
+          <figcaption style="font-size:.9em">Följ föremålets storlek och rörelse. Vilka egenskaper är relevanta när vi väljer fysikalisk modell?</figcaption>
+        </figure>`,
         steps: ['<p>En boll är ett större föremål med en fart långt under ljusets. Klassisk fysik ger en fungerande modell för dess rörelse.</p>']
       },
       {
