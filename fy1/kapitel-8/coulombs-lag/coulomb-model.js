@@ -74,7 +74,7 @@
        <div class="control"><label for="coulomb-q2">Laddning q₂ <b id="coulomb-q2-label"></b></label><input id="coulomb-q2" type="range" min="-5" max="5" step="1" value="3" aria-describedby="coulomb-scale-note"></div>
        <div class="control"><label for="coulomb-r">Avstånd mellan mittpunkterna <b id="coulomb-r-label"></b></label><input id="coulomb-r" type="range" min="0.2" max="1.5" step="0.1" value="0.5" aria-describedby="coulomb-scale-note"></div>
      </div>
-     <p class="model-help" id="coulomb-scale-note">Förutsäg kraftens riktning och storlek. Ändra en storhet åt gången. Pilarna visar riktning, inte kraftens storlek.</p>
+     <p class="model-help" id="coulomb-scale-note">Förutsäg kraftens riktning och storlek. Ändra en storhet åt gången. Pilarna visar riktning och har längd proportionell mot kraften. För mycket små krafter är den fasta stapeln lättare att läsa.</p>
      <div class="model-result coulomb-result" aria-live="polite"></div>
      <div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button> <button type="button" class="reset-model">Återställ förutsägelsen</button></div>`;
    const input={q1:root.querySelector('#coulomb-q1'),q2:root.querySelector('#coulomb-q2'),r:root.querySelector('#coulomb-r')};
@@ -87,7 +87,7 @@
      const x1=compact?65:145,x2=x1+geometryScale*s.r,y=150;
      // Both viewports preserve proportional centre spacing, unlike a CSS-scaled
      // 920-unit drawing that leaves its labels microscopic on 390 px phones.
-     const circleRadius=compact?19:34,chargeFont=compact?27:38,arrowLength=compact?14:36;
+     const circleRadius=compact?19:34,chargeFont=compact?27:38,arrowMax=compact?19:38;
      const figureFont=compact?22:27,scaleFont=compact?22:26;
      const barStart=compact?50:170,barWidth=compact?360:550,barMid=barStart+barWidth/2,barEnd=barStart+barWidth;
      const forceSigned=k*(s.q1*1e-9)*(s.q2*1e-9)/(s.r*s.r);
@@ -95,9 +95,9 @@
      const pr=sign===1?'repulsion':sign===-1?'attraktion':'ingen kraft';
      const charge=(x,q)=>`<circle cx="${x}" cy="${y}" r="${circleRadius}" fill="${q>0?'#c06548':q<0?'#117e9c':'#657781'}"/><text x="${x}" y="${y+8}" text-anchor="middle" fill="white" font-size="${chargeFont}" font-weight="740">${q>0?'+':q<0?'−':'0'}</text>`;
      const arrow=(x,direction,lab)=>{
-       const xend=x+direction*arrowLength;
-       const head=compact?7:12,labX=compact?x:x+direction*18;
-       return `<line x1="${x}" y1="90" x2="${xend}" y2="90" stroke="#208469" stroke-width="5" stroke-linecap="round"/><path d="M${xend-direction*head} 79 L${xend} 90 L${xend-direction*head} 101" stroke="#208469" stroke-width="4" fill="none" stroke-linejoin="round"/><text x="${labX}" y="64" text-anchor="middle" fill="#176950" font-size="${scaleFont}" font-weight="760">${lab}</text>`;
+       const arrowLength=arrowMax*force/scaleMax,xend=x+direction*arrowLength;
+       const head=Math.min(compact?7:12,arrowLength*.42),halfHead=Math.min(11,arrowLength*.27),labX=compact?x:x+direction*18;
+       return `<line x1="${x}" y1="90" x2="${xend}" y2="90" stroke="#208469" stroke-width="5" stroke-linecap="round"/><path d="M${xend-direction*head} ${90-halfHead} L${xend} 90 L${xend-direction*head} ${90+halfHead}" stroke="#208469" stroke-width="4" fill="none" stroke-linejoin="round"/><text x="${labX}" y="64" text-anchor="middle" fill="#176950" font-size="${scaleFont}" font-weight="760">${lab}</text>`;
      };
      let arrows='';
      if((revealed||exploring)&&sign!==0){
@@ -115,7 +115,7 @@
        <text x="${barEnd}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">6</text></g>`
        :`<text x="${canvasWidth/2}" y="370" font-size="${figureFont}" text-anchor="middle" fill="#486973">${compact?'Vad händer vid dubbelt avstånd?':'Hur ändras kraften om avståndet fördubblas?'}</text>`;
      const markup=`<svg viewBox="0 0 ${canvasWidth} 470" data-geometry-scale="${geometryScale}" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Två laddningar och deras avstånd${revealed||exploring?'; kraftens riktning och storlek visualiseras':''}">
-       <title>Laddningarna q₁ och q₂</title><desc>Mittpunktsavståndet är proportionellt mot r på alla skärmar. Båda laddningsetiketterna ligger under sin egen punktladdning på skilda rader. Kraftpilarna är alltid lika långa och används enbart för riktning. När du ändrar ett reglage visar stapeln kraften på en fast skala från 0 till 6 mikronewton.</desc>
+       <title>Laddningarna q₁ och q₂</title><desc>Mittpunktsavståndet är proportionellt mot r på alla skärmar. Båda laddningsetiketterna ligger under sin egen punktladdning på skilda rader. Kraftpilarna har lika stor längd på båda laddningarna och längden är proportionell mot kraftens storlek på en fast skala för aktuell skärmstorlek. När du ändrar ett reglage visar stapeln kraften på en fast skala från 0 till 6 mikronewton.</desc>
        <text x="${canvasWidth/2}" y="35" font-size="${figureFont}" text-anchor="middle" font-weight="750" fill="#234d5d">${compact?'Två punktladdningar':'Punktladdningar i en idealiserad modell'}</text>
        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#93b1bb" stroke-width="2" stroke-dasharray="5 6"/>
        ${charge(x1,s.q1)}${charge(x2,s.q2)}${arrows}
@@ -131,7 +131,7 @@
        const absText=num(force,3)+' µN';
        const resultMath=mathBlock(forceMagnitude+'<mo>≈</mo><mn>'+num(force,3)+'</mn><mspace width="0.18em"/><mtext>µN</mtext>');
        const factor=(r0/s.r)**2;
-       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>F är alltid kraftens <b>icke-negativa storlek</b>. Kraftpilarna anger riktning utifrån laddningarnas tecken, inte en x-komponent eller storleksskala.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande 0/0 anges.':'Avståndsfaktor jämfört med 0,5 m: <b>'+num(factor,2)+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som 1/r².'}</span>`;
+       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>F är alltid kraftens <b>icke-negativa storlek</b>. Kraftpilarna anger riktning utifrån laddningarnas tecken och deras längd följer kraftens storlek. Stapeln använder samma fasta kraftskala i alla lägen.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande 0/0 anges.':'Avståndsfaktor jämfört med 0,5 m: <b>'+num(factor,2)+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som 1/r².'}</span>`;
      }
      reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
    }

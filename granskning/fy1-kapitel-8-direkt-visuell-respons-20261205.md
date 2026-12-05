@@ -4,3 +4,5 @@ Lärarbeslut 2026-12-05: ett ändrat reglage ska direkt ändra fysikens represen
 
 ## Metodtrogen vidareutveckling (method-consistent extension)
 8.2: schematisk elektrondrift i verklig återledning (motsatt konventionell ström), rörelse reagerar på U/R och stannar vid I=0; reducerad rörelse respekteras. 8.3: överlagring direkt på befintliga ledningssegment, linjebredd proportionell mot grenström på samma fasta skala. Summan av grenbredderna motsvarar totalström. Separata exakta beräkningar fortsatt dolda. Nya tester för båda. Visuell slutkontroll återstår.
+
+8.1: kraftvektorernas längd följer nu F linjärt på fast skala (max 19 SVG-enheter kompakt, 38 desktop vid 6 µN), med adaptiva pilspetsar. Den ursprungliga fasta kraftstapeln bibehålls, särskilt viktig för mycket små krafter. Nollkraft ger inga pilar. Regression kontrollerar geometrisk proportionalitet, riktning, lika långa motriktade krafter och dolt exakt facit även efter reglageinput. Visuell slutkontroll återstår.

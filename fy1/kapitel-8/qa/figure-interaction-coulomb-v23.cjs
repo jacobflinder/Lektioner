@@ -87,7 +87,9 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
      check(almost(s.circles[1].x-s.circles[0].x,420*t.r,.00001),'exact proportional SVG distance '+t.name);
      check(s.texts[0].x===s.circles[0].x&&s.texts[1].x===s.circles[1].x,'true attached labels '+t.name);
      check(s.texts[0].bbox.y+s.texts[0].bbox.height<s.texts[1].bbox.y,'separate charge label rows '+t.name);
-     check(s.bar===null&&s.arrows.length===0,"student's new values not revealed before click "+t.name);
+     const liveForce=forceMicro(t.q1,t.q2,t.r);
+     check(almost(s.bar,550*liveForce/6)&&s.arrows.length===(t.q1*t.q2===0?0:2),'direct magnitude and force vectors before calculation '+t.name);
+     check(await model.locator('.coulomb-result math').count()===0,'exact calculation still hidden '+t.name);
      await model.locator('.reveal-model').click();
      s=await state();
      const f=forceMicro(t.q1,t.q2,t.r),expectedBar=550*f/6;
@@ -96,7 +98,8 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
      if(s.arrows.length){const outward=t.q1*t.q2>0;
        check(outward?(s.arrows[0].x2<s.arrows[0].x1&&s.arrows[1].x2>s.arrows[1].x1):
         (s.arrows[0].x2>s.arrows[0].x1&&s.arrows[1].x2<s.arrows[1].x1),'real SVG arrow directions '+t.name);
-       check(Math.abs(s.arrows[0].x2-s.arrows[0].x1)===Math.abs(s.arrows[1].x2-s.arrows[1].x1),'Newton third-law arrow lengths '+t.name);
+       check(almost(Math.abs(s.arrows[0].x2-s.arrows[0].x1),Math.abs(s.arrows[1].x2-s.arrows[1].x1)),'Newton third-law arrow lengths '+t.name);
+       check(almost(Math.abs(s.arrows[0].x2-s.arrows[0].x1),38*f/6),'vector length scales linearly with actual force '+t.name);
      }
      check(s.formula.includes('<mi>q</mi>')&&s.formula.includes('<mo>|</mo>')&&!s.formula.includes('<mi>Q</mi>'),'semantic positive Coulomb model formula '+t.name);
      check(!/<mo>−<\/mo>/.test(s.formula),'no negative magnitude in revealed model '+t.name);
