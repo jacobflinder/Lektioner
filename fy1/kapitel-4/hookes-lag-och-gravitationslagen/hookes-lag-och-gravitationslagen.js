@@ -8,7 +8,7 @@
       <circle id="spring-point" r="6" fill="#ad531c" stroke="white" stroke-width="2" hidden="hidden"/>`
   });
   const springSvg = springGraph.svg.replace('t (s)</text>', 'Δl (cm)</text>');
-  const hooke = `<div id="hooke-model" class="panel chapter-model"><div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:6px">${springSvg}<svg id="hooke-physical-spring" viewBox="0 0 200 166" role="img" aria-label="Fjäder med obelastad längd och förlängning på centimeterskala"><g font-family="system-ui" font-size="13" fill="#173b48"><path d="M27 19H130" stroke="#173b48" stroke-width="3"/><path id="hooke-coil" stroke="#08788b" stroke-width="2.5" fill="none" d="M68 19V70"/><g id="hooke-load-group" hidden><rect x="52" y="70" width="32" height="20" rx="3" fill="#c0d0d5" stroke="#173b48"/></g><path d="M28 70H139" stroke="#69868e" stroke-dasharray="4 3"/><text x="144" y="61">Δl</text><path d="M130 70h10" stroke="#173b48"/><text x="146" y="74">0</text><path d="M130 86h10" stroke="#173b48"/><text x="146" y="90">1</text><path d="M130 102h10" stroke="#173b48"/><text x="146" y="106">2</text><path d="M130 118h10" stroke="#173b48"/><text x="146" y="122">3</text><path d="M130 134h10" stroke="#173b48"/><text x="146" y="138">4</text><text x="142" y="151">cm</text></g></svg></div>
+  const hooke = `<div id="hooke-model" class="panel chapter-model"><div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:6px">${springSvg}<svg id="hooke-physical-spring" viewBox="0 0 200 182" role="img" aria-label="Fjäder med obelastad längd och förlängning på centimeterskala"><g font-family="system-ui" font-size="13" fill="#173b48"><text id="hooke-spring-state" x="100" y="12" font-size="12" text-anchor="middle">Obelastad</text><path d="M27 19H130" stroke="#173b48" stroke-width="3"/><path id="hooke-coil" stroke="#08788b" stroke-width="2.5" fill="none" d="M68 19V70"/><g id="hooke-load-group" hidden><rect x="52" y="70" width="32" height="20" rx="3" fill="#c0d0d5" stroke="#173b48"/></g><path d="M28 70H139" stroke="#69868e" stroke-dasharray="4 3"/><text x="144" y="61">Δl</text><path d="M130 70h10" stroke="#173b48"/><text x="146" y="74">0</text><path d="M130 86h10" stroke="#173b48"/><text x="146" y="90">1</text><path d="M130 102h10" stroke="#173b48"/><text x="146" y="106">2</text><path d="M130 118h10" stroke="#173b48"/><text x="146" y="122">3</text><path d="M130 134h10" stroke="#173b48"/><text x="146" y="138">4</text><text x="142" y="151">cm</text></g></svg></div>
     <label for="spring-choice">Fjäder</label>
     <select id="spring-choice"><option value="50">k = 50 N/m</option><option value="100">k = 100 N/m</option></select>
     <label for="hooke-force">Belastning <span id="hooke-force-label">2</span> N</label>
@@ -63,6 +63,7 @@
       springLine.toggleAttribute('hidden', !springShown);
       point.toggleAttribute('hidden', !springShown);
       const extension=springShown?centimeters:0, end=70+16*extension;
+      spring.querySelector('#hooke-spring-state').textContent=springShown&&force>0?'Belastad':'Obelastad';
       const pts=['M68 19','L68 26'];
       for(let i=1;i<=12;i++)pts.push('L'+(i%2?53:83)+' '+(26+(end-32)*i/13));
       pts.push('L68 '+(end-5),'L68 '+end);
