@@ -8,7 +8,7 @@
       <circle id="spring-point" r="6" fill="#ad531c" stroke="white" stroke-width="2" hidden="hidden"/>`
   });
   const springSvg = springGraph.svg.replace('t (s)</text>', 'Δl (cm)</text>');
-  const hooke = `<div id="hooke-model" class="panel chapter-model">${springSvg}
+  const hooke = `<div id="hooke-model" class="panel chapter-model"><div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:6px">${springSvg}<svg id="hooke-physical-spring" viewBox="0 0 200 166" role="img" aria-label="Fjäder med obelastad längd och förlängning på centimeterskala"><g font-family="system-ui" font-size="13" fill="#173b48"><path d="M27 19H130" stroke="#173b48" stroke-width="3"/><path id="hooke-coil" stroke="#08788b" stroke-width="2.5" fill="none" d="M68 19V70"/><g id="hooke-load-group" hidden><rect x="52" y="70" width="32" height="20" rx="3" fill="#c0d0d5" stroke="#173b48"/></g><path d="M28 70H139" stroke="#69868e" stroke-dasharray="4 3"/><text x="144" y="61">Δl</text><path d="M130 70h10" stroke="#173b48"/><text x="146" y="74">0</text><path d="M130 86h10" stroke="#173b48"/><text x="146" y="90">1</text><path d="M130 102h10" stroke="#173b48"/><text x="146" y="106">2</text><path d="M130 118h10" stroke="#173b48"/><text x="146" y="122">3</text><path d="M130 134h10" stroke="#173b48"/><text x="146" y="138">4</text><text x="142" y="151">cm</text></g></svg></div>
     <label for="spring-choice">Fjäder</label>
     <select id="spring-choice"><option value="50">k = 50 N/m</option><option value="100">k = 100 N/m</option></select>
     <label for="hooke-force">Belastning <span id="hooke-force-label">2</span> N</label>
@@ -62,6 +62,13 @@
       point.setAttribute('cy', springGraph.y(force));
       springLine.toggleAttribute('hidden', !springShown);
       point.toggleAttribute('hidden', !springShown);
+      const extension=springShown?centimeters:0, end=70+16*extension;
+      const pts=['M68 19','L68 26'];
+      for(let i=1;i<=12;i++)pts.push('L'+(i%2?53:83)+' '+(26+(end-32)*i/13));
+      pts.push('L68 '+(end-5),'L68 '+end);
+      spring.querySelector('#hooke-coil').setAttribute('d',pts.join(' '));
+      const mass=spring.querySelector('#hooke-load-group');
+      mass.toggleAttribute('hidden',!springShown||force===0);mass.setAttribute('transform','translate(0 '+(end-70)+')');
       springButton.setAttribute('aria-expanded', springShown);
       springButton.textContent = springShown ? 'Dölj förlängningen' : 'Visa förlängningen';
       springOutput.textContent = springShown ? `Δl = F/k = ${decimal(centimeters)} cm. Fjäderns lutning är ${k} N/m.` : '';
@@ -166,6 +173,7 @@
       {
         title:'Knyt gravitationslagen till g',
         label:'Genomarbetad motivering',
+        side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-earth-distance\" viewBox=\"0 0 396 190\" role=\"img\" aria-label=\"Jordens centrum och punkterna A och B på avstånd R respektive 2R\"><g font-family=\"system-ui,sans-serif\" font-size=\"15\" fill=\"#173b48\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"98\" cy=\"89\" r=\"56\" fill=\"#c4e0de\" stroke=\"#173b48\" stroke-width=\"2\"/><circle cx=\"98\" cy=\"89\" r=\"3\"/><path d=\"M98 89H266\" stroke=\"#173b48\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"154\" cy=\"89\" r=\"4\" fill=\"#ad531c\"/><circle cx=\"210\" cy=\"89\" r=\"4\" fill=\"#ad531c\"/><path d=\"M98 140h56m-56-6v12m56-12v12 M98 158h112m-112-6v12m112-12v12\" fill=\"none\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"126\" y=\"134\" text-anchor=\"middle\">R</text><text x=\"154\" y=\"177\" text-anchor=\"middle\">2R</text><text x=\"156\" y=\"73\">A</text><text x=\"210\" y=\"73\">B</text><text x=\"98\" y=\"23\" text-anchor=\"middle\">Jorden</text></g></svg><figcaption>Avståndet mäts från centrum, inte från markytan. Jämför g i A och B.</figcaption></figure>",
         body:`<p>Nära jordytan använder vi F<sub>g</sub> = mg. Gravitationslagen ger F = GmM/r², där M är jordens massa. Vid ytan är r ungefär jordens radie R.</p>
           ${question('Sätt de två uttrycken lika och lös ut g. Jämför en punkt på jordytan med en punkt där avståndet till centrum är dubbelt så stort. Var är fältet starkast?')}`,
         steps:['<p>mg = GmM/r² ger g = GM/r². Dubbelt centrumavstånd ger en fjärdedel så stort g. Gravitationsfältet pekar mot jordens centrum och är i ett litet område nära marken ungefär homogent. När Cavendish mätte små gravitationskrafter gav det ett sätt att bestämma jordens massa.</p>']
