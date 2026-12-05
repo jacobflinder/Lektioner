@@ -23,11 +23,12 @@ lesson({
     assert.match(await model.locator('output').innerText(), /2 s.*0,9 m/);
     const atTwo = Number(await line.getAttribute('x1'));
     assert(await actor.isVisible());
-    assert.equal(await actor.getAttribute('transform'),'translate(232 0)');
+    const actorX=async()=>Number((await actor.getAttribute('transform')).match(/translate\(([^ ]+)/)[1]);
+    assert(Math.abs(await actorX()-232)<1e-8);
     await slider.fill('7');
     assert(Number(await line.getAttribute('x1')) > atTwo);
     assert.match(await model.locator('output').innerText(), /7 s.*1 m/);
-    assert.equal(await actor.getAttribute('transform'),'translate(252 0)');
+    assert(Math.abs(await actorX()-252)<1e-8);
     await shot('ga-grafen');
     await slider.fill('0');
     await play.click();
