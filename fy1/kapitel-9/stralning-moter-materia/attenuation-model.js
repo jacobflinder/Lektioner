@@ -7,7 +7,8 @@ function render(reveal=false){const x=Number(input.value),t=fraction(x),end=135+
 get('att-x-value').textContent=x+' mm';
 get('att-screen').setAttribute('width',3*x);get('att-screen').style.display=x?'':'none';
 get('att-screen-label').setAttribute('x',135+1.5*x);get('att-screen-label').textContent=x?'Blyskärm':'Ingen skärm';
-get('att-out').setAttribute('x1',end);get('att-out').setAttribute('stroke-width',16*t);
+const beam=get('att-out'),thickness=16*t;
+beam.setAttribute('x',end);beam.setAttribute('y',60-thickness/2);beam.setAttribute('width',318-end);beam.setAttribute('height',thickness);
 get('att-point').setAttribute('cx',gx(x));get('att-point').setAttribute('cy',gy(x));
 get('att-guides').setAttribute('d','M50 '+gy(x)+' H'+gx(x)+' V175');
 get('att-beam-result').style.display='';get('att-question').style.display='none';
