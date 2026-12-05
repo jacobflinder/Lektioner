@@ -78,6 +78,18 @@
           T(439,251,`I₂ ${fmt(I2,3)} A`,17,'#087d94','start');
       }
     }
+    if(revealed||exploring){
+      // These short overlays lie on existing conductors, and use one fixed
+      // current scale for both branches and the source. They are not new wires.
+      const currentStroke=(id,x1,y1,x2,y2,I)=>'<line data-current-flow="'+id+'" data-current="'+I+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#087d94" stroke-width="'+(12*I).toFixed(6)+'" stroke-linecap="round"/>';
+      if(serie){
+        art+=currentStroke('I1',130,73,184,73,I1)+currentStroke('I2',294,73,339,73,I2);
+        if(!revealed)art+=arr(130,92,184,92)+arr(294,92,339,92);
+      }else{
+        art+=currentStroke('Itot',143,64,211,64,Itot)+currentStroke('I1',266,83,266,125,I1)+currentStroke('I2',420,83,420,125,I2);
+        if(!revealed)art+=arr(143,84,211,84)+arr(245,83,245,125)+arr(399,83,399,125);
+      }
+    }
     art+=T(312,20,serie?'En strömväg':'Två parallella strömvägar',17,'#255e6f');
     picture.innerHTML=base(art,serie?'Seriekoppling med batteri till vänster och två horisontella resistorer med samma ström.':'Parallellkoppling med batteri till vänster och två vertikala resistorer mellan samma två noder.');
     result.innerHTML=revealed?'<div class="series-model-math">'+[
@@ -89,8 +101,8 @@
     comparison.textContent=revealed?'Vid samma U och enbart R₁ skulle batteriströmmen vara '+fmt(U/R1,3)+' A. Jämför med nuvarande '+fmt(Itot,3)+' A.':'Jämförelsen med en ensam R₁-resistor visas efter din förutsägelse.';
     reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
     root.querySelector('.figcap').textContent=serie?
-      'Serie: samma ström i båda resistorerna; varje spänningsfall hör till en bestämd resistor. Summan av spänningsfallen är batterispänningen. Pilar visar riktning, inte strömmens storlek.' :
-      'Parallellt: båda grenarna ligger mellan samma noder A och B. Spänningen är densamma över grenarna och strömmarna summeras vid förgreningen. Pilar visar riktning, inte strömmens storlek.';
+      'Serie: samma ström i båda resistorerna; varje spänningsfall hör till en bestämd resistor. Summan av spänningsfallen är batterispänningen. Pilar visar konventionell riktning. Blå överlagring på ledningarna har bredd proportionell mot strömstyrkan på en gemensam fast skala; staplarna gör små strömmar lättare att jämföra.' :
+      'Parallellt: båda grenarna ligger mellan samma noder A och B. Spänningen är densamma över grenarna och strömmarna summeras vid förgreningen. Pilar visar konventionell riktning. Blå överlagring på ledningarna har bredd proportionell mot strömstyrkan på en gemensam fast skala; staplarna gör små strömmar lättare att jämföra.';
   }
   reveal.addEventListener('click',()=>{revealed=!revealed;render()});
   function reset(){revealed=false;exploring=false;Object.assign(state,{mode:'serie',U:12,R1:100,R2:200});for(const {input,s} of Object.values(inputs))input.value=state[s.key];render()}

@@ -73,6 +73,16 @@
    ${txt(275,43,`${fmt(s.R,0)} Ω`,20)}${txt(64,155,'+',22,'#c47a53')}${txt(64,228,'−',22,'#c47a53')}
    ${txt(122,288,`${fmt(s.U,0)} V`,20,'#b66a43')}${txt(204,41,'A',18,'#137f95')}${txt(396,41,'B',18,'#137f95')}`;
   const arrows=(live&&I>0?arrow(148,68,218,68)+arrow(365,68,439,68):'');
+  // Electrons move opposite to the conventional current in the external metal wire.
+  // The return wire has constant cross section; illustrative drift rate scales with I.
+  const drift=live?'<g data-charge-transport="true" data-current="'+I+'" aria-label="Elektroner i den yttre återledningen">'+
+    [0,1,2,3,4].map(j=>{
+      const x=120+72*j;
+      const duration=I>0?Math.max(.5,8/(I/.2)) : 0;
+      const motion=I>0&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?
+        '<animate attributeName="cx" from="120" to="480" dur="'+duration+'s" begin="'+(-duration*j/5)+'s" repeatCount="indefinite"/>':'';
+      return '<circle data-electron="true" cx="'+x+'" cy="253" r="6" fill="#087e9c" stroke="white" stroke-width="1">'+motion+'</circle>';
+    }).join('')+'</g>'+txt(296,229,I>0?'Elektroner → (återledningen)':'Elektroner: ingen nettodrift',15,'#087e9c'):'';
   const nums=shown?`${txt(198,339,'Q = '+fmt(Q,2)+' C',18)}${txt(445,339,'E = '+fmt(E,2)+' J',18)}`:
      `${txt(296,336,'Vad händer när tiden fördubblas?',18)}`;
   // Three independent absolute scales. Current arrows are directional only.
@@ -96,9 +106,9 @@
     mathrow('<mi>N</mi><mo>=</mo><mfrac><mi>Q</mi><mi>e</mi></mfrac>')+
     mathrow('<mi>N</mi><mo>≈</mo>'+sigma(N))+
    '</div>';
-  return{art:svg(circuit+arrows+nums+gauges,'En sluten krets där konventionell ström har samma riktning och storlek på alla sidor om resistorn. Fast linjär mätning av I, Q och E, oberoende av vald tid.',590,590),
+  return{art:svg(circuit+arrows+drift+nums+gauges,'En sluten krets där konventionell ström har samma riktning och storlek på alla sidor om resistorn. Fast linjär mätning av I, Q och E, oberoende av vald tid.',590,590),
    answer:math+'<p>Antalet passerande elektroner under tiden är N=Q/e med e=1,602·10⁻¹⁹ C. Dubbla tiden med samma U/R ger dubbelt Q, E och N men oförändrad I.</p>',
-   caption:'Tre absoluta, gemensamma skalor: I 0–5 A, Q 0–300 C och E 0–7000 J. Stapellängder följer numeriska värden utan normalisering. Strömpilarna visar ENBART konventionell riktning, inte uppmätt hastighet eller strömstyrka. N följer Q eftersom e är konstant.'};
+   caption:'Tre absoluta, gemensamma skalor: I 0–5 A, Q 0–300 C och E 0–7000 J. Stapellängder följer numeriska värden utan normalisering. Strömpilarna visar ENBART konventionell riktning, inte uppmätt hastighet eller strömstyrka. Blå punkter i återledningen visar schematisk elektrondrift, motsatt konventionell ström. Hastigheten är illustrativ (inte uppmätt eller skalenlig); punkterna är inte enskilda räknade elektroner. N följer Q eftersom e är konstant.'};
  },{hint:'Förutsäg först hur Q, E och elektronantalet N ändras när tiden ändras. Strömmen är stationär.'})}
  function wire(root){return mount(root,[
   {key:'l',label:'Längd l',unit:'m',min:2,max:20,step:1,value:10,decimals:0},

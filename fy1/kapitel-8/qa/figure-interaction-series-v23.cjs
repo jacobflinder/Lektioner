@@ -158,7 +158,12 @@ fs.mkdirSync(OUT,{recursive:true});
   // independent formulas, including the documented physical endpoints.
   await go(2);
   check((await result()).formulaCount===0,'model calculations hidden until pupil opts in');
-  await change('U',24);check(await model.locator('.model-scales [data-quantity="Itot"]').count()===1&&(await result()).formulaCount===0,'live current bar, hidden calculation');await model.locator('.reset-model').click();
+  await change('U',24);check(await model.locator('.model-scales [data-quantity="Itot"]').count()===1&&(await result()).formulaCount===0,'live current bar, hidden calculation');
+  await model.locator('[data-mode="parallell"]').click();
+  const flow=async id=>Number(await model.locator('[data-current-flow="'+id+'"]').getAttribute('stroke-width'));
+  check(Math.abs(await flow('I1')-2*await flow('I2'))<1e-5,'parallel branches show different current strengths on same scale');
+  check(Math.abs(await flow('Itot')-(await flow('I1')+await flow('I2')))<1e-5,'total current equals branch currents visually');
+  await model.locator('.reset-model').click();
   await model.locator('.reveal-model').click();
   for(const [mode,U,R1,R2] of [
    ['serie',12,100,200],['serie',1,500,500],['serie',24,50,50],

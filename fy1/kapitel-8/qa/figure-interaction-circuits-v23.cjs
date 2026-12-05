@@ -141,6 +141,9 @@ const sizes=[
    verify(cur.plates.join(',')==='168,191'&&cur.whiteBatteryMasks===0,'dynamic battery has no invisible gap');
    verify(cur.bars.length===0&&cur.math===0,'before prediction, dynamic numerical outcome hidden');
    await page.locator('#k8-U').fill('12');cur=await circuitModel();verify(cur.bars.length===3&&cur.math===0,'I Q E bars respond before exact calculation');
+   const drift=page.locator('#bild-3 [data-charge-transport]');verify(await drift.locator('[data-electron]').count()===5,'electron transport visible');
+   verify(Math.abs(Number(await drift.getAttribute('data-current'))-.4)<1e-8,'transport linked to I');
+   await page.locator('#k8-U').fill('0');verify(await drift.locator('animate').count()===0,'no net electron drift at zero voltage');
    await page.locator('#bild-3 .reset-model').click();
    const values=[
      [6,30,10], [12,30,10], [6,30,20], [0,30,10],
