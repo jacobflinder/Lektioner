@@ -107,7 +107,8 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   }
   // Independent visual physics regression of the three dynamic models in
   // addition to all 604+ existing dedicated deep-review checks in CI.
-  await go(5);ck(await plate().locator('.model-result .potential-model-equation').count()===0,'plate force/field initially concealed');
+  await go(5);ck(await plate().locator('.model-result .potential-model-equation').count()===0,'plate calculation initially concealed');
+  await change('shift',25);ck(await plate().locator('svg polygon').count()===5&&await plate().locator('.model-result math').count()===0,'field and force persist visually when reference changes');await plate().locator('.reset-model').click();
   await plate().locator('.reveal-model').click();
   ck(await plate().locator('.model-result p math').count()===1,
    'dynamic electron-energy law uses inline semantic MathML and signed q');
@@ -121,7 +122,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   }
   await plate().locator('.reset-model').click();
   ck(await plate().locator('.potential-model-equation').count()===0,'plate reset hides all answers');
-  await go(7);await walk().locator('.reveal-model').click();
+  await go(7);await change('step',2);ck(await walk().locator('svg path[stroke="#15809c"]').count()===2&&await walk().locator('.model-result math').count()===0,'potential steps drawn immediately');await walk().locator('.reset-model').click();await walk().locator('.reveal-model').click();
   await change('step',4);await change('ref','C');
   const walkPlot=await walk().locator('svg').evaluate(svg=>({ticks:[...svg.querySelectorAll('text[x="37"]')].map(e=>e.textContent),
    dots:[...svg.querySelectorAll('circle')].filter(e=>+e.getAttribute('cy')>=320).map(e=>+e.getAttribute('cy'))}));
@@ -129,7 +130,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
    'fixed voltage axis labels after reference change');
   ck(walkPlot.dots.length===5&&walkPlot.dots.every((y,i)=>near(y,535-([0,12,8,0,0][i]-8+10)*8.4,.0001)),
    'actual SVG node positions shift by 8 V on one fixed scale');
-  await go(11);await battery().locator('.reveal-model').click();
+  await go(11);await change('orientation','med');ck(await battery().locator('#potential-current-meter').count()===1&&await battery().locator('.model-result math').count()===0,'battery current responds immediately');await battery().locator('.reset-model').click();await battery().locator('.reveal-model').click();
   const bar=()=>battery().locator('#potential-current-meter').evaluate(el=>+el.getAttribute('width'));
   ck(near(await bar(),382*2/8,.0001),'opposing batteries physically draw 2A at 1/4 linear scale');
   await change('orientation','med');ck(near(await bar(),382,.0001),'aiding batteries draw 8A on same full scale');

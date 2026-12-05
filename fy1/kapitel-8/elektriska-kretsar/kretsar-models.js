@@ -38,33 +38,33 @@
  };
  function mount(root,controls,paint,opts={}){
   const state=Object.fromEntries(controls.map(x=>[x.key,x.value])); const initial={...state};
-  let shown=false;root.classList.add('kretsar-model');
+  let shown=false,exploring=false;root.classList.add('kretsar-model');
   root.innerHTML=`<div class="drawing" aria-live="off"></div><div class="model-controls"></div><div class="model-hint">${opts.hint||'Förutsäg först. Ändra en storhet åt gången.'}</div><div class="model-result" aria-live="polite"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button> <button type="button" class="reset-model">Återställ förutsägelsen</button></div><p class="figcap"></p>`;
   const nodes={};const controlsRoot=root.querySelector('.model-controls');
   for(const c of controls){const wrap=document.createElement('div');wrap.className='control';const lab=document.createElement('label');
    const inp=document.createElement('input');inp.type='range';inp.id=`k8-${c.key}`;inp.min=c.min;inp.max=c.max;inp.step=c.step;inp.value=c.value;
    lab.htmlFor=inp.id;lab.append(document.createTextNode(c.label+' '));const val=document.createElement('b');lab.append(val);wrap.append(lab,inp);controlsRoot.append(wrap);
-   inp.addEventListener('input',()=>{state[c.key]=Number(inp.value);render()});nodes[c.key]={inp,val,c};
+   inp.addEventListener('input',()=>{state[c.key]=Number(inp.value);exploring=true;render()});nodes[c.key]={inp,val,c};
   }
   if(opts.extra){const el=document.createElement('div');el.className='case-buttons';el.innerHTML=opts.extra.markup;controlsRoot.before(el);
-   el.addEventListener('click',ev=>{const b=ev.target.closest('button[data-case]');if(!b)return;const v=opts.extra.cases[b.dataset.case];if(!v)return;Object.assign(state,v);for(const [k,obj] of Object.entries(nodes))obj.inp.value=state[k];render()});
+   el.addEventListener('click',ev=>{const b=ev.target.closest('button[data-case]');if(!b)return;const v=opts.extra.cases[b.dataset.case];if(!v)return;Object.assign(state,v);exploring=true;for(const [k,obj] of Object.entries(nodes))obj.inp.value=state[k];render()});
   }
   const show=root.querySelector('.reveal-model');
   const result=root.querySelector('.model-result');const figure=root.querySelector('.drawing');const cap=root.querySelector('.figcap');
   function render(){for(const [k,v] of Object.entries(nodes))v.val.textContent=(v.c.format?.(state[k])||fmt(state[k],v.c.decimals??1))+' '+v.c.unit;
-   const v=paint(state,shown);figure.innerHTML=v.art;
-   result.innerHTML=shown?v.answer:'<strong>Förutsäg först.</strong> Resultaten visas när du väljer ”Visa resultat”.';
+   const v=paint(state,shown,shown||exploring);figure.innerHTML=v.art;
+   result.innerHTML=shown?v.answer:'<strong>Förutsäg först.</strong> Kretsen och staplarna reagerar på dina val. Välj ”Visa resultat” för beräkningarna.';
    cap.textContent=v.caption;show.textContent=shown?'Dölj resultat':'Visa resultat';
    for(const b of root.querySelectorAll('button[data-case]'))b.setAttribute('aria-pressed',String(Boolean(opts.extra.cases[b.dataset.case]&&Object.keys(opts.extra.cases[b.dataset.case]).every(k=>Math.abs(state[k]-opts.extra.cases[b.dataset.case][k])<.00001))));
   }
-  show.onclick=()=>{shown=!shown;render()};function reset(){shown=false;Object.assign(state,initial);for(const [k,obj] of Object.entries(nodes))obj.inp.value=state[k];render()}
+  show.onclick=()=>{shown=!shown;render()};function reset(){shown=false;exploring=false;Object.assign(state,initial);for(const [k,obj] of Object.entries(nodes))obj.inp.value=state[k];render()}
   root.querySelector('.reset-model').onclick=reset;render();return{reset,show(){shown=true;render()},getState:()=>({...state,revealed:shown})};
  }
  function current(root){return mount(root,[
   {key:'U',label:'Spänning U',unit:'V',min:0,max:24,step:1,value:6,decimals:0},
   {key:'R',label:'Resistans R',unit:'Ω',min:5,max:100,step:5,value:30,decimals:0},
   {key:'t',label:'Tid t',unit:'s',min:0,max:60,step:5,value:10,decimals:0}
- ],(s,shown)=>{
+ ],(s,shown,live)=>{
   const I=s.U/s.R, Q=I*s.t, E=s.U*Q, N=Q/e;
   // Both leads terminate at the actual plates. No hidden wire crosses the cell.
   const circuit=`<path data-circuit-wire="main" d="M94 168V68H494V253H94V191" fill="none" stroke="#315667" stroke-width="3.5"/>
@@ -72,13 +72,13 @@
    <path data-battery-plates="168,191" d="M73 168H115 M83 191H105" stroke="#c47a53" stroke-width="4"/>
    ${txt(275,43,`${fmt(s.R,0)} Ω`,20)}${txt(64,155,'+',22,'#c47a53')}${txt(64,228,'−',22,'#c47a53')}
    ${txt(122,288,`${fmt(s.U,0)} V`,20,'#b66a43')}${txt(204,41,'A',18,'#137f95')}${txt(396,41,'B',18,'#137f95')}`;
-  const arrows=(shown&&I>0?arrow(148,68,218,68)+arrow(365,68,439,68):'');
+  const arrows=(live&&I>0?arrow(148,68,218,68)+arrow(365,68,439,68):'');
   const nums=shown?`${txt(198,339,'Q = '+fmt(Q,2)+' C',18)}${txt(445,339,'E = '+fmt(E,2)+' J',18)}`:
      `${txt(296,336,'Vad händer när tiden fördubblas?',18)}`;
   // Three independent absolute scales. Current arrows are directional only.
   // Imax=24V/5ohm=4.8A, Qmax=4.8A*60s=288C,
   // Emax=24V*288C=6912J: all inside their fixed ranges.
-  const gauges=shown?
+  const gauges=live?
     meter(150,385,340,I,5,'#1a7fa0','I','A')+
     meter(150,453,340,Q,300,'#c07944','Q','C')+
     meter(150,521,340,E,7000,'#28856d','E','J'):
@@ -103,7 +103,7 @@
  function wire(root){return mount(root,[
   {key:'l',label:'Längd l',unit:'m',min:2,max:20,step:1,value:10,decimals:0},
   {key:'d',label:'Diameter d',unit:'mm',min:0.2,max:1.2,step:0.1,value:0.5,decimals:1}
- ],(s,shown)=>{
+ ],(s,shown,live)=>{
   const rho=.018, A=Math.PI*s.d*s.d/4,R=rho*s.l/A,R0=rho*10/(Math.PI*.5*.5/4),factor=R/R0;
   const len=18*s.l,thick=30*s.d; // exact visual scales: 18 SVG units/m, 30 SVG units/mm
   const wireSvg=`${txt(293,34,'Trådens längd och tvärsnitt',19)}<rect id="wire-length" x="90" y="${110-thick/2}" width="${len}" height="${thick}" rx="3" fill="#c38a55"/>
@@ -113,7 +113,7 @@
    <path d="M${300-30*s.d} 254H${300+30*s.d}" fill="none" stroke="#507985" stroke-width="2"/>
    ${txt(300,333,'Diameter: '+fmt(s.d,1)+' mm',19)}`;
   const barX=145,barW=345,barMax=12;
-  const bar=shown?meter(barX,376,barW,R,barMax,'#28856d','R','Ω'):
+  const bar=live?meter(barX,376,barW,R,barMax,'#28856d','R','Ω'):
     txt(barX-10,391,'R',16,'#315b6b','end')+
     '<rect x="'+barX+'" y="376" width="'+barW+'" height="20" rx="4" fill="#dfeaed"/>'+
     txt(barX,416,'0',12,'#466b76','start')+txt(barX+barW,416,'12 Ω',12,'#466b76','end');

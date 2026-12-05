@@ -157,7 +157,8 @@ fs.mkdirSync(OUT,{recursive:true});
   // Stateful circuit calculations: compare rendered bar widths with
   // independent formulas, including the documented physical endpoints.
   await go(2);
-  check((await result()).formulaCount===0,'model results hidden until pupil opts in');
+  check((await result()).formulaCount===0,'model calculations hidden until pupil opts in');
+  await change('U',24);check(await model.locator('.model-scales [data-quantity="Itot"]').count()===1&&(await result()).formulaCount===0,'live current bar, hidden calculation');await model.locator('.reset-model').click();
   await model.locator('.reveal-model').click();
   for(const [mode,U,R1,R2] of [
    ['serie',12,100,200],['serie',1,500,500],['serie',24,50,50],

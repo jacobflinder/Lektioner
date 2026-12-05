@@ -105,6 +105,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   // Check the physical picture against independent F=qE, superposition,
   // physical plate distance and electron kinematics, not copied JS or text.
   await go(3);check((await getForce()).forces.length===0,'test-charge answers concealed initially');
+  await change('E',4);check((await getForce()).forces.length===3&&await mod(3).locator('.model-result math').count()===0,'force responds without reveal');await mod(3).locator('.reset-model').click();
   await mod(3).locator('.reveal-model').click();
   let f=await getForce();
   check(f.forces.length===3&&[12,-12,24].every((v,i)=>near(v,f.forces[i])),
@@ -120,6 +121,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   await mod(3).locator('.reset-model').click();
   check((await getForce()).forces.length===0&&await page.locator('#f85-q0').inputValue()==='3','model reset conceals results and restores charge');
   await go(5);check((await getSuper()).bars.length===0,'superposition answer concealed initially');
+  await change('Q',2);check((await getSuper()).bars.length===3&&await mod(5).locator('.model-result math').count()===0,'superposition responds without reveal');await mod(5).locator('.reset-model').click();
   await mod(5).locator('.reveal-model').click();
   for(const [Q,r,sign] of [[1,30,'neg'],[4,10,'neg'],[2,50,'pos'],[3,20,'pos']]){
    await change('Q',Q);await change('r',r);
@@ -135,6 +137,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   await mod(5).locator('.reset-model').click();
   check((await getSuper()).bars.length===0&&await page.locator('#f85-sign').inputValue()==='neg','superposition reset and hiding');
   await go(7);check((await getElectron()).bar===null,'electron results hidden initially');
+  await change('time',5);check((await getElectron()).bar!==null&&await mod(7).locator('.model-result math').count()===0,'electron motion responds without reveal');await mod(7).locator('.reset-model').click();
   await mod(7).locator('.reveal-model').click();
   let e=await getElectron(),acc=CHARGE*5000/MASS,progress=.5*acc*(3e-9)**2/.02;
   check(near(e.right-e.left,100)&&near(e.bar,200),'default electron 2cm plates, 5kV/m on fixed bar');

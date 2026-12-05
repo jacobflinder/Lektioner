@@ -83,7 +83,7 @@ try{
  check(st.output.includes('Förutsäg först'),'facit delayed at default');
  await set('coulomb-r',.2);st=await state();
  check(close(st.dx,84),'0.20m maps to 84 SVG px, true linear scale');
- check(st.bar===null&&st.arrows.length===0,'no force feedback leak after hidden slider movement');
+ check(st.bar!==null&&st.arrows.length===2&&st.output.includes('Förutsäg först'),'direct physical representation on slider movement, no exact calculation');
  await set('coulomb-r',1.5);st=await state();
  check(close(st.dx,630),'1.50m maps to 630 SVG px, same scale');
  check(st.texts.every(x=>x.box.x>=x.viewport.x-2&&x.box.x+x.box.width<=x.viewport.x+x.viewport.width+2

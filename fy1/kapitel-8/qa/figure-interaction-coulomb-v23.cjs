@@ -65,7 +65,9 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
    await go(3);
    check(await model.locator('input[type=range]').count()===3,'all three original controls intact');
    let s=await state();
-   check(s.bar===null&&s.arrows.length===0,'no force answer shown before prediction');
+   check(s.bar===null&&s.arrows.length===0,'initial prediction state');
+   await set('r',1);s=await state();check(s.bar!==null&&s.arrows.length===2,'force arrows and magnitude respond directly to control input');
+   check(await model.locator('.coulomb-result math').count()===0,'exact calculation remains hidden');await model.locator('.reset-model').click();s=await state();
    check(s.texts.length===2&&s.texts[0].x===s.circles[0].x&&s.texts[1].x===s.circles[1].x,'charge labels follow their actual center coordinates');
    const pairs=[
      {q1:2,q2:3,r:.5,name:'default'},

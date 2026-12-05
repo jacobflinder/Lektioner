@@ -6,25 +6,25 @@ const mUnit=u=>'<mspace width="0.17em"/><mtext>'+u+'</mtext>';
 const mLine=body=>'<div class="effect-model-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+body+'</math></div>';
 function tx(x,y,v,sz=15,col='#244e5c',anchor='middle',weight=650){return `<text x="${x}" y="${y}" fill="${col}" font-family="system-ui" font-size="${sz}" font-weight="${weight}" text-anchor="${anchor}">${v}</text>`}
 function svg(w,h,body,label){return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${body}</svg>`}
-function build(root,defs,draw){const init=Object.fromEntries(defs.map(d=>[d.id,d.value]));let s={...init};let visible=false;
+function build(root,defs,draw){const init=Object.fromEntries(defs.map(d=>[d.id,d.value]));let s={...init};let visible=false,exploring=false;
 root.classList.add('effect-model');root.innerHTML='<div class="drawing"></div><div class="model-controls"></div><div class="model-result" aria-live="polite"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button><button type="button" class="reset-model">Återställ</button></div><p class="figcap"></p>';
 const controls=root.querySelector('.model-controls');
 for(const d of defs){const wrap=document.createElement('div');wrap.className='control';const lab=document.createElement('label');const text=document.createElement('span');text.textContent=d.label;const val=document.createElement('b');val.className='range-value';lab.append(text,val);
-const inp=document.createElement('input');inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value;inp.id='e84-'+d.id;lab.htmlFor=inp.id;inp.addEventListener('input',()=>{s[d.id]=Number(inp.value);render()});wrap.append(lab,inp);controls.append(wrap);}
+const inp=document.createElement('input');inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value;inp.id='e84-'+d.id;lab.htmlFor=inp.id;inp.addEventListener('input',()=>{s[d.id]=Number(inp.value);exploring=true;render()});wrap.append(lab,inp);controls.append(wrap);}
 function render(){for(const d of defs){const inp=root.querySelector('#e84-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').textContent=f(s[d.id],d.digits??1)+' '+(d.unit||'')}
-const out=draw(s,visible);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=visible?out.result:'<b>Förutsäg först.</b> Pröva att ändra en parameter. Skriv eller diskutera din förutsägelse och välj sedan Visa resultat.';root.querySelector('.figcap').textContent=out.caption;root.querySelector('.reveal-model').textContent=visible?'Dölj resultat':'Visa resultat';}
-root.querySelector('.reveal-model').onclick=()=>{visible=!visible;render()};function reset(){s={...init};visible=false;render()};root.querySelector('.reset-model').onclick=reset;render();return {reset,getState:()=>({...s}),show:()=>{visible=true;render()}};
+const out=draw(s,visible,visible||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=visible?out.result:'<b>Förutsäg först.</b> Förutsäg, ändra en parameter och se staplarna reagera direkt. Visa resultat för beräkningen.';root.querySelector('.figcap').textContent=out.caption;root.querySelector('.reveal-model').textContent=visible?'Dölj resultat':'Visa resultat';}
+root.querySelector('.reveal-model').onclick=()=>{visible=!visible;render()};function reset(){s={...init};visible=false;exploring=false;render()};root.querySelector('.reset-model').onclick=reset;render();return {reset,getState:()=>({...s}),show:()=>{visible=true;render()}};
 }
 function power(root){return build(root,[
 {id:'p1',label:'Effekt 1',min:100,max:1500,step:100,value:500,unit:'W',digits:0},
 {id:'p2',label:'Effekt 2',min:100,max:1500,step:100,value:1000,unit:'W',digits:0},
-{id:'time',label:'Tid',min:0,max:30,step:1,value:10,unit:'s',digits:0}],(s,shown)=>{
+{id:'time',label:'Tid',min:0,max:30,step:1,value:10,unit:'s',digits:0}],(s,shown,live)=>{
 const e1=s.p1*s.time,e2=s.p2*s.time;const max=45000;const bx=128,bw=365;
 let inner=tx(274,32,'Energi som omvandlats',20);
 for(const [i,y,e,P,c] of [[0,88,e1,s.p1,'#147e9c'],[1,190,e2,s.p2,'#c56d3d']]){
 inner+=tx(67,y+22,f(P,0)+' W',17,'#244e5c');inner+=`<rect x="${bx}" y="${y}" width="${bw}" height="38" rx="5" fill="#dbe8ed"/>`;
-if(shown){inner+=`<rect x="${bx}" y="${y}" width="${(e/max*bw).toFixed(6)}" height="38" rx="5" fill="${c}"/>`;
-inner+=tx(bx+2,y+63,f(e,0)+' J',17,'#204e61','start');}
+if(live){inner+=`<rect x="${bx}" y="${y}" width="${(e/max*bw).toFixed(6)}" height="38" rx="5" fill="${c}"/>`;
+if(shown)inner+=tx(bx+2,y+63,f(e,0)+' J',17,'#204e61','start');}
 else{inner+=tx(bx+bw/2,y+26,'?',22,'#7d98a5');}
 }
 const axis=291;inner+=`<path d="M${bx} ${axis} H${bx+bw}" stroke="#577684" stroke-width="2"/>`;
@@ -32,11 +32,11 @@ for(let i=0;i<=3;i++){const x=bx+i*bw/3;inner+=`<path d="M${x} ${axis-5}v10" str
 return {svg:svg(550,335,inner,'Två energistaplar med en fast linjär skala från 0 till 45 kilojoule, samma skala för båda effekter'),result:`<b>Energi efter ${f(s.time,0)} s</b><div class="effect-model-math">${mLine('<msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>'+f(s.p1,0)+'</mn>'+mUnit('W')+'<mo>·</mo><mn>'+f(s.time,0)+'</mn>'+mUnit('s'))}
 ${mLine('<msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>'+f(e1,0)+'</mn>'+mUnit('J'))}
 ${mLine('<msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>'+f(s.p2,0)+'</mn>'+mUnit('W')+'<mo>·</mo><mn>'+f(s.time,0)+'</mn>'+mUnit('s'))}
-${mLine('<msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>'+f(e2,0)+'</mn>'+mUnit('J'))}</div><div>${e1===e2?'Samma energi omvandlas i båda.':e1>e2?'Apparat 1 omvandlar mer energi under denna tid.':'Apparat 2 omvandlar mer energi under denna tid.'}</div>`,caption:'Staplarna använder samma fasta skala 0–45 kJ. De visar energi, inte temperatur. Inga värden visas före avslöjandet.'};});}
+${mLine('<msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>'+f(e2,0)+'</mn>'+mUnit('J'))}</div><div>${e1===e2?'Samma energi omvandlas i båda.':e1>e2?'Apparat 1 omvandlar mer energi under denna tid.':'Apparat 2 omvandlar mer energi under denna tid.'}</div>`,caption:'Staplarna använder samma fasta skala 0–45 kJ. De visar energi, inte temperatur. Staplarna ändras direkt när reglaget ändras. Exakta beräknade värden visas separat.'};});}
 function internal(root){return build(root,[
 {id:'emf',label:'Ems ℰ',min:2,max:12,step:1,value:6,unit:'V',digits:0},
 {id:'r',label:'Inre resistans r',min:0.5,max:3,step:0.5,value:1,unit:'Ω',digits:1},
-{id:'R',label:'Yttre resistans R',min:1,max:10,step:0.5,value:5,unit:'Ω',digits:1}],(s,shown)=>{
+{id:'R',label:'Yttre resistans R',min:1,max:10,step:0.5,value:5,unit:'Ω',digits:1}],(s,shown,live)=>{
 const I=s.emf/(s.r+s.R),inside=I*s.r,U=I*s.R,pin=s.r*I*I;
 let a='<path d="M82 117V60H464V214H82V145" fill="none" stroke="#335b6a" stroke-width="3"/>';
 a+='<path d="M63 117h38M72 145h20" stroke="#c67543" stroke-width="4"/>'+tx(44,109,'+',19,'#c67543')+tx(44,166,'−',19,'#c67543');
@@ -47,13 +47,13 @@ a+='<path d="M201 214V162H263 M323 162H390V214" stroke="#397080" stroke-width="2
 a+=tx(449,181,'U',17,'#19778f');
 const left=80,total=392,bary=297,maxEmf=12,scale=total/maxEmf;
 a+=`<rect x="${left}" y="${bary}" width="${total}" height="42" fill="#dce9ed" rx="5"/>`;
-if(shown){
+if(live){
   // A fixed physical scale (0–12 V): changing emf changes TOTAL bar length.
   // In contrast, the former normalized 100% bar could hide changes in emf.
   const innerWidth=inside*scale,outerWidth=U*scale;
   a+=`<rect id="inner-voltage-bar" x="${left}" y="${bary}" width="${innerWidth.toFixed(6)}" height="42" fill="#c57543" rx="5"/>`+
      `<rect id="terminal-voltage-bar" x="${(left+innerWidth).toFixed(6)}" y="${bary}" width="${outerWidth.toFixed(6)}" height="42" fill="#197a9a" rx="5"/>`;
-  a+=tx(166,406,'inre: '+f(inside,2)+' V',15,'#a35a35')+tx(395,406,'polspänning: '+f(U,2)+' V',15,'#176d89');
+  a+=shown?tx(166,406,'inre: '+f(inside,2)+' V',15,'#a35a35')+tx(395,406,'polspänning: '+f(U,2)+' V',15,'#176d89'):tx(166,406,'inre spänningsfall',14,'#ad6845')+tx(395,406,'polspänning',14,'#197a9a');
 }else{
   a+=tx(273,323,'Förutsäg hur ℰ fördelas',17,'#527481')+tx(166,406,'inre spänningsfall',14,'#ad6845')+tx(395,406,'polspänning',14,'#197a9a');
 }

@@ -190,6 +190,7 @@ fs.mkdirSync(OUT,{recursive:true});
   // compare physically scaled bar geometry with independently computed values.
   await go(3);
   check((await readPower()).a===null&&(await readPower()).equations===0,'power answers genuinely concealed');
+  await change('time',20);check((await readPower()).a!==null&&(await readPower()).equations===0,'energy bar responds directly before calculation');await power().locator('.reset-model').click();
   await power().locator('.reveal-model').click();
   for(const [p1,p2,t] of [[500,1000,10],[1500,1500,30],[100,1500,0],[100,1500,30],[1500,100,1]]){
    await change('p1',p1);await change('p2',p2);await change('time',t);
@@ -206,6 +207,7 @@ fs.mkdirSync(OUT,{recursive:true});
   const initial=await readBattery();
   check(initial.a===null&&initial.b===null&&initial.equations===0,'battery answer bars hidden before prediction');
   check(initial.volmeter&&initial.branch,'real voltmeter across R, no electrical short');
+  await change('emf',12);check((await readBattery()).a!==null&&(await readBattery()).equations===0,'voltage division responds before calculation');await battery().locator('.reset-model').click();
   await battery().locator('.reveal-model').click();
   for(const [emf,r,R] of [[6,1,5],[6,1,2],[2,.5,1],[12,3,10],[12,.5,1]]){
    await change('emf',emf);await change('r',r);await change('R',R);

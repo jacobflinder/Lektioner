@@ -67,7 +67,7 @@
  }
  upgradeLessonContent();
  function attach(root){
-   const defaults={q1:2,q2:3,r:0.5};let s={...defaults},revealed=false;
+   const defaults={q1:2,q2:3,r:0.5};let s={...defaults},revealed=false,exploring=false;
    root.innerHTML=`<div class="coulomb-visual" aria-live="off"></div>
      <div class="model-controls">
        <div class="control"><label for="coulomb-q1">Laddning q₁ <b id="coulomb-q1-label"></b></label><input id="coulomb-q1" type="range" min="-5" max="5" step="1" value="2" aria-describedby="coulomb-scale-note"></div>
@@ -100,11 +100,11 @@
        return `<line x1="${x}" y1="90" x2="${xend}" y2="90" stroke="#208469" stroke-width="5" stroke-linecap="round"/><path d="M${xend-direction*head} 79 L${xend} 90 L${xend-direction*head} 101" stroke="#208469" stroke-width="4" fill="none" stroke-linejoin="round"/><text x="${labX}" y="64" text-anchor="middle" fill="#176950" font-size="${scaleFont}" font-weight="760">${lab}</text>`;
      };
      let arrows='';
-     if(revealed&&sign!==0){
+     if((revealed||exploring)&&sign!==0){
        const dir1=sign===1?-1:1;
        arrows=arrow(x1,dir1,'F₁')+arrow(x2,-dir1,'F₂');
      }
-     const mag=revealed?`<g><text x="${barStart}" y="365" fill="#315967" font-size="${scaleFont}">Kraftens storlek (µN)</text>
+     const mag=(revealed||exploring)?`<g><text x="${barStart}" y="365" fill="#315967" font-size="${scaleFont}">Kraftens storlek (µN)</text>
        <rect x="${barStart}" y="374" width="${barWidth}" height="20" rx="4" fill="#dfe9ed"/>
        <rect id="coulomb-force-bar" x="${barStart}" y="374" width="${Math.min(barWidth,barWidth*force/scaleMax).toFixed(4)}" height="20" rx="4" fill="#21876b" data-max-micronewton="6"/>
        <line x1="${barStart}" y1="402" x2="${barStart}" y2="411" stroke="#385c65" stroke-width="2"/>
@@ -114,8 +114,8 @@
        <text x="${barMid}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">3</text>
        <text x="${barEnd}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">6</text></g>`
        :`<text x="${canvasWidth/2}" y="370" font-size="${figureFont}" text-anchor="middle" fill="#486973">${compact?'Vad händer vid dubbelt avstånd?':'Hur ändras kraften om avståndet fördubblas?'}</text>`;
-     const markup=`<svg viewBox="0 0 ${canvasWidth} 470" data-geometry-scale="${geometryScale}" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Två laddningar och deras avstånd${revealed?'; riktningen och kraftens storlek är avslöjade':''}">
-       <title>Laddningarna q₁ och q₂</title><desc>Mittpunktsavståndet är proportionellt mot r på alla skärmar. Båda laddningsetiketterna ligger under sin egen punktladdning på skilda rader. Kraftpilarna är alltid lika långa och används enbart för riktning. Efter Visa resultat får stapeln en fast kraftskala från 0 till 6 mikronewton.</desc>
+     const markup=`<svg viewBox="0 0 ${canvasWidth} 470" data-geometry-scale="${geometryScale}" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Två laddningar och deras avstånd${revealed||exploring?'; kraftens riktning och storlek visualiseras':''}">
+       <title>Laddningarna q₁ och q₂</title><desc>Mittpunktsavståndet är proportionellt mot r på alla skärmar. Båda laddningsetiketterna ligger under sin egen punktladdning på skilda rader. Kraftpilarna är alltid lika långa och används enbart för riktning. När du ändrar ett reglage visar stapeln kraften på en fast skala från 0 till 6 mikronewton.</desc>
        <text x="${canvasWidth/2}" y="35" font-size="${figureFont}" text-anchor="middle" font-weight="750" fill="#234d5d">${compact?'Två punktladdningar':'Punktladdningar i en idealiserad modell'}</text>
        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#93b1bb" stroke-width="2" stroke-dasharray="5 6"/>
        ${charge(x1,s.q1)}${charge(x2,s.q2)}${arrows}
@@ -126,7 +126,7 @@
        <line x1="${x2}" y1="209" x2="${x2}" y2="227" stroke="#557a88" stroke-width="2"/>
        <text x="${(x1+x2)/2}" y="255" font-size="${figureFont}" fill="#345b68" text-anchor="middle">r = ${num(s.r,1)} m</text>${mag}</svg>`;
      visual.innerHTML=markup;
-     if(!revealed){result.innerHTML='<strong>Förutsäg först.</strong> Kraftens värde och riktning visas när du trycker ”Visa resultat”.';}
+     if(!revealed){result.innerHTML='<strong>Förutsäg först.</strong> Ändra ett reglage så följer pilar och stapel med direkt. Visa resultat för den exakta beräkningen.';}
      else{
        const absText=num(force,3)+' µN';
        const resultMath=mathBlock(forceMagnitude+'<mo>≈</mo><mn>'+num(force,3)+'</mn><mspace width="0.18em"/><mtext>µN</mtext>');
@@ -135,9 +135,9 @@
      }
      reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
    }
-   for(const [name,node] of Object.entries(input))node.addEventListener('input',()=>{s[name]=Number(node.value);render()});
+   for(const [name,node] of Object.entries(input))node.addEventListener('input',()=>{s[name]=Number(node.value);exploring=true;render()});
    reveal.addEventListener('click',()=>{revealed=!revealed;render()});
-   function reset(){s={...defaults};revealed=false;for(const [name,node] of Object.entries(input))node.value=s[name];render()}
+   function reset(){s={...defaults};revealed=false;exploring=false;for(const [name,node] of Object.entries(input))node.value=s[name];render()}
    root.querySelector('.reset-model').addEventListener('click',reset);
    window.addEventListener('resize',render);
    render();
