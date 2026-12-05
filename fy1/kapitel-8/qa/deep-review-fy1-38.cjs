@@ -191,7 +191,7 @@ try{
  assert(near(mag/1e14,8.7925,.01),'independent classical acceleration magnitude 8.79e14 m/s²');
  // 9: electron kinetic energy 100eV and 5.9Mm/s.
  await go(9);for(let i=0;i<5;i++)await page.locator('#step').click();
- assert(await active().locator('.field-equation').count()===8,'eight separate energy/work/velocity expressions');
+ assert(await active().locator('.field-equation').count()===9,'nine separate force/work/energy/velocity expressions including the restored force derivation');
  const vi=Math.sqrt(2*1.602176634e-19*100/9.1093837139e-31);
  assert(near(vi/1e6,5.93,.02),'independent v=sqrt(2eU/m) gives 5.93e6m/s');
  assert(near(1.602176634e-19*100,1.602176634e-17,1e-27),'independent kinetic energy 1.602e-17J');
