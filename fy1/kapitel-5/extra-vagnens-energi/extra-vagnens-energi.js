@@ -20,7 +20,7 @@
   const model = `<div id="cart-work" class="panel chapter-model">${forceGraph.svg}
     <label for="cart-peak">Största kraften</label>
     <select id="cart-peak"><option value="4">4 N</option><option value="8">8 N</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa arbetet i figuren</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera arbetet</button>
     <output aria-live="polite"></output></div>`;
 
   const turn = `<div id="cart-turn" class="panel chapter-model">
@@ -35,7 +35,7 @@
     </svg>
     <label for="turn-force">Toppkraft på plansträckan</label>
     <select id="turn-force"><option value="4">4 N</option><option value="8">8 N</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa vändpunkten</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera vändhöjd och fart</button>
     <output aria-live="polite"></output></div>`;
 
   function connect() {
@@ -49,7 +49,7 @@
       area.setAttribute('points',points);
       area.toggleAttribute('hidden',!(revealed||workExplored));
       show.setAttribute('aria-expanded',revealed);
-      show.textContent = revealed ? 'Dölj arbetet' : 'Visa arbetet i figuren';
+      show.textContent = revealed ? 'Dölj arbetsvärdet' : 'Kontrollera arbetet';
       panel.querySelector('output').textContent = revealed ? `Arbete ${decimal(4*force/2)} J. Under A–B ökar rörelseenergin lika mycket.` : '';
     }
     peak.addEventListener('change',()=>{workExplored=true;update(false);});
@@ -68,7 +68,7 @@
       tip.setAttribute('cy',y);
       hill.querySelector('#cart-turn-point').toggleAttribute('hidden',!(visible||hillExplored));
       reveal.setAttribute('aria-expanded',visible);
-      reveal.textContent = visible ? 'Dölj vändpunkten' : 'Visa vändpunkten';
+      reveal.textContent = visible ? 'Dölj vändhöjd och fart' : 'Kontrollera vändhöjd och fart';
       hill.querySelector('output').textContent = visible ? `Fart vid B ${decimal(Math.sqrt(work))} m/s. Vändhöjd ${decimal(height)} m.` : '';
     }
     choice.addEventListener('change',()=>{hillExplored=true;updateHill(false);});
