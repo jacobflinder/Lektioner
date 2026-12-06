@@ -26,7 +26,7 @@
       <path d="M25 92h352 M25 191h352" fill="none" stroke="#69868e" stroke-width="2"/>
       ${cart(123,85)}${cart(285,85)}
       <g fill="#173b48" font-size="16" font-family="system-ui"><text x="30" y="26">Före</text><text x="31" y="125">Efter</text><text x="97" y="48">+5 m/s</text><text x="268" y="48">−7 m/s</text></g>
-      <path d="M123 57h35 M285 57h-49" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
+      <path id="lab-before-a-arrow" d="M123 57h35" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/><path id="lab-before-b-arrow" d="M285 57h-49" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
       <g id="lab-collision-after" hidden>
         <g id="lab-left-cart">${cart(0,184)}</g><g id="lab-right-cart">${cart(0,184)}</g>
         <path id="lab-left-arrow" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
