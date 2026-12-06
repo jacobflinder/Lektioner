@@ -2,14 +2,17 @@
 
 Beslut av Jacob 2026-12-06. Repo: jacobflinder/Lektioner. Detta är arbetsjournal och överlämningspunkt, inte ett slutgodkännande. Läs AGENTS.md och kursens egna AGENTS/kravspecifikationer först. Elevsidan är inte en källa till att originalet är korrekt återgivet. Ändra inte matematisk/fysikalisk metod, lösningsordning, värden, elevaktiviteter eller facit för att åtgärda typografi. Avvikelse kräver dokumentation och godkännande enligt AGENTS.md.
 
+## Avgränsning, uttryckligt lärarbeslut 2026-12-06
+Detta är en matematisk typografi-/MathML-rättning av tidigare källgranskade lektioner. Originalen fanns vid skapandet; ny sökning efter original-PDF/filmer ingår inte. Befintlig lektion och tidigare källkarta är baslinje för att bevara alla metoder, uttryck, värden, lösningsled, uppgifter, elevaktiviteter och tänketid. Att originalen inte kan återöppnas stoppar inte en ren typografireparation. Dokumentera verkliga innehållskonflikter separat. Detta ersätter tidigare krav i denna journal på ny originalgranskning för denna avgränsade rättning.
+
 ## Bindande typografikrav
 All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt renderade gränssnittet: även inline i löpande text, rubriker, givna värden, målsättningar, frågor, svarsalternativ, återkoppling, diagram, axlar, modeller, reglage, tabeller, facit, lärarvy och arbetsvy samt repetition i planering. Korrekt fungerande LaTeX-rendering till MathML kan accepteras om den faktiskt ger korrekt semantisk MathML. Använd inte rå Unicode-index/exponenter, vanlig kursiv eller snedstreck som ersättning för matematik. Enheter upprätta, variabler kursiva, korrekta operatorer och mellanrum, riktiga mfrac/msub/msup/msqrt/mroot m.m. Separera oberoende ekvationer och bevara alla avgörande mellanled. SVG/Canvas-etiketter kräver visuell och semantisk kontroll; skapa vid behov HTML/MathML-overlay eller en robust SVG foreignObject-lösning som provas även i Safari/WebKit. Vanliga sidnummer, uppgiftsnummer, datum, klockslag, ordningsnummer och rena navigationssiffror är inte matematiska uttryck. För enkla axeltickar och symboler: kontrollera betydelsen och dokumentera eventuella verkliga tekniska begränsningar; markera inte undantag som godkända på eget initiativ.
 
 ## Status per del
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
-| 1 | Fy2 | kapitel-4 | 16 | 4/16 typografireparerade, liveverifierade; ytterligare fyra under QA |
-| 2 | Fy2 | kapitel-3 | 11 | Ej påbörjad rättning |
+| 1 | Fy2 | kapitel-4 | 16 | 16/16 typografikontrollerade; 13 rättade och publicerade, 3 utan matematik; Chromium/live gröna |
+| 2 | Fy2 | kapitel-3 | 11 | Påbörjad #433 – växelström och effektivvärde |
 | 3 | Fy1 | kapitel-2 | 4 | Ej påbörjad rättning |
 | 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
 | 5 | Fy1 | kapitel-4 | 13 | Ej påbörjad rättning |
@@ -31,11 +34,11 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 21 | Ma5 | kapitel-3–4 | 10 | Ej påbörjad rättning |
 | 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | Ej påbörjad rättning |
 
-Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Ingen hel del slutgodkänd; fyra enskilda typografireparationer publicerade.
+Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
 
 ## Rättningsflöde per del
 1. Hämta senaste main; kontrollera öppna PR och parallella arbeten. Skapa separat branch per del. Arbeta inte på gamla main-snapshots eller över andra ändringar.
-2. Inventera samtliga lektionsvägar från aktuell kursöversikt, alla relevanta HTML/JS/JSON/CSS och generatorer. Spara per lektion: fil, bild/element, exakta före-uttryck, avsedd MathML, tillstånd, status. Läs original och tidigare källkarta; kontrollera att innehåll och metod inte ändras. Saknat underlag dokumenteras som blockerare där källtrogenhet kräver det.
+2. Inventera samtliga lektionsvägar från aktuell kursöversikt, alla relevanta HTML/JS/JSON/CSS och generatorer. Spara per lektion: fil, bild/element, exakta före-uttryck, avsedd MathML, tillstånd, status. Jämför med befintlig tidigare källgranskad lektion och källkarta; kontrollera att innehåll och metod inte ändras. Ny originalgranskning ingår inte enligt uttryckligt lärarbeslut.
 3. Bygg semantisk MathML explicit eller med en strikt verifierad hjälpfunktion. Undvik en global regex som chansar på betydelsen i svensk prosa. Behåll siffror, tecken, villkor, parenteser, enheter och lösningskedjor. Ingen ny metod i typografireparationen. Lösning visas först på samma sätt som före.
 4. Kör befintliga browser-QA från .github/workflows och lägg till gemensam regressionskontroll av textnoder UTANFÖR math, inte bara antal math-element. Testa alla bilder, svar/återkoppling, reglage i min/mitt/max och gränsfall, tabelluppdateringar, lärar-/elev-/arbetsvy, figurer och skärmdumpar i 390, 768, 1280, 1920 px. Kontrollera även WebKit där möjligt. En maskinell träff är en kandidat; granska manuellt och dokumentera eventuella falska positiva, utan att försvaga testet.
 5. Kontrollera källtrohet, matematiska/fysikaliska samband, tillgänglighet, att inga synliga facit visas för tidigt och att ingen formel klipps eller ger horisontell scroll. Markera status separat: inventerad / kodändrad / testad / källverifierad / granskad / mergad / Pages verifierad. Ingen slutgodkänning med blockerare.
@@ -43,7 +46,7 @@ Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt �
 7. Uppdatera denna journal i samma arbetsflöde. Ny chatt läser journalen och öppnar aktuell PR, hämtar senaste main och fortsätter från första ej verifierade del, inte från början. En publicerad lektion är inte automatiskt godkänd.
 
 ## Överlämning 2026-12-06
-Första PR #425 mergad (temperaturstrålning, live-PASS); följ senaste status i #426. #427 mergad och liveverifierad. Aktiv arbetsgren: qa/mathml-fy2-kap4-atomfysik. Första fokus: Fy2 kapitel 4. Läs granskning/mathml-del-01-fy2-kap4.md. Befintliga QA-workflows finns för nästan alla lektioner. Använd dem, byt inte ut fungerande regressioner. Dela del 1 i lektioner om det krävs, men markera delen klar först när hela kapitlet är verifierat. Samordna befintliga automatiseringar/PR för Fy1 kap 2 och 4 innan motsvarande delar. Inga ändringar på main i denna arbetsomgång före godkända tester.
+Del 1: #425, #427–432 är mergade, alla relevanta Chromium-QA och senaste live 47706227959 godkända. Se deljournal. Del 2 aktiv: #433, qa/mathml-fy2-kap3-vaxelstrom. Läs granskning/mathml-del-02-fy2-kap3.md samt #426 för aktuell status. Samordna befintliga automatiseringar/PR för Fy1 kap 2 och 4. Inga ändringar på main före godkända relevanta tester. Separat WebKit-verifiering förs till del 22, så att den inte fördröjer publicering av rena typografireparationer med godkänd Chromium- och livekontroll.
 
 ## Instruktion att ge ny chatt/Codex
 "Läs AGENTS.md och granskning/mathml-22-delar.md i jacobflinder/Lektioner (om ej mergad, öppna qa/mathml-all-courses-22). Läs aktuell deljournal, PR och senaste main. Fortsätt från första ej färdiga del. Åtgärda alla typer av matematik utanför semantisk MathML, bevara Jacobs matematik, kör befintliga och nya webbläsartester, publicera bara efter full verifiering och dokumentera varje lektion och nästa steg. Ändra inte status till klar utan belägg."

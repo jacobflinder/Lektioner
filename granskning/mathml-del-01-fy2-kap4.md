@@ -1,24 +1,24 @@
 # Del 1 – Fy2 kapitel 4: MathML
-Status 2026-12-06: åtta lektioner mergade, fyra tidigare liveverifierade, del 1 ännu inte färdig. Statisk inventering enligt faktiskt länkade lektioner. Varje feltyp nedan är en startpunkt, inte en uttömmande lista. Öppna alla bilder, svar och reglage i browser-QA. Kontrollera alla tillhörande JS-filer och källkartor.
+Status 2026-12-06: 16/16 typografikontrollerade, 13 rättade och publicerade, tre utan matematisk notation. Chromium-QA och senaste livekontroll godkända. WebKit separat i del 22. Detta är inte ny fullständig originalgranskning.
 
 | Lektion (slug) | Tidigare identifierade fel/kontrollpunkter | Status |
 |---|---|---|
-| elektromagnetiska-vagor | Enheter, beräkningar delvis utanför MathML, modellvärden | Inventerad |
-| interferens-spalt-gitter | Vägskillnad, interferensvillkor, dynamiska värden och index | Inventerad |
-| diffraktion | Ordningsnummer och dynamiskt beräknade minimilägen | Inventerad |
-| cd-laboration | Vägskillnad, våglängd, destruktiv interferens | Typografirättning på arbetsgren; QA återstår |
+| elektromagnetiska-vagor | Enheter, beräkningar delvis utanför MathML, modellvärden | #432 mergad, PR/postmerge QA och live gröna |
+| interferens-spalt-gitter | Vägskillnad, interferensvillkor, dynamiska värden och index | #431 mergad, PR/postmerge QA och live gröna |
+| diffraktion | Ordningsnummer och dynamiskt beräknade minimilägen | #430 mergad, PR/postmerge QA och live gröna |
+| cd-laboration | Vägskillnad, våglängd, destruktiv interferens | #429 mergad, PR/postmerge QA och live gröna |
 | brytningslagen | Brytningslag, n=c/v, dynamisk modell | Mergad #427; 11/11 QA och live-sajttest godkända |
-| raknestuga-v7-v8 | Ingen tydlig första träff; kontrollera elevtext och material | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
-| veckokoll-vagegenskaper | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
-| andra-chansen-em-vagor | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
+| raknestuga-v7-v8 | Ingen tydlig första träff; kontrollera elevtext och material | Ingen matematisk notation; support-QA och live gröna |
+| veckokoll-vagegenskaper | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematisk notation; support-QA och live gröna |
+| andra-chansen-em-vagor | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematisk notation; support-QA och live gröna |
 | temperaturstralning | Planck, Stefan–Boltzmann, Wien, index, enheter och modellvärden | Mergad #425, 11/11 QA gröna; fyra format visuellt granskade; live-PASS 390/1280 |
 | fotoelektrisk-effekt | Energiekvationer, tröskelfrekvens, utträdesarbete | Mergad #427; 11/11 QA och live-sajttest godkända |
-| compton-parbildning-annihilation | Fotonenergi, rörelsemängd, massa–energi | Mergad #428, 11/11 QA gröna; livekontroll separat |
-| veckokoll-fotoeffekt | Formler, index, energi; bevara bedömningssekretess | Typografirättning på arbetsgren; QA återstår |
-| rontgen | Energisamband, minsta våglängd, spänning | Mergad #428, 11/11 QA gröna; livekontroll separat |
+| compton-parbildning-annihilation | Fotonenergi, rörelsemängd, massa–energi | #428 mergad, PR-QA och live gröna |
+| veckokoll-fotoeffekt | Formler, index, energi; bevara bedömningssekretess | #429 mergad, PR/postmerge QA och live gröna |
+| rontgen | Energisamband, minsta våglängd, spänning | #428 mergad, PR-QA grön; senare livejobb gröna |
 | partiklars-vagegenskaper | de Broglie, rörelsemängd | Mergad #427; 11/11 QA och live-sajttest godkända |
-| atomens-elektronstruktur | Kvanttal, energinivåer och enheter | Mergad #428, 11/11 QA gröna; livekontroll separat |
-| kvanttal-pauliprincipen | Kvanttal, underskal, elektronnotation | Mergad #428, 11/11 QA gröna; livekontroll separat |
+| atomens-elektronstruktur | Kvanttal, energinivåer och enheter | #428 mergad, PR-QA och live gröna |
+| kvanttal-pauliprincipen | Kvanttal, underskal, elektronnotation | #428 mergad, PR-QA och live gröna |
 
 ## Första rättningsutkastet: temperaturstrålning
 Filer: fy2/kapitel-4/temperaturstralning/index.html, _shared/models.js (enbart temperaturmodellen och dess beskrivning), qa/concept-browser.cjs (enbart temperaturgrenen).
@@ -49,3 +49,7 @@ Visuell kontroll av första #428-artefakter fann två för breda Balmerled på m
 
 
 #428 mergad 24ae8568fd26e8ee8c1f6941392bd2dbf3a50eee; 11/11 QA gröna, granskade renderade bilder vid 390/768/1280/1920. Livekontroll 47701040290. Nästa: CD-laboration (variabler, mått, figurer, del B med riktiga bråk) och Veckokoll fotoeffekt (generell efterrepetition, formler och grafnotation). Befintliga källkartor jämförda. En specifik hänvisning till en uppgifts graf ersätts med generellt undervisat grafresonemang för att undvika förhandsledtråd; inga provuppgifter/facit publiceras. Räknestuga, EM-veckokoll och Andra chansen: läst samtliga fem bilder per sida, inga matematiska uttryck utanför vanlig löpande text med endast sid-/uppgiftsnummer. Gemensam support-QA utökad. Ej publicerad ny grupp.
+
+
+## Slutstatus för del 1, 2026-12-06
+Lärarbeslut: ren MathML-korrigering av befintligt källgranskat elevmaterial. Ingen ny originalgranskning krävs. Äldre statusnoteringar ovan är historik. #429: 129e2fc4f4bcc70c827c31783371a28baf2076cd, live 47701468294. #430 Diffraktion: b6609b7b5a6710735fdfa4d45bf8ffc0de761275, PR 47705158848/47705158855, live 47705415490, visuell kontroll 56 bilder i fyra format, 79 MathML-element och mätfigurer/reglage. #431 Interferens: 0e8403d43d75c906573a4714eb7ca0eaf308d778, PR 47705568574, postmerge 47706010935, live 47706010893, 114 MathML-element; båda beräkningskedjor och modell kontrollerade. #432 EM-vågor: 2bcc5eb7f5ed191b4e6b7811aa6e4aeba4813caa, PR 47705970928, postmerge 47706227954 och live 47706227959 samtliga gröna; fyra format visuellt granskade (artefakt 16010968451). Projektorbild 4:s vertikala spill rättat, inga testkrav sänkta. 112 MathML-element; samtliga modeller och lösningskedjor bevarade. Inga ändrade Socrative-koder eller uppgiftsnummer. Tidigare tillfälliga HTTP 503 återkom inte i senare gröna livejobb. Separat WebKit-verifiering kvar i del 22.
