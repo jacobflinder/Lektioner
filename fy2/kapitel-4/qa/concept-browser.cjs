@@ -35,7 +35,20 @@ const expected=Number(process.env.SLIDE_COUNT||12);
     await model.locator('input').fill(modelValues[slug]||'50');
     await model.locator('button').click();
     const result=await model.locator('.model-result').innerText();
-    if(slug==='temperaturstralning'&&!result.includes('483 nm'))throw Error(`Wien-modellen fel: ${result}`);
+    if(slug==='temperaturstralning'){
+      const validate=async (temperature,expectedPeak)=>{
+       await model.locator('input').fill(String(temperature));
+       const resultMath=model.locator('.model-result math');
+       if(await resultMath.count()!==4)throw Error('Wien: samtliga matematiska uttryck i svaret måste vara MathML');
+       const read=await resultMath.nth(2).evaluate(el=>({numbers:[...el.querySelectorAll('mn')].map(e=>e.textContent),unit:el.querySelector('mi[mathvariant=normal]:last-child')?.textContent}));
+       if(read.numbers.join(',')!==String(expectedPeak)||read.unit!=='nm')throw Error('Wien-modellen fel: '+JSON.stringify(read));
+       if(await model.locator('output math mn').textContent()!==String(temperature))throw Error('Temperaturreglaget saknar korrekt MathML-värde');
+       if(await model.locator('svg foreignObject math').count()!==3)throw Error('Matematiska grafetiketter saknar MathML');
+      };
+      for(const [t,p] of [[3000,966],[4500,644],[6000,483],[7000,414]])await validate(t,p);
+      await validate(6000,483);
+      if(await model.locator('.model-result').evaluate(el=>el.scrollWidth>el.clientWidth+1))throw Error('MathML-svaret ger horisontellt spill');
+    }
     if(slug==='fotoelektrisk-effekt'&&(!result.includes('2,48 eV')||!result.includes('0,48 eV')))throw Error(`Fotoeffektmodellen fel: ${result}`);
     if(slug==='partiklars-vagegenskaper'&&!result.includes('0,15 nm'))throw Error(`de Broglie-modellen fel: ${result}`);
     if(slug==='atomens-elektronstruktur'&&!result.includes('656 nm'))throw Error(`Balmer-modellen fel: ${result}`);
@@ -49,6 +62,18 @@ const expected=Number(process.env.SLIDE_COUNT||12);
   }
   if(slug==='kvanttal-pauliprincipen'){const photo=page.locator('img[src*="Solvay_conference_1927"]');await photo.evaluate(async img=>{await img.decode();if(img.naturalWidth<100)throw Error('Solvayfoto saknas')});}
   if(/Skriv tillsammans|originalets|originalet|originallektionen|originalplaneringen|originalkartan|originalbladet/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
+  if(slug==='temperaturstralning'){
+   const raw=await page.locator('main').evaluate(el=>{
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];
+    while(n=walker.nextNode()){
+      if(n.parentElement.closest('math,script,style'))continue;
+      if(/λ|σ|[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹]|(?:\b[EMTfP]\s*[=≈]|\d+\s*(?:nm|K)\b)|W\/m/.test(n.nodeValue))fail.push(n.nodeValue.trim());
+    }return fail;
+   });
+   if(raw.length)throw Error('Rå matematisk notation utanför MathML: '+JSON.stringify(raw));
+   if(await page.locator('main math mfrac').count()<7)throw Error('Riktiga bråk saknas i härledningar');
+   if(await page.locator('main math msup').count()<6)throw Error('Riktiga exponenter saknas');
+  }
   if(errors.length)throw Error(errors.join('\n'));
   await page.close();console.log(`${slug} ${w}x${h}: ${expected} bilder, svar och modell`);
  }
