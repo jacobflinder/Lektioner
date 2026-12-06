@@ -7,7 +7,7 @@ lesson({
   bookRequirement:'tidigare tilldelade uppgifterna',
   async check({page,slide,go,shot}) {
     await go(2);
-    const ramps = slide.locator('#review-ramps'), show = ramps.getByRole('button',{name:'Visa kraft och arbete'});
+    const ramps = slide.locator('#review-ramps'), show = ramps.getByRole('button',{name:'Kontrollera kraft och arbete'});
     const arrow = ramps.locator('#ramp-force');
     assert(await arrow.isHidden());
     await show.click();
@@ -21,18 +21,18 @@ lesson({
 
     await go(3);
     const spring = slide.locator('#extra-spring');
-    await spring.getByRole('button',{name:'Markera arbetet i grafen'}).click();
+    await spring.getByRole('button',{name:'Kontrollera arbetet'}).click();
     assert.match(await spring.locator('output').innerText(),/0,5 J/);
     await spring.getByRole('slider').fill('20');
     assert(await spring.locator('#extra-spring-area').isVisible());
     assert.equal(await spring.locator('output').innerText(),'');
-    await spring.getByRole('button',{name:'Markera arbetet i grafen'}).click();
+    await spring.getByRole('button',{name:'Kontrollera arbetet'}).click();
     assert.match(await spring.locator('output').innerText(),/2 J/);
     await shot('dubblerad-fjaderforlangning');
 
     await go(4);
     const pendulum = slide.locator('#review-pendulum'), slider = pendulum.getByRole('slider');
-    const reveal = pendulum.getByRole('button',{name:'Visa energistaplarna'});
+    const reveal = pendulum.getByRole('button',{name:'Kontrollera energivärdena'});
     await reveal.click();
     assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 100 %.*Rörelseenergi 0 %/);
     await slider.fill('0');
