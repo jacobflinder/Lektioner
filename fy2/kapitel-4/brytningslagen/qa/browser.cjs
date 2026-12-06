@@ -27,18 +27,18 @@ const fs=require('fs');
       }
       const model=page.locator('.slide.active .model');
       if(await model.count()){
-        const label=await model.locator('output').innerText();
-        if(label!=='35°')throw Error('Modellens startvinkel fel');
+        const label=await model.locator('output math mn').textContent();
+        if(label!=='35'||await model.locator('output math mo').textContent()!=='°')throw Error('Modellens startvinkel fel');
         await model.locator('input').fill('50');
-        if(await model.locator('output').innerText()!=='50°')throw Error('Reglaget fungerar inte');
+        if(await model.locator('output math mn').textContent()!=='50')throw Error('Reglaget fungerar inte');
         await model.locator('button').click();
         const result=await model.locator('.model-result').innerText();
-        if(!result.includes('30,71°'))throw Error(`Brytningsvinkel fel: ${result}`);
+        if(!(await model.locator('.model-result math mn').allTextContents()).includes('30,71'))throw Error(`Brytningsvinkel fel: ${result}`);
         await model.locator('input').fill('0');if(!(await model.locator('.model-result').innerText()).includes('ändras inte riktningen'))throw Error('Vinkelrätt infall fel');
         await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-modell-svar.png`});
       }
     }
-    if(errors.length)throw Error(errors.join('\n'));
+    const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/[₀-₉°]|\b(?:n|b)\s*[=≈]|\bc\/v\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});if(raw.length)throw Error('Rå matematik: '+JSON.stringify(raw));if(await page.locator('main math mfrac').count()<3)throw Error('Semantiska bråk saknas');if(errors.length)throw Error(errors.join('\n'));
     await page.close();console.log(`${w}x${h}: 12 bilder, facit och brytningsmodell kontrollerade`);
   }
   await browser.close();

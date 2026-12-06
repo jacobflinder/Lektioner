@@ -49,8 +49,19 @@ const expected=Number(process.env.SLIDE_COUNT||12);
       await validate(6000,483);
       if(await model.locator('.model-result').evaluate(el=>el.scrollWidth>el.clientWidth+1))throw Error('MathML-svaret ger horisontellt spill');
     }
-    if(slug==='fotoelektrisk-effekt'&&(!result.includes('2,48 eV')||!result.includes('0,48 eV')))throw Error(`Fotoeffektmodellen fel: ${result}`);
-    if(slug==='partiklars-vagegenskaper'&&!result.includes('0,15 nm'))throw Error(`de Broglie-modellen fel: ${result}`);
+    if(slug==='fotoelektrisk-effekt'){
+      const ms=model.locator('.model-result math');const numbers=await ms.locator('mn').allTextContents();
+      if(await ms.count()!==2||!numbers.includes('2,48')||!numbers.includes('0,48'))throw Error('Fotoeffektmodellen fel: '+JSON.stringify(numbers));
+      if(await model.locator('output math mn').textContent()!=='500')throw Error('Fotoeffektreglagets MathML-värde fel');
+      await model.locator('input').fill('750');
+      if(!(await model.locator('.model-result').innerText()).includes('ingen fotoemission')||!(await ms.locator('mn').allTextContents()).includes('620'))throw Error('Tröskelvillkor eller MathML fel');
+      await model.locator('input').fill('500');
+    }
+    if(slug==='partiklars-vagegenskaper'){
+      const ms=model.locator('.model-result math');
+      if(await ms.count()!==4||!(await ms.locator('mn').allTextContents()).includes('0,15'))throw Error('de Broglie-modellen fel: '+result);
+      if(await model.locator('output math msup').count()!==1)throw Error('Hastighetsreglagets tiopotens saknar MathML');
+    }
     if(slug==='atomens-elektronstruktur'&&!result.includes('656 nm'))throw Error(`Balmer-modellen fel: ${result}`);
     if(slug==='compton-parbildning-annihilation'){
       for(const theta of ['30','80','150']){await model.locator('input').fill(theta);const v=await model.locator('svg').evaluate(svg=>{const p=s=>svg.querySelector(`[data-vector=${s}]`);const vec=(el)=>{const a=el.getPointAtLength(0),b=el.getPointAtLength(el.getTotalLength());return [b.x-a.x,b.y-a.y]};return [vec(p('incoming')),vec(p('photon')),vec(p('electron'))]});if(Math.abs(v[0][0]-v[1][0]-v[2][0])>.01||Math.abs(v[0][1]-v[1][1]-v[2][1])>.01)throw Error('Comptonvektorer fel');}
@@ -73,6 +84,11 @@ const expected=Number(process.env.SLIDE_COUNT||12);
    if(raw.length)throw Error('Rå matematisk notation utanför MathML: '+JSON.stringify(raw));
    if(await page.locator('main math mfrac').count()<7)throw Error('Riktiga bråk saknas i härledningar');
    if(await page.locator('main math msup').count()<6)throw Error('Riktiga exponenter saknas');
+  }
+  if(['fotoelektrisk-effekt','partiklars-vagegenskaper'].includes(slug)){
+   const raw=await page.locator('main').evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=walker.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/λ|[₀-₉ᵤₖₘᵢₙ⁰¹²³⁴⁵⁶⁷⁸⁹]|(?:\b[WfphE]\s*[=≈]|\d+\s*(?:nm|eV)\b)/.test(n.nodeValue))fail.push(n.nodeValue.trim());}return fail;});
+   if(raw.length)throw Error('Rå matematisk notation: '+JSON.stringify(raw));
+   if(await page.locator('main math mfrac').count()<3)throw Error('Semantiska bråk saknas');
   }
   if(errors.length)throw Error(errors.join('\n'));
   await page.close();console.log(`${slug} ${w}x${h}: ${expected} bilder, svar och modell`);
