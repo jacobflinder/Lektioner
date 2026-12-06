@@ -1,0 +1,48 @@
+const assert = require('node:assert/strict');
+const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+
+lesson({
+  chapter:'kapitel-7',slug:'smalta-och-stelna',date:'2026-10-05',pages:10,exercises:'714–729',
+  bookPages:'s. 245–246',bookRequirement:'Alla uppgifter',courseLink:true,
+  labels:[/714–715/,/716–723/,/725 och 728/],
+  async check({page,slide,go,shot}) {
+    const videoId='TjFfFQfHVYA';
+    await page.route('https://www.youtube-nocookie.com/embed/'+videoId+'?**',route=>
+      route.fulfill({ contentType:'text/html; charset=utf-8',body:'<p>Värme och temperatur 3</p>' }));
+    await go(2);
+    assert.equal(await slide.locator('iframe').count(),0);
+    await slide.locator('summary').click();
+    await slide.locator('iframe').contentFrame().getByText('Värme och temperatur 3').waitFor();
+    await go(3);
+    assert.equal(await page.locator('#bild-2 iframe').count(),0);
+    const model=slide.locator('#phase-model');
+    const initialPath=await model.locator('#phase-active').getAttribute('d');
+    await model.getByRole('button',{name:'Isen smälter'}).click();
+    assert.equal(await model.locator('#phase-active').getAttribute('d'),'M83 164H152');
+    assert.match(await model.locator('output').innerText(),/0 °C.*konstant/);
+    assert.equal(await model.locator('#phase-particle-label').textContent(),'Is + vatten');
+    const curve=model.locator('svg');
+    const chart=await curve.boundingBox();
+    await curve.click({position:{x:chart.width*310/390,y:chart.height*54/260}});
+    assert.equal(await model.getByRole('button',{name:'Vattnet kokar'}).getAttribute('aria-pressed'),'true');
+    assert.equal(await model.locator('#phase-active').getAttribute('d'),'M254 54H356');
+    assert.match(await model.locator('output').innerText(),/100 °C.*vattenånga/);
+    await shot('kokplatå');
+    await page.locator('#reset').click();
+    assert.equal(await model.locator('#phase-active').getAttribute('d'),initialPath);
+    await go(5);
+    assert.equal(await slide.locator('.step.open').count(),0);
+    for(let i=0;i<3;i++) await page.locator('#step').click();
+    assert.match(await slide.locator('.step.open').last().innerText(),/10,96.*11/s);
+    assert(await slide.locator('.step.open math mfrac').count() >= 2);
+    await go(6);
+    await page.locator('#step').click();
+    await page.locator('#step').click();
+    assert.match(await slide.locator('.step.open').last().innerText(),/2,76.*5,4.*80 %/s);
+    await go(7);
+    assert.match(await slide.innerText(),/702\. Smältvärme.*SOC-36374243/s);
+    assert.equal(await slide.getByRole('link',{name:/formelsamlingen/}).getAttribute('href'),'https://exam.net/fysik');
+    await go(9);
+    assert.equal(await slide.locator('a[href="../laboration-specifik-varmekapacitet/"]').count(),1);
+  }
+});
