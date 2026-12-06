@@ -7,7 +7,7 @@ lesson({
   async check({slide,go,shot}) {
     await go(2);
     const graph = slide.locator('#cart-work'), shade = graph.locator('#cart-work-area');
-    const show = graph.getByRole('button',{name:'Visa arbetet i figuren'});
+    const show = graph.getByRole('button',{name:'Kontrollera arbetet'});
     assert(await shade.isHidden());
     await show.click();
     assert.match(await graph.locator('output').innerText(),/8 J/);
@@ -21,7 +21,7 @@ lesson({
     assert.notEqual(await shade.getAttribute('points'),small);
     await shot('kraft-och-arbete');
     await go(5);
-    const hill = slide.locator('#cart-turn'), check = hill.getByRole('button',{name:'Visa vändpunkten'});
+    const hill = slide.locator('#cart-turn'), check = hill.getByRole('button',{name:'Kontrollera vändhöjd och fart'});
     await check.click();
     assert.match(await hill.locator('output').innerText(),/2,83 m\/s.*0,41 m/);
     await hill.getByRole('combobox').selectOption('8');
