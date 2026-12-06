@@ -13,7 +13,9 @@ lesson({
     assert.match(await graph.locator('output').innerText(),/8 J/);
     const small = await shade.getAttribute('points');
     await graph.getByRole('combobox').selectOption('8');
-    assert(await shade.isHidden());
+    assert(await shade.isVisible());
+    assert.notEqual(await shade.getAttribute('points'),small);
+    assert.equal(await graph.locator('output').innerText(),'');
     await show.click();
     assert.match(await graph.locator('output').innerText(),/16 J/);
     assert.notEqual(await shade.getAttribute('points'),small);
@@ -23,6 +25,8 @@ lesson({
     await check.click();
     assert.match(await hill.locator('output').innerText(),/2,83 m\/s.*0,41 m/);
     await hill.getByRole('combobox').selectOption('8');
+    assert(await hill.locator('#cart-turn-point').isVisible());
+    assert.equal(await hill.locator('output').innerText(),'');
     await check.click();
     assert.match(await hill.locator('output').innerText(),/4 m\/s.*0,81 m/);
     await shot('vandpunkten');
