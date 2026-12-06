@@ -49,18 +49,18 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
    await go(4);
    const formula=active().locator('.body-copy > .mathrow math').first();
    check(await formula.locator('msub > mi').allTextContents().then(x=>x.join('')==='qq'),'q is used for both point charges');
-   check(await formula.locator('mo').filter({hasText:'|'}).count()===2,'F defined with absolute q product');
-   check(await active().locator('.body-copy p.note').innerText().then(s=>s.includes('F≥0')||s.includes('icke-negativ')||s.includes('negativt kraftbelopp')),'physical explanation of nonnegative force magnitude');
+   check(await formula.locator('mo').filter({hasText:'|'}).count()===0,'F uses signed q product without magnitude bars');
+   check(await active().locator('.body-copy p.note').innerText().then(s=>s.includes('repulsion')&&s.includes('attraktion')&&s.includes('inte')),'original signed convention explained');
    await go(7);
    check(await active().locator('.step.open').count()===0,'proton/electron work initially hidden');
    for(let i=0;i<4;i++)await p.locator('#step').click();
    check(await active().locator('.fy1-36-math-steps .mathrow').count()===12,'all 12 independent source conversion and computation steps remain');
    const mathRows=active().locator('.fy1-36-math-steps math');
    check(await mathRows.locator('msub > mi').allTextContents().then(x=>x.every(v=>v==='q')),'signed individual charges use q in each formula');
-   check(await mathRows.locator('mo').filter({hasText:'|'}).count()===6,'product -> magnitude -> final signed handling is explicit');
+   check(await mathRows.locator('mo').filter({hasText:'|'}).count()===0,'signed product preserved without absolute values');
    const finals=await active().locator('.step').last().locator('math[display="block"]').evaluateAll(all=>all.map(m=>m.textContent.replace(/\s/g,'')));
-   check(finals.length===2&&finals.every(x=>/^F≈8[,.]/.test(x)&&!/^F≈−/.test(x)),
-      'no negative scalar force result in final answer: '+JSON.stringify(finals));
+   check(finals.length===2&&finals.every(x=>/^F≈−8[,.]/.test(x)),
+      'negative interaction sign retained in final answer: '+JSON.stringify(finals));
    check(almost(K*1.602**2*1e-38/(5.1e-11)**2,8.87e-8,1e-10),'independent proton-electron result');
    await go(3);
    check(await model.locator('input[type=range]').count()===3,'all three original controls intact');
@@ -101,8 +101,8 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
        check(almost(Math.abs(s.arrows[0].x2-s.arrows[0].x1),Math.abs(s.arrows[1].x2-s.arrows[1].x1)),'Newton third-law arrow lengths '+t.name);
        check(almost(Math.abs(s.arrows[0].x2-s.arrows[0].x1),38*f/6),'vector length scales linearly with actual force '+t.name);
      }
-     check(s.formula.includes('<mi>q</mi>')&&s.formula.includes('<mo>|</mo>')&&!s.formula.includes('<mi>Q</mi>'),'semantic positive Coulomb model formula '+t.name);
-     check(!/<mo>−<\/mo>/.test(s.formula),'no negative magnitude in revealed model '+t.name);
+     check(s.formula.includes('<mi>q</mi>')&&!s.formula.includes('<mo>|</mo>')&&!s.formula.includes('<mi>Q</mi>'),'semantic signed Coulomb model formula '+t.name);
+     check((/<mo>−<\/mo>/.test(s.formula)===(t.q1*t.q2<0)),'correct interaction sign in revealed model '+t.name);
      check(s.summary.includes(t.q1*t.q2===0?'ingen kraft':t.q1*t.q2>0?'repulsion':'attraktion'),'correct physical interaction diagnosis '+t.name);
      await model.locator('.reveal-model').click();
    }
