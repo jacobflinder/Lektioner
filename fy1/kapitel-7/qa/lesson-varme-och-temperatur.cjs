@@ -19,10 +19,13 @@ lesson({
     assert.equal(loaded,1);
     await go(5);
     assert.equal(await iframe.count(),0);
-    const model=slide.locator('#heat-model'), reveal=model.getByRole('button',{name:'Visa temperaturökningen'});
+    const model=slide.locator('#heat-model'), reveal=model.getByRole('button',{name:'Kontrollera temperaturökningen'});
     const bar=model.locator('#heat-bars');
     await model.getByRole('combobox').selectOption('8.36');
-    assert(await bar.isHidden());
+    assert(await bar.isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
+    assert.equal(await bar.locator('#heat-one').getAttribute('height'),'40');
+    assert.equal(await bar.locator('#heat-two').getAttribute('height'),'20');
     await reveal.click();
     assert.match(await model.locator('output').innerText(),/1 kg: \+2 K. 2 kg: \+1 K/);
     assert.equal(await bar.locator('#heat-one').getAttribute('height'),'40');
