@@ -22,8 +22,12 @@ lesson({
       near(await value('bar-x','width'),205*cos);
       near(await value('bar-y','width'),205*sin);
       near(await value('bar-work','width'),205*cos);
-      assert.equal(await pullModel.locator('#review-pull-horizontal').isHidden(),angle===90);
-      assert.equal(await pullModel.locator('#review-pull-vertical').isHidden(),angle===0);
+      // SVG lines have a zero-height or zero-width bounding box even with visible stroke.
+      for(const [key,zero] of [['horizontal',angle===90],['vertical',angle===0]]){
+        const state=await pullModel.locator('#review-pull-'+key).evaluate(el=>({hidden:el.hasAttribute('hidden'),display:getComputedStyle(el).display,stroke:getComputedStyle(el).stroke,strokeWidth:parseFloat(getComputedStyle(el).strokeWidth),marker:el.getAttribute('marker-end')}));
+        assert.equal(state.hidden,zero);assert.equal(state.display==='none',zero);
+        if(!zero){assert.notEqual(state.stroke,'none');assert.ok(state.strokeWidth>0);assert.ok(state.marker);}
+      }
       assert.equal(await pullModel.locator('output').innerText(),'');
       await reveal.click();
       const result=await pullModel.locator('output').innerText();
