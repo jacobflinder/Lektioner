@@ -60,6 +60,7 @@ await page.screenshot({path:path.join(dest,'fy2-ac-'+width+'-rms-revealed.png')}
 await page.locator('#next').click();
 for(let k=0;k<4;k++)await page.locator('#workNext').click();
 assert.equal(await page.locator('.work-step:not([hidden])').count(),4);
+const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/θ|√|Û|[₀-₉]|\d+\s*(?:V|Hz|Ω|°)(?![A-Za-z])/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});assert.deepEqual(raw,[],'MathML utanför math');
 assert.equal(issues.length,0,issues.join('; '));
 console.log('PASS Fy2 AC '+width+'px · 10 slides · 3 models · original activities · 4 reveals · independent exit');
 await page.close();}
