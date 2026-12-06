@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - ".github/workflows/fy1-5-7-remaining-visual-qa.yml"
+      - "fy1/kapitel-5/**"
+      - "fy1/kapitel-6/**"
+      - "fy1/kapitel-7/**"
   workflow_dispatch:
 jobs:
   visual:

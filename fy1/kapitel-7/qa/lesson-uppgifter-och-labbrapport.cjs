@@ -15,6 +15,15 @@ lesson({
     assert.match(await model.locator('output').innerText(),/30 till 90 s.*2,4 K.*60 s/);
     await page.locator('#step').click();
     assert.match(await slide.locator('.step.open').innerText(),/0,040/);
+    if (page.viewportSize().width >= 1180) {
+      await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+      const viewport = page.viewportSize();
+      for (const selector of ['#report-model', '.step.open']) {
+        const box = await slide.locator(selector).boundingBox();
+        assert(box && box.width > 0 && box.height > 0 && box.x >= -1 && box.x + box.width <= viewport.width + 1 && box.y >= -1 && box.y + box.height <= viewport.height + 1,
+          'Modell eller lösning utanför projektorvy: ' + selector + ' ' + JSON.stringify(box));
+      }
+    }
     await shot('lutning-med-två-punkter');
     await model.getByRole('button',{name:'120 s'}).click();
     assert.match(await model.locator('output').innerText(),/90 till 120 s.*1,2 K.*30 s/);

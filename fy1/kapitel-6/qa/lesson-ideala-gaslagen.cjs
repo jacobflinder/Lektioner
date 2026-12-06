@@ -15,6 +15,15 @@ lesson({
     assert.equal(await model.locator('.gas-dot').count(),8);
     await reveal.click();
     assert.match(await model.locator('output').innerText(),/15 ml ger 240 kPa.*3,60 J/);
+    if (page.viewportSize().width >= 1180) {
+      await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+      const viewport = page.viewportSize();
+      for (const selector of ['#boyle-model']) {
+        const box = await slide.locator(selector).boundingBox();
+        assert(box && box.width > 0 && box.height > 0 && box.x >= -1 && box.x + box.width <= viewport.width + 1 && box.y >= -1 && box.y + box.height <= viewport.height + 1,
+          'Modell eller lösning utanför projektorvy: ' + selector + ' ' + JSON.stringify(box));
+      }
+    }
     await shot('halv-volym-dubbelt-tryck');
     await go(6);
     const tank=slide.locator('#gas-depth-model'), shape=tank.locator('#bag-air-shape');

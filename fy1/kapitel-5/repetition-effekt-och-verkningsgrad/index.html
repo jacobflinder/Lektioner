@@ -7,6 +7,18 @@
   <title>Repetition 5.1–5.3 – effekt och verkningsgrad · Fysik nivå 1b</title>
   <link rel="stylesheet" href="../../gemensamt/lektion.css">
   <link rel="stylesheet" href="../../kapitel-2/lektion.css">
+  <style>
+    /* Håll modell, reglage och återkoppling tillsammans på projektorduken. */
+    @media (min-width: 1180px) and (max-height: 1100px) {
+      .stage:has(#bild-2.active) { padding: clamp(18px, 2.2vh, 28px); }
+      #bild-2 .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 20px; }
+      #rep-lamp-meter { padding: 14px; }
+      #rep-lamp-meter > p { margin: .4rem 0; }
+      #rep-lamp-meter button, #rep-lamp-meter select { padding: 8px 11px; }
+      #rep-lamp-meter output { margin-top: .35rem; }
+      #rep-lamp-meter > svg { width: min(100%, 54vh, 540px); margin-inline: auto; }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
