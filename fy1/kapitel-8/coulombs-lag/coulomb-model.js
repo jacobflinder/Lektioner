@@ -7,15 +7,14 @@
  const num=(v,d=2)=>v.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
  const mathNS='http://www.w3.org/1998/Math/MathML';
  const chargePair='<msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub>';
- const forceMagnitude='<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mo>|</mo>'+chargePair+'<mo>|</mo></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac>';
- const mathBlock=(contents,label='Coulombs lag, kraftens storlek')=>'<math xmlns="'+mathNS+'" display="block" aria-label="'+label+'">'+contents+'</math>';
+ const forceFormula='<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow>'+chargePair+'</mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac>';
+ const mathBlock=(contents,label='Coulombs lag med tecken för växelverkan')=>'<math xmlns="'+mathNS+'" display="block" aria-label="'+label+'">'+contents+'</math>';
  const mathInline=contents=>'<math xmlns="'+mathNS+'" display="inline">'+contents+'</math>';
  const mo=s=>{const element=document.createElementNS(mathNS,'mo');element.textContent=s;return element};
  // Originalets Q betecknar nettoladdningen på metallklotet och lämnas kvar.
  // Två individuella punktladdningar skrivs däremot konsekvent q1 och q2.
- // En tidigare, särskilt definierad "negativ attraktionskraft" var ett
- // samspelstecken, inte kraftens belopp eller en vektorkomponent. Här visas
- // storleken F >= 0; den verkliga kraftens riktning ges av de två pilarna.
+ // Jacobs teckenkonvention: F > 0 betyder repulsion, F < 0 attraktion.
+ // Kraftpilarnas längd och stapeln visar kraftens storlek.
  function upgradeLessonContent(){
    const source=document.querySelector('#lesson-data');
    if(!source)return;
@@ -28,10 +27,8 @@
    };
    edit(3,root=>{
      const formula=root.querySelector('.mathrow math');
-     formula.innerHTML=forceMagnitude;
-     formula.setAttribute('aria-label','Kraftens storlek F lika med k gånger beloppet av q ett gånger q två delat med r i kvadrat');
-     const note=root.querySelector('p.note');
-     note.innerHTML='<b>Kraftens storlek:</b> '+mathInline('<mi>F</mi><mo>≥</mo><mn>0</mn>')+'. Laddningarna '+mathInline('<msub><mi>q</mi><mn>1</mn></msub>')+' och '+mathInline('<msub><mi>q</mi><mn>2</mn></msub>')+' kan vara positiva, negativa eller noll. <b>Lika tecken ger repulsion, olika tecken attraktion.</b> De två riktade kraftvektorerna är lika stora och motriktade; ett minustecken i laddningsprodukten är inte ett negativt kraftbelopp.';
+     formula.innerHTML=forceFormula;
+     formula.setAttribute('aria-label','F lika med k gånger q ett gånger q två delat med r i kvadrat');
      const proportionality=root.querySelector('.step .mathrow math mo');
      if(proportionality?.textContent==='∼')proportionality.textContent='∝';
    });
@@ -40,27 +37,13 @@
        if(symbol.textContent==='Q')symbol.textContent='q';
      const steps=[...root.querySelectorAll('.step')];
      const insertion=[...steps[2].querySelectorAll('.fy1-36-math-steps .mathrow math')];
-     insertion[0].innerHTML=forceMagnitude;
-     for(const index of [2,5]){
-       const formula=insertion[index];
-       const equal=[...formula.children].find(child=>child.localName==='mo'&&child.textContent==='≈');
-       if(!equal)throw Error('Missing Coulomb magnitude step '+index);
-       formula.insertBefore(mo('|'),index===5?formula.firstElementChild.nextElementSibling:formula.firstElementChild);
-       formula.insertBefore(mo('|'),equal);
-       const after=equal.nextElementSibling;
-       if(after?.localName==='mo'&&after.textContent==='−')after.remove();
-     }
+     insertion[0].innerHTML=forceFormula;
      // The square applies to the complete SI distance, not just to its unit.
      const distanceBase=insertion[3].querySelector('msup > mrow');
      if(!distanceBase)throw Error('Missing squared SI distance in worked example');
      distanceBase.insertBefore(mo('('),distanceBase.firstChild);
      distanceBase.appendChild(mo(')'));
-     for(const formula of [...insertion.slice(6),...steps[3].querySelectorAll('math')]){
-       const equal=[...formula.children].find(child=>child.localName==='mo'&&child.textContent==='≈');
-       const after=equal?.nextElementSibling;
-       if(after?.localName==='mo'&&after.textContent==='−')after.remove();
-     }
-     steps[3].querySelector('p').innerHTML='<b>Svar:</b> Attraktion. Kraftens <b>storlek på var och en</b> är 8,9 · 10⁻⁸ N. Kraften på protonen är riktad <b>mot elektronen</b> och kraften på elektronen <b>mot protonen</b>.';
+
    });
    data.pages[2].quiz.why='Avståndet ingår i nämnaren i kvadrat. Dubbelt avstånd ger fyra gånger större nämnare och en fjärdedel så stor kraft.';
    source.textContent=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
@@ -129,9 +112,9 @@
      if(!revealed){result.innerHTML='<strong>Förutsäg först.</strong> Ändra ett reglage så följer pilar och stapel med direkt. Visa resultat för den exakta beräkningen.';}
      else{
        const absText=num(force,3)+' µN';
-       const resultMath=mathBlock(forceMagnitude+'<mo>≈</mo><mn>'+num(force,3)+'</mn><mspace width="0.18em"/><mtext>µN</mtext>');
+       const resultMath=mathBlock(forceFormula+'<mo>≈</mo>'+(sign<0?'<mo>−</mo>':'')+'<mn>'+num(force,3)+'</mn><mspace width="0.18em"/><mtext>µN</mtext>');
        const factor=(r0/s.r)**2;
-       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>F är alltid kraftens <b>icke-negativa storlek</b>. Kraftpilarna anger riktning utifrån laddningarnas tecken och deras längd följer kraftens storlek. Stapeln använder samma fasta kraftskala i alla lägen.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande 0/0 anges.':'Avståndsfaktor jämfört med 0,5 m: <b>'+num(factor,2)+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som 1/r².'}</span>`;
+       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>Positivt F betyder <b>repulsion</b>, negativt F <b>attraktion</b>. Tecknet är inte en koordinatriktning. Pilarna visar riktning och deras längd följer kraftens storlek. Stapeln använder samma fasta kraftskala i alla lägen.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande 0/0 anges.':'Avståndsfaktor jämfört med 0,5 m: <b>'+num(factor,2)+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som 1/r².'}</span>`;
      }
      reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
    }
@@ -156,7 +139,7 @@
        '<p>Försök först återkalla ett samband själv. Öppna bara om du behöver hjälp. Detta är inte facit till uppgifterna 801–811.</p>'+
        '<div class="coulomb-recap-grid">'+
        '<section><b>1 · Laddning bevaras</b><p>Elektroner flyttas. Elektronunderskott ger positiv, överskott negativ nettoladdning.</p></section>'+
-       '<section><b>2 · Coulombkraftens storlek</b>'+mathBlock(forceMagnitude)+'<p>q₁ och q₂ i C, r i m och k = 8,99 · 10⁹ N·m²/C². F mäts i N och är inte negativ.</p></section>'+
+       '<section><b>2 · Coulombs lag</b>'+mathBlock(forceFormula)+'<p>q₁ och q₂ i C, r i m och k = 8,99 · 10⁹ N·m²/C². F mäts i N. Positivt F betyder repulsion, negativt F attraktion.</p></section>'+
        '<section><b>3 · Kraftens riktning</b><p>Lika tecken stöter bort, olika tecken drar mot varandra. Krafterna på de två laddningarna är lika stora och motriktade.</p></section>'+
        '<section><b>4 · Räkna elektroner</b>'+mathBlock('<mi>N</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow><mi>e</mi></mfrac>','Antalet elektroner är beloppet av nettoladdningen Q delat med elementarladdningen e')+'<p>Q är föremålets totala nettoladdning och e elementarladdningens positiva belopp. Avgör först om elektroner behöver tillföras eller tas bort.</p></section>'+
        '</div>';
