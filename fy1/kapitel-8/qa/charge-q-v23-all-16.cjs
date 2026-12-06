@@ -60,8 +60,9 @@ function analyseSource(rel,src,lesson){
  verify(counting[0].includes('<mi>N</mi><mi>e</mi>'),'counting added electrons uses Ne');
  verify(counting[1].includes('<mi>N</mi><mo>=</mo><mfrac>'),'current lesson computes electron number as Q/e');
  const field=decode(fs.readFileSync(path.join(root,'fy1/kapitel-8/elektriska-falt/index.html'),'utf8'));
- verify((field.match(/<mo>\|<\/mo><mi>q<\/mi><mo>\|<\/mo><mi>U<\/mi>/g)||[]).length===4,
-   'Fy1 electrical-work derivation uses |q|U in four MathML expressions');
+ verify((field.match(/<mo>−<\/mo>(?:<mn>2<\/mn>)?<mi>q<\/mi><mi>U<\/mi>/g)||[]).length===4,
+   'Fy1 electrical-work derivation uses signed negative charge in four MathML expressions');
+ verify(field.includes('<mi>W</mi><mo>=</mo><mi>F</mi><mi>d</mi><mo>=</mo><mo>−</mo><mi>q</mi><mi>U</mi>')&&field.includes('q = −1,602 · 10⁻¹⁹ C')&&field.includes('<mi>W</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1,602</mn>'),'same work method, correct sign and explicit substitution without absolute values');
  const workshop=fs.readFileSync(path.join(root,'fy2/kapitel-3/raknestuga/index.html'),'utf8');
  verify(workshop.includes('<msub><mi>m</mi><mi>e</mi></msub>'),'electron mass m_e restored in Fy2 workshop');
  const browser=await chromium.launch({headless:true});
@@ -85,8 +86,8 @@ function analyseSource(rel,src,lesson){
        if(id==='fy1/elektriska-falt'){
          await page.selectOption('#jump','8');
          await page.locator('#step').click();
-         const first=await page.locator('.slide.active .step.open math').first().textContent();
-         verify(first.includes('q')&&first.includes('U'),'Fy1 actual revealed work uses q and U');
+         const formulas=await page.locator('.slide.active .step.open math').allTextContents();
+         verify(formulas.some(s=>s.replace(/\s/g,'')==='W=Fd=−qU'),'Fy1 actual revealed work has full signed chain');
          for(const width of [390,1280]){
            await page.setViewportSize({width,height:width===390?844:800});
            await page.screenshot({path:path.join(evidence,'fy1-electric-work-'+width+'.png'),fullPage:true});

@@ -96,6 +96,9 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   check(source.pages.length===14&&await page.locator('.slide').count()===14,'all 14 slide containers retained');
   check(source.pages.every((p,i)=>p.title===titles[i]),'original teaching order preserved');
   check(source.pages[0].body.includes('phet.colorado.edu'),'original PhET Charges and Fields available');
+  check(source.pages[5].body.includes('W = qU och W = Fd')&&source.pages[5].body.includes('1 N/C = 1 V/m')&&source.pages[5].body.includes('<mfrac><mi>W</mi><mrow><mi>q</mi><mi>d</mi></mrow></mfrac>'),'original homogeneous field derivation before numerical example');
+  check(source.pages[8].body.includes('q = −1,602 · 10⁻¹⁹ C')&&source.pages[8].steps[0].includes('<mi>W</mi><mo>=</mo><mi>F</mi><mi>d</mi><mo>=</mo><mo>−</mo><mi>q</mi><mi>U</mi>')&&source.pages[8].steps[0].includes('<mi>W</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1,602</mn>')&&!source.pages[8].steps.some(s=>s.includes('<mo>|</mo><mi>q</mi>')),'original electron work method with signed q and no absolute values');
+  check(source.pages[13].body.includes('Gör alla uppgifter 851–860. Det som inte hinns blir läxa.'),'all assigned exercises compulsory');
   check(source.pages[13].body.includes('851–860')&&source.pages[13].body.includes('307–308')&&source.pages[13].body.includes('309–314')&&source.pages[13].body.includes('gröna rutorna'),'all book tasks and next reading present');
   check(source.pages.filter(x=>x.quiz).length===4&&source.pages.every(x=>!x.quiz||x.quiz.correct===1),'original web diagnostic options and keys kept');
   check(!JSON.stringify(source).includes('SOC-'),'no fictional Socrative');
@@ -105,6 +108,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   // Check the physical picture against independent F=qE, superposition,
   // physical plate distance and electron kinematics, not copied JS or text.
   await go(3);check((await getForce()).forces.length===0,'test-charge answers concealed initially');
+  await change('E',4);check((await getForce()).forces.length===3&&await mod(3).locator('.model-result math').count()===0,'force responds without reveal');await mod(3).locator('.reset-model').click();
   await mod(3).locator('.reveal-model').click();
   let f=await getForce();
   check(f.forces.length===3&&[12,-12,24].every((v,i)=>near(v,f.forces[i])),
@@ -120,6 +124,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   await mod(3).locator('.reset-model').click();
   check((await getForce()).forces.length===0&&await page.locator('#f85-q0').inputValue()==='3','model reset conceals results and restores charge');
   await go(5);check((await getSuper()).bars.length===0,'superposition answer concealed initially');
+  await change('Q',2);check((await getSuper()).bars.length===3&&await mod(5).locator('.model-result math').count()===0,'superposition responds without reveal');await mod(5).locator('.reset-model').click();
   await mod(5).locator('.reveal-model').click();
   for(const [Q,r,sign] of [[1,30,'neg'],[4,10,'neg'],[2,50,'pos'],[3,20,'pos']]){
    await change('Q',Q);await change('r',r);
@@ -135,6 +140,7 @@ const K=8.9875517923e9,CHARGE=1.602176634e-19,MASS=9.1093837139e-31;
   await mod(5).locator('.reset-model').click();
   check((await getSuper()).bars.length===0&&await page.locator('#f85-sign').inputValue()==='neg','superposition reset and hiding');
   await go(7);check((await getElectron()).bar===null,'electron results hidden initially');
+  await change('time',5);check((await getElectron()).bar!==null&&await mod(7).locator('.model-result math').count()===0,'electron motion responds without reveal');await mod(7).locator('.reset-model').click();
   await mod(7).locator('.reveal-model').click();
   let e=await getElectron(),acc=CHARGE*5000/MASS,progress=.5*acc*(3e-9)**2/.02;
   check(near(e.right-e.left,100)&&near(e.bar,200),'default electron 2cm plates, 5kV/m on fixed bar');

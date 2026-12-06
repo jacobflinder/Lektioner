@@ -93,6 +93,8 @@ const sizes=[
    verify(lesson.pages[6].body.includes('812–828')&&lesson.pages[6].body.includes('814 → 819 → 822 → 824'),'original book exercises and priorities preserved');
    verify(lesson.pages[6].body.includes('270–278')&&lesson.pages[6].body.includes('gröna rutorna'),'reading and green reference boxes preserved');
    verify(lesson.pages[8].body.includes('phet.colorado.edu'),'original separate PhET activity preserved');
+   verify(['rörliga laddningsbärare','få lättrörliga laddningsbärare','ledningsförmågan kan påverkas','noll resistans under rätt villkor','Amperemeter','Voltmeter'].every(v=>lesson.pages[8].body.includes(v)),'all original reference explanations remain visible to the pupil');
+   verify(lesson.pages[6].body.includes('Alla uppgifter ska göras')&&lesson.pages[6].body.includes('blir läxa'),'all assigned exercises required');
    verify(!JSON.stringify(lesson.pages).includes('Socrative'),'no invented Socrative');
    verify(lesson.pages[6].time.includes('25'),'25 minute protected book work preserved');
 
@@ -140,6 +142,11 @@ const sizes=[
      'dynamic circuit wire connects to both cell plates');
    verify(cur.plates.join(',')==='168,191'&&cur.whiteBatteryMasks===0,'dynamic battery has no invisible gap');
    verify(cur.bars.length===0&&cur.math===0,'before prediction, dynamic numerical outcome hidden');
+   await page.locator('#k8-U').fill('12');cur=await circuitModel();verify(cur.bars.length===3&&cur.math===0,'I Q E bars respond before exact calculation');
+   const drift=page.locator('#bild-3 [data-charge-transport]');verify(await drift.locator('[data-electron]').count()===5,'electron transport visible');
+   verify(Math.abs(Number(await drift.getAttribute('data-current'))-.4)<1e-8,'transport linked to I');
+   await page.locator('#k8-U').fill('0');verify(await drift.locator('animate').count()===0,'no net electron drift at zero voltage');
+   await page.locator('#bild-3 .reset-model').click();
    const values=[
      [6,30,10], [12,30,10], [6,30,20], [0,30,10],
      [6,30,0], [24,5,60], [5,100,5]
@@ -156,7 +163,7 @@ const sizes=[
      verify(cur.math===8,'independent semantic current, charge, energy and electron formulas');
      verify(cur.result.includes('N')&&cur.result.includes('Q'),'electron count derived from total Q and positive elementarladdning');
      await page.locator('#bild-3 .reveal-model').click();
-     verify((await circuitModel()).bars.length===0,'hide results after each variable combination');
+     verify((await circuitModel()).math===0,'hide exact calculations after each variable combination');
    }
    await page.locator('#bild-3 .reset-model').click();
    verify(await page.locator('#k8-U').inputValue()==='6'&&await page.locator('#k8-t').inputValue()==='10','current model reset');
@@ -165,6 +172,8 @@ const sizes=[
 
    await jump(5);
    verify((await wireModel()).bar===null,'wire R hidden before prediction');
+   await page.locator('#k8-l').fill('20');verify((await wireModel()).bar!==null&&await page.locator('#bild-5 .model-result math').count()===0,'wire R responds before calculation');
+   await page.locator('#bild-5 .reset-model').click();
    const wireCases=[{l:10,d:.5},{l:20,d:.5},{l:10,d:1},{l:2,d:1.2},{l:20,d:.2},{l:14,d:.7}];
    for(const {l,d} of wireCases){
      await adjust('l',l);await adjust('d',d);
@@ -177,7 +186,7 @@ const sizes=[
      const R=RHO*l/(Math.PI*d*d/4);
      verify(close(shown.bar,345*R/12,.00001),`absolute wire resistance bar matches rho*l/A for ${l},${d}`);
      await page.locator('#bild-5 .reveal-model').click();
-     verify((await wireModel()).bar===null,'wire result can be hidden again');
+     verify(await page.locator('#bild-5 .model-result math').count()===0,'wire exact calculation can be hidden again');
    }
    for(const [name,l,d] of [['A',10,.5],['B',20,.5],['C',10,1]]){
      await page.locator('#bild-5 button[data-case="'+name+'"]').click();

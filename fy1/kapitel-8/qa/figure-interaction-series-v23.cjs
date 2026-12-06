@@ -108,7 +108,7 @@ fs.mkdirSync(OUT,{recursive:true});
   check(lesson.pages.length===11&&await page.locator('.slide').count()===11,'all 11 lesson slides preserved');
   check(lesson.pages[7].body.includes('SOC-37285032')&&lesson.pages[7].body.includes('903'),'original Socrative retained');
   check(lesson.pages[8].body.includes('829–838')&&lesson.pages[8].body.includes('834')&&lesson.pages[8].body.includes('835')
-   &&lesson.pages[8].body.includes('281–293'),'book tasks and page references retained');
+   &&lesson.pages[8].body.includes('281–293')&&lesson.pages[8].body.includes('Gör alla uppgifter 829–838. Det som inte hinns under lektionen blir läxa.'),'book tasks, page references and mandatory homework retained');
   check(lesson.pages[9].body.includes('294–299')&&lesson.pages[9].body.includes('gröna rutorna'),
    'next reading and green boxes retained');
   check(lesson.pages[8].body.includes('v23-summary')&&lesson.pages[8].body.includes('<math'),
@@ -157,7 +157,13 @@ fs.mkdirSync(OUT,{recursive:true});
   // Stateful circuit calculations: compare rendered bar widths with
   // independent formulas, including the documented physical endpoints.
   await go(2);
-  check((await result()).formulaCount===0,'model results hidden until pupil opts in');
+  check((await result()).formulaCount===0,'model calculations hidden until pupil opts in');
+  await change('U',24);check(await model.locator('.model-scales [data-quantity="Itot"]').count()===1&&(await result()).formulaCount===0,'live current bar, hidden calculation');
+  await model.locator('[data-mode="parallell"]').click();
+  const flow=async id=>Number(await model.locator('[data-current-flow="'+id+'"]').getAttribute('stroke-width'));
+  check(Math.abs(await flow('I1')-2*await flow('I2'))<1e-5,'parallel branches show different current strengths on same scale');
+  check(Math.abs(await flow('Itot')-(await flow('I1')+await flow('I2')))<1e-5,'total current equals branch currents visually');
+  await model.locator('.reset-model').click();
   await model.locator('.reveal-model').click();
   for(const [mode,U,R1,R2] of [
    ['serie',12,100,200],['serie',1,500,500],['serie',24,50,50],
