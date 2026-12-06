@@ -22,11 +22,17 @@ lesson({
     await go(6);
     const model = slide.locator('#lab-collision'), type = model.getByRole('combobox');
     const check = model.getByRole('button',{name:'Kontrollera sluthastigheterna'});
+    for (const [id,path] of [['lab-before-a-arrow','M123 57h35'],['lab-before-b-arrow','M285 57h-49']]) {
+      const arrow=model.locator('#'+id); assert.equal(await arrow.getAttribute('d'),path);
+      assert.equal(await arrow.getAttribute('marker-end'),'url(#lab-collision-arrow)');
+      assert.notEqual(await arrow.evaluate(el=>getComputedStyle(el).markerEnd),'none');
+    }
     assert(await model.locator('#lab-collision-after').isHidden());
     await check.click();
     assert.match(await model.locator('output').innerText(),/A [-−]2,2 m\/s. B [-−]2,2 m\/s/);
     await type.selectOption('elastic');
-    assert(await model.locator('#lab-collision-after').isHidden());
+    assert(await model.locator('#lab-collision-after').isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
     await check.click();
     assert.match(await model.locator('output').innerText(),/A [-−]9,4 m\/s. B 2,6 m\/s/);
     await shot('datorlab-elastisk-stot');

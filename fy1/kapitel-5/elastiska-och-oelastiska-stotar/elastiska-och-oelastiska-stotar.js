@@ -43,6 +43,7 @@
       const target = model.querySelector('#'+id+'-arrow');
       target.setAttribute('d',Math.abs(velocity) < .001 ? '' : `M${x} ${y}h${11*velocity}`);
     }
+    let explored=false;
     function update(shown) {
       const equal = setup.value === 'equal';
       const [mA,mB,a,b] = equal ? [1,1,2,0] : [1,2,5,-5], total = mA+mB;
@@ -59,14 +60,14 @@
       model.querySelector('#cart-b-after').setAttribute('transform',`translate(${xB} 175)`);
       arrow('after-a',xA,143,aAfter); arrow('after-b',xB,143,bAfter);
       model.querySelector('#collision-ek-after').setAttribute('width',229*afterEnergy/energy);
-      model.querySelector('#cart-outcome').toggleAttribute('hidden',!shown);
+      model.querySelector('#cart-outcome').toggleAttribute('hidden',!(shown||explored));
       show.setAttribute('aria-expanded',shown);
-      show.textContent = shown ? 'Dölj utfallet' : 'Visa farten och energin efter stöten';
+      show.textContent = shown ? 'Dölj beräknade värden' : 'Visa farten och energin efter stöten';
       model.querySelector('output').textContent = shown ? `A ${decimal(aAfter)} m/s. B ${decimal(bAfter)} m/s. Total rörelsemängd ${decimal(momentum)} kg·m/s före och efter. Rörelseenergi ${decimal(energy)} J före och ${decimal(afterEnergy)} J efter.` : '';
     }
-    for (const select of [setup,kind]) select.addEventListener('change',()=>update(false));
+    for (const select of [setup,kind]) select.addEventListener('change',()=>{explored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    model.closest('.slide').addEventListener('lesson:reset',()=>{setup.value='opposite'; kind.value='stick'; update(false);}); update(false);
+    model.closest('.slide').addEventListener('lesson:reset',()=>{setup.value='opposite'; kind.value='stick';explored=false;update(false);}); update(false);
   }
 
   publish({

@@ -16,7 +16,9 @@ lesson({
     const slider = model.getByRole('slider'), reveal = model.getByRole('button',{name:'Jämför energin i vändlägena'});
     await slider.fill('0.5');
     assert.equal(await model.locator('#rep-rebound-ball').getAttribute('cy'),'146');
-    assert(await comparison.isHidden());
+    assert(await comparison.isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
+    assert.equal(await comparison.locator('#rep-rebound-bar').getAttribute('width'),'18.25');
     await reveal.click();
     assert.match(await model.locator('output').innerText(),/25 %/);
     await slider.fill('1.5');

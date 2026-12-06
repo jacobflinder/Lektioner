@@ -17,7 +17,7 @@
     </svg>
     <label for="review-ramp-choice">Välj ramp</label>
     <select id="review-ramp-choice"><option value="long">4,0 m</option><option value="short">2,0 m</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa kraft och arbete</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera kraft och arbete</button>
     <output aria-live="polite"></output>
   </div>`;
   const spring = graph({id:'extra-spring-plot',title:'Kraft i newton mot fjäderns förlängning i meter. Slutpunkten ändras med reglaget.',
@@ -26,7 +26,7 @@
   const springPanel = `<div id="extra-spring" class="panel chapter-model">${spring.svg}
     <label for="extra-length">Förlängning <strong id="extra-length-label"></strong></label>
     <input id="extra-length" type="range" min="10" max="20" step="5" value="10">
-    <button class="primary" type="button" aria-expanded="false">Markera arbetet i grafen</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera arbetet</button>
     <output aria-live="polite"></output>
   </div>`;
   const pendulum = `<div id="review-pendulum" class="panel chapter-model">
@@ -45,7 +45,7 @@
     </svg>
     <label for="pendulum-angle">Pendelläget <strong id="pendulum-position"></strong></label>
     <input type="range" id="pendulum-angle" min="-45" max="45" step="5" value="-45">
-    <button class="primary" type="button" aria-expanded="false">Visa energistaplarna</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera energivärdena</button>
     <output aria-live="polite"></output>
   </div>`;
   const hoist = picture(`<svg viewBox="0 0 396 192" role="img" aria-label="Motorn tillförs 150 joule på fem sekunder och lyfter en låda på fem kilogram två meter.">
@@ -61,6 +61,7 @@
     const ramp = document.querySelector('#review-ramps'), route = ramp.querySelector('select');
     const springModel = document.querySelector('#extra-spring'), length = springModel.querySelector('input');
     const pendulumModel = document.querySelector('#review-pendulum'), angle = pendulumModel.querySelector('input');
+    const explored=new Set();
     function updateRamp(show) {
       const long = route.value === 'long';
       const x = long ? 38.62 : 374.92, distance = long ? 4 : 2;
@@ -69,7 +70,7 @@
       ramp.querySelector('#ramp-box').setAttribute('transform',`translate(${(271+x)/2} 109) rotate(${degrees})`);
       const arrow = ramp.querySelector('#ramp-force');
       arrow.setAttribute('d',long ? 'M15 -11h32' : 'M-15 -11h-64');
-      arrow.toggleAttribute('hidden',!show);
+      arrow.toggleAttribute('hidden',!(show||explored.has(ramp)));
       ramp.querySelector('output').textContent = show ? `Kraft ${120/distance} N parallellt med rampen. Arbete 120 J.` : '';
     }
     function updateSpring(show) {
@@ -79,7 +80,7 @@
       springModel.querySelector('#extra-spring-line').setAttribute('points',spring.poly([[0,0],[meters,cm]]));
       const area = springModel.querySelector('#extra-spring-area');
       area.setAttribute('points',spring.poly([[0,0],[meters,cm],[meters,0]]));
-      area.toggleAttribute('hidden',!show);
+      area.toggleAttribute('hidden',!(show||explored.has(springModel)));
       springModel.querySelector('output').textContent = show ? `Triangelns area ger ${decimal(meters*cm/2)} J.` : '';
     }
     function updatePendulum(show) {
@@ -99,7 +100,7 @@
         bar.setAttribute('height',height);
         bar.setAttribute('y',147-height);
       }
-      pendulumModel.querySelector('#pendulum-bars').toggleAttribute('hidden',!show);
+      pendulumModel.querySelector('#pendulum-bars').toggleAttribute('hidden',!(show||explored.has(pendulumModel)));
       pendulumModel.querySelector('output').textContent = show ? `Lägesenergi ${Math.round(percent)} %. Rörelseenergi ${Math.round(100-percent)} %.` : '';
     }
     for (const [panel, control, eventName, start, update] of [
@@ -113,9 +114,9 @@
         button.textContent = show ? 'Dölj återkopplingen' : label;
         update(show);
       }
-      control.addEventListener(eventName,()=>render(false));
+      control.addEventListener(eventName,()=>{explored.add(panel);render(false);});
       button.addEventListener('click',()=>render(button.getAttribute('aria-expanded') === 'false'));
-      panel.closest('.slide').addEventListener('lesson:reset',()=>{control.value=start; render(false);});
+      panel.closest('.slide').addEventListener('lesson:reset',()=>{control.value=start;explored.delete(panel);render(false);});
       render(false);
     }
   }
@@ -133,7 +134,7 @@
         body:`<p>Lådan har tyngden 120 N. Den förs uppför rampen med konstant fart och utan friktion. Dragkraften är parallell med rampen.</p>${question('Förutsäg vilken ramp som kräver störst dragkraft. Beräkna först arbetet mot tyngden och dela sedan med rampens längd. Växla mellan ramperna för att kontrollera.')}`,
         side:ramps,steps:[`${eq(W,mul(quantity(120,N),quantity('1,0',u('m'))),quantity(120,J))}<p>Dela 120 J med rampens längd. Det ger 30 N för den långa rampen och 60 N för den korta.</p>`]},
       {title:'Dubbla fjäderns förlängning',label:'Förutsäg grafens area',
-        body:`<p>Med fjäderkonstanten 100 N/m stiger kraften linjärt. Arean under F–s-grafen ger arbetet.</p>${question('Jämför 10 cm och 20 cm. Hur ändras triangelns bas och höjd? Beräkna areorna före visning.')}`,side:springPanel,
+        body:`<p>Med fjäderkonstanten 100 N/m stiger kraften linjärt. Arean under F–s-grafen ger arbetet.</p>${question('Jämför 10 cm och 20 cm. Hur ändras triangelns bas och höjd? Förutsäg och beräkna areorna före ändring av reglaget. Kontrollera sedan arbetet.')}`,side:springPanel,
         steps:[`${eq(f(mul(quantity('0,10',u('m')),quantity(10,N)),n(2)),quantity('0,50',J))}${eq(f(mul(quantity('0,20',u('m')),quantity(20,N)),n(2)),quantity('2,0',J))}<p>Både basen och höjden fördubblas. Arbetet blir fyra gånger så stort.</p>`]},
       {title:'Var har pendeln störst fart?',label:'Byt läge i modellen',
         body:`<p>Vi väljer nollnivån i botten och försummar friktion. Då är summan av lägesenergi och rörelseenergi konstant.</p>${question('Förutsäg energifördelningen i vänster vändläge, i botten och i höger vändläge. Prova sedan även två lägen med samma höjd på var sin sida.')}

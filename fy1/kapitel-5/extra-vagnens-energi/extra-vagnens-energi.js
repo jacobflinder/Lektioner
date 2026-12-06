@@ -20,11 +20,11 @@
   const model = `<div id="cart-work" class="panel chapter-model">${forceGraph.svg}
     <label for="cart-peak">Största kraften</label>
     <select id="cart-peak"><option value="4">4 N</option><option value="8">8 N</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa arbetet i figuren</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera arbetet</button>
     <output aria-live="polite"></output></div>`;
 
   const turn = `<div id="cart-turn" class="panel chapter-model">
-    <svg viewBox="0 0 408 187" role="img" aria-label="Vagnen vänder på rampen. Efter visning markeras vändpunkten för den valda toppkraften.">
+    <svg viewBox="0 0 408 187" role="img" aria-label="Vagnen vänder på rampen. Vändpunkten följer den valda toppkraften.">
       <path d="M26 145H94l275-110" fill="none" stroke="#08788b" stroke-width="4"/>
       <path d="M25 145H378" stroke="#69868e" stroke-width="1.7" stroke-dasharray="5 5"/>
       <g id="cart-turn-point" hidden>
@@ -35,25 +35,26 @@
     </svg>
     <label for="turn-force">Toppkraft på plansträckan</label>
     <select id="turn-force"><option value="4">4 N</option><option value="8">8 N</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa vändpunkten</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera vändhöjd och fart</button>
     <output aria-live="polite"></output></div>`;
 
   function connect() {
     const panel = document.querySelector('#cart-work'), peak = panel.querySelector('select');
     const show = panel.querySelector('button'), area = panel.querySelector('#cart-work-area');
+    let workExplored=false,hillExplored=false;
     function update(revealed) {
       const force = Number(peak.value);
       const points = forceGraph.poly([[0,0],[2,force],[4,0]]);
       panel.querySelector('#cart-force-line').setAttribute('points',points);
       area.setAttribute('points',points);
-      area.toggleAttribute('hidden',!revealed);
+      area.toggleAttribute('hidden',!(revealed||workExplored));
       show.setAttribute('aria-expanded',revealed);
-      show.textContent = revealed ? 'Dölj arbetet' : 'Visa arbetet i figuren';
+      show.textContent = revealed ? 'Dölj arbetsvärdet' : 'Kontrollera arbetet';
       panel.querySelector('output').textContent = revealed ? `Arbete ${decimal(4*force/2)} J. Under A–B ökar rörelseenergin lika mycket.` : '';
     }
-    peak.addEventListener('change',()=>update(false));
+    peak.addEventListener('change',()=>{workExplored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{peak.value='4'; update(false);});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{peak.value='4';workExplored=false;update(false);});
     update(false);
 
     const hill = document.querySelector('#cart-turn'), choice = hill.querySelector('select');
@@ -65,14 +66,14 @@
       const tip = hill.querySelector('#cart-tip');
       tip.setAttribute('cx',x);
       tip.setAttribute('cy',y);
-      hill.querySelector('#cart-turn-point').toggleAttribute('hidden',!visible);
+      hill.querySelector('#cart-turn-point').toggleAttribute('hidden',!(visible||hillExplored));
       reveal.setAttribute('aria-expanded',visible);
-      reveal.textContent = visible ? 'Dölj vändpunkten' : 'Visa vändpunkten';
+      reveal.textContent = visible ? 'Dölj vändhöjd och fart' : 'Kontrollera vändhöjd och fart';
       hill.querySelector('output').textContent = visible ? `Fart vid B ${decimal(Math.sqrt(work))} m/s. Vändhöjd ${decimal(height)} m.` : '';
     }
-    choice.addEventListener('change',()=>updateHill(false));
+    choice.addEventListener('change',()=>{hillExplored=true;updateHill(false);});
     reveal.addEventListener('click',()=>updateHill(reveal.getAttribute('aria-expanded') === 'false'));
-    hill.closest('.slide').addEventListener('lesson:reset',()=>{choice.value='4'; updateHill(false);});
+    hill.closest('.slide').addEventListener('lesson:reset',()=>{choice.value='4';hillExplored=false;updateHill(false);});
     updateHill(false);
   }
 

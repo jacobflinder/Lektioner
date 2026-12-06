@@ -26,7 +26,7 @@
       <path d="M25 92h352 M25 191h352" fill="none" stroke="#69868e" stroke-width="2"/>
       ${cart(123,85)}${cart(285,85)}
       <g fill="#173b48" font-size="16" font-family="system-ui"><text x="30" y="26">Före</text><text x="31" y="125">Efter</text><text x="97" y="48">+5 m/s</text><text x="268" y="48">−7 m/s</text></g>
-      <path d="M123 57h35 M285 57h-49" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
+      <path id="lab-before-a-arrow" d="M123 57h35" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/><path id="lab-before-b-arrow" d="M285 57h-49" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
       <g id="lab-collision-after" hidden>
         <g id="lab-left-cart">${cart(0,184)}</g><g id="lab-right-cart">${cart(0,184)}</g>
         <path id="lab-left-arrow" fill="none" stroke="#173b48" stroke-width="3" marker-end="url(#lab-collision-arrow)"/>
@@ -53,6 +53,7 @@
     model.closest('.slide').addEventListener('lesson:reset',()=>{point.value='0'; updateSample();}); updateSample();
 
     const sim = document.querySelector('#lab-collision'), type = sim.querySelector('select'), button = sim.querySelector('button');
+    let explored=false;
     function updateSimulation(shown) {
       const stick = type.value === 'stick', first = stick ? 162 : 123, second = stick ? 238 : 285;
       const [a,b] = stick ? [-2.2,-2.2] : [-9.4,2.6];
@@ -60,14 +61,14 @@
       sim.querySelector('#lab-right-cart').setAttribute('transform',`translate(${second} 0)`);
       sim.querySelector('#lab-left-arrow').setAttribute('d',`M${first} 150h${7*a}`);
       sim.querySelector('#lab-right-arrow').setAttribute('d',`M${second} 150h${7*b}`);
-      sim.querySelector('#lab-collision-after').toggleAttribute('hidden',!shown);
+      sim.querySelector('#lab-collision-after').toggleAttribute('hidden',!(shown||explored));
       button.setAttribute('aria-expanded',shown);
       button.textContent = shown ? 'Dölj sluthastigheterna' : 'Kontrollera sluthastigheterna';
       sim.querySelector('output').textContent = shown ? `A ${decimal(a)} m/s. B ${decimal(b)} m/s.` : '';
     }
-    type.addEventListener('change',()=>updateSimulation(false));
+    type.addEventListener('change',()=>{explored=true;updateSimulation(false);});
     button.addEventListener('click',()=>updateSimulation(button.getAttribute('aria-expanded') === 'false'));
-    sim.closest('.slide').addEventListener('lesson:reset',()=>{type.value='stick'; updateSimulation(false);}); updateSimulation(false);
+    sim.closest('.slide').addEventListener('lesson:reset',()=>{type.value='stick';explored=false;updateSimulation(false);}); updateSimulation(false);
   }
 
   publish({

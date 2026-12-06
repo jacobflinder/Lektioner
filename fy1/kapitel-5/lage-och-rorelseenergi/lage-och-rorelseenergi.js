@@ -36,7 +36,7 @@
 
   const speedPanel = `<div id="speed-energy" class="panel chapter-model">
     <svg viewBox="0 0 396 192" role="img" aria-labelledby="speed-energy-title">
-      <title id="speed-energy-title">Två bilar med samma massa. Pilar för fart och, efter visning, staplar för rörelseenergi.</title>
+      <title id="speed-energy-title">Två bilar med samma massa. Pilar för fart och proportionella staplar för rörelseenergi.</title>
       <g transform="translate(19 19) scale(.8)">${car}</g><g transform="translate(19 102) scale(.8)">${car}</g>
       <path d="M108 46h82m-9-5 9 5-9 5" fill="none" stroke="#08788b" stroke-width="3"/>
       <path id="comparison-speed-arrow" fill="none" stroke="#08788b" stroke-width="3"/>
@@ -49,7 +49,7 @@
     </svg>
     <label for="car-speed">Ändra den andra bilens fart</label>
     <input id="car-speed" type="range" min="90" max="180" step="15" value="90">
-    <button class="primary" type="button" aria-expanded="false">Visa energistaplarna</button>
+    <button class="primary" type="button" aria-expanded="false">Visa beräkningen</button>
     <output aria-live="polite"></output>
   </div>`;
 
@@ -71,7 +71,7 @@
     </svg>
     <label for="fall-height">Flytta markören längs fallet <strong id="fall-location"></strong></label>
     <input type="range" id="fall-height" min="0" max="100" step="25" value="0">
-    <button type="button" class="primary" aria-expanded="false">Visa energin i figuren</button>
+    <button type="button" class="primary" aria-expanded="false">Visa energivärdena</button>
     <output aria-live="polite"></output>
   </div>`;
 
@@ -104,6 +104,7 @@
     connectVideo();
     const speed = document.querySelector('#speed-energy'), speedInput = speed.querySelector('input');
     const speedButton = speed.querySelector('button');
+    let speedExplored=false, fallExplored=false;
     function updateSpeed() {
       const value = Number(speedInput.value), speedRatio = value / 90, energyRatio = speedRatio ** 2;
       const end = 108 + 82 * speedRatio, visible = speedButton.getAttribute('aria-expanded') === 'true';
@@ -113,8 +114,9 @@
       speed.querySelector('#comparison-energy-bar').setAttribute('width', 64 * energyRatio);
       speed.querySelector('#comparison-energy-label').textContent = `Eₖ₂ = ${decimal(energyRatio)} · Eₖ₁`;
       speed.querySelector('#comparison-energy-label').setAttribute('x', 108);
-      speed.querySelector('#comparison-bars').toggleAttribute('hidden', !visible);
-      speedButton.textContent = visible ? 'Dölj energistaplarna' : 'Visa energistaplarna';
+      speed.querySelector('#comparison-bars').toggleAttribute('hidden', !(visible||speedExplored));
+      speed.querySelector('#comparison-energy-label').toggleAttribute('hidden', !visible);
+      speedButton.textContent = visible ? 'Dölj beräkningen' : 'Visa beräkningen';
       speed.querySelector('output').textContent = visible ? `Rörelseenergin är ${decimal(energyRatio)} gånger startvärdet.` : '';
     }
 
@@ -124,6 +126,7 @@
       const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(fallSvg.getScreenCTM().inverse());
       const step = Math.max(0, Math.min(4, Math.round((point.y - 39)/141*4)));
       fallInput.value = String(step*25);
+      fallExplored=true;fallButton.setAttribute('aria-expanded','false');
       updateFall();
     });
     function updateFall() {
@@ -138,8 +141,8 @@
         bar.setAttribute('height', height);
         bar.setAttribute('y', 147 - height);
       }
-      fall.querySelector('#fall-bars').toggleAttribute('hidden', !visible);
-      fallButton.textContent = visible ? 'Dölj energin i figuren' : 'Visa energin i figuren';
+      fall.querySelector('#fall-bars').toggleAttribute('hidden', !(visible||fallExplored));
+      fallButton.textContent = visible ? 'Dölj energivärdena' : 'Visa energivärdena';
       fall.querySelector('output').textContent = visible ? `Lägesenergi ${potential} %. Rörelseenergi ${dropped} %. Summan är konstant.` : '';
     }
 
@@ -147,13 +150,14 @@
       [speed,speedInput,speedButton,'90',updateSpeed],
       [fall,fallInput,fallButton,'0',updateFall]
     ]) {
-      input.addEventListener('input', update);
+      input.addEventListener('input',()=>{if(panel===speed)speedExplored=true;else fallExplored=true;button.setAttribute('aria-expanded','false');update();});
       button.addEventListener('click', () => {
         button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
         update();
       });
       panel.closest('.slide').addEventListener('lesson:reset', () => {
         input.value = start;
+        if(panel===speed)speedExplored=false;else fallExplored=false;
         button.setAttribute('aria-expanded','false');
         update();
       });
@@ -183,13 +187,13 @@
         side:carExample,
         steps:['<p>v = (90/3,6) m/s = 25 m/s.</p>','<p>E<sub>k</sub> = mv²/2 = (1 000 · 25²)/2 J = 312 500 J ≈ 0,31 MJ.</p>']},
       {title:'Dubbla farten',label:'Elevernas tur',
-        body:`<p>Bilarna har samma massa. Pilarna visar fart. Staplarna visar rörelseenergi när du öppnar kontrollen.</p>${question('Ställ den andra bilen på dubbla farten. Sätt in v₂ = 2v₁ i Eₖ. Gissa hur lång den andra energistapeln blir och visa staplarna.')}`,
+        body:`<p>Bilarna har samma massa. Pilarna visar fart. När du ändrar farten följer energistaplarna med direkt.</p>${question('Förutsäg hur lång energistapeln blir vid dubbel fart. Ställ sedan in dubbla farten och jämför. Sätt in v₂ = 2v₁ i Eₖ och kontrollera beräkningen.')}`,
         side:speedPanel,
         steps:['<p>E<sub>k,1</sub> = mv<sub>1</sub>²/2 och v<sub>2</sub> = 2v<sub>1</sub>.</p><p>E<sub>k,2</sub> = m(2v<sub>1</sub>)²/2 = 2² · mv<sub>1</sub>²/2 = 4E<sub>k,1</sub>.</p>']},
       {title:'Se hoppet mot luftkudden',label:'Film och observation',
         body:`${question('Följ Stig från plattformen till luftkudden. När är farten störst? Var befinner han sig då?')}${film}`},
       {title:'Hur ändras energin under fallet?',label:'Förutsäg och pröva',
-        body:`<p>Lägesenergin är <i>E</i><sub>p</sub> = <i>mgh</i>. Summan <i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> bevaras när vi försummar luftmotståndet.</p>${question('Hitta läget i figuren där du såg störst fart i filmen. Förutsäg sedan var energistaplarna är lika höga. Klicka längs fallinjen och visa energin för att kontrollera.')}`,
+        body:`<p>Lägesenergin är <i>E</i><sub>p</sub> = <i>mgh</i>. Summan <i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> bevaras när vi försummar luftmotståndet.</p>${question('Hitta läget i figuren där du såg störst fart i filmen. Förutsäg sedan var energistaplarna är lika höga. Klicka längs fallinjen för att se energins fördelning. Visa energivärdena för att kontrollera.')}`,
         side:airbag},
       {title:'Farten precis före luftkudden',label:'Genomarbetat originalexempel',
         body:`<p>Fallet från plattformen till luftkudden är 342 fot. Sätt nollnivån vid kuddens ovansida och försumma luftmotståndet.</p>

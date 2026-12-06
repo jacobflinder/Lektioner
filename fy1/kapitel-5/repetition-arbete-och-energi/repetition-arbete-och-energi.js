@@ -41,21 +41,22 @@
     work.closest('.slide').addEventListener('lesson:reset',()=>mark(false));
 
     const panel = document.querySelector('#rep-bounce'), slider = panel.querySelector('input'), show = panel.querySelector('button');
+    let explored=false;
     function update(shown) {
       const height = Number(slider.value), y=181-70*height;
       panel.querySelector('#rep-height').textContent = `${decimal(height)} m`;
       panel.querySelector('#rep-rebound-ball').setAttribute('cy',y);
       panel.querySelector('#rep-rebound-guide').setAttribute('d',`M215 179V${y}H95`);
       panel.querySelector('#rep-rebound-bar').setAttribute('width',73*height/2);
-      panel.querySelector('#rep-rebound-energy').toggleAttribute('hidden',!shown);
+      panel.querySelector('#rep-rebound-energy').toggleAttribute('hidden',!(shown||explored));
       slider.setAttribute('aria-valuetext',`${decimal(height)} meter`);
       show.setAttribute('aria-expanded',shown);
-      show.textContent = shown ? 'Dölj energin' : 'Jämför energin i vändlägena';
+      show.textContent = shown ? 'Dölj energivärdet' : 'Jämför energin i vändlägena';
       panel.querySelector('output').textContent = shown ? `${decimal(50*height)} % av den mekaniska energin finns kvar efter studsen.` : '';
     }
-    slider.addEventListener('input',()=>update(false));
+    slider.addEventListener('input',()=>{explored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='1'; update(false);});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='1';explored=false;update(false);});
     update(false);
   }
 
@@ -78,7 +79,7 @@
         body:`<p>Bollen släpps från 2,0 m. Försumma luftmotståndet, välj golvet som nollnivå och använd g = 9,82 m/s².</p>${question('Markera var farten är noll och var lägesenergin är noll. Skriv energin i båda lägena och lös ut farten precis före studsen.')}`,
         steps:[`${eq(Ep,Ek)}${eq(m+g+h,f(m+p(v('v'),n(2)),n(2)))}`,`${eq(v('v'),'<msqrt>'+n(2)+g+h+'</msqrt>')}${eq(v('v'),'<msqrt>'+n(2)+o('·')+n('9,82')+o('·')+n('2,0')+'</msqrt>'+speedUnit)}${eq(v('v')+o('≈')+quantity('6,3',speedUnit))}`]},
       {title:'Flytta vändpunkten efter studsen',label:'Förutsäg och pröva',
-        body:`<p>I båda högsta lägena är farten noll. Staplarna visar bollens mekaniska energi i dessa lägen.</p>${question('Ställ in 0,50 m och 1,50 m. Förutsäg hur stor andel som finns kvar för varje höjd. Visa staplarna när du har valt.')}`,
+        body:`<p>I båda högsta lägena är farten noll. Staplarna visar bollens mekaniska energi i dessa lägen.</p>${question('Ställ in 0,50 m och 1,50 m. Förutsäg hur stor andel som finns kvar för varje höjd. Jämför staplarna direkt när du ändrar höjden och kontrollera sedan andelen.')}`,
         side:bounce},
       {title:'Vart tog resten vägen?',label:'EPA',
         body:question('Skriv en förklaring till hur energin fördelas vid stöten mot golvet. Jämför i par. Förklara sedan för klassen varför bollens mekaniska energi minskar.'),

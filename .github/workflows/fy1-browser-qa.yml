@@ -139,3 +139,20 @@ jobs:
           name: fy1-9-projektor-visual-evidence
           path: fy1-qa-screenshots/kapitel-9-projektor/
           retention-days: 14
+
+      - name: Upload chapter 5 energy and momentum model evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fy1-5-energy-momentum-visual-evidence
+          path: |
+            fy1-qa-screenshots/lage-och-rorelseenergi/
+            fy1-qa-screenshots/effekt-och-verkningsgrad/
+            fy1-qa-screenshots/extra-ovning-energi/
+            fy1-qa-screenshots/extra-vagnens-energi/
+            fy1-qa-screenshots/extra-vinschens-effekt/
+            fy1-qa-screenshots/repetition-arbete-och-energi/
+            fy1-qa-screenshots/elastiska-och-oelastiska-stotar/
+            fy1-qa-screenshots/laboration-impuls-och-rorelsemangd/
+            fy1-qa-screenshots/repetition-infor-veckokoll-rorelsemangd/
+          retention-days: 14

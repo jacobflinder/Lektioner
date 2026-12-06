@@ -13,7 +13,9 @@ lesson({
     await show.click();
     assert.match(await model.locator('output').innerText(),/2 kg·m\/s.*höger/);
     await select.selectOption('6');
-    assert(await end.isHidden());
+    assert(await end.isVisible());
+    assert.equal(await end.getAttribute('cx'),'129');
+    assert.equal(await model.locator('output').innerText(),'');
     await show.click();
     assert.match(await model.locator('output').innerText(),/[-−]2 kg·m\/s.*vänster/);
     assert.equal(await end.getAttribute('cx'),'129');

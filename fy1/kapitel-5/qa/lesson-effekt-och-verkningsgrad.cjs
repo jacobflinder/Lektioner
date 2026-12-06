@@ -23,11 +23,13 @@ lesson({
     const flow = slide.locator('#power-split'), split = flow.locator('#power-parts');
     const light = flow.getByRole('slider');
     assert(await split.isHidden());
-    await flow.getByRole('button',{name:'Visa hur effekten fördelas'}).click();
+    await flow.getByRole('button',{name:'Kontrollera effektvärdena'}).click();
     assert.match(await flow.locator('output').innerText(),/Ljus 4 W. Värme 6 W. Verkningsgrad 40 %/);
     await light.fill('7');
-    assert(await split.isHidden());
-    await flow.getByRole('button',{name:'Visa hur effekten fördelas'}).click();
+    assert(await split.isVisible());
+    assert.equal(await flow.locator('output').innerText(),'');
+    assert.deepEqual(await split.locator('rect').evaluateAll(rects=>rects.map(rect=>rect.width.baseVal.value)),[224,96]);
+    await flow.getByRole('button',{name:'Kontrollera effektvärdena'}).click();
     assert.match(await flow.locator('output').innerText(),/Ljus 7 W. Värme 3 W. Verkningsgrad 70 %/);
     const widths = await split.locator('rect').evaluateAll(rects=>rects.map(rect=>rect.width.baseVal.value));
     assert.deepEqual(widths,[224,96]);

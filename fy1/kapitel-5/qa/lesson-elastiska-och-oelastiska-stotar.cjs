@@ -13,10 +13,19 @@ lesson({
     assert.match(await model.locator('output').innerText(),/A [-−]1,67 m\/s. B [-−]1,67 m\/s.*37,5 J före och 4,17 J efter/);
     const inelasticBar = Number(await outcome.locator('#collision-ek-after').getAttribute('width'));
     await model.locator('#collision-kind').selectOption('bounce');
-    assert(await outcome.isHidden());
+    assert(await outcome.isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
+    assert(Math.abs(Number(await outcome.locator('#collision-ek-after').getAttribute('width'))-229)<1e-8,'elastic collision preserves kinetic energy');
     await show.click();
     assert.match(await model.locator('output').innerText(),/37,5 J före och 37,5 J efter/);
     assert(Number(await outcome.locator('#collision-ek-after').getAttribute('width')) > inelasticBar);
+    if(page.viewportSize().width===1280){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const selector of ['svg','#collision-case','#collision-kind','button','output']){
+        const box=await model.locator(selector).boundingBox();
+        assert(box && box.width>0 && box.height>0 && box.y>=0 && box.y+box.height<=800, 'Stötmodell utanför projektorvy: '+selector+' '+JSON.stringify(box));
+      }
+    }
     await shot('elastisk-stot');
     await model.locator('#collision-case').selectOption('equal');
     await show.click();
