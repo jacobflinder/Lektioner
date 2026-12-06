@@ -27,6 +27,15 @@ lesson({
     assert(await guide.isHidden());
     await model.getByRole('button',{name:'Visa lutningen'}).click();
     assert.match(await output.innerText(),/1,2 K.*0,02 K\/s/);
+    if (page.viewportSize().width >= 1180) {
+      await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+      const viewport = page.viewportSize();
+      for (const selector of ['#lab-model']) {
+        const box = await slide.locator(selector).boundingBox();
+        assert(box && box.width > 0 && box.height > 0 && box.x >= -1 && box.x + box.width <= viewport.width + 1 && box.y >= -1 && box.y + box.height <= viewport.height + 1,
+          'Modell eller lösning utanför projektorvy: ' + selector + ' ' + JSON.stringify(box));
+      }
+    }
     await shot('lutning-och-massa');
     await page.locator('#reset').click();
     assert.equal(await mass.inputValue(),'0.5');

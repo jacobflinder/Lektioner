@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="../../gemensamt/lektion.css">
   <link rel="stylesheet" href="../../kapitel-2/lektion.css">
   <link rel="stylesheet" href="../varme-modeller.css">
+  <style>
+    /* Håll modell, reglage och återkoppling tillsammans på projektorduken. */
+    @media (min-width: 1180px) and (max-height: 1100px) {
+      .stage:has(#bild-3.active) { padding: clamp(18px, 2.2vh, 28px); }
+      #bild-3 .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 20px; }
+      #phase-model { padding: 14px; }
+      #phase-model > p { margin: .4rem 0; }
+      #phase-model button, #phase-model select { padding: 8px 11px; }
+      #phase-model output { margin-top: .35rem; }
+      #phase-model > svg { width: min(100%, 52.5vh, 525px); margin: 0 auto .45rem; }
+      #phase-model .thermal-controls { gap: .35rem; margin-top: .3rem; }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">

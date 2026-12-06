@@ -27,6 +27,15 @@ lesson({
     assert.equal(await model.getByRole('button',{name:'Vattnet kokar'}).getAttribute('aria-pressed'),'true');
     assert.equal(await model.locator('#phase-active').getAttribute('d'),'M254 54H356');
     assert.match(await model.locator('output').innerText(),/100 °C.*vattenånga/);
+    if (page.viewportSize().width >= 1180) {
+      await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+      const viewport = page.viewportSize();
+      for (const selector of ['#phase-model']) {
+        const box = await slide.locator(selector).boundingBox();
+        assert(box && box.width > 0 && box.height > 0 && box.x >= -1 && box.x + box.width <= viewport.width + 1 && box.y >= -1 && box.y + box.height <= viewport.height + 1,
+          'Modell eller lösning utanför projektorvy: ' + selector + ' ' + JSON.stringify(box));
+      }
+    }
     await shot('kokplatå');
     await page.locator('#reset').click();
     assert.equal(await model.locator('#phase-active').getAttribute('d'),initialPath);

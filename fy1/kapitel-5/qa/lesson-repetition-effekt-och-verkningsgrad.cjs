@@ -18,6 +18,15 @@ lesson({
     await model.getByRole('button',{name:'Markera B'}).click();
     assert(await bar.isHidden());
     assert(await model.locator('#lamp-b-area').isVisible());
+    if (page.viewportSize().width >= 1180) {
+      await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+      const viewport = page.viewportSize();
+      for (const selector of ['#rep-lamp-meter']) {
+        const box = await slide.locator(selector).boundingBox();
+        assert(box && box.width > 0 && box.height > 0 && box.x >= -1 && box.x + box.width <= viewport.width + 1 && box.y >= -1 && box.y + box.height <= viewport.height + 1,
+          'Modell eller lösning utanför projektorvy: ' + selector + ' ' + JSON.stringify(box));
+      }
+    }
     await shot('effektgraf-och-energi');
     await page.locator('#reset').click();
     assert(await bar.isHidden());
