@@ -15,7 +15,7 @@ lesson({
     await model.locator('#collision-kind').selectOption('bounce');
     assert(await outcome.isVisible());
     assert.equal(await model.locator('output').innerText(),'');
-    assert.equal(await outcome.locator('#collision-ek-after').getAttribute('width'),'229');
+    assert(Math.abs(Number(await outcome.locator('#collision-ek-after').getAttribute('width'))-229)<1e-8,'elastic collision preserves kinetic energy');
     await show.click();
     assert.match(await model.locator('output').innerText(),/37,5 J före och 37,5 J efter/);
     assert(Number(await outcome.locator('#collision-ek-after').getAttribute('width')) > inelasticBar);
