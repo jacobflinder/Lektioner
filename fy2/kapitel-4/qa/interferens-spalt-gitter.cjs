@@ -41,13 +41,13 @@ const parseSv=s=>Number(s.match(/[0-9]+(?:,[0-9]+)?/)?.[0].replace(',','.')||'Na
     assert.equal(await page.locator('#simFigure').isVisible(),false);
     await page.locator('#showSim').click();
     assert(await page.locator('#simFigure').isVisible());
-    const red=parseSv(await page.locator('#simStatus').innerText().then(x=>x.split('x₁ = ')[1]));
+    const red=parseSv(await page.locator('#simStatus math').nth(1).locator('mn').last().textContent());
     assert(Math.abs(red-84.7)<1.0,'Red order1 position');
     await page.locator('[data-wavelength="532"]').click();
-    const green=parseSv(await page.locator('#simStatus').innerText().then(x=>x.split('x₁ = ')[1]));
+    const green=parseSv(await page.locator('#simStatus math').nth(1).locator('mn').last().textContent());
     assert(green<red&&Math.abs(green-67.3)<2,'Green order1 position');
     await page.locator('#density').fill('400');
-    const wideD=parseSv(await page.locator('#simStatus').innerText().then(x=>x.split('x₁ = ')[1]));
+    const wideD=parseSv(await page.locator('#simStatus math').nth(1).locator('mn').last().textContent());
     assert(wideD<green,'Smaller density means larger d and smaller x');
     await page.locator('[data-wavelength="650"]').click();
     await page.locator('#density').fill('800');
@@ -63,6 +63,7 @@ const parseSv=s=>Number(s.match(/[0-9]+(?:,[0-9]+)?/)?.[0].replace(',','.')||'Na
    await page.screenshot({path:path.join(out,w+'-'+String(i+1).padStart(2,'0')+'-after.png'),fullPage:true,animations:'disabled'});
    if(w===1920)assert(await page.evaluate(()=>document.documentElement.scrollHeight)<=1080,'Projector height exceeds 1080 on slide '+(i+1));
   }
+  const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/λ|α|Δs|[₀-₉]|\b[dkLx]\s*[=≈]|\d+\s*(?:nm|µm|cm|°)\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});assert.deepEqual(raw,[],'Rå matematisk notation');
   assert.deepEqual(errors,[]);
   assert(await page.locator('#next').isDisabled());
   await page.locator('#resetAll').click();
