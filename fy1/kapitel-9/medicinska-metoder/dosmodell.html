@@ -36,6 +36,8 @@ svg{width:100%;height:auto;display:block}
 #feedback strong{display:block;margin-bottom:4px}
 .foot{font-size:.85rem;color:#4b6c79;margin-top:9px}
 @media(max-width:740px){body{padding:7px}.card{padding:12px}.choices{grid-template-columns:1fr;gap:15px}.buttons button{flex-basis:100%}.figtext{font-size:24px}}
+
+@media(min-width:900px){main{max-width:1100px}.card{padding:12px}.figure{max-width:850px;margin:6px auto}.choices{gap:10px}.intro{margin:5px 0 8px}#question{margin:8px 0!important}.buttons button{padding:7px 10px}}
 </style>
 </head>
 <body><main>
@@ -103,7 +105,7 @@ function update(){
  if(scenario){const x=scenario==='shallow'?97:393;$('band').setAttribute('x',String(x-10));$('target-line').setAttribute('d','M'+x+' 35 V199');$('target-label').setAttribute('x',String(x));$('target-label').textContent='Tumör';}
  $('run').disabled=!scenario||!method;
  $('feedback').hidden=true;$('feedback').textContent='';
- ['gamma','electron','proton'].forEach(id=>$(id).setAttribute('class','curve'));
+ ['gamma','electron','proton'].forEach(id=>$(id).setAttribute('class','curve '+(method?(id===method?'chosen':'faded'):'')));
  $('status').textContent=(!scenario||!method)?'Välj först både tumördjup och strålprincip.':'Förutsäg med din kamrat varför du valde den kurvan. Visa sedan återkopplingen.';
 }
 document.querySelectorAll('#cases button').forEach(b=>b.onclick=()=>{scenario=b.dataset.case;choose('cases','case',scenario);update();});

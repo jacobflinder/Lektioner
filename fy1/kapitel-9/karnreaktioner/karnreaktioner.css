@@ -85,3 +85,8 @@
   .step{display:block!important}
   #bild-9.slide{display:block!important}
 }
+
+.beta-model{padding:12px;border:1px solid #c8dce2;border-radius:12px;background:#f3f9fa;margin:12px 0}.beta-model svg{width:100%;max-width:520px;display:block;margin:auto}.beta-actions{display:flex;gap:8px;flex-wrap:wrap}.beta-actions button[aria-pressed=true]{background:#146d80;color:white}
+
+/* Keep the beta diagram beside the nuclear equations. */
+@media(min-width:1180px){#bild-4 .layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}#bild-4 .decay-grid{grid-template-columns:1fr;margin:8px 0}#bild-4 .decay-grid>section{padding:9px 12px}#bild-4 .decay-grid .math-block{margin:5px 0}#bild-4 .beta-model{margin:0}}

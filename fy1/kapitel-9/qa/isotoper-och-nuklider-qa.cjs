@@ -10,6 +10,21 @@ vm.runInNewContext(js,{document:{getElementById:()=>tag,addEventListener:()=>{}}
 const extra=fs.readFileSync(path.resolve(__dirname,'..','isotoper-och-nuklider','innehallskomplettering.js'),'utf8');
 vm.runInNewContext(extra,{document:{getElementById:()=>tag}},{timeout:1500});
 const data=JSON.parse(tag.textContent);
+assert.ok(data.pages[1].body.includes('<mmultiscripts><mi>X</mi><mprescripts/><mi>Z</mi><mi>A</mi></mmultiscripts>'),'A and Z are left scripts');
+
+async function verifyNuclearNotation(page, context) {
+  const count=await page.locator('.slide.active mmultiscripts:visible').count();
+  const problems=await page.locator('.slide.active mmultiscripts:visible').evaluateAll(nodes=>nodes.flatMap(node=>{
+    const [base,marker,lower,upper]=node.children;
+    if(!base||marker?.localName!=='mprescripts'||!lower||!upper)return ['missing pre-scripts'];
+    const b=base.getBoundingClientRect(),l=lower.getBoundingClientRect(),u=upper.getBoundingClientRect();
+    const cy=r=>(r.top+r.bottom)/2;
+    return l.width>0&&u.width>0&&b.width>0&&l.right<=b.left+1&&u.right<=b.left+1&&cy(u)<cy(b)&&cy(l)>cy(b)?[]:[node.textContent];
+  }));
+  assert.deepEqual(problems,[],context+' actual nuclide index geometry');
+  return count;
+}
+
 assert.ok(data.pages.every(p=>!/Kontroll från Jacobs/.test([p.title,p.label,p.body].join(' '))),'Student view uses neutral exercise prompts');
 assert.equal(data.pages.length,11,'eleven content slides: separate gamma explanation and interactive application');
 assert.equal(data.goals.length,3,'three goals');
@@ -73,6 +88,8 @@ console.log('Fy1 9.3 static, source and numerical controls: PASS');
     assert.equal(await page.locator('.source-note:visible').count(),0,'hide source mapping metadata from pupils');
     for(let i=0;i<11;i++){
       await page.selectOption('#jump',String(i));
+      const nuclearCount=await verifyNuclearNotation(page,vp.width+' slide '+(i+1));
+      if(i===1)assert.ok(nuclearCount>=1,'notation is actually visible');
       assert.equal(await page.locator('.slide.active .lesson-action:visible').count(),(i===2||i===6)?1:0,'Only actual demo instructions visible on slide '+(i+1));
       const issues=await page.evaluate(()=>{
         const active=document.querySelector('.slide.active');
@@ -123,11 +140,14 @@ console.log('Fy1 9.3 static, source and numerical controls: PASS');
     if(vp.width===390){assert.equal(await page.locator('.slide.active .mobile-level-svg:visible').count(),1,'mobile diagram visible');}
     else{assert.equal(await page.locator('.slide.active .mobile-level-svg:visible').count(),0,'desktop uses full-size diagram');}
     await page.locator('[data-transition="B"]').click();
+    assert.equal(await page.locator('.level-svg:visible [data-arrow-transition="B"][data-selected="true"]').count(),1,'chosen B is highlighted in the visible diagram');
     assert.match(await page.locator('.transition-feedback').innerText(),/150 keV/);
     await page.locator('[data-transition="C"]').click();
+    assert.equal(await page.locator('.level-svg:visible [data-arrow-transition="C"][data-selected="true"]').count(),1,'chosen C is highlighted');
     assert.match(await page.locator('.transition-feedback').innerText(),/50 keV/);
     await page.locator('#reset').click();
     assert.match(await page.locator('.transition-feedback').innerText(),/Förutsäg energiskillnaden/);
+    assert.equal(await page.locator('[data-arrow-transition][data-selected="true"]').count(),0,'reset removes highlight');
     await page.screenshot({path:path.join(out,vp.width+'-gamma-levels.png'),fullPage:true});
     await page.selectOption('#jump','7');
     for(let i=0;i<4;i++)await page.locator('#step').click();

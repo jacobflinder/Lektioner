@@ -17,7 +17,7 @@ assert.equal(data.pages.reduce((n,p)=>n+Number.parseInt(p.time,10),0),70,'70-min
 const bodies=data.pages.map(p=>p.body);
 const steps=data.pages.map(p=>p.steps.join(''));
 assert.ok(bodies[0].includes('940–950')&&bodies[0].includes('350–355'),'accurate current book scope');
-assert.ok(bodies[1].includes('20 tärningar')&&bodies[1].includes('2, 4 eller 6')&&bodies[1].includes('dice-sim'),'physical 20 dice and digital parity experiment');
+assert.ok(bodies[1].includes('20 tärningar')&&bodies[1].includes('2, 4 eller 6')&&(data.pages[1].side||'').includes('dice-sim'),'physical 20 dice and digital parity experiment');
 assert.ok(bodies[2].includes('https://phet.colorado.edu/en/simulations/beta-decay')&&bodies[2].includes('HTML5')&&bodies[2].includes('antineutrino'),'played PhET demo as modern link');
 assert.ok(bodies[3].includes('N<sub>0</sub>')&&bodies[3].includes('N₀')&&bodies[3].includes('¼')&&bodies[3].includes('⅛'),'N curve from original');
 assert.ok(bodies[3].includes('Halveringstiden T<sub>½</sub>')&&bodies[3].includes('hälften av moderkärnorna'),'definition introduced before formulas');
@@ -85,13 +85,16 @@ console.log('Fy1 9.5 source, goal, original order, physical constants and all as
       await page.evaluate(()=>{Math.random=()=>.25}); // 2 on every die: all decay
       await page.locator('#dice-roll').click();
       assert.equal(await page.locator('#dice-history tr').count(),2,'one row per round');
+    assert.equal(await page.locator('#dice-plot circle[data-round="1"]').getAttribute('data-count'),'0','plotted actual decay count');
       assert.match(await page.locator('#dice-status').innerText(),/Kvar: 0 av 20/);
       assert.equal(await page.locator('#dice-roll').isDisabled(),true);
       await page.screenshot({path:path.join(dir,vp.width+'-dice-all-decayed.png'),fullPage:true});
       await page.locator('#dice-reset').click();
+    assert.equal(await page.locator('#dice-plot circle').count(),1,'reset clears observed graph');
       await page.evaluate(()=>{Math.random=()=>0}); // 1 on every die: none decays
       await page.locator('#dice-roll').click();
       assert.match(await page.locator('#dice-status').innerText(),/Kvar: 20 av 20/);
+    assert.equal(await page.locator('#dice-plot circle[data-round="1"]').getAttribute('data-count'),'20','no-decay trial is plotted immediately');
       await page.selectOption('#jump','2');
       await page.selectOption('#jump','1');
       assert.match(await page.locator('#dice-status').innerText(),/Omgångar:|Kvar: 20 av 20/,'slide navigation resets dice');
