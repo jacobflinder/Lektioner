@@ -1,7 +1,7 @@
 (()=>{
  const descriptions={
   'brytningslagen':['Förutsäg: när infallsvinkeln ökar, vad händer med brytningsvinkeln i glas?','Infallsvinkel i','0','65','35','°'],
-  'temperaturstralning':['Förutsäg: var hamnar våglängden vid kurvans maximum när T ökar?','Temperatur T','3000','7000','4500',' K'],
+  'temperaturstralning':['Förutsäg: var hamnar våglängden vid kurvans maximum när <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> ökar?','Temperatur <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math>','3000','7000','4500',' K'],
   'fotoelektrisk-effekt':['Förutsäg: vid vilken våglängd slutar elektroner lämna modellmetallen?','Våglängd λ','300','750','650',' nm'],
   'compton-parbildning-annihilation':['Förutsäg: när spridningsvinkeln ökar, vad händer med den spridda fotonens energi?','Spridningsvinkel','30','150','80','°'],
   'rontgen':['Förutsäg: hur ändras kortaste våglängden när spänningen ökar?','Spänning U','20','100','33',' kV'],
@@ -10,11 +10,14 @@
   'kvanttal-pauliprincipen':['Förutsäg: hur många elektroner ryms i samma orbital?','Försök lägga in elektroner','0','3','1','']};
  const ns='http://www.w3.org/2000/svg';const svg=(body)=>`<svg class="stage" viewBox="0 0 800 260" role="img" aria-label="Reglerbar schematisk fysikmodell">${body}</svg>`;
  const fmt=n=>n.toFixed(2).replace('.',',');
+ // Native, explicitly authored MathML for the temperature model. Other models remain unchanged pending their own review.
+ const tempMath=body=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>'+body+'</mrow></math>';
+ const tempQuantity=(n,u)=>tempMath('<mn>'+n+'</mn><mspace width="0.22em"/><mi mathvariant="normal">'+u+'</mi>');
  for(const root of document.querySelectorAll('.model')){
   const type=root.dataset.model,d=descriptions[type];if(!d)continue;
-  root.innerHTML=`<div class="spaced"><p class="question">${d[0]}</p><label class="controls">${d[1]}: <output></output><input type="range" min="${d[2]}" max="${d[3]}" value="${d[4]}" step="1"></label><div class="picture"></div><button class="model-answer" aria-expanded="false">Visa återkoppling</button><p class="card reveal model-result" aria-live="polite"></p></div>`;
+  root.innerHTML=`<div class="spaced"><p class="question">${d[0]}</p><label class="controls"><span>${d[1]}:</span> <output></output><input type="range" min="${d[2]}" max="${d[3]}" value="${d[4]}" step="1"></label><div class="picture"></div><button class="model-answer" aria-expanded="false">Visa återkoppling</button><p class="card reveal model-result" aria-live="polite"></p></div>`;
   const input=root.querySelector('input'),out=root.querySelector('output'),picture=root.querySelector('.picture'),result=root.querySelector('.model-result'),button=root.querySelector('button');let revealed=false;
-  function draw(){const v=+input.value;out.textContent=v+d[5];let body='',answer='';
+  function draw(){const v=+input.value;if(type==='temperaturstralning')out.innerHTML=tempQuantity(v,'K');else out.textContent=v+d[5];let body='',answer='';
    if(type==='brytningslagen'){
     const b=Math.asin(Math.sin(v*Math.PI/180)/1.50)*180/Math.PI,x=400-115*Math.tan(v*Math.PI/180),z=400+115*Math.tan(b*Math.PI/180);
     body=`<path d="M45 130H755M400 15V245" stroke="#8da9c0" stroke-width="2"/><path d="M${x} 15L400 130L${z} 245" fill="none" stroke="#ffd184" stroke-width="4"/><text x="80" y="60" fill="white">luft n₁ = 1,00</text><text x="80" y="210" fill="white">glas n₂ = 1,50</text><text x="415" y="58" fill="white">normal</text>`;
@@ -24,8 +27,8 @@
     const h=6.62607015e-34,c=299792458,k=1.380649e-23;
     const B=nm=>{let m=nm*1e-9;return 1/(Math.pow(m,5)*Math.expm1(h*c/(m*k*v)))};
     const max=B(peak),pts=[];for(let nm=350;nm<=1000;nm+=5)pts.push(`${80+(nm-350)/650*630},${190-143*B(nm)/max}`);
-    body=`<path d="M80 190H720" stroke="#a5bad0" stroke-width="2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="4"/><path d="M${x} 35V190" stroke="#ffd184" stroke-width="3" stroke-dasharray="7 7"/><text x="80" y="230" fill="white">350 nm</text><text x="610" y="230" fill="white">1000 nm</text><text x="${Math.min(x+15,580)}" y="70" fill="#ffda92">λₘₐₓ</text><text x="90" y="28" fill="white">normaliserad profil</text>`;
-    answer=`Wiens lag: λₘₐₓ T = 2,898 · 10⁻³ m·K. Vid ${v} K är λₘₐₓ ≈ ${Math.round(peak)} nm. Varmare ger kortare λₘₐₓ.`;
+    body=`<path d="M80 190H720" stroke="#a5bad0" stroke-width="2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#9be6ec" stroke-width="4"/><path d="M${x} 35V190" stroke="#ffd184" stroke-width="3" stroke-dasharray="7 7"/><foreignObject x="80" y="210" width="120" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="color:white;font:28px system-ui;line-height:1.25"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>350</mn><mspace width="0.22em"/><mi mathvariant="normal">nm</mi></mrow></math></div></foreignObject><foreignObject x="610" y="210" width="140" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="color:white;font:28px system-ui;line-height:1.25"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1000</mn><mspace width="0.22em"/><mi mathvariant="normal">nm</mi></mrow></math></div></foreignObject><foreignObject x="${Math.min(x+15,580)}" y="46" width="120" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#ffda92;font:28px system-ui;line-height:1.25"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mrow></math></div></foreignObject><text x="90" y="28" fill="white">normaliserad profil</text>`;
+    answer=`Wiens lag: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mi>T</mi><mo>=</mo><mn>2,898</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.22em"/><mi mathvariant="normal">m</mi><mo>·</mo><mi mathvariant="normal">K</mi></mrow></math>. Vid ${tempQuantity(v,'K')} är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub><mo>≈</mo><mn>${Math.round(peak)}</mn><mspace width="0.22em"/><mi mathvariant="normal">nm</mi></mrow></math>. Varmare ger kortare <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mrow></math>.`;
    }else if(type==='fotoelektrisk-effekt'){
     const energy=1240/v,kin=Math.max(0,energy-2),emit=energy>=2;
     body=`<path d="M360 75V195" stroke="#95dfe5" stroke-width="13"/><path d="M80 130H330" stroke="#ffd184" stroke-width="4"/><text x="85" y="92" fill="white">foton</text><text x="350" y="226" fill="white">modellmetall, Wᵤ = 2,0 eV</text>${emit?'<circle cx="555" cy="130" r="10" fill="#91e7ee"/><text x="530" y="92" fill="white">e⁻</text>':''}`;
