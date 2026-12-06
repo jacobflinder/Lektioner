@@ -13,7 +13,9 @@ lesson({
     assert.match(await model.locator('output').innerText(),/A [-−]1,67 m\/s. B [-−]1,67 m\/s.*37,5 J före och 4,17 J efter/);
     const inelasticBar = Number(await outcome.locator('#collision-ek-after').getAttribute('width'));
     await model.locator('#collision-kind').selectOption('bounce');
-    assert(await outcome.isHidden());
+    assert(await outcome.isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
+    assert.equal(await outcome.locator('#collision-ek-after').getAttribute('width'),'229');
     await show.click();
     assert.match(await model.locator('output').innerText(),/37,5 J före och 37,5 J efter/);
     assert(Number(await outcome.locator('#collision-ek-after').getAttribute('width')) > inelasticBar);
