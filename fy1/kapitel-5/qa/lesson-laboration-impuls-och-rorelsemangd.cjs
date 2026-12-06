@@ -26,7 +26,8 @@ lesson({
     await check.click();
     assert.match(await model.locator('output').innerText(),/A [-−]2,2 m\/s. B [-−]2,2 m\/s/);
     await type.selectOption('elastic');
-    assert(await model.locator('#lab-collision-after').isHidden());
+    assert(await model.locator('#lab-collision-after').isVisible());
+    assert.equal(await model.locator('output').innerText(),'');
     await check.click();
     assert.match(await model.locator('output').innerText(),/A [-−]9,4 m\/s. B 2,6 m\/s/);
     await shot('datorlab-elastisk-stot');
