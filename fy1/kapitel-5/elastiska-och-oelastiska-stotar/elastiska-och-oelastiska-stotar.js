@@ -62,7 +62,7 @@
       model.querySelector('#collision-ek-after').setAttribute('width',229*afterEnergy/energy);
       model.querySelector('#cart-outcome').toggleAttribute('hidden',!(shown||explored));
       show.setAttribute('aria-expanded',shown);
-      show.textContent = shown ? 'Dölj utfallet' : 'Visa farten och energin efter stöten';
+      show.textContent = shown ? 'Dölj beräknade värden' : 'Visa farten och energin efter stöten';
       model.querySelector('output').textContent = shown ? `A ${decimal(aAfter)} m/s. B ${decimal(bAfter)} m/s. Total rörelsemängd ${decimal(momentum)} kg·m/s före och efter. Rörelseenergi ${decimal(energy)} J före och ${decimal(afterEnergy)} J efter.` : '';
     }
     for (const select of [setup,kind]) select.addEventListener('change',()=>{explored=true;update(false);});
