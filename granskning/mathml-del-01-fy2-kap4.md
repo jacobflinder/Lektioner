@@ -1,24 +1,24 @@
 # Del 1 – Fy2 kapitel 4: MathML
-Status 2026-12-06: fyra lektioner mergade och publicerade, del 1 ännu inte färdig. Statisk inventering enligt faktiskt länkade lektioner. Varje feltyp nedan är en startpunkt, inte en uttömmande lista. Öppna alla bilder, svar och reglage i browser-QA. Kontrollera alla tillhörande JS-filer och källkartor.
+Status 2026-12-06: åtta lektioner mergade, fyra tidigare liveverifierade, del 1 ännu inte färdig. Statisk inventering enligt faktiskt länkade lektioner. Varje feltyp nedan är en startpunkt, inte en uttömmande lista. Öppna alla bilder, svar och reglage i browser-QA. Kontrollera alla tillhörande JS-filer och källkartor.
 
 | Lektion (slug) | Tidigare identifierade fel/kontrollpunkter | Status |
 |---|---|---|
 | elektromagnetiska-vagor | Enheter, beräkningar delvis utanför MathML, modellvärden | Inventerad |
 | interferens-spalt-gitter | Vägskillnad, interferensvillkor, dynamiska värden och index | Inventerad |
 | diffraktion | Ordningsnummer och dynamiskt beräknade minimilägen | Inventerad |
-| cd-laboration | Vägskillnad, våglängd, destruktiv interferens | Inventerad |
+| cd-laboration | Vägskillnad, våglängd, destruktiv interferens | Typografirättning på arbetsgren; QA återstår |
 | brytningslagen | Brytningslag, n=c/v, dynamisk modell | Mergad #427; 11/11 QA och live-sajttest godkända |
-| raknestuga-v7-v8 | Ingen tydlig första träff; kontrollera elevtext och material | Inventerad |
-| veckokoll-vagegenskaper | Ingen tydlig första träff; bevara bedömningssekretess | Inventerad |
-| andra-chansen-em-vagor | Ingen tydlig första träff; bevara bedömningssekretess | Inventerad |
+| raknestuga-v7-v8 | Ingen tydlig första träff; kontrollera elevtext och material | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
+| veckokoll-vagegenskaper | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
+| andra-chansen-em-vagor | Ingen tydlig första träff; bevara bedömningssekretess | Ingen matematiknotation i elevtext vid full HTML-granskning; browserkontroll återstår |
 | temperaturstralning | Planck, Stefan–Boltzmann, Wien, index, enheter och modellvärden | Mergad #425, 11/11 QA gröna; fyra format visuellt granskade; live-PASS 390/1280 |
 | fotoelektrisk-effekt | Energiekvationer, tröskelfrekvens, utträdesarbete | Mergad #427; 11/11 QA och live-sajttest godkända |
-| compton-parbildning-annihilation | Fotonenergi, rörelsemängd, massa–energi | Typografirättning, QA återstår |
-| veckokoll-fotoeffekt | Formler, index, energi; bevara bedömningssekretess | Inventerad |
-| rontgen | Energisamband, minsta våglängd, spänning | Typografirättning, QA återstår |
+| compton-parbildning-annihilation | Fotonenergi, rörelsemängd, massa–energi | Mergad #428, 11/11 QA gröna; livekontroll separat |
+| veckokoll-fotoeffekt | Formler, index, energi; bevara bedömningssekretess | Typografirättning på arbetsgren; QA återstår |
+| rontgen | Energisamband, minsta våglängd, spänning | Mergad #428, 11/11 QA gröna; livekontroll separat |
 | partiklars-vagegenskaper | de Broglie, rörelsemängd | Mergad #427; 11/11 QA och live-sajttest godkända |
-| atomens-elektronstruktur | Kvanttal, energinivåer och enheter | Typografirättning, QA återstår |
-| kvanttal-pauliprincipen | Kvanttal, underskal, elektronnotation | Typografirättning, QA återstår |
+| atomens-elektronstruktur | Kvanttal, energinivåer och enheter | Mergad #428, 11/11 QA gröna; livekontroll separat |
+| kvanttal-pauliprincipen | Kvanttal, underskal, elektronnotation | Mergad #428, 11/11 QA gröna; livekontroll separat |
 
 ## Första rättningsutkastet: temperaturstrålning
 Filer: fy2/kapitel-4/temperaturstralning/index.html, _shared/models.js (enbart temperaturmodellen och dess beskrivning), qa/concept-browser.cjs (enbart temperaturgrenen).
@@ -46,3 +46,6 @@ Brytningslagen, fotoelektrisk effekt, partiklars vågegenskaper: befintliga KALL
 Compton: energibalans, vektorpilar, partikelnotation, vilomassa, dynamisk spridningsenergi. Röntgen: gränsvåglängd, hela 33 kV-kedjan, vilomassaenergi, modell och spektrum. Bohr: nivåindex, samtliga Balmerled, nivåfigurer och modell. Pauli: kvanttal, underskal, bråk och spinndiagram. Alla tal, fysikaliska samband, bokuppgifter, demonstrationer, Socrative och navigeringsordning bevaras; nivåfigurens avskiljande punkt ersätts med kolon så att den inte läses som multiplikation. Källkartor jämförda; original-PDF/filmer ej återfunna vid filsökning. Avgränsad typografireparation, inte full källomgranskning. Chromium QA och visuell kontroll återstår; WebKit separat.
 
 Visuell kontroll av första #428-artefakter fann två för breda Balmerled på mobil. Delade vid befintliga =/≈ med flexrad som bryts vid behov; samtliga termer bevarade. Etiketterna (väte)/(emission) återförda intill sambanden. Röntgenfigurens avklippta fotonetikett högerjusterad. Ny kontroll av synlig MathML mot svarsrutans faktiska gränser efter öppning/reglage; dessutom andra svarsknappen i röntgen. Ny QA krävs före merge.
+
+
+#428 mergad 24ae8568fd26e8ee8c1f6941392bd2dbf3a50eee; 11/11 QA gröna, granskade renderade bilder vid 390/768/1280/1920. Livekontroll 47701040290. Nästa: CD-laboration (variabler, mått, figurer, del B med riktiga bråk) och Veckokoll fotoeffekt (generell efterrepetition, formler och grafnotation). Befintliga källkartor jämförda. En specifik hänvisning till en uppgifts graf ersätts med generellt undervisat grafresonemang för att undvika förhandsledtråd; inga provuppgifter/facit publiceras. Räknestuga, EM-veckokoll och Andra chansen: läst samtliga fem bilder per sida, inga matematiska uttryck utanför vanlig löpande text med endast sid-/uppgiftsnummer. Gemensam support-QA utökad. Ej publicerad ny grupp.
