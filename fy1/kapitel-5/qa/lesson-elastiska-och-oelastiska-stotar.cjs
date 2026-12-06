@@ -19,6 +19,13 @@ lesson({
     await show.click();
     assert.match(await model.locator('output').innerText(),/37,5 J före och 37,5 J efter/);
     assert(Number(await outcome.locator('#collision-ek-after').getAttribute('width')) > inelasticBar);
+    if(page.viewportSize().width===1280){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const selector of ['svg','#collision-case','#collision-kind','button','output']){
+        const box=await model.locator(selector).boundingBox();
+        assert(box && box.width>0 && box.height>0 && box.y>=0 && box.y+box.height<=800, 'Stötmodell utanför projektorvy: '+selector+' '+JSON.stringify(box));
+      }
+    }
     await shot('elastisk-stot');
     await model.locator('#collision-case').selectOption('equal');
     await show.click();
