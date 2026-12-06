@@ -20,7 +20,8 @@ await page.locator('#exitValue').fill('120,2');await page.locator('#exitCheck').
 await page.locator('#prev').click();assert.match(await page.locator('.slide.active').innerText(),/373–379/);
 const bok=page.locator('#bok-sammanfattning');assert.equal(await bok.count(),1,'summary present');
 assert.equal(await bok.evaluate(e=>e.open),false,'summary initially hidden');
-assert.equal(await bok.locator('math').count(),5,'five semantic MathML formulas');
+assert.equal(await bok.locator('math[display="block"]').count(),5,'five original semantic MathML formulas');
+assert.equal(await bok.locator('p math').count(),6,'six inline mathematical symbols also rendered in MathML');
 assert.match(await bok.locator('summary').innerText(),/Visa lektionssammanfattningen/);
 await bok.locator('summary').click();
 assert.equal(await bok.evaluate(e=>e.open),true,'summary revealed');
