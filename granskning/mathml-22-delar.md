@@ -1,0 +1,49 @@
+# MathML – samtliga kurser, 22 delar
+
+Beslut av Jacob 2026-12-06. Repo: jacobflinder/Lektioner. Detta är arbetsjournal och överlämningspunkt, inte ett slutgodkännande. Läs AGENTS.md och kursens egna AGENTS/kravspecifikationer först. Elevsidan är inte en källa till att originalet är korrekt återgivet. Ändra inte matematisk/fysikalisk metod, lösningsordning, värden, elevaktiviteter eller facit för att åtgärda typografi. Avvikelse kräver dokumentation och godkännande enligt AGENTS.md.
+
+## Bindande typografikrav
+All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt renderade gränssnittet: även inline i löpande text, rubriker, givna värden, målsättningar, frågor, svarsalternativ, återkoppling, diagram, axlar, modeller, reglage, tabeller, facit, lärarvy och arbetsvy samt repetition i planering. Korrekt fungerande LaTeX-rendering till MathML kan accepteras om den faktiskt ger korrekt semantisk MathML. Använd inte rå Unicode-index/exponenter, vanlig kursiv eller snedstreck som ersättning för matematik. Enheter upprätta, variabler kursiva, korrekta operatorer och mellanrum, riktiga mfrac/msub/msup/msqrt/mroot m.m. Separera oberoende ekvationer och bevara alla avgörande mellanled. SVG/Canvas-etiketter kräver visuell och semantisk kontroll; skapa vid behov HTML/MathML-overlay eller en robust SVG foreignObject-lösning som provas även i Safari/WebKit. Vanliga sidnummer, uppgiftsnummer, datum, klockslag, ordningsnummer och rena navigationssiffror är inte matematiska uttryck. För enkla axeltickar och symboler: kontrollera betydelsen och dokumentera eventuella verkliga tekniska begränsningar; markera inte undantag som godkända på eget initiativ.
+
+## Status per del
+| Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
+|---:|---|---|---:|---|
+| 1 | Fy2 | kapitel-4 | 16 | Påbörjad inventering, ej färdig |
+| 2 | Fy2 | kapitel-3 | 11 | Ej påbörjad rättning |
+| 3 | Fy1 | kapitel-2 | 4 | Ej påbörjad rättning |
+| 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
+| 5 | Fy1 | kapitel-4 | 13 | Ej påbörjad rättning |
+| 6 | Fy1 | kapitel-5 | 13 | Ej påbörjad rättning |
+| 7 | Fy1 | kapitel-6 | 5 | Ej påbörjad rättning |
+| 8 | Fy1 | kapitel-7 | 5 | Ej påbörjad rättning |
+| 9 | Fy1 | kapitel-8 | 6 | Ej påbörjad rättning |
+| 10 | Fy1 | kapitel-9 | 9 | Ej påbörjad rättning |
+| 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
+| 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
+| 13 | Ma3c | kapitel-3 | 16 | Ej påbörjad rättning |
+| 14 | Ma3c | kapitel-4 | 9 | Ej påbörjad rättning |
+| 15 | Ma4 | kapitel-1 | 15 | Ej påbörjad rättning |
+| 16 | Ma4 | kapitel-2 | 12 | Ej påbörjad rättning |
+| 17 | Ma4 | kapitel-3 | 7 | Ej påbörjad rättning |
+| 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |
+| 19 | Ma5 | kapitel-1 | 10 | Ej påbörjad rättning |
+| 20 | Ma5 | kapitel-2 | 13 | Ej påbörjad rättning |
+| 21 | Ma5 | kapitel-3–4 | 10 | Ej påbörjad rättning |
+| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | Ej påbörjad rättning |
+
+Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Ingen del godkänd eller publicerad i denna omgång.
+
+## Rättningsflöde per del
+1. Hämta senaste main; kontrollera öppna PR och parallella arbeten. Skapa separat branch per del. Arbeta inte på gamla main-snapshots eller över andra ändringar.
+2. Inventera samtliga lektionsvägar från aktuell kursöversikt, alla relevanta HTML/JS/JSON/CSS och generatorer. Spara per lektion: fil, bild/element, exakta före-uttryck, avsedd MathML, tillstånd, status. Läs original och tidigare källkarta; kontrollera att innehåll och metod inte ändras. Saknat underlag dokumenteras som blockerare där källtrogenhet kräver det.
+3. Bygg semantisk MathML explicit eller med en strikt verifierad hjälpfunktion. Undvik en global regex som chansar på betydelsen i svensk prosa. Behåll siffror, tecken, villkor, parenteser, enheter och lösningskedjor. Ingen ny metod i typografireparationen. Lösning visas först på samma sätt som före.
+4. Kör befintliga browser-QA från .github/workflows och lägg till gemensam regressionskontroll av textnoder UTANFÖR math, inte bara antal math-element. Testa alla bilder, svar/återkoppling, reglage i min/mitt/max och gränsfall, tabelluppdateringar, lärar-/elev-/arbetsvy, figurer och skärmdumpar i 390, 768, 1280, 1920 px. Kontrollera även WebKit där möjligt. En maskinell träff är en kandidat; granska manuellt och dokumentera eventuella falska positiva, utan att försvaga testet.
+5. Kontrollera källtrohet, matematiska/fysikaliska samband, tillgänglighet, att inga synliga facit visas för tidigt och att ingen formel klipps eller ger horisontell scroll. Markera status separat: inventerad / kodändrad / testad / källverifierad / granskad / mergad / Pages verifierad. Ingen slutgodkänning med blockerare.
+6. Commit med lektion och regressionstest atomärt, öppna PR, kontrollera Actions och skärmdumpar; inga delversioner på main. Mergning först när grindarna är uppfyllda. Kontrollera Pages på live-URL och spara commit, PR, Actions-run, testresultat, datum, avvikelser och återstående fel per lektion.
+7. Uppdatera denna journal i samma arbetsflöde. Ny chatt läser journalen och öppnar aktuell PR, hämtar senaste main och fortsätter från första ej verifierade del, inte från början. En publicerad lektion är inte automatiskt godkänd.
+
+## Överlämning 2026-12-06
+Arbetsgren för del 1: qa/mathml-all-courses-22. Första fokus: Fy2 kapitel 4. Läs granskning/mathml-del-01-fy2-kap4.md. Befintliga QA-workflows finns för nästan alla lektioner. Använd dem, byt inte ut fungerande regressioner. Dela del 1 i lektioner om det krävs, men markera delen klar först när hela kapitlet är verifierat. Samordna befintliga automatiseringar/PR för Fy1 kap 2 och 4 innan motsvarande delar. Inga ändringar på main i denna arbetsomgång före godkända tester.
+
+## Instruktion att ge ny chatt/Codex
+"Läs AGENTS.md och granskning/mathml-22-delar.md i jacobflinder/Lektioner (om ej mergad, öppna qa/mathml-all-courses-22). Läs aktuell deljournal, PR och senaste main. Fortsätt från första ej färdiga del. Åtgärda alla typer av matematik utanför semantisk MathML, bevara Jacobs matematik, kör befintliga och nya webbläsartester, publicera bara efter full verifiering och dokumentera varje lektion och nästa steg. Ändra inte status till klar utan belägg."
