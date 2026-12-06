@@ -17,7 +17,7 @@
     </svg>
     <label for="review-ramp-choice">Välj ramp</label>
     <select id="review-ramp-choice"><option value="long">4,0 m</option><option value="short">2,0 m</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa kraft och arbete</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera kraft och arbete</button>
     <output aria-live="polite"></output>
   </div>`;
   const spring = graph({id:'extra-spring-plot',title:'Kraft i newton mot fjäderns förlängning i meter. Slutpunkten ändras med reglaget.',
@@ -26,7 +26,7 @@
   const springPanel = `<div id="extra-spring" class="panel chapter-model">${spring.svg}
     <label for="extra-length">Förlängning <strong id="extra-length-label"></strong></label>
     <input id="extra-length" type="range" min="10" max="20" step="5" value="10">
-    <button class="primary" type="button" aria-expanded="false">Markera arbetet i grafen</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera arbetet</button>
     <output aria-live="polite"></output>
   </div>`;
   const pendulum = `<div id="review-pendulum" class="panel chapter-model">
@@ -45,7 +45,7 @@
     </svg>
     <label for="pendulum-angle">Pendelläget <strong id="pendulum-position"></strong></label>
     <input type="range" id="pendulum-angle" min="-45" max="45" step="5" value="-45">
-    <button class="primary" type="button" aria-expanded="false">Visa energistaplarna</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera energivärdena</button>
     <output aria-live="polite"></output>
   </div>`;
   const hoist = picture(`<svg viewBox="0 0 396 192" role="img" aria-label="Motorn tillförs 150 joule på fem sekunder och lyfter en låda på fem kilogram två meter.">
@@ -134,7 +134,7 @@
         body:`<p>Lådan har tyngden 120 N. Den förs uppför rampen med konstant fart och utan friktion. Dragkraften är parallell med rampen.</p>${question('Förutsäg vilken ramp som kräver störst dragkraft. Beräkna först arbetet mot tyngden och dela sedan med rampens längd. Växla mellan ramperna för att kontrollera.')}`,
         side:ramps,steps:[`${eq(W,mul(quantity(120,N),quantity('1,0',u('m'))),quantity(120,J))}<p>Dela 120 J med rampens längd. Det ger 30 N för den långa rampen och 60 N för den korta.</p>`]},
       {title:'Dubbla fjäderns förlängning',label:'Förutsäg grafens area',
-        body:`<p>Med fjäderkonstanten 100 N/m stiger kraften linjärt. Arean under F–s-grafen ger arbetet.</p>${question('Jämför 10 cm och 20 cm. Hur ändras triangelns bas och höjd? Beräkna areorna före visning.')}`,side:springPanel,
+        body:`<p>Med fjäderkonstanten 100 N/m stiger kraften linjärt. Arean under F–s-grafen ger arbetet.</p>${question('Jämför 10 cm och 20 cm. Hur ändras triangelns bas och höjd? Förutsäg och beräkna areorna före ändring av reglaget. Kontrollera sedan arbetet.')}`,side:springPanel,
         steps:[`${eq(f(mul(quantity('0,10',u('m')),quantity(10,N)),n(2)),quantity('0,50',J))}${eq(f(mul(quantity('0,20',u('m')),quantity(20,N)),n(2)),quantity('2,0',J))}<p>Både basen och höjden fördubblas. Arbetet blir fyra gånger så stort.</p>`]},
       {title:'Var har pendeln störst fart?',label:'Byt läge i modellen',
         body:`<p>Vi väljer nollnivån i botten och försummar friktion. Då är summan av lägesenergi och rörelseenergi konstant.</p>${question('Förutsäg energifördelningen i vänster vändläge, i botten och i höger vändläge. Prova sedan även två lägen med samma höjd på var sin sida.')}
