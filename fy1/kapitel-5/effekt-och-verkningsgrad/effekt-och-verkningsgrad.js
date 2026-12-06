@@ -63,6 +63,7 @@
       time.setAttribute('aria-valuetext', `${dt} sekunder efter start`);
       liftPanel.querySelector('output').textContent = show ? 'Samma arbete på halva tiden. A har dubbelt så stor medeleffekt som B.' : '';
     }
+    let splitExplored=false;
     function updateSplit(show) {
       const useful = Number(light.value), width = 32*useful;
       flowPanel.querySelector('#light-power-label').textContent = `${useful} W`;
@@ -70,7 +71,7 @@
       flowPanel.querySelector('#power-light').setAttribute('width',width);
       flowPanel.querySelector('#power-heat').setAttribute('x',38+width);
       flowPanel.querySelector('#power-heat').setAttribute('width',320-width);
-      flowPanel.querySelector('#power-parts').toggleAttribute('hidden',!show);
+      flowPanel.querySelector('#power-parts').toggleAttribute('hidden',!(show||splitExplored));
       flowPanel.querySelector('output').textContent = show ? `Ljus ${useful} W. Värme ${10-useful} W. Verkningsgrad ${10*useful} %.` : '';
     }
     for (const [panel, input, start, update] of [[liftPanel,time,'0',updateLifts],[flowPanel,light,'4',updateSplit]]) {
@@ -81,9 +82,9 @@
         button.textContent = show ? 'Dölj återkopplingen' : label;
         update(show);
       }
-      input.addEventListener('input',()=>render(false));
+      input.addEventListener('input',()=>{if(panel===flowPanel)splitExplored=true;render(false);});
       button.addEventListener('click',()=>render(button.getAttribute('aria-expanded') === 'false'));
-      panel.closest('.slide').addEventListener('lesson:reset',()=>{input.value=start; render(false);});
+      panel.closest('.slide').addEventListener('lesson:reset',()=>{input.value=start;if(panel===flowPanel)splitExplored=false;render(false);});
       render(false);
     }
   }
