@@ -10,13 +10,13 @@ function update(){
  document.getElementById('earth-vector-b').setAttribute('d',`M${x0} ${y0}L${x.toFixed(2)} ${y.toFixed(2)}`);
  document.getElementById('earth-vector-h').setAttribute('d',`M${x0} ${y0}L${x.toFixed(2)} ${y0}`);
  document.getElementById('earth-vector-v').setAttribute('d',`M${x.toFixed(2)} ${y0}L${x.toFixed(2)} ${y.toFixed(2)}`);
- label.textContent=i+'°';
+ label.innerHTML=`<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>${i}</mn><mo>°</mo></mrow></math>`;
  const hLabel=document.getElementById('earth-vector-h-label'),vLabel=document.getElementById('earth-vector-v-label');
- if(hLabel)hLabel.textContent=i===90?'Bₕ = 0':i===0?'Bₕ = B':'Bₕ →';
- if(vLabel)vLabel.textContent=i===0?'Bᵥ = 0':i===90?'Bᵥ = B':'Bᵥ ↓';
+ if(hLabel)hLabel.firstElementChild.innerHTML=i===90?'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">h</mi></msub><mo>=</mo><mn>0</mn></mrow></math>':i===0?'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">h</mi></msub><mo>=</mo><mi>B</mi></mrow></math>':'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">h</mi></msub><mo>→</mo></mrow></math>';
+ if(vLabel)vLabel.firstElementChild.innerHTML=i===0?'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">v</mi></msub><mo>=</mo><mn>0</mn></mrow></math>':i===90?'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">v</mi></msub><mo>=</mo><mi>B</mi></mrow></math>':'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">v</mi></msub><mo>↓</mo></mrow></math>';
  document.getElementById('earth-vector-h').setAttribute('marker-end',i===90?'none':'url(#earth-h-tip)');
  document.getElementById('earth-vector-v').setAttribute('marker-end',i===0?'none':'url(#earth-v-tip)');
- readout.textContent='Bₕ = '+fmt(B*Math.cos(rad))+' μT; Bᵥ = '+fmt(B*Math.sin(rad))+' μT';
+ readout.innerHTML=`<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">h</mi></msub><mo>=</mo><mn>${fmt(B*Math.cos(rad))}</mn><mspace width="0.22em"/><mi mathvariant="normal">μT</mi></mrow></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi mathvariant="normal">v</mi></msub><mo>=</mo><mn>${fmt(B*Math.sin(rad))}</mn><mspace width="0.22em"/><mi mathvariant="normal">μT</mi></mrow></math>`;
  svg.setAttribute('aria-label','Inklination '+i+' grader. Horisontell B-komponent '+fmt(B*Math.cos(rad))+' mikrotesla; vertikal nedåtriktad komponent '+fmt(B*Math.sin(rad))+' mikrotesla.');
 }
 if(slider){
