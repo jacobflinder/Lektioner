@@ -61,6 +61,7 @@
     const ramp = document.querySelector('#review-ramps'), route = ramp.querySelector('select');
     const springModel = document.querySelector('#extra-spring'), length = springModel.querySelector('input');
     const pendulumModel = document.querySelector('#review-pendulum'), angle = pendulumModel.querySelector('input');
+    const explored=new Set();
     function updateRamp(show) {
       const long = route.value === 'long';
       const x = long ? 38.62 : 374.92, distance = long ? 4 : 2;
@@ -69,7 +70,7 @@
       ramp.querySelector('#ramp-box').setAttribute('transform',`translate(${(271+x)/2} 109) rotate(${degrees})`);
       const arrow = ramp.querySelector('#ramp-force');
       arrow.setAttribute('d',long ? 'M15 -11h32' : 'M-15 -11h-64');
-      arrow.toggleAttribute('hidden',!show);
+      arrow.toggleAttribute('hidden',!(show||explored.has(ramp)));
       ramp.querySelector('output').textContent = show ? `Kraft ${120/distance} N parallellt med rampen. Arbete 120 J.` : '';
     }
     function updateSpring(show) {
@@ -79,7 +80,7 @@
       springModel.querySelector('#extra-spring-line').setAttribute('points',spring.poly([[0,0],[meters,cm]]));
       const area = springModel.querySelector('#extra-spring-area');
       area.setAttribute('points',spring.poly([[0,0],[meters,cm],[meters,0]]));
-      area.toggleAttribute('hidden',!show);
+      area.toggleAttribute('hidden',!(show||explored.has(springModel)));
       springModel.querySelector('output').textContent = show ? `Triangelns area ger ${decimal(meters*cm/2)} J.` : '';
     }
     function updatePendulum(show) {
@@ -99,7 +100,7 @@
         bar.setAttribute('height',height);
         bar.setAttribute('y',147-height);
       }
-      pendulumModel.querySelector('#pendulum-bars').toggleAttribute('hidden',!show);
+      pendulumModel.querySelector('#pendulum-bars').toggleAttribute('hidden',!(show||explored.has(pendulumModel)));
       pendulumModel.querySelector('output').textContent = show ? `Lägesenergi ${Math.round(percent)} %. Rörelseenergi ${Math.round(100-percent)} %.` : '';
     }
     for (const [panel, control, eventName, start, update] of [
@@ -113,9 +114,9 @@
         button.textContent = show ? 'Dölj återkopplingen' : label;
         update(show);
       }
-      control.addEventListener(eventName,()=>render(false));
+      control.addEventListener(eventName,()=>{explored.add(panel);render(false);});
       button.addEventListener('click',()=>render(button.getAttribute('aria-expanded') === 'false'));
-      panel.closest('.slide').addEventListener('lesson:reset',()=>{control.value=start; render(false);});
+      panel.closest('.slide').addEventListener('lesson:reset',()=>{control.value=start;explored.delete(panel);render(false);});
       render(false);
     }
   }
