@@ -49,7 +49,7 @@
         body:question('Ange positiv riktning och rita två lika långa fartpilar i motsatta riktningar. Vad händer med den totala rörelsemängden om föremålen har samma massa?'),
         steps:[`${eq(p,v('m')+v('v'))}<p>Med lika massa och lika stor fart får rörelsemängderna motsatta tecken och samma belopp. Summan blir noll.</p>`]},
       {title:'Bromsas föremålet eller vänder det?',label:'Förutsäg och pröva',
-        body:`<p>Höger är plus. Punkten på axeln visar värdet före. Den bruna pilen visar impulsen som en ändring längs samma axel.</p>${eq(after,before+o('+')+I)}${question('Välj −2 Ns och −6 Ns. Förutsäg i vilket fall slutpunkten hamnar till vänster om noll. Visa sedan slutpunkten.')}`,side:impulse},
+        body:`<p>Höger är plus. Punkten på axeln visar värdet före. Den bruna pilen visar impulsen som en ändring längs samma axel.</p>${eq(after,before+o('+')+I)}${question('Välj −2 Ns och −6 Ns. Förutsäg i vilket fall slutpunkten hamnar till vänster om noll. Ändra sedan impulsen och jämför slutpunkten. Kontrollera det beräknade värdet.')}`,side:impulse},
       {title:'Välj system och bedöm yttre påverkan',label:'Rita gränsen',
         body:question('Två vagnar krockar på en plan bana. Rita en systemgräns runt en ensam vagn och sedan runt båda. Var hamnar kraften från den andra vagnen i respektive figur?'),
         steps:[`${eq(before,after)}<p>Med båda vagnarna i systemet tar deras motriktade impulser ut varandra. Sambandet gäller när yttre impuls under stöten är försumbar.</p>`]},
