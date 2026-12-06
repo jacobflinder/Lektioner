@@ -115,9 +115,9 @@ try{
  await set('coulomb-q1',-4);await set('coulomb-q2',3);let attract=await state();
  check(attract.arrows.length===2&&attract.arrows[0].end>attract.arrows[0].start&&attract.arrows[1].end<attract.arrows[1].start,'opposite charges correctly draw inward equal arrows');
  check(attract.output.includes('attraktion')&&attract.output.includes('0,432')&&
-   await model.locator('.coulomb-model-math math mo').filter({hasText:'|'}).count()===2&&
-   await model.locator('.coulomb-model-math math mo').filter({hasText:'−'}).count()===0,
-   'opposite signed charges attract, while absolute Coulomb force is positive 0.432uN');
+   await model.locator('.coulomb-model-math math mo').filter({hasText:'|'}).count()===0&&
+   await model.locator('.coulomb-model-math math mo').filter({hasText:'−'}).count()===1,
+   'opposite signed charges attract, signed F is −0.432 µN');
  await set('coulomb-q1',-5);await set('coulomb-q2',5);await set('coulomb-r',.2);let max=await state();
  const maxForce=8.99e9*25e-18/.2**2*1e6;
  check(close(maxForce,5.61875,.00001),'independent physical max Coulomb force in slider range');
@@ -137,11 +137,11 @@ try{
  await page.locator('#reset').click();
  await q3.locator('button[data-choice="1"]').click();await q3.locator('.feedback-toggle').click();
  check((await q3.locator('.feedback').innerText()).includes('Rätt'),'inverse-square answer F0/4');
- // Slide 4: positive force magnitude, charges' signs determine direction.
+ // Slide 4: signed Coulomb convention.
  await go(4);let v=await vis().innerText();
- check(v.includes('repulsion')&&v.includes('attraktion')&&v.includes('negativt kraftbelopp'),'physical directions distinct from nonnegative force magnitude');
+ check(v.includes('repulsion')&&v.includes('attraktion')&&v.includes('negativt')&&v.includes('inte'),'signed convention distinguished from coordinate direction');
  check(await vis().locator('.body-copy>.mathrow math msub mi').allTextContents().then(x=>x.join('')==='qq'),'individual point charges are q1 and q2');
- check(await vis().locator('.body-copy>.mathrow math mo').filter({hasText:'|'}).count()===2,'Coulomb magnitude formula explicitly takes |q1q2|');
+ check(await vis().locator('.body-copy>.mathrow math mo').filter({hasText:'|'}).count()===0,'Coulomb formula has no magnitude bars');
  check(await vis().locator('.step.open').count()===0,'inverse square answer concealed first');
  await page.locator('#step').click();check((await vis().innerText()).includes('en fjärdedel'),'2r -> 1/4');
  await page.locator('#step').click();check((await vis().innerText()).includes('en niondel'),'3r -> 1/9');
@@ -174,10 +174,10 @@ try{
  check(v.includes('0,051 nm')&&(await vis().innerText()).includes('8,87'),'original measurement, new unrounded intermediate shown');
  check((await vis().innerText()).includes('Attraktion'),'opposite charges attractive, not negative force magnitude');
  check(await vis().locator('.fy1-36-math-steps math msub > mi').allTextContents().then(x=>x.every(s=>s==='q')),'single particle charges consistently use q not Q');
- check(await vis().locator('.fy1-36-math-steps math mo').filter({hasText:'|'}).count()===6,'negative charge product converted to three explicit magnitudes in the calculation');
+ check(await vis().locator('.fy1-36-math-steps math mo').filter({hasText:'|'}).count()===0,'negative charge product retained throughout the calculation');
  const finalForce=await vis().locator('.step').last().locator('math[display="block"]').evaluateAll(items=>items.map(m=>m.textContent.replace(/\s/g,'')));
- check(finalForce.length===2&&finalForce.every(x=>/^F≈8[,.]/.test(x)&&!/^F≈−/.test(x)),
-   'final force magnitude is positive; negative exponents remain valid: '+JSON.stringify(finalForce));
+ check(finalForce.length===2&&finalForce.every(x=>/^F≈−8[,.]/.test(x)),
+   'final interaction sign is negative; negative exponents remain valid: '+JSON.stringify(finalForce));
  // Slide 8 preserve all original classroom resources.
  await go(8);v=await vis().innerText();
  for(const x of ['SOC-36980496','LRJ','801–811','Socrative','Fy1 · 901'])check(v.includes(x),'original resource preserved '+x);
