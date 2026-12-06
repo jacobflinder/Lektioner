@@ -95,15 +95,14 @@
     const y = 167 - sign * xCm * .45;
     rayPath += 'M 62 167 L 515 ' + y.toFixed(2) + ' ';
     g.appendChild(svgNode('circle', {cx:515,cy:y.toFixed(2),r:k===0?8:7,fill:k===0?'#e1ba45':color}));
-    g.appendChild(svgNode('text', {x:449,y:(y-8).toFixed(2),'font-size':12,fill:color}, 'k=' + (sign < 0 ? '−' : '+') + k));
+    const label=svgNode('foreignObject',{x:449,y:y-24,width:65,height:26});label.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="color:${color};font:16px system-ui"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo>${sign<0?'<mo>−</mo>':'<mo>+</mo>'}<mn>${k}</mn></mrow></math></div>`;g.appendChild(label);
    }
   }
   rays.setAttribute('d', rayPath);
   const max1 = Math.asin(wavelength / dNm);
   const x1 = 200 * Math.tan(max1);
-  document.getElementById('simStatus').textContent =
-   'Första ordningen: α₁ = ' + fmt(max1 * 180/Math.PI) + '°, x₁ = ' + fmt(x1) +
-   ' cm. ' + (missing.length ? 'En del högre maxima finns inte eller ligger utanför den ritade skärmen.' : 'Maxima av ordning 0–2 ligger inom skissen.');
+  document.getElementById('simStatus').innerHTML =
+   `Första ordningen: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(max1 * 180/Math.PI)}</mn><mo>°</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>${fmt(x1)}</mn><mspace width="0.22em"/><mi mathvariant="normal">cm</mi></mrow></math>. ` + (missing.length ? 'En del högre maxima finns inte eller ligger utanför den ritade skärmen.' : 'Maxima av ordning 0–2 ligger inom skissen.');
  }
 
  function setColor(n) {
