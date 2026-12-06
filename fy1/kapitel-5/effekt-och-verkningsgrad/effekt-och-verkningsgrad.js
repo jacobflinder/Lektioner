@@ -40,7 +40,7 @@
     </svg>
     <label for="light-power">Effekt som blir ljus <strong id="light-power-label"></strong></label>
     <input id="light-power" type="range" min="0" max="10" value="4">
-    <button class="primary" type="button" aria-expanded="false">Visa hur effekten fördelas</button>
+    <button class="primary" type="button" aria-expanded="false">Kontrollera effektvärdena</button>
     <output aria-live="polite"></output>
   </div>`;
   const elevator = picture(`<svg viewBox="0 0 396 221" role="img" aria-label="En hiss på 500 kilogram lyfts 15 meter på 120 sekunder. Motorn tillför 650 watt.">
