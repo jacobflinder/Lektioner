@@ -40,7 +40,7 @@ const expected=Number(process.env.SLIDE_COUNT||12);
        await model.locator('input').fill(String(temperature));
        const resultMath=model.locator('.model-result math');
        if(await resultMath.count()!==4)throw Error('Wien: samtliga matematiska uttryck i svaret måste vara MathML');
-       const read=await resultMath.nth(2).evaluate(el=>({numbers:[...el.querySelectorAll('mn')].map(e=>e.textContent),unit:el.querySelector('mi[mathvariant=normal]:last-child')?.textContent}));
+       const read=await resultMath.nth(2).evaluate(el=>({numbers:[...el.querySelectorAll('mn')].map(e=>e.textContent),unit:el.querySelector(':scope > mrow > mi[mathvariant=normal]:last-child')?.textContent}));
        if(read.numbers.join(',')!==String(expectedPeak)||read.unit!=='nm')throw Error('Wien-modellen fel: '+JSON.stringify(read));
        if(await model.locator('output math mn').textContent()!==String(temperature))throw Error('Temperaturreglaget saknar korrekt MathML-värde');
        if(await model.locator('svg foreignObject math').count()!==3)throw Error('Matematiska grafetiketter saknar MathML');
