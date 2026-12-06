@@ -1,0 +1,39 @@
+.thermal-model svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: .65rem;
+}
+.thermal-model fieldset {
+  margin: 0 0 .65rem;
+  padding: .5rem;
+  border: 1px solid #aac8d0;
+}
+.thermal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .5rem;
+}
+.thermal-model output {
+  display: block;
+  min-height: 1.6em;
+  margin-top: .65rem;
+}
+.thermal-model button[aria-pressed="true"] {
+  background: #0a6d7f;
+  color: #fff;
+}
+.thermal-model svg [hidden] { display: none; }
+.thermal-model select { max-width: 100%; }
+.phase-hit { cursor: pointer; }
+.thermal-film iframe {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-top: .65rem;
+}
+.thermal-math .chapter-math { margin-block: .45rem; }
+.thermal-math math { font-size: clamp(.85rem, 3.2vw, 1.55rem); }
