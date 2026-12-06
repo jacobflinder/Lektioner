@@ -21,18 +21,19 @@
   function connect() {
     const panel = document.querySelector('#review-impulse'), select = panel.querySelector('select'), button = panel.querySelector('button');
     const arrow = panel.querySelector('#review-impulse-arrow'), marker = panel.querySelector('#review-impulse-end');
+    let explored=false;
     function update(shown) {
       const shift = Number(select.value), final = 4-shift;
       arrow.setAttribute('d',`M324 77h${-32.5*shift}`);
       marker.setAttribute('cx',194+32.5*final);
-      marker.toggleAttribute('hidden',!shown);
+      marker.toggleAttribute('hidden',!(shown||explored));
       button.setAttribute('aria-expanded',shown);
       button.textContent = shown ? 'Dölj rörelsemängden efter' : 'Visa rörelsemängden efter';
-      panel.querySelector('output').textContent = shown ? `4 − ${shift} = ${decimal(final)} kg·m/s. Rörelsen går åt ${final < 0 ? 'vänster' : 'höger'}.` : '';
+      panel.querySelector('output').textContent = shown ? `4 − ${shift} = ${decimal(final)} kg·m/s. Rörelsen går åt ${final===0?'inte alls':final<0?'vänster':'höger'}.` : '';
     }
-    select.addEventListener('change',()=>update(false));
+    select.addEventListener('change',()=>{explored=true;update(false);});
     button.addEventListener('click',()=>update(button.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{select.value='2'; update(false);}); update(false);
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{select.value='2';explored=false;update(false);}); update(false);
   }
 
   publish({
