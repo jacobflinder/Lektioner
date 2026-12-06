@@ -22,19 +22,21 @@ const fs=require('fs');
       await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}.png`});
       if(i===8){
         const out=page.locator('#model-result');await page.locator('#mark-min').click();
-        if(!await out.textContent().then(s=>s.includes('2,00 cm')))throw Error('Första minima vid startvärden fel');
+        if(!(await out.locator('math').last().locator('mn').allTextContents()).includes('2,00'))throw Error('Första minima vid startvärden fel');
         await page.locator('#width').fill('40');
-        const v=await out.textContent();if(!v.includes('3,25 cm'))throw Error(`Reglage uppdaterar inte fysiken: ${v}`);
+        const v=await out.locator('math').last().locator('mn').allTextContents();if(!v.includes('3,25'))throw Error(`Reglage uppdaterar inte fysiken: ${v}`);
         await page.screenshot({path:`${output}/${w}x${h}-modell-markerad.png`});
       }
-      if(i===1||i===4||i===5){const fig=page.locator('.slide.active .measure-figure');if(await fig.count()!==1)throw Error('Mätfigur saknas');for(const d of ['L','y','2y'])if(await fig.locator(`[data-dimension="${d}"]`).count()!==1)throw Error('Mått saknas: '+d);const separated=await fig.evaluate(svg=>{const labels=[...svg.querySelectorAll('text')];const a=labels.find(t=>t.textContent==='α').getBBox(),b=labels.find(t=>t.textContent==='Centralmaximum').getBBox();return a.x+a.width+8<b.x||b.x+b.width+8<a.x||a.y+a.height+8<b.y||b.y+b.height+8<a.y});if(!separated)throw Error('Vinkel och centralmaximum för nära varandra');const geometry=await fig.evaluate(svg=>{const p=svg.querySelector('[data-minimum-guide=upper]');const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength());return {dx:b.x-a.x,dy:a.y-b.y,arc:svg.querySelector('[data-angle-arc]').getAttribute('d')};});if(Math.abs(geometry.dx-244)>.01||Math.abs(geometry.dy-66)>.01||!geometry.arc.includes('A46 46'))throw Error('Mättriangel fel');}
+      if(i===1||i===4||i===5){const fig=page.locator('.slide.active .measure-figure');if(await fig.count()!==1)throw Error('Mätfigur saknas');for(const d of ['L','y','2y'])if(await fig.locator(`[data-dimension="${d}"]`).count()!==1)throw Error('Mått saknas: '+d);const separated=await fig.evaluate(svg=>{const labels=[...svg.querySelectorAll('text')];const a=svg.querySelector('[data-math-label=alpha]').getBBox(),b=labels.find(t=>t.textContent==='Centralmaximum').getBBox();return a.x+a.width+8<b.x||b.x+b.width+8<a.x||a.y+a.height+8<b.y||b.y+b.height+8<a.y});if(!separated)throw Error('Vinkel och centralmaximum för nära varandra');const geometry=await fig.evaluate(svg=>{const p=svg.querySelector('[data-minimum-guide=upper]');const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength());return {dx:b.x-a.x,dy:a.y-b.y,arc:svg.querySelector('[data-angle-arc]').getAttribute('d')};});if(Math.abs(geometry.dx-244)>.01||Math.abs(geometry.dy-66)>.01||!geometry.arc.includes('A46 46'))throw Error('Mättriangel fel');}
       if(i===4&&await page.locator('.slide.active .derivation-chain:visible').count())throw Error('Härledning visas före tänketid');
       const show=page.locator('.slide.active .show');if(await show.count()){await show.first().click();if(!await page.locator('.slide.active .reveal:visible').count())throw Error(`Facit saknas i bild ${i+1}`);if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error(`Horisontellt spill efter facit i bild ${i+1}`);await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}-facit.png`,fullPage:true});if(w===1920&&await page.evaluate(()=>document.documentElement.scrollHeight)>h+1)throw Error(`Projektor kräver scroll efter facit på bild ${i+1}`)}
     }
     if(/123 cm|2,6 cm|2,0 cm|61,1|79,2|0,61°|0,47°|hårstrå [AJ]\b/i.test(await page.locator('main').textContent()))throw Error('Gamla hårstråmätningar kvar');
     if(await page.locator('input:not([type=range])').count())throw Error('Oönskad digital mätinmatning');
-    if(await page.locator('.derivation-chain math').count()!==6)throw Error('Symboliska beräkningsled saknas');
+    if(await page.locator('.derivation-chain math[display=block]').count()!==6)throw Error('Symboliska beräkningsled saknas');
     if(/originaldemonstrationen|originalets tavellösning|mindmap|originalplaneringen/i.test(await page.locator('main').textContent()))throw Error('Interna källnotiser i elevtext');
+    const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/λ|α|2y|\b[dkLy]\s*[=≈]|\d+\s*(?:nm|µm|cm)\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});if(raw.length)throw Error('Matematik utanför MathML: '+JSON.stringify(raw));
+    if(await page.locator('#pattern foreignObject math').count()!==3)throw Error('Modellens etiketter saknar MathML');
     if(errors.length)throw Error(errors.join('\n'));
     await page.close();console.log(`${w}x${h}: 9 bilder, facit och modell kontrollerade`);
   }
