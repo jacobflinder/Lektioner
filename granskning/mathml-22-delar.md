@@ -8,7 +8,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 ## Status per del
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
-| 1 | Fy2 | kapitel-4 | 16 | Påbörjad inventering, ej färdig |
+| 1 | Fy2 | kapitel-4 | 16 | 4/16 typografireparerade, liveverifierade; ytterligare fyra under QA |
 | 2 | Fy2 | kapitel-3 | 11 | Ej påbörjad rättning |
 | 3 | Fy1 | kapitel-2 | 4 | Ej påbörjad rättning |
 | 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
@@ -31,7 +31,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 21 | Ma5 | kapitel-3–4 | 10 | Ej påbörjad rättning |
 | 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | Ej påbörjad rättning |
 
-Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Ingen del godkänd eller publicerad i denna omgång.
+Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Ingen hel del slutgodkänd; fyra enskilda typografireparationer publicerade.
 
 ## Rättningsflöde per del
 1. Hämta senaste main; kontrollera öppna PR och parallella arbeten. Skapa separat branch per del. Arbeta inte på gamla main-snapshots eller över andra ändringar.
@@ -43,7 +43,7 @@ Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt �
 7. Uppdatera denna journal i samma arbetsflöde. Ny chatt läser journalen och öppnar aktuell PR, hämtar senaste main och fortsätter från första ej verifierade del, inte från början. En publicerad lektion är inte automatiskt godkänd.
 
 ## Överlämning 2026-12-06
-Första PR #425 mergad (temperaturstrålning, live-PASS); följ senaste status i #426. Aktiv arbetsgren: qa/mathml-fy2-kap4-brytning-foto-materie. Första fokus: Fy2 kapitel 4. Läs granskning/mathml-del-01-fy2-kap4.md. Befintliga QA-workflows finns för nästan alla lektioner. Använd dem, byt inte ut fungerande regressioner. Dela del 1 i lektioner om det krävs, men markera delen klar först när hela kapitlet är verifierat. Samordna befintliga automatiseringar/PR för Fy1 kap 2 och 4 innan motsvarande delar. Inga ändringar på main i denna arbetsomgång före godkända tester.
+Första PR #425 mergad (temperaturstrålning, live-PASS); följ senaste status i #426. #427 mergad och liveverifierad. Aktiv arbetsgren: qa/mathml-fy2-kap4-atomfysik. Första fokus: Fy2 kapitel 4. Läs granskning/mathml-del-01-fy2-kap4.md. Befintliga QA-workflows finns för nästan alla lektioner. Använd dem, byt inte ut fungerande regressioner. Dela del 1 i lektioner om det krävs, men markera delen klar först när hela kapitlet är verifierat. Samordna befintliga automatiseringar/PR för Fy1 kap 2 och 4 innan motsvarande delar. Inga ändringar på main i denna arbetsomgång före godkända tester.
 
 ## Instruktion att ge ny chatt/Codex
 "Läs AGENTS.md och granskning/mathml-22-delar.md i jacobflinder/Lektioner (om ej mergad, öppna qa/mathml-all-courses-22). Läs aktuell deljournal, PR och senaste main. Fortsätt från första ej färdiga del. Åtgärda alla typer av matematik utanför semantisk MathML, bevara Jacobs matematik, kör befintliga och nya webbläsartester, publicera bara efter full verifiering och dokumentera varje lektion och nästa steg. Ändra inte status till klar utan belägg."
