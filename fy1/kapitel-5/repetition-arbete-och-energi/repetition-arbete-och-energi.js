@@ -41,21 +41,22 @@
     work.closest('.slide').addEventListener('lesson:reset',()=>mark(false));
 
     const panel = document.querySelector('#rep-bounce'), slider = panel.querySelector('input'), show = panel.querySelector('button');
+    let explored=false;
     function update(shown) {
       const height = Number(slider.value), y=181-70*height;
       panel.querySelector('#rep-height').textContent = `${decimal(height)} m`;
       panel.querySelector('#rep-rebound-ball').setAttribute('cy',y);
       panel.querySelector('#rep-rebound-guide').setAttribute('d',`M215 179V${y}H95`);
       panel.querySelector('#rep-rebound-bar').setAttribute('width',73*height/2);
-      panel.querySelector('#rep-rebound-energy').toggleAttribute('hidden',!shown);
+      panel.querySelector('#rep-rebound-energy').toggleAttribute('hidden',!(shown||explored));
       slider.setAttribute('aria-valuetext',`${decimal(height)} meter`);
       show.setAttribute('aria-expanded',shown);
       show.textContent = shown ? 'Dölj energin' : 'Jämför energin i vändlägena';
       panel.querySelector('output').textContent = shown ? `${decimal(50*height)} % av den mekaniska energin finns kvar efter studsen.` : '';
     }
-    slider.addEventListener('input',()=>update(false));
+    slider.addEventListener('input',()=>{explored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='1'; update(false);});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='1';explored=false;update(false);});
     update(false);
   }
 
