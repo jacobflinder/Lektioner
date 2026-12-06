@@ -15,7 +15,13 @@
       <rect id="immersion-submerged" x="135" width="40" height="51" rx="4" fill="#4ba4b5" clip-path="url(#immersion-water)"/>
       <g id="immersion-force" hidden><path stroke="#ad531c" stroke-width="3" marker-end="url(#buoyancy-tip)"/><text x="198" fill="#9c4617" font-size="15" font-family="system-ui">F<tspan baseline-shift="sub" font-size="12">lyft</tspan></text></g>
       <rect x="88" y="222" width="133" height="27" rx="5" fill="#d5e8ed" stroke="#08788b" stroke-width="2"/>
-      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="201" y="42">Kraftsensor</text><text x="131" y="241">Våg</text><text x="250" y="135">Vattenyta</text></g>
+      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="245" y="37">Kraftsensor</text><text x="131" y="241">Våg</text><text x="250" y="151">Vattenyta</text></g>
+      <g id="immersion-meter-bars" hidden font-family="system-ui" font-size="14" fill="#173b48">
+        <rect x="245" y="45" width="132" height="12" rx="3" fill="#dce8eb"/><rect id="immersion-sensor-bar" x="245" y="45" height="12" rx="3" fill="#08788b"/>
+        <text x="245" y="81">Ökning på vågen</text>
+        <rect x="245" y="89" width="132" height="12" rx="3" fill="#dce8eb"/><rect id="immersion-scale-bar" x="245" y="89" height="12" rx="3" fill="#ad531c"/>
+        <text x="245" y="118">0</text><text x="377" y="118" text-anchor="end">15 N</text>
+      </g>
     </svg>
     <label for="immersion-share">Nedsänkt del av klossen <strong id="immersion-label"></strong></label>
     <input id="immersion-share" type="range" min="0" max="100" step="25" value="0">
@@ -55,6 +61,9 @@
       arrow.querySelector('path').setAttribute('d',`M190 ${start}V${start-4*lift}`);
       arrow.querySelector('text').setAttribute('y',start-2*lift);
       arrow.toggleAttribute('hidden',!(shown||explored) || share===0);
+      panel.querySelector('#immersion-meter-bars').toggleAttribute('hidden',!(shown||explored));
+      panel.querySelector('#immersion-sensor-bar').setAttribute('width',132*(14.73-lift)/15);
+      panel.querySelector('#immersion-scale-bar').setAttribute('width',132*lift/15);
       button.setAttribute('aria-expanded',shown);
       button.textContent=shown ? 'Dölj kraftvärdena' : 'Kontrollera kraftvärdena';
       panel.querySelector('output').textContent=shown ? `Lyftkraft ${decimal(lift)} N. Kraftsensorn visar ${decimal(14.73-lift)} N. Belastningen på vågen ökar med ${decimal(lift)} N.` : '';
