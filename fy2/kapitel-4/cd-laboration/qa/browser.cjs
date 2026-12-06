@@ -32,7 +32,8 @@ const fs=require('fs');
       }
     }
     if(/originalets|originalet|mindmap|utkast/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
-    if(await page.locator('math').count()!==4)throw Error('Matematik saknas');
+    const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/[λΔα₀-₉ᵤₖ⁰¹²³⁴⁵⁶⁷⁸⁹°]|\b[WLdhfU]\s*[=≈]|\d+\s*(?:nm|mm)\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});if(raw.length)throw Error('Rå matematisk notation: '+JSON.stringify(raw));
+    if(await page.locator('main math mfrac').count()<7)throw Error('Semantiska bråk saknas');
     if(errors.length)throw Error(errors.join('\n'));
     await page.close();console.log(`${w}x${h}: CD-lektionens 7 bilder och svar kontrollerade`);
   }

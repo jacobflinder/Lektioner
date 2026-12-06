@@ -22,6 +22,8 @@ const lessons=['raknestuga-v7-v8','veckokoll-vagegenskaper','andra-chansen-em-va
     await page.screenshot({fullPage:true,path:`${output}/${slug}-${w}x${h}-bild-${i+1}.png`});
    }
    if(/originalets|originalet|originallektionen|originalplaneringen|originalkartan|originalbladet/i.test(await page.locator('main').textContent()))throw Error('Interna anteckningar i elevtext');
+   const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/[λΔα₀-₉ᵤₖ⁰¹²³⁴⁵⁶⁷⁸⁹°]|\b[WLdhfU]\s*[=≈]|\d+\s*(?:nm|mm)\b/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});if(raw.length)throw Error('Rå matematisk notation: '+JSON.stringify(raw));
+   if(slug==='veckokoll-fotoeffekt'&&await page.locator('main math').count()<8)throw Error('MathML saknas');
    if(errors.length)throw Error(errors.join('\n'));
    await page.close();console.log(`${slug} ${w}x${h}: ${slides} bilder`);
   }
