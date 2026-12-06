@@ -7,16 +7,16 @@ Status 2026-12-06: påbörjad, arbetsgren qa/mathml-all-courses-22. Ingen public
 | interferens-spalt-gitter | Vägskillnad, interferensvillkor, dynamiska värden och index | Inventerad |
 | diffraktion | Ordningsnummer och dynamiskt beräknade minimilägen | Inventerad |
 | cd-laboration | Vägskillnad, våglängd, destruktiv interferens | Inventerad |
-| brytningslagen | Brytningslag, n=c/v, dynamisk modell | Inventerad |
+| brytningslagen | Brytningslag, n=c/v, dynamisk modell | Typografirättning på arbetsgren; QA ej körd |
 | raknestuga-v7-v8 | Ingen tydlig första träff; kontrollera elevtext och material | Inventerad |
 | veckokoll-vagegenskaper | Ingen tydlig första träff; bevara bedömningssekretess | Inventerad |
 | andra-chansen-em-vagor | Ingen tydlig första träff; bevara bedömningssekretess | Inventerad |
-| temperaturstralning | Planck, Stefan–Boltzmann, Wien, index, enheter och modellvärden | Första rättningsutkast, tester ej körda |
-| fotoelektrisk-effekt | Energiekvationer, tröskelfrekvens, utträdesarbete | Inventerad |
+| temperaturstralning | Planck, Stefan–Boltzmann, Wien, index, enheter och modellvärden | Mergad #425, 11/11 QA gröna; fyra format visuellt granskade; live-PASS 390/1280 |
+| fotoelektrisk-effekt | Energiekvationer, tröskelfrekvens, utträdesarbete | Typografirättning på arbetsgren; QA ej körd |
 | compton-parbildning-annihilation | Fotonenergi, rörelsemängd, massa–energi | Inventerad |
 | veckokoll-fotoeffekt | Formler, index, energi; bevara bedömningssekretess | Inventerad |
 | rontgen | Energisamband, minsta våglängd, spänning | Inventerad |
-| partiklars-vagegenskaper | de Broglie, rörelsemängd | Inventerad |
+| partiklars-vagegenskaper | de Broglie, rörelsemängd | Typografirättning på arbetsgren; QA ej körd |
 | atomens-elektronstruktur | Kvanttal, energinivåer och enheter | Inventerad |
 | kvanttal-pauliprincipen | Kvanttal, underskal, elektronnotation | Inventerad |
 
@@ -35,3 +35,8 @@ Källkarta för typografireparationen mot befintlig webblektion (inte ett nytt l
 Nytt regressionsutkast: befintlig QA behåller antal bilder, navigation, tänketid, dimensioner, screenshots, övriga fysiktester. För temperaturmodellen kontrolleras 3000, 4500, 6000 och 7000 K (966, 644, 483 och 414 nm), faktiska MathML-noder, grafetiketter, reglage samt råa textnoder. Bekräfta att browser-testet fungerar; det är inte körverifierat än. Kontrollera native MathML med foreignObject visuellt i Chromium och WebKit på alla storlekar. Kontrollera oförändrat innehåll mot original/källkarta innan publicering. Original-PDF/film för temperaturstrålning har inte hämtats i denna typografiomgång; detta hindrar slutgodkännande enligt AGENTS.md.
 
 Nästa steg: öppna PR och kontrollera Actions för exakta commit. Utred eventuella testfel utan att sänka kraven. Hämta original och jämför. Fortsätt med resterande lektioner i tabellen och dokumentera per lektion före/efter, test, källstatus och publiceringsstatus. Gör inte del 1 klar innan alla 16 sidor har verifierats.
+
+## Fortsättning 2026-12-06
+Temperaturstrålning: #425 mergad 1186672bbdb8df0a661485af6e85ea544114ac0e; tidigare verifierad KALLKARTA.md jämförd. Alla 11 PR-jobb gröna, run 47698279820, 76 skärmdumpar i fyra format visuellt kontrollerade. Original-PDF/film ej återöppnad; avgränsad typografireparation, inte ny källgodkänning av hela lektionen. Publicerad temperaturlektion PASS vid 390 och 1280 i run 47698567765; hela sajttestet föll på separat HTTP 503 i Fy1 aktivitet-och-halveringstid. 
+
+Brytningslagen, fotoelektrisk effekt, partiklars vågegenskaper: befintliga KALLKARTA.md kontrollerade. Explicit native MathML i formler, inline, modellresultat och relevanta grafetiketter, bevarade beräkningsalgoritmer. Kompletterade befintliga tester utan att ta bort fysikaliska kontroller. Arbetsgren qa/mathml-fy2-kap4-brytning-foto-materie; QA och skärmdumpar återstår, inte publicerade. Kontrollera alla tillstånd, särskilt nollvinkel, fotoeffektens tröskel och våglängd mot fart.
