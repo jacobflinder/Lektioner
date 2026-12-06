@@ -43,6 +43,8 @@ async function shot(page,viewport,name) {
         await shot(page,viewport,'fysikens-modeller');
         await go(page,8);
         const dimension=page.locator('#dimension-model');
+        if(viewport.width===1920) assert((await dimension.locator('svg').boundingBox()).width>=400,'Dimensionsmodellen ska vara tydlig i projektorvyn');
+        if(viewport.width===1280) assert((await dimension.locator('svg').boundingBox()).width>=350,'Dimensionsmodellen ska vara tydlig på dator');
         for(const [shape,label,count,answer] of [['length','1 dm',9,/10 cm$/],['area','1 dm²',18,/100 cm²$/],['volume','1 dm³',54,/1 000 cm³$/]]){
           await dimension.locator('[data-shape="'+shape+'"]').click();
           assert.equal(await dimension.locator('svg text').textContent(),label);
@@ -76,6 +78,15 @@ async function shot(page,viewport,name) {
         const result=ruler.locator('output');
         assert(await ruler.isVisible());
         assert.equal(await ruler.locator('#precision-ticks line').count(),11);
+        const checkRulerLabels=async()=>{
+          const layout=await ruler.locator('svg').evaluate(svg=>{
+            const border=svg.querySelectorAll('rect')[1].getBBox();
+            const labels=[...svg.querySelectorAll('#precision-ticks text')].map(t=>t.getBBox());
+            return {count:labels.length, below:labels.every(b=>b.y>border.y+border.height), separate:labels.every((b,i)=>i===0||labels[i-1].x+labels[i-1].width<b.x)};
+          });
+          assert.equal(layout.count,11);assert(layout.below,'Skalans siffror får inte överlappa linjalens kanter');assert(layout.separate,'Skalans siffror får inte överlappa varandra');
+        };
+        await checkRulerLabels();
         assert.equal(await result.innerText(),'');
         const geometry=await ruler.locator('svg rect').evaluateAll(rects=>rects.map(r=>[Number(r.getAttribute('x')),Number(r.getAttribute('width'))]));
         assert(Math.abs(geometry[0][1]/geometry[1][1]*10-6.4)<1e-8);
@@ -83,6 +94,7 @@ async function shot(page,viewport,name) {
         assert.match(await result.innerText(),/^6 cm/);
         await scale.selectOption('fine');
         assert.equal(await ruler.locator('#precision-ticks line').count(),101);
+        await checkRulerLabels();
         assert.equal(await result.innerText(),'');
         await ruler.locator('button').click();
         assert.match(await result.innerText(),/^6,4 cm/);
