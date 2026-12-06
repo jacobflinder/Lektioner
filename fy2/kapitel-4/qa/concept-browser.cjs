@@ -22,11 +22,18 @@ const expected=Number(process.env.SLIDE_COUNT||12);
    const bounds=await page.locator('.slide.active').boundingBox();
    if(w>=1280&&bounds.height>h+3)throw Error(`${slug} bild ${i+1}: projektorscroll`);
    await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-bild-${i+1}.png`});
+   const checkMathBounds=async()=>{if(!['compton-parbildning-annihilation','rontgen','atomens-elektronstruktur','kvanttal-pauliprincipen'].includes(slug))return;
+    const clipped=await page.locator('.slide.active').evaluate(el=>[...el.querySelectorAll('math > mrow')].filter(m=>!m.closest('svg')&&m.getClientRects().length&&m.getBoundingClientRect().width>0).flatMap(m=>{const r=m.getBoundingClientRect(),card=m.closest('.card,.question,.model-result'),bounds=card?card.getBoundingClientRect():el.getBoundingClientRect();return r.left<bounds.left-1||r.right>bounds.right+1?[m.textContent]:[]}));
+    if(clipped.length)throw Error(slug+' bild '+(i+1)+' MathML utanför svarsruta: '+JSON.stringify(clipped));
+   };
+   await checkMathBounds();
    const show=page.locator('.slide.active button.show');
    if(await show.count()){
     await show.first().click();
     if(!await page.locator('.slide.active .reveal').evaluateAll(els=>els.some(el=>getComputedStyle(el).display!=='none')))throw Error(`${slug} bild ${i+1}: svar saknas`);
+    await checkMathBounds();
     await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-bild-${i+1}-svar.png`});
+    if(slug==='rontgen'&&await show.count()>1){await show.nth(1).click();await checkMathBounds();await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-bild-${i+1}-svar2.png`});}
    }
    const model=page.locator('.slide.active .model');
    if(await model.count()){
@@ -78,6 +85,7 @@ const expected=Number(process.env.SLIDE_COUNT||12);
     }
     if(slug==='partiklars-vagegenskaper'){await model.locator('input').fill('1');const a=Number(await model.locator('[data-period]').getAttribute('data-period'));await model.locator('input').fill('10');const b=Number(await model.locator('[data-period]').getAttribute('data-period'));if(Math.abs(a/b-10)>1e-8)throw Error('Våglängdens längdskala fel');}
     if(slug==='atomens-elektronstruktur'){await model.locator('input').fill('3');const a=Number(await model.locator('[data-gap]').getAttribute('data-gap'));await model.locator('input').fill('6');const b=Number(await model.locator('[data-gap]').getAttribute('data-gap'));if(!(b>a))throw Error('Energiskillnad fel');}
+    await checkMathBounds();
     await page.screenshot({fullPage:true,path:`${output}/${w}x${h}-modell-svar.png`});
    }
   }
