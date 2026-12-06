@@ -15,7 +15,7 @@
       <rect id="immersion-submerged" x="135" width="40" height="51" rx="4" fill="#4ba4b5" clip-path="url(#immersion-water)"/>
       <g id="immersion-force" hidden><path stroke="#ad531c" stroke-width="3" marker-end="url(#buoyancy-tip)"/><text x="198" fill="#9c4617" font-size="15" font-family="system-ui">F<tspan baseline-shift="sub" font-size="12">lyft</tspan></text></g>
       <rect x="88" y="222" width="133" height="27" rx="5" fill="#d5e8ed" stroke="#08788b" stroke-width="2"/>
-      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="245" y="37">Kraftsensor</text><text x="131" y="241">Våg</text><text x="250" y="151">Vattenyta</text></g>
+      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="245" y="37">Kraftsensor</text><text x="131" y="241">Våg</text><text x="250" y="135">Vattenyta</text></g>
       <g id="immersion-meter-bars" hidden font-family="system-ui" font-size="14" fill="#173b48">
         <rect x="245" y="45" width="132" height="12" rx="3" fill="#dce8eb"/><rect id="immersion-sensor-bar" x="245" y="45" height="12" rx="3" fill="#08788b"/>
         <text x="245" y="81">Ökning på vågen</text>
