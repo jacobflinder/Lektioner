@@ -9,8 +9,11 @@ lesson({
     const cars = slide.locator('#speed-energy'), values = cars.locator('#comparison-bars');
     assert(await values.isHidden());
     await cars.getByRole('slider').fill('180');
-    assert(await values.isHidden());
-    await cars.getByRole('button',{name:'Visa energistaplarna'}).click();
+    assert(await values.isVisible());
+    assert.equal(await values.locator('#comparison-energy-bar').getAttribute('width'),'256');
+    assert.equal(await cars.locator('output').innerText(),'');
+    assert(await values.locator('#comparison-energy-label').isHidden());
+    await cars.getByRole('button',{name:'Visa beräkningen'}).click();
     assert(await values.isVisible());
     assert.equal(await values.locator('#comparison-energy-bar').getAttribute('width'),'256');
     assert.match(await cars.locator('output').innerText(),/4 gånger/);
@@ -44,11 +47,18 @@ lesson({
     await fall.locator('#fall-track').click();
     assert.equal(await fall.getByRole('slider').inputValue(),'50');
     assert.equal(await fall.locator('#fall-position').getAttribute('cy'),'109.5');
-    await fall.getByRole('button',{name:'Visa energin i figuren'}).click();
+    assert(await bars.isVisible());
+    assert.equal(await bars.locator('#fall-potential').getAttribute('height'),'45');
+    assert.equal(await fall.locator('output').innerText(),'');
+    await fall.getByRole('button',{name:'Visa energivärdena'}).click();
     assert.equal(await bars.locator('#fall-potential').getAttribute('height'),'45');
     assert.equal(await bars.locator('#fall-kinetic').getAttribute('height'),'45');
     await shot('energi-halvvags');
     await fall.getByRole('slider').fill('100');
+    assert(await bars.isVisible());
+    assert.equal(await bars.locator('#fall-kinetic').getAttribute('height'),'90');
+    assert.equal(await fall.locator('output').innerText(),'');
+    await fall.getByRole('button',{name:'Visa energivärdena'}).click();
     assert.match(await fall.locator('output').innerText(),/Lägesenergi 0 %. Rörelseenergi 100 %/);
 
     await go(8);
