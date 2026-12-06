@@ -31,7 +31,7 @@
       const degrees=Number(input.value), rad=degrees*Math.PI/180;
       const cos=degrees===90?0:Math.cos(rad), sin=degrees===0?0:Math.sin(rad);
       const ox=120,oy=145,L=112,x=ox+L*cos,y=oy-L*sin;
-      const endpoint=(key,x2,y2,visible=true)=>{const a=get(key);a.setAttribute('x2',x2);a.setAttribute('y2',y2);a.toggleAttribute('hidden',!visible);};
+      const endpoint=(key,x2,y2,visible=true)=>{const a=get(key);a.setAttribute('x2',x2);a.setAttribute('y2',y2);a.toggleAttribute('hidden',!visible);a.style.display=visible?'':'none';};
       endpoint('force',x,y);
       endpoint('horizontal',x,oy,cos!==0);
       endpoint('vertical',ox,y,sin!==0);
