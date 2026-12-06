@@ -32,6 +32,7 @@
     const panel = document.querySelector('#winch-model'), efficiency = panel.querySelector('#winch-eta');
     const time = panel.querySelector('#winch-time'), button = panel.querySelector('button');
     const energy = 20*9.82*2;
+    let explored=false;
     function update(revealed) {
       const percent = Number(efficiency.value), elapsed = Number(time.value), ratio = percent/100;
       const duration = energy/(120*ratio), totalEnergy = energy/ratio;
@@ -43,15 +44,15 @@
       efficiency.setAttribute('aria-valuetext', `${percent} procent`);
       time.setAttribute('aria-valuetext', `${decimal(elapsed)} sekunder`);
       panel.querySelector('#winch-other').setAttribute('width',90*(1/ratio-1));
-      panel.querySelector('#winch-energy-bars').toggleAttribute('hidden',!revealed);
+      panel.querySelector('#winch-energy-bars').toggleAttribute('hidden',!(revealed||explored));
       button.setAttribute('aria-expanded',revealed);
       button.textContent = revealed ? 'Dölj tiden och energin' : 'Visa tiden och energin';
       panel.querySelector('output').textContent = revealed ? `Hela lyftet tar ${decimal(duration)} s. Nyttig energi ${decimal(energy)} J av ${decimal(totalEnergy)} J tillförd.` : '';
     }
-    efficiency.addEventListener('input',()=>update(false));
-    time.addEventListener('input',()=>update(button.getAttribute('aria-expanded') === 'true'));
+    efficiency.addEventListener('input',()=>{explored=true;update(false);});
+    time.addEventListener('input',()=>{explored=true;update(false);});
     button.addEventListener('click',()=>update(button.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{efficiency.value='50'; time.value='0'; update(false);});
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{efficiency.value='50'; time.value='0';explored=false;update(false);});
     update(false);
   }
 
@@ -71,7 +72,7 @@
         body:`<p>Verkningsgraden anger nyttig andel av den tillförda effekten. Vinschen har först verkningsgraden 50 %.</p>${eq(eta,f(Pn,Pt))}${question('Lös ut den nyttiga effekten. Vilken effekt får du använda tillsammans med lastens 392,8 J för att räkna lyfttiden?')}`,
         steps:[`${eq(Pn,eta+Pt,n('0,50')+o('·')+quantity(120,watt),quantity(60,watt))}${eq(t,f(useful,Pn),f(quantity('392,8',J),quantity(60,watt)))}${eq(t+o('≈')+quantity('6,5',seconds))}`]},
       {title:'Jämför två verkningsgrader',label:'Ställ in samma tid i figuren',
-        body:`<p>Lasten lyfts från vila till samma slutnivå i båda fallen. Stapelns hela bredd är energin som tillförs under hela lyftet.</p>${question('Ställ tiden på 4,5 s. Jämför lastens läge vid 50 % och 75 %. Förutsäg vad som händer med den nyttiga delen och hela stapeln innan du visar dem.')}`,side:lift},
+        body:`<p>Lasten lyfts från vila till samma slutnivå i båda fallen. Stapelns hela bredd är energin som tillförs under hela lyftet.</p>${question('Ställ tiden på 4,5 s. Jämför lastens läge vid 50 % och 75 %. Förutsäg vad som händer med den nyttiga delen och hela stapeln innan du ändrar verkningsgraden.')}`,side:lift},
       {title:'Räkna på det effektivare lyftet',label:'Elevernas tur',
         body:`<p>Använd 75 % och samma tillförda effekt. När lyfttiden är känd får du den tillförda energin med effekt gånger tid.</p>${question('Beräkna nyttig effekt, lyfttid och tillförd energi. Behåll oavrundad tid i sista ledet och kontrollera sedan mot modellen.')}`,
         steps:[`${eq(Pn,n('0,75')+o('·')+quantity(120,watt),quantity(90,watt))}${eq(t,f(quantity('392,8',J),quantity(90,watt)))}${eq(t+o('≈')+quantity('4,4',seconds))}`,
