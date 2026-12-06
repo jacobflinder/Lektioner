@@ -24,7 +24,7 @@
     </svg>
     <label for="review-depth-control">Givarens djup <strong id="review-depth-readout">0 m</strong></label>
     <input id="review-depth-control" type="range" min="0" max="60" step="10" value="0">
-    <div class="thermal-controls"><button type="button" aria-pressed="false">Visa trycken</button></div>
+    <div class="thermal-controls"><button type="button" aria-pressed="false">Kontrollera trycken</button></div>
     <output aria-live="polite"></output>
   </div>`;
   const heating=graph({id:'review-heating',title:'Temperatur mot tid vid konstant effekt. Temperaturen stiger från tjugo till etthundratjugo grader och ligger sedan still i trettio sekunder.',
@@ -46,6 +46,7 @@
   function connect() {
     const model=document.querySelector('#review-depth');
     const control=model.querySelector('input'), show=model.querySelector('button');
+    let explored=false;
     function updateDepth(shown) {
       const depth=Number(control.value), y=49+depth*2, water=9.82*depth;
       model.querySelector('#review-depth-readout').textContent=`${depth} m`;
@@ -56,16 +57,16 @@
       label.setAttribute('y',Math.max(75,y+5));
       label.textContent=`${depth} m`;
       const bar=model.querySelector('#review-water-bar');
-      bar.toggleAttribute('hidden',!shown);
+      bar.toggleAttribute('hidden',!(shown||explored)||depth===0);
       bar.setAttribute('width',water*.21);
       show.setAttribute('aria-pressed',shown);
-      show.textContent=shown ? 'Dölj trycken' : 'Visa trycken';
+      show.textContent=shown ? 'Dölj tryckvärdena' : 'Kontrollera trycken';
       model.querySelector('output').textContent=shown
         ? `Vätsketryck ≈ ${decimal(Math.round(water))} kPa. Totalt tryck ≈ ${decimal(100+Math.round(water))} kPa.` : '';
     }
-    control.addEventListener('input',()=>updateDepth(false));
+    control.addEventListener('input',()=>{explored=true;updateDepth(false);});
     show.addEventListener('click',()=>updateDepth(show.getAttribute('aria-pressed')==='false'));
-    model.closest('.slide').addEventListener('lesson:reset',()=>{control.value='0';updateDepth(false);});
+    model.closest('.slide').addEventListener('lesson:reset',()=>{control.value='0';explored=false;updateDepth(false);});
     updateDepth(false);
     const heat=document.querySelector('#review-heat');
     const options=[...heat.querySelectorAll('button')];
@@ -99,7 +100,7 @@
         steps:['<p>Kraften mot den horisontella ytan är lika stor i båda lägena. Trycket blir större när samma kraft fördelas över en mindre area.</p>']},
       {title:'Vilket tryck mäts under ytan?',label:'Förutsäg och pröva',body:`<p>Djupet mäts från vattenytan. Modellen använder yttrycket 100 kPa, vattnets densitet 1 000 kg/m³ och tyngdaccelerationen 9,82 m/s².</p>
         ${wrapped(eq(dp,rho+g+h)+eq(sub(p,'tot'),sub(p,'yta')+o('+')+dp))}
-        ${question('Förutsäg vätsketrycket och det totala trycket vid 10 m. Flytta givaren, visa trycken och kontrollera. Vad händer med vätsketrycket när djupet dubblas?')}`,side:pressure},
+        ${question('Förutsäg vätsketrycket och det totala trycket vid 10 m. Flytta givaren och jämför tryckstapeln. Kontrollera sedan dina beräknade tryckvärden. Vad händer med vätsketrycket när djupet dubblas?')}`,side:pressure},
       {title:'Vad händer med en mjuk luftpåse?',label:'Tryck, volym och lyftkraft',
         body:`<p>En sluten mjuk luftpåse är helt under vatten. Vattnets densitet, gasmängden och temperaturen är konstanta. Sänk påsen djupare med handen.</p>${question('Visa med pilar och en skiss var trycket ökar, vad som händer med påsens volym och hur det påverkar lyftkraften.')}`,
         side:wrapped(`<p>Gas vid två tillstånd</p>${eq(sub(p,1)+sub(V,1),sub(p,2)+sub(V,2))}<p>Lyftkraft</p>${eq(sub(F,'lyft'),sub(rho,'vätska')+g+sub(V,'undanträngd'))}`),

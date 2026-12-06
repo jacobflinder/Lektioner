@@ -23,7 +23,7 @@
     </svg>
     <label for="heat-input">Energi till vartdera kärlet <strong id="heat-input-value"></strong></label>
     <select id="heat-input"><option value="4.18">4,18 kJ</option><option value="8.36">8,36 kJ</option><option value="16.72">16,72 kJ</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa temperaturökningen</button><output aria-live="polite"></output></div>`;
+    <button class="primary" type="button" aria-expanded="false">Kontrollera temperaturökningen</button><output aria-live="polite"></output></div>`;
   const pool=picture(`<svg viewBox="0 0 402 196" role="img" aria-label="Poolens yta är 14 kvadratmeter och vattnets djup 1,8 meter. Temperaturen ska stiga från 18 till 26 grader.">
     <path d="M47 132L87 77H310L348 132Z" fill="#c7e4eb" stroke="#08788b" stroke-width="2"/>
     <path d="M47 132H348V162H47Z" fill="#9fcbd7" stroke="#08788b" stroke-width="2"/>
@@ -42,19 +42,20 @@
     movieSlide.addEventListener('lesson:reset',stop);
     new MutationObserver(()=>{if(!movieSlide.classList.contains('active')) stop();}).observe(movieSlide,{attributes:true,attributeFilter:['class']});
     const model=document.querySelector('#heat-model'), select=model.querySelector('select'), show=model.querySelector('button');
+    let explored=false;
     function update(shown) {
       const energy=Number(select.value), rise=energy/4.18;
       for(const [id,value] of [['heat-one',rise],['heat-two',rise/2]]) {
         const bar=model.querySelector('#'+id); bar.setAttribute('y',139-20*value); bar.setAttribute('height',20*value);
       }
-      model.querySelector('#heat-bars').toggleAttribute('hidden',!shown);
+      model.querySelector('#heat-bars').toggleAttribute('hidden',!(shown||explored));
       model.querySelector('#heat-input-value').textContent=`${decimal(energy)} kJ`;
       show.setAttribute('aria-expanded',shown);
-      show.textContent=shown ? 'Dölj temperaturökningen' : 'Visa temperaturökningen';
+      show.textContent=shown ? 'Dölj temperaturvärdena' : 'Kontrollera temperaturökningen';
       model.querySelector('output').textContent=shown ? `1 kg: +${decimal(rise)} K. 2 kg: +${decimal(rise/2)} K.` : '';
     }
-    select.addEventListener('change',()=>update(false));show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
-    model.closest('.slide').addEventListener('lesson:reset',()=>{select.selectedIndex=0;update(false);}); update(false);
+    select.addEventListener('change',()=>{explored=true;update(false);});show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
+    model.closest('.slide').addEventListener('lesson:reset',()=>{select.selectedIndex=0;explored=false;update(false);}); update(false);
   }
   publish({
     chapter:'Kapitel 7 · Värme och temperatur',title:'Värme och temperatur 1',
@@ -73,7 +74,7 @@
       {title:'Samma energi i två enheter',label:'Läs en energietikett',body:`<p>I originalet anges 2 090 kJ och 498 kcal för samma mängd choklad. En kilokalori motsvarar ungefär energin som höjer temperaturen i ett kilogram vatten med en kelvin.</p>${question('Dela kilojoule med kilokalorier. Jämför ditt värde med vattnets specifika värmekapacitet 4,18 kJ/(kg·K).')}`,
         steps:[`${eq(f(quantity('2 090',kJ),quantity(498,u('kcal')))+o('≈')+quantity('4,20',f(kJ,u('kcal'))))}<p>Etiketten ger ungefär 4,2 kJ per kilokalori.</p>`]},
       {title:'Samma energi till olika mycket vatten',label:'Förutsäg och pröva',
-        body:`<p>Specifik värmekapacitet är energi per kilogram och kelvin. Vatten har ungefär 4,18 kJ/(kg·K).</p>${eq(E,c+m+dT)}${question('Välj 8,36 kJ till båda kärlen. Förutsäg temperaturökningen för 1 kg och 2 kg vatten och kontrollera sedan i figuren.')}`,side:tank},
+        body:`<p>Specifik värmekapacitet är energi per kilogram och kelvin. Vatten har ungefär 4,18 kJ/(kg·K).</p>${eq(E,c+m+dT)}${question('Förutsäg temperaturökningen för 1 kg och 2 kg vatten om båda får 8,36 kJ. Välj sedan energin och jämför temperaturstaplarna. Kontrollera dina beräknade värden.')}`,side:tank},
       {title:'Beräkna energin för att värma poolen',label:'Genomarbetat originalexempel · 705',
         body:`<p>Använd vattnets densitet 997 kg/m³ och värmekapacitet 4,18 kJ/(kg·K). Bortse från energiöverföring till omgivningen.</p>${question('Utgå från poolens mått. Beräkna volym, massa och temperaturökning innan du sätter in värdena i värmeformeln.')}`,side:pool,
         steps:[`${eq(V,A+h)}${eq(V,quantity('25,2',p(u('m'),n(3))))}${eq(m,v('ρ')+V)}${eq(m,n(997)+times+quantity('25,2',kg),quantity('25 124,4',kg))}`,`${eq(dT,n(26)+o('−')+quantity(18,K),quantity(8,K))}<p>Skillnaden är lika stor i kelvin och i celsiusgrader.</p>${eq(E,c+m+dT)}${eq(E,n('4,18')+times+n('25 124,4')+times+quantity(8,kJ))}${eq(E+o('≈')+quantity(840,u('MJ')))}<p>Det går åt ungefär 840 MJ.</p>`]},

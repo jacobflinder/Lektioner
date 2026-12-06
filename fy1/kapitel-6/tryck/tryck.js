@@ -17,17 +17,26 @@
     <select id="contact-area"><option value="20">20 cm²</option><option value="40">40 cm²</option><option value="80">80 cm²</option></select>
     <button class="primary" type="button" aria-expanded="false">Visa trycket</button><output aria-live="polite"></output></div>`;
   const waterModel = `<div id="water-pressure" class="panel chapter-model">
-    <svg viewBox="0 0 402 215" role="img" aria-label="Två kärl med olika form och samma vattennivå. Markörerna står på samma djup i båda kärlen.">
+    <svg viewBox="0 0 402 300" role="img" aria-label="Två kärl med olika form och samma vattennivå. Markörerna står på samma djup och tryckstaplarna har samma fasta skala.">
       <path d="M41 49H169V184H41Z M219 49H371L344 184H246Z" fill="#c7e4eb"/>
       <path d="M41 33V184H169V33 M216 34l30 150h98l30-150" fill="none" stroke="#69868e" stroke-width="3"/>
       <path d="M41 49H169 M219 49H371" fill="none" stroke="#08788b" stroke-width="2"/>
       <path id="pressure-level" fill="none" stroke="#ad531c" stroke-width="2" stroke-dasharray="5 5"/>
       <circle id="pressure-a" cx="109" r="7" fill="#ad531c"/><circle id="pressure-b" cx="294" r="7" fill="#ad531c"/>
       <g fill="#173b48" font-size="16" font-family="system-ui"><text x="89" y="27">A</text><text x="283" y="27">B</text><text x="50" y="207">Djup mäts från vattenytan.</text></g>
+      <g id="pressure-bars" hidden font-family="system-ui" font-size="14" fill="#173b48">
+        <text x="23" y="231">A</text><text x="23" y="253">B</text>
+        <rect x="43" y="218" width="300" height="16" rx="3" fill="#e1ebee"/><rect x="43" y="240" width="300" height="16" rx="3" fill="#e1ebee"/>
+        <rect id="pressure-surface-a" x="43" y="218" height="16" fill="#08788b"/><rect id="pressure-liquid-a" y="218" height="16" fill="#ad531c"/>
+        <rect id="pressure-surface-b" x="43" y="240" height="16" fill="#08788b"/><rect id="pressure-liquid-b" y="240" height="16" fill="#ad531c"/>
+        <text x="43" y="273">0</text><text x="343" y="273" text-anchor="end">170 kPa</text>
+        <rect x="43" y="280" width="12" height="12" fill="#08788b"/><text x="60" y="291">Lufttryck</text>
+        <rect x="155" y="280" width="12" height="12" fill="#ad531c"/><text x="172" y="291">Vätsketryck</text>
+      </g>
     </svg>
     <label for="pressure-depth">Djup i båda kärlen</label>
     <select id="pressure-depth"><option value="1">1,0 m</option><option value="3">3,0 m</option><option value="6">6,0 m</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa vätsketryck och totaltryck</button><output aria-live="polite"></output></div>`;
+    <button class="primary" type="button" aria-expanded="false">Kontrollera tryckvärdena</button><output aria-live="polite"></output></div>`;
   const column = picture(`<svg viewBox="0 0 402 194" role="img" aria-label="En vätskepelare med tvärsnittsarean A och höjden h. Dess tyngd verkar mot bottenytan.">
     <path d="M62 36H282V154H62Z" fill="#d3eaf0" stroke="#69868e" stroke-width="2"/>
     <path d="M134 36h76v117h-76Z" fill="#8fc5d1" stroke="#08788b" stroke-width="2" stroke-dasharray="5 4"/>
@@ -42,6 +51,7 @@
 
   function connect() {
     const area = document.querySelector('#contact-model'), water = document.querySelector('#water-pressure');
+    let waterExplored=false;
     function updateContact(selection,visible) {
       const a=Number(selection), width=72*Math.sqrt(a/20), y=99+18*20/a;
       const x=201-width/2, plate=area.querySelector('#contact-plate');
@@ -54,6 +64,14 @@
       const d=Number(selection),y=49+21*d;
       water.querySelector('#pressure-level').setAttribute('d',`M65 ${y}H338`);
       for(const id of ['pressure-a','pressure-b']) water.querySelector('#'+id).setAttribute('cy',y);
+      const scale=300/170;
+      for(const id of ['a','b']){
+        water.querySelector('#pressure-surface-'+id).setAttribute('width',101.3*scale);
+        const liquid=water.querySelector('#pressure-liquid-'+id);
+        liquid.setAttribute('x',43+101.3*scale);
+        liquid.setAttribute('width',9.82*d*scale);
+      }
+      water.querySelector('#pressure-bars').toggleAttribute('hidden',!(waterExplored||visible));
       water.querySelector('output').textContent=visible ? `Samma i A och B. Vätsketryck ${decimal(9.82*d)} kPa. Totalt ${decimal(101.3+9.82*d)} kPa.` : '';
     }
     for (const [panel,update] of [[area,updateContact],[water,updateWater]]) {
@@ -63,9 +81,9 @@
         button.textContent=visible ? 'Dölj svaret' : label;
         update(select.value,visible);
       }
-      select.addEventListener('change',()=>render(false));
+      select.addEventListener('change',()=>{if(panel===water)waterExplored=true;render(false);});
       button.addEventListener('click',()=>render(button.getAttribute('aria-expanded') === 'false'));
-      panel.closest('.slide').addEventListener('lesson:reset',()=>{select.selectedIndex=0; render(false);}); render(false);
+      panel.closest('.slide').addEventListener('lesson:reset',()=>{select.selectedIndex=0;if(panel===water)waterExplored=false;render(false);}); render(false);
     }
   }
 
