@@ -19,7 +19,7 @@
     </svg>
     <label for="immersion-share">Nedsänkt del av klossen <strong id="immersion-label"></strong></label>
     <input id="immersion-share" type="range" min="0" max="100" step="25" value="0">
-    <button class="primary" type="button" aria-expanded="false">Visa lyftkraften och utslagen</button><output aria-live="polite"></output></div>`;
+    <button class="primary" type="button" aria-expanded="false">Kontrollera kraftvärdena</button><output aria-live="polite"></output></div>`;
   const pressureFigure = picture(`<svg viewBox="0 0 402 193" role="img" aria-label="Två motriktade tryckkrafter på en nedsänkt kloss. Pilen uppåt från undersidan är längre än pilen nedåt från ovansidan.">
     <path d="M29 36H370V162H29Z" fill="#c7e4eb"/><path d="M29 36H370" stroke="#08788b" stroke-width="2"/>
     <rect x="139" y="78" width="109" height="50" fill="#adc1c7" stroke="#315460" stroke-width="2"/>
@@ -43,6 +43,7 @@
   function connect() {
     const panel=document.querySelector('#immersion-model'), slider=panel.querySelector('input'), button=panel.querySelector('button');
     const arrow=panel.querySelector('#immersion-force');
+    let explored=false;
     function update(shown) {
       const share=Number(slider.value), y=78+.52*share, lift=9.82*share/100;
       panel.querySelector('#immersion-block').setAttribute('y',y);
@@ -53,14 +54,14 @@
       const start=y+26;
       arrow.querySelector('path').setAttribute('d',`M190 ${start}V${start-4*lift}`);
       arrow.querySelector('text').setAttribute('y',start-2*lift);
-      arrow.toggleAttribute('hidden',!shown || share===0);
+      arrow.toggleAttribute('hidden',!(shown||explored) || share===0);
       button.setAttribute('aria-expanded',shown);
-      button.textContent=shown ? 'Dölj lyftkraften och utslagen' : 'Visa lyftkraften och utslagen';
+      button.textContent=shown ? 'Dölj kraftvärdena' : 'Kontrollera kraftvärdena';
       panel.querySelector('output').textContent=shown ? `Lyftkraft ${decimal(lift)} N. Kraftsensorn visar ${decimal(14.73-lift)} N. Belastningen på vågen ökar med ${decimal(lift)} N.` : '';
     }
-    slider.addEventListener('input',()=>update(button.getAttribute('aria-expanded') === 'true'));
+    slider.addEventListener('input',()=>{explored=true;update(false);});
     button.addEventListener('click',()=>update(button.getAttribute('aria-expanded') === 'false'));
-    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='0'; update(false);}); update(false);
+    panel.closest('.slide').addEventListener('lesson:reset',()=>{slider.value='0';explored=false;update(false);}); update(false);
   }
 
   publish({
