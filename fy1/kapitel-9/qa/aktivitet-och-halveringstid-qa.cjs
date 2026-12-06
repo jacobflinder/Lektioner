@@ -17,7 +17,7 @@ assert.equal(data.pages.reduce((n,p)=>n+Number.parseInt(p.time,10),0),70,'70-min
 const bodies=data.pages.map(p=>p.body);
 const steps=data.pages.map(p=>p.steps.join(''));
 assert.ok(bodies[0].includes('940–950')&&bodies[0].includes('350–355'),'accurate current book scope');
-assert.ok(bodies[1].includes('20 tärningar')&&bodies[1].includes('2, 4 eller 6')&&bodies[1].includes('dice-sim'),'physical 20 dice and digital parity experiment');
+assert.ok(bodies[1].includes('20 tärningar')&&bodies[1].includes('2, 4 eller 6')&&(data.pages[1].side||'').includes('dice-sim'),'physical 20 dice and digital parity experiment');
 assert.ok(bodies[2].includes('https://phet.colorado.edu/en/simulations/beta-decay')&&bodies[2].includes('HTML5')&&bodies[2].includes('antineutrino'),'played PhET demo as modern link');
 assert.ok(bodies[3].includes('N<sub>0</sub>')&&bodies[3].includes('N₀')&&bodies[3].includes('¼')&&bodies[3].includes('⅛'),'N curve from original');
 assert.ok(bodies[3].includes('Halveringstiden T<sub>½</sub>')&&bodies[3].includes('hälften av moderkärnorna'),'definition introduced before formulas');
