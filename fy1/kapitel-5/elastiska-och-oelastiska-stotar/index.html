@@ -7,6 +7,15 @@
   <title>Elastiska och oelastiska stötar · Fysik nivå 1b</title>
   <link rel="stylesheet" href="../../gemensamt/lektion.css">
   <link rel="stylesheet" href="../../kapitel-2/lektion.css">
+  <style>
+    /* Håll hela stötmodellen och dess återkoppling synlig även på en låg projektorduk. */
+    @media (min-width: 1180px) and (max-height: 850px) {
+      #bild-4 .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+      #cart-collision > svg { max-height: 295px; width: 100%; }
+      #cart-collision .fields { gap: .35rem .65rem; }
+      #cart-collision { padding: 14px; }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
