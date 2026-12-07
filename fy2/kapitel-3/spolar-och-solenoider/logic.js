@@ -75,6 +75,8 @@ let viewDir=1,viewShown=false,coreDir=1,solDir=1,flatDir=1,solShown=false,flatSh
 const mu0=4*Math.PI*1e-7;
 const swFmt=(x,n=1)=>Number(x).toLocaleString("sv-SE",{minimumFractionDigits:n,maximumFractionDigits:n});
 
+const inlineMath=x=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+x+'</math>';
+const controlQuantity=(v,u='')=>inlineMath('<mn>'+v+'</mn>'+(u?'<mspace width="0.22em"/><mi mathvariant="normal">'+u+'</mi>':''));
 const ml=x=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+x+'</math>';
 const mult=(n,unit,dec)=>'<mrow><mn>'+swFmt(n,dec)+'</mn><mtext> '+unit+'</mtext></mrow>';
 const calc=(law,subSteps,result,note)=>'<div class="calc-chain">'+
@@ -169,9 +171,9 @@ function renderSol(){
  const relSol=(N/300)*(I/0.8)*(0.30/L);
  const prevSteps=$("sol-result").querySelector("details.calc-ins")?.open||false;
  const prevFinal=$("sol-result").querySelector("details.calc-final")?.open||false;
- $("sol-i-value").textContent=swFmt(I,2)+" A";
- $("sol-n-value").textContent=String(N);
- $("sol-l-value").textContent=swFmt(L,2)+" m";
+ $("sol-i-value").innerHTML=controlQuantity(swFmt(I,2),"A");
+ $("sol-n-value").innerHTML=controlQuantity(String(N),"");
+ $("sol-l-value").innerHTML=controlQuantity(swFmt(L,2),"m");
  $("solenoid-visual").innerHTML=CoilArt.coilHelix({core:false,dir:solDir,field:solShown,turns:12+Math.round((N-100)/42),lengthMeters:L,fieldMilliTesla:mT,withMeter:true});
  const subSteps=[
   '<msub><mi>μ</mi><mn>0</mn></msub><mo>≈</mo>'+sciMu,
@@ -205,9 +207,9 @@ function renderFlat(){
  const B=mu0*NIper2r*1e6,relFlat=(N/5)*(I/.8)*(4/r);
  const prevSteps=$("flat-result").querySelector("details.calc-ins")?.open||false;
  const prevFinal=$("flat-result").querySelector("details.calc-final")?.open||false;
- $("flat-i-value").textContent=swFmt(I,2)+" A";
- $("flat-n-value").textContent=String(N);
- $("flat-r-value").textContent=swFmt(r,1)+" cm";
+ $("flat-i-value").innerHTML=controlQuantity(swFmt(I,2),"A");
+ $("flat-n-value").innerHTML=controlQuantity(String(N),"");
+ $("flat-r-value").innerHTML=controlQuantity(swFmt(r,1),"cm");
  $("flat-visual").innerHTML=CoilArt.coilPlanar({dir:flatDir,field:flatShown,turns:N,radiusCm:r,currentA:I,fieldMicroTesla:B});
  const subSteps=[
   '<msub><mi>μ</mi><mn>0</mn></msub><mo>≈</mo>'+sciMu,
