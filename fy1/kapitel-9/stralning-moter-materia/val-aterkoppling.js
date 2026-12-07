@@ -16,7 +16,7 @@ for(const section of document.querySelectorAll('.slide')){
  const explain=()=>{
    const i=selectedIndex();
    if(i<0||!visible())return;
-   if(def.explanations?.[i])feedback.textContent=def.explanations[i];
+   if(def.mathExplanations?.[i])feedback.innerHTML=def.mathExplanations[i]; else if(def.explanations?.[i])feedback.textContent=def.explanations[i];
  };
  const lock=()=>{toggle.disabled=true;toggle.textContent='Välj svar först';};
  choices.forEach(b=>b.addEventListener('click',()=>{

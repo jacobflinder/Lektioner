@@ -32,7 +32,8 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
     for(let n=0;n<data.pages[i].quiz.options.length;n++){
      await q.locator('[data-choice="'+n+'"]').click();
      if((await toggle.innerText())!=='Dölj återkoppling')await toggle.click();
-     assert.equal(await q.locator('.feedback').innerText(),data.pages[i].quiz.explanations[n]);
+     const expected=data.pages[i].quiz.mathExplanations[n];
+     assert.equal(await q.locator('.feedback').innerHTML(),expected,'exact selected explanation including MathML');
     }
     await page.locator('#reset').click();assert.ok(await toggle.isDisabled());
    }
@@ -73,7 +74,7 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
    assert.equal(Number(await beam.getAttribute('x')),135+3*x);
    await page.screenshot({path:path.join(out,width+'-attenuation-live-'+x+'.png'),fullPage:true});
    await att.locator('#att-reveal').click();
-   assert.ok(await att.locator('#att-result').isVisible());
+   assert.ok(await att.locator('#att-result').isVisible());assert.equal(await att.locator('#att-result math').count(),2);
    assert.match(await att.locator('#att-result').innerText(),new RegExp((100*expected).toFixed(1).replace('.',',')));
    await page.screenshot({path:path.join(out,width+'-attenuation-'+x+'.png'),fullPage:true});
    await att.locator('#att-reveal').click();

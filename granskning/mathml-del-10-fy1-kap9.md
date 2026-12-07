@@ -12,3 +12,5 @@ Arbetsgren qa/mathml-fy1-kap9-partikelfysik, PR #459. Inte publicerat eller slut
 
 - 9.5: 32 distinkta beräkningsuttryck konverterade till semantisk MathML (samtliga e()-anrop), även fasta grafetiketter och identifierade inline-uttryck. Testassertioner anpassade till strukturen. Lärarstöd, återstående inline och tärningsmodellens dynamiska etiketter återstår; ej slutgranskad.
 - Riktad kapitel-9-workflow kör samtliga åtta befintliga QA-program parallellt med skärmbildsartefakter, utan att ersätta full regression.
+
+- 9.6: identifierade inline-formler, dämpningsmodellens värden, SVG-partikelsymboler, GM-demonstrationens käll- och displayetiketter samt lärarstöd bearbetade. Val → svar → återkoppling kvar. Kvarstående restinventering och renderad QA krävs.

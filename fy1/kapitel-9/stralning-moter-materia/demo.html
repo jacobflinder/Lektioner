@@ -24,9 +24,9 @@ svg{display:block;width:100%;height:auto}.simtext{fill:#e3f3f6;font-family:syste
 <div class="layout">
 <section class="card" aria-label="Inställningar"><h2>1. Välj ett försök</h2>
 <fieldset><legend>Strålslag</legend><div class="choices" id="rads">
-<button type="button" data-rad="alpha" aria-pressed="false">α Alfa</button>
-<button type="button" data-rad="beta" aria-pressed="true">β Beta</button>
-<button type="button" data-rad="gamma" aria-pressed="false">γ Gamma</button></div></fieldset>
+<button type="button" data-rad="alpha" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math> Alfa</button>
+<button type="button" data-rad="beta" aria-pressed="true"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi></mrow></math> Beta</button>
+<button type="button" data-rad="gamma" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi></mrow></math> Gamma</button></div></fieldset>
 <fieldset><legend>Skärmmaterial</legend><div class="choices" id="materials">
 <button type="button" data-mat="none" aria-pressed="false">Ingen</button>
 <button type="button" data-mat="paper" aria-pressed="false">Papper</button>
@@ -43,9 +43,9 @@ svg{display:block;width:100%;height:auto}.simtext{fill:#e3f3f6;font-family:syste
 <div class="stage"><svg viewBox="0 0 760 315" role="img" aria-label="Animerad schematisk uppställning: strålkälla till vänster, vald skärm i mitten och GM-rör till höger. Partiklar rör sig mot detektorn och kan stoppas vid skärmen.">
 <defs><linearGradient id="det" x1="0" x2="1"><stop stop-color="#719aaa"/><stop offset="1" stop-color="#bbd9e1"/></linearGradient></defs>
 <g><rect x="16" y="55" width="128" height="180" rx="18" fill="#34505f" stroke="#7da4b3" stroke-width="4"/><circle cx="80" cy="145" r="48" fill="#4f6c77" stroke="#aec8d0" stroke-width="4"/>
-<text x="80" y="153" text-anchor="middle" class="simtext" font-size="42" id="sourceSymbol">β</text><text x="80" y="260" text-anchor="middle" class="simtext" font-size="18">Strålkälla</text></g>
+<foreignObject x="44" y="113" width="72" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;color:#e3f3f6;font-size:42px"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi id="sourceSymbol">β</mi></mrow></math></div></foreignObject><text x="80" y="260" text-anchor="middle" class="simtext" font-size="18">Strålkälla</text></g>
 <g><rect id="shield" x="356" y="34" width="26" height="220" rx="6" fill="#9eb5c3" stroke="#e1ebf1" stroke-width="3"/><text x="369" y="280" text-anchor="middle" class="simtext" font-size="17" id="shieldText">Aluminium</text></g>
-<g><rect x="600" y="51" width="143" height="188" rx="18" fill="url(#det)" stroke="#f0fcff" stroke-width="4"/><rect x="613" y="69" width="118" height="68" rx="9" fill="#112f3b"/><text x="673" y="110" text-anchor="middle" font-size="27" fill="#a9f6cb" id="display">0</text>
+<g><rect x="600" y="51" width="143" height="188" rx="18" fill="url(#det)" stroke="#f0fcff" stroke-width="4"/><rect x="613" y="69" width="118" height="68" rx="9" fill="#112f3b"/><foreignObject x="616" y="80" width="114" height="52"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:27px;color:#a9f6cb"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn id="display">0</mn></mrow></math></div></foreignObject>
 <text x="671" y="171" text-anchor="middle" fill="#173b48" font-weight="bold" font-size="24">GM-rör</text><text x="671" y="196" text-anchor="middle" fill="#173b48" font-size="17">registrering</text></g>
 <path d="M148 145 H594" stroke="#d6edf1" stroke-width="2" stroke-dasharray="7 9" opacity=".42"/>
 <g id="particles"></g><text x="373" y="18" text-anchor="middle" class="simtext" font-size="17">Skärm</text>
