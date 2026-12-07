@@ -69,7 +69,7 @@
 }
 .si-model button[aria-pressed="true"] { border-color: var(--accent); background: #d5edf1; }
 .si-model figure { margin: .6rem 0; }
-.si-model svg { width: min(100%, 290px); height: auto; display: block; margin-inline: auto; }
+.si-model svg { width: min(100%, 420px, 46vh); height: auto; display: block; margin-inline: auto; }
 .si-model figcaption, .si-model output { display: block; margin: .45rem 0; }
 .si-model output:empty { display: none; }
 .si-model output { padding: .55rem; background: var(--ok); border-radius: .45rem; }

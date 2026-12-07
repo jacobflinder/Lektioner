@@ -35,7 +35,7 @@ async function shot(page,viewport,name) {
         await open('si-systemet');
         await go(page,4);
         assert(await page.locator('.light-route svg').isVisible());
-        assert(!(await page.getByText('Ljuset hinner 30 km.').isVisible()));
+        assert(!(await page.getByText(/Ljuset hinner/).isVisible()));
         await shot(page,viewport,'ljuspuls');
         await go(page,5);
         assert(await page.locator('#physics-model-ball').isVisible());
@@ -43,17 +43,19 @@ async function shot(page,viewport,name) {
         await shot(page,viewport,'fysikens-modeller');
         await go(page,8);
         const dimension=page.locator('#dimension-model');
-        for(const [shape,label,count,answer] of [['length','1 dm',9,/10 cm$/],['area','1 dm²',18,/100 cm²$/],['volume','1 dm³',54,/1 000 cm³$/]]){
+        if(viewport.width===1920) assert((await dimension.locator('svg').boundingBox()).width>=400,'Dimensionsmodellen ska vara tydlig i projektorvyn');
+        if(viewport.width===1280) assert((await dimension.locator('svg').boundingBox()).width>=350,'Dimensionsmodellen ska vara tydlig på dator');
+        for(const [shape,label,count,answer] of [['length','1dm',9,'1dm=10cm'],['area','1dm2',18,'1dm2=10cm·10cm=100cm2'],['volume','1dm3',54,'1dm3=10cm·10cm·10cm=1000cm3']]){
           await dimension.locator('[data-shape="'+shape+'"]').click();
-          assert.equal(await dimension.locator('svg text').textContent(),label);
+          assert.equal((await dimension.locator('svg foreignObject math').textContent()).replace(/\s/g,''),label);
           assert.equal(await dimension.locator('#dimension-grid line').count(),count);
           assert.equal(await dimension.locator('output').innerText(),'');
           await dimension.locator('[data-check-dimension]').click();
-          assert.match(await dimension.locator('output').innerText(),answer);
+          assert.equal((await dimension.locator('output math').textContent()).replace(/\s/g,''),answer);
           await shot(page,viewport,'dimension-'+shape);
         }
         await page.locator('#reset').click();
-        assert.equal(await dimension.locator('svg text').textContent(),'1 dm');
+        assert.equal((await dimension.locator('svg foreignObject math').textContent()).replace(/\s/g,''),'1dm');
         assert.equal(await dimension.locator('output').innerText(),'');
 
         await open('densitet');
@@ -76,16 +78,27 @@ async function shot(page,viewport,name) {
         const result=ruler.locator('output');
         assert(await ruler.isVisible());
         assert.equal(await ruler.locator('#precision-ticks line').count(),11);
+        const checkRulerLabels=async()=>{
+          const layout=await ruler.locator('svg').evaluate(svg=>{
+            const border=svg.querySelectorAll('rect')[1].getBoundingClientRect();
+            const labels=[...svg.querySelectorAll('#precision-ticks foreignObject math')].map(t=>t.getBoundingClientRect());
+            return {count:labels.length, below:labels.every(b=>b.top>border.bottom), separate:labels.every((b,i)=>i===0||labels[i-1].right<b.left)};
+          });
+          assert.equal(layout.count,11);assert(layout.below,'Skalans siffror får inte överlappa linjalens kanter');assert(layout.separate,'Skalans siffror får inte överlappa varandra');
+          assert.deepEqual(await ruler.locator('#precision-ticks math').allTextContents(),Array.from({length:11},(_,i)=>String(i)));
+        };
+        await checkRulerLabels();
         assert.equal(await result.innerText(),'');
         const geometry=await ruler.locator('svg rect').evaluateAll(rects=>rects.map(r=>[Number(r.getAttribute('x')),Number(r.getAttribute('width'))]));
         assert(Math.abs(geometry[0][1]/geometry[1][1]*10-6.4)<1e-8);
         await ruler.locator('button').click();
-        assert.match(await result.innerText(),/^6 cm/);
+        assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'6cm');
         await scale.selectOption('fine');
         assert.equal(await ruler.locator('#precision-ticks line').count(),101);
+        await checkRulerLabels();
         assert.equal(await result.innerText(),'');
         await ruler.locator('button').click();
-        assert.match(await result.innerText(),/^6,4 cm/);
+        assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'6,4cm');
         await shot(page,viewport,'fin-linjal');
         await page.locator('#reset').click();
         assert.equal(await scale.inputValue(),'coarse');
