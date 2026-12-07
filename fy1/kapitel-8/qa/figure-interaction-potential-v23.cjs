@@ -34,14 +34,14 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   const state=await slide().evaluate(s=>{
    const rect=el=>{const b=el.getBoundingClientRect();return{w:b.width,h:b.height,left:b.left,right:b.right,top:b.top,bottom:b.bottom}};
    const candidates=[...s.querySelectorAll('svg')].filter(el=>el.getClientRects().length);
-   const texts=candidates.flatMap(svg=>[...svg.querySelectorAll('text')].filter(el=>el.getClientRects().length));
+   const texts=candidates.flatMap(svg=>[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].filter(el=>el.getClientRects().length));
    const equations=[...s.querySelectorAll('.potential-equation math,.potential-model-equation math,.potential-model .model-result p math,.potential-feedback-math math,.potential-v23-recap-equation math')].filter(el=>el.getClientRects().length);
    const groups=[...s.querySelectorAll('.potential-math-steps,.potential-model-math,.potential-feedback-math')].filter(el=>el.getClientRects().length);
    const gaps=groups.flatMap(g=>{const rows=[...g.children].filter(el=>el.getClientRects().length);return rows.slice(1).map((el,i)=>rect(el).top-rect(rows[i]).bottom)});
    const math=equations.map(el=>{const b=rect(el),parent=el.parentElement;
     return{...b,size:parseFloat(getComputedStyle(el).fontSize),scroll:parent.scrollWidth,client:parent.clientWidth,overflow:parent.scrollHeight-parent.clientHeight,letters:[...el.children].map(c=>rect(c).left)};
    });
-   return{svg:candidates.map(el=>rect(el)),text:texts.map(el=>({...rect(el),text:el.textContent})),math,gaps,overflow:document.documentElement.scrollWidth-innerWidth};
+   return{svg:candidates.map(el=>rect(el)),text:texts.map(el=>({...rect(el.querySelector('[data-label-ink]')||el),text:el.dataset.physicsLabel||el.textContent})),math,gaps,overflow:document.documentElement.scrollWidth-innerWidth};
   });
   ck(state.overflow<=2,'no horizontal page overflow '+tag+' '+state.overflow);
   ck(state.svg.every(b=>b.w>=120&&b.h>=60),'all actual figures have visible pixels '+tag);
@@ -114,7 +114,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
    'dynamic electron-energy law uses inline semantic MathML and signed q');
   for(const shift of [-100,0,100]){
    await change('shift',shift);
-   const x=await plate().locator('svg').evaluate(svg=>({texts:[...svg.querySelectorAll('text')].map(e=>e.textContent.replace(/\u2212/g,'-')),
+   const x=await plate().locator('svg').evaluate(svg=>({texts:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(e=>(e.dataset.physicsLabel||e.textContent).replace(/\u2212/g,'-')),
     arrows:[...svg.querySelectorAll('path[stroke="#167e9e"]')].map(e=>e.getAttribute('d'))}));
    ck(x.texts.includes((100+shift)+' V')&&x.texts.includes(shift+' V')&&x.arrows.length===4,
     'reference shift '+shift+' never flips or scales electric field');
@@ -124,7 +124,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   ck(await plate().locator('.potential-model-equation').count()===0,'plate reset hides all answers');
   await go(7);await change('step',2);ck(await walk().locator('svg path[stroke="#15809c"]').count()===2&&await walk().locator('.model-result math').count()===0,'potential steps drawn immediately');await walk().locator('.reset-model').click();await walk().locator('.reveal-model').click();
   await change('step',4);await change('ref','C');
-  const walkPlot=await walk().locator('svg').evaluate(svg=>({ticks:[...svg.querySelectorAll('text[x="37"]')].map(e=>e.textContent),
+  const walkPlot=await walk().locator('svg').evaluate(svg=>({ticks:[...svg.querySelectorAll('text[x="37"],foreignObject[data-anchor-x="37"]')].map(e=>e.dataset.physicsLabel||e.textContent),
    dots:[...svg.querySelectorAll('circle')].filter(e=>+e.getAttribute('cy')>=320).map(e=>+e.getAttribute('cy'))}));
   ck(walkPlot.ticks.join('|')==='−8 V|0 V|+4 V|+8 V|+12 V'||walkPlot.ticks.join('|')==='-8 V|0 V|+4 V|+8 V|+12 V',
    'fixed voltage axis labels after reference change');

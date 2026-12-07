@@ -18,12 +18,12 @@ const powerBars=async()=>model('power').evaluate(root=>{
  const r1=rect('#147e9c'),r2=rect('#c56d3d');
  return {bars:[r1?+r1.getAttribute('width'):null,r2?+r2.getAttribute('width'):null],values:root.querySelector('.model-result').textContent.replace(/\s+/g,' '),
   mathCount:root.querySelectorAll('.effect-model-equation math').length,
-  labels:[...svg.querySelectorAll('text')].map(x=>x.textContent),
+  labels:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(x=>x.dataset.physicsLabel||x.textContent),
   viewBox:svg.getAttribute('viewBox')};
 });
 const batteryBars=async()=>model('battery').evaluate(root=>{
  const svg=root.querySelector('svg'),a=svg.querySelector('#inner-voltage-bar'),b=svg.querySelector('#terminal-voltage-bar');
- const tickValues=[...svg.querySelectorAll('text')].map(e=>e.textContent).filter(t=>/^(?:0|3|6|9|12) V$/.test(t));
+ const tickValues=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(e=>e.dataset.physicsLabel||e.textContent).filter(t=>/^(?:0|3|6|9|12) V$/.test(t));
  return {inner:a?+a.getAttribute('width'):null,outer:b?+b.getAttribute('width'):null,outerX:b?+b.getAttribute('x'):null,
   values:root.querySelector('.model-result').textContent.replace(/\s+/g,' '),mathCount:root.querySelectorAll('.effect-model-equation math').length,
   ticks:tickValues,svgHeight:svg.getBoundingClientRect().height,viewBox:svg.getAttribute('viewBox')};

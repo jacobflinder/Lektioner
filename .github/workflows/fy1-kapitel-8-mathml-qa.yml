@@ -1,0 +1,60 @@
+name: Fy1 kapitel 8 riktad MathML-QA
+on:
+  push:
+    paths:
+      - "fy1/kapitel-8/**"
+      - ".github/workflows/fy1-kapitel-8-mathml-qa.yml"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chapter-8:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: coulombs-lag
+            deep: 36
+            figure: figure-interaction-coulomb-v23
+          - slug: effekt
+            deep: 37
+            figure: figure-interaction-effect-v23
+          - slug: elektriska-falt
+            deep: 38
+            figure: figure-interaction-fields-v23
+          - slug: elektriska-kretsar
+            deep: 39
+            figure: figure-interaction-circuits-v23
+          - slug: potential
+            deep: 40
+            figure: figure-interaction-potential-v23
+          - slug: serie-parallell
+            deep: 41
+            figure: figure-interaction-series-v23
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/fy1-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/fy1/kapitel-8/ >/dev/null && break; sleep 1; done
+      - run: |
+          failed=0
+          node fy1/kapitel-8/qa/mathml-figures.cjs ${{ matrix.slug }} || failed=1
+          node fy1/kapitel-8/qa/deep-review-fy1-${{ matrix.deep }}.cjs || failed=1
+          node fy1/kapitel-8/qa/${{ matrix.figure }}.cjs || failed=1
+          if [ "${{ matrix.slug }}" = "serie-parallell" ]; then node fy1/kapitel-8/qa/figure-interaction-fy1-41.cjs || failed=1; fi
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-kapitel-8-mathml-${{ matrix.slug }}
+          path: fy1-qa-screenshots/
+          retention-days: 14

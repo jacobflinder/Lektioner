@@ -1,0 +1,44 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+  for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1280,height:800},{width:1920,height:1080}]){
+   const page=await browser.newPage({viewport,reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   assert((await page.goto('http://127.0.0.1:8123/fy1/kapitel-8/'+slug+'/')).ok());
+   const slides=page.locator('.slide.active'),count=await page.locator('#jump option').count();
+   let labels=0;
+   async function audit(state){
+    const checks=await slides.evaluate(active=>{
+     const problems=[];let count=0;
+     for(const e of active.querySelectorAll('svg foreignObject[data-physics-label]')){
+      const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
+      count++;
+      const svg=e.ownerSVGElement.getBoundingClientRect(),ink=(e.querySelector('[data-label-ink]')||e.querySelector('math')).getBoundingClientRect();
+      const math=[...e.querySelectorAll('math')];
+      if(!math.length||math.some(m=>m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||m.getBoundingClientRect().width<=0||m.querySelector('mi > *,mn > *,mo > *,mtext > *')))problems.push('Invalid MathML '+e.dataset.physicsLabel);
+      if(ink.left<svg.left-1||ink.right>svg.right+1||ink.top<svg.top-1||ink.bottom>svg.bottom+1||e.firstElementChild.scrollWidth>e.firstElementChild.clientWidth+1)problems.push('Clipped '+e.dataset.physicsLabel+' ['+[ink.left-svg.left,ink.right-svg.right,ink.top-svg.top,ink.bottom-svg.bottom,e.firstElementChild.scrollWidth,e.firstElementChild.clientWidth].join(',')+']');
+     }
+     return {problems,count};
+    });
+    labels+=checks.count;
+    assert.deepEqual(checks.problems,[],slug+' '+viewport.width+' '+state);
+   }
+   for(let i=0;i<count;i++){
+    await page.locator('#jump').selectOption(String(i));await audit('bild '+(i+1)+' start');
+    const steps=await slides.locator('.step').count();for(let j=0;j<steps;j++)await page.locator('#step').click();
+    await audit('bild '+(i+1)+' svar');
+    for(const reveal of await slides.locator('.reveal-model:visible').all()){
+      await reveal.click();await audit('bild '+(i+1)+' modell');
+      await reveal.click();
+    }
+    await page.locator('#reset').click();
+   }
+   assert(labels>0,slug+' missing native SVG math');assert.deepEqual(errors,[]);
+   console.log(slug+' '+viewport.width+' '+labels+' visible semantic figure labels PASS');
+   await page.close();
+  }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
