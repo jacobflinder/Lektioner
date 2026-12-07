@@ -44,8 +44,8 @@ lesson({
     await go(4);
     const model=slide.locator('#work-model'), area=model.locator('#work-area');
     const show=model.getByRole('button',{name:'Visa arean och arbetet'});
-    assert((await model.locator('svg').textContent()).includes('s (m)'));
-    assert(!(await model.locator('svg').textContent()).includes('t (s)'));
+    assert.equal((await model.locator('[data-graph-math=x-axis] math').textContent()).replace(/\s/g,''),'s(m)');
+    assert.equal((await model.locator('[data-graph-math=y-axis] math').textContent()).replace(/\s/g,''),'Fs(N)');
     assert(await area.isHidden());
     await show.click();
     const triangle=await area.getAttribute('points');

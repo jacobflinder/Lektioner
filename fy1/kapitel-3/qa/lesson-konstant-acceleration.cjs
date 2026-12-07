@@ -17,14 +17,14 @@ lesson({
     await model.getByRole('button', { name: 'Visa area och sträcka' }).click();
     assert(await rectangle.isVisible());
     assert(await triangle.isVisible());
-    assert.match(await model.locator('output').innerText(), /Rektangel 12 m.*Triangel 9 m.*Sträcka 21 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['12m','9m','21m']);
     assert(await cart.isVisible());
     assert.equal(await cart.getAttribute('transform'),'translate(334.5 0)');
     await shot('rektangel-och-triangel');
     await model.getByRole('combobox').selectOption('0');
     assert(await rectangle.isHidden());
     assert(await triangle.isVisible());
-    assert.match(await model.locator('output').innerText(), /Sträcka 9 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['0m','9m','9m']);
     assert.equal(await cart.getAttribute('transform'),'translate(160.5 0)');
     await shot('triangel-fran-vila');
     await page.locator('#reset').click();
@@ -39,7 +39,7 @@ lesson({
     await go(7);
     await page.locator('#step').click();
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(), /5 s/);
+    assert((await slide.locator('.step.open').last().locator('math').allTextContents()).some(s=>s.replace(/\s/g,'')==='5s'),'Bilen når den angivna hastigheten efter exakt samma fem sekunder');
     await go(8);
     for (let i = 0; i < 3; i++) await page.locator('#step').click();
     for (const step of await slide.locator('.step.open').all()) assert.match(await step.innerText(), /87,5/);

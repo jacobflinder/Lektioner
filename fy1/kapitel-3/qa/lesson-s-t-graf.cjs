@@ -13,6 +13,9 @@ lesson({
     const actor=model.locator('#walk-person'), play=model.locator('#walk-play');
     assert(await actor.isHidden());
     assert(await play.isDisabled());
+    assert.deepEqual(await model.locator('[data-graph-math=x-tick] math').allTextContents(),['0','1','3','5','7','9','10']);
+    assert.deepEqual(await model.locator('[data-graph-math=y-tick] math').allTextContents(),['0','0,4','0,8','1,2','1,6']);
+    assert.equal(await model.locator('[data-graph-math=y-axis] math').count(),1);
     assert(await point.isHidden());
     const slider = model.getByRole('slider');
     await slider.fill('2');
@@ -20,14 +23,14 @@ lesson({
     await model.getByRole('button',{name:'Visa läget'}).click();
     assert(await point.isVisible());
     assert.equal(await line.getAttribute('hidden'), null);
-    assert.match(await model.locator('output').innerText(), /2 s.*0,9 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['2s','0,9m']);
     const atTwo = Number(await line.getAttribute('x1'));
     assert(await actor.isVisible());
     const actorX=async()=>Number((await actor.getAttribute('transform')).match(/translate\(([^ ]+)/)[1]);
     assert(Math.abs(await actorX()-232)<1e-8);
     await slider.fill('7');
     assert(Number(await line.getAttribute('x1')) > atTwo);
-    assert.match(await model.locator('output').innerText(), /7 s.*1 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['7s','1m']);
     assert(Math.abs(await actorX()-252)<1e-8);
     await shot('ga-grafen');
     await slider.fill('0');
@@ -40,6 +43,9 @@ lesson({
     assert.equal(await slider.inputValue(),'0');
     assert(await actor.isHidden());
     assert(await play.isDisabled());
+    assert.deepEqual(await model.locator('[data-graph-math=x-tick] math').allTextContents(),['0','1','3','5','7','9','10']);
+    assert.deepEqual(await model.locator('[data-graph-math=y-tick] math').allTextContents(),['0','0,4','0,8','1,2','1,6']);
+    assert.equal(await model.locator('[data-graph-math=y-axis] math').count(),1);
 
     await go(3);
     await page.locator('#step').click();
@@ -52,7 +58,7 @@ lesson({
     assert(await tangent.isHidden());
     await slide.getByRole('button',{name:'Visa tangenten'}).click();
     assert(await tangent.isVisible());
-    assert.match(await slide.locator('output').innerText(), /2,5 s; 10,0 m.*7,0 s; 17,5 m/s);
+    assert.deepEqual((await slide.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['(2,5s;10,0m)','(7,0s;17,5m)']);
     await page.locator('#step').click();
     assert.match(await slide.locator('.step.open').innerText(), /7,5.*4,5.*1,7/s);
     await shot('tangent');

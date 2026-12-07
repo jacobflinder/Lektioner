@@ -20,7 +20,7 @@ lesson({
     await model.getByRole('button', { name: 'Visa mätpunkterna' }).click();
     assert(await before.isVisible());
     assert(await after.isVisible());
-    assert.match(await model.locator('output').innerText(), /Δs ≈ 0,66 m.*Δt = 1,6 s.*0,41 m\/s/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['Δs≈0,66m','Δt=1,6s','≈0,41ms']);
     assert(await beforeTrack.isVisible());
     assert(await afterTrack.isVisible());
     const trackX=async locator=>Number((await locator.getAttribute('transform')).match(/translate\(([^ ]+)/)[1]);
@@ -32,7 +32,7 @@ lesson({
     await model.getByRole('combobox').selectOption('0.2');
     assert(Number(await before.getAttribute('cx')) > beforeX);
     assert(Number(await after.getAttribute('cx')) < afterX);
-    assert.match(await model.locator('output').innerText(), /Δs ≈ 0,16 m.*Δt = 0,4 s.*0,4 m\/s/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['Δs≈0,16m','Δt=0,4s','≈0,4ms']);
     assert(await trackX(beforeTrack)>left);
     assert(await trackX(afterTrack)<right);
     await shot('matintervall-med-sekant');

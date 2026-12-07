@@ -28,13 +28,13 @@ lesson({
     await model.getByRole('button',{name:'Visa de två areorna'}).click();
     assert(await area.isVisible());
     assert(await secondArea.isVisible());
-    assert.match(await model.locator('output').innerText(), /12 m.*6 m\/s/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['0','2s','12m','6ms']);
     assert(await cart.isVisible());
     assert.equal(await cart.getAttribute('transform'),'translate(146 0)');
     const firstArea=await area.getAttribute('points');
     await model.getByRole('slider').fill('4');
     assert.notEqual(await area.getAttribute('points'),firstArea);
-    assert.match(await model.locator('output').innerText(), /36 m.*12 m\/s/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['0','4s','36m','12ms']);
     assert.equal(await cart.getAttribute('transform'),'translate(378 0)');
     await shot('bada-areorna');
     await page.locator('#reset').click();

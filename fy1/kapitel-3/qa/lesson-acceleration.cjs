@@ -30,7 +30,7 @@ lesson({
     assert.equal(await model.locator('output').innerText(),'');
     await model.getByRole('button',{name:'Pröva i modellen'}).click();
     assert(await point.isVisible());
-    assert.match(await model.locator('output').innerText(), /29,46 m\/s.*44,19 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['3s','29,46ms','44,19m']);
     const down = Number(await point.getAttribute('cy'));
     assert(await object.isVisible());
     assert(Math.abs(Number(await object.getAttribute('cy'))-(26+4.3*44.19))<1e-8);
@@ -39,7 +39,7 @@ lesson({
     assert(trailY[3]-trailY[2]>trailY[2]-trailY[1]&&trailY[2]-trailY[1]>trailY[1]-trailY[0]);
     await slider.fill('2');
     assert(Number(await point.getAttribute('cy')) > down);
-    assert.match(await model.locator('output').innerText(), /19,64 m\/s.*19,64 m/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).map(s=>s.replace(/\s/g,'')),['2s','19,64ms','19,64m']);
     await shot('fall');
     await page.locator('#reset').click();
     assert(await point.isHidden());
