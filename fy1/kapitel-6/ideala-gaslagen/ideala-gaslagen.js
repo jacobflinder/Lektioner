@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { question, graph, eq, f, u, v, n, o, sub, quantity, decimal, inline, socrative, publish } = window.Fy1Force;
+  const { question, graph, eq, f, u, v, n, o, sub, p, quantity, decimal, inline, socrative, publish } = window.Fy1Force;
   const pressure=v('p'), V=v('V'), T=v('T'), amount=v('n'), R=v('R'), g=v('g'), rho=v('ρ'), h=v('h');
   const p0=sub(pressure,0), p1=sub(pressure,1), p2=sub(pressure,2), V1=sub(V,1), V2=sub(V,2);
   const pa=u('Pa'), kpa=u('kPa'), K=u('K');
