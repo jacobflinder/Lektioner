@@ -39,7 +39,7 @@ lesson({
     await go(7);
     await page.locator('#step').click();
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(), /5 s/);
+    assert((await slide.locator('.step.open').last().locator('math').allTextContents()).some(s=>s.replace(/\s/g,'')==='5s'),'Bilen når den angivna hastigheten efter exakt samma fem sekunder');
     await go(8);
     for (let i = 0; i < 3; i++) await page.locator('#step').click();
     for (const step of await slide.locator('.step.open').all()) assert.match(await step.innerText(), /87,5/);
