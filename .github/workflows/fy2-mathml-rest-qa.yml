@@ -5,13 +5,16 @@ on:
       - 'fy2/kapitel-3/**'
       - '.github/workflows/fy2-mathml-rest-qa.yml'
   workflow_dispatch:
+concurrency:
+  group: fy2-mathml-targeted-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   review:
     strategy:
       fail-fast: false
       matrix:
         review: [26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -317,7 +317,7 @@ try{
     await page.locator('#view-reveal').click();
     const [fig,caption]=await Promise.all([page.locator('#view-holder').boundingBox(),page.locator('#view-caption').boundingBox()]);
     ok(fig.y+fig.height<=vp.height&&caption.y+caption.height<=vp.height,'figure and direction explanation share the viewport '+vp.name);
-    ok(await slide().locator('svg text').evaluateAll(es=>es.every(e=>!/^\s*(?:B|I):/.test(e.textContent)&&e.textContent.trim()!=='B')),'loop direction labels are not raw SVG text '+vp.name);
+    ok(await active().locator('svg text').evaluateAll(es=>es.every(e=>!/^\s*(?:B|I):/.test(e.textContent)&&e.textContent.trim()!=='B')),'loop direction labels are not raw SVG text '+vp.name);
     await shot(vp.name+'-same-loop-feedback',false);
    }
    if(i===5&&vp.width>=1280){

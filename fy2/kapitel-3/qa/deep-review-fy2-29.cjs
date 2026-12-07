@@ -284,7 +284,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
       const figures=await page.locator(id+' svg').evaluateAll(e=>e.map(x=>x.getBoundingClientRect().width));
       test(figures.every(w=>w>=280),'each mobile coil projection uses actual reading width '+figures.join(','));
      }
-     const textSize=await page.locator(id+' svg text').first().evaluate(e=>{const t=e.getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.abs(t.a)});
+     const textSize=await page.locator(id+' svg text, '+id+' svg foreignObject div').first().evaluate(e=>{const t=(e instanceof SVGElement?e:e.closest('foreignObject')).getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.abs(t.a)});
      test(textSize>=13,'mobile essential SVG text is visibly at least 13 CSS pixels slide '+n+' measured '+textSize);
     }
     await screenshot(v.name+'-'+String(n).padStart(2,'0'));

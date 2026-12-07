@@ -335,8 +335,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
     if(vp.width===390){
      const view=await page.locator(id+' svg').getAttribute('viewBox');
      check(view===(n===6?'0 0 390 390':'0 0 390 360'),'mobile has OWN drawing rather than shrinking desktop SVG '+n);
-     const font=await page.locator(id+' svg text').first().evaluate(e=>{
-      const m=e.getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.sqrt(m.a*m.a+m.b*m.b);
+     const font=await page.locator(id+' svg text, '+id+' svg foreignObject div').first().evaluate(e=>{
+      const m=(e instanceof SVGElement?e:e.closest('foreignObject')).getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.sqrt(m.a*m.a+m.b*m.b);
      });
      check(font>=13,'real on-screen diagram label font at least 13px '+n+' got '+font);
     }
