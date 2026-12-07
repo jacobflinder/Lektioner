@@ -33,3 +33,35 @@ jobs:
           name: focus-pilot-${{ matrix.browser }}
           path: focus-qa/
           retention-days: 14
+
+  before-after:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FOCUS_BASELINE: 60569c5703a6a31d0e342e8669551a642a2f
+      FOCUS_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git fetch --no-tags --depth=1 origin "$FOCUS_BASELINE"
+          git worktree add --detach /tmp/focus-before "$FOCUS_BASELINE"
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/focus.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/focus-before >/tmp/focus-before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+      - run: node .github/qa/focus-before-after.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focus-before-after-${{ matrix.browser }}
+          path: focus-qa/
+          retention-days: 14
