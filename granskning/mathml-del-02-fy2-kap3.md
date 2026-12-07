@@ -4,10 +4,10 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 
 | Lektion | Status |
 |---|---|
-| elektriska-falt | #438 vidare rättad; head `0cb4de845ba3a375d44056add31131e7b1854307`, ny CI inväntas; visuell QA och restinventering kvar |
-| magnetism | #436 mergad och liveverifierad typografireparation; Chromium PR-QA godkänd, renderade skärmdumpar granskade; separat WebKit och slutlig restinventering kvar |
-| raknestuga | #437 mergad typografireparation, Chromium PR-QA godkänd, slutliga mobil/projektorbilder granskade och live godkänd; restinventering kvar |
-| strom-ger-magnetfalt | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
+| elektriska-falt | #438 aktiv; head `0cb4de845ba3a375d44056add31131e7b1854307`, CI 47757556266 pågår; senaste visuella kontroll kvar |
+| magnetism | #436 mergad; CI 47756171248, slutbilder inspekterade, live 47757055015 och 47757323310 godkända |
+| raknestuga | #437 mergad; CI 47756454807, slutbilder inspekterade, live 47757323310 godkänd; avgränsad efterkontroll av resterande symboler kvar |
+| strom-ger-magnetfalt | #439 delrättad; head `4373d96844e214a5ed9cb30560b6181cf3a70494`, CI 47757588461; statiska figurer, repetition och lärarstöd kvar |
 | spolar-och-solenoider | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | laddade-partiklar | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | jordens-magnetfalt | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
@@ -37,3 +37,8 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 
 - Live 47757323310 godkänd för exakt 88e27d9755fc98ad70191def57957657943cd34c: magnetism och räknestuga PASS 390/1280, 378 browserkontroller och 0 layoutvarningar. Postmerge kapitel-QA 47757323117 pågår.
 - #438 CI 47757128486 hittade fyra testassertioner (tid/energi/rörelse räknade ny inline som lösningsblock och ΔV som råtext). Head 0cb4de845ba3a375d44056add31131e7b1854307 rättar fulla potentialdefinitionen ΔV=V_slut−V_start till en sammanhängande MathML-rad, ΔE_k=|q|U till semantisk inline och bevarar kontrollen av samtliga block. Kontrollera ny PR-QA, faktiska skärmdumpar och resterande notation; ingen merge ännu.
+
+## Fortsättning – publicering verifierad och ny modellrättning
+- Live 47757323310 för exakt `88e27d9755fc98ad70191def57957657943cd34c` godkänd. Logg 146423548889: magnetism och raknestuga 390/1280 PASS, 531 filer, 189 lektioner, 378 browserkontroller, noll layoutvarningar. Faktiska fyra fullständigt öppnade stöd A/B-vyer från artefakt 16032069369 inspekterade; fältriktningen och B-värdet separerade, alla lösningsled läsbara. Postmerge 47757323117 pågår vid kontroll. #436 kapitelkörning avbröts av senare main-merge, inte testfel.
+- #439 Ström ger magnetfält, commit `4373d96844e214a5ed9cb30560b6181cf3a70494`: fyra reglagevärden native MathML; referensindex I₀/r₀/B₀, bråket B/B₀, numeriska jämförelser, dynamiska riktnings- och avståndsetiketter, absoluta skalans tal och enheter samt μ₀ i sammanfattningen korrigerade. Geometri, I/r-fysik, värden, timer och Socrative oförändrade. Regression kontrollerar faktiska noder och befintliga fysiska modellkontroller. CI 47757588461. Fortsätt med kvarvarande content.js (statiska SVG och inline), practice.js, lararstod.html. Inspektera mobil/projektor, särskilt kvotetiketters läge och skalans texter, innan merge.
+- #438 head `0cb4de845ba3a375d44056add31131e7b1854307`, CI 47757556266. Parallell MathML-körning uppdaterade grenen under arbetet; ingen överskrivning. Fortsätt från senaste head.
