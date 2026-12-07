@@ -58,10 +58,10 @@ fs.mkdirSync(out,{recursive:true});
     let item=items.nth(i);
     assert.equal(await item.evaluate(el=>el.open),false,'individual untouched formula stays hidden '+i);checks++;
     await item.locator('summary').click();
-    const expr=await item.locator('math').textContent();
+    const expr=await item.locator('math').first().textContent();
     for(const token of expected[i][1]){assert(expr.includes(token),'formula token '+token+' in '+expected[i][0]);checks++;}
     assert((await item.locator('summary').textContent()).includes(expected[i][0]),'correct demo topic '+i);checks++;
-    assert((await item.locator('math').isVisible()),'selected math visibly rendered '+i);checks++;
+    assert((await item.locator('math').first().isVisible()),'selected math visibly rendered '+i);checks++;
     await item.locator('summary').click();
     assert.equal(await item.evaluate(el=>el.open),false,'formula hides again '+i);checks++;
   }
