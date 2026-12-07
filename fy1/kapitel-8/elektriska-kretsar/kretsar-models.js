@@ -3,7 +3,7 @@
  * Modeller: idealt DC-batteri, ohmsk resistor med konstant temperatur och tråd av koppar.
  */
 (()=>{'use strict';
-const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
+const {convertMarkup,physical,M:EM,quantityNodes,V,O,N:EN,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
  const previous=window.Fy1Models?.attach;
  const e=1.602176634e-19;
  const fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -44,7 +44,7 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
   const nodes={};const controlsRoot=root.querySelector('.model-controls');
   for(const c of controls){const wrap=document.createElement('div');wrap.className='control';const lab=document.createElement('label');
    const inp=document.createElement('input');inp.type='range';inp.id=`k8-${c.key}`;inp.min=c.min;inp.max=c.max;inp.step=c.step;inp.value=c.value;
-   lab.htmlFor=inp.id;lab.append(document.createTextNode(c.label+' '));const val=document.createElement('b');lab.append(val);wrap.append(lab,inp);controlsRoot.append(wrap);
+   lab.htmlFor=inp.id;const name=document.createElement('span');name.innerHTML=controlLabel(c.label)+' ';lab.append(name);const val=document.createElement('b');lab.append(val);wrap.append(lab,inp);controlsRoot.append(wrap);
    inp.addEventListener('input',()=>{state[c.key]=Number(inp.value);exploring=true;render()});nodes[c.key]={inp,val,c};
   }
   if(opts.extra){const el=document.createElement('div');el.className='case-buttons';el.innerHTML=opts.extra.markup;controlsRoot.before(el);
@@ -55,7 +55,7 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
   function render(){for(const [k,v] of Object.entries(nodes))v.val.innerHTML=EM(quantityNodes((v.c.format?.(state[k])||fmt(state[k],v.c.decimals??1))+' '+v.c.unit));
    const v=paint(state,shown,shown||exploring);figure.innerHTML=v.art;
    result.innerHTML=shown?v.answer:'<strong>Förutsäg först.</strong> Kretsen och staplarna reagerar på dina val. Välj ”Visa resultat” för beräkningarna.';
-   cap.textContent=v.caption;show.textContent=shown?'Dölj resultat':'Visa resultat';
+   cap.innerHTML=modelProse(v.caption).replace('N följer Q eftersom e är konstant.',EM(V('N'))+' följer '+EM(V('Q'))+' eftersom '+EM(V('e'))+' är konstant.');show.textContent=shown?'Dölj resultat':'Visa resultat';
    for(const b of root.querySelectorAll('button[data-case]'))b.setAttribute('aria-pressed',String(Boolean(opts.extra.cases[b.dataset.case]&&Object.keys(opts.extra.cases[b.dataset.case]).every(k=>Math.abs(state[k]-opts.extra.cases[b.dataset.case][k])<.00001))));
   }
   show.onclick=()=>{shown=!shown;render()};function reset(){shown=false;exploring=false;Object.assign(state,initial);for(const [k,obj] of Object.entries(nodes))obj.inp.value=state[k];render()}
@@ -108,7 +108,7 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
     mathrow('<mi>N</mi><mo>≈</mo>'+sigma(N))+
    '</div>';
   return{art:svg(circuit+arrows+drift+nums+gauges,'En sluten krets där konventionell ström har samma riktning och storlek på alla sidor om resistorn. Fast linjär mätning av I, Q och E, oberoende av vald tid.',590,590),
-   answer:math+'<p>Antalet passerande elektroner under tiden är N=Q/e med e=1,602·10⁻¹⁹ C. Dubbla tiden med samma U/R ger dubbelt Q, E och N men oförändrad I.</p>',
+   answer:math+'<p>Antalet passerande elektroner under tiden är '+EM(V('N')+O('=')+frac(V('Q'),V('e')))+' med '+EM(V('e')+O('=')+EN('1,602')+O('·')+pow(EN(10),EN('−19'))+'<mspace width=".2em"/>'+U('C'))+'. Dubbla tiden med samma '+EM(frac(V('U'),V('R')))+' ger dubbelt '+EM(V('Q'))+', '+EM(V('E'))+' och '+EM(V('N'))+' men oförändrad '+EM(V('I'))+'.</p>',
    caption:'Tre absoluta, gemensamma skalor: I 0–5 A, Q 0–300 C och E 0–7000 J. Stapellängder följer numeriska värden utan normalisering. Strömpilarna visar ENBART konventionell riktning, inte uppmätt hastighet eller strömstyrka. Blå punkter i återledningen visar schematisk elektrondrift, motsatt konventionell ström. Hastigheten är illustrativ (inte uppmätt eller skalenlig); punkterna är inte enskilda räknade elektroner. N följer Q eftersom e är konstant.'};
  },{hint:'Förutsäg först hur Q, E och elektronantalet N ändras när tiden ändras. Strömmen är stationär.'})}
  function wire(root){return mount(root,[
@@ -134,7 +134,7 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
     mathrow('<mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>l</mi></mrow><mi>A</mi></mfrac>')+
     mathrow('<mi>R</mi><mo>=</mo>'+number(R,3)+munit('Ω'))+
     mathrow('<mfrac><mi>R</mi><msub><mi>R</mi><mi>A</mi></msub></mfrac><mo>=</mo>'+number(factor,2))+
-   '</div><p>Konstant kopparresistivitet ρ=0,018 Ω·mm²/m, utgångsfall A: Rₐ≈'+fmt(R0,3)+' Ω. Dubbla längden → 2R; dubbla diametern → R/4.</p>';
+   '</div><p>Konstant kopparresistivitet '+EM(V('ρ')+O('=')+EN('0,018')+'<mspace width=".2em"/>'+frac(U('Ω')+O('·')+pow(U('mm'),EN(2)),U('m')))+', utgångsfall A: '+EM(ES('R','a')+O('≈')+Q(fmt(R0,3),'Ω'))+'. Dubbla längden → '+EM(EN(2)+V('R'))+'; dubbla diametern → '+EM(frac(V('R'),EN(4)))+'.</p>';
   return{art:svg(wireSvg+bar+(shown?txt(295,460,'R/Rₐ = '+fmt(factor,2),17,'#17755d'):''),
     'Koppartrådens längd, tjocklek och tvärsnittsradie är exakt proportionella mot sina egna SI-skilda skalor.',590,480),
    answer,caption:'Exakt grafisk skalning: längd 18 SVG-enheter/m, diameter 30 SVG-enheter/mm (tvärsnittets radie 30·d). Den cirkulära ändytans ritade area ändras ∝d². Separat fast resistansmätare 0–12 Ω; alla värden för koppar vid konstant temperatur. Det är TVÅ olika rit-/enhetsskalor, inte en jämförelse mellan meter och millimeter.'};
@@ -195,11 +195,11 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
      recap.innerHTML=`<summary>Metodstöd vid behov · visa/dölj lektionens samband</summary>
        <p class="circuit-recap-instruction">Försök minnas själv först. Öppna när du behöver en ledtråd – utan facit till bokens uppgifter.</p>
        <div class="circuit-recap-grid">
-         <section><h3>Ohms lag</h3>${formula('<mi>I</mi><mo>=</mo><mfrac><mi>U</mi><mi>R</mi></mfrac>')}<p>För en ohmsk resistor med <i>R</i> större än noll och oförändrad temperatur.</p></section>
-         <section><h3>Laddning och energi</h3>${formula('<mi>Q</mi><mo>=</mo><mi>I</mi><mi>t</mi>')}${formula('<mi>E</mi><mo>=</mo><mi>U</mi><mi>Q</mi>')}<p><i>Q</i> = passerad laddningsmängd (C), <i>E</i> = överförd energi (J).</p></section>
+         <section><h3>Ohms lag</h3>${formula('<mi>I</mi><mo>=</mo><mfrac><mi>U</mi><mi>R</mi></mfrac>')}<p>För en ohmsk resistor med ${EM(V('R'))} större än noll och oförändrad temperatur.</p></section>
+         <section><h3>Laddning och energi</h3>${formula('<mi>Q</mi><mo>=</mo><mi>I</mi><mi>t</mi>')}${formula('<mi>E</mi><mo>=</mo><mi>U</mi><mi>Q</mi>')}<p>${EM(V('Q'))} = passerad laddningsmängd (${EM(U('C'))}), ${EM(V('E'))} = överförd energi (${EM(U('J'))}).</p></section>
          <section><h3>Förgrening</h3>${formula('<msub><mi>I</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub>')}<p>Den inkommande strömmen är summan av utgående strömmar.</p></section>
-         <section><h3>Trådresistans</h3>${formula('<mi>A</mi><mo>=</mo><mi>π</mi><msup><mrow><mo>(</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup>')}${formula('<mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>l</mi></mrow><mi>A</mi></mfrac>')}<p><i>d</i> = diameter; <i>ρ</i> = materialets resistivitet. Håll enheterna konsekventa.</p></section>
-         <section><h3>Elektronantal</h3>${mathrow('<mi>N</mi><mo>=</mo><mfrac><mi>Q</mi><mi>e</mi></mfrac>')}<p>Vid elektrontransport: <i>Q</i> är passerad laddningsmängds belopp och <i>e</i> elementarladdningens positiva belopp.</p></section>
+         <section><h3>Trådresistans</h3>${formula('<mi>A</mi><mo>=</mo><mi>π</mi><msup><mrow><mo>(</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup>')}${formula('<mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>l</mi></mrow><mi>A</mi></mfrac>')}<p>${EM(V('d'))} = diameter; ${EM(V('ρ'))} = materialets resistivitet. Håll enheterna konsekventa.</p></section>
+         <section><h3>Elektronantal</h3>${mathrow('<mi>N</mi><mo>=</mo><mfrac><mi>Q</mi><mi>e</mi></mfrac>')}<p>Vid elektrontransport: ${EM(V('Q'))} är passerad laddningsmängds belopp och ${EM(V('e'))} elementarladdningens positiva belopp.</p></section>
        </div>`;
      work.insertAdjacentElement('afterend',recap);
      document.getElementById('bild-7')?.addEventListener('lesson:reset',()=>{recap.open=false});

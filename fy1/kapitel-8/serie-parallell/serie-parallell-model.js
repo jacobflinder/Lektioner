@@ -1,7 +1,7 @@
 /* Fy1 8.3: serie/parallellt. Allt beräknas från samma tillstånd.
    Ingen lagring, elev-ID eller nätverksanrop. Modul påverkar bara 8.3. */
 (()=>{'use strict';
-const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
+const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
  const previous=window.Fy1Models?.attach;
  const fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
  const T=(x,y,s,z=18,c='#264c59',a='middle')=>`<text x="${x}" y="${y}" font-family="system-ui" font-size="${z}" font-weight="650" fill="${c}" text-anchor="${a}">${s}</text>`;
@@ -40,10 +40,10 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
 
  function series(root){
   const state={mode:'serie',U:12,R1:100,R2:200};let revealed=false,exploring=false;root.classList.add('circuit-model');
-  root.innerHTML='<div class="switch-group" role="group" aria-label="Välj koppling"><span>Välj koppling</span><button type="button" data-mode="serie" aria-pressed="true">Serie</button><button type="button" data-mode="parallell" aria-pressed="false">Parallellt</button></div><div class="drawing"></div><div class="model-controls"></div><div class="model-note">Förutsäg batteriström och grenströmmar. Ändra ett reglage eller koppling och följ staplarna direkt; visa sedan beräkningen.</div><div class="model-result" aria-live="polite"></div><div class="model-scales" aria-live="polite"></div><div class="model-button"><button type="button" class="reveal-model primary">Visa resultat</button><button type="button" class="reset-model">Återställ förutsägelsen</button></div><div class="compare-strip">Jämförelsen med en ensam R₁-resistor visas efter din förutsägelse.</div><p class="figcap"></p>';
+  root.innerHTML='<div class="switch-group" role="group" aria-label="Välj koppling"><span>Välj koppling</span><button type="button" data-mode="serie" aria-pressed="true">Serie</button><button type="button" data-mode="parallell" aria-pressed="false">Parallellt</button></div><div class="drawing"></div><div class="model-controls"></div><div class="model-note">Förutsäg batteriström och grenströmmar. Ändra ett reglage eller koppling och följ staplarna direkt; visa sedan beräkningen.</div><div class="model-result" aria-live="polite"></div><div class="model-scales" aria-live="polite"></div><div class="model-button"><button type="button" class="reveal-model primary">Visa resultat</button><button type="button" class="reset-model">Återställ förutsägelsen</button></div><div class="compare-strip"></div><p class="figcap"></p>';
   const ctrl=root.querySelector('.model-controls'),inputs={};
   for(const s of specs){const wrap=document.createElement('div');wrap.className='control';const label=document.createElement('label'),v=document.createElement('b'),input=document.createElement('input');
-    input.id='s83-'+s.key;input.type='range';input.min=s.min;input.max=s.max;input.step=s.step;input.value=s.value;label.htmlFor=input.id;label.append(document.createTextNode(s.label+' '),v);wrap.append(label,input);ctrl.append(wrap);inputs[s.key]={input,v,s};input.addEventListener('input',()=>{state[s.key]=Number(input.value);exploring=true;render()});
+    input.id='s83-'+s.key;input.type='range';input.min=s.min;input.max=s.max;input.step=s.step;input.value=s.value;label.htmlFor=input.id;const name=document.createElement('span');name.innerHTML=controlLabel(s.label)+' ';label.append(name,v);wrap.append(label,input);ctrl.append(wrap);inputs[s.key]={input,v,s};input.addEventListener('input',()=>{state[s.key]=Number(input.value);exploring=true;render()});
   }
   root.querySelector('.switch-group').addEventListener('click',ev=>{const b=ev.target.closest('button[data-mode]');if(!b)return;state.mode=b.dataset.mode;exploring=true;render()});
   const result=root.querySelector('.model-result'),measure=root.querySelector('.model-scales'),comparison=root.querySelector('.compare-strip'),picture=root.querySelector('.drawing'),reveal=root.querySelector('.reveal-model');
@@ -99,7 +99,7 @@ const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
    mathline(msub('U','1'),U1,'V',2),mathline(msub('U','2'),U2,'V',2)
   ].join('')+'</div><p>'+(serie?'Serie: samma ström i båda resistorerna; spänningsfallen summeras.':'Parallellt: samma spänning över båda grenarna; deras strömmar summeras.')+'</p>':'<strong>Förutsäg först.</strong> Förklara din hypotes med antalet strömvägar. Visa sedan resultatet.';
     measure.innerHTML=(revealed||exploring)?fixedScaleChart({eqR,Itot,I1,I2,U1,U2},revealed):'';
-    comparison.textContent=revealed?'Vid samma U och enbart R₁ skulle batteriströmmen vara '+fmt(U/R1,3)+' A. Jämför med nuvarande '+fmt(Itot,3)+' A.':'Jämförelsen med en ensam R₁-resistor visas efter din förutsägelse.';
+    comparison.innerHTML=revealed?'Vid samma '+EM(V('U'))+' och enbart '+EM(ES('R',1))+' skulle batteriströmmen vara '+EM(Q(fmt(U/R1,3),'A'))+'. Jämför med nuvarande '+EM(Q(fmt(Itot,3),'A'))+'.':'Jämförelsen med en ensam '+EM(ES('R',1))+'-resistor visas efter din förutsägelse.';
     reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
     root.querySelector('.figcap').textContent=serie?
       'Serie: samma ström i båda resistorerna; varje spänningsfall hör till en bestämd resistor. Summan av spänningsfallen är batterispänningen. Pilar visar konventionell riktning. Blå överlagring på ledningarna har bredd proportionell mot strömstyrkan på en gemensam fast skala; staplarna gör små strömmar lättare att jämföra.' :

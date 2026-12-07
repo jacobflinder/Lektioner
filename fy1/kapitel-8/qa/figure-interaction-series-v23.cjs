@@ -187,7 +187,7 @@ fs.mkdirSync(OUT,{recursive:true});
   await recap.locator('summary').click();
   check(await recap.evaluate(el=>el.open),'recap opens with keyboard/touch-capable native summary');
   check(await recap.locator(':scope > div > p').count()===4,'four relevant recap cards, no book answer key');
-  check(await recap.locator('math').count()===4,'four native MathML relations in work view');
+  check(await recap.locator('p > math:has(mo)').count()===4&&await recap.locator('p > span math').count()===1,'four native MathML relations in work view');
   await page.locator('#reset').click();
   check(!await recap.evaluate(el=>el.open),'reset closes voluntary recap');
   await recap.locator('summary').click();
