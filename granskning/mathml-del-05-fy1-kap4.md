@@ -15,6 +15,7 @@ Lärarbeslut 2026-12-07: gör del 5 medan del 3:s livekontroll körs; gå däref
 | Extra övning kraftkapitlet | Resultant, systemmassa, acceleration och snörkraft, dynamiska värden. Kodändrad. |
 | Hookes lag och gravitationslagen | Formler, exponenter, bråk, dynamiska fjädervärden, avstånd och gravitationskvot. Korrigerad grafetikett Δl (cm) i stället för t (s) efter del 4:s gemensamma grafändring. Kodändrad. |
 | Lutande plan | Komposanter, trigonometriska bråk, friktionstal, fulla lösningskedjor och modellfeedback. Kodändrad. |
-| Extra övning Newtons lagar, Kraftmoment och tyngdpunkt | Inventerade, rättning återstår. |
+| Extra övning Newtons lagar | Kraftlagen, tyngdkraft, rörelsesamband, area och dynamisk återkoppling. Kodändrad. |
+| Kraftmoment och tyngdpunkt | Momentarm, momentberäkning, jämvikt, fulla bråkled och dynamiska modellvärden. Kodändrad. |
 
-Befintliga matematiska värden, lösningssteg och metoder bevarade. Utökad QA i lesson-visa-fysik.cjs för renderade semantiska noder, tänketid och layout i fyra visningsbredder, skärmdumpar med öppnade steg. Återstående SVG, inline, reglage, tabeller, lärarstöd, visuell kontroll och faktisk publicering återstår; inga lektioner slutgodkända.
+Befintliga matematiska värden, lösningssteg och metoder bevarade. Utökad QA i lesson-visa-fysik.cjs för renderade semantiska noder, tänketid och layout i fyra visningsbredder, skärmdumpar med öppnade steg. 13/13 lektioner kodbearbetade i första rättningspasset. Återstående SVG, inline, reglage, tabeller, lärarstöd, visuell kontroll och faktisk publicering återstår; inga lektioner slutgodkända.

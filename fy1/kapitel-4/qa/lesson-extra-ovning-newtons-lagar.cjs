@@ -11,12 +11,13 @@ lesson({
     const shaded = model.locator('#practice-change');
     await model.getByRole('button',{name:'Visa förflyttningen'}).click();
     assert(await shaded.isHidden());
-    assert.match(await model.locator('output').innerText(), /4 m\/s.*32 m/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['8s','4ms','32m']);
     await select.selectOption('3');
     assert(await shaded.isHidden());
     await model.getByRole('button',{name:'Visa förflyttningen'}).click();
     assert(await shaded.isVisible());
-    assert.match(await model.locator('output').innerText(), /28 m\/s.*128 m/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['8s','28ms','32m+96m=128m']);
+    assert.equal(await model.locator('output math mfrac').count(),1);
     await shot('hastighet-och-area');
     await page.locator('#reset').click();
     assert(await shaded.isHidden());
