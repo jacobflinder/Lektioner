@@ -101,3 +101,8 @@ MathML-statusen i tabellen ovan är oförändrad. Ett andra granskningsspår fö
 ## Tillägg – obligatorisk före/efter-kontroll 2026-12-07
 
 Följ [innehållsjämförelsen](innehall-fore-efter.md) per lektion. Del 1–10 återkontrolleras mot respektive dokumenterade föreversion i samband med fokusuppföljningen; del 11–22 granskas före ny publicering. Befintlig MathML-status behålls, men tidigare gröna tester räknas inte automatiskt som bevis på den nya kontrollen. Redovisa saknade/ändrade/tillkomna innehållspunkter, före-/eftercommit och renderade bevis separat.
+
+
+## Fokusläge: pilot publicerad
+
+PR #464 mergad och Pages verifierat enligt [fokusregistret](fokuslage-register.md). Fem pilotlektioner passerade 40/40 funktion, 40/40 före/efter och 40/40 livefunktion; 218 kandidater kvar för fokus. Fortsätt del 11 med båda spåren och separat dokumentation av bevarat innehåll. Fysisk Spotlight 2 återstår. Pilotstatus ändrar inte tidigare MathML-status.

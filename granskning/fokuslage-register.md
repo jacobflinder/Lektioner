@@ -14,7 +14,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 1 | [fy2/kapitel-4/diffraktion/index.html](../fy2/kapitel-4/diffraktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/elektromagnetiska-vagor/index.html](../fy2/kapitel-4/elektromagnetiska-vagor/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/fotoelektrisk-effekt/index.html](../fy2/kapitel-4/fotoelektrisk-effekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 1 | [fy2/kapitel-4/interferens-spalt-gitter/index.html](../fy2/kapitel-4/interferens-spalt-gitter/index.html) | Mergad #464 | Pilot-QA PASS | Live väntar | Retroaktiv fokusgranskning ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
+| 1 | [fy2/kapitel-4/interferens-spalt-gitter/index.html](../fy2/kapitel-4/interferens-spalt-gitter/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Retroaktiv fokusgranskning ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
 | 1 | [fy2/kapitel-4/kvanttal-pauliprincipen/index.html](../fy2/kapitel-4/kvanttal-pauliprincipen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/partiklars-vagegenskaper/index.html](../fy2/kapitel-4/partiklars-vagegenskaper/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/raknestuga-v7-v8/index.html](../fy2/kapitel-4/raknestuga-v7-v8/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
@@ -92,7 +92,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 10 | [fy1/kapitel-9/karnreaktioner/index.html](../fy1/kapitel-9/karnreaktioner/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 10 | [fy1/kapitel-9/medicinska-metoder/index.html](../fy1/kapitel-9/medicinska-metoder/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 10 | [fy1/kapitel-9/standardmodellen/index.html](../fy1/kapitel-9/standardmodellen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 10 | [fy1/kapitel-9/straldoser/index.html](../fy1/kapitel-9/straldoser/index.html) | Mergad #464 | Pilot-QA PASS | Live väntar | Retroaktiv fokusgranskning ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
+| 10 | [fy1/kapitel-9/straldoser/index.html](../fy1/kapitel-9/straldoser/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Retroaktiv fokusgranskning ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
 | 10 | [fy1/kapitel-9/stralning-moter-materia/index.html](../fy1/kapitel-9/stralning-moter-materia/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 11 | [mato1c/kapitel-1/absolutbelopp/index.html](../mato1c/kapitel-1/absolutbelopp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/ekvationer-och-faktorisering/index.html](../mato1c/kapitel-1/ekvationer-och-faktorisering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -105,7 +105,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 11 | [mato1c/kapitel-1/kontinuerliga-funktioner/index.html](../mato1c/kapitel-1/kontinuerliga-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html](../mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/polynom-och-rakneregler/index.html](../mato1c/kapitel-1/polynom-och-rakneregler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 11 | [mato1c/kapitel-1/polynomfunktioner/index.html](../mato1c/kapitel-1/polynomfunktioner/index.html) | Mergad #464 | Pilot-QA PASS | Live väntar | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
+| 11 | [mato1c/kapitel-1/polynomfunktioner/index.html](../mato1c/kapitel-1/polynomfunktioner/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
 | 11 | [mato1c/kapitel-1/rationella-uttryck/index.html](../mato1c/kapitel-1/rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/repetition-infor-provet/index.html](../mato1c/kapitel-1/repetition-infor-provet/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/tangent-och-sekant/index.html](../mato1c/kapitel-1/tangent-och-sekant/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -147,7 +147,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 15 | [ma4/kapitel-1/additions-och-subtraktionsformler/index.html](../ma4/kapitel-1/additions-och-subtraktionsformler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/ekvationer-och-formler/index.html](../ma4/kapitel-1/ekvationer-och-formler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/enhetscirkeln-symmetrier/index.html](../ma4/kapitel-1/enhetscirkeln-symmetrier/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 15 | [ma4/kapitel-1/enhetscirkeln/index.html](../ma4/kapitel-1/enhetscirkeln/index.html) | Mergad #464 | Pilot-QA PASS | Live väntar | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
+| 15 | [ma4/kapitel-1/enhetscirkeln/index.html](../ma4/kapitel-1/enhetscirkeln/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
 | 15 | [ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html](../ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/forskjutna-kurvor/index.html](../ma4/kapitel-1/forskjutna-kurvor/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html](../ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -197,7 +197,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 19 | [ma5/kapitel-1/introduktion/index.html](../ma5/kapitel-1/introduktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/kombinationer/index.html](../ma5/kapitel-1/kombinationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html](../ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Mergad #464 | Pilot-QA PASS | Live väntar | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
+| 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
 | 19 | [ma5/kapitel-1/mangder-grundbegrepp/index.html](../ma5/kapitel-1/mangder-grundbegrepp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/mangdoperatorer/index.html](../ma5/kapitel-1/mangdoperatorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html](../ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -257,3 +257,8 @@ PR #464, head `ebd8b6a21b40aab20d42670e5ad9378a5d0b281f`: [pilot Chromium/WebKit
 ## Pilotgrind – godkänd före merge, 2026-12-07
 
 PR [#464](https://github.com/jacobflinder/Lektioner/pull/464) sammanslagen till `da1f92a1d0a44f75ec8777c1aa95d166fb993dcd`; testad head `214c47256163d3383f939b0e49ffd8b01af12f7d`. [CI 47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988): 40/40 funktion och 40/40 före/efter, 46 unika bilder, 368 bild-/viewport-/webbläsarjämförelser, 352 framklickningscykler. Föreversion `60569c5703a6a31d0e342e8669551a6429a42a2f`. Exakt källjämförelse: endast två fokusreferenser per lektions-HTML; inga befintliga innehållsberoenden ändrade. 80 skärmdumpar av startbilder (dim/all, två webbläsare, fyra storlekar) granskade visuellt. Sju övriga regressionstestkörningar för testad head godkända. Kvar: verifiering på faktiskt Pages, separat Spotlight 2-hårdvaruprov, och kompletterande tillstånd för respektive bredare lektionsrevision (lärar-/repetitionsläge, ytterligare modell-/grafikfall). Detta är inte en full ämnes-/MathML-revision av piloterna. Övriga 218 kandidater fortfarande ej fokusintegrerade. Inga ändringar av tidigare MathML-status.
+
+
+## Publicerad pilot – live PASS
+
+[Pages deploy 47920144569](https://github.com/jacobflinder/Lektioner/actions/runs/47920144569) och [47920515779](https://github.com/jacobflinder/Lektioner/actions/runs/47920515779) godkända. [Fokus live 47920516739](https://github.com/jacobflinder/Lektioner/actions/runs/47920516739) på `82e0200f62ebd4010a6724a38133d15d920797b1`: 7/7 byteexakta filer inklusive gemensam CSS/JS, 20/20 livefunktion i Chromium och 20/20 i WebKit. [Ordinarie live QA 47920146276](https://github.com/jacobflinder/Lektioner/actions/runs/47920146276): 533/533 filer, 189 lektioner, 378 browserkontroller, 0 layoutvarningar. Startbildspixlar jämförda i 80 före/efter-par (fokus AV och PÅ + Visa alla): utanför fokusknappen och dess skuggmarginal exakt lika i WebKit; i Chromium högst 4/255 kanalavvikelse på sammanlagt 782 pixlar över 40 jämförelser. Fem piloter publicerade och liveverifierade; 218 kandidater återstår. Pilotstatus gäller kontrollerade tillstånd; fysisk Spotlight 2 samt fördjupad kontroll av lärar-/repetitionsläge och fler modellfall kvarstår separat. Del 11 är nästa MathML- och fokusleverans; tidigare MathML-status oförändrad.
