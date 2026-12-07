@@ -53,7 +53,7 @@
     ['m₂ &gt; m₁',sub(m,'2')+o('&gt;')+sub(m,'1')],
     ['g = 9,82 N/kg',eq(g,qty('9,82','N/kg'))],['g ≈ 1,6 N/kg',g+o('≈')+qty('1,6','N/kg')],
     ['Fₓ = 5 N',eq(Fx,qty(5,'N'))],['F = 10 N',eq(F,qty(10,'N'))],
-    ['F sin α',F+u('sin')+alpha],['Δv/Δt',f(dV,dT)],
+    ['F sin α',F+u('sin')+alpha],['sin α',u('sin')+alpha],['cos α',u('cos')+alpha],['Δv/Δt',f(dV,dT)],['v/t',f(v('v'),v('t'))],
     ['Fₖ→ᵣ',sub(F,'k→r')],['Fᵣ→ₖ',sub(F,'r→k')],
     ['Fᵣₑₛ',Fres],['Fₙ',Fn],['Fₓ',Fx],['Fᵧ',Fy],['Fₛ',Fs],
     ['F₁',sub(F,'1')],['F₂',sub(F,'2')],['m₁',sub(m,'1')],['m₂',sub(m,'2')],
@@ -76,6 +76,27 @@
       ['Vinkeln α','Vinkeln '+stash(alpha)]
     ];
     for(const [literal,replacement] of words)text=text.replaceAll(literal,replacement);
+    // Remaining isolated variable symbols have been reviewed in the actual chapter prose.
+    text=text.replace(/(?<![\p{L}\d])(?:μ|α)(?![\p{L}\d])/gu,s=>stash(v(s)));
+    const variables=[
+      ['tyngdkraften mg','tyngdkraften '+stash(m+g)],['värdet på g','värdet på '+stash(g)],
+      ['fjäderkonstanten k','fjäderkonstanten '+stash(v('k'))],['totala kraft F','totala kraft '+stash(F)],
+      ['r är avståndet',stash(v('r'))+' är avståndet'],['där M är','där '+stash(v('M'))+' är'],
+      ['Vid ytan är r','Vid ytan är '+stash(v('r'))],['radie R','radie '+stash(v('R'))],
+      ['lös ut g','lös ut '+stash(g)],['Jämför g i','Jämför '+stash(g)+' i'],
+      ['så stort g','så stort '+stash(g)],['bestämma g vid','bestämma '+stash(g)+' vid'],
+      ['massa M','massa '+stash(v('M'))],['massa m','massa '+stash(m)],
+      ['Förkorta g.','Förkorta '+stash(g)+'.'],['momentarmen l','momentarmen '+stash(v('l'))],['Momentarmen l','Momentarmen '+stash(v('l'))],
+      ['från O till','från '+stash(v('O'))+' till'],['genom O','genom '+stash(v('O'))],
+      ['är r.','är '+stash(v('r'))+'.'],['använda r som','använda '+stash(v('r'))+' som'],
+      ['koefficienten framför t','koefficienten framför '+stash(v('t'))],
+      ['värde på v och t','värde på '+stash(v('v'))+' och '+stash(v('t'))],
+      ['värden på a med','värden på '+stash(a)+' med'],
+      ['markera x längs','markera '+stash(v('x'))+' längs'],['Rita in x längs','Rita in '+stash(v('x'))+' längs'],
+      ['och y vinkelrätt','och '+stash(v('y'))+' vinkelrätt'],
+      ['newton (N)','newton ('+stash(N)+')'],['i kg','i '+stash(kg)],['mäts i N','mäts i '+stash(N)],['moment i Nm','moment i '+stash(u('Nm'))]
+    ];
+    for(const [literal,replacement] of variables)text=text.replaceAll(literal,replacement);
     if(figure){
       const simple={'Fg':Fg,'FN':FN,'mg':m+g,'F':F,'a':a,'v':v('v'),'m':metre,'cm':cm,'l':v('l'),'r':v('r'),'R':v('R'),'2R':n(2)+v('R'),'α':alpha,'x':v('x'),'y':v('y'),'O':v('O'),'0':n(0),'1':n(1),'2':n(2),'3':n(3),'4':n(4),'0–3':n(0)+o('–')+n(3),'a (Kim)':a+o('(')+'<mtext>Kim</mtext>'+o(')'),'a (Robin)':a+o('(')+'<mtext>Robin</mtext>'+o(')')};
       if(simple[text])text=stash(simple[text]);

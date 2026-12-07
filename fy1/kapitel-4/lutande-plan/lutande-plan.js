@@ -143,7 +143,7 @@
         steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi><mo>−</mo><msub><mi>F</mi><mtext>fr</mtext></msub></mrow></math>. Positiv resultant ger ökande fart utför. Noll ger konstant hastighet. Negativ resultant bromsar klossen. En kloss som från början står still kan bli kvar med hjälp av vilofriktion.</p>']
       },
       {
-        title:'En planka som höjs 0,50 m',
+        title:'En planka som höjs en halv meter',
         label:'Genomarbetat exempel 4.32 a',
         body:`<p>Klossen ligger stilla. Utgå från måtten i figuren och rita kraftpilarna.</p>
           ${question('Beräkna sin α. Ange sedan vilket kraftbelopp som är lika stort som friktionen före insättning av tal.')}`,

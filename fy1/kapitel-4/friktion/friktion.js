@@ -103,7 +103,7 @@
         title:'Friktion före och under glidning',
         label:'Förutsäg och förklara',
         body:`<p>Friktion motverkar att två ytor glider i förhållande till varandra. Vilofriktionen anpassar sig upp till ett maxvärde. För glidning använder vi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>fr</mtext></msub><mo>=</mo><mi>μ</mi><msub><mi>F</mi><mtext>N</mtext></msub></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>μ</mi></mrow></math> är enhetslöst och beror på bland annat material och ytförhållanden.</p>
-          ${table(['Materialpar','Exempel på μ'],[['Is mot is','0,03'],['Skida mot snö','0,05'],['Trä mot trä','0,3'],['Gummi mot betong','0,8']])}
+          ${table(['Materialpar','Exempel på μ'],[['Is mot is',inline(n('0,03'))],['Skida mot snö',inline(n('0,05'))],['Trä mot trä',inline(n('0,3'))],['Gummi mot betong',inline(n('0,8'))]])}
           ${question('Rangordna glidfriktionen vid samma normalkraft. Förklara varför det kan krävas större kraft för att sätta en bokhylla i rörelse än för att hålla den i jämn rörelse.')}`,
         steps:['<p>Större μ ger större glidfriktion när normalkraften är densamma. Vilofriktionens maxvärde är ofta större än glidfriktionen. Värdena i tabellen är ungefärliga och kan bero på till exempel temperatur och fukt.</p>']
       },
