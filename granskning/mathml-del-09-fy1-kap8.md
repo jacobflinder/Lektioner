@@ -33,7 +33,7 @@ Riktad QA 47877619472: 6/6 jobb success. Verifierad faktisk MathML i 607 figuret
 | 8.5 Elektriska fält | 14 | 101 | 146833705890 | 16086013011 |
 | 8.6 Potential | 14 | 164 | 146833705641 | 16086765197 |
 
-Bred regression 47877619310 inväntas innan merge. JSON för fem lektionssidor exakt oförändrad mot #461; potentialens sju textfält ändrades endast genom semantisk omslutning av 15 HTML-indexuttryck. Modeller: endast renderingskod, inte beräknings- eller tillståndslogik. Självtestets källdata är oförändrade. Separat innehållsfråga #463 kvar.
+Bred regression 47877619310: success, jobb 146833703825. JSON för fem lektionssidor exakt oförändrad mot #461; potentialens sju textfält ändrades endast genom semantisk omslutning av 15 HTML-indexuttryck. Modeller: endast renderingskod, inte beräknings- eller tillståndslogik. Självtestets källdata är oförändrade. Separat innehållsfråga #463 kvar.
 
 ## Slutstatus
-#462 ännu ej verifierat färdigpublicerad. Uppdatera med exakt godkänd head, bildartefakter, merge, postmerge regression och live per lektion före slutgodkännande. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
+#462 mergad 2026-12-07 som `b9fc1952d926b16cdc3766abd9befdfa6e03dc0c` efter godkänd riktad och bred gren-QA. Git-träd `63700cbb93dc0b537e8ccc2fcf056a608b518e6d` är exakt identiskt i testad head och merge. Riktad postmerge 47881819874, bred postmerge 47881819840 och live 47881819925 pågår. Slutgodkännande inväntar live per lektion. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
