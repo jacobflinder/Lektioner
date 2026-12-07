@@ -2,6 +2,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
+// Regression: the shared helper must not rewrite a later chapter's content or heading.
+const vm=require('node:vm');
+const syncfs=require('node:fs');
+const scope={window:{Fy1Motion:{n:x=>String(x),v:x=>String(x),u:x=>String(x),o:x=>String(x),f:(a,b)=>a+'/'+b,sub:(a,b)=>a+b,p:(a,b)=>a+b,quantity:(a,b)=>a+b,inline:x=>x,publish:lesson=>lesson}}};
+vm.runInNewContext(syncfs.readFileSync(path.join(__dirname,'../kraftdiagram.js'),'utf8'),scope);
+const later={chapter:'Kapitel 5 · Energi och rörelsemängd',start:{body:'Oförändrad 50 N'}};
+assert.equal(scope.window.Fy1Force.publish(later),later);
 const base=(process.env.FY1_BASE_URL||'http://127.0.0.1:8123').replace(/\/?$/,'/');
 const output=path.join(process.env.FY1_SCREENSHOTS||'fy1-qa-screenshots','kapitel-4-visa-fysik');
 const lessons=[
@@ -109,6 +116,26 @@ async function checkModel(slug,number,page,slide,shot){
       await page.screenshot({path:path.join(output,viewport.width+'-'+slug+'-'+number+'-'+label+'.png'),fullPage:true});
      };
      await shot('start');await checkModel(slug,number,page,slide,shot);
+    }
+    {
+     const mathTags=await page.locator('.slide math').count();
+     assert(mathTags>0,slug+' MathML saknas');
+     assert.equal(await page.locator('.slide sub').count(),0,slug+' gamla HTML-index');
+     assert.equal(await page.locator('.slide math mi > *, .slide math mn > *, .slide math mo > *, .slide math mtext > *').count(),0,slug+' nästlad matematik i token');
+     if(['tyngdkraft-och-normalkraft','friktion','olika-krafter'].includes(slug))assert(await page.locator('.slide math msub').count()>0,slug+' semantiska index saknas');
+     if(['tyngdkraft-och-normalkraft','friktion','olika-krafter'].includes(slug))assert(await page.locator('.slide math mfrac').count()>0,slug+' semantiska bråk saknas');
+     if(slug==='olika-krafter')assert(await page.locator('.slide math msqrt').count()>0);
+     const count=await page.locator('#jump option').count();
+     for(let index=0;index<count;index++){
+      await page.locator('#jump').selectOption(String(index));
+      const steps=slide.locator('.step');
+      assert.equal(await slide.locator('.step.open').count(),0,slug+' facit synligt före klick');
+      for(let j=0;j<await steps.count();j++)await page.locator('#step').click();
+      const summary=slide.locator('#work-summary');
+      if(await summary.count()&&await summary.isVisible())await summary.locator('summary').click();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' MathML horisontell scroll bild '+(index+1));
+      if(viewport.width===390||viewport.width===1920)await page.screenshot({path:path.join(output,viewport.width+'-'+slug+'-'+(index+1)+'-mathml.png'),fullPage:true});
+     }
     }
     console.log('Visa fysik: '+slug+' '+viewport.width+' × '+viewport.height+' OK');
    }

@@ -14,11 +14,12 @@ lesson({
     const show = model.getByRole('button',{name:'Visa accelerationen och snörkraften'});
     await show.click();
     assert(await rope.isVisible());
-    assert.match(await model.locator('output').innerText(),/2 m\/s².*12 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['2ms2','12N']);
+    assert.equal(await model.locator('output math mfrac').count(),1);
     await select.selectOption('24');
     assert(await rope.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/2,8 m\/s².*14,4 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['2,8ms2','14,4N']);
     await shot('system-och-snorkraft');
     await page.locator('#reset').click();
     assert.equal(await select.inputValue(),'16');

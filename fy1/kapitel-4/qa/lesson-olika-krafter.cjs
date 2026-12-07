@@ -12,12 +12,14 @@ lesson({
     assert(await normal.isHidden());
     await model.getByRole('button', {name:'Visa kraftpilarna'}).click();
     assert(await normal.isVisible());
-    assert.match(await model.locator('output').innerText(), /Fjäderkraft 20 N.*Normalkraft 10 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['30N','20N','10N']);
+    assert.equal(await model.locator('#spring-value math').textContent(),'20N');
     await shot('klossens-krafter');
     await slider.fill('30');
     assert(await normal.isHidden());
     assert(await spring.isVisible());
-    assert.match(await model.locator('output').innerText(), /Normalkraft 0 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['30N','30N','0N']);
+    assert.equal(await model.locator('#spring-value math').textContent(),'30N');
     await slider.fill('0');
     assert(await spring.isHidden());
     assert(await normal.isVisible());

@@ -14,7 +14,10 @@ lesson({
     await model.getByRole('button',{name:'Visa de två krafterna'}).click();
     assert(await kim.isVisible());
     assert(await robin.isVisible());
-    assert.match(await model.locator('output').innerText(), /60 N.*1 m\/s² åt vänster.*0,5 m\/s² åt höger/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['60N','1ms2','0,5ms2']);
+    assert.equal(await model.locator('output math mfrac').count(),2);
+    assert.equal(await model.locator('output math msup').count(),2);
+    assert.equal(await model.locator('#pair-mass-label math').textContent(),'120kg');
     const dx = async arrow => {
       const line = arrow.locator('line');
       return Number(await line.getAttribute('x2')) - Number(await line.getAttribute('x1'));

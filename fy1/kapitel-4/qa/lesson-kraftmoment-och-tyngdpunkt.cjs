@@ -10,14 +10,17 @@ lesson({
     const show = model.getByRole('button',{name:'Visa momentarmen'});
     assert(await arm.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/0,3 m.*3 Nm medurs/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['0,3m','3Nm']);
+    assert.match(await model.locator('output').innerText(),/medurs/);
     await model.locator('#moment-distance').selectOption('0.6');
     assert(await arm.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/0,6 m.*6 Nm medurs/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['0,6m','6Nm']);
+    assert.match(await model.locator('output').innerText(),/medurs/);
     await model.locator('#moment-angle').selectOption('30');
     await show.click();
-    assert.match(await model.locator('output').innerText(),/0,3 m.*3 Nm medurs/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['0,3m','3Nm']);
+    assert.match(await model.locator('output').innerText(),/medurs/);
     const dot = await arm.evaluate(el=>{
       const points=el.getAttribute('d').match(/[-\d.]+/g).map(Number);
       const force=el.closest('svg').querySelector('#moment-demo-main line');
@@ -29,13 +32,13 @@ lesson({
     await model.locator('#moment-angle').selectOption('0');
     await show.click();
     assert(await arm.isHidden());
-    assert.match(await model.locator('output').innerText(),/0 m.*0 Nm/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['0m','0Nm']);
     await go(4);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/0,48 kg/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('0,48kg'))&&nodes.some(m=>m.querySelector('mfrac'))));
     await go(5);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/240 N/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('240N'))&&nodes.some(m=>m.querySelector('mfrac'))));
 
     const lessonUrl=page.url(), plan=new URL('../../planering/#v2026-20',lessonUrl).href;
     await page.goto(plan);

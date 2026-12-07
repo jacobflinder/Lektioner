@@ -11,14 +11,18 @@ lesson({
     const show = model.getByRole('button', { name: 'Visa resultant och acceleration' });
     await show.click();
     assert(await model.locator('#crate-result').isHidden());
-    assert.match(await model.locator('output').innerText(), /50 − 50 = 0 N/);
+    assert.equal(await model.locator('output math').first().textContent(),'Fres=50−50=0N');
+    assert.equal(await model.locator('output math msub').count(),1);
     for (const [value, net, acceleration] of [['sliding50', 50, '1'], ['sliding100', 100, '2'], ['sliding150', 150, '3'], ['loaded', 106, '0,82']]) {
       await select.selectOption(value);
       assert(await model.locator('#crate-result').isHidden());
       await show.click();
       assert(await model.locator('#crate-result').isVisible());
-      assert((await model.locator('output').innerText()).includes('= ' + net + ' N'));
-      assert((await model.locator('output').innerText()).endsWith(acceleration + ' m/s².'));
+      assert((await model.locator('output math').first().textContent()).endsWith('='+net+'N'));
+      const answer=model.locator('output math').last();
+      assert((await answer.textContent()).endsWith(acceleration+'ms2'));
+      assert.equal(await answer.locator('mfrac').count(),2);
+      assert.equal(await answer.locator('msup').count(),1);
     }
     await shot('lastad-lada');
     await go(6);

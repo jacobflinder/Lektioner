@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const { question, picture, diagram, rect, publish, decimal } = window.Fy1Force;
+  const {inline, quantity, u} = window.Fy1Force;
+  const forceValue = value => inline(quantity(decimal(value),u('N')));
   const block = diagram({
     id: 'spring-block', title: 'Kloss på bord som dras lodrätt av en fjäder',
     backdrop: `<path d="M75 143H321 M198 87v-8l-10-5 20-6-20-6 20-6-20-6 10-5v-8" fill="none" stroke="#69868e" stroke-width="2.5"/>
@@ -13,7 +15,7 @@
     ]
   });
   const model = `<div class="panel chapter-model" id="spring-lab">${block}
-    <label for="spring-pull">Fjäderkraft <span id="spring-value">20</span> N uppåt</label>
+    <label for="spring-pull">Fjäderkraft <span id="spring-value"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math></span> uppåt</label>
     <input type="range" id="spring-pull" min="0" max="30" value="20" step="5">
     <button type="button" class="primary" aria-expanded="false">Visa kraftpilarna</button>
     <output aria-live="polite"></output>
@@ -58,11 +60,11 @@
         if (name === 'normal') caption.setAttribute('y', tip + 4);
         if (name === 'spring') caption.setAttribute('y', Math.max(23, tip + 2));
       }
-      panel.querySelector('#spring-value').textContent = decimal(pull);
+      panel.querySelector('#spring-value').innerHTML = forceValue(pull);
       range.setAttribute('aria-valuetext', pull + ' newton');
       button.setAttribute('aria-expanded', shown);
       button.textContent = shown ? 'Dölj kraftpilarna' : 'Visa kraftpilarna';
-      output.textContent = shown ? `Tyngdkraft 30 N nedåt. Fjäderkraft ${pull} N uppåt. Normalkraft ${normalForce} N uppåt.` : '';
+      output.innerHTML = shown ? `Tyngdkraft ${forceValue(30)} nedåt. Fjäderkraft ${forceValue(pull)} uppåt. Normalkraft ${forceValue(normalForce)} uppåt.` : '';
     }
     range.addEventListener('input', update);
     button.addEventListener('click', () => { shown = !shown; update(); });
@@ -149,7 +151,7 @@
         body: `<p>De tre krafterna visas i figuren. Rita först de horisontella och vertikala komposanterna av resultanten.</p>
           ${question('Bestäm resultantens storlek och riktning. Rita din triangel innan du använder Pythagoras eller trigonometri.')}`,
         side: plane,
-        steps: ['<p>Fᵣₑₛ,ₓ = 50 kN. Fᵣₑₛ,ᵧ = 80 − 100 = −20 kN. Pythagoras ger √(50² + 20²) ≈ 54 kN. Vinkeln arctan(20/50) ≈ 22° nedåt från horisontalen åt höger.</p>']
+        steps: ['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res,x</mtext></msub><mo>=</mo><mn>50</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kN</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res,y</mtext></msub><mo>=</mo><mn>80</mn><mo>−</mo><mn>100</mn><mo>=</mo><mo>−</mo><mn>20</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kN</mi></mrow></math>. Pythagoras ger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msup><mrow><mn>50</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>20</mn></mrow><mn>2</mn></msup></mrow></msqrt><mo>≈</mo><mn>54</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kN</mi></mrow></math>. Vinkeln <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">arctan</mi><mo>(</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>50</mn></mrow></mfrac><mo>)</mo><mo>≈</mo><mn>22</mn><mo>°</mo></mrow></math> nedåt från horisontalen åt höger.</p>']
       }
     ],
     book: {

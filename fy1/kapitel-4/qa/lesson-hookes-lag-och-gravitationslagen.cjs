@@ -11,13 +11,16 @@ lesson({
     const show = hooke.getByRole('button',{name:'Visa förlängningen'});
     assert(await point.isHidden());
     await show.click();
-    assert.match(await hooke.locator('output').innerText(),/4 cm.*50 N\/m/);
+    assert.deepEqual(await hooke.locator('output math').allTextContents(),['Δl=Fk=4cm','50Nm']);
+    assert.equal(await hooke.locator('[data-graph-math="x-axis"] math').textContent(),'Δl(cm)');
+    assert.equal(await hooke.locator('[data-graph-math="y-axis"] math').textContent(),'F(N)');
+    assert.equal(await hooke.locator('#hooke-force-label math').textContent(),'2N');
     const first = Number(await point.getAttribute('cx'));
     await hooke.getByRole('combobox').selectOption('100');
     assert(await point.isHidden());
     await show.click();
     assert(Number(await point.getAttribute('cx')) < first);
-    assert.match(await hooke.locator('output').innerText(),/2 cm.*100 N\/m/);
+    assert.deepEqual(await hooke.locator('output math').allTextContents(),['Δl=Fk=2cm','100Nm']);
     await shot('fjadermodell');
     await go(5);
     const model = slide.locator('#gravity-model'), arrow = model.locator('#grav-bodies-left-force');
@@ -31,7 +34,8 @@ lesson({
     assert(await arrow.isHidden());
     await showForces.click();
     assert.equal(await width(),atOne/4);
-    assert.match(await model.locator('output').innerText(),/1\/4/);
+    assert.deepEqual(await model.locator('output mfrac mn').allTextContents(),['1','4']);
+    assert.equal(await model.locator('#grav-distance-label math').textContent(),'2m');
     await shot('gravitation-dubbelt-avstand');
     await page.locator('#reset').click();
     assert(await arrow.isHidden());

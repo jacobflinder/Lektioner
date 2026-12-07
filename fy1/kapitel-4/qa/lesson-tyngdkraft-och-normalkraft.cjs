@@ -45,11 +45,11 @@ lesson({
     assert.match(await slide.innerText(),/403\. Krafter i vardagen.*SOC-39702713/s);
     await go(5);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/2,0 N/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('2,0N')&&m.querySelector('mfrac')&&m.querySelector('msub'))));
     await go(6);
     await page.locator('#step').click();
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(),/0,98 N/);
+    assert(await slide.locator('.step.open').last().locator('math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('0,98N')&&m.querySelector('mfrac')&&m.querySelector('msub'))));
 
     const lessonUrl = page.url();
     const plan = new URL('../../planering/#v2026-16',lessonUrl).href;

@@ -14,12 +14,14 @@ lesson({
     assert(await y.isHidden());
     await show.click();
     assert(await y.isVisible());
-    assert.match(await model.locator('output').innerText(),/1,53 N.*1,29 N.*13,44 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['1,53N','1,29N','13,44N']);
+    assert.equal(await model.locator('#sled-pull-label math').textContent(),'40°');
     await shot('snett-drag-med-komposanter');
     await model.getByRole('slider').fill('0');
     await show.click();
     assert(await y.isHidden());
-    assert.match(await model.locator('output').innerText(),/2 N.*0 N.*14,73 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['2N','0N','14,73N']);
+    assert.equal(await model.locator('#sled-pull-label math').textContent(),'0°');
     await page.locator('#reset').click();
     assert.equal(await model.getByRole('slider').inputValue(),'40');
     for(let i=0;i<3;i++) await page.locator('#step').click();
