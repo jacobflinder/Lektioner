@@ -1,0 +1,12 @@
+# Del 5 – Fy1 kapitel 4: MathML
+
+Lärarbeslut 2026-12-07: gör del 5 medan del 3:s livekontroll körs; gå därefter tillbaka till del 1–4. Baslinje befintliga källgranskade lektioner på main 9ba373f33c0ed2c51ccd14670c87148957def026; ingen ny originalgranskning. Inventering 13/13 JS-filer från #404. Ren typografireparation.
+
+| Lektion | Status |
+|---|---|
+| Tyngdkraft och normalkraft | Semantiska index, ekvationer, acceleration och bråk i facit och arbetsvy. Kodändrad, QA ej körd. |
+| Friktion | Index, bråk, vinkelreglage och dynamisk återkoppling. Kodändrad, QA ej körd. |
+| Olika krafter | Resultantens komponenter, rot, arctan-bråk, reglage/feedback. Kodändrad, QA ej körd. |
+| Newtons första/andra/tredje lag, Vagn och vikt, Extra övning Newtons lagar, PhET, Hookes lag och gravitationslagen, Lutande plan, Kraftmoment och tyngdpunkt, Extra övning kraftkapitlet | Inventerade, rättning återstår. |
+
+Befintliga matematiska värden, lösningssteg och metoder bevarade. Utökad QA i lesson-visa-fysik.cjs för renderade semantiska noder, tänketid och layout i fyra visningsbredder, skärmdumpar med öppnade steg. Återstående SVG, inline, reglage, tabeller, lärarstöd, visuell kontroll och faktisk publicering återstår; inga lektioner slutgodkända.

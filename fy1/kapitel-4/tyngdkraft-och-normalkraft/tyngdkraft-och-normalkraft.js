@@ -75,7 +75,7 @@
         text:'Beräkna tyngdkraften och skilja den från föremålets massa.',
         exercises:'433–440 och 445.',
         check:'Hur stor är tyngdkraften på ett föremål med massan 5,0 kg nära jordytan?',
-        answer:'<p>F<sub>g</sub> = mg = 5,0 kg · 9,82 N/kg ≈ 49 N, riktad nedåt.</p>'
+        answer:'<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>g</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>5,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi><mo>·</mo><mn>9,82</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">N</mi></mrow><mrow><mi mathvariant="normal">kg</mi></mrow></mfrac><mo>≈</mo><mn>49</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>, riktad nedåt.</p>'
       },
       {
         text:'Rita normalkraften på rätt föremål och skilja kraftjämvikt från ett kraftpar.',
@@ -87,7 +87,7 @@
         text:'Använda Newtons lagar för att bestämma en stöd- eller snörkraft.',
         exercises:'439–440 och 442–447. Originalexemplet med bilarna.',
         check:'En väska har tyngdkraften 100 N och dras lodrätt uppåt med 30 N medan den står kvar i vila. Vilken normalkraft verkar?',
-        answer:'<p>F<sub>N</sub> + 30 N − 100 N = 0. Normalkraften är 70 N uppåt.</p>'
+        answer:'<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>N</mtext></msub><mo>+</mo><mn>30</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi><mo>−</mo><mn>100</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi><mo>=</mo><mn>0</mn></mrow></math>. Normalkraften är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> uppåt.</p>'
       }
     ],
     start:{
@@ -101,9 +101,9 @@
         title:'Massa och tyngdkraft',
         label:'Förutsäg och beräkna',
         side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-two-masses\" viewBox=\"0 0 396 130\" role=\"img\" aria-label=\"Två föremål av olika massa släpps från samma höjd\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M25 36L370 36\" stroke=\"#173b48\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"5 4\"/><circle cx=\"114\" cy=\"53\" r=\"13\" fill=\"#dbe6e8\" stroke=\"#173b48\" stroke-width=\"1.5\"/><circle cx=\"282\" cy=\"53\" r=\"13\" fill=\"#9eb3bd\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"114\" y=\"91\" text-anchor=\"middle\">m₁</text><text x=\"282\" y=\"91\" text-anchor=\"middle\">m₂ &gt; m₁</text><text x=\"198\" y=\"118\" text-anchor=\"middle\">Samma starthöjd</text></g></svg><figcaption>Rita tyngdkraften på båda och jämför accelerationerna när luftmotståndet försummas.</figcaption></figure>",
-        body:`<p>Tyngdkraften pekar lodrätt nedåt nära jordytan. Vi ritar den från masscentrum. Tyngdkraftens belopp är F<sub>g</sub> = mg. g ≈ 9,82 m/s² = 9,82 N/kg här på jorden och ungefär 1,6 N/kg på månen.</p>
+        body:`<p>Tyngdkraften pekar lodrätt nedåt nära jordytan. Vi ritar den från masscentrum. Tyngdkraftens belopp är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>g</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>≈</mo><mn>9,82</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>9,82</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">N</mi></mrow><mrow><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math> här på jorden och ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,6</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">N</mi></mrow><mrow><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math> på månen.</p>
           ${question('Två föremål med olika massor faller fritt. Vilket påverkas av störst tyngdkraft och vilket får störst acceleration? Förklara med kraftlagen.')}`,
-        steps:['<p>Föremålet med större massa har större tyngdkraft. När luftmotståndet försummas blir ändå a = F<sub>g</sub>/m = mg/m = g för båda.</p>']
+        steps:['<p>Föremålet med större massa har större tyngdkraft. När luftmotståndet försummas blir ändå <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mtext>g</mtext></msub></mrow><mrow><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo>=</mo><mi>g</mi></mrow></math> för båda.</p>']
       },
       {
         title:'Välj föremålet först',
@@ -125,7 +125,7 @@
         body:`<p>Bilarna väger 200 g vardera. Bilen på bordet hålls fast. Välj den hängande bilen som system och uppåt som positiv riktning.</p>
           ${question('Rita dess två krafter och bestäm kraften i snöret med tröghetslagen.')}`,
         side:carPair,
-        steps:['<p>För den hängande bilen gäller F<sub>res</sub> = F<sub>s</sub> − mg = 0.</p><p>Lägg till mg på båda sidor: F<sub>s</sub> = mg = 0,200 kg · 9,82 m/s² ≈ 2,0 N.</p>']
+        steps:['<p>För den hängande bilen gäller <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><msub><mi>F</mi><mtext>s</mtext></msub><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>0</mn></mrow></math>.</p><p>Lägg till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi></mrow></math> på båda sidor: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>0,200</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi><mo>·</mo><mn>9,82</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mn>2,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>.</p>']
       },
       {
         title:'När bilarna släpps',
@@ -133,8 +133,8 @@
         body:`<p>Välj åt höger för bilen på bordet och nedåt för den hängande bilen. Tråden håller ihop rörelsen så att accelerationerna har samma belopp. I idealmodellen har spännkraften samma belopp längs tråden.</p>
           ${question('Skriv Newtons andra lag för varje bil. Sätt in uttrycket för ma från bilen på bordet i ekvationen för den hängande bilen. Hur ändras snörkraften?')}`,
         side:carPair,
-        steps:['<p>På bordet: F<sub>s</sub> = ma. För den hängande bilen: mg − F<sub>s</sub> = ma.</p>',
-          '<p>Sätt in ma = F<sub>s</sub>: mg − F<sub>s</sub> = F<sub>s</sub>. Alltså mg = 2F<sub>s</sub>.</p><p>F<sub>s</sub> = mg/2 ≈ 0,98 N. Spännkraften blir hälften av vad den var när bilen hölls fast.</p>']
+        steps:['<p>På bordet: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><mi>m</mi><mi>a</mi></mrow></math>. För den hängande bilen: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mo>−</mo><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><mi>m</mi><mi>a</mi></mrow></math>.</p>',
+          '<p>Sätt in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>a</mi><mo>=</mo><msub><mi>F</mi><mtext>s</mtext></msub></mrow></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mo>−</mo><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><msub><mi>F</mi><mtext>s</mtext></msub></mrow></math>. Alltså <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mo>=</mo><mn>2</mn><msub><mi>F</mi><mtext>s</mtext></msub></mrow></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>0,98</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Spännkraften blir hälften av vad den var när bilen hölls fast.</p>']
       },
       {
         title:'Hur mycket visar vågen?',
@@ -142,13 +142,13 @@
         side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-elevator\" viewBox=\"0 0 396 189\" role=\"img\" aria-label=\"En person står på en våg i en hiss som rör sig uppåt men bromsar\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"78\" y=\"20\" width=\"232\" height=\"133\" rx=\"3\" fill=\"#edf5f6\" stroke=\"#173b48\" stroke-width=\"1.5\"/><circle cx=\"194\" cy=\"50\" r=\"12\" fill=\"#eacbb3\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M194 62v37m-17-24 17-11 17 11m-17 24-15 22m15-22 15 22\" stroke=\"#173b48\" stroke-width=\"4\" fill=\"none\"/><rect x=\"163\" y=\"125\" width=\"62\" height=\"17\" rx=\"3\" fill=\"#b8cbd0\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"186\" y=\"128\" width=\"15\" height=\"7\" rx=\"3\" fill=\"white\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M43 112L43 37 M46.97504110274989 43.942553437421196L43 37L39.02495889725011 43.942553437421196\" stroke=\"#08788b\" stroke-width=\"3\" fill=\"none\"/><text x=\"26\" y=\"25\" >v</text><text x=\"333\" y=\"66\" >Hissen</text><text x=\"333\" y=\"85\" >bromsar</text><text x=\"198\" y=\"177\" text-anchor=\"middle\">Vågen</text></g></svg><figcaption>Hastigheten pekar uppåt. Rita själv acceleration och krafter på personen.</figcaption></figure>",
         body:`<p>Vågen under en person visar en avläsning som bygger på personens kontaktkraft på vågen. Den är lika stor som vågens normalkraft på personen.</p>
           ${question('En hiss åker uppåt och bromsar. Är normalkraften större, lika stor eller mindre än tyngdkraften? Förutsäg själv och jämför sedan era pilar i par.')}`,
-        steps:['<p>Hissen accelererar nedåt när den bromsar på väg upp. Då är F<sub>N</sub> − mg &lt; 0 med uppåt som plus, så vågens normalkraft och avläsning minskar.</p>']
+        steps:['<p>Hissen accelererar nedåt när den bromsar på väg upp. Då är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>N</mtext></msub><mo>−</mo><mi>m</mi><mi>g</mi><mo>&lt;</mo><mn>0</mn></mrow></math> med uppåt som plus, så vågens normalkraft och avläsning minskar.</p>']
       }
     ],
     book:{
       exercisePages:'s. 113 och 117–118',
       body:'<p>Läs s. 109–118 och gör <strong>alla uppgifter 433–440 och 441–447</strong> på s. 113 och 117–118. Markera 441 a–b om du gjorde dem under genomgången och slutför övriga delar. Gör klart resten hemma.</p><p>Till nästa pass behöver du dator och laddare. Repetera vid behov med <a href="https://youtu.be/lbOyl3CwZhM">Tyngdkraft och normalkraft</a>.</p>',
-      summary:[[2,'Tyngdkraften är F<sub>g</sub> = mg och verkar nedåt.'],[3,'Normalkraften är vinkelrät mot stödytan.'],[4,'Kraft och motkraft verkar på olika föremål.'],[7,'Normalkraften kan ändras även när massan och tyngdkraften är konstanta.']]
+      summary:[[2,'Tyngdkraften är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>g</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math> och verkar nedåt.'],[3,'Normalkraften är vinkelrät mot stödytan.'],[4,'Kraft och motkraft verkar på olika föremål.'],[7,'Normalkraften kan ändras även när massan och tyngdkraften är konstanta.']]
     },
     connect
   });
