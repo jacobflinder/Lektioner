@@ -125,7 +125,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
    const arr=vector(await line('#earth-components svg path[stroke="#293c53"]'));
    test(arr!==null&&close(arr[2]-arr[0],4.1*expectedH,.05)&&close(arr[3]-arr[1],4.1*expectedV,.05),'real SVG components plotted with fixed 4.1 px/μT scale '+B+'/'+i);
    if(i===0||i===90){
-    const t=await page.locator('#earth-components svg').textContent();
+    const t=(await page.locator('#earth-components svg [data-physics-label]').evaluateAll(es=>es.map(e=>e.dataset.physicsLabel))).join(' ');
     test(t.includes(i===0?'Bᵥ = 0':'Bₕ = 0'),'special 0/90 degree component limit is explicitly labelled '+i);
    }else{
     test(await page.locator('#earth-components svg [data-inclination-arc]').count()===1,'i angle drawn on actual vector triangle '+B+'/'+i);
@@ -162,11 +162,11 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
     const alpha=Math.atan2(b,Bh);
     test(!!m&&Number(m[0])===(b>0?1:0)&&close(Number(m[1]),320+49*Math.sin(alpha),.002)&&close(Number(m[2]),207-49*Math.cos(alpha),.002),'SVG arc is the actual signed alpha between magnetic north and resultant for '+b);
    }
-   const lab=await page.locator('#earth-compass svg text').filter({hasText:'Bres'}).first().evaluate(e=>({x:Number(e.getAttribute('x')),y:Number(e.getAttribute('y'))}));
+   const lab=await page.locator('#earth-compass svg [data-physics-label^="Bres"]').first().evaluate(e=>({x:Number(e.getAttribute('x')),y:Number(e.dataset.baseline)}));
    if(b===0){
-    const zerotext=await page.locator('#earth-compass svg').textContent();
+    const zerotext=(await page.locator('#earth-compass svg [data-physics-label]').evaluateAll(es=>es.map(e=>e.dataset.physicsLabel))).join(' ');
     test(zerotext.includes('Bres = Bₕ'),'when vectors coincide at zero coil, equality is written instead of overlapping labels');
-    const boxes=await page.locator('#earth-compass svg text').evaluateAll(es=>es.filter(e=>e.textContent==='Bₕ'||e.textContent==='Bres = Bₕ'||e.textContent==='α = 0°').map(e=>{const z=e.getBBox();return {label:e.textContent,x:z.x,y:z.y,right:z.x+z.width,bottom:z.y+z.height}}));
+    const boxes=await page.locator('#earth-compass svg [data-physics-label]').evaluateAll(es=>es.filter(e=>['Bₕ','Bres = Bₕ','α = 0°'].includes(e.dataset.physicsLabel)).map(e=>{const z=e.firstElementChild.getBoundingClientRect();return {label:e.dataset.physicsLabel,x:z.left,y:z.top,right:z.right,bottom:z.bottom}}));
     test(boxes.length===3&&boxes.every((p,i)=>boxes.slice(i+1).every(q=>p.right<=q.x||q.right<=p.x||p.bottom<=q.y||q.bottom<=p.y)),'no overlapping Bh, Bres=Bh and alpha=0 label bounding boxes');
    }else test(Math.abs(lab.x-(320+3*b))<90&&Math.abs(lab.y-(207-3*Bh))<30,'label Bres follows actual vector TIP '+b);
    const resultant=vector(await line('#earth-compass svg path[stroke="#263e52"]'));
@@ -214,7 +214,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   await go(10);test(await page.locator('#earth-example-reverse svg path[fill="#cf453b"]').count()===0,'slide 12 prediction is not visually answered');
   test(await page.locator('#earth-example-reverse svg [data-unknown-Bh]').count()===1,'the unknown horizontal component is actually UNKNOWN in question rendering');
   test(await page.locator('#earth-example-reverse svg path[stroke="#263e52"]').count()===0,'no prematurely determined resultant vector leaks Bh=18');
-  test((await page.locator('#earth-example-reverse svg').textContent()).includes('Bₕ = ?'),'unknown shown as a question mark instead of solution-sized vector');
+  test((await page.locator('#earth-example-reverse svg [data-physics-label="Bₕ = ?"] math').count())===1,'unknown shown as a question mark instead of solution-sized vector');
   const reverseMath=(await sc().locator('math:visible').allTextContents()).map(s=>s.replace(/\s/g,''));test(['18μT','45°','60°'].every(s=>reverseMath.includes(s)),'original reverse givens kept in MathML');
   test(!reverseMath.some(s=>s.includes('36μT'))&&!(await sc().innerText()).replace(/\s/g,'').includes('36μT'),'reverse conclusion not prematurely exposed');
   // 13: B_h from tan alpha, B from cos i; two staged answers and delayed figure.
@@ -294,7 +294,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   await go(6);
   for(const inc of [0,1,45,89,90]){
    await set('earth-i',inc);
-   const bounds=await page.locator('#earth-components svg text').evaluateAll(es=>es.filter(e=>['Bₕ','Bᵥ','B'].includes(e.textContent)).map(e=>{const r=e.getBBox();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+   const bounds=await page.locator('#earth-components svg [data-physics-label]').evaluateAll(es=>es.filter(e=>['Bₕ','Bᵥ','B'].includes(e.dataset.physicsLabel)).map(e=>{const r=e.firstElementChild.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect(),v=e.ownerSVGElement.viewBox.baseVal;return {x:(r.left-s.left)*v.width/s.width,y:(r.top-s.top)*v.height/s.height,w:r.width*v.width/s.width,h:r.height*v.height/s.height}}));
    test(bounds.every(t=>t.x>=0&&t.y>=0&&t.x+t.w<=690&&t.y+t.h<=340),'component labels within SVG bounds at i='+inc);
    await screenshot('inclination-'+String(inc).padStart(2,'0'));
   }

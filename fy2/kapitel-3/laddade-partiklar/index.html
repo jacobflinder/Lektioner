@@ -97,7 +97,56 @@ window.Fy2Nav={go,reveal,mode,$};mode(false);clock();go(0);
 const n=v=>Number(v),fmt=(x,d=1)=>n(x).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const L=(x,y,X,Y,c='#087b91',w=4)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
 const A=(x,y,X,Y,c='#087b91',w=4)=>{let dx=X-x,dy=Y-y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;return L(x,y,X,Y,c,w)+L(X-11*ux-6*uy,Y-11*uy+6*ux,X,Y,c,w-1)+L(X-11*ux+6*uy,Y-11*uy-6*ux,X,Y,c,w-1)};
-const T=(x,y,t,c='#254655',size=18)=>'<text x="'+x+'" y="'+y+'" style="font-size:'+size+'px;font-weight:650;fill:'+c+'">'+t+'</text>';
+// Reviewed quantity/axis labels only; charge, field-direction and compass glyphs stay graphical.
+const labelMi=s=>'<mi>'+s+'</mi>', labelMn=s=>'<mn>'+s+'</mn>', labelMo=s=>'<mo>'+s+'</mo>',labelUnit=s=>'<mi mathvariant="normal">'+s+'</mi>';
+const labelSub=(s,i)=>'<msub>'+labelMi(s)+'<mtext>'+i+'</mtext></msub>';
+const labelMath=s=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>'+s+'</mrow></math>';
+const labelQty=(n,u)=>labelMn(n)+'<mspace width=".22em"/>'+u;
+const labelSym=s=>({'Bₕ':labelSub('B','h'),'Bᵥ':labelSub('B','v'),'Bsp':labelSub('B','sp'),'Bres':labelSub('B','res'),'Fₑ':labelSub('F','e'),'Fₘ':labelSub('F','m')})[s]||labelMi(s);
+function physicalLabel(t){
+ const M=labelMath,V=labelSym,O=labelMo,N=labelMn,U=labelUnit,Q=labelQty;
+ if(/^(?:Bₕ|Bᵥ|Bsp|Bres|Fₑ|Fₘ|[BFIvniθα])$/.test(t))return M(V(t));
+ if(/^[+−]?\d+(?:,\d+)?$/.test(t))return M((/^[+−]/.test(t)?O(t[0]):'')+N(t.replace(/^[+−]/,'')));
+ const numunit=t.match(/^([B L]?)\s*=\s*(\d+(?:,\d+)?) (T|cm)(.*)$/);
+ if(numunit)return M(V(numunit[1])+O('=')+Q(numunit[2],U(numunit[3])))+numunit[4];
+ const area=t.match(/^(\d+(?:,\d+)?) m²$/);
+ if(area)return M(Q(area[1],'<msup>'+U('m')+N(2)+'</msup>'));
+ if(t==='v = 0'||t==='F = 0')return M(V(t[0])+O('=')+N(0));
+ if(t==='α = 0°')return M(V('α')+O('=')+N(0)+O('°'));
+ if(t==='Bres = Bₕ')return M(V('Bres')+O('=')+V('Bₕ'));
+ if(t==='Bₕ = ?')return M(V('Bₕ')+O('=')+O('?'));
+ if(t==='Bsp = 18 μT')return M(V('Bsp')+O('=')+Q(18,U('μT')));
+ if(t==='Bₕ = 0 · B = Bᵥ nedåt'||t==='Bᵥ = 0 · B = Bₕ horisontellt'){
+  const first=t.startsWith('Bₕ')?'Bₕ':'Bᵥ',second=first==='Bₕ'?'Bᵥ':'Bₕ';
+  return M(V(first)+O('=')+N(0))+' · '+M(V('B')+O('=')+V(second))+(first==='Bₕ'?' nedåt':' horisontellt');
+ }
+ if(t==='Φ (mWb)'||t==='t (s)')return M(V(t[0])+O('(')+U(t.slice(3,-1))+O(')'));
+ if(t==='Φ / mWb'||t==='U / V'||t==='t / s'){const [a,b]=t.split(' / ');return M(V(a)+O('/')+U(b));}
+ if(t==='v (grön) · F (orange)')return M(V('v'))+' (grön) · '+M(V('F'))+' (orange)';
+ if(t==='v (grön) ∝ fart')return M(V('v'))+' (grön) ∝ fart';
+ if(t==='F (orange) ∝ vB')return M(V('F'))+' (orange) ∝ '+M(V('v')+V('B'));
+ if(t==='PROTON · v ∥ B')return 'PROTON · '+M(V('v')+O('∥')+V('B'));
+ if(t==='PROTON · v OCH B ÄR PARALLELLA')return 'PROTON · '+M(V('v'))+' OCH '+M(V('B'))+' ÄR PARALLELLA';
+ if(t==='Hur stor är F?')return 'Hur stor är '+M(V('F'))+'?';
+ if(t==='Area A')return 'Area '+M(V('A'));
+ if(t==='Ytan sedd på kant · n är normal')return 'Ytan sedd på kant · '+M(V('n'))+' är normal';
+ if(t==='B = 0 · vald referensriktning')return M(V('B')+O('=')+N(0))+' · vald referensriktning';
+ if(t==='B åt höger · fler pilar = starkare B')return M(V('B'))+' åt höger · fler pilar = starkare '+M(V('B'));
+ if(t==='Bₕ är okänt · pilar ej skalenliga')return M(V('Bₕ'))+' är okänt · pilar ej skalenliga';
+ const angle=t.match(/^θ = (\d+)° mellan B och normalen$/);
+ if(angle)return M(V('θ')+O('=')+N(angle[1])+O('°'))+' mellan '+M(V('B'))+' och normalen';
+ const relative=t.match(/^(B (?:in i|ut ur) bilden) · relativt B=(\d+(?:,\d+)?)$/);
+ if(relative)return M(V('B'))+relative[1].slice(1)+' · relativt '+M(V('B')+O('=')+N(relative[2]));
+ const dir=t.match(/^([×•] )?([BvI]) (in i bilden|ut ur bilden|uppåt|åt vänster|→|←)(.*)$/);
+ if(dir)return (dir[1]||'')+M(V(dir[2]))+' '+dir[3]+dir[4];
+ return null;
+}
+const T=(x,y,t,c='#254655',size=18)=>{
+ const body=physicalLabel(t);
+ if(body===null)return '<text x="'+x+'" y="'+y+'" style="font-size:'+size+'px;font-weight:650;fill:'+c+'">'+t+'</text>';
+ const width=Math.max(26,Math.ceil(t.length*size*.66+8)),height=Math.ceil(size*1.7),top=Math.max(0,y-size-2);
+ return '<foreignObject data-physics-label="'+t.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" data-baseline="'+y+'" x="'+x+'" y="'+top+'" width="'+width+'" height="'+height+'" style="overflow:visible" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="display:inline-block;font-size:'+size+'px;font-weight:650;line-height:1.15;white-space:nowrap;color:'+c+'">'+body+'</div></foreignObject>';
+};
 const field=(cols=10,rows=6,x=76,y=78,dx=54,dy=42)=>{let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)s+=T(x+i*dx,y+j*dy,'×','#80aab7',20);return s};
 const S=(body,w=680,h=360,alt='Schematisk fysikalisk modell')=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+alt+'"><rect x="0" y="0" width="'+w+'" height="'+h+'" rx="14" fill="#eef7f9"/>'+body+'</svg>';
 function particle(sign=1,progress=0,speed=1,B=1,fieldSign=1,showForce=true){

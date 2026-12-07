@@ -356,10 +356,10 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
      await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(n===6){
-      const labels=await page.locator('#ind-rod-dynamic svg text').evaluateAll(es=>es.filter(e=>e.textContent.startsWith('B =')||e.textContent.startsWith('L =')).map(e=>{
-       const box=e.getBBox();return {label:e.textContent,x:box.x,right:box.x+box.width,w:e.ownerSVGElement.viewBox.baseVal.width};
+      const labels=await page.locator('#ind-rod-dynamic svg [data-physics-label]').evaluateAll(es=>es.filter(e=>e.dataset.physicsLabel.startsWith('B =')||e.dataset.physicsLabel.startsWith('L =')).map(e=>{
+       const box=e.firstElementChild.getBoundingClientRect(),svg=e.ownerSVGElement.getBoundingClientRect();return {label:e.dataset.physicsLabel,x:box.left-svg.left,right:box.right-svg.left,w:svg.width,semantic:!!e.querySelector('math')};
       }));
-      check(labels.length===2&&labels.every(e=>e.x>=0&&e.right<=e.w),'magnetic-field and L labels fit in actual SVG width '+vp.name+' '+JSON.stringify(labels));
+      check(labels.length===2&&labels.every(e=>e.semantic&&e.x>=0&&e.right<=e.w+1),'magnetic-field and L labels fit in actual SVG width '+vp.name+' '+JSON.stringify(labels));
     }
     const widths=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
     check(widths[1]<=widths[0]+2,'no horizontal overflow for enriched figure '+vp.name+' slide '+n);
