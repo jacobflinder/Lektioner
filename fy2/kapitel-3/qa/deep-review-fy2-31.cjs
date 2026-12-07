@@ -72,7 +72,7 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
   await go(5);test(await slide().locator('.magnet-equation-steps math').count()===2,'two independent static flux laws');
   test(await page.locator('#flux-reference').count()===1,'original two-field source PDF comparison restored');
   test(Number(await page.locator('#flux-reference').getAttribute('width'))===120,'fixed reference area geometry corresponds to 24 cm2');
-  test((await page.locator('#flux-svg text').first().getAttribute('y'))==='20','area caption clears the upper field dot row');
+  test(await page.locator('#flux-svg foreignObject').first().evaluate(e=>{const r=e.getBoundingClientRect();const dots=[...e.ownerSVGElement.querySelectorAll('#flux-dots circle')].map(d=>d.getBoundingClientRect().top);return !!e.querySelector('math msup')&&dots.length>0&&r.bottom<=Math.min(...dots)+1}),'semantic area caption clears the upper field dot row');
   test(!await slide().locator('.answer').isVisible(),'no static formula answer until pupil attempts');
   await slide().locator('[data-reveal]').click();test(gap(await bounds('.slide.active .magnet-equation-steps > div')),'real math gap >15px');
   await page.locator('#flux-show').click();
