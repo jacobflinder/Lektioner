@@ -8,7 +8,7 @@ const {execFileSync}=require('node:child_process');
 const paths=JSON.parse(process.env.FOCUS_PAGES||'["mato1c/kapitel-1/polynomfunktioner/","ma4/kapitel-1/enhetscirkeln/","ma5/kapitel-1/ladprincipen/","fy1/kapitel-9/straldoser/","fy2/kapitel-4/interferens-spalt-gitter/"]');
 const base='http://127.0.0.1:8123/',beforeBase='http://127.0.0.1:8124/';
 const browserName=process.env.FOCUS_BROWSER||'chromium';
-const baseline=process.env.FOCUS_BASELINE||'60569c5703a6a31d0e342e8669551a642a2f';
+const baseline=process.env.FOCUS_BASELINE||'60569c5703a6a31d0e342e8669551a6429a42a2f';
 const sizes=[{width:390,height:844},{width:768,height:1024},{width:1280,height:800},{width:1920,height:1080}];
 const wait=async page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
