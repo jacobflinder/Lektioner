@@ -19,3 +19,7 @@ Lärarbeslut 2026-12-07: gör del 5 medan del 3:s livekontroll körs; gå däref
 | Kraftmoment och tyngdpunkt | Momentarm, momentberäkning, jämvikt, fulla bråkled och dynamiska modellvärden. Kodändrad. |
 
 Befintliga matematiska värden, lösningssteg och metoder bevarade. Utökad QA i lesson-visa-fysik.cjs för renderade semantiska noder, tänketid och layout i fyra visningsbredder, skärmdumpar med öppnade steg. 13/13 lektioner kodbearbetade i första rättningspasset. Återstående SVG, inline, reglage, tabeller, lärarstöd, visuell kontroll och faktisk publicering återstår; inga lektioner slutgodkända.
+
+## Första riktade QA-körningen
+
+PR #449, commit `2cd1d7ba8af20e8b00019de041c1542546c1d1c0`, Actions [47797577350](https://github.com/jacobflinder/Lektioner/actions/runs/47797577350): 12 av 13 individuella lektionsjobb samt gemensam figur-QA godkända. Lutande plan underkändes på horisontell klippning i sista uträkningen på mobil. Samma uttryck, tecken, värden och svar har därför delats i tre MathML-rader. Omtest, bildkontroll och återstående typografiinventering krävs innan publicering.
