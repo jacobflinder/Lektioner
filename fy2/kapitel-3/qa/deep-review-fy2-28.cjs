@@ -243,9 +243,9 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check((await slide().innerText()).includes('icke-magnetisk metallbit'),'nonmagnetic comparison retained');
   // 19-20: independent Faraday average numerical recomputation.
   await goto(19);check((await slide().innerText()).includes('300 varv'),'original 300-turn problem');
-  await goto(20);check((await slide().locator('math').last().textContent()).includes('5,8')&&/[-−]/.test(await slide().locator('math').last().textContent()),'signed average emf −5.8 V in MathML');
+  await goto(20);check((await slide().locator('.ind-mean-final math').textContent()).includes('5,8')&&/[-−]/.test(await slide().locator('.ind-mean-final math').textContent()),'signed average emf −5.8 V in MathML');
   check(near(-300*(.045-.012)/1.7,-5.823529411764706,.00001),'independent Faraday average calculation');
-  const eqs=await slide().locator('math').allTextContents();check(eqs.length>=3,'explicit ΔΦ and U substitution equations shown');
+  const eqs=await slide().locator('math').allTextContents();check(eqs.length===6,'five separate calculation lines plus inline magnitude preserve ΔΦ and U substitution');
   // 21: piecewise graph, three slopes, corner non-differentiability, diagnostic numeric feedback.
   await goto(21);await reset();
   for(const [t,expected] of [[.1,-2],[.4,0],[.7,3]]){
@@ -313,6 +313,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
     if(i===23){const row=await page.locator('#ind-tangent-result .ind-tangent-derivation math').first().locator('mi').evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));check(row.length>=3&&Math.abs(row[0].y-row[1].y)<8,'tangent derivatives readable at '+vp.name);}
     check(await page.locator('.slide.active').isVisible(),'slide visible '+vp.name+' '+i);
     check(await restLabelGeometry(),'corrected static SVG labels fit '+vp.name+' '+i);
+    if(i===20)check(await slide().locator('.ind-mean-proof p.math-sm').evaluateAll(rows=>rows.length===5&&rows.every(p=>{const m=p.querySelector('math'),r=p.getBoundingClientRect();const a=m.getBoundingClientRect();return a.width>0&&a.left>=r.left-1&&a.right<=r.right+1&&p.scrollWidth<=p.clientWidth+1&&m.scrollWidth<=m.clientWidth+1&&[...m.querySelectorAll('mi,mn,mo,mtext')].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1;});})), 'all five complete mean-emf equation rows fit without scrolling '+vp.name);
     await snap(vp.name+'-'+String(i).padStart(2,'0'));
    }
   }
