@@ -15,8 +15,8 @@ let componentsShown=false,compassShown=false;
 function drawComponents(){
  const B=Number($("earth-B").value),i=Number($("earth-i").value),v=components(B,i);
  $("earth-components").innerHTML=v.html;
- $("earth-B-value").textContent=fmt(B,0)+" μT";
- $("earth-i-value").textContent=fmt(i,0)+"°";
+ $('earth-B-value').innerHTML=inlineMath('<mn>'+fmt(B,0)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">μT</mi>");
+ $('earth-i-value').innerHTML=inlineMath('<mn>'+fmt(i,0)+'</mn>'+"<mo>°</mo>");
  $("earth-components-result").innerHTML=componentsShown?
  '<div class="earth-component-chains">'+
  '<div class="earth-component-card"><span class="tag">Horisontell komponent Bₕ</span>'+
@@ -82,7 +82,7 @@ $('earth-compass-predict').innerHTML=coilSetup();
 function drawCompass(){
  const b=Number($("earth-coil").value),v=compass(Bh,b,compassShown);
  $("earth-compass").innerHTML=v.html;
- $("earth-coil-value").textContent=fmt(b,0)+" μT";
+ $('earth-coil-value').innerHTML=inlineMath('<mn>'+fmt(b,0)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">μT</mi>");
  $("earth-compass-result").innerHTML=compassShown?
  chain('<mi mathvariant="normal">tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>B</mi><mtext>sp</mtext></msub></mrow><mrow><msub><mi>B</mi><mtext>h</mtext></msub></mrow></mfrac>',
  '<mi>α</mi><mo>=</mo><mi mathvariant="normal">arctan</mi><mo>(</mo><mfrac><mrow>'+val(b,0,'μT')+'</mrow><mrow>'+val(Bh,1,'μT')+'</mrow></mfrac><mo>)</mo>',
