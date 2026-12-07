@@ -35,7 +35,7 @@ function term(t){
  if(t==='R(2I)²')return V('R')+pow(O('(')+N(2)+V('I')+O(')'),N(2));
  if(t==='qE')return V('q')+V('E');
  if(t==='RI²')return V('R')+pow(V('I'),N(2));
- if(t==='|E|'||t==='|I|')return O('|')+V(t[1])+O('|');
+ if(/^\|(?:E|I)(?:[₀₁₂₃₄₅₆₇₈₉ₜₒₓ]*)\|$/.test(t))return O('|')+sym(t.slice(1,-1))+O('|');
  let a=/^([+−±-]?)(\d*)([A-Za-zℰ])([₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ]*)$/.exec(t);
  if(a)return (a[1]?O(a[1]==='-'?'−':a[1]):'')+(a[2]?N(a[2]):'')+sym(a[3]+a[4]);
  if(t.includes('/')){const p=t.split('/');if(p.length===2){let a=term(p[0]),b=term(p[1]);if(a&&b)return frac(a,b);}}
@@ -53,6 +53,7 @@ function physical(t){
  if(/^(?:[+-−]|[ABCDV])$/.test(t))return null;
  const x=expression(t);if(x&&(/[\d₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ=/?±]|^(?:I|R|E|F|Q|U|r|l|d|ℰ|P)$/.test(t)))return M(x);
  if(t==='R ers')return M(sub('R','ers'));
+ if(/^[+−-]Q$/.test(t)||/^\|(?:E|I)[₀₁₂₃₄₅₆₇₈₉ₜₒₓ]*\|$/.test(t))return M(expression(t));
  const explicit={
  'Välj +x åt höger':'Välj '+M(O('+')+V('x'))+' åt höger',
  'Positiv x-riktning åt höger':'Positiv '+M(V('x'))+'-riktning åt höger',
@@ -75,6 +76,11 @@ function physical(t){
  'Förutsäg hur ℰ fördelas':'Förutsäg hur '+M(V('ℰ'))+' fördelas',
  'Genom R₁':'Genom '+M(sub('R','1')),'Genom R₂':'Genom '+M(sub('R','2')),
  'Över R₁':'Över '+M(sub('R','1')),'Över R₂':'Över '+M(sub('R','2')),
+ 'q₀: laddningens storlek':M(sub('q','0'))+': laddningens storlek',
+ 'Vänsterladdning Q':'Vänsterladdning '+M(V('Q')),
+ 'Plattspänning U':'Plattspänning '+M(V('U')),
+ 'Plattavstånd d':'Plattavstånd '+M(V('d')),
+ 'Fältets x-komponent':'Fältets '+M(V('x'))+'-komponent',
  'Båda har samma ΔV = 100 V':'Båda har samma '+M(O('Δ')+V('V')+O('=')+quantityNodes('100 V'))
  };
  if(Object.hasOwn(explicit,t))return explicit[t].includes('<math')?explicit[t]:null;

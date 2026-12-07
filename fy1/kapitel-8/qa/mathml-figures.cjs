@@ -44,6 +44,14 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
        }
       }
      }
+     for(const e of active.querySelectorAll('svg text')){
+      const r=e.getBoundingClientRect();
+      if(r.width&&r.height&&/^(?:I|R|U|E|F|Q|ℰ|r|d|l|P|[+−]Q|\|(?:E|I)[₀₁₂₃₄₅₆₇₈₉ₜₒₓ]*\|)$/.test(e.textContent.trim())){
+       // P is a named observation point, not a physical quantity.
+       if(e.textContent.trim()==='P'&&document.body.dataset.fy1Lesson==='elektriska-falt')continue;
+       problems.push('Plain physical symbol '+e.textContent);
+      }
+     }
      return {problems,count};
     });
     labels+=checks.count;
