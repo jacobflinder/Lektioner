@@ -12,7 +12,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
 | 1 | Fy2 | kapitel-4 | 16 | 16/16 typografikontrollerade; 13 rättade och publicerade, 3 utan matematik; Chromium/live gröna |
-| 2 | Fy2 | kapitel-3 | 11 | 4/11 typografireparationer mergade/livekontrollerade (#433, #435, #436, #437); #438 elektriska fält pågår; restinventering och 6 andra sidor kvar |
+| 2 | Fy2 | kapitel-3 | 11 | 6/11 mergade och livekontrollerade (#433, #435–439); återstående fem delrättade i #440–442, QA/slutbilder/efterkontroll kvar |
 | 3 | Fy1 | kapitel-2 | 4 | Ej påbörjad rättning |
 | 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
 | 5 | Fy1 | kapitel-4 | 13 | Ej påbörjad rättning |
