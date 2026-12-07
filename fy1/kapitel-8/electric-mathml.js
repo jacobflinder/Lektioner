@@ -50,7 +50,7 @@ function expression(t){
 function physical(t){
  t=t.trim();
  // Pure notation labels, excluding battery signs and meter/point identifiers A–D and V.
- if(/^(?:[+-−]|[ABCDV])$/.test(t))return null;
+ if(/^(?:[+−-]|[ABCDVP])$/.test(t))return null;
  const x=expression(t);if(x&&(/[\d₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ=/?±]|^(?:I|R|E|F|Q|U|r|l|d|ℰ|P)$/.test(t)))return M(x);
  if(t==='R ers')return M(sub('R','ers'));
  if(/^[+−-]Q$/.test(t)||/^\|(?:E|I)[₀₁₂₃₄₅₆₇₈₉ₜₒₓ]*\|$/.test(t))return M(expression(t));
