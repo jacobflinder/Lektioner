@@ -1,0 +1,25 @@
+# Del 9 – Fy1 kapitel 8, elektricitet
+Datum 2026-12-07. Huvudärende #426. Avgränsning: ren matematisk typografi enligt lärarbeslut 2026-12-06. Befintliga källgranskade lektioner och källkartor är baslinje; ingen ny original-PDF/filmsökning. Metoder, uttryck, värden, lösningsordning, Socrative, uppgifter, elevaktiviteter och tänketid bevarade. WebKit verifieras i del 22 enligt huvudjournalen.
+
+## Publicerad baslinje
+#458 mergad 77034b03: riktad 47845407496, bred 47845407210, live 47862230816 gröna. #461 mergad 671b653482db7f97c7bc736cadb593059b0003e3 efter ny visuell Coulomb-restgranskning: postmerge riktad 47872588353, bred 47872588363, live 47872588405 gröna. Livejobb 146817729682, 12/12 PASS (6 lektioner × 390/1280) efter omkörning av tillfällig HTTP 503 för sjalvtest.js. 
+
+## Restgranskning #462
+| Lektion | Granskad/rättad typografi | Faktisk tidigare mobil-/projektorartefakt |
+|---|---|---|
+| 8.1 Coulombs lag | Startfrågor, givna värden, exponenter, kraft- och laddningsbråk, dynamiska modellvärden, arbetsstöd, självtestets verbala faktorer och N = &#124;Q&#124;/e | 16083577169 |
+| 8.2 Elektriska kretsar | N=Q/e, e:s värde, U/R, ρ och Ω·mm²/m, Rₐ, reglageetiketter och arbetsstöd; tre fasta skalor, tidsvärden, självtest | 16083712409 |
+| 8.3 Serie/parallell | R₁/R₂, ersättningsresistans, reglage och modellåterkoppling, fyra oförändrade samband i arbetsstöd och fristående U, självtest | 16082364080 |
+| 8.4 Effekt | Ems, r/R, effekt- och energimodellens givna värden, 0–45 kJ, tid/enhet, arbetsstöd, frågor och svar; bevarad geometri | 16084750683 |
+| 8.5 Elektriska fält | Dynamiska symboler, fält- och kraftpilar, skalor i kN/C och kV/m, belopp, sammansatta enheter, självtestets tecknade insättning och acceleration | 16082978282 |
+| 8.6 Potential | Reglage, referensval, 15 tidigare HTML-index i elevtext, tecknade spänningar, fast skala, batteriorientering, självtest | 16083302569 |
+
+Gemensamt: verifierad semantisk konvertering i sex avgränsade lektioner, inte andra kursdelar. Separata lärarstödens befintliga MathML inventerad (41, 32, 48, 76, 13, 74 noder i ovanstående ordning); inga träffar för granskade råa index/enheter eller nästlade token. Faktiska elevbilder, quizåterkoppling, facit, metodstöd, modellgränsfall och fyra vybredder 390/768/1280/1920 testas. Självtestets verkliga två uppgifter, stegvis lösning, begreppsfråga och förklaring testas. Användning av eU och beloppsmetod i befintligt frivilligt självtest/recap i 8.5, i kontrast till huvudlektionens tecknade q-metod, dokumenterad som separat innehållsfråga [#463](https://github.com/jacobflinder/Lektioner/issues/463); ingen metodändring.
+
+### Commit- och testhistorik
+- #462 f6686a5: riktad 47873079359 success; visuellt inspekterade sex ovanstående faktiska artefakter. Bred 47873079110 avbruten av senare commits.
+- 0e12a5a: fristående storheter, strukturella sammansatta SI-enheter, HTML-index, DOM-audit. Riktad 47875928629 4/6; potentialens minimibredd för en ensam variabel och serie/parallells blockselektor för fyra inline-samband behövde korrigeras. Testerna skiljer nu på full ekvation och enskild variabel utan att minska fontkrav eller antalet samband. 766de26 och 56fb230 rättar detta samt två kvarvarande tids-/skalvärden.
+- 280b6a15a586e27a623ea153c5f8b73111ac045c: självtestets exakta verbalbråk, beloppsuttryck, sammansatt enhet i parentesprodukt och faktiska dialogregression. [Riktad QA 47877619472](https://github.com/jacobflinder/Lektioner/actions/runs/47877619472) och [bred QA 47877619310](https://github.com/jacobflinder/Lektioner/actions/runs/47877619310).
+
+## Slutstatus
+#462 ännu ej verifierat färdigpublicerad. Uppdatera med exakt godkänd head, bildartefakter, merge, postmerge regression och live per lektion före slutgodkännande. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
