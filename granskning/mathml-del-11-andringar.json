@@ -490,8 +490,8 @@
         "start": 12524,
         "end": 12561,
         "before": "p(−2) = 2(−2)<sup>3</sup> − 5(−2) + 7",
-        "after": "<math><mrow><mi>p</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>+</mo><mn>7</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>p</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>+</mo><mn>7</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 12572,
@@ -525,8 +525,8 @@
         "start": 13388,
         "end": 13476,
         "before": "(x − 3)<sup>2</sup> = x<sup>2</sup> − 2 · x · 3 + 3<sup>2</sup> = x<sup>2</sup> − 6x + 9",
-        "after": "<math><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mi>x</mi><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mi>x</mi><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       }
     ],
     "excluded": [
@@ -576,8 +576,8 @@
         "start": 919,
         "end": 985,
         "before": "(x + 4)(x − 4) = x<sup>2</sup> − 4x + 4x − 16 = x<sup>2</sup> − 16",
-        "after": "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>16</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>16</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 1238,
@@ -702,8 +702,8 @@
         "start": 4343,
         "end": 4389,
         "before": "x = 0,5 ± √(0,5<sup>2</sup> + 6) = 0,5 ± √6,25",
-        "after": "<math><mrow><mi>x</mi><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><msup><mn>0,5</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn></mrow></msqrt><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><mn>6,25</mn></mrow></msqrt></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>x</mi><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><msup><mn>0,5</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><mn>6,25</mn></mrow></msqrt></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 4400,
@@ -730,8 +730,8 @@
         "start": 4475,
         "end": 4533,
         "before": "x<sup>2</sup> − x − 6 = (x − (−2))(x − 3) = (x + 2)(x − 3)",
-        "after": "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 4665,
@@ -751,22 +751,22 @@
         "start": 4862,
         "end": 4914,
         "before": "6x<sup>2</sup> − 16x = 3x · 2x − 3x · 3 = 3x(2x − 3)",
-        "after": "<math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn><mi>x</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>8</mn><mo>=</mo><mn>2</mn><mi>x</mi><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "mathematical correction: preserve task 6x²−16x; greatest common factor 2x"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn><mi>x</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>8</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>2</mn><mi>x</mi><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "mathematical correction: preserve task 6x²−16x; greatest common factor 2x; break long equation at operator on narrow screens"
       },
       {
         "start": 4948,
         "end": 5019,
         "before": "x<sup>2</sup> − 121 = x<sup>2</sup> − 11<sup>2</sup> = (x + 11)(x − 11)",
-        "after": "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>121</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mn>11</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>11</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>11</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>121</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mn>11</mn><mrow><mn>2</mn></mrow></msup></mrow></math><wbr><math><mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>11</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>11</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 5056,
         "end": 5146,
         "before": "x<sup>2</sup> − 12x + 36 = x<sup>2</sup> − 2 · x · 6 + 6<sup>2</sup> = (x − 6)<sup>2</sup>",
-        "after": "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>36</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mi>x</mi><mo>·</mo><mn>6</mn><mo>+</mo><msup><mn>6</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>36</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mi>x</mi><mo>·</mo><mn>6</mn></mrow></math><wbr><math><mrow><mo>+</mo><msup><mn>6</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 5275,
@@ -849,15 +849,15 @@
         "start": 6400,
         "end": 6468,
         "before": "(x + 4)(x − 1) = x<sup>2</sup> − x + 4x − 4 = x<sup>2</sup> + 3x − 4",
-        "after": "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 6479,
         "end": 6528,
         "before": "3x<sup>2</sup> + 6x = 3x · x + 3x · 2 = 3x(x + 2)",
-        "after": "<math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>·</mo><mi>x</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>·</mo><mn>2</mn><mo>=</mo><mn>3</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>·</mo><mi>x</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>·</mo><mn>2</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>3</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 6539,
@@ -870,8 +870,8 @@
         "start": 6576,
         "end": 6620,
         "before": "x = 1,5 ± √(1,5<sup>2</sup> + 4) = 1,5 ± 2,5",
-        "after": "<math><mrow><mi>x</mi><mo>=</mo><mn>1,5</mn><mo>±</mo><msqrt><mrow><msup><mn>1,5</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></msqrt><mo>=</mo><mn>1,5</mn><mo>±</mo><mn>2,5</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>x</mi><mo>=</mo><mn>1,5</mn><mo>±</mo><msqrt><mrow><msup><mn>1,5</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mn>1,5</mn><mo>±</mo><mn>2,5</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 6631,
@@ -1033,15 +1033,15 @@
         "start": 1885,
         "end": 1916,
         "before": "(z − 1)(z − 3) = (z − 4)(z − 5)",
-        "after": "<math><mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 2078,
         "end": 2135,
         "before": "z<sup>2</sup> − 3z − z + 3 = z<sup>2</sup> − 5z − 4z + 20",
-        "after": "<math><mrow><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mi>z</mi><mo>+</mo><mn>3</mn><mo>=</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>z</mi><mo>−</mo><mn>4</mn><mi>z</mi><mo>+</mo><mn>20</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mi>z</mi><mo>+</mo><mn>3</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>z</mi><mo>−</mo><mn>4</mn><mi>z</mi><mo>+</mo><mn>20</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 2153,
@@ -1201,8 +1201,8 @@
         "start": 4202,
         "end": 4253,
         "before": "t = −1 ± √((−1)<sup>2</sup> + 8) = −1 ± √9 = −1 ± 3",
-        "after": "<math><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>8</mn></mrow></msqrt><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><mn>3</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>8</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><mn>3</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 4271,
@@ -1348,8 +1348,8 @@
         "start": 5466,
         "end": 5517,
         "before": "t = 10 ± √(10<sup>2</sup> − 64) = 10 ± √36 = 10 ± 6",
-        "after": "<math><mrow><mi>t</mi><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><msup><mn>10</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>64</mn></mrow></msqrt><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mn>10</mn><mo>±</mo><mn>6</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>t</mi><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><msup><mn>10</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>64</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mn>10</mn><mo>±</mo><mn>6</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 5535,
@@ -1502,8 +1502,8 @@
         "start": 7023,
         "end": 7057,
         "before": "t = −1/2 ± √(1/4 + 6) = −1/2 ± 5/2",
-        "after": "<math><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mn>6</mn></mrow></msqrt><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mn>6</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 7075,
@@ -1586,15 +1586,15 @@
         "start": 7876,
         "end": 7927,
         "before": "I(x) = 100 000 + 5 000x − 2 000x − 100x<sup>2</sup>",
-        "after": "<math><mrow><mi>I</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>100 000</mn><mo>+</mo><mn>5 000</mn><mi>x</mi><mo>−</mo><mn>2 000</mn><mi>x</mi><mo>−</mo><mn>100</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>I</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>100 000</mn><mo>+</mo><mn>5 000</mn><mi>x</mi></mrow></math><wbr><math><mrow><mo>−</mo><mn>2 000</mn><mi>x</mi><mo>−</mo><mn>100</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 7945,
         "end": 7988,
         "before": "I(x) = −100x<sup>2</sup> + 3 000x + 100 000",
-        "after": "<math><mrow><mi>I</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>100</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3 000</mn><mi>x</mi><mo>+</mo><mn>100 000</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>I</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>100</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3 000</mn><mi>x</mi></mrow></math><wbr><math><mrow><mo>+</mo><mn>100 000</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 8050,
@@ -1614,8 +1614,8 @@
         "start": 8248,
         "end": 8276,
         "before": "I(15) = 35 · 3 500 = 122 500",
-        "after": "<math><mrow><mi>I</mi><mrow><mo>(</mo><mn>15</mn><mo>)</mo></mrow><mo>=</mo><mn>35</mn><mo>·</mo><mn>3 500</mn><mo>=</mo><mn>122 500</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>I</mi><mrow><mo>(</mo><mn>15</mn><mo>)</mo></mrow><mo>=</mo><mn>35</mn><mo>·</mo><mn>3 500</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>122 500</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       }
     ],
     "excluded": [
@@ -1660,8 +1660,8 @@
         "start": 1116,
         "end": 1166,
         "before": "6x<sup>2</sup> + 18x = 6x · x + 6x · 3 = 6x(x + 3)",
-        "after": "<math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>18</mn><mi>x</mi><mo>=</mo><mn>6</mn><mi>x</mi><mo>·</mo><mi>x</mi><mo>+</mo><mn>6</mn><mi>x</mi><mo>·</mo><mn>3</mn><mo>=</mo><mn>6</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>18</mn><mi>x</mi><mo>=</mo><mn>6</mn><mi>x</mi><mo>·</mo><mi>x</mi><mo>+</mo><mn>6</mn><mi>x</mi><mo>·</mo><mn>3</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>6</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 1478,
@@ -1751,8 +1751,8 @@
         "start": 2546,
         "end": 2582,
         "before": "x = 9/2 ± √(81/4 − 80/4) = 9/2 ± 1/2",
-        "after": "<math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>81</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>80</mn><mn>4</mn></mfrac></mrow></msqrt><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>81</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>80</mn><mn>4</mn></mfrac></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 2600,
@@ -1793,8 +1793,8 @@
         "start": 3047,
         "end": 3110,
         "before": "p(z) = −5(−4 − 3z + z<sup>2</sup>) = −5(z<sup>2</sup> − 3z − 4)",
-        "after": "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>−</mo><mn>3</mn><mi>z</mi><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>−</mo><mn>3</mn><mi>z</mi><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 3128,
@@ -1821,8 +1821,8 @@
         "start": 3238,
         "end": 3273,
         "before": "z = 3/2 ± √(9/4 + 16/4) = 3/2 ± 5/2",
-        "after": "<math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>16</mn><mn>4</mn></mfrac></mrow></msqrt><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>16</mn><mn>4</mn></mfrac></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 3291,
@@ -1842,8 +1842,8 @@
         "start": 3386,
         "end": 3431,
         "before": "p(z) = −5(z − 4)(z − (−1)) = −5(z − 4)(z + 1)",
-        "after": "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 3579,
@@ -1954,8 +1954,8 @@
         "start": 5041,
         "end": 5068,
         "before": "(x − 5)(x + √3)(x − √3) = 0",
-        "after": "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mn>0</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 5086,
@@ -2143,8 +2143,8 @@
         "start": 7264,
         "end": 7383,
         "before": "(5<sup>x</sup> + 5<sup>x</sup>)<sup>2</sup> = (2 · 5<sup>x</sup>)<sup>2</sup> = 4 · 5<sup>2x</sup> = 4 · 25<sup>x</sup>",
-        "after": "<math><mrow><msup><mrow><mo>(</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>+</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mo>·</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>25</mn><mrow><mi>x</mi></mrow></msup></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mrow><mo>(</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>+</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mo>·</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math><wbr><math><mrow><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>25</mn><mrow><mi>x</mi></mrow></msup></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 7423,
@@ -3064,15 +3064,15 @@
         "start": 8997,
         "end": 9027,
         "before": "√3 · √12 = √(3 · 12) = √36 = 6",
-        "after": "<math><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>·</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>3</mn><mo>·</mo><mn>12</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mn>6</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>·</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>3</mn><mo>·</mo><mn>12</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mn>6</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 9046,
         "end": 9112,
         "before": "(√3)<sup>2</sup> + √12 · √12 = 3 + (√12)<sup>2</sup> = 3 + 12 = 15",
-        "after": "<math><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>·</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>=</mo><mn>3</mn><mo>+</mo><msup><mrow><mo>(</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>3</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>15</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>·</mo><msqrt><mrow><mn>12</mn></mrow></msqrt></mrow></math><wbr><math><mrow><mo>=</mo><mn>3</mn><mo>+</mo><msup><mrow><mo>(</mo><msqrt><mrow><mn>12</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math><wbr><math><mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>15</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 9131,
@@ -3162,8 +3162,8 @@
         "start": 10012,
         "end": 10086,
         "before": "= 3<sup>2−1</sup> · a<sup>2−1</sup> · b<sup>2−(−2)</sup> = 3ab<sup>4</sup>",
-        "after": "<math><mrow><mo>=</mo><msup><mn>3</mn><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><mo>·</mo><msup><mi>a</mi><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><mo>·</mo><msup><mi>b</mi><mrow><mn>2</mn><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></msup><mo>=</mo><mn>3</mn><mi>a</mi><msup><mi>b</mi><mrow><mn>4</mn></mrow></msup></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mo>=</mo><msup><mn>3</mn><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><mo>·</mo><msup><mi>a</mi><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><mo>·</mo><msup><mi>b</mi><mrow><mn>2</mn><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></msup></mrow></math><wbr><math><mrow><mo>=</mo><mn>3</mn><mi>a</mi><msup><mi>b</mi><mrow><mn>4</mn></mrow></msup></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10105,
@@ -3183,8 +3183,8 @@
         "start": 10164,
         "end": 10275,
         "before": "(9<sup>5/2</sup> · 27<sup>n+1</sup>)/3<sup>3n</sup> = (3<sup>2·(5/2)</sup> · 3<sup>3(n+1)</sup>)/3<sup>3n</sup>",
-        "after": "<math><mrow><mfrac><mrow><mo>(</mo><msup><mn>9</mn><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></msup><mo>·</mo><msup><mn>27</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><msup><mn>3</mn><mrow><mn>3</mn><mi>n</mi></mrow></msup></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><msup><mn>3</mn><mrow><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow></mrow></msup><mo>·</mo><msup><mn>3</mn><mrow><mn>3</mn><mrow><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></msup><mo>)</mo></mrow><msup><mn>3</mn><mrow><mn>3</mn><mi>n</mi></mrow></msup></mfrac></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mfrac><mrow><mo>(</mo><msup><mn>9</mn><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></msup><mo>·</mo><msup><mn>27</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><msup><mn>3</mn><mrow><mn>3</mn><mi>n</mi></mrow></msup></mfrac></mrow></math><wbr><math><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><msup><mn>3</mn><mrow><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow></mrow></msup><mo>·</mo><msup><mn>3</mn><mrow><mn>3</mn><mrow><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></msup><mo>)</mo></mrow><msup><mn>3</mn><mrow><mn>3</mn><mi>n</mi></mrow></msup></mfrac></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10293,
@@ -3225,8 +3225,8 @@
         "start": 10828,
         "end": 10875,
         "before": "N(125) = 1 800 − 12 · 125 = 1 800 − 1 500 = 300",
-        "after": "<math><mrow><mi>N</mi><mrow><mo>(</mo><mn>125</mn><mo>)</mo></mrow><mo>=</mo><mn>1 800</mn><mo>−</mo><mn>12</mn><mo>·</mo><mn>125</mn><mo>=</mo><mn>1 800</mn><mo>−</mo><mn>1 500</mn><mo>=</mo><mn>300</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>N</mi><mrow><mo>(</mo><mn>125</mn><mo>)</mo></mrow><mo>=</mo><mn>1 800</mn><mo>−</mo><mn>12</mn><mo>·</mo><mn>125</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>1 800</mn><mo>−</mo><mn>1 500</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>300</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       }
     ],
     "excluded": [
@@ -3895,22 +3895,22 @@
         "start": 10013,
         "end": 10077,
         "before": "f(2) − g(2) = (4 · 2 − 1) − (2<sup>2</sup> + 2 · 2) = 7 − 8 = −1",
-        "after": "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>7</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>−</mo><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mn>7</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10096,
         "end": 10141,
         "before": "g(b) − f(b) = (b<sup>2</sup> + 2b) − (4b − 1)",
-        "after": "<math><mrow><mi>g</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>g</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10159,
         "end": 10213,
         "before": "= b<sup>2</sup> + 2b − 4b + 1 = b<sup>2</sup> − 2b + 1",
-        "after": "<math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10338,
@@ -3951,8 +3951,8 @@
         "start": 10695,
         "end": 10732,
         "before": "f(a + h) = 2(a + h) − 1 = 2a + 2h − 1",
-        "after": "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo>−</mo><mn>1</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math><wbr><math><mrow><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo>−</mo><mn>1</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 10751,
@@ -4126,8 +4126,8 @@
         "start": 12615,
         "end": 12703,
         "before": "h(b − 1) = (b − 1)<sup>2</sup> − 2 = b<sup>2</sup> − 2b + 1 − 2 = b<sup>2</sup> − 2b − 1",
-        "after": "<math><mrow><mi>h</mi><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>1</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>h</mi><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn></mrow></math><wbr><math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>1</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 12722,
@@ -4238,8 +4238,8 @@
         "start": 13500,
         "end": 13533,
         "before": "F(−1) + F(3) = 1 + 9 + a = 10 + a",
-        "after": "<math><mrow><mi>F</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>a</mi><mo>=</mo><mn>10</mn><mo>+</mo><mi>a</mi></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>F</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>a</mi><mo>=</mo><mn>10</mn><mo>+</mo><mi>a</mi></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 13556,
@@ -4457,8 +4457,8 @@
         "start": 2789,
         "end": 2822,
         "before": "x = −(−4)/2 ± √[((−4)/2)² − (−5)]",
-        "after": "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></msqrt></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math><wbr><math><mrow><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></msqrt></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 2840,
@@ -5122,8 +5122,8 @@
         "start": 33391,
         "end": 33420,
         "before": "12 = k · 2 · (−1) · (−3) = 6k",
-        "after": "<math><mrow><mn>12</mn><mo>=</mo><mi>k</mi><mo>·</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mi>k</mi></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mn>12</mn><mo>=</mo><mi>k</mi><mo>·</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mn>6</mn><mi>k</mi></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 33432,
@@ -5150,8 +5150,8 @@
         "start": 33560,
         "end": 33605,
         "before": "= 2(x³ − 2x² − 5x + 6) = 2x³ − 4x² − 10x + 12",
-        "after": "<math><mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>12</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<span class=\"math-chain\" data-focus-block><math><mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>)</mo></mrow></mrow></math><wbr><math><mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>12</mn></mrow></math></span>",
+        "reason": "semantic MathML; break long equation at operator on narrow screens"
       },
       {
         "start": 33988,
@@ -7303,6 +7303,20 @@
         "before": "  qLabel.setAttribute('x', px + 7);\n  qLabel.setAttribute('y', py - 9);",
         "after": "  qLabel.setAttribute('x', px + 7 - Number(qLabel.dataset.labelDx || 0));\n  qLabel.setAttribute('y', py - 9 - Number(qLabel.dataset.labelDy || 0));",
         "reason": "position semantic Q label using the existing model's unchanged x/y coordinate"
+      }
+    ],
+    "excluded": []
+  },
+  {
+    "path": "mato1c/kapitel-1/lektion.css",
+    "baseline": "b7c071bbbdd09e8c9db374641447cdeacb284321",
+    "edits": [
+      {
+        "start": 2721,
+        "end": 2721,
+        "before": "",
+        "after": "\n/* Keep equation chains readable on small screens; breaks only between semantic MathML parts. */\n.math-chain { white-space: normal; }\n.math-chain > math { display: inline-block; vertical-align: middle; }\n.math-chain > wbr { display: inline; }\n",
+        "reason": "responsive mathematical line wrapping; no focus-dependent geometry"
       }
     ],
     "excluded": []

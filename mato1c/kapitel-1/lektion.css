@@ -48,3 +48,8 @@ nav button:disabled { opacity: .55; }
   .nivaer { gap: .3rem; }
   nav { padding: .35rem; }
 }
+
+/* Keep equation chains readable on small screens; breaks only between semantic MathML parts. */
+.math-chain { white-space: normal; }
+.math-chain > math { display: inline-block; vertical-align: middle; }
+.math-chain > wbr { display: inline; }
