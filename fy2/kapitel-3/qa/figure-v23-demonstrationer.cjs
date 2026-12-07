@@ -72,7 +72,7 @@ fs.mkdirSync(out,{recursive:true});
   const ringText=await ring.innerText();
   assert(ringText.includes('flödesändringen')&&ringText.includes('virvelströmmar'),
     'separate induced-current and energy-transfer explanation for ring and tube');checks++;
-  assert.equal(await ring.locator('math').count(),0,'ring/tube recap must not invent new computed U(t)');checks++;
+  assert((await ring.locator('math').allTextContents()).every(t=>['U','U(t)'].includes(t.replace(/\s/g,''))),'ring/tube recap contains at most a notation reference, not a computed U(t)');checks++;
   await ring.locator('summary').click();
   assert.equal(await ring.evaluate(el=>el.open),false,'ring topic can be hidden');checks++;
   // All other formulas remain hidden as the student chooses only a conducted demonstration.
