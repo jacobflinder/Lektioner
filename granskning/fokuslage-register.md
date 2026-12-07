@@ -14,7 +14,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 1 | [fy2/kapitel-4/diffraktion/index.html](../fy2/kapitel-4/diffraktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/elektromagnetiska-vagor/index.html](../fy2/kapitel-4/elektromagnetiska-vagor/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/fotoelektrisk-effekt/index.html](../fy2/kapitel-4/fotoelektrisk-effekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 1 | [fy2/kapitel-4/interferens-spalt-gitter/index.html](../fy2/kapitel-4/interferens-spalt-gitter/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/interferens-spalt-gitter/index.html](../fy2/kapitel-4/interferens-spalt-gitter/index.html) | Pilotgren #464 | Ej verifierad | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/kvanttal-pauliprincipen/index.html](../fy2/kapitel-4/kvanttal-pauliprincipen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/partiklars-vagegenskaper/index.html](../fy2/kapitel-4/partiklars-vagegenskaper/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 1 | [fy2/kapitel-4/raknestuga-v7-v8/index.html](../fy2/kapitel-4/raknestuga-v7-v8/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
@@ -92,7 +92,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 10 | [fy1/kapitel-9/karnreaktioner/index.html](../fy1/kapitel-9/karnreaktioner/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 10 | [fy1/kapitel-9/medicinska-metoder/index.html](../fy1/kapitel-9/medicinska-metoder/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 10 | [fy1/kapitel-9/standardmodellen/index.html](../fy1/kapitel-9/standardmodellen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 10 | [fy1/kapitel-9/straldoser/index.html](../fy1/kapitel-9/straldoser/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/straldoser/index.html](../fy1/kapitel-9/straldoser/index.html) | Pilotgren #464 | Ej verifierad | Ej | Retroaktiv fokusgranskning |
 | 10 | [fy1/kapitel-9/stralning-moter-materia/index.html](../fy1/kapitel-9/stralning-moter-materia/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 11 | [mato1c/kapitel-1/absolutbelopp/index.html](../mato1c/kapitel-1/absolutbelopp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/ekvationer-och-faktorisering/index.html](../mato1c/kapitel-1/ekvationer-och-faktorisering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -105,7 +105,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 11 | [mato1c/kapitel-1/kontinuerliga-funktioner/index.html](../mato1c/kapitel-1/kontinuerliga-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html](../mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/polynom-och-rakneregler/index.html](../mato1c/kapitel-1/polynom-och-rakneregler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 11 | [mato1c/kapitel-1/polynomfunktioner/index.html](../mato1c/kapitel-1/polynomfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/polynomfunktioner/index.html](../mato1c/kapitel-1/polynomfunktioner/index.html) | Pilotgren #464 | Ej verifierad | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/rationella-uttryck/index.html](../mato1c/kapitel-1/rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/repetition-infor-provet/index.html](../mato1c/kapitel-1/repetition-infor-provet/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 11 | [mato1c/kapitel-1/tangent-och-sekant/index.html](../mato1c/kapitel-1/tangent-och-sekant/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -147,7 +147,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 15 | [ma4/kapitel-1/additions-och-subtraktionsformler/index.html](../ma4/kapitel-1/additions-och-subtraktionsformler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/ekvationer-och-formler/index.html](../ma4/kapitel-1/ekvationer-och-formler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/enhetscirkeln-symmetrier/index.html](../ma4/kapitel-1/enhetscirkeln-symmetrier/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 15 | [ma4/kapitel-1/enhetscirkeln/index.html](../ma4/kapitel-1/enhetscirkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/enhetscirkeln/index.html](../ma4/kapitel-1/enhetscirkeln/index.html) | Pilotgren #464 | Ej verifierad | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html](../ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/forskjutna-kurvor/index.html](../ma4/kapitel-1/forskjutna-kurvor/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html](../ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -197,7 +197,7 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 19 | [ma5/kapitel-1/introduktion/index.html](../ma5/kapitel-1/introduktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/kombinationer/index.html](../ma5/kapitel-1/kombinationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html](../ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Pilotgren #464 | Ej verifierad | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/mangder-grundbegrepp/index.html](../ma5/kapitel-1/mangder-grundbegrepp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/mangdoperatorer/index.html](../ma5/kapitel-1/mangdoperatorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 19 | [ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html](../ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -233,3 +233,12 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 ## Kontrollregler
 
 Ingen rad ändras till PASS enbart därför att en gemensam fil laddas. Ange exakt commit, körning, testade vyer, visuellt belägg, eventuella begränsningar och livekontroll. Fysisk Spotlight 2-provning hos läraren är ännu ej gjord. MathML-status underhålls i MathML-journalen, aldrig genom att skriva över den här.
+
+
+## Avstämning 2026-12-07 – pilot #464
+
+Gemensam CSS/JS finns på [pilotgrenens PR #464](https://github.com/jacobflinder/Lektioner/pull/464) och är ansluten till fem representativa lektionssidor (markerade ovan). Ingen fokusfunktion är publicerad. Pilotens Chromium/WebKit-test i fyra storlekar finns som kod, men ingen genomförd godkänd körning har verifierats. En separat pilotworkflow och ett tilläggsjobb i befintlig Ma4-QA har förberetts; befintliga tester är inte borttagna. 5/223 pilotanslutna, 0/223 verifierade och publicerade, 218 ännu ej anslutna ens i pilot. Hela listan om 88 retroaktiva MathML-sidor måste fortfarande få fokusverifiering.
+
+Motorinventering, första steg: Fy1 gemensamt/app.js samt kapitel 2:s egen motor; Fy2 kapitel 3 gemensamt/base.js och lokala varianter, kapitel 4 _shared/lesson.js och lokala varianter; Ma3c kapitel 1 lektion.js, kapitel 3 lesson-core.js, kapitel 2/4 varianter; Ma4 kapitel 1 lesson.js, kapitel 4 lesson-core.js och lokala varianter; Ma5 använder bland annat Ma4:s motor plus ämnesspecifika modellscript. Specialmotorer måste fortfarande kartläggas. Pilotens gemensamma adapter använder .slide samt active/hidden/aria-hidden och mutationer. Separat kantkontroll och neutral blockväljare är valda för att inte ändra layout eller avslöja dolda svar; interaktiva kontroller ska behålla sitt klickbeteende. Verifiera särskilt att kantkontrollen inte skymmer innehåll, färgen hos MathML, grafiska HTML-objekt, inbäddade modeller, touch och alla gamla tester. Ingen fysisk Spotlight 2-provning har utförts.
+
+Fortsätt: få pilotens tester att köras på exakt PR-head; åtgärda fel och inspektera faktiska skärmdumpar; breddinför först därefter och uppdatera varje rad med bevis. Ingen sammanblandning med MathML-status. Ingen färdigmarkering före livekontroll.
