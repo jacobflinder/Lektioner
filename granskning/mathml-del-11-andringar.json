@@ -455,8 +455,8 @@
         "start": 12164,
         "end": 12191,
         "before": "Δy/Δx = (3 − 1)/(1 − 0) = 2",
-        "after": "<math><mrow><mfrac><mi>Δy</mi><mi>Δx</mi></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
-        "reason": "semantic MathML"
+        "after": "<math><mrow><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "reason": "semantic MathML; separate italic variables"
       },
       {
         "start": 12243,
@@ -5737,6 +5737,13 @@
         "reason": "semantic MathML within existing fraction"
       },
       {
+        "start": 3966,
+        "end": 3977,
+        "before": "<mn>−3</mn>",
+        "after": "<mrow><mo>−</mo><mn>3</mn></mrow>",
+        "reason": "minus is mathematical operator, unchanged numerator"
+      },
+      {
         "start": 4065,
         "end": 4066,
         "before": "=",
@@ -7364,6 +7371,48 @@
         "reason": "focus integration"
       },
       {
+        "start": 1470,
+        "end": 1605,
+        "before": "<math><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn><mtext> eller </mtext><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></math>",
+        "after": "<math><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></math> eller <math><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
+        "start": 1616,
+        "end": 1721,
+        "before": "<math><mi>x</mi><mo>=</mo><mn>3</mn><mtext> eller </mtext><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "after": "<math><mi>x</mi><mo>=</mo><mn>3</mn></math> eller <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
+        "start": 2030,
+        "end": 2175,
+        "before": "<math><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>3</mn><mtext> eller </mtext><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "after": "<math><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>3</mn></math> eller <math><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
+        "start": 2186,
+        "end": 2281,
+        "before": "<math><mi>x</mi><mo>=</mo><mn>7</mn><mtext> eller </mtext><mi>x</mi><mo>=</mo><mn>1</mn></math>",
+        "after": "<math><mi>x</mi><mo>=</mo><mn>7</mn></math> eller <math><mi>x</mi><mo>=</mo><mn>1</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
+        "start": 2825,
+        "end": 2960,
+        "before": "<math><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn><mtext> eller </mtext><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></math>",
+        "after": "<math><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></math> eller <math><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>0</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
+        "start": 2971,
+        "end": 3076,
+        "before": "<math><mi>x</mi><mo>=</mo><mn>2</mn><mtext> eller </mtext><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "after": "<math><mi>x</mi><mo>=</mo><mn>2</mn></math> eller <math><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
+      },
+      {
         "start": 3337,
         "end": 3352,
         "before": "(2, 0), (−3, 0)",
@@ -7376,6 +7425,13 @@
         "before": "(0, −6)",
         "after": "<math><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>",
         "reason": "semantic MathML"
+      },
+      {
+        "start": 3834,
+        "end": 3937,
+        "before": "<math><mi>x</mi><mo>≠</mo><mn>2</mn><mtext> och </mtext><mi>x</mi><mo>≠</mo><mo>−</mo><mn>3</mn></math>",
+        "after": "<math><mi>x</mi><mo>≠</mo><mn>2</mn></math> och <math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>3</mn></math>",
+        "reason": "keep ordinary conjunction outside MathML and preserve original calculation line"
       },
       {
         "start": 5117,
