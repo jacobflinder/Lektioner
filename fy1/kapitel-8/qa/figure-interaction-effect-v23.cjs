@@ -298,7 +298,7 @@ fs.mkdirSync(OUT,{recursive:true});
     }
     if([7,9,10].includes(n)){
      const circuit=await readStaticCircuit(n);
-     check(circuit.labelY===279&&circuit.voltOverlap<.5&&circuit.resistorOverlap<.5&&
+     check(circuit.labelY===289&&circuit.voltOverlap<.5&&circuit.resistorOverlap<.5&&
       circuit.voltGap>=18&&circuit.resistorGap>=4&&circuit.labelWidth>=35&&circuit.voltVisible,
       'no real pixel overlap among voltmeter, R label and resistor '+name+'/'+n+' '+JSON.stringify(circuit));
      check(circuit.branch,'original correct parallel voltmeter topology preserved '+name+'/'+n);

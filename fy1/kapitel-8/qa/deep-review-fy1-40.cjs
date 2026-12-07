@@ -77,7 +77,7 @@ try{
  ck(nums.reduce((a,x)=>a+x.lines,0)===69,'69 semantic static equation rows preserving original 14 pictures');
  // 1: one point potential vs directed potential difference.
  await go(1);
- ck((await active().innerText()).includes('12 V')&&(await active().innerText()).includes('8 V'),'starter A12/B8 intact');
+ ck(await active().locator('[data-physics-label="Vₐ = 12 V"] math:visible').textContent()==='Va=12V'&&await active().locator('[data-physics-label="Vᵦ = 8 V"] math:visible').textContent()==='Vb=8V','starter A12/B8 intact');
  ck(await active().locator('.step.open').count()===0,'starter answer hidden');
  await showSteps();
  ck(await active().locator('.potential-equation').count()===3,'start three separate equation steps');
@@ -85,7 +85,7 @@ try{
  // 2: physical demonstration is NOT replaced.
  await go(2);
  ck(lesson.pages[1].body.includes('verklig kateder')&&lesson.pages[1].body.includes('bänk')&&lesson.pages[1].body.includes('golvet'),'real furniture still original, not simulated');
- await showSteps();ck((await active().innerText()).includes('8 V'),'height difference 8>4');
+ await showSteps();ck(await active().locator('[data-physics-label="Bänk · 8 V"] math:visible').textContent()==='8V','height difference 8>4');
  // 3: probe order negative example and original quiz.
  await go(3);await showSteps();
  ck(await active().locator('.potential-equation').count()===8,'voltmeter 8 separate signed MathML steps');
