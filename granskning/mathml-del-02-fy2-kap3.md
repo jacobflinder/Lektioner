@@ -4,10 +4,10 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 
 | Lektion | Status |
 |---|---|
-| elektriska-falt | #438 aktiv; head `0cb4de845ba3a375d44056add31131e7b1854307`, CI 47757556266 pågår; senaste visuella kontroll kvar |
+| elektriska-falt | #438 mergad `14b342df154b39afde73c7be307fdbab1c255aa2`; PR-QA godkänd, renderade bilder inspekterade; live 47761144544 pågår |
 | magnetism | #436 mergad; CI 47756171248, slutbilder inspekterade, live 47757055015 och 47757323310 godkända |
 | raknestuga | #437 mergad; CI 47756454807, slutbilder inspekterade, live 47757323310 godkänd; avgränsad efterkontroll av resterande symboler kvar |
-| strom-ger-magnetfalt | #439 delrättad; head `4373d96844e214a5ed9cb30560b6181cf3a70494`, CI 47757588461; statiska figurer, repetition och lärarstöd kvar |
+| strom-ger-magnetfalt | #439 delrättad; dynamik-QA godkänd, komplettering head `233e117c9d6ad47301cb7fbd33fb5f94b3647358`; ny QA/visuell kontroll kvar |
 | spolar-och-solenoider | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | laddade-partiklar | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | jordens-magnetfalt | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
@@ -42,3 +42,8 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 - Live 47757323310 för exakt `88e27d9755fc98ad70191def57957657943cd34c` godkänd. Logg 146423548889: magnetism och raknestuga 390/1280 PASS, 531 filer, 189 lektioner, 378 browserkontroller, noll layoutvarningar. Faktiska fyra fullständigt öppnade stöd A/B-vyer från artefakt 16032069369 inspekterade; fältriktningen och B-värdet separerade, alla lösningsled läsbara. Postmerge 47757323117 pågår vid kontroll. #436 kapitelkörning avbröts av senare main-merge, inte testfel.
 - #439 Ström ger magnetfält, commit `4373d96844e214a5ed9cb30560b6181cf3a70494`: fyra reglagevärden native MathML; referensindex I₀/r₀/B₀, bråket B/B₀, numeriska jämförelser, dynamiska riktnings- och avståndsetiketter, absoluta skalans tal och enheter samt μ₀ i sammanfattningen korrigerade. Geometri, I/r-fysik, värden, timer och Socrative oförändrade. Regression kontrollerar faktiska noder och befintliga fysiska modellkontroller. CI 47757588461. Fortsätt med kvarvarande content.js (statiska SVG och inline), practice.js, lararstod.html. Inspektera mobil/projektor, särskilt kvotetiketters läge och skalans texter, innan merge.
 - #438 head `0cb4de845ba3a375d44056add31131e7b1854307`, CI 47757556266. Parallell MathML-körning uppdaterade grenen under arbetet; ingen överskrivning. Fortsätt från senaste head.
+
+## Fortsättning – #438 mergad, #439 kompletterad
+- #438 head 0cb4de845ba3a375d44056add31131e7b1854307, CI 47757556266 godkänd. Artefakt 16033445377 nedladdad och faktiska 1920/390-vyer för bild 6 samt 1440-vyer bild 4 och 9 inspekterade; vektortriangeln, bråk, rötter och återkopplingen renderas. Mergad 14b342df154b39afde73c7be307fdbab1c255aa2. Live 47761144544 och postmerge kapitel-QA 47761144587 pågår. WebKit återstår; innehållsnotering i lärarstöd hanteras separat.
+- #439 första dynamikcommittens CI 47757588461 godkänd; artefakt 16033336191 hämtad. Faktiska projektorvyer 07, 09, 10 och mobilvy 10 inspekterade, inklusive referensindex, kvoter och fast skala. Ny commit 233e117c9d6ad47301cb7fbd33fb5f94b3647358: ytterligare åtta statiska SVG-etiketter, 36 MathML-uttryck i lärarstöd och kompletterade repetitionsfragment; kontroller av givna 8,0 A, 4,0 cm och 40 μT använder DOM-matematik. Ny QA och slutbilder återstår; kontrollera kvarvarande isolerade storhetsbeteckningar och råa inline-uttryck före slutstatus. Ingen ny originalgranskning.
+- Postmerge 47757323117 för #436 och #437 godkänd.
