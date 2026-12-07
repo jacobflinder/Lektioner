@@ -100,7 +100,7 @@ try{
  await fmodel.locator('.reveal-model').click();await go(4);await go(3);assert((await field()).green.length===0,'classroom revisit hides previous force solution');
  // 4: F= -6µN, follow-up +12µN.
  await go(4);
- assert((await active().innerText()).includes('−3,0 nC'),'negative charge example intact');
+ assert(await active().locator('[data-physics-label="q = −3,0 nC"] math:visible').textContent()==='q=−3,0nC','negative charge example intact');
  assert(await active().locator('.step.open').count()===0,'formula calculation steps not leaked');
  for(let i=0;i<4;i++)await page.locator('#step').click();
  assert((await active().textContent()).includes('6,0')&&(await active().textContent()).includes('12'),'correct original Fx=-6/+12 µN');
@@ -134,7 +134,7 @@ try{
  await smodel.locator('.reset-model').click();sp=await superpos();
  assert(sp.bars.length===0&&near(sp.left,175)&&near(sp.right,385),'superposition reset removes both bars and previous parameters');
  // 6 plate field E=-U/d and inverse d.
- await go(6);assert((await active().innerText()).includes('100 V'),'plate question U=100V');
+ await go(6);assert((await active().locator('[data-physics-label="d = 2,0 cm   ·   U = 100 V"] math:visible').allTextContents()).some(t=>t==='U=100V'),'plate question U=100V');
  for(let i=0;i<4;i++)await page.locator('#step').click();
  assert((await active().textContent()).includes('0,020')&&(await active().textContent()).includes('5,0'),'2cm =0.020m, E=-5.0kV/m');
  const q6=active().locator('.quiz');await q6.locator('button[data-choice="1"]').click();await q6.locator('.feedback-toggle').click();
@@ -204,7 +204,7 @@ try{
  await page.locator('#step').click();assert((await active().innerText()).includes('tidsvarierande'),'limits of static shielding specified');
  // 12 & 13 original three questions including 60V/3cm=-2kV/m
  await go(12);
- const question=(await active().innerText());assert(['60 V','3,0 cm','metallskal'].every(x=>question.toLocaleLowerCase('sv-SE').includes(x.toLocaleLowerCase('sv-SE'))),'all original three diagnostic prompts preserved');
+ const question=(await active().innerText());assert(question.toLocaleLowerCase('sv-SE').includes('metallskal')&&await active().locator('[data-physics-label="U = 60 V"] math:visible').textContent()==='U=60V'&&await active().locator('[data-physics-label="d = 3,0 cm"] math:visible').textContent()==='d=3,0cm','all original three diagnostic prompts preserved');
  await go(13);
  assert(await active().locator('.step.open').count()===0,'diagnostic answer concealed');
  for(let i=0;i<3;i++)await page.locator('#step').click();

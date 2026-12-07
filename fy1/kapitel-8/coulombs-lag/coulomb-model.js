@@ -3,6 +3,7 @@
    Alla beräkningar görs från samma tillstånd. Inga elevsvar skickas eller lagras. */
 (()=>{'use strict';
  const previous=window.Fy1Models?.attach;
+ const {V,O,N,U,Q,M,sub,frac,label}=window.Fy1ElectricMath;
  const k=8.99e9, r0=0.5, scaleMax=6; // nC/nC och r>=0.2 -> högst 5.62 µN
  const num=(v,d=2)=>v.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
  const mathNS='http://www.w3.org/1998/Math/MathML';
@@ -53,8 +54,8 @@
    const defaults={q1:2,q2:3,r:0.5};let s={...defaults},revealed=false,exploring=false;
    root.innerHTML=`<div class="coulomb-visual" aria-live="off"></div>
      <div class="model-controls">
-       <div class="control"><label for="coulomb-q1">Laddning q₁ <b id="coulomb-q1-label"></b></label><input id="coulomb-q1" type="range" min="-5" max="5" step="1" value="2" aria-describedby="coulomb-scale-note"></div>
-       <div class="control"><label for="coulomb-q2">Laddning q₂ <b id="coulomb-q2-label"></b></label><input id="coulomb-q2" type="range" min="-5" max="5" step="1" value="3" aria-describedby="coulomb-scale-note"></div>
+       <div class="control"><label for="coulomb-q1">Laddning ${M(sub("q",1))} <b id="coulomb-q1-label"></b></label><input id="coulomb-q1" type="range" min="-5" max="5" step="1" value="2" aria-describedby="coulomb-scale-note"></div>
+       <div class="control"><label for="coulomb-q2">Laddning ${M(sub("q",2))} <b id="coulomb-q2-label"></b></label><input id="coulomb-q2" type="range" min="-5" max="5" step="1" value="3" aria-describedby="coulomb-scale-note"></div>
        <div class="control"><label for="coulomb-r">Avstånd mellan mittpunkterna <b id="coulomb-r-label"></b></label><input id="coulomb-r" type="range" min="0.2" max="1.5" step="0.1" value="0.5" aria-describedby="coulomb-scale-note"></div>
      </div>
      <p class="model-help" id="coulomb-scale-note">Förutsäg kraftens riktning och storlek. Ändra en storhet åt gången. Pilarna visar riktning och har längd proportionell mot kraften. För mycket små krafter är den fasta stapeln lättare att läsa.</p>
@@ -64,7 +65,7 @@
    const el={q1:root.querySelector('#coulomb-q1-label'),q2:root.querySelector('#coulomb-q2-label'),r:root.querySelector('#coulomb-r-label')};
    const visual=root.querySelector('.coulomb-visual'),result=root.querySelector('.coulomb-result'),reveal=root.querySelector('.reveal-model');
    function render(){
-     el.q1.textContent=num(s.q1,0)+' nC';el.q2.textContent=num(s.q2,0)+' nC';el.r.textContent=num(s.r,1)+' m';
+     el.q1.innerHTML=M(Q(num(s.q1,0),'nC'));el.q2.innerHTML=M(Q(num(s.q2,0),'nC'));el.r.innerHTML=M(Q(num(s.r,1),'m'));
      const compact=window.matchMedia('(max-width:575px)').matches;
      const geometryScale=compact?220:420,canvasWidth=compact?460:920;
      const x1=compact?65:145,x2=x1+geometryScale*s.r,y=150;
@@ -80,34 +81,34 @@
      const arrow=(x,direction,lab)=>{
        const arrowLength=arrowMax*force/scaleMax,xend=x+direction*arrowLength;
        const head=Math.min(compact?7:12,arrowLength*.42),halfHead=Math.min(11,arrowLength*.27),labX=compact?x:x+direction*18;
-       return `<line x1="${x}" y1="90" x2="${xend}" y2="90" stroke="#208469" stroke-width="5" stroke-linecap="round"/><path d="M${xend-direction*head} ${90-halfHead} L${xend} 90 L${xend-direction*head} ${90+halfHead}" stroke="#208469" stroke-width="4" fill="none" stroke-linejoin="round"/><text x="${labX}" y="64" text-anchor="middle" fill="#176950" font-size="${scaleFont}" font-weight="760">${lab}</text>`;
+       return `<line x1="${x}" y1="90" x2="${xend}" y2="90" stroke="#208469" stroke-width="5" stroke-linecap="round"/><path d="M${xend-direction*head} ${90-halfHead} L${xend} 90 L${xend-direction*head} ${90+halfHead}" stroke="#208469" stroke-width="4" fill="none" stroke-linejoin="round"/>${label(labX,64,compact?36:44,scaleFont*1.6,M(sub("F",lab==="F₁"?1:2)),lab,scaleFont,"#176950","middle",760)}`;
      };
      let arrows='';
      if((revealed||exploring)&&sign!==0){
        const dir1=sign===1?-1:1;
        arrows=arrow(x1,dir1,'F₁')+arrow(x2,-dir1,'F₂');
      }
-     const mag=(revealed||exploring)?`<g><text x="${barStart}" y="365" fill="#315967" font-size="${scaleFont}">Kraftens storlek (µN)</text>
+     const mag=(revealed||exploring)?`<g>${label(barStart,365,barWidth,scaleFont*1.6,"Kraftens storlek "+M(O("(")+U("µN")+O(")")),"Kraftens storlek (µN)",scaleFont,"#315967","start",400)}
        <rect x="${barStart}" y="374" width="${barWidth}" height="20" rx="4" fill="#dfe9ed"/>
        <rect id="coulomb-force-bar" x="${barStart}" y="374" width="${Math.min(barWidth,barWidth*force/scaleMax).toFixed(4)}" height="20" rx="4" fill="#21876b" data-max-micronewton="6"/>
        <line x1="${barStart}" y1="402" x2="${barStart}" y2="411" stroke="#385c65" stroke-width="2"/>
        <line x1="${barMid}" y1="402" x2="${barMid}" y2="411" stroke="#385c65" stroke-width="2"/>
        <line x1="${barEnd}" y1="402" x2="${barEnd}" y2="411" stroke="#385c65" stroke-width="2"/>
-       <text x="${barStart}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">0</text>
-       <text x="${barMid}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">3</text>
-       <text x="${barEnd}" y="440" font-size="${scaleFont}" text-anchor="middle" fill="#315967">6</text></g>`
+       ${label(barStart,440,36,scaleFont*1.6,M(N(0)),"0",scaleFont,"#315967","middle",400)}
+       ${label(barMid,440,36,scaleFont*1.6,M(N(3)),"3",scaleFont,"#315967","middle",400)}
+       ${label(barEnd,440,36,scaleFont*1.6,M(N(6)),"6",scaleFont,"#315967","middle",400)}</g>`
        :`<text x="${canvasWidth/2}" y="370" font-size="${figureFont}" text-anchor="middle" fill="#486973">${compact?'Vad händer vid dubbelt avstånd?':'Hur ändras kraften om avståndet fördubblas?'}</text>`;
      const markup=`<svg viewBox="0 0 ${canvasWidth} 470" data-geometry-scale="${geometryScale}" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Två laddningar och deras avstånd${revealed||exploring?'; kraftens riktning och storlek visualiseras':''}">
        <title>Laddningarna q₁ och q₂</title><desc>Mittpunktsavståndet är proportionellt mot r på alla skärmar. Båda laddningsetiketterna ligger under sin egen punktladdning på skilda rader. Kraftpilarna har lika stor längd på båda laddningarna och längden är proportionell mot kraftens storlek på en fast skala för aktuell skärmstorlek. När du ändrar ett reglage visar stapeln kraften på en fast skala från 0 till 6 mikronewton.</desc>
        <text x="${canvasWidth/2}" y="35" font-size="${figureFont}" text-anchor="middle" font-weight="750" fill="#234d5d">${compact?'Två punktladdningar':'Punktladdningar i en idealiserad modell'}</text>
        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#93b1bb" stroke-width="2" stroke-dasharray="5 6"/>
        ${charge(x1,s.q1)}${charge(x2,s.q2)}${arrows}
-       <text x="${x1}" y="288" text-anchor="middle" font-size="${figureFont}" fill="#315967">q₁ = ${num(s.q1,0)} nC</text>
-       <text x="${x2}" y="325" text-anchor="middle" font-size="${figureFont}" fill="#315967">q₂ = ${num(s.q2,0)} nC</text>
+       ${label(x1,288,compact?130:190,Math.min(34.5,figureFont*1.55),M(sub("q",1)+O("=")+Q(num(s.q1,0),"nC")),"q₁ = "+num(s.q1,0)+" nC",figureFont,"#315967","middle",400)}
+       ${label(x2,325,compact?130:190,Math.min(34.5,figureFont*1.55),M(sub("q",2)+O("=")+Q(num(s.q2,0),"nC")),"q₂ = "+num(s.q2,0)+" nC",figureFont,"#315967","middle",400)}
        <line x1="${x1}" y1="218" x2="${x2}" y2="218" stroke="#557a88" stroke-width="2"/>
        <line x1="${x1}" y1="209" x2="${x1}" y2="227" stroke="#557a88" stroke-width="2"/>
        <line x1="${x2}" y1="209" x2="${x2}" y2="227" stroke="#557a88" stroke-width="2"/>
-       <text x="${(x1+x2)/2}" y="255" font-size="${figureFont}" fill="#345b68" text-anchor="middle">r = ${num(s.r,1)} m</text>${mag}</svg>`;
+       ${label((x1+x2)/2,255,compact?150:200,figureFont*1.6,M(V("r")+O("=")+Q(num(s.r,1),"m")),"r = "+num(s.r,1)+" m",figureFont,"#345b68","middle",400)}${mag}</svg>`;
      visual.innerHTML=markup;
      if(!revealed){result.innerHTML='<strong>Förutsäg först.</strong> Ändra ett reglage så följer pilar och stapel med direkt. Visa resultat för den exakta beräkningen.';}
      else{

@@ -1,12 +1,13 @@
 /* Fy1 8.3: serie/parallellt. Allt beräknas från samma tillstånd.
    Ingen lagring, elev-ID eller nätverksanrop. Modul påverkar bara 8.3. */
 (()=>{'use strict';
+const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
  const previous=window.Fy1Models?.attach;
  const fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
  const T=(x,y,s,z=18,c='#264c59',a='middle')=>`<text x="${x}" y="${y}" font-family="system-ui" font-size="${z}" font-weight="650" fill="${c}" text-anchor="${a}">${s}</text>`;
  const arr=(x1,y1,x2,y2,c='#087d94')=>{const a=Math.atan2(y2-y1,x2-x1),d=11,w=5,ax=x2-d*Math.cos(a)+w*Math.sin(a),ay=y2-d*Math.sin(a)-w*Math.cos(a),bx=x2-d*Math.cos(a)-w*Math.sin(a),by=y2-d*Math.sin(a)+w*Math.cos(a);return `<path d="M${x1} ${y1} L${x2} ${y2} M${ax} ${ay} L${x2} ${y2} L${bx} ${by}" fill="none" stroke="${c}" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>`};
  const B='<rect x="72" y="134" width="38" height="84" fill="#f8fcfd"/><path data-battery-contact="vertical" d="M90 134V160 M90 182V218" stroke="#315766" stroke-width="3.4" fill="none"/><path d="M67 160H115 M79 182H103" stroke="#bb754e" stroke-width="4" fill="none"/>'+T(52,149,'+',20,'#ba754f')+T(52,206,'−',22,'#ba754f');
- const base=(content,desc)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 335" role="img" aria-label="${desc}"><title>${desc}</title><desc>Idealt batteri, ideala ledningar och två ohmska resistorer vid konstant temperatur.</desc>${content}</svg>`;
+ const base=(content,desc)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 335" role="img" aria-label="${desc}"><title>${desc}</title><desc>Idealt batteri, ideala ledningar och två ohmska resistorer vid konstant temperatur.</desc>${convertMarkup(content,590,335)}</svg>`;
  const specs=[{key:'U',label:'Batterispänning U',unit:'V',min:1,max:24,step:1,value:12,dec:0},{key:'R1',label:'Resistans R₁',unit:'Ω',min:50,max:500,step:50,value:100,dec:0},{key:'R2',label:'Resistans R₂',unit:'Ω',min:50,max:500,step:50,value:200,dec:0}];
 
  // Fixed-scale quantities update on control input; numerical calculation is separate from
@@ -34,7 +35,7 @@
     tag('Ersättningsresistans · fast 0–1 000 Ω',16,346,21,'#244e5f','start')+
     tick(plottingX,368,'0')+tick(plottingX+160,368,'500 Ω')+tick(plottingX+320,368,'1 000 Ω')+
     row('R ers',vals.eqR,1000,396,'Req','#6b69a6','Ω',2);
-  return '<svg role="img" aria-label="Fasta skalor: ström 0 till 1 ampere, spänning 0 till 24 volt och resistans 0 till 1000 ohm" viewBox="0 0 590 428"><title>Jämför verkliga värden på tre oförändrade skalor</title>'+art+'</svg>';
+  return '<svg role="img" aria-label="Fasta skalor: ström 0 till 1 ampere, spänning 0 till 24 volt och resistans 0 till 1000 ohm" viewBox="0 0 590 428"><title>Jämför verkliga värden på tre oförändrade skalor</title>'+convertMarkup(art,590,428)+'</svg>';
  }
 
  function series(root){
@@ -49,7 +50,7 @@
   function render(){
     const serie=state.mode==='serie', {U,R1,R2}=state;
     const eqR=serie?R1+R2:R1*R2/(R1+R2),Itot=U/eqR,I1=serie?Itot:U/R1,I2=serie?Itot:U/R2,U1=serie?I1*R1:U,U2=serie?I2*R2:U;
-    for(const {v,s} of Object.values(inputs))v.textContent=fmt(state[s.key],s.dec)+' '+s.unit;
+    for(const {v,s} of Object.values(inputs))v.innerHTML=EM(quantityNodes(fmt(state[s.key],s.dec)+' '+s.unit));
     for(const button of root.querySelectorAll('.switch-group button'))button.setAttribute('aria-pressed',String(button.dataset.mode===state.mode));
     let art;
     if(serie){

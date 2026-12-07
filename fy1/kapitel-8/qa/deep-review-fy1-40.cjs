@@ -24,14 +24,14 @@ const plateData=()=>plate().evaluate(el=>{
  const svg=el.querySelector('svg');
  const field=[...svg.querySelectorAll('path[stroke="#167e9e"]')].map(x=>x.getAttribute('d'));
  const force=[...svg.querySelectorAll('path[stroke="#20836c"]')].map(x=>x.getAttribute('d'));
- const labels=[...svg.querySelectorAll('text')].map(x=>x.textContent.replace(/\u2212/g,'-'));
+ const labels=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(x=>(x.dataset.physicsLabel||x.textContent).replace(/\u2212/g,'-'));
  return {labels,field,force,rects:[...svg.querySelectorAll('rect')].map(r=>({x:+r.getAttribute('x'),width:+r.getAttribute('width')})),
   equations:el.querySelectorAll('.potential-model-equation').length,
   result:el.querySelector('.model-result').textContent,viewBox:svg.getAttribute('viewBox')};
 });
 const walkData=()=>walk().evaluate(el=>{
  const svg=el.querySelector('svg'),dots=[...svg.querySelectorAll('circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy')})).filter(c=>c.y>=320);
- const ticks=[...svg.querySelectorAll('text')].filter(x=>x.getAttribute('x')==='37').map(x=>x.textContent).filter(x=>/^([+−-]?\d+) V$/.test(x));
+ const ticks=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].filter(x=>(x.dataset.anchorX||x.getAttribute('x'))==='37').map(x=>x.dataset.physicsLabel||x.textContent).filter(x=>/^([+−-]?\d+) V$/.test(x));
  const stairs=[...svg.querySelectorAll('path[stroke="#15809c"]')].map(p=>p.getAttribute('d'));
  return {dots,ticks,stairs,math:el.querySelectorAll('.potential-model-equation').length,
    result:el.querySelector('.model-result').textContent,svg:svg.getAttribute('viewBox')};
@@ -41,7 +41,7 @@ const batteryData=()=>battery().evaluate(el=>{
  const blue=svg.querySelector('path[stroke="#187d9b"]');
  return {bar:bar?+bar.getAttribute('width'):null,sourcePolarity:blue?.getAttribute('d'),
   result:el.querySelector('.model-result').textContent,math:el.querySelectorAll('.potential-model-equation').length,
-  marks:[...svg.querySelectorAll('text')].map(e=>e.textContent).filter(t=>/^(?:0|2|4|6|8) A$/.test(t)),
+  marks:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(e=>e.dataset.physicsLabel||e.textContent).filter(t=>/^(?:0|2|4|6|8) A$/.test(t)),
   svg:svg.getAttribute('viewBox')};
 });
 const showSteps=async()=>{const n=await active().locator('.step').count();
@@ -77,7 +77,7 @@ try{
  ck(nums.reduce((a,x)=>a+x.lines,0)===69,'69 semantic static equation rows preserving original 14 pictures');
  // 1: one point potential vs directed potential difference.
  await go(1);
- ck((await active().innerText()).includes('12 V')&&(await active().innerText()).includes('8 V'),'starter A12/B8 intact');
+ ck(await active().locator('[data-physics-label="Vₐ = 12 V"] math:visible').textContent()==='Va=12V'&&await active().locator('[data-physics-label="Vᵦ = 8 V"] math:visible').textContent()==='Vb=8V','starter A12/B8 intact');
  ck(await active().locator('.step.open').count()===0,'starter answer hidden');
  await showSteps();
  ck(await active().locator('.potential-equation').count()===3,'start three separate equation steps');
@@ -85,7 +85,7 @@ try{
  // 2: physical demonstration is NOT replaced.
  await go(2);
  ck(lesson.pages[1].body.includes('verklig kateder')&&lesson.pages[1].body.includes('bänk')&&lesson.pages[1].body.includes('golvet'),'real furniture still original, not simulated');
- await showSteps();ck((await active().innerText()).includes('8 V'),'height difference 8>4');
+ await showSteps();ck(await active().locator('[data-physics-label="Bänk · 8 V"] math:visible').textContent()==='8V','height difference 8>4');
  // 3: probe order negative example and original quiz.
  await go(3);await showSteps();
  ck(await active().locator('.potential-equation').count()===8,'voltmeter 8 separate signed MathML steps');

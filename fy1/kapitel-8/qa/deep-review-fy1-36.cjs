@@ -20,8 +20,8 @@ const state=async()=>page.locator('#bild-3 [data-model="coulomb"]').evaluate(el=
  return {q1:circles[0]&&+circles[0].getAttribute('cx'),q2:circles[1]&&+circles[1].getAttribute('cx'),
   dx:+circles[1].getAttribute('cx')- +circles[0].getAttribute('cx'),
   bar:bar?+bar.getAttribute('width'):null,arrows:arrows.map(a=>({start:+a.getAttribute('x1'),end:+a.getAttribute('x2')})),
-  texts:[...svg.querySelectorAll('text')].map(e=>{const b=e.getBBox(),v=svg.viewBox.baseVal;
-    return {text:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),box:{x:b.x,y:b.y,width:b.width,height:b.height},
+  texts:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(e=>{const b=e.getBBox(),v=svg.viewBox.baseVal;
+    return {text:e.dataset.physicsLabel||e.textContent,x:+(e.dataset.anchorX||e.getAttribute('x')),y:+(e.dataset.baseline||e.getAttribute('y')),box:{x:b.x,y:b.y,width:b.width,height:b.height},
       viewport:{x:v.x,y:v.y,width:v.width,height:v.height}}}),
   viewBox:svg.getAttribute('viewBox'),output:el.querySelector('.coulomb-result').innerText
  };
@@ -162,7 +162,7 @@ try{
  // independent Q/e
  check(close((2.5e-9/1.602e-19)/1e10,1.56055,.00005),'independent electron count 1.56055e10');
  // Slide 7: signed proton-electron force without conflating vector direction.
- await go(7);v=await vis().innerText();check(v.includes('0,051 nm'),'original 0.051nm proton electron separation');
+ await go(7);v=await vis().innerText();check(await vis().locator('[data-physics-label="r = 0,051 nm"] math:visible').first().textContent()==='r=0,051nm','original 0.051nm proton electron separation');
  check(await vis().locator('.step.open').count()===0,'proton electron full solution hidden');
  const s7=await vis().locator('.step').count();check(s7===4,'original four problem solving stages');
  for(let i=0;i<s7;i++)await page.locator('#step').click();
@@ -171,7 +171,7 @@ try{
  await visibleMath('#bild-7 .fy1-36-math-steps .mathrow','proton electron desktop',12);
  const sf=8.99e9*(1.602e-19)**2/(5.1e-11)**2;
  check(close(sf,8.869e-8,3e-11),'independent attractive interaction magnitude ~8.9e−8N');
- check(v.includes('0,051 nm')&&(await vis().innerText()).includes('8,87'),'original measurement, new unrounded intermediate shown');
+ check(await vis().locator('[data-physics-label="r = 0,051 nm"] math:visible').first().textContent()==='r=0,051nm'&&(await vis().innerText()).includes('8,87'),'original measurement, new unrounded intermediate shown');
  check((await vis().innerText()).includes('Attraktion'),'opposite charges attractive, not negative force magnitude');
  check(await vis().locator('.fy1-36-math-steps math msub > mi').allTextContents().then(x=>x.every(s=>s==='q')),'single particle charges consistently use q not Q');
  check(await vis().locator('.fy1-36-math-steps math mo').filter({hasText:'|'}).count()===0,'negative charge product retained throughout the calculation');

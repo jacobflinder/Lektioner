@@ -68,7 +68,7 @@ fs.mkdirSync(OUT,{recursive:true});
    equationRows:[...el.querySelectorAll('.series-model-equation')].map(r=>({scroll:r.scrollHeight,client:r.clientHeight})),
    drawing:el.querySelector('.drawing svg')?.getAttribute('aria-label'),
    revealText:el.querySelector('.reveal-model')?.textContent,
-   svgTexts:[...el.querySelectorAll('.drawing svg text')].map(t=>t.textContent)};
+   svgTexts:[...el.querySelectorAll('.drawing svg text,.drawing svg foreignObject[data-physics-label]')].map(t=>t.dataset.physicsLabel||t.textContent)};
  });
  const expected=async(mode,U,R1,R2)=>{
   const Req=mode==='serie'?R1+R2:R1*R2/(R1+R2);
@@ -89,9 +89,9 @@ fs.mkdirSync(OUT,{recursive:true});
     'two common rails and four actual parallel-node points');
    check(r.svgTexts.some(s=>s.includes('Nod A'))&&r.svgTexts.some(s=>s.includes('Nod B')),
     'named node points visible with parallel labels');
-   const branchLabels=await model.locator('.drawing svg text').evaluateAll(nodes=>nodes
-    .filter(el=>/^I[₁₂] /.test(el.textContent)).map(el=>{
-     const bb=el.getBBox();return {name:el.textContent,left:bb.x,right:bb.x+bb.width};
+   const branchLabels=await model.locator('.drawing svg text,.drawing svg foreignObject[data-physics-label]').evaluateAll(nodes=>nodes
+    .filter(el=>/^I[₁₂] /.test(el.dataset.physicsLabel||el.textContent)).map(el=>{
+     const b=(el.querySelector('[data-label-ink]')||el).getBoundingClientRect(),s=el.ownerSVGElement.getBoundingClientRect(),v=el.ownerSVGElement.viewBox.baseVal;return {name:el.dataset.physicsLabel||el.textContent,left:(b.left-s.left)*v.width/s.width,right:(b.right-s.left)*v.width/s.width};
     }));
    const a=branchLabels.find(l=>l.name.startsWith('I₁')),b=branchLabels.find(l=>l.name.startsWith('I₂'));
    check(branchLabels.length===2&&a.left>275&&a.right<420&&b.left>430&&b.right<590,
@@ -122,9 +122,9 @@ fs.mkdirSync(OUT,{recursive:true});
    'independent mixed-circuit values 60+(120||240) ohm');
   check(near(6/300+6/300,.04)&&near(6/.04,150),'independent final exit values');
   await go(11);
-  const mixedLabels=await page.locator('#bild-11 .circuit-figure svg text').evaluateAll(nodes=>nodes
-   .filter(el=>['120 Ω','240 Ω'].includes(el.textContent.trim())).map(el=>({name:el.textContent.trim(),bbox:(()=>{
-    const b=el.getBBox();return {left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height}
+  const mixedLabels=await page.locator('#bild-11 .circuit-figure svg text,#bild-11 .circuit-figure svg foreignObject[data-physics-label]').evaluateAll(nodes=>nodes
+   .filter(el=>['120 Ω','240 Ω'].includes((el.dataset.physicsLabel||el.textContent).trim())).map(el=>({name:(el.dataset.physicsLabel||el.textContent).trim(),bbox:(()=>{
+    const b=(el.querySelector('[data-label-ink]')||el).getBoundingClientRect(),s=el.ownerSVGElement.getBoundingClientRect(),v=el.ownerSVGElement.viewBox.baseVal;return {left:(b.left-s.left)*v.width/s.width,right:(b.right-s.left)*v.width/s.width,top:(b.top-s.top)*v.height/s.height,bottom:(b.bottom-s.top)*v.height/s.height}
    })()})));
   const label120=mixedLabels.find(l=>l.name==='120 Ω'),label240=mixedLabels.find(l=>l.name==='240 Ω');
   check(mixedLabels.length===2&&label120.bbox.left>345&&label120.bbox.right<436

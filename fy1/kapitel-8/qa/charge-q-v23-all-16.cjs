@@ -34,7 +34,11 @@ function analyseSource(rel,src,lesson){
       earlier.endsWith("mathBlock('<mi>N</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow>");
    const elementaryCounting=exceptions.has(lesson)&&
       (math.includes('<mi>N</mi>')||math.includes('<mi>e</mi><mo>=</mo>')||dynamicCount||dynamicCoulombCount);
-   verify(electronMass||elementaryCounting,
+   // In Coulomb's lesson the original charge-conservation illustration
+   // explicitly adds a positive elementary charge and a negative one.
+   const chargeBalance=lesson==='fy1/coulombs-lag'&&rel.endsWith('/index.html')&&math.includes('<mrow><mo>+</mo><mi>e</mi><mo>+</mo><mo>(</mo><mo>−</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow>');
+   const countingQuotient=lesson==='fy1/coulombs-lag'&&rel.endsWith('/lararstod.html')&&math.includes('<mfrac><mrow><mi>Q</mi></mrow><mrow><mi>e</mi></mrow></mfrac>');
+   verify(electronMass||elementaryCounting||chargeBalance||countingQuotient,
       rel+' unexpected <mi>e</mi> at '+m.index+' (not an electron-mass subscript or elementary-charge count)');
    elementarySymbols++;
  }

@@ -43,7 +43,7 @@ fs.mkdirSync(OUT,{recursive:true});
   const svg=root.querySelector('.drawing svg'),a=svg.querySelector('#inner-voltage-bar'),b=svg.querySelector('#terminal-voltage-bar');
   return {a:a?+a.getAttribute('width'):null,b:b?+b.getAttribute('width'):null,
    x:b?+b.getAttribute('x'):null,equations:root.querySelectorAll('.effect-model-equation math').length,
-   labels:[...svg.querySelectorAll('text')].map(el=>el.textContent),
+   labels:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(el=>el.dataset.physicsLabel||el.textContent),
    svgLabel:svg.getAttribute('aria-label'),result:root.querySelector('.model-result').innerText,
    volmeter:!!svg.querySelector('circle[cx="293"][cy="162"][r="30"]'),
    branch:[...svg.querySelectorAll('path')].some(p=>p.getAttribute('d')?.includes('M201 214V162H263 M323 162H390V214'))};
@@ -52,15 +52,15 @@ fs.mkdirSync(OUT,{recursive:true});
  // The voltmeter must not hide R=5,0Ω or R=3,0Ω; the label must belong
  // clearly to the lower resistor, at mobile, tablet, desktop and projector.
  const readStaticCircuit=async n=>page.locator('#bild-'+n+' .effect-figure svg').evaluate(svg=>{
-  const texts=[...svg.querySelectorAll('text')];
-  const resistorLabel=texts.find(el=>/^R = [35],0 Ω$/.test(el.textContent.trim()));
+  const texts=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')];
+  const resistorLabel=texts.find(el=>/^R = [35],0 Ω$/.test((el.dataset.physicsLabel||el.textContent).trim()));
   const voltmeter=svg.querySelector('circle[cx="302"][cy="188"]');
   const resistor=svg.querySelector('rect[x="266"][y="226"]');
-  const b=el=>el?.getBoundingClientRect();
+  const b=el=>(el?.querySelector('[data-label-ink]')||el)?.getBoundingClientRect();
   const overlap=(a,c)=>a&&c?Math.max(0,Math.min(a.right,c.right)-Math.max(a.left,c.left))*
    Math.max(0,Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top)):Infinity;
   const l=b(resistorLabel),v=b(voltmeter),r=b(resistor);
-  return {labelY:+resistorLabel?.getAttribute('y'),voltOverlap:overlap(l,v),resistorOverlap:overlap(l,r),
+  return {labelY:+(resistorLabel?.dataset.baseline||resistorLabel?.getAttribute('y')),voltOverlap:overlap(l,v),resistorOverlap:overlap(l,r),
    resistorGap:l&&r?l.top-r.bottom:-1,voltGap:l&&v?l.top-v.bottom:-1,
    labelWidth:l?.width||0,voltVisible:v?.width>10,
    branch:!!svg.querySelector('path[d="M215 239 V188 H274 M330 188 H395 V239"]'),
@@ -106,13 +106,13 @@ fs.mkdirSync(OUT,{recursive:true});
  // Validate visible spacing in the actual 230 V branch circuit and the
  // dynamic voltmeter: not just correct text values and schematic topology.
  const labelGeometry=async()=>page.locator('#bild-6 .effect-figure svg').evaluate(svg=>{
-  const texts=[...svg.querySelectorAll('text')];
-  const first=texts.find(t=>t.textContent==='1 500 W');
-  const second=texts.find(t=>t.textContent==='1 200 W');
+  const texts=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')];
+  const first=texts.find(t=>(t.dataset.physicsLabel||t.textContent)==='1 500 W');
+  const second=texts.find(t=>(t.dataset.physicsLabel||t.textContent)==='1 200 W');
   const r1=svg.querySelector('rect[x="220"][y="96"]');
   const r2=svg.querySelector('rect[x="349"][y="96"]');
   if(!first||!second||!r1||!r2)return {leftGap:-1,rightGap:-1,near:false};
-  const a=first.getBoundingClientRect(),b=second.getBoundingClientRect();
+  const a=(first.querySelector('[data-label-ink]')||first).getBoundingClientRect(),b=(second.querySelector('[data-label-ink]')||second).getBoundingClientRect();
   const c=r1.getBoundingClientRect(),d=r2.getBoundingClientRect();
   return {leftGap:c.left-a.right,rightGap:b.left-d.right,
    near:a.top<c.bottom&&a.bottom>c.top&&b.top<d.bottom&&b.bottom>d.top};
@@ -298,7 +298,7 @@ fs.mkdirSync(OUT,{recursive:true});
     }
     if([7,9,10].includes(n)){
      const circuit=await readStaticCircuit(n);
-     check(circuit.labelY===279&&circuit.voltOverlap<.5&&circuit.resistorOverlap<.5&&
+     check(circuit.labelY===289&&circuit.voltOverlap<.5&&circuit.resistorOverlap<.5&&
       circuit.voltGap>=18&&circuit.resistorGap>=4&&circuit.labelWidth>=35&&circuit.voltVisible,
       'no real pixel overlap among voltmeter, R label and resistor '+name+'/'+n+' '+JSON.stringify(circuit));
      check(circuit.branch,'original correct parallel voltmeter topology preserved '+name+'/'+n);

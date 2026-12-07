@@ -1,5 +1,6 @@
 /* Fysik nivå 1, lektion 8.5 – tre lektionslokala modeller utan lagring eller nätverksanrop. */
 (()=>{'use strict';
+const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
 const base=window.Fy1Models;
 const k=8.9875517923e9,e=1.602176634e-19,me=9.1093837139e-31;
 const fmt=(v,d=2)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -14,12 +15,12 @@ const arrow=(x1,y1,x2,y2,color='blue',w=3)=>{
  return ln(x1,y1,x2,y2,col,w)+`<polygon points="${x2},${y2} ${bx-size*uy},${by+size*ux} ${bx+size*uy},${by-size*ux}" fill="${col}"/>`;
 };
 const charge=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="22" fill="${q<0?'#177e9b':'#c47747'}"/>${t(x,y+8,q>0?'+':q<0?'−':'0',26,'white')}`;
-const svg=(w,h,parts,label)=>`<svg role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs>${[['blue','#187c9a'],['green','#22886a'],['orange','#c46a40']].map(([n,col])=>`<marker id="a85-${n}" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${col}"/></marker>`).join('')}</defs>${parts}</svg>`;
+const svg=(w,h,parts,label)=>`<svg role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs>${[['blue','#187c9a'],['green','#22886a'],['orange','#c46a40']].map(([n,col])=>`<marker id="a85-${n}" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${col}"/></marker>`).join('')}</defs>${convertMarkup(parts,w,h)}</svg>`;
 function build(root,inputs,draw,{play=false}={}){
  const initial=Object.fromEntries(inputs.map(d=>[d.id,d.value]));let s={...initial},shown=false,exploring=false,timer=null;
  root.classList.add('field-model');root.innerHTML='<div class="drawing"></div><div class="model-controls"></div><div class="model-result" aria-live="polite"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button> <button type="button" class="reset-model">Återställ</button></div><p class="figcap"></p>';
  const controls=root.querySelector('.model-controls');
- for(const d of inputs){const block=document.createElement('div');block.className='control';const lab=document.createElement('label');const title=document.createElement('span');title.textContent=d.label;const read=document.createElement('b');read.className='range-value';lab.append(title,read);let inp;
+ for(const d of inputs){const block=document.createElement('div');block.className='control';const lab=document.createElement('label');const title=document.createElement('span');title.innerHTML=physical(d.label)||d.label;const read=document.createElement('b');read.className='range-value';lab.append(title,read);let inp;
   if(d.options){inp=document.createElement('select');for(const [value,text] of d.options){const opt=document.createElement('option');opt.value=value;opt.textContent=text;inp.appendChild(opt)}}
   else{inp=document.createElement('input');inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;}
   inp.value=d.value;inp.id='f85-'+d.id;lab.htmlFor=inp.id;inp.addEventListener(d.options?'change':'input',()=>{if(timer)stop();s[d.id]=d.options?inp.value:Number(inp.value);exploring=true;render()});block.append(lab,inp);controls.appendChild(block);
@@ -27,7 +28,7 @@ function build(root,inputs,draw,{play=false}={}){
  let playButton=null;
  function stop(){if(timer){clearInterval(timer);timer=null}if(playButton)playButton.textContent='Spela rörelsen';}
  function drawNow(){const out=draw(s,shown,shown||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=shown?out.result:'<b>Förutsäg först.</b> Ändra en parameter och följ pilar, rörelse och staplar direkt. Visa resultat för beräkningen.';root.querySelector('.figcap').textContent=out.caption;root.querySelector('.reveal-model').textContent=shown?'Dölj resultat':'Visa resultat';}
- function render(){for(const d of inputs){const inp=root.querySelector('#f85-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').textContent=d.options?'':fmt(s[d.id],d.digits??0)+' '+(d.unit||'')}drawNow()}
+ function render(){for(const d of inputs){const inp=root.querySelector('#f85-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').innerHTML=d.options?physical(s[d.id]==='neg'?'−2Q':'+2Q'):EM(quantityNodes(fmt(s[d.id],d.digits??0)+' '+(d.unit||'')))}drawNow()}
  root.querySelector('.reveal-model').addEventListener('click',()=>{stop();shown=!shown;render()});
  function reset(){stop();s={...initial};shown=false;exploring=false;render()}
  root.querySelector('.reset-model').addEventListener('click',reset);
@@ -59,7 +60,7 @@ function field(root){return build(root,[
  '</div><p>Det pålagda fältet ändras inte när den idealiskt lilla testladdningen byts.</p>',caption:'Fasta skalor: blå E-pil = 20 SVG-enheter per kN/C; grön F-pil = 2 SVG-enheter per µN. Pilarnas längder och riktningar följer reglagen exakt; de tre försöken påverkar inte varandra.'};});}
 function superposition(root){return build(root,[
  {id:'Q',label:'Vänsterladdning Q',min:1,max:4,step:1,value:1,unit:'nC',digits:0},
- {id:'sign',label:'Högra laddningen',value:'neg',options:[['neg','−2Q'],['pos','+2Q']]},
+ {id:'sign',label:'Högra laddningen',value:'neg',options:[['neg','Negativ, dubbla storleken'],['pos','Positiv, dubbla storleken']]},
  {id:'r',label:'Avstånd till P',min:10,max:50,step:5,value:30,unit:'cm',digits:0}
 ],(s,shown,live=shown)=>{
  const r=s.r/100, E1=k*(s.Q*1e-9)/(r*r),E2=(s.sign==='neg'?2:-2)*E1,Etot=E1+E2;
@@ -67,7 +68,7 @@ function superposition(root){return build(root,[
  a+=charge(cx-half,132,+1)+charge(cx+half,132,s.sign==='neg'?-1:+1);
  a+=ln(cx-half+26,132,cx+half-26,132,'#abc7cf',2,'5 5');a+=t(cx,122,'P',18);
  a+=`<circle cx="${cx}" cy="132" r="6" fill="#1d4b5e"/>`;
- a+=t(cx-half,180,'+Q',16)+t(cx+half,180,s.sign==='neg'?'−2Q':'+2Q',16)+t(cx,196,'lika avstånd r',15);
+ a+=t(cx-half,180,'+Q',16)+t(cx+half,180,s.sign==='neg'?'−2Q':'+2Q',16)+t(cx,207,'lika avstånd r',15);
  if(live){
   // The vector arrows show ratios *within* each case. Absolute magnitude
   // under varying Q and r uses THREE fixed-scale bars, always 0–11 kN/C.
