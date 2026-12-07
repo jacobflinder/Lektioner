@@ -47,7 +47,7 @@ assert.ok(css.includes('.figure .axis{stroke:#567987;stroke-width:2;fill:none}')
 assert.ok(!css.includes('.socrative-list'),'Local duplicate Socrative quiz styling removed');
 assert.ok(!html.includes('youtu.be')&&!bodies.join(' ').includes('youtu.be'),'no prewatch video added');
 const aid=fs.readFileSync(path.join(root,'lararstod.html'),'utf8');
-assert.ok(aid.includes('3,7 · 10<sup>10</sup>')&&aid.includes('10^8'),'correction is open');
+assert.ok(aid.includes('<mn>3,7</mn>')&&aid.includes('<mn>10</mn></mrow></msup>')&&aid.includes('<mn>8</mn></mrow></msup>'),'correction is open');
 assert.ok(aid.includes('GM-rör')&&aid.includes('9.6'),'GM separation is explicit');
 const map=fs.readFileSync(path.join(root,'KALLKONTROLL.md'),'utf8');
 assert.ok(map.includes('original-till-webb')&&map.includes('940–950'),'complete source map');

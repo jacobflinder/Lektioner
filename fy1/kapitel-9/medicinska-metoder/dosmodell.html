@@ -46,8 +46,8 @@ svg{width:100%;height:auto;display:block}
  <p class="intro">Pröva två principiella situationer från bokens djupdosdiagram. Detta är förenklad fysik, inte ett behandlingsråd eller ett exakt dosvärde.</p>
  <div class="choices">
   <fieldset><legend>1. Välj tumörens läge</legend><div class="buttons" id="cases">
-   <button type="button" data-case="shallow" aria-pressed="false">Ytligt · 20 mm</button>
-   <button type="button" data-case="deep" aria-pressed="false">Djupare · 150 mm</button>
+   <button type="button" data-case="shallow" aria-pressed="false">Ytligt · <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mtext> mm</mtext></mrow></math></button>
+   <button type="button" data-case="deep" aria-pressed="false">Djupare · <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>150</mn><mtext> mm</mtext></mrow></math></button>
   </div></fieldset>
   <fieldset><legend>2. Välj strålprincip</legend><div class="buttons" id="methods">
    <button type="button" data-method="electron" aria-pressed="false">Elektroner</button>
@@ -62,7 +62,7 @@ svg{width:100%;height:auto;display:block}
    <path class="axis" d="M52 30 V197 H625"/>
    <text class="figtext" x="56" y="20">Relativ dos</text>
    <text class="figtext" x="340" y="235" text-anchor="middle">Djup i vävnad (mm)</text>
-   <g class="figtext" text-anchor="middle"><text x="52" y="218">0</text><text x="279" y="218">100</text><text x="393" y="218">150</text><text x="506" y="218">200</text><text x="620" y="218">250</text></g>
+   <g class="figtext" text-anchor="middle"><foreignObject x="28" y="198" width="48" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#e4f7fb;font:14px system-ui;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:100%"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></div></foreignObject><foreignObject x="255" y="198" width="48" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#e4f7fb;font:14px system-ui;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:100%"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn></mrow></math></div></foreignObject><foreignObject x="369" y="198" width="48" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#e4f7fb;font:14px system-ui;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:100%"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>150</mn></mrow></math></div></foreignObject><foreignObject x="482" y="198" width="48" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#e4f7fb;font:14px system-ui;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:100%"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>200</mn></mrow></math></div></foreignObject><foreignObject x="596" y="198" width="48" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#e4f7fb;font:14px system-ui;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:100%"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>250</mn></mrow></math></div></foreignObject></g>
    <path d="M52 116 C69 62 97 61 125 67 C245 82 427 120 620 151" class="curve" id="gamma" stroke="#f6af90"/>
    <path d="M52 61 Q89 45 118 70 C149 98 185 195 280 197 L620 197" class="curve" id="electron" stroke="#9ccef8"/>
    <path d="M52 178 L315 178 Q358 174 378 130 L392 55 L405 197 L620 197" class="curve" id="proton" stroke="#bfe68a"/>

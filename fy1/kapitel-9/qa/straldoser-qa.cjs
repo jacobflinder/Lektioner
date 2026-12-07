@@ -100,8 +100,8 @@ console.log('9.7 source, 70 minutes, original method, choices and 962–973: PAS
       assert.equal(await frame.locator('#result').isVisible(),false,'no result before reveal');
       await frame.locator('#reveal').click();
       assert.equal(await frame.locator('#result').isVisible(),true);
-      assert.match(await frame.locator('#h').innerText(),/0,50 mSv/);
-      assert.match(await frame.locator('#eff').innerText(),/0,06 mSv/);
+      assert.match(await frame.locator('#h').innerText(),/0,50\s*mSv/);assert.equal(await frame.locator('#h math mn').textContent(),'0,50');assert.equal(await frame.locator('#explain math').count(),2);
+      assert.match(await frame.locator('#eff').innerText(),/0,06\s*mSv/);
       assert.match(await frame.locator('#explain').innerText(),/Svar 1[\s\S]*Rätt[\s\S]*Svar 2[\s\S]*Rätt/);
       await frame.locator('#rad').selectOption('proton');
       await frame.locator('#organ').selectOption('liver');
@@ -113,8 +113,8 @@ console.log('9.7 source, 70 minutes, original method, choices and 962–973: PAS
       await frame.locator('#answers-h button[data-choice="more"]').click();
       await frame.locator('#answers-e button[data-choice="same"]').click();
       await frame.locator('#reveal').click();
-      assert.match(await frame.locator('#h').innerText(),/15,00 mSv/);
-      assert.match(await frame.locator('#eff').innerText(),/0,60 mSv/);
+      assert.match(await frame.locator('#h').innerText(),/15,00\s*mSv/);
+      assert.match(await frame.locator('#eff').innerText(),/0,60\s*mSv/);
       assert.match(await frame.locator('#explain').innerText(),/Svar 2[\s\S]*Inte riktigt/,'organ gets separate wrong-choice feedback');
       await frame.locator('#organ').selectOption('skin');
       await frame.locator('#rad').selectOption('gamma');
