@@ -98,7 +98,7 @@ const tangent=await slide().locator('#exit-tangent').evaluate(line=>{
  return {x:a.x,y:a.y,slope:(a.y-b.y)/(b.x-a.x)};
 });
 ok(nearly(tangent.x,545)&&nearly(tangent.y,181-y*10000,.12)&&nearly(tangent.slope,vy/8e6,.001),'exit speed vector starts at the end of the true-scale curve and has its physical tangent slope');
-ok(await slide().locator('#support-a-motion math').count()===9,'complete 9 step t/y/vy/tangent solution');
+ok(await slide().locator('#support-a-motion math[display="block"]').count()===9,'complete 9 step t/y/vy/tangent solution');
 ok(await mathGap('#support-a-motion .math-row'),'at least 15px between motion steps');
 await page.locator('#reset').click();ok(await slide().locator('#electron-path-33').isHidden()&&await slide().locator('.answer.shown').count()===0,'A reset hides both results and graph');
 await slide().locator('[data-go="2"]').click();await page.locator('[data-go="6"]').click();
