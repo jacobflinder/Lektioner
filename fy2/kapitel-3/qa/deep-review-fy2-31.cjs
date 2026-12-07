@@ -69,10 +69,11 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
   await page.locator('#domain-field').click();test((await text('domain-state')).includes('remanens'),'remanence after removal qualified');
   await page.locator('#domain-reset').click();test((await page.locator('#domain-grid span').allTextContents()).join('')===baseline.join(''),'domain reset original');
   // 05 distinct math + 6 independently checked area/field values
+  await go(3);test(await slide().locator('.material-vector svg foreignObject math').count()===6,'B and M labels in all three material figures are native MathML');
   await go(5);test(await slide().locator('.magnet-equation-steps math').count()===2,'two independent static flux laws');
   test(await page.locator('#flux-reference').count()===1,'original two-field source PDF comparison restored');
   test(Number(await page.locator('#flux-reference').getAttribute('width'))===120,'fixed reference area geometry corresponds to 24 cm2');
-  test((await page.locator('#flux-svg text').first().getAttribute('y'))==='20','area caption clears the upper field dot row');
+  test(await page.locator('#flux-svg foreignObject').first().evaluate(e=>{const r=e.getBoundingClientRect();const dots=[...e.ownerSVGElement.querySelectorAll('#flux-dots circle')].map(d=>d.getBoundingClientRect().top);return !!e.querySelector('math msup')&&dots.length>0&&r.bottom<=Math.min(...dots)+1}),'semantic area caption clears the upper field dot row');
   test(!await slide().locator('.answer').isVisible(),'no static formula answer until pupil attempts');
   await slide().locator('[data-reveal]').click();test(gap(await bounds('.slide.active .magnet-equation-steps > div')),'real math gap >15px');
   await page.locator('#flux-show').click();
@@ -137,8 +138,11 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
   const tr=await page.request.get('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/lararstod.html');
   test(tr.status()===200,'teacher notes accessible');const teacher=await tr.text();
   for(const s of ['Magnetism_lektion_2.pdf','144–148','323, 324, 326, 330 och 331','Physics at School'])test(teacher.includes(s),'teacher original references '+s);
-  test(teacher.includes('0,00096 Wb')&&teacher.includes('0,0024'),'teacher numeric steps updated');
-  test(teacher.includes('återförts')&&teacher.includes('A₀=24 cm²')&&teacher.includes('nu jämförd bild för bild'),'teacher accurately identifies source-PDF restoration');
+  const teacherPage=await browser.newPage();await teacherPage.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/lararstod.html');
+  const teacherMath=await teacherPage.locator('math').evaluateAll(es=>es.map(e=>({text:e.textContent.replace(/\s/g,''),sub:!!e.querySelector('msub'),sup:!!e.querySelector('msup'),frac:!!e.querySelector('mfrac')})));
+  test(teacherMath.some(e=>e.text.includes('0,00096Wb'))&&teacherMath.some(e=>e.text.includes('0,0024m2')&&e.sup),'teacher numeric steps updated in semantic MathML');
+  test(teacher.includes('återförts')&&teacherMath.some(e=>e.text==='A0=24cm2'&&e.sub&&e.sup)&&teacher.includes('nu jämförd bild för bild'),'teacher accurately identifies source-PDF restoration with semantic reference area');
+  await teacherPage.close();
   test(teacher.includes('70 minuter')&&teacher.includes('Fysikens Flöde')&&teacher.includes('lämnar dessa ifyllnadsfält tomma'),'original timeline and provenance of references');
   test(await page.locator('input[name="email"]').count()===0,'no identifying student input');
   // Export the complete web lesson after a private draft, then open the result offline.

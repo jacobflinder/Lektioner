@@ -133,14 +133,17 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
   ok(!await page.locator('#flux-figure-results').isVisible(),'moving sliders never leaks the numerical flux answer');
   await page.locator('#flux-show').click();
   ok(await page.locator('#flux-figure-results').isVisible(),'two calculated flux labels actually appear on two SVG surfaces');
-  const value=(B,A)=>Number(B*A/10).toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+' mWb';
+  const value=(B,A)=>Number(B*A/10).toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})+'mWb';
   for(const [B,A] of [[.1,10],[.4,24],[.4,48],[.8,50],[.35,30],[.55,40]]){
    await set('field-strength',B);await set('flux-area-slider',A);
    const current=(await page.locator('#flux-area-value').textContent()),reference=(await page.locator('#flux-reference-value').textContent());
-   ok(current.includes(value(B,A)),'variable drawn flux matches independently computed BA '+B+' T/'+A+' cm2');
-   ok(reference.includes(value(B,24)),'fixed drawn reference flux matches B*A0 for '+B);
-   ok((await page.locator('#flux-mobile-reference').textContent()).includes(value(B,24)),'accessible mobile reference agrees '+B);
-   ok((await page.locator('#flux-mobile-current').textContent()).includes(value(B,A)),'accessible mobile current agrees '+B+'/'+A);
+   ok(current.replace(/\s/g,'').includes(value(B,A)),'variable drawn flux matches independently computed BA '+B+' T/'+A+' cm2');
+   ok(reference.replace(/\s/g,'').includes(value(B,24)),'fixed drawn reference flux matches B*A0 for '+B);
+   ok((await page.locator('#flux-mobile-reference').textContent()).replace(/\s/g,'').includes(value(B,24)),'accessible mobile reference agrees '+B);
+   ok((await page.locator('#flux-mobile-current').textContent()).replace(/\s/g,'').includes(value(B,A)),'accessible mobile current agrees '+B+'/'+A);
+   for(const id of ['flux-reference-value','flux-area-value','flux-mobile-reference','flux-mobile-current','field-value','area-value'])ok(await page.locator('#'+id+' math').count()===1,'native MathML dynamic label '+id);
+   ok(await page.locator('#area-value math msup').count()===1,'square centimetre exponent is semantic');
+   ok(await page.locator('#flux-reference-value math msub').count()===1,'reference flux has semantic index');
    const printed=(await page.locator('#flux-result math[display="block"]').nth(2).textContent());
    ok(printed.replaceAll(' ','').includes(value(B,A).replaceAll(' ','')),'computed MathML agrees with drawn actual flux '+B+'/'+A);
    const width=Number(await page.locator('#flux-area').getAttribute('width'));
@@ -168,6 +171,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
    ok(item.gap>=8,'card is visibly clear of every B-field dot '+item.name+' gap '+item.gap);
    ok(item.inside,'value fits fully inside white card in rendered pixels '+item.name);
   }
+  ok(await page.locator('#flux-result math[display="block"]').count()===4,'all original four flux calculation blocks retained');
   await screenshot('05-legible-flux-labels');
   await set('field-strength',.4);await set('flux-area-slider',48);
   await screenshot('05-flux-48');
@@ -193,7 +197,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
   ok(rects.length===24,'24 one-square-centimeter cells present');
   ok(rects.every(r=>r.width===r.height),'actual cell widths and heights equal: square units');
   ok(new Set(rects.map(r=>r.x)).size===6&&new Set(rects.map(r=>r.y)).size===4,'corrected rectangle 6 squares wide by 4 squares high');
-  ok((await figTwo.innerText()).includes('0,0024 m²'),'right area conversion visible in graphic caption');
+  ok(await figTwo.locator('math').evaluateAll(es=>es.some(e=>e.textContent.replace(/\s/g,'')==='=0,0024m2'&&e.querySelector('msup'))),'right area conversion visible with semantic exponent in graphic');
   ok((await page.locator('.slide.active .answer').nth(1).innerText()).includes('0,40'),'corrected B remains as numeric MathML');
   await screenshot('08-corrections');
   await reset();ok(!await figOne.isVisible()&&!await figTwo.isVisible(),'reset hides both corrected diagrams');
@@ -222,7 +226,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
     const actualSelector=vp.width<=600&&description==='flux'?'#flux-mobile-labels':selector;
     const r=await box(actualSelector);
     ok(r&&r.width>80&&r.height>12,'actual diagram visible in '+vp.name+' '+description);
-    if(vp.width<=600&&description==='flux')ok((await page.locator(actualSelector).innerText()).includes('0,96 mWb'),'mobile shows a legible non-SVG flux value');
+    if(vp.width<=600&&description==='flux'){ const value=page.locator(actualSelector+' #flux-mobile-current math'); ok(await value.isVisible() && (await value.textContent()).replace(/\s/g,'').includes('0,96mWb'),'mobile shows a legible native MathML flux value'); }
     if(description==='flux'&&vp.width>=1280){
       const drawing=await box('#flux-svg'),formula=await box('#flux-result');
       ok(formula.x>=drawing.x+drawing.width-4,'full flux calculation occupies the free adjacent column '+vp.name);

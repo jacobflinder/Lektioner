@@ -1,10 +1,11 @@
 (() => {
 "use strict";
 // Authored formula fragments are rendered as native inline MathML, not text glyphs.
-const mathFragments=[["A = 0,040 · 0,060 = 0,0024 m²","<mi>A</mi><mo>=</mo><mn>0,040</mn><mo>·</mo><mn>0,060</mn><mo>=</mo><mn>0,0024</mn><mspace width='0.25em'/><mtext>m²</mtext>"],["0,96 mWb = 0,00096 Wb","<mn>0,96</mn><mspace width='0.25em'/><mtext>mWb</mtext><mo>=</mo><mn>0,00096</mn><mspace width='0.25em'/><mtext>Wb</mtext>"],["24 cm² = 24·10⁻⁴ m²","<mn>24</mn><mspace width='0.25em'/><mtext>cm²</mtext><mo>=</mo><mn>24</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width='0.25em'/><mtext>m²</mtext>"],["24 cm² = 0,0024 m²","<mn>24</mn><mspace width='0.25em'/><mtext>cm²</mtext><mo>=</mo><mn>0,0024</mn><mspace width='0.25em'/><mtext>m²</mtext>"],["B = Φ/A = 0,40 T","<mi>B</mi><mo>=</mo><mfrac><mrow><mi>Φ</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>=</mo><mn>0,40</mn><mspace width='0.25em'/><mtext>T</mtext>"],["4,0 cm = 0,040 m","<mn>4,0</mn><mspace width='0.25em'/><mtext>cm</mtext><mo>=</mo><mn>0,040</mn><mspace width='0.25em'/><mtext>m</mtext>"],["6,0 cm = 0,060 m","<mn>6,0</mn><mspace width='0.25em'/><mtext>cm</mtext><mo>=</mo><mn>0,060</mn><mspace width='0.25em'/><mtext>m</mtext>"],["B = 0,0040 T","<mi>B</mi><mo>=</mo><mn>0,0040</mn><mspace width='0.25em'/><mtext>T</mtext>"],["Φ = 0,96 mWb","<mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width='0.25em'/><mtext>mWb</mtext>"],["A = 24 cm²","<mi>A</mi><mo>=</mo><mn>24</mn><mspace width='0.25em'/><mtext>cm²</mtext>"],["Φ = BA","<mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi>"],["Φ=BA","<mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi>"]];
+const mathFragments=[["4,0 cm × 6,0 cm","<mn>4,0</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">cm</mi><mo>×</mo><mn>6,0</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">cm</mi>"],["0,24 m²","<mn>0,24</mn><mspace width=\"0.22em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup>"],["0,0024 m²","<mn>0,0024</mn><mspace width=\"0.22em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup>"],["0,024 m²","<mn>0,024</mn><mspace width=\"0.22em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup>"],["cm²","<msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup>"],["m²","<msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup>"]].concat([["A = 0,040 · 0,060 = 0,0024 m²","<mi>A</mi><mo>=</mo><mn>0,040</mn><mo>·</mo><mn>0,060</mn><mo>=</mo><mn>0,0024</mn><mspace width='0.25em'/><msup><mi mathvariant='normal'>m</mi><mn>2</mn></msup>"],["0,96 mWb = 0,00096 Wb","<mn>0,96</mn><mspace width='0.25em'/><mtext>mWb</mtext><mo>=</mo><mn>0,00096</mn><mspace width='0.25em'/><mtext>Wb</mtext>"],["24 cm² = 24·10⁻⁴ m²","<mn>24</mn><mspace width='0.25em'/><msup><mi mathvariant='normal'>cm</mi><mn>2</mn></msup><mo>=</mo><mn>24</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width='0.25em'/><msup><mi mathvariant='normal'>m</mi><mn>2</mn></msup>"],["24 cm² = 0,0024 m²","<mn>24</mn><mspace width='0.25em'/><msup><mi mathvariant='normal'>cm</mi><mn>2</mn></msup><mo>=</mo><mn>0,0024</mn><mspace width='0.25em'/><msup><mi mathvariant='normal'>m</mi><mn>2</mn></msup>"],["B = Φ/A = 0,40 T","<mi>B</mi><mo>=</mo><mfrac><mrow><mi>Φ</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>=</mo><mn>0,40</mn><mspace width='0.25em'/><mtext>T</mtext>"],["4,0 cm = 0,040 m","<mn>4,0</mn><mspace width='0.25em'/><mtext>cm</mtext><mo>=</mo><mn>0,040</mn><mspace width='0.25em'/><mtext>m</mtext>"],["6,0 cm = 0,060 m","<mn>6,0</mn><mspace width='0.25em'/><mtext>cm</mtext><mo>=</mo><mn>0,060</mn><mspace width='0.25em'/><mtext>m</mtext>"],["B = 0,0040 T","<mi>B</mi><mo>=</mo><mn>0,0040</mn><mspace width='0.25em'/><mtext>T</mtext>"],["Φ = 0,96 mWb","<mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width='0.25em'/><mtext>mWb</mtext>"],["A = 24 cm²","<mi>A</mi><mo>=</mo><mn>24</mn><mspace width='0.25em'/><msup><mi mathvariant='normal'>cm</mi><mn>2</mn></msup>"],["Φ = BA","<mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi>"],["Φ=BA","<mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi>"]]);
 function formattedMathText(value){
  const s=String(value);
  const escape=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const formatSymbols=x=>escape(x).replace(/(?<![\p{L}\p{N}])([ABΦθ])(?![\p{L}\p{N}])/gu,(_,v)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>'+v+'</mi></math>');
  let result='',position=0;
  while(position<s.length){
   let best=null;
@@ -12,8 +13,8 @@ function formattedMathText(value){
    const at=s.indexOf(raw,position);
    if(at>=0&&(!best||at<best.at||(at===best.at&&raw.length>best.raw.length)))best={at,raw,body};
   }
-  if(!best){result+=escape(s.slice(position));break;}
-  result+=escape(s.slice(position,best.at));
+  if(!best){result+=formatSymbols(s.slice(position));break;}
+  result+=formatSymbols(s.slice(position,best.at));
   result+='<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+best.body+'</math>';
   position=best.at+best.raw.length;
  }
@@ -34,7 +35,7 @@ for(const c of checks){
  const slide=slides[c.slide];if(!slide)continue;
  const s=document.createElement("section");s.className="review only-repetition";s.setAttribute("aria-label","Repetitionskontroll");
  s.innerHTML='<div class="tag">EGET FÖRSÖK · REPETITION</div><h2></h2><p class="review-question"></p><div class="opts" role="group"></div><div class="status" role="status" aria-live="polite">Tänk själv innan du väljer ett svar.</div><div class="buttons"><button class="hint-button">Visa ledtråd</button><button class="explain-button" hidden>Visa förklaringen</button><button class="retry-button" hidden>Försök igen</button></div><p class="hint" hidden></p>';
- s.querySelector("h2").textContent=c.title;s.querySelector(".review-question").innerHTML=formattedMathText(c.q);
+ s.querySelector("h2").innerHTML=formattedMathText(c.title);s.querySelector(".review-question").innerHTML=formattedMathText(c.q);
  const opts=s.querySelector(".opts"),status=s.querySelector(".status"),hint=s.querySelector(".hint");
  const hintButton=s.querySelector(".hint-button"),explain=s.querySelector(".explain-button"),retry=s.querySelector(".retry-button");
  let correct=false,tries=0;
