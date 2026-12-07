@@ -21,5 +21,19 @@ Gemensamt: verifierad semantisk konvertering i sex avgränsade lektioner, inte a
 - 0e12a5a: fristående storheter, strukturella sammansatta SI-enheter, HTML-index, DOM-audit. Riktad 47875928629 4/6; potentialens minimibredd för en ensam variabel och serie/parallells blockselektor för fyra inline-samband behövde korrigeras. Testerna skiljer nu på full ekvation och enskild variabel utan att minska fontkrav eller antalet samband. 766de26 och 56fb230 rättar detta samt två kvarvarande tids-/skalvärden.
 - 280b6a15a586e27a623ea153c5f8b73111ac045c: självtestets exakta verbalbråk, beloppsuttryck, sammansatt enhet i parentesprodukt och faktiska dialogregression. [Riktad QA 47877619472](https://github.com/jacobflinder/Lektioner/actions/runs/47877619472) och [bred QA 47877619310](https://github.com/jacobflinder/Lektioner/actions/runs/47877619310).
 
+### Slutgranskade renderingar vid 280b6a15
+Riktad QA 47877619472: 6/6 jobb success. Verifierad faktisk MathML i 607 figuretiketter per bredd (2 428 kontrollerade etikettvisningar totalt). Alla 68 lektionsbilder inspekterade visuellt i mobil- och projektorformat med facit visat, dessutom mobilbilder i startläge och modellgränsfall. Inga nya blockerande överlappningar eller avklippta formler i granskade vyer. Steg, quiz, modellresultat och självtest kontrollerade med faktisk interaktion. Artefaktarkiven innehåller sammanlagt 1 229 PNG-bilder; alla är inte manuellt granskade.
+
+| Lektion | Bilder | Semantiska figuretiketter per bredd | Jobb | Slutartefakt |
+|---|---:|---:|---:|---:|
+| 8.1 Coulombs lag | 9 | 39 | 146833705623 | 16086825385 |
+| 8.2 Elektriska kretsar | 9 | 72 | 146833705519 | 16086880489 |
+| 8.3 Serie/parallell | 11 | 108 | 146833705555 | 16086117326 |
+| 8.4 Effekt | 11 | 123 | 146833704955 | 16086885148 |
+| 8.5 Elektriska fält | 14 | 101 | 146833705890 | 16086013011 |
+| 8.6 Potential | 14 | 164 | 146833705641 | 16086765197 |
+
+Bred regression 47877619310 inväntas innan merge. JSON för fem lektionssidor exakt oförändrad mot #461; potentialens sju textfält ändrades endast genom semantisk omslutning av 15 HTML-indexuttryck. Modeller: endast renderingskod, inte beräknings- eller tillståndslogik. Självtestets källdata är oförändrade. Separat innehållsfråga #463 kvar.
+
 ## Slutstatus
 #462 ännu ej verifierat färdigpublicerad. Uppdatera med exakt godkänd head, bildartefakter, merge, postmerge regression och live per lektion före slutgodkännande. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
