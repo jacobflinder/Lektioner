@@ -21,7 +21,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
 | 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade, visuellt granskade och verifierade via #458/#461/#462; full gren-QA och live gröna, se [deljournal](mathml-del-09-fy1-kap8.md); WebKit del 22 |
 | 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade via #459, riktad och full gren-QA samt Pages/live gröna; se [deljournal](mathml-del-10-fy1-kap9.md); WebKit del 22 |
-| 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
+| 11 | Ma3c | kapitel-1 | 15 | 15/15 mergade via #465; MathML/fokus/före-efter 120/120, live väntar; [deljournal](mathml-del-11-ma3c-kap1.md) |
 | 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
 | 13 | Ma3c | kapitel-3 | 16 | Ej påbörjad rättning |
 | 14 | Ma3c | kapitel-4 | 9 | Ej påbörjad rättning |
