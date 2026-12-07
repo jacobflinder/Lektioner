@@ -3,7 +3,7 @@
  * Modeller: idealt DC-batteri, ohmsk resistor med konstant temperatur och tråd av koppar.
  */
 (()=>{'use strict';
-const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
+const {convertMarkup,physical,M:EM,quantityNodes,V,O,N:EN,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
  const previous=window.Fy1Models?.attach;
  const e=1.602176634e-19;
  const fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -108,7 +108,7 @@ const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,model
     mathrow('<mi>N</mi><mo>≈</mo>'+sigma(N))+
    '</div>';
   return{art:svg(circuit+arrows+drift+nums+gauges,'En sluten krets där konventionell ström har samma riktning och storlek på alla sidor om resistorn. Fast linjär mätning av I, Q och E, oberoende av vald tid.',590,590),
-   answer:math+'<p>Antalet passerande elektroner under tiden är '+EM(V('N')+O('=')+frac(V('Q'),V('e')))+' med '+EM(V('e')+O('=')+N('1,602')+O('·')+pow(N(10),N('−19'))+'<mspace width=".2em"/>'+U('C'))+'. Dubbla tiden med samma '+EM(frac(V('U'),V('R')))+' ger dubbelt '+EM(V('Q'))+', '+EM(V('E'))+' och '+EM(V('N'))+' men oförändrad '+EM(V('I'))+'.</p>',
+   answer:math+'<p>Antalet passerande elektroner under tiden är '+EM(V('N')+O('=')+frac(V('Q'),V('e')))+' med '+EM(V('e')+O('=')+EN('1,602')+O('·')+pow(EN(10),EN('−19'))+'<mspace width=".2em"/>'+U('C'))+'. Dubbla tiden med samma '+EM(frac(V('U'),V('R')))+' ger dubbelt '+EM(V('Q'))+', '+EM(V('E'))+' och '+EM(V('N'))+' men oförändrad '+EM(V('I'))+'.</p>',
    caption:'Tre absoluta, gemensamma skalor: I 0–5 A, Q 0–300 C och E 0–7000 J. Stapellängder följer numeriska värden utan normalisering. Strömpilarna visar ENBART konventionell riktning, inte uppmätt hastighet eller strömstyrka. Blå punkter i återledningen visar schematisk elektrondrift, motsatt konventionell ström. Hastigheten är illustrativ (inte uppmätt eller skalenlig); punkterna är inte enskilda räknade elektroner. N följer Q eftersom e är konstant.'};
  },{hint:'Förutsäg först hur Q, E och elektronantalet N ändras när tiden ändras. Strömmen är stationär.'})}
  function wire(root){return mount(root,[
@@ -134,7 +134,7 @@ const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,model
     mathrow('<mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>l</mi></mrow><mi>A</mi></mfrac>')+
     mathrow('<mi>R</mi><mo>=</mo>'+number(R,3)+munit('Ω'))+
     mathrow('<mfrac><mi>R</mi><msub><mi>R</mi><mi>A</mi></msub></mfrac><mo>=</mo>'+number(factor,2))+
-   '</div><p>Konstant kopparresistivitet '+EM(V('ρ')+O('=')+N('0,018')+'<mspace width=".2em"/>'+frac(U('Ω')+O('·')+pow(U('mm'),N(2)),U('m')))+', utgångsfall A: '+EM(ES('R','a')+O('≈')+Q(fmt(R0,3),'Ω'))+'. Dubbla längden → '+EM(N(2)+V('R'))+'; dubbla diametern → '+EM(frac(V('R'),N(4)))+'.</p>';
+   '</div><p>Konstant kopparresistivitet '+EM(V('ρ')+O('=')+EN('0,018')+'<mspace width=".2em"/>'+frac(U('Ω')+O('·')+pow(U('mm'),EN(2)),U('m')))+', utgångsfall A: '+EM(ES('R','a')+O('≈')+Q(fmt(R0,3),'Ω'))+'. Dubbla längden → '+EM(EN(2)+V('R'))+'; dubbla diametern → '+EM(frac(V('R'),EN(4)))+'.</p>';
   return{art:svg(wireSvg+bar+(shown?txt(295,460,'R/Rₐ = '+fmt(factor,2),17,'#17755d'):''),
     'Koppartrådens längd, tjocklek och tvärsnittsradie är exakt proportionella mot sina egna SI-skilda skalor.',590,480),
    answer,caption:'Exakt grafisk skalning: längd 18 SVG-enheter/m, diameter 30 SVG-enheter/mm (tvärsnittets radie 30·d). Den cirkulära ändytans ritade area ändras ∝d². Separat fast resistansmätare 0–12 Ω; alla värden för koppar vid konstant temperatur. Det är TVÅ olika rit-/enhetsskalor, inte en jämförelse mellan meter och millimeter.'};
