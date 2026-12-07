@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      FOCUS_BASELINE: 60569c5703a6a31d0e342e8669551a642a2f
+      FOCUS_BASELINE: 60569c5703a6a31d0e342e8669551a6429a42a2f
       FOCUS_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
