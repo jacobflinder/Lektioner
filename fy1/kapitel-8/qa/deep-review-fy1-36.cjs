@@ -20,8 +20,8 @@ const state=async()=>page.locator('#bild-3 [data-model="coulomb"]').evaluate(el=
  return {q1:circles[0]&&+circles[0].getAttribute('cx'),q2:circles[1]&&+circles[1].getAttribute('cx'),
   dx:+circles[1].getAttribute('cx')- +circles[0].getAttribute('cx'),
   bar:bar?+bar.getAttribute('width'):null,arrows:arrows.map(a=>({start:+a.getAttribute('x1'),end:+a.getAttribute('x2')})),
-  texts:[...svg.querySelectorAll('text')].map(e=>{const b=e.getBBox(),v=svg.viewBox.baseVal;
-    return {text:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),box:{x:b.x,y:b.y,width:b.width,height:b.height},
+  texts:[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].map(e=>{const b=e.getBBox(),v=svg.viewBox.baseVal;
+    return {text:e.dataset.physicsLabel||e.textContent,x:+(e.dataset.anchorX||e.getAttribute('x')),y:+(e.dataset.baseline||e.getAttribute('y')),box:{x:b.x,y:b.y,width:b.width,height:b.height},
       viewport:{x:v.x,y:v.y,width:v.width,height:v.height}}}),
   viewBox:svg.getAttribute('viewBox'),output:el.querySelector('.coulomb-result').innerText
  };

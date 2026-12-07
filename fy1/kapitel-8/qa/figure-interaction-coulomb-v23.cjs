@@ -29,8 +29,9 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
    const svg=root.querySelector('svg');
    const circles=[...svg.querySelectorAll('circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy')}));
    const arrows=[...svg.querySelectorAll('line[stroke="#208469"]')].map(a=>({x1:+a.getAttribute('x1'),x2:+a.getAttribute('x2'),y1:+a.getAttribute('y1')}));
-   const texts=[...svg.querySelectorAll('text')].filter(x=>/^q[₁₂] =/.test(x.textContent)).map(x=>{const b=x.getBBox();return {text:x.textContent,x:+x.getAttribute('x'),y:+x.getAttribute('y'),bbox:{x:b.x,y:b.y,width:b.width,height:b.height}}});
+   const texts=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].filter(x=>/^q[₁₂] =/.test(x.dataset.physicsLabel||x.textContent)).map(x=>{const b=x.getBBox();return {text:x.dataset.physicsLabel||x.textContent,x:+(x.dataset.anchorX||x.getAttribute('x')),y:+(x.dataset.baseline||x.getAttribute('y')),bbox:{x:b.x,y:b.y,width:b.width,height:b.height}}});
    const bar=svg.querySelector('#coulomb-force-bar');
+   if([...svg.querySelectorAll('foreignObject[data-physics-label]')].some(e=>e.querySelector('math')?.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||e.firstElementChild.scrollWidth>e.firstElementChild.clientWidth+1))throw Error('Missing/clipped MathML label');
    return {circles,arrows,texts,bar:bar?+bar.getAttribute('width'):null,summary:root.querySelector('.coulomb-result').innerText,
      formula:root.querySelector('.coulomb-model-math math')?.outerHTML||'', viewBox:svg.getAttribute('viewBox')};
  });
@@ -136,9 +137,9 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
      const bounds=await model.locator('.coulomb-visual svg').boundingBox();
      check(bounds&&bounds.width>150&&bounds.width<=v.width,v.name+' actual model readable bounds');
      const geometry=await model.locator('.coulomb-visual svg').evaluate(svg=>{
-       const circles=[...svg.querySelectorAll('circle')],label=[...svg.querySelectorAll('text')].find(x=>x.textContent.startsWith('q₁ ='));
+       const circles=[...svg.querySelectorAll('circle')],label=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].find(x=>(x.dataset.physicsLabel||x.textContent).startsWith('q₁ ='));
        const heading=svg.querySelector('text[font-weight="750"]'),headBox=heading.getBBox(),view=svg.viewBox.baseVal;
-       const forceLabels=[...svg.querySelectorAll('text')].filter(x=>/^F[₁₂]$/.test(x.textContent)).map(x=>x.getBBox());
+       const forceLabels=[...svg.querySelectorAll('text,foreignObject[data-physics-label]')].filter(x=>/^F[₁₂]$/.test(x.dataset.physicsLabel||x.textContent)).map(x=>x.getBBox());
        const forceLines=[...svg.querySelectorAll('line[stroke="#208469"]')];
        return {scale:+svg.dataset.geometryScale,dx:+circles[1].getAttribute('cx')- +circles[0].getAttribute('cx'),
          labelPixels:+label.getAttribute('font-size')*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width,
