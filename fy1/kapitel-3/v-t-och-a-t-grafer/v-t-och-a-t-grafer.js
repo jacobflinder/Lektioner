@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { n, v, o, f, u, p, sub, quantity: q, math, eq, mul, question, picture, graph, publish, decimal, speed, acceleration, meters, seconds } = window.Fy1Motion;
+  const { n, v, o, f, u, p, sub, quantity: q, math, eq, mul, question, picture, graph, publish, decimal, inline, speed, acceleration, meters, seconds } = window.Fy1Motion;
   const time=v('t'), velocity=v('v'), a=v('a');
   const v0=sub(velocity,'0'), v1=sub(velocity,'1'), vm=sub(velocity,'m'), s=v('s');
   const dt=o('Δ')+time, dv=o('Δ')+velocity, ds=o('Δ')+s;
@@ -33,13 +33,13 @@
   });
   const panel=`<div class="panel chapter-model" id="linked-motion">
     <div class="fields"><div>
-      <label for="linked-time">Undersök från start till <span id="linked-value">2 s</span></label>
+      <label for="linked-time">Undersök från start till <span id="linked-value"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math></span></label>
       <input id="linked-time" type="range" min="0" max="4" value="2" step="0.5">
     </div></div>
     <div class="chapter-columns">${linkedV.svg}${linkedA.svg}</div>
     <svg id="linked-track" style="width:min(100%,520px);margin-inline:auto" viewBox="0 0 408 68" role="img" aria-label="Vagnens förflyttning från start på en rak bana">
 <g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 36H378" stroke="#173b48" stroke-width="2"/>
-<path d="M30 32v9" stroke="#173b48"/><text x="30" y="55" text-anchor="middle">0</text><path d="M146 32v9" stroke="#173b48"/><text x="146" y="55" text-anchor="middle">12</text><path d="M262 32v9" stroke="#173b48"/><text x="262" y="55" text-anchor="middle">24</text><path d="M378 32v9" stroke="#173b48"/><text x="378" y="55" text-anchor="middle">36</text><text x="403" y="55" text-anchor="end">m</text><g id="linked-track-cart" hidden><g transform="translate(0 36)"><rect x="-18" y="-19" width="36" height="14" rx="3" fill="#08788b"/><circle cx="-11" cy="-4" r="4" fill="#173b48"/><circle cx="11" cy="-4" r="4" fill="#173b48"/></g></g></g></svg>
+<path d="M30 32v9" stroke="#173b48"/><foreignObject x="12" y="39" width="36" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></div></foreignObject><path d="M146 32v9" stroke="#173b48"/><foreignObject x="128" y="39" width="36" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn></mrow></math></div></foreignObject><path d="M262 32v9" stroke="#173b48"/><foreignObject x="244" y="39" width="36" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>24</mn></mrow></math></div></foreignObject><path d="M378 32v9" stroke="#173b48"/><foreignObject x="360" y="39" width="36" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>36</mn></mrow></math></div></foreignObject><foreignObject x="388" y="39" width="15" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:right;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject><g id="linked-track-cart" hidden><g transform="translate(0 36)"><rect x="-18" y="-19" width="36" height="14" rx="3" fill="#08788b"/><circle cx="-11" cy="-4" r="4" fill="#173b48"/><circle cx="11" cy="-4" r="4" fill="#173b48"/></g></g></g></svg>
     <button class="primary" type="button">Visa de två areorna</button>
     <output aria-live="polite"></output>
   </div>`;
@@ -52,7 +52,7 @@
     function update() {
       const t=Number(range.value);
       const change=3*t, displacement=3*t+1.5*t*t;
-      model.querySelector('#linked-value').textContent=decimal(t)+' s';
+      model.querySelector('#linked-value').innerHTML=inline(q(decimal(t),seconds));
       range.setAttribute('aria-valuetext',decimal(t)+' sekunder');
       vArea.toggleAttribute('hidden',!shown); aArea.toggleAttribute('hidden',!shown);
       vArea.setAttribute('points',linkedV.poly([[0,0],[0,3],[t,3+change],[t,0]]));
@@ -60,7 +60,7 @@
       const cart=model.querySelector('#linked-track-cart');
       cart.toggleAttribute('hidden',!shown);cart.setAttribute('transform','translate('+(30+348*displacement/36)+' 0)');
       button.textContent=shown?'Dölj de två areorna':'Visa de två areorna';
-      output.textContent=shown?`Från 0 till ${decimal(t)} s: läget ändras ${decimal(displacement)} m och hastigheten ändras ${decimal(change)} m/s.`:'';
+      output.innerHTML=shown?`Från ${inline(n(0))} till ${inline(q(decimal(t),seconds))}: läget ändras ${inline(q(decimal(displacement),meters))} och hastigheten ändras ${inline(q(decimal(change),speed))}.`:'';
     }
     range.addEventListener('input',update);
     button.addEventListener('click',()=>{shown=!shown;update();});
@@ -74,20 +74,20 @@
       {
         text:'Läsa hastighet och bestämma acceleration från lutningen i en v–t-graf.',
         exercises:'342–348 och 350 tränar avläsning, lutning eller acceleration.',
-        check:'Hastigheten sjunker linjärt från 8 till 2 m/s på 3 s. Vad är accelerationen och åt vilket håll rör sig föremålet?',
+        check:'Hastigheten sjunker linjärt från 8 till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Vad är accelerationen och åt vilket håll rör sig föremålet?',
         answer:eq(a,f(n(2)+o('−')+n(8),n(3))+acceleration,q('−2',acceleration))+'<p>Föremålet rör sig fortfarande i positiv riktning.</p>'
       },
       {
         text:'Använda arean i en v–t-graf för att bestämma förflyttning eller tillryggalagd sträcka.',
         exercises:'342, 344–346 och 348–350 använder area, sträcka eller medelhastighet.',
-        check:'Hastigheten är +3 m/s i 2 s och sedan −2 m/s i 1 s. Beräkna förflyttningen och sträckan.',
-        answer:'<p>Areorna med tecken är +6 m och −2 m. Förflyttningen blir +4 m medan den tillryggalagda sträckan blir 8 m.</p>'
+        check:'Hastigheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mn>3</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> och sedan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Beräkna förflyttningen och sträckan.',
+        answer:'<p>Areorna med tecken är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mn>6</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>. Förflyttningen blir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mn>4</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> medan den tillryggalagda sträckan blir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>.</p>'
       },
       {
         text:'Läsa acceleration och beräkna hastighetsändring som area i en a–t-graf.',
         exercises:'347 e och 352–355 tränar a–t-graf, hastighetsändring och tecken.',
-        check:'Accelerationen är −2 m/s² i 3 s. Hur mycket ändras hastigheten och vilken blir den om starthastigheten var 8 m/s?',
-        answer:'<p>Arean med tecken är −2 · 3 = −6 m/s. Från 8 m/s ger det sluthastigheten 2 m/s.</p>'
+        check:'Accelerationen är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math> i <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Hur mycket ändras hastigheten och vilken blir den om starthastigheten var <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>?',
+        answer:'<p>Arean med tecken är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>6</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>. Från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> ger det sluthastigheten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>.</p>'
       }
     ],
     start:{
@@ -114,22 +114,22 @@
           ${question('Läs två punkter på den idealiserade grafen och beräkna medelaccelerationen. Om grafen hade varit krökt, hur skulle du bestämma accelerationen vid en viss tidpunkt?')}`,
         side:picture(cart.svg.replaceAll('cart-velocity','cart-slope'),'Den räta linjen ger samma lutning i varje intervall.'),
         steps:[`${eq(a,f(n('−1,2')+o('−')+n('1,2'),n(3))+acceleration,q('−0,8',acceleration))}
-         <p>Vid en krökt graf ritar du en tangent vid tidpunkten och räknar dess lutning. Lärarens uppmätta vagnkurva gav ungefär −0,81 m/s². Små hack kan bero på mätningen eller rörelsen.</p>`]
+         <p>Vid en krökt graf ritar du en tangent vid tidpunkten och räknar dess lutning. Lärarens uppmätta vagnkurva gav ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>0,81</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. Små hack kan bero på mätningen eller rörelsen.</p>`]
       },
       {
         title:'Area mellan v–t-grafen och tidsaxeln',
         label:'Koppla form till enhet',
-        body:`<p>Rektangelns höjd har enheten m/s och dess bredd har enheten s. Produkten har därför enheten meter.</p>
+        body:`<p>Rektangelns höjd har enheten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> och dess bredd har enheten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">s</mi></mrow></math>. Produkten har därför enheten meter.</p>
          ${question('Läs av den konstanta hastigheten och tiden. Beräkna arean och förklara vad den anger.')}`,
         side:picture(constant.svg,'Arean bildar en rektangel vid konstant hastighet.'),
         steps:[`${eq(ds,mul(q(3,speed),q(10,seconds)),q(30,meters))}
           <p>Area med tecken ovanför axeln är positiv och under axeln negativ. Summan ger förflyttningen. Summera areornas belopp för att få den tillryggalagda sträckan.</p>
-          <p>I lärarens vagnförsök var sträckorna uppför och nedför ungefär 0,79 m vardera. Deras förflyttningar har olika tecken.</p>`]
+          <p>I lärarens vagnförsök var sträckorna uppför och nedför ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,79</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> vardera. Deras förflyttningar har olika tecken.</p>`]
       },
       {
         title:'Tre vägar till sträckan',
         label:'Jämför lösningsmetoder',
-        body:`<p>En vagn ökar jämnt från 3 till 15 m/s på 4 s. Positiv riktning gäller hela tiden.</p>
+        body:`<p>En vagn ökar jämnt från 3 till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Positiv riktning gäller hela tiden.</p>
          ${question('Skissa grafen. Välj mellan medelhastighet gånger tid, area och formel. Jämför din uträkning med en kamrats som valt en annan väg.')}`,
         side:picture(linkedV.svg.replaceAll('linked-v','three-methods').replace(/<polygon id="vt-area"[^>]+\/>/,''),'Vid jämn acceleration är v–t-grafen en rät linje.'),
         steps:[
@@ -140,29 +140,29 @@
            ${eq(sub(ds,'rektangel'),mul(v0,time),q(12,meters))}
            ${eq(sub(ds,'triangel'),f(mul(o('(')+v1+o('−')+v0+o(')'),time),n(2)),q(24,meters))}
            ${eq(ds,q(12,meters)+o('+')+q(24,meters),q(36,meters))}`,
-          `<p><b>Formel.</b> Triangelns höjd är <i>at</i>. Med startpunkten som noll blir sträckan vid konstant acceleration rektangeln plus triangeln. När starthastigheten är noll återstår bara triangeln.</p>
+          `<p><b>Formel.</b> Triangelns höjd är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>t</mi></mrow></math>. Med startpunkten som noll blir sträckan vid konstant acceleration rektangeln plus triangeln. När starthastigheten är noll återstår bara triangeln.</p>
           ${eq(s,mul(v0,time)+o('+')+f(mul(a,p(time,n(2))),n(2)))}
-          <p>Här är accelerationen 3 m/s² och båda termerna ger tillsammans 36 m.</p>`
+          <p>Här är accelerationen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math> och båda termerna ger tillsammans <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>36</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math>.</p>`
         ]
       },
       {
         title:'Läs accelerationen och räkna area',
         label:'Från a–t till hastighetsändring',
-        body:`<p>Höjden i a–t-grafen är accelerationen. Arean med tecken är <i>Δv</i>. För konstant acceleration är <i>Δv</i> = <i>a</i> · <i>Δt</i>. Enheten är m/s² gånger s, alltså m/s.</p>
-         ${question('Hur mycket ändras hastigheten under 0–2 s och 2–5 s? Lägg ihop ändringarna med rätt tecken.')}`,
+        body:`<p>Höjden i a–t-grafen är accelerationen. Arean med tecken är <i><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>v</mi></mrow></math></i>. För konstant acceleration är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>v</mi><mo>=</mo><mi>a</mi><mo>·</mo><mo>Δ</mo><mi>t</mi></mrow></math>. Enheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math> gånger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">s</mi></mrow></math>, alltså <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>.</p>
+         ${question('Hur mycket ändras hastigheten under <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>–</mo><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>–</mo><mn>5</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>? Lägg ihop ändringarna med rätt tecken.')}`,
         side:picture(pieceA.svg,'Rektangeln ligger ovanför tidsaxeln, triangeln under.'),
         steps:[`${eq(sub(dv,'1'),mul(q(5,acceleration),q(2,seconds)),q(10,speed))}
           ${eq(sub(dv,'2'),f(mul(q('−4',acceleration),q(3,seconds)),n(2)),q('−6',speed))}
           ${eq(dv,q(10,speed)+o('−')+q(6,speed),q(4,speed))}
-          <p>Om föremålet har positiv hastighet vid 2 s börjar det bromsa när accelerationen blir negativ. Vid negativ hastighet kan en negativ acceleration i stället öka farten.</p>`]
+          <p>Om föremålet har positiv hastighet vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> börjar det bromsa när accelerationen blir negativ. Vid negativ hastighet kan en negativ acceleration i stället öka farten.</p>`]
       },
       {
         title:'Pröva två diagram för samma rörelse',
         label:'Enskilt beslut och gemensam förklaring',
-        body:`<p>Graferna visar samma vagn med starthastigheten 3 m/s och accelerationen 3 m/s². Säg vilken graf du använder för varje fråga.</p>
-         ${question('Vid 2 s, hur långt har vagnen kommit och hur mycket har hastigheten ökat? Räkna först på papper. Pröva med reglaget och välj sedan en ny tid.')}
+        body:`<p>Graferna visar samma vagn med starthastigheten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> och accelerationen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. Säg vilken graf du använder för varje fråga.</p>
+         ${question('Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>, hur långt har vagnen kommit och hur mycket har hastigheten ökat? Räkna först på papper. Pröva med reglaget och välj sedan en ny tid.')}
          ${panel}`,
-        steps:['<p>Vid 2 s är förflyttningen 12 m från arean i v–t-grafen. Hastighetsändringen är 6 m/s från arean i a–t-grafen.</p>']
+        steps:['<p>Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> är förflyttningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> från arean i v–t-grafen. Hastighetsändringen är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> från arean i a–t-grafen.</p>']
       }
     ],
     book:{
