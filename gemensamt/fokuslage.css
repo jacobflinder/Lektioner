@@ -14,9 +14,11 @@ html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"][data-pf-gra
   -webkit-text-fill-color:currentColor !important;
 }
 html[data-pf-enabled="true"] [data-pf-block] {cursor:pointer}
-html[data-pf-enabled="true"] [data-pf-block] :is(button,input,select,textarea,summary,label,[role="button"],[contenteditable]) {
+html[data-pf-enabled="true"] [data-pf-block] :is(button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]),
+html[data-pf-enabled="true"] [data-pf-block] :is(button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]) * {
   -webkit-text-fill-color:currentColor; cursor:revert;
 }
+html[data-pf-enabled="true"] [data-pf-block] a[href] {cursor:pointer}
 #pf-ui {position:fixed!important;z-index:2147483000;right:0;top:45%;width:auto;height:auto;margin:0;padding:0;display:block;background:transparent;color:#172a3a;font:14px/1.35 system-ui,sans-serif;text-align:left;box-sizing:border-box}
 #pf-ui *,#pf-ui *::before,#pf-ui *::after {box-sizing:border-box}
 #pf-ui button,#pf-ui select,#pf-ui input {font:inherit}
