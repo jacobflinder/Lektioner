@@ -19,7 +19,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade via #450, regression/live gröna; WebKit del 22 |
 | 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade via #454, regression/live gröna; WebKit del 22 |
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
-| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade via #458/#461; rest #462 under slutgrind, se [deljournal](mathml-del-09-fy1-kap8.md); WebKit del 22 |
+| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade, visuellt granskade och verifierade via #458/#461/#462; full gren-QA och live gröna, se [deljournal](mathml-del-09-fy1-kap8.md); WebKit del 22 |
 | 10 | Fy1 | kapitel-9 | 9 | #459 utkast, Standardmodellen påbörjad; övriga åtta återstår; ej merge |
 | 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
 | 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
@@ -83,3 +83,7 @@ Live [47862230816](https://github.com/jacobflinder/Lektioner/actions/runs/478622
 
 ### Del 9 – slutrest efter #461
 Se [deljournal för Fy1 kapitel 8](mathml-del-09-fy1-kap8.md) med lektionsvis inventering, ändringar och bevis. Innehållsfråga separat #463. Äldre status ovan är historik. Ingen merge av #459 före del 9:s verifiering.
+
+
+### Del 9 – verifierad slutleverans 2026-12-07
+#462 mergad b9fc1952d926b16cdc3766abd9befdfa6e03dc0c. Riktad QA 47877619472 6/6, full gren-QA 47877619310 success; identiskt git-träd 63700cbb93dc0b537e8ccc2fcf056a608b518e6d efter merge. Live 47881819925 success, 533/533 filer exakt match och 12/12 kapitelkontroller i mobil/desktop, 68/68 bilder navigerbara. Visuell granskning i mobil och projektor, 607 semantiska figuretiketter per bredd i fyra bredder. [Deljournal](mathml-del-09-fy1-kap8.md) har exakta jobb, bildartefakter och lektions-URL:er. 79/221 inventerade sidor publicerade/verifierade inom Chromium/Pages-spåret. WebKit/Safari i del 22, separat innehållsfråga #463. Del 10 #459 hålls separat.

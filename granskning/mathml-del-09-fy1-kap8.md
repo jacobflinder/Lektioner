@@ -36,4 +36,17 @@ Riktad QA 47877619472: 6/6 jobb success. Verifierad faktisk MathML i 607 figuret
 Bred regression 47877619310: success, jobb 146833703825. JSON för fem lektionssidor exakt oförändrad mot #461; potentialens sju textfält ändrades endast genom semantisk omslutning av 15 HTML-indexuttryck. Modeller: endast renderingskod, inte beräknings- eller tillståndslogik. Självtestets källdata är oförändrade. Separat innehållsfråga #463 kvar.
 
 ## Slutstatus
-#462 mergad 2026-12-07 som `b9fc1952d926b16cdc3766abd9befdfa6e03dc0c` efter godkänd riktad och bred gren-QA. Git-träd `63700cbb93dc0b537e8ccc2fcf056a608b518e6d` är exakt identiskt i testad head och merge. Riktad postmerge 47881819874, bred postmerge 47881819840 och live 47881819925 pågår. Slutgodkännande inväntar live per lektion. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
+#462 mergad 2026-12-07 som `b9fc1952d926b16cdc3766abd9befdfa6e03dc0c` efter godkänd riktad och bred gren-QA. Git-träd `63700cbb93dc0b537e8ccc2fcf056a608b518e6d` är exakt identiskt i testad head och merge. Live [47881819925](https://github.com/jacobflinder/Lektioner/actions/runs/47881819925) success, jobb 146848284607: 533/533 filer exakt SHA256-match vid första försöket, 189 sidor och 378 webbläsarkontroller, inga layoutvarningar. Full grenregression är verifierad på identiskt git-träd. Riktad postmerge 47881819874 och bred postmerge 47881819840 är extra omkörningar av samma träd. Del 10 #459 hålls separat. Ingen schemalagd kontroll skapad.
+
+
+### Live per lektion, exakt b9fc1952
+| Lektion | Live-URL | 390 px | 1280 px | Navigerbara bilder |
+|---|---|---|---|---:|
+| 8.1 | [Coulombs lag](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/coulombs-lag/) | PASS | PASS | 9 |
+| 8.2 | [Elektriska kretsar](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/elektriska-kretsar/) | PASS | PASS | 9 |
+| 8.3 | [Serie/parallell](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/serie-parallell/) | PASS | PASS | 11 |
+| 8.4 | [Effekt](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/effekt/) | PASS | PASS | 11 |
+| 8.5 | [Elektriska fält](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/elektriska-falt/) | PASS | PASS | 14 |
+| 8.6 | [Potential](https://jacobflinder.github.io/Lektioner/fy1/kapitel-8/potential/) | PASS | PASS | 14 |
+
+12/12 livekontroller, 68/68 bilder i navigation. Alla sex typografirättade, visuellt granskade, testade, mergade och liveverifierade inom den avgränsade Chromium/Pages-leveransen. WebKit/Safari kvar enligt del 22; separat innehållsfråga #463 är inte rättad som typografi.
