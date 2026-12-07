@@ -26,6 +26,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
   let persistence=false;
   for(const path of paths){
    const page=await context.newPage(),errors=[];
+   page.setDefaultTimeout(6000);
    const name=path.split('/')[0]+'-'+vp.width;
    page.on('pageerror',e=>errors.push(e.message));
    try{
@@ -49,9 +50,9 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
     const clickables=await blocks(page).evaluateAll(els=>els.map((e,i)=>({i,ok:e.matches('p,div,section,article,li,blockquote')&&!![...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim())&&!e.querySelector('button,input,select,textarea,summary,a[href],iframe')})).filter(x=>x.ok).map(x=>x.i));
     let directClicks=false;
     if(clickables.length>=2){
-      for(const i of clickables.slice(0,2)){const el=blocks(page).nth(i);if(vp.width===390)await el.tap();else await el.click();assert.equal(await el.getAttribute('data-pf-active'),'true')}
+      for(const i of clickables.slice(0,2)){const el=blocks(page).nth(i);await el.scrollIntoViewIfNeeded();const handle=await el.elementHandle();if(vp.width===390)await handle.tap();else await handle.click();await page.waitForFunction(e=>e.getAttribute('data-pf-active')==='true',handle);}
       assert.equal(await active(page).count(),2);
-      const el=blocks(page).nth(clickables[0]);await el.click();assert.equal(await el.getAttribute('data-pf-active'),'false');directClicks=true;
+      const el=await blocks(page).nth(clickables[0]).elementHandle();await el.click();await page.waitForFunction(e=>e.getAttribute('data-pf-active')==='false',el);directClicks=true;
     }else{
       await showPanel(page);const picker=page.locator('#pf-block-picker');await picker.selectOption({index:0});await page.locator('#pf-block-toggle').click();await picker.selectOption({index:1});await page.locator('#pf-block-toggle').click();assert.equal(await active(page).count(),2);await closePanel(page);
     }
@@ -63,7 +64,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
     await button(page,'pf-default');await button(page,'pf-all');await closePanel(page);
     await navigate(page,1);assert.equal(await active(page).count(),0,'slide change resets active blocks');
     await navigate(page,0);assert.equal(await active(page).count(),0,'return to slide resets');
-    let checkedGraphic=false,checkedMath=false,checkedInk=false,checkedReveal=false,checkedModel=false;
+    let checkedGraphic=false,checkedMath=false,checkedInk=false,checkedReveal=false,checkedModel=false,checkedLink=false;
     const n=await page.locator('#jump option').count();
     for(let i=0;i<n;i++){
       await navigate(page,i);
@@ -76,9 +77,45 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
       if(!checkedInk){const t=slide(page).locator('[data-pf-ink]:not([data-pf-math-ink]):visible').first();if(await t.count()){
         const dim=await t.evaluate(e=>getComputedStyle(e).webkitTextFillColor);await button(page,'pf-all');const full=await t.evaluate(e=>getComputedStyle(e).webkitTextFillColor);assert.notEqual(dim,full,'HTML ink actually changes');await button(page,'pf-none');await closePanel(page);checkedInk=true;
       }}
-      if(!checkedReveal){const summary=slide(page).locator('details:not([open]) > summary:visible').first();if(await summary.count()){
-        await summary.click();await wait(page);assert.equal(await summary.evaluate(e=>e.parentElement.open),true,'original details still opens');await summary.click();await wait(page);assert.equal(await summary.evaluate(e=>e.parentElement.open),false);checkedReveal=true;
-      }else{const reveal=slide(page).locator('button.reveal[aria-expanded="false"]:visible').first();if(await reveal.count()){await reveal.click();await wait(page);assert.equal(await reveal.getAttribute('aria-expanded'),'true');await reveal.click();await wait(page);checkedReveal=true;}}}
+      if(!checkedReveal){
+        const summary=slide(page).locator('details:not([open]) > summary:visible').first();
+        const reveal=slide(page).locator('button.reveal[aria-expanded="false"]:visible').first();
+        const step=slide(page).locator('.step:not(.open)').first();
+        let target,control,kind;
+        if(await summary.count()){control=await summary.elementHandle();target=await control.evaluateHandle(e=>e.parentElement);kind='details'}
+        else if(await reveal.count()){control=await reveal.elementHandle();target=await control.evaluateHandle(e=>e.nextElementSibling);kind='reveal'}
+        else if(path.startsWith('fy1/')&&await step.count()){control=await page.locator('#step').elementHandle();target=await step.elementHandle();kind='step'}
+        if(control){
+          await button(page,'pf-none');await closePanel(page);
+          const previouslyVisible=await slide(page).locator('[data-pf-block]:visible').elementHandles();
+          await control.click();await wait(page);
+          if(kind==='details')assert.equal(await target.evaluate(e=>e.open),true,'details opens');
+          if(kind==='reveal')assert.equal(await control.getAttribute('aria-expanded'),'true','reveal opens');
+          if(kind==='step')assert.equal(await target.evaluate(e=>e.classList.contains('open')),true,'step opens');
+          const exposed=await target.evaluate(e=>[...(e.matches('[data-pf-block]')?[e]:[]),...e.querySelectorAll('[data-pf-block]')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&getComputedStyle(n).display!=='none').map(n=>n.getAttribute('data-pf-active')));
+          assert.ok(exposed.length&&exposed.every(v=>v==='true'),'new solution is immediately at full focus: '+kind+' '+JSON.stringify(exposed));
+          for(const old of previouslyVisible)assert.equal(await old.getAttribute('data-pf-active'),'false','other visible block stays dim');
+          if(kind!=='step'){await control.click();await wait(page);if(kind==='details')assert.equal(await target.evaluate(e=>e.open),false);else assert.equal(await control.getAttribute('aria-expanded'),'false')}
+          checkedReveal=true;
+        }
+      }
+      if(!checkedLink){
+        const link=slide(page).locator('a[href]:visible').first();
+        if(await link.count()){
+          const handle=await link.elementHandle();
+          const href=await handle.getAttribute('href');
+          const beforeColor=await handle.evaluate(e=>getComputedStyle(e).webkitTextFillColor);
+          await button(page,'pf-all');await closePanel(page);
+          assert.equal(await handle.evaluate(e=>getComputedStyle(e).webkitTextFillColor),beforeColor,'link remains fully legible');
+          await button(page,'pf-none');await closePanel(page);
+          // Probe click delivery without visiting an external service or leaving the pilot.
+          await handle.evaluate(e=>e.addEventListener('click',ev=>{e.dataset.pfQaLink='clicked';ev.preventDefault()},{once:true}));
+          await handle.click();assert.equal(await handle.getAttribute('data-pf-qa-link'),'clicked');
+          assert.equal(await handle.getAttribute('href'),href,'link target unchanged');
+          assert.equal(await active(page).count(),0,'link does not toggle focus');
+          checkedLink=true;
+        }
+      }
       if(!checkedModel){const range=slide(page).locator('input[type="range"]:visible').first();if(await range.count()){
         const previous=await range.inputValue(),max=await range.getAttribute('max'),min=await range.getAttribute('min');
         if(max!==null&&min!==null&&max!==min){await range.fill(previous===max?min:max);await wait(page);assert.notEqual(await range.inputValue(),previous,'model slider input still changes');await range.fill(previous);checkedModel=true}
@@ -86,10 +123,12 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
       const add=slide(page).locator('#box-model [data-add]:visible').first();if(await add.count()){
         const tokens=slide(page).locator('.ma5-token'),beforeCount=await tokens.count();await add.click();await wait(page);assert.ok(await tokens.count()>beforeCount,'Ma5 model still adds objects');checkedModel=true;
       }}
-      if(checkedGraphic&&checkedMath&&checkedInk&&checkedReveal&&checkedModel)break;
+      if(checkedGraphic&&checkedMath&&checkedInk&&checkedReveal&&checkedModel&&checkedLink)break;
     }
     assert.ok(checkedGraphic,path+' graphical proof');
     assert.ok(checkedInk,path+' text proof');
+    assert.ok(checkedReveal,path+' solution reveal proof');
+    assert.ok(checkedLink,path+' link proof');
     if(path!=='mato1c/kapitel-1/polynomfunktioner/')assert.ok(checkedMath,path+' math proof');
     await navigate(page,0);
     await page.screenshot({path:out+'/'+name+'-dim.png',fullPage:false});
@@ -101,7 +140,7 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
     await button(page,'pf-toggle');await page.locator('#pf-range').fill('35');await closePanel(page);
     persistence=true;
     assert.deepEqual(errors,[],path+' errors');
-    const result={path,browserName,width:vp.width,passed:true,directClicks,checkedGraphic,checkedMath,checkedInk,checkedReveal,checkedModel};
+    const result={path,browserName,width:vp.width,passed:true,directClicks,checkedGraphic,checkedMath,checkedInk,checkedReveal,checkedModel,checkedLink};
     results.push(result);console.log('FOCUS PILOT PASS',JSON.stringify(result));
    }catch(e){
     results.push({path,browserName,width:vp.width,passed:false,error:String(e.stack||e),pageErrors:errors});
