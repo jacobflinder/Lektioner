@@ -13,11 +13,11 @@ const source = {textContent: ''};
 vm.runInNewContext(script, {document: {getElementById: () => source, addEventListener: () => {}}}, {timeout: 1000});
 const data = JSON.parse(source.textContent);
 const allText = data.pages.map(p => [p.title, p.body, p.side, ...(p.steps || [])].join(' ')).join(' ');
-const work = data.pages.slice(6, 8).map(p => p.body).join(' ');
+const work = data.pages.slice(7, 9).map(p => p.body).join(' ');
 
-assert.equal(data.pages.length, 9, 'Nio huvudbilder');
+assert.equal(data.pages.length, 10, 'Tio huvudbilder');
 assert.equal(data.goals.length, 3, 'Tre övergripande mål');
-assert.deepEqual(Array.from(data.pages, p => Number.parseInt(p.time, 10)), [5, 5, 6, 5, 4, 5, 17, 18, 5], 'Gy25-lektionens minuter och 35 min grupparbete');
+assert.deepEqual(Array.from(data.pages, p => Number.parseInt(p.time, 10)), [5, 4, 5, 5, 4, 5, 5, 16, 17, 4], 'Gy25-lektionens minuter och 35 min grupparbete');
 assert.equal(data.pages[0].body.match(/<li>/g).length, 3, 'Tre synliga elevmål på startbilden');
 assert.ok(data.pages[0].body.includes('LraNu_78sCw'), 'Originalets demonstration');
 assert.ok(data.pages[0].body.includes('data-youtube-play'), 'Publicerad inbäddad spelare bevaras');
@@ -30,25 +30,24 @@ assert.ok(data.pages[2].steps[0].includes('Q</mi><mi>p') && data.pages[2].steps[
 assert.equal(2 / 3 + 2 / 3 - 1 / 3, 1, 'Protonens laddning');
 assert.equal(Math.round((2 / 3 - 1 / 3 - 1 / 3) * 1e12), 0, 'Neutronens laddning');
 assert.ok(data.pages[3].body.includes('lepton') && data.pages[3].body.includes('hadron'), 'Korrekt partikelindelning');
+assert.ok(data.pages[3].body.includes('particle-symbol') && data.pages[3].body.includes('Positron') && data.pages[3].body.includes('Sigma'), 'Partikelsymboler i MathML före bokarbete');
 assert.ok(data.pages[4].body.includes('Graviton?') && data.pages[4].body.includes('inte del av standardmodellen'), 'Gravitationens begränsning');
 assert.ok(data.pages[5].body.includes('Higgsfältet') && data.pages[5].body.includes('Antimateria'), 'Higgs och antimateria');
 assert.ok(data.pages[5].body.includes('mtext>före') && data.pages[5].body.includes('mtext>efter'), 'Massa–energi före bokuppgifter');
 assert.ok(data.pages[5].side.includes('Protonens massa'), 'Skillnad mellan Higgs och protonmassa');
-assert.ok(data.pages[8].steps.length === 1, 'Avslutande individuell målåterkoppling');
-assert.ok(data.pages[8].body.includes('Stäng boken') && data.pages[8].body.includes('Mål 3'), 'Individuell slutkontroll av tre mål');
+assert.equal(data.pages[6].steps.length, 2, 'Två genomräknade energiberäkningar');
+assert.ok(data.pages[6].body.includes('931,49') && data.pages[6].steps[0].includes('22,4') && data.pages[6].steps[1].includes('2,40'), 'Fullständiga massenergi-kedjor före bokuppgifterna');
+assert.ok(data.pages[9].steps.length === 1, 'Avslutande individuell målåterkoppling');
+assert.ok(data.pages[9].body.includes('Stäng boken') && data.pages[9].body.includes('Mål 3'), 'Individuell slutkontroll av tre mål');
 assert.ok(!script.includes('Socrative'), 'Ingen ny Socrative');
 assert.ok(!allText.includes('1018–1044'), 'Gamla bokens nummer ersatta');
 
-const assignment = new Map();
-for (const match of work.matchAll(/<tr data-exercise="9\d\d"><td>(9\d\d)<\/td><td>[^<]+<\/td><td>Läs: s\. ([^<]+)<\/td><td>([ABC])<\/td><\/tr>/g)) {
-  const number = Number(match[1]);
-  assert.ok(!assignment.has(number), `Uppgift ${number} förekommer bara en gång`);
-  assert.ok(/32[5-9]|33[01]/.test(match[2]), `Uppgift ${number} har sidreferens inom 9.1`);
-  assignment.set(number, match[3]);
-}
-for (let i = 901; i <= 914; i++) assert.ok(assignment.has(i), `Uppgift ${i} från s. 332`);
-assert.equal(assignment.size, 14, 'Inga främmande uppgifter');
-assert.deepEqual(['A', 'B', 'C'].map(group => [...assignment.values()].filter(v => v === group).length), [5, 5, 4], 'Arbetsbörda per grupp');
+const numbers = [...work.matchAll(/data-exercise="(9\d\d)"/g)].map(m=>Number(m[1]));
+assert.deepEqual(numbers,Array.from({length:14},(_,i)=>901+i),'Alla 14 uppgifter finns exakt en gång i rätt ordning');
+assert.equal((work.match(/Läs: s\./g)||[]).length,14,'Individuella läshänvisningar finns för alla');
+assert.ok(work.includes('Alla grupper arbetar med samma uppgifter 901–914'),'Samma uppgifter för varje grupp');
+assert.ok(work.includes('Det som inte hinns med görs hemma'),'Alla uppgifter obligatoriska, resten är hemarbete');
+assert.ok(!/Grupp A|Grupp B|Grupp C|<th>Grupp<\/th>/.test(work),'Ingen uppdelning A/B/C');
 console.log('Statisk innehålls-, ordnings- och strukturkontroll: OK');
 
 (async () => {
@@ -65,7 +64,7 @@ console.log('Statisk innehålls-, ordnings- och strukturkontroll: OK');
       const errors = [];
       page.on('pageerror', err => errors.push(err.message));
       await page.goto('http://127.0.0.1:8123/fy1/kapitel-9/standardmodellen/', {waitUntil: 'networkidle'});
-      assert.equal(await page.locator('.slide').count(), 9, 'Nio bilder i DOM');
+      assert.equal(await page.locator('.slide').count(), 10, 'Tio bilder i DOM');
       assert.equal(await page.locator('.teacher-note:visible').count(), 0, 'Lärarstödet dolt i elevläget');
       assert.equal(await page.locator('.source-note:visible').count(), 0, 'Källkartan visas inte över elevbilderna');
       await page.route('**/youtube-nocookie.com/**', route => route.abort());
@@ -77,7 +76,7 @@ console.log('Statisk innehålls-, ordnings- och strukturkontroll: OK');
       await page.selectOption('#jump', '0');
       assert.equal(await page.locator('.slide.active [data-youtube-play]').count(), 1, 'Filmen går att starta igen');
 
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < 10; i++) {
         await page.selectOption('#jump', String(i));
         assert.equal(await page.locator('.slide.active').count(), 1, `Exakt en aktiv bild: ${i + 1}`);
         assert.equal(await page.locator('.slide.active').getAttribute('aria-hidden'), 'false', 'Aktiv bild tillgänglig');
