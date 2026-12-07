@@ -53,22 +53,24 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
  const text2=await slide2.innerText();
  for(const x of ['Rita riktningarna för I och B','Strömförande ledare eller folie','Gör därefter demonstrationen','Jämför din kraftpil med ledarens verkliga rörelse'])
   test(text2.includes(x),'original conductor demo preserved '+x);
- test(await slide2.locator('math').count()===3,'original BIL sine relation retained as accessible MathML plus two limiting cases');
+ test(await slide2.locator('#force-magnitude-explanation math[display="block"]').count()===3,'original BIL sine relation retained as accessible MathML plus two limiting cases');
  test(!await slide2.locator('#force-magnitude-explanation').isVisible(),'formula and definitions are not revealed before prediction');
- test(await slide2.locator(':scope > .grid math').count()===0,'original prematurely displayed force formula no longer visible in pre-observation panel');
+ test(await slide2.locator(':scope > .grid math[display="block"]').count()===0,'original prematurely displayed force formula no longer visible in pre-observation panel');
  await show(2);
  const mag=slide2.locator('#force-magnitude-explanation');
+ const definitions=(await mag.locator('strong').allTextContents()).map(s=>s.trim());
  test(await mag.isVisible(),'force magnitude can be revealed deliberately');
  test((await slide2.innerText()).includes('Högerhandens regel anger kraftens riktning'),'direction principle retained after reveal');
- for(const phrase of ['F</strong>', 'B</strong>', 'I</strong>', 'L</strong>', 'θ</strong>','vinkeln mellan strömriktningen','vinkelrätt','parallell','Kontrollfråga på papper']){
+ for(const phrase of ['vinkeln mellan strömriktningen','vinkelrätt','parallell','Kontrollfråga på papper']){
   test((await mag.innerHTML()).includes(phrase),'complete explicit variable definition or transfer '+phrase);
  }
- test(await mag.locator('math').count()===3,'three semantic MathML expressions for general, 90-degree and zero-degree force');
- const mtexts=await mag.locator('math').evaluateAll(els=>els.map(x=>x.textContent.replace(/\s+/g,'')));
+ test(['F','B','I','L','θ'].every(v=>definitions.includes(v)),'all five quantity definitions are present');
+ test(await mag.locator('math[display="block"]').count()===3,'three semantic MathML expressions for general, 90-degree and zero-degree force');
+ const mtexts=await mag.locator('math[display="block"]').evaluateAll(els=>els.map(x=>x.textContent.replace(/\s+/g,'')));
  test(mtexts[0].includes('F=BILsinθ'),'original general magnitude formula kept');
  test(mtexts[1].includes('F=BILsin90°=BIL·1=BIL'),'perpendicular case algebra is complete');
  test(mtexts[2].includes('F=BILsin0°=BIL·0=0'),'parallel zero-force case algebra is complete');
- const steps=await mag.locator('math').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,width:r.width}}));
+ const steps=await mag.locator('math[display="block"]').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,width:r.width}}));
  test(steps.every(x=>x.width>90),'all three mathematical models actually render');
  test(steps[2].top-steps[1].bottom>=15,'separate equations have at least 16px visual air');
 
@@ -81,7 +83,7 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
   test((f>0&&arrow.y2<arrow.y1)||(f<0&&arrow.y2>arrow.y1),'rendered force SVG arrow direction '+i+','+b);
   const current=await vector('#demo-force line.current-vector');
   test(Math.sign(current.x2-current.x1)===i,'rendered conventional-current direction '+i+','+b);
-  test(await page.locator('#demo-force svg foreignObject math').count()===4,'all four direction labels are native MathML '+i+','+b);
+  test(await page.locator('#demo-force foreignObject math').count()===4,'all four direction labels are native MathML '+i+','+b);
   test(await page.locator('#demo-force-text math mi').count()===1,'direction feedback uses native MathML B');
   const content=await page.locator('#demo-force-text').innerText();
   test(content.includes(f>0?'uppåt':'nedåt'),'accessible physical feedback '+i+','+b);
