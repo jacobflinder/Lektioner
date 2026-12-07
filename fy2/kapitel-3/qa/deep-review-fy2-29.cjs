@@ -81,7 +81,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(close(geom.south.a.x,cx)&&close(geom.south.b.x,cx)&&close(geom.south.a.y,cy+R)&&geom.south.b.y>geom.south.a.y&&!!geom.south.marker,'south pole field strictly vertical out of surface');
   test(close(geom.equator.a.x,cx+R)&&close(geom.equator.a.y,cy)&&close(geom.equator.b.x,geom.equator.a.x)&&geom.equator.b.y<cy,'equator field is tangent to Earth and points north');
   const fieldText=await sc().innerText();
-  test(fieldText.includes('Bₕ = 0')&&fieldText.includes('|Bᵥ| = B')&&fieldText.includes('Bₕ = B')&&fieldText.includes('Bᵥ = 0'),'polar and equatorial component cases explicit');
+  const polarMath=(await sc().locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));test(['Bh=0','|Bv|=B','Bh=B','Bv=0'].every(s=>polarMath.includes(s)),'polar and equatorial cases explicit in native MathML');
   test(fieldText.includes('magnetisk sydpol')&&fieldText.includes('nedåt')&&fieldText.includes('geografiska'),'pole terminology, Swedish inclination and geographic distinction preserved');
   const globeCaption=sc().locator('.earth-globe-caption'),globeSvg=sc().locator('.diagram svg');
   const globeBox=await globeSvg.boundingBox(),captionBox=await globeCaption.boundingBox();
@@ -133,7 +133,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   // 7: real classroom coil experiment and correct right-hand rule.
   await go(7);test((await sc().innerText()).includes('cirkelformad')&&(await sc().innerText()).toLowerCase().includes('övningsexempel'),'coil geometry in the actual exercise');
   test(!/demo|genomför experimentet|genomför försöket/i.test(await sc().innerText()),'no invented physical classroom demonstration');
-  for(const word of ['42','73','3 varv','12 cm','1,5 A'])test((await sc().innerText()).includes(word),'original exercise data '+word);
+  for(const word of ['42','73','3 varv'])test((await sc().innerText()).includes(word),'original exercise data '+word);const exerciseMath=(await sc().locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));test(exerciseMath.includes('12cm')&&exerciseMath.includes('1,5A'),'unchanged diameter and current in MathML');
   test(await page.locator('#earth-compass-predict svg path[fill="#cf453b"]').count()===0,'prediction diagram conceals red compass needle');
   test(await page.locator('#earth-compass-predict [data-actual-coil]').count()===1,'actual CIRCULAR winding shown from the coil axis');
   test(await page.locator('#earth-compass-predict [data-coil-top-view]').count()===1,'north–south plane of vertical coil in top view');
@@ -213,8 +213,8 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(await page.locator('#earth-example-reverse svg [data-unknown-Bh]').count()===1,'the unknown horizontal component is actually UNKNOWN in question rendering');
   test(await page.locator('#earth-example-reverse svg path[stroke="#263e52"]').count()===0,'no prematurely determined resultant vector leaks Bh=18');
   test((await page.locator('#earth-example-reverse svg').textContent()).includes('Bₕ = ?'),'unknown shown as a question mark instead of solution-sized vector');
-  test((await sc().innerText()).includes('18 μT')&&(await sc().innerText()).includes('45°')&&(await sc().innerText()).includes('60°'),'original reverse givens kept');
-  test(!(await sc().innerText()).includes('36 μT'),'reverse conclusion not prematurely exposed');
+  const reverseMath=(await sc().locator('math:visible').allTextContents()).map(s=>s.replace(/\s/g,''));test(['18μT','45°','60°'].every(s=>reverseMath.includes(s)),'original reverse givens kept in MathML');
+  test(!reverseMath.some(s=>s.includes('36μT'))&&!(await sc().innerText()).replace(/\s/g,'').includes('36μT'),'reverse conclusion not prematurely exposed');
   // 13: B_h from tan alpha, B from cos i; two staged answers and delayed figure.
   await go(11);await reset();
   test(await sc().locator('.answer').count()===3,'reverse solution has two math steps and final illustration');

@@ -19,16 +19,16 @@ function drawComponents(){
  $('earth-i-value').innerHTML=inlineMath('<mn>'+fmt(i,0)+'</mn>'+"<mo>°</mo>");
  $("earth-components-result").innerHTML=componentsShown?
  '<div class="earth-component-chains">'+
- '<div class="earth-component-card"><span class="tag">Horisontell komponent Bₕ</span>'+
+ '<div class="earth-component-card"><span class="tag">Horisontell komponent '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">h</mi></msub>")+'</span>'+
  '<div class="earth-math-stages"><div class="math-sm">'+math('<msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant="normal">cos</mi><mi>i</mi>')+'</div>'+
- '<details class="calc-ins"><summary>Visa insättningen för Bₕ</summary><div class="math-sm">'+math('<msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo>'+val(B,0,'μT')+'<mo>·</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>'+fmt(i,0)+'</mn><mo>°</mo><mo>)</mo>')+'</div></details>'+
+ '<details class="calc-ins"><summary>Visa insättningen för '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">h</mi></msub>")+'</summary><div class="math-sm">'+math('<msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo>'+val(B,0,'μT')+'<mo>·</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>'+fmt(i,0)+'</mn><mo>°</mo><mo>)</mo>')+'</div></details>'+
  '<div class="math-sm">'+math('<msub><mi>B</mi><mtext>h</mtext></msub><mo>≈</mo>'+val(v.Bh,1,'μT'))+'</div></div></div>'+
- '<div class="earth-component-card"><span class="tag">Vertikal komponent Bᵥ (nedåt)</span>'+
+ '<div class="earth-component-card"><span class="tag">Vertikal komponent '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">v</mi></msub>")+' (nedåt)</span>'+
  '<div class="earth-math-stages"><div class="math-sm">'+math('<msub><mi>B</mi><mtext>v</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant="normal">sin</mi><mi>i</mi>')+'</div>'+
- '<details class="calc-ins"><summary>Visa insättningen för Bᵥ</summary><div class="math-sm">'+math('<msub><mi>B</mi><mtext>v</mtext></msub><mo>=</mo>'+val(B,0,'μT')+'<mo>·</mo><mi mathvariant="normal">sin</mi><mo>(</mo><mn>'+fmt(i,0)+'</mn><mo>°</mo><mo>)</mo>')+'</div></details>'+
+ '<details class="calc-ins"><summary>Visa insättningen för '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">v</mi></msub>")+'</summary><div class="math-sm">'+math('<msub><mi>B</mi><mtext>v</mtext></msub><mo>=</mo>'+val(B,0,'μT')+'<mo>·</mo><mi mathvariant="normal">sin</mi><mo>(</mo><mn>'+fmt(i,0)+'</mn><mo>°</mo><mo>)</mo>')+'</div></details>'+
  '<div class="math-sm">'+math('<msub><mi>B</mi><mtext>v</mtext></msub><mo>≈</mo>'+val(v.Bv,1,'μT'))+'</div></div></div>'+
- '<p class="small">Bᵥ anges som positiv storlek <strong>nedåt</strong> i modellen. För fast B och i från 0° till 90° minskar Bₕ och Bᵥ ökar.</p></div>' :
- 'Förutsäg först: om inklinationen ökar men B är konstant, vilken komponent minskar?';
+ '<p class="small">'+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">v</mi></msub>")+' anges som positiv storlek <strong>nedåt</strong> i modellen. För fast '+inlineMath("<mi>B</mi>")+' och '+inlineMath("<mi>i</mi>")+' från '+inlineMath("<mn>0</mn><mo>°</mo>")+' till '+inlineMath("<mn>90</mn><mo>°</mo>")+' minskar '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">h</mi></msub>")+' och '+inlineMath("<msub><mi>B</mi><mi mathvariant=\"normal\">v</mi></msub>")+' ökar.</p></div>' :
+ 'Förutsäg först: om inklinationen ökar men '+inlineMath("<mi>B</mi>")+' är konstant, vilken komponent minskar?';
  $("earth-components-reveal").textContent=componentsShown?"Dölj värden":"Visa komponenterna";
 }
 $("earth-B").oninput=()=>{drawComponents()};
