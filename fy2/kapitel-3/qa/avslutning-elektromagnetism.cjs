@@ -20,7 +20,8 @@ await page.locator('#exitValue').fill('120,2');await page.locator('#exitCheck').
 await page.locator('#prev').click();assert.match(await page.locator('.slide.active').innerText(),/373–379/);
 const bok=page.locator('#bok-sammanfattning');assert.equal(await bok.count(),1,'summary present');
 assert.equal(await bok.evaluate(e=>e.open),false,'summary initially hidden');
-assert.equal(await bok.locator('math').count(),5,'five semantic MathML formulas');
+assert.equal(await bok.locator('math[display="block"]').count(),5,'five original semantic MathML formulas');
+assert.equal(await bok.locator('p math').count(),6,'six inline mathematical symbols also rendered in MathML');
 assert.match(await bok.locator('summary').innerText(),/Visa lektionssammanfattningen/);
 await bok.locator('summary').click();
 assert.equal(await bok.evaluate(e=>e.open),true,'summary revealed');
@@ -60,6 +61,7 @@ await page.screenshot({path:path.join(dest,'fy2-ac-'+width+'-rms-revealed.png')}
 await page.locator('#next').click();
 for(let k=0;k<4;k++)await page.locator('#workNext').click();
 assert.equal(await page.locator('.work-step:not([hidden])').count(),4);
+const raw=await page.locator('main').evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,fail=[];while(n=w.nextNode()){if(n.parentElement.closest('math,script,style'))continue;if(/θ|√|Û|[₀-₉]|\d+\s*(?:V|Hz|Ω|°)(?![A-Za-z])/.test(n.nodeValue))fail.push(n.nodeValue.trim())}return fail;});assert.deepEqual(raw,[],'MathML utanför math');
 assert.equal(issues.length,0,issues.join('; '));
 console.log('PASS Fy2 AC '+width+'px · 10 slides · 3 models · original activities · 4 reveals · independent exit');
 await page.close();}
