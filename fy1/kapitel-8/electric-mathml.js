@@ -18,8 +18,7 @@ const indices={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆"
 const unitNames="kN/C|kV/m|N/C|V/m|m/s²|m/s|mm²|cm²|m²|mm|cm|nm|nC|µN|μN|mA|kA|kV|kW|kJ|MJ|fN|ns|kg|Ω|A|V|C|N|J|W|s|m";
 const numPattern="[+−-]?\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:,\\d+)?";
 function unitNodes(u){if(u.includes('/')){let [a,b]=u.split('/');return frac(unitNodes(a),unitNodes(b));}if(u.endsWith('²'))return pow(U(u.slice(0,-1)),N(2));return U(u);}
-function quantityNodes(t){const m=new RegExp('^('+numPattern+')\\s*('+unitNames+')
-})();,'u').exec(t);return m?N(m[1])+'<mspace width=".2em"/>'+unitNodes(m[2]):null;}
+function quantityNodes(t){const m=new RegExp('^('+numPattern+')\\s*('+unitNames+')$','u').exec(t);return m?N(m[1])+'<mspace width=".2em"/>'+unitNodes(m[2]):null;}
 function sym(t){
  const a=/^([A-Za-zℰ])([₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ]*)$/.exec(t);
  if(a)return a[2]?sub(a[1],[...a[2]].map(c=>indices[c]).join('')):V(a[1]);
@@ -30,8 +29,7 @@ function sym(t){
 function term(t){
  t=t.trim();
  const q=quantityNodes(t);if(q)return q;
- if(new RegExp('^'+numPattern+'
-})();,'u').test(t))return N(t);
+ if(new RegExp('^'+numPattern+'$','u').test(t))return N(t);
  if(t==='?')return O('?');
  if(t==='? V')return O('?')+'<mspace width=".2em"/>'+U('V');
  if(t==='R(2I)²')return V('R')+pow(O('(')+N(2)+V('I')+O(')'),N(2));
@@ -87,8 +85,7 @@ function physical(t){
  const branch=/^(I[₁₂]) (.+)$/.exec(t);if(branch){const q=quantityNodes(branch[2]);if(q)return M(sym(branch[1]))+' '+M(q);}
  const equationSuffix=/^(I = [^ ]+ A)( åt höger i övre ledningen)$/.exec(t);if(equationSuffix)return M(expression(equationSuffix[1]))+equationSuffix[2];
  // A quantity embedded in a reviewed figure caption, including range endpoints.
- const range=new RegExp('^(.*?)(\\d+)–('+numPattern+')\\s*('+unitNames+')(.*)
-})();,'u').exec(t);
+ const range=new RegExp('^(.*?)(\\d+)–('+numPattern+')\\s*('+unitNames+')(.*)$','u').exec(t);
  if(range){let prefix=esc(range[1]);prefix=prefix.replace('|E|',M(O('|')+V('E')+O('|'))).replace('|I|',M(O('|')+V('I')+O('|')));return prefix+M(N(range[2])+O('–')+N(range[3])+'<mspace width=".2em"/>'+unitNodes(range[4]))+esc(range[5]);}
  const match=new RegExp('('+numPattern+')\\s*('+unitNames+')(?![\\p{L}\\d/])','gu');let found=false,last=0,body='';
  for(const a of t.matchAll(match)){found=true;body+=esc(t.slice(last,a.index))+M(N(a[1])+'<mspace width=".2em"/>'+unitNodes(a[2]));last=a.index+a[0].length;}
