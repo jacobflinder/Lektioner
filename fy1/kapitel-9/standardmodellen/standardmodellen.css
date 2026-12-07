@@ -39,7 +39,7 @@
 .force-table td:first-child{font-weight:700}.force-table td:nth-child(2){white-space:nowrap}
 .book-table{font-size:.94rem}.book-table td:first-child{font-weight:850;font-variant-numeric:tabular-nums;color:#125e72}
 .book-table td:nth-child(3){font-weight:700;color:#356d59;white-space:nowrap}
-.book-table td:nth-child(4){font-weight:750;text-align:center}
+
 .book-table tr:hover td{background:#f6fafa}
 .book-note{margin-top:12px;background:#e8f4ed;border-left:5px solid #4c8e6c;padding:12px 16px;border-radius:10px}
 .group-note{border:1px solid #c8dee3;border-radius:10px;padding:12px 16px;margin:10px 0;background:#f4fafb}
@@ -64,6 +64,9 @@
  .book-table td:first-child{position:absolute;top:12px;left:13px;width:40px;font-size:1.05rem;font-weight:850}
  .book-table td:nth-child(2){font-size:1rem;font-weight:650;overflow-wrap:anywhere}
  .book-table td:nth-child(3)::before{content:''}
- .book-table td:nth-child(4)::before{content:'Grupp: ';font-weight:650;color:#53717a}
+
  .youtube-start-button{font-size:.98rem;gap:9px}.youtube-play-icon{font-size:1.25rem;padding:11px}.youtube-start{border-radius:10px}
 }
+
+/* Partikelsymboler i 9.1: läsbara i klassrum och på mobil */
+.symbol-guide{margin:12px 0;padding:13px 15px;border:1px solid #c8dfe4;background:#f4fafb;border-radius:12px}.symbol-guide h3{margin:0 0 7px;color:#125f70;font-size:1.04rem}.symbol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.symbol-grid span{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;background:#fff;padding:6px 9px;border-radius:8px;border:1px solid #e0e9ec;font-size:.82rem}.particle-symbol{font-size:1.18em;white-space:nowrap}.symbol-guide .small-context{margin:9px 0 0;font-size:.8rem}@media(max-width:950px){.symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:575px){.symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.symbol-grid span{font-size:.77rem;padding:5px 6px;flex-wrap:wrap}}
