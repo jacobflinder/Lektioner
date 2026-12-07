@@ -133,6 +133,8 @@ try{
  ok(await page.locator('#sol-result .calc-chain').count()===1,'guided solenoid math created');
  ok(!await page.locator('#sol-result .calc-final').evaluate(e=>e.open),'numeric result concealed until intermediate steps shown');
  await page.locator('#sol-result .calc-ins>summary').click();
+ for(const id of ['sol-i-value','sol-n-value','sol-l-value'])ok(await page.locator('#'+id+' math mn').count()===1,'solenoid native control '+id);
+ ok(await page.locator('#solenoid-visual svg foreignObject math').count()>=3,'solenoid calibrated mathematical figure labels');
  ok(await page.locator('#sol-result .calc-steps math').count()===7,'7 full units and substitution steps for solenoid');
  await assertMath('solenoid desktop');
  await page.locator('#sol-result .calc-final>summary').click();
@@ -218,6 +220,8 @@ try{
  ok(fieldBase.every(mark=>mark.spot==='outside'?mark.type==='path':mark.type==='circle'&&mark.radius==='2.8'),'plain interior dots and exterior crosses with no field rings');
  ok(close(flatBar,f0*130/650,.01),'flat B linear bar scaled to true B');
  await page.locator('#flat-result .calc-ins>summary').click();
+ for(const id of ['flat-i-value','flat-n-value','flat-r-value'])ok(await page.locator('#'+id+' math mn').count()===1,'planar coil native control '+id);
+ ok(await page.locator('#flat-visual svg foreignObject math').count()>=5,'planar calibrated mathematical figure labels');
  ok(await page.locator('#flat-result .calc-steps math').count()===8,'8 separate unit conversions and intermediate steps');
  await assertMath('flat desktop');
  await page.locator('#flat-result .calc-final>summary').click();
@@ -307,6 +311,7 @@ try{
    const sc=await page.evaluate(()=>({body:document.documentElement.scrollWidth,window:innerWidth}));
    ok(sc.body<=sc.window+2,'no sideways overflow '+vp.name+'/'+(i+1)+' '+JSON.stringify(sc));
    ok(await svgTextFits(),'all rendered SVG text fits its own viewBox '+vp.name+'/'+(i+1));
+   ok(await active().locator('svg foreignObject:visible').evaluateAll(es=>es.every(e=>{const b=e.getBoundingClientRect(),r=e.querySelector('div')?.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return b.left>=s.left-2&&b.right<=s.right+2&&b.top>=s.top-2&&b.bottom<=s.bottom+2&&(!r||r.height<=b.height+2)})),'MathML foreignObject geometry within SVG '+vp.name+'/'+(i+1));
    await shot(vp.name+'-'+String(i+1).padStart(2,'0'));
    if(i===4&&vp.width>=1280){
     await page.locator('#view-reveal').click();
