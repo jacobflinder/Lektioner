@@ -28,7 +28,7 @@ const energyCalculationStart=math(`<mi>Δ</mi><mi>E</mi><mo>=</mo><mi>Δ</mi><mi
 const energyCalculationNumbers=math(`<mi>Δ</mi><mi>E</mi><mo>=</mo><mn>0,0240</mn><mo>·</mo><mn>931,49</mn><mtext> MeV</mtext>`);
 const energyCalculationAnswer=math(`<mi>Δ</mi><mi>E</mi><mo>≈</mo><mn>22,4</mn><mtext> MeV</mtext>`);
 const annihilationCalculation=math(`<mi>E</mi><mo>=</mo><mn>1,20</mn><mtext> MeV</mtext><mo>+</mo><mn>1,20</mn><mtext> MeV</mtext><mo>=</mo><mn>2,40</mn><mtext> MeV</mtext>`);
-const energyExit=math(`<mi>Δ</mi><mi>E</mi><mo>=</mo><mn>0,0100</mn><mo>·</mo><mn>931,49</mn><mtext> MeV</mtext><mo>≈</mo><mn>9,31</mn><mtext> MeV</mtext>`);
+const energyExit=math(`<mi>Δ</mi><mi>E</mi><mo>=</mo><mn>0,0100</mn><mo>·</mo><mn>931,49</mn><mtext> MeV</mtext>`)+math(`<mi>Δ</mi><mi>E</mi><mo>≈</mo><mn>9,31</mn><mtext> MeV</mtext>`);
 const diagram=`<div class="particle-box" aria-label="Bygg upp proton eller neutron med tre valenskvarkar">
   <h3>Pröva valenskvarkarna</h3>
   <div class="choices" role="group" aria-label="Välj partikel">
