@@ -47,6 +47,18 @@
         const ownText=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
         if(!ownText){[...el.children].forEach(descend);return}
       }
+      // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
+      // Keep each figure/caption, question, paragraph, and calculation line together.
+      // Lists are one item at a time; each existing solution line can be focused independently.
+      if(root.dataset.focusPedagogical==='ma3c-kap1'){
+        if(el.matches('ol,ul,.kedja,.grafer,.diagrampar,.grafpar,.tvaspalt,.jamforelse,.jämförelse,.nivaer')&&!el.hasAttribute('data-focus-block')){
+          [...el.children].forEach(descend);return;
+        }
+        if(el.matches('.kedja > div,.kedja > p,.berakningsrad,li,dl.nivaer > div,.grafpar > div,figure')){
+          // For a grouped figure with an existing heading, keep heading and figure as a unit.
+          result.push(el);return;
+        }
+      }
       if(el.matches(group)){result.push(el);return}
       if(el.matches(layout)){[...el.children].forEach(descend);return}
       const text=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
