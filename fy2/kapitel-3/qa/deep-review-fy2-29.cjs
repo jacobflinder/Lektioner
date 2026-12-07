@@ -248,7 +248,8 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   const teacher=await res.text();
   for(const phrase of ['167–170','351–357','kompass','cirkel','lärarstöd']){} // real asserts below
   test(teacher.includes('351–357')&&teacher.includes('167–170'),'teacher retains original book and homework');
-  test(teacher.includes('högerhandsregeln')&&teacher.includes('0°'),'teacher support aligned to changed figures and boundary');
+  const teacherMath=await page.evaluate(source=>[...new DOMParser().parseFromString(source,'text/html').querySelectorAll('math')].map(e=>e.textContent.replace(/\s/g,'')),teacher);
+  test(teacher.includes('högerhandsregeln')&&['i=0°','i=90°','Bh=Bcosi','Bv=Bsini','tanα=BspBh'].every(s=>teacherMath.includes(s)),'teacher support keeps both limits, component laws and tangent relation in native MathML');
   test(!await page.locator('input[name="student_name"],input[name="email"]').count(),'no name/email fields');
   // Visually capture every slide with all relevant answer states in three viewports.
   for(const v of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'tablet',width:768,height:900},{name:'classroom-1280',width:1280,height:800},{name:'projector',width:1920,height:1080}]){
