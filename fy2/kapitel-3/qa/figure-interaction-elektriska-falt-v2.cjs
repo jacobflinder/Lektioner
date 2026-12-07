@@ -25,7 +25,7 @@ const close=(a,b,t=.05)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
   ok(await page.locator('a[href*="charges-and-fields"]').count()===1&&await page.locator('a[href*="electric-hockey"]').count()===1,'both PhET demos preserved');
   // The original 250 V example is visually separate from the live repetition model.
   await go(4);await reset();
-  ok((await page.locator('.slide.active svg text').allTextContents()).some(t=>t.includes('U = 250 V (exemplet)')),'static worked-example plate labels 250 V explicitly');
+  ok(await page.locator('.slide.active svg foreignObject math').evaluateAll(es=>es.some(e=>e.textContent.replace(/\s/g,'')==='U=250V')),'static worked-example plate labels 250 V in native MathML');
   await page.locator('#mode-rep').click();
   ok(!await page.locator('#s4-speed-scale').isVisible(),'numerical proton-speed diagram remains hidden until learner completes 4 steps');
   await step(3);
@@ -41,8 +41,9 @@ const close=(a,b,t=.05)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
    const bg=await page.locator('#s4-speed-scale rect[fill="#cddfe6"]').evaluate(el=>el.getBoundingClientRect().width);
    ok(close(bar/bg,speed(U)/320000,.003),'actual rendered pixel bar ratio follows physical speed at '+U+' V');
    ok((await page.locator('#s4-result').innerText()).includes(String(Math.round(speed(U)/100000*100)/100).replace('.',',')),'displayed speed matches same calculation for '+U+' V');
+   ok(await page.locator('#s4-u math').count()===1,'proton slider value uses native MathML '+U);
   }
-  const label=(await page.locator('.slide.active svg text').allTextContents()).find(x=>x.includes('U = 250 V'));
+  const label=(await page.locator('.slide.active svg foreignObject').allTextContents()).find(x=>x.replace(/\s/g,'').includes('U=250V'));
   ok(label.includes('(exemplet)'),'worked formula not silently treated as slider formula');
   await img('04-model-500v');
   await reset();
@@ -86,7 +87,7 @@ const close=(a,b,t=.05)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
   const pathEnds=await page.locator('#s7-velocity-compare path[id^="s7-"]').evaluateAll(a=>a.map(el=>{const m=[...el.getAttribute('d').matchAll(/[ML]([-\d.]+) ([-\d.]+)/g)];return {id:el.id,count:m.length,x:+m.at(-1)[1],y:+m.at(-1)[2]}}));
   ok(pathEnds.length===2&&pathEnds.every(x=>x.count===91&&close(x.x,485,.001)),'two generated 91-step trajectories physically reach the same exit x');
   ok(close((214-pathEnds[1].y)/(214-pathEnds[0].y),.25,.002),'actually drawn end deflection one quarter at doubled input speed');
-  ok((await correction.innerText()).includes('1,72 mm'),'written correction uses numerically consistent quarter deflection');
+  ok(await correction.locator('math').evaluateAll(es=>es.some(e=>e.textContent.replace(/\s/g,'').includes('1,72mm')&&e.querySelector('mfrac'))),'written correction uses numerically consistent quarter deflection in MathML');
   await img('07-correction-1280');
   // A separate exit diagram is a required real figure, not merely text.
   await go(9);await reset();
@@ -94,7 +95,7 @@ const close=(a,b,t=.05)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
   await step(1);
   ok(await page.locator('#s9-exit-figure').isVisible(),'actual exit force/field/velocity diagram revealed');
   ok(await page.locator('#s9-exit-figure svg line[marker-end="url(#s9force)"]').count()===1,'force arrow exists in corrected exit diagram');
-  ok((await page.locator('#s9-exit-figure').innerText()).includes('konstant vₓ'),'physics explanation attached to diagram');
+  ok((await page.locator('#s9-exit-figure').innerText()).includes('konstant')&&await page.locator('#s9-exit-figure math msub').evaluateAll(es=>es.some(e=>e.textContent.replace(/\s/g,'')==='vx')),'physics explanation attached to diagram with native MathML component');
   await img('09-exit-1280');
   for(const vp of [{w:390,h:844,n:'mobile'},{w:768,h:800,n:'small'},{w:1280,h:800,n:'laptop'},{w:1920,h:1080,n:'projector'}]){
    await page.setViewportSize({width:vp.w,height:vp.h});
