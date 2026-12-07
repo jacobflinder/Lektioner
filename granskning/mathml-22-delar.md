@@ -19,7 +19,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade via #450, regression/live gröna; WebKit del 22 |
 | 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade via #454, regression/live gröna; WebKit del 22 |
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
-| 9 | Fy1 | kapitel-8 | 6 | 6/6 mergade via #458; riktad och full gren-QA gröna; Pages/live och postmerge pågår |
+| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade via #458; live och riktad postmerge gröna; ny Coulomb-rest #461, CI pågår |
 | 10 | Fy1 | kapitel-9 | 9 | #459 utkast, Standardmodellen påbörjad; övriga åtta återstår; ej merge |
 | 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
 | 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
@@ -75,3 +75,7 @@ Del 9 #458: exakt testad head 9048a2a0b1daea36bca382faabe78c9078291cfc, merge 77
 | Serie/parallell | Modellvärden, etiketter, lärarstöd | Samlad artefaktuppsättning i #426 | PASS | Pågår |
 
 Postmerge riktad 47862230940, full 47862230865, live 47862230816 pågår. Ingen slutgodkänning före livekontroll. Del 10 #459 redan påbörjad i separat gren av parallell körning; ingen merge före verifiering av del 9. Inga nya original-PDF/filmer sökta.
+
+
+### Uppföljning av del 9 – live och verklig rest
+Live [47862230816](https://github.com/jacobflinder/Lektioner/actions/runs/47862230816) success för 77034b03: jobblogg 146779071935, samtliga sex sidor PASS i 390 och 1280 px (12/12). Riktad postmerge [47862230940](https://github.com/jacobflinder/Lektioner/actions/runs/47862230940) success; bred postmerge 47862230865 följs. Egen visuell kontroll av Coulomb-artefakt 16072470403, mobil och desktop, fann råa uttryck i startfrågor, givna värden, lösningsled, modellåterkoppling och metodstöd. Atomär rättningscommit `4f7cdfde9c421ee4f4ceb02221b05b6e3ff68e00` i [#461](https://github.com/jacobflinder/Lektioner/pull/461): fem filer, semantiska inline-noder, bråk, potenser och enheter; utökade DOM- och modellgränsfallstester. Riktad 47863292056 och bred 47863292006 inväntas. Coulomb ej slutgodkänd, inte heller del 9 som helhet; kontrollera nya artefakter och live efter eventuell merge. Samtliga sex publiceringsrader ovan har nu live PASS 390/1280 för #458, inklusive Coulombs dåvarande version. WebKit återstår.
