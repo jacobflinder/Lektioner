@@ -149,6 +149,9 @@ function drawFluxDots(B){
 }
 for(let row=0;row<3;row++)for(let col=0;col<5;col++)fieldDot($("example-dots"),155+col*67,106+row*59,4);
 let fluxShown=false;
+const mathInline=body=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+body+'</math>';
+const quantity=(value,unit)=>'<mn>'+value+'</mn><mspace width="0.22em"/>'+ (unit==="cm²"?'<msup><mi mathvariant="normal">cm</mi><mn>2</mn></msup>':'<mi mathvariant="normal">'+unit+'</mi>');
+const fluxLabel=(value,reference)=>mathInline((reference?'<msub><mi>Φ</mi><mn>0</mn></msub>':'<mi>Φ</mi>')+'<mo>=</mo>'+quantity(fmt(value*1000,2),"mWb"));
 function updateFlux(){
  const B=Number($("field-strength").value),A=Number($("flux-area-slider").value);
  const phi=B*A*1e-4;
@@ -156,22 +159,22 @@ function updateFlux(){
  const figResults=$("flux-figure-results");
  figResults.style.display=fluxShown?"":"none";
  figResults.setAttribute("aria-hidden",String(!fluxShown));
- $("flux-reference-value").textContent="Φ₀ = "+fmt(phiReference*1000,2)+" mWb";
- $("flux-area-value").textContent="Φ = "+fmt(phi*1000,2)+" mWb";
- $("flux-mobile-reference").textContent="Φ₀ = "+fmt(phiReference*1000,2)+" mWb";
- $("flux-mobile-current").textContent="Φ = "+fmt(phi*1000,2)+" mWb";
+ $("flux-reference-value").firstElementChild.innerHTML=fluxLabel(phiReference,true);
+ $("flux-area-value").firstElementChild.innerHTML=fluxLabel(phi,false);
+ $("flux-mobile-reference").innerHTML=fluxLabel(phiReference,true);
+ $("flux-mobile-current").innerHTML=fluxLabel(phi,false);
  $("flux-mobile-labels").hidden=!fluxShown;
  $("flux-svg").setAttribute("aria-label","Samma homogena magnetfält "+fmt(B,2)+" tesla ut ur bilden, med enbart små prickar. Fler prickar i hela fältet när B ökar; samma prickar när bara arean ändras. Fast referensyta 24 kvadratcentimeter och justerbar jämförelseyta "+fmt(A,0)+" kvadratcentimeter."+(fluxShown?" Flödena genom var sin yta är "+fmt(phiReference*1000,2)+" respektive "+fmt(phi*1000,2)+" milliweber.":" Beräknat flöde är dolt tills eleven visar sambandet."));
- $("field-value").textContent=fmt(B,2)+" T";
- $("area-value").textContent=fmt(A,0)+" cm²";
+ $("field-value").innerHTML=mathInline(quantity(fmt(B,2),"T"));
+ $("area-value").innerHTML=mathInline(quantity(fmt(A,0),"cm²"));
  $("flux-result").innerHTML=fluxShown?
  '<div style="font-size:.59em;font-family:system-ui;font-weight:650;margin-bottom:5px">Lag → insättning → svar</div>'+
  '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi></math>'+
- '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>Φ</mi><mo>=</mo><mn>'+fmt(B,2)+'</mn><mspace width="0.25em"/><mtext>T</mtext><mo>·</mo><mn>'+fmt(A/10000,4)+'</mn><mspace width="0.25em"/><mtext>m²</mtext></math>'+
+ '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>Φ</mi><mo>=</mo><mn>'+fmt(B,2)+'</mn><mspace width="0.25em"/><mtext>T</mtext><mo>·</mo><mn>'+fmt(A/10000,4)+'</mn><mspace width="0.25em"/><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup></math>'+
  '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>Φ</mi><mo>=</mo><mn>'+fmt(phi*1000,2)+'</mn><mspace width="0.25em"/><mtext>mWb</mtext></math>'+
  '<div style="font-size:.58em;font-family:system-ui;font-weight:650;margin:6px 0 2px">Jämför ytorna:</div>'+ 
  '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>Φ</mi><msub><mi>Φ</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mi>A</mi><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>'+fmt(A/24,2)+'</mn></math>'+
- '<p style="font-size:.55em;font-family:system-ui;font-weight:500"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mn>'+fmt(A,0)+'</mn><mspace width="0.25em"/><mtext>cm²</mtext><mo>=</mo><mn>'+fmt(A/10000,4)+'</mn><mspace width="0.25em"/><mtext>m²</mtext></math>.</p>'
+ '<p style="font-size:.55em;font-family:system-ui;font-weight:500"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mn>'+fmt(A,0)+'</mn><mspace width="0.25em"/><msup><mi mathvariant="normal">cm</mi><mn>2</mn></msup><mo>=</mo><mn>'+fmt(A/10000,4)+'</mn><mspace width="0.25em"/><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup></math>.</p>'
  :'<span style="font-family:system-ui;font-size:.64em;font-weight:600">Förutsäg först: ändrar B och A flödet på samma sätt?</span>';
  $("flux-show").textContent=fluxShown?"Dölj beräkningen":"Visa sambandet och beräkningen";
  $("flux-area").setAttribute("width",120*A/24);
