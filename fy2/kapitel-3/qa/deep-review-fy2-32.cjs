@@ -69,7 +69,7 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
     'compass resultant is exactly the drawn Bh + Bsp vector sum');
 
   ok(await slide().locator('.recall-item').count()===4,'particle, conductor, earth, horizontal compass separate');
-  for(const num of [0,1,2,3])ok((await slide().locator('.recall-item').nth(num).locator('math').count())===([1,1,2,1][num]),'own MathML block count category '+num);
+  for(const num of [0,1,2,3])ok((await slide().locator('.recall-item').nth(num).locator('math[display="block"]').count())===([1,1,2,1][num]),'own MathML block count category '+num);
   const earthRows=await rect('.slide.active .two-equations>.math-sm');
   const gaps=await page.locator('.slide.active .recall-item math mspace[width="0.2em"]').evaluateAll(a=>a.map(e=>e.getBoundingClientRect().width));
   ok(gaps.length>=4&&gaps.every(w=>w>1),'trigonometric multiplication visually separated from cos/sin operators');
@@ -138,8 +138,8 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
   });
   ok(layerOrder.force>=0&&layerOrder.force<layerOrder.charge&&layerOrder.charge<layerOrder.minus,
     'real DOM paint order: force begins at center but stays BEHIND charge circle and minus sign');
-  const forceLabel=await slide().locator('.answer.open .electron-svg text[fill="#a34b2d"]').evaluate(e=>({
-   x:+e.getAttribute('x'),y:+e.getAttribute('y'),outline:e.getAttribute('paint-order')
+  const forceLabel=await slide().locator('.answer.open .electron-svg foreignObject[data-math-label="F"]').evaluate(e=>({
+   x:+e.getAttribute('x'),y:+e.getAttribute('data-original-y'),outline:getComputedStyle(e.firstElementChild).textShadow!=='none'?'stroke':null
   }));
   ok(forceLabel.x<95&&forceLabel.y>94&&forceLabel.outline==='stroke',
    'F label placed to LEFT of arrow clear of right-side field crosses');
@@ -175,16 +175,16 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
   for(const angleDeg of [0,30,60,90]){
    await set('earth-angle',angleDeg);
    const actualH=40*Math.cos(angleDeg*Math.PI/180),actualV=40*Math.sin(angleDeg*Math.PI/180);
-   const ar=await page.locator('#earth-readout').innerText();
+   const ar=await page.locator('#earth-readout').innerText();ok(await page.locator('#earth-readout math').count()===2&&await page.locator('#earth-angle-text math').count()===1&&await page.locator('#earth-vector-h-label math').count()===1&&await page.locator('#earth-vector-v-label math').count()===1,'all dynamic components rendered with native MathML');
    ok(ar.includes(fy2(actualH))&&ar.includes(fy2(actualV)),'rendered independent Bh/Bv numerical values angle '+angleDeg);
    const bvec=path(await dvec('earth-vector-b')),hvec=path(await dvec('earth-vector-h')),vvec=path(await dvec('earth-vector-v'));
    const labelH=await page.locator('#earth-vector-h-label').textContent(),
          labelV=await page.locator('#earth-vector-v-label').textContent();
    const markerH=await page.locator('#earth-vector-h').getAttribute('marker-end'),
          markerV=await page.locator('#earth-vector-v').getAttribute('marker-end');
-   ok(labelH===(angleDeg===90?'Bₕ = 0':angleDeg===0?'Bₕ = B':'Bₕ →'),
+   ok(labelH.replace(/\s/g,'')===(angleDeg===90?'Bh=0':angleDeg===0?'Bh=B':'Bh→'),
       'inclination zero horizontal component clearly labeled '+angleDeg);
-   ok(labelV===(angleDeg===0?'Bᵥ = 0':angleDeg===90?'Bᵥ = B':'Bᵥ ↓'),
+   ok(labelV.replace(/\s/g,'')===(angleDeg===0?'Bv=0':angleDeg===90?'Bv=B':'Bv↓'),
       'inclination zero vertical component clearly labeled '+angleDeg);
    ok((angleDeg===90?markerH==='none':markerH==='url(#earth-h-tip)')&&
      (angleDeg===0?markerV==='none':markerV==='url(#earth-v-tip)'),
@@ -199,8 +199,8 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
   await reset();
   ok(!await ext.evaluate(x=>x.open),'optional inquiry closes on reset');
   ok((await page.locator('#earth-angle').inputValue())==='60','optional returns to original 60°');
-  ok((await page.locator('#earth-vector-h-label').textContent())==='Bₕ →'&&
-     (await page.locator('#earth-vector-v-label').textContent())==='Bᵥ ↓',
+  ok((await page.locator('#earth-vector-h-label math').textContent()).replace(/\s/g,'')==='Bh→'&&
+     (await page.locator('#earth-vector-v-label math').textContent()).replace(/\s/g,'')==='Bv↓',
      'reset restores readable nonzero vector directions');
   ok(await slide().locator('.answer.open').count()===0,'ALL three solutions hidden after reset');
   // independent homework refs editable everywhere
