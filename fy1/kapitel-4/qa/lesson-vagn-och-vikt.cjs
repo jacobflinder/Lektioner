@@ -8,22 +8,23 @@ lesson({
   async check({page, slide, go, shot}) {
     await go(3);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(), /0,491 N.*1,6 m\/s²/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('0,491N')&&m.querySelector('mfrac'))&&nodes.some(m=>m.textContent.includes('1,6ms2')&&m.querySelector('msup'))));
     await go(4);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(), /0,40 N/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('0,40N'))));
     await go(6);
     const model = slide.locator('#cart-run'), select = model.getByRole('combobox');
     const line = model.locator('#cart-run-secant');
     assert(await line.isHidden());
     await model.getByRole('button',{name:'Visa lutningen'}).click();
     assert(await line.isVisible());
-    assert.match(await model.locator('output').innerText(), /Δv = 0,32 m\/s.*Δt = 0,20 s.*1,60 m\/s²/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['Δv=0,32ms','Δt=0,20s','≈1,60ms2']);
+    assert.equal(await model.locator('output math mfrac').count(),2);
     await shot('valj-lutning');
     await select.selectOption('late');
     assert(await line.isHidden());
     await model.getByRole('button',{name:'Visa lutningen'}).click();
-    assert.match(await model.locator('output').innerText(), /1,37 m\/s²/);
+    assert.equal(await model.locator('output math').last().textContent(),'≈1,37ms2');
     await page.locator('#reset').click();
     assert.equal(await select.inputValue(),'early');
     assert(await line.isHidden());

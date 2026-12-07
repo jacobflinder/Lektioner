@@ -22,10 +22,10 @@
     <output aria-live="polite"></output>
   </div>`;
   const cases = {
-    same:{points:[[0,0],[10,18.75]], message:'Vid 75 N glidfriktion blir nettokraften 75 N. Grafen har konstant lutning.'},
-    lower:{points:[[0,0],[10,31.25]], message:'Vid 25 N glidfriktion är nettokraften större. Grafen är brantare.'},
-    higher:{points:[[0,0],[10,6.25]], message:'Vid 125 N glidfriktion är nettokraften mindre. Grafen är flackare, förutsatt att föremålet redan glider.'},
-    rising:{points:[[0,0],[2,6.25],[4,10.94],[6,14.06],[8,15.62],[10,15.62]], message:'När glidfriktionen ökar från 25 N mot 150 N blir lutningen mindre. När krafterna balanserar blir grafen horisontell.'}
+    same:{points:[[0,0],[10,18.75]], message:'Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>75</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> glidfriktion blir nettokraften <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>75</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Grafen har konstant lutning.'},
+    lower:{points:[[0,0],[10,31.25]], message:'Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> glidfriktion är nettokraften större. Grafen är brantare.'},
+    higher:{points:[[0,0],[10,6.25]], message:'Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>125</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> glidfriktion är nettokraften mindre. Grafen är flackare, förutsatt att föremålet redan glider.'},
+    rising:{points:[[0,0],[2,6.25],[4,10.94],[6,14.06],[8,15.62],[10,15.62]], message:'När glidfriktionen ökar från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> mot <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>150</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> blir lutningen mindre. När krafterna balanserar blir grafen horisontell.'}
   };
 
   function connect() {
@@ -40,7 +40,7 @@
       line.toggleAttribute('hidden', !shown);
       button.textContent = shown ? 'Dölj jämförelsegrafen' : 'Visa jämförelsegrafen';
       button.setAttribute('aria-expanded', shown);
-      output.textContent = shown ? current.message : '';
+      output.innerHTML = shown ? current.message : '';
     }
 
     select.addEventListener('change', () => { shown = false; update(); });
@@ -63,7 +63,7 @@
         text:'Bestämma accelerationen från grafens lutning och från Newtons andra lag.',
         exercises:'Labbuppgift 3. Bokstöd 412 och 416.',
         check:'Hur stor acceleration får 40 kg vid en påskjutande kraft på 150 N och en glidfriktion på 50 N?',
-        answer:'<p>F<sub>res</sub> = 150 − 50 = 100 N. a = 100 N / 40 kg = 2,5 m/s².</p>'
+        answer:'<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><mn>150</mn><mo>−</mo><mn>50</mn><mo>=</mo><mn>100</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>100</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow><mrow><mn>40</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></mfrac><mo>=</mo><mn>2,5</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>.</p>'
       },
       {
         text:'Förklara hur friktionen påverkar v–t-grafens lutning.',
@@ -90,16 +90,16 @@
         title:'1 · Mät tider till 5–40 m/s',
         label:'Mät och anteckna',
         body:`<p>En elev startar körningen, den andra tar tid. Starta från vila för varje målhastighet och använd samma massa, kraft och friktionsinställning. Efter en återställning kontrollerar ni att bara flickan är på banan och att kraften är 150 N.</p>
-          ${table(['Målhastighet (m/s)','Tid (s)'],[5,10,15,20,25,30,35,40].map(speed=>[String(speed),'—']))}
+          ${table(['Målhastighet (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>)','Tid (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">s</mi></mrow></math>)'],[5,10,15,20,25,30,35,40].map(speed=>['<math display="inline"><mn>'+speed+'</mn></math>','—']))}
           ${question('Upprepa minst en mätning. Hur stor skillnad får ni mellan era försök? Vid 40 m/s, anteckna tidpunkten när mätaren först når gränsen.')}`
       },
       {
         title:'2–3 · Två vägar till acceleration',
         label:'Rita, beräkna, jämför',
         body:`<p>Sätt tiden på x-axeln och hastigheten på y-axeln. Markera mätpunkterna. Anpassa en linje till punkterna i den del där accelerationen är ungefär konstant.</p>
-          <p>Välj två punkter på linjen och beräkna a = Δv/Δt. Använd sedan nettokraften under glidningen och beräkna a = (150 N − F<sub>fr</sub>) / 40 kg.</p>
+          <p>Välj två punkter på linjen och beräkna <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>v</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>. Använd sedan nettokraften under glidningen och beräkna <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>150</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi><mo>−</mo><msub><mi>F</mi><mtext>fr</mtext></msub></mrow><mrow><mn>40</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math>.</p>
           ${question('Jämför dina två värden på a med enhet. Är skillnaden rimlig med tanke på hur ni mätte tiden? Använd accelerationsmätaren som en tredje kontroll.')}`,
-        steps:['<p>En linje som går genom exempelvis (2,0 s; 5,0 m/s) och (6,0 s; 15,0 m/s) har lutningen (15,0 − 5,0)/(6,0 − 2,0) = 2,5 m/s². En nettokraft på 100 N ger 100/40 = 2,5 m/s². Använd era egna mätningar i slutsatsen.</p>']
+        steps:['<p>En linje som går genom exempelvis (2,0 s; 5,0 m/s) och (6,0 s; 15,0 m/s) har lutningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mn>15,0</mn><mo>−</mo><mn>5,0</mn></mrow><mrow><mn>6,0</mn><mo>−</mo><mn>2,0</mn></mrow></mfrac><mo>=</mo><mn>2,5</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>. En nettokraft på 100 N ger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mn>100</mn></mrow><mrow><mn>40</mn></mrow></mfrac><mo>=</mo><mn>2,5</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>. Använd era egna mätningar i slutsatsen.</p>']
       },
       {
         title:'4 a–b · Ändra friktionen',
@@ -122,7 +122,7 @@
       exitIntro:'Svara först enskilt. Använd uppgifterna i protokollet för att jämföra dina slutsatser med gruppens.',
       goalReferenceLabel:'Labbuppgifter och bokstöd',
       body:'<p>Redovisa <strong>labbuppgift 1–5</strong>: tidtabell, v–t-graf, båda uträkningarna för acceleration och slutsats. Bifoga svaren på 4 a–c, inklusive hur ni försökte få grafen att plana ut.</p><p>Kontrollera att tider, hastigheter, krafter och accelerationer har rätt enheter.</p>',
-      summary:[[3,'Mät tiden från vila till varje målhastighet.'],[4,'Jämför grafens lutning med a = F<sub>res</sub>/m.'],[6,'En horisontell del i v–t betyder att accelerationen är noll.']]
+      summary:[[3,'Mät tiden från vila till varje målhastighet.'],[4,'Jämför grafens lutning med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mtext>res</mtext></msub></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math>.'],[6,'En horisontell del i v–t betyder att accelerationen är noll.']]
     },
     connect
   });

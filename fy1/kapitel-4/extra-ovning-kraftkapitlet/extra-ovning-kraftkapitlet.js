@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const { question, picture, diagram, rect, decimal, publish } = window.Fy1Force;
+  const {inline, quantity, u, acceleration: accelerationUnit} = window.Fy1Force;
   const sleds = `<div id="two-sleds" class="panel chapter-model">
     ${diagram({
       id:'sled-pair',title:'Två kälkar på plan mark med en tråd emellan. Den främre dras åt höger.',
@@ -56,7 +57,7 @@
       });
       button.textContent = shown ? 'Dölj svaret' : 'Visa accelerationen och snörkraften';
       button.setAttribute('aria-expanded',shown);
-      output.textContent = shown ? `Hela systemet accelererar ${decimal(acceleration)} m/s² åt höger. Snörkraften är ${decimal(tension)} N.` : '';
+      output.innerHTML = shown ? `Hela systemet accelererar ${inline(quantity(decimal(acceleration),accelerationUnit))} åt höger. Snörkraften är ${inline(quantity(decimal(tension),u('N')))}.` : '';
     }
 
     select.addEventListener('change',()=>{shown=false;update();});
@@ -79,7 +80,7 @@
         text:'Byta system och bestämma acceleration och snörkraft med kraftlagen.',
         exercises:'413–418, 423–425 och 464.',
         check:'Ett system har massan 5,0 kg och nettokraften 10 N åt höger. Bestäm accelerationen och förklara när en snörkraft är intern.',
-        answer:'<p>a = 10/5,0 m/s² = 2,0 m/s² åt höger. Snörkrafterna är interna om systemet omfattar båda kropparna som tråden håller ihop.</p>'
+        answer:'<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>5,0</mn></mrow></mfrac><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2,0</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math> åt höger. Snörkrafterna är interna om systemet omfattar båda kropparna som tråden håller ihop.</p>'
       },
       {
         text:'Avgöra vilket jämviktsvillkor en uppgift kräver och kontrollera svarets enhet.',
@@ -106,7 +107,7 @@
         body:`<p>Kälkarna glider åt höger med en sträckt, lätt tråd mellan sig.</p>
           ${question('Rita de yttre krafterna för båda tillsammans. Bestäm accelerationen i färdriktningen. Varför tar vi med båda massorna och båda friktionskrafterna?')}`,
         side:emptySleds,
-        steps:['<p>Summan av yttre krafter längs rörelsen är 20 − 6 − 4 = 10 N. Båda massorna accelereras, så m<sub>tot</sub> = 3,0 + 2,0 = 5,0 kg.</p><p>Newton II ger a = F<sub>res</sub>/m<sub>tot</sub> = 10 N / 5,0 kg = 2,0 m/s² åt höger.</p>']
+        steps:['<p>Summan av yttre krafter längs rörelsen är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mo>−</mo><mn>6</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>10</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Båda massorna accelereras, så <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mtext>tot</mtext></msub><mo>=</mo><mn>3,0</mn><mo>+</mo><mn>2,0</mn><mo>=</mo><mn>5,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math>.</p><p>Newton II ger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mtext>res</mtext></msub></mrow><mrow><msub><mi>m</mi><mtext>tot</mtext></msub></mrow></mfrac></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow><mrow><mn>5,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></mfrac></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>=</mo><mn>2,0</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math> åt höger.</p>']
       },
       {
         title:'Ta reda på snörkraften',
@@ -114,7 +115,7 @@
         body:`<p>Byt system till den bakre kälken. I färdriktningen verkar tråden framåt och glidfriktionen 6 N bakåt. Utgå från accelerationens värde innan du varierar dragkraften.</p>
           ${question('Beräkna snörkraften först när dragkraften är 20 N. Välj sedan 16 N eller 24 N och gör om beräkningen. Kontrollera båda värdena i modellen.')}`,
         side:sleds,
-        steps:['<p>För den bakre kälken ger Newton II F<sub>s</sub> − 6 N = 3,0 kg · a. Vid a = 2,0 m/s² blir F<sub>s</sub> = 12 N. Dragkraften på 20 N verkar på den främre kälken.</p>']
+        steps:['<p>För den bakre kälken ger Newton II <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>s</mtext></msub><mo>−</mo><mn>6</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi><mo>=</mo><mn>3,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi><mo>·</mo><mi>a</mi></mrow></math>. Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>=</mo><mn>2,0</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math> blir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>s</mtext></msub><mo>=</mo><mn>12</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Dragkraften på 20 N verkar på den främre kälken.</p>']
       },
       {
         title:'Kraftjämvikt och momentjämvikt',
