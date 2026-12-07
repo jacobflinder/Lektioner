@@ -56,6 +56,11 @@ async function snapshot(page){
 const panel=async(page,id)=>{if(await page.locator('#pf-panel').isHidden())await page.locator('#pf-handle').click();await page.locator('#'+id).click();await wait(page);if(await page.locator('#pf-panel').isVisible())await page.locator('#pf-close').click()};
 async function jump(page,i){await page.locator('#jump').selectOption({index:i});await wait(page)}
 async function compare(a,b,label){
+ // Compare the same neutral pointer/focus state rather than a hovered original summary
+ // against an unhovered afterversion (the focus panel was used in the latter).
+ await Promise.all([a.mouse.move(0,0),b.mouse.move(0,0)]);
+ await Promise.all([a.evaluate(()=>document.activeElement?.blur()),b.evaluate(()=>document.activeElement?.blur())]);
+ await Promise.all([wait(a),wait(b)]);
  const [before,after]=await Promise.all([snapshot(a),snapshot(b)]);
  assert.deepEqual(after.tree,before.tree,label+' DOM content incl hidden solutions and resources');
  assert.deepEqual(after.controlState,before.controlState,label+' original control states');
@@ -98,6 +103,15 @@ async function compare(a,b,label){
       const [old,newer]=await Promise.all([a.locator(selector).elementHandles(),b.locator(selector).elementHandles()]);
       assert.equal(newer.length,old.length,'same reveal controls at baseline');
       for(let j=0;j<old.length;j++){
+        const [disabledOld,disabledNew]=await Promise.all([old[j].isDisabled(),newer[j].isDisabled()]);
+        assert.equal(disabledOld,disabledNew,'same original locked state before answer');
+        if(disabledOld){
+          // Stråldoser deliberately requires a student choice before enabling feedback.
+          const [oldChoice,newChoice]=await Promise.all([old[j].evaluateHandle(e=>e.closest('.quiz')?.querySelector('button[data-choice]')),newer[j].evaluateHandle(e=>e.closest('.quiz')?.querySelector('button[data-choice]'))]);
+          assert.ok(oldChoice.asElement()&&newChoice.asElement(),'locked feedback requires original choice');
+          await oldChoice.asElement().click();await newChoice.asElement().click();await Promise.all([wait(a),wait(b)]);
+          await panel(b,'pf-all');await compare(a,b,path+' slide '+(i+1)+' answer chosen, before feedback');
+        }
         await old[j].click();await newer[j].click();await Promise.all([wait(a),wait(b)]);
         await panel(b,'pf-all');
         await compare(a,b,path+' slide '+(i+1)+' reveal '+(j+1));
