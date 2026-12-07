@@ -22,13 +22,13 @@ assert.ok(pages[1].body.includes('<b>Boken:</b>') && !pages[1].body.includes('Ny
 assert.ok(!pages[8].body.includes('under källkontroll') && !pages[8].body.includes('ännu under'),'no unresolved source note in student bookwork');
 assert.equal(pages[3].title,'Vad händer med cellerna?','biology title without mindmap meta');
 assert.ok(pages.every(p=>!/mindmap/i.test(p.body||'')),'no separate mindmap in pupil tasks');
-assert.ok(pages[2].body.includes('2,4 mSv/år'),'book page 366 background');
+assert.ok(pages[2].body.includes('<mn>2,4</mn>')&&pages[2].body.includes('mSv/år'),'book page 366 background');
 assert.ok(pages[3].body.includes('Reparation, celldöd eller kvarstående DNA-fel'),'biology before calculation');
 assert.ok(pages[3].body.includes('Bestrålad är inte samma sak som radioaktiv'),'concepts needed in 972/973');
-assert.ok(pages[3].body.includes('3 Sv till hela kroppen'),'textbook acute danger threshold for 973d');
-assert.ok(pages[4].body.includes('1 Gy = 1 J/kg'),'absorbed dose introduced');
-assert.ok(pages[5].body.includes('Q = 5')&&pages[5].body.includes('protoner'),'proton factor before book 970');
-assert.ok(pages[6].body.includes('0,05 mSv')&&pages[6].body.includes('dosmodell.html'),'two-organ dose before digital demo');
+assert.ok(pages[3].body.includes('<mn>3</mn><mtext> Sv</mtext>')&&pages[3].body.includes('till hela kroppen'),'textbook acute danger threshold for 973d');
+assert.ok(pages[4].body.includes('<mfrac>')&&pages[4].body.includes('<mtext> Gy</mtext>'),'absorbed dose introduced');
+assert.ok(pages[5].body.includes('<mi>Q</mi><mo>=</mo><mn>5</mn>')&&pages[5].body.includes('protoner'),'proton factor before book 970');
+assert.ok(pages[6].body.includes('<mn>0,05</mn><mtext> mSv</mtext>')&&pages[6].body.includes('dosmodell.html'),'two-organ dose before digital demo');
 assert.ok(pages[6].body.includes('5 %-per-sievert-regel'),'simplified ICRP model');
 assert.equal(pages[7].steps.length,5,'complete original Erik calculation');
 const solution=pages[7].steps.join('');
