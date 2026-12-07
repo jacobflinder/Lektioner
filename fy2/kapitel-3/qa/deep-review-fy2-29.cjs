@@ -114,7 +114,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
   test(await page.locator('#earth-components-result .calc-ins').count()===2,'independent optional substitution per component');
   for(const [B,i] of [[42,73],[42,0],[42,90],[65,0],[20,90],[20,45],[65,72]]){
    await set('earth-B',B);await set('earth-i',i);
-   for(const id of ['earth-B-value','earth-i-value','earth-coil-value'])check(await page.locator('#'+id+' math mn').count()===1,'native MathML earth control '+id);
+   for(const id of ['earth-B-value','earth-i-value','earth-coil-value'])test(await page.locator('#'+id+' math mn').count()===1,'native MathML earth control '+id);
    const expectedH=B*Math.cos(i*Math.PI/180),expectedV=B*Math.sin(i*Math.PI/180);
    const text=(await page.locator('#earth-components-result').innerText());
    test(text.includes(sv(expectedH,1)),'B_h numerical '+B+'μT inclination '+i+' expected '+sv(expectedH,1));
