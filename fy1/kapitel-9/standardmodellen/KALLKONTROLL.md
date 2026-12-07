@@ -36,7 +36,7 @@
 4. **Beräkning:** MathML för uud/udd och fristående beräkningsled för Δm = 0,0240 u → 22,4 MeV samt annihilation 1,20 + 1,20 = 2,40 MeV. Bokuppgift 903/907 har inte förhandslösts.
 5. **Tillägg:** Partikelnotation och två metodtrogna räkneexempel på lärarens uttryckliga begäran; ingen konkurrerande metod eller Socrative.
 6. **Didaktik:** Förutsägelse och svar först efter elevförsök; alla grupper har samma uppgifter och samma sidhänvisningar; individuell exit.
-7. **Omfattning:** 10 huvudbilder, cirka 33 minuter skyddat gemensamt grupparbete och 4 minuter individuell exit (70 minuter sammanlagt).
+7. **Omfattning:** 10 huvudbilder, cirka 35 minuter skyddat gemensamt grupparbete och 4 minuter individuell exit (70 minuter sammanlagt).
 8. **Originalaktiviteter:** Numrerad demonstrationsfilm och gruppbokarbete kvar. Tidigare extra filmlänk dokumenterad i lärarstödet; mindmap som aktivitet utgår efter Jacobs senare beslut. Ingen separat laboration eller Socrative i original-PDF.
 
 **Verifiering:** statisk källgranskning och skriptet `qa/standardmodellen-qa.cjs`; GitHub Actions och verklig webbläsare/projektor verifieras före färdigstatus.
