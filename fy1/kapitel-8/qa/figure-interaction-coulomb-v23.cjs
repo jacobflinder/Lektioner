@@ -105,6 +105,12 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
      check(s.formula.includes('<mi>q</mi>')&&!s.formula.includes('<mo>|</mo>')&&!s.formula.includes('<mi>Q</mi>'),'semantic signed Coulomb model formula '+t.name);
      check((/<mo>−<\/mo>/.test(s.formula)===(t.q1*t.q2<0)),'correct interaction sign in revealed model '+t.name);
      check(s.summary.includes(t.q1*t.q2===0?'ingen kraft':t.q1*t.q2>0?'repulsion':'attraktion'),'correct physical interaction diagnosis '+t.name);
+     const inline=model.locator('.coulomb-result > span math[display="inline"]');
+     check(await inline.count()===(t.q1*t.q2===0?4:6),'semantic inline feedback '+t.name);
+     const ratio=inline.locator('mfrac');
+     check(await ratio.count()===1,'one semantic feedback fraction '+t.name);
+     check(await ratio.textContent()===(t.q1*t.q2===0?'00':'1r2'),'preserved feedback fraction '+t.name);
+     check(await ratio.locator('msup').count()===(t.q1*t.q2===0?0:1),'inverse-square exponent is structural '+t.name);
      await model.locator('.reveal-model').click();
    }
    await model.locator('.reset-model').click();
@@ -116,6 +122,9 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
    await recap.locator('summary').focus();await p.keyboard.press('Enter');
    check(await recap.evaluate(d=>d.open),'optional aid accessible via keyboard');
    check(await recap.locator('section').count()===4&&await recap.locator('math[display="block"]').count()===2,'four lesson-specific references, two semantic display formulas');
+   check(await recap.locator('section').nth(1).locator('p math msub').count()===2,'inline point-charge indices in method support');
+   check(await recap.locator('section').nth(1).locator('p math mfrac msup').count()===2,'semantic squared constant units in method support');
+   check((await recap.locator('section').nth(3).locator('p math mi').allTextContents()).join(',')==='Q,e','total charge and elementary charge in method support');
    const recapText=await recap.innerText();
    check(!/2,5\s*nC|0,051\s*nm|SOC-36980496|rätt svar|8,9\s*·\s*10/.test(recapText),'aid does not leak problem-specific numerical solutions');
    await p.locator('#reset').click();check(!(await recap.evaluate(d=>d.open)),'reset collapses helper');
@@ -131,6 +140,12 @@ const check=(ok,desc)=>{assert.ok(ok,desc);n++};
        const steps=await active().locator('.step').count();
        for(let j=0;j<steps;j++)await p.locator('#step').click();
        check((await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2,v.name+' slide '+i+' revealed no horizontal overrun');
+       const remaining=await active().locator('.body-copy').evaluate(root=>{
+         const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const hits=[];let node;
+         while((node=walker.nextNode()))if(!node.parentElement.closest('math,svg')&&/F₀|1\/r²|10⁻|Q\s*−\s*Ne|0,051\s*nm|2,5\s*nC|\b[23]r\b|\(r\/2\)²/.test(node.nodeValue))hits.push(node.nodeValue);
+         return hits;
+       });
+       check(remaining.length===0,v.name+' slide '+i+' no targeted raw mathematical notation '+JSON.stringify(remaining));
        await screenshot(v.name+'-slide'+i+'-after');
      }
      await go(3);await set('q1',-5);await set('q2',5);await set('r',.2);await model.locator('.reveal-model').click();

@@ -3,7 +3,7 @@
    Alla beräkningar görs från samma tillstånd. Inga elevsvar skickas eller lagras. */
 (()=>{'use strict';
  const previous=window.Fy1Models?.attach;
- const {V,O,N,U,Q,M,sub,frac,label}=window.Fy1ElectricMath;
+ const {V,O,N,U,Q,M,sub,frac,pow,label}=window.Fy1ElectricMath;
  const k=8.99e9, r0=0.5, scaleMax=6; // nC/nC och r>=0.2 -> högst 5.62 µN
  const num=(v,d=2)=>v.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
  const mathNS='http://www.w3.org/1998/Math/MathML';
@@ -112,10 +112,10 @@
      visual.innerHTML=markup;
      if(!revealed){result.innerHTML='<strong>Förutsäg först.</strong> Ändra ett reglage så följer pilar och stapel med direkt. Visa resultat för den exakta beräkningen.';}
      else{
-       const absText=num(force,3)+' µN';
+       const absText=M(Q(num(force,3),'µN'));
        const resultMath=mathBlock(forceFormula+'<mo>≈</mo>'+(sign<0?'<mo>−</mo>':'')+'<mn>'+num(force,3)+'</mn><mspace width="0.18em"/><mtext>µN</mtext>');
        const factor=(r0/s.r)**2;
-       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>Positivt F betyder <b>repulsion</b>, negativt F <b>attraktion</b>. Tecknet är inte en koordinatriktning. Pilarna visar riktning och deras längd följer kraftens storlek. Stapeln använder samma fasta kraftskala i alla lägen.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande 0/0 anges.':'Avståndsfaktor jämfört med 0,5 m: <b>'+num(factor,2)+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som 1/r².'}</span>`;
+       result.innerHTML=`<strong>Samspel: ${pr}.</strong> <div class="coulomb-model-math">${resultMath}</div><span>Positivt ${M(V('F'))} betyder <b>repulsion</b>, negativt ${M(V('F'))} <b>attraktion</b>. Tecknet är inte en koordinatriktning. Pilarna visar riktning och deras längd följer kraftens storlek. Stapeln använder samma fasta kraftskala i alla lägen.</span><span>Kraftens storlek på <b>vardera</b> laddningen: <b>${absText}</b>. Krafterna är lika stora och motriktade.</span><span>${sign===0?'Minst en laddning är noll: ingen kraft. Inget meningsfullt kraftförhållande '+M(frac(N(0),N(0)))+' anges.':'Avståndsfaktor jämfört med '+M(Q('0,5','m'))+': <b>'+M(N(num(factor,2)))+'</b> vid oförändrade icke-noll laddningar. Kraftens storlek varierar som '+M(frac(N(1),pow(V('r'),N(2))))+'.'}</span>`;
      }
      reveal.textContent=revealed?'Dölj resultat':'Visa resultat';
    }
@@ -140,9 +140,9 @@
        '<p>Försök först återkalla ett samband själv. Öppna bara om du behöver hjälp. Detta är inte facit till uppgifterna 801–811.</p>'+
        '<div class="coulomb-recap-grid">'+
        '<section><b>1 · Laddning bevaras</b><p>Elektroner flyttas. Elektronunderskott ger positiv, överskott negativ nettoladdning.</p></section>'+
-       '<section><b>2 · Coulombs lag</b>'+mathBlock(forceFormula)+'<p>q₁ och q₂ i C, r i m och k = 8,99 · 10⁹ N·m²/C². F mäts i N. Positivt F betyder repulsion, negativt F attraktion.</p></section>'+
+       '<section><b>2 · Coulombs lag</b>'+mathBlock(forceFormula)+'<p>'+M(sub('q',1))+' och '+M(sub('q',2))+' i '+M(U('C'))+', '+M(V('r'))+' i '+M(U('m'))+' och '+M(V('k')+O('=')+N('8,99')+O('·')+pow(N(10),N(9))+'<mspace width=".2em"/>'+frac(U('N')+O('·')+pow(U('m'),N(2)),pow(U('C'),N(2))))+'. '+M(V('F'))+' mäts i '+M(U('N'))+'. Positivt '+M(V('F'))+' betyder repulsion, negativt '+M(V('F'))+' attraktion.</p></section>'+
        '<section><b>3 · Kraftens riktning</b><p>Lika tecken stöter bort, olika tecken drar mot varandra. Krafterna på de två laddningarna är lika stora och motriktade.</p></section>'+
-       '<section><b>4 · Räkna elektroner</b>'+mathBlock('<mi>N</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow><mi>e</mi></mfrac>','Antalet elektroner är beloppet av nettoladdningen Q delat med elementarladdningen e')+'<p>Q är föremålets totala nettoladdning och e elementarladdningens positiva belopp. Avgör först om elektroner behöver tillföras eller tas bort.</p></section>'+
+       '<section><b>4 · Räkna elektroner</b>'+mathBlock('<mi>N</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow><mi>e</mi></mfrac>','Antalet elektroner är beloppet av nettoladdningen Q delat med elementarladdningen e')+'<p>'+M(V('Q'))+' är föremålets totala nettoladdning och '+M(V('e'))+' elementarladdningens positiva belopp. Avgör först om elektroner behöver tillföras eller tas bort.</p></section>'+
        '</div>';
      workbook.appendChild(recap);
      document.getElementById('bild-8')?.addEventListener('lesson:reset',()=>{recap.open=false});
