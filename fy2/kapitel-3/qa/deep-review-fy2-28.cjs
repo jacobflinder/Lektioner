@@ -23,6 +23,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
  page.on('request',r=>{if(!r.url().startsWith(base.replace(/\/fy2\/kapitel-3\/$/,''))&&!r.url().startsWith('data:'))requests.push(r.url())});
  try{
   const response=await page.goto(url,{waitUntil:'networkidle',timeout:30000});
+  check(await page.locator('[data-mathml-rest-label]').evaluateAll((nodes,expected)=>nodes.length===expected.length&&nodes.every((e,i)=>e.getAttribute('data-mathml-rest-label')===expected[i]&&e.querySelector('math')?.namespaceURI==='http://www.w3.org/1998/Math/MathML'&&(!expected[i].includes('Bᵥ')||e.querySelector('msub')?.textContent==='Bv')),["Φ (mWb)","12","45","1,7 s"]),'all newly corrected static labels are semantic MathML');
+  const restLabelGeometry=async()=>page.locator('.slide.active [data-mathml-rest-label]:visible').evaluateAll(nodes=>nodes.every(e=>{const s=e.ownerSVGElement.getBoundingClientRect(),r=e.getBoundingClientRect(),m=e.querySelector('math').getBoundingClientRect(),d=e.firstElementChild;return r.width>0&&r.height>0&&r.left>=s.left-1&&r.top>=s.top-1&&r.right<=s.right+1&&r.bottom<=s.bottom+1&&m.width>0&&m.height>0&&m.left>=r.left-1&&m.right<=r.right+1&&d.scrollWidth<=d.clientWidth+1&&d.scrollHeight<=e.height.baseVal.value+2}));
   check(response?.status()===200,'200 main lesson HTML');
   check(await page.locator('#slides>.slide').count()===24,'all 24 original PDF-derived pages');
   const headings=await page.locator('#slides>.slide h1').allTextContents();
@@ -241,9 +243,9 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check((await slide().innerText()).includes('icke-magnetisk metallbit'),'nonmagnetic comparison retained');
   // 19-20: independent Faraday average numerical recomputation.
   await goto(19);check((await slide().innerText()).includes('300 varv'),'original 300-turn problem');
-  await goto(20);check((await slide().locator('math').last().textContent()).includes('5,8')&&/[-−]/.test(await slide().locator('math').last().textContent()),'signed average emf −5.8 V in MathML');
+  await goto(20);check((await slide().locator('.ind-mean-final math').textContent()).includes('5,8')&&/[-−]/.test(await slide().locator('.ind-mean-final math').textContent()),'signed average emf −5.8 V in MathML');
   check(near(-300*(.045-.012)/1.7,-5.823529411764706,.00001),'independent Faraday average calculation');
-  const eqs=await slide().locator('math').allTextContents();check(eqs.length>=3,'explicit ΔΦ and U substitution equations shown');
+  const eqs=await slide().locator('math').allTextContents();check(eqs.length===6,'five separate calculation lines plus inline magnitude preserve ΔΦ and U substitution');
   // 21: piecewise graph, three slopes, corner non-differentiability, diagnostic numeric feedback.
   await goto(21);await reset();
   for(const [t,expected] of [[.1,-2],[.4,0],[.7,3]]){
@@ -295,7 +297,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   for(const vp of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844},{name:'projector',width:1920,height:1080}]){
    await page.setViewportSize({width:vp.width,height:vp.height});
    for(let i=1;i<=24;i++){
-    if(vp.name==='projector'&&![6,7,12,14,21,23,24].includes(i))continue;
+    if(vp.name==='projector'&&![6,7,12,14,19,20,21,23,24].includes(i))continue;
     await goto(i);
     await reset();
     if(i===6)await page.locator('#rod-show').click();
@@ -310,6 +312,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
     if(i===14){const row=await page.locator('#loop-result .ind-loop-proof>math').first().locator('mi').evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));check(row.length===3&&row.every(p=>Math.abs(p.y-row[0].y)<8)&&row[0].x<row[1].x,'loop equations retain true MathML layout in '+vp.name);}
     if(i===23){const row=await page.locator('#ind-tangent-result .ind-tangent-derivation math').first().locator('mi').evaluateAll(a=>a.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));check(row.length>=3&&Math.abs(row[0].y-row[1].y)<8,'tangent derivatives readable at '+vp.name);}
     check(await page.locator('.slide.active').isVisible(),'slide visible '+vp.name+' '+i);
+    check(await restLabelGeometry(),'corrected static SVG labels fit '+vp.name+' '+i);
+    if(i===20)check(await slide().locator('.ind-mean-proof p.math-sm').evaluateAll(rows=>rows.length===5&&rows.every(p=>{const m=p.querySelector('math'),r=p.getBoundingClientRect();const a=m.getBoundingClientRect();return a.width>0&&a.left>=r.left-1&&a.right<=r.right+1&&p.scrollWidth<=p.clientWidth+1&&m.scrollWidth<=m.clientWidth+1&&[...m.querySelectorAll('mi,mn,mo,mtext')].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1;});})), 'all five complete mean-emf equation rows fit without scrolling '+vp.name);
     await snap(vp.name+'-'+String(i).padStart(2,'0'));
    }
   }

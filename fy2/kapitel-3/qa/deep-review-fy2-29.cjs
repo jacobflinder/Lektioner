@@ -31,6 +31,8 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
  };
  try{
   const response=await page.goto(url,{waitUntil:'networkidle',timeout:25000});
+  test(await page.locator('[data-mathml-rest-label]').evaluateAll((nodes,expected)=>nodes.length===expected.length&&nodes.every((e,i)=>e.getAttribute('data-mathml-rest-label')===expected[i]&&e.querySelector('math')?.namespaceURI==='http://www.w3.org/1998/Math/MathML'&&(!expected[i].includes('Bᵥ')||e.querySelector('msub')?.textContent==='Bv')),["B vertikalt in","B vertikalt ut","B","D","Bᵥ","B","i"]),'all newly corrected static labels are semantic MathML');
+  const restLabelGeometry=async()=>page.locator('.slide.active [data-mathml-rest-label]:visible').evaluateAll(nodes=>nodes.every(e=>{const s=e.ownerSVGElement.getBoundingClientRect(),r=e.getBoundingClientRect(),m=e.querySelector('math').getBoundingClientRect(),d=e.firstElementChild;return r.width>0&&r.height>0&&r.left>=s.left-1&&r.top>=s.top-1&&r.right<=s.right+1&&r.bottom<=s.bottom+1&&m.width>0&&m.height>0&&m.left>=r.left-1&&m.right<=r.right+1&&d.scrollWidth<=d.clientWidth+1&&d.scrollHeight<=e.height.baseVal.value+2}));
   test(response?.status()===200,'HTTP 200');
   test(await page.locator('#slides>.slide').count()===13,'thirteen revised lesson slides');
   const titles=await page.locator('#slides>.slide').evaluateAll(a=>a.map(x=>x.dataset.title));
@@ -263,6 +265,7 @@ const sv=(v,n=1)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maxi
     const width=await page.evaluate(()=>({viewport:innerWidth,page:document.documentElement.scrollWidth}));
     test(width.page<=width.viewport+2,'no horizontal page clipping '+v.name+' '+n+': '+JSON.stringify(width));
     test(await sc().isVisible(),'slide renders '+v.name+' '+n);
+    test(await restLabelGeometry(),'corrected static SVG labels fit '+v.name+' '+n);
     if(n===6){const count=await page.locator('.slide.active .earth-component-card').count();test(count===2,'separate horizontal/vertical component formula cards displayed '+v.name); const layout=await node('.slide.active .earth-component-card .math-sm math');test(layout.length>=4&&layout.some(r=>r.bottom>r.y),'readable native component MathML '+v.name);}
     if(n===9){const rect=await node('.slide.active .earth-solution-step .earth-math-stages math');test(rect.length>=2,'visible correct MathML algebra at '+v.name)}
     if(n===9){const t=await tip('#earth-example-compass svg path[fill="#cf453b"]');test(!!t&&t.cx>(v.width<=550?190:320)&&t.cy<207,'visible correct red north tip at '+v.name)}
