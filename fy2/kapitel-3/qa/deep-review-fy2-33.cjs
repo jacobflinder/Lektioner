@@ -88,7 +88,8 @@ const arrowGeometry=await slide().locator('.physics-figure svg').evaluate(svg=>{
   &&force.x1.baseVal.value===electron.cx.baseVal.value&&force.y1.baseVal.value===electron.cy.baseVal.value;
 });
 ok(arrowGeometry&&await slide().locator('.field-reveal').first().isVisible(),'field points down, force points up from the electron');
-ok(await slide().locator('#support-a-field math').count()===5,'complete E/a derivation has 5 math steps');
+ok(await slide().locator('svg math msup').evaluateAll(es=>es.some(e=>e.firstElementChild?.getAttribute('mathvariant')==='normal'&&e.textContent==='e−')),'electron particle label upright and distinct from charge variable q');
+ ok(await slide().locator('#support-a-field math').count()===5,'complete E/a derivation has 5 math steps');
 await slide().locator('button[data-reveal]').nth(1).click();
 ok(await slide().locator('#support-a-motion').isVisible(),'second stage computed');
 ok(await slide().locator('#electron-path-33').isVisible(),'trajectory appears after own calculation');
@@ -97,7 +98,7 @@ const tangent=await slide().locator('#exit-tangent').evaluate(line=>{
  return {x:a.x,y:a.y,slope:(a.y-b.y)/(b.x-a.x)};
 });
 ok(nearly(tangent.x,545)&&nearly(tangent.y,181-y*10000,.12)&&nearly(tangent.slope,vy/8e6,.001),'exit speed vector starts at the end of the true-scale curve and has its physical tangent slope');
-ok(await slide().locator('#support-a-motion math').count()===9,'complete 9 step t/y/vy/tangent solution');
+ok(await slide().locator('#support-a-motion math[display="block"]').count()===9,'complete 9 step t/y/vy/tangent solution');
 ok(await mathGap('#support-a-motion .math-row'),'at least 15px between motion steps');
 await page.locator('#reset').click();ok(await slide().locator('#electron-path-33').isHidden()&&await slide().locator('.answer.shown').count()===0,'A reset hides both results and graph');
 await slide().locator('[data-go="2"]').click();await page.locator('[data-go="6"]').click();
@@ -108,14 +109,16 @@ const r=await slide().locator('svg rect').first().evaluate(e=>({w:+e.getAttribut
 ok(nearly(r.w/r.h,6/4,1e-9),'SVG area has 6:4 side ratio');
 ok(await slide().locator('.answer.shown').count()===0,'both flux stages initially hidden');
 ok(await page.locator('#support-b-field-value').isHidden(),'figure does not reveal B at first');
+ ok(await page.locator('#support-b-field-value math').count()===1,'native MathML figure answer retains reveal gate');
 await slide().locator('[data-reveal]').first().click();
 ok(await slide().locator('#support-b-units').isVisible()&&await slide().locator('#support-b-result').isHidden(),'only units revealed');
 ok(await slide().locator('#support-b-units math').count()===4,'4 separate area/flux conversions');
 ok(nearly(.040*.060,.0024)&&nearly(.96e-3/.0024,.4),'independent area/B check');
 await slide().locator('[data-reveal]').nth(1).click();
 ok(await slide().locator('#support-b-result').isVisible(),'flux calculation revealed on second click');
-ok(await page.locator('#support-b-field-value').isVisible()&&await page.locator('#support-b-field-value').textContent()==='B = 0,40 T','same value shown in visible figure and numerical calculation');
-ok(await slide().locator('#support-b-result math').count()===3,'law rearrangement and substitution all given');
+ok(await page.locator('#support-b-field-value').isVisible()&&(await page.locator('#support-b-field-value math').textContent()).replace(/\s/g,'')==='B=0,40T','same value shown in visible figure and numerical calculation');
+ok(await page.locator('#support-b-field-value').evaluate(e=>{const a=e.querySelector('math').getBoundingClientRect(),b=e.ownerSVGElement.querySelector('#support-b-field-direction').getBoundingClientRect();return a.top-b.bottom>=2}),'field direction and MathML answer never overlap in actual SVG layout');
+ ok(await slide().locator('#support-b-result math[display="block"]').count()===3,'law rearrangement and substitution all given');
 ok(await mathGap('#support-b-result .math-row'),'flux semantic math separated >=15px');
 await page.locator('#reset').click();ok(await slide().locator('.answer.shown').count()===0,'B reset');
 await slide().locator('[data-go="2"]').click();await page.locator('#next').click();
