@@ -35,3 +35,18 @@ html[data-pf-enabled="true"] [data-pf-block] a[href] {cursor:pointer}
 #pf-ui select {max-width:100%;width:100%;color:#172a3a;background:white}
 #pf-ui .pf-help {font-size:12px;color:#53646f;margin:6px 0}
 @media print {#pf-ui {display:none!important}}
+
+/* On narrow layouts the focus entry is docked in an unused part of existing
+   navigation chrome, never on top of a lesson card. It scrolls with the header. */
+#pf-ui[data-pf-docked="true"] {
+  position:absolute!important; top:var(--pf-dock-top,0px); left:var(--pf-dock-left,0px);
+  right:auto; width:56px; height:36px;
+}
+#pf-ui[data-pf-docked="true"] #pf-handle {
+  writing-mode:horizontal-tb; width:56px; height:36px; min-height:36px;
+  min-width:56px; padding:3px; border:1px solid #aebcc6; border-radius:7px;
+  font:13px/1 system-ui,sans-serif;
+}
+#pf-ui[data-pf-docked="true"] #pf-panel {
+  top:8px; right:8px; width:min(300px,calc(100vw - 16px));
+}
