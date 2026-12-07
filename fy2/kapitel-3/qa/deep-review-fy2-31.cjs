@@ -70,6 +70,8 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
   await page.locator('#domain-reset').click();test((await page.locator('#domain-grid span').allTextContents()).join('')===baseline.join(''),'domain reset original');
   // 05 distinct math + 6 independently checked area/field values
   await go(3);test(await slide().locator('.material-vector svg foreignObject math').count()===6,'B and M labels in all three material figures are native MathML');
+  test(await page.locator('.mathml-rest math').count()===1,'double area label is HTML MathML in SVG foreignObject, not invalid SVG text');
+  test(await page.locator('svg text math').count()===0,'no MathML inside SVG text');
   await go(5);test(await slide().locator('.magnet-equation-steps math').count()===2,'two independent static flux laws');
   test(await page.locator('#flux-reference').count()===1,'original two-field source PDF comparison restored');
   test(Number(await page.locator('#flux-reference').getAttribute('width'))===120,'fixed reference area geometry corresponds to 24 cm2');

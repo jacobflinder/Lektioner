@@ -174,7 +174,7 @@ function coilPlanar({dir=1,field=true,turns=5,radiusCm=4,currentA=.8,fieldMicroT
 }
 function coilSingleLoop({dir=1,field=false}={}){
  const cx=325,cy=177,rx=39,ry=107;
- const arrow=field?'<path d="M325 177H'+(dir>0?473:177)+'" stroke="'+COIL_COLORS.blue+'" stroke-width="6" fill="none"/><path d="'+(dir>0?"M459 164L473 177L459 190":"M191 164L177 177L191 190")+'" stroke="'+COIL_COLORS.blue+'" stroke-width="5" fill="none"/><text x="'+(dir>0?391:242)+'" y="158" font-size="22" fill="'+COIL_COLORS.blue+'">B</text>':'<text x="315" y="184" font-size="28">?</text>';
+ const arrow=field?'<path d="M325 177H'+(dir>0?473:177)+'" stroke="'+COIL_COLORS.blue+'" stroke-width="6" fill="none"/><path d="'+(dir>0?"M459 164L473 177L459 190":"M191 164L177 177L191 190")+'" stroke="'+COIL_COLORS.blue+'" stroke-width="5" fill="none"/>'+svgMath(dir>0?391:242,133,44,32,inlineMath(symbol('B')),22,COIL_COLORS.blue):'<text x="315" y="184" font-size="28">?</text>';
  const top=dir>0?"⊙":"⊗",bot=dir>0?"⊗":"⊙";
  return '<svg viewBox="0 0 650 350" role="img" aria-label="Ett helt cirkulärt strömvarv från sidan med fram- och baksida tydligt åtskilda.">'+
   '<rect width="650" height="350" rx="16" fill="#f0f7f8"/>'+
@@ -198,8 +198,8 @@ function endViewLoop(sign,revealed){
  '<path d="'+arrow+'" fill="none" stroke="#713021" stroke-width="5" stroke-linejoin="round"/>'+
  (revealed?(sign>0?'<circle cx="'+cx+'" cy="'+cy+'" r="7" data-axis-field fill="#07758a"/>':'<path data-axis-field d="M313 162L337 186M337 162L313 186" stroke="#07758a" stroke-width="5"/>'):
  '<text x="314" y="187" style="font-size:38px;fill:#163b49">?</text>')+
- '<text x="466" y="93" style="font-size:20px;fill:#183a45">I: '+cur+'</text>'+
- (revealed?'<text x="466" y="130" style="font-size:19px;fill:#08758a">B: '+B+'</text>':'')+
+ svgMath(466,70,160,29,inlineMath(symbol('I'))+': '+cur,20,'#183a45')+
+ (revealed?svgMath(466,108,175,29,inlineMath(symbol('B'))+': '+B,19,'#08758a'):'')+
  '<text x="26" y="322" style="font-size:23px;fill:#54707b">Från höger tittar du längs varvets axel.</text></svg>';
 }
 const pages=[
