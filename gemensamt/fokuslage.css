@@ -1,0 +1,57 @@
+/* Pedagogical focus: text ink and graphic opacity only; no layout or reveal changes. */
+html[data-pf-enabled="true"] { --pf-visibility:20%; --pf-factor:.2; }
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"] [data-pf-ink],
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"][data-pf-ink] {
+  -webkit-text-fill-color:color-mix(in srgb,var(--pf-ink) var(--pf-visibility),transparent) !important;
+}
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"] [data-pf-math-ink],
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"][data-pf-math-ink] {
+  color:color-mix(in srgb,var(--pf-color) var(--pf-visibility),transparent) !important;
+}
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"] [data-pf-graphic],
+html[data-pf-enabled="true"] [data-pf-block][data-pf-active="false"][data-pf-graphic] {
+  opacity:calc(var(--pf-base-opacity,1) * var(--pf-factor)) !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html[data-pf-enabled="true"] [data-pf-block] {cursor:pointer}
+html[data-pf-enabled="true"] [data-pf-block] :is(button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]),
+html[data-pf-enabled="true"] [data-pf-block] :is(button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]) * {
+  -webkit-text-fill-color:currentColor; cursor:revert;
+}
+html[data-pf-enabled="true"] [data-pf-block] a[href] {cursor:pointer}
+#pf-ui {position:fixed!important;z-index:2147483000;right:0;top:45%;width:auto;height:auto;margin:0;padding:0;display:block;background:transparent;color:#172a3a;font:14px/1.35 system-ui,sans-serif;text-align:left;box-sizing:border-box}
+#pf-ui *,#pf-ui *::before,#pf-ui *::after {box-sizing:border-box}
+#pf-ui button,#pf-ui select,#pf-ui input {font:inherit}
+#pf-ui button {cursor:pointer;border:1px solid #bac8d1;background:#fff;color:#172a3a;border-radius:6px;min-height:34px;padding:5px 8px;margin:0}
+#pf-ui button:focus-visible,#pf-ui input:focus-visible,#pf-ui select:focus-visible {outline:3px solid #1675ad;outline-offset:2px}
+#pf-ui #pf-handle {writing-mode:vertical-rl;padding:9px 5px;min-width:24px;min-height:56px;background:#fff;color:#172a3a;border:1px solid #aebcc6;border-right:0;border-radius:8px 0 0 8px;box-shadow:0 1px 5px #0002}
+#pf-ui #pf-handle[data-on="true"],#pf-ui #pf-toggle[aria-pressed="true"] {background:#214e65;color:#fff;border-color:#214e65}
+#pf-ui #pf-panel {position:fixed;right:30px;top:clamp(8px,calc(45dvh - 40px),calc(100dvh - 350px));width:min(300px,calc(100vw - 42px));max-height:calc(100dvh - 16px);overflow:auto;background:#fff;color:#172a3a;border:1px solid #b8c5ce;border-radius:10px;padding:12px;box-shadow:0 3px 14px #0003;font:14px/1.35 system-ui,sans-serif}
+#pf-ui [hidden] {display:none!important}
+#pf-ui .pf-row {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#pf-ui .pf-top {display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pf-ui .pf-top strong {font-size:15px}
+#pf-ui #pf-range {width:100%;margin:6px 0}
+#pf-ui select {max-width:100%;width:100%;color:#172a3a;background:white}
+#pf-ui .pf-help {font-size:12px;color:#53646f;margin:6px 0}
+@media print {#pf-ui {display:none!important}}
+
+/* On narrow layouts the focus entry is docked in an unused part of existing
+   navigation chrome, never on top of a lesson card. It scrolls with the header. */
+#pf-ui[data-pf-docked="true"] {
+  position:absolute!important; top:var(--pf-dock-top,0px); left:var(--pf-dock-left,0px);
+  right:auto; width:56px; height:36px;
+}
+#pf-ui[data-pf-docked="true"] #pf-handle {
+  writing-mode:horizontal-tb; width:56px; height:36px; min-height:36px;
+  min-width:56px; padding:3px; border:1px solid #aebcc6; border-radius:7px;
+  font:13px/1 system-ui,sans-serif;
+}
+#pf-ui[data-pf-docked="true"] #pf-panel {
+  top:8px; right:8px; width:min(300px,calc(100vw - 16px));
+}
+
+/* Last-resort entry: never cover a lesson or an existing control. */
+#pf-ui[data-pf-footer="true"] {position:relative!important;top:auto;right:auto;left:auto;width:auto;height:auto;text-align:right;padding:8px 12px}
+#pf-ui[data-pf-footer="true"] #pf-handle {writing-mode:horizontal-tb;min-width:56px;min-height:36px;border:1px solid #aebcc6;border-radius:7px;padding:5px 8px}
+#pf-ui[data-pf-footer="true"] #pf-panel {top:8px;right:8px;width:min(300px,calc(100vw - 16px))}

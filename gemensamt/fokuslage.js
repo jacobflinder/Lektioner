@@ -1,0 +1,273 @@
+(() => {
+  'use strict';
+  if (window.PedagogicalFocus) return;
+  const root=document.documentElement, key='lektioner.pedagogiskt-fokus.v1';
+  const nsMath='http://www.w3.org/1998/Math/MathML';
+  const state={enabled:false,visibility:20};
+  try {
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    if(saved&&typeof saved.enabled==='boolean') state.enabled=saved.enabled;
+    if(saved&&Number.isFinite(saved.visibility)) state.visibility=Math.min(100,Math.max(5,saved.visibility));
+  }catch(_){}
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}};
+  const slideSelector='.slide';
+  const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
+  const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token';
+  const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
+  const controls=interactive;
+  const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
+  const excluded='script,style,template,nav,[data-focus-exclude],#pf-ui';
+  let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),previousFeedback=new WeakMap(),pending=false;
+  let touchStart=null,lastTouch=null;
+  const get=id=>document.getElementById(id);
+  const visible=el=>{
+    if(!el||el.closest('[hidden]'))return false;
+    for(let ancestor=el;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
+      if(ancestor.matches('details:not([open])')&&ancestor!==el){const summary=ancestor.querySelector(':scope > summary');if(!summary?.contains(el))return false}
+      if(ancestor.getAttribute('aria-hidden')==='true'&&ancestor.matches(slideSelector))return false;
+    }
+    const cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&el.getClientRects().length>0;
+  };
+  function currentSlide(){
+    const slides=[...document.querySelectorAll(slideSelector)];
+    return slides.find(s=>s.classList.contains('active')&&visible(s))||slides.find(visible)||null;
+  }
+  function collect(slide){
+    const heading=slide.querySelector('.page-title,h1,h2'), result=[];
+    function descend(el){
+      if(!(el instanceof Element)||el.matches(excluded)||el===heading)return;
+      if(heading&&el.contains(heading)){[...el.children].forEach(descend);return}
+      if(el.matches('button,input,select,textarea,summary,label')&&!el.hasAttribute('data-focus-block'))return;
+      // A closed details is a control plus separately focusable answer content.
+      if(el.matches('details')){[...el.children].forEach(descend);return}
+      // Do not lump a hidden solution or future step into its visible question/card.
+      if(!el.matches('[data-focus-block]')&&el.querySelector(reveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
+        const ownText=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+        if(!ownText){[...el.children].forEach(descend);return}
+      }
+      if(el.matches(group)){result.push(el);return}
+      if(el.matches(layout)){[...el.children].forEach(descend);return}
+      const text=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+      const children=[...el.children].filter(c=>!c.matches(excluded));
+      if(!text&&children.length&&/^(DIV|SECTION|ARTICLE|ASIDE|HEADER|MAIN)$/.test(el.tagName))children.forEach(descend);
+      else if(text||children.length||el.matches(graphics))result.push(el);
+    }
+    [...slide.children].forEach(descend);return result;
+  }
+  function markBlock(block){
+    block.setAttribute('data-pf-block','');
+    block.setAttribute('data-pf-active',String(active.has(block)));
+    for(const el of [block,...block.querySelectorAll('*')]){
+      if(el.matches(excluded)||el.closest(excluded)||el.closest(controls))continue;
+      const graphic=el.closest(graphics);
+      if(graphic&&block.contains(graphic)){
+        if(el===graphic&&!graphic.parentElement?.closest(graphics)){
+          el.setAttribute('data-pf-graphic','');
+          el.style.setProperty('--pf-base-opacity',getComputedStyle(el).opacity||'1');
+        }
+        continue;
+      }
+      if(el.closest(controls))continue;
+      const isMath=el.namespaceURI===nsMath;
+      if(!isMath&&![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim()))continue;
+      const cs=getComputedStyle(el);
+      el.style.setProperty('--pf-ink',cs.webkitTextFillColor||cs.color);
+      el.style.setProperty('--pf-color',cs.color);
+      el.setAttribute('data-pf-ink','');
+      if(isMath)el.setAttribute('data-pf-math-ink','');
+    }
+  }
+  function label(block,i){
+    // Never copy the contents of closed details, hidden answers or feedback into the control.
+    const type=block.matches('details,.answer,.step,.reveal-step')?'Återkopplingsblock':
+      block.matches(graphics)||block.querySelector(graphics)?'Figur / modell':
+      block.matches('math,.formula,.math-block')?'Matematik':'Innehåll';
+    return (i+1)+'. '+type;
+  }
+  function updatePicker(){
+    const picker=get('pf-block-picker');
+    const items=blocks.map((el,i)=>({el,i})).filter(x=>visible(x.el));
+    const prev=picker.value;
+    const signature=items.map(({el,i})=>i+':'+active.has(el)+':'+label(el,i)).join('|');
+    if(picker.dataset.signature!==signature){
+      picker.replaceChildren(...items.map(({el,i})=>new Option((active.has(el)?'● ':'○ ')+label(el,i),String(i))));
+      picker.dataset.signature=signature;
+      if(items.some(x=>String(x.i)===prev))picker.value=prev;
+    }
+    get('pf-block-toggle').disabled=!items.length;
+  }
+  function dockHandle(){
+    if(!ui||!current)return;
+    const handle=get('pf-handle');
+    ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.removeAttribute('data-pf-dock-failed');
+    const slideRect=current.getBoundingClientRect(),floating=handle.getBoundingClientRect();
+    if(innerWidth>900&&floating.left>=slideRect.right+2)return;
+    // Search all existing chrome above the slide, including whitespace beside the
+    // progress counter and the gap between navigation and content. Never move a lesson.
+    const areas=[...document.querySelectorAll('header,.lesson-header,.header,nav')]
+      .filter(e=>!e.closest(slideSelector)&&e.getClientRects().length)
+      .map(e=>e.getBoundingClientRect()).filter(r=>r.bottom<=slideRect.top+2);
+    const w=56,h=36,pad=3;
+    const overlaps=(a,b)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
+    const occupied=[];
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const n=walker.currentNode,p=n.parentElement;
+      if(!n.nodeValue.trim()||!p||p.closest('script,style,[hidden],#pf-ui')||!p.getClientRects().length)continue;
+      const range=document.createRange();range.selectNodeContents(n);
+      for(const rect of range.getClientRects())if(rect.bottom<=slideRect.top+2)occupied.push(rect);
+    }
+    for(const control of document.querySelectorAll(interactive+',img,svg,video')){
+      if(!control.closest('#pf-ui')&&control.getClientRects().length){const rect=control.getBoundingClientRect();if(rect.bottom<=slideRect.top+2)occupied.push(rect)}
+    }
+    const top=Math.max(0,areas.length?Math.min(...areas.map(r=>r.top)):0);
+    const bottom=Math.min(slideRect.top-pad,innerHeight);
+    let spot=null;
+    for(let y=bottom-h;y>=top;y-=2){
+      for(let xx=innerWidth-w-12;xx>=10;xx-=3){
+        const box={left:xx,right:xx+w,top:y,bottom:y+h};
+        if(!occupied.some(r=>overlaps(box,r))&&!overlaps(box,slideRect)){spot={x:xx,y};break}
+      }
+      if(spot)break;
+    }
+    if(!spot){
+      // A dense header has no safe room. Put the control after the existing content,
+      // not on top of it. The original slide geometry remains unchanged.
+      ui.setAttribute('data-pf-footer','true');return;
+    }
+    ui.setAttribute('data-pf-docked','true');
+    ui.style.setProperty('--pf-dock-top','0px');ui.style.setProperty('--pf-dock-left','0px');
+    const origin=ui.getBoundingClientRect();
+    ui.style.setProperty('--pf-dock-top',(spot.y-origin.top)+'px');
+    ui.style.setProperty('--pf-dock-left',(spot.x-origin.left)+'px');
+  }
+  function closePanel(){get('pf-panel').hidden=true;get('pf-handle').setAttribute('aria-expanded','false')}
+  function applyVisibility(){
+    root.style.setProperty('--pf-visibility',state.visibility+'%');
+    root.style.setProperty('--pf-factor',String(state.visibility/100));
+  }
+  function refresh(autoReveal=true){
+    pending=false;
+    const slide=currentSlide();
+    const slideChanged=slide!==current;
+    if(slideChanged){current=slide;active=new WeakSet();previousVisible=new Set();blocks=[];closePanel()}
+    if(!current){ui.hidden=true;return}
+    ui.hidden=false;
+    root.removeAttribute('data-pf-enabled');
+    const next=collect(current);
+    for(const el of current.querySelectorAll('[data-pf-block]'))if(!next.includes(el)){
+      el.removeAttribute('data-pf-block');el.removeAttribute('data-pf-active');
+    }
+    blocks=next;
+    const nowVisible=new Set(blocks.filter(visible));
+    if(slideChanged)previousFeedback=new WeakMap();
+    if(state.enabled&&autoReveal&&!slideChanged){
+      // Explicitly opened answers/steps are immediately legible, not a second focus click.
+      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
+      for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
+      // Some engines replace text in an already visible feedback element rather than revealing a new node.
+      for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
+        const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
+        if(toggle&&/^Dölj/.test(toggle.textContent.trim()))active.add(block);
+      }
+    }
+    for(const block of nowVisible)if(block.matches('.feedback'))previousFeedback.set(block,block.textContent);
+    previousVisible=nowVisible;
+    if(state.enabled)blocks.forEach(markBlock);
+    applyVisibility();
+    if(state.enabled)root.setAttribute('data-pf-enabled','true');
+    updatePicker();
+    if(slideChanged||!ui.hasAttribute('data-pf-docked')&&!ui.hasAttribute('data-pf-footer')&&innerWidth<=900&&scrollY<10)dockHandle();
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>refresh())}}
+  function updateControls(){
+    get('pf-toggle').setAttribute('aria-pressed',String(state.enabled));
+    get('pf-toggle').textContent=state.enabled?'Fokusläge: på':'Fokusläge: av';
+    get('pf-handle').dataset.on=String(state.enabled);
+    get('pf-settings').hidden=!state.enabled;
+    get('pf-range').value=String(state.visibility);
+    get('pf-value').textContent=state.visibility+' %';
+  }
+  function setEnabled(on){state.enabled=Boolean(on);active=new WeakSet();save();updateControls();refresh(false)}
+  function setVisibility(value){state.visibility=Math.min(100,Math.max(5,Number(value)));save();updateControls();applyVisibility()}
+  function setBlock(block,on){
+    if(!block||!blocks.includes(block)||!visible(block))return;
+    if(on)active.add(block);else active.delete(block);
+    block.setAttribute('data-pf-active',String(on));updatePicker();
+  }
+  function all(on){
+    if(!state.enabled)return;
+    active=new WeakSet();
+    for(const block of blocks){
+      if(on&&visible(block))active.add(block);
+      block.setAttribute('data-pf-active',String(active.has(block)));
+    }
+    updatePicker();
+  }
+  function blockFor(target){
+    if(!state.enabled||!(target instanceof Element)||ui.contains(target)||target.closest(interactive))return null;
+    const block=target.closest('[data-pf-block]');
+    if(!block||!current?.contains(block))return null;
+    const graphic=target.closest('svg,canvas,iframe');
+    if(graphic&&(graphic.matches('[data-interactive],[tabindex]')||block.querySelector('input,button,[role="slider"]')))return null;
+    return block;
+  }
+  function init(){
+    if(!document.querySelector(slideSelector))return;
+    ui=document.createElement('div');ui.id='pf-ui';ui.setAttribute('data-focus-exclude','');
+    ui.innerHTML='<button type="button" id="pf-handle" aria-label="Pedagogiskt fokusläge" aria-controls="pf-panel" aria-expanded="false">Fokus</button><div id="pf-panel" hidden aria-label="Inställningar för pedagogiskt fokusläge"><div class="pf-top"><strong>Pedagogiskt fokus</strong><button type="button" id="pf-close" aria-label="Stäng fokusinställningar">Stäng</button></div><div class="pf-row"><button type="button" id="pf-toggle" aria-pressed="false">Fokusläge: av</button></div><div id="pf-settings" hidden><label for="pf-range">Inaktiva block: <output id="pf-value">20 %</output></label><input id="pf-range" type="range" min="5" max="100" step="1" value="20"><div class="pf-row"><button type="button" id="pf-default">Återställ 20 %</button><button type="button" id="pf-all">Visa alla</button><button type="button" id="pf-none">Tona ned alla</button></div><label for="pf-block-picker">Välj innehållsblock</label><select id="pf-block-picker"></select><div class="pf-row"><button type="button" id="pf-block-toggle">Växla valt block</button></div><p class="pf-help">Klicka på text eller grafik för att växla block. Vanliga knappar och länkar fungerar som vanligt. Använd listan för interaktiva modeller.</p></div></div>';
+    document.body.append(ui);
+    get('pf-handle').addEventListener('click',()=>{const open=get('pf-panel').hidden;get('pf-panel').hidden=!open;get('pf-handle').setAttribute('aria-expanded',String(open));if(open)updatePicker()});
+    get('pf-close').addEventListener('click',closePanel);
+    get('pf-toggle').addEventListener('click',()=>setEnabled(!state.enabled));
+    get('pf-range').addEventListener('input',e=>setVisibility(e.target.value));
+    get('pf-default').addEventListener('click',()=>setVisibility(20));
+    get('pf-all').addEventListener('click',()=>all(true));
+    get('pf-none').addEventListener('click',()=>all(false));
+    get('pf-block-toggle').addEventListener('click',()=>{const b=blocks[Number(get('pf-block-picker').value)];if(b)setBlock(b,!active.has(b))});
+    ui.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();e.stopPropagation()});
+    // WebKit can omit a synthetic click for non-interactive text. Handle a short stationary
+    // touch gesture directly, without cancelling scrolling, link clicks or native controls.
+    document.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch')return;
+      const block=blockFor(e.target);
+      touchStart=block?{id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),block}:null;
+    },{passive:true});
+    document.addEventListener('pointercancel',e=>{if(touchStart?.id===e.pointerId)touchStart=null},{passive:true});
+    document.addEventListener('pointerup',e=>{
+      if(e.pointerType!=='touch')return;
+      const start=touchStart;touchStart=null;
+      if(!start||start.id!==e.pointerId||performance.now()-start.time>650||Math.hypot(e.clientX-start.x,e.clientY-start.y)>12)return;
+      const block=blockFor(e.target);
+      if(block!==start.block)return;
+      if(!get('pf-panel').hidden)closePanel();
+      setBlock(block,!active.has(block));
+      lastTouch={block,time:performance.now()};
+    },{passive:true});
+    document.addEventListener('click',e=>{
+      if(!(e.target instanceof Element)||ui.contains(e.target))return;
+      if(!get('pf-panel').hidden)closePanel();
+      if(e.defaultPrevented)return;
+      const block=blockFor(e.target);
+      if(!block)return;
+      if(lastTouch?.block===block&&performance.now()-lastTouch.time<800){lastTouch=null;return}
+      if(window.getSelection()?.toString())return;
+      setBlock(block,!active.has(block));
+    });
+    const observer=new MutationObserver(records=>{
+      if(records.some(rec=>{
+        const el=rec.target instanceof Element?rec.target:rec.target.parentElement;
+        return el&&!ui.contains(el)&&!el.closest('svg,canvas')&&
+          (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector)));
+      }))schedule();
+    });
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open']});
+    window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
+    window.addEventListener('resize',()=>requestAnimationFrame(dockHandle));
+    updateControls();refresh(false);
+    window.PedagogicalFocus=Object.freeze({refresh:schedule,version:1});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
