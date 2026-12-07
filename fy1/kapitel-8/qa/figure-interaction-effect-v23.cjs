@@ -272,7 +272,7 @@ fs.mkdirSync(OUT,{recursive:true});
   await recap.locator('summary').click();
   check(await recap.evaluate(el=>el.open),'summary expands on explicit user action');
   check(await recap.locator('.effect-recap-grid>article').count()===5&&
-   await recap.locator('.effect-recap-grid math').count()===5,
+   await recap.locator('.effect-recap-grid math[display="block"]').count()===5,
    'five concise distinct formulas in bookwork; no book answers');
   await page.locator('#reset').click();
   check(!await recap.evaluate(el=>el.open),'reset closes recap');

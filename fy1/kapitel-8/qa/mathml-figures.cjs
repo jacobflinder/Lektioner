@@ -63,6 +63,16 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
       }
       for(const m of e.querySelectorAll('math'))if(m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||m.getBoundingClientRect().width<=0||m.querySelector('mi > *,mn > *,mo > *,mtext > *'))problems.push('Invalid inline model math '+m.textContent);
      }
+     // Previously missed standalone indexed expressions, including question/quiz text.
+     const walker=document.createTreeWalker(active,NodeFilter.SHOW_TEXT);let raw;
+     while((raw=walker.nextNode())){
+      const p=raw.parentElement;if(!p||p.closest('math,svg,select,option,code,script,style')||!p.getBoundingClientRect().width)continue;
+      if(/(?<![\p{L}\p{N}_])(?:[EFqRUIVm][₀₁₂₃₄₅₆₇₈₉ₑₓₐᵦᵣₛ]+|[UV]_[ABCD]{1,2}|R_ers|r²|I²|d²)(?![\p{L}\p{N}_])/u.test(raw.nodeValue))problems.push('Raw indexed prose '+raw.nodeValue);
+     }
+     if(active.querySelector('sub:not(math sub)'))problems.push('HTML subscript in pupil/teacher content');
+     for(const m of active.querySelectorAll('math:not(svg math) mtext')){
+      if(m.getBoundingClientRect().width&&/^(?:N·m²\/C²|Ω·mm²\/m|C\/s|J\/C|kV\/m|kN\/C|N\/C|V\/m|m\/s²|m\/s|mm²|cm²|m²)$/.test(m.textContent.trim()))problems.push('Nonstructural compound unit '+m.textContent);
+     }
      return {problems,count};
     });
     labels+=checks.count;
@@ -72,6 +82,8 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
     await page.locator('#jump').selectOption(String(i));await audit('bild '+(i+1)+' start');
     const steps=await slides.locator('.step').count();for(let j=0;j<steps;j++)await page.locator('#step').click();
     await audit('bild '+(i+1)+' svar');
+    const quiz=slides.locator('.quiz:visible');if(await quiz.count()){await quiz.locator('button[data-choice]').first().click();await quiz.locator('.feedback-toggle').click();await audit('bild '+(i+1)+' quizfeedback');await quiz.locator('.feedback-toggle').click();}
+    for(const recap of await slides.locator('details:visible').all()){const summary=recap.locator('summary').first();if(await summary.count()){await summary.click();await audit('bild '+(i+1)+' stöd');await summary.click();}}
     for(const reveal of await slides.locator('.reveal-model:visible').all()){
       await reveal.click();await audit('bild '+(i+1)+' modell');
       await reveal.click();

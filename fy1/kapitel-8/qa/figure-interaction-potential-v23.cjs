@@ -110,7 +110,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   await go(5);ck(await plate().locator('.model-result .potential-model-equation').count()===0,'plate calculation initially concealed');
   await change('shift',25);ck(await plate().locator('svg polygon').count()===5&&await plate().locator('.model-result math').count()===0,'field and force persist visually when reference changes');await plate().locator('.reset-model').click();
   await plate().locator('.reveal-model').click();
-  ck(await plate().locator('.model-result p math').count()===1,
+  ck(await plate().locator('.model-result p math').filter({hasText:'Δ'}).count()===1&&await plate().locator('.model-result p b math').count()===2,
    'dynamic electron-energy law uses inline semantic MathML and signed q');
   for(const shift of [-100,0,100]){
    await change('shift',shift);
@@ -139,7 +139,7 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
   // One optional recall aid, on the actual existing bookwork/exit view.
   await go(13);const recap=page.locator('#bild-13 details.potential-v23-summary');
   ck(await recap.count()===1&&!(await recap.evaluate(el=>el.open)),'recap exists but is initially closed');
-  ck(await recap.locator('article').count()===5&&await recap.locator('math').count()===5,
+  ck(await recap.locator('article').count()===5&&await recap.locator('math[display="block"]').count()===5,
    'exactly five lesson-specific, semantic formulas; no book answers');
   ck(!(await recap.innerText()).includes('861–870'),'recap does not reproduce book exercises or answers');
   await recap.locator('summary').click();ck(await recap.evaluate(el=>el.open),'touch/keyboard-native recap opens');
