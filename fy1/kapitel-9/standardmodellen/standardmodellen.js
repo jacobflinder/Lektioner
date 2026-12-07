@@ -76,7 +76,7 @@ const data={
       source:'1',tag:'Huvudspår'
     },
     {
-      title:'Från atommodellen till en partikelmodell',label:'Knyt ihop · 4 minuter',time:'4 min',
+      title:'Från atommodellen till en partikelmodell',label:'Knyt ihop · 3 minuter',time:'3 min',
       body:`<p>Rutherford och Bohr hjälpte oss att förstå <b>atomen</b>: en kärna med elektroner omkring. En elektron kan exciteras till en högre energinivå och vid återgång sända ut en <b>foton</b>.</p>
         <p>Partikelacceleratorer gav nästa fråga: <b>vad består protoner och neutroner av?</b></p>
         <div class="history"><div><b>1897</b><span>Thomson: elektron</span></div><div><b>1911–1913</b><span>Rutherford, Bohr: atommodeller</span></div><div><b>1960-talet</b><span>Kvarkmodellen utvecklas</span></div><div><b>2012</b><span>Higgsbosonen upptäcks</span></div></div>
@@ -120,7 +120,7 @@ const data={
       source:'1',tag:'Bok s. 330–331'
     },
     {
-      title:'Massa, energi, Higgs och antimateria',label:'Två viktiga idéer · 5 minuter',time:'5 min',
+      title:'Massa, energi, Higgs och antimateria',label:'Två viktiga idéer · 4 minuter',time:'4 min',
       body:`<p><b>Massa och energi hänger ihop</b> enligt Einsteins samband:</p>
         ${massEnergy}
         <p>Om en reaktion minskar den sammanlagda massan kan energi frigöras:</p>
@@ -135,6 +135,7 @@ const data={
       title:'Två energiberäkningar',label:'Räkna själv · 5 minuter',time:'5 min',
       body:`<p>Vi använder samma massa–energi-samband som på förra bilden. För partikelmassor i atommassenheten u är omräkningen:</p>
         ${atomicMassEquivalent}
+        <p class="small-context">Här betyder u atommassenhet, inte uppkvark.</p>
         <div class="question"><b>1. Masskillnad:</b> I en tänkt reaktion är den sammanlagda massan efteråt <b>0,0240 u</b> mindre. Hur stor energi frigörs i MeV? Räkna innan du visar lösningen.</div>
         <div class="question"><b>2. Partikel + antipartikel:</b> De har vardera viloenergin <b>1,20 MeV</b>. Om hela viloenergin omvandlas vid annihilation, hur mycket energi frigörs?</div>
         <p class="small-context">Det här är egna räkneexempel, inte facit till uppgift 903 eller 907. Gör de båda bokuppgifterna självständigt under grupparbetet.</p>`,
@@ -146,7 +147,7 @@ const data={
       source:'1',tag:'Bok s. 325; metodtrogen vidareutveckling'
     },
     {
-      title:'Grupparbete: alla gör samma uppgifter (1/2)',label:'Boken som referens · cirka 16 minuter',time:'16 min',
+      title:'Grupparbete: alla gör samma uppgifter (1/2)',label:'Boken som referens · cirka 17 minuter',time:'17 min',
       body:`<div class="book-note"><b>Uppgifter 901–914 finns på s. 332.</b> <b>Alla grupper arbetar med samma uppgifter 901–914.</b> Börja med 901 och fortsätt i ordning. Använd sidhänvisningarna som stöd. Diskutera svaren tillsammans, men <b>alla antecknar ett eget svar</b>. Det som inte hinns med görs hemma.</div>
         ${table([
           ['901','Kvarkar och leptoner i atomer','327–329'],
@@ -162,7 +163,7 @@ const data={
       source:'1',tag:'Uppgiftssidan s. 332'
     },
     {
-      title:'Grupparbete: samma uppgifter för alla (2/2)',label:'Boken som referens · cirka 17 minuter',time:'17 min',
+      title:'Grupparbete: samma uppgifter för alla (2/2)',label:'Boken som referens · cirka 18 minuter',time:'18 min',
       body:`${table([
         ['908','Väteatomen: vilka partiklar/krafter?','327, 330'],
         ['909','Kraften som håller ihop kärnan','330–331'],
