@@ -88,7 +88,8 @@ const arrowGeometry=await slide().locator('.physics-figure svg').evaluate(svg=>{
   &&force.x1.baseVal.value===electron.cx.baseVal.value&&force.y1.baseVal.value===electron.cy.baseVal.value;
 });
 ok(arrowGeometry&&await slide().locator('.field-reveal').first().isVisible(),'field points down, force points up from the electron');
-ok(await slide().locator('#support-a-field math').count()===5,'complete E/a derivation has 5 math steps');
+ok(await slide().locator('svg math msup').evaluateAll(es=>es.some(e=>e.firstElementChild?.getAttribute('mathvariant')==='normal'&&e.textContent==='e−')),'electron particle label upright and distinct from charge variable q');
+ ok(await slide().locator('#support-a-field math').count()===5,'complete E/a derivation has 5 math steps');
 await slide().locator('button[data-reveal]').nth(1).click();
 ok(await slide().locator('#support-a-motion').isVisible(),'second stage computed');
 ok(await slide().locator('#electron-path-33').isVisible(),'trajectory appears after own calculation');
