@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+const lesson = require('./mathml-audit.cjs');
+const tokens=async locator=>(await locator.locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));
 
 lesson({
   chapter:'kapitel-7',slug:'varme-och-temperatur',date:'2026-09-30',pages:10,exercises:'701–713',bookPages:'s. 236',courseLink:true,
@@ -27,7 +28,9 @@ lesson({
     assert.equal(await bar.locator('#heat-one').getAttribute('height'),'40');
     assert.equal(await bar.locator('#heat-two').getAttribute('height'),'20');
     await reveal.click();
-    assert.match(await model.locator('output').innerText(),/1 kg: \+2 K. 2 kg: \+1 K/);
+    assert.deepEqual(await tokens(model.locator('output')),['1kg','+2K','2kg','+1K']);
+    assert.deepEqual(await tokens(model.locator('#heat-input-value')),['8,36kJ']);
+    assert.equal(await model.locator('svg [data-thermal-math] math').count(),5);
     assert.equal(await bar.locator('#heat-one').getAttribute('height'),'40');
     assert.equal(await bar.locator('#heat-two').getAttribute('height'),'20');
     await shot('samma-energi-olika-massa');
@@ -35,7 +38,7 @@ lesson({
     assert(await bar.isHidden());
     await go(6);
     await page.locator('#step').click(); await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(),/840 MJ/);
+    assert((await tokens(slide.locator('.step.open').last())).some(t=>t.includes('840MJ')));
     await go(7);
     assert.match(await slide.innerText(),/701\. Värme.*SOC-36255543/s);
   }

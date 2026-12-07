@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, eq, f, u, v, n, o, sub, quantity, decimal, graph, table, publish } = window.Fy1Force;
+  const { question, picture, eq, f, u, v, n, o, sub, quantity, decimal, graph, table } = window.Fy1Force;
+  const {publish,text:thermalText,Q,M,fitGraph}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), P=v('P'), t=v('t'), k=v('k'), T=v('T');
   const dT=o('Δ')+T, times=o('·'), minus=o('−');
   const J=u('J'), K=u('K'), s=u('s'), kg=u('kg');
@@ -22,6 +23,8 @@
     </g></svg>`,'Uppställningen är schematisk. Väg vattnet innan ni börjar värma.');
   const heating=graph({id:'slope-model',title:'Temperaturökningen i vatten vid konstant effekt. Figuren visar en modell, med en linje och två markerade tider.',xMax:120,yMax:6,xTicks:[0,30,60,90,120],yTicks:[0,2,4,6],yLabel:'ΔT (K)',overlay:
     '<path id="slope-guide" fill="none" stroke="#69868e" stroke-width="2" stroke-dasharray="5 4"/><path id="slope-line" fill="none" stroke="#08788b" stroke-width="4"/><circle id="slope-first" r="5" fill="#ad531c"/><circle id="slope-last" r="5" fill="#ad531c"/>'});
+  fitGraph(heating);
+  heating.svg=heating.svg.replace('<mi>ΔT (K)</mi>',o('Δ')+v('T')+o('(')+u('K')+o(')'));
   const model=`<div id="lab-model" class="panel thermal-model">
     ${heating.svg}
     <p>Övningsvärden med konstant effekt 84 W</p>
@@ -48,8 +51,8 @@
       }
       button.setAttribute('aria-pressed',shown);
       button.textContent=shown ? 'Dölj lutningen' : 'Visa lutningen';
-      host.querySelector('output').textContent=shown
-        ? `Ökningen från 30 till 90 s är ${decimal(60*rate)} K. Lutning ${decimal(60*rate)} K / 60 s = ${decimal(rate)} K/s.` : '';
+      host.querySelector('output').innerHTML=shown
+        ? `Ökningen från ${M(n(30))} till ${Q(90,'s')} är ${Q(decimal(60*rate),'K')}. Lutning ${M(f(quantity(decimal(60*rate),K),quantity(60,s))+o('=')+quantity(decimal(rate),f(K,s)))}.` : '';
     }
     input.addEventListener('change',()=>update(false));
     button.addEventListener('click',()=>update(button.getAttribute('aria-pressed')==='false'));
@@ -71,7 +74,7 @@
         ${question('Bestäm vem som läser temperatur, tar tid och skriver. Kontrollera vilken massa som ska in i beräkningen.')}`,side:setup},
       {title:'Mät och rita temperaturen mot tiden',label:'Genomför försöket',body:`<p>Mät starttemperaturen. Starta tidtagningen och uppvärmningen samtidigt. Rör om och läs av temperaturen var 30:e sekund. Skriv upp mätvärdena och eventuell förändring i försöket. Avsluta uppvärmningen enligt lärarens instruktion.</p>
         ${question('Rita punkterna med tid på x-axeln och temperatur på y-axeln. Dra en linje som passar den ungefär linjära delen. Vilka mätpunkter stöder valet?')}`,
-        side:`<div class="panel">${table(['Tid (s)','Temperatur (°C)','Temperaturökning (K)'],[['0','…','0'],['30','…','…'],['60','…','…'],['90','…','…'],['120','…','…']])}<p>Lägg till fler rader efter hand. Temperaturökning är temperatur minus starttemperatur.</p></div>`},
+        side:`<div class="panel">${table(['Tid '+M(o('(')+s+o(')')),'Temperatur '+M(o('(')+u('°C')+o(')')),'Temperaturökning '+M(o('(')+K+o(')'))],[[M(n(0)),'…',M(n(0))],[M(n(30)),'…','…'],[M(n(60)),'…','…'],[M(n(90)),'…','…'],[M(n(120)),'…','…']])}<p>Lägg till fler rader efter hand. Temperaturökning är temperatur minus starttemperatur.</p></div>`},
       {title:'Bestäm c från lutningen',label:'Läs två punkter på linjen',
         body:`<p>Värmaren tillför energin <em>P</em> gånger <em>t</em> vid konstant effekt. I modellen går hela energin till vattnets temperaturökning. Om ni flyttar nollnivån till starttemperaturen får ni ΔT på y-axeln. Linjen har samma lutning.</p>
         ${question('Välj två punkter långt ifrån varandra på er linje. Beräkna lutningen som skillnaden i höjd delad med skillnaden i tid. Skriv sedan hur ni kan få fram c.')}`,

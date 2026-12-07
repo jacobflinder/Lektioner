@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, eq, f, u, v, n, o, p, quantity, decimal, socrative, publish } = window.Fy1Force;
+  const { question, picture, eq, f, u, v, n, o, p, quantity, decimal, socrative } = window.Fy1Force;
+  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), A=v('A'), h=v('h'), V=v('V'), dT=o('Δ')+v('T');
   const K=u('K'), kg=u('kg'), J=u('J'), kJ=u('kJ'), times=o('·');
   const heatUnit=f(kJ,kg+times+K);
@@ -19,7 +20,7 @@
       <rect x="90" y="51" width="27" height="98" rx="12" fill="#dae7eb" stroke="#69868e" stroke-width="2"/><rect x="276" y="51" width="27" height="98" rx="12" fill="#dae7eb" stroke="#69868e" stroke-width="2"/>
       <g id="heat-bars" hidden><rect id="heat-one" x="96" width="15" rx="6" fill="#ad531c"/><rect id="heat-two" x="282" width="15" rx="6" fill="#ad531c"/></g>
       <path d="M63 139h62 M249 139h62" stroke="#69868e" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="81" y="35">1 kg</text><text x="270" y="35">2 kg</text><text x="39" y="144">0 K</text><text x="227" y="144">0 K</text><text x="125" y="177">Temperaturökning ΔT</text></g>
+      <g fill="#173b48" font-size="16" font-family="system-ui"><foreignObject  x="81" y="15" width="85" height="28" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:16px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math></div></foreignObject><foreignObject  x="270" y="15" width="85" height="28" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:16px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math></div></foreignObject><foreignObject  x="34" y="126" width="56" height="26" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">K</mi></mrow></math></div></foreignObject><foreignObject  x="222" y="126" width="54" height="26" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">K</mi></mrow></math></div></foreignObject><foreignObject  x="100" y="158" width="240" height="30" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:16px system-ui;line-height:1.15;text-align:left;white-space:nowrap">Temperaturökning <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>T</mi></mrow></math></div></foreignObject></g>
     </svg>
     <label for="heat-input">Energi till vartdera kärlet <strong id="heat-input-value"></strong></label>
     <select id="heat-input"><option value="4.18">4,18 kJ</option><option value="8.36">8,36 kJ</option><option value="16.72">16,72 kJ</option></select>
@@ -28,7 +29,7 @@
     <path d="M47 132L87 77H310L348 132Z" fill="#c7e4eb" stroke="#08788b" stroke-width="2"/>
     <path d="M47 132H348V162H47Z" fill="#9fcbd7" stroke="#08788b" stroke-width="2"/>
     <path d="M360 132v30m-5-7 5 7 5-7" fill="none" stroke="#ad531c" stroke-width="2"/>
-    <g fill="#173b48" font-size="17" font-family="system-ui"><text x="122" y="49">18 °C → 26 °C</text><text x="164" y="106">14 m²</text><text x="309" y="187">1,8 m</text></g>
+    <g fill="#173b48" font-size="17" font-family="system-ui"><foreignObject  x="122" y="28" width="230" height="31" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:17px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>18</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi><mo>→</mo><mn>26</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi></mrow></math></div></foreignObject><foreignObject  x="164" y="85" width="100" height="31" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:17px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>14</mn><mspace width=".24em"/><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup></mrow></math></div></foreignObject><foreignObject  x="309" y="165" width="90" height="30" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:17px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,8</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject></g>
   </svg>`, 'Räkna minsta tillförda energi.');
   function connect() {
     const host=document.querySelector('#ice-player'), play=host.querySelector('button'), movieSlide=host.closest('.slide');
@@ -49,10 +50,10 @@
         const bar=model.querySelector('#'+id); bar.setAttribute('y',139-20*value); bar.setAttribute('height',20*value);
       }
       model.querySelector('#heat-bars').toggleAttribute('hidden',!(shown||explored));
-      model.querySelector('#heat-input-value').textContent=`${decimal(energy)} kJ`;
+      model.querySelector('#heat-input-value').innerHTML=Q(decimal(energy),'kJ');
       show.setAttribute('aria-expanded',shown);
       show.textContent=shown ? 'Dölj temperaturvärdena' : 'Kontrollera temperaturökningen';
-      model.querySelector('output').textContent=shown ? `1 kg: +${decimal(rise)} K. 2 kg: +${decimal(rise/2)} K.` : '';
+      model.querySelector('output').innerHTML=shown ? thermalText(`1 kg: +${decimal(rise)} K. 2 kg: +${decimal(rise/2)} K.`) : '';
     }
     select.addEventListener('change',()=>{explored=true;update(false);});show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
     model.closest('.slide').addEventListener('lesson:reset',()=>{select.selectedIndex=0;explored=false;update(false);}); update(false);
