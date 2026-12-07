@@ -47,8 +47,17 @@ lesson({
     assert.match(await slide.innerText(), /5 668,96/);
     await page.locator('#step').click();
     assert.match(await slide.innerText(), /0,078\s*±\s*0,004/s);
+    assert.equal(await slide.locator('math mn > *').count(),0,'MathML-tal får inte innehålla andra matematiknoder');
+    await go(7);
+    await page.locator('#step').click();
+    const grouped=slide.locator('.step.open math').last();
+    assert.equal((await grouped.textContent()).replace(/\s/g,''),'m=(13,9±1,4)kg');
+    const line=await grouped.evaluate(el=>[...el.querySelectorAll('mn,mo')].filter(n=>['13,9','±','1,4'].includes(n.textContent)).map(n=>n.getBoundingClientRect().top));
+    assert.equal(line.length,3);assert(Math.max(...line)-Math.min(...line)<8,'Felmarginialens tal ska ligga på samma rad');
+    await shot('felmarginal-sammanhallande');
     await go(9);
     for (let index = 0; index < 3; index++) await page.locator('#step').click();
     assert.match(await slide.locator('.step.open').last().innerText(), /0,062\s*±\s*0,004/s);
+    assert.equal(await slide.locator('math mn > *').count(),0);
   }
 });

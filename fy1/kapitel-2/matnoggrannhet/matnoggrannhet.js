@@ -86,7 +86,7 @@
       text: 'Beräkna största och minsta möjliga densitet och uttrycka ett intervall som ett mittvärde med felmarginal.',
       exercises: '230 tränar mittvärde med felmarginal och 232–237 tränar densitet med mätdata. Fotbollsexemplet kombinerar delarna.',
       check: 'Vilka värden på massa och volym ger störst densitet? Skriv intervallet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,058</mn><mo>–</mo><mn>0,066</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> som mittvärde med felmarginal.',
-      answer: `<p>Största massan delad med minsta volymen ger störst densitet.</p>${eq(rho, q(paren(n('0,062') + o('±') + n('0,004')), gcm3))}`
+      answer: `<p>Största massan delad med minsta volymen ger störst densitet.</p>${eq(rho, paren(n('0,062') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}`
     }
   ];
 
@@ -159,7 +159,7 @@
          ${eq(delta, mean + o('−') + sub(rho, 'min'))}
          ${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3)}
          ${approx(delta, q('0,0039491', gcm3))}
-         ${approx(rho, q(paren(n('0,078') + o('±') + n('0,004')), gcm3))}
+         ${approx(rho, paren(n('0,078') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}
          <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
       ]
     },
@@ -171,7 +171,7 @@
       steps: [
         `${eq(sub(mass, 'medel'), f(n('12,5') + o('+') + n('15,3'), n(2)) + kg, q('13,9', kg))}
         ${eq(o('Δ') + mass, q('15,3', kg) + o('−') + q('13,9', kg), q('1,4', kg))}
-        ${eq(mass, q(paren(n('13,9') + o('±') + n('1,4')), kg))}
+        ${eq(mass, paren(n('13,9') + o('±') + n('1,4')) + '<mspace width=".24em"></mspace>' + kg)}
         <p>Det här är metoden i uppgift 230. Kontrollera att du får <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12,5</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> när du subtraherar och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15,3</mn><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math> när du adderar.</p>`
       ]
     }
