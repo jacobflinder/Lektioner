@@ -55,7 +55,7 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
     assert.ok(box&&box.y>=0&&box.y+box.height<=height+2,'attenuation visible without scrolling '+width+' '+selector+' '+JSON.stringify(box));
    }
   }
-  assert.ok(await att.locator('#att-result').isHidden(),'exact numerical answer hidden');
+  assert.ok(await att.locator('#att-result').isHidden(),'exact numerical answer hidden');assert.equal(await att.locator('.att-tick-math math').count(),7,'all numerical axis ticks semantic');
   for(const x of [0,10,20,30]){
    await att.locator('#att-x').fill(String(x));
    assert.ok(await att.locator('#att-feedback').isVisible(),'graph reacts without reveal');
@@ -95,7 +95,7 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
   await frame.locator('[data-rad="gamma"]').click();await frame.locator('[data-mat="lead"]').click();
   await frame.locator('[data-pred="less"]').click();await frame.locator('#run').click();
   await frame.locator('#run').filter({hasText:'Kör igen'}).waitFor({timeout:30000});
-  assert.equal(await frame.locator('#time').innerText(),'10,0 s');
+  assert.equal(await frame.locator('#time math mn').textContent(),'10,0');assert.equal((await frame.locator('#time math mtext').textContent()).trim(),'s');
   assert.equal(await frame.locator('#passlabel').innerText(),'Delvis');
   assert.ok(Number(await frame.locator('#count').innerText())>=Number(await frame.locator('#back').innerText()));
   assert.equal(await frame.locator('#particles circle').count(),0,'no frozen particles after experiment');
@@ -104,7 +104,7 @@ new vm.Script(model.match(/<script>([\s\S]*?)<\/script>/)[1]);
   await frame.locator('[data-pred="less"]').click();await frame.locator('#run').click();
   await page.selectOption('#jump','6');await page.selectOption('#jump','5');
   assert.ok(await frame.locator('#run').isDisabled(),'navigation resets model');
-  assert.equal(await frame.locator('#time').innerText(),'0,0 s');
+  assert.equal(await frame.locator('#time math mn').textContent(),'0,0');
   assert.deepEqual(errors,[],'no JS errors');
   await page.close();
  }}finally{await browser.close();}
