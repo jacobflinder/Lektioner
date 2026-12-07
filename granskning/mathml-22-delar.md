@@ -20,7 +20,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade via #454, regression/live gröna; WebKit del 22 |
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
 | 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade, visuellt granskade och verifierade via #458/#461/#462; full gren-QA och live gröna, se [deljournal](mathml-del-09-fy1-kap8.md); WebKit del 22 |
-| 10 | Fy1 | kapitel-9 | 9 | #459 utkast, Standardmodellen påbörjad; övriga åtta återstår; ej merge |
+| 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade via #459, riktad och full gren-QA samt Pages/live gröna; se [deljournal](mathml-del-10-fy1-kap9.md); WebKit del 22 |
 | 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
 | 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
 | 13 | Ma3c | kapitel-3 | 16 | Ej påbörjad rättning |
@@ -87,3 +87,7 @@ Se [deljournal för Fy1 kapitel 8](mathml-del-09-fy1-kap8.md) med lektionsvis in
 
 ### Del 9 – verifierad slutleverans 2026-12-07
 #462 mergad b9fc1952d926b16cdc3766abd9befdfa6e03dc0c. Riktad QA 47877619472 6/6, full gren-QA 47877619310 success; identiskt git-träd 63700cbb93dc0b537e8ccc2fcf056a608b518e6d efter merge. Live 47881819925 success, 533/533 filer exakt match och 12/12 kapitelkontroller i mobil/desktop, 68/68 bilder navigerbara. Visuell granskning i mobil och projektor, 607 semantiska figuretiketter per bredd i fyra bredder. [Deljournal](mathml-del-09-fy1-kap8.md) har exakta jobb, bildartefakter och lektions-URL:er. 79/221 inventerade sidor publicerade/verifierade inom Chromium/Pages-spåret. WebKit/Safari i del 22, separat innehållsfråga #463. Del 10 #459 hålls separat.
+
+
+### Del 10 – verifierad leverans 2026-12-07
+#459 mergad `d8fd4b4c053472bf600dd0eccd82beb0af0e8d3f`, testad head `15bfa9da74ee5569bbc671a529491d8f9eeb384a`. [Riktad QA 47894649854](https://github.com/jacobflinder/Lektioner/actions/runs/47894649854) 8/8, [full gren-QA 47894649711](https://github.com/jacobflinder/Lektioner/actions/runs/47894649711) success, inklusive projektorlayout. [Pages 47898765314](https://github.com/jacobflinder/Lektioner/actions/runs/47898765314) success, [live 47898770137](https://github.com/jacobflinder/Lektioner/actions/runs/47898770137) success: exakt 533/533 filer, 378 browserkontroller för 189 sidor, noll layoutvarningar, 18/18 kontroller för kapitel 9 (102 bilder). Postmerge riktad 47898770220: 7/8 success, 1 pågående vid dokumentation; bred postmerge 47898770709 separat pågående. Egen visuell inspektion av alla nio lektioners slutartefakter och projektorvyer. 88/221 sidor publicerade/verifierade inom Chromium/Pages-spåret. Ny originalgranskning ej ingående enligt lärarbeslut; WebKit/Safari i del 22. Nästa del 11, Ma3c kapitel 1, inte påbörjad i denna körning.
