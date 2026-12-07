@@ -18,7 +18,8 @@
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
   const excluded='script,style,template,nav,[data-focus-exclude],#pf-ui';
-  let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),pending=false;
+  let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),previousFeedback=new WeakMap(),pending=false;
+  let touchStart=null,lastTouch=null;
   const get=id=>document.getElementById(id);
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
@@ -59,7 +60,7 @@
     block.setAttribute('data-pf-block','');
     block.setAttribute('data-pf-active',String(active.has(block)));
     for(const el of [block,...block.querySelectorAll('*')]){
-      if(el.matches(excluded)||el.closest(excluded))continue;
+      if(el.matches(excluded)||el.closest(excluded)||el.closest(controls))continue;
       const graphic=el.closest(graphics);
       if(graphic&&block.contains(graphic)){
         if(el===graphic&&!graphic.parentElement?.closest(graphics)){
@@ -116,11 +117,18 @@
     }
     blocks=next;
     const nowVisible=new Set(blocks.filter(visible));
+    if(slideChanged)previousFeedback=new WeakMap();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
+      // Some engines replace text in an already visible feedback element rather than revealing a new node.
+      for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
+        const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
+        if(toggle&&/^Dölj/.test(toggle.textContent.trim()))active.add(block);
+      }
     }
+    for(const block of nowVisible)if(block.matches('.feedback'))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;
     if(state.enabled)blocks.forEach(markBlock);
     applyVisibility();
@@ -152,6 +160,14 @@
     }
     updatePicker();
   }
+  function blockFor(target){
+    if(!state.enabled||!(target instanceof Element)||ui.contains(target)||target.closest(interactive))return null;
+    const block=target.closest('[data-pf-block]');
+    if(!block||!current?.contains(block))return null;
+    const graphic=target.closest('svg,canvas,iframe');
+    if(graphic&&(graphic.matches('[data-interactive],[tabindex]')||block.querySelector('input,button,[role="slider"]')))return null;
+    return block;
+  }
   function init(){
     if(!document.querySelector(slideSelector))return;
     ui=document.createElement('div');ui.id='pf-ui';ui.setAttribute('data-focus-exclude','');
@@ -166,15 +182,32 @@
     get('pf-none').addEventListener('click',()=>all(false));
     get('pf-block-toggle').addEventListener('click',()=>{const b=blocks[Number(get('pf-block-picker').value)];if(b)setBlock(b,!active.has(b))});
     ui.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();e.stopPropagation()});
+    // WebKit can omit a synthetic click for non-interactive text. Handle a short stationary
+    // touch gesture directly, without cancelling scrolling, link clicks or native controls.
+    document.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch')return;
+      const block=blockFor(e.target);
+      touchStart=block?{id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),block}:null;
+    },{passive:true});
+    document.addEventListener('pointercancel',e=>{if(touchStart?.id===e.pointerId)touchStart=null},{passive:true});
+    document.addEventListener('pointerup',e=>{
+      if(e.pointerType!=='touch')return;
+      const start=touchStart;touchStart=null;
+      if(!start||start.id!==e.pointerId||performance.now()-start.time>650||Math.hypot(e.clientX-start.x,e.clientY-start.y)>12)return;
+      const block=blockFor(e.target);
+      if(block!==start.block)return;
+      if(!get('pf-panel').hidden)closePanel();
+      setBlock(block,!active.has(block));
+      lastTouch={block,time:performance.now()};
+    },{passive:true});
     document.addEventListener('click',e=>{
       if(!(e.target instanceof Element)||ui.contains(e.target))return;
       if(!get('pf-panel').hidden)closePanel();
-      if(!state.enabled||e.defaultPrevented||e.target.closest(interactive)||window.getSelection()?.toString())return;
-      const block=e.target.closest('[data-pf-block]');
-      if(!block||!current?.contains(block))return;
-      // Do not steal clicks from a draggable or interactive graphic. The picker is an alternative.
-      const graphic=e.target.closest('svg,canvas,iframe');
-      if(graphic&&(graphic.matches('[data-interactive],[tabindex]')||block.querySelector('input,button,[role="slider"]')))return;
+      if(e.defaultPrevented)return;
+      const block=blockFor(e.target);
+      if(!block)return;
+      if(lastTouch?.block===block&&performance.now()-lastTouch.time<800){lastTouch=null;return}
+      if(window.getSelection()?.toString())return;
       setBlock(block,!active.has(block));
     });
     const observer=new MutationObserver(records=>{
