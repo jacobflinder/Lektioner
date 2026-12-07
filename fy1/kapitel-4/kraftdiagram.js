@@ -163,6 +163,8 @@
     }
   }
   function publishForce(lesson){
+    // Chapters 5–7 also consume Fy1Force; leave their content and publishing path untouched.
+    if(lesson.chapter!=='Kapitel 4 · Kraft')return motion.publish(lesson);
     const fmt=p=>({...p,body:formatHTML(p.body||''),...(p.side?{side:formatHTML(p.side)}:{}),...(p.steps?{steps:p.steps.map(formatHTML)}:{})});
     motion.publish({...lesson,
       chapter:'Kapitel 4 · Kraft',
