@@ -100,8 +100,8 @@
       {
         text: 'Beräkna en kraftresultant och dela upp en kraft i komposanter.',
         exercises: '401, 403 och 408–411.',
-        check: 'Två krafter på 6 N och 8 N verkar vinkelrätt. Hur stor är resultanten?',
-        answer: '<p>Rita krafterna i skala och lägg till diagonalen. Pythagoras ger √(6² + 8²) N = 10 N.</p>'
+        check: 'Två krafter på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> verkar vinkelrätt. Hur stor är resultanten?',
+        answer: '<p>Rita krafterna i skala och lägg till diagonalen. Pythagoras ger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msup><mrow><mn>6</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>8</mn></mrow><mn>2</mn></msup></mrow></msqrt><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi><mo>=</mo><mn>10</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>.</p>'
       },
       {
         text: 'Använda Newtons första lag för att avgöra om hastigheten ändras.',
@@ -120,14 +120,14 @@
         title: 'Dra en kloss med dynamometern',
         label: 'Lärardemo och EPA',
         side: "<figure class=\"panel chapter-figure\" style=\"margin:0\"><svg id=\"force-block-demo\" viewBox=\"0 0 396 150\" role=\"img\" aria-label=\"Träkloss med två olika undersidor, en extra vikt och en dynamometer som drar horisontellt\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 115L375 115\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"54\" y=\"75\" width=\"120\" height=\"40\" rx=\"3\" fill=\"#e4c69f\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"108\" width=\"120\" height=\"7\" rx=\"3\" fill=\"#a76c47\" stroke=\"#173b48\" stroke-width=\"1.5\"/><rect x=\"89\" y=\"42\" width=\"50\" height=\"33\" rx=\"3\" fill=\"#9eb1ba\" stroke=\"#173b48\" stroke-width=\"1.5\"/><text x=\"114\" y=\"63\" text-anchor=\"middle\" font-size=\"13\">500 g</text><path d=\"M174 96L214 96\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"214\" y=\"83\" width=\"100\" height=\"26\" rx=\"3\" fill=\"#e7f2f4\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M225 85L225 98\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M239 85L239 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M253 85L253 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M267 85L267 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M281 85L281 94\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M295 85L295 98\" stroke=\"#173b48\" stroke-width=\"1\" fill=\"none\" /><path d=\"M314 96L367 96\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><text x=\"114\" y=\"132\" text-anchor=\"middle\">Läder / plexiglas</text><text x=\"264\" y=\"65\" text-anchor=\"middle\">Dynamometer</text><text x=\"114\" y=\"25\" text-anchor=\"middle\">Med / utan vikt</text></g></svg><figcaption>Dra längs bordet. Jämför samma yta med och utan vikt, och olika ytor vid samma massa.</figcaption></figure>",
-        body: `<p>Ta fram träkloss med plexiglas- och lädersida, dynamometer och en vikt på 500 g. Dra horisontellt. Pröva vardera sidan med och utan vikten. Läs av dragkraften när klossen precis börjar röra sig.</p>
+        body: `<p>Ta fram träkloss med plexiglas- och lädersida, dynamometer och en vikt på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>500</mn><mspace width=".24em"></mspace><mi mathvariant="normal">g</mi></mrow></math>. Dra horisontellt. Pröva vardera sidan med och utan vikten. Läs av dragkraften när klossen precis börjar röra sig.</p>
           ${question('Enskilt: rangordna de fyra fallen. Par: motivera vilka jämförelser som faktiskt isolerar ytan respektive massan. Alla: jämför era förutsägelser med de fyra avläsningarna.')}`,
         steps: ['<p>Jämför klossen med och utan vikt på samma yta. Jämför sedan läder och plexiglas med samma massa. I originalets försök behövdes ett större drag med läder nedåt och när en vikt lades på.</p>']
       },
       {
         title: 'Rita krafterna på klossen',
         label: 'Förutsäg och pröva',
-        body: `<p>En kraft har storlek och riktning och mäts i newton (N). Tyngdkraften Fg = mg verkar nedåt från masscentrum. Bordets normalkraft FN verkar vinkelrätt mot bordet. Vid horisontellt drag balanserar de varandra här.</p>
+        body: `<p>En kraft har storlek och riktning och mäts i newton (N). Tyngdkraften <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>g</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math> verkar nedåt från masscentrum. Bordets normalkraft <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>N</mtext></msub></mrow></math> verkar vinkelrätt mot bordet. Vid horisontellt drag balanserar de varandra här.</p>
           <p>Friktion motverkar glidning eller tendensen till glidning. Vid glidning beskriver Ffr = μFN modellen. μ = 0,12 betyder 12 procent av normalkraften.</p>
           ${question('Rita de horisontella krafterna i vart och ett av modellens tre lägen. Öppna för att jämföra. Skulle kraftpilarna ändras om klossen fortsatte åt höger men bromsade?')}`,
         side: blockModel
@@ -152,7 +152,7 @@
       {
         title: 'En person flyter stilla',
         label: 'Uppgift 402',
-        body: `<p>Två krafter verkar på Paula. Tyngdkraften är 500 N nedåt. Välj uppåt som positiv riktning.</p>
+        body: `<p>Två krafter verkar på Paula. Tyngdkraften är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>500</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> nedåt. Välj uppåt som positiv riktning.</p>
           ${question('Använd tröghetslagen. Rita den andra kraften i samma skala och motivera både längd och riktning.')}`,
         side: floatFigure,
         steps: [`<div class="chapter-columns"><div>${eq(res, lift + minus + weight, q(0, N))}${eq(lift, weight, q(500, N))}
@@ -161,7 +161,7 @@
       {
         title: 'Dela upp en sned kraft',
         label: 'Genomarbetat exempel · uppgift 403',
-        body: `<p>Komposanterna Fₓ och Fᵧ ger tillsammans samma kraft. Vid vinkeln α från x-led är Fₓ den närliggande kateten och Fᵧ den motstående. Cosinus är närliggande/hypotenusa. Sinus är motstående/hypotenusa. Tangens är motstående/närliggande.</p>
+        body: `<p>Komposanterna <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub></mrow></math> ger tillsammans samma kraft. Vid vinkeln <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>α</mi></mrow></math> från x-led är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub></mrow></math> den närliggande kateten och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub></mrow></math> den motstående. Cosinus är närliggande/hypotenusa. Sinus är motstående/hypotenusa. Tangens är motstående/närliggande.</p>
           ${question('Välj sinus eller cosinus för att få den horisontella komposanten i figuren. Förklara ditt val innan du räknar.')}`,
         side: component,
         steps: [`${eq(u('cos') + alpha, f(Fx, F))}
@@ -173,10 +173,10 @@
       {
         ...socrative('401. Kraft', 'SOC-33325325'),
         body: `${socrative('401. Kraft', 'SOC-33325325').body}
-          <p>Instuderingsfråga från originalet. Samma tyngdkraft som för 60 kg på jorden ska uppnås på månen, där g ≈ 1,6 m/s². Vilken massa behövs?</p>`,
-        steps: [`${eq(weight, mul(q(60, u('kg')), q('9,82', u('m/s²'))), q('589,2', N))}
-          ${eq(m, f(weight, g), f(q('589,2', N), q('1,6', u('m/s²'))))}
-          <p>Massan blir ungefär 370 kg på månen.</p>`]
+          <p>Instuderingsfråga från originalet. Samma tyngdkraft som för <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math> på jorden ska uppnås på månen, där <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>≈</mo><mn>1,6</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>. Vilken massa behövs?</p>`,
+        steps: [`${eq(weight, mul(q(60, u('kg')), q('9,82', window.Fy1Force.acceleration)), q('589,2', N))}
+          ${eq(m, f(weight, g), f(q('589,2', N), q('1,6', window.Fy1Force.acceleration)))}
+          <p>Massan blir ungefär <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>370</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math> på månen.</p>`]
       }
     ],
     book: {
@@ -186,7 +186,7 @@
         [3, 'Rita varje kraft med riktning och storlek och ange vad som utövar den.'],
         [4, 'Noll resultant ger oförändrad hastighet.'],
         [5, 'Addera krafter som vektorer.'],
-        [7, 'Från x-axeln blir Fₓ = F cos α och Fᵧ = F sin α.']
+        [7, 'Från x-axeln blir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub><mo>=</mo><mi>F</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub><mo>=</mo><mi>F</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math>.']
       ]
     },
     connect

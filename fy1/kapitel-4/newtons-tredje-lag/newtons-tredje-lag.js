@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const { question, diagram, graph, picture, rect, socrative, publish, decimal } = window.Fy1Force;
+  const {inline, quantity, u, acceleration} = window.Fy1Force;
+  const massValue = value => inline(quantity(value,u('kg')));
+  const forceValue = value => inline(quantity(value,u('N')));
+  const accelValue = value => inline(quantity(value,acceleration));
   const scene = ({ id, hidden }) => diagram({
     id, title:'Kim och Robin svävar i en rymdstation. Dörren ligger till höger.',
     origin:[-10,-10], height:202,
@@ -19,7 +23,7 @@
   const firstScene = picture(scene({ id:'space-start', hidden:true }), 'Kim knuffar Robin mot dörren.');
   const pairModel = `<div class="panel chapter-model" id="pair-model">${scene({ id:'pair', hidden:true })}
     <svg id="pair-accel-svg" viewBox="0 0 396 47" role="img" aria-label="Accelerationerna på Kim och Robin på en separat gemensam skala"><g id="pair-accelerations" hidden font-family="system-ui" font-size="13" fill="#173b48"><text x="48" y="17">a (Kim)</text><text x="270" y="17">a (Robin)</text><path id="pair-kim-a" stroke="#314b88" stroke-width="3" fill="none"/><path id="pair-robin-a" stroke="#314b88" stroke-width="3" fill="none"/></g></svg>
-    <label for="pair-mass">Robins massa <span id="pair-mass-label">60</span> kg</label>
+    <label for="pair-mass">Robins massa <span id="pair-mass-label"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math></span></label>
     <input id="pair-mass" type="range" min="40" max="120" step="20" value="60">
     <button class="primary" type="button" aria-expanded="false">Visa de två krafterna</button>
     <output aria-live="polite"></output>
@@ -48,7 +52,7 @@
 
     function update() {
       const robin = Number(range.value);
-      model.querySelector('#pair-mass-label').textContent = robin;
+      model.querySelector('#pair-mass-label').innerHTML = massValue(robin);
       range.setAttribute('aria-valuetext', robin + ' kilogram');
       for (const arrow of arrows) arrow.toggleAttribute('hidden', !revealed);
       model.querySelector('#pair-accelerations').toggleAttribute('hidden',!revealed);
@@ -57,7 +61,7 @@
       model.querySelector('#pair-robin-a').setAttribute('d','M264 33H'+robinTip+' m-7-4 7 4-7 4');
       button.setAttribute('aria-expanded', revealed);
       button.textContent = revealed ? 'Dölj de två krafterna' : 'Visa de två krafterna';
-      output.textContent = revealed ? `Båda krafterna är 60 N. Kim accelererar 1 m/s² åt vänster. Robin accelererar ${decimal(60 / robin)} m/s² åt höger.` : '';
+      output.innerHTML = revealed ? `Båda krafterna är ${forceValue(60)}. Kim accelererar ${accelValue(1)} åt vänster. Robin accelererar ${accelValue(decimal(60 / robin))} åt höger.` : '';
     }
 
     range.addEventListener('input', () => { revealed = false; update(); });
@@ -111,7 +115,7 @@
           <p>Dra först försiktigt, dra sedan hårdare och släpp tillbaka. I varje läge kan ni jämföra samtidigt avlästa värden.</p>
           ${question('Enskilt: skissa kurvorna. Par: jämför tecken, belopp och när de ändras. Alla: läs av ett tidsögonblick och förklara vad de två värdena betyder.')}`,
         side:sensors,
-        steps:[`<div class="chapter-columns"><div><p>När ena sensorn visar ett positivt värde visar den andra ungefär motsvarande negativa värde inom mätosäkerheten. Vänds den gemensamma positiva riktningen byter båda kurvorna tecken.</p><p>Vid t = 3 s i exemplet läser vi +3 N och −3 N.</p></div>
+        steps:[`<div class="chapter-columns"><div><p>När ena sensorn visar ett positivt värde visar den andra ungefär motsvarande negativa värde inom mätosäkerheten. Vänds den gemensamma positiva riktningen byter båda kurvorna tecken.</p><p>Vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>=</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">s</mi></mrow></math> i exemplet läser vi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>.</p></div>
           ${picture(forceTraces.svg,'Schematisk återgivning. Sensor A visas heldragen och sensor B streckad.')}</div>`]
       },
       {

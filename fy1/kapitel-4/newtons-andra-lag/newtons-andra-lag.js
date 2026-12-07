@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const { n, u, v, o, f, p, sub, quantity: q, eq, math, mul, question, picture, diagram, rect, publish, decimal, acceleration } = window.Fy1Force;
+  const inline = window.Fy1Force.inline;
   const F = v('F'), F1 = sub(F, '1'), F2 = sub(F, '2'), res = sub(F, 'res');
   const friction = sub(F, 'fr'), push = sub(F, 'tryck'), a = v('a'), m = v('m'), g = v('g');
   const N = u('N'), kg = u('kg'), plus = o('+'), minus = o('−');
@@ -101,7 +102,7 @@
       group.toggleAttribute('hidden',!shown);
       model.querySelector('#crate-a-arrow').setAttribute('d',accel===0?'':'M214 207H'+tip+' m-7-4 7 4-7 4');
       model.querySelector('#crate-a-text').textContent='a = '+decimal(accel)+' m/s²';
-      result.textContent = shown ? `Fᵣₑₛ = ${current.push} − ${current.friction} = ${net} N. a = ${net} N / ${current.mass} kg ≈ ${decimal(net / current.mass)} m/s².` : '';
+      result.innerHTML = shown ? `${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}. ${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.` : '';
       button.textContent = shown ? 'Dölj resultant och acceleration' : 'Visa resultant och acceleration';
       button.setAttribute('aria-expanded', shown);
     }
@@ -129,20 +130,20 @@
       {
         text: 'Avgöra accelerationens riktning från de krafter som verkar på föremålet.',
         exercises: '413–414, 418, 423–425.',
-        check: 'En kraft på 10 N verkar åt höger och en på 4 N åt vänster. Åt vilket håll accelererar föremålet?',
-        answer: '<p>Resultanten är 6 N åt höger. Accelerationen är riktad åt samma håll.</p>'
+        check: 'En kraft på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> verkar åt höger och en på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> åt vänster. Åt vilket håll accelererar föremålet?',
+        answer: '<p>Resultanten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> åt höger. Accelerationen är riktad åt samma håll.</p>'
       },
       {
         text: 'Använda Newtons andra lag för att beräkna kraft, massa eller acceleration.',
         exercises: '412–414, 416–419 och 421–425.',
-        check: 'Hur stor är accelerationen för 3 kg om kraftresultanten är 6 N?',
+        check: 'Hur stor är accelerationen för <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math> om kraftresultanten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>?',
         answer: solveA + eq(a, f(q(6, N), q(3, kg)), q(2, acceleration))
       },
       {
         text: 'Koppla kraftresultanten till ändringar i hastighet.',
         exercises: '414–417, 419–422 och 424–425.',
         check: 'Två likadana bilar saktar ner från samma fart till vila. Varför blir den genomsnittliga bromskraften mindre om inbromsningen tar längre tid?',
-        answer: '<p>Samma Δv under längre Δt ger mindre medelacceleration till beloppet. Samma massa gånger en mindre medelacceleration ger en mindre genomsnittlig bromskraft.</p>'
+        answer: '<p>Samma <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Δ</mi><mi>v</mi></mrow></math> under längre <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Δ</mi><mi>t</mi></mrow></math> ger mindre medelacceleration till beloppet. Samma massa gånger en mindre medelacceleration ger en mindre genomsnittlig bromskraft.</p>'
       }
     ],
     start: {
@@ -183,7 +184,7 @@
       {
         title: 'Krafter längs samma linje',
         label: 'Genomarbetat exempel · uppgift 413 A–B',
-        body: `<p>Massan är 50 g = 0,050 kg i båda fallen. I fall A verkar F₁ = 3 N och F₂ = 4 N åt höger. I fall B verkar F₁ = 3 N uppåt och F₂ = 1 N nedåt.</p>
+        body: `<p>Massan är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>50</mn><mspace width=".24em"></mspace><mi mathvariant="normal">g</mi><mo>=</mo><mn>0,050</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math> i båda fallen. I fall A verkar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>1</mtext></msub><mo>=</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>2</mtext></msub><mo>=</mo><mn>4</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> åt höger. I fall B verkar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>1</mtext></msub><mo>=</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> uppåt och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>2</mtext></msub><mo>=</mo><mn>1</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> nedåt.</p>
           ${question('Välj höger i A och uppåt i B som plus. Beräkna kraftresultanten och accelerationen för varje fall. Markera riktningen.')}`,
         side: answerFigure('Pilarna i A är förskjutna något så att båda syns.',
           `<div class="chapter-columns"><div><strong>Fall A</strong>${ballA}</div><div><strong>Fall B</strong>${ballB}</div></div>`),
@@ -201,7 +202,7 @@
       {
         title: 'Vinkelräta krafter med olika storlek',
         label: 'Genomarbetat exempel · uppgift 413 C',
-        body: `<p>På samma kula verkar nu två vinkelräta krafter. F₁ = 3 N och F₂ = 4 N. Massan är 0,050 kg.</p>
+        body: `<p>På samma kula verkar nu två vinkelräta krafter. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>1</mtext></msub><mo>=</mo><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>2</mtext></msub><mo>=</mo><mn>4</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Massan är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,050</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math>.</p>
           ${question('Rita ett parallellogram i samma skala och ange i vilken riktning diagonalen pekar. Beräkna sedan storleken med Pythagoras och använd kraftlagen.')}`,
         side: answerFigure('Pilarna utgår från samma kula. Visa diagonalen efter ditt eget försök.', ballC),
         steps: [
@@ -215,7 +216,7 @@
       {
         title: 'Vinkelräta krafter med samma storlek',
         label: 'Elevernas tur · uppgift 413 D',
-        body: `<p>Båda krafterna är 3 N. De verkar vinkelrätt på kulan med massan 0,050 kg.</p>
+        body: `<p>Båda krafterna är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. De verkar vinkelrätt på kulan med massan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,050</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math>.</p>
           ${question('Pröva själv innan du öppnar stegen. Var går diagonalen? Spara det oavrundade värdet när du räknar accelerationen.')}`,
         side: answerFigure('Pilarna är lika långa. Visa diagonalen efter ditt eget försök.', ballD),
         steps: [
@@ -229,7 +230,7 @@
       {
         title: 'Välj system innan du räknar',
         label: 'Fördjupning · vagn och hängande vikt',
-        body: `<p>Vagnen har massan 0,300 kg och den hängande vikten 0,100 kg. Tråden håller ihop rörelsen så att båda får samma belopp på accelerationen.</p>
+        body: `<p>Vagnen har massan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,300</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math> och den hängande vikten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,100</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></math>. Tråden håller ihop rörelsen så att båda får samma belopp på accelerationen.</p>
           ${question('Rita vad som drar hela systemet längs rörelsen. Byt därefter system till bara vagnen. Vilken kraft accelererar vagnen?')}`,
         side: cart,
         steps: [
@@ -248,7 +249,7 @@
       exercisePages: 's. 103–104',
       body: '<p>Läs s. 100–104 och gör <strong>alla uppgifter 412–425</strong> på s. 103–104. Markera 413 om du gjort den under lektionen. Rita kraftfigur, bestäm resultanten, skriv massan i kg och använd kraftlagen. Gör klart resten hemma.</p><p>Vid repetition kan du se <a href="https://youtu.be/rONrD3sp8xM">Newtons andra lag på vektorform</a> och <a href="https://youtu.be/_YPECmqi3Jk">Två exempel på Newtons andra lag</a>.</p>',
       summary: [
-        [3, 'Fᵣₑₛ = ma. Accelerationen har samma riktning som resultanten.'],
+        [3, '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><mi>m</mi><mi>a</mi></mrow></math>. Accelerationen har samma riktning som resultanten.'],
         [4, 'Subtrahera motriktade krafter och använd hela massan i modellen.'],
         [6, 'För vinkelräta krafter används parallellogram och Pythagoras.']
       ]
