@@ -80,12 +80,12 @@ async function shot(page,viewport,name) {
         const geometry=await ruler.locator('svg rect').evaluateAll(rects=>rects.map(r=>[Number(r.getAttribute('x')),Number(r.getAttribute('width'))]));
         assert(Math.abs(geometry[0][1]/geometry[1][1]*10-6.4)<1e-8);
         await ruler.locator('button').click();
-        assert.match(await result.innerText(),/^6 cm/);
+        assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'6cm');
         await scale.selectOption('fine');
         assert.equal(await ruler.locator('#precision-ticks line').count(),101);
         assert.equal(await result.innerText(),'');
         await ruler.locator('button').click();
-        assert.match(await result.innerText(),/^6,4 cm/);
+        assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'6,4cm');
         await shot(page,viewport,'fin-linjal');
         await page.locator('#reset').click();
         assert.equal(await scale.inputValue(),'coarse');
