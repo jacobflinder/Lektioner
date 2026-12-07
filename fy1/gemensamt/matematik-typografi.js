@@ -6,7 +6,7 @@ const enabled=new Set(['coulombs-lag','elektriska-kretsar','serie-parallell','ef
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const superscript={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−','⁺':'+'};
 const subscript={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₑ':'e','ᵣ':'r','ₛ':'s','ₜ':'t','ₒ':'o','ᵢ':'i','ₓ':'x','ₐ':'a','ᵦ':'b','ₕ':'h','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₚ':'p','ᵤ':'u','ᵥ':'v','ᵧ':'y'};
-const units=new Set(['kW','A','V','C','Ω','N','J','W','s','m','mm','cm','nm','kg','Ah','nC','µN','kN','mA','fN','eV','ns','kV','N/C','kN/C','kV/m','V/m','m/s','m/s²']);
+const units=new Set(['kW','kJ','h','A','V','C','Ω','N','J','W','s','m','mm','cm','nm','kg','Ah','nC','µN','kN','mA','fN','eV','ns','kV','N/C','kN/C','kV/m','V/m','m/s','m/s²']);
 const element=(tag,inner)=>'<'+tag+'>'+inner+'</'+tag+'>';
 function splitOutside(s,operators){
  let level=0,out=[],last=0;
@@ -58,6 +58,8 @@ const compoundUnits={
 function layout(text){
  const s=text.trim();if(!s)return '';
  if(Object.hasOwn(compoundUnits,s))return compoundUnits[s];
+ const range=/^(\d+(?:,\d+)?)–(\d+(?:,\d+)?) (kJ|V|A|Ω)$/.exec(s);
+ if(range)return element('mrow',element('mn',range[1])+element('mo','–')+element('mn',range[2])+'<mspace width=".2em"/>'+up(range[3]));
  if(s[0]==='√')return element('msqrt',layout(s.slice(1)));
  // Compound units are upright unit text, not italic mathematical variables.
  const quantity=/^([+−-]?\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*(?:\s*·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?)\s+(N·m²\/C²|Ω·mm²\/m|C\/s|J\/C|kN\/C|kV\/m|N\/C|V\/m|m\/s²|m\/s|eV|fN|ns|kV|µN|nC|kg|kN|kW|kJ|Ah|mm²|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|h|m)$/.exec(s);
@@ -86,17 +88,17 @@ function layout(text){
  return element('mrow',atomic(s));
 }
 function mathHTML(text){return '<math xmlns="'+NS+'" class="fy1-typeset" display="inline"><semantics>'+layout(text)+'<annotation encoding="text/plain">'+esc(text)+'</annotation></semantics></math>';}
-const atom=String.raw`(?:√[A-Za-zℰρπµΩ]+|[πρ]\([^()]{1,82}\)[⁰¹²³⁴⁵⁶⁷⁸⁹]*|\([^()]{1,82}\)[⁰¹²³⁴⁵⁶⁷⁸⁹]*|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*(?:\s*·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?\s+(?:N·m²/C²|Ω·mm²/m|(?:m|mm|cm)/s²|C/s|J/C|kg|Ah|mm²|nC|µN|kN|kW|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|m)(?![\p{L}])|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*[A-Za-zℰρπµΩ][A-Za-zℰρπµΩ₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*(?:,[₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ]+)?(?:_[A-Za-z0-9]+)?|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*|[A-Za-zℰρπµΩ][A-Za-zℰρπµΩ₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*(?:,[₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ]+)?(?:_[A-Za-z0-9]+)?)`;
+const atom=String.raw`(?:√[A-Za-zℰρπµΩ]+|[πρ]\([^()]{1,82}\)[⁰¹²³⁴⁵⁶⁷⁸⁹]*|\([^()]{1,82}\)[⁰¹²³⁴⁵⁶⁷⁸⁹]*|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*(?:\s*·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?\s+(?:N·m²/C²|Ω·mm²/m|(?:m|mm|cm)/s²|C/s|J/C|kg|Ah|mm²|nC|µN|kN|kW|kJ|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|h|m)(?![\p{L}])|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*[A-Za-zℰρπµΩ][A-Za-zℰρπµΩ₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*(?:,[₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ]+)?(?:_[A-Za-z0-9]+)?|\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*|[A-Za-zℰρπµΩ][A-Za-zℰρπµΩ₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*(?:,[₀-₉ₑᵣₛₜₒᵢₓₐᵦₕₖₗₘₙₚᵤᵥᵧ]+)?(?:_[A-Za-z0-9]+)?)`;
 const term=String.raw`[+−-]?${atom}(?:\s*[+−·×/-]\s*${atom}|\([^()]{1,82}\)[⁰¹²³⁴⁵⁶⁷⁸⁹]*)*`;
-const unit=String.raw`(?:\s+(?:N·m²/C²|Ω·mm²/m|C/s|J/C|kV/m|kN/C|N/C|V/m|m/s²|m/s|(?:mm|cm|m)/s²|(?:kg|Ah|mm²|nC|µN|kN|kW|fN|eV|ns|kV|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|m)(?![\p{L}])))?`;
+const unit=String.raw`(?:\s+(?:N·m²/C²|Ω·mm²/m|C/s|J/C|kV/m|kN/C|N/C|V/m|m/s²|m/s|(?:mm|cm|m)/s²|(?:kg|Ah|mm²|nC|µN|kN|kW|kJ|fN|eV|ns|kV|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|h|m)(?![\p{L}])))?`;
 const equation=new RegExp(String.raw`(?<![\p{L}\p{N}₀-₉])${term}${unit}(?:\s*(?:=|≈|∝)\s*${term}${unit})+`,'gu');
 const incompleteEquation=new RegExp(String.raw`(?<![\p{L}\p{N}₀-₉])${term}${unit}(?:\s*=\s*${term}${unit})+\s*=\s*$`,'gu');
 const fractions=/(?<![\p{L}\p{N}])(?:\|Q₁Q₂\|\/r²|F₀\/4|R\/4|[23]\/[24]|N·m²\/C²)/gu;
-const quantities=/(?<![\p{L}\p{N}₀-₉])[+−-]?\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*(?:\s*·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?\s*(?:C\/s|J\/C|kV\/m|kN\/C|N\/C|V\/m|m\/s²|m\/s|kg|Ah|mm²|nC|µN|kN|kW|fN|eV|ns|kV|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|m)(?![\p{L}])/gu;
+const quantities=/(?<![\p{L}\p{N}₀-₉])[+−-]?\d+(?:[,.]\d+)?(?:[ \u00a0\u202f]\d{3})*(?:\s*·\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?\s*(?:C\/s|J\/C|kV\/m|kN\/C|N\/C|V\/m|m\/s²|m\/s|kg|Ah|mm²|nC|µN|kN|kW|kJ|fN|eV|ns|kV|mm|cm|nm|[kµmn]?A|V|C|Ω|N|J|W|s|h|m)(?![\p{L}])/gu;
 // Del 9: explicit reviewed tokens that the equation/quantity matcher misses.
 // A/B/C/D and V/A meter identifiers are not guessed. I is also the Swedish
 // preposition and requires a reviewed context.
-const reviewedIndexed=['F₀','F₁','F₂','q₀','q₁','q₂','E₁','E₂','Eₓ','Fₓ','mₑ','R₁','R₂','I₁','I₂','I₃','U₁','U₂','Rₑᵣₛ','R_ers','Pₜₒₜ','Uₐᵦ','Vₐ','Vᵦ','V_A','V_B','V_C','V_D','U_AB','U_BC','+2q₀','−2q₀','+q₀','−q₀','+Q','−2Q','+2Q','−Q','2r','3r','2R','4R','r²','I²','d²','U/d','U/R','Q/e','F/m','R/4','−qU','RI','rI','qE','Ne','It','1/4','1/2','2/4','3/4','2/(2²)','¼'];
+const reviewedIndexed=['0–45 kJ','F₀','F₁','F₂','q₀','q₁','q₂','E₁','E₂','Eₓ','Fₓ','mₑ','R₁','R₂','I₁','I₂','I₃','U₁','U₂','Rₑᵣₛ','R_ers','Pₜₒₜ','Uₐᵦ','Vₐ','Vᵦ','V_A','V_B','V_C','V_D','U_AB','U_BC','+2q₀','−2q₀','+q₀','−q₀','+Q','−2Q','+2Q','−Q','2r','3r','2R','4R','r²','I²','d²','U/d','U/R','Q/e','F/m','R/4','−qU','RI','rI','qE','Ne','It','1/4','1/2','2/4','3/4','2/(2²)','¼'];
 const quoted=s=>s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
 const explicitToken=new RegExp('(?<![\\p{L}\\p{N}_])(?:'+reviewedIndexed.sort((a,b)=>b.length-a.length).map(quoted).join('|')+')(?![\\p{L}\\p{N}_])','gu');
 const isolated=/(?<![\p{L}\p{N}_])(?:E|F|Q|U|R|N|P|V|I|q|e|r|d|l|t|k|x|a|ρ|ℰ)(?![\p{L}\p{N}_])/gu;
@@ -105,7 +107,7 @@ function reviewedMath(text,found){
  const slug=typeof document==='undefined'?'effekt':document.body.dataset.fy1Lesson;
  for(const m of text.matchAll(isolated)){
   const s=m[0],before=text.slice(0,m.index),after=text.slice(m.index+s.length);
-  if(s==='I'&&!/(?:\b(?:beräkna|bestäm|med|och|ut|större|lägre|strömmen|av|genom|samma|oförändrad|på|stationär|dubbelt|fördubblas|ändrad)\s*)$/i.test(before)&&!/^\s*(?:är|ökar|fördubblas|och|om|genom|före|efter|ändras|minskar|hör|kan)\b/i.test(after)&&text.trim()!=='I')continue;
+  if(s==='I'&&!/(?:\b(?:beräkna|bestäm|med|och|ut|större|lägre|strömmen|av|genom|samma|oförändrad|på|stationär|dubbelt|fördubblas|ändrad)\s*)$/i.test(before)&&!/^\s*(?:är|lika|ökar|fördubblas|och|om|genom|före|efter|ändras|minskar|hör|kan)\b/i.test(after)&&text.trim()!=='I')continue;
   if(s==='P'&&slug!=='effekt')continue;
   if(s==='V'&&!(slug==='potential'&&/(?:potential|bestäm|beräkna)\s*$/i.test(before)))continue;
   if(s==='a'&&!/(?:\boch|\bberäkna|\baccelerationen|\bberäkning av)\s*$/i.test(before)&&!/^\s*\(accelerationen\)/i.test(after))continue;

@@ -39,15 +39,15 @@ const OUT='fy1-qa-screenshots/potential-v23';fs.mkdirSync(OUT,{recursive:true});
    const groups=[...s.querySelectorAll('.potential-math-steps,.potential-model-math,.potential-feedback-math')].filter(el=>el.getClientRects().length);
    const gaps=groups.flatMap(g=>{const rows=[...g.children].filter(el=>el.getClientRects().length);return rows.slice(1).map((el,i)=>rect(el).top-rect(rows[i]).bottom)});
    const math=equations.map(el=>{const b=rect(el),parent=el.parentElement;
-    return{...b,size:parseFloat(getComputedStyle(el).fontSize),scroll:parent.scrollWidth,client:parent.clientWidth,overflow:parent.scrollHeight-parent.clientHeight,letters:[...el.children].map(c=>rect(c).left)};
+    return{...b,single:el.getAttribute('display')==='inline'&&el.querySelectorAll('mi').length===1&&!el.querySelector('mn,mo,mfrac,msup,msub,mtext'),size:parseFloat(getComputedStyle(el).fontSize),scroll:parent.scrollWidth,client:parent.clientWidth,overflow:parent.scrollHeight-parent.clientHeight,letters:[...el.children].map(c=>rect(c).left)};
    });
    return{svg:candidates.map(el=>rect(el)),text:texts.map(el=>({...rect(el.querySelector('[data-label-ink]')||el),text:el.dataset.physicsLabel||el.textContent})),math,gaps,overflow:document.documentElement.scrollWidth-innerWidth};
   });
   ck(state.overflow<=2,'no horizontal page overflow '+tag+' '+state.overflow);
   ck(state.svg.every(b=>b.w>=120&&b.h>=60),'all actual figures have visible pixels '+tag);
   ck(state.text.every(b=>b.w>=1&&b.h>=6),'SVG labels render legibly '+tag);
-  ck(state.math.every(b=>b.w>=16&&b.h>=9&&b.size>=16&&b.scroll<=b.client+2&&b.overflow<=6),
-   'native MathML physically readable/unclipped '+tag+' '+JSON.stringify(state.math.filter(b=>b.w<16||b.h<9||b.size<16||b.scroll>b.client+2||b.overflow>6)));
+  ck(state.math.every(b=>b.w>=(b.single?b.size*.35:16)&&b.h>=9&&b.size>=16&&b.scroll<=b.client+2&&b.overflow<=6),
+   'native MathML physically readable/unclipped '+tag+' '+JSON.stringify(state.math.filter(b=>b.w<(b.single?b.size*.35:16)||b.h<9||b.size<16||b.scroll>b.client+2||b.overflow>6)));
   ck(state.gaps.every(g=>g>=15.7),'independent mathematical rows separated by >=16px '+tag+' '+JSON.stringify(state.gaps));
   ck(state.math.every(b=>b.letters.every((x,i)=>i===0||x>=b.letters[i-1]+.1)),
    'math tokens retain actual left-to-right layout '+tag);
