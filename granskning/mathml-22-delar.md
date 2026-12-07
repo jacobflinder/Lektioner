@@ -11,16 +11,16 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 ## Status per del
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
-| 1 | Fy2 | kapitel-4 | 16 | 16/16 typografikontrollerade; 13 rättade och publicerade, 3 utan matematik; Chromium/live gröna |
-| 2 | Fy2 | kapitel-3 | 11 | 11/11 bearbetade, mergade och livekontrollerade; #443 kompletterad, QA/live gröna; restinventering SVG-etiketter kvar, ej slutgodkänd |
-| 3 | Fy1 | kapitel-2 | 4 | 4/4 kodbearbetade; samlad arbetsgren #422/#444–446; ej mergad, QA och slutkontroll kvar |
-| 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
-| 5 | Fy1 | kapitel-4 | 13 | Ej påbörjad rättning |
-| 6 | Fy1 | kapitel-5 | 13 | Ej påbörjad rättning |
-| 7 | Fy1 | kapitel-6 | 5 | Ej påbörjad rättning |
-| 8 | Fy1 | kapitel-7 | 5 | Ej påbörjad rättning |
-| 9 | Fy1 | kapitel-8 | 6 | Ej påbörjad rättning |
-| 10 | Fy1 | kapitel-9 | 9 | Ej påbörjad rättning |
+| 1 | Fy2 | kapitel-4 | 16 | 16/16 publicerade och Chromium/live verifierade; WebKit del 22 |
+| 2 | Fy2 | kapitel-3 | 11 | 11/11 publicerade; #455 slutrest mergad, QA/live gröna; WebKit del 22 |
+| 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade via #447, regression/live gröna; WebKit del 22 |
+| 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade via #448, regression/live gröna; WebKit del 22 |
+| 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade via #449, regression/live gröna; WebKit del 22 |
+| 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade via #450, regression/live gröna; WebKit del 22 |
+| 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade via #454, regression/live gröna; WebKit del 22 |
+| 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
+| 9 | Fy1 | kapitel-8 | 6 | 6/6 mergade via #458; riktad och full gren-QA gröna; Pages/live och postmerge pågår |
+| 10 | Fy1 | kapitel-9 | 9 | #459 utkast, Standardmodellen påbörjad; övriga åtta återstår; ej merge |
 | 11 | Ma3c | kapitel-1 | 15 | Ej påbörjad rättning |
 | 12 | Ma3c | kapitel-2 | 10 | Ej påbörjad rättning |
 | 13 | Ma3c | kapitel-3 | 16 | Ej påbörjad rättning |
@@ -58,3 +58,20 @@ Del 2: #433 och #435 mergade, live 47754263631 godkänd för båda. Postmerge ka
 
 ## Aktuell överlämning – Fy1 kapitel 2
 Se [del 3](mathml-del-03-fy1-kap2.md). Arbetsgren qa/mathml-fy1-kap2-samlad samlar fyra öppna PR:er. Kontrollera #426 för senaste status. Inte publicerat.
+
+
+## Aktuell avstämning 2026-12-07 – del 9 mergad
+Äldre överlämningar ovan är historik. Status i tabellen avstämd mot #426, aktuella PR och main. Del 1–8: 73 sidor tidigare verifierat publicerade. Del 2 #455, merge e78a875c, live 47821239511; del 3 #447 merge 9ba373f, live 47794760665; del 4 #448 merge 0ebd9a1, live 47788415698. Samlad del 1–6 live 47809223375; del 7 live 47815195474, full regression 47815195513; del 8 live 47826630726, full gren-QA 47825644021, postmerge full avbruten. WebKit återstår i del 22; inte globalt slutgodkänt.
+
+Del 9 #458: exakt testad head 9048a2a0b1daea36bca382faabe78c9078291cfc, merge 77034b03bbfec438bff9f8eb17c5daa5afac1273. Riktad QA [47845407496](https://github.com/jacobflinder/Lektioner/actions/runs/47845407496) 6/6 success, full grenregression [47845407210](https://github.com/jacobflinder/Lektioner/actions/runs/47845407210) success. Visuell QA från tidigare dokumenterade slutartefakter (ej ny egen bildinspektion). Samtliga sex är mergade, live ännu ej bekräftad:
+
+| Lektion | Typografiarbete | Slutartefakt enligt #426 | Gren-QA | Live |
+|---|---|---|---|---|
+| Coulombs lag | Modellvärden, SVG, lärarstödets tidigare publicerade teckenkonvention | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+| Potential | Modell, etiketter, korrigerad överlappning bild 5/6 | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+| Elektriska fält | Dynamiska symboler, belopp, minsta källavstånd | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+| Elektriska kretsar | Semantiska ström-/spänningsetiketter, lärarstöd | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+| Effekt | Resistansetikett, överlappning bild 4/5, geometrisk regression | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+| Serie/parallell | Modellvärden, etiketter, lärarstöd | Samlad artefaktuppsättning i #426 | PASS | Pågår |
+
+Postmerge riktad 47862230940, full 47862230865, live 47862230816 pågår. Ingen slutgodkänning före livekontroll. Del 10 #459 redan påbörjad i separat gren av parallell körning; ingen merge före verifiering av del 9. Inga nya original-PDF/filmer sökta.
