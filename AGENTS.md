@@ -45,3 +45,8 @@ Ma5-specific non-negotiables: original methods and mathematical content are the 
 ### Ma4: Repetition vid koll – ingen dubblering
 
 Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter undervisningens progression. Upprepa inte samma repetitionspunkter vid senare koll; hänvisa kort till tidigare koll när det är relevant. Kapitel 4 får en egen sammanfattning även utan prov.
+
+
+## Gemensamt pedagogiskt fokusläge (lärarbeslut 2026-12-07)
+
+**Bindande för alla fem kurser, befintliga och nya webblektioner:** läs och följ [gemensam kravspecifikation för fokusläge](granskning/fokuslage-kravspecifikation.md) och uppdatera [lektionsregistret](granskning/fokuslage-register.md). Standard avstängt vid första besök; aktivt fokusläge 20 % för inaktiva och 100 % för aktiva block, oberoende klick, text/MathML/grafik, oförändrade bakgrunder och geometri, synlig huvudrubrik, 5–100 % reglage, återställ 20 %, Visa alla/Tona ned alla, nollställ vid bildbyte, sparade inställningar över kurser. Interaktioner och dold återkoppling får aldrig försämras. MathML- och fokusstatus redovisas separat. Del 1–10 ska följas upp retroaktivt; inga gamla granskningskrav tas bort. Verifiera med browser-QA, visuellt och live före färdigstatus.

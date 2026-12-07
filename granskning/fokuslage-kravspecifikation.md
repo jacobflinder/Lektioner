@@ -1,0 +1,19 @@
+# Gemensamt pedagogiskt fokusläge – bindande krav
+
+Lärarbeslut 2026-12-07. Gäller Ma3c (mato1c), Ma4, Ma5, Fy1 och Fy2, alla befintliga och framtida webblektioner. Detta är ett tillägg till MathML-granskningen, aldrig en ersättning eller förenkling av något tidigare krav.
+
+## Funktion
+- Första besöket: avstängt. Aktivering/avaktivering, inställningar sparas mellan lektioner och kurser på samma webbursprung.
+- Vid aktivt fokusläge: inaktiva innehållsblock har 20 % synlighet som standard, aktiva 100 %. Klick växlar blockets tillstånd oberoende av andra block. Flera aktiva samtidigt.
+- Textens färg/synlighet (inklusive MathML) och grafikens synlighet (bilder, SVG, grafer, illustrationer, animationer, canvas, inbäddade modeller) ändras, inte blockets bakgrund, textstorlek, layout eller placering.
+- Reglage 5–100 %, återställ synlighet till 20 %, Visa alla, Tona ned alla. Huvudrubriken på varje slide är alltid fullt synlig. Vid faktiskt slidebyte börjar alla block på den nya bilden nedtonade; ingen återställning vid vanliga reglageuppdateringar eller återkoppling på samma bild.
+- Mus, pekskärm och Spotlight 2:s vanliga pekar-/klickfunktion. Faktisk provning med fysisk Spotlight 2 hos läraren är en separat kontroll; webbläsarsimulerad mus är inte hårdvarubevis.
+- Interaktiva kontroller, länkar, facitknappar, animationer, modellreglage, navigation och formulär ska behålla sitt ursprungliga beteende. Klick på en sådan kontroll får inte kapas av fokusläget; använd blockets fria yta eller en tydlig separat fokuskontroll där det behövs. Ingen ändring av dold/visad-status, ARIA, details-open eller elevens facitsekvens. Dold lösning förblir dold även med Visa alla. Avstängt läge ska ge tidigare utseende och funktion bortsett från åtkomst till fokusreglaget.
+- Gemensam CSS/JS där möjligt, dokumenterade adapterval för varje lektionsmotor. Ingen ny extern tjänst eller inloggning.
+
+## Arbetsordning och verifiering
+1. Inventera alla motorer och faktiska lektions-/aktivitetssidor, även specialmotorer och inbäddade modeller.
+2. Implementera gemensam funktion separat från MathML-ändringar. Pilot i minst en representativ lektion per kurs; rätta funna fel innan breddinförande.
+3. Testa med Chromium och WebKit i 390×844, 768×1024, 1280×800 och 1920×1080; mus och touch; aktivering, standard 20 %, två aktiva block, 5/100 %, återställning, visa/tona ned alla, huvudrubrik, slidebyte, sparade inställningar över kursgräns, inaktivering, oförändrade färger på bakgrunder/geometri, grafik och MathML, samt bevarad dold återkoppling och fungerande modeller/navigering. Kontrollera faktiska renderade skärmbilder. Bevara samtliga tidigare testkrav. Ingen publicering av fokusläge utan godkända relevanta tester; kontrollera faktiska Pages efter merge.
+4. Redovisa MathML respektive fokusläge som två oberoende statusdimensioner per lektion och del. MathML del 1–10 är redan genomförda i Chromium/Pages-spåret och måste få separat fokusuppföljning. Del 11–22 får båda granskningsspåren; ingen tidigare status återställs. En inkluderad scriptfil eller grön pilot bevisar inte att en annan lektion har granskats. Läs och uppdatera [fokuslägets lektionsregister](fokuslage-register.md) vid varje del; registrera nytillkomna lektioner. Markera inte klart förrän den enskilda sidan kontrollerats.
+5. Dokumentera per lektion: integration, funktionstest, visuell kontroll, liveverifiering, commit/PR/QA, kvarstående brister. Status för fysisk Spotlight 2 separat. Kursplaneringens MathML-repetition har kvar alla tidigare krav; fokusläget gäller lektionsbilder, inte automatiskt planeringens övriga innehåll.

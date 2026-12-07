@@ -255,3 +255,8 @@ Skilj statusarna: ej påbörjad, källanalyserad, utkast skapat, granskning påg
 **Originaltrohet + korrekt matematik + vetenskapligt förankrad didaktik + meningsfull visualisering + meningsfull interaktivitet + verifiering.**
 
 Alla delar behöver fungera tillsammans. Vi skapar inte webblektioner för att demonstrera vad AI kan göra. Vi skapar webblektioner för att eleverna ska lära sig matematik så bra som möjligt.
+
+
+## Tillägg 2026-12-07 – gemensamt pedagogiskt fokusläge
+
+Följ den bindande [ämnesgemensamma kravspecifikationen](fokuslage-kravspecifikation.md) och det separata [lektionsregistret](fokuslage-register.md). Gäller alla Ma5-lektioner, även tidigare publicerade. MathML och fokus verifieras separat; samtliga befintliga 25 avsnitt kvarstår oförändrade.

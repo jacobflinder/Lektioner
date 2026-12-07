@@ -1,0 +1,235 @@
+# Fokusläge – lektionsregister och restlista
+
+Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitetssidor vid `f854aeb628ac2903722d4d33f427fdfa03f6a823`. Krav: [fokuslage-kravspecifikation.md](fokuslage-kravspecifikation.md). Separat från MathML:s [22-delarsjournal](mathml-22-delar.md).
+
+**Startläge: 0 integrerade/testade/livegodkända för fokusläge.** Del 1–10 har 88 redan MathML-verifierade sidor som måste återbesökas. Del 11–22 följs parallellt. Registret omfattar 223 kandidater, inklusive 2 extra vägar utanför ursprunglig 221-inventering (kontrollera om undervisningssidor); inget utelämnas tyst. Kapitel-/planeringsindex och Ma5:s två kategorinavigeringar ligger utanför lektionsbildsregistret. Nya lektioner läggs till när de skapas.
+
+| Del | Lektion/aktivitet (filväg) | Integration | Funktion/visuell QA | Pages | Bevis/rest |
+|---:|---|---|---|---|---|
+| 1 | [fy2/kapitel-4/andra-chansen-em-vagor/index.html](../fy2/kapitel-4/andra-chansen-em-vagor/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/atomens-elektronstruktur/index.html](../fy2/kapitel-4/atomens-elektronstruktur/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/brytningslagen/index.html](../fy2/kapitel-4/brytningslagen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/cd-laboration/index.html](../fy2/kapitel-4/cd-laboration/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/compton-parbildning-annihilation/index.html](../fy2/kapitel-4/compton-parbildning-annihilation/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/diffraktion/index.html](../fy2/kapitel-4/diffraktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/elektromagnetiska-vagor/index.html](../fy2/kapitel-4/elektromagnetiska-vagor/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/fotoelektrisk-effekt/index.html](../fy2/kapitel-4/fotoelektrisk-effekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/interferens-spalt-gitter/index.html](../fy2/kapitel-4/interferens-spalt-gitter/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/kvanttal-pauliprincipen/index.html](../fy2/kapitel-4/kvanttal-pauliprincipen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/partiklars-vagegenskaper/index.html](../fy2/kapitel-4/partiklars-vagegenskaper/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/raknestuga-v7-v8/index.html](../fy2/kapitel-4/raknestuga-v7-v8/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/rontgen/index.html](../fy2/kapitel-4/rontgen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/temperaturstralning/index.html](../fy2/kapitel-4/temperaturstralning/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/veckokoll-fotoeffekt/index.html](../fy2/kapitel-4/veckokoll-fotoeffekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 1 | [fy2/kapitel-4/veckokoll-vagegenskaper/index.html](../fy2/kapitel-4/veckokoll-vagegenskaper/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/avslutning-elektromagnetism/index.html](../fy2/kapitel-3/avslutning-elektromagnetism/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/demonstrationer-elektromagnetism/index.html](../fy2/kapitel-3/demonstrationer-elektromagnetism/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/elektriska-falt/index.html](../fy2/kapitel-3/elektriska-falt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/induktion/index.html](../fy2/kapitel-3/induktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/jordens-magnetfalt/index.html](../fy2/kapitel-3/jordens-magnetfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/laddade-partiklar/index.html](../fy2/kapitel-3/laddade-partiklar/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/magnetism/index.html](../fy2/kapitel-3/magnetism/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html](../fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/raknestuga/index.html](../fy2/kapitel-3/raknestuga/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/spolar-och-solenoider/index.html](../fy2/kapitel-3/spolar-och-solenoider/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 2 | [fy2/kapitel-3/strom-ger-magnetfalt/index.html](../fy2/kapitel-3/strom-ger-magnetfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 3 | [fy1/kapitel-2/densitet/index.html](../fy1/kapitel-2/densitet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 3 | [fy1/kapitel-2/matnoggrannhet/index.html](../fy1/kapitel-2/matnoggrannhet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 3 | [fy1/kapitel-2/si-systemet/index.html](../fy1/kapitel-2/si-systemet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 3 | [fy1/kapitel-2/storheter-och-enheter/index.html](../fy1/kapitel-2/storheter-och-enheter/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/acceleration/index.html](../fy1/kapitel-3/acceleration/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/hastighet/index.html](../fy1/kapitel-3/hastighet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/hastigheten-for-en-vagn/index.html](../fy1/kapitel-3/hastigheten-for-en-vagn/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/konstant-acceleration/index.html](../fy1/kapitel-3/konstant-acceleration/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/s-t-graf/index.html](../fy1/kapitel-3/s-t-graf/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 4 | [fy1/kapitel-3/v-t-och-a-t-grafer/index.html](../fy1/kapitel-3/v-t-och-a-t-grafer/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html](../fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/extra-ovning-newtons-lagar/index.html](../fy1/kapitel-4/extra-ovning-newtons-lagar/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/friktion/index.html](../fy1/kapitel-4/friktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html](../fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html](../fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/lutande-plan/index.html](../fy1/kapitel-4/lutande-plan/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/newtons-andra-lag/index.html](../fy1/kapitel-4/newtons-andra-lag/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/newtons-forsta-lag/index.html](../fy1/kapitel-4/newtons-forsta-lag/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/newtons-tredje-lag/index.html](../fy1/kapitel-4/newtons-tredje-lag/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/olika-krafter/index.html](../fy1/kapitel-4/olika-krafter/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/phet-newtons-andra-lag/index.html](../fy1/kapitel-4/phet-newtons-andra-lag/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html](../fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 5 | [fy1/kapitel-4/vagn-och-vikt/index.html](../fy1/kapitel-4/vagn-och-vikt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/arbete-och-energi/index.html](../fy1/kapitel-5/arbete-och-energi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/bokarbete-arbete-och-energi/index.html](../fy1/kapitel-5/bokarbete-arbete-och-energi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/effekt-och-verkningsgrad/index.html](../fy1/kapitel-5/effekt-och-verkningsgrad/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html](../fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/extra-ovning-energi/index.html](../fy1/kapitel-5/extra-ovning-energi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/extra-vagnens-energi/index.html](../fy1/kapitel-5/extra-vagnens-energi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/extra-vinschens-effekt/index.html](../fy1/kapitel-5/extra-vinschens-effekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html](../fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/lage-och-rorelseenergi/index.html](../fy1/kapitel-5/lage-och-rorelseenergi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/repetition-arbete-och-energi/index.html](../fy1/kapitel-5/repetition-arbete-och-energi/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html](../fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/index.html](../fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 6 | [fy1/kapitel-5/rorelsemangd-och-impuls/index.html](../fy1/kapitel-5/rorelsemangd-och-impuls/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 7 | [fy1/kapitel-6/arkimedes-princip/index.html](../fy1/kapitel-6/arkimedes-princip/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 7 | [fy1/kapitel-6/extra-tryck-och-gaser/index.html](../fy1/kapitel-6/extra-tryck-och-gaser/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 7 | [fy1/kapitel-6/ideala-gaslagen/index.html](../fy1/kapitel-6/ideala-gaslagen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 7 | [fy1/kapitel-6/repetition-infor-veckokoll-tryck/index.html](../fy1/kapitel-6/repetition-infor-veckokoll-tryck/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 7 | [fy1/kapitel-6/tryck/index.html](../fy1/kapitel-6/tryck/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 8 | [fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html](../fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 8 | [fy1/kapitel-7/repetition-tryck-och-varme/index.html](../fy1/kapitel-7/repetition-tryck-och-varme/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 8 | [fy1/kapitel-7/smalta-och-stelna/index.html](../fy1/kapitel-7/smalta-och-stelna/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 8 | [fy1/kapitel-7/uppgifter-och-labbrapport/index.html](../fy1/kapitel-7/uppgifter-och-labbrapport/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 8 | [fy1/kapitel-7/varme-och-temperatur/index.html](../fy1/kapitel-7/varme-och-temperatur/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/coulombs-lag/index.html](../fy1/kapitel-8/coulombs-lag/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/effekt/index.html](../fy1/kapitel-8/effekt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/elektriska-falt/index.html](../fy1/kapitel-8/elektriska-falt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/elektriska-kretsar/index.html](../fy1/kapitel-8/elektriska-kretsar/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/potential/index.html](../fy1/kapitel-8/potential/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 9 | [fy1/kapitel-8/serie-parallell/index.html](../fy1/kapitel-8/serie-parallell/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/aktivitet-och-halveringstid/index.html](../fy1/kapitel-9/aktivitet-och-halveringstid/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/elektromagnetisk-stralning/index.html](../fy1/kapitel-9/elektromagnetisk-stralning/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/fusion-och-fission/index.html](../fy1/kapitel-9/fusion-och-fission/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/isotoper-och-nuklider/index.html](../fy1/kapitel-9/isotoper-och-nuklider/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/karnreaktioner/index.html](../fy1/kapitel-9/karnreaktioner/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/medicinska-metoder/index.html](../fy1/kapitel-9/medicinska-metoder/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/standardmodellen/index.html](../fy1/kapitel-9/standardmodellen/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/straldoser/index.html](../fy1/kapitel-9/straldoser/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 10 | [fy1/kapitel-9/stralning-moter-materia/index.html](../fy1/kapitel-9/stralning-moter-materia/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
+| 11 | [mato1c/kapitel-1/absolutbelopp/index.html](../mato1c/kapitel-1/absolutbelopp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/ekvationer-och-faktorisering/index.html](../mato1c/kapitel-1/ekvationer-och-faktorisering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html](../mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/ekvationer/index.html](../mato1c/kapitel-1/ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/forkorta-rationella-uttryck/index.html](../mato1c/kapitel-1/forkorta-rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/funktioner/index.html](../mato1c/kapitel-1/funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/gransvarde/index.html](../mato1c/kapitel-1/gransvarde/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/introduktion/index.html](../mato1c/kapitel-1/introduktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/kontinuerliga-funktioner/index.html](../mato1c/kapitel-1/kontinuerliga-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html](../mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/polynom-och-rakneregler/index.html](../mato1c/kapitel-1/polynom-och-rakneregler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/polynomfunktioner/index.html](../mato1c/kapitel-1/polynomfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/rationella-uttryck/index.html](../mato1c/kapitel-1/rationella-uttryck/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/repetition-infor-provet/index.html](../mato1c/kapitel-1/repetition-infor-provet/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 11 | [mato1c/kapitel-1/tangent-och-sekant/index.html](../mato1c/kapitel-1/tangent-och-sekant/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/andringskvoter/index.html](../mato1c/kapitel-2/andringskvoter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/begreppet-derivata/index.html](../mato1c/kapitel-2/begreppet-derivata/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/derivatans-definition/index.html](../mato1c/kapitel-2/derivatans-definition/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/deriveringsregler/index.html](../mato1c/kapitel-2/deriveringsregler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html](../mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/mer-om-polynom/index.html](../mato1c/kapitel-2/mer-om-polynom/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/numerisk-derivering/index.html](../mato1c/kapitel-2/numerisk-derivering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/potensfunktioner/index.html](../mato1c/kapitel-2/potensfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/tangenter-och-derivata/index.html](../mato1c/kapitel-2/tangenter-och-derivata/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/tillampningar/index.html](../mato1c/kapitel-2/tillampningar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/andraderivatan/index.html](../mato1c/kapitel-3/andraderivatan/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html](../mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/blandade-problem/index.html](../mato1c/kapitel-3/blandade-problem/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/deriverbarhet/index.html](../mato1c/kapitel-3/deriverbarhet/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html](../mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html](../mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html](../mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html](../mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/integraler-och-area/index.html](../mato1c/kapitel-3/integraler-och-area/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/mer-om-integraler/index.html](../mato1c/kapitel-3/mer-om-integraler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html](../mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html](../mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/primitiva-funktioner/index.html](../mato1c/kapitel-3/primitiva-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/storsta-och-minsta-varde/index.html](../mato1c/kapitel-3/storsta-och-minsta-varde/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/tillampningar-av-integraler/index.html](../mato1c/kapitel-3/tillampningar-av-integraler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 13 | [mato1c/kapitel-3/vaxande-och-avtagande/index.html](../mato1c/kapitel-3/vaxande-och-avtagande/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/areasatsen/index.html](../mato1c/kapitel-4/areasatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/cosinussatsen/index.html](../mato1c/kapitel-4/cosinussatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/enhetscirkeln/index.html](../mato1c/kapitel-4/enhetscirkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/exakta-trigonometriska-varden/index.html](../mato1c/kapitel-4/exakta-trigonometriska-varden/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/ratvinkliga-trianglar/index.html](../mato1c/kapitel-4/ratvinkliga-trianglar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/sinussatsen/index.html](../mato1c/kapitel-4/sinussatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/sinussatsens-tva-fall/index.html](../mato1c/kapitel-4/sinussatsens-tva-fall/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/tillampningar-och-problemlosning/index.html](../mato1c/kapitel-4/tillampningar-och-problemlosning/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/trigonometriska-ekvationer/index.html](../mato1c/kapitel-4/trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/additions-och-subtraktionsformler/index.html](../ma4/kapitel-1/additions-och-subtraktionsformler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/ekvationer-och-formler/index.html](../ma4/kapitel-1/ekvationer-och-formler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/enhetscirkeln-symmetrier/index.html](../ma4/kapitel-1/enhetscirkeln-symmetrier/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/enhetscirkeln/index.html](../ma4/kapitel-1/enhetscirkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html](../ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/forskjutna-kurvor/index.html](../ma4/kapitel-1/forskjutna-kurvor/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html](../ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html](../ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html](../ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/tangensfunktioner/index.html](../ma4/kapitel-1/tangensfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/trigonometri-och-trianglar/index.html](../ma4/kapitel-1/trigonometri-och-trianglar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html](../ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/trigonometriska-ekvationer/index.html](../ma4/kapitel-1/trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/trigonometriska-ettan/index.html](../ma4/kapitel-1/trigonometriska-ettan/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 15 | [ma4/kapitel-1/trigonometriska-modeller/index.html](../ma4/kapitel-1/trigonometriska-modeller/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/asymptoter/index.html](../ma4/kapitel-2/asymptoter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html](../ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html](../ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/derivator-och-grafer/index.html](../ma4/kapitel-2/derivator-och-grafer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/derivator-och-tillampningar/index.html](../ma4/kapitel-2/derivator-och-tillampningar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/deriveringsregler-repetition/index.html](../ma4/kapitel-2/deriveringsregler-repetition/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/kedjeregeln/index.html](../ma4/kapitel-2/kedjeregeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/kvotregeln/index.html](../ma4/kapitel-2/kvotregeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html](../ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/produktregeln/index.html](../ma4/kapitel-2/produktregeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html](../ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 16 | [ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html](../ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/area-under-x-axeln/index.html](../ma4/kapitel-3/area-under-x-axeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/arean-mellan-tva-kurvor/index.html](../ma4/kapitel-3/arean-mellan-tva-kurvor/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/integralberakningar/index.html](../ma4/kapitel-3/integralberakningar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/integraler-och-storheter/index.html](../ma4/kapitel-3/integraler-och-storheter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/primitiva-funktioner/index.html](../ma4/kapitel-3/primitiva-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/rotationsvolymer/index.html](../ma4/kapitel-3/rotationsvolymer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 17 | [ma4/kapitel-3/sannolikhetsfordelning/index.html](../ma4/kapitel-3/sannolikhetsfordelning/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/andragradsekvationer/index.html](../ma4/kapitel-4/andragradsekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/de-moivre/index.html](../ma4/kapitel-4/de-moivre/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/ekvationen-zn-a/index.html](../ma4/kapitel-4/ekvationen-zn-a/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/enhetscirkeln/index.html](../ma4/kapitel-4/enhetscirkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/eulers-formel/index.html](../ma4/kapitel-4/eulers-formel/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/faktorsatsen/index.html](../ma4/kapitel-4/faktorsatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/hogre-grad/index.html](../ma4/kapitel-4/hogre-grad/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/komplexa-tal-och-i/index.html](../ma4/kapitel-4/komplexa-tal-och-i/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/komplexa-tal-som-vektorer/index.html](../ma4/kapitel-4/komplexa-tal-som-vektorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/konjugat-och-absolutbelopp/index.html](../ma4/kapitel-4/konjugat-och-absolutbelopp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/multiplicera-dividera-med-i/index.html](../ma4/kapitel-4/multiplicera-dividera-med-i/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/multiplikation-division-komplexa/index.html](../ma4/kapitel-4/multiplikation-division-komplexa/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/polar-form/index.html](../ma4/kapitel-4/polar-form/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/polar-multiplikation-division/index.html](../ma4/kapitel-4/polar-multiplikation-division/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 18 | [ma4/kapitel-4/polynomdivision/index.html](../ma4/kapitel-4/polynomdivision/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/binomialsatsen/index.html](../ma5/kapitel-1/binomialsatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/introduktion/index.html](../ma5/kapitel-1/introduktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/kombinationer/index.html](../ma5/kapitel-1/kombinationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html](../ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/mangder-grundbegrepp/index.html](../ma5/kapitel-1/mangder-grundbegrepp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/mangdoperatorer/index.html](../ma5/kapitel-1/mangdoperatorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html](../ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/permutationer/index.html](../ma5/kapitel-1/permutationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/venndiagram/index.html](../ma5/kapitel-1/venndiagram/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/bevis/direkta/index.html](../ma5/kapitel-2/bevis/direkta/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/bevis/indirekta/index.html](../ma5/kapitel-2/bevis/indirekta/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/bevis/induktion/exempel/index.html](../ma5/kapitel-2/bevis/induktion/exempel/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/bevis/induktion/index.html](../ma5/kapitel-2/bevis/induktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/delbarhet-och-primtal/index.html](../ma5/kapitel-2/delbarhet-och-primtal/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html](../ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/kongruens-och-modulorakning/index.html](../ma5/kapitel-2/kongruens-och-modulorakning/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talfoljder/aritmetiska/index.html](../ma5/kapitel-2/talfoljder/aritmetiska/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talfoljder/geometriska/index.html](../ma5/kapitel-2/talfoljder/geometriska/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talfoljder/inledning/index.html](../ma5/kapitel-2/talfoljder/inledning/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talfoljder/rekursionsformler/index.html](../ma5/kapitel-2/talfoljder/rekursionsformler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talfoljder/tillampningar/index.html](../ma5/kapitel-2/talfoljder/tillampningar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 20 | [ma5/kapitel-2/talsystem-med-olika-baser/index.html](../ma5/kapitel-2/talsystem-med-olika-baser/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-3/implicit-derivering/index.html](../ma5/kapitel-3/implicit-derivering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-3/partiell-integration/index.html](../ma5/kapitel-3/partiell-integration/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-3/repetition/index.html](../ma5/kapitel-3/repetition/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-3/substitution/index.html](../ma5/kapitel-3/substitution/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/homogena-andra-ordningen/index.html](../ma5/kapitel-4/homogena-andra-ordningen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/homogena-forsta-ordningen/index.html](../ma5/kapitel-4/homogena-forsta-ordningen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/inhomogena-andra-ordningen/index.html](../ma5/kapitel-4/inhomogena-andra-ordningen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/inhomogena-forsta-ordningen/index.html](../ma5/kapitel-4/inhomogena-forsta-ordningen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/primitiva-funktioner/index.html](../ma5/kapitel-4/primitiva-funktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 21 | [ma5/kapitel-4/verifiering/index.html](../ma5/kapitel-4/verifiering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 22 | [fy2/kapitel-5/grupparbete/index.html](../fy2/kapitel-5/grupparbete/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| Extra | [fy2/kapitel-2/grundton-overtoner-klang/index.html](../fy2/kapitel-2/grundton-overtoner-klang/index.html) | Ej | Ej | Ej | Kontrollera sidtyp/omfattning |
+| Extra | [ma4/kombinera-metoder/index.html](../ma4/kombinera-metoder/index.html) | Ej | Ej | Ej | Kontrollera sidtyp/omfattning |
+
+## Kontrollregler
+
+Ingen rad ändras till PASS enbart därför att en gemensam fil laddas. Ange exakt commit, körning, testade vyer, visuellt belägg, eventuella begränsningar och livekontroll. Fysisk Spotlight 2-provning hos läraren är ännu ej gjord. MathML-status underhålls i MathML-journalen, aldrig genom att skriva över den här.

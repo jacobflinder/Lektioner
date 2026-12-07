@@ -285,3 +285,8 @@ Avsluta rapporten med:
 **Fy1 – Serie- och parallellkoppling:** Korrekt beräkning räckte inte när spänningsfall och strömmar saknade synlig koppling till rätt resistor/nod, och när ersättningskretsens relation till originalet inte framgick. Ett tekniskt test kunde dessutom missa att vita batteribakgrunder dolde de faktiska ledningsanslutningarna. Därför granskas **topologi, verklig synlighet, varje förekomst och elevirrelevanta källfilnamn**.
 
 **Samlad slutsats:** **Förekomst ≠ begriplighet. Korrekt tal ≠ korrekt bild. Grön CI ≠ verifierat elevlärande.** När de tekniska och didaktiska kraven är uppfyllda och publiceringen verifierad får lektionen status `klar för användargranskning`; klassrumsprövning och lärarens uttryckliga återkoppling redovisas separat.
+
+
+## Tillägg 2026-12-07 – pedagogiskt fokusläge
+
+Samtliga fem kurser: [bindande funktions- och QA-krav](fokuslage-kravspecifikation.md), [separat status per lektion](fokuslage-register.md). Text/MathML och grafik omfattas utan ändring av bakgrunder, storlek eller geometri. Interaktion, facit och dold återkoppling får inte påverkas. Ingen förenkling av tidigare figur- och interaktionskrav.
