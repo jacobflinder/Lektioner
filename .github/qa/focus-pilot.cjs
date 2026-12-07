@@ -38,6 +38,13 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
     if(persistence){await button(page,'pf-toggle');await closePanel(page)}
     const before=await geometry(page),hiddenBefore=await hiddenState(page);
     assert.ok(before.length,path+' visible content');
+    const dock=await page.evaluate(()=>{
+      const ui=document.querySelector('#pf-ui'),h=document.querySelector('#pf-handle');
+      const slide=[...document.querySelectorAll('.slide')].find(e=>e.getClientRects().length&&!e.hidden&&getComputedStyle(e).display!=='none');
+      const a=h.getBoundingClientRect(),b=slide.getBoundingClientRect();
+      return {failed:ui.hasAttribute('data-pf-dock-failed'),overlap:a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top,visible:a.width>0&&a.height>0};
+    });
+    assert.ok(dock.visible&&!dock.failed&&!dock.overlap,'focus handle cannot cover any lesson content: '+JSON.stringify(dock));
     await button(page,'pf-toggle');await button(page,'pf-default');await closePanel(page);
     assert.equal(await page.locator('html').getAttribute('data-pf-enabled'),'true');
     assert.equal(await page.locator('#pf-range').inputValue(),'20');
