@@ -45,9 +45,9 @@
       model.querySelector('#lab-graph-dot').setAttribute('cx',x);
       model.querySelector('#lab-graph-dot').setAttribute('cy',y);
       model.querySelector('#lab-graph-marker').setAttribute('d',`M${x} 194V${y}H55`);
-      model.querySelector('#lab-point-label').textContent = `${decimal(t)} s`;
+      model.querySelector('#lab-point-label').innerHTML = window.Fy1Force.energyMath.text(`${decimal(t)} s`);
       point.setAttribute('aria-valuetext',`${decimal(t)} sekunder`);
-      model.querySelector('output').textContent = `Avläst hastighet ${new Intl.NumberFormat('sv-SE',{maximumFractionDigits:3}).format(value)} m/s.`;
+      model.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(`Avläst hastighet ${new Intl.NumberFormat('sv-SE',{maximumFractionDigits:3}).format(value)} m/s.`);
     }
     point.addEventListener('input',updateSample);
     model.closest('.slide').addEventListener('lesson:reset',()=>{point.value='0'; updateSample();}); updateSample();
@@ -64,7 +64,7 @@
       sim.querySelector('#lab-collision-after').toggleAttribute('hidden',!(shown||explored));
       button.setAttribute('aria-expanded',shown);
       button.textContent = shown ? 'Dölj sluthastigheterna' : 'Kontrollera sluthastigheterna';
-      sim.querySelector('output').textContent = shown ? `A ${decimal(a)} m/s. B ${decimal(b)} m/s.` : '';
+      sim.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? `A ${decimal(a)} m/s. B ${decimal(b)} m/s.` : '');
     }
     type.addEventListener('change',()=>{explored=true;updateSimulation(false);});
     button.addEventListener('click',()=>updateSimulation(button.getAttribute('aria-expanded') === 'false'));

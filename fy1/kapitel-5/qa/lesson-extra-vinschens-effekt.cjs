@@ -15,14 +15,14 @@ lesson({
     assert.equal(await model.locator('output').innerText(),'');
     const lowY = Number(await model.locator('#winch-load').getAttribute('y'));
     await show.click();
-    assert.match(await model.locator('output').innerText(),/6,55 s.*392,8 J.*785,6 J/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['6,55s','392,8J','785,6J']);
     await eta.fill('75');
     assert(await bars.isVisible());
     assert.equal(await model.locator('output').innerText(),'');
     assert(Math.abs(Number(await model.locator('#winch-other').getAttribute('width'))-30)<1e-8);
     assert(Number(await model.locator('#winch-load').getAttribute('y')) < lowY);
     await show.click();
-    assert.match(await model.locator('output').innerText(),/4,36 s.*392,8 J.*523,73 J/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['4,36s','392,8J','523,73J']);
     await shot('samma-lyft-hogre-verkningsgrad');
     await page.locator('#reset').click();
     assert.equal(await eta.inputValue(),'50');

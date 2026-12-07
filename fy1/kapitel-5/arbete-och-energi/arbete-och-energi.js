@@ -70,12 +70,12 @@
       endpoint('vertical',ox,y,sin!==0);
       get('projection').setAttribute('d',degrees===0||degrees===90?'':'M'+ox+' '+y+'H'+x+'V'+oy);
       get('angle').setAttribute('d',degrees===0?'':'M'+(ox+26)+' '+oy+'A26 26 0 0 0 '+(ox+26*cos)+' '+(oy-26*sin));
-      get('force-label').setAttribute('x',x+8);get('force-label').setAttribute('y',Math.max(28,y-8));
-      get('angle-label').setAttribute('x',ox+38*Math.cos(rad/2));get('angle-label').setAttribute('y',oy-38*Math.sin(rad/2)-5);
+      window.Fy1Force.moveLabel(get('force-label'),x+8,Math.max(28,y-8));
+      window.Fy1Force.moveLabel(get('angle-label'),ox+38*Math.cos(rad/2),oy-38*Math.sin(rad/2)-5);
       get('bar-x').setAttribute('width',205*cos);
       get('bar-y').setAttribute('width',205*sin);
       get('bar-work').setAttribute('width',205*cos);
-      get('angle-value').textContent=degrees+'°';input.setAttribute('aria-valuetext',degrees+' grader');
+      get('angle-value').innerHTML = window.Fy1Force.energyMath.text(degrees+'°');input.setAttribute('aria-valuetext',degrees+' grader');
       button.setAttribute('aria-expanded',shown);
       button.textContent=shown?'Dölj beräkningen':'Visa beräkningen';
 
@@ -112,9 +112,7 @@
       area.toggleAttribute('hidden',!shown);
       button.textContent = shown ? 'Dölj arean och arbetet' : 'Visa arean och arbetet';
       button.setAttribute('aria-expanded',shown);
-      output.textContent = !shown ? '' : constant
-        ? 'Rektangel. 0,15 m · 15 N = 2,25 J.'
-        : 'Triangel. 0,15 m · 15 N / 2 = 1,125 J.';
+      output.innerHTML = !shown ? '' : window.Fy1Force.energyMath.text(constant ? 'Rektangel. 0,15 m · 15 N = 2,25 J.' : 'Triangel. 0,15 m · 15 N / 2 = 1,125 J.');
     }
 
     select.addEventListener('change',()=>{shown=false;update();});

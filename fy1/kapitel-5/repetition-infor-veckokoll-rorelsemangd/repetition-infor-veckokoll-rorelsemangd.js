@@ -29,7 +29,7 @@
       marker.toggleAttribute('hidden',!(shown||explored));
       button.setAttribute('aria-expanded',shown);
       button.textContent = shown ? 'Dölj rörelsemängden efter' : 'Visa rörelsemängden efter';
-      panel.querySelector('output').textContent = shown ? `4 − ${shift} = ${decimal(final)} kg·m/s. Rörelsen går åt ${final===0?'inte alls':final<0?'vänster':'höger'}.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? `4 − ${shift} = ${decimal(final)} kg·m/s. Rörelsen går åt ${final===0?'inte alls':final<0?'vänster':'höger'}.` : '');
     }
     select.addEventListener('change',()=>{explored=true;update(false);});
     button.addEventListener('click',()=>update(button.getAttribute('aria-expanded') === 'false'));

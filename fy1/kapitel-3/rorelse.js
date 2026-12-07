@@ -10,6 +10,8 @@
   const inline = content => `<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>${content}</mrow></math>`;
   const number = value => Number(value)<0 ? '<mo>−</mo>'+n(decimal(Math.abs(value))) : n(decimal(value));
   const graphLabels = {
+    'P (W)': content.v('P')+content.o('(')+u('W')+content.o(')'),
+    't (h)': content.v('t')+content.o('(')+u('h')+content.o(')'),
     'F (N)': content.v('F')+content.o('(')+u('N')+content.o(')'),
     'Δl (cm)': content.v('Δ')+content.v('l')+content.o('(')+u('cm')+content.o(')'),
     'Fₛ (N)': content.sub(content.v('F'),'s')+content.o('(')+u('N')+content.o(')'),

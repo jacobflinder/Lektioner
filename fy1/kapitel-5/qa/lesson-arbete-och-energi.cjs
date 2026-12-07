@@ -49,13 +49,13 @@ lesson({
     assert(await area.isHidden());
     await show.click();
     const triangle=await area.getAttribute('points');
-    assert.match(await model.locator('output').innerText(),/Triangel.*1,125 J/);
+    assert.match(await model.locator('output').innerText(),/Triangel/); assert((await model.locator('output math').last().textContent()).endsWith('=1,125J'));
     await shot('fjadermedkraft-och-area');
     await model.getByRole('combobox').selectOption('constant');
     assert(await area.isHidden());
     await show.click();
     assert.notEqual(await area.getAttribute('points'),triangle);
-    assert.match(await model.locator('output').innerText(),/Rektangel.*2,25 J/);
+    assert.match(await model.locator('output').innerText(),/Rektangel/); assert((await model.locator('output math').last().textContent()).endsWith('=2,25J'));
     await page.locator('#reset').click();
     assert(await area.isHidden());
     await go(8);

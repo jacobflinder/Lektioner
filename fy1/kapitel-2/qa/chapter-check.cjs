@@ -46,6 +46,11 @@ function lesson({
           assert.equal(await page.locator('#jump option').count(), pages);
 
           const slide = page.locator('.slide.active');
+          if(chapter==='kapitel-5'){
+            assert(await page.locator('.slide math').count()>0,slug+' MathML saknas');
+            assert.equal(await page.locator('.slide math mn > *, .slide math mi > *, .slide math mo > *, .slide math mtext > *').count(),0,slug+' ogiltigt nästlade token-element');
+            assert.equal(await page.locator('.slide sub, .slide sup').count(),0,slug+' gammal HTML-indexnotation');
+          }
           const startGoals = await slide.locator('.opening-goals li').allTextContents();
           assert.equal(startGoals.length, 3);
           if (chapter !== 'kapitel-2') {

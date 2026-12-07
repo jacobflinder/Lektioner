@@ -33,7 +33,7 @@
     let selected = '';
     function update() {
       const dt = Number(slider.value);
-      panel.querySelector('#rep-lamp-hours').textContent = `${dt} h`;
+      panel.querySelector('#rep-lamp-hours').innerHTML = window.Fy1Force.energyMath.text(`${dt} h`);
       slider.setAttribute('aria-valuetext',`${dt} timmar`);
       for (const [lamp, watts] of [['a',8],['b',20]]) {
         panel.querySelector(`#lamp-${lamp}-line`).setAttribute('points',schedule.poly([[0,watts],[dt,watts]]));
@@ -42,7 +42,7 @@
         area.toggleAttribute('hidden',selected !== lamp);
       }
       for (const button of buttons) button.setAttribute('aria-pressed',selected === button.dataset.lamp);
-      panel.querySelector('output').textContent = selected ? `A använder ${8*dt} Wh och B använder ${20*dt} Wh. B använder ${decimal(20/8)} gånger så mycket energi.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(selected ? `A använder ${8*dt} Wh och B använder ${20*dt} Wh. B använder ${decimal(20/8)} gånger så mycket energi.` : '');
     }
     slider.addEventListener('input',update);
     for (const button of buttons) button.addEventListener('click',()=>{
@@ -57,7 +57,7 @@
       parts.querySelector('#rep-parts-reveal').toggleAttribute('hidden',!shown);
       split.setAttribute('aria-expanded',shown);
       split.textContent = shown ? 'Dölj ljus och värme' : 'Visa ljus och värme';
-      parts.querySelector('output').textContent = shown ? 'A ger 4 W ljus och 4 W värme. B ger 4 W ljus och 16 W värme.' : '';
+      parts.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? 'A ger 4 W ljus och 4 W värme. B ger 4 W ljus och 16 W värme.' : '');
     }
     split.addEventListener('click',()=>updateSplit(split.getAttribute('aria-expanded') === 'false'));
     parts.closest('.slide').addEventListener('lesson:reset',()=>updateSplit(false));

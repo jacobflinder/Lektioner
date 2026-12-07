@@ -37,12 +37,12 @@
       endpoint('vertical',ox,y,sin!==0);
       get('projection').setAttribute('d',degrees===0||degrees===90?'':'M'+ox+' '+y+'H'+x+'V'+oy);
       get('angle').setAttribute('d',degrees===0?'':'M'+(ox+26)+' '+oy+'A26 26 0 0 0 '+(ox+26*cos)+' '+(oy-26*sin));
-      get('force-label').setAttribute('x',x+8);get('force-label').setAttribute('y',Math.max(28,y-8));
-      get('angle-label').setAttribute('x',ox+38*Math.cos(rad/2));get('angle-label').setAttribute('y',oy-38*Math.sin(rad/2)-5);
+      window.Fy1Force.moveLabel(get('force-label'),x+8,Math.max(28,y-8));
+      window.Fy1Force.moveLabel(get('angle-label'),ox+38*Math.cos(rad/2),oy-38*Math.sin(rad/2)-5);
       get('bar-x').setAttribute('width',205*cos);
       get('bar-y').setAttribute('width',205*sin);
       get('bar-work').setAttribute('width',205*cos);
-      get('angle-value').textContent=degrees+'°';input.setAttribute('aria-valuetext',degrees+' grader');
+      get('angle-value').innerHTML = window.Fy1Force.energyMath.text(degrees+'°');input.setAttribute('aria-valuetext',degrees+' grader');
       button.setAttribute('aria-expanded',shown);
       button.textContent=shown?'Dölj beräkningen':'Visa beräkningen';
 
@@ -71,7 +71,7 @@
       springPanel.querySelector('#review-spring-area').toggleAttribute('hidden', !visible);
       shade.setAttribute('aria-expanded', visible);
       shade.textContent = visible ? 'Dölj arean' : 'Markera arean';
-      springPanel.querySelector('output').textContent = visible ? 'W = 0,20 m · 16 N / 2 = 1,6 J.' : '';
+      springPanel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(visible ? 'W = 0,20 m · 16 N / 2 = 1,6 J.' : '');
     }
     shade.addEventListener('click', () => updateArea(shade.getAttribute('aria-expanded') === 'false'));
     springPanel.closest('.slide').addEventListener('lesson:reset', () => updateArea(false));

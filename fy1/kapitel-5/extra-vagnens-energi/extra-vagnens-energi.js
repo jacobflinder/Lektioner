@@ -50,7 +50,7 @@
       area.toggleAttribute('hidden',!(revealed||workExplored));
       show.setAttribute('aria-expanded',revealed);
       show.textContent = revealed ? 'Dölj arbetsvärdet' : 'Kontrollera arbetet';
-      panel.querySelector('output').textContent = revealed ? `Arbete ${decimal(4*force/2)} J. Under A–B ökar rörelseenergin lika mycket.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(revealed ? `Arbete ${decimal(4*force/2)} J. Under A–B ökar rörelseenergin lika mycket.` : '');
     }
     peak.addEventListener('change',()=>{workExplored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));
@@ -69,7 +69,7 @@
       hill.querySelector('#cart-turn-point').toggleAttribute('hidden',!(visible||hillExplored));
       reveal.setAttribute('aria-expanded',visible);
       reveal.textContent = visible ? 'Dölj vändhöjd och fart' : 'Kontrollera vändhöjd och fart';
-      hill.querySelector('output').textContent = visible ? `Fart vid B ${decimal(Math.sqrt(work))} m/s. Vändhöjd ${decimal(height)} m.` : '';
+      hill.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(visible ? `Fart vid B ${decimal(Math.sqrt(work))} m/s. Vändhöjd ${decimal(height)} m.` : '');
     }
     choice.addEventListener('change',()=>{hillExplored=true;updateHill(false);});
     reveal.addEventListener('click',()=>updateHill(reveal.getAttribute('aria-expanded') === 'false'));

@@ -35,7 +35,7 @@
       area.toggleAttribute('hidden',!shown);
       show.setAttribute('aria-expanded',shown);
       show.textContent = shown ? 'Dölj impulsen' : 'Visa impulsen';
-      panel.querySelector('output').textContent = shown ? `${decimal(force)} N · ${decimal(dt)} s = 1,2 Ns.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? `${decimal(force)} N · ${decimal(dt)} s = 1,2 Ns.` : '');
     }
     select.addEventListener('change',()=>update(false));
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));

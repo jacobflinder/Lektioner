@@ -39,15 +39,15 @@
       const y = 150-88*Math.min(elapsed/duration,1);
       panel.querySelector('#winch-cable').setAttribute('d',`M118 55V${y}`);
       panel.querySelector('#winch-load').setAttribute('y',y);
-      panel.querySelector('#winch-eta-value').textContent = `${percent} %`;
-      panel.querySelector('#winch-time-value').textContent = `${decimal(elapsed)} s`;
+      panel.querySelector('#winch-eta-value').innerHTML = window.Fy1Force.energyMath.text(`${percent} %`);
+      panel.querySelector('#winch-time-value').innerHTML = window.Fy1Force.energyMath.text(`${decimal(elapsed)} s`);
       efficiency.setAttribute('aria-valuetext', `${percent} procent`);
       time.setAttribute('aria-valuetext', `${decimal(elapsed)} sekunder`);
       panel.querySelector('#winch-other').setAttribute('width',90*(1/ratio-1));
       panel.querySelector('#winch-energy-bars').toggleAttribute('hidden',!(revealed||explored));
       button.setAttribute('aria-expanded',revealed);
       button.textContent = revealed ? 'Dölj tiden och energin' : 'Visa tiden och energin';
-      panel.querySelector('output').textContent = revealed ? `Hela lyftet tar ${decimal(duration)} s. Nyttig energi ${decimal(energy)} J av ${decimal(totalEnergy)} J tillförd.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(revealed ? `Hela lyftet tar ${decimal(duration)} s. Nyttig energi ${decimal(energy)} J av ${decimal(totalEnergy)} J tillförd.` : '');
     }
     efficiency.addEventListener('input',()=>{explored=true;update(false);});
     time.addEventListener('input',()=>{explored=true;update(false);});

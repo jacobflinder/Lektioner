@@ -7,8 +7,10 @@ const vm=require('node:vm');
 const syncfs=require('node:fs');
 const scope={window:{Fy1Motion:{n:x=>String(x),v:x=>String(x),u:x=>String(x),o:x=>String(x),f:(a,b)=>a+'/'+b,sub:(a,b)=>a+b,p:(a,b)=>a+b,quantity:(a,b)=>a+b,inline:x=>x,publish:lesson=>lesson}}};
 vm.runInNewContext(syncfs.readFileSync(path.join(__dirname,'../kraftdiagram.js'),'utf8'),scope);
-const later={chapter:'Kapitel 5 · Energi och rörelsemängd',start:{body:'Oförändrad 50 N'}};
-assert.equal(scope.window.Fy1Force.publish(later),later);
+for(const chapter of ['Kapitel 6 · Tryck','Kapitel 7 · Värme']){
+ const later={chapter,start:{body:'Oförändrad 50 N'}};
+ assert.equal(scope.window.Fy1Force.publish(later),later);
+}
 const base=(process.env.FY1_BASE_URL||'http://127.0.0.1:8123').replace(/\/?$/,'/');
 const output=path.join(process.env.FY1_SCREENSHOTS||'fy1-qa-screenshots','kapitel-4-visa-fysik');
 const lessons=[

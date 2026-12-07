@@ -46,7 +46,7 @@ lesson({
     assert(await area.isHidden());
     await spring.getByRole('button',{name:'Markera arean'}).click();
     assert(await area.isVisible());
-    assert.match(await spring.locator('output').innerText(),/1,6 J/);
+    assert((await spring.locator('output math').last().textContent()).endsWith('=1,6J'));
     await shot('arbete-i-fjadergrafen');
     await go(7);
     assert.match(await slide.innerText(),/Fotografera hela din lösning på 510 a–b/);

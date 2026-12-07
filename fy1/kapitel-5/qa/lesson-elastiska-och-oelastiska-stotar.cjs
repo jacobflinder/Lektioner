@@ -10,14 +10,14 @@ lesson({
     const show = model.getByRole('button',{name:'Visa farten och energin efter stöten'});
     assert(await outcome.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/A [-−]1,67 m\/s. B [-−]1,67 m\/s.*37,5 J före och 4,17 J efter/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['−1,67ms','−1,67ms','−5kg·ms','37,5J','4,17J']);
     const inelasticBar = Number(await outcome.locator('#collision-ek-after').getAttribute('width'));
     await model.locator('#collision-kind').selectOption('bounce');
     assert(await outcome.isVisible());
     assert.equal(await model.locator('output').innerText(),'');
     assert(Math.abs(Number(await outcome.locator('#collision-ek-after').getAttribute('width'))-229)<1e-8,'elastic collision preserves kinetic energy');
     await show.click();
-    assert.match(await model.locator('output').innerText(),/37,5 J före och 37,5 J efter/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).slice(-2),['37,5J','37,5J']);
     assert(Number(await outcome.locator('#collision-ek-after').getAttribute('width')) > inelasticBar);
     if(page.viewportSize().width===1280){
       await page.evaluate(()=>window.scrollTo(0,0));
@@ -29,10 +29,10 @@ lesson({
     await shot('elastisk-stot');
     await model.locator('#collision-case').selectOption('equal');
     await show.click();
-    assert.match(await model.locator('output').innerText(),/A 0 m\/s. B 2 m\/s/);
+    assert.deepEqual((await model.locator('output math').allTextContents()).slice(0,2),['0ms','2ms']);
     await page.locator('#reset').click();
     assert(await outcome.isHidden());
     await go(8);
-    assert.match(await slide.innerText(),/504\. p före = p efter.*SOC-35682301/s);
+    assert.match(await slide.innerText(),/504\..*SOC-35682301/s);assert((await slide.locator('math').allTextContents()).includes('pföre=pefter'));
   }
 });

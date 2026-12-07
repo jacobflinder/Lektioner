@@ -162,8 +162,131 @@
       sync();
     }
   }
+
+  // Chapter 5 only: explicit reviewed equations, physical quantities and figure labels.
+  // Leave the chapter 4 formatter and all later chapters unchanged.
+  const energyMath=(()=>{
+    const W=v('W'), E=v('E'), P=v('P'), I=v('I'), speed=v('v'), t=v('t'), h=v('h'), k=v('k'), mom=v('p');
+    const Ep=sub(E,'p'), Ek=sub(E,'k'), Epi=i=>sub(E,'p,'+i), Eki=i=>sub(E,'k,'+i), vi=i=>sub(speed,i), hi=i=>sub(h,i);
+    const ds=o('Δ')+v('s'), dh=o('Δ')+h, dl=o('Δ')+v('l'), dE=o('Δ')+Ep, at=a+t;
+    const J=u('J'), Nm=u('Nm'), watt=u('W'), Ns=u('N')+u('s'), ps=kg+o('·')+motion.speed;
+    const eu={...units,'J':J,'MJ':u('MJ'),'kJ':u('kJ'),'W':watt,'kW':u('kW'),'Wh':u('Wh'),'kWh':u('kWh'),'h':u('h'),'Ns':Ns,'kg·m/s':ps,'km/h':f(u('km'),u('h')),'μs':u('μs'),'kr/kWh':f(u('kr'),u('kWh')),'kr':u('kr'),'fot':u('fot')};
+    const Q=(s,unit)=>unit==='°'||unit==='%'?num(s)+(unit==='%'?'<mspace width=".18em"/>':'')+o(unit):num(s)+'<mspace width=".24em"/>'+eu[unit];
+    const sq=x=>p(x,n(2)), par=x=>o('(')+x+o(')'), cos=x=>u('cos')+x, half=x=>f(x,n(2)), approx=(a,b)=>a+o('≈')+b, mgh=m+g+h, kinetic=half(m+sq(speed)), accelterm=half(a+sq(t)), deltaWork=Fs+ds;
+    const forms=[
+      ['W = FₛΔs = 10 N · 3,0 m = 30 Nm = 30 J',eq(W,deltaWork,mul(Q(10,'N'),Q('3,0','m')),Q(30,'Nm'),Q(30,'J'))],
+      ['ΔEₚ = mgΔh = 2,0 kg · 9,82 m/s² · 0,50 m ≈ 9,8 J',approx(eq(dE,m+g+dh,mul(Q('2,0','kg'),Q('9,82','m/s²'),Q('0,50','m'))),Q('9,8','J'))],
+      ['ΔEₚ = mgΔh = 2,0 · 9,82 · 0,50 J ≈ 9,8 J',approx(eq(dE,m+g+dh,mul(n('2,0'),n('9,82'),Q('0,50','J'))),Q('9,8','J'))],
+      ['Fₛ = F cos α = 30 N · cos 30° ≈ 26 N',approx(eq(Fs,F+cos(alpha),mul(Q(30,'N'),cos(Q(30,'°')))),Q(26,'N'))],
+      ['W = FₛΔs = 30 N · cos 30° · 5,0 m ≈ 130 Nm',approx(eq(W,deltaWork,mul(Q(30,'N'),cos(Q(30,'°')),Q('5,0','m'))),Q(130,'Nm'))],
+      ['kΔl = 100 N/m · 0,15 m = 15 N',eq(k+dl,mul(Q(100,'N/m'),Q('0,15','m')),Q(15,'N'))],
+      ['(0 + 15)/2 N = 7,5 N',eq(half(n(0)+o('+')+n(15))+N,Q('7,5','N'))],
+      ['W = 7,5 N · 0,15 m = 1,125 Nm',eq(W,mul(Q('7,5','N'),Q('0,15','m')),Q('1,125','Nm'))],
+      ['(0,15 m · 15 N)/2',half(mul(Q('0,15','m'),Q(15,'N')))],
+      ['W = mgΔh = mg(h₂ − h₁) = mgh₂ − mgh₁ = ΔEₚ','<mtable columnalign="left" rowspacing=".25em"><mtr><mtd><mrow>'+eq(W,m+g+dh,m+g+par(hi(2)+o('−')+hi(1)))+'</mrow></mtd></mtr><mtr><mtd><mrow>'+o('=')+eq(m+g+hi(2)+o('−')+m+g+hi(1),dE)+'</mrow></mtd></mtr></mtable>'],
+      ['1,50 m − 0,50 m = 1,00 m',eq(Q('1,50','m')+o('−')+Q('0,50','m'),Q('1,00','m'))],
+      ['W = 0,20 m · 16 N / 2 = 1,6 J',eq(W,half(mul(Q('0,20','m'),Q(16,'N'))),Q('1,6','J'))],
+      ['0,15 m · 15 N / 2 = 1,125 J',eq(half(mul(Q('0,15','m'),Q(15,'N'))),Q('1,125','J'))],
+      ['0,15 m · 15 N = 2,25 J',eq(mul(Q('0,15','m'),Q(15,'N')),Q('2,25','J'))],
+      ['Eₖ,2 = m(2v₁)²/2 = 2² · mv₁²/2 = 4Eₖ,1',eq(Eki(2),half(m+sq(par(n(2)+vi(1)))),mul(sq(n(2)),half(m+sq(vi(1)))),n(4)+Eki(1))],
+      ['Eₖ,1 = mv₁²/2',eq(Eki(1),half(m+sq(vi(1))))],
+      ['Eₖ = mv²/2 = (1 000 · 25²)/2 J = 312 500 J ≈ 0,31 MJ',approx(eq(Ek,kinetic,half(mul(n('1 000'),sq(n(25))))+J,Q('312 500','J')),Q('0,31','MJ'))],
+      ['W = ma²t²/2 = m(at)²/2 = mv²/2',eq(W,half(m+sq(a)+sq(t)),half(m+sq(par(at))),kinetic)],
+      ['W = m(at)²/2 = mv²/2',eq(W,half(m+sq(par(at))),kinetic)],
+      ['W = FₛΔs = ma · at²/2',eq(W,deltaWork,mul(m+a,accelterm))],
+      ['m(2v)²/2 = 4 · mv²/2',eq(half(m+sq(par(n(2)+speed))),mul(n(4),kinetic))],
+      ['Eₚ,1 + Eₖ,1 = Eₚ,2 + Eₖ,2',eq(Epi(1)+o('+')+Eki(1),Epi(2)+o('+')+Eki(2))],
+      ['v = (90/3,6) m/s = 25 m/s',eq(speed,f(n(90),n('3,6'))+motion.speed,Q(25,'m/s'))],
+      ['Δs = v₀t + at²/2',eq(ds,vi(0)+t+o('+')+accelterm)],
+      ['v = v₀ + at',eq(speed,vi(0)+o('+')+at)],['v₀ = 0',eq(vi(0),n(0))],
+      ['Δs = at²/2',eq(ds,accelterm)],['v = at',eq(speed,at)],['Fₛ = ma',eq(Fs,m+a)],
+      ['v₂ = 2v₁',eq(vi(2),n(2)+vi(1))],['v₁ = 0',eq(vi(1),n(0))],['h₂ = 0',eq(hi(2),n(0))],
+      ['Eₖ = mv²/2',eq(Ek,kinetic)],['mgh = mv²/2',eq(mgh,kinetic)],['Eₚ = mgh',eq(Ep,mgh)],['Eₚ + Eₖ',Ep+o('+')+Ek],
+      ['W = Fₛ Δs',eq(W,deltaWork)],['W = FₛΔs',eq(W,deltaWork)],['W = mgΔh',eq(W,m+g+dh)],['ΔEₚ = mgΔh',eq(dE,m+g+dh)],
+      ['1 Nm = 1 J',eq(Q(1,'Nm'),Q(1,'J'))],['Nm = J',eq(Nm,J)],['F = ma',eq(F,m+a)],
+      ['k = 100 N/m',eq(k,Q(100,'N/m'))],['g = 9,82 m/s²',eq(g,Q('9,82','m/s²'))],['Δs = 0',eq(ds,n(0))],['h = 0',eq(h,n(0))],
+      ['m = 1 000 kg',eq(m,Q('1 000','kg'))],['p före = p efter',eq(sub(mom,'före'),sub(mom,'efter'))],
+      ['p (kg·m/s)',mom+par(ps)],['√2','<msqrt>'+n(2)+'</msqrt>'],
+      ['Eₖ₁',Eki(1)],['Eₖ₂',Eki(2)],['Eₖ',Ek],['Eₚ',Ep],['Fₛ',Fs],['Fᵧ',Fy],
+      ['v₀',vi(0)],['v₁',vi(1)],['v₂',vi(2)],['h₁',hi(1)],['h₂',hi(2)],['Δs',ds],['Δh',dh],['Δl',dl]
+    ];
+    // Existing HTML subscript tags are converted before splitting visible text; existing MathML is protected.
+    function normalizeSub(s){
+      return s.replace(/<i>([A-Za-zα])<\/i><sub>([^<]+)<\/sub>/g,'$1<sub>$2</sub>').replace(/<i>([A-Za-zα]+)<\/i>/g,'$1')
+        .replace(/F<sub>s<\/sub>/g,'Fₛ').replace(/E<sub>p,([12])<\/sub>/g,'Eₚ,$1').replace(/E<sub>k,([12])<\/sub>/g,'Eₖ,$1')
+        .replace(/E<sub>p<\/sub>/g,'Eₚ').replace(/E<sub>k<\/sub>/g,'Eₖ')
+        .replace(/v<sub>([012])<\/sub>/g,(_,i)=>'v'+['₀','₁','₂'][+i]);
+    }
+    const amount=/((?<![\p{L}\d,])[-−+]?(?:\d{1,3}(?:[ \u202f\u00a0]\d{3})+|\d+)(?:,\d+)?)(?:–(\d+(?:,\d+)?))?\s?(kg·m\/s|kr\/kWh|m\/s²|m\/s|km\/h|N\/m|kWh|Wh|kW|MJ|kJ|Nm|Ns|μs|kN|kg|cm|fot|kr|J|W|N|m|g|s|h|°|%)(?![\p{L}\d])/gu;
+    function textMath(s,figure=false){
+      const held=[],stash=x=>{held.push(inline(x));return '\uE010'+(held.length-1)+'\uE011';};
+      s=s.replace(/^Eₖ₂ = ([-−]?\d+(?:,\d+)?) · Eₖ₁$/,(_,x)=>stash(eq(Eki(2),mul(num(x),Eki(1)))));
+      s=s.replace(/^4 − (\d+) = ([-−]?\d+(?:,\d+)?) kg·m\/s/,(_,x,y)=>stash(eq(n(4)+o('−')+n(x),Q(y.replace('-','−'),'kg·m/s'))));
+      s=s.replace(/^([-−]?\d+(?:,\d+)?) N · ([-−]?\d+(?:,\d+)?) s = 1,2 Ns/,(_,x,y)=>stash(eq(mul(Q(x,'N'),Q(y,'s')),Q('1,2','Ns'))));
+      for(const [literal,expression] of forms)s=s.replaceAll(literal,()=>stash(expression));
+      s=s.replace(amount,(_,x,y,unit)=>stash(y?num(x)+o('–')+Q(y,unit):Q(x.replace('-','−'),unit)));
+      s=s.replaceAll('kg·m/s',()=>stash(ps));
+      for(const [literal,expr] of [['slutfarten v',speed],['slutfart v',speed],['Slutfart v',speed],['Arbete W',W],['ungefär mg',m+g],['under den valda nollnivån är h',h],['nollnivån är h',h],['och at med',at],['att aΔt',a+o('Δ')+t],['fjäderkonstanten k',k],['i kg',kg],['i m/s',motion.speed]]){
+        if(!s.includes(literal))continue;
+        const word=literal.slice(literal.lastIndexOf(' ')+1);
+        s=s.replaceAll(literal,literal.slice(0,-word.length)+stash(expr));
+      }
+      if(figure){
+        const simple={'F':F,'α':alpha,'h':h,'E före':E,'E efter':E,'Eₖ före':Ek,'Eₖ efter':Ek};
+        if(simple[s])s=s.startsWith('E ')?stash(E)+s.slice(1):stash(simple[s]);
+        if(/^[−-]?\d+$/.test(s))s=stash(num(s.replace('-','−')));
+      }
+      return s.replace(/\uE010(\d+)\uE011/g,(_,i)=>held[+i]);
+    }
+    function label(x,y,s,opts={}){
+      const {id='',anchor='start',size=15,color='#173b48',width=0}=opts;
+      const formatted=textMath(s,true),hasFraction=formatted.includes('<mfrac>');
+      const w=width||Math.max(20,Math.min(190,s.length*size*.61+12)),height=hasFraction?36:Math.max(23,size*1.6),shift=anchor==='middle'?w/2:anchor==='end'?w:0,dy=hasFraction?Math.max(20,size*1.4):size+2;
+      return '<foreignObject data-force-math-label="" data-label-shift="'+shift+'" data-label-dy="'+dy+'"'+(id?' id="'+id+'"':'')+' x="'+(x-shift)+'" y="'+Math.max(0,y-dy)+'" width="'+w+'" height="'+height+'" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="color:'+color+';font:'+size+'px system-ui;text-align:'+(anchor==='middle'?'center':anchor==='end'?'right':'left')+';line-height:1.15;white-space:nowrap">'+formatted+'</div></foreignObject>';
+    }
+    function svg(s){
+      return s.replace(/<text\b([^>]*)>([^<]*)<\/text>/g,(all,attrs,content)=>{
+        const attr=key=>attrs.match(new RegExp('\\b'+key+'="([^"]*)"'))?.[1];
+        const id=attr('id')||'';
+        if(!textMath(content,true).includes('<math')&&!['comparison-speed-label','comparison-energy-label'].includes(id))return all;
+        return label(Number(attr('x')||0),Number(attr('y')||0),content,{id,anchor:attr('text-anchor')||'start',size:Number(attr('font-size')||15),color:attr('fill')||'#173b48',width:id==='comparison-energy-label'?180:id==='comparison-speed-label'?100:id==='collision-mass-b'?100:0});
+      });
+    }
+    function html(s){
+      if(!s)return s;
+      return s.split(/(<math\b[\s\S]*?<\/math>|<svg\b[\s\S]*?<\/svg>|<select\b[\s\S]*?<\/select>)/gi).map(part=>{
+        if(part.startsWith('<svg'))return svg(part);
+        if(part.startsWith('<math')||part.startsWith('<select'))return part;
+        return normalizeSub(part).split(/(<[^>]*>)/g).map(x=>x.startsWith('<')?x:textMath(x)).join('');
+      }).join('');
+    }
+    function set(node,value){
+      if(node.tagName.toLowerCase()==='foreignobject')node.querySelector('div').innerHTML=textMath(value,true);
+      else node.innerHTML=textMath(value);
+    }
+    function selects(){
+      for(const select of document.querySelectorAll('.chapter-model select')){
+        const values=Array.from(select.options).map(option=>({option,original:option.textContent,math:textMath(option.textContent)}));
+        if(!values.some(v=>v.math.includes('<math')))continue;
+        const out=document.createElement('span');out.className='energy-selected-value';out.setAttribute('aria-hidden','true');out.style.cssText='display:block;margin:.2rem 0;font-size:.95em';
+        select.insertAdjacentElement('afterend',out);
+        const sync=()=>{out.innerHTML=values[select.selectedIndex]?.math||'';};
+        for(const {option,original} of values)option.textContent=original.replace(/(?<=\d)\s*Ns\b/g,' newtonsekunder').replace(/(?<=\d)\s*N\b/g,' newton').replace(/(?<=\d)\s*m\b/g,' meter').replace(/(?<=\d)\s*s\b/g,' sekunder');
+        select.addEventListener('change',sync);select.closest('.slide')?.addEventListener('lesson:reset',sync);sync();
+      }
+    }
+    function publish(lesson){
+      const fmt=p=>({...p,body:html(p.body||''),...(p.side?{side:html(p.side)}:{}),...(p.steps?{steps:p.steps.map(html)}:{})});
+      motion.publish({...lesson,goals:lesson.goals.map(g=>({...g,text:html(g.text),check:html(g.check),answer:html(g.answer)})),
+        start:fmt(lesson.start),activity:lesson.activity.map(fmt),book:{...lesson.book,body:html(lesson.book.body),summary:lesson.book.summary.map(([i,s])=>[i,html(s)])},
+        connect(){lesson.connect?.();selects();}});
+    }
+    return {text:textMath,html,set,publish,Q};
+  })();
+
   function publishForce(lesson){
-    // Chapters 5–7 also consume Fy1Force; leave their content and publishing path untouched.
+    if(lesson.chapter==='Kapitel 5 · Energi och rörelsemängd')return energyMath.publish(lesson);
+    // Chapters 6–7 also consume Fy1Force; leave their content and publishing path untouched.
     if(lesson.chapter!=='Kapitel 4 · Kraft')return motion.publish(lesson);
     const fmt=p=>({...p,body:formatHTML(p.body||''),...(p.side?{side:formatHTML(p.side)}:{}),...(p.steps?{steps:p.steps.map(formatHTML)}:{})});
     motion.publish({...lesson,
@@ -175,5 +298,5 @@
     });
   }
 
-  window.Fy1Force = { ...window.Fy1Motion, diagram: forceDiagram, rect, publish:publishForce, labelSelector, moveLabel, setLabel, svgLabel };
+  window.Fy1Force = { ...window.Fy1Motion, diagram: forceDiagram, rect, publish:publishForce, labelSelector, moveLabel, setLabel, svgLabel, energyMath };
 })();
