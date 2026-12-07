@@ -6,6 +6,9 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const f=n=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1});
 const text=(x,y,raw,color='#294f60',size=18,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="650" text-anchor="'+anchor+'">'+esc(raw)+'</text>';
+const inlineMath=body=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+body+'</math>';
+const symbol=x=>'<mi>'+x+'</mi>',num=x=>'<mn>'+x+'</mn>',op=x=>'<mo>'+x+'</mo>',sub=(x,y)=>'<msub>'+symbol(x)+'<mtext>'+y+'</mtext></msub>';
+const mathLabel=(x,y,w,body,color='#294f60',size=18,anchor='start')=>'<foreignObject x="'+(anchor==='middle'?x-w/2:x)+'" y="'+(y-size*1.1)+'" width="'+w+'" height="'+(size*1.55)+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:'+size+'px;line-height:1.15;white-space:nowrap;color:'+color+';text-align:'+(anchor==='middle'?'center':'left')+'">'+body+'</div></foreignObject>';
 const line=(x,y,X,Y,color='#8aaab6',width=2,klass='')=>'<line class="'+klass+'" x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>';
 const arrow=(x,y,X,Y,color='#087e92',w=4,klass='')=>{
  const dx=X-x,dy=Y-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,head=Math.min(15,Math.max(8,l*.19));
@@ -64,9 +67,9 @@ function drawCompass(){
  text(cx,24,'N ↑','#325d6e',20,'middle')+text(cx,354,'S','#325d6e',19,'middle')+
  text(619,cy+6,'Ö','#325d6e',19)+text(70,cy+6,'V','#325d6e',19)+
  arrow(cx,cy,cx,cy-115,'#14829b',4,'earth-vector')+
- text(cx+16,cy-115,'Bh','#147f98',21);
+ mathLabel(cx+16,cy-115,65,inlineMath(sub('B','h')),'#147f98',21);
  if(br!==0)g+=arrow(cx,cy,cx+br*105,cy,'#ba734b',4,'coil-vector')+
- text(cx+br*60,cy+30,'Bsp','#b26d42',19,'middle');
+ mathLabel(cx+br*60,cy+30,70,inlineMath(sub('B','sp')),'#b26d42',19,'middle');
  g+=arrow(cx,cy,cx+ux*145,cy+uy*145,'#334c5a',5,'result-vector');
  const headX=cx+ux*85,headY=cy+uy*85,tailX=cx-ux*85,tailY=cy-uy*85;
  const px=-uy*15,py=ux*15;
@@ -74,7 +77,7 @@ function drawCompass(){
  '<path class="needle-south" d="M'+cx+' '+cy+' L'+(tailX+px)+' '+(tailY+py)+' L'+(tailX-px)+' '+(tailY-py)+' Z" fill="#fff" stroke="#385f6b" stroke-width="2"/>'+
  circle(cx,cy,6,'#274f5e')+text(492,45,'Röd = nordände','#b34d3b',17);
  renderSvg('demo-compass',g,{direction:compass.direction,ratio:compass.ratio,angleDeg:deg,northX:headX,northY:headY});
- $('demo-coil-ratio-out').textContent=f(compass.ratio);
+ $('demo-coil-ratio-out').innerHTML=inlineMath(num(f(compass.ratio)));
  $('demo-compass-text').textContent=compass.direction===0||compass.ratio===0?
  'Ingen spolfältskomponent i modellen. Röd kompassände pekar mot magnetisk nord (α = 0°).':
  'Spolfält '+(br>0?'österut':'västerut')+' och jordfält norrut ger en resultant '+f(Math.abs(deg))+
@@ -104,7 +107,7 @@ function drawInduction(){
   g+=arrow(magnet.motion==='in'?210:265,254,magnet.motion==='in'?315:160,254,'#25896e',4,'motion-vector');
   g+=text(275,285,magnet.motion==='in'?'rörelse →':'← rörelse','#198469',18,'middle');
   g+=arrow(induced>0?415:560,208,induced>0?560:415,208,'#c17443',5,'induced-vector')+
-  text(550,243,'Bind','#b06d46',19);
+  mathLabel(550,243,85,inlineMath(sub('B','ind')),'#b06d46',19);
  }else g+=text(260,274,'Magneten stilla','#23896e',19);
  g+=text(447,50,'SPOLE','#846b55',19)+text(40,35,'SCHEMATISKT – INTE MÄTNING','#59747f',16);
  renderSvg('demo-induction',g,{motion:magnet.motion,pole:magnet.pole,induced,fluxChange:delta*sign});
@@ -129,9 +132,9 @@ function drawRing(){
  text(228,62,'B yttre ↑','#0c7890',20)+text(259,253,'ledande ring','#9e6c49',20);
  if(delta!==0){
   g+=arrow(404,induced>0?214:96,404,induced>0?96:214,'#bd6b3e',5,'induced-ring-field')+
-  text(515,induced>0?115:229,'Bind '+(induced>0?'↑':'↓'),'#ad6942',19);
+  mathLabel(515,induced>0?115:229,125,inlineMath(sub('B','ind')+op(induced>0?'↑':'↓')),'#ad6942',19);
  }else g+=text(400,95,'Ingen inducerad ström','#ad6942',17);
- g+=text(34,35,'B_yttre väljs uppåt i skissen','#55737e',17);
+ g+=mathLabel(34,35,370,inlineMath(sub('B','yttre'))+' väljs uppåt i skissen','#55737e',17);
  renderSvg('demo-ring',g,{action:ring.action,induced});
  const messages={increase:'Yttre magnetiska flödet uppåt ÖKAR. Den inducerade ringströmmen skapar då ett fält NEDÅT som motverkar ökningen. Rörelse eller kraft beror på den verkliga uppställningen.',
  decrease:'Yttre magnetiska flödet uppåt MINSKAR. Den inducerade ringströmmen skapar ett fält UPPÅT som motverkar minskningen. Rörelse eller kraft beror på den verkliga uppställningen.',
@@ -147,7 +150,7 @@ function drawPipe(){
   '<rect x="324" y="127" width="49" height="46" rx="6" fill="#d34840"/>'+
   text(348,155,'N','#fff',21,'middle')+text(348,198,'S','#2b5263',21,'middle');
   for(const y of [97,238])g+='<ellipse cx="348" cy="'+y+'" rx="80" ry="22" fill="none" stroke="#b6784d" stroke-width="3" stroke-dasharray="9 6"/>';
-  g+=arrow(463,188,463,98,'#bf7341',5,'pipe-drag')+text(477,101,'F_broms ↑','#b46c3e',19);
+  g+=arrow(463,188,463,98,'#bf7341',5,'pipe-drag')+mathLabel(477,101,150,inlineMath(sub('F','broms')+op('↑')),'#b46c3e',19);
  }else{
   g+=circle(348,167,34,'#9baeb7','#496875',2)+text(348,176,'•','#fff',20,'middle');
  }
@@ -174,8 +177,8 @@ function drawVoltage(){
  arrow(81,277,81,38,'#748d9a',2,'voltage-axis')+
  line(80,164,615,164,'#8caeb8',1,'zero-voltage')+
  '<path class="voltage-trace" d="'+path+'" fill="none" stroke="#0b7c95" stroke-width="4.5" stroke-linejoin="round"/>'+
- text(19,38,'U','#365c69',21)+text(641,186,'t','#365c69',19)+
- text(92,143,'0','#627f8d',16)+
+ mathLabel(19,38,40,inlineMath(symbol('U')),'#365c69',21)+mathLabel(641,186,35,inlineMath(symbol('t')),'#365c69',19)+
+ mathLabel(92,143,35,inlineMath(num(0)),'#627f8d',16)+
  text(264,55,'inte mätdata','#995b42',21);
  renderSvg('demo-voltage',g,{sign:trace.sign,firstSign:-trace.sign,lastSign:trace.sign});
  $('demo-voltage-text').textContent='Den tänkta kopplingen ger först ett '+(trace.sign>0?'negativt':'positivt')+

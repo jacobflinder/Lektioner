@@ -109,6 +109,8 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
     test(almost(midx,345+Math.sin(expected*Math.PI/180)*85)&&almost(midy,202-Math.cos(expected*Math.PI/180)*85),
       'red north-end midpoint follows Btotal '+dir+','+r);
    }
+   test(await page.locator('#demo-coil-ratio-out math mn').count()===1,'native MathML compass ratio');
+   test(await page.locator('#demo-compass math msub').count()>0,'semantic field component index');
    const read=await page.locator('#demo-compass-text').innerText();
    test(read.includes((dir===0||r===0)?'nord':dir>0?'öster':'väster'),'compass compass interpretation '+dir+','+r);
   }
@@ -163,10 +165,10 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
   test((await page.locator('#demo-ring-text').innerText()).includes(sign<0?'NEDÅT':sign>0?'UPPÅT':'konstant'),'ring explanation physically consistent');
   if(sign){
    const nonOverlapping=await page.locator('#demo-ring svg, #demo-ring').last().evaluate(el=>{
-    const ls=[...el.querySelectorAll('text')],a=ls.find(t=>t.textContent.includes('ledande ring')),b=ls.find(t=>t.textContent.includes('Bind'));
-    if(!a||!b)return false;
-    const u=a.getBBox(),v=b.getBBox();
-    return u.x+u.width<v.x||v.x+v.width<u.x||u.y+u.height<v.y||v.y+v.height<u.y;
+    const a=[...el.querySelectorAll('text')].find(t=>t.textContent.includes('ledande ring')),b=[...el.querySelectorAll('foreignObject math')].find(t=>t.textContent.includes('Bind'));
+    if(!a||!b||!b.querySelector('msub'))return false;
+    const u=a.getBoundingClientRect(),v=b.getBoundingClientRect();
+    return u.right<v.left||v.right<u.left||u.bottom<v.top||v.bottom<u.top;
    });
    test(nonOverlapping,'ring and induced-vector labels do not overlap in SVG '+action);
   }
