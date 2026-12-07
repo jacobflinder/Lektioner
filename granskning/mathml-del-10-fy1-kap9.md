@@ -7,3 +7,5 @@ Arbetsgren qa/mathml-fy1-kap9-partikelfysik, PR #459. Inte publicerat eller slut
 - 9.2, 9.4–9.9: ej bearbetade i denna ändring. Ingen ny originalgranskning. Safari/WebKit i del 22.
 
 - 9.2 Elektromagnetisk strålning: råa symboler, konstanter, enheter, beräkningsexempel och lärarstöd konverterade. Vågmodellens fyra SVG-etiketter, reglagevärde och båda beräknade värden semantiska, oförändrade skalor och visningsknapp. 923:s befintliga val och återkoppling renderas semantiskt i lokal kod efter gemensamt skal, inte ny aktivitet. Gamla tester har kompletterats med faktiska symbolvärden, SVG-gränser, val före facit och samma beräkningsvärden. Visuell QA, regression och restinventering återstår.
+
+- 9.4 Kärnreaktioner: given massor, A/Z-balans, betasymboler, massdefekt, energiomvandling, elektronmassor, kedja och lärarstöd rättade i genererad elevdata. Dynamiska betaetiketter, alfalabel och bindningsdiagrammets A får MathML; composite msup och A−1-index strukturerade. Befintliga partikel-, geometri-, tänketids- och beräkningstester bevarade och utökade. Riktad/full QA och visuell kontroll återstår.
