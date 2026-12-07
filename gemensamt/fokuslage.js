@@ -101,42 +101,42 @@
   function dockHandle(){
     if(!ui||!current)return;
     const handle=get('pf-handle');
-    ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-dock-failed');
+    ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.removeAttribute('data-pf-dock-failed');
     const slideRect=current.getBoundingClientRect(),floating=handle.getBoundingClientRect();
     if(innerWidth>900&&floating.left>=slideRect.right+2)return;
-    // Search existing header/navigation whitespace using actual text rectangles,
-    // without modifying the positions or layout of any original page elements.
+    // Search all existing chrome above the slide, including whitespace beside the
+    // progress counter and the gap between navigation and content. Never move a lesson.
     const areas=[...document.querySelectorAll('header,.lesson-header,.header,nav')]
       .filter(e=>!e.closest(slideSelector)&&e.getClientRects().length)
-      .map(e=>({el:e,rect:e.getBoundingClientRect()}))
-      .filter(({rect})=>rect.width>=60&&rect.height>=36&&rect.bottom<=slideRect.top+2)
-      .sort((a,b)=>a.rect.top-b.rect.top);
+      .map(e=>e.getBoundingClientRect()).filter(r=>r.bottom<=slideRect.top+2);
     const w=56,h=36,pad=3;
     const overlaps=(a,b)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
+    const occupied=[];
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const n=walker.currentNode,p=n.parentElement;
+      if(!n.nodeValue.trim()||!p||p.closest('script,style,[hidden],#pf-ui')||!p.getClientRects().length)continue;
+      const range=document.createRange();range.selectNodeContents(n);
+      for(const rect of range.getClientRects())if(rect.bottom<=slideRect.top+2)occupied.push(rect);
+    }
+    for(const control of document.querySelectorAll(interactive+',img,svg,video')){
+      if(!control.closest('#pf-ui')&&control.getClientRects().length){const rect=control.getBoundingClientRect();if(rect.bottom<=slideRect.top+2)occupied.push(rect)}
+    }
+    const top=Math.max(0,areas.length?Math.min(...areas.map(r=>r.top)):0);
+    const bottom=Math.min(slideRect.top-pad,innerHeight);
     let spot=null;
-    for(const {el,rect} of areas){
-      const occupied=[];
-      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-      while(walker.nextNode()){
-        const n=walker.currentNode;
-        if(!n.nodeValue.trim()||n.parentElement.closest('script,style,[hidden],#pf-ui'))continue;
-        const range=document.createRange();range.selectNodeContents(n);
-        occupied.push(...range.getClientRects());
-      }
-      for(const control of el.querySelectorAll(interactive+',img,svg,video')){
-        if(!control.closest('#pf-ui')&&control.getClientRects().length)occupied.push(control.getBoundingClientRect());
-      }
-      const top=Math.max(rect.top+1,0),bottom=Math.min(rect.bottom,innerHeight);
-      for(let y=top;y+h<=bottom;y+=3){
-        for(let xx=Math.min(rect.right,innerWidth)-w-2;xx>=Math.max(rect.left,0)+2;xx-=3){
-          const box={left:xx,right:xx+w,top:y,bottom:y+h};
-          if(!occupied.some(r=>overlaps(box,r))&&!overlaps(box,slideRect)){spot={x:xx,y};break}
-        }
-        if(spot)break;
+    for(let y=bottom-h;y>=top;y-=2){
+      for(let xx=innerWidth-w-12;xx>=10;xx-=3){
+        const box={left:xx,right:xx+w,top:y,bottom:y+h};
+        if(!occupied.some(r=>overlaps(box,r))&&!overlaps(box,slideRect)){spot={x:xx,y};break}
       }
       if(spot)break;
     }
-    if(!spot){ui.setAttribute('data-pf-dock-failed','true');return}
+    if(!spot){
+      // A dense header has no safe room. Put the control after the existing content,
+      // not on top of it. The original slide geometry remains unchanged.
+      ui.setAttribute('data-pf-footer','true');return;
+    }
     ui.setAttribute('data-pf-docked','true');
     ui.style.setProperty('--pf-dock-top','0px');ui.style.setProperty('--pf-dock-left','0px');
     const origin=ui.getBoundingClientRect();
@@ -179,7 +179,7 @@
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');
     updatePicker();
-    if(slideChanged||!ui.hasAttribute('data-pf-docked')&&innerWidth<=900&&scrollY<10)dockHandle();
+    if(slideChanged||!ui.hasAttribute('data-pf-docked')&&!ui.hasAttribute('data-pf-footer')&&innerWidth<=900&&scrollY<10)dockHandle();
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>refresh())}}
   function updateControls(){
