@@ -15,12 +15,17 @@
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
   const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token';
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
-  const controls='button,input,select,textarea,summary,label,[role="button"],[role="slider"],[contenteditable]';
+  const controls=interactive;
+  const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
   const excluded='script,style,template,nav,[data-focus-exclude],#pf-ui';
-  let ui,current=null,blocks=[],active=new WeakSet(),pending=false;
+  let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),pending=false;
   const get=id=>document.getElementById(id);
   const visible=el=>{
-    if(!el||el.closest('[hidden],[aria-hidden="true"]'))return false;
+    if(!el||el.closest('[hidden]'))return false;
+    for(let ancestor=el;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
+      if(ancestor.matches('details:not([open])')&&ancestor!==el){const summary=ancestor.querySelector(':scope > summary');if(!summary?.contains(el))return false}
+      if(ancestor.getAttribute('aria-hidden')==='true'&&ancestor.matches(slideSelector))return false;
+    }
     const cs=getComputedStyle(el);
     return cs.display!=='none'&&cs.visibility!=='hidden'&&el.getClientRects().length>0;
   };
@@ -34,6 +39,13 @@
       if(!(el instanceof Element)||el.matches(excluded)||el===heading)return;
       if(heading&&el.contains(heading)){[...el.children].forEach(descend);return}
       if(el.matches('button,input,select,textarea,summary,label')&&!el.hasAttribute('data-focus-block'))return;
+      // A closed details is a control plus separately focusable answer content.
+      if(el.matches('details')){[...el.children].forEach(descend);return}
+      // Do not lump a hidden solution or future step into its visible question/card.
+      if(!el.matches('[data-focus-block]')&&el.querySelector(reveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
+        const ownText=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+        if(!ownText){[...el.children].forEach(descend);return}
+      }
       if(el.matches(group)){result.push(el);return}
       if(el.matches(layout)){[...el.children].forEach(descend);return}
       const text=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
@@ -90,10 +102,11 @@
     root.style.setProperty('--pf-visibility',state.visibility+'%');
     root.style.setProperty('--pf-factor',String(state.visibility/100));
   }
-  function refresh(){
+  function refresh(autoReveal=true){
     pending=false;
     const slide=currentSlide();
-    if(slide!==current){current=slide;active=new WeakSet();blocks=[];closePanel()}
+    const slideChanged=slide!==current;
+    if(slideChanged){current=slide;active=new WeakSet();previousVisible=new Set();blocks=[];closePanel()}
     if(!current){ui.hidden=true;return}
     ui.hidden=false;
     root.removeAttribute('data-pf-enabled');
@@ -102,12 +115,19 @@
       el.removeAttribute('data-pf-block');el.removeAttribute('data-pf-active');
     }
     blocks=next;
+    const nowVisible=new Set(blocks.filter(visible));
+    if(state.enabled&&autoReveal&&!slideChanged){
+      // Explicitly opened answers/steps are immediately legible, not a second focus click.
+      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
+      for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
+    }
+    previousVisible=nowVisible;
     if(state.enabled)blocks.forEach(markBlock);
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');
     updatePicker();
   }
-  function schedule(){if(!pending){pending=true;requestAnimationFrame(refresh)}}
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>refresh())}}
   function updateControls(){
     get('pf-toggle').setAttribute('aria-pressed',String(state.enabled));
     get('pf-toggle').textContent=state.enabled?'Fokusläge: på':'Fokusläge: av';
@@ -116,7 +136,7 @@
     get('pf-range').value=String(state.visibility);
     get('pf-value').textContent=state.visibility+' %';
   }
-  function setEnabled(on){state.enabled=Boolean(on);active=new WeakSet();save();updateControls();refresh()}
+  function setEnabled(on){state.enabled=Boolean(on);active=new WeakSet();save();updateControls();refresh(false)}
   function setVisibility(value){state.visibility=Math.min(100,Math.max(5,Number(value)));save();updateControls();applyVisibility()}
   function setBlock(block,on){
     if(!block||!blocks.includes(block)||!visible(block))return;
@@ -166,7 +186,7 @@
     });
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open']});
     window.addEventListener('pageshow',schedule);
-    updateControls();refresh();
+    updateControls();refresh(false);
     window.PedagogicalFocus=Object.freeze({refresh:schedule,version:1});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
