@@ -183,7 +183,7 @@
       ['(0 + 15)/2 N = 7,5 N',eq(half(n(0)+o('+')+n(15))+N,Q('7,5','N'))],
       ['W = 7,5 N · 0,15 m = 1,125 Nm',eq(W,mul(Q('7,5','N'),Q('0,15','m')),Q('1,125','Nm'))],
       ['(0,15 m · 15 N)/2',half(mul(Q('0,15','m'),Q(15,'N')))],
-      ['W = mgΔh = mg(h₂ − h₁) = mgh₂ − mgh₁ = ΔEₚ',eq(W,m+g+dh,m+g+par(hi(2)+o('−')+hi(1)),m+g+hi(2)+o('−')+m+g+hi(1),dE)],
+      ['W = mgΔh = mg(h₂ − h₁) = mgh₂ − mgh₁ = ΔEₚ','<mtable columnalign="left" rowspacing=".25em"><mtr><mtd><mrow>'+eq(W,m+g+dh,m+g+par(hi(2)+o('−')+hi(1)))+'</mrow></mtd></mtr><mtr><mtd><mrow>'+o('=')+eq(m+g+hi(2)+o('−')+m+g+hi(1),dE)+'</mrow></mtd></mtr></mtable>'],
       ['1,50 m − 0,50 m = 1,00 m',eq(Q('1,50','m')+o('−')+Q('0,50','m'),Q('1,00','m'))],
       ['W = 0,20 m · 16 N / 2 = 1,6 J',eq(W,half(mul(Q('0,20','m'),Q(16,'N'))),Q('1,6','J'))],
       ['0,15 m · 15 N / 2 = 1,125 J',eq(half(mul(Q('0,15','m'),Q(15,'N'))),Q('1,125','J'))],
@@ -206,7 +206,7 @@
       ['1 Nm = 1 J',eq(Q(1,'Nm'),Q(1,'J'))],['Nm = J',eq(Nm,J)],['F = ma',eq(F,m+a)],
       ['k = 100 N/m',eq(k,Q(100,'N/m'))],['g = 9,82 m/s²',eq(g,Q('9,82','m/s²'))],['Δs = 0',eq(ds,n(0))],['h = 0',eq(h,n(0))],
       ['m = 1 000 kg',eq(m,Q('1 000','kg'))],['p före = p efter',eq(sub(mom,'före'),sub(mom,'efter'))],
-      ['p (kg·m/s)',mom+par(ps)],['√2','<msqrt>'+n(2)+'</msqrt>'],['kg·m/s',ps],
+      ['p (kg·m/s)',mom+par(ps)],['√2','<msqrt>'+n(2)+'</msqrt>'],
       ['Eₖ₁',Eki(1)],['Eₖ₂',Eki(2)],['Eₖ',Ek],['Eₚ',Ep],['Fₛ',Fs],['Fᵧ',Fy],
       ['v₀',vi(0)],['v₁',vi(1)],['v₂',vi(2)],['h₁',hi(1)],['h₂',hi(2)],['Δs',ds],['Δh',dh],['Δl',dl]
     ];
@@ -225,6 +225,7 @@
       s=s.replace(/^([-−]?\d+(?:,\d+)?) N · ([-−]?\d+(?:,\d+)?) s = 1,2 Ns/,(_,x,y)=>stash(eq(mul(Q(x,'N'),Q(y,'s')),Q('1,2','Ns'))));
       for(const [literal,expression] of forms)s=s.replaceAll(literal,()=>stash(expression));
       s=s.replace(amount,(_,x,y,unit)=>stash(y?num(x)+o('–')+Q(y,unit):Q(x.replace('-','−'),unit)));
+      s=s.replaceAll('kg·m/s',()=>stash(ps));
       for(const [literal,expr] of [['slutfarten v',speed],['slutfart v',speed],['Slutfart v',speed],['Arbete W',W],['ungefär mg',m+g],['under den valda nollnivån är h',h],['nollnivån är h',h],['och at med',at],['att aΔt',a+o('Δ')+t],['fjäderkonstanten k',k],['i kg',kg],['i m/s',motion.speed]]){
         if(!s.includes(literal))continue;
         const word=literal.slice(literal.lastIndexOf(' ')+1);
@@ -285,7 +286,7 @@
 
   function publishForce(lesson){
     if(lesson.chapter==='Kapitel 5 · Energi och rörelsemängd')return energyMath.publish(lesson);
-    // Chapters 5–7 also consume Fy1Force; leave their content and publishing path untouched.
+    // Chapters 6–7 also consume Fy1Force; leave their content and publishing path untouched.
     if(lesson.chapter!=='Kapitel 4 · Kraft')return motion.publish(lesson);
     const fmt=p=>({...p,body:formatHTML(p.body||''),...(p.side?{side:formatHTML(p.side)}:{}),...(p.steps?{steps:p.steps.map(formatHTML)}:{})});
     motion.publish({...lesson,
