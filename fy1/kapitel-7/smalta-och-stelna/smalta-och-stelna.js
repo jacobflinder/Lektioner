@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, eq, f, u, v, n, o, sub, quantity, mul, socrative, publish } = window.Fy1Force;
+  const { question, picture, eq, f, u, v, n, o, sub, quantity, mul, socrative } = window.Fy1Force;
+  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), T=v('T'), dT=o('Δ')+T, L=v('L'), ts=sub(T,'s'), t0=sub(T,'0');
   const ci=sub(c,'is'), cv=sub(c,'v'), mi=sub(m,'is'), ls=sub(L,'s'), la=sub(L,'å');
   const e1=sub(E,'1'), e2=sub(E,'2'), e3=sub(E,'3'), eu=sub(E,'U'), ea=sub(E,'A');
@@ -30,8 +31,8 @@
       <g fill="#173b48" font-family="system-ui" font-size="15">
         <path d="M56 35V204H365" fill="none" stroke="#69868e" stroke-width="2"/>
         <path d="M56 54H365 M56 164H365 M56 186H365" fill="none" stroke="#aac8d0" stroke-dasharray="4 4"/>
-        <text x="50" y="59" text-anchor="end">100</text><text x="50" y="169" text-anchor="end">0</text><text x="50" y="191" text-anchor="end">−20</text>
-        <text x="54" y="22">Temperatur (°C)</text><text x="365" y="228" text-anchor="end">Tillförd energi</text>
+        <foreignObject  x="0" y="41" width="50" height="24" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:right;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn></mrow></math></div></foreignObject><foreignObject  x="0" y="151" width="50" height="24" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:right;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></div></foreignObject><foreignObject  x="0" y="173" width="50" height="24" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:right;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>20</mn></mrow></math></div></foreignObject>
+        <foreignObject  x="54" y="2" width="200" height="30" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap">Temperatur <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi mathvariant="normal">°C</mi><mo>)</mo></mrow></math></div></foreignObject><text x="365" y="228" text-anchor="end">Tillförd energi</text>
         <path d="M72 186L83 164H152L254 54H356" fill="none" stroke="#69868e" stroke-width="3" stroke-linejoin="round"/>
         <path id="phase-active" fill="none" stroke="#ad531c" stroke-width="6" stroke-linecap="round"/>
         <rect x="270" y="94" width="82" height="75" rx="8" fill="#f3fbfc" stroke="#aac8d0"/>
@@ -64,16 +65,16 @@
       <path d="M87 49L336 91" stroke="#ad531c" stroke-width="4" fill="none"/>
       <path d="M87 185L155 135H235L336 91" stroke="#08788b" stroke-width="4" fill="none"/>
       <circle cx="336" cy="91" r="5" fill="#173b48"/>
-      <text x="55" y="36">Saft 14 °C</text><text x="36" y="202">Is −18 °C</text><text x="148" y="157">0 °C</text>
+      <foreignObject  x="55" y="17" width="180" height="27" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap">Saft <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>14</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi></mrow></math></div></foreignObject><foreignObject  x="36" y="181" width="160" height="26" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap">Is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mn>18</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi></mrow></math></div></foreignObject><foreignObject  x="148" y="139" width="70" height="25" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi></mrow></math></div></foreignObject>
       <text x="95" y="146">1</text><text x="190" y="126">2</text><text x="269" y="111">3</text>
-      <text x="342" y="95">Tₛ</text>
+      <foreignObject  x="342" y="77" width="47" height="27" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mtext>s</mtext></msub></mrow></math></div></foreignObject>
     </g></svg>`,'Förloppet är schematiskt. De tre blå stegen slutar vid saftens sluttemperatur.');
   const cube=picture(`<svg viewBox="0 0 390 194" role="img" aria-label="Kub av is med kanten en meter och starttemperaturen noll grader.">
     <path d="M95 71L170 29H292L216 71Z" fill="#e1f4f8" stroke="#08788b" stroke-width="2"/>
     <path d="M216 71L292 29V128L216 169Z" fill="#a5d5df" stroke="#08788b" stroke-width="2"/>
     <path d="M95 71H216V169H95Z" fill="#c6e8f0" stroke="#08788b" stroke-width="2"/>
     <path d="M95 177V185M95 181H216M216 177V185" stroke="#69868e" stroke-width="2"/>
-    <g fill="#173b48" font-family="system-ui" font-size="17"><text x="138" y="125">0 °C</text><text x="141" y="177">1 m</text></g>
+    <g fill="#173b48" font-family="system-ui" font-size="17"><foreignObject  x="138" y="105" width="100" height="28" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:17px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">°C</mi></mrow></math></div></foreignObject><foreignObject  x="141" y="157" width="72" height="25" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:17px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject></g>
   </svg>`,'Isens densitet är 917 kg/m³.');
   function connect() {
     const model=document.querySelector('#phase-model');
@@ -91,7 +92,7 @@
         particle.setAttribute('r',3.3);
         return particle;
       }));
-      model.querySelector('output').textContent=feedback;
+      model.querySelector('output').innerHTML=thermalText(feedback);
     }
     buttons.forEach((button,index)=>button.addEventListener('click',()=>select(index)));
     model.querySelectorAll('[data-phase]').forEach(hit=>hit.addEventListener('click',()=>select(Number(hit.dataset.phase))));

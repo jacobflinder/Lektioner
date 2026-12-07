@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal, publish } = window.Fy1Force;
+  const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal } = window.Fy1Force;
+  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
   const E=v('E'), P=v('P'), t=v('t'), T=v('T'), c=v('c'), m=v('m'), F=v('F'), A=v('A'), p=v('p'), V=v('V'), g=v('g'), h=v('h'), rho=v('ρ');
   const dp=o('Δ')+p, dT=o('Δ')+T, dt=o('Δ')+t, times=o('·'), approx=o('≈'), minus=o('−');
   const J=u('J'), K=u('K'), s=u('s'), kg=u('kg'), kPa=u('kPa'), ls=sub(v('L'),'s');
@@ -17,9 +18,9 @@
         <text x="231" y="59">Totalt tryck</text>
         <rect id="review-surface-bar" x="235" y="73" width="21" height="27" fill="#08788b"/>
         <rect id="review-water-bar" x="256" y="73" width="0" height="27" fill="#ad531c" hidden="hidden"/>
-        <text x="235" y="123">Yttryck 100 kPa</text>
+        <foreignObject  x="235" y="105" width="155" height="28" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap">Yttryck <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>100</mn><mspace width=".24em"/><mi mathvariant="normal">kPa</mi></mrow></math></div></foreignObject>
         <text x="235" y="144" fill="#934618">Vätsketryck</text>
-        <text id="review-depth-label" x="112" y="75">0 m</text>
+        <foreignObject id="review-depth-label" x="112" y="57" width="90" height="26" stroke="none" data-thermal-math="true"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:15px system-ui;line-height:1.15;text-align:left;white-space:nowrap"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject>
       </g>
     </svg>
     <label for="review-depth-control">Givarens djup <strong id="review-depth-readout">0 m</strong></label>
@@ -30,6 +31,7 @@
   const heating=graph({id:'review-heating',title:'Temperatur mot tid vid konstant effekt. Temperaturen stiger från tjugo till etthundratjugo grader och ligger sedan still i trettio sekunder.',
     xMax:100,yMax:160,xTicks:[0,25,55,85,100],yTicks:[0,20,60,120,160],yLabel:'T (°C)',
     path:[[0,20],[55,120],[85,120],[100,150]],overlay:'<path id="review-heat-segment" fill="none" stroke="#ad531c" stroke-width="8" stroke-linecap="round"/>'});
+  heating.svg=heating.svg.replace('<mi>T (°C)</mi>',v('T')+o('(')+u('°C')+o(')'));
   const heatPanel=`<div id="review-heat" class="panel thermal-model">
     ${heating.svg}
     <div class="thermal-controls" role="group" aria-label="Välj del av grafen">
@@ -49,20 +51,20 @@
     let explored=false;
     function updateDepth(shown) {
       const depth=Number(control.value), y=49+depth*2, water=9.82*depth;
-      model.querySelector('#review-depth-readout').textContent=`${depth} m`;
+      model.querySelector('#review-depth-readout').innerHTML=Q(depth,'m');
       control.setAttribute('aria-valuetext',`${depth} meter`);
       model.querySelector('#review-sensor').setAttribute('cy',y);
       model.querySelector('#review-depth-line').setAttribute('d',`M95 49V${y}`);
       const label=model.querySelector('#review-depth-label');
-      label.setAttribute('y',Math.max(75,y+5));
-      label.textContent=`${depth} m`;
+      label.setAttribute('y',Math.max(57,y-13));
+      label.firstElementChild.innerHTML=Q(depth,'m');
       const bar=model.querySelector('#review-water-bar');
       bar.toggleAttribute('hidden',!(shown||explored)||depth===0);
       bar.setAttribute('width',water*.21);
       show.setAttribute('aria-pressed',shown);
       show.textContent=shown ? 'Dölj tryckvärdena' : 'Kontrollera trycken';
-      model.querySelector('output').textContent=shown
-        ? `Vätsketryck ≈ ${decimal(Math.round(water))} kPa. Totalt tryck ≈ ${decimal(100+Math.round(water))} kPa.` : '';
+      model.querySelector('output').innerHTML=shown
+        ? `Vätsketryck ${M(o('≈')+quantity(decimal(Math.round(water)),kPa))}. Totalt tryck ${M(o('≈')+quantity(decimal(100+Math.round(water)),kPa))}.` : '';
     }
     control.addEventListener('input',()=>{explored=true;updateDepth(false);});
     show.addEventListener('click',()=>updateDepth(show.getAttribute('aria-pressed')==='false'));
@@ -79,7 +81,7 @@
       const selected=reviews[index];
       const path=selected ? 'M'+heating.poly(selected.points).replace(' ','L') : '';
       heat.querySelector('#review-heat-segment').setAttribute('d',path);
-      heat.querySelector('output').textContent=selected?.text ?? '';
+      heat.querySelector('output').innerHTML=thermalText(selected?.text ?? '');
     }
     options.forEach((button,i)=>button.addEventListener('click',()=>selectSegment(i)));
     heat.closest('.slide').addEventListener('lesson:reset',()=>selectSegment(-1));

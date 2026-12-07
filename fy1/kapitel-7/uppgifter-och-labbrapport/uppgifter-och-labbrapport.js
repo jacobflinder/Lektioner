@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal, publish } = window.Fy1Force;
+  const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal } = window.Fy1Force;
+  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), P=v('P'), t=v('t'), T=v('T'), k=v('k');
   const dT=o('Δ')+T, times=o('·'), approx=o('≈');
   const K=u('K'), s=u('s'), cUnit=f(u('J'),u('kg')+times+K);
@@ -16,11 +17,12 @@
       <g fill="#173b48">${readings.map(([time,rise])=>`<circle cx="${x(time)}" cy="${y(rise)}" r="3.5"/>`).join('')}</g>
       <g id="report-markers"></g>
       ${points.map(([time,rise],index)=>`<circle data-graph-point="${index}" cx="${x(time)}" cy="${y(rise)}" r="13" fill="transparent" style="cursor:pointer"/>`).join('')}`});
+  example.svg=example.svg.replace('<mi>ΔT (K)</mi>',o('Δ')+v('T')+o('(')+u('K')+o(')'));
   const graphPanel=`<div id="report-model" class="panel thermal-model">
     ${example.svg}
     <p>Övningsgraf. Prickarna är mätvärden och linjen är anpassad till dem.</p>
     <div class="thermal-controls" role="group" aria-label="Välj tid på linjen">
-      ${points.map(([time],index)=>`<button type="button" aria-pressed="false" data-point="${index}">${time} s</button>`).join('')}
+      ${points.map(([time],index)=>`<button type="button" aria-pressed="false" data-point="${index}">${Q(time,'s')}</button>`).join('')}
     </div>
     <output aria-live="polite">Välj två tider.</output>
   </div>`;
@@ -54,7 +56,7 @@
         const [[xa,ya],[xb,yb]]=positions;
         triangle.setAttribute('points',`${xa},${ya} ${xb},${ya} ${xb},${yb}`);
         const [[t1,y1],[t2,y2]]=pair;
-        result.textContent=`Från ${t1} till ${t2} s stiger linjen ${decimal(y2-y1)} K. Dividera höjdskillnaden med ${t2-t1} s.`;
+        result.innerHTML=`Från ${M(n(t1))} till ${Q(t2,'s')} stiger linjen ${Q(decimal(y2-y1),'K')}. Dividera höjdskillnaden med ${Q(t2-t1,'s')}.`;
       } else {
         result.textContent=pair.length ? 'Välj en andra tid.' : 'Välj två tider.';
       }
