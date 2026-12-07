@@ -4,18 +4,23 @@ Baslinje b7c071bbbdd09e8c9db374641447cdeacb284321. Testad head b7ca50013bbb1ce53
 
 | Lektion | Ändringsspann | MathML/fokus/före-efter QA | Pages |
 |---|---:|---|---|
-| introduktion | 75 | 8/8 PASS | Live väntar |
-| polynom-och-rakneregler | 50 | 8/8 PASS | Live väntar |
-| ekvationer | 101 | 8/8 PASS | Live väntar |
-| ekvationer-och-faktorisering | 81 | 8/8 PASS | Live väntar |
-| absolutbelopp | 144 | 8/8 PASS | Live väntar |
-| funktioner | 148 | 8/8 PASS | Live väntar |
-| polynomfunktioner | 148 | 8/8 PASS | Live väntar |
-| rationella-uttryck | 164 | 8/8 PASS | Live väntar |
-| forkorta-rationella-uttryck | 8 | 8/8 PASS | Live väntar |
-| ekvationer-och-rationella-uttryck | 20 | 8/8 PASS | Live väntar |
-| multiplicera-och-dividera-rationella-uttryck | 2 | 8/8 PASS | Live väntar |
-| tangent-och-sekant | 44 | 8/8 PASS | Live väntar |
-| gransvarde | 14 | 8/8 PASS | Live väntar |
-| kontinuerliga-funktioner | 11 | 8/8 PASS | Live väntar |
-| repetition-infor-provet | 13 | 8/8 PASS | Live väntar |
+| introduktion | 75 | 8/8 PASS | Live PASS |
+| polynom-och-rakneregler | 50 | 8/8 PASS | Live PASS |
+| ekvationer | 101 | 8/8 PASS | Live PASS |
+| ekvationer-och-faktorisering | 81 | 8/8 PASS | Live PASS |
+| absolutbelopp | 144 | 8/8 PASS | Live PASS |
+| funktioner | 148 | 8/8 PASS | Live PASS |
+| polynomfunktioner | 148 | 8/8 PASS | Live PASS |
+| rationella-uttryck | 164 | 8/8 PASS | Live PASS |
+| forkorta-rationella-uttryck | 8 | 8/8 PASS | Live PASS |
+| ekvationer-och-rationella-uttryck | 20 | 8/8 PASS | Live PASS |
+| multiplicera-och-dividera-rationella-uttryck | 2 | 8/8 PASS | Live PASS |
+| tangent-och-sekant | 44 | 8/8 PASS | Live PASS |
+| gransvarde | 14 | 8/8 PASS | Live PASS |
+| kontinuerliga-funktioner | 11 | 8/8 PASS | Live PASS |
+| repetition-infor-provet | 13 | 8/8 PASS | Live PASS |
+
+
+## Publicering och livebevis
+
+Pages [47932769419](https://github.com/jacobflinder/Lektioner/actions/runs/47932769419) och [47932936448](https://github.com/jacobflinder/Lektioner/actions/runs/47932936448) success. [Live bytekontroll 47932936932](https://github.com/jacobflinder/Lektioner/actions/runs/47932936932): 21/21 exakt lika på första försöket (15 lektions-HTML, kapitelöversikt, lektions-CSS/JS, sekant.js och fokus-CSS/JS). [Ordinarie Pages-QA 47932771732](https://github.com/jacobflinder/Lektioner/actions/runs/47932771732): 533/533 filer, 189 lektioner, 378 browserkontroller, 0 layoutvarningar; del 11 30/30 navigation i 390 och 1280. Samtliga 15 publicerade, liveverifierade enligt ovan. Separat fysisk Spotlight 2 återstår. Premerge fullständig kursregression 13/13 success; postmerge repetitionsregression och separat pilot-WebKit-live fortfarande pågående vid denna journalnotering. Ingen påstådd ny fullständig originalgranskning.
