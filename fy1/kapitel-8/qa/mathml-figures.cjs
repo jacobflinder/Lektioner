@@ -21,6 +21,19 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
       if(!math.length||math.some(m=>m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||m.getBoundingClientRect().width<=0||m.querySelector('mi > *,mn > *,mo > *,mtext > *')))problems.push('Invalid MathML '+e.dataset.physicsLabel);
       if(ink.left<svg.left-1||ink.right>svg.right+1||ink.top<svg.top-1||ink.bottom>svg.bottom+1||e.firstElementChild.scrollWidth>e.firstElementChild.clientWidth+1)problems.push('Clipped '+e.dataset.physicsLabel+' ['+[ink.left-svg.left,ink.right-svg.right,ink.top-svg.top,ink.bottom-svg.bottom,e.firstElementChild.scrollWidth,e.firstElementChild.clientWidth].join(',')+']');
      }
+     // Inspect actual visible ink, not the larger foreignObject layout boxes.
+     if(active.id==='bild-4'&&document.body.dataset.fy1Lesson==='effekt'){
+      const find=t=>active.querySelector('[data-physics-label="'+t+'"] [data-label-ink]').getBoundingClientRect();
+      const svg=active.querySelector('.effect-figure svg');
+      const u=find('U över R'),r=find('Resistor R'),i=find('I genom R');
+      const wire=svg.querySelector('path[stroke="#b9693d"]').getBoundingClientRect();
+      const resistor=svg.querySelector('rect[stroke="#18778c"]').getBoundingClientRect();
+      if(!(u.bottom<wire.top&&r.top>resistor.bottom&&u.bottom<r.top&&i.left>resistor.right))problems.push('Overlapping resistor, current and voltage labels');
+     }
+     if(active.id==='bild-5'&&document.body.dataset.fy1Lesson==='effekt'){
+      const find=t=>active.querySelector('[data-physics-label="'+t+'"] [data-label-ink]').getBoundingClientRect();
+      if(find('4P = R(2I)²').bottom>=find('Dubbel ström vid oförändrat R → fyrdubbel effekt').top)problems.push('Power equation overlaps explanatory caption');
+     }
      return {problems,count};
     });
     labels+=checks.count;
