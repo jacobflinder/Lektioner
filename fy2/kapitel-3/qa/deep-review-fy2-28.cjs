@@ -107,7 +107,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check(magnitudeTokens.length===4&&magnitudeTokens[0].vars.includes('q')&&magnitudeTokens[0].vars.includes('v')&&magnitudeTokens[0].vars.includes('B')&&magnitudeTokens[0].bars>=2&&magnitudeTokens[1].vars.includes('q')&&magnitudeTokens[1].vars.includes('E')&&magnitudeTokens[1].bars>=2,'electron force magnitudes use q with explicit magnitude in both independent force equations');
   check((await slide().innerText()).includes('motriktade'),'clarify forces are opposite, not equal vectors');
   // 8 question and 9 worked solution unit checks.
-  await goto(8);check((await slide().innerText()).includes('20 cm')&&(await slide().innerText()).includes('3,0 m/s'),'rod question givens preserved');
+  await goto(8);const rodGivens=await slide().locator('.panel p math').evaluateAll(es=>es.map(e=>({text:e.textContent.replace(/\s/g,''),fraction:[...e.querySelectorAll('mfrac')].map(f=>[...f.children].map(c=>c.textContent))})));check(rodGivens.some(e=>e.text==='20cm')&&rodGivens.some(e=>e.text==='3,0ms'&&e.fraction.some(f=>f[0]==='m'&&f[1]==='s')),'rod question givens preserved as structured MathML with speed unit m/s');
   await goto(9);
   check((await slide().innerText()).includes('0,24'),'rod result 0.24 V');
   const units=await slide().locator('math mspace').count();check(units>=3,'MathML spacing before units in separate results');check(await slide().locator('.ind-result-proof math').count()===3,'independent law, numerical substitution and final answer in separate blocks');
