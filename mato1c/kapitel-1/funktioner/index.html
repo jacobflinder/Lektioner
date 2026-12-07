@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,6 +20,7 @@
     .vardetabell :is(th,td) { border: 1px solid #a4b8c8; padding: .35rem .7rem; text-align: center; }
     @media (max-width: 470px) { .diagrampar figure { padding: .3rem; } }
   </style>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
 <header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
@@ -27,22 +28,22 @@
   <section class="slide">
     <h1>Funktioner</h1>
     <p>s. 29–31</p>
-    <p class="fraga">Du kan köpa äpplen styckvis eller efter vikt. Vilka x-värden kan du använda i varje modell för priset? Skriv ett exempel och jämför i par.</p>
+    <p class="fraga">Du kan köpa äpplen styckvis eller efter vikt. Vilka <math><mrow><mi>x</mi></mrow></math>-värden kan du använda i varje modell för priset? Skriv ett exempel och jämför i par.</p>
     <h2>Efter lektionen ska du kunna</h2>
     <ol><li>Avgöra om en graf visar en funktion och skilja diskreta värden från en sammanhängande graf.</li><li>Bestämma funktionsvärden från en graf, en tabell eller en formel.</li><li>Bestämma och motivera definitionsmängd och värdemängd.</li></ol>
-    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Vid styckpris betyder x antalet äpplen, så till exempel 0, 1 och 2 är möjliga värden. Vid kilopris betyder x vikten i kg, så även exempelvis 1,5 går att använda.</div></div></details>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Vid styckpris betyder <math><mrow><mi>x</mi></mrow></math> antalet äpplen, så till exempel 0, 1 och 2 är möjliga värden. Vid kilopris betyder <math><mrow><mi>x</mi></mrow></math> vikten i kg, så även exempelvis 1,5 går att använda.</div></div></details>
   </section>
 
   <section class="slide">
-    <h1>Ett tillåtet x-värde ger exakt ett y-värde</h1>
-    <p>En funktion är en regel som ger exakt ett värde f(x) för varje tillåtet x. Definitionsmängden D<sub>f</sub> är alla tillåtna x-värden. Värdemängden V<sub>f</sub> är alla värden som f(x) faktiskt kan få.</p>
+    <h1>Ett tillåtet <math><mrow><mi>x</mi></mrow></math>-värde ger exakt ett <math><mrow><mi>y</mi></mrow></math>-värde</h1>
+    <p>En funktion är en regel som ger exakt ett värde <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> för varje tillåtet <math><mrow><mi>x</mi></mrow></math>. Definitionsmängden <math><mrow><msub><mi>D</mi><mrow><mi>f</mi></mrow></msub></mrow></math> är alla tillåtna <math><mrow><mi>x</mi></mrow></math>-värden. Värdemängden <math><mrow><msub><mi>V</mi><mrow><mi>f</mi></mrow></msub></mrow></math> är alla värden som <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> faktiskt kan få.</p>
     <p>Vid vertikaltestet tittar du om någon lodrät linje träffar grafen på mer än ett ställe.</p>
     <div class="diagrampar">
       <figure><svg viewBox="0 0 260 146" role="img" aria-label="En uppåtgående kurva och en streckad lodrät linje."><path class="axlar" d="M14 77H247 M126 134V14"/><text x="243" y="72">x</text><text x="134" y="20">y</text><path class="stodlinje" d="M171 18V132"/><path class="graf-f" d="M43 119 Q112 116 213 28"/></svg><figcaption>Graf A</figcaption></figure>
       <figure><svg viewBox="0 0 260 146" role="img" aria-label="En sidvänd kurva och en streckad lodrät linje."><path class="axlar" d="M14 77H247 M126 134V14"/><text x="243" y="72">x</text><text x="134" y="20">y</text><path class="stodlinje" d="M171 18V132"/><path class="graf-f" d="M229 21 Q12 77 229 130"/></svg><figcaption>Graf B</figcaption></figure>
     </div>
-    <p class="fraga">Vilken graf kan visa y som funktion av x? Förklara med den streckade linjen.</p>
-    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Graf A visar en funktion. Varje lodrät linje träffar dess graf högst en gång. Graf B ger två olika y-värden vid det markerade x-värdet.</div></div></details>
+    <p class="fraga">Vilken graf kan visa <math><mrow><mi>y</mi></mrow></math> som funktion av <math><mrow><mi>x</mi></mrow></math>? Förklara med den streckade linjen.</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div>Graf A visar en funktion. Varje lodrät linje träffar dess graf högst en gång. Graf B ger två olika <math><mrow><mi>y</mi></mrow></math>-värden vid det markerade <math><mrow><mi>x</mi></mrow></math>-värdet.</div></div></details>
   </section>
 
   <section class="slide">
@@ -52,9 +53,9 @@
       <figure><svg viewBox="0 0 260 146" role="img" aria-label="Priset vid heltalen noll, ett, två, tre och fyra äpplen visas som enskilda punkter."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="axlar" d="M79 119v6 M124 119v6 M169 119v6 M214 119v6"/><text x="27" y="140">0</text><text x="74" y="140">1</text><text x="119" y="140">2</text><text x="164" y="140">3</text><text x="209" y="140">4</text><circle class="punkt-f" cx="34" cy="122" r="4.4"/><circle class="punkt-f" cx="79" cy="102" r="4.4"/><circle class="punkt-f" cx="124" cy="82" r="4.4"/><circle class="punkt-f" cx="169" cy="62" r="4.4"/><circle class="punkt-f" cx="214" cy="42" r="4.4"/></svg><figcaption>A · x är antal äpplen.</figcaption></figure>
       <figure><svg viewBox="0 0 260 146" role="img" aria-label="Priset som funktion av vikten från noll till fyra kilogram visas som ett sammanhängande linjesegment."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="axlar" d="M79 119v6 M124 119v6 M169 119v6 M214 119v6"/><text x="27" y="140">0</text><text x="74" y="140">1</text><text x="119" y="140">2</text><text x="164" y="140">3</text><text x="209" y="140">4</text><path class="graf-f" d="M34 122L214 42"/></svg><figcaption>B · x är vikt i kg.</figcaption></figure>
     </div>
-    <p class="fraga">I vilken graf kan du läsa av ett värde vid x = 1,5? Kan en funktion som har alla x-värden mellan två gränser ändå ha ett hopp?</p>
+    <p class="fraga">I vilken graf kan du läsa av ett värde vid <math><mrow><mi>x</mi><mo>=</mo><mn>1,5</mn></mrow></math>? Kan en funktion som har alla <math><mrow><mi>x</mi></mrow></math>-värden mellan två gränser ändå ha ett hopp?</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>B innehåller x = 1,5. I A ligger x = 1,5 mellan två tillåtna värden. En formel i sig avgör inte vilka x som modellen tillåter.</div>
+      <div>B innehåller <math><mrow><mi>x</mi><mo>=</mo><mn>1,5</mn></mrow></math>. I A ligger <math><mrow><mi>x</mi><mo>=</mo><mn>1,5</mn></mrow></math> mellan två tillåtna värden. En formel i sig avgör inte vilka <math><mrow><mi>x</mi></mrow></math> som modellen tillåter.</div>
       <figure class="funktionsgraf"><svg viewBox="0 0 260 146" role="img" aria-label="En linje med en öppen ändpunkt, följd av en linje på högre höjd med en fylld punkt vid samma x-värde."><path class="axlar" d="M17 122H244m-7-4l7 4-7 4 M34 131V15l-4 7m4-7 4 7"/><text x="244" y="139">x</text><text x="19" y="19">y</text><path class="stodlinje" d="M125 24v98"/><path class="graf-f" d="M34 113l91-25 M125 64l89-25"/><circle class="oppen-punkt" cx="125" cy="88" r="4"/><circle class="punkt-f" cx="125" cy="64" r="4"/></svg></figure>
       <div>Ja. Priset kan till exempel hoppa när en fast avgift börjar gälla vid en viktgräns. Vid ett hopp kan funktionen inte vara deriverbar just i hoppunkten. Det återkommer senare i kursen.</div>
     </div></details>
@@ -62,59 +63,59 @@
 
   <section class="slide">
     <h1>Formel, tabell och graf visar samma regel</h1>
-    <p>Om f(x) = 2x − 4 anger f(3) vilket värde vi får när vi sätter in 3. I en tabell läser vi av värdet under x = 3. I ett diagram kan vi följa x = 3 upp eller ned till grafen och läsa av y.</p>
-    <table class="vardetabell"><caption>Värdetabell för f</caption><tbody>
-      <tr><th scope="row">x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
-      <tr><th scope="row">f(x)</th><td>−4</td><td>−2</td><td>0</td><td>2</td></tr>
+    <p>Om <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math> anger <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math> vilket värde vi får när vi sätter in 3. I en tabell läser vi av värdet under <math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>. I ett diagram kan vi följa <math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> upp eller ned till grafen och läsa av <math><mrow><mi>y</mi></mrow></math>.</p>
+    <table class="vardetabell"><caption>Värdetabell för <math><mrow><mi>f</mi></mrow></math></caption><tbody>
+      <tr><th scope="row"><math><mrow><mi>x</mi></mrow></math></th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th scope="row"><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math></th><td><math><mrow><mo>−</mo><mn>4</mn></mrow></math></td><td><math><mrow><mo>−</mo><mn>2</mn></mrow></math></td><td>0</td><td>2</td></tr>
     </tbody></table>
-    <p class="fraga">Läs av f(3) och kontrollera med formeln. Vilket x-värde ger f(x) = 0 enligt tabellen?</p>
-    <details><summary>Visa återkoppling</summary><div class="kedja"><div>f(3) = 2 · 3 − 4 = 2. I tabellen ser vi att f(2) = 0.</div></div></details>
+    <p class="fraga">Läs av <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math> och kontrollera med formeln. Vilket <math><mrow><mi>x</mi></mrow></math>-värde ger <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> enligt tabellen?</p>
+    <details><summary>Visa återkoppling</summary><div class="kedja"><div><math><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow></math>. I tabellen ser vi att <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</div></div></details>
   </section>
 
   <section class="slide">
     <h1>Läs av två funktioner i ett diagram</h1>
-    <p>Den gröna, heldragna grafen visar f(x) = x<sup>2</sup> − 1. Den lila, streckade grafen visar g(x) = x + 1. Båda formlerna får användas för alla reella x.</p>
+    <p>Den gröna, heldragna grafen visar <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>. Den lila, streckade grafen visar <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>. Båda formlerna får användas för alla reella <math><mrow><mi>x</mi></mrow></math>.</p>
     <figure class="funktionsgraf"><svg viewBox="0 0 410 250" role="img" aria-label="Koordinatsystem med en grön heldragen parabel och en lila streckad linje."><defs><clipPath id="lasruta"><rect x="38" y="23" width="338" height="217"/></clipPath></defs><path class="axlar" d="M38 174H380l-8-5m8 5-8 5 M189 239V18l-5 8m5-8 5 8"/><text x="380" y="193">x</text><text x="199" y="19">y</text><text x="174" y="192">0</text><path class="axlar" d="M73 170v8"/><text x="73" y="194" text-anchor="middle">−2</text><path class="axlar" d="M131 170v8"/><text x="131" y="194" text-anchor="middle">−1</text><path class="axlar" d="M247 170v8"/><text x="247" y="194" text-anchor="middle">1</text><path class="axlar" d="M305 170v8"/><text x="305" y="194" text-anchor="middle">2</text><path class="axlar" d="M363 170v8"/><text x="363" y="194" text-anchor="middle">3</text><path class="axlar" d="M185 230h8"/><text x="178" y="234" text-anchor="end">−2</text><path class="axlar" d="M185 202h8"/><text x="178" y="206" text-anchor="end">−1</text><path class="axlar" d="M185 146h8"/><text x="178" y="150" text-anchor="end">1</text><path class="axlar" d="M185 118h8"/><text x="178" y="122" text-anchor="end">2</text><path class="axlar" d="M185 90h8"/><text x="178" y="94" text-anchor="end">3</text><path class="axlar" d="M185 62h8"/><text x="178" y="66" text-anchor="end">4</text><path class="axlar" d="M185 34h8"/><text x="178" y="38" text-anchor="end">5</text><g clip-path="url(#lasruta)"><path class="graf-f" d="M15 -50 Q189 454 363 -50"/><path class="graf-g" d="M15 230 L421 34"/></g></svg></figure>
-    <p class="fraga">Läs av f(0), lös f(x) = g(x) grafiskt och ange värdemängden för respektive funktion.</p>
+    <p class="fraga">Läs av <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></mrow></math>, lös <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> grafiskt och ange värdemängden för respektive funktion.</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>f(0) = −1. Läs där f skär y-axeln.</div>
-      <div>Graferna skär varandra vid x = −1 och x = 2. Där är funktionernas y-värden lika.</div>
-      <div>Parabelns lägsta y-värde är −1, så V<sub>f</sub> är y ≥ −1. Linjen fortsätter åt båda håll, så V<sub>g</sub> är alla reella tal.</div>
+      <div><math><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>. Läs där <math><mrow><mi>f</mi></mrow></math> skär <math><mrow><mi>y</mi></mrow></math>-axeln.</div>
+      <div>Graferna skär varandra vid <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> och <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>. Där är funktionernas <math><mrow><mi>y</mi></mrow></math>-värden lika.</div>
+      <div>Parabelns lägsta <math><mrow><mi>y</mi></mrow></math>-värde är <math><mrow><mo>−</mo><mn>1</mn></mrow></math>, så <math><mrow><msub><mi>V</mi><mrow><mi>f</mi></mrow></msub></mrow></math> är <math><mrow><mi>y</mi><mo>≥</mo><mo>−</mo><mn>1</mn></mrow></math>. Linjen fortsätter åt båda håll, så <math><mrow><msub><mi>V</mi><mrow><mi>g</mi></mrow></msub></mrow></math> är alla reella tal.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Subtrahera hela funktionsvärdet</h1>
-    <div class="kedja"><div>f(x) = 4x − 1</div><div>g(x) = x<sup>2</sup> + 2x</div></div>
-    <p class="fraga">Bestäm f(2) − g(2) och g(b) − f(b). Sätt det värde som subtraheras inom parentes innan du förenklar.</p>
+    <div class="kedja"><div><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></div><div><math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math></div></div>
+    <p class="fraga">Bestäm <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math> och <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow></mrow></math>. Sätt det värde som subtraheras inom parentes innan du förenklar.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>f(2) − g(2) = (4 · 2 − 1) − (2<sup>2</sup> + 2 · 2) = 7 − 8 = −1.</div>
-      <div>g(b) − f(b) = (b<sup>2</sup> + 2b) − (4b − 1)</div>
-      <div>= b<sup>2</sup> + 2b − 4b + 1 = b<sup>2</sup> − 2b + 1.</div>
+      <div><math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>7</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.</div>
+      <div><math><mrow><mi>g</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>4</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn></mrow></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Sätt in hela uttrycket</h1>
-    <p>Ersätt varje x i formeln med hela argumentet. Sätt argumentet inom parentes innan du utvecklar.</p>
-    <div class="kedja"><div>f(x) = 2x − 1</div><div>g(x) = x<sup>2</sup> − 5</div></div>
-    <p class="fraga">Bestäm f(a + h) och g(a + 3). Visa i vilken rad du använder kvadreringsregeln.</p>
+    <p>Ersätt varje <math><mrow><mi>x</mi></mrow></math> i formeln med hela argumentet. Sätt argumentet inom parentes innan du utvecklar.</p>
+    <div class="kedja"><div><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></div><div><math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div></div>
+    <p class="fraga">Bestäm <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math> och <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>. Visa i vilken rad du använder kvadreringsregeln.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>f(a + h) = 2(a + h) − 1 = 2a + 2h − 1.</div>
-      <div>g(a + 3) = (a + 3)<sup>2</sup> − 5</div>
-      <div>= a<sup>2</sup> + 2 · a · 3 + 3<sup>2</sup> − 5</div>
-      <div>= a<sup>2</sup> + 6a + 4.</div>
+      <div><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo>−</mo><mn>1</mn></mrow></math>.</div>
+      <div><math><mrow><mi>g</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>
+      <div><math><mrow><mo>=</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mi>a</mi><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>
+      <div><math><mrow><mo>=</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>a</mi><mo>+</mo><mn>4</mn></mrow></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Definitionsmängd och värdemängd för en rot</h1>
     <p>En reell kvadratrot kräver att uttrycket under rottecknet är större än eller lika med noll. Själva kvadratroten är också större än eller lika med noll.</p>
-    <p class="fraga">Bestäm definitionsmängd och värdemängd för r(x) = √(x + 5). Vilket x-värde ger det minsta funktionsvärdet?</p>
+    <p class="fraga">Bestäm definitionsmängd och värdemängd för <math><mrow><mi>r</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></math>. Vilket <math><mrow><mi>x</mi></mrow></math>-värde ger det minsta funktionsvärdet?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>x + 5 ≥ 0 ger x ≥ −5. Alltså är D<sub>r</sub> alla x ≥ −5.</div>
-      <div>r(−5) = √0 = 0. När x växer kan x + 5 anta varje icke-negativt värde, och därför kan även r(x) anta varje icke-negativt värde.</div>
-      <div>V<sub>r</sub> är alla y ≥ 0.</div>
+      <div><math><mrow><mi>x</mi><mo>+</mo><mn>5</mn><mo>≥</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>≥</mo><mo>−</mo><mn>5</mn></mrow></math>. Alltså är <math><mrow><msub><mi>D</mi><mrow><mi>r</mi></mrow></msub></mrow></math> alla <math><mrow><mi>x</mi><mo>≥</mo><mo>−</mo><mn>5</mn></mrow></math>.</div>
+      <div><math><mrow><mi>r</mi><mrow><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mn>0</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math>. När <math><mrow><mi>x</mi></mrow></math> växer kan <math><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></math> anta varje icke-negativt värde, och därför kan även <math><mrow><mi>r</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> anta varje icke-negativt värde.</div>
+      <div><math><mrow><msub><mi>V</mi><mrow><mi>r</mi></mrow></msub></mrow></math> är alla <math><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow></math>.</div>
     </div></details>
   </section>
 
@@ -128,28 +129,28 @@
   <section class="slide">
     <h1>Utcheckning</h1>
     <ol>
-      <li>En graf innehåller både (2, 3) och (2, 5). Kan y vara en funktion av x? Motivera.</li>
-      <li>Om h(x) = x<sup>2</sup> − 2, bestäm h(b − 1) med ett utvecklat mellanled.</li>
-      <li>Bestäm definitionsmängd och värdemängd för k(x) = √(x − 2).</li>
+      <li>En graf innehåller både <math><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo></mrow></mrow></math> och <math><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>. Kan <math><mrow><mi>y</mi></mrow></math> vara en funktion av <math><mrow><mi>x</mi></mrow></math>? Motivera.</li>
+      <li>Om <math><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn></mrow></math>, bestäm <math><mrow><mi>h</mi><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math> med ett utvecklat mellanled.</li>
+      <li>Bestäm definitionsmängd och värdemängd för <math><mrow><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></msqrt></mrow></math>.</li>
     </ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>Nej. x = 2 skulle ge två olika y-värden.</div>
-      <div>h(b − 1) = (b − 1)<sup>2</sup> − 2 = b<sup>2</sup> − 2b + 1 − 2 = b<sup>2</sup> − 2b − 1.</div>
-      <div>x − 2 ≥ 0 ger x ≥ 2. Värdemängden är y ≥ 0, och vid x = 2 är k(2) = 0.</div>
+      <div>Nej. <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> skulle ge två olika <math><mrow><mi>y</mi></mrow></math>-värden.</div>
+      <div><math><mrow><mi>h</mi><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>1</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>−</mo><mn>2</mn><mo>≥</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></math>. Värdemängden är <math><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow></math>, och vid <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> är <math><mrow><mi>k</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</div>
     </div></details>
     <p><a href="../polynomfunktioner/">Nästa lektion · Polynomfunktioner</a></p>
   </section>
 
   <section class="slide">
     <h1>Extra · Två formler för samma funktion</h1>
-    <p>En funktion kan ha olika regler på olika delar av definitionsmängden. Använd den regel som gäller för det x-värde du sätter in.</p>
-    <div class="kedja"><div>F(x) = x<sup>2</sup> när x ≤ 2.</div><div>F(x) = 3x + a när x &gt; 2.</div></div>
-    <p class="fraga">Bestäm F(−1) + F(3). För vilket värde på a möts grafens delar utan hopp vid x = 2?</p>
+    <p>En funktion kan ha olika regler på olika delar av definitionsmängden. Använd den regel som gäller för det <math><mrow><mi>x</mi></mrow></math>-värde du sätter in.</p>
+    <div class="kedja"><div><math><mrow><mi>F</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math> när <math><mrow><mi>x</mi><mo>≤</mo><mn>2</mn></mrow></math>.</div><div><math><mrow><mi>F</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mi>a</mi></mrow></math> när <math><mrow><mi>x</mi><mo>&gt;</mo><mn>2</mn></mrow></math>.</div></div>
+    <p class="fraga">Bestäm <math><mrow><mi>F</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>. För vilket värde på <math><mrow><mi>a</mi></mrow></math> möts grafens delar utan hopp vid <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>F(−1) = (−1)<sup>2</sup> = 1. F(3) = 3 · 3 + a = 9 + a.</div>
-      <div>F(−1) + F(3) = 1 + 9 + a = 10 + a.</div>
-      <div>Vid x = 2 ger vänster regel 2<sup>2</sup> = 4. När x närmar sig 2 från höger närmar sig den andra delen 3 · 2 + a = 6 + a.</div>
-      <div>Delarna möts precis när 4 = 6 + a, alltså a = −2.</div>
+      <div><math><mrow><mi>F</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>. <math><mrow><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>+</mo><mi>a</mi><mo>=</mo><mn>9</mn><mo>+</mo><mi>a</mi></mrow></math>.</div>
+      <div><math><mrow><mi>F</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>a</mi><mo>=</mo><mn>10</mn><mo>+</mo><mi>a</mi></mrow></math>.</div>
+      <div>Vid <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> ger vänster regel <math><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn></mrow></math>. När <math><mrow><mi>x</mi></mrow></math> närmar sig 2 från höger närmar sig den andra delen <math><mrow><mn>3</mn><mo>·</mo><mn>2</mn><mo>+</mo><mi>a</mi><mo>=</mo><mn>6</mn><mo>+</mo><mi>a</mi></mrow></math>.</div>
+      <div>Delarna möts precis när <math><mrow><mn>4</mn><mo>=</mo><mn>6</mn><mo>+</mo><mi>a</mi></mrow></math>, alltså <math><mrow><mi>a</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>.</div>
     </div></details>
   </section>
 </main>

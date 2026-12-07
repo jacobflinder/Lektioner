@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ekvationer och faktorisering · Matematik – fortsättning, nivå 1c</title>
   <link rel="stylesheet" href="../lektion.css">
   <script src="../lektion.js" defer></script>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
 <header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
@@ -13,7 +14,7 @@
   <section class="slide">
     <h1>Ekvationer och faktorisering</h1>
     <p>Polynomekvationer · s. 20–23</p>
-    <p class="fraga">Bryt ut den största gemensamma faktorn ur 6x<sup>2</sup> + 18x. Vilken faktor är lätt att tappa? Skriv först själv och jämför i par.</p>
+    <p class="fraga">Bryt ut den största gemensamma faktorn ur <math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>18</mn><mi>x</mi></mrow></math>. Vilken faktor är lätt att tappa? Skriv först själv och jämför i par.</p>
     <h2>Efter lektionen ska du kunna</h2>
     <ol>
       <li>Skriva ett andragradspolynom i faktorform och behålla koefficienten framför parenteserna.</li>
@@ -21,7 +22,7 @@
       <li>Faktorisera två grupper av termer för att hitta en gemensam parentes.</li>
     </ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>6x<sup>2</sup> + 18x = 6x · x + 6x · 3 = 6x(x + 3).</div>
+      <div><math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>18</mn><mi>x</mi><mo>=</mo><mn>6</mn><mi>x</mi><mo>·</mo><mi>x</mi><mo>+</mo><mn>6</mn><mi>x</mi><mo>·</mo><mn>3</mn><mo>=</mo><mn>6</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>.</div>
     </div></details>
   </section>
 
@@ -30,48 +31,48 @@
     <ul>
       <li>Bryt ut den största gemensamma faktorn.</li>
       <li>Läs konjugatregeln eller en kvadreringsregel baklänges när uttrycket passar.</li>
-      <li>Har ett andragradspolynom nollställena x<sub>1</sub> och x<sub>2</sub> kan vi använda faktorformen nedan. k är koefficienten framför x<sup>2</sup>.</li>
+      <li>Har ett andragradspolynom nollställena <math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math> och <math><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow></math> kan vi använda faktorformen nedan. <math><mrow><mi>k</mi></mrow></math> är koefficienten framför <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>.</li>
     </ul>
-    <div class="kedja"><div>p(x) = k(x − x<sub>1</sub>)(x − x<sub>2</sub>)</div></div>
-    <p>För att hitta nollställena sätter vi polynomet lika med noll. När vi har formen x<sup>2</sup> + px + q = 0 kan vi använda pq-formeln.</p>
+    <div class="kedja"><div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div></div>
+    <p>För att hitta nollställena sätter vi polynomet lika med noll. När vi har formen <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>p</mi><mi>x</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>0</mn></mrow></math> kan vi använda pq-formeln.</p>
     <div class="kedja"><math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mi>p</mi><mn>2</mn></mfrac><mo>±</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>q</mi></msqrt></math></div>
   </section>
 
   <section class="slide">
     <h1>Bryt ut koefficienten och hitta nollställena</h1>
-    <p class="fraga">Skriv h(x) = 5x<sup>2</sup> − 45x + 100 i faktorform. Bryt först ut koefficienten framför x<sup>2</sup>.</p>
+    <p class="fraga">Skriv <math><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>45</mn><mi>x</mi><mo>+</mo><mn>100</mn></mrow></math> i faktorform. Bryt först ut koefficienten framför <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>h(x) = 5(x<sup>2</sup> − 9x + 20)</div>
-      <div>h(x) = 0 ger x<sup>2</sup> − 9x + 20 = 0.</div>
-      <div>x = 9/2 ± √((9/2)<sup>2</sup> − 20)</div>
-      <div>x = 9/2 ± √(81/4 − 80/4) = 9/2 ± 1/2</div>
-      <div>x<sub>1</sub> = 9/2 + 1/2 = 5</div>
-      <div>x<sub>2</sub> = 9/2 − 1/2 = 4</div>
-      <div>h(x) = 5(x − 5)(x − 4)</div>
+      <div><math><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>20</mn><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>20</mn><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>20</mn></mrow></msqrt></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>81</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>80</mn><mn>4</mn></mfrac></mrow></msqrt><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div>
+      <div><math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>5</mn></mrow></math></div>
+      <div><math><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>4</mn></mrow></math></div>
+      <div><math><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math></div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Behåll minustecknet i faktorformen</h1>
-    <p class="fraga">Faktorisera p(z) = 20 + 15z − 5z<sup>2</sup>. Vilken faktor bryter du ut för att få +z<sup>2</sup> i parentesen?</p>
+    <p class="fraga">Faktorisera <math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>15</mn><mi>z</mi><mo>−</mo><mn>5</mn><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup></mrow></math>. Vilken faktor bryter du ut för att få <math><mrow><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup></mrow></math> i parentesen?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>p(z) = −5(−4 − 3z + z<sup>2</sup>) = −5(z<sup>2</sup> − 3z − 4)</div>
-      <div>p(z) = 0 ger z<sup>2</sup> − 3z − 4 = 0.</div>
-      <div>z = 3/2 ± √((3/2)<sup>2</sup> + 4)</div>
-      <div>z = 3/2 ± √(9/4 + 16/4) = 3/2 ± 5/2</div>
-      <div>z<sub>1</sub> = 3/2 + 5/2 = 4</div>
-      <div>z<sub>2</sub> = 3/2 − 5/2 = −1</div>
-      <div>p(z) = −5(z − 4)(z − (−1)) = −5(z − 4)(z + 1)</div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>−</mo><mn>3</mn><mi>z</mi><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div><math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></msqrt></mrow></math></div>
+      <div><math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>16</mn><mn>4</mn></mfrac></mrow></msqrt><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math></div>
+      <div><math><mrow><msub><mi>z</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mn>4</mn></mrow></math></div>
+      <div><math><mrow><msub><mi>z</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math></div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Bryt ut och använd konjugatregeln</h1>
-    <p class="fraga">Faktorisera 3x<sup>2</sup> − 147. Bryt ut den gemensamma faktorn innan du använder konjugatregeln baklänges.</p>
+    <p class="fraga">Faktorisera <math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>147</mn></mrow></math>. Bryt ut den gemensamma faktorn innan du använder konjugatregeln baklänges.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>3x<sup>2</sup> − 147 = 3(x<sup>2</sup> − 49)</div>
-      <div>= 3(x<sup>2</sup> − 7<sup>2</sup>)</div>
-      <div>= 3(x + 7)(x − 7)</div>
+      <div><math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>147</mn><mo>=</mo><mn>3</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>49</mn><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mo>=</mo><mn>3</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mn>7</mn><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mo>=</mo><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>7</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>7</mn><mo>)</mo></mrow></mrow></math></div>
     </div></details>
     <h2>Från faktorform till rötter</h2>
     <p>En produkt är noll precis när minst en faktor är noll. Det är nollproduktmetoden. En konstant faktor som är skild från noll ger ingen egen rot.</p>
@@ -79,27 +80,27 @@
 
   <section class="slide">
     <h1>Bryt ut en hel parentes</h1>
-    <p class="fraga">Lös x<sup>2</sup>(x + 2) − 36(x + 2) = 0. Vilken faktor finns redan i båda termerna?</p>
+    <p class="fraga">Lös <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mn>36</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Vilken faktor finns redan i båda termerna?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>(x + 2)(x<sup>2</sup> − 36) = 0</div>
-      <div>x + 2 = 0 ger x = −2.</div>
-      <div>x<sup>2</sup> − 36 = 0 ger x<sup>2</sup> = 36.</div>
-      <div>x = ±√36 = ±6</div>
-      <div>Rötterna i storleksordning är −6, −2 och 6.</div>
+      <div><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>36</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>36</mn><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>36</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mo>±</mo><mn>6</mn></mrow></math></div>
+      <div>Rötterna i storleksordning är <math><mrow><mo>−</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>2</mn></mrow></math> och 6.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Faktorisera grupper av termer</h1>
-    <p class="fraga">Lös (x<sup>3</sup> − 5x<sup>2</sup>) − (3x − 15) = 0. Faktorisera grupperna var för sig och leta efter en gemensam parentes.</p>
+    <p class="fraga">Lös <math><mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>15</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Faktorisera grupperna var för sig och leta efter en gemensam parentes.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>x<sup>2</sup>(x − 5) − 3(x − 5) = 0</div>
-      <div>(x − 5)(x<sup>2</sup> − 3) = 0</div>
-      <div>(x − 5)(x + √3)(x − √3) = 0</div>
-      <div>x − 5 = 0 ger x = 5.</div>
-      <div>x + √3 = 0 ger x = −√3.</div>
-      <div>x − √3 = 0 ger x = √3.</div>
-      <div>Rötterna i storleksordning är −√3, √3 och 5.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>−</mo><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>.</div>
+      <div>Rötterna i storleksordning är <math><mrow><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>,</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math> och 5.</div>
     </div></details>
   </section>
 
@@ -111,25 +112,25 @@
       <div><dt>Nivå 2</dt><dd>1174–1178</dd></div>
       <div><dt>Nivå 3</dt><dd>1179–1182</dd></div>
     </dl>
-    <p>I 1180 kan du först leta efter en gemensam parentes. I 1179 och 1182 väljer du ett uttryck som kan ersättas med t.</p>
+    <p>I 1180 kan du först leta efter en gemensam parentes. I 1179 och 1182 väljer du ett uttryck som kan ersättas med <math><mrow><mi>t</mi></mrow></math>.</p>
     <p><strong>Läxa 2.</strong> Slutför återstående uppgifter före nästa lektion.</p>
   </section>
 
   <section class="slide">
     <h1>Utcheckning</h1>
     <ol>
-      <li>Faktorisera p(x) = −2x<sup>2</sup> + 8x + 10. Visa hur du hittar nollställena.</li>
-      <li>Lös (2x<sup>3</sup> − 8x<sup>2</sup>) − (8x − 32) = 0. Vilken gemensam parentes hittar du och vilka faktorer kan bli noll?</li>
+      <li>Faktorisera <math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow></math>. Visa hur du hittar nollställena.</li>
+      <li>Lös <math><mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>32</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Vilken gemensam parentes hittar du och vilka faktorer kan bli noll?</li>
     </ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>p(x) = −2(x<sup>2</sup> − 4x − 5).</div>
-      <div>p(x) = 0 ger x<sup>2</sup> − 4x − 5 = 0.</div>
-      <div>x = 2 ± √(2<sup>2</sup> + 5) = 2 ± 3. Nollställena är 5 och −1.</div>
-      <div>p(x) = −2(x − 5)(x + 1)</div>
-      <div>2x<sup>2</sup>(x − 4) − 8(x − 4) = 0</div>
-      <div>(x − 4)(2x<sup>2</sup> − 8) = 0</div>
-      <div>2(x − 4)(x + 2)(x − 2) = 0</div>
-      <div>x − 4 = 0, x + 2 = 0 eller x − 2 = 0. Rötterna är −2, 2 och 4.</div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>.</div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>5</mn></mrow></msqrt><mo>=</mo><mn>2</mn><mo>±</mo><mn>3</mn></mrow></math>. Nollställena är 5 och <math><mrow><mo>−</mo><mn>1</mn></mrow></math>.</div>
+      <div><math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></div>
+      <div><math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>−</mo><mn>8</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>8</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math> eller <math><mrow><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>. Rötterna är <math><mrow><mo>−</mo><mn>2</mn><mo>,</mo><mn>2</mn></mrow></math> och 4.</div>
     </div></details>
     <p><a href="../absolutbelopp/">Nästa lektion · Absolutbelopp</a></p>
   </section>
@@ -137,16 +138,16 @@
   <section class="slide">
     <h1>Extra · Repetera potenser och faktorform</h1>
     <ol>
-      <li>Förenkla (5<sup>x</sup> + 5<sup>x</sup>)<sup>2</sup>. Jämför med kvadreringsregeln.</li>
-      <li>Lös 3x<sup>5</sup> = 96 och (x − 2)<sup>3</sup> = 27.</li>
-      <li>Skriv x<sup>2</sup> − 10x + 24 i faktorform när nollställena är 4 och 6.</li>
+      <li>Förenkla <math><mrow><msup><mrow><mo>(</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>+</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>. Jämför med kvadreringsregeln.</li>
+      <li>Lös <math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>96</mn></mrow></math> och <math><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mn>27</mn></mrow></math>.</li>
+      <li>Skriv <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>24</mn></mrow></math> i faktorform när nollställena är 4 och 6.</li>
     </ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>(5<sup>x</sup> + 5<sup>x</sup>)<sup>2</sup> = (2 · 5<sup>x</sup>)<sup>2</sup> = 4 · 5<sup>2x</sup> = 4 · 25<sup>x</sup></div>
-      <div>Kvadreringsregeln ger 5<sup>2x</sup> + 2 · 5<sup>2x</sup> + 5<sup>2x</sup> = 4 · 25<sup>x</sup>.</div>
-      <div>3x<sup>5</sup> = 96 ger x<sup>5</sup> = 32 och x = 32<sup>1/5</sup> = 2.</div>
-      <div>(x − 2)<sup>3</sup> = 27 ger x − 2 = 27<sup>1/3</sup> = 3 och x = 5.</div>
-      <div>x<sup>2</sup> − 10x + 24 = (x − 4)(x − 6)</div>
+      <div><math><mrow><msup><mrow><mo>(</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>+</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mo>·</mo><msup><mn>5</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>25</mn><mrow><mi>x</mi></mrow></msup></mrow></math></div>
+      <div>Kvadreringsregeln ger <math><mrow><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>+</mo><msup><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>25</mn><mrow><mi>x</mi></mrow></msup></mrow></math>.</div>
+      <div><math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>96</mn></mrow></math> ger <math><mrow><msup><mi>x</mi><mrow><mn>5</mn></mrow></msup><mo>=</mo><mn>32</mn></mrow></math> och <math><mrow><mi>x</mi><mo>=</mo><msup><mn>32</mn><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></msup><mo>=</mo><mn>2</mn></mrow></math>.</div>
+      <div><math><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>=</mo><mn>27</mn></mrow></math> ger <math><mrow><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><msup><mn>27</mn><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></msup><mo>=</mo><mn>3</mn></mrow></math> och <math><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math>.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>24</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo></mrow></mrow></math></div>
     </div></details>
   </section>
 </main>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,6 +23,7 @@
     .punkt { fill: #18364d; stroke: white; stroke-width: 1; }
   </style>
   <script src="sekant.js" defer></script>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
 <header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
@@ -59,7 +60,7 @@
         <circle class="punkt" cx="310" cy="51" r="4"/>
         <text x="165" y="184">P</text><text x="317" y="44">Q</text>
       </svg>
-      <figcaption>Den blå kurvan och två räta linjer genom P.</figcaption>
+      <figcaption>Den blå kurvan och två räta linjer genom <math><mrow><mi>P</mi></mrow></math>.</figcaption>
     </figure>
     <p class="fraga">Vilken linje går genom både <math><mi>P</mi></math> och <math><mi>Q</mi></math>? Vilken visar kurvans lutning just i <math><mi>P</mi></math>?</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
@@ -69,8 +70,8 @@
 
   <section class="slide">
     <h1>Lutningen hos en rät linje</h1>
-    <p>En icke-lodrät linje kan skrivas <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></math>. Talet <math><mi>k</mi></math> är lutningen och <math><mi>m</mi></math> är värdet där linjen skär y-axeln. Parallella icke-lodräta linjer har samma <math><mi>k</mi></math>.</p>
-    <p class="fraga">Avgör vilka linjer som är parallella. Vilken linje lutar nedåt? Var skär den y-axeln?</p>
+    <p>En icke-lodrät linje kan skrivas <math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></math>. Talet <math><mi>k</mi></math> är lutningen och <math><mi>m</mi></math> är värdet där linjen skär <math><mrow><mi>y</mi></mrow></math>-axeln. Parallella icke-lodräta linjer har samma <math><mi>k</mi></math>.</p>
+    <p class="fraga">Avgör vilka linjer som är parallella. Vilken linje lutar nedåt? Var skär den <math><mrow><mi>y</mi></mrow></math>-axeln?</p>
     <div class="rad"><math><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></math> <math><mi>y</mi><mo>=</mo><mo>−</mo><mi>x</mi><mo>+</mo><mn>4</mn></math> <math><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math></div>
     <details><summary>Visa återkoppling</summary><div class="kedja">
       <div>Första och tredje linjen har <math><mi>k</mi><mo>=</mo><mn>2</mn></math> och är parallella. Den andra har <math><mi>k</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> och lutar nedåt. Dess <math><mi>m</mi><mo>=</mo><mn>4</mn></math>.</div>
@@ -80,7 +81,7 @@
 
   <section class="slide">
     <h1>Sekantens lutning är medellutningen</h1>
-    <p>Beräkna ändringen i y-led och dividera med ändringen i x-led. Använd samma punktordning i täljaren och nämnaren.</p>
+    <p>Beräkna ändringen i <math><mrow><mi>y</mi></mrow></math>-led och dividera med ändringen i <math><mrow><mi>x</mi></mrow></math>-led. Använd samma punktordning i täljaren och nämnaren.</p>
     <p><math><mi>k</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></math></p>
     <p class="fraga">Kurvan har funktionen <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Bestäm medellutningen från <math><mi>x</mi><mo>=</mo><mn>1</mn></math> till <math><mi>x</mi><mo>=</mo><mn>3</mn></math>. Förklara tecknet.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
@@ -104,23 +105,23 @@
   </section>
 
   <section class="slide">
-    <h1>Skriv ändringen i x-led som h</h1>
-    <p>Om den första punktens x-koordinat är <math><mi>x</mi></math> och den andra är <math><mi>x</mi><mo>+</mo><mi>h</mi></math>, är ändringen i x-led <math><mi>h</mi></math>.</p>
+    <h1>Skriv ändringen i <math><mrow><mi>x</mi></mrow></math>-led som <math><mrow><mi>h</mi></mrow></math></h1>
+    <p>Om den första punktens <math><mrow><mi>x</mi></mrow></math>-koordinat är <math><mi>x</mi></math> och den andra är <math><mi>x</mi><mo>+</mo><mi>h</mi></math>, är ändringen i <math><mrow><mi>x</mi></mrow></math>-led <math><mi>h</mi></math>.</p>
     <p>Sekantens lutning är <math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></math>, där <math><mi>h</mi><mo>≠</mo><mn>0</mn></math>.</p>
-    <p class="fraga">Vilka är x-koordinaterna om <math><mi>x</mi><mo>=</mo><mn>2</mn></math> och <math><mi>h</mi><mo>=</mo><mn>0,5</mn></math>? Vad händer med punkterna när <math><mi>h</mi></math> närmar sig noll?</p>
+    <p class="fraga">Vilka är <math><mrow><mi>x</mi></mrow></math>-koordinaterna om <math><mi>x</mi><mo>=</mo><mn>2</mn></math> och <math><mi>h</mi><mo>=</mo><mn>0,5</mn></math>? Vad händer med punkterna när <math><mi>h</mi></math> närmar sig noll?</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
       <div>Den andra punkten ligger vid <math><mi>x</mi><mo>+</mo><mi>h</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0,5</mn><mo>=</mo><mn>2,5</mn></math>. När avståndet minskar kommer den närmare <math><mi>x</mi><mo>=</mo><mn>2</mn></math>. Vi behöver fortfarande två olika punkter för att beräkna sekantens lutning.</div>
     </div></details>
   </section>
 
   <section class="slide">
-    <h1>Flytta Q närmare P</h1>
+    <h1>Flytta <math><mrow><mi>Q</mi></mrow></math> närmare <math><mrow><mi>P</mi></mrow></math></h1>
     <p>Kurvan är <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math> och <math><mi>P</mi></math> ligger kvar vid <math><mi>x</mi><mo>=</mo><mn>2</mn></math>.</p>
     <p class="fraga">Förutsäg vad sekantens lutning närmar sig. Flytta sedan <math><mi>Q</mi></math> mot <math><mi>P</mi></math> från båda sidor.</p>
     <div class="grafreglage">
-      <label for="h-steg">Ändring i x-led <math><mi>h</mi></math></label>
+      <label for="h-steg">Ändring i <math><mrow><mi>x</mi></mrow></math>-led <math><mi>h</mi></math></label>
       <select id="h-steg"><option value="-2">−2</option><option value="-1">−1</option><option value="-0.5">−0,5</option><option value="-0.25">−0,25</option><option value="0.25">0,25</option><option value="0.5">0,5</option><option value="1">1</option><option value="2" selected>2</option></select>
-      <output id="lutningsvarde" for="h-steg" aria-live="polite"><math><msub><mi>x</mi><mi>Q</mi></msub><mo>=</mo><mn id="q-x">4</mn></math> <math><msub><mi>k</mi><mi>sekant</mi></msub><mo>=</mo><mn id="sekant-k">3</mn></math></output>
+      <output id="lutningsvarde" for="h-steg" aria-live="polite"><math><msub><mi>x</mi><mi>Q</mi></msub><mo>=</mo><mn id="q-x">4</mn></math> <math><msub><mi>k</mi><mtext>sekant</mtext></msub><mo>=</mo><mn id="sekant-k">3</mn></math></output>
     </div>
     <figure class="lutningsfigur">
       <svg viewBox="0 0 350 240" role="img" aria-label="En parabel med en fast punkt P och en flyttbar punkt Q. Sekanten går genom P och Q.">
@@ -140,7 +141,7 @@
         <circle class="punkt" id="punkt-q" cx="310" cy="51" r="4"/>
         <text x="165" y="184">P</text><text id="marke-q" x="317" y="44">Q</text>
       </svg>
-      <figcaption>Den gröna linjen är sekanten. Triangelns vågräta sträcka visar ändringen i x, den lodräta ändringen i y.</figcaption>
+      <figcaption>Den gröna linjen är sekanten. Triangelns vågräta sträcka visar ändringen i <math><mrow><mi>x</mi></mrow></math>, den lodräta ändringen i <math><mrow><mi>y</mi></mrow></math>.</figcaption>
     </figure>
     <details><summary>Visa återkoppling</summary><div class="kedja">
       <div>Från höger är sekantens lutning över 2. Från vänster är den under 2. När <math><mi>h</mi></math> närmar sig noll närmar sig lutningen 2. Den streckade linjen visar tangenten i <math><mi>P</mi></math>.</div>

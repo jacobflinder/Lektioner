@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,6 +15,7 @@
     .graf { stroke: #08776d; stroke-width: 3; fill: none; }
     math { vertical-align: middle; white-space: nowrap; }
   </style>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
 <header><a href="../">← Kapitel 1</a><span>Matematik – fortsättning, nivå 1c</span></header>
@@ -24,61 +25,61 @@
     <p>s. 41–43</p>
     <p class="fraga">Vad blir 0 delat med 4? Går det att räkna ut 4 delat med 0? Skriv en motivering och jämför i par.</p>
     <h2>Efter lektionen ska du kunna</h2>
-    <ol><li>Känna igen ett rationellt uttryck och skilja värdet noll från ett odefinierat värde.</li><li>Bestämma vilka x-värden som gör uttrycket odefinierat genom att lösa q(x) = 0.</li><li>Bestämma värdet på en rationell funktion med insättning och grafisk avläsning.</li></ol>
+    <ol><li>Känna igen ett rationellt uttryck och skilja värdet noll från ett odefinierat värde.</li><li>Bestämma vilka <math><mrow><mi>x</mi></mrow></math>-värden som gör uttrycket odefinierat genom att lösa <math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</li><li>Bestämma värdet på en rationell funktion med insättning och grafisk avläsning.</li></ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>0 delat med 4 är 0 eftersom 4 · 0 = 0. Fyra delat med 0 är odefinierat eftersom 0 gånger ett tal aldrig blir 4.</div>
+      <div>0 delat med 4 är 0 eftersom <math><mrow><mn>4</mn><mo>·</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow></math>. Fyra delat med 0 är odefinierat eftersom 0 gånger ett tal aldrig blir 4.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>En kvot av två polynom</h1>
-    <p>Ett rationellt uttryck kan skrivas <math><mfrac><mtext>p(x)</mtext><mtext>q(x)</mtext></mfrac></math>, där p(x) och q(x) är polynom. p(x) är täljaren och q(x) är nämnaren. Vi kan sätta in alla reella x-värden som uppfyller q(x) ≠ 0. De utgör uttryckets definitionsmängd.</p>
-    <p class="fraga">Undersök <math><mtext>f(x)</mtext><mo>=</mo><mfrac><mtext>x − 4</mtext><mtext>x + 2</mtext></mfrac></math>. Vad händer vid x = 4 respektive x = −2?</p>
+    <p>Ett rationellt uttryck kan skrivas <math><mfrac><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mfrac></math>, där <math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> och <math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> är polynom. <math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> är täljaren och <math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> är nämnaren. Vi kan sätta in alla reella <math><mrow><mi>x</mi></mrow></math>-värden som uppfyller <math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math>. De utgör uttryckets definitionsmängd.</p>
+    <p class="fraga">Undersök <math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>. Vad händer vid <math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math> respektive <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>?</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div><math><mtext>f(4)</mtext><mo>=</mo><mfrac><mtext>4 − 4</mtext><mtext>4 + 2</mtext></mfrac></math> = <math><mfrac><mtext>0</mtext><mtext>6</mtext></mfrac></math> = 0.</div>
-      <div>Vid x = −2 blir nämnaren −2 + 2 = 0, så f(−2) är odefinierat.</div>
+      <div><math><mrow><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mn>4</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>2</mn></mrow></mfrac></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>6</mn></mrow></mfrac></math> <math><mrow><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div>Vid <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math> blir nämnaren <math><mrow><mo>−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>, så <math><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math> är odefinierat.</div>
       <div>Ett nollställe kräver att täljaren är noll och nämnaren är skild från noll.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Sätt nämnaren lika med noll</h1>
-    <p>För att hitta uteslutna x-värden löser vi ekvationen q(x) = 0. Om det finns en gemensam faktor i nämnarens termer kan vi bryta ut den och sedan använda nollproduktmetoden.</p>
-    <p class="fraga">För vilka x-värden är <math><mfrac><mtext>x − 8</mtext><mtext>3x² + 12x</mtext></mfrac></math> odefinierat? Skriv nämnaren i faktorform.</p>
+    <p>För att hitta uteslutna <math><mrow><mi>x</mi></mrow></math>-värden löser vi ekvationen <math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Om det finns en gemensam faktor i nämnarens termer kan vi bryta ut den och sedan använda nollproduktmetoden.</p>
+    <p class="fraga">För vilka <math><mrow><mi>x</mi></mrow></math>-värden är <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>8</mn></mrow><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>12</mn><mi>x</mi></mrow></mfrac></math> odefinierat? Skriv nämnaren i faktorform.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>3x² + 12x = 0</div>
-      <div>3x(x + 4) = 0</div>
-      <div>3x = 0 eller x + 4 = 0.</div>
-      <div>x = 0 eller x = −4. Uttrycket är odefinierat vid båda dessa värden.</div>
+      <div><math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>12</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mn>3</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mn>3</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> eller <math><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> eller <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>. Uttrycket är odefinierat vid båda dessa värden.</div>
     </div></details>
   </section>
 
   <section class="slide">
-    <h1>Bryt ut x och använd pq-formeln</h1>
-    <p class="fraga">För vilka x-värden är <math><mfrac><mtext>x + 6</mtext><mtext>x³ − 3x² − 4x</mtext></mfrac></math> odefinierat? Bryt först ut x i nämnaren.</p>
+    <h1>Bryt ut <math><mrow><mi>x</mi></mrow></math> och använd pq-formeln</h1>
+    <p class="fraga">För vilka <math><mrow><mi>x</mi></mrow></math>-värden är <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math> odefinierat? Bryt först ut <math><mrow><mi>x</mi></mrow></math> i nämnaren.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>x³ − 3x² − 4x = 0</div>
-      <div>x(x² − 3x − 4) = 0</div>
-      <div>x = 0 eller x² − 3x − 4 = 0.</div>
-      <div>För andragradsekvationen är p = −3 och q = −4. pq-formeln ger</div>
-      <div><math><mtext>x</mtext><mo>=</mo><mfrac><mtext>3</mtext><mtext>2</mtext></mfrac><mo>±</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mn>−3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>4</mn></msqrt></math> = <math><mfrac><mtext>3</mtext><mtext>2</mtext></mfrac><mo>±</mo><mfrac><mtext>5</mtext><mtext>2</mtext></mfrac></math>.</div>
-      <div>Andragradsekvationens rötter är −1 och 4. Uttrycket är därför odefinierat för x = −1, x = 0 och x = 4.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+      <div><math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> eller <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div>För andragradsekvationen är <math><mrow><mi>p</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math> och <math><mrow><mi>q</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>. pq-formeln ger</div>
+      <div><math><mrow><mi>x</mi></mrow><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mn>−3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>4</mn></msqrt></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</div>
+      <div>Andragradsekvationens rötter är <math><mrow><mo>−</mo><mn>1</mn></mrow></math> och 4. Uttrycket är därför odefinierat för <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> och <math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>När nämnaren aldrig blir noll</h1>
-    <p class="fraga">För vilka reella x är <math><mfrac><mtext>x − 3</mtext><mtext>x² + 9</mtext></mfrac></math> definierat? Bestäm också om uttrycket någon gång antar värdet 0.</p>
+    <p class="fraga">För vilka reella <math><mrow><mi>x</mi></mrow></math> är <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn></mrow></mfrac></math> definierat? Bestäm också om uttrycket någon gång antar värdet 0.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>x² + 9 = 0 skulle kräva x² = −9. Det går inte för ett reellt x, eftersom x² ≥ 0.</div>
-      <div>Alltså är uttrycket definierat för alla reella x.</div>
-      <div>Vid x = 3 får vi <math><mfrac><mtext>3 − 3</mtext><mtext>3² + 9</mtext></mfrac></math> = <math><mfrac><mtext>0</mtext><mtext>18</mtext></mfrac></math> = 0.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow></math> skulle kräva <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>9</mn></mrow></math>. Det går inte för ett reellt <math><mrow><mi>x</mi></mrow></math>, eftersom <math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>≥</mo><mn>0</mn></mrow></math>.</div>
+      <div>Alltså är uttrycket definierat för alla reella <math><mrow><mi>x</mi></mrow></math>.</div>
+      <div>Vid <math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> får vi <math><mfrac><mrow><mn>3</mn><mo>−</mo><mn>3</mn></mrow><mrow><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn></mrow></mfrac></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>18</mn></mrow></mfrac></math> <math><mrow><mo>=</mo><mn>0</mn></mrow></math>.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Läs av grafen och kontrollera med formeln</h1>
-    <p><math><mtext>f(x)</mtext><mo>=</mo><mfrac><mtext>6</mtext><mtext>x + 2</mtext></mfrac></math></p>
+    <p><math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math></p>
     <figure class="rationalgraf">
       <svg viewBox="0 0 345 256" role="img" aria-label="Graf med en gren på vardera sidan om x = −2. Varje skalstreck i x-led motsvarar en enhet. Punkten på den högra grenen vid x = 1 ligger på höjd 2. Vid x = −2 finns ingen punkt på grafen.">
         <g class="rutnat"><path d="M41 20V238"/><path d="M74 20V238"/><path d="M107 20V238"/><path d="M140 20V238"/><path d="M173 20V238"/><path d="M206 20V238"/><path d="M239 20V238"/><path d="M272 20V238"/><path d="M305 20V238"/><path d="M37 222H310"/><path d="M37 192H310"/><path d="M37 162H310"/><path d="M37 102H310"/><path d="M37 72H310"/><path d="M37 42H310"/></g>
@@ -90,20 +91,20 @@
         <path class="graf" d="M34.40 172.91 L35.09 173.30 L35.78 173.70 L36.48 174.11 L37.17 174.53 L37.86 174.96 L38.55 175.39 L39.25 175.84 L39.94 176.29 L40.63 176.75 L41.32 177.22 L42.02 177.70 L42.71 178.20 L43.40 178.70 L44.09 179.21 L44.79 179.74 L45.48 180.28 L46.17 180.83 L46.86 181.39 L47.56 181.96 L48.25 182.55 L48.94 183.15 L49.63 183.77 L50.33 184.40 L51.02 185.05 L51.71 185.72 L52.40 186.40 L53.10 187.10 L53.79 187.81 L54.48 188.55 L55.17 189.31 L55.86 190.08 L56.56 190.88 L57.25 191.70 L57.94 192.54 L58.63 193.41 L59.33 194.30 L60.02 195.22 L60.71 196.16 L61.40 197.14 L62.10 198.14 L62.79 199.18 L63.48 200.25 L64.17 201.35 L64.87 202.49 L65.56 203.67 L66.25 204.89 L66.94 206.14 L67.64 207.45 L68.33 208.80 L69.02 210.20 L69.71 211.65 L70.41 213.16 L71.10 214.72 L71.79 216.35 L72.48 218.04 L73.17 219.80 L73.87 221.64 L74.56 223.55 L75.25 225.55 L75.94 227.64 L76.64 229.82 L77.33 232.10 L78.02 234.49 L78.71 237.00"/><path class="graf" d="M135.29 27.00 L138.04 36.32 L140.80 44.12 L143.55 50.74 L146.31 56.44 L149.06 61.39 L151.82 65.73 L154.57 69.57 L157.33 72.98 L160.08 76.05 L162.83 78.81 L165.59 81.31 L168.34 83.59 L171.10 85.67 L173.85 87.58 L176.61 89.33 L179.36 90.96 L182.12 92.46 L184.87 93.86 L187.63 95.16 L190.38 96.38 L193.14 97.52 L195.89 98.59 L198.65 99.59 L201.40 100.54 L204.16 101.43 L206.91 102.27 L209.67 103.07 L212.42 103.83 L215.18 104.55 L217.93 105.23 L220.69 105.88 L223.44 106.49 L226.20 107.08 L228.95 107.65 L231.71 108.18 L234.46 108.70 L237.22 109.19 L239.97 109.66 L242.73 110.12 L245.48 110.55 L248.24 110.97 L250.99 111.37 L253.75 111.76 L256.50 112.13 L259.26 112.49 L262.01 112.84 L264.77 113.17 L267.52 113.50 L270.28 113.81 L273.03 114.11 L275.79 114.40 L278.54 114.69 L281.30 114.96 L284.05 115.23 L286.81 115.48 L289.56 115.73 L292.32 115.97 L295.07 116.21 L297.83 116.44 L300.58 116.66 L303.34 116.87 L306.09 117.08 L308.85 117.29 L311.60 117.48"/>
       </svg>
     </figure>
-    <p class="fraga">Läs av f(1) i grafen. Går det att läsa av f(−2)? Kontrollera båda svaren med formeln.</p>
+    <p class="fraga">Läs av <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mrow></math> i grafen. Går det att läsa av <math><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>? Kontrollera båda svaren med formeln.</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>Grafen passerar (1, 2). Formeln ger f(1) = <math><mfrac><mtext>6</mtext><mtext>1 + 2</mtext></mfrac></math> = <math><mfrac><mtext>6</mtext><mtext>3</mtext></mfrac></math> = 2.</div>
-      <div>Ingen punkt på grafen har x = −2. Formeln skulle ge nämnaren −2 + 2 = 0, så f(−2) är odefinierat.</div>
+      <div>Grafen passerar <math><mrow><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>. Formeln ger <math><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>6</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>2</mn></mrow></mfrac></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>6</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> <math><mrow><mo>=</mo><mn>2</mn></mrow></math>.</div>
+      <div>Ingen punkt på grafen har <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>. Formeln skulle ge nämnaren <math><mrow><mo>−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>, så <math><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math> är odefinierat.</div>
     </div></details>
   </section>
 
   <section class="slide">
     <h1>Bygg ett uttryck med två villkor</h1>
-    <p class="fraga">Skriv ett rationellt uttryck som har värdet 0 vid x = 3 och är odefinierat vid x = −4. Försök själv och jämför sedan i par.</p>
+    <p class="fraga">Skriv ett rationellt uttryck som har värdet 0 vid <math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> och är odefinierat vid <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>. Försök själv och jämför sedan i par.</p>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>Ett exempel är <math><mfrac><mtext>x − 3</mtext><mtext>x + 4</mtext></mfrac></math>.</div>
-      <div>Vid x = 3 är täljaren 0 och nämnaren 7. Vid x = −4 är nämnaren 0.</div>
-      <div>När du skriver ett bråk på en rad digitalt, använd parenteser runt täljare eller nämnare som har flera termer. Här skriver du (x − 3)/(x + 4).</div>
+      <div>Ett exempel är <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>.</div>
+      <div>Vid <math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math> är täljaren 0 och nämnaren 7. Vid <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math> är nämnaren 0.</div>
+      <div>När du skriver ett bråk på en rad digitalt, använd parenteser runt täljare eller nämnare som har flera termer. Här skriver du <code>(x − 3)/(x + 4)</code>.</div>
     </div></details>
   </section>
 
@@ -116,26 +117,26 @@
 
   <section class="slide">
     <h1>Utcheckning</h1>
-    <p>Svara enskilt. Utgå från <math><mtext>g(x)</mtext><mo>=</mo><mfrac><mtext>x − 5</mtext><mtext>x² − 4x</mtext></mfrac></math>.</p>
-    <ol><li>Varför är g(x) ett rationellt uttryck? Vilket x-värde ger g(x) = 0?</li><li>Vilka x-värden är uteslutna? Visa hur du får fram dem.</li><li>Beräkna g(2). Vilken punkt på grafen får du?</li></ol>
+    <p>Svara enskilt. Utgå från <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math>.</p>
+    <ol><li>Varför är <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> ett rationellt uttryck? Vilket <math><mrow><mi>x</mi></mrow></math>-värde ger <math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>?</li><li>Vilka <math><mrow><mi>x</mi></mrow></math>-värden är uteslutna? Visa hur du får fram dem.</li><li>Beräkna <math><mrow><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>. Vilken punkt på grafen får du?</li></ol>
     <details><summary>Visa återkoppling</summary><div class="kedja">
-      <div>Täljaren och nämnaren är polynom. Vid x = 5 är täljaren 0 och nämnaren 25 − 20 = 5, så g(5) = 0.</div>
-      <div>x² − 4x = 0 ger x(x − 4) = 0. De uteslutna värdena är x = 0 och x = 4.</div>
-      <div>g(2) = <math><mfrac><mtext>2 − 5</mtext><mtext>2² − 4 · 2</mtext></mfrac></math> = <math><mfrac><mtext>−3</mtext><mtext>−4</mtext></mfrac></math> = <math><mfrac><mtext>3</mtext><mtext>4</mtext></mfrac></math>. Grafen går genom (2; 0,75).</div>
+      <div>Täljaren och nämnaren är polynom. Vid <math><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math> är täljaren 0 och nämnaren <math><mrow><mn>25</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>5</mn></mrow></math>, så <math><mrow><mi>g</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</div>
+      <div><math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> ger <math><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. De uteslutna värdena är <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> och <math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>.</div>
+      <div><math><mrow><mi>g</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>2</mn><mo>−</mo><mn>5</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mo>·</mo><mn>2</mn></mrow></mfrac></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mo>−</mo><mn>4</mn></mrow></mfrac></math> <math><mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>. Grafen går genom <math><mrow><mrow><mo>(</mo><mn>2</mn><mo>;</mo><mn>0,75</mn><mo>)</mo></mrow></mrow></math>.</div>
     </div></details>
     <p><a href="../forkorta-rationella-uttryck/">Nästa lektion · Förkorta rationella uttryck</a></p>
   </section>
 
   <section class="slide">
     <h1>Extra · Räkna på bränslekostnad</h1>
-    <p>Vid hastigheten v km/h uppskattas en bils förbrukning i liter per kilometer med <math><mtext>G(v)</mtext><mo>=</mo><mfrac><mtext>1</mtext><mtext>2 000</mtext></mfrac><mo>(</mo><mfrac><mtext>1600</mtext><mtext>v</mtext></mfrac><mo>+</mo><mtext>v</mtext><mo>)</mo></math>. Bensinen kostar 20 kr per liter.</p>
+    <p>Vid hastigheten <math><mrow><mi>v</mi></mrow></math> km/h uppskattas en bils förbrukning i liter per kilometer med <math><mrow><mi>G</mi><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2 000</mn></mrow></mfrac><mo>(</mo><mfrac><mrow><mn>1600</mn></mrow><mrow><mi>v</mi></mrow></mfrac><mo>+</mo><mrow><mi>v</mi></mrow><mo>)</mo></math>. Bensinen kostar 20 kr per liter.</p>
     <p class="fraga">Vad kostar bensinen för 150 km vid 80 km/h? Hur långt kommer du för samma summa vid 40 km/h?</p>
     <details><summary>Visa lösningen</summary><div class="kedja">
-      <div>G(80) = <math><mfrac><mtext>1</mtext><mtext>2 000</mtext></mfrac></math> · (20 + 80) = 0,050 liter per km.</div>
-      <div>Avstånd · förbrukning · literpris ger 150 · 0,050 · 20 = 150 kr.</div>
-      <div>G(40) = <math><mfrac><mtext>1</mtext><mtext>2 000</mtext></mfrac></math> · (40 + 40) = 0,040 liter per km.</div>
-      <div>Med avståndet s i kilometer får vi s · 0,040 · 20 = 150.</div>
-      <div>s = <math><mfrac><mtext>150</mtext><mtext>0,040 · 20</mtext></mfrac></math> = 187,5 km.</div>
+      <div><math><mrow><mi>G</mi><mrow><mo>(</mo><mn>80</mn><mo>)</mo></mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2 000</mn></mrow></mfrac></math> <math><mrow><mo>·</mo><mrow><mo>(</mo><mn>20</mn><mo>+</mo><mn>80</mn><mo>)</mo></mrow><mo>=</mo><mn>0,050</mn></mrow></math> liter per km.</div>
+      <div>Avstånd · förbrukning · literpris ger <math><mrow><mn>150</mn><mo>·</mo><mn>0,050</mn><mo>·</mo><mn>20</mn><mo>=</mo><mn>150</mn></mrow></math> kr.</div>
+      <div><math><mrow><mi>G</mi><mrow><mo>(</mo><mn>40</mn><mo>)</mo></mrow><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2 000</mn></mrow></mfrac></math> <math><mrow><mo>·</mo><mrow><mo>(</mo><mn>40</mn><mo>+</mo><mn>40</mn><mo>)</mo></mrow><mo>=</mo><mn>0,040</mn></mrow></math> liter per km.</div>
+      <div>Med avståndet <math><mrow><mi>s</mi></mrow></math> i kilometer får vi <math><mrow><mi>s</mi><mo>·</mo><mn>0,040</mn><mo>·</mo><mn>20</mn><mo>=</mo><mn>150</mn></mrow></math>.</div>
+      <div><math><mrow><mi>s</mi><mo>=</mo></mrow></math> <math><mfrac><mrow><mn>150</mn></mrow><mrow><mn>0,040</mn><mo>·</mo><mn>20</mn></mrow></mfrac></math> <math><mrow><mo>=</mo><mn>187,5</mn></mrow></math> km.</div>
     </div></details>
   </section>
 </main>
