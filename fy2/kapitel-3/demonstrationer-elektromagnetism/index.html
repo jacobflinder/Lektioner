@@ -279,13 +279,13 @@ function drawForce(){
  const ix=force.i===1?[235,455]:[455,235];
  g+=arrow(ix[0],214,ix[1],214,'#08778f',5,'current-vector');
  g+=arrow(344,185,344,185-fsign*91,'#c5743f',5,'force-vector');
- g+=text(468,235,'I: '+(force.i===1?'→':'←'),'#08778f',22)+
- text(361,185-fsign*93,'F '+(fsign>0?'↑':'↓'),'#af6535',24)+
- text(20,326,force.b<0?'× = B in i bilden':'• = B ut ur bilden','#24687c',20)+
- text(480,326,'Högerhand: I × B → F','#306178',17);
+ g+=mathLabel(468,235,130,inlineMath(symbol('I')+op(':')+op(force.i===1?'→':'←')),'#08778f',22)+
+ mathLabel(361,185-fsign*93,90,inlineMath(symbol('F')+op(fsign>0?'↑':'↓')),'#af6535',24)+
+ mathLabel(20,326,320,inlineMath(op(force.b<0?'×':'•')+op('=')+symbol('B'))+(force.b<0?' in i bilden':' ut ur bilden'),'#24687c',20)+
+ mathLabel(462,326,208,'Högerhand: '+inlineMath(symbol('I')+op('×')+symbol('B')+op('→')+symbol('F')),'#306178',17);
  renderSvg('demo-force',g,{i:force.i,b:force.b,force:fsign});
- $('demo-force-text').textContent='Konventionell ström '+(force.i>0?'åt höger':'åt vänster')+
- ', B '+(force.b<0?'in i bilden':'ut ur bilden')+' ⇒ kraften '+(fsign>0?'uppåt':'nedåt')+
+ $('demo-force-text').innerHTML='Konventionell ström '+(force.i>0?'åt höger':'åt vänster')+
+ ', '+inlineMath(symbol('B'))+' '+(force.b<0?'in i bilden':'ut ur bilden')+' ⇒ kraften '+(fsign>0?'uppåt':'nedåt')+
  '. Elektroner i en metall rör sig motsatt den konventionella strömriktningen.';
 }
 bind('data-force-i',v=>{force.i=+v;drawForce()});
@@ -336,7 +336,7 @@ function drawInduction(){
  text(158,181,magnet.pole==='N'?'S':'N',magnet.pole==='N'?'#2e5264':'#fff',25,'middle')+
  text(222,181,magnet.pole==='N'?'N':'S',magnet.pole==='N'?'#fff':'#2e5264',25,'middle');
  g+=arrow(sign>0?265:395,173,sign>0?395:265,173,'#07849d',4,'magnet-vector')+
- text(316,149,'B från magnet','#13758c',17,'middle');
+ mathLabel(316,149,152,inlineMath(symbol('B'))+' från magnet','#13758c',17,'middle');
  if(changing){
   g+=arrow(magnet.motion==='in'?210:265,254,magnet.motion==='in'?315:160,254,'#25896e',4,'motion-vector');
   g+=text(275,285,magnet.motion==='in'?'rörelse →':'← rörelse','#198469',18,'middle');
@@ -347,11 +347,11 @@ function drawInduction(){
  renderSvg('demo-induction',g,{motion:magnet.motion,pole:magnet.pole,induced,fluxChange:delta*sign});
  let message;
  if(!changing)message='Magneten hålls stilla och flödet ändras inte: inducerad spänning U = 0, även om ett magnetfält kan finnas.';
- else message='Magneten '+(magnet.motion==='in'?'förs in: |Φ| ökar':'dras ut: |Φ| minskar')+
- ', B från magneten pekar '+(sign>0?'åt höger':'åt vänster')+
+ else message='Magneten '+(magnet.motion==='in'?'förs in: ':'dras ut: ')+inlineMath(op('|')+symbol('Φ')+op('|'))+(magnet.motion==='in'?' ökar':' minskar')+
+ ', '+inlineMath(symbol('B'))+' från magneten pekar '+(sign>0?'åt höger':'åt vänster')+
  ', medan det inducerade fältet pekar '+(induced>0?'åt höger':'åt vänster')+
  '. Inducerad spänning uppstår under flödesändringen; voltmeterns plus/minus kräver en bestämd ledningskoppling.';
- $('demo-induction-text').textContent=message;
+ $('demo-induction-text').innerHTML=message;
 }
 bind('data-mag-motion',v=>{magnet.motion=v;drawInduction()});
 bind('data-mag-pole',v=>{magnet.pole=v;drawInduction()});
@@ -363,7 +363,7 @@ function drawRing(){
  const induced=-delta;
  let g='<ellipse cx="336" cy="165" rx="130" ry="51" stroke="#b87546" stroke-width="14" fill="none"/>'+
  arrow(299,205,299,77,'#097e98',5,'external-ring-field')+
- text(228,62,'B yttre ↑','#0c7890',20)+text(259,253,'ledande ring','#9e6c49',20);
+ mathLabel(228,62,165,inlineMath(symbol('B'))+' yttre ↑','#0c7890',20)+text(259,253,'ledande ring','#9e6c49',20);
  if(delta!==0){
   g+=arrow(404,induced>0?214:96,404,induced>0?96:214,'#bd6b3e',5,'induced-ring-field')+
   mathLabel(515,induced>0?115:229,125,inlineMath(sub('B','ind')+op(induced>0?'↑':'↓')),'#ad6942',19);
@@ -388,8 +388,8 @@ function drawPipe(){
  }else{
   g+=circle(348,167,34,'#9baeb7','#496875',2)+text(348,176,'•','#fff',20,'middle');
  }
- g+=arrow(222,112,222,217,'#24896f',4,'pipe-speed')+text(174,116,'v ↓','#16836e',20)+
- arrow(515,127,515,238,'#a34f45',4,'pipe-gravity')+text(530,237,'mg ↓','#a34f45',19)+
+ g+=arrow(222,112,222,217,'#24896f',4,'pipe-speed')+mathLabel(174,116,75,inlineMath(symbol('v')+op('↓')),'#16836e',20)+
+ arrow(515,127,515,238,'#a34f45',4,'pipe-gravity')+mathLabel(530,237,85,inlineMath(symbol('m')+symbol('g')+op('↓')),'#a34f45',19)+
  text(30,38,'LEDARE (t.ex. aluminium eller koppar)','#52707e',17);
  renderSvg('demo-pipe',g,{body:ring.body,magneticDrag:magnet?1:0});
  $('demo-pipe-text').textContent=magnet?

@@ -81,6 +81,8 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
   test((f>0&&arrow.y2<arrow.y1)||(f<0&&arrow.y2>arrow.y1),'rendered force SVG arrow direction '+i+','+b);
   const current=await vector('#demo-force line.current-vector');
   test(Math.sign(current.x2-current.x1)===i,'rendered conventional-current direction '+i+','+b);
+  test(await page.locator('#demo-force svg foreignObject math').count()===4,'all four direction labels are native MathML '+i+','+b);
+  test(await page.locator('#demo-force-text math mi').count()===1,'direction feedback uses native MathML B');
   const content=await page.locator('#demo-force-text').innerText();
   test(content.includes(f>0?'uppåt':'nedåt'),'accessible physical feedback '+i+','+b);
   test(content.includes('Elektroner')&&content.includes('motsatt'),'electron direction distinct from conventional I');
