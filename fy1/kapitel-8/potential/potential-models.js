@@ -36,8 +36,8 @@ function build(root,defs,calculate){
 function plates(root){return build(root,[{id:'shift',label:'Gemensam referensförskjutning',min:-100,max:100,step:25,value:0,unit:'V'}],(s,shown,live)=>{
  const left=100+s.shift,right=s.shift;
  let body=rect(75,75,13,195,'#c26d43','#c26d43',1)+rect(460,75,13,195,'#157a99','#157a99',1);
- body+=t(81,48,`${fmt(left)} V`,22,'#ae6040')+t(465,48,`${fmt(right)} V`,22,'#146e8a');
- body+=t(270,32,'Samma plattor och samma avstånd',16,'#244e5e');
+ body+=t(81,65,`${fmt(left)} V`,22,'#ae6040')+t(465,65,`${fmt(right)} V`,22,'#146e8a');
+ body+=t(270,21,'Samma plattor och samma avstånd',16,'#244e5e');
  if(live){for(const y of [112,153,194,235])body+=arrow(113,y,438,y,'#167e9e');
  body+=dot(340,299,19,'#157a99')+t(340,306,'−',21,'#fff')+arrow(314,298,246,298,'#20836c');body+=t(264,337,'elektronens kraft',16,'#20836c');}
  else{body+=t(271,169,'Vad händer med E och kraften?',20,'#537481');}

@@ -34,6 +34,16 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
       const find=t=>active.querySelector('[data-physics-label="'+t+'"] [data-label-ink]').getBoundingClientRect();
       if(find('4P = R(2I)²').bottom>=find('Dubbel ström vid oförändrat R → fyrdubbel effekt').top)problems.push('Power equation overlaps explanatory caption');
      }
+     if(document.body.dataset.fy1Lesson==='potential'&&['bild-5','bild-6'].includes(active.id)){
+      for(const svg of active.querySelectorAll('svg')){
+       const headings=[...svg.querySelectorAll('text')].filter(e=>/^(Referens [12]|Samma plattor och samma avstånd)$/.test(e.textContent));
+       const numbers=[...svg.querySelectorAll('foreignObject[data-physics-label]')].filter(e=>/^[+−-]?\d+ V$/.test(e.dataset.physicsLabel));
+       for(const a of headings)for(const b of numbers){
+        const x=a.getBoundingClientRect(),y=b.querySelector('[data-label-ink]').getBoundingClientRect();
+        if(x.width&&y.width&&Math.min(x.right,y.right)>Math.max(x.left,y.left)&&Math.min(x.bottom,y.bottom)>Math.max(x.top,y.top))problems.push('Overlapping heading and plate potential '+b.dataset.physicsLabel);
+       }
+      }
+     }
      return {problems,count};
     });
     labels+=checks.count;
