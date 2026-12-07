@@ -6541,6 +6541,41 @@
         "before": "",
         "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n",
         "reason": "focus integration"
+      },
+      {
+        "start": 9306,
+        "end": 9742,
+        "before": "<math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>9</mn></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>9</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo>)</mo></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>9</mn></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 11063,
+        "end": 11519,
+        "before": "<math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 11771,
+        "end": 12191,
+        "before": "<math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 15047,
+        "end": 15549,
+        "before": "<math><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mo>·</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mo>·</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 16152,
+        "end": 16758,
+        "before": "<math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>16</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>16</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>16</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
       }
     ],
     "excluded": [
@@ -6584,6 +6619,27 @@
         "before": "",
         "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n",
         "reason": "focus integration"
+      },
+      {
+        "start": 3554,
+        "end": 4046,
+        "before": "<math><mfrac><mrow><mn>2</mn><mo>·</mo><mn>5</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>6</mn><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>1</mn></mrow><mrow><mn>3</mn><mo>·</mo><mn>4</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><mn>2</mn><mo>·</mo><mn>5</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>6</mn><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>1</mn></mrow><mrow><mn>3</mn><mo>·</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 7167,
+        "end": 7607,
+        "before": "<math><mn>2</mn><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mn>7</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mn>2</mn><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mn>7</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 14524,
+        "end": 15027,
+        "before": "<math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
       },
       {
         "start": 19409,
@@ -7097,6 +7153,20 @@
         "reason": "semantic MathML"
       },
       {
+        "start": 3391,
+        "end": 3886,
+        "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math><wbr><math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 4828,
+        "end": 5637,
+        "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math><wbr><math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
         "start": 10014,
         "end": 10044,
         "before": "<text x=\"283\" y=\"173\">x</text>",
@@ -7116,6 +7186,20 @@
         "before": "<text x=\"134\" y=\"169\">0</text>",
         "after": "<foreignObject x=\"134\" y=\"154.44\" width=\"36\" height=\"19.5\" data-math-axis-label=\"0\" data-label-dx=\"0\" data-label-dy=\"14.560000000000002\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>0</mn></math></div></foreignObject>",
         "reason": "semantic SVG label; original anchor and baseline preserved"
+      },
+      {
+        "start": 12275,
+        "end": 12720,
+        "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>4</mn><mi>h</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math><wbr><math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>4</mn><mi>h</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 15464,
+        "end": 15889,
+        "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mi>h</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "after": "<span class=\"math-chain\" data-focus-block><math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math><wbr><math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mi>h</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math></span>",
+        "reason": "responsive split of existing MathML at equality, unchanged symbols"
       }
     ],
     "excluded": [
