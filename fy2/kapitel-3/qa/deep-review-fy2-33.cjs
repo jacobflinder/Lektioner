@@ -108,14 +108,15 @@ const r=await slide().locator('svg rect').first().evaluate(e=>({w:+e.getAttribut
 ok(nearly(r.w/r.h,6/4,1e-9),'SVG area has 6:4 side ratio');
 ok(await slide().locator('.answer.shown').count()===0,'both flux stages initially hidden');
 ok(await page.locator('#support-b-field-value').isHidden(),'figure does not reveal B at first');
+ ok(await page.locator('#support-b-field-value math').count()===1,'native MathML figure answer retains reveal gate');
 await slide().locator('[data-reveal]').first().click();
 ok(await slide().locator('#support-b-units').isVisible()&&await slide().locator('#support-b-result').isHidden(),'only units revealed');
 ok(await slide().locator('#support-b-units math').count()===4,'4 separate area/flux conversions');
 ok(nearly(.040*.060,.0024)&&nearly(.96e-3/.0024,.4),'independent area/B check');
 await slide().locator('[data-reveal]').nth(1).click();
 ok(await slide().locator('#support-b-result').isVisible(),'flux calculation revealed on second click');
-ok(await page.locator('#support-b-field-value').isVisible()&&await page.locator('#support-b-field-value').textContent()==='B = 0,40 T','same value shown in visible figure and numerical calculation');
-ok(await slide().locator('#support-b-result math').count()===3,'law rearrangement and substitution all given');
+ok(await page.locator('#support-b-field-value').isVisible()&&(await page.locator('#support-b-field-value math').textContent()).replace(/\s/g,'')==='B=0,40T','same value shown in visible figure and numerical calculation');
+ok(await slide().locator('#support-b-result math[display="block"]').count()===3,'law rearrangement and substitution all given');
 ok(await mathGap('#support-b-result .math-row'),'flux semantic math separated >=15px');
 await page.locator('#reset').click();ok(await slide().locator('.answer.shown').count()===0,'B reset');
 await slide().locator('[data-go="2"]').click();await page.locator('#next').click();
