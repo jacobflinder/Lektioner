@@ -51,6 +51,8 @@
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
       if(root.dataset.focusPedagogical==='ma3c-kap1'){
+        // A plain-text feedback paragraph (possibly with inline mathematics) is one coherent block.
+        if(el.matches('.kedja')&&[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())){result.push(el);return}
         if(el.matches('ol,ul,.kedja,.grafer,.diagrampar,.grafpar,.tvaspalt,.jamforelse,.jämförelse,.nivaer')&&!el.hasAttribute('data-focus-block')){
           [...el.children].forEach(descend);return;
         }

@@ -99,7 +99,8 @@ const { chromium } = require('playwright');
             assert.equal(await steps.locator('mfrac').count(), 6);
           }
           if (['forkorta-rationella-uttryck', 'ekvationer-och-rationella-uttryck', 'multiplicera-och-dividera-rationella-uttryck', 'tangent-och-sekant', 'gransvarde'].includes(slug)) {
-            assert.equal(await slide.locator('math mtext').count(), 0);
+            // A descriptive subscript is correctly upright; other mtext formulas remain prohibited.
+            assert.deepEqual(await slide.locator('math mtext').allTextContents(), slug === 'tangent-och-sekant' && index === 6 ? ['sekant'] : []);
           }
           if (slug === 'multiplicera-och-dividera-rationella-uttryck' && index === 8) {
             assert.deepEqual(await slide.locator('.nivaer dd').allTextContents(), ['1368–1374', '1375–1383', '1384–1389']);

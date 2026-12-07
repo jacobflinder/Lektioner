@@ -7320,5 +7320,19 @@
       }
     ],
     "excluded": []
+  },
+  {
+    "path": "mato1c/kapitel-1/qa.cjs",
+    "baseline": "b7c071bbbdd09e8c9db374641447cdeacb284321",
+    "excluded": [],
+    "edits": [
+      {
+        "start": 5533,
+        "end": 5592,
+        "before": "assert.equal(await slide.locator('math mtext').count(), 0);",
+        "after": "// A descriptive subscript is correctly upright; other mtext formulas remain prohibited.\n            assert.deepEqual(await slide.locator('math mtext').allTextContents(), slug === 'tangent-och-sekant' && index === 6 ? ['sekant'] : []);",
+        "reason": "retain strict legacy check, allow exactly the upright descriptive subscript"
+      }
+    ]
   }
 ]
