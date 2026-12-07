@@ -171,7 +171,7 @@ const swe=(n,k=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:k,max
   const optional=slide().locator('details.particle-extension');
   check(await optional.count()===1&&!await optional.evaluate(el=>el.open),'omega and period extension optional / initially collapsed');
   await optional.locator('summary').click();
-  check(await optional.locator('math').count()===4,'v/r => qB/m and T=2πm/qB four separate equations');
+  check(await optional.locator('math[display="block"]').count()===4,'v/r => qB/m and T=2πm/qB four separate equations');
   const muq=1.602176634e-19,mass=1.67262192369e-27,B=.2,v=3e5;
   const R=mass*v/(muq*B),omega=muq*B/mass,T=2*Math.PI*mass/(muq*B);
   check(near(R*omega,v,1e-5),'independent v=rω');
@@ -224,7 +224,7 @@ const swe=(n,k=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:k,max
   // Slides 14-15: θ factors and premature answer diagram fixed.
   await go(14);
   check(await slide().locator('.math math').count()===2,'general and perpendicular conductor-force equations distinct');
-  const notes=await slide().innerText();
+  const notes=(await slide().textContent()).replace(/\s+°/g,'°');
   check(notes.includes('0°')&&notes.includes('180°')&&notes.includes('90°'),'force zero/maximum angle endpoints explained');
   check(notes.includes('i ett ungefär homogent magnetfält'),'uniform field valid assumption explicit');
   await go(15);await reset();

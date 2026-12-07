@@ -39,7 +39,7 @@ function renderRod(){
  if(eff>0&&fMag>0)symbols+=A(narrow?218:318,cy,narrow?218:318,cy-direction*fElectric,"#127a93",3)+T(narrow?230:330,cy-8-direction*fElectric,"Fₑ","#0d7b97",narrow?19:17);
  if(v!==0&&B>0)symbols+=A(narrow?111:231,cy,narrow?111:231,cy+direction*fMag,"#ba6643",3)+T(narrow?60:180,cy+8+direction*fMag,"Fₘ","#b36543",narrow?19:17);
  let base=fieldOnRod(false,v>0,L,B,Math.abs(v));
- if(v<0)base=base.replace(/<text[^>]*>v = 0<\/text>/,'').replace('</svg>',A(narrow?327:440,cy,narrow?251:350,cy,'#218a73')+T(narrow?257:450,cy-12,'v åt vänster','#218a73',narrow?18:18)+'</svg>');
+ if(v<0)base=base.replace(/<foreignObject data-physics-label="v = 0"[\s\S]*?<\/foreignObject>/,'').replace('</svg>',A(narrow?327:440,cy,narrow?251:350,cy,'#218a73')+T(narrow?257:450,cy-12,'v åt vänster','#218a73',narrow?18:18)+'</svg>');
  $("ind-rod-dynamic").innerHTML=base.replace("</svg>",symbols+"</svg>");
  $('charge-pct').innerHTML=inlineM('<mn>'+fmt(eff*100,0)+'</mn>'+"<mspace width=\"0.22em\"/><mo>%</mo>");
  $('rod-B-value').innerHTML=inlineM('<mn>'+fmt(B,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">T</mi>");

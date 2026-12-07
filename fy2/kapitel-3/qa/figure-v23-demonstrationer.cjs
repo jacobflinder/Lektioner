@@ -58,10 +58,10 @@ fs.mkdirSync(out,{recursive:true});
     let item=items.nth(i);
     assert.equal(await item.evaluate(el=>el.open),false,'individual untouched formula stays hidden '+i);checks++;
     await item.locator('summary').click();
-    const expr=await item.locator('math').textContent();
+    const expr=await item.locator('math').first().textContent();
     for(const token of expected[i][1]){assert(expr.includes(token),'formula token '+token+' in '+expected[i][0]);checks++;}
     assert((await item.locator('summary').textContent()).includes(expected[i][0]),'correct demo topic '+i);checks++;
-    assert((await item.locator('math').isVisible()),'selected math visibly rendered '+i);checks++;
+    assert((await item.locator('math').first().isVisible()),'selected math visibly rendered '+i);checks++;
     await item.locator('summary').click();
     assert.equal(await item.evaluate(el=>el.open),false,'formula hides again '+i);checks++;
   }
@@ -72,7 +72,7 @@ fs.mkdirSync(out,{recursive:true});
   const ringText=await ring.innerText();
   assert(ringText.includes('flödesändringen')&&ringText.includes('virvelströmmar'),
     'separate induced-current and energy-transfer explanation for ring and tube');checks++;
-  assert.equal(await ring.locator('math').count(),0,'ring/tube recap must not invent new computed U(t)');checks++;
+  assert((await ring.locator('math').allTextContents()).every(t=>['U','U(t)'].includes(t.replace(/\s/g,''))),'ring/tube recap contains at most a notation reference, not a computed U(t)');checks++;
   await ring.locator('summary').click();
   assert.equal(await ring.evaluate(el=>el.open),false,'ring topic can be hidden');checks++;
   // All other formulas remain hidden as the student chooses only a conducted demonstration.

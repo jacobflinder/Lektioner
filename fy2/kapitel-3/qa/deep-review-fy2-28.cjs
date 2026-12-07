@@ -107,7 +107,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check(magnitudeTokens.length===4&&magnitudeTokens[0].vars.includes('q')&&magnitudeTokens[0].vars.includes('v')&&magnitudeTokens[0].vars.includes('B')&&magnitudeTokens[0].bars>=2&&magnitudeTokens[1].vars.includes('q')&&magnitudeTokens[1].vars.includes('E')&&magnitudeTokens[1].bars>=2,'electron force magnitudes use q with explicit magnitude in both independent force equations');
   check((await slide().innerText()).includes('motriktade'),'clarify forces are opposite, not equal vectors');
   // 8 question and 9 worked solution unit checks.
-  await goto(8);check((await slide().innerText()).includes('20 cm')&&(await slide().innerText()).includes('3,0 m/s'),'rod question givens preserved');
+  await goto(8);const rodGivens=await slide().locator('.panel p math').evaluateAll(es=>es.map(e=>({text:e.textContent.replace(/\s/g,''),fraction:[...e.querySelectorAll('mfrac')].map(f=>[...f.children].map(c=>c.textContent))})));check(rodGivens.some(e=>e.text==='20cm')&&rodGivens.some(e=>e.text==='3,0ms'&&e.fraction.some(f=>f[0]==='m'&&f[1]==='s')),'rod question givens preserved as structured MathML with speed unit m/s');
   await goto(9);
   check((await slide().innerText()).includes('0,24'),'rod result 0.24 V');
   const units=await slide().locator('math mspace').count();check(units>=3,'MathML spacing before units in separate results');check(await slide().locator('.ind-result-proof math').count()===3,'independent law, numerical substitution and final answer in separate blocks');
@@ -335,8 +335,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
     if(vp.width===390){
      const view=await page.locator(id+' svg').getAttribute('viewBox');
      check(view===(n===6?'0 0 390 390':'0 0 390 360'),'mobile has OWN drawing rather than shrinking desktop SVG '+n);
-     const font=await page.locator(id+' svg text').first().evaluate(e=>{
-      const m=e.getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.sqrt(m.a*m.a+m.b*m.b);
+     const font=await page.locator(id+' svg text, '+id+' svg foreignObject div').first().evaluate(e=>{
+      const m=(e instanceof SVGElement?e:e.closest('foreignObject')).getScreenCTM();return parseFloat(getComputedStyle(e).fontSize)*Math.sqrt(m.a*m.a+m.b*m.b);
      });
      check(font>=13,'real on-screen diagram label font at least 13px '+n+' got '+font);
     }
@@ -356,10 +356,10 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
      await page.evaluate(()=>window.scrollTo(0,0));
     }
     if(n===6){
-      const labels=await page.locator('#ind-rod-dynamic svg text').evaluateAll(es=>es.filter(e=>e.textContent.startsWith('B =')||e.textContent.startsWith('L =')).map(e=>{
-       const box=e.getBBox();return {label:e.textContent,x:box.x,right:box.x+box.width,w:e.ownerSVGElement.viewBox.baseVal.width};
+      const labels=await page.locator('#ind-rod-dynamic svg [data-physics-label]').evaluateAll(es=>es.filter(e=>e.dataset.physicsLabel.startsWith('B =')||e.dataset.physicsLabel.startsWith('L =')).map(e=>{
+       const box=e.firstElementChild.getBoundingClientRect(),svg=e.ownerSVGElement.getBoundingClientRect();return {label:e.dataset.physicsLabel,x:box.left-svg.left,right:box.right-svg.left,w:svg.width,semantic:!!e.querySelector('math')};
       }));
-      check(labels.length===2&&labels.every(e=>e.x>=0&&e.right<=e.w),'magnetic-field and L labels fit in actual SVG width '+vp.name+' '+JSON.stringify(labels));
+      check(labels.length===2&&labels.every(e=>e.semantic&&e.x>=0&&e.right<=e.w+1),'magnetic-field and L labels fit in actual SVG width '+vp.name+' '+JSON.stringify(labels));
     }
     const widths=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
     check(widths[1]<=widths[0]+2,'no horizontal overflow for enriched figure '+vp.name+' slide '+n);

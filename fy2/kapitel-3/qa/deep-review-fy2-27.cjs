@@ -28,6 +28,7 @@ const close=(a,b,tol=1e-5)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
  const viewport=async()=>page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
  try{
   const response=await page.goto(url,{waitUntil:'networkidle'});
+  test((await page.locator('.mathml-rest math mn').allTextContents()).join('|')==='0|160 000|320 000','speed scale three native numeric labels');
   test(response.status()===200,'HTTP 200');
   test(await page.locator('main.stage > section.slide').count()===9,'nine source lesson slides');
   const titles=await page.locator('main.stage > section.slide').evaluateAll(a=>a.map(x=>x.dataset.title));
