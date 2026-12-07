@@ -90,6 +90,39 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
     }
     await page.locator('#reset').click();
    }
+   // Exercise the real optional paper self-test without changing its pedagogy.
+   await page.locator('#fy1-traning-open').click();
+   const dialog=page.locator('#fy1-traning-dialog'),tasks=dialog.locator('.fy1-paper-task');
+   assert.equal(await tasks.count(),2);
+   assert.equal(await dialog.locator('.fy1-paper-steps li').count(),0);
+   for(const task of await tasks.all()){
+    assert.equal(await task.locator('.fy1-paper-quiz').isVisible(),false);
+    const step=task.locator('.fy1-paper-step');
+    for(let i=0;i<12&&await step.isEnabled();i++)await step.click();
+    assert.equal(await step.isEnabled(),false);
+    await task.locator('.fy1-paper-done').click();
+    await task.locator('input[type=radio]').first().check();
+    await task.locator('.fy1-paper-check').click();
+    await task.locator('.fy1-paper-explain summary').click();
+   }
+   const selftest=await dialog.evaluate(root=>{
+    const maths=[...root.querySelectorAll('math')],problems=[];
+    for(const m of maths)if(m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||m.querySelector('mi > *,mn > *,mo > *,mtext > *'))problems.push(m.outerHTML);
+    const source=s=>maths.find(m=>m.querySelector('annotation')?.textContent===s);
+    if(document.body.dataset.fy1Lesson==='coulombs-lag'){
+     const first=source('F₂/F₁ = (ny/gammal laddningsprodukt) · (gammalt/nytt avstånd)²');
+     if(!first||!first.querySelector('msup mfrac')||![...first.querySelectorAll('mtext')].some(x=>x.textContent==='ny'))problems.push('Verbal factors must remain words in fractions');
+     if(!source('N = |Q|/e')?.querySelector('mfrac'))problems.push('Missing structural charge fraction');
+    }
+    if(document.body.dataset.fy1Lesson==='elektriska-falt'){
+     const f=source('F = qE = (−4,0·10⁻⁹ C)(+3,0·10³ N/C) = −12 µN');
+     if(!f?.querySelector('mfrac mi[mathvariant="normal"]'))problems.push('Missing upright compound unit in substituted calculation');
+     if(!source('a = |F|/m')?.querySelector('mfrac'))problems.push('Missing structural acceleration fraction');
+    }
+    return {count:maths.length,problems};
+   });
+   assert(selftest.count>0);assert.deepEqual(selftest.problems,[],slug+' '+viewport.width+' self-test');
+   await dialog.locator('.fy1-close').click();
    assert(labels>0,slug+' missing native SVG math');assert.deepEqual(errors,[]);
    console.log(slug+' '+viewport.width+' '+labels+' visible semantic figure labels PASS');
    await page.close();

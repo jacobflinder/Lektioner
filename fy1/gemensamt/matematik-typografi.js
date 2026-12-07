@@ -48,15 +48,29 @@ const ratio=(a,b)=>element('mfrac',element('mrow',a)+element('mrow',b));
 const compoundUnits={
  'N·m²/C²':ratio(up('N')+element('mo','·')+sq('m'),sq('C')),
  'Ω·mm²/m':ratio(up('Ω')+element('mo','·')+sq('mm'),up('m')),
- 'C/s':ratio(up('C'),up('s')),'J/C':ratio(up('J'),up('C')),
+ 'C/s':ratio(up('C'),up('s')),'J/C':ratio(up('J'),up('C')),'J/s':ratio(up('J'),up('s')),
  'kV/m':ratio(up('kV'),up('m')),'kN/C':ratio(up('kN'),up('C')),
  'N/C':ratio(up('N'),up('C')),'V/m':ratio(up('V'),up('m')),
  'm/s²':ratio(up('m'),sq('s')),'m/s':ratio(up('m'),up('s')),
  'mm²':sq('mm'),'m²':sq('m'),'cm²':sq('cm')
 };
 
+// Exact self-test expressions retain the original notation and verbal factors.
+const mi=s=>element('mi',esc(s)),mo=s=>element('mo',esc(s)),mn=s=>element('mn',esc(s)),mt=s=>element('mtext',esc(s)),row=s=>element('mrow',s),abs=s=>row(mo('|')+mi(s)+mo('|'));
+const fixedExpressions={
+ 'F₂/F₁ = (ny/gammal laddningsprodukt) · (gammalt/nytt avstånd)²':row(ratio(element('msub',mi('F')+mn('2')),element('msub',mi('F')+mn('1')))+mo('=')+mo('(')+ratio(mt('ny'),mt('gammal laddningsprodukt'))+mo(')')+mo('·')+element('msup',row(mo('(')+ratio(mt('gammalt'),mt('nytt avstånd'))+mo(')'))+mn('2'))),
+ 'N = |Q|/e':row(mi('N')+mo('=')+ratio(abs('Q'),mi('e'))),
+ '|E| = U/d':row(abs('E')+mo('=')+ratio(mi('U'),mi('d'))),
+ '|F| = e|E|':row(abs('F')+mo('=')+mi('e')+abs('E')),
+ 'a = |F|/m':row(mi('a')+mo('=')+ratio(abs('F'),mi('m'))),
+ '|E|':abs('E'),'|F|':abs('F'),
+ 'ΔK = eU':row(mi('Δ')+mi('K')+mo('=')+mi('e')+mi('U')),
+ 'eU':row(mi('e')+mi('U')),
+ 'J/s':compoundUnits['J/s']
+};
 function layout(text){
  const s=text.trim();if(!s)return '';
+ if(Object.hasOwn(fixedExpressions,s))return fixedExpressions[s];
  if(Object.hasOwn(compoundUnits,s))return compoundUnits[s];
  const range=/^(\d+(?:,\d+)?)–(\d+(?:,\d+)?) (kJ|V|A|Ω)$/.exec(s);
  if(range)return element('mrow',element('mn',range[1])+element('mo','–')+element('mn',range[2])+'<mspace width=".2em"/>'+up(range[3]));
@@ -69,6 +83,7 @@ function layout(text){
  if(s[0]==='('){
    let level=0,end=-1;
    for(let i=0;i<s.length;i++){if(s[i]==='(')level++;if(s[i]===')'){level--;if(level===0){end=i;break;}}}
+   if(end>0&&s[end+1]==='(')return row(layout(s.slice(0,end+1))+layout(s.slice(end+1)));
    if(end===s.length-1)return element('mrow',element('mo','(')+layout(s.slice(1,-1))+element('mo',')'));
    if(end>0&&/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+$/.test(s.slice(end+1))){
       return element('msup',element('mrow',element('mo','(')+layout(s.slice(1,end))+element('mo',')'))+element('mn',[...s.slice(end+1)].map(c=>superscript[c]).join('')));
@@ -128,7 +143,11 @@ function findMath(text){
     }
  }
  reviewedMath(text,found);
- const ranks={incomplete:0,equation:1,fraction:2,quantity:3,reviewed:4};
+ for(const value of Object.keys(fixedExpressions)){
+   const re=new RegExp('(?<![\\p{L}\\p{N}_])'+quoted(value)+'(?![\\p{L}\\p{N}_])','gu');
+   for(const m of text.matchAll(re))found.push({from:m.index,to:m.index+value.length,value,kind:'fixed'});
+ }
+ const ranks={fixed:-1,incomplete:0,equation:1,fraction:2,quantity:3,reviewed:4};
  found.sort((a,b)=>a.from-b.from||ranks[a.kind]-ranks[b.kind]||b.to-a.to);
  let end=0;return found.filter(x=>{if(x.from<end)return false;end=x.to;return true;});
 }
