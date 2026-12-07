@@ -52,6 +52,17 @@ const slug=process.argv[2];if(!slug)throw Error('Missing lesson slug');
        problems.push('Plain physical symbol '+e.textContent);
       }
      }
+     // Inspect model prose and label nodes, including pre-reveal captions and post-reveal results.
+     const selectors='.figcap, .model-controls label, .compare-strip, .model-result > p, .model-result > b';
+     for(const e of active.querySelectorAll(selectors)){
+      if(!e.closest('[data-model]')||!e.getBoundingClientRect().width)continue;
+      const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;
+      while((n=walker.nextNode())){
+       if(n.parentElement.closest('math,svg,select'))continue;
+       if(/N=Q\/e|10⁻|ρ=|Rₐ≈|R\/4|1\/r²|R₁|R₂|x\/d|∝d²|\d\s*(?:kJ|kN\/C|kV\/m|µN|Ω|V|A)\b|\d\s*Ω/.test(n.nodeValue))problems.push('Raw model prose '+n.nodeValue);
+      }
+      for(const m of e.querySelectorAll('math'))if(m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||m.getBoundingClientRect().width<=0||m.querySelector('mi > *,mn > *,mo > *,mtext > *'))problems.push('Invalid inline model math '+m.textContent);
+     }
      return {problems,count};
     });
     labels+=checks.count;

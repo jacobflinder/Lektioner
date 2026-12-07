@@ -1,6 +1,6 @@
 /* 8.6 Potential – fysikmodeller. Allt uppdateras lokalt, ingen lagring eller nätverk. */
 (()=>{'use strict';
-const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
+const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
 const prev=window.Fy1Models;
 const fmt=(v,n=0)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
 const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -24,9 +24,9 @@ function build(root,defs,calculate){
  root.classList.add('potential-model');
  root.innerHTML='<div class="drawing"></div><div class="model-controls"></div><div class="model-result" aria-live="polite"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button> <button type="button" class="reset-model">Återställ</button></div><p class="figcap"></p>';
  const controls=root.querySelector('.model-controls');const inputMap={};
- for(const d of defs){const wrap=document.createElement('div');wrap.className='control';const label=document.createElement('label');const labelName=document.createElement('span');labelName.textContent=d.label;const val=document.createElement('b');val.className='range-value';label.append(labelName,val);const inp=d.options?document.createElement('select'):document.createElement('input');inp.id='potential86-'+d.id;if(d.options){for(const [v,txt] of d.options){const op=document.createElement('option');op.value=v;op.textContent=txt;inp.appendChild(op)}inp.value=d.value;}else{inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value}label.htmlFor=inp.id;wrap.append(label,inp);controls.append(wrap);inputMap[d.id]={inp,d,val};inp.addEventListener(d.options?'change':'input',()=>{s[d.id]=d.options?inp.value:Number(inp.value);exploring=true;render()});}
+ for(const d of defs){const wrap=document.createElement('div');wrap.className='control';const label=document.createElement('label');const labelName=document.createElement('span');labelName.innerHTML=controlLabel(d.label);const val=document.createElement('b');val.className='range-value';label.append(labelName,val);const inp=d.options?document.createElement('select'):document.createElement('input');inp.id='potential86-'+d.id;if(d.options){for(const [v,txt] of d.options){const op=document.createElement('option');op.value=v;op.textContent=txt;inp.appendChild(op)}inp.value=d.value;}else{inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value}label.htmlFor=inp.id;wrap.append(label,inp);controls.append(wrap);inputMap[d.id]={inp,d,val};inp.addEventListener(d.options?'change':'input',()=>{s[d.id]=d.options?inp.value:Number(inp.value);exploring=true;render()});}
  function render(){for(const [id,x] of Object.entries(inputMap)){x.val.innerHTML=x.d.options?'':(x.d.unit==='av 4'?EM('<mn>'+fmt(s[id],0)+'</mn>')+' av '+EM('<mn>4</mn>'):EM(quantityNodes(fmt(s[id],x.d.digits||0)+(x.d.unit?' '+x.d.unit:''))));}
-  const out=calculate(s,open,open||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=open?out.result:'<b>Förutsäg först.</b> Ändra reglaget eller valet och följ figuren direkt. Välj ”Visa resultat” för beräkningen.';root.querySelector('.figcap').textContent=out.caption;
+  const out=calculate(s,open,open||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=open?out.result:'<b>Förutsäg först.</b> Ändra reglaget eller valet och följ figuren direkt. Välj ”Visa resultat” för beräkningen.';root.querySelector('.figcap').innerHTML=modelProse(out.caption);
   root.querySelector('.reveal-model').textContent=open?'Dölj resultat':'Visa resultat';
  }
  root.querySelector('.reveal-model').onclick=()=>{open=!open;render()};
@@ -75,7 +75,7 @@ function walk(root){return build(root,[{id:'ref',label:'Vald nollnivå',value:'A
    mRow('<mo>+</mo>'+mNum(12)+mU('V')+'<mo>−</mo>'+mNum(4)+mU('V')+'<mo>−</mo>'+mNum(8)+mU('V')+'<mo>=</mo>'+mNum(0)+mU('V'))+
  '</div>';
  return {svg:svg(550,615,circuit+graph,'Seriekrets med batteri 12 volt och resistorer 2 och 4 ohm. Under syns en potentialtrappa med en fast voltaxel från minus åtta till plus tolv volt; bara hittills utforskade steg ritas. Referens A eller C flyttar alla nodnivåerna lika mycket.'),
- result:now+stepMath+'<p><b>Referens:</b> '+s.ref+' = 0 V. Batteriet ger +12 V, resistorerna −4 V och −8 V. Strömmen är fortsatt 2 A.</p>'+(s.step<4?'<p>Förutsäg potentialen i nästa nod innan reglaget ökas.</p>':'<p>Åter i A: samma potential som före vandringen.</p>'),
+ result:now+stepMath+'<p><b>Referens:</b> '+EM(V(s.ref)+O('=')+Q(0,'V'))+'. Batteriet ger '+EM(Q('+12','V'))+', resistorerna '+EM(Q('−4','V'))+' och '+EM(Q('−8','V'))+'. Strömmen är fortsatt '+EM(Q(2,'A'))+'.</p>'+(s.step<4?'<p>Förutsäg potentialen i nästa nod innan reglaget ökas.</p>':'<p>Åter i A: samma potential som före vandringen.</p>'),
  caption:'Den lodräta voltaxeln är FAST −8 till +12 V även när referensnivån byts, så varje nivåflytt ritas på samma skala. Bara hittills utforskade steg visas. Diagrammet markerar avläst potential och inte elektroners rörelse.'};
  });}
 function batteries(root){return build(root,[{id:'orientation',label:'6 V-batteriets orientering',value:'mot',options:[['mot','Motverkar'],['med','Samverkar']]}],(s,shown,live)=>{
@@ -106,7 +106,7 @@ function batteries(root){return build(root,[{id:'orientation',label:'6 V-batteri
   mRow('<mi>I</mi><mo>=</mo>'+mNum(I)+mU('A'))+
  '</div>';
  return {svg:svg(550,455,c,'Seriekrets med ideal 10V-källa och polvändbar 6V-källa i serie med total 2 ohm. Strömpilen anger endast konventionell riktning; en fast 0–8 A-mätstapel visar verklig modellström. Batteripolariteten ändras utan kortslutande ledning.'),
- result:math+'<p>Strömmen går i visad riktning. '+(oppose?'Den svagare källan motverkar den starkare. Strömmen går in i 6 V-källans pluspol, så den laddas i idealmodellen.':'Källorna samverkar i den valda riktningen.')+'</p>',
+ result:math+'<p>Strömmen går i visad riktning. '+(oppose?'Den svagare källan motverkar den starkare. Strömmen går in i '+EM(Q(6,'V'))+'-källans pluspol, så den laddas i idealmodellen.':'Källorna samverkar i den valda riktningen.')+'</p>',
  caption:'Strömpilen är en schematisk riktningspil, inte en amplitudmätare. Den fasta 0–8 A-stapeln blir exakt ¼ fylld vid 2 A och helt fylld vid 8 A. Två idealiserade spänningskällor med total 2 Ω; bygg inte detta med verkliga batterier utan säker planering.'};
  });}
 const models={potentialplates86:plates,potentialwalk86:walk,potentialbattery86:batteries};

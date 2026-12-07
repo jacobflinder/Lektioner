@@ -112,5 +112,48 @@ function convertMarkup(markup,w,h,opts={}){
   return label(x,y,width,height,body,t,size,color,anchor,weight);
  });
 }
-window.Fy1ElectricMath={V,O,N,U,Q,M,sub,frac,pow,label,physical,convertMarkup,quantityNodes};
+
+/* Exact reviewed model prose, not a general-purpose mathematical parser.
+   Used only on the chapter's own fixed captions and control labels. */
+function modelProse(t){
+ const expressions={
+  '0–45 kJ':N(0)+O('–')+Q(45,'kJ'),'0–12 V':N(0)+O('–')+Q(12,'V'),
+  '20 SVG-enheter per kN/C':N(20)+'<mspace width=".2em"/>'+el('mtext','SVG-enheter per ')+frac(U('kN'),U('C')),
+  '2 SVG-enheter per µN':N(2)+'<mspace width=".2em"/>'+el('mtext','SVG-enheter per ')+U('µN'),
+  '0–11 kN/C':N(0)+O('–')+N(11)+'<mspace width=".2em"/>'+frac(U('kN'),U('C')),
+  '0–10 kV/m':N(0)+O('–')+N(10)+'<mspace width=".2em"/>'+frac(U('kV'),U('m')),
+  '3,5 SVG-enheter per cm':N('3,5')+'<mspace width=".2em"/>'+el('mtext','SVG-enheter per ')+U('cm'),
+  '50 SVG-enheter per cm':N(50)+'<mspace width=".2em"/>'+el('mtext','SVG-enheter per ')+U('cm'),
+  '18 SVG-enheter/m':frac(N(18)+el('mtext',' SVG-enheter'),U('m')),
+  '30 SVG-enheter/mm':frac(N(30)+el('mtext',' SVG-enheter'),U('mm')),
+  '30·d':N(30)+O('·')+V('d'),'∝d²':O('∝')+pow(V('d'),N(2)),
+  '0–12 Ω':N(0)+O('–')+Q(12,'Ω'),
+  'I 0–5 A':V('I')+'<mspace width=".2em"/>'+N(0)+O('–')+Q(5,'A'),
+  'Q 0–300 C':V('Q')+'<mspace width=".2em"/>'+N(0)+O('–')+Q(300,'C'),
+  'E 0–7000 J':V('E')+'<mspace width=".2em"/>'+N(0)+O('–')+Q(7000,'J'),
+  '100 V':Q(100,'V'),'−8 till +12 V':N('−8')+el('mtext',' till ')+Q('+12','V'),
+  '0–8 A':N(0)+O('–')+Q(8,'A'),'¼':frac(N(1),N(4)),
+  '2 A':Q(2,'A'),'8 A':Q(8,'A'),'2 Ω':Q(2,'Ω'),
+  '6 V':Q(6,'V'),'x/d':frac(V('x'),V('d')),
+  'E-pil':V('E'),'F-pil':V('F')
+ };
+ // Longest match first; preserve the literal hyphen outside arrow-variable math.
+ const keys=Object.keys(expressions).sort((a,b)=>b.length-a.length);
+ let result='',i=0;
+ while(i<t.length){
+  const k=keys.find(k=>t.startsWith(k,i)&&(i===0||!/[\p{L}\d]/u.test(t[i-1]))&&(!t[i+k.length]||!/[\p{L}\d]/u.test(t[i+k.length])));
+  if(k){result+=M(expressions[k])+(k.endsWith('-pil')?'-pil':'');i+=k.length;}
+  else{result+=esc(t[i++]);}
+ }
+ return result;
+}
+function controlLabel(t){
+ const labels={'Ems ℰ':['Ems ',V('ℰ')],'Inre resistans r':['Inre resistans ',V('r')],'Yttre resistans R':['Yttre resistans ',V('R')],
+ 'Spänning U':['Spänning ',V('U')],'Resistans R':['Resistans ',V('R')],'Tid t':['Tid ',V('t')],'Längd l':['Längd ',V('l')],'Diameter d':['Diameter ',V('d')],
+ 'Batterispänning U':['Batterispänning ',V('U')],'Resistans R₁':['Resistans ',sub('R',1)],'Resistans R₂':['Resistans ',sub('R',2)]};
+ if(t==='6 V-batteriets orientering')return M(Q(6,'V'))+'-batteriets orientering';
+ return Object.hasOwn(labels,t)?esc(labels[t][0])+M(labels[t][1]):esc(t);
+}
+
+window.Fy1ElectricMath={V,O,N,U,Q,M,sub,frac,pow,label,physical,convertMarkup,quantityNodes,modelProse,controlLabel};
 })();

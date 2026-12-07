@@ -1,6 +1,6 @@
 /* Fysik nivå 1, lektion 8.5 – tre lektionslokala modeller utan lagring eller nätverksanrop. */
 (()=>{'use strict';
-const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
+const {convertMarkup,physical,M:EM,quantityNodes,V,O,N,U,Q,sub:ES,frac,pow,modelProse,controlLabel}=window.Fy1ElectricMath;
 const base=window.Fy1Models;
 const k=8.9875517923e9,e=1.602176634e-19,me=9.1093837139e-31;
 const fmt=(v,d=2)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -27,7 +27,7 @@ function build(root,inputs,draw,{play=false}={}){
  }
  let playButton=null;
  function stop(){if(timer){clearInterval(timer);timer=null}if(playButton)playButton.textContent='Spela rörelsen';}
- function drawNow(){const out=draw(s,shown,shown||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=shown?out.result:'<b>Förutsäg först.</b> Ändra en parameter och följ pilar, rörelse och staplar direkt. Visa resultat för beräkningen.';root.querySelector('.figcap').textContent=out.caption;root.querySelector('.reveal-model').textContent=shown?'Dölj resultat':'Visa resultat';}
+ function drawNow(){const out=draw(s,shown,shown||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=shown?out.result:'<b>Förutsäg först.</b> Ändra en parameter och följ pilar, rörelse och staplar direkt. Visa resultat för beräkningen.';root.querySelector('.figcap').innerHTML=modelProse(out.caption);root.querySelector('.reveal-model').textContent=shown?'Dölj resultat':'Visa resultat';}
  function render(){for(const d of inputs){const inp=root.querySelector('#f85-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').innerHTML=d.options?physical(s[d.id]==='neg'?'−2Q':'+2Q'):EM(quantityNodes(fmt(s[d.id],d.digits??0)+' '+(d.unit||'')))}drawNow()}
  root.querySelector('.reveal-model').addEventListener('click',()=>{stop();shown=!shown;render()});
  function reset(){stop();s={...initial};shown=false;exploring=false;render()}

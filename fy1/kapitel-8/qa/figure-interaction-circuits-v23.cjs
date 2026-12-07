@@ -203,7 +203,8 @@ const sizes=[
    verify(await recap.count()===1,'method summary embedded directly beside bookwork');
    verify(!(await recap.evaluate(x=>x.open)),'summary initially closed');
    verify(await recap.locator('section').count()===5,'five lesson-specific (not generic) supports');
-   verify(await recap.locator('math').count()===7,'all seven concise relations in semantic MathML');
+   verify(await recap.locator('math[display="block"]').count()===7,'all seven concise relations in semantic MathML');
+   verify(await recap.locator('p math[display="inline"]').count()===9,'all nine inline method-support symbols and units are semantic');
    verify(!/814.*=|819.*=|822.*=|824.*=/.test(await recap.innerText()),'no worked textbook solutions leaked');
    await recap.locator('summary').focus();await page.keyboard.press('Enter');
    verify(await recap.evaluate(x=>x.open),'keyboard Enter reveals support');
