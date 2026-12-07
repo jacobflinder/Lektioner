@@ -65,6 +65,8 @@ const comparison=await slide().locator('[data-flux-areas]').evaluate(areas=>{
 ok(comparison.ratio===2&&comparison.dots[0]===6&&comparison.dots[1]===12&&comparison.singleDot&&comparison.sharedField,'double area in the same uniform field, with one plain dot per tile');
 const sameField=()=>slide().locator('.flux-same-field').evaluateAll(nodes=>nodes.length===1&&nodes.every(e=>{const m=e.querySelector('math mi');const r=e.getBoundingClientRect(),a=m?.getBoundingClientRect(),d=e.firstElementChild;return m?.textContent==='B'&&a.width>0&&a.left>=r.left&&a.right<=r.right&&d.scrollWidth<=d.clientWidth+1&&d.scrollHeight<=e.height.baseVal.value+1}));
 ok(await sameField(),'visible same-field label uses native MathML and fits its SVG box');
+const independentLabels=async expected=>slide().locator('.independent-figure-label').evaluateAll((nodes,expected)=>nodes.length===expected&&nodes.every(e=>{const ms=[...e.querySelectorAll('math')],d=e.firstElementChild,r=e.getBoundingClientRect();return ms.length===2&&!e.querySelector('mo')&&ms.every(m=>{const q=m.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1})&&d.scrollWidth<=d.clientWidth+1;}),expected);
+ok(await independentLabels(4),'speed and deflection, area and flux are separate labels, not products');
 await slide().locator('[data-go="2"]').click();
 await page.locator('[data-go="5"]').click();
 ok((await slide().getAttribute('data-title'))==='Stöd A: elektriskt fält','support A is optional');
@@ -129,6 +131,7 @@ ok(!await slide().locator('.answer').isVisible(),'exit feedback not visible earl
 await slide().locator('[data-reveal]').click();ok(await slide().locator('.answer').isVisible(),'exit learner controlled');
 ok(await slide().locator('.comparison svg:visible').count()===2,'both exit explanations have visible diagrams');
 ok(await sameField(),'exit figure also uses the same semantic field label');
+ok(await independentLabels(2),'exit area and flux are separate labels and fit');
 const teacher=await browser.newPage();
 try{await teacher.goto(url+'lararstod.html');ok(await teacher.locator('body').evaluate(b=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement.closest('math,script,style'))continue;if(/motsatt E\.|och A\. Fördubbla|vinkelrätt B:/.test(n.textContent))return false;}return true;}),'teacher guide has no remaining raw E, A or B in these three explanations');}finally{await teacher.close();}
 ok(await slide().locator('.study-prompt').isHidden(),'the exit feedback has its own view');
