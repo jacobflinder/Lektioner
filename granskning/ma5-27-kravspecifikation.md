@@ -260,3 +260,8 @@ Alla delar behöver fungera tillsammans. Vi skapar inte webblektioner för att d
 ## Tillägg 2026-12-07 – gemensamt pedagogiskt fokusläge
 
 Följ den bindande [ämnesgemensamma kravspecifikationen](fokuslage-kravspecifikation.md) och det separata [lektionsregistret](fokuslage-register.md). Gäller alla Ma5-lektioner, även tidigare publicerade. MathML och fokus verifieras separat; samtliga befintliga 25 avsnitt kvarstår oförändrade.
+
+
+## Obligatorisk före/efter-jämförelse av befintliga lektioner (2026-12-07)
+
+Följ [gemensamma innehållskontrollen](innehall-fore-efter.md) för varje ändrad lektion. All matematik, varje lektionsbild, lösningsled, aktivitet, figur och dolt facit ska jämföras mot faktisk föreversion i kod och rendering. Alla befintliga 25 avsnitt kvarstår.

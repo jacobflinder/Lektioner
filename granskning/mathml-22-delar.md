@@ -96,3 +96,8 @@ Se [deljournal för Fy1 kapitel 8](mathml-del-09-fy1-kap8.md) med lektionsvis in
 ## Tillägg 2026-12-07 – gemensamt pedagogiskt fokusläge
 
 MathML-statusen i tabellen ovan är oförändrad. Ett andra granskningsspår för samtliga fem kurser är beställt enligt [bindande fokuskrav](fokuslage-kravspecifikation.md). Vid beslutet: **MathML 10/22 delar, 88/221 sidor; fokusläge 0 godkända lektioner**. Del 1–10 (88 sidor) ska återbesökas för fokus; del 11–22 får båda granskningsspåren. Separat lektionsvis inventering, status, bevis och restlista i [fokusläge-register.md](fokuslage-register.md). Läs registret vid varje överlämning, även om annan chatt/automation driver MathML. Ingen försvagning av MathML, källtrohet, regression eller publiceringsgrind. Pilot fem kurser före breddinförande.
+
+
+## Tillägg – obligatorisk före/efter-kontroll 2026-12-07
+
+Följ [innehållsjämförelsen](innehall-fore-efter.md) per lektion. Del 1–10 återkontrolleras mot respektive dokumenterade föreversion i samband med fokusuppföljningen; del 11–22 granskas före ny publicering. Befintlig MathML-status behålls, men tidigare gröna tester räknas inte automatiskt som bevis på den nya kontrollen. Redovisa saknade/ändrade/tillkomna innehållspunkter, före-/eftercommit och renderade bevis separat.

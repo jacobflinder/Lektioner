@@ -290,3 +290,8 @@ Avsluta rapporten med:
 ## Tillägg 2026-12-07 – pedagogiskt fokusläge
 
 Samtliga fem kurser: [bindande funktions- och QA-krav](fokuslage-kravspecifikation.md), [separat status per lektion](fokuslage-register.md). Text/MathML och grafik omfattas utan ändring av bakgrunder, storlek eller geometri. Interaktion, facit och dold återkoppling får inte påverkas. Ingen förenkling av tidigare figur- och interaktionskrav.
+
+
+## Före/efter-innehåll som publiceringsgrind (2026-12-07)
+
+Följ [gemensam innehållsjämförelse](innehall-fore-efter.md) per lektion. Jämför alla figurer, interaktiva tillstånd och deras koppling till text, MathML och lösningsordning före/efter. Dokumentera avvikelser; ingen oavsiktlig innehållsförlust får passera. Tidigare kontroller kvarstår.

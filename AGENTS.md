@@ -50,3 +50,8 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 ## Gemensamt pedagogiskt fokusläge (lärarbeslut 2026-12-07)
 
 **Bindande för alla fem kurser, befintliga och nya webblektioner:** läs och följ [gemensam kravspecifikation för fokusläge](granskning/fokuslage-kravspecifikation.md) och uppdatera [lektionsregistret](granskning/fokuslage-register.md). Standard avstängt vid första besök; aktivt fokusläge 20 % för inaktiva och 100 % för aktiva block, oberoende klick, text/MathML/grafik, oförändrade bakgrunder och geometri, synlig huvudrubrik, 5–100 % reglage, återställ 20 %, Visa alla/Tona ned alla, nollställ vid bildbyte, sparade inställningar över kurser. Interaktioner och dold återkoppling får aldrig försämras. MathML- och fokusstatus redovisas separat. Del 1–10 ska följas upp retroaktivt; inga gamla granskningskrav tas bort. Verifiera med browser-QA, visuellt och live före färdigstatus.
+
+
+## Obligatorisk innehållsjämförelse före/efter (lärarbeslut 2026-12-07)
+
+**Ingen lektion får färdigmarkeras eller nypubliceras efter MathML-, fokus- eller annan ändring utan dokumenterad före/efter-jämförelse enligt [gemensam innehållskontroll](granskning/innehall-fore-efter.md).** Jämför alla bilder, uttryck, beräkningsled, figurer, aktiviteter, uppgifter, dolda svar och dynamiska tillstånd, både källkod och faktisk rendering. Ren typografi/fokus får inte ta bort innehåll eller ändra metod. Oavsiktlig innehållsförlust blockerar publicering. Bevara samtliga tidigare krav.
