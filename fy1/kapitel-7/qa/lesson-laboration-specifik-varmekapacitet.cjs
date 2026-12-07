@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+const lesson = require('./mathml-audit.cjs');
+const tokens=async locator=>(await locator.locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));
 
 lesson({
   chapter:'kapitel-7',slug:'laboration-specifik-varmekapacitet',date:'2026-10-07',pages:8,
@@ -21,12 +22,16 @@ lesson({
     assert(await guide.isHidden());
     await model.getByRole('button',{name:'Visa lutningen'}).click();
     assert(await guide.isVisible());
-    assert.match(await output.innerText(),/2,4 K.*0,04 K\/s/);
+    assert.deepEqual(await tokens(output),['30','90s','2,4K','2,4K60s=0,04Ks']);
+    assert.equal(await output.locator('math mfrac').count(),2);
+    assert.deepEqual(await model.locator('[data-graph-math$="axis"] math').allTextContents(),['ΔT(K)','t(s)']);
+    assert.deepEqual(await tokens(model.locator('.thermal-selected')),['0,50kg']);
     await mass.selectOption('1');
     assert.notEqual(await line.getAttribute('d'),initial);
     assert(await guide.isHidden());
     await model.getByRole('button',{name:'Visa lutningen'}).click();
-    assert.match(await output.innerText(),/1,2 K.*0,02 K\/s/);
+    assert.deepEqual(await tokens(output),['30','90s','1,2K','1,2K60s=0,02Ks']);
+    assert.deepEqual(await tokens(model.locator('.thermal-selected')),['1,00kg']);
     if (page.viewportSize().width >= 1180) {
       await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
       const viewport = page.viewportSize();

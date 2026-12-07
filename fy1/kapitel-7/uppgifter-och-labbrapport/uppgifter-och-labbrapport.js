@@ -22,7 +22,7 @@
     ${example.svg}
     <p>Övningsgraf. Prickarna är mätvärden och linjen är anpassad till dem.</p>
     <div class="thermal-controls" role="group" aria-label="Välj tid på linjen">
-      ${points.map(([time],index)=>`<button type="button" aria-pressed="false" data-point="${index}">${Q(time,'s')}</button>`).join('')}
+      ${points.map(([time],index)=>`<button type="button" aria-pressed="false" aria-label="${time} s" data-point="${index}">${Q(time,'s')}</button>`).join('')}
     </div>
     <output aria-live="polite">Välj två tider.</output>
   </div>`;

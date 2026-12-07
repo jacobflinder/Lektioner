@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+const lesson = require('./mathml-audit.cjs');
+const tokens=async locator=>(await locator.locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));
 
 lesson({
   chapter:'kapitel-7',slug:'repetition-tryck-och-varme',date:'2026-10-19',pages:8,
@@ -16,7 +17,9 @@ lesson({
     assert(await water.isVisible());
     assert.equal(await model.locator('output').innerText(),'');
     await model.getByRole('button',{name:'Kontrollera trycken'}).click();
-    assert.match(await model.locator('output').innerText(),/98 kPa.*198 kPa/);
+    assert.deepEqual(await tokens(model.locator('output')),['≈98kPa','≈198kPa']);
+    assert.deepEqual(await tokens(model.locator('#review-depth-readout')),['10m']);
+    assert.deepEqual(await tokens(model.locator('#review-depth-label')),['10m']);
     assert(await water.isVisible());
     const surfaceWidth=Number(await model.locator('#review-surface-bar').getAttribute('width'));
     assert(Math.abs(Number(await water.getAttribute('width'))/surfaceWidth-0.982)<0.001);
@@ -25,13 +28,14 @@ lesson({
     assert(await water.isVisible());
     assert.equal(await model.locator('output').innerText(),'');
     await model.getByRole('button',{name:'Kontrollera trycken'}).click();
-    assert.match(await model.locator('output').innerText(),/196 kPa.*296 kPa/);
+    assert.deepEqual(await tokens(model.locator('output')),['≈196kPa','≈296kPa']);
     await page.locator('#reset').click();
     assert.equal(await range.inputValue(),'0');
     await go(5);
     const heat=slide.locator('#review-heat');
     await heat.getByRole('button',{name:'På platån'}).click();
-    assert.match(await heat.locator('output').innerText(),/30 s.*120 °C/);
+    assert.deepEqual(await tokens(heat.locator('output')),['30s','120°C']);
+    assert.deepEqual(await heat.locator('[data-graph-math$="axis"] math').allTextContents(),['T(°C)','t(s)']);
     assert.notEqual(await heat.locator('#review-heat-segment').getAttribute('d'),'');
     assert.equal(await slide.locator('.step.open').count(),0);
     await page.locator('#step').click();

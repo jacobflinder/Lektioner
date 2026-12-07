@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+const lesson = require('./mathml-audit.cjs');
+const tokens=async locator=>(await locator.locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));
 
 lesson({
   chapter:'kapitel-7',slug:'uppgifter-och-labbrapport',date:'2026-10-14',pages:8,
@@ -10,9 +11,10 @@ lesson({
     const model=slide.locator('#report-model');
     await model.locator('[data-graph-point="1"]').click();
     await model.getByRole('button',{name:'90 s',exact:true}).click();
+    assert.deepEqual(await tokens(model.locator('[data-point="3"]')),['90s']);
     assert.equal(await model.locator('#report-markers circle').count(),2);
     assert.notEqual(await model.locator('#report-triangle').getAttribute('points'),'');
-    assert.match(await model.locator('output').innerText(),/30 till 90 s.*2,4 K.*60 s/);
+    assert.deepEqual(await tokens(model.locator('output')),['30','90s','2,4K','60s']);
     await page.locator('#step').click();
     assert.match(await slide.locator('.step.open').innerText(),/0,040/);
     if (page.viewportSize().width >= 1180) {
@@ -26,7 +28,7 @@ lesson({
     }
     await shot('lutning-med-två-punkter');
     await model.getByRole('button',{name:'120 s'}).click();
-    assert.match(await model.locator('output').innerText(),/90 till 120 s.*1,2 K.*30 s/);
+    assert.deepEqual(await tokens(model.locator('output')),['90','120s','1,2K','30s']);
     await page.locator('#reset').click();
     assert.equal(await model.locator('#report-markers circle').count(),0);
     await go(3);

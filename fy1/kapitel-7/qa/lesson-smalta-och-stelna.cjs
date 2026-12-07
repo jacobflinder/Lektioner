@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const lesson = require('../../kapitel-2/qa/chapter-check.cjs');
+const lesson = require('./mathml-audit.cjs');
+const tokens=async locator=>(await locator.locator('math').allTextContents()).map(s=>s.replace(/\s/g,''));
 
 lesson({
   chapter:'kapitel-7',slug:'smalta-och-stelna',date:'2026-10-05',pages:10,exercises:'714–729',
@@ -19,14 +20,17 @@ lesson({
     const initialPath=await model.locator('#phase-active').getAttribute('d');
     await model.getByRole('button',{name:'Isen smälter'}).click();
     assert.equal(await model.locator('#phase-active').getAttribute('d'),'M83 164H152');
-    assert.match(await model.locator('output').innerText(),/0 °C.*konstant/);
+    assert.deepEqual(await tokens(model.locator('output')),['0°C']);
+    assert.match(await model.locator('output').textContent(),/konstant/);
+    assert.equal(await model.locator('svg [data-thermal-math] math').count(),4);
     assert.equal(await model.locator('#phase-particle-label').textContent(),'Is + vatten');
     const curve=model.locator('svg');
     const chart=await curve.boundingBox();
     await curve.click({position:{x:chart.width*310/390,y:chart.height*54/260}});
     assert.equal(await model.getByRole('button',{name:'Vattnet kokar'}).getAttribute('aria-pressed'),'true');
     assert.equal(await model.locator('#phase-active').getAttribute('d'),'M254 54H356');
-    assert.match(await model.locator('output').innerText(),/100 °C.*vattenånga/);
+    assert.deepEqual(await tokens(model.locator('output')),['100°C']);
+    assert.match(await model.locator('output').textContent(),/vattenånga/);
     if (page.viewportSize().width >= 1180) {
       await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
       const viewport = page.viewportSize();
@@ -47,7 +51,7 @@ lesson({
     await go(6);
     await page.locator('#step').click();
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(),/2,76.*5,4.*80 %/s);
+    assert.match(await slide.locator('.step.open').last().textContent(),/2,76.*5,4.*80\s*%/s);
     await go(7);
     assert.match(await slide.innerText(),/702\. Smältvärme.*SOC-36374243/s);
     assert.equal(await slide.getByRole('link',{name:/formelsamlingen/}).getAttribute('href'),'https://exam.net/fysik');
