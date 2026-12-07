@@ -14,3 +14,6 @@ Lärarbeslut 2026-12-07. Gäller MathML, fokusläge och övriga ändringar av be
 ## Status och restlista
 
 Innehållsjämförelsen är ett eget beviskrav inom båda spåren, inte en ersättning för dem. Ange PASS först efter full kontroll av aktuell lektion. För redan MathML-publicerade del 1–10: kontrollera den dokumenterade föreversionen och publicerade efterversionen vid den retroaktiva fokusgranskningen; tidigare verifieringar får återanvändas endast om de faktiskt bevisar samma krav. Om äldre föreversion saknas, dokumentera luckan, bevara tidigare faktiska MathML-status men godkänn inte den nya före/efter-kontrollen. För del 11–22: gör kontrollen direkt i respektive del innan ny publicering. Uppdatera lektionsregistret och deljournalen.
+
+
+För utklickbara lösningar: jämför ursprungligt stängt läge och varje framklickat led samt stängning/återöppning mot efterversionen. Fokus PÅ: nytt led blir 100 % direkt utan att andra block ändras. Kontrollera verkliga länkars mål, klickleverans, modellreglage och knappfunktioner i både avstängt och aktiverat fokusläge. Ingen dold lösning får öppnas av Visa alla.

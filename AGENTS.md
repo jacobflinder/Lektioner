@@ -55,3 +55,6 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 ## Obligatorisk innehållsjämförelse före/efter (lärarbeslut 2026-12-07)
 
 **Ingen lektion får färdigmarkeras eller nypubliceras efter MathML-, fokus- eller annan ändring utan dokumenterad före/efter-jämförelse enligt [gemensam innehållskontroll](granskning/innehall-fore-efter.md).** Jämför alla bilder, uttryck, beräkningsled, figurer, aktiviteter, uppgifter, dolda svar och dynamiska tillstånd, både källkod och faktisk rendering. Ren typografi/fokus får inte ta bort innehåll eller ändra metod. Oavsiktlig innehållsförlust blockerar publicering. Bevara samtliga tidigare krav.
+
+
+**Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.

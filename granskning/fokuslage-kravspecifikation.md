@@ -22,3 +22,8 @@ Lärarbeslut 2026-12-07. Gäller Ma3c (mato1c), Ma4, Ma5, Fy1 och Fy2, alla befi
 ## Innehåll får inte försvinna – obligatorisk före/efter-kontroll
 
 Följ [gemensam innehållskontroll](innehall-fore-efter.md) för varje lektion. Vid ren fokusintegration: exakt jämförelse av befintlig kod och lektionsdata, plus renderad jämförelse av ursprunglig version mot fokus AV och fokus PÅ + Visa alla; testa alla bilder, visningssteg och återkoppling. Kontrollera att dold information fortfarande är dold och att den går att öppna som tidigare. Ingen ny färdigstatus eller publicering vid oförklarad differens.
+
+
+## Godkänt klickbeteende för facit, länkar och kontroller (2026-12-07)
+
+Läraren godkände pilotplanen: befintliga interaktioner har företräde. Vanligt text-, matematik- eller grafikblock växlar fokus. Visa lösning/återkoppling och Visa nästa steg ska öppna exakt ursprungligen avsett innehåll och ge det 100 % synlighet direkt, med ett klick. En nyöppnad lösning eller ett nyöppnat led blir ett självständigt fokusblock som kan tonas ned med ett senare klick. Tidigare synliga block behåller sitt tillstånd. Dölj lösning döljer som tidigare; återöppning ger 100 %. Knappar, länkar och modellreglage förblir fullt synliga och har oförändrade klickmål och funktioner. En länk ska öppnas med ett klick, inte växla fokus. Visa alla öppnar aldrig ett dolt facit; Tona ned alla påverkar endast redan synligt innehåll. Vid slidebyte nollställs fokusblocken, inte originalmotorns tillstånd utöver dess ordinarie beteende. Kontrollera detta i samtliga lektionsmotorer innan breddinförande, även med mus/touch.
