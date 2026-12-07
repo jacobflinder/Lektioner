@@ -5,6 +5,7 @@ const mathFragments=[["4,0 cm × 6,0 cm","<mn>4,0</mn><mspace width=\"0.22em\"/>
 function formattedMathText(value){
  const s=String(value);
  const escape=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const formatSymbols=x=>escape(x).replace(/(?<![\p{L}\p{N}])([ABΦθ])(?![\p{L}\p{N}])/gu,(_,v)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>'+v+'</mi></math>');
  let result='',position=0;
  while(position<s.length){
   let best=null;
@@ -12,8 +13,8 @@ function formattedMathText(value){
    const at=s.indexOf(raw,position);
    if(at>=0&&(!best||at<best.at||(at===best.at&&raw.length>best.raw.length)))best={at,raw,body};
   }
-  if(!best){result+=escape(s.slice(position));break;}
-  result+=escape(s.slice(position,best.at));
+  if(!best){result+=formatSymbols(s.slice(position));break;}
+  result+=formatSymbols(s.slice(position,best.at));
   result+='<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+best.body+'</math>';
   position=best.at+best.raw.length;
  }
@@ -34,7 +35,7 @@ for(const c of checks){
  const slide=slides[c.slide];if(!slide)continue;
  const s=document.createElement("section");s.className="review only-repetition";s.setAttribute("aria-label","Repetitionskontroll");
  s.innerHTML='<div class="tag">EGET FÖRSÖK · REPETITION</div><h2></h2><p class="review-question"></p><div class="opts" role="group"></div><div class="status" role="status" aria-live="polite">Tänk själv innan du väljer ett svar.</div><div class="buttons"><button class="hint-button">Visa ledtråd</button><button class="explain-button" hidden>Visa förklaringen</button><button class="retry-button" hidden>Försök igen</button></div><p class="hint" hidden></p>';
- s.querySelector("h2").textContent=c.title;s.querySelector(".review-question").innerHTML=formattedMathText(c.q);
+ s.querySelector("h2").innerHTML=formattedMathText(c.title);s.querySelector(".review-question").innerHTML=formattedMathText(c.q);
  const opts=s.querySelector(".opts"),status=s.querySelector(".status"),hint=s.querySelector(".hint");
  const hintButton=s.querySelector(".hint-button"),explain=s.querySelector(".explain-button"),retry=s.querySelector(".retry-button");
  let correct=false,tries=0;

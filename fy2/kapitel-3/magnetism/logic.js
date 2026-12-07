@@ -175,7 +175,7 @@ function updateFlux(){
  '<div style="font-size:.58em;font-family:system-ui;font-weight:650;margin:6px 0 2px">Jämför ytorna:</div>'+ 
  '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>Φ</mi><msub><mi>Φ</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mi>A</mi><msub><mi>A</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>'+fmt(A/24,2)+'</mn></math>'+
  '<p style="font-size:.55em;font-family:system-ui;font-weight:500"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mn>'+fmt(A,0)+'</mn><mspace width="0.25em"/><msup><mi mathvariant="normal">cm</mi><mn>2</mn></msup><mo>=</mo><mn>'+fmt(A/10000,4)+'</mn><mspace width="0.25em"/><msup><mi mathvariant="normal">m</mi><mn>2</mn></msup></math>.</p>'
- :'<span style="font-family:system-ui;font-size:.64em;font-weight:600">Förutsäg först: ändrar B och A flödet på samma sätt?</span>';
+ :'<span style="font-family:system-ui;font-size:.64em;font-weight:600">Förutsäg först: ändrar '+mathInline('<mi>B</mi>')+' och '+mathInline('<mi>A</mi>')+' flödet på samma sätt?</span>';
  $("flux-show").textContent=fluxShown?"Dölj beräkningen":"Visa sambandet och beräkningen";
  $("flux-area").setAttribute("width",120*A/24);
  $("flux-area").setAttribute("aria-label","Justerbar yta "+fmt(A,0)+" cm² i samma homogena B-fält som referensytan 24 cm²");

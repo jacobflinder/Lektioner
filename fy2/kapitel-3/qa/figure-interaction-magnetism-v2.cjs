@@ -171,6 +171,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
    ok(item.gap>=8,'card is visibly clear of every B-field dot '+item.name+' gap '+item.gap);
    ok(item.inside,'value fits fully inside white card in rendered pixels '+item.name);
   }
+  ok(await page.locator('#flux-result math[display="block"]').count()===4,'all original four flux calculation blocks retained');
   await screenshot('05-legible-flux-labels');
   await set('field-strength',.4);await set('flux-area-slider',48);
   await screenshot('05-flux-48');
@@ -225,7 +226,7 @@ const path='fy2-qa-screenshots';fs.mkdirSync(path,{recursive:true});
     const actualSelector=vp.width<=600&&description==='flux'?'#flux-mobile-labels':selector;
     const r=await box(actualSelector);
     ok(r&&r.width>80&&r.height>12,'actual diagram visible in '+vp.name+' '+description);
-    if(vp.width<=600&&description==='flux')ok((await page.locator(actualSelector).innerText()).includes('0,96 mWb'),'mobile shows a legible non-SVG flux value');
+    if(vp.width<=600&&description==='flux'){ const value=page.locator(actualSelector+' #flux-mobile-current math'); ok(await value.isVisible() && (await value.textContent()).replace(/\s/g,'').includes('0,96mWb'),'mobile shows a legible native MathML flux value'); }
     if(description==='flux'&&vp.width>=1280){
       const drawing=await box('#flux-svg'),formula=await box('#flux-result');
       ok(formula.x>=drawing.x+drawing.width-4,'full flux calculation occupies the free adjacent column '+vp.name);
