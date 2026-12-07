@@ -17,7 +17,7 @@ const work = data.pages.slice(7, 9).map(p => p.body).join(' ');
 
 assert.equal(data.pages.length, 10, 'Tio huvudbilder');
 assert.equal(data.goals.length, 3, 'Tre övergripande mål');
-assert.deepEqual(Array.from(data.pages, p => Number.parseInt(p.time, 10)), [5, 4, 5, 5, 4, 5, 5, 16, 17, 4], 'Gy25-lektionens minuter och 35 min grupparbete');
+assert.deepEqual(Array.from(data.pages, p => Number.parseInt(p.time, 10)), [5, 3, 5, 5, 4, 4, 5, 17, 18, 4], 'Gy25-lektionens minuter och 35 min grupparbete');
 assert.equal(data.pages[0].body.match(/<li>/g).length, 3, 'Tre synliga elevmål på startbilden');
 assert.ok(data.pages[0].body.includes('LraNu_78sCw'), 'Originalets demonstration');
 assert.ok(data.pages[0].body.includes('data-youtube-play'), 'Publicerad inbäddad spelare bevaras');
