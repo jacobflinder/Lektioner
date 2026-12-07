@@ -32,7 +32,7 @@
 <g font-family="system-ui" font-size="14" fill="#173b48"><path d="M30 40H378 M204 11V45" stroke="#173b48" stroke-width="2"/><path d="M30 34v12 M378 34v12" stroke="#173b48" stroke-width="2"/><foreignObject x="2" y="44" width="56" height="25"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></div></foreignObject><foreignObject x="176" y="44" width="56" height="25"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn></mrow></math></div></foreignObject><foreignObject x="350" y="44" width="56" height="25"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math></div></foreignObject>
 <g id="cart-interval-before" hidden><circle cy="40" r="6" fill="#a6541e" stroke="white" stroke-width="2"/><foreignObject x="-14" y="3" width="28" height="23"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></math></div></foreignObject></g><g id="cart-interval-after" hidden><circle cy="40" r="6" fill="#08788b" stroke="white" stroke-width="2"/><foreignObject x="-14" y="3" width="28" height="23"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:14px system-ui;text-align:center;line-height:1.15"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>2</mn></msub></mrow></math></div></foreignObject></g></g></svg>
     <label for="cart-width">Intervall runt passagen</label>
-    <select id="cart-width"><option value="0.8">Från 0,2 till 1,8 sekunder</option><option value="0.4">Från 0,6 till 1,4 sekunder</option><option value="0.2">Från 0,8 till 1,2 sekunder</option><option value="0.1">Från 0,9 till 1,1 sekunder</option></select>
+    <select id="cart-width"><option value="0.8">Från 0,2 till 1,8 sekunder</option><option value="0.4">Från 0,6 till 1,4 sekunder</option><option value="0.2">Från 0,8 till 1,2 sekunder</option><option value="0.1">Från 0,9 till 1,1 sekunder</option></select><span id="cart-selected-interval" aria-hidden="true"></span>
     <button class="primary" type="button" aria-expanded="false">Visa mätpunkterna</button>
     <output aria-live="polite"></output>
   </div>`;
@@ -49,6 +49,7 @@
     function update() {
       const width = Number(select.value);
       const start = 1 - width, end = 1 + width;
+      panel.querySelector('#cart-selected-interval').innerHTML=inline(n(decimal(start))+o('–')+q(decimal(end),u('s')));
       const before = position(start), after = position(end);
       const locations = [[sample.x(start), sample.y(before)], [sample.x(end), sample.y(after)]];
       locations.forEach(([x, y], i) => {
@@ -77,7 +78,7 @@
     title: 'Hastigheten för en vagn – fortsättning',
     goals: [
       {
-        text: 'Mäta vagnens läge och tid före och efter passagen vid 60 cm och beräkna medelhastigheten.',
+        text: 'Mäta vagnens läge och tid före och efter passagen vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math> och beräkna medelhastigheten.',
         exercises: 'Filmfråga 1. Stöd i boken på s. 63–72.',
         check: 'Vagnen rör sig från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,50</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,70</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,20</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,70</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Vilken medelhastighet får du?',
         answer: eq(f(deltaS, deltaT), f(q('0,20', u('m')), q('0,50', u('s'))), q('0,40', speed))
@@ -89,7 +90,7 @@
         answer: '<p>Ett kort intervall ger ett värde närmare hastigheten vid passagen om avläsningarna är bra. Samma avläsningsfel får samtidigt större betydelse när skillnaderna är små. Klockans start förskjuter båda tiderna lika mycket och lämnar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>t</mi></mrow></math> oförändrat.</p>'
       },
       {
-        text: 'Bestämma hastigheten vid 60 cm med s–t- och v–t-grafer och jämföra mätmetoderna.',
+        text: 'Bestämma hastigheten vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math> med s–t- och v–t-grafer och jämföra mätmetoderna.',
         exercises: 'Capstonefråga 1–4. Stöd i boken på s. 63–76.',
         check: 'Hur hittar du rätt punkt på en v–t-graf när du vet var vagnen är men behöver ta reda på när den är där?',
         answer: '<p>Läs först tiden då <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>=</mo><mn>0,60</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math> i s–t-grafen. Gå till samma tid i v–t-grafen och läs av hastigheten. Kontrollera genom att ta tangentens lutning i s–t-grafen vid den tidpunkten.</p>'
@@ -104,7 +105,7 @@
       {
         title: 'Ställ i ordning mätningen',
         label: 'Laborationsförberedelse',
-        body: `<ol><li>Lägg ut den vågräta banan och linjalen med 0, 60 och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math>. Kontrollera att vagnen rullar lika lätt åt båda håll.</li>
+        body: `<ol><li>Lägg ut den vågräta banan och linjalen med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>120</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math>. Kontrollera att vagnen rullar lika lätt åt båda håll.</li>
           <li>Lägg ett tidtagarur i vagnen med siffrorna synliga.</li><li>Rikta kameran uppifrån så att hela banan, linjalen och tidtagaruret syns i samma bild.</li></ol>
           ${question('Gör ett kort testklipp. Kan den som ska läsa av filmen se både klockan och samma punkt på vagnen vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>60</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math>?')}`,
         side: track

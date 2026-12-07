@@ -74,7 +74,7 @@
       {
         text:'Läsa hastighet och bestämma acceleration från lutningen i en v–t-graf.',
         exercises:'342–348 och 350 tränar avläsning, lutning eller acceleration.',
-        check:'Hastigheten sjunker linjärt från 8 till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Vad är accelerationen och åt vilket håll rör sig föremålet?',
+        check:'Hastigheten sjunker linjärt från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn></mrow></math> till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Vad är accelerationen och åt vilket håll rör sig föremålet?',
         answer:eq(a,f(n(2)+o('−')+n(8),n(3))+acceleration,q('−2',acceleration))+'<p>Föremålet rör sig fortfarande i positiv riktning.</p>'
       },
       {
@@ -129,7 +129,7 @@
       {
         title:'Tre vägar till sträckan',
         label:'Jämför lösningsmetoder',
-        body:`<p>En vagn ökar jämnt från 3 till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Positiv riktning gäller hela tiden.</p>
+        body:`<p>En vagn ökar jämnt från <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math> på <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>. Positiv riktning gäller hela tiden.</p>
          ${question('Skissa grafen. Välj mellan medelhastighet gånger tid, area och formel. Jämför din uträkning med en kamrats som valt en annan väg.')}`,
         side:picture(linkedV.svg.replaceAll('linked-v','three-methods').replace(/<polygon id="vt-area"[^>]+\/>/,''),'Vid jämn acceleration är v–t-grafen en rät linje.'),
         steps:[
