@@ -52,10 +52,8 @@
       set(pullArrow,{x2:xEnd,y2:yEnd});
       set(xArrow,{x2:xEnd});
       set(yArrow,{x1:xEnd,x2:xEnd,y2:yEnd});
-      pullArrow.querySelector('text').setAttribute('x', 46 + 42 * xForce);
-      pullArrow.querySelector('text').setAttribute('y', 161 - 42 * yForce);
-      yArrow.querySelector('text').setAttribute('x', xEnd + 11);
-      yArrow.querySelector('text').setAttribute('y', 181 - 42 * yForce);
+      window.Fy1Force.moveLabel(pullArrow.querySelector(window.Fy1Force.labelSelector),46+42*xForce,161-42*yForce);
+      window.Fy1Force.moveLabel(yArrow.querySelector(window.Fy1Force.labelSelector),xEnd+11,181-42*yForce);
       xArrow.toggleAttribute('hidden', !shown);
       yArrow.toggleAttribute('hidden', !shown || degrees === 0);
       model.querySelector('#sled-pull-label').innerHTML = `<math display="inline"><mn>${degrees}</mn><mo>°</mo></math>`;

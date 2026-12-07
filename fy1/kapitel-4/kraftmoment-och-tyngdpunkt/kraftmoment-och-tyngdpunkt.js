@@ -60,7 +60,7 @@
     const panel = document.querySelector('#moment-arm'), distance = panel.querySelector('#moment-distance');
     const angle = panel.querySelector('#moment-angle'), button = panel.querySelector('button');
     const output = panel.querySelector('output'), arrow = panel.querySelector('#moment-demo-main line');
-    const label = panel.querySelector('#moment-demo-main text'), guide = panel.querySelector('#force-line');
+    const label = panel.querySelector('#moment-demo-main').querySelector(window.Fy1Force.labelSelector), guide = panel.querySelector('#force-line');
     const arm = panel.querySelector('#perpendicular-arm');
     const rightAngle = panel.querySelector('#moment-angle-marker');
     let shown = false;
@@ -72,7 +72,7 @@
       const footX = startX - r * 210 * cosine * cosine, footY = 119 - r * 210 * cosine * sine;
       panel.querySelector('#moment-beam').setAttribute('d',`M70 119H${startX}`);
       for (const [k,value] of Object.entries({x1:startX,y1:119,x2:tipX,y2:tipY})) arrow.setAttribute(k,value);
-      label.setAttribute('x',tipX + 8); label.setAttribute('y',tipY - 5);
+      window.Fy1Force.moveLabel(label,tipX+8,tipY-5);
       guide.setAttribute('d',`M${startX-140*cosine} ${119-140*sine}L${startX+84*cosine} ${119+84*sine}`);
       arm.setAttribute('d',`M70 119L${footX} ${footY}`);
       arm.toggleAttribute('hidden',!shown || degrees === 0);

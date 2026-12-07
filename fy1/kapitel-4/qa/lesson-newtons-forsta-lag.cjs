@@ -29,7 +29,7 @@ lesson({
     assert(await friction.isHidden());
     await go(7);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(), /85 N/);
+    assert((await slide.locator('.step.open math').allTextContents()).some(s=>s.replace(/\s/g,'')==='85N'));
     await go(8);
     assert.match(await slide.innerText(), /Fy1 · 401\. Kraft.*SOC-33325325/s);
   }

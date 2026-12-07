@@ -49,7 +49,7 @@
 
     function update() {
       const force = Number(select.value), acceleration = (force-10)/5, tension = 6+3*acceleration;
-      model.querySelector('#sled-pair-pull text').textContent = force + ' N';
+      window.Fy1Force.setLabel(model.querySelector('#sled-pair-pull').querySelector(window.Fy1Force.labelSelector),force+' N');
       model.querySelector('#sled-pair-pull line').setAttribute('x2',281+force*3);
       rope.forEach((arrow,index) => {
         arrow.toggleAttribute('hidden',!shown);

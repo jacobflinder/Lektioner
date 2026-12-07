@@ -56,9 +56,9 @@
       panel.querySelector('#incline-block').setAttribute('transform',`translate(${x} ${y}) rotate(${-degrees})`);
       const length = 61;
       const set = (key, x1, y1, dx, dy, lx, ly) => {
-        const line = arrows[key].querySelector('line'), text = arrows[key].querySelector('text');
+        const line = arrows[key].querySelector('line'), text = arrows[key].querySelector(window.Fy1Force.labelSelector);
         for (const [k,value] of Object.entries({x1,y1,x2:x1+dx,y2:y1+dy})) line.setAttribute(k,value);
-        text.setAttribute('x',x1+dx+lx); text.setAttribute('y',y1+dy+ly);
+        window.Fy1Force.moveLabel(text,x1+dx+lx,y1+dy+ly);
       };
       set('weight',middleX,middleY,0,length,-25,0);
       set('normal',x,y,-length*cosine*sine,-length*cosine*cosine,-17,-8);
@@ -68,8 +68,7 @@
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
       panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown);
       panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
-      panel.querySelector('#ramp-angle-label').setAttribute('x',70+60*Math.cos(angle/2));
-      panel.querySelector('#ramp-angle-label').setAttribute('y',210-60*Math.sin(angle/2));
+      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),70+60*Math.cos(angle/2),210-60*Math.sin(angle/2));
       arrows.along.toggleAttribute('hidden',!shown);
       arrows.across.toggleAttribute('hidden',!shown);
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
@@ -87,10 +86,10 @@
     function updateFriction(){
       const fr=Number(choice.value), net=5-fr;
       model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(198,69,198-20*fr));
-      model.querySelector('#incline-ff-label').textContent='Friktion '+fr+' N';
+      window.Fy1Force.setLabel(model.querySelector('#incline-ff-label'),'Friktion '+fr+' N');
       model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
       model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(198,124,198+20*net));
-      model.querySelector('#incline-result-label').textContent='Fᵣₑₛ = '+String(net).replace('-','−')+' N';
+      window.Fy1Force.setLabel(model.querySelector('#incline-result-label'),'Fᵣₑₛ = '+String(net).replace('-','−')+' N');
       result.textContent=visible?(net>0?'Farten ökar utför.':net===0?'Farten är konstant.':'Klossen bromsar medan den glider utför.'):'';
       show.setAttribute('aria-expanded',visible);show.textContent=visible?'Dölj resultanten':'Visa resultanten';
     }

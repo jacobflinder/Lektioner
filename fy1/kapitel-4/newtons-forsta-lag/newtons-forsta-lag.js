@@ -75,7 +75,7 @@
       drag.toggleAttribute('hidden', !shown || select.value === 'rest');
       const dots=model.querySelector('#block-motion-dots');
       const positions={rest:[62],steady:[62,132,202,272],released:[62,152,214,248]}[select.value];
-      dots.innerHTML=positions.map((x,i)=>'<circle cx="'+x+'" cy="35" r="6" fill="#08788b" stroke="#173b48"/><text x="'+x+'" y="19" text-anchor="middle" font-size="12">'+(select.value==='rest'?'0–3':i)+'</text>').join('');
+      dots.innerHTML=positions.map((x,i)=>'<circle cx="'+x+'" cy="35" r="6" fill="#08788b" stroke="#173b48"/>'+window.Fy1Force.svgLabel(x,19,String(select.value==='rest'?'0–3':i),{anchor:'middle',size:12})).join('');
       dots.toggleAttribute('hidden',!shown);
       output.textContent = shown ? feedback[select.value] : '';
       button.textContent = shown ? 'Dölj horisontella krafter' : 'Visa horisontella krafter';

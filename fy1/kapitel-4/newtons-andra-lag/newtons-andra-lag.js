@@ -93,15 +93,15 @@
       const current = slidesOfCrate[select.value], net = current.push - current.friction;
       const scale = 0.39;
       pushArrow.querySelector('line').setAttribute('x2', 198 + current.push * scale);
-      pushArrow.querySelector('text').textContent = current.push + ' N';
+      window.Fy1Force.setLabel(pushArrow.querySelector(window.Fy1Force.labelSelector),current.push+' N');
       frictionArrow.querySelector('line').setAttribute('x2', 198 - current.friction * scale);
-      frictionArrow.querySelector('text').textContent = current.friction + ' N';
+      window.Fy1Force.setLabel(frictionArrow.querySelector(window.Fy1Force.labelSelector),current.friction+' N');
       resultant.querySelector('line').setAttribute('x2', 198 + net * scale);
       resultant.toggleAttribute('hidden', !shown || net === 0);
       const accel=net/current.mass, group=model.querySelector('#crate-acceleration'), tip=214+42*accel;
       group.toggleAttribute('hidden',!shown);
       model.querySelector('#crate-a-arrow').setAttribute('d',accel===0?'':'M214 207H'+tip+' m-7-4 7 4-7 4');
-      model.querySelector('#crate-a-text').textContent='a = '+decimal(accel)+' m/s²';
+      window.Fy1Force.setLabel(model.querySelector('#crate-a-text'),'a = '+decimal(accel)+' m/s²');
       result.innerHTML = shown ? `${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}. ${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.` : '';
       button.textContent = shown ? 'Dölj resultant och acceleration' : 'Visa resultant och acceleration';
       button.setAttribute('aria-expanded', shown);

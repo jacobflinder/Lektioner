@@ -110,13 +110,13 @@ async function checkModel(slug,number,page,slide,shot){
      };
      await shot('start');await checkModel(slug,number,page,slide,shot);
     }
-    if(['tyngdkraft-och-normalkraft','friktion','olika-krafter'].includes(slug)){
+    {
      const mathTags=await page.locator('.slide math').count();
      assert(mathTags>0,slug+' MathML saknas');
      assert.equal(await page.locator('.slide sub').count(),0,slug+' gamla HTML-index');
-     assert.equal(await page.locator('.slide math mi math,.slide math mn math,.slide math mo math,.slide math mtext math').count(),0,slug+' nästlad matematik');
-     assert(await page.locator('.slide math msub').count()>0,slug+' semantiska index saknas');
-     assert(await page.locator('.slide math mfrac').count()>0,slug+' semantiska bråk saknas');
+     assert.equal(await page.locator('.slide math mi > *, .slide math mn > *, .slide math mo > *, .slide math mtext > *').count(),0,slug+' nästlad matematik i token');
+     if(['tyngdkraft-och-normalkraft','friktion','olika-krafter'].includes(slug))assert(await page.locator('.slide math msub').count()>0,slug+' semantiska index saknas');
+     if(['tyngdkraft-och-normalkraft','friktion','olika-krafter'].includes(slug))assert(await page.locator('.slide math mfrac').count()>0,slug+' semantiska bråk saknas');
      if(slug==='olika-krafter')assert(await page.locator('.slide math msqrt').count()>0);
      const count=await page.locator('#jump option').count();
      for(let index=0;index<count;index++){
@@ -127,7 +127,7 @@ async function checkModel(slug,number,page,slide,shot){
       const summary=slide.locator('#work-summary');
       if(await summary.count()&&await summary.isVisible())await summary.locator('summary').click();
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' MathML horisontell scroll bild '+(index+1));
-      await page.screenshot({path:path.join(output,viewport.width+'-'+slug+'-'+(index+1)+'-mathml.png'),fullPage:true});
+      if(viewport.width===390||viewport.width===1920)await page.screenshot({path:path.join(output,viewport.width+'-'+slug+'-'+(index+1)+'-mathml.png'),fullPage:true});
      }
     }
     console.log('Visa fysik: '+slug+' '+viewport.width+' × '+viewport.height+' OK');
