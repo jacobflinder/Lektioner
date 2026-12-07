@@ -10,9 +10,104 @@ const pow=(a,b)=>el('msup',row(a)+row(b)), Q=(value,unit)=>N(value)+'<mspace wid
 const M=s=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'+row(s)+'</math>';
 function label(x,y,w,h,body,original,size=18,color='#315967',anchor='middle',weight=650){
  const left=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;
- const top=y-size-(h>size*1.7?8:2);
+ const top=Math.max(0,y-size-(h>size*1.7?8:2));
  const alignment=anchor==='middle'?'center':anchor==='end'?'right':'left';
- return '<foreignObject data-physics-label="'+esc(original)+'" data-anchor-x="'+x+'" data-baseline="'+y+'" font-size="'+size+'" x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="color:'+color+';font:'+weight+' '+size+'px system-ui;line-height:1.13;text-align:'+alignment+';white-space:nowrap">'+body+'</div></foreignObject>';
+ return '<foreignObject data-physics-label="'+esc(original)+'" data-anchor-x="'+x+'" data-baseline="'+y+'" font-size="'+size+'" x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="color:'+color+';font:'+weight+' '+size+'px system-ui;line-height:1.13;text-align:'+alignment+';white-space:nowrap"><span data-label-ink="true" style="display:inline-block">'+body+'</span></div></foreignObject>';
 }
-window.Fy1ElectricMath={V,O,N,U,Q,M,sub,frac,pow,label};
+const indices={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ₐ":"a","ᵦ":"b","ₑ":"e","ₓ":"x","ₜ":"t","ₒ":"o","ᵣ":"r","ₛ":"s"};
+const unitNames="kN/C|kV/m|N/C|V/m|m/s²|m/s|mm²|cm²|m²|mm|cm|nm|nC|µN|μN|mA|kA|kV|kW|kJ|MJ|fN|ns|kg|Ω|A|V|C|N|J|W|s|m";
+const numPattern="[+−-]?\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:,\\d+)?";
+function unitNodes(u){if(u.includes('/')){let [a,b]=u.split('/');return frac(unitNodes(a),unitNodes(b));}if(u.endsWith('²'))return pow(U(u.slice(0,-1)),N(2));return U(u);}
+function quantityNodes(t){const m=new RegExp('^('+numPattern+')\\s*('+unitNames+')
+})();,'u').exec(t);return m?N(m[1])+'<mspace width=".2em"/>'+unitNodes(m[2]):null;}
+function sym(t){
+ const a=/^([A-Za-zℰ])([₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ]*)$/.exec(t);
+ if(a)return a[2]?sub(a[1],[...a[2]].map(c=>indices[c]).join('')):V(a[1]);
+ if(t==='ΔV')return O('Δ')+V('V');
+ if(t==='R ers')return sub('R','ers');
+ return null;
+}
+function term(t){
+ t=t.trim();
+ const q=quantityNodes(t);if(q)return q;
+ if(new RegExp('^'+numPattern+'
+})();,'u').test(t))return N(t);
+ if(t==='?')return O('?');
+ if(t==='? V')return O('?')+'<mspace width=".2em"/>'+U('V');
+ if(t==='R(2I)²')return V('R')+pow(O('(')+N(2)+V('I')+O(')'),N(2));
+ if(t==='qE')return V('q')+V('E');
+ if(t==='RI²')return V('R')+pow(V('I'),N(2));
+ if(t==='|E|'||t==='|I|')return O('|')+V(t[1])+O('|');
+ let a=/^([+−±-]?)(\d*)([A-Za-zℰ])([₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ]*)$/.exec(t);
+ if(a)return (a[1]?O(a[1]==='-'?'−':a[1]):'')+(a[2]?N(a[2]):'')+sym(a[3]+a[4]);
+ if(t.includes('/')){const p=t.split('/');if(p.length===2){let a=term(p[0]),b=term(p[1]);if(a&&b)return frac(a,b);}}
+ if(t.includes(' + ')){const p=t.split(' + ').map(term);if(p.every(Boolean))return p.join(O('+'));}
+ return sym(t);
+}
+function expression(t){
+ if(t.includes(' = ')){const p=t.split(' = ').map(term);if(p.every(Boolean))return p.join(O('='));}
+ if(t.includes(' → ')){const p=t.split(' → ').map(expression);if(p.every(Boolean))return p.join(O('→'));}
+ return term(t);
+}
+function physical(t){
+ t=t.trim();
+ // Pure notation labels, excluding battery signs and meter/point identifiers A–D and V.
+ if(/^(?:[+-−]|[ABCDV])$/.test(t))return null;
+ const x=expression(t);if(x&&(/[\d₀₁₂₃₄₅₆₇₈₉ₐᵦₑₓₜₒᵣₛ=/?±]|^(?:I|R|E|F|Q|U|r|l|d|ℰ|P)$/.test(t)))return M(x);
+ if(t==='R ers')return M(sub('R','ers'));
+ const explicit={
+ 'Välj +x åt höger':'Välj '+M(O('+')+V('x'))+' åt höger',
+ 'Positiv x-riktning åt höger':'Positiv '+M(V('x'))+'-riktning åt höger',
+ 'F på A: ?':M(V('F'))+' på A: ?','F på B: ?':M(V('F'))+' på B: ?',
+ 'Resistor R':'Resistor '+M(V('R')),'U över R':M(V('U'))+' över '+M(V('R')),'I genom R':M(V('I'))+' genom '+M(V('R')),
+ 'Samma komponent i P = UI':'Samma komponent i '+M(V('P')+O('=')+V('U')+V('I')),
+ 'Dubbel ström vid oförändrat R → fyrdubbel effekt':'Dubbel ström vid oförändrat '+M(V('R'))+' → fyrdubbel effekt',
+ 'A i serie • V parallellt':'A i serie • V parallellt',
+ 'A i strömvägen · V över resistorn':'A i strömvägen · V över resistorn',
+ 'E nedåt: elektronens F ?':M(V('E'))+' nedåt: elektronens '+M(V('F'))+' ?',
+ 'Elektronens F uppåt':'Elektronens '+M(V('F'))+' uppåt',
+ 'Metallskal: E i hålrum?':'Metallskal: '+M(V('E'))+' i hålrum?',
+ 'Förflyttning d åt höger':'Förflyttning '+M(V('d'))+' åt höger',
+ 'Tre separata försök, samma E':'Tre separata försök, samma '+M(V('E')),
+ 'Vänster Q och höger ±2Q':'Vänster '+M(V('Q'))+' och höger '+M(O('±')+N(2)+V('Q')),
+ 'lika avstånd r':'lika avstånd '+M(V('r')),
+ 'Rita E₁ och E₂ i P innan du visar resultat':'Rita '+M(sub('E','1'))+' och '+M(sub('E','2'))+' i P innan du visar resultat',
+ 'F åt höger':M(V('F'))+' åt höger','v åt höger':M(V('v'))+' åt höger',
+ 'Vad händer med E och kraften?':'Vad händer med '+M(V('E'))+' och kraften?',
+ 'Förutsäg hur ℰ fördelas':'Förutsäg hur '+M(V('ℰ'))+' fördelas',
+ 'Genom R₁':'Genom '+M(sub('R','1')),'Genom R₂':'Genom '+M(sub('R','2')),
+ 'Över R₁':'Över '+M(sub('R','1')),'Över R₂':'Över '+M(sub('R','2')),
+ 'Båda har samma ΔV = 100 V':'Båda har samma '+M(O('Δ')+V('V')+O('=')+quantityNodes('100 V'))
+ };
+ if(Object.hasOwn(explicit,t))return explicit[t].includes('<math')?explicit[t]:null;
+ if(t==='F = qE   →   a = F/mₑ')return M(V('F')+O('=')+V('q')+V('E')+O('→')+V('a')+O('=')+frac(V('F'),sub('m','e')));
+ if(t==='+x →')return M(O('+')+V('x')+O('→'));
+ // Exact two-quantity lines used in the plate-field models.
+ for(const separator of ['   ·   ', ',  ']){if(t.includes(separator)){const p=t.split(separator).map(expression);if(p.every(Boolean))return p.map(M).join(separator);}}
+ const branch=/^(I[₁₂]) (.+)$/.exec(t);if(branch){const q=quantityNodes(branch[2]);if(q)return M(sym(branch[1]))+' '+M(q);}
+ const equationSuffix=/^(I = [^ ]+ A)( åt höger i övre ledningen)$/.exec(t);if(equationSuffix)return M(expression(equationSuffix[1]))+equationSuffix[2];
+ // A quantity embedded in a reviewed figure caption, including range endpoints.
+ const range=new RegExp('^(.*?)(\\d+)–('+numPattern+')\\s*('+unitNames+')(.*)
+})();,'u').exec(t);
+ if(range){let prefix=esc(range[1]);prefix=prefix.replace('|E|',M(O('|')+V('E')+O('|'))).replace('|I|',M(O('|')+V('I')+O('|')));return prefix+M(N(range[2])+O('–')+N(range[3])+'<mspace width=".2em"/>'+unitNodes(range[4]))+esc(range[5]);}
+ const match=new RegExp('('+numPattern+')\\s*('+unitNames+')(?![\\p{L}\\d/])','gu');let found=false,last=0,body='';
+ for(const a of t.matchAll(match)){found=true;body+=esc(t.slice(last,a.index))+M(N(a[1])+'<mspace width=".2em"/>'+unitNodes(a[2]));last=a.index+a[0].length;}
+ return found?body+esc(t.slice(last)):null;
+}
+function convertMarkup(markup,w,h,opts={}){
+ return markup.replace(/<text\b([^>]*)>([^<]*)<\/text>/g,(all,at,t)=>{
+  const attr=k=>new RegExp('(?:^|\\s)'+k+'="([^"]+)"').exec(at)?.[1];
+  let x=+attr('x'),y=+attr('y'),size=+(attr('font-size')||16),color=attr('fill')||'#315967',anchor=attr('text-anchor')||'start',weight=attr('font-weight')||650;
+  if((t==='0'&&/white|#fff(?:fff)?$/i.test(color))||!Number.isFinite(x)||!Number.isFinite(y))return all;
+  const body=physical(t);if(!body)return all;
+  if(opts.mixed&&['120 Ω','240 Ω'].includes(t)){x=t==='120 Ω'?390:515;y=185;}
+  if(opts.resistor&&/^R = [35],0 Ω$/.test(t))y=279;
+  const max=anchor==='middle'?2*Math.min(x,w-x):anchor==='end'?x:w-x;
+  const width=Math.min(max,Math.max(26,Math.ceil(t.length*size*.75+10)));
+  const height=Math.min(h-Math.max(0,y-size-2),body.includes('<mfrac>')?Math.ceil(size*2.35):Math.ceil(size*1.7));
+  if(width<=0||height<=0)return all;
+  return label(x,y,width,height,body,t,size,color,anchor,weight);
+ });
+}
+window.Fy1ElectricMath={V,O,N,U,Q,M,sub,frac,pow,label,physical,convertMarkup,quantityNodes};
 })();

@@ -3,6 +3,7 @@
  * Modeller: idealt DC-batteri, ohmsk resistor med konstant temperatur och tråd av koppar.
  */
 (()=>{'use strict';
+const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
  const previous=window.Fy1Models?.attach;
  const e=1.602176634e-19;
  const fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -28,7 +29,7 @@
      '<rect class="circuit-meter" data-metric="'+label+'" x="'+x+'" y="'+y+'" width="'+width.toFixed(6)+'" height="20" rx="4" fill="'+color+'"/>'+
      txt(x,y+40,'0',12,'#466b76','start')+txt(x+w,y+40,fmt(max,0)+' '+unit,12,'#466b76','end');
  };
- const svg=(inner,label,w=590,h=370)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><title>${label}</title>${inner}</svg>`;
+ const svg=(inner,label,w=590,h=370)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><title>${label}</title>${convertMarkup(inner,w,h)}</svg>`;
  const txt=(x,y,s,size=17,color='#254e5b',anchor='middle',weight=610)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="system-ui" font-size="${size}" font-weight="${weight}" fill="${color}">${s}</text>`;
  const arrow=(x1,y1,x2,y2,color='#0b7e95')=>{
   const ang=Math.atan2(y2-y1,x2-x1),d=11,w=6;
@@ -51,7 +52,7 @@
   }
   const show=root.querySelector('.reveal-model');
   const result=root.querySelector('.model-result');const figure=root.querySelector('.drawing');const cap=root.querySelector('.figcap');
-  function render(){for(const [k,v] of Object.entries(nodes))v.val.textContent=(v.c.format?.(state[k])||fmt(state[k],v.c.decimals??1))+' '+v.c.unit;
+  function render(){for(const [k,v] of Object.entries(nodes))v.val.innerHTML=EM(quantityNodes((v.c.format?.(state[k])||fmt(state[k],v.c.decimals??1))+' '+v.c.unit));
    const v=paint(state,shown,shown||exploring);figure.innerHTML=v.art;
    result.innerHTML=shown?v.answer:'<strong>Förutsäg först.</strong> Kretsen och staplarna reagerar på dina val. Välj ”Visa resultat” för beräkningarna.';
    cap.textContent=v.caption;show.textContent=shown?'Dölj resultat':'Visa resultat';
@@ -171,12 +172,12 @@
      outgoing.dataset.lowerCurrentArrow='outgoing';
      outgoing.style.display='none';
      junctionSvg.appendChild(outgoing);
-     const unknown=[...junctionSvg.querySelectorAll('text')].find(t=>t.textContent.trim()==='I = ?');
+     let unknown=junctionSvg.querySelector('[data-physics-label="I = ?"]');
      const syncJunction=()=>{
        const revealed=Boolean(branch.querySelector('.step[data-step="2"].open'));
        outgoing.style.display=revealed?'':'none';
        outgoing.setAttribute('aria-hidden',String(!revealed));
-       if(unknown)unknown.textContent=revealed?'0,30 A ut':'I = ?';
+       if(unknown){const value=revealed?'0,30 A ut':'I = ?';unknown.dataset.physicsLabel=value;unknown.querySelector('[data-label-ink]').innerHTML=physical(value);}
      };
      new MutationObserver(syncJunction).observe(branch,{subtree:true,attributes:true,attributeFilter:['class']});
      branch.addEventListener('lesson:reset',()=>queueMicrotask(syncJunction));

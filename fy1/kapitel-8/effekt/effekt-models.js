@@ -1,17 +1,18 @@
 /* Lektion 8.4: två fysikmodeller, enbart för denna lektion. Ingen nätverkskod. */
 (()=>{'use strict';
+const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
 const original=window.Fy1Models;
 const f=(x,d=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const mUnit=u=>'<mspace width="0.17em"/><mtext>'+u+'</mtext>';
 const mLine=body=>'<div class="effect-model-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+body+'</math></div>';
 function tx(x,y,v,sz=15,col='#244e5c',anchor='middle',weight=650){return `<text x="${x}" y="${y}" fill="${col}" font-family="system-ui" font-size="${sz}" font-weight="${weight}" text-anchor="${anchor}">${v}</text>`}
-function svg(w,h,body,label){return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${body}</svg>`}
+function svg(w,h,body,label){return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${convertMarkup(body,w,h)}</svg>`}
 function build(root,defs,draw){const init=Object.fromEntries(defs.map(d=>[d.id,d.value]));let s={...init};let visible=false,exploring=false;
 root.classList.add('effect-model');root.innerHTML='<div class="model-controls"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button><button type="button" class="reset-model">Återställ</button></div><div class="drawing"></div><div class="energy-flow" hidden></div><p class="figcap"></p><div class="model-result" aria-live="polite"></div>';
 const controls=root.querySelector('.model-controls');
 for(const d of defs){const wrap=document.createElement('div');wrap.className='control';const lab=document.createElement('label');const text=document.createElement('span');text.textContent=d.label;const val=document.createElement('b');val.className='range-value';lab.append(text,val);
 const inp=document.createElement('input');inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value;inp.id='e84-'+d.id;lab.htmlFor=inp.id;inp.addEventListener('input',()=>{s[d.id]=Number(inp.value);exploring=true;render()});wrap.append(lab,inp);controls.append(wrap);}
-function render(){for(const d of defs){const inp=root.querySelector('#e84-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').textContent=f(s[d.id],d.digits??1)+' '+(d.unit||'')}
+function render(){for(const d of defs){const inp=root.querySelector('#e84-'+d.id);inp.value=s[d.id];root.querySelector('label[for="'+inp.id+'"] .range-value').innerHTML=EM(quantityNodes(f(s[d.id],d.digits??1)+' '+(d.unit||'')))}
 const out=draw(s,visible,visible||exploring);root.querySelector('.drawing').innerHTML=out.svg;const flow=root.querySelector('.energy-flow');flow.hidden=!out.flow;flow.innerHTML=out.flow||'';root.querySelector('.model-result').innerHTML=visible?out.result:'<b>Förutsäg först.</b> Förutsäg, ändra en parameter och se staplarna reagera direkt. Visa resultat för beräkningen.';root.querySelector('.figcap').textContent=out.caption;root.querySelector('.reveal-model').textContent=visible?'Dölj resultat':'Visa resultat';}
 root.querySelector('.reveal-model').onclick=()=>{visible=!visible;render()};function reset(){s={...init};visible=false;exploring=false;render()};root.querySelector('.reset-model').onclick=reset;render();return {reset,getState:()=>({...s}),show:()=>{visible=true;render()}};
 }

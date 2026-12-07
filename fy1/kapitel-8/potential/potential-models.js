@@ -1,5 +1,6 @@
 /* 8.6 Potential – fysikmodeller. Allt uppdateras lokalt, ingen lagring eller nätverk. */
 (()=>{'use strict';
+const {convertMarkup,physical,M:EM,quantityNodes}=window.Fy1ElectricMath;
 const prev=window.Fy1Models;
 const fmt=(v,n=0)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});
 const h=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -17,14 +18,14 @@ function arrow(x1,y1,x2,y2,c='#167b98'){
  const dx=x2-x1,dy=y2-y1,len=Math.max(1,Math.hypot(dx,dy));const ux=dx/len,uy=dy/len,b=11,a=5.5,px=x2-b*ux,py=y2-b*uy;
  return wire(`M${x1} ${y1}L${x2} ${y2}`,c,3)+`<polygon points="${x2},${y2} ${px-a*uy},${py+a*ux} ${px+a*uy},${py-a*ux}" fill="${c}"/>`;
 }
-const svg=(w,height,body,alt)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${height}" role="img" aria-label="${h(alt)}">${body}</svg>`;
+const svg=(w,height,body,alt)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${height}" role="img" aria-label="${h(alt)}">${convertMarkup(body,w,height)}</svg>`;
 function build(root,defs,calculate){
  let s=Object.fromEntries(defs.map(d=>[d.id,d.value])),open=false,exploring=false;
  root.classList.add('potential-model');
  root.innerHTML='<div class="drawing"></div><div class="model-controls"></div><div class="model-result" aria-live="polite"></div><div class="model-button"><button type="button" class="primary reveal-model">Visa resultat</button> <button type="button" class="reset-model">Återställ</button></div><p class="figcap"></p>';
  const controls=root.querySelector('.model-controls');const inputMap={};
  for(const d of defs){const wrap=document.createElement('div');wrap.className='control';const label=document.createElement('label');const labelName=document.createElement('span');labelName.textContent=d.label;const val=document.createElement('b');val.className='range-value';label.append(labelName,val);const inp=d.options?document.createElement('select'):document.createElement('input');inp.id='potential86-'+d.id;if(d.options){for(const [v,txt] of d.options){const op=document.createElement('option');op.value=v;op.textContent=txt;inp.appendChild(op)}inp.value=d.value;}else{inp.type='range';inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.value=d.value}label.htmlFor=inp.id;wrap.append(label,inp);controls.append(wrap);inputMap[d.id]={inp,d,val};inp.addEventListener(d.options?'change':'input',()=>{s[d.id]=d.options?inp.value:Number(inp.value);exploring=true;render()});}
- function render(){for(const [id,x] of Object.entries(inputMap)){x.val.textContent=x.d.options?'':fmt(s[id],x.d.digits||0)+(x.d.unit?' '+x.d.unit:'');}
+ function render(){for(const [id,x] of Object.entries(inputMap)){x.val.innerHTML=x.d.options?'':(x.d.unit==='av 4'?EM('<mn>'+fmt(s[id],0)+'</mn>')+' av '+EM('<mn>4</mn>'):EM(quantityNodes(fmt(s[id],x.d.digits||0)+(x.d.unit?' '+x.d.unit:''))));}
   const out=calculate(s,open,open||exploring);root.querySelector('.drawing').innerHTML=out.svg;root.querySelector('.model-result').innerHTML=open?out.result:'<b>Förutsäg först.</b> Ändra reglaget eller valet och följ figuren direkt. Välj ”Visa resultat” för beräkningen.';root.querySelector('.figcap').textContent=out.caption;
   root.querySelector('.reveal-model').textContent=open?'Dölj resultat':'Visa resultat';
  }

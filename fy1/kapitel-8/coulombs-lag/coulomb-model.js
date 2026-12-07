@@ -103,8 +103,8 @@
        <text x="${canvasWidth/2}" y="35" font-size="${figureFont}" text-anchor="middle" font-weight="750" fill="#234d5d">${compact?'Två punktladdningar':'Punktladdningar i en idealiserad modell'}</text>
        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#93b1bb" stroke-width="2" stroke-dasharray="5 6"/>
        ${charge(x1,s.q1)}${charge(x2,s.q2)}${arrows}
-       ${label(x1,288,compact?130:190,figureFont*1.55,M(sub("q",1)+O("=")+Q(num(s.q1,0),"nC")),"q₁ = "+num(s.q1,0)+" nC",figureFont,"#315967","middle",400)}
-       ${label(x2,325,compact?130:190,figureFont*1.55,M(sub("q",2)+O("=")+Q(num(s.q2,0),"nC")),"q₂ = "+num(s.q2,0)+" nC",figureFont,"#315967","middle",400)}
+       ${label(x1,288,compact?130:190,Math.min(34.5,figureFont*1.55),M(sub("q",1)+O("=")+Q(num(s.q1,0),"nC")),"q₁ = "+num(s.q1,0)+" nC",figureFont,"#315967","middle",400)}
+       ${label(x2,325,compact?130:190,Math.min(34.5,figureFont*1.55),M(sub("q",2)+O("=")+Q(num(s.q2,0),"nC")),"q₂ = "+num(s.q2,0)+" nC",figureFont,"#315967","middle",400)}
        <line x1="${x1}" y1="218" x2="${x2}" y2="218" stroke="#557a88" stroke-width="2"/>
        <line x1="${x1}" y1="209" x2="${x1}" y2="227" stroke="#557a88" stroke-width="2"/>
        <line x1="${x2}" y1="209" x2="${x2}" y2="227" stroke="#557a88" stroke-width="2"/>
