@@ -50,3 +50,8 @@ html[data-pf-enabled="true"] [data-pf-block] a[href] {cursor:pointer}
 #pf-ui[data-pf-docked="true"] #pf-panel {
   top:8px; right:8px; width:min(300px,calc(100vw - 16px));
 }
+
+/* Last-resort entry: never cover a lesson or an existing control. */
+#pf-ui[data-pf-footer="true"] {position:relative!important;top:auto;right:auto;left:auto;width:auto;height:auto;text-align:right;padding:8px 12px}
+#pf-ui[data-pf-footer="true"] #pf-handle {writing-mode:horizontal-tb;min-width:56px;min-height:36px;border:1px solid #aebcc6;border-radius:7px;padding:5px 8px}
+#pf-ui[data-pf-footer="true"] #pf-panel {top:8px;right:8px;width:min(300px,calc(100vw - 16px))}
