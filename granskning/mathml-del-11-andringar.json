@@ -7160,6 +7160,13 @@
         "reason": "responsive split of existing MathML at equality, unchanged symbols"
       },
       {
+        "start": 4261,
+        "end": 4362,
+        "before": "Förkortningen bestämmer vad uttrycket närmar sig. Ursprungskvoten saknar fortfarande värde i punkten.",
+        "after": "<span data-focus-block>Förkortningen bestämmer vad uttrycket närmar sig. Ursprungskvoten saknar fortfarande värde i punkten.</span>",
+        "reason": "pedagogisk indelning av förklaringsstycke separat från matematiska beräkningsled"
+      },
+      {
         "start": 4828,
         "end": 5637,
         "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math>",
@@ -7188,11 +7195,32 @@
         "reason": "semantic SVG label; original anchor and baseline preserved"
       },
       {
+        "start": 10482,
+        "end": 10528,
+        "before": "Nära noll styr tecknet på nämnaren riktningen.",
+        "after": "<span data-focus-block>Nära noll styr tecknet på nämnaren riktningen.</span>",
+        "reason": "pedagogisk indelning av förklaringsstycke separat från matematiska beräkningsled"
+      },
+      {
+        "start": 10978,
+        "end": 11020,
+        "before": "Det tvåsidiga gränsvärdet vid noll saknas.",
+        "after": "<span data-focus-block>Det tvåsidiga gränsvärdet vid noll saknas.</span>",
+        "reason": "pedagogisk indelning av förklaringsstycke separat från matematiska beräkningsled"
+      },
+      {
         "start": 12275,
         "end": 12720,
         "before": "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>4</mn><mi>h</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
         "after": "<span class=\"math-chain\" data-focus-block><math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></math><wbr><math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>4</mn><mi>h</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math></span>",
         "reason": "responsive split of existing MathML at equality, unchanged symbols"
+      },
+      {
+        "start": 15390,
+        "end": 15459,
+        "before": "De ensidiga värdena skiljer sig, så det tvåsidiga gränsvärdet saknas.",
+        "after": "<span data-focus-block>De ensidiga värdena skiljer sig, så det tvåsidiga gränsvärdet saknas.</span>",
+        "reason": "pedagogisk indelning av förklaringsstycke separat från matematiska beräkningsled"
       },
       {
         "start": 15464,
