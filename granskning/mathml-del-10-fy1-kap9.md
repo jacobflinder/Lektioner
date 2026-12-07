@@ -14,3 +14,8 @@ Arbetsgren qa/mathml-fy1-kap9-partikelfysik, PR #459. Inte publicerat eller slut
 - Riktad kapitel-9-workflow kör samtliga åtta befintliga QA-program parallellt med skärmbildsartefakter, utan att ersätta full regression.
 
 - 9.6: identifierade inline-formler, dämpningsmodellens värden, SVG-partikelsymboler, GM-demonstrationens käll- och displayetiketter samt lärarstöd bearbetade. Val → svar → återkoppling kvar. Kvarstående restinventering och renderad QA krävs.
+
+## Kontrollpunkt
+- 9.1 och 9.4: riktade befintliga Chromium-program gröna i körning 47888681368 (head 0d8639e, oförändrad lektionskod för dessa i e6313e7).
+- 9.3: samma körning underkänd på gammal råtextassertion `fotonenergin för A`. Kravet på frågan bevarat och assertionen ändrad till att kräva A i MathML. Ny testkörning krävs.
+- 9.2–9.6: kodarbete sparat, inte slutverifierat. 9.5 och 9.6 har uttryckligen kvar restinventering. 9.7–9.9 ej bearbetade i denna omgång. Ingen merge eller livepublicering av del 10.

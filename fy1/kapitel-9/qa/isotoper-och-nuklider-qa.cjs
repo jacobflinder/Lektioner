@@ -35,7 +35,7 @@ assert.ok(data.pages.every(p=>!/mindmap/i.test(p.body)),'No parallel mindmap act
 assert.deepEqual(data.pages.map(p=>(p.body.match(/class="lesson-action"/g)||[]).length),[0,0,1,0,0,0,1,0,0,0,0],'Only two interactive demo prompts; original content remains in web lesson');
 assert.ok(data.pages[2].body.includes('Pröva kolisotoperna'),'Student instruction for isotope demo');
 assert.ok(data.pages[6].body.includes('Pröva energinivåerna'),'Student instruction for gamma demo');
-assert.ok(data.pages[6].body.includes('varför avges en gammafoton')&&data.pages[6].body.includes('fotonenergin för A'),'Concept check moved to prediction prompt, not omitted');
+assert.ok(data.pages[6].body.includes('varför avges en gammafoton')&&/fotonenergin för <math[^>]*><mrow><mi>A<\/mi><\/mrow><\/math>/.test(data.pages[6].body),'Concept check moved to prediction prompt, not omitted');
 assert.ok(data.pages[2].body.indexOf('lesson-action')<data.pages[2].body.indexOf('iso-widget'),'Isotope instruction precedes model');
 assert.ok(data.pages[5].body.includes('level-primer'),'Ground and excited nuclear levels explained on dedicated preceding slide');
 assert.ok(data.pages[5].body.indexOf('level-primer')<data.pages[5].body.indexOf('math-block'),'Interpretation precedes equations');
