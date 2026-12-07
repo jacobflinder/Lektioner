@@ -98,6 +98,51 @@
     }
     get('pf-block-toggle').disabled=!items.length;
   }
+  function dockHandle(){
+    if(!ui||!current)return;
+    const handle=get('pf-handle');
+    ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-dock-failed');
+    const slideRect=current.getBoundingClientRect(),floating=handle.getBoundingClientRect();
+    if(innerWidth>900&&floating.left>=slideRect.right+2)return;
+    // Search existing header/navigation whitespace using actual text rectangles,
+    // without modifying the positions or layout of any original page elements.
+    const areas=[...document.querySelectorAll('header,.lesson-header,.header,nav')]
+      .filter(e=>!e.closest(slideSelector)&&e.getClientRects().length)
+      .map(e=>({el:e,rect:e.getBoundingClientRect()}))
+      .filter(({rect})=>rect.width>=60&&rect.height>=36&&rect.bottom<=slideRect.top+2)
+      .sort((a,b)=>a.rect.top-b.rect.top);
+    const w=56,h=36,pad=3;
+    const overlaps=(a,b)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
+    let spot=null;
+    for(const {el,rect} of areas){
+      const occupied=[];
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+        const n=walker.currentNode;
+        if(!n.nodeValue.trim()||n.parentElement.closest('script,style,[hidden],#pf-ui'))continue;
+        const range=document.createRange();range.selectNodeContents(n);
+        occupied.push(...range.getClientRects());
+      }
+      for(const control of el.querySelectorAll(interactive+',img,svg,video')){
+        if(!control.closest('#pf-ui')&&control.getClientRects().length)occupied.push(control.getBoundingClientRect());
+      }
+      const top=Math.max(rect.top+1,0),bottom=Math.min(rect.bottom,innerHeight);
+      for(let y=top;y+h<=bottom;y+=3){
+        for(let xx=Math.min(rect.right,innerWidth)-w-2;xx>=Math.max(rect.left,0)+2;xx-=3){
+          const box={left:xx,right:xx+w,top:y,bottom:y+h};
+          if(!occupied.some(r=>overlaps(box,r))&&!overlaps(box,slideRect)){spot={x:xx,y};break}
+        }
+        if(spot)break;
+      }
+      if(spot)break;
+    }
+    if(!spot){ui.setAttribute('data-pf-dock-failed','true');return}
+    ui.setAttribute('data-pf-docked','true');
+    ui.style.setProperty('--pf-dock-top','0px');ui.style.setProperty('--pf-dock-left','0px');
+    const origin=ui.getBoundingClientRect();
+    ui.style.setProperty('--pf-dock-top',(spot.y-origin.top)+'px');
+    ui.style.setProperty('--pf-dock-left',(spot.x-origin.left)+'px');
+  }
   function closePanel(){get('pf-panel').hidden=true;get('pf-handle').setAttribute('aria-expanded','false')}
   function applyVisibility(){
     root.style.setProperty('--pf-visibility',state.visibility+'%');
@@ -134,6 +179,7 @@
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');
     updatePicker();
+    if(slideChanged||!ui.hasAttribute('data-pf-docked')&&innerWidth<=900&&scrollY<10)dockHandle();
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>refresh())}}
   function updateControls(){
@@ -218,7 +264,8 @@
       }))schedule();
     });
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open']});
-    window.addEventListener('pageshow',schedule);
+    window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
+    window.addEventListener('resize',()=>requestAnimationFrame(dockHandle));
     updateControls();refresh(false);
     window.PedagogicalFocus=Object.freeze({refresh:schedule,version:1});
   }
