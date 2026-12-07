@@ -7,20 +7,31 @@
   const speed = f(m, s), acceleration = f(m, p(s, n(2)));
   const format = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
   const decimal = value => format.format(value);
+  const inline = content => `<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>${content}</mrow></math>`;
+  const number = value => Number(value)<0 ? '<mo>−</mo>'+n(decimal(Math.abs(value))) : n(decimal(value));
+  const graphLabels = {
+    't (s)': content.v('t')+content.o('(')+s+content.o(')'),
+    's (m)': content.v('s')+content.o('(')+m+content.o(')'),
+    'v (m/s)': content.v('v')+content.o('(')+speed+content.o(')'),
+    'a (m/s²)': content.v('a')+content.o('(')+acceleration+content.o(')')
+  };
+  function graphMath(x,y,width,height,expression,align='left',size=15,role='tick') {
+    return `<foreignObject data-graph-math="${role}" x="${x}" y="${y}" width="${width}" height="${height}" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:${size}px system-ui;text-align:${align};line-height:1.15">${inline(expression)}</div></foreignObject>`;
+  }
 
   function graph({ id, title, xMax, yMin = 0, yMax, xTicks, yTicks, yLabel, xLabel = 't (s)', path = [], overlay = '' }) {
     const x = t => 55 + t / xMax * 335;
     const y = value => 194 - (value - yMin) / (yMax - yMin) * 167;
     const zero = y(0);
     const poly = points => points.map(([t, value]) => `${x(t)},${y(value)}`).join(' ');
-    const grid = xTicks.map(t => `<path d="M${x(t)} 27V194"/><text x="${x(t)}" y="215" text-anchor="middle">${decimal(t)}</text>`).join('') +
-      yTicks.map(value => `<path d="M55 ${y(value)}H390"/><text x="46" y="${y(value) + 4}" text-anchor="end">${decimal(value)}</text>`).join('');
+    const grid = xTicks.map(t => `<path d="M${x(t)} 27V194"/>${graphMath(x(t)-20,198,40,22,number(t),'center',15,'x-tick')}`).join('') +
+      yTicks.map(value => `<path d="M55 ${y(value)}H390"/>${graphMath(0,y(value)-12,46,24,number(value),'right',15,'y-tick')}`).join('');
     const svg = `<svg viewBox="0 0 408 241" role="img" aria-labelledby="${id}-title">
       <title id="${id}-title">${title}</title>
       <g fill="#173b48" font-family="system-ui" font-size="15">
-        <g stroke="#c9dce2" stroke-width="1">${grid.replaceAll('<text ', '<text stroke="none" ')}</g>
+        <g stroke="#c9dce2" stroke-width="1">${grid}</g>
         <path d="M55 27V194 M55 ${zero}H390" stroke="#173b48" stroke-width="2"/>
-        <text x="55" y="18">${yLabel}</text><text x="390" y="237" text-anchor="end">${xLabel}</text>
+        ${graphMath(55,0,180,28,graphLabels[yLabel]||content.v(yLabel),'left',14,'y-axis')}${graphMath(290,220,100,21,graphLabels[xLabel]||content.v(xLabel),'right',15,'x-axis')}
       </g>
       ${typeof overlay === 'function' ? overlay({ x, y, poly, zero }) : overlay}
       ${path.length ? `<polyline points="${poly(path)}" fill="none" stroke="#08788b" stroke-width="3.6" stroke-linejoin="round"/>` : ''}
@@ -75,5 +86,5 @@
       }
     });
   }
-  window.Fy1Motion = { ...content, graph, socrative, publish, decimal, speed, acceleration, seconds: s, meters: m };
+  window.Fy1Motion = { ...content, graph, socrative, publish, decimal, inline, speed, acceleration, seconds: s, meters: m };
 })();

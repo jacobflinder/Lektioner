@@ -10,7 +10,7 @@ lesson({
     assert(await slide.locator('svg').isVisible());
     assert.equal(await slide.locator('.step.open').count(), 0);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(), /7 m.*5 m/s);
+    const mathText=(await slide.locator('.step.open math').allTextContents()).map(s=>s.replace(/\s/g,''));assert(mathText.includes('3+4=7m')&&mathText.includes('5m'));
     await go(3);
     assert.match(await slide.innerText(), /Enskilt.*Par.*Alla/s);
     assert.equal(await slide.getByRole('link',{name:'PhET Vector Addition'}).getAttribute('href'),
@@ -23,7 +23,7 @@ lesson({
     assert(await ground.isHidden());
     assert.equal(await result.innerText(),'');
     await train.getByRole('button',{name:'Visa mot marken'}).click();
-    assert.match(await result.innerText(),/15 \+ 5 = 20 m\/s/);
+    assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'15+5=20ms');assert.equal(await result.locator('mfrac').count(),1);
     const forward=await train.locator('#train-ground-arrow').getAttribute('d');
     assert.match(forward,/^M138 155H258/);
     await shot('tag-framat');
@@ -31,7 +31,7 @@ lesson({
     assert(await ground.isHidden());
     assert(await train.locator('#train-relative-backward').isVisible());
     await train.getByRole('button',{name:'Visa mot marken'}).click();
-    assert.match(await result.innerText(),/15 − 5 = 10 m\/s/);
+    assert.equal((await result.locator('math').textContent()).replace(/\s/g,''),'15−5=10ms');assert.equal((await train.locator('#train-ground-label math').textContent()).replace(/\s/g,''),'10ms');
     assert.match(await train.locator('#train-ground-arrow').getAttribute('d'),/^M138 155H198/);
     await shot('tag-bakat');
     await page.locator('#reset').click();
@@ -43,7 +43,7 @@ lesson({
     assert.equal(await slide.getByRole('link',{name:'Phyphox instruktion för ljudhastighet'}).getAttribute('href'),
       'https://phyphox.org/experiment/speed-of-sound/');
     await go(7);
-    assert.match(await slide.innerText(), /10,0 m.*103,4 km\/h/s);
+    const given=(await slide.locator('.body-copy math').allTextContents()).map(s=>s.replace(/\s/g,''));assert(given.includes('10,0m')&&given.includes('103,4kmh'));
     await page.locator('#step').click();
     assert.match(await slide.locator('.step.open').innerText(), /28,72.*0,35/s);
     await go(8);
