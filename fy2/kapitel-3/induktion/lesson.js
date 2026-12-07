@@ -41,10 +41,10 @@ function renderRod(){
  let base=fieldOnRod(false,v>0,L,B,Math.abs(v));
  if(v<0)base=base.replace(/<text[^>]*>v = 0<\/text>/,'').replace('</svg>',A(narrow?327:440,cy,narrow?251:350,cy,'#218a73')+T(narrow?257:450,cy-12,'v åt vänster','#218a73',narrow?18:18)+'</svg>');
  $("ind-rod-dynamic").innerHTML=base.replace("</svg>",symbols+"</svg>");
- $("charge-pct").textContent=fmt(eff*100,0)+" %";
- $("rod-B-value").textContent=fmt(B,2)+" T";
- $("rod-v-value").textContent=fmt(v,1)+" m/s";
- $("rod-L-value").textContent=fmt(L*100,0)+" cm";
+ $('charge-pct').innerHTML=inlineM('<mn>'+fmt(eff*100,0)+'</mn>'+"<mspace width=\"0.22em\"/><mo>%</mo>");
+ $('rod-B-value').innerHTML=inlineM('<mn>'+fmt(B,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">T</mi>");
+ $('rod-v-value').innerHTML=inlineM('<mn>'+fmt(v,1)+'</mn>'+"<mspace width=\"0.22em\"/><mfrac><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mfrac>");
+ $('rod-L-value').innerHTML=inlineM('<mn>'+fmt(L*100,0)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">cm</mi>");
  $("rod-result").innerHTML=rodShown?
  chain(Uformula,
  '<mi>U</mi><mo>=</mo>'+qty(B,2,'T')+'<mo>·</mo>'+qty(L,2,'m')+'<mo>·</mo>'+qty(v,1,'m/s'),
@@ -66,9 +66,9 @@ function renderAngle(){
  const theta=Number($("flux-theta").value);
  const B=Number($("flux-B").value),area=Number($("flux-A").value);
  const d=fluxAngle(B,area,theta);
- $("flux-B-value").textContent=fmt(B,2)+" T";$("flux-A-value").textContent=fmt(area,3)+" m²";
+ $('flux-B-value').innerHTML=inlineM('<mn>'+fmt(B,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">T</mi>");$('flux-A-value').innerHTML=inlineM('<mn>'+fmt(area,3)+'</mn>'+"<mspace width=\"0.22em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup>");
  $("ind-flux-angle").innerHTML=d.html;
- $("flux-theta-value").textContent=fmt(theta,0)+"°";
+ $('flux-theta-value').innerHTML=inlineM('<mn>'+fmt(theta,0)+'</mn>'+"<mo>°</mo>");
  $("flux-angle-result").innerHTML=fluxShown?
  chain(Pformula,
  '<mi>Φ</mi><mo>=</mo>'+qty(B,2,'T')+'<mo>·</mo>'+qty(area,3,'m²')+'<mo>·</mo><mi mathvariant="normal">cos</mi><mo>(</mo><mn>'+fmt(theta,0)+'</mn><mo>°</mo><mo>)</mo>',
@@ -89,7 +89,7 @@ function renderLoop(){
  const t=Number($("loop-t").value),moving=t>=.2&&t<.65,fraction=t<=.2?0:t>=.65?1:(t-.2)/.45;
  const phi=12+18*fraction,emf=moving?-.04:0;
  $("ind-loop").innerHTML=loopMotion(t);
- $("loop-t-value").textContent=fmt(t,2)+" s";
+ $('loop-t-value').innerHTML=inlineM('<mn>'+fmt(t,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">s</mi>");
  $("loop-result").innerHTML=loopShown?
  '<div class="ind-loop-proof"><span class="tag">1 · Magnetiskt flöde</span>'+
  m('<mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi>')+
@@ -115,7 +115,7 @@ let graphShown=false;
 function renderGraph(){
  const t=Number($("flux-time").value),v=fluxPiece(t);
  $("ind-flux-graph").innerHTML=v.html;
- $("flux-time-value").textContent=fmt(t,2)+" s";
+ $('flux-time-value').innerHTML=inlineM('<mn>'+fmt(t,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">s</mi>");
  const edges=[.3,.6,.8],atCorner=edges.some(edge=>Math.abs(t-edge)<.000001);
  const rise=t<.3?.003:t<.6?0:t<.8?-.003:0,interval=t<.3?.3:t<.6?.3:t<.8?.2:1;
  $("flux-time-result").innerHTML=graphShown?
@@ -136,7 +136,7 @@ let tangentShown=false;
 function renderTangent(){
  const t=Number($("ind-tangent-time").value),v=tangent(t);
  $("ind-tangent-graph").innerHTML=v.html;
- $("ind-tangent-time-value").textContent=fmt(t,2)+" s";
+ $('ind-tangent-time-value').innerHTML=inlineM('<mn>'+fmt(t,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">s</mi>");
  $("ind-tangent-result").innerHTML=tangentShown?
  '<div class="ind-tangent-derivation"><p class="small">Omvandla först 3 mWb till 0,003 Wb. Derivera sedan flödet med tiden t uttryckt i sekunder:</p>'+
  m('<mi>Φ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0,003</mn><mspace width="0.25em"/><mtext>Wb</mtext><mo>·</mo><mi mathvariant="normal">sin</mi><mo>(</mo><mi>π</mi><mi>t</mi><mo>)</mo>')+
@@ -207,7 +207,7 @@ scene+='<rect x="'+x(p.back)+'" y="105" width="84" height="84" fill="none" strok
 scene+=A(x(p.front)-60,265,x(p.front)+5,265,'#218a73')+T(x(p.front)-60,295,'v →','#218a73',18)+T(130,40,'B in i bilden','#254655',20);
 if(passCurrent&&p.u){scene+=p.u<0?A(x(p.back)+75,105,x(p.back)+20,105,'#137c96'):A(x(p.back)+20,105,x(p.back)+75,105,'#137c96');scene+=T(15,330,p.u<0?'Ström moturs · eget fält ut':'Ström medurs · eget fält in','#137c96',19);}
 if(passForce&&p.u)scene+=A(x(p.back)+48,153,x(p.back)-18,153,'#b24d40')+T(20,365,'Magnetisk nettokraft ←','#b24d40',19);
-$('pass-scene').innerHTML=S(scene,690,390,'Sluten slinga passerar ett begränsat homogent magnetfält');$('pass-clock').textContent=fmt(t,2)+' s';
+$('pass-scene').innerHTML=S(scene,690,390,'Sluten slinga passerar ett begränsat homogent magnetfält');$('pass-clock').innerHTML=inlineM('<mn>'+fmt(t,2)+'</mn>'+"<mspace width=\"0.22em\"/><mi mathvariant=\"normal\">s</mi>");
 let lines=[];if(passGraphs)lines.push(inlineM('<mi>Φ</mi><mo>=</mo><mn>'+fmt(p.phi*1000,1)+'</mn><mspace width="0.25em"/><mtext>mWb</mtext>')+'. '+(p.u===null?'Fältkant: jämför spänningen precis före och efter.':inlineM('<mi>U</mi><mo>=</mo><mn>'+fmt(p.u,3)+'</mn><mspace width="0.25em"/><mtext>V</mtext>')+'.'));
 if(passCurrent)lines.push(p.u===null?'Vid kanten byter strömmen idealiserat värde.':p.u===0?'Ingen induktionsström: flödet ändras inte.':p.enter?'Flödet inåt ökar: ström moturs motverkar ökningen.':'Flödet inåt minskar: ström medurs motverkar minskningen.');
 if(passForce)lines.push(p.u===null?'Nettokraften byter värde vid kanten.':p.u===0?'Ingen magnetisk bromskraft i denna modell.':'Den magnetiska kraften bromsar. Det yttre arbetet omvandlas till värme i slingan.');

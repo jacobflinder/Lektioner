@@ -76,6 +76,7 @@ const swe=(n,k=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:k,max
    if((flip==='true')!==(bSign===-1))await page.locator('#particle-flip').click();
    for(const [v,B,t] of [[1,1,.6],[1.5,.7,.8],[.7,1.5,.7]]){
     await set('particle-speed',v);await set('particle-B',B);await set('particle-time',t*100);
+    for(const id of ['particle-speed-value','particle-B-value','particle-time-value'])check(await page.locator('#'+id+' math mn').count()===1,'native MathML particle control '+id);
     const theta=.65*B*t,curv=q*bSign,R=170*v/B;
     const x=93+R*Math.sin(theta),y=186-curv*R*(1-Math.cos(theta));
     const actual=await page.locator('#particle-dynamic svg circle[fill="#fff"]').evaluate(el=>({x:+el.getAttribute('cx'),y:+el.getAttribute('cy')}));
@@ -124,7 +125,7 @@ const swe=(n,k=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:k,max
   check(dots.every(m=>snapshot.some(k=>near(m.x,k.x)&&near(m.y,k.y))),
    'only B direction reversal leaves all lattice coordinates unchanged');
   await page.locator('#particle-restart').click();
-  check((await page.locator('#particle-time-value').innerText()).includes('0 %'),'restart sets zero time');
+  check((await page.locator('#particle-time-value math').textContent()).replace(/\s/g,'')==='0%','restart sets zero time');
   await page.locator('#particle-play').click();
   check(await page.locator('#particle-play[aria-pressed="true"]').count()===1,'animation begins on direct click');
   await page.waitForTimeout(120);

@@ -86,7 +86,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
    previousCount=glyphs.length;lastGap=gap;
   }
   await set('rod-B',0);await page.locator('#rod-start').click();
-  check((await page.locator('#charge-pct').innerText()).includes('0 %'),'no charge separation can build up at B=0 even on Start');
+  check((await page.locator('#charge-pct math').textContent()).replace(/\s/g,'')==='0%','no charge separation can build up at B=0 even on Start');
   check(await page.locator('#ind-rod-dynamic path[stroke="#ba6643"]').count()===0,'no spurious magnetic force at B=0');
   await set('rod-B',.4);await page.locator('#rod-start').click();
   const rodF=await page.locator('#ind-rod-dynamic path[stroke="#ba6643"]').first().getAttribute('d');
@@ -120,6 +120,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   await page.locator('#flux-angle-show').click();
   for(const [B,A,ang] of [[.4,.08,0],[.4,.08,90],[.4,.08,180],[.8,.08,0],[0,.08,0],[.4,.16,0]]){
    await set('flux-B',B);await set('flux-A',A);await set('flux-theta',ang);
+   for(const id of ['flux-B-value','flux-A-value','flux-theta-value'])check(await page.locator('#'+id+' math mn').count()>=1,'native MathML flux control '+id);
+   check(await page.locator('#flux-A-value math msup').count()===1,'area exponent semantic');
    const math=await page.locator('#flux-angle-result').innerText();
    const expected=B*A*Math.cos(ang*Math.PI/180)*1000;
    const shown=(Math.abs(expected)<.05?'0,0':expected.toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1}));

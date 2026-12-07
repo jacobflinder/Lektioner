@@ -41,9 +41,9 @@ function chargeDiagram(){
  svg+=P.T(30,344,(bSign>0?'× B in i bilden':'• B ut ur bilden')+' · schematisk fältstyrka',palette.field,16);
  svg+=P.T(463,29,'v (grön) · F (orange)','#315364',16);
  $('particle-dynamic').innerHTML=P.S(svg,710,370,'Partikelns bana, hastighet och magnetiska kraft i homogent B. Kraften är alltid vinkelrät mot hastigheten.');
- $('particle-time-value').textContent=Math.round(t*100)+' %';
- $('particle-speed-value').textContent=decimal(v,1);
- $('particle-B-value').textContent=decimal(B,1);
+ $('particle-time-value').innerHTML=mathInline('<mn>'+Math.round(t*100)+'</mn>'+"<mspace width=\"0.22em\"/><mo>%</mo>");
+ $('particle-speed-value').innerHTML=mathInline('<mn>'+decimal(v,1)+'</mn>'+"");
+ $('particle-B-value').innerHTML=mathInline('<mn>'+decimal(B,1)+'</mn>'+"");
  $('particle-note').innerHTML='<b>'+mathInline('<mi>r</mi><mo>∝</mo><mfrac><mi>v</mi><mi>B</mi></mfrac>')+':</b> relativ radie '+decimal(v/B)+
  '. <b>'+mathInline('<mi>F</mi><mo>∝</mo><mi>v</mi><mi>B</mi>')+':</b> relativ kraft '+decimal(v*B)+'. '+
  (showF?'Den orange kraften är hela tiden vinkelrät mot den gröna hastigheten.':'Förutsäg kraftens riktning och klicka sedan på <b>Visa F</b>.');
