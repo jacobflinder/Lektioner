@@ -4,9 +4,9 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 
 | Lektion | Status |
 |---|---|
-| elektriska-falt | #438 vidare rättad; head `9920f47267b889afe32770f297e55fa2881ddbd2`, CI 47757128486; visuell QA och restinventering kvar |
+| elektriska-falt | #438 vidare rättad; head `0cb4de845ba3a375d44056add31131e7b1854307`, ny CI inväntas; visuell QA och restinventering kvar |
 | magnetism | #436 mergad och liveverifierad typografireparation; Chromium PR-QA godkänd, renderade skärmdumpar granskade; separat WebKit och slutlig restinventering kvar |
-| raknestuga | #437 mergad typografireparation, Chromium PR-QA godkänd, slutliga mobil/projektorbilder granskade; live och restinventering kvar |
+| raknestuga | #437 mergad typografireparation, Chromium PR-QA godkänd, slutliga mobil/projektorbilder granskade och live godkänd; restinventering kvar |
 | strom-ger-magnetfalt | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | spolar-och-solenoider | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
 | laddade-partiklar | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
@@ -34,3 +34,6 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 - #436 head 36e6c2513dc22ff85ce7779337740200d6c0a442: CI 47756171248 godkänd. Artefakt 16031904936 nedladdad och faktiska renderade mobil- och projektorbilder 03, 05, 06, 08, 10 inspekterade inklusive de nya materialetiketterna, areaomvandlingen och flödesmodellen. Mergad 80971c751aae850110f6bbf9f76457d8695336ee. Live 47757055015 godkänd för exakt denna revision, magnetism 390/1280 PASS, 378 browserkontroller och 0 layoutvarningar. Postmerge kapitel-QA 47757055202 pågår. Ingen full ny originalgranskning.
 - #437 head 53a654a4d07551ec08dd4bb9400a9951123c0f29: PR-QA 47756454807 godkänd. Artefakt 16032069369 nedladdad; faktiska slutbilder på stöd B vid mobil och projektor visar tydligt separerade etiketter och fullständiga beräkningar. Mergad 88e27d9755fc98ad70191def57957657943cd34c. Live 47757323310, postmerge 47757323117 pågår. Avgränsad rättning, inte slutlig kontroll av varje textnod: återstående råa B-etiketter (Samma B genom båda ytorna, B oförändrat) och isolerat U samt två storhetsomnämnanden i lärarstödet ska hanteras i efterkontroll. WebKit återstår.
 - #438: första dynamikcommittens CI 47755965024 godkänd. 9c55b274f1e78e8ab3678af7844fcee7d6dae1a2 konverterade därefter 27 statiska/dynamiska SVG-etiketter och 81 uttryck i separat lärarstöd, även lärarvy i sidan och repetitionsfrågor. CI 47756855899 stoppade på elektronens beskrivande accelerationsindex e som gamla laddningsvakten tolkade som laddningsvariabel; head 9920f47267b889afe32770f297e55fa2881ddbd2 använder mtext e som index i a_e och bevarar m_e. CI 47757128486 pågår. Befintligt |e|E i separat lärarstöd noterades som äldre innehållsnotation (ingen metodändring i typografiarbetet). Inspektera alla nya skärmdumpar, särskilt SVG-geometri och reglage, kontrollera eventuell kvarvarande rå notation och merga först efter QA.
+
+- Live 47757323310 godkänd för exakt 88e27d9755fc98ad70191def57957657943cd34c: magnetism och räknestuga PASS 390/1280, 378 browserkontroller och 0 layoutvarningar. Postmerge kapitel-QA 47757323117 pågår.
+- #438 CI 47757128486 hittade fyra testassertioner (tid/energi/rörelse räknade ny inline som lösningsblock och ΔV som råtext). Head 0cb4de845ba3a375d44056add31131e7b1854307 rättar fulla potentialdefinitionen ΔV=V_slut−V_start till en sammanhängande MathML-rad, ΔE_k=|q|U till semantisk inline och bevarar kontrollen av samtliga block. Kontrollera ny PR-QA, faktiska skärmdumpar och resterande notation; ingen merge ännu.
