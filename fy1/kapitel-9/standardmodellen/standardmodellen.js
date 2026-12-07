@@ -21,7 +21,7 @@ const symbolGuide=`<div class="symbol-guide"><h3>Så skrivs några viktiga parti
   <span><b>Lambda</b> ${inlineMath('<msup><mi>Λ</mi><mn>0</mn></msup>')}</span>
   <span><b>Sigma</b> ${inlineMath('<msup><mi>Σ</mi><mn>0</mn></msup>')}</span>
   </div>
-  <p class="small-context">Proton, neutron, lambda och sigma är sammansatta hadroner. De övriga fyra exemplen är leptoner eller antileptoner. Andra kvarkar har symbolerna s, c, b och t. De tre leptonfamiljerna finns på s. 329.</p>
+  <p class="small-context">Proton, neutron, lambda och sigma är sammansatta hadroner. De övriga fyra exemplen är leptoner eller antileptoner. Andra kvarkar har symbolerna <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. De tre leptonfamiljerna finns på s. 329.</p>
 </div>`;
 const atomicMassEquivalent=math(`<mn>1</mn><mtext> u</mtext><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><mn>931,49</mn><mtext> MeV</mtext>`);
 const energyCalculationStart=math(`<mi>Δ</mi><mi>E</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup>`);
@@ -39,7 +39,7 @@ const diagram=`<div class="particle-box" aria-label="Bygg upp proton eller neutr
     <ellipse cx="210" cy="106" rx="178" ry="96" fill="#e2f2f6" stroke="#a9cfd8" stroke-width="3"/>
     <path d="M150 88 Q205 40 270 88 M150 92 Q138 150 205 170 M268 95 Q280 148 210 170" fill="none" stroke="#d29b58" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 7"/>
     <circle data-quark-fill="0" cx="140" cy="75" r="39" fill="#0a7c93"/><circle data-quark-fill="1" cx="282" cy="75" r="39" fill="#0a7c93"/><circle data-quark-fill="2" cx="210" cy="172" r="39" fill="#b46b42"/>
-    <g font-family="system-ui" font-size="34" font-weight="800" text-anchor="middle" fill="white"><text x="140" y="87" id="quark-one">u</text><text x="282" y="87" id="quark-two">u</text><text x="210" y="184" id="quark-three">d</text></g>
+    <g font-family="system-ui" font-size="34" font-weight="800" text-anchor="middle" fill="white"><foreignObject id="quark-one" x="110" y="45" width="60" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="color:white;font-size:34px;width:60px;height:60px;display:flex;align-items:center;justify-content:center"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></div></foreignObject><foreignObject id="quark-two" x="252" y="45" width="60" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="color:white;font-size:34px;width:60px;height:60px;display:flex;align-items:center;justify-content:center"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></div></foreignObject><foreignObject id="quark-three" x="180" y="142" width="60" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="color:white;font-size:34px;width:60px;height:60px;display:flex;align-items:center;justify-content:center"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></div></foreignObject></g>
   </svg>
   <div class="particle-result" id="particle-result" aria-live="polite"><strong>Räkna först själv.</strong><p>Välj därefter Proton eller Neutron för att kontrollera din laddningssumma.</p></div>
   <p class="small-context">Färgerna hjälper oss att skilja symbolerna. De visar <em>inte</em> kvarkarnas så kallade färgladdning. Figuren visar valenskvarkar, inte protonens alla växelverkande partiklar.</p>
@@ -87,13 +87,13 @@ const data={
     },
     {
       title:'Tre kvarkar ger laddningen',label:'Förklara och räkna · 5 minuter',time:'5 min',
-      body:`<p>En <b>uppkvark (u)</b> har laddningen +⅔ av elementarladdningen. En <b>nerkvark (d)</b> har laddningen −⅓. Det är kvarkarnas laddningar vi summerar.</p>
+      body:`<p>En <b>uppkvark (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math>)</b> har laddningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></math> av elementarladdningen. En <b>nerkvark (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>)</b> har laddningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math>. Det är kvarkarnas laddningar vi summerar.</p>
         ${up}${down}
-        <div class="question">Vilken laddning får <b>uud</b>? Och <b>udd</b>? Räkna själv innan du byter partikel i figuren.</div>
-        <p>Protonen har valenskvarkarna <b>uud</b>; neutronen har <b>udd</b>. Dessa är inte fria kvarkar – den starka växelverkan håller samman dem.</p>`,
+        <div class="question">Vilken laddning får <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>u</mi><mi>d</mi></mrow></math></b>? Och <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math></b>? Räkna själv innan du byter partikel i figuren.</div>
+        <p>Protonen har valenskvarkarna <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>u</mi><mi>d</mi></mrow></math></b>; neutronen har <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math></b>. Dessa är inte fria kvarkar – den starka växelverkan håller samman dem.</p>`,
       side:diagram,
-      steps:[`<b>Proton (uud):</b>${protonCharge}`,`<b>Neutron (udd):</b>${neutronCharge}`],
-      teacher:'Skriv laddningarna i originalordningen +2/3 +2/3 −1/3. Introducera u- och d-laddningarna före summeringen. Transkriptionen verkar vid ett tillfälle säga ”elektron med tre nerkvarkar”. Fysikaliskt korrekt är neutron med udd; elektron är en lepton och saknar kvarkar. Det korrigeras öppet i lärarstödet.',
+      steps:[`<b>Proton (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>u</mi><mi>d</mi></mrow></math>):</b>${protonCharge}`,`<b>Neutron (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math>):</b>${neutronCharge}`],
+      teacher:'Skriv laddningarna i originalordningen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math>. Introducera u- och d-laddningarna före summeringen. Transkriptionen verkar vid ett tillfälle säga ”elektron med tre nerkvarkar”. Fysikaliskt korrekt är neutron med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math>; elektron är en lepton och saknar kvarkar. Det korrigeras öppet i lärarstödet.',
       source:'1',tag:'Laddningsräkning från originalet'
     },
     {
@@ -101,7 +101,7 @@ const data={
       body:`<div class="defs"><div><h3>Kvarkar</h3><p>Bygger bl.a. upp protoner och neutroner. Tre kvarkar bildar en baryon; en kvark och antikvark kan bilda en meson. Båda är <b>hadroner</b>.</p></div>
         <div><h3>Leptoner</h3><p>Elektronen och neutriner är exempel på elementarpartiklar som <b>inte</b> består av kvarkar.</p></div></div>
         <p>Det finns <b>sex kvarkar</b> och <b>sex leptoner</b>, fördelade på tre familjer. De tolv är fermioner. Många partiklar har en <b>antipartikel</b> med motsatt elektrisk laddning.</p>
-        ${symbolGuide}<div class="question">Är en proton en lepton, en kvark eller en hadron? Förklara varför. Vad betyder symbolerna e⁻ och e⁺?</div>`,
+        ${symbolGuide}<div class="question">Är en proton en lepton, en kvark eller en hadron? Förklara varför. Vad betyder symbolerna <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mo>−</mo></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mo>+</mo></msup></mrow></math>?</div>`,
       steps:['En proton är en <b>hadron</b>, närmare bestämt en baryon. Den består av tre valenskvarkar. En elektron är däremot en lepton.'],
       teacher:'Korrigera originalets otydliga indelning: fundamentala materiepartiklar är kvarkar och leptoner; hadroner är sammansatta av kvarkar. S. 327–329 skiljer dessa tydligt. Läs inte upp alla 12 partikelbenämningar; de söker eleverna själva i uppgift 913.',
       source:'1',tag:'Bok s. 327–329'
@@ -110,9 +110,9 @@ const data={
       title:'Vad håller ihop partiklarna?',label:'Kraftförmedlare · 4 minuter',time:'4 min',
       body:`<p>Enligt standardmodellen kan växelverkningar beskrivas med <b>kraftförmedlande bosoner</b>. Jämför med krafter ni redan känner.</p>
         <table class="force-table"><thead><tr><th>Växelverkan</th><th>Förmedlare</th><th>Exempel</th></tr></thead><tbody>
-        <tr><td>Elektromagnetisk</td><td>Foton (γ)</td><td>Laddade partiklar</td></tr>
-        <tr><td>Stark</td><td>Gluoner (g)</td><td>Håller ihop kvarkar</td></tr>
-        <tr><td>Svag</td><td>W⁺, W⁻ och Z⁰</td><td>Vissa radioaktiva sönderfall</td></tr>
+        <tr><td>Elektromagnetisk</td><td>Foton (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>γ</mi></mrow></math>)</td><td>Laddade partiklar</td></tr>
+        <tr><td>Stark</td><td>Gluoner (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math>)</td><td>Håller ihop kvarkar</td></tr>
+        <tr><td>Svag</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>W</mi><mo>+</mo></msup></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>W</mi><mo>−</mo></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>Z</mi><mn>0</mn></msup></mrow></math></td><td>Vissa radioaktiva sönderfall</td></tr>
         <tr><td>Gravitation</td><td>Graviton?</td><td>Inte påvisad; inte del av standardmodellen</td></tr>
         </tbody></table>`,
       quiz:{prompt:'Vilken partikel förmedlar den elektromagnetiska växelverkan?',options:['Gluonen','Fotonen','W-bosonen'],correct:1,why:'Fotonen förmedlar elektromagnetisk växelverkan. Gluoner hör till stark växelverkan och W-bosoner till svag växelverkan.'},
@@ -125,25 +125,25 @@ const data={
         ${massEnergy}
         <p>Om en reaktion minskar den sammanlagda massan kan energi frigöras:</p>
         ${releasedEnergy}
-        <p><b>Higgsfältet</b> samverkar med vissa elementarpartiklar och förklarar deras vilomassa. <b>Higgsbosonen (H⁰)</b> upptäcktes 2012 vid CERN.</p>
+        <p><b>Higgsfältet</b> samverkar med vissa elementarpartiklar och förklarar deras vilomassa. <b>Higgsbosonen (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>H</mi><mn>0</mn></msup></mrow></math>)</b> upptäcktes 2012 vid CERN.</p>
         <p><b>Antimateria:</b> när en partikel möter sin antipartikel kan de annihilera och deras massa omvandlas till energi, till exempel fotoner.</p>`,
       side:`<div class="panel"><h3>Två saker att hålla isär</h3><p><b>Higgsfältet</b> bidrar till elementarpartiklars massa.</p><p><b>Protonens massa</b> kommer till största delen från energin i den starka växelverkan. Det är inte samma sak som att tre kvarkars vilomassor summeras.</p><p class="small-context">Läs s. 325–326, särskilt ”Massa–energi-ekvivalensen”, ”Bindningsenergi” och ”Higgsmekanismen”.</p></div>`,
-      teacher:'Originalet använder E=mc² samt Higgs som analogi med ett kändisuppbåd. Använd en kort muntlig liknelse om det hjälper, men var tydlig med att Higgs inte ”drar till sig massa” och att kvarkarnas vilomassor inte ensamma förklarar protonens massa. Exemplet före grupparbetet är en princip, inte en ny beräkningsmetod. S. 329 introducerar antipartiklar.',
+      teacher:'Originalet använder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math> samt Higgs som analogi med ett kändisuppbåd. Använd en kort muntlig liknelse om det hjälper, men var tydlig med att Higgs inte ”drar till sig massa” och att kvarkarnas vilomassor inte ensamma förklarar protonens massa. Exemplet före grupparbetet är en princip, inte en ny beräkningsmetod. S. 329 introducerar antipartiklar.',
       source:'1',tag:'Bok s. 325–326, 329'
     },
     {
       title:'Två energiberäkningar',label:'Räkna själv · 5 minuter',time:'5 min',
-      body:`<p>Vi använder samma massa–energi-samband som på förra bilden. För partikelmassor i atommassenheten u är omräkningen:</p>
+      body:`<p>Vi använder samma massa–energi-samband som på förra bilden. För partikelmassor i atommassenheten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">u</mi></mrow></math> är omräkningen:</p>
         ${atomicMassEquivalent}
-        <p class="small-context">Här betyder u atommassenhet, inte uppkvark.</p>
-        <div class="question"><b>1. Masskillnad:</b> I en tänkt reaktion är den sammanlagda massan efteråt <b>0,0240 u</b> mindre. Hur stor energi frigörs i MeV? Räkna innan du visar lösningen.</div>
-        <div class="question"><b>2. Partikel + antipartikel:</b> De har vardera viloenergin <b>1,20 MeV</b>. Om hela viloenergin omvandlas vid annihilation, hur mycket energi frigörs?</div>
+        <p class="small-context">Här betyder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">u</mi></mrow></math> atommassenhet, inte uppkvark.</p>
+        <div class="question"><b>1. Masskillnad:</b> I en tänkt reaktion är den sammanlagda massan efteråt <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,0240</mn><mspace width=".2em"/><mi mathvariant="normal">u</mi></mrow></math></b> mindre. Hur stor energi frigörs i MeV? Räkna innan du visar lösningen.</div>
+        <div class="question"><b>2. Partikel + antipartikel:</b> De har vardera viloenergin <b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,20</mn><mspace width=".2em"/><mi mathvariant="normal">MeV</mi></mrow></math></b>. Om hela viloenergin omvandlas vid annihilation, hur mycket energi frigörs?</div>
         <p class="small-context">Det här är egna räkneexempel, inte facit till uppgift 903 eller 907. Gör de båda bokuppgifterna självständigt under grupparbetet.</p>`,
       steps:[
         `<b>1. Samband och insättning:</b>${energyCalculationStart}${energyCalculationNumbers}${energyCalculationAnswer}`,
         `<b>2. Summera viloenergierna:</b>${annihilationCalculation}`
       ],
-      teacher:'Sambandet E=mc² och ΔE=(m_före−m_efter)c² introducerades på föregående bild. Visa en full beräkningskedja. Första uppgiften är ett tänkt fall med Δm=0,0240 u (inte bokens 903), andra ett tänkt partikelpar med 1,20 MeV var (inte bokens 907). Eleverna räknar före varje facit. S. 325 beskriver 1 u till 931,49 MeV.',
+      teacher:'Sambandet <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Δ</mi><mi>E</mi><mo>=</mo><mo>(</mo><msub><mi>m</mi><mtext>före</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>efter</mtext></msub><mo>)</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></math> introducerades på föregående bild. Visa en full beräkningskedja. Första uppgiften är ett tänkt fall med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><mn>0,0240</mn><mspace width=".2em"/><mi mathvariant="normal">u</mi></mrow></math> (inte bokens 903), andra ett tänkt partikelpar med <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1,20</mn><mspace width=".2em"/><mi mathvariant="normal">MeV</mi></mrow></math> var (inte bokens 907). Eleverna räknar före varje facit. S. 325 beskriver <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mspace width=".2em"/><mi mathvariant="normal">u</mi></mrow></math> till <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>931,49</mn><mspace width=".2em"/><mi mathvariant="normal">MeV</mi></mrow></math>.',
       source:'1',tag:'Bok s. 325; metodtrogen vidareutveckling'
     },
     {
@@ -168,7 +168,7 @@ const data={
         ['908','Väteatomen: vilka partiklar/krafter?','327, 330'],
         ['909','Kraften som håller ihop kärnan','330–331'],
         ['910','Växelverkan som ändrar kvark/lepton','330'],
-        ['911','Vad W⁻-bosonen sönderfaller till','330–331'],
+        ['911','Vad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>W</mi><mo>−</mo></msup></mrow></math>-bosonen sönderfaller till','330–331'],
         ['912','Varför Higgs behövdes','326, 330'],
         ['913','Sex kvarkar och sex leptoner','329'],
         ['914','Varför neutriner är svåra att detektera','328']
@@ -181,9 +181,9 @@ const data={
     {
       title:'Avslut: förklara och räkna själv',label:'Tre mål · 4 minuter',time:'4 min',
       body:`<p>Stäng boken i två minuter. Skriv själv, jämför kort med gruppen och rätta sedan med hjälp av boken.</p>
-      <div class="exit-grid"><div><b>Mål 1 · Materia</b><p>Ange valenskvarkarna i proton och neutron. Vad betyder p, n, e⁻ och e⁺?</p></div><div><b>Mål 2 · Krafter</b><p>Para ihop elektromagnetisk, stark och svag växelverkan med förmedlarpartiklar. Är gravitonen påvisad?</p></div><div><b>Mål 3 · Förståelse</b><p>Om en masskillnad är 0,0100 u, hur många MeV frigörs? Förklara kort vad Higgsfältet gör.</p></div></div>
+      <div class="exit-grid"><div><b>Mål 1 · Materia</b><p>Ange valenskvarkarna i proton och neutron. Vad betyder <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mo>−</mo></msup></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mo>+</mo></msup></mrow></math>?</p></div><div><b>Mål 2 · Krafter</b><p>Para ihop elektromagnetisk, stark och svag växelverkan med förmedlarpartiklar. Är gravitonen påvisad?</p></div><div><b>Mål 3 · Förståelse</b><p>Om en masskillnad är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,0100</mn><mspace width=".2em"/><mi mathvariant="normal">u</mi></mrow></math>, hur många MeV frigörs? Förklara kort vad Higgsfältet gör.</p></div></div>
       <div class="book-note"><b>Repetition efter lektionen:</b> Avsnitt 9.1, s. 325–331. Läs särskilt lärobokens gröna informationsrutor så noggrant som möjligt. Alla uppgifter 901–914 på s. 332 ska göras. Färdigställ dem hemma om ni inte hinner under grupparbetet.</div>`,
-      steps:[`<b>Jämför efter eget försök:</b> proton uud, neutron udd; elektronen är en lepton utan kvarkar. Fotoner hör till elektromagnetisk, gluoner till stark och W/Z-bosoner till svag växelverkan; gravitonen är inte påvisad. E = mc² anger sambandet mellan massa och energi. Higgsfältet förklarar vilomassa för flera elementarpartiklar. En partikel och dess antipartikel kan annihilera. <b>Masskillnad 0,0100 u:</b>${energyExit}`],
+      steps:[`<b>Jämför efter eget försök:</b> proton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>u</mi><mi>d</mi></mrow></math>, neutron <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math>; elektronen är en lepton utan kvarkar. Fotoner hör till elektromagnetisk, gluoner till stark och W/Z-bosoner till svag växelverkan; gravitonen är inte påvisad. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math> anger sambandet mellan massa och energi. Higgsfältet förklarar vilomassa för flera elementarpartiklar. En partikel och dess antipartikel kan annihilera. <b>Masskillnad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,0100</mn><mspace width=".2em"/><mi mathvariant="normal">u</mi></mrow></math>:</b>${energyExit}`],
       teacher:'Tre individuella svar motsvarar startmålen. Fånga upp om elever blandar ihop lepton/hadron, gluon/foton eller Higgs och protonens totala massa. Enbart gruppsvar räcker inte som slutkontroll. Ingen ny läxa har lagts till utan lärarbeslut.',
       source:'1',tag:'Mål följdes upp'
     }
@@ -196,8 +196,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const quarks=['quark-one','quark-two','quark-three'].map(id=>document.getElementById(id));
   const render=(proton,reveal)=>{
     root.querySelectorAll('button[data-particle]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.particle==='proton')===proton)));
-    (proton?['u','u','d']:['u','d','d']).forEach((q,i)=>{quarks[i].textContent=q;root.querySelector('[data-quark-fill="'+i+'"]').setAttribute('fill',q==='u'?'#0a7c93':'#b46b42');});
-    label.innerHTML=!reveal?'<strong>Räkna först själv.</strong><p>Välj därefter Proton eller Neutron för att kontrollera din laddningssumma.</p>':proton?'<strong>Proton: uud</strong>'+protonCharge:'<strong>Neutron: udd</strong>'+neutronCharge;
+    (proton?['u','u','d']:['u','d','d']).forEach((q,i)=>{quarks[i].querySelector('mi').textContent=q;root.querySelector('[data-quark-fill="'+i+'"]').setAttribute('fill',q==='u'?'#0a7c93':'#b46b42');});
+    label.innerHTML=!reveal?'<strong>Räkna först själv.</strong><p>Välj därefter Proton eller Neutron för att kontrollera din laddningssumma.</p>':proton?'<strong>Proton: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>u</mi><mi>d</mi></mrow></math></strong>'+protonCharge:'<strong>Neutron: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>d</mi><mi>d</mi></mrow></math></strong>'+neutronCharge;
   };
   root.querySelectorAll('button[data-particle]').forEach(button=>button.addEventListener('click',()=>render(button.dataset.particle==='proton',true)));
   root.closest('.slide').addEventListener('lesson:reset',()=>render(true,false));
