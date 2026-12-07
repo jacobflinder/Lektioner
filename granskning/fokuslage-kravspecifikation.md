@@ -27,3 +27,8 @@ Följ [gemensam innehållskontroll](innehall-fore-efter.md) för varje lektion. 
 ## Godkänt klickbeteende för facit, länkar och kontroller (2026-12-07)
 
 Läraren godkände pilotplanen: befintliga interaktioner har företräde. Vanligt text-, matematik- eller grafikblock växlar fokus. Visa lösning/återkoppling och Visa nästa steg ska öppna exakt ursprungligen avsett innehåll och ge det 100 % synlighet direkt, med ett klick. En nyöppnad lösning eller ett nyöppnat led blir ett självständigt fokusblock som kan tonas ned med ett senare klick. Tidigare synliga block behåller sitt tillstånd. Dölj lösning döljer som tidigare; återöppning ger 100 %. Knappar, länkar och modellreglage förblir fullt synliga och har oförändrade klickmål och funktioner. En länk ska öppnas med ett klick, inte växla fokus. Visa alla öppnar aldrig ett dolt facit; Tona ned alla påverkar endast redan synligt innehåll. Vid slidebyte nollställs fokusblocken, inte originalmotorns tillstånd utöver dess ordinarie beteende. Kontrollera detta i samtliga lektionsmotorer innan breddinförande, även med mus/touch.
+
+
+## Pedagogiska fokusblock – godkänt 2026-12-07
+
+Fokusgrupperingen följer genomgången, inte HTML-strukturen: ett sammanhängande teori-/resonemangsstycke, en punkt i en lista, uppgift skild från lösning, ett beräkningsled i taget, hel figur med tillhörande bildtext samt ett separat framklickat lösningssteg. Granska naturlig indelning bild för bild; inga nästlade fokusblock eller delvis tända meningar. Uppdatera respektive pilot tillsammans med dess ordinarie MathML-del, inte en separat pilotomgång. Del 11 innehåller Polynomfunktioner; övriga piloters tidigare fokusstatus är inte ett MathML-godkännande eller godkännande av den nya blockindelningen.
