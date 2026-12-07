@@ -20,10 +20,10 @@ lesson({
     assert.equal(await model.locator('output').innerText(),'');
     assert.equal(await comparison.locator('#rep-rebound-bar').getAttribute('width'),'18.25');
     await reveal.click();
-    assert.match(await model.locator('output').innerText(),/25 %/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['25%']);
     await slider.fill('1.5');
     await reveal.click();
-    assert.match(await model.locator('output').innerText(),/75 %/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['75%']);
     assert.equal(await comparison.locator('#rep-rebound-bar').getAttribute('width'),'54.75');
     await shot('studshojd-och-energi');
     await page.locator('#reset').click();

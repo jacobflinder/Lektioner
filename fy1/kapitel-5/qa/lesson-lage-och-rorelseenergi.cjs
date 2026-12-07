@@ -59,7 +59,7 @@ lesson({
     assert.equal(await bars.locator('#fall-kinetic').getAttribute('height'),'90');
     assert.equal(await fall.locator('output').innerText(),'');
     await fall.getByRole('button',{name:'Visa energivärdena'}).click();
-    assert.match(await fall.locator('output').innerText(),/Lägesenergi 0 %. Rörelseenergi 100 %/);
+    assert.deepEqual(await fall.locator('output math').allTextContents(),['0%','100%']);
 
     await go(8);
     for (let i=0;i<3;i++) await page.locator('#step').click();

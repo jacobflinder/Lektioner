@@ -71,17 +71,17 @@
       const arrow = ramp.querySelector('#ramp-force');
       arrow.setAttribute('d',long ? 'M15 -11h32' : 'M-15 -11h-64');
       arrow.toggleAttribute('hidden',!(show||explored.has(ramp)));
-      ramp.querySelector('output').textContent = show ? `Kraft ${120/distance} N parallellt med rampen. Arbete 120 J.` : '';
+      ramp.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(show ? `Kraft ${120/distance} N parallellt med rampen. Arbete 120 J.` : '');
     }
     function updateSpring(show) {
       const cm = Number(length.value), meters = cm/100;
-      springModel.querySelector('#extra-length-label').textContent = `${cm} cm`;
+      springModel.querySelector('#extra-length-label').innerHTML = window.Fy1Force.energyMath.text(`${cm} cm`);
       length.setAttribute('aria-valuetext', `${cm} centimeter`);
       springModel.querySelector('#extra-spring-line').setAttribute('points',spring.poly([[0,0],[meters,cm]]));
       const area = springModel.querySelector('#extra-spring-area');
       area.setAttribute('points',spring.poly([[0,0],[meters,cm],[meters,0]]));
       area.toggleAttribute('hidden',!(show||explored.has(springModel)));
-      springModel.querySelector('output').textContent = show ? `Triangelns area ger ${decimal(meters*cm/2)} J.` : '';
+      springModel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(show ? `Triangelns area ger ${decimal(meters*cm/2)} J.` : '');
     }
     function updatePendulum(show) {
       const degrees = Number(angle.value), radians = degrees*Math.PI/180;
@@ -101,7 +101,7 @@
         bar.setAttribute('y',147-height);
       }
       pendulumModel.querySelector('#pendulum-bars').toggleAttribute('hidden',!(show||explored.has(pendulumModel)));
-      pendulumModel.querySelector('output').textContent = show ? `Lägesenergi ${Math.round(percent)} %. Rörelseenergi ${Math.round(100-percent)} %.` : '';
+      pendulumModel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(show ? `Lägesenergi ${Math.round(percent)} %. Rörelseenergi ${Math.round(100-percent)} %.` : '');
     }
     for (const [panel, control, eventName, start, update] of [
       [ramp,route,'change','long',updateRamp],[springModel,length,'input','10',updateSpring],

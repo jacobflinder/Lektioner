@@ -11,41 +11,41 @@ lesson({
     const arrow = ramps.locator('#ramp-force');
     assert(await arrow.isHidden());
     await show.click();
-    assert.match(await ramps.locator('output').innerText(),/30 N.*120 J/);
+    assert.deepEqual(await ramps.locator('output math').allTextContents(),['30N','120J']);
     await ramps.getByRole('combobox').selectOption('short');
     assert(await arrow.isVisible());
     assert.equal(await ramps.locator('output').innerText(),'');
     await show.click();
-    assert.match(await ramps.locator('output').innerText(),/60 N.*120 J/);
+    assert.deepEqual(await ramps.locator('output math').allTextContents(),['60N','120J']);
     await shot('kort-ramp');
 
     await go(3);
     const spring = slide.locator('#extra-spring');
     await spring.getByRole('button',{name:'Kontrollera arbetet'}).click();
-    assert.match(await spring.locator('output').innerText(),/0,5 J/);
+    assert.deepEqual(await spring.locator('output math').allTextContents(),['0,5J']);
     await spring.getByRole('slider').fill('20');
     assert(await spring.locator('#extra-spring-area').isVisible());
     assert.equal(await spring.locator('output').innerText(),'');
     await spring.getByRole('button',{name:'Kontrollera arbetet'}).click();
-    assert.match(await spring.locator('output').innerText(),/2 J/);
+    assert.deepEqual(await spring.locator('output math').allTextContents(),['2J']);
     await shot('dubblerad-fjaderforlangning');
 
     await go(4);
     const pendulum = slide.locator('#review-pendulum'), slider = pendulum.getByRole('slider');
     const reveal = pendulum.getByRole('button',{name:'Kontrollera energivärdena'});
     await reveal.click();
-    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 100 %.*Rörelseenergi 0 %/);
+    assert.deepEqual(await pendulum.locator('output math').allTextContents(),['100%','0%']);
     await slider.fill('0');
     assert(await pendulum.locator('#pendulum-bars').isVisible());
     assert.equal(await pendulum.locator('#pendulum-ek').getAttribute('height'),'91');
     assert.equal(await pendulum.locator('output').innerText(),'');
     await reveal.click();
-    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 0 %.*Rörelseenergi 100 %/);
+    assert.deepEqual(await pendulum.locator('output math').allTextContents(),['0%','100%']);
     assert.equal(await pendulum.locator('#pendulum-bob').getAttribute('cy'),'165');
     await shot('pendel-i-botten');
     await slider.fill('45');
     await reveal.click();
-    assert.match(await pendulum.locator('output').innerText(),/Lägesenergi 100 %.*Rörelseenergi 0 %/);
+    assert.deepEqual(await pendulum.locator('output math').allTextContents(),['100%','0%']);
     await page.locator('#reset').click();
     assert.equal(await slider.inputValue(),'-45');
   }

@@ -11,13 +11,13 @@ lesson({
     const end = model.locator('#review-impulse-end'), show = model.getByRole('button',{name:'Visa rörelsemängden efter'});
     assert(await end.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/2 kg·m\/s.*höger/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['4−2=2kg·ms']);assert.match(await model.locator('output').innerText(),/höger/);
     await select.selectOption('6');
     assert(await end.isVisible());
     assert.equal(await end.getAttribute('cx'),'129');
     assert.equal(await model.locator('output').innerText(),'');
     await show.click();
-    assert.match(await model.locator('output').innerText(),/[-−]2 kg·m\/s.*vänster/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['4−6=−2kg·ms']);assert.match(await model.locator('output').innerText(),/vänster/);
     assert.equal(await end.getAttribute('cx'),'129');
     await shot('impuls-som-vander-rorelsen');
 

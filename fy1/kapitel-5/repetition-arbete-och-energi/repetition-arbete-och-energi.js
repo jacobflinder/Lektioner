@@ -44,7 +44,7 @@
     let explored=false;
     function update(shown) {
       const height = Number(slider.value), y=181-70*height;
-      panel.querySelector('#rep-height').textContent = `${decimal(height)} m`;
+      panel.querySelector('#rep-height').innerHTML = window.Fy1Force.energyMath.text(`${decimal(height)} m`);
       panel.querySelector('#rep-rebound-ball').setAttribute('cy',y);
       panel.querySelector('#rep-rebound-guide').setAttribute('d',`M215 179V${y}H95`);
       panel.querySelector('#rep-rebound-bar').setAttribute('width',73*height/2);
@@ -52,7 +52,7 @@
       slider.setAttribute('aria-valuetext',`${decimal(height)} meter`);
       show.setAttribute('aria-expanded',shown);
       show.textContent = shown ? 'Dölj energivärdet' : 'Jämför energin i vändlägena';
-      panel.querySelector('output').textContent = shown ? `${decimal(50*height)} % av den mekaniska energin finns kvar efter studsen.` : '';
+      panel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? `${decimal(50*height)} % av den mekaniska energin finns kvar efter studsen.` : '');
     }
     slider.addEventListener('input',()=>{explored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));

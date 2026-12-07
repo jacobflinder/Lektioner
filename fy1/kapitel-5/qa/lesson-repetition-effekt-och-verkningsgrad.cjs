@@ -10,11 +10,11 @@ lesson({
     const model = slide.locator('#rep-lamp-meter'), bar = model.locator('#lamp-a-area');
     assert(await bar.isHidden());
     await model.getByRole('button',{name:'Markera A'}).click();
-    assert.match(await model.locator('output').innerText(),/32 Wh.*80 Wh/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['32Wh','80Wh']);
     const initialArea = await bar.getAttribute('points');
     await model.getByRole('slider').fill('8');
     assert.notEqual(await bar.getAttribute('points'),initialArea);
-    assert.match(await model.locator('output').innerText(),/64 Wh.*160 Wh/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['64Wh','160Wh']);
     await model.getByRole('button',{name:'Markera B'}).click();
     assert(await bar.isHidden());
     assert(await model.locator('#lamp-b-area').isVisible());
@@ -32,7 +32,7 @@ lesson({
     assert(await bar.isHidden());
     await go(3);
     await slide.getByRole('button',{name:'Visa ljus och värme'}).click();
-    assert.match(await slide.locator('#rep-lamp-parts output').innerText(),/A ger 4 W ljus och 4 W värme. B ger 4 W ljus och 16 W värme/);
+    assert.deepEqual(await slide.locator('#rep-lamp-parts output math').allTextContents(),['4W','4W','4W','16W']);
     await shot('samma-ljuseffekt');
   }
 });

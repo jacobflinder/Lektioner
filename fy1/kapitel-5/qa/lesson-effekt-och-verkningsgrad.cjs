@@ -24,13 +24,13 @@ lesson({
     const light = flow.getByRole('slider');
     assert(await split.isHidden());
     await flow.getByRole('button',{name:'Kontrollera effektvärdena'}).click();
-    assert.match(await flow.locator('output').innerText(),/Ljus 4 W. Värme 6 W. Verkningsgrad 40 %/);
+    assert.deepEqual(await flow.locator('output math').allTextContents(),['4W','6W','40%']);
     await light.fill('7');
     assert(await split.isVisible());
     assert.equal(await flow.locator('output').innerText(),'');
     assert.deepEqual(await split.locator('rect').evaluateAll(rects=>rects.map(rect=>rect.width.baseVal.value)),[224,96]);
     await flow.getByRole('button',{name:'Kontrollera effektvärdena'}).click();
-    assert.match(await flow.locator('output').innerText(),/Ljus 7 W. Värme 3 W. Verkningsgrad 70 %/);
+    assert.deepEqual(await flow.locator('output math').allTextContents(),['7W','3W','70%']);
     const widths = await split.locator('rect').evaluateAll(rects=>rects.map(rect=>rect.width.baseVal.value));
     assert.deepEqual(widths,[224,96]);
     await shot('ljus-och-varme');
@@ -38,7 +38,7 @@ lesson({
     await go(7);
     await page.locator('#step').click();
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').last().innerText(),/94 %/);
+    assert.match((await slide.locator('.step.open').last().textContent()).replace(/\s/g,''),/94%/);
     await shot('hissens-verkningsgrad');
   }
 });

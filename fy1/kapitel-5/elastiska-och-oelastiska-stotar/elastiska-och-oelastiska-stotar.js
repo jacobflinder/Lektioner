@@ -53,7 +53,7 @@
       const aAfter = stick ? common : common-mB*relative/total;
       const bAfter = stick ? common : common+mA*relative/total;
       const afterEnergy = (mA*aAfter*aAfter+mB*bAfter*bAfter)/2;
-      model.querySelector('#collision-mass-b').textContent = `B · ${mB} kg`;
+      window.Fy1Force.energyMath.set(model.querySelector('#collision-mass-b'),`B · ${mB} kg`);
       arrow('before-a',111,48,a); arrow('before-b',290,48,b);
       const xA = stick ? 172 : 111, xB = stick ? 228 : 290;
       model.querySelector('#cart-a-after').setAttribute('transform',`translate(${xA} 175)`);
@@ -63,7 +63,7 @@
       model.querySelector('#cart-outcome').toggleAttribute('hidden',!(shown||explored));
       show.setAttribute('aria-expanded',shown);
       show.textContent = shown ? 'Dölj beräknade värden' : 'Visa farten och energin efter stöten';
-      model.querySelector('output').textContent = shown ? `A ${decimal(aAfter)} m/s. B ${decimal(bAfter)} m/s. Total rörelsemängd ${decimal(momentum)} kg·m/s före och efter. Rörelseenergi ${decimal(energy)} J före och ${decimal(afterEnergy)} J efter.` : '';
+      model.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(shown ? `A ${decimal(aAfter)} m/s. B ${decimal(bAfter)} m/s. Total rörelsemängd ${decimal(momentum)} kg·m/s före och efter. Rörelseenergi ${decimal(energy)} J före och ${decimal(afterEnergy)} J efter.` : '');
     }
     for (const select of [setup,kind]) select.addEventListener('change',()=>{explored=true;update(false);});
     show.addEventListener('click',()=>update(show.getAttribute('aria-expanded') === 'false'));

@@ -59,20 +59,20 @@
       const dt = Number(time.value);
       liftPanel.querySelector('#power-fast').setAttribute('y',137-111*Math.min(1,dt/6));
       liftPanel.querySelector('#power-slow').setAttribute('y',137-111*dt/12);
-      liftPanel.querySelector('#power-time-label').textContent = `${dt} s`;
+      liftPanel.querySelector('#power-time-label').innerHTML = window.Fy1Force.energyMath.text(`${dt} s`);
       time.setAttribute('aria-valuetext', `${dt} sekunder efter start`);
-      liftPanel.querySelector('output').textContent = show ? 'Samma arbete på halva tiden. A har dubbelt så stor medeleffekt som B.' : '';
+      liftPanel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(show ? 'Samma arbete på halva tiden. A har dubbelt så stor medeleffekt som B.' : '');
     }
     let splitExplored=false;
     function updateSplit(show) {
       const useful = Number(light.value), width = 32*useful;
-      flowPanel.querySelector('#light-power-label').textContent = `${useful} W`;
+      flowPanel.querySelector('#light-power-label').innerHTML = window.Fy1Force.energyMath.text(`${useful} W`);
       light.setAttribute('aria-valuetext', `${useful} watt ljus`);
       flowPanel.querySelector('#power-light').setAttribute('width',width);
       flowPanel.querySelector('#power-heat').setAttribute('x',38+width);
       flowPanel.querySelector('#power-heat').setAttribute('width',320-width);
       flowPanel.querySelector('#power-parts').toggleAttribute('hidden',!(show||splitExplored));
-      flowPanel.querySelector('output').textContent = show ? `Ljus ${useful} W. Värme ${10-useful} W. Verkningsgrad ${10*useful} %.` : '';
+      flowPanel.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(show ? `Ljus ${useful} W. Värme ${10-useful} W. Verkningsgrad ${10*useful} %.` : '');
     }
     for (const [panel, input, start, update] of [[liftPanel,time,'0',updateLifts],[flowPanel,light,'4',updateSplit]]) {
       const button = panel.querySelector('button');

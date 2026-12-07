@@ -10,12 +10,12 @@ lesson({
     const area = model.locator('#pulse-area'), show = model.getByRole('button',{name:'Visa impulsen'});
     assert(await area.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/12 N · 0,1 s = 1,2 Ns/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['12N·0,1s=1,2Ns']);
     const short = await area.getAttribute('points');
     await select.selectOption('0.4');
     assert(await area.isHidden());
     await show.click();
-    assert.match(await model.locator('output').innerText(),/3 N · 0,4 s = 1,2 Ns/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['3N·0,4s=1,2Ns']);
     assert.notEqual(await area.getAttribute('points'),short);
     await shot('samma-impuls');
     await page.locator('#reset').click();

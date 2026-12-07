@@ -10,10 +10,10 @@ lesson({
     const plot = slide.locator('#lab-speed-sampling'), point = plot.getByRole('slider');
     const marker = plot.locator('#lab-graph-dot');
     await point.fill('2');
-    assert.match(await plot.locator('output').innerText(),/0,362 m\/s/);
+    assert.deepEqual(await plot.locator('output math').allTextContents(),['0,362ms']);
     const y = Number(await marker.getAttribute('cy'));
     await point.fill('4');
-    assert.match(await plot.locator('output').innerText(),/0,255 m\/s/);
+    assert.deepEqual(await plot.locator('output math').allTextContents(),['0,255ms']);
     assert(Number(await marker.getAttribute('cy')) > y);
     await shot('matpunkter');
     await go(4);
@@ -29,12 +29,12 @@ lesson({
     }
     assert(await model.locator('#lab-collision-after').isHidden());
     await check.click();
-    assert.match(await model.locator('output').innerText(),/A [-−]2,2 m\/s. B [-−]2,2 m\/s/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['−2,2ms','−2,2ms']);
     await type.selectOption('elastic');
     assert(await model.locator('#lab-collision-after').isVisible());
     assert.equal(await model.locator('output').innerText(),'');
     await check.click();
-    assert.match(await model.locator('output').innerText(),/A [-−]9,4 m\/s. B 2,6 m\/s/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['−9,4ms','2,6ms']);
     await shot('datorlab-elastisk-stot');
   }
 });

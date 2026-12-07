@@ -109,15 +109,15 @@
       const value = Number(speedInput.value), speedRatio = value / 90, energyRatio = speedRatio ** 2;
       const end = 108 + 82 * speedRatio, visible = speedButton.getAttribute('aria-expanded') === 'true';
       speed.querySelector('#comparison-speed-arrow').setAttribute('d', `M108 129H${end}m-9-5 9 5-9 5`);
-      speed.querySelector('#comparison-speed-label').textContent = `${value} km/h`;
+      window.Fy1Force.energyMath.set(speed.querySelector('#comparison-speed-label'),`${value} km/h`);
       speedInput.setAttribute('aria-valuetext',`${value} kilometer i timmen`);
       speed.querySelector('#comparison-energy-bar').setAttribute('width', 64 * energyRatio);
-      speed.querySelector('#comparison-energy-label').textContent = `Eₖ₂ = ${decimal(energyRatio)} · Eₖ₁`;
-      speed.querySelector('#comparison-energy-label').setAttribute('x', 108);
+      window.Fy1Force.energyMath.set(speed.querySelector('#comparison-energy-label'),`Eₖ₂ = ${decimal(energyRatio)} · Eₖ₁`);
+      window.Fy1Force.moveLabel(speed.querySelector('#comparison-energy-label'),108,null);
       speed.querySelector('#comparison-bars').toggleAttribute('hidden', !(visible||speedExplored));
       speed.querySelector('#comparison-energy-label').toggleAttribute('hidden', !visible);
       speedButton.textContent = visible ? 'Dölj beräkningen' : 'Visa beräkningen';
-      speed.querySelector('output').textContent = visible ? `Rörelseenergin är ${decimal(energyRatio)} gånger startvärdet.` : '';
+      speed.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(visible ? `Rörelseenergin är ${decimal(energyRatio)} gånger startvärdet.` : '');
     }
 
     const fall = document.querySelector('#fall-energy'), fallInput = fall.querySelector('input');
@@ -143,7 +143,7 @@
       }
       fall.querySelector('#fall-bars').toggleAttribute('hidden', !(visible||fallExplored));
       fallButton.textContent = visible ? 'Dölj energivärdena' : 'Visa energivärdena';
-      fall.querySelector('output').textContent = visible ? `Lägesenergi ${potential} %. Rörelseenergi ${dropped} %. Summan är konstant.` : '';
+      fall.querySelector('output').innerHTML = window.Fy1Force.energyMath.text(visible ? `Lägesenergi ${potential} %. Rörelseenergi ${dropped} %. Summan är konstant.` : '');
     }
 
     for (const [panel, input, button, start, update] of [
