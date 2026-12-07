@@ -100,7 +100,7 @@ console.log('9.7 source, 70 minutes, original method, choices and 962–973: PAS
       assert.equal(await frame.locator('#result').isVisible(),false,'no result before reveal');
       await frame.locator('#reveal').click();
       assert.equal(await frame.locator('#result').isVisible(),true);
-      assert.match(await frame.locator('#h').innerText(),/0,50\s*mSv/);assert.equal(await frame.locator('#h math mn').textContent(),'0,50');assert.equal(await frame.locator('#explain math').count(),2);
+      assert.match(await frame.locator('#h').innerText(),/0,50\s*mSv/);assert.equal(await frame.locator('#h math mn').textContent(),'0,50');assert.ok(await frame.locator('#explain math').count()>=5,'formula and both factor explanations semantic');
       assert.match(await frame.locator('#eff').innerText(),/0,06\s*mSv/);
       assert.match(await frame.locator('#explain').innerText(),/Svar 1[\s\S]*Rätt[\s\S]*Svar 2[\s\S]*Rätt/);
       await frame.locator('#rad').selectOption('proton');

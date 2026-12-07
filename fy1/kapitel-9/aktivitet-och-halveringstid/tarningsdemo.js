@@ -43,8 +43,8 @@
       tiles.appendChild(el);
     });
     const alive=dice.filter(d=>d.alive).length;
-    roundLabel.textContent='Omgång '+round;
-    status.innerHTML='Kvar: <span class="result-value">'+alive+' av 20</span> · Förväntat efter '+round+' omgångar: '+(20*Math.pow(.5,round)).toLocaleString('sv-SE',{maximumFractionDigits:2})+'.';
+    const numberMath=v=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+v+'</mn></math>';roundLabel.innerHTML='Omgång '+numberMath(round);
+    status.innerHTML='Kvar: <span class="result-value">'+numberMath(alive)+' av '+numberMath(20)+'</span> · Förväntat efter '+numberMath(round)+' omgångar: '+numberMath((20*Math.pow(.5,round)).toLocaleString('sv-SE',{maximumFractionDigits:2}))+'.';
     tiles.setAttribute('aria-label',alive+' av 20 tärningar kvar efter '+round+' omgångar');
     rollButton.disabled=alive===0||round>=30;
   }

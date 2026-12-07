@@ -19,3 +19,6 @@ Arbetsgren qa/mathml-fy1-kap9-partikelfysik, PR #459. Inte publicerat eller slut
 - 9.1 och 9.4: riktade befintliga Chromium-program gröna i körning 47888681368 (head 0d8639e, oförändrad lektionskod för dessa i e6313e7).
 - 9.3: samma körning underkänd på gammal råtextassertion `fotonenergin för A`. Kravet på frågan bevarat och assertionen ändrad till att kräva A i MathML. Ny testkörning krävs.
 - 9.2–9.6: kodarbete sparat, inte slutverifierat. 9.5 och 9.6 har uttryckligen kvar restinventering. 9.7–9.9 ej bearbetade i denna omgång. Ingen merge eller livepublicering av del 10.
+
+## Slutlig kapitelbearbetning 7 december
+- Samtliga nio lektioner kodbearbetade. 9.5 lärarstöd, tärningstabell och diagram, 9.7 dosmodell och tvåorgansexempel, 9.8 reaktionsmodell och energikedja, 9.9 PET-etiketter, djupdosmodell och dosåterkoppling. Riktad QA 47892230250 på bdba7ca: 8/8 jobb success, täcker nio lektioner i fyra bredder. Visuella stickprov från artefakter för 9.1–9.9 inklusive beräkningar, nukliddiagram, modeller och reglage. Efter dessa upptäcktes kvarvarande μ/x, I/I₀ i quizprompt och några inline-uttryck i halveringstid/dos/fusion; dessa rättas i denna commit. Ny regression och livekontroll krävs. Native select har textetiketter. Ingen ny originalgranskning eller metodändring avsedd.

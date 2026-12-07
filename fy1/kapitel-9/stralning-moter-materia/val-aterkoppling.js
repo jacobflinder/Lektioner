@@ -8,6 +8,7 @@ for(const section of document.querySelectorAll('.slide')){
  const index=Number(section.id.replace('bild-',''))-1;
  const def=lesson.data.pages[index]?.quiz;if(!def)continue;
  const choices=[...quizEl.querySelectorAll('button[data-choice]')];
+ const prompt=quizEl.querySelector(':scope > b');if(prompt&&def.mathPrompt)prompt.innerHTML=def.mathPrompt;
  const toggle=quizEl.querySelector('button.feedback-toggle');
  const feedback=quizEl.querySelector('p.feedback');
  if(!toggle||!feedback||choices.length!==def.options.length)continue;

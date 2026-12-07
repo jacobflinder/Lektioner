@@ -22,7 +22,7 @@ assert.ok(bodies[1].includes('20 tärningar')&&bodies[1].includes('2, 4 eller 6'
 assert.ok(bodies[2].includes('https://phet.colorado.edu/en/simulations/beta-decay')&&bodies[2].includes('HTML5')&&bodies[2].includes('antineutrino'),'played PhET demo as modern link');
 assert.ok(bodies[3].includes('<msub><mi>N</mi>')&&bodies[3].includes('<foreignObject')&&bodies[3].includes('<mn>4</mn>')&&bodies[3].includes('<mn>8</mn>'),'N curve from original');
 assert.ok(bodies[3].includes('Halveringstiden <math')&&bodies[3].includes('hälften av moderkärnorna'),'definition introduced before formulas');
-assert.ok(bodies[4].includes('<mi mathvariant="normal">Bq</mi>')&&bodies[4].includes('5 000 Bq')&&bodies[4].includes('<mn>10</mn></mrow></msup>'),'A curve, Bq, body and corrected Ci');
+assert.ok(bodies[4].includes('<mi mathvariant="normal">Bq</mi>')&&bodies[4].includes('<mn>5 000</mn>')&&bodies[4].includes('<mn>10</mn></mrow></msup>'),'A curve, Bq, body and corrected Ci');
 assert.ok(!bodies[4].includes('10<sup>8</sup>'),'wrong original Curie exponent removed');
 assert.ok(bodies[5].includes('<mn>0,97</mn>')&&bodies[5].includes('<mfrac>')&&bodies[5].includes('<msup>'),'teacher exponential bridge and half-life expression');
 assert.ok(steps[5].includes('2 400')&&steps[5].includes('<mn>18</mn>')&&steps[5].includes('>min</mi>')&&steps[5].includes('300'),'intact 3-step worked example');
