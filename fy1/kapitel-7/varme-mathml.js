@@ -10,6 +10,9 @@
   const unit=s=>unitMap[s]||u(s), number=s=>String(s).startsWith('−')?o('−')+n(String(s).slice(1)):String(s).startsWith('+')?o('+')+n(String(s).slice(1)):n(s);
   const Q=(s,units)=>inline(number(s)+'<mspace width=".24em"></mspace>'+unit(units));
   const M=inline, dT=o('Δ')+v('T');
+  // The shared graph ends at x=390 in a 408-unit viewBox. Keep the final
+  // tick centered at x=390, but give its foreignObject a 36-unit width.
+  const fitGraph=plot=>{plot.svg=plot.svg.replace('data-graph-math="x-tick" x="370" y="198" width="40"','data-graph-math="x-tick" x="372" y="198" width="36"');return plot;};
   // Explicit formulas that occur in the five existing lessons; longer expressions first.
   const expressions={
     'E = cmΔT':v('E')+o('=')+v('c')+v('m')+dT,
@@ -64,5 +67,5 @@
       }
     });
   }
-  window.Fy1HeatMath={text,html,publish,Q,M,unit,number};
+  window.Fy1HeatMath={text,html,publish,Q,M,unit,number,fitGraph};
 })();

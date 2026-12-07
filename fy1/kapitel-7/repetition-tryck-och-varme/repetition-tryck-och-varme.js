@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal } = window.Fy1Force;
-  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
+  const {publish,text:thermalText,Q,M,fitGraph}=window.Fy1HeatMath;
   const E=v('E'), P=v('P'), t=v('t'), T=v('T'), c=v('c'), m=v('m'), F=v('F'), A=v('A'), p=v('p'), V=v('V'), g=v('g'), h=v('h'), rho=v('ρ');
   const dp=o('Δ')+p, dT=o('Δ')+T, dt=o('Δ')+t, times=o('·'), approx=o('≈'), minus=o('−');
   const J=u('J'), K=u('K'), s=u('s'), kg=u('kg'), kPa=u('kPa'), ls=sub(v('L'),'s');
@@ -31,6 +31,7 @@
   const heating=graph({id:'review-heating',title:'Temperatur mot tid vid konstant effekt. Temperaturen stiger från tjugo till etthundratjugo grader och ligger sedan still i trettio sekunder.',
     xMax:100,yMax:160,xTicks:[0,25,55,85,100],yTicks:[0,20,60,120,160],yLabel:'T (°C)',
     path:[[0,20],[55,120],[85,120],[100,150]],overlay:'<path id="review-heat-segment" fill="none" stroke="#ad531c" stroke-width="8" stroke-linecap="round"/>'});
+  fitGraph(heating);
   heating.svg=heating.svg.replace('<mi>T (°C)</mi>',v('T')+o('(')+u('°C')+o(')'));
   const heatPanel=`<div id="review-heat" class="panel thermal-model">
     ${heating.svg}

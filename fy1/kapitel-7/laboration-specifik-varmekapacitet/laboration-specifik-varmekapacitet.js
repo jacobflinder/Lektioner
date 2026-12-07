@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { question, picture, eq, f, u, v, n, o, sub, quantity, decimal, graph, table } = window.Fy1Force;
-  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
+  const {publish,text:thermalText,Q,M,fitGraph}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), P=v('P'), t=v('t'), k=v('k'), T=v('T');
   const dT=o('Δ')+T, times=o('·'), minus=o('−');
   const J=u('J'), K=u('K'), s=u('s'), kg=u('kg');
@@ -23,6 +23,7 @@
     </g></svg>`,'Uppställningen är schematisk. Väg vattnet innan ni börjar värma.');
   const heating=graph({id:'slope-model',title:'Temperaturökningen i vatten vid konstant effekt. Figuren visar en modell, med en linje och två markerade tider.',xMax:120,yMax:6,xTicks:[0,30,60,90,120],yTicks:[0,2,4,6],yLabel:'ΔT (K)',overlay:
     '<path id="slope-guide" fill="none" stroke="#69868e" stroke-width="2" stroke-dasharray="5 4"/><path id="slope-line" fill="none" stroke="#08788b" stroke-width="4"/><circle id="slope-first" r="5" fill="#ad531c"/><circle id="slope-last" r="5" fill="#ad531c"/>'});
+  fitGraph(heating);
   heating.svg=heating.svg.replace('<mi>ΔT (K)</mi>',o('Δ')+v('T')+o('(')+u('K')+o(')'));
   const model=`<div id="lab-model" class="panel thermal-model">
     ${heating.svg}

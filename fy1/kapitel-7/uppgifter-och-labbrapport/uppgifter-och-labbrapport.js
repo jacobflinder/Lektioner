@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { question, picture, graph, eq, f, u, v, n, o, sub, quantity, decimal } = window.Fy1Force;
-  const {publish,text:thermalText,Q,M}=window.Fy1HeatMath;
+  const {publish,text:thermalText,Q,M,fitGraph}=window.Fy1HeatMath;
   const E=v('E'), c=v('c'), m=v('m'), P=v('P'), t=v('t'), T=v('T'), k=v('k');
   const dT=o('Δ')+T, times=o('·'), approx=o('≈');
   const K=u('K'), s=u('s'), cUnit=f(u('J'),u('kg')+times+K);
@@ -17,6 +17,7 @@
       <g fill="#173b48">${readings.map(([time,rise])=>`<circle cx="${x(time)}" cy="${y(rise)}" r="3.5"/>`).join('')}</g>
       <g id="report-markers"></g>
       ${points.map(([time,rise],index)=>`<circle data-graph-point="${index}" cx="${x(time)}" cy="${y(rise)}" r="13" fill="transparent" style="cursor:pointer"/>`).join('')}`});
+  fitGraph(example);
   example.svg=example.svg.replace('<mi>ΔT (K)</mi>',o('Δ')+v('T')+o('(')+u('K')+o(')'));
   const graphPanel=`<div id="report-model" class="panel thermal-model">
     ${example.svg}
