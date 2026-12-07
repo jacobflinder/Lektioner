@@ -199,8 +199,8 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
   await reset();
   ok(!await ext.evaluate(x=>x.open),'optional inquiry closes on reset');
   ok((await page.locator('#earth-angle').inputValue())==='60','optional returns to original 60°');
-  ok((await page.locator('#earth-vector-h-label').textContent())==='Bₕ →'&&
-     (await page.locator('#earth-vector-v-label').textContent())==='Bᵥ ↓',
+  ok((await page.locator('#earth-vector-h-label math').textContent()).replace(/\s/g,'')==='Bh→'&&
+     (await page.locator('#earth-vector-v-label math').textContent()).replace(/\s/g,'')==='Bv↓',
      'reset restores readable nonzero vector directions');
   ok(await slide().locator('.answer.open').count()===0,'ALL three solutions hidden after reset');
   // independent homework refs editable everywhere
