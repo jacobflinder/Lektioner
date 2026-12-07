@@ -1,9 +1,13 @@
 (() => {
   'use strict';
-  const { question, picture, eq, f, u, v, n, o, sub, p, quantity, decimal, socrative, publish } = window.Fy1Force;
+  const { question, picture, eq, f, u, v, n, o, sub, p, quantity, decimal, inline, socrative, publish } = window.Fy1Force;
   const pressure = v('p'), liquid = sub(pressure,'vätska'), total = sub(pressure,'tot'), p0 = sub(pressure,0);
   const F = v('F'), A = v('A'), rho = v('ρ'), g = v('g'), h = v('h');
   const pa = u('Pa'), kpa = u('kPa'), newton = u('N'), kgPerM3 = f(u('kg'),p(u('m'),n(3)));
+  const m2=p(u('cm'),n(2)), acceleration=f(u('m'),p(u('s'),n(2)));
+  const Q=(value,unit)=>inline(quantity(value,unit));
+  const M=expression=>inline(expression);
+  const label=(x,y,w,expression,align='left',size=16)=>`<foreignObject class="pressure-math-label" x="${x}" y="${y-size-2}" width="${w}" height="${size*1.65}" stroke="none"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#173b48;font:${size}px system-ui;text-align:${align};white-space:nowrap;line-height:1.15">${M(expression)}</div></foreignObject>`;
   const areaModel = `<div id="contact-model" class="panel chapter-model">
     <svg viewBox="0 0 402 190" role="img" aria-label="En vikt belastar en platta på skumgummi. Plattans kontaktyta kan ändras medan kraften är oförändrad.">
       <path d="M37 145H371" stroke="#69868e" stroke-width="2"/>
@@ -11,11 +15,11 @@
       <rect id="contact-plate" height="8" rx="3" fill="#ad531c"/>
       <rect id="contact-weight" x="176" width="50" height="35" rx="6" fill="#69868e"/>
       <path d="M201 28v30m-5-6 5 6 5-6" stroke="#173b48" stroke-width="2.5" fill="none"/>
-      <g fill="#173b48" font-size="16" font-family="system-ui"><text x="216" y="41">80 N</text><text x="42" y="175">Skumgummi</text></g>
+      <g fill="#173b48" font-size="16" font-family="system-ui">${label(216,41,95,quantity(80,newton))}<text x="42" y="175">Skumgummi</text></g>
     </svg>
     <label for="contact-area">Kontaktarea</label>
-    <select id="contact-area"><option value="20">20 cm²</option><option value="40">40 cm²</option><option value="80">80 cm²</option></select>
-    <button class="primary" type="button" aria-expanded="false">Visa trycket</button><output aria-live="polite"></output></div>`;
+    <select id="contact-area"><option value="20">20 kvadratcentimeter</option><option value="40">40 kvadratcentimeter</option><option value="80">80 kvadratcentimeter</option></select>
+    <span class="pressure-selected" aria-hidden="true"></span><button class="primary" type="button" aria-expanded="false">Visa trycket</button><output aria-live="polite"></output></div>`;
   const waterModel = `<div id="water-pressure" class="panel chapter-model">
     <svg viewBox="0 0 402 300" role="img" aria-label="Två kärl med olika form och samma vattennivå. Markörerna står på samma djup och tryckstaplarna har samma fasta skala.">
       <path d="M41 49H169V184H41Z M219 49H371L344 184H246Z" fill="#c7e4eb"/>
@@ -29,24 +33,24 @@
         <rect x="43" y="218" width="300" height="16" rx="3" fill="#e1ebee"/><rect x="43" y="240" width="300" height="16" rx="3" fill="#e1ebee"/>
         <rect id="pressure-surface-a" x="43" y="218" height="16" fill="#08788b"/><rect id="pressure-liquid-a" y="218" height="16" fill="#ad531c"/>
         <rect id="pressure-surface-b" x="43" y="240" height="16" fill="#08788b"/><rect id="pressure-liquid-b" y="240" height="16" fill="#ad531c"/>
-        <text x="43" y="273">0</text><text x="343" y="273" text-anchor="end">170 kPa</text>
+        ${label(43,273,40,n(0),'left',14)}${label(248,273,95,quantity(170,kpa),'right',14)}
         <rect x="43" y="280" width="12" height="12" fill="#08788b"/><text x="60" y="291">Lufttryck</text>
         <rect x="155" y="280" width="12" height="12" fill="#ad531c"/><text x="172" y="291">Vätsketryck</text>
       </g>
     </svg>
     <label for="pressure-depth">Djup i båda kärlen</label>
-    <select id="pressure-depth"><option value="1">1,0 m</option><option value="3">3,0 m</option><option value="6">6,0 m</option></select>
-    <button class="primary" type="button" aria-expanded="false">Kontrollera tryckvärdena</button><output aria-live="polite"></output></div>`;
+    <select id="pressure-depth"><option value="1">1,0 meter</option><option value="3">3,0 meter</option><option value="6">6,0 meter</option></select>
+    <span class="pressure-selected" aria-hidden="true"></span><button class="primary" type="button" aria-expanded="false">Kontrollera tryckvärdena</button><output aria-live="polite"></output></div>`;
   const column = picture(`<svg viewBox="0 0 402 194" role="img" aria-label="En vätskepelare med tvärsnittsarean A och höjden h. Dess tyngd verkar mot bottenytan.">
     <path d="M62 36H282V154H62Z" fill="#d3eaf0" stroke="#69868e" stroke-width="2"/>
     <path d="M134 36h76v117h-76Z" fill="#8fc5d1" stroke="#08788b" stroke-width="2" stroke-dasharray="5 4"/>
     <path d="M173 69v69m-5-6 5 6 5-6 M226 37v116m-5-7 5 7 5-7" stroke="#ad531c" stroke-width="2.5" fill="none"/>
-    <g fill="#173b48" font-size="17" font-family="system-ui"><text x="235" y="105">h</text><text x="150" y="178">A</text><text x="184" y="116">mg</text></g>
-  </svg>`, 'Tänk dig en vätskepelare ovanför ytan A.');
+    <g fill="#173b48" font-size="17" font-family="system-ui">${label(235,105,34,h)}${label(150,178,35,A)}${label(184,116,48,v('m')+g)}</g>
+  </svg>`, `Tänk dig en vätskepelare ovanför ytan ${M(A)}.`);
   const pistons = picture(`<svg viewBox="0 0 404 209" role="img" aria-label="Två kolvar i kommunicerande olja. Lilla kolvens area är 2 kvadratcentimeter och stora kolvens 400 kvadratcentimeter.">
     <path d="M57 94H106V149H211V94H361V175H57Z" fill="#c7e4eb" stroke="#69868e" stroke-width="3"/>
     <path d="M53 94h57 M208 94h157 M82 46v42m-5-6 5 6 5-6 M284 88V46m-5 6 5-6 5 6" fill="none" stroke="#08788b" stroke-width="3"/>
-    <g fill="#173b48" font-size="16" font-family="system-ui"><text x="51" y="35">80 N</text><text x="262" y="35">F₂</text><text x="48" y="204">2 cm²</text><text x="259" y="204">400 cm²</text></g>
+    <g fill="#173b48" font-size="16" font-family="system-ui">${label(51,35,90,quantity(80,newton))}${label(262,35,45,sub(F,2))}${label(48,198,100,quantity(2,m2))}${label(259,198,120,quantity(400,m2))}</g>
   </svg>`, 'Kolvarna ligger på samma nivå. Areorna anges i figuren.');
 
   function connect() {
@@ -58,7 +62,8 @@
       plate.setAttribute('x',x); plate.setAttribute('width',width); plate.setAttribute('y',y-8);
       area.querySelector('#contact-weight').setAttribute('y',y-43);
       area.querySelector('#contact-foam').setAttribute('d',`M37 99H${x-13}L${x} ${y}H${x+width}L${x+width+13} 99H371V145H37Z`);
-      area.querySelector('output').textContent=visible ? `Samma kraft på ${a} cm² ger ${decimal(800/a)} kPa.` : '';
+      area.querySelector('.pressure-selected').innerHTML=Q(a,m2);
+      area.querySelector('output').innerHTML=visible ? `Samma kraft på ${Q(a,m2)} ger ${Q(decimal(800/a),kpa)}.` : '';
     }
     function updateWater(selection,visible) {
       const d=Number(selection),y=49+21*d;
@@ -72,7 +77,8 @@
         liquid.setAttribute('width',9.82*d*scale);
       }
       water.querySelector('#pressure-bars').toggleAttribute('hidden',!(waterExplored||visible));
-      water.querySelector('output').textContent=visible ? `Samma i A och B. Vätsketryck ${decimal(9.82*d)} kPa. Totalt ${decimal(101.3+9.82*d)} kPa.` : '';
+      water.querySelector('.pressure-selected').innerHTML=Q(d.toFixed(1).replace('.',','),u('m'));
+      water.querySelector('output').innerHTML=visible ? `Samma i A och B. Vätsketryck ${Q(decimal(9.82*d),kpa)}. Totalt ${Q(decimal(101.3+9.82*d),kpa)}.` : '';
     }
     for (const [panel,update] of [[area,updateContact],[water,updateWater]]) {
       const select=panel.querySelector('select'), button=panel.querySelector('button'), label=button.textContent;
@@ -100,17 +106,17 @@
         body:`<p>Tryck är vinkelrät kraft per area. En pascal är en newton per kvadratmeter.</p>${eq(pressure,f(F,A))}${question('Fördubbla kontaktytan med samma kraft. Förutsäg trycket och kontrollera sedan i figuren. Förklara också skillnaden mellan att vika ett papper och att dela det på mitten.')}`,side:areaModel,
         steps:['<p>Vikning halverar arean med samma tyngd. Trycket fördubblas. Om pappret delas och en halva används, halveras både tyngden och arean. Trycket blir oförändrat.</p>']},
       {title:'Härled trycket från en vätskepelare',label:'Fyll i kedjan',
-        body:`<p>Pelaren är <i>h</i> hög, har tvärsnittsarean <i>A</i> och består av vätska med densiteten ρ.</p>${question('Ersätt först kraften med pelarens tyngd. Använd sedan densiteten och volymen. Visa vilken faktor som förkortas.')}`,side:column,
+        body:`<p>Pelaren är ${M(h)} hög, har tvärsnittsarean ${M(A)} och består av vätska med densiteten ${M(rho)}.</p>${question('Ersätt först kraften med pelarens tyngd. Använd sedan densiteten och volymen. Visa vilken faktor som förkortas.')}`,side:column,
         steps:[`${eq(liquid,f(F,A),f(v('m')+g,A))}${eq(v('m'),rho+v('V'),rho+A+h)}${eq(liquid,f(rho+A+h+g,A),rho+g+h)}`]},
       {title:'Hur mycket trycker vattnet på tre meters djup?',label:'Elevernas tur · uppgift 611',
-        body:`<p>Sötvatten har densiteten 1 000 kg/m³. Använd <i>g</i> = 9,82 m/s². Lufttrycket vid ytan är 101,3 kPa i modellen.</p>${eq(total,p0+o('+')+rho+g+h)}${question('Ställ in 3,0 m. Beräkna vätsketrycket och sedan totaltrycket. Förutsäg om kärlens form påverkar något när djupet är lika.')}`,side:waterModel,
+        body:`<p>Sötvatten har densiteten ${Q('1 000',kgPerM3)}. Använd ${M(g+o('=')+quantity('9,82',acceleration))}. Lufttrycket vid ytan är ${Q('101,3',kpa)} i modellen.</p>${eq(total,p0+o('+')+rho+g+h)}${question(`Ställ in ${Q('3,0',u('m'))}. Beräkna vätsketrycket och sedan totaltrycket. Förutsäg om kärlens form påverkar något när djupet är lika.`)}`,side:waterModel,
         steps:[`${eq(liquid,rho+g+h)}${eq(liquid,quantity('29,46',kpa))}${eq(total,quantity('130,76',kpa))}`]},
       {title:'Stor kraft med hydraulik',label:'Genomarbetat originalexempel',
         body:`<p>En tryckökning i instängd vätska fortplantas åt alla håll. Kolvarna är på samma höjd. Försumma friktionen.</p>${eq(f(sub(F,1),sub(A,1)),f(sub(F,2),sub(A,2)))}${question('Vilken kolv får störst kraft? Utgå från areorna i figuren och lös ut kraften på den stora kolven.')}`,side:pistons,
         steps:[`${eq(sub(F,2),sub(F,1)+f(sub(A,2),sub(A,1)))}${eq(sub(F,2),quantity(80,newton)+f(n(400),n(2)),quantity(16,u('kN')))}<p>Stora kolven går kortare väg i den ideala modellen.</p>`]},
       {title:'Mät tryckskillnaden mellan bord och golv',label:'Barometerdemo',
-        body:`<p>Öppna tryckmätningen i phyphox på en enhet med barometer. Mät vid bordet och på golvet, och mät också höjdskillnaden. Originalets värden var 100 951 Pa och 100 970 Pa vid 0,91 m höjdskillnad.</p>${question('Vilket värde hör till golvet? Beräkna densiteten från tryckskillnaden. Hur skulle fler mätpunkter göra jämförelsen säkrare?')}`,
-        steps:[`${eq(rho,f(o('Δ')+pressure,g+h))}${eq(rho,f(n(19),n('9,82')+o('·')+n('0,91'))+kgPerM3)}${eq(rho+o('≈')+quantity('2,1',kgPerM3))}<p>Med flera punkter kan du rita trycket mot djupet räknat nedåt. Lutningen blir ρg om densiteten är nästan konstant. Över stora höjdskillnader varierar luftens densitet.</p>`]},
+        body:`<p>Öppna tryckmätningen i phyphox på en enhet med barometer. Mät vid bordet och på golvet, och mät också höjdskillnaden. Originalets värden var ${Q('100 951',pa)} och ${Q('100 970',pa)} vid ${Q('0,91',u('m'))} höjdskillnad.</p>${question('Vilket värde hör till golvet? Beräkna densiteten från tryckskillnaden. Hur skulle fler mätpunkter göra jämförelsen säkrare?')}`,
+        steps:[`${eq(rho,f(o('Δ')+pressure,g+h))}${eq(rho,f(n(19),n('9,82')+o('·')+n('0,91'))+kgPerM3)}${eq(rho+o('≈')+quantity('2,1',kgPerM3))}<p>Med flera punkter kan du rita trycket mot djupet räknat nedåt. Lutningen blir ${M(rho+g)} om densiteten är nästan konstant. Över stora höjdskillnader varierar luftens densitet.</p>`]},
       {title:'Jämför vätsketryck och lufttryck',label:'Minitavlor',
         body:question('Rita trycket precis vid vattenytan och en bit ned. Ange vilket tryck en mätare som nollställts vid ytan visar där nere. Jämför med en mätare som visar totalt tryck.'),
         steps:['<p>Den nollställda mätaren visar tryckökningen från vätskan. Den absoluta mätaren visar den ökningen plus lufttrycket vid ytan.</p>']},
