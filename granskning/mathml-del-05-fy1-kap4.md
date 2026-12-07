@@ -13,6 +13,8 @@ Lärarbeslut 2026-12-07: gör del 5 medan del 3:s livekontroll körs; gå däref
 | Vagn och vikt | Systemets massindex, fulla accelerationskedjan, mätvärden, tabell, dynamisk lutning. Kodändrad. |
 | PhET | Kraftlagen, accelerationsbråk, tabell och friktionsmodellens meddelanden. Kodändrad. |
 | Extra övning kraftkapitlet | Resultant, systemmassa, acceleration och snörkraft, dynamiska värden. Kodändrad. |
-| Extra övning Newtons lagar, Hookes lag och gravitationslagen, Lutande plan, Kraftmoment och tyngdpunkt | Inventerade, rättning återstår. |
+| Hookes lag och gravitationslagen | Formler, exponenter, bråk, dynamiska fjädervärden, avstånd och gravitationskvot. Korrigerad grafetikett Δl (cm) i stället för t (s) efter del 4:s gemensamma grafändring. Kodändrad. |
+| Lutande plan | Komposanter, trigonometriska bråk, friktionstal, fulla lösningskedjor och modellfeedback. Kodändrad. |
+| Extra övning Newtons lagar, Kraftmoment och tyngdpunkt | Inventerade, rättning återstår. |
 
 Befintliga matematiska värden, lösningssteg och metoder bevarade. Utökad QA i lesson-visa-fysik.cjs för renderade semantiska noder, tänketid och layout i fyra visningsbredder, skärmdumpar med öppnade steg. Återstående SVG, inline, reglage, tabeller, lärarstöd, visuell kontroll och faktisk publicering återstår; inga lektioner slutgodkända.

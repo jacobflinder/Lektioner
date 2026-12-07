@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const { question, picture, diagram, decimal, publish } = window.Fy1Force;
+  const { question, picture, diagram, decimal, publish, inline, quantity, u, v, sub, o } = window.Fy1Force;
+  const forceValue = value => inline(quantity(decimal(value),u('N')));
 
   function plank(height, lengthMeters, mass, label) {
     const length = 252, rise = height / lengthMeters * length, run = Math.sqrt(length ** 2 - rise ** 2);
@@ -73,7 +74,7 @@
       arrows.across.toggleAttribute('hidden',!shown);
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
-      output.textContent = shown ? `Av en tyngdkraft på 10 N verkar ${decimal(10*sine)} N längs planet och ${decimal(10*cosine)} N vinkelrätt in mot planet. Vid kontakt utan acceleration i y-led är Fₙ = ${decimal(10*cosine)} N.` : '';
+      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
     }
 
     select.addEventListener('change',()=>{shown=false;update();});
@@ -105,20 +106,20 @@
       {
         text:'Rita kraftfiguren och dela upp tyngdkraften längs och vinkelrätt mot planet.',
         exercises:'466, 468–469 och 471–474.',
-        check:'Hur riktas normalkraften när planet lutar? Varför används mg cos α för tyngdkraftens vinkelräta komposant?',
-        answer:'<p>Normalkraften är vinkelrät ut från planet. Komposanten in mot planet är den närliggande kateten till vinkeln α i tyngdkraftens komposanttriangel och blir mg cos α.</p>'
+        check:'Hur riktas normalkraften när planet lutar? Varför används <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math> för tyngdkraftens vinkelräta komposant?',
+        answer:'<p>Normalkraften är vinkelrät ut från planet. Komposanten in mot planet är den närliggande kateten till vinkeln α i tyngdkraftens komposanttriangel och blir <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math>.</p>'
       },
       {
         text:'Bestämma statisk friktion eller glidfriktion med tröghetslagen.',
         exercises:'467, 469, 472 och 474–475.',
         check:'En kloss glider nerför ett plan med konstant hastighet. Vilken kraft balanserar tyngdkraftens komposant längs planet?',
-        answer:'<p>Glidfriktionen verkar uppför planet och har samma belopp som mg sin α.</p>'
+        answer:'<p>Glidfriktionen verkar uppför planet och har samma belopp som <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math>.</p>'
       },
       {
         text:'Använda kraftlagen för att bestämma resultant eller acceleration längs planet.',
         exercises:'468 och 470–473 samt 475 b.',
         check:'Längs planet verkar 8 N utför och 3 N uppför. Massan är 2,0 kg. Vilken acceleration får föremålet?',
-        answer:'<p>Med utför som plus blir resultanten 8 − 3 = 5 N. Accelerationen är 5 N / 2,0 kg = 2,5 m/s² utför.</p>'
+        answer:'<p>Med utför som plus blir resultanten <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>5</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>. Accelerationen är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mn>5</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow><mrow><mn>2,0</mn><mspace width=".24em"></mspace><mi mathvariant="normal">kg</mi></mrow></mfrac><mo>=</mo><mn>2,5</mn><mspace width=".24em"></mspace><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math> utför.</p>'
       }
     ],
     start:{
@@ -130,7 +131,7 @@
       {
         title:'Dela upp tyngdkraften',
         label:'Förutsäg och pröva',
-        body:`<p>F<sub>x</sub> = mg sin α längs planet. F<sub>y</sub> = mg cos α in mot planet.</p>
+        body:`<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math> längs planet. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math> in mot planet.</p>
           ${question('Välj 30°. Beräkna båda komposanterna för en tyngdkraft på 10 N. Öka sedan vinkeln. Vilken komposant växer? Följ de streckade linjerna i figuren.')}`,
         side:model
       },
@@ -139,8 +140,8 @@
         label:'Tänk, jämför, dela',
         side: "<div class=\"panel chapter-model\" id=\"incline-friction-model\"><svg id=\"incline-friction-svg\" viewBox=\"0 0 396 158\" role=\"img\" aria-label=\"Kraftkomposant utför och friktion uppför längs planet, uträtad koordinataxel\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 88L372 88\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"167\" y=\"52\" width=\"62\" height=\"35\" rx=\"3\" fill=\"#dcecf0\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M198 69L298 69 M291.0574465625788 72.9750411027499L298 69L291.0574465625788 65.0249588972501\" stroke=\"#08788b\" stroke-width=\"3\" fill=\"none\"/><text x=\"256\" y=\"51\" text-anchor=\"middle\">Fₓ = 5 N</text><path id=\"incline-ff-arrow\" stroke=\"#ad531c\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-ff-label\" x=\"85\" y=\"51\" text-anchor=\"middle\"></text><path d=\"M245 22L315 22 M308.0574465625788 25.975041102749895L315 22L308.0574465625788 18.024958897250105\" stroke=\"#173b48\" stroke-width=\"3\" fill=\"none\"/><text x=\"235\" y=\"16\" font-size=\"13\">v utför</text><g id=\"incline-result-group\" hidden><path id=\"incline-result-arrow\" stroke=\"#314b88\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-result-label\" x=\"198\" y=\"148\" text-anchor=\"middle\"></text></g><text x=\"198\" y=\"109\" text-anchor=\"middle\" font-size=\"12\">Axeln längs planet · utför är positivt</text></g></svg><label for=\"incline-friction-choice\">Glidfriktion i exemplet</label><select id=\"incline-friction-choice\"><option value=\"3\">3 N</option><option value=\"5\">5 N</option><option value=\"7\">7 N</option></select><button class=\"primary\" type=\"button\" aria-expanded=\"false\">Visa resultanten</button><output aria-live=\"polite\"></output></div>",
         body:`<p>För en kloss som redan glider nedåt verkar friktionen uppåt. Välj positiv riktning utför.</p>
-          ${question('Förutsäg vad som händer med farten i tre lägen. Friktionen är mindre än, lika stor som eller större än mg sin α. Motivera med tecknet på kraftresultanten.')}`,
-        steps:['<p>F<sub>res</sub> = mg sin α − F<sub>fr</sub>. Positiv resultant ger ökande fart utför. Noll ger konstant hastighet. Negativ resultant bromsar klossen. En kloss som från början står still kan bli kvar med hjälp av vilofriktion.</p>']
+          ${question('Förutsäg vad som händer med farten i tre lägen. Friktionen är mindre än, lika stor som eller större än <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math>. Motivera med tecknet på kraftresultanten.')}`,
+        steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi><mo>−</mo><msub><mi>F</mi><mtext>fr</mtext></msub></mrow></math>. Positiv resultant ger ökande fart utför. Noll ger konstant hastighet. Negativ resultant bromsar klossen. En kloss som från början står still kan bli kvar med hjälp av vilofriktion.</p>']
       },
       {
         title:'En planka som höjs 0,50 m',
@@ -148,7 +149,7 @@
         body:`<p>Klossen ligger stilla. Utgå från måtten i figuren och rita kraftpilarna.</p>
           ${question('Beräkna sin α. Ange sedan vilket kraftbelopp som är lika stort som friktionen före insättning av tal.')}`,
         side:plank(.5,2,'200 g','0,50'),
-        steps:['<p>sin α = 0,50/2,0 = 0,25.</p><p>Eftersom klossen står stilla ger Newtons första lag F<sub>fr</sub> = F<sub>x</sub>.</p><p>F<sub>fr</sub> = mg sin α = 0,200 · 9,82 · 0,25 N ≈ 0,49 N uppför planet.</p>']
+        steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>0,50</mn></mrow><mrow><mn>2,0</mn></mrow></mfrac><mo>=</mo><mn>0,25</mn></mrow></math>.</p><p>Eftersom klossen står stilla ger Newtons första lag <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>fr</mtext></msub><mo>=</mo><msub><mi>F</mi><mtext>x</mtext></msub></mrow></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>fr</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>=</mo><mn>0,200</mn><mo>·</mo><mn>9,82</mn><mo>·</mo><mn>0,25</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>≈</mo><mn>0,49</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> uppför planet.</p>']
       },
       {
         title:'Klossen glider med konstant fart',
@@ -156,21 +157,21 @@
         body:`<p>Klossen glider ned med konstant fart. Beräkna vinkeln med måtten i figuren.</p>
           ${question('Rita friktion, normalkraft och tyngdkraft. Beräkna μ från de två komposanterna och kontrollera vilka faktorer som förkortas bort.')}`,
         side:plank(.7,2,'200 g','0,70'),
-        steps:['<p>sin α = 0,70/2,0 = 0,35, alltså α ≈ 20,5°.</p><p>F<sub>fr</sub> = mg sin α och F<sub>N</sub> = mg cos α.</p><p>F<sub>fr</sub> = μF<sub>N</sub> ger μ = F<sub>fr</sub>/F<sub>N</sub> = (mg sin α)/(mg cos α) = tan α ≈ 0,37.</p>']
+        steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>0,70</mn></mrow><mrow><mn>2,0</mn></mrow></mfrac><mo>=</mo><mn>0,35</mn></mrow></math>, alltså <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>α</mi><mo>≈</mo><mn>20,5</mn><mo>°</mo></mrow></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>fr</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>N</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>fr</mtext></msub><mo>=</mo><mi>μ</mi><msub><mi>F</mi><mtext>N</mtext></msub></mrow></math> ger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>μ</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mtext>fr</mtext></msub></mrow><mrow><msub><mi>F</mi><mtext>N</mtext></msub></mrow></mfrac></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></mfrac></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>=</mo><mi mathvariant="normal">tan</mi><mi>α</mi><mo>≈</mo><mn>0,37</mn></mrow></math>.</p>']
       },
       {
         title:'Skjut en låda uppför rampen',
         label:'Genomarbetat exempel 4.33',
-        body:`<p>Lådan skjuts parallellt med rampen, med konstant fart. Glidfriktionstalet är μ = 0,26.</p>
+        body:`<p>Lådan skjuts parallellt med rampen, med konstant fart. Glidfriktionstalet är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>μ</mi><mo>=</mo><mn>0,26</mn></mrow></math>.</p>
           ${question('Beräkna vinkeln först. Vilka två krafter längs rampen pekar utför nu och hur stor kraft behövs uppför?')}`,
         side:plank(1,4,'120 kg','1,0'),
-        steps:['<p>sin α = 1,0/4,0 = 0,25, så α ≈ 14,5°.</p><p>Tyngdkraftens komposant och glidfriktionen pekar båda utför. F<sub>skjut</sub> = mg sin α + μmg cos α.</p><p>F<sub>skjut</sub> ≈ (120 · 9,82 · sin 14,5° + 0,26 · 120 · 9,82 · cos 14,5°) N ≈ 590 N.</p>']
+        steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1,0</mn></mrow><mrow><mn>4,0</mn></mrow></mfrac><mo>=</mo><mn>0,25</mn></mrow></math>, så <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>α</mi><mo>≈</mo><mn>14,5</mn><mo>°</mo></mrow></math>.</p><p>Tyngdkraftens komposant och glidfriktionen pekar båda utför. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>skjut</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi><mo>+</mo><mi>μ</mi><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>skjut</mtext></msub><mo>≈</mo><mo>(</mo><mn>120</mn><mo>·</mo><mn>9,82</mn><mo>·</mo><mi mathvariant="normal">sin</mi><mn>14,5</mn><mo>°</mo><mo>+</mo><mn>0,26</mn><mo>·</mo><mn>120</mn><mo>·</mo><mn>9,82</mn><mo>·</mo><mi mathvariant="normal">cos</mi><mn>14,5</mn><mo>°</mo><mo>)</mo><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>≈</mo><mn>590</mn><mspace width=".24em"></mspace><mi mathvariant="normal">N</mi></mrow></math>.</p>']
       }
     ],
     book:{
       exercisePages:'s. 135',
       body:'<p>Läs s. 131–135 och gör <strong>alla uppgifter 466–475</strong> på s. 135. Börja med att markera x längs planet och y vinkelrätt mot det. Rita krafter, ange glidriktningen och välj tecken innan du räknar. Gör klart resten hemma.</p>',
-      summary:[[2,'F<sub>x</sub> = mg sin α och F<sub>y</sub> = mg cos α.'],[3,'Resultanten längs planet avgör hur hastigheten ändras.'],[5,'Vid konstant fart utför, med enbart tyngd, normalkraft och friktion, är μ = tan α.']]
+      summary:[[2,'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math>.'],[3,'Resultanten längs planet avgör hur hastigheten ändras.'],[5,'Vid konstant fart utför, med enbart tyngd, normalkraft och friktion, är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>μ</mi><mo>=</mo><mi mathvariant="normal">tan</mi><mi>α</mi></mrow></math>.']]
     },
     connect
   });

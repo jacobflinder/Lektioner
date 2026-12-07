@@ -13,13 +13,13 @@ lesson({
     await select.selectOption('30');
     await show.click();
     assert(await along.isVisible());
-    assert.match(await model.locator('output').innerText(),/5 N längs planet.*8,66 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['10N','5N','8,66N','Fn=8,66N']);
     const cartLine = await model.locator('#incline-edge').getAttribute('d');
     await select.selectOption('45');
     assert(await along.isHidden());
     await show.click();
     assert.notEqual(await model.locator('#incline-edge').getAttribute('d'),cartLine);
-    assert.match(await model.locator('output').innerText(),/7,07 N längs planet.*7,07 N/);
+    assert.deepEqual(await model.locator('output math').allTextContents(),['10N','7,07N','7,07N','Fn=7,07N']);
     const vector = async arrow => {
       const line=arrow.locator('line');
       return line.evaluate(el=>['x','y'].map(axis=>Number(el.getAttribute(axis+'2'))-Number(el.getAttribute(axis+'1'))));
@@ -33,12 +33,12 @@ lesson({
     assert(await across.isHidden());
     await go(4);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/0,25.*0,49 N/s);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('0,25')&&m.querySelector('mfrac'))&&nodes.some(m=>m.textContent.includes('0,49N'))));
     await go(5);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/20,5°.*tan α.*0,37/s);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('20,5°'))&&nodes.some(m=>m.textContent.includes('tanα≈0,37'))));
     await go(6);
     await page.locator('#step').click();
-    assert.match(await slide.locator('.step.open').innerText(),/590 N/);
+    assert(await slide.locator('.step.open math').evaluateAll(nodes=>nodes.some(m=>m.textContent.includes('590N'))));
   }
 });
