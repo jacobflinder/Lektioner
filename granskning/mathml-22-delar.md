@@ -12,8 +12,8 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
 | 1 | Fy2 | kapitel-4 | 16 | 16/16 typografikontrollerade; 13 rättade och publicerade, 3 utan matematik; Chromium/live gröna |
-| 2 | Fy2 | kapitel-3 | 11 | 6/11 mergade och livekontrollerade (#433, #435–439); återstående fem delrättade i #440–442, QA/slutbilder/efterkontroll kvar |
-| 3 | Fy1 | kapitel-2 | 4 | Ej påbörjad rättning |
+| 2 | Fy2 | kapitel-3 | 11 | 11/11 bearbetade, mergade och livekontrollerade; #443 kompletterad, QA/live gröna; restinventering SVG-etiketter kvar, ej slutgodkänd |
+| 3 | Fy1 | kapitel-2 | 4 | 4/4 kodbearbetade; samlad arbetsgren #422/#444–446; ej mergad, QA och slutkontroll kvar |
 | 4 | Fy1 | kapitel-3 | 6 | Ej påbörjad rättning |
 | 5 | Fy1 | kapitel-4 | 13 | Ej påbörjad rättning |
 | 6 | Fy1 | kapitel-5 | 13 | Ej påbörjad rättning |
@@ -55,3 +55,6 @@ Del 1: #425, #427–432 är mergade, alla relevanta Chromium-QA och senaste live
 Del 2: #433 och #435 mergade, live 47754263631 godkänd för båda. Postmerge kapitel-QA 47754263943 pågår. #436 aktiv (head c3c9d7372fd5e2f783dceda23f41fa5bb7a6d72f, PR-QA 47754599932); se deljournal för återstående arbete. För visuell kontroll: hämta Actions-artefakten med GitHub-anslutningens download_workflow_artifact; ZIP-filen monteras i /mnt/data. Läs PNG-filerna med container/PIL, visa och inspektera skärmdumparna direkt. Stanna inte vid konstaterandet att arkivet finns. Arbeta på andra oberoende lektioner medan CI pågår.
 
 2026-12-07 senare: #436 och #437 mergade och live 47757323310 godkänd för båda, postmerge 47757323117 pågår. #438 head 0cb4de845ba3a375d44056add31131e7b1854307, ny CI. Läs deljournalen för kvarvarande inline-/WebKit- och visuell kontroll. Del 2 inte slutgodkänd.
+
+## Aktuell överlämning – Fy1 kapitel 2
+Se [del 3](mathml-del-03-fy1-kap2.md). Arbetsgren qa/mathml-fy1-kap2-samlad samlar fyra öppna PR:er. Kontrollera #426 för senaste status. Inte publicerat.

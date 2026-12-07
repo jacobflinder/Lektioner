@@ -16,7 +16,7 @@ lesson({
     assert.match(await slide.innerText(), /Längd.*Tid.*Massa.*Temperatur/s);
     assert.match(await slide.innerText(), /Upprepa en mätning/);
     await go(4);
-    assert.match(await slide.innerText(), /8,5 cm.*600 s.*200 g.*7 °C/s);
+    assert.deepEqual((await slide.locator('table math').allTextContents()).map(x=>x.replace(/\s/g,'')),['s=8,5cm','t=600s','m=200g','T=7°C']);
     await go(5);
     assert.match(await slide.innerText(), /Planera.*Genomför.*Analysera.*Presentera/s);
   }

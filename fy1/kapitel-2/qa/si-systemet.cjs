@@ -72,20 +72,20 @@ async function checkLesson(browser, viewport) {
     await assertFits(page, 3);
     await screenshot(page, viewport.width, 'prefixreferens');
     await go(4);
-    assert.equal(await active.getByText('Ljuset hinner 30 km.').isVisible(), false);
+    assert.equal(await active.getByText(/Ljuset hinner/).isVisible(), false);
     await page.locator('#step').click();
     assert.equal(await active.locator('.step.open math').count(), 2);
     await page.locator('#step').click();
-    assert.equal(await active.locator('.step.open math').count(), 8);
+    assert.equal(await active.locator('.step.open math[display="block"]').count(), 8);
     assert.match(await active.locator('.step.open').last().innerText(), /30 000.*30\s*km/s);
 
     await go(8);
     const example = active.locator('#dimension-model');
     assert.equal(await example.locator('output').innerText(), '');
     for (const [mode, expected, minHeight, maxHeight] of [
-      ['length', /10 cm$/, 19, 21],
-      ['area', /100 cm²$/, 107, 109],
-      ['volume', /1 000 cm³$/, 113, 115]
+      ['length', '1dm=10cm', 19, 21],
+      ['area', '1dm2=10cm·10cm=100cm2', 107, 109],
+      ['volume', '1dm3=10cm·10cm·10cm=1000cm3', 113, 115]
     ]) {
       const button = example.locator('[data-shape="' + mode + '"]');
       if (viewport.width < 800) await button.tap();
@@ -101,7 +101,10 @@ async function checkLesson(browser, viewport) {
       const show = example.getByRole('button', { name: 'Visa omvandlingen' });
       await show.focus();
       await page.keyboard.press('Enter');
-      assert.match(await example.locator('output').innerText(), expected);
+      assert.equal(await example.locator('output math').count(),1);
+      assert.equal((await example.locator('output math').textContent()).replace(/\s/g,''),expected);
+      assert.equal(await example.locator('svg foreignObject math').count(),1);
+      assert.equal(await example.locator('[data-given] math').count(),1);
       await assertFits(page, 8);
       await screenshot(page, viewport.width, 'modell-' + mode);
     }
