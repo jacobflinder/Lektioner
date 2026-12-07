@@ -100,7 +100,8 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
         }
       }
       if(!checkedLink){
-        const link=slide(page).locator('a[href]:visible').first();
+        const lessonLink=slide(page).locator('a[href]:visible').first();
+        const link=await lessonLink.count()?lessonLink:path.startsWith('ma4/')?page.locator('.lesson-header a[href]:visible').first():lessonLink;
         if(await link.count()){
           const handle=await link.elementHandle();
           const href=await handle.getAttribute('href');
