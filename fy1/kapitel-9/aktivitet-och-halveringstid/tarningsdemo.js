@@ -16,14 +16,14 @@
   function row(number, actual, expected){
     const tr=document.createElement('tr');
     for(const value of [number,actual,expected]){
-      const cell=document.createElement('td');cell.textContent=String(value);tr.appendChild(cell);
+      const cell=document.createElement('td');cell.innerHTML='<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+String(value)+'</mn></math>';tr.appendChild(cell);
     }
     history.appendChild(tr);
   }
   function drawGraph(){
     const plot=document.getElementById('dice-plot');if(!plot)return;
     const max=Math.max(10,Math.ceil(round/10)*10),X=n=>35+300*n/max,Y=n=>180-150*n/20;
-    const make=(tag,attrs,text)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;plot.append(el);};
+    const make=(tag,attrs,text)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;plot.append(el);if(tag==='text'&&typeof text==='number'){const fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');for(const [k,v] of Object.entries({x:Number(attrs.x)-(attrs['text-anchor']==='end'?27:14),y:Number(attrs.y)-13,width:28,height:18}))fo.setAttribute(k,String(v));const div=document.createElementNS('http://www.w3.org/1999/xhtml','div');div.style.cssText='font:11px system-ui;color:#244e5e;text-align:center';div.innerHTML='<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+text+'</mn></math>';fo.append(div);el.replaceWith(fo);}};
     plot.replaceChildren();
     make('path',{d:'M35 30V180H335',stroke:'#42636f',fill:'none'});
     make('text',{x:35,y:18,'font-size':12,fill:'#244e5e'},'Antal kvar');
@@ -43,8 +43,8 @@
       tiles.appendChild(el);
     });
     const alive=dice.filter(d=>d.alive).length;
-    roundLabel.textContent='Omgång '+round;
-    status.innerHTML='Kvar: <span class="result-value">'+alive+' av 20</span> · Förväntat efter '+round+' omgångar: '+(20*Math.pow(.5,round)).toLocaleString('sv-SE',{maximumFractionDigits:2})+'.';
+    const numberMath=v=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>'+v+'</mn></math>';roundLabel.innerHTML='Omgång '+numberMath(round);
+    status.innerHTML='Kvar: <span class="result-value">'+numberMath(alive)+' av '+numberMath(20)+'</span> · Förväntat efter '+numberMath(round)+' omgångar: '+numberMath((20*Math.pow(.5,round)).toLocaleString('sv-SE',{maximumFractionDigits:2}))+'.';
     tiles.setAttribute('aria-label',alive+' av 20 tärningar kvar efter '+round+' omgångar');
     rollButton.disabled=alive===0||round>=30;
   }

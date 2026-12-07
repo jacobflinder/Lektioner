@@ -110,11 +110,15 @@ console.log('Statisk innehålls-, ordnings- och strukturkontroll: OK');
 
       await page.selectOption('#jump', '2');
       await page.locator('[data-particle="neutron"]').click();
-      assert.match(await page.locator('#particle-result').innerText(), /Neutron: udd/);
+      assert.match(await page.locator('#particle-result strong').textContent(), /Neutron:/);
+      assert.deepEqual(await page.locator('#particle-result strong math mi').allTextContents(), ['u','d','d'], 'Neutronens valenskvarkar i återkopplingen');
       assert.deepEqual(await page.locator('[data-quark-fill]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('fill'))),['#0a7c93','#b46b42','#b46b42'],'quark colors follow type');
       assert.deepEqual(await page.locator('[id^="quark-"]').allTextContents(), ['u', 'd', 'd'], 'Neutronens valenskvarkar');
+      assert.equal(await page.locator('foreignObject[id^="quark-"] math mi').count(),3,'Alla tre dynamiska kvarksymboler i MathML');
+      assert.ok(await page.locator('foreignObject[id^="quark-"] math').evaluateAll(nodes=>nodes.every(m=>m.namespaceURI==='http://www.w3.org/1998/Math/MathML'&&m.getBoundingClientRect().width>0)),'Synliga MathML-symboler i partikelfiguren');
       await page.locator('[data-particle="proton"]').click();
-      assert.match(await page.locator('#particle-result').innerText(), /Proton: uud/);
+      assert.match(await page.locator('#particle-result strong').textContent(), /Proton:/);
+      assert.deepEqual(await page.locator('#particle-result strong math mi').allTextContents(), ['u','u','d'], 'Protonens valenskvarkar i återkopplingen');
       assert.deepEqual(await page.locator('[data-quark-fill]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('fill'))),['#0a7c93','#0a7c93','#b46b42']);
       assert.deepEqual(await page.locator('[id^="quark-"]').allTextContents(), ['u', 'u', 'd'], 'Protonens valenskvarkar');
       await page.locator('#reset').click();

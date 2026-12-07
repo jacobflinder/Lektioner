@@ -1,0 +1,38 @@
+name: Fy1 kapitel 9 riktad MathML-QA
+on:
+  push:
+    paths:
+      - "fy1/kapitel-9/**"
+      - ".github/workflows/fy1-kapitel-9-mathml-qa.yml"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chapter-9:
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [standardmodellen, elektromagnetisk-stralning, isotoper-och-nuklider, karnreaktioner, aktivitet-och-halveringstid, stralning-moter-materia, straldoser, fusion-medicinska]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/fy1-ch9.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/fy1/kapitel-9/ >/dev/null && break; sleep 1; done
+      - run: node fy1/kapitel-9/qa/${{ matrix.slug }}-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-kapitel-9-mathml-${{ matrix.slug }}
+          path: fy1-qa-screenshots/
+          retention-days: 14

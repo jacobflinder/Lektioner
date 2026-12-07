@@ -79,3 +79,5 @@
 
 /* Keep the graph adjacent to the dice, rather than beneath the growing history. */
 @media(min-width:1180px){#bild-2 .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:18px}#bild-2 .dice-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px 12px;align-items:start;margin:0;padding:12px}#bild-2 .dice-panel h2,#bild-2 .dice-actions{grid-column:1/-1;margin:0}#bild-2 .dice-tiles{grid-column:1;grid-row:3;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0}#bild-2 .dice-status{grid-column:1;grid-row:4;margin:0}#bild-2 .dice-table{grid-column:1;grid-row:5}#bild-2 #dice-graph{grid-column:2;grid-row:3/6;max-width:none;margin:0}#bild-2 .dice-panel>.small-context{grid-column:1/-1;margin:0}#bild-2 .dice-table th,#bild-2 .dice-table td{padding:4px 3px}}
+
+.equation math{font-size:inherit;max-width:100%;margin:0 auto}.figure foreignObject math{font-size:15px}.equation{white-space:normal}

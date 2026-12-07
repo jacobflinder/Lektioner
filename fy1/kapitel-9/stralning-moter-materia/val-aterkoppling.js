@@ -8,6 +8,7 @@ for(const section of document.querySelectorAll('.slide')){
  const index=Number(section.id.replace('bild-',''))-1;
  const def=lesson.data.pages[index]?.quiz;if(!def)continue;
  const choices=[...quizEl.querySelectorAll('button[data-choice]')];
+ const prompt=quizEl.querySelector(':scope > b');if(prompt&&def.mathPrompt)prompt.innerHTML=def.mathPrompt;
  const toggle=quizEl.querySelector('button.feedback-toggle');
  const feedback=quizEl.querySelector('p.feedback');
  if(!toggle||!feedback||choices.length!==def.options.length)continue;
@@ -16,7 +17,7 @@ for(const section of document.querySelectorAll('.slide')){
  const explain=()=>{
    const i=selectedIndex();
    if(i<0||!visible())return;
-   if(def.explanations?.[i])feedback.textContent=def.explanations[i];
+   if(def.mathExplanations?.[i])feedback.innerHTML=def.mathExplanations[i]; else if(def.explanations?.[i])feedback.textContent=def.explanations[i];
  };
  const lock=()=>{toggle.disabled=true;toggle.textContent='Välj svar först';};
  choices.forEach(b=>b.addEventListener('click',()=>{

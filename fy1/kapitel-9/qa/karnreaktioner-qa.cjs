@@ -47,17 +47,17 @@ assert.ok(bodies[4].includes('Radium-226')&&bodies[4].includes('exciterat radon-
 assert.equal(data.pages[4].quiz.correct,2,'Student decides gamma emission after two-stage example, with delayed feedback');
 assert.ok(bodies[5].includes('Spontan fission'),'Spontaneous fission present');
 assert.ok(bodies[6].includes('Al')&&bodies[6].includes('P')&&data.pages[6].steps.length===3,'Balancing method with each intermediate step');
-assert.ok(bodies[7].includes('E')&&bodies[7].includes('Δm')&&bodies[7].includes('relativitetsteorin'),'Mass-energy relationship introduced before example');
+assert.ok(bodies[7].includes('E')&&bodies[7].includes('<mi>Δ</mi><mi>m</mi>')&&bodies[7].includes('relativitetsteorin'),'Mass-energy relationship introduced before example');
 assert.equal(data.pages[8].steps.length,6,'Full deuterium solution stages');
 const steps=data.pages[8].steps;
 assert.ok(steps[0].includes('1,007276')&&steps[0].includes('1,008665'),'Free nucleon masses');
 assert.ok(steps[1].includes('2,014102')&&steps[1].includes('0,00054858')&&steps[1].includes('2,01355342'),'Electron removed before nuclear mass');
 assert.ok(steps[2].includes('0,00238758'),'Mass defect correctly evaluated');
 assert.ok(steps[3].includes('1,66054')&&steps[3].includes('3,965'),'Convert u to kg');
-assert.ok(steps[4].includes('Δm')&&steps[4].includes('3,56'),'Convert to joules using c²');
+assert.ok(steps[4].includes('<mi>Δ</mi><mi>m</mi>')&&steps[4].includes('3,56'),'Convert to joules using c²');
 assert.ok(steps[5].includes('1,60218')&&steps[5].includes('2,22'),'Convert joules to MeV');
 assert.ok(steps[5].indexOf('931,49')>steps[5].indexOf('2,22'),'Shortcut only after SI method');
-assert.ok(bodies[9].includes('2m<sub>e</sub>')&&bodies[9].includes('Elektroninfångning'),'Electron bookkeeping for beta+');
+assert.ok(bodies[9].includes('<mn>2</mn><msub><mi>m</mi><mtext>e</mtext></msub>')&&bodies[9].includes('Elektroninfångning'),'Electron bookkeeping for beta+');
 assert.ok(bodies[10].includes('Bindningsenergi')&&bodies[10].includes('binding-svg'),'Binding per nucleon and new diagram');
 assert.ok(bodies[11].includes('238')&&bodies[11].includes('206'),'Original uranium to lead');
 const chain=data.pages[11].steps.join('');
@@ -104,8 +104,9 @@ console.log('Fy1 9.4 static source, number, three-goal and 70-minute checks: PAS
         await page.screenshot({path:path.join(output,vp.width+'-slide-'+String(i+1).padStart(2,'0')+'.png'),fullPage:true});
       }
       await page.selectOption('#jump','3');
-      await page.locator('[data-beta="plus"]').click();assert.equal(await page.locator('#beta-before-label').textContent(),'p');assert.equal(await page.locator('#beta-after-label').textContent(),'n');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁺');assert.equal(await page.locator('#beta-neutrino').textContent(),'νₑ');
-      await page.locator('[data-beta="minus"]').click();assert.equal(await page.locator('#beta-after-label').textContent(),'p');assert.equal(await page.locator('#beta-lepton').textContent(),'e⁻');
+      await page.locator('[data-beta="plus"]').click();assert.equal(await page.locator('#beta-before-label').textContent(),'p');assert.equal(await page.locator('#beta-after-label').textContent(),'n');assert.deepEqual(await page.locator('#beta-lepton math msup').allTextContents(),['e+']);assert.deepEqual(await page.locator('#beta-neutrino math msub').allTextContents(),['νe']);
+      await page.locator('[data-beta="minus"]').click();assert.equal(await page.locator('#beta-after-label').textContent(),'p');assert.deepEqual(await page.locator('#beta-lepton math msup').allTextContents(),['e−']);assert.deepEqual(await page.locator('#beta-neutrino math msub').allTextContents(),['ν¯e']);
+      const labels=page.locator('.beta-model foreignObject math');assert.equal(await labels.count(),4);assert.deepEqual(await labels.evaluateAll(nodes=>nodes.filter(m=>{const b=m.getBoundingClientRect(),f=m.closest('foreignObject').getBoundingClientRect();return b.width<=0||b.height<=0||b.left<f.left-1||b.right>f.right+1||b.top<f.top-1||b.bottom>f.bottom+1||m.namespaceURI!=='http://www.w3.org/1998/Math/MathML'}).map(m=>m.textContent)),[],'all four dynamic particle labels fit');
       await page.locator('#reset').click();assert.equal(await page.locator('[data-beta="minus"]').getAttribute('aria-pressed'),'true');
       await page.selectOption('#jump','8');
       for(let j=0;j<6;j++)await page.locator('#step').click();
