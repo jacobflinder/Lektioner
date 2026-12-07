@@ -26,6 +26,8 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
  const isGap=(r,n=15)=>r.length>1&&r.slice(1).every((v,i)=>v.top-r[i].bottom>=n);
  try{
   const response=await page.goto(url,{waitUntil:'networkidle',timeout:30000});
+  ok(await page.locator('[data-mathml-rest-label]').evaluateAll((nodes,expected)=>nodes.length===expected.length&&nodes.every((e,i)=>e.getAttribute('data-mathml-rest-label')===expected[i]&&e.querySelector('math')?.namespaceURI==='http://www.w3.org/1998/Math/MathML'&&(!expected[i].includes('Bᵥ')||e.querySelector('msub')?.textContent==='Bv')),["× = B in i bilden","Rita kraftpilen F själv","× = B in i bilden","Vertikalt plan • nedåtriktat Bᵥ","Horisontalplan • α ≠ i","Hela fältet B"]),'all newly corrected static labels are semantic MathML');
+  const restLabelGeometry=async()=>page.locator('.slide.active [data-mathml-rest-label]:visible').evaluateAll(nodes=>nodes.every(e=>{const s=e.ownerSVGElement.getBoundingClientRect(),r=e.getBoundingClientRect(),m=e.querySelector('math').getBoundingClientRect(),d=e.firstElementChild;return r.width>0&&r.height>0&&r.left>=s.left-1&&r.top>=s.top-1&&r.right<=s.right+1&&r.bottom<=s.bottom+1&&m.width>0&&m.height>0&&m.left>=r.left-1&&m.right<=r.right+1&&d.scrollWidth<=d.clientWidth+1&&d.scrollHeight<=e.height.baseVal.value+2}));
   ok(response?.status()===200,'HTTP 200 on current lesson');
   const names=['Inventera läxorna','Återkalla innan boken','Sammanhängande bokarbete','Utcheckning'];
   ok(await page.locator('#slides>section.slide').count()===4,'all 4 original web slides intact');
@@ -287,7 +289,13 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
     }
     await shot(v.name+'-'+String(n).padStart(2,'0'));
    }
-   await go(4);await reset();await step(3);
+   await go(4);await reset();
+   ok(await restLabelGeometry(),'question figure labels fit '+v.name);
+   await step(1);
+   ok(await restLabelGeometry(),'force feedback figure labels fit '+v.name);
+   await step(1);
+   ok(await restLabelGeometry(),'two planes figure labels fit '+v.name);
+   await step(1);
    const mathRows=await rect('.slide.active .answer.open:visible .physics-steps > div');
    ok(mathRows.length===(v.width<=850?5:3)&&mathRows.every(r=>r.width>30&&r.height>10),'active-stage mathematical statements actually legible '+v.name);
    if(v.width>850){
@@ -303,6 +311,7 @@ const fy2=(n,d=1)=>Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,max
    await shot(v.name+'-04-all-answers');
    await page.locator('#earth-extension summary').click();
    await set('earth-angle',90);
+   ok(await restLabelGeometry(),'extension field label fits '+v.name);
    await shot(v.name+'-04-voluntary-90deg');
   }
   ok(jsErrors.length===0,'zero browser JS errors '+jsErrors.join('; '));
