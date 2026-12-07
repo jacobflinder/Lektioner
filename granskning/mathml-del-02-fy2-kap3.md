@@ -4,14 +4,14 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 
 | Lektion | Status |
 |---|---|
-| elektriska-falt | #438 mergad `14b342df154b39afde73c7be307fdbab1c255aa2`; PR-QA godkänd, renderade bilder inspekterade; live 47761144544 pågår |
+| elektriska-falt | #438 mergad, PR-QA 47757556266, live 47761144544 och postmerge 47761144587 godkända |
 | magnetism | #436 mergad; CI 47756171248, slutbilder inspekterade, live 47757055015 och 47757323310 godkända |
 | raknestuga | #437 mergad; CI 47756454807, slutbilder inspekterade, live 47757323310 godkänd; avgränsad efterkontroll av resterande symboler kvar |
-| strom-ger-magnetfalt | #439 delrättad; dynamik-QA godkänd, komplettering head `233e117c9d6ad47301cb7fbd33fb5f94b3647358`; ny QA/visuell kontroll kvar |
-| spolar-och-solenoider | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
-| laddade-partiklar | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
-| jordens-magnetfalt | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
-| induktion | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
+| strom-ger-magnetfalt | #439 mergad `8cfacf5adc7fa4f2236ecf8a104e44eec586099a`; PR-QA, slutbilder, live 47762156178 och postmerge 47762156173 godkända |
+| spolar-och-solenoider | #440 dynamik-QA godkänd; komplettering head `45e1f6668372e15f76b3a677b673c704fd89b484`, CI 47763048467 pågår |
+| laddade-partiklar | #441 delrättad: 3 dynamiska värden, synkroniserad offlinelektion; head `8d0b64c0e32cac0c86a4566cfe51676721d2ac59`, CI 47762891186 pågår; figurer/inline/lärarstöd kvar |
+| jordens-magnetfalt | #441 delrättad: 3 dynamiska värden, synkroniserad offlinelektion; head `8d0b64c0e32cac0c86a4566cfe51676721d2ac59`, CI 47762891186 pågår; figurer/inline/lärarstöd kvar |
+| induktion | #441 delrättad: 11 dynamiska värden, synkroniserad offlinelektion; head `8d0b64c0e32cac0c86a4566cfe51676721d2ac59`, CI 47762891186 pågår; figurer/inline/lärarstöd kvar |
 | avslutning-elektromagnetism | #433 mergad, PR-QA godkänd, renderade mobil- och projektorvyer inspekterade, live godkänd |
 | raknestuga-kraft-jordfalt | #435 mergad, PR-QA godkänd, renderade mobil- och projektorvyer inspekterade, live godkänd |
 | demonstrationer-elektromagnetism | Inventering av HTML och JS återstår/fortsätt från tidigare statisk lista |
@@ -47,3 +47,10 @@ Baslinje: befintliga tidigare källgranskade lektioner, enligt uttryckligt lära
 - #438 head 0cb4de845ba3a375d44056add31131e7b1854307, CI 47757556266 godkänd. Artefakt 16033445377 nedladdad och faktiska 1920/390-vyer för bild 6 samt 1440-vyer bild 4 och 9 inspekterade; vektortriangeln, bråk, rötter och återkopplingen renderas. Mergad 14b342df154b39afde73c7be307fdbab1c255aa2. Live 47761144544 och postmerge kapitel-QA 47761144587 pågår. WebKit återstår; innehållsnotering i lärarstöd hanteras separat.
 - #439 första dynamikcommittens CI 47757588461 godkänd; artefakt 16033336191 hämtad. Faktiska projektorvyer 07, 09, 10 och mobilvy 10 inspekterade, inklusive referensindex, kvoter och fast skala. Ny commit 233e117c9d6ad47301cb7fbd33fb5f94b3647358: ytterligare åtta statiska SVG-etiketter, 36 MathML-uttryck i lärarstöd och kompletterade repetitionsfragment; kontroller av givna 8,0 A, 4,0 cm och 40 μT använder DOM-matematik. Ny QA och slutbilder återstår; kontrollera kvarvarande isolerade storhetsbeteckningar och råa inline-uttryck före slutstatus. Ingen ny originalgranskning.
 - Postmerge 47757323117 för #436 och #437 godkänd.
+
+## Fortsättning 2026-12-07 – sex mergade, fyra ytterligare under rättning
+- #438 live 47761144544 och postmerge 47761144587 godkända för 14b342df154b39afde73c7be307fdbab1c255aa2.
+- #439 head 233e117c9d6ad47301cb7fbd33fb5f94b3647358, PR-QA 47761285952 godkänd. Artefakt 16034396445 hämtad; öppnade projektor-/mobilvyer 07, 09, 10, 12, 13 inspekterade. Mergad 8cfacf5adc7fa4f2236ecf8a104e44eec586099a. Postmerge 47762156173 godkänd. Live 47762156178 föll först på HTTP 503 i Fy2 kap5 grupparbete, omkörning godkänd. Enskilda kvarvarande inline-symboler kontrolleras i efterkontrollen, WebKit i del 22.
+- #440 Spolar: 671ef2582071877432cdf3c84f8d080189e7818a rättar sex reglagevärden och dynamiska kalibrerade figurtexter, fysisk geometri och numerik oförändrade; CI 47762365681 godkänd. 45e1f6668372e15f76b3a677b673c704fd89b484 kompletterar 31 uttryck i lärarstödet, två B-index i figuren, permeabilitetsnotationen och repetitionsfragment. CI 47763048467 pågår. Slutbilder, kvarvarande inline och enhetsnotation kontrolleras före merge.
+- #441 tre atomära lektionscommits: jordfält 582ddde3f7e6ae19e3a6436342e743bb9d5aca98 (3 värden), induktion fd7f15c8dcfaeaffc5fc051245b055e3246bf46f (11), laddade partiklar 0da93848e9621e47ea372a86b020bc9b9a4349fc (3). Separata JS och identiska bundled index.html uppdaterade, regression för riktiga MathML-noder. Testfix för jordfält 8d0b64c0e32cac0c86a4566cfe51676721d2ac59, CI 47762891186 pågår. Fortsätt med dynamiska SVG, statiska uttryck, lärarstöd, repetition och visuell QA. Ändra inte gemensam physics.js utan kontroll av alla dess konsumenter och motsvarande offlinebundles.
+- Demonstrationer återstår, äldre öppna #88 rör fysik/geometri; typografiarbetet ska inte blint merga denna gamla gren. Ingen ny originalgranskning. Del 2 inte slutgodkänd.
