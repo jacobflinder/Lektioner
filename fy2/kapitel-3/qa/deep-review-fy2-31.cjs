@@ -138,7 +138,7 @@ fs.mkdirSync('fy2-qa-screenshots',{recursive:true});
   const tr=await page.request.get('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/lararstod.html');
   test(tr.status()===200,'teacher notes accessible');const teacher=await tr.text();
   for(const s of ['Magnetism_lektion_2.pdf','144–148','323, 324, 326, 330 och 331','Physics at School'])test(teacher.includes(s),'teacher original references '+s);
-  const teacherPage=await page.context().newPage();await teacherPage.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/lararstod.html');
+  const teacherPage=await browser.newPage();await teacherPage.goto('http://127.0.0.1:8123/fy2/kapitel-3/magnetism/lararstod.html');
   const teacherMath=await teacherPage.locator('math').evaluateAll(es=>es.map(e=>({text:e.textContent.replace(/\s/g,''),sub:!!e.querySelector('msub'),sup:!!e.querySelector('msup'),frac:!!e.querySelector('mfrac')})));
   test(teacherMath.some(e=>e.text.includes('0,00096Wb'))&&teacherMath.some(e=>e.text.includes('0,0024m2')&&e.sup),'teacher numeric steps updated in semantic MathML');
   test(teacher.includes('återförts')&&teacherMath.some(e=>e.text==='A0=24cm2'&&e.sub&&e.sup)&&teacher.includes('nu jämförd bild för bild'),'teacher accurately identifies source-PDF restoration with semantic reference area');
