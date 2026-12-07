@@ -191,7 +191,7 @@ try{
  // sentences; count only the two authored display equations.
  const recapMath=await recap.locator('math[display="block"]').evaluateAll(items=>items.map(m=>m.textContent));
  check(recapMath.length===2,'semantic display math in both magnitude and electron count: '+JSON.stringify(recapMath));
- check((await recap.innerText()).includes('q₁ och q₂')&&(await recap.innerText()).includes('Q är föremålets totala'),'point charges q distinct from total Q');
+ check((await recap.locator('section').nth(1).locator('p math msub').allTextContents()).join(',')==='q1,q2'&&(await recap.locator('section').nth(3).locator('p math mi').allTextContents()).join(',')==='Q,e'&&(await recap.innerText()).includes('är föremålets totala'),'point charges q distinct from total Q');
  await go(9);await go(8);check(!(await recap.evaluate(el=>el.open)),'navigation resets method support closed');
  await recap.locator('summary').click();await page.locator('#reset').click();
  check(!(await recap.evaluate(el=>el.open)),'slide reset also closes method support');

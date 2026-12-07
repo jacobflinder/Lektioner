@@ -38,7 +38,9 @@ function analyseSource(rel,src,lesson){
    // explicitly adds a positive elementary charge and a negative one.
    const chargeBalance=lesson==='fy1/coulombs-lag'&&rel.endsWith('/index.html')&&math.includes('<mrow><mo>+</mo><mi>e</mi><mo>+</mo><mo>(</mo><mo>−</mo><mi>e</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow>');
    const countingQuotient=lesson==='fy1/coulombs-lag'&&rel.endsWith('/lararstod.html')&&math.includes('<mfrac><mrow><mi>Q</mi></mrow><mrow><mi>e</mi></mrow></mfrac>');
-   verify(electronMass||elementaryCounting||chargeBalance||countingQuotient,
+   // In the worked electron-count example, one added electron changes Q by −e.
+   const oneAddedElectron=lesson==='fy1/coulombs-lag'&&rel.endsWith('/index.html')&&math.includes('<mrow><mo>−</mo><mi>e</mi></mrow>')&&s.slice(Math.max(0,start-100),start).includes('Varje tillförd elektron ger laddningsändringen ');
+   verify(electronMass||elementaryCounting||chargeBalance||countingQuotient||oneAddedElectron,
       rel+' unexpected <mi>e</mi> at '+m.index+' (not an electron-mass subscript or elementary-charge count)');
    elementarySymbols++;
  }
