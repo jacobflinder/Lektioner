@@ -43,17 +43,17 @@ async function shot(page,viewport,name) {
         await shot(page,viewport,'fysikens-modeller');
         await go(page,8);
         const dimension=page.locator('#dimension-model');
-        for(const [shape,label,count,answer] of [['length','1 dm',9,/10 cm$/],['area','1 dm²',18,/100 cm²$/],['volume','1 dm³',54,/1 000 cm³$/]]){
+        for(const [shape,label,count,answer] of [['length','1dm',9,'1dm=10cm'],['area','1dm2',18,'1dm2=10cm·10cm=100cm2'],['volume','1dm3',54,'1dm3=10cm·10cm·10cm=1000cm3']]){
           await dimension.locator('[data-shape="'+shape+'"]').click();
-          assert.equal(await dimension.locator('svg text').textContent(),label);
+          assert.equal((await dimension.locator('svg foreignObject math').textContent()).replace(/\s/g,''),label);
           assert.equal(await dimension.locator('#dimension-grid line').count(),count);
           assert.equal(await dimension.locator('output').innerText(),'');
           await dimension.locator('[data-check-dimension]').click();
-          assert.match(await dimension.locator('output').innerText(),answer);
+          assert.equal((await dimension.locator('output math').textContent()).replace(/\s/g,''),answer);
           await shot(page,viewport,'dimension-'+shape);
         }
         await page.locator('#reset').click();
-        assert.equal(await dimension.locator('svg text').textContent(),'1 dm');
+        assert.equal((await dimension.locator('svg foreignObject math').textContent()).replace(/\s/g,''),'1dm');
         assert.equal(await dimension.locator('output').innerText(),'');
 
         await open('densitet');
