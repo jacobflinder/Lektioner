@@ -20,8 +20,8 @@ function updateSekant() {
 
   qPoint.setAttribute('cx', px);
   qPoint.setAttribute('cy', py);
-  qLabel.setAttribute('x', px + 7);
-  qLabel.setAttribute('y', py - 9);
+  qLabel.setAttribute('x', px + 7 - Number(qLabel.dataset.labelDx || 0));
+  qLabel.setAttribute('y', py - 9 - Number(qLabel.dataset.labelDy || 0));
   sekant.setAttribute('d', `M46 ${pyStart}L316.6 ${pyEnd}`);
   triangle.setAttribute('d', `M178 165H${px}V${py}`);
   qValue.textContent = x.toLocaleString('sv-SE');
