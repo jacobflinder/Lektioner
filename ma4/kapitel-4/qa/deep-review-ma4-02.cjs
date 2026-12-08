@@ -2,6 +2,7 @@
  * Åtta bilder; oberoende matematik; elevstyrt facit; grafik;
  * mobil, återställning och den pedagogiska ordningen. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -51,7 +52,7 @@ for(const z of [[3,-4],[-3,4],[1,2],[-2,-3],[2,0],[0,0],[-5,-4]]){
   await page.locator('[data-reveal="k-source-root-answer"]').click();
   assert.ok(await page.locator('#k-plane').isVisible(),'Interaktiv spegling återkommer när pq-lösningen stängs');
   assert.ok(await page.locator('#k-rule').isHidden(),'02 konjugeringsregeln dolt');
-  assert.ok(!(await page.locator('#k-readout').innerText()).includes('z̄'),'02 inget konjugat i första readout');
+  assert.ok(!(await sourceText(page.locator('#k-readout'))).includes('z̄'),'02 inget konjugat i första readout');
   assert.equal(await page.locator('#k-plane circle').count(),1,'02 bara ursprungspunkten synlig');
   await page.locator('#k-show-conj').click();
   assert.equal(await page.locator('#k-plane circle').count(),2,'02 två punkter efter klick');
@@ -77,7 +78,7 @@ for(const z of [[3,-4],[-3,4],[1,2],[-2,-3],[2,0],[0,0],[-5,-4]]){
   assert.equal(await page.locator('#k-show-conj').getAttribute('aria-pressed'),'false','02 b=0 återställer visningen');
   await page.locator('#k-show-conj').click();
   assert.equal(await page.locator('#k-plane circle').count(),1,'02 specialfall b=0 sammanfaller');
-  assert.ok((await page.locator('#k-readout').innerText()).includes('samma tal'),'02 specialfall förklarat');
+  assert.ok((await sourceText(page.locator('#k-readout'))).includes('samma tal'),'02 specialfall förklarat');
   await page.screenshot({path:out+'/ma4-02-konjugat-desktop.png',fullPage:true});
   console.log('PASS bild 02: grafens symmetri, formel efter försök och b=0');
   // 3: Pythagoras och varför konjugatet har samma längd.
@@ -115,9 +116,9 @@ for(const z of [[3,-4],[-3,4],[1,2],[-2,-3],[2,0],[0,0],[-5,-4]]){
   assert.ok(await page.locator('#k-check').isHidden(),'05 svar dolt');
   const quiz=page.locator('#k-mis [data-quiz]');
   await quiz.locator('[data-correct="false"]').first().click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('−5'),'05 förklarat negativt avstånd');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('−5'),'05 förklarat negativt avstånd');
   await quiz.locator('[data-correct="true"]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('Rätt'),'05 rätt återkoppling');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('Rätt'),'05 rätt återkoppling');
   await page.locator('[data-reveal="k-check"]').click();
   for(const term of ['(−3)(−3) = 9','(−3)(−4i) = 12i','(4i)(−3) = −12i','(4i)(−4i) = −16i²']){
    await has('#k-check math[aria-label="'+term+'"]','05 alla fyra produkter, mobilanpassade');

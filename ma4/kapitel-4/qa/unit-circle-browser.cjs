@@ -2,6 +2,7 @@
    Kontrollerar samtliga exakta standardvinklar, inmatning, felåterkoppling,
    individuell utcheckning, mobil och att ingen extern data skickas. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -37,7 +38,7 @@ function answer(q,a){
  throw Error('Okänd typ: '+q);
 }
 async function getQuestion(page){
- const label=(await page.locator('#q-prompt').innerText()).trim();
+ const label=(await sourceText(page.locator('#q-prompt'))).trim();
  const a=sourceAngle(label);
  assert.ok(a,'Ingen tabellvinkel för '+label);
  return {label,a,answer:answer(label,a)};
@@ -78,20 +79,20 @@ async function complete(page,max=100){
    assert.ok(!(await page.locator('#circle-svg').getAttribute('aria-label')).includes(cos+' och '+sin),deg+': ingen tillgänglighetsläcka före svar');
    await page.locator('#study-reveal').click();
    assert.ok(await page.locator('#study-answer').isVisible(),deg+': svar kan visas');
-   assert.equal((await page.locator('#study-deg').innerText()).trim(),deg+'°');
-   assert.equal((await page.locator('#study-rad').innerText()).trim(),rad);
-   assert.equal((await page.locator('#study-cos').innerText()).trim(),cos);
-   assert.equal((await page.locator('#study-sin').innerText()).trim(),sin);
+   assert.equal((await sourceText(page.locator('#study-deg'))).trim(),deg+'°');
+   assert.equal((await sourceText(page.locator('#study-rad'))).trim(),rad);
+   assert.equal((await sourceText(page.locator('#study-cos'))).trim(),cos);
+   assert.equal((await sourceText(page.locator('#study-sin'))).trim(),sin);
   }
   await page.locator('#study-units').selectOption('radians');
-  assert.equal((await page.locator('#angle-buttons button[data-angle="150"]').innerText()).trim(),'5π/6','Radianetiketter i utforskning');
+  assert.equal((await sourceText(page.locator('#angle-buttons button[data-angle="150"]'))).trim(),'5π/6','Radianetiketter i utforskning');
   await page.screenshot({path:OUT+'/enhetscirkeln-utforska-desktop.png',fullPage:true});
   await page.locator('#tab-train').click();
   assert.ok(await page.locator('#practice-panel').isVisible(),'Träningsläge');
   assert.ok(await page.locator('#study-panel').isHidden(),'Utforska dolt');
   const input=page.locator('#q-answer');
   const q=await getQuestion(page);
-  const instruction=await page.locator('#q-example').innerText();
+  const instruction=await sourceText(page.locator('#q-example'));
   assert.ok(q.answer.length<3||!instruction.includes(q.answer),'Instruktionen får inte avslöja ett specifikt långt svar: '+q.answer+' i '+instruction);
   await input.fill('heltgalet');
   await page.locator('#check-btn').click();
@@ -111,9 +112,9 @@ async function complete(page,max=100){
   await page.screenshot({path:OUT+'/enhetscirkeln-resultat-desktop.png',fullPage:true});
   await page.locator('#tab-train').click();
   await page.locator('#practice-focus').selectOption('convert');
-  assert.ok((await page.locator('#q-prompt').innerText()).startsWith('Skriv'),'Riktad träning grader–radianer');
+  assert.ok((await sourceText(page.locator('#q-prompt'))).startsWith('Skriv'),'Riktad träning grader–radianer');
   await page.locator('#practice-focus').selectOption('values');
-  assert.ok((await page.locator('#q-prompt').innerText()).includes('Bestäm'),'Riktad träning av exaktvärden');
+  assert.ok((await sourceText(page.locator('#q-prompt'))).includes('Bestäm'),'Riktad träning av exaktvärden');
   await page.locator('#tab-challenge').click();
   assert.ok(await page.locator('#hint-btn').isHidden(),'Ingen ledtråd i snabbkoll');
   assert.ok(await page.locator('#practice-focus').isHidden(),'Fokusväljare dold i snabbkoll');

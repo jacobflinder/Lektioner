@@ -3,6 +3,7 @@
  * mål/prognos, korrekt vinkel, avstånd mellan givna uttryck och mobil.
  * Varje bild skärmbildskontrolleras i Chromium. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -158,13 +159,13 @@ assert.ok(Math.abs(2*Math.sin(240*Math.PI/180)+Math.sqrt(3))<1e-12,'Exit w imagi
   assert.ok(await quiz.locator('[data-decision-submit]').isDisabled(),'05 inga färdigvalda svar');
   await quiz.locator('[data-answer="0"]').click();
   await quiz.locator('[data-decision-submit]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('första kvadranten'),'05 första felmodellen får specifik feedback');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('första kvadranten'),'05 första felmodellen får specifik feedback');
   await quiz.locator('[data-answer="1"]').click();
   await quiz.locator('[data-decision-submit]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('andra kvadranten'),'05 andra felmodellen får specifik feedback');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('andra kvadranten'),'05 andra felmodellen får specifik feedback');
   await quiz.locator('[data-answer="2"]').click();
   await quiz.locator('[data-decision-submit]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('225°'),'05 korrekt tredje kvadranten');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('225°'),'05 korrekt tredje kvadranten');
   assert.ok((await page.locator('#traps').innerText()).includes('inte definierat'),'05 origo specialfall');
   await shot('05-desktop');
   console.log('PASS bild 05: felanalyser, arctan-missuppfattning och specialfall');

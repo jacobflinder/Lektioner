@@ -2,6 +2,7 @@
    Kontrollerar funktion i två vyer; mäter inte lärandeeffekt.
    Svar och skärmbilder genereras lokalt i CI, utan elevuppgifter. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -58,14 +59,14 @@ async function active(page){
     if(slug==='eulers-formel'){
       await page.selectOption('#jump','1');
       await page.locator('#next').click();
-      assert.ok((await (await active(page)).innerText()).includes('04 ·'),'Euler: huvudvägen hoppar över extra diagnos');
+      assert.ok((await sourceText((await active(page)))).includes('04 ·'),'Euler: huvudvägen hoppar över extra diagnos');
       await page.locator('#euler-open-notation').click();
       assert.equal(await (await active(page)).getAttribute('id'),'euler-notation-help','Euler: stödspår kan öppnas');
     }
     if(slug==='andragradsekvationer'){
       await page.selectOption('#jump','8');
       await page.locator('#next').click();
-      assert.ok((await (await active(page)).innerText()).includes('10 ·'),'Andragrad: begreppskontroll följer utan avbrott');
+      assert.ok((await sourceText((await active(page)))).includes('10 ·'),'Andragrad: begreppskontroll följer utan avbrott');
       await page.selectOption('#jump','8');
       assert.deepEqual(problems,[],'Andragrad: inga skriptfel vid sammanhängande huvudväg');
       assert.equal(await page.locator('#quadraticError').count(),0,'Andragrad: extra felanalys borttagen');
@@ -74,7 +75,7 @@ async function active(page){
       assert.ok(await page.locator('#r5a').isHidden()&&await page.locator('#r5b').isHidden(),'Andragrad: stödtrappan dold');
       await page.locator('button[data-reveal="r5a"]').click();
       assert.ok(await page.locator('#r5a').isVisible(),'Andragrad: stödtrappans första nivå fungerar');
-      assert.ok(!(await page.locator('#r5a').innerText()).includes('2 + 2i'),'Andragrad: ledtråd avslöjar inte roten');
+      assert.ok(!(await sourceText(page.locator('#r5a'))).includes('2 + 2i'),'Andragrad: ledtråd avslöjar inte roten');
       // Geometriska lösningen kommer först efter elevens klick.
       await page.selectOption('#jump','5');
       assert.ok(await page.locator('#rootA').isHidden()&&await page.locator('#rootB').isHidden(),'Andragrad: rotpunkter dolda före prognos');
@@ -144,7 +145,7 @@ async function active(page){
       assert.ok((await page.locator('[data-quiz="q11b"] .feedback').innerText()).includes('både'),'Andragrad: rätt relation återkopplas');
       // Ett helt nytt exit-test, inga tidigare lösningssvar före elevförsök.
       await page.selectOption('#jump','12');
-      const exitText=await (await active(page)).innerText();
+      const exitText=await sourceText((await active(page)));
       assert.ok(await page.locator('.slide.active > ol.spaced math[aria-label="z² − 2iz + 8 = 0"]').count()===1&&await page.locator('.slide.active > ol.spaced math[aria-label="z² = 18i"]').count()===1,'Andragrad: nya exit-ekvationer satta som MathML');
       assert.ok(!exitText.includes('z² = −8i'),'Andragrad: tidigare övning återanvänds inte');
       assert.ok(await page.locator('#r13a').isHidden()&&await page.locator('#r13b').isHidden(),'Andragrad: exitfacit dolt');
