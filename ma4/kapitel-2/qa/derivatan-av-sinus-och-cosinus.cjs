@@ -156,7 +156,8 @@ async function main() {
             await slide.locator('details.answer > summary').click();
             const proof = slide.locator('.proof-extension');
             await proof.locator('summary').click();
-            assert.equal(await proof.locator('math').count(), 7);
+            assert.equal(await proof.locator('math:not([data-del16-added])').count(), 7, 'alla sju ursprungliga bevisuttryck finns kvar');
+            assert.ok(await proof.locator('math[data-del16-added]').count() >= 1, 'inline-uttrycket i bevisets förklaring är också semantiskt');
             assert.ok(await proof.locator('math').first().isVisible());
             await inspectLayout(slide, width, height);
             if (width >= 1280) assert.ok(await proof.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight), 'hela cosinusbeviset ryms i klassrumsläge');
