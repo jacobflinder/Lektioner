@@ -1,4 +1,5 @@
 'use strict';
+const {sourceText}=require('../../../qa/semantic-model-text.cjs');
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -47,8 +48,8 @@ async function checkInduction(page) {
   for (const [index, message] of messages.entries()) {
     await next.click();
     assert.equal(await model.locator('[data-proved]').count(), index + 1);
-    assert.equal(await cases.nth(index).innerText(), `P(${index}) ✓`);
-    assert.equal(await output.innerText(), message);
+    assert.equal(await sourceText(cases.nth(index)), `P(${index}) ✓`);
+    assert.equal(await sourceText(output), message);
   }
   assert(await next.isDisabled());
   await reset.click();

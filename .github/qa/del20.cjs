@@ -74,7 +74,7 @@ for(let i=0;i<f.slides;i++){
       }
       const result=await after.locator('[data-peg="2"] .seq-disk').count();
       assert.equal(result,n,label+' all disks on goal peg');
-      assert.match(await after.locator('output').innerText(),new RegExp('Drag: '+(2**n-1)+'\\b'),label+' optimal Hanoi moves');
+      assert.match(await after.locator('output').evaluate(e=>e.textContent),new RegExp('Drag: '+(2**n-1)+'\\b'),label+' optimal Hanoi moves');
      }
      for(const x of [h,o])await x.selectOption('3');await compare(p,a,label+' Hanoi restore');steps++;continue;
     }
