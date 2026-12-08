@@ -24,7 +24,7 @@ function parse(raw){
      n=row(mo(ch),...body,mo(end));
    }else if(ch==='√'){i++;n=el('msqrt',atom())}
    else if((m=s.slice(i).match(num))){i+=m[0].length;n=mn(m[0])}
-   else if((m=s.slice(i).match(/^(?:arcsin|arccos|arctan|sin|cos|tan|ln|Ln|lg|lim)(?![a-z])/))){i+=m[0].length;n=roman(m[0])}
+   else if((m=s.slice(i).match(/^(?:arcsin|arccos|arctan|sin|Sin|cos|Cos|tan|ln|Ln|lg|lim)(?![a-z])/))){i+=m[0].length;n=roman(m[0].toLowerCase())}
    else if(variable.test(ch)){i++;n=mi(ch)}
    else if(ch==='∞'||ch==='°'){i++;n=mo(ch)}
    else throw Error('unsupported '+ch);
@@ -75,7 +75,7 @@ function make(raw,kind='inline'){
  if(/^[−+]$/.test(raw)){n.append(mo(raw));return n}
  n.append(row(...parse(raw)));return n
 }
-const approved=["x = a","x = 2","x = 2 + h","h = 0","h ≠ 0","f′(2)","aˣ","a > 0","3x⁴","3x³","12x³","12x⁴","x³","3ˣ","f′(x)","eᵏˣ","ln 3","f″(x)","y = f(x)","y′","y″","dy/dx","d²y/dx²","y = kx + m","x = −1","x = 1,9","x = 2,1","a = 3","f(x) = sin x","sin x","cos x","sin h","cos h − 1","cos h","sin h/h","f(x) = cos x","−3 cos x","−3sin x","3sin x","−3cos x","f′(π)","x = π/2","x = π","f′(x) = k","sin x = −1/2","sin x = 1/2","cos x = 1/2","x = 0","0 < h < π/2","tan h","−sin x","−cos x","sin x · cos h","−2 sin x","u = g(x)","f′(g(x))","g′(x)","g(x)","x² + 4","2x","5(x² + 4)⁴","D(cos u) = −sin u","z = 3x","u = sin z","4u³","cos z","k ≠ 0","f′(u)","k = 0","u = 2 − 5x","f(x)","f′(x) · g(x)","df/h","dg","3x² · (−sin x)","3x² · cos x","x³ · (−sin x)","x² + 1","e⁻ˣ","h(x)","f(x) · g(x)","g′(2)","h′(2)","f(2)","g(2)","g(x + h)","g(x) ≠ 0","t(x)","t′(x)","n(x)","n′(x)","2x + 9","x² + 9","(x + 2)⁻¹","(x + 2)⁻²","−(x + 2)⁻²","x ≠ −2","cos x ≠ 0","sin² x","cos² x + sin² x = 1","cos² x","sin 3x","cos 3x ≠ 0","cos 3x","3x","cos²(3x) + sin²(3x)","3 cos²(3x) + 3 sin²(3x)","3 cos²(3x) − 3 sin²(3x)","x ≠ 0","h′","h(0)","h′(0)","h(0) = −1/2","m = −1/2","f(x) · g′(x)","x²","x + 2","sin x · (−sin x)","4x/x","ln a","ln u","u > 0","ln x","x > 0","u′","aᵘ","eˣ","y = x","y = eˣ","y = ln x","(ln 2, 2)","(2, ln 2)","(2, −ln 2)","1/x","D(ln x)","e upphöjt till ln x = x","ln(xʳ) = r · ln x","x⁵ > 0","(ln x)⁵","ln(5x)","5 ln x","y = ln u","ln(2x)","x ≥ 1/2","x > 1/2","x + 1","3/x","3 ln x","A = (0, −2)","P = (a, ln a)","P = (e⁻¹, −1)","y = −2","a = e upphöjt till ln a","Ln(2x) = 0","2x = 1","f′(a) = 0","f′(a)","f(a)","f′","f″","f′(x) = 0","x = −2","x = −3","x = 3","−π < x < π","−π < x < 0","0 < x < π","cos x = 1","e⁻²ˣ","1 − 2x","x = 0,5","x = 1/2","0 ≤ x ≤ 5","x = 5","(3, ln 3 − 1)","f′ = 0","f″(a) < 0","x − a","f″(a) > 0","f″(a) = 0","6x","f′(0) = −12","1 − cos x","f(t)","f′(t)","πt/4","t = 6","5π cm/s","Q′(t) = 0","Q(t) = 0","Q″(t) = 0","t = 4","Q′","Q″","t = 2","π/6","2π","t = 5","0 ≤ t ≤ 12","0 < x < 8","x = 4","b = 8","32 m²","x = x(t)","dx/dt","dA/dx","cm²/cm","cm/min","cm²/min","7,2 cm²/min","18 cm²/cm","0,4 cm/min","3 dm","4 mm/h","dm³","4,52 dm³/h","20 cm³/s","5 cm","3 cm","18 cm³/min","πr²","2πrh","πh²","12 cm","4 cm","8π cm³/s","A = x²","dV/dr = 4πr²","x ≥ 0","y ≥ 0","{0, 2}","1/x²","y ≠ 0","y > 0","−12x","|x|","|x| = 0,5","|x| = 5","x ≤ −2","x ≥ 2","(−2; 16)","(2; −16)","2/x","x = 0,25","y = 3x","0 < |x| < √12","|x| > √12","x < 0","y = 0","y = 1","y = 3","x = 1","y = 2x","x = 6","y = −x − 1","x = −π/2","x = −π","±2","x − 1 = 0","9/x","9x⁻¹","9/x²","h′(x) = 0","(−3; −6)","(−2; −2)","(2; 2)","4/x","y = x + 1","g″(−2) = −1","g″(2) = 1","g(−4) = −4","g(4) = 6","(−2; −3)","(2; 5)","x² < 9","−∞","+∞","π/2","3π/2","π","√12","f″(a)","f · g","df · g","f · dg","df","Q (liter)","Q′ (liter/min)","H (m)","H′ (m/h)","t (min)","t (h)","0,20 m/s","r = 1 m","cm²","cm³","m²","m³","m/s","cm/s","cm/h","m/h","dm³/h","cm³/s","cm³/min","m²/s","liter/min","mm/h","dr/dt","dm/h","x⁴"];
+const approved=["x = a","x = 2","x = 2 + h","h = 0","h ≠ 0","f′(2)","aˣ","a > 0","3x⁴","3x³","12x³","12x⁴","x³","3ˣ","f′(x)","eᵏˣ","ln 3","f″(x)","y = f(x)","y′","y″","dy/dx","d²y/dx²","y = kx + m","x = −1","x = 1,9","x = 2,1","a = 3","f(x) = sin x","sin x","cos x","sin h","cos h − 1","cos h","sin h/h","f(x) = cos x","−3 cos x","−3sin x","3sin x","−3cos x","f′(π)","x = π/2","x = π","f′(x) = k","sin x = −1/2","sin x = 1/2","cos x = 1/2","x = 0","0 < h < π/2","tan h","−sin x","−cos x","sin x · cos h","−2 sin x","u = g(x)","f′(g(x))","g′(x)","g(x)","x² + 4","2x","5(x² + 4)⁴","D(cos u) = −sin u","z = 3x","u = sin z","4u³","cos z","k ≠ 0","f′(u)","k = 0","u = 2 − 5x","f(x)","f′(x) · g(x)","df/h","dg","3x² · (−sin x)","3x² · cos x","x³ · (−sin x)","x² + 1","e⁻ˣ","h(x)","f(x) · g(x)","g′(2)","h′(2)","f(2)","g(2)","g(x + h)","g(x) ≠ 0","t(x)","t′(x)","n(x)","n′(x)","2x + 9","x² + 9","(x + 2)⁻¹","(x + 2)⁻²","−(x + 2)⁻²","x ≠ −2","cos x ≠ 0","sin² x","cos² x + sin² x = 1","cos² x","sin 3x","cos 3x ≠ 0","cos 3x","3x","cos²(3x) + sin²(3x)","3 cos²(3x) + 3 sin²(3x)","3 cos²(3x) − 3 sin²(3x)","x ≠ 0","h′","h(0)","h′(0)","h(0) = −1/2","m = −1/2","f(x) · g′(x)","x²","x + 2","sin x · (−sin x)","4x/x","ln a","ln u","u > 0","ln x","x > 0","u′","aᵘ","eˣ","y = x","y = eˣ","y = ln x","(ln 2, 2)","(2, ln 2)","(2, −ln 2)","1/x","D(ln x)","e upphöjt till ln x = x","ln(xʳ) = r · ln x","x⁵ > 0","(ln x)⁵","ln(5x)","5 ln x","y = ln u","ln(2x)","x ≥ 1/2","x > 1/2","x + 1","3/x","3 ln x","A = (0, −2)","P = (a, ln a)","P = (e⁻¹, −1)","y = −2","a = e upphöjt till ln a","Ln(2x) = 0","2x = 1","f′(a) = 0","f′(a)","f(a)","f′","f″","f′(x) = 0","x = −2","x = −3","x = 3","−π < x < π","−π < x < 0","0 < x < π","cos x = 1","e⁻²ˣ","1 − 2x","x = 0,5","x = 1/2","0 ≤ x ≤ 5","x = 5","(3, ln 3 − 1)","f′ = 0","f″(a) < 0","x − a","f″(a) > 0","f″(a) = 0","6x","f′(0) = −12","1 − cos x","f(t)","f′(t)","πt/4","t = 6","5π cm/s","Q′(t) = 0","Q(t) = 0","Q″(t) = 0","t = 4","Q′","Q″","t = 2","π/6","2π","t = 5","0 ≤ t ≤ 12","0 < x < 8","x = 4","b = 8","32 m²","x = x(t)","dx/dt","dA/dx","cm²/cm","cm/min","cm²/min","7,2 cm²/min","18 cm²/cm","0,4 cm/min","3 dm","4 mm/h","dm³","4,52 dm³/h","20 cm³/s","5 cm","3 cm","18 cm³/min","πr²","2πrh","πh²","12 cm","4 cm","8π cm³/s","A = x²","dV/dr = 4πr²","x ≥ 0","y ≥ 0","{0, 2}","1/x²","y ≠ 0","y > 0","−12x","|x|","|x| = 0,5","|x| = 5","x ≤ −2","x ≥ 2","(−2; 16)","(2; −16)","2/x","x = 0,25","y = 3x","0 < |x| < √12","|x| > √12","x < 0","y = 0","y = 1","y = 3","x = 1","y = 2x","x = 6","y = −x − 1","x = −π/2","x = −π","±2","x − 1 = 0","9/x","9x⁻¹","9/x²","h′(x) = 0","(−3; −6)","(−2; −2)","(2; 2)","4/x","y = x + 1","g″(−2) = −1","g″(2) = 1","g(−4) = −4","g(4) = 6","(−2; −3)","(2; 5)","x² < 9","−∞","+∞","π/2","3π/2","π","√12","f″(a)","f · g","df · g","f · dg","df","Q (liter)","Q′ (liter/min)","H (m)","H′ (m/h)","t (min)","t (h)","0,20 m/s","r = 1 m","cm²","cm³","m²","m³","m/s","cm/s","cm/h","m/h","dm³/h","cm³/s","cm³/min","m²/s","liter/min","mm/h","dr/dt","dm/h","x⁴","Sin x","Cos h","6x + 13 > 0","C > 0","C · aˣ","a > 1","0 < a < 1","x < −2","−2 < x < 2","x > 2","0 < x < 3","x > 3"];
 const escape=s=>s.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&');
 const explicit=approved.sort((a,b)=>b.length-a.length).map(escape).join('|');
 const numeral='[−-]?\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:,\\d+)?';
@@ -90,6 +90,19 @@ function mixed(slide){
   let n;try{n=make(lead+v)}catch(_){continue}
   if(lead)p.nodeValue=p.nodeValue.slice(0,-lead.length);
   i.replaceWith(n)
+ }
+}
+// Practice labels are grid containers. Inline notation belongs to the same
+// flowing label as the surrounding prose, not to independent grid rows.
+function groupPracticeLabels(slide){
+ for(const label of slide.querySelectorAll('.practice-fields label')){
+  if(label.querySelector(':scope > [data-del16-label-text]')||!label.querySelector(':scope > math[data-del16-added]'))continue;
+  const control=label.querySelector(':scope > select,:scope > input');
+  if(!control)continue;
+  const nodes=[...label.childNodes].slice(0,[...label.childNodes].indexOf(control));
+  if(!nodes.some(n=>n.nodeType===1&&n.localName==='math'))continue;
+  const span=document.createElement('span');span.setAttribute('data-del16-label-text','');
+  label.insertBefore(span,nodes[0]);span.append(...nodes);
  }
 }
 function patchText(slide){
@@ -111,6 +124,7 @@ function patchText(slide){
   }
   if(at){parts.push(value.slice(at));n.replaceWith(...parts)}
  }
+ groupPracticeLabels(slide);
 }
 const views=new WeakMap(),sources=new WeakMap();
 const labelApproved=new Set(approved);
