@@ -27,3 +27,6 @@ Biblioteket innehåller aktuella NaTe23-PDF:er för de sju kombinatoriklektioner
 
 ## Mobil klassrumsvy – Binomialsatsen bild 6
 734916c: Chromium 768/1280/1920 och WebKit 1920 gröna. Chromium 390 passerar nio lektioner men i binomialsatsen bild 6 sticker den sista parentesen i den utvecklade produkten ut till x=429 px i klassrumsvyn. Bevarar exakt vänsterled, likhetstecken och alla fem faktorer; radbrytning möjlig vid likhetstecknet, högerledets typografi anpassas med minst 16 px. Samma semantiska etikett och exakt källjournal. Ingen lösning avslöjas, ingen metod ändrad. Ny visuell kontroll och full matris krävs. Övriga WebKit-jobb avbrutna, inte godkända.
+
+## WebKit mobil, öppnad första lösningen på bild 6
+7e6fa90: Chromium 390 passerar alla tio lektioner. WebKit 390 passerar nio; i Binomialsatsen bild 6 när metod 1 öppnas hamnar de två sista glyferna y² utanför 390 px. Det redan befintliga beräkningsledet delas vid sina tre ursprungliga likhetstecken till tre separata, fullständigt läsbara MathML-rader. Exakt samma tokenföljd, samtliga mellanled och samma öppningsbara svar; ingen ny metod eller förenkling. Källjournal uppdaterad och ny QA krävs.

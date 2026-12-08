@@ -371,6 +371,11 @@
         "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)\" style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;max-width:100%\"><math display=\"inline\"><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>5</mn></msup><mo>=</mo></mrow></math><math display=\"inline\" style=\"font-size:clamp(16px,4.35vw,1em);max-width:100%\"><mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></math></span>"
       },
       {
+        "start": 11992,
+        "before": "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>10</mn><mo>·</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>80</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "after": "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math><math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>·</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math><math display=\"block\"><mrow><mo>=</mo><mn>80</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
         "start": 12725,
         "before": "n=4",
         "after": "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
