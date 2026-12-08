@@ -42,7 +42,7 @@ const lessons = [['potensfunktioner', 12]];
           const semantic = await semanticText(slide);
           if (i === 1) {
             assert.match(semantic, /h≠0/);
-            assert.match(content, /Därefter låter vi h gå mot noll/);
+            assert.match(semantic, /Därefterlåtervihgåmotnoll/);
           }
           if (i === 7) {
             assert(await slide.locator('.tangenter').isVisible());

@@ -8,7 +8,7 @@ details dd { margin: .15rem 0 .6rem; }
 details dd math, details li math { display: inline-block; font-size: 1.6rem; margin: .2rem 0 .45rem; }
 .exit-chain { font-size: 1.35rem; }
 .exit-chain math { font-size: 1.8rem; vertical-align: middle; }
-</style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style></head>
+</style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style><style>.kedja>div>math{display:inline-block;vertical-align:middle}.kedja>div>wbr{display:inline}</style></head>
 <body><header><a href="../">← Kapitel 2</a><span>Matematik – fortsättning, nivå 1c</span></header><main>
 <section class="slide">
 <h1>Numerisk derivering och digitala verktyg</h1>
@@ -28,7 +28,7 @@ details dd math, details li math { display: inline-block; font-size: 1.6rem; mar
 </section>
 <section class="slide">
 <h1>Minska steget</h1>
-<p>Låt <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Uppskatta <math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo></math> med differenskvot framåt.</p><p class="fraga">Jämför ett steg på 0,1 med ett steg på 0,01. Vad verkar lutningen närma sig?</p><details><summary>Visa återkoppling</summary><div class="kedja"><div><math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,1</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,61</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mn>6,1</mn></math></div><div><math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,01</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,01</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,0601</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,01</mn></mrow></mfrac><mo>=</mo><mn>6,01</mn></math></div><div><math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mn>6</mn></math></div></div></details>
+<p>Låt <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Uppskatta <math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo></math> med differenskvot framåt.</p><p class="fraga">Jämför ett steg på 0,1 med ett steg på 0,01. Vad verkar lutningen närma sig?</p><details><summary>Visa återkoppling</summary><div class="kedja"><div><math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,1</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,61</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mn>6,1</mn></math></div><div><math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,01</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,01</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>9,0601</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,01</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mn>6,01</mn></math></div><div><math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mn>6</mn></math></div></div></details>
 </section>
 <section class="slide">
 <h1>Kontrollera med digitalt verktyg</h1>
