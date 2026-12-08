@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konjugat och absolutbelopp · Matematik – fortsättning, nivå 2</title><link rel="stylesheet" href="../assets/lesson.css"><link rel="stylesheet" href="../assets/math-presentation.css"><style>
+<!doctype html><html lang="sv" data-focus-pedagogical="ma4-kap4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konjugat och absolutbelopp · Matematik – fortsättning, nivå 2</title><link rel="stylesheet" href="../assets/lesson.css"><link rel="stylesheet" href="../assets/math-presentation.css"><style>
 .k-mod-response{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start;margin-top:14px}
 .k-mod-response>.answer,.k-mod-visual{min-width:0}
 .k-mod-visual{margin:0;padding:16px;border:1px solid #c7dce8;border-radius:14px;background:#f5fafc}
@@ -33,7 +33,8 @@
  #k-source-root-answer .ma4-worked>:nth-child(4){grid-column:2;grid-row:2}
  #k-source-root-answer .ma4-step,#k-source-root-answer .ma4-final{margin:0;padding:8px 12px}
 }
-</style></head><body><header><a href="../">← Kapitel 4</a><strong>Matematik – fortsättning, nivå 2 · 4.1</strong><div class="head-actions"><button class="secondary" id="teacher-toggle" aria-expanded="false" type="button">Visa lärarstöd</button><button class="secondary" id="mode" aria-pressed="false">Klassrumsläge</button></div></header><main><div class="teacher"><strong>Lärarstöd</strong><p id="teacher-text"></p><small>Styr takten efter elevernas resonemang. Låt dem skriva för hand, diskutera, och först därefter visa nästa steg.</small></div><div class="repetition"><strong>Repetitionsläge:</strong> försök på papper eller i egna anteckningar före återkopplingen. Alla beräkningar görs utan insamling av elevsvar.</div><div class="stage" id="stage"><section class="slide active" id="intro" data-teacher="Låt eleverna först bestämma punkt och avstånd utan nya formler. Använd Pythagoras som relevant förkunskap. Visa målen efter startfrågan.">
+</style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+</head><body><header><a href="../">← Kapitel 4</a><strong>Matematik – fortsättning, nivå 2 · 4.1</strong><div class="head-actions"><button class="secondary" id="teacher-toggle" aria-expanded="false" type="button">Visa lärarstöd</button><button class="secondary" id="mode" aria-pressed="false">Klassrumsläge</button></div></header><main><div class="teacher"><strong>Lärarstöd</strong><p id="teacher-text"></p><small>Styr takten efter elevernas resonemang. Låt dem skriva för hand, diskutera, och först därefter visa nästa steg.</small></div><div class="repetition"><strong>Repetitionsläge:</strong> försök på papper eller i egna anteckningar före återkopplingen. Alla beräkningar görs utan insamling av elevsvar.</div><div class="stage" id="stage"><section class="slide active" id="intro" data-teacher="Låt eleverna först bestämma punkt och avstånd utan nya formler. Använd Pythagoras som relevant förkunskap. Visa målen efter startfrågan.">
 <div class="eyebrow">01 · Aktivera förkunskaper</div><h2>Konjugat och absolutbelopp</h2><p class="lead">4.1 Aritmetik med komplexa tal · Beräkningar, konjugat och absolutbelopp</p>
 <div class="task"><strong>Enskilt 45 sekunder → par 30 sekunder</strong><p class="math math-big">z = 3 − 4i</p><p>Vilken punkt representerar talet i det komplexa talplanet? Vad är avståndet från origo till punkten?</p></div>
 <button type="button" class="reveal" data-reveal="k-start">Visa beräkningen</button><div class="answer hidden" id="k-start"><p class="math">P = (3, −4)</p><p class="math">d = √(3² + (−4)²) = √25 = 5</p><p>Avstånd kan inte vara negativt.</p></div>
@@ -101,4 +102,6 @@ const recap=document.getElementById('k-method-recap');
 for(const id of ['prev','next','mode'])document.getElementById(id).addEventListener('click',()=>recap.open=false);
 document.getElementById('jump').addEventListener('change',()=>recap.open=false);
 document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('button,input,textarea,select,[contenteditable]'))recap.open=false});
-})();</script></body></html>
+})();</script><script defer src="../assets/del18-math.js"></script>
+<script defer src="../../../gemensamt/fokuslage.js"></script>
+</body></html>

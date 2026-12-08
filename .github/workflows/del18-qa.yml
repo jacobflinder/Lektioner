@@ -1,0 +1,41 @@
+name: Del 18 – MathML och fokus, före/efter
+on:
+  push:
+    branches: [qa/mathml-fokus-ma4-del18]
+    paths: ["ma4/kapitel-4/**", "gemensamt/fokuslage.js", ".github/qa/del18.cjs", ".github/workflows/del18-qa.yml"]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before bd49046fbfea053dbe9ef49a67e0d4bc6e653493
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node --check ma4/kapitel-4/assets/del18-math.js
+          node .github/qa/del18.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del18-${{ matrix.browser }}-${{ matrix.width }}
+          path: mato1c-qa-screenshots/del18/
+          retention-days: 14
