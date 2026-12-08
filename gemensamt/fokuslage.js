@@ -21,6 +21,8 @@
   let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),previousFeedback=new WeakMap(),pending=false;
   let touchStart=null,lastTouch=null,previousGraphReveal=new Set();
   const chapter2=root.dataset.focusPedagogical==='ma3c-kap2';
+  const chapter4=root.dataset.focusPedagogical==='ma3c-kap4';
+  const lessonReveal=chapter4?reveal+',.case-panel,.series-result':reveal;
   const get=id=>document.getElementById(id);
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
@@ -44,13 +46,24 @@
       // A closed details is a control plus separately focusable answer content.
       if(el.matches('details')){[...el.children].forEach(descend);return}
       // Do not lump a hidden solution or future step into its visible question/card.
-      if(!el.matches('[data-focus-block]')&&el.querySelector(reveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
+      if(!el.matches('[data-focus-block]')&&el.querySelector(lessonReveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
         const ownText=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
         if(!ownText){[...el.children].forEach(descend);return}
       }
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if(chapter4){
+        if(el.matches('ol,ul,.eq-chain,.answer,.definition-cards,.case-panel')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+        if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.math-line,.question')&&!el.querySelector(lessonReveal)){result.push(el);return}
+        if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+      }
       if(root.dataset.focusPedagogical==='ma3c-kap1'||chapter2){
         if(chapter2&&el.matches('li')&&el.children.length===1&&el.firstElementChild.matches('.kedja')&&![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())){descend(el.firstElementChild);return}
         // A plain-text feedback paragraph (possibly with inline mathematics) is one coherent block.
@@ -179,12 +192,12 @@
     blocks=next;
     const nowVisible=new Set(blocks.filter(visible));
     if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
-    const graphReveal=chapter2?new Set([...current.querySelectorAll('svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
+    const graphReveal=chapter2||chapter4?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
-      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
+      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(lessonReveal))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
-      if(chapter2)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
+      if(chapter2||chapter4)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
@@ -264,6 +277,19 @@
       setBlock(block,!active.has(block));
       lastTouch={block,time:performance.now()};
     },{passive:true});
+    if(chapter4)document.addEventListener('click',e=>{
+      const b=e.target instanceof Element?e.target.closest('button[data-symmetry-step],button[data-circle-step],button[data-case-select],button[data-reveal],button[data-table-reveal]'):null;
+      if(!b||!state.enabled||!current?.contains(b))return;
+      const slide=current;
+      const signature=s=>[...s.querySelectorAll('path,line,circle,rect,text,polygon,polyline')].filter(visible).map(x=>[x.localName,x.textContent,...['d','x','y','x1','y1','x2','y2','cx','cy','r','points'].map(k=>x.getAttribute(k))].join('|')).join('\n');
+      const before=new Map([...slide.querySelectorAll('svg')].map(s=>[s,signature(s)]));
+      requestAnimationFrame(()=>{
+        if(current!==slide||!state.enabled)return;
+        refresh();
+        for(const [svg,sig] of before)if(signature(svg)!==sig){const block=blocks.find(x=>x.contains(svg));if(block)setBlock(block,true)}
+        if(b.dataset.tableReveal){const table=get(b.dataset.tableReveal);if(table?.classList.contains('show-answer')){const block=blocks.find(x=>x.contains(table));if(block)setBlock(block,true)}}
+      });
+    },true);
     document.addEventListener('click',e=>{
       if(!(e.target instanceof Element)||ui.contains(e.target))return;
       if(!get('pf-panel').hidden)closePanel();
