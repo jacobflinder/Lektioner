@@ -40,18 +40,45 @@ for(let i=0;i<f.slides;i++){
  const indices=await blocks.evaluateAll(es=>es.map((e,i)=>({i,ok:!e.matches('table,svg,figure,math')&&!e.querySelector('button,input,select,summary,a,svg,canvas')&&e.getBoundingClientRect().height>0})).filter(x=>x.ok).map(x=>x.i));
  if(indices.length>=2){for(const k of indices.slice(0,2)){const h=blocks.nth(k);await h.scrollIntoViewIfNeeded();if(width===390)await h.tap();else await h.click();await pause(p);assert.equal(await h.getAttribute('data-pf-active'),'true',label+' independent click')}await panel(p,'pf-none')}
  await panel(p,'pf-all');await compare(p,a,label+' show all');await panel(p,'pf-none');
- // Walk all native details, including nested details and the original work-view summaries.
- const ds=p.locator('.slide:not([hidden]) details > summary'),os=a.locator('.slide:not([hidden]) details > summary');assert.equal(await ds.count(),await os.count());
- for(let j=0;j<await ds.count();j++){const d=ds.nth(j),o=os.nth(j);if(!await d.isVisible())continue;await d.click();await o.click();const t=await compare(p,a,label+' reveal '+j);assert.ok(await d.evaluate(e=>e.parentElement.open),'native details opens');const reveal=await d.evaluate(e=>[...e.parentElement.querySelectorAll('[data-pf-block]')].filter(x=>x.getClientRects().length).map(x=>x.getAttribute('data-pf-active')));assert.ok(reveal.length&&reveal.every(x=>x==='true'),label+' reveal fully visible '+reveal);await shot(p,label+'-reveal-'+j);await d.click();await o.click();await compare(p,a,label+' close '+j);steps++}
- // Explicit controls discovered from all ten original HTML sources.
- for(const selector of ['[data-add]','#box-reset','#condition','#swap','#rotate','[data-taco]','[data-sock]','#sock-reset','#pascal-next','#pascal-notation','#pascal-reset','[data-subset]','[data-reset-subsets]','[data-advance]','[data-reset]']){
-  const hs=p.locator('.slide:not([hidden]) '+selector),oldHs=a.locator('.slide:not([hidden]) '+selector);assert.equal(await hs.count(),await oldHs.count(),label+' original control count '+selector);
-  for(let j=0;j<await hs.count();j++){const h=hs.nth(j),o=oldHs.nth(j);if(!await h.isVisible()||!await h.isEnabled())continue;
-   if(selector==='#condition'){let n=await h.evaluate(e=>e.options.length);for(let z=0;z<n;z++){await h.selectOption({index:z});await o.selectOption({index:z});await compare(p,a,label+' select '+z);steps++}continue}
-   const repeats=['#pascal-next','[data-advance]','[data-add]'].includes(selector)?12:1;
-   for(let z=0;z<repeats&&await h.isEnabled()&&await h.isVisible();z++){await h.click();await o.click();await compare(p,a,label+' model '+selector+' '+j+' '+z);steps++}
+ // Exercise models at the level where they actually become available.
+ const active=p.locator('.slide:not([hidden])'),oldActive=a.locator('.slide:not([hidden])');
+ async function models(scope,originalScope){
+  const root=await scope.elementHandle();
+  for(const selector of ['[data-add]','#box-reset','#condition','#swap','#rotate','[data-taco]','[data-sock]','#sock-reset','#pascal-next','#pascal-notation','#pascal-reset','[data-subset]','[data-reset-subsets]','[data-advance]','[data-reset]']){
+   const hs=scope.locator(selector),oldHs=originalScope.locator(selector);assert.equal(await hs.count(),await oldHs.count(),label+' original control count '+selector);
+   for(let j=0;j<await hs.count();j++){const h=hs.nth(j),o=oldHs.nth(j);
+    if(!await h.evaluate((e,root)=>e.closest('details')===(root.matches('details')?root:null),root))continue;
+    if(!await h.isVisible()||!await h.isEnabled())continue;
+    if(selector==='#condition'){
+     let n=await h.evaluate(e=>e.options.length);
+     for(let z=0;z<n;z++){await h.selectOption({index:z});await o.selectOption({index:z});await compare(p,a,label+' select '+z);const key=await h.inputValue();if(key){const counts={shirt:16,spray:12,both:8,either:20};assert.equal(await p.locator('#result').textContent(),counts[key]+' av 24 utfall uppfyller villkoret.',label+' independent inclusion/exclusion '+key)}steps++}continue}
+    const repeats=['#pascal-next','[data-advance]','[data-add]'].includes(selector)?12:1;
+    for(let z=0;z<repeats&&await h.isEnabled()&&await h.isVisible();z++){await h.click();await o.click();await compare(p,a,label+' model '+selector+' '+j+' '+z);if(selector==='#pascal-next'||selector==='#pascal-notation'||selector==='#pascal-reset'){
+      const rows=await p.locator('#triangle .r').evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.co')].map(c=>{const f=c.querySelector('mfrac');return f?{n:Number(f.children[0].textContent),k:Number(f.children[1].textContent)}:Number(c.textContent)})));
+      for(let n=0;n<rows.length;n++){assert.equal(rows[n].length,n+1,label+' Pascal row length');let c=1;for(let k=0;k<=n;k++){if(typeof rows[n][k]==='object')assert.deepEqual(rows[n][k],{n,k},label+' binomial index');else assert.equal(rows[n][k],c,label+' independently calculated Pascal coefficient');c=c*(n-k)/(k+1)}}
+     }steps++}
+   }
   }
+  await root.dispose();
  }
+ let revealSerial=0;
+ async function details(scope,originalScope){
+  const root=await scope.elementHandle();
+  const ds=scope.locator('details > summary'),os=originalScope.locator('details > summary');assert.equal(await ds.count(),await os.count());
+  for(let j=0;j<await ds.count();j++){const d=ds.nth(j),o=os.nth(j);
+   if(!await d.evaluate((e,root)=>e.parentElement.parentElement.closest('details')===(root.matches('details')?root:null),root))continue;
+   if(!await d.isVisible())continue;
+   await d.click();await o.click();await compare(p,a,label+' reveal '+j);assert.ok(await d.evaluate(e=>e.parentElement.open),'native details opens');
+   const reveal=await d.evaluate(e=>[...e.parentElement.querySelectorAll('[data-pf-block]')].filter(x=>x.getClientRects().length&&!x.closest('[hidden]')&&!x.closest('details:not([open])')).map(x=>x.getAttribute('data-pf-active')));
+   assert.ok(reveal.length&&reveal.every(x=>x==='true'),label+' reveal fully visible '+reveal);
+   await shot(p,label+'-reveal-'+revealSerial++);steps++;
+   const inner=d.locator('xpath=..'),oldInner=o.locator('xpath=..');
+   await models(inner,oldInner);await details(inner,oldInner);
+   await d.click();await o.click();await compare(p,a,label+' close '+j);
+  }
+  await root.dispose();
+ }
+ await models(active,oldActive);await details(active,oldActive);
  const forms=p.locator('.slide:not([hidden]) form.practice'),ofs=a.locator('.slide:not([hidden]) form.practice');
  for(let j=0;j<await forms.count();j++){const form=forms.nth(j),of=ofs.nth(j);for(const correct of [false,true]){for(const pg of [form,of])await pg.evaluate((e,correct)=>{for(const f of e.querySelectorAll('[data-answer]')){f.value=correct?f.dataset.answer:'';f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}))}},correct);await form.locator('button[type="submit"],button:not([type])').first().click();await of.locator('button[type="submit"],button:not([type])').first().click();await compare(p,a,label+' practice '+correct);steps++}}
  await panel(p,'pf-toggle');
