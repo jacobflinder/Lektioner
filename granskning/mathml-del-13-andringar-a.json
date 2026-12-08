@@ -9,6 +9,11 @@
         "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
       },
       {
+        "start": 4138,
+        "before": "",
+        "after": "/* Keep emphasized page/exercise numbers inline in the summary homework. */\n#summary .task > strong ~ strong{display:inline;margin-bottom:0}\n"
+      },
+      {
         "start": 4147,
         "before": "",
         "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
