@@ -52,3 +52,5 @@ Artefakter 16198252278 (WebKit 390) och 16199166484 (Chromium 1920) har öppnats
 
 ## Samlad kapitelregression – hela fellistan
 48145098259 genomförde alla 44 skript i stället för att avbryta vid första felet. Exakt två underkända: högre grad v2.3 räknade ett original-block n = 2m, men samma uttryck förekommer även i originalets förklarande text som nu har MathML; testet kontrollerar separat båda oförändrade förekomster samt motsvarande udda grad. De Moivre 08/41 mätte intern överbredd 271 px mot 252 px för z⁻¹ = (cos(v) − i sin(v))/r på mobil. Endast detta uttryck bryts vid sitt befintliga likhetstecken, bevarar alla MathML-token och ursprungliga bråk, separat ekvationsrad och minst 16 px font. Riktad glyph-/intern containment-assertion kompletterar oförändrade gamla krav. Övriga 42 skript passerade. Ny QA krävs. Ingen metod ändrad.
+
+- WebKit 390, körning 48146661825: kvotens två MathML-rader kräver 292 px, rutan hade 280 px. Riktad breddkorrigering av svarsrutan (+24 px, inom befintliga marginaler), samma minsta teckenstorlek och oförändrat testkrav. Ny kontroll krävs.
