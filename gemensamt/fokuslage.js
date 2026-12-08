@@ -21,6 +21,8 @@
   let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),previousFeedback=new WeakMap(),pending=false;
   let touchStart=null,lastTouch=null,previousGraphReveal=new Set();
   const chapter2=root.dataset.focusPedagogical==='ma3c-kap2';
+  const chapter3=root.dataset.focusPedagogical==='ma3c-kap3';
+  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':reveal;
   const get=id=>document.getElementById(id);
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
@@ -44,13 +46,26 @@
       // A closed details is a control plus separately focusable answer content.
       if(el.matches('details')){[...el.children].forEach(descend);return}
       // Do not lump a hidden solution or future step into its visible question/card.
-      if(!el.matches('[data-focus-block]')&&el.querySelector(reveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
+      if(!el.matches('[data-focus-block]')&&el.querySelector(lessonReveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
         const ownText=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
         if(!ownText){[...el.children].forEach(descend);return}
       }
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if(chapter3){
+        if(el.matches('ol,ul,.solution-math-group,.formulas,.math-givens,.eq-chain,.mathstack,.math-chain,.math-working,.seq-item,.answer,.reveal:not(button),.feedback')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+        if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.equation,.formula-line,.math-line,.solution-equation,.eq,.plot-box,.graph-preview,.graph-panel,.plot-card,.graph-card,.graph-frame,.lab-plot,.visual,.graph-board')&&!el.querySelector(lessonReveal)){
+          result.push(el);return;
+        }
+        if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+      }
       if(root.dataset.focusPedagogical==='ma3c-kap1'||chapter2){
         if(chapter2&&el.matches('li')&&el.children.length===1&&el.firstElementChild.matches('.kedja')&&![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())){descend(el.firstElementChild);return}
         // A plain-text feedback paragraph (possibly with inline mathematics) is one coherent block.
@@ -182,13 +197,13 @@
     const graphReveal=chapter2?new Set([...current.querySelectorAll('svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
-      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
+      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(lessonReveal))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
       if(chapter2)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if(toggle&&/^Dölj/.test(toggle.textContent.trim()))active.add(block);
+        if((chapter3&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
     for(const block of nowVisible)if(block.matches('.feedback'))previousFeedback.set(block,block.textContent);
