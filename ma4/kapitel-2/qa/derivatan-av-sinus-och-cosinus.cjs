@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const { semanticText } = require('./verify-lesson.cjs');
 const site = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const evidence = process.env.MA4_TRIG_DERIVATA_EVIDENCE || '/tmp/ma4-trigderivata-qa';
 const actualDemo = process.env.MA4_GEOGEBRA_NETWORK === '1';
@@ -126,10 +127,10 @@ async function main() {
           const submit = slide.getByRole('button', { name: 'Kontrollera' });
           await select.selectOption({ value: wrong });
           if (width === 390) await submit.tap(); else await submit.click();
-          assert.match(await slide.getByRole('status').innerText(), hint);
+          assert.match(await semanticText(slide.getByRole('status')), hint);
           await select.selectOption({ value: right });
           await submit.press('Enter');
-          assert.match(await slide.getByRole('status').innerText(), feedback);
+          assert.match(await semanticText(slide.getByRole('status')), feedback);
         }
         if (id === 'bokarbete') {
           const assignment = await slide.innerText();
@@ -145,7 +146,7 @@ async function main() {
           await slide.locator('details.answer > summary').press('Enter');
           await page.evaluate(() => window.scrollTo(0, 0));
           assert.ok(await answer.isVisible());
-          const math = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');
+          const math = (await semanticText(answer)).normalize('NFKC').replace(/\s|\u2061/g, '');
           if (id === 'skillnadskvot') assert.match(math, /sinxcosh\+cosxsinh−sinx/);
           if (id === 'derivera') assert.match(math, /f′\(π\)=4·\(−1\)\+3·0=−4/);
           if (id === 'given-lutning') assert.match(math, /x=π6\+n·2π.*x=5π6\+n·2π/);
