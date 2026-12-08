@@ -110,7 +110,8 @@ function check(v,message){assert.ok(v,message);checks++}
       const root=document.querySelector('#v23-recap'),eq=[...root.querySelectorAll('math')];
       const visible=eq.every(m=>{const r=m.getBoundingClientRect(),inline=m.hasAttribute('data-del18-added')&&m.getAttribute('display')==='inline';return r.width>(inline?3:20)&&r.height>12&&getComputedStyle(m).display!=='none'});const measures=eq.map(m=>({label:m.getAttribute('aria-label'),inline:m.getAttribute('display')==='inline',width:m.getBoundingClientRect().width,height:m.getBoundingClientRect().height}));
       const panel=root.getBoundingClientRect(),input=document.querySelector('#q-answer').getBoundingClientRect();
-      return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+      const overflowNodes=[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&e.namespaceURI==='http://www.w3.org/1999/xhtml').map(e=>{const b=e.getBoundingClientRect();return {id:e.id,tag:e.localName,cls:String(e.className).slice(0,70),left:Math.round(b.left),right:Math.round(b.right),scroll:e.scrollWidth,client:e.clientWidth}}).filter(e=>e.right>innerWidth+2||e.left< -2||e.client>0&&e.scroll>e.client+4).sort((a,b)=>Math.max(b.right-innerWidth,b.scroll-b.client)-Math.max(a.right-innerWidth,a.scroll-a.client)).slice(0,12);
+      return {overflowNodes,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
         measures,panel:{x:panel.left,right:panel.right},input:{width:input.width,height:input.height},eqVisible:visible,
         eqInside:eq.every(m=>{const b=m.getBoundingClientRect();return b.right<=panel.right+2&&b.left>=panel.left-2})};
     });
