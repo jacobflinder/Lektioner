@@ -25,8 +25,8 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 12 | Ma3c | kapitel-2 | 10 | 10/10 publicerade och byteverifierade via #466; MathML/fokus/före-efter 80/80, 15/15 livefiler; [deljournal](mathml-del-12-ma3c-kap2.md) |
 | 13 | Ma3c | kapitel-3 | 16 | 16/16 publicerade via #467, 128/128 före/efter och fokus, 32/32 livekontroller; [deljournal](mathml-del-13-ma3c-kap3.md) |
 | 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages, 18/18 live navigation och 15/15 byteexakta filer godkända; [deljournal](mathml-del-14-ma3c-kap4.md) |
-| 15 | Ma4 | kapitel-1 | 15 | Rättningar i #469, senaste head 7cf292b; ny QA och visuell slutkontroll återstår |
-| 16 | Ma4 | kapitel-2 | 12 | Ej påbörjad rättning |
+| 15 | Ma4 | kapitel-1 | 15 | 15/15 publicerade via #469, 120/120 före/efter och fokus, live verifierad; [deljournal](mathml-del-15-ma4-kap1.md) |
+| 16 | Ma4 | kapitel-2 | 12 | Arbetsgren #470: 12 lektioner integrerade; QA och slutgranskning pågår |
 | 17 | Ma4 | kapitel-3 | 7 | Ej påbörjad rättning |
 | 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |
 | 19 | Ma5 | kapitel-1 | 10 | Ej påbörjad rättning |
@@ -122,3 +122,6 @@ PR #464 mergad och Pages verifierat enligt [fokusregistret](fokuslage-register.m
 
 ## Del 13 – publicerad och liveverifierad
 #467 mergad `b34068b86a7827f796c02769bcb1e1e2b5eaba71`. Testad head d6f9d39b; 16 lektioner, 170 bilder, 128/128 lektionsfall i fyra bredder och båda webbläsarna, kapitelregression 48029629606 och ordinarie QA 48029629491 godkända. [QA 48029629488](https://github.com/jacobflinder/Lektioner/actions/runs/48029629488), [live 48033584806](https://github.com/jacobflinder/Lektioner/actions/runs/48033584806). Livejobbet verifierade 535 filer, 189 sidor, 378 browserkontroller och 0 layoutvarningar, inklusive 32/32 kontroller för kapitel 3 (integralberäkning har avvikande navigeringsmotor och kontrollerades bild för bild i premerge). Per-lektion och visuell evidens i [PR-kommentar 7513086767](https://github.com/jacobflinder/Lektioner/pull/467#issuecomment-7513086767). 138/221 MathML-sidor, 54/223 fokusintegrerade och liveverifierade inklusive tidigare piloter; fysisk Spotlight 2 separat. Del 15 #469 arbetar vidare med sista typografiresterna på 7cf292b.
+
+## Del 15 – publicerad och liveverifierad
+#469 mergad `cce8e598486cf79d691f583d665a224aa67a2eda`. Testad head 7cf292b; 15 lektioner, 151 bilder, 120/120 lektionsfall i fyra bredder och båda webbläsarna. [QA 48034588427](https://github.com/jacobflinder/Lektioner/actions/runs/48034588427), [live 48036164275](https://github.com/jacobflinder/Lektioner/actions/runs/48036164275). Kapitel-, repetitions- och bred Ma4-QA gröna, även postmerge. Första liveförsöket fick HTTP 503 i Ma3c kapitel 4; omtestets jobb 147380062392 verifierade exakt mergecommit, 536 filer, 189 lektioner, 378 browserkontroller och 0 layoutvarningar. Visuell evidens och avgränsningar i [PR-kommentar 7513455616](https://github.com/jacobflinder/Lektioner/pull/469#issuecomment-7513455616). 153/221 MathML-sidor, 68/223 fokusintegrerade och liveverifierade inklusive tidigare piloter. Del 16 #470 påbörjad från `cce8e598486cf79d691f583d665a224aa67a2eda`. Fysisk Spotlight 2 separat.

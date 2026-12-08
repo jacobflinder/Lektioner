@@ -1,4 +1,4 @@
-# Del 15 – arbetsgren, inte publiceringsgodkänd
+# Del 15 – publicerad och liveverifierad
 
 Baslinje f8229715fe15354cbe2e4832ee172ee969879ee5. Samtliga 15 Ma4-lektioner i kapitel 1. Befintliga MathML-uttryck och modellmotorer bevaras. Fokusgruppering och inline-MathML kompletteras, även på tidigare fokuspilot. STOPP: fullständig före/efter, rå notation inklusive figurer, visuell kontroll, ordinarie regression, live och publiceringsgrind återstår.
 
@@ -7,3 +7,6 @@ Tidigare head `6a78e5898e5069c4603494b1300933c0683eee16`: [MathML/fokus/före-ef
 
 ## Sista MathML-restinventering
 Råtextlogg och källor visade matematiska villkor delade över textnoder och kursiverade HTML-variabler. Kompletterat som sammanhängande MathML, med exakt samma ursprungliga text och utan ändring av metod, uppgift eller facit. Celsiusenheter upprätta, substitutionsvillkoret t = sin x sammanhängande; referenskurvan i GeoGebra-förklaringen semantisk. Hypotenusaetikett skiljs från 30° genom lokal overlayjustering; ursprungliga SVG-koordinater/geometri bevaras. Dolda SVG-källtextnoder kvar för före/efter-jämförelsen. Nya explicita browserassertioner kontrollerar uttrycken och etikettgeometrin. Ny QA på exakt head krävs före publicering.
+
+## Verifierad slutleverans 2026-12-08
+Mergad #469 till `cce8e598486cf79d691f583d665a224aa67a2eda` från exakt testad head 7cf292b4421f0e3032c01d3981c7bd5c78dfb19e. [QA 48034588427](https://github.com/jacobflinder/Lektioner/actions/runs/48034588427), [live 48036164275](https://github.com/jacobflinder/Lektioner/actions/runs/48036164275). 15/15 lektioner, 151 bilder, 8/8 testjobb (120 lektionsfall). Slutlig visuell genomgång och rättningar beskrivs i [PR-kommentar](https://github.com/jacobflinder/Lektioner/pull/469#issuecomment-7513455616). Samtliga tre ordinarie Ma4-QA-körningar gröna, även på main. Live omtest jobb 147380062392: PUBLISHED_SITE_PASS mot exakt mergecommit, 536 filer, 189 lektioner, 378 kontroller, 0 layoutvarningar. Tidigare HTTP 503 gällde Ma3c kapitel 4, inte ett Ma4-fel. Native select-plattformstext och fysisk Spotlight 2 redovisas separat. Ingen ny originalomsökning enligt den avgränsade beställningen.
