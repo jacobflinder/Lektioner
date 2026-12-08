@@ -89,7 +89,7 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
         if (await answer.count()) {
           await slide.locator('details.answer > summary').press('Enter');
           assert.ok(await answer.isVisible());
-          const calculation = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');
+          const calculation = (await semanticText(answer)).normalize('NFKC').replace(/\s|\u2061/g, '');
           for (const expression of answers[id] || []) assert.match(calculation, expression);
           await page.evaluate(() => window.scrollTo(0, 0));
           await checkLayout(slide, width, height);

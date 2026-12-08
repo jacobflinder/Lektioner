@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('./verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('./verify-lesson.cjs');
 
 const slug = 'skissa-grafer-med-derivata-och-asymptoter';
 
@@ -34,7 +34,7 @@ async function inspectStages(slide) {
     assert.equal(await graph.locator('.asymptotlinje').count(), 2);
     assert.equal(await graph.locator('circle:visible').count(), points);
     assert.equal(await graph.locator('.kurva:visible').count(), branches);
-    assert.match(await status.innerText(), message);
+    assert.match(await semanticText(status), message);
     if (points) {
       const marks = await graph.locator('circle').evaluateAll(nodes => nodes.map(n =>
         ['data-x','data-y','cx','cy'].map(attribute => Number(n.getAttribute(attribute)))));
