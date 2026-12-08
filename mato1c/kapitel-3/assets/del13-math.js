@@ -181,13 +181,16 @@ function figureLabels(){
   let x=b.x-2,y=b.y+(b.height-Math.max(b.height+4,font*(fraction?2.05:1.45)))/2,w=Math.max(b.width*(font/originalFont)+8,font*1.1),h=Math.max(b.height+4,font*(fraction?2.05:1.45));
   if(fraction)y=b.y+(b.height-h)/2;
   if(anchor==='end')x=b.x+b.width-w+2;else if(anchor==='middle')x=b.x+(b.width-w)/2;
+  // Mixed prose/math labels keep their original prose scale and source centre.
+  // In the water graph, the axis title occupies its own strip below the ticks.
+  if(raw==='t (minuter)'&&svg.id==='water-graph'){h=40;y=view.y+view.height-h;}
   if(view.width){x=Math.max(view.x,Math.min(x,view.x+view.width-w));y=Math.max(view.y,Math.min(y,view.y+view.height-h))}
   let math;try{math=makeLabel(parts[1])}catch(_){continue}
   math.setAttribute('style','font-size:'+font+'px;display:inline math;white-space:nowrap;line-height:1;min-height:0');
   const fo=document.createElementNS(SVG,'foreignObject');fo.setAttribute('data-del13-label',raw);
   for(const [k,v] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(v));
   fo.setAttribute('pointer-events','none');
-  const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font:'+cs.fontWeight+' '+font+'px/1 system-ui;white-space:nowrap;overflow:visible;pointer-events:none');box.append(parts[0],math,parts[2]);fo.append(box);
+  const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font:'+cs.fontWeight+' '+font+'px/1 system-ui;white-space:nowrap;overflow:visible;pointer-events:none');const prose=value=>{const span=document.createElementNS(HTML,'span');span.textContent=value;span.style.cssText='font-size:'+originalFont+'px;white-space:pre;flex:none';return span};if(parts[0])box.append(prose(parts[0]));box.append(math);if(parts[2])box.append(prose(parts[2]));fo.append(box);
   t.after(fo);labelSources.set(fo,t);labelViews.set(t,{fo,position});t.style.opacity='0';t.setAttribute('aria-hidden','true');
  }
 }
