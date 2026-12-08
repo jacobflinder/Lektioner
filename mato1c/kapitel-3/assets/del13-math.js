@@ -196,7 +196,7 @@ function figureLabels(){
 const wrapped=new WeakMap();
 function wrapLongRows(){
  const narrow=innerWidth<=600;
- for(const formula of document.querySelectorAll('.slide.active math[display="block"]')){
+ for(const formula of document.querySelectorAll('.slide.active math[display="block"],.slide.active math[aria-label="100 kr × 500 biljetter = 50 000 kr"]')){
   if(formula.closest('svg')||!formula.getClientRects().length)continue;
   const prior=wrapped.get(formula);
   if(prior){if(!narrow){formula.replaceChildren(prior);wrapped.delete(formula)}continue}
@@ -210,7 +210,7 @@ function wrapLongRows(){
   const label=formula.getAttribute('aria-label')||'';
   const forced=/^(?:K″\(1\)=6·1−18=−12<0|V″\(20\)=−80\/8000=−0,01<0|I′\(50\)=1000−10·50=500>0|I′\(150\)=1000−10·150=−500<0)$/.test(label.replace(/\s+/g,''));
   const natural=Math.max(original.getBoundingClientRect().width,formula.scrollWidth,Math.max(...nodes.map(n=>n.getBoundingClientRect().right))-Math.min(...nodes.map(n=>n.getBoundingClientRect().left)));
-  if(available<=0||!forced&&natural<=available-4)continue;
+  if(available<=0||!forced&&label!=='100 kr × 500 biljetter = 50 000 kr'&&natural<=available-4)continue;
   const widths=nodes.map(n=>n.getBoundingClientRect().width+1);
   let depth=0;const breaks=new Set();
   for(let i=0;i<nodes.length;i++){
@@ -221,6 +221,7 @@ function wrapLongRows(){
     if(depth===0&&/^[=+−≈<>≤≥]$/.test(t)&&i>0)breaks.add(i);
   }
   const chunks=[];let start=0;
+  if(label==='100 kr × 500 biljetter = 50 000 kr'&&nodes.length===5&&nodes[1].textContent==='×'&&nodes[3].textContent==='='){chunks.push(nodes.slice(0,1),nodes.slice(1,3),nodes.slice(3));start=nodes.length}
   if(forced){const eq=nodes.map((n,i)=>n.localName==='mo'&&n.textContent==='='?i:-1).filter(i=>i>0).pop();if(eq){chunks.push(nodes.slice(0,eq),nodes.slice(eq));start=nodes.length}}
   while(start<nodes.length){
    let total=0,end=start,lastBreak=-1;
