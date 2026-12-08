@@ -63,3 +63,6 @@ Alla åtta före/efter-jobb 48148099628 är godkända, även Safari 390 och den 
 
 ## Sista rapporterade regression efter reståtgärden
 b56497f: 8/8 före/efter-jobb 48154899535, repetition grön. Samlad kapitelregression 48154899647 rapporterade exakt ett underkänt skript, Ekvationen zⁿ=a v2.3. Originalets figurkommentar använder fortfarande π radianer; när π är MathML läser browserns innerText en radbrytning. Samma befintliga synliga källtextshjälpare används i den kontrollen, med identiska krav på radianer och frånvaro av grader. Ingen elevkod ändrad. Ny kapitelregression krävs; inga ytterligare innehållsändringar i denna commit.
+
+## Sista PR-regressionen – polära givna tal
+26fb386: 8/8 före/efter-jobb och 44/44 kapitelregression i push, repetition grön. PR-regression 48158593017 rapporterade endast 07/41 med fyra givna uttryck i bild 5 vid direkt viewport-/bildbyte. Mätvärden: 320/271, 291/271, 312/274 och 283/274 px. För de fyra exakt identifierade uttrycken får de två befintliga korten mer innehållsbredd via 8px sidpadding, fullbredd för respektive matematisk rad samt font 16–18 px i mobilvyn; ingen formel, token, arbetsordning eller elevuppgift ändrad. CSS gäller direkt även före den asynkrona radbrytningen. Befintliga strikta testkrav oförändrade. Ny QA krävs.
