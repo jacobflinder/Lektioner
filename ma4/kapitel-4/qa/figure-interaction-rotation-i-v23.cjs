@@ -95,7 +95,7 @@ try{for(const [width,height] of [[390,844],[768,900],[1280,800],[1920,1080]]){
  ok(await details.isVisible()&&!(await details.evaluate(e=>e.open)),'optional support closed by default');
  await details.locator('summary').focus();await page.keyboard.press('Enter');ok(await details.evaluate(e=>e.open),'keyboard opens support');
  ok(await details.locator('.i-method-card').count()===4,'four subject-specific cards');
- const recap=await details.innerText();
+ const recap=await details.evaluate(node=>{const copy=node.cloneNode(true);for(const m of copy.querySelectorAll('math[data-del18-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent.replace(/\s+/g,' ')});
  ok(recap.includes('90° moturs')&&recap.includes('90° medurs')&&recap.includes('Konjugatet'),'rotation and reflection differentiated');
  ok(!recap.includes('−3 + 2i')&&!recap.includes('1 − 2i')&&!recap.includes('−2 − 3i'),'no learner answer leaked');
  ok(await details.locator('math').count()>=7,'semantic MathML in methods');
