@@ -141,7 +141,7 @@ function figureLabels(){
   const svg=t.ownerSVGElement,view=svg.viewBox.baseVal;
   let b;try{b=t.getBBox()}catch(_){continue}
   if(!b.width||!b.height)continue;
-  const cs=getComputedStyle(t),originalFont=parseFloat(cs.fontSize)||16,ctm=t.getScreenCTM(),scale=ctm?Math.hypot(ctm.a,ctm.b):1,font=location.pathname.includes('/deriverbarhet/')&&innerWidth<=600?Math.max(originalFont,Math.ceil(13.5/(Math.max(.2,scale)*(/^[xy]$/.test(parts[1])?.48:.68)))):originalFont,fill=cs.fill,anchor=t.getAttribute('text-anchor')||cs.textAnchor||'start',fraction=parts[1].includes('/');
+  const cs=getComputedStyle(t),originalFont=parseFloat(cs.fontSize)||16,ctm=t.getScreenCTM(),scale=ctm?Math.hypot(ctm.a,ctm.b):1,font=location.pathname.includes('/deriverbarhet/')?Math.max(originalFont,Math.ceil(13.5/(Math.max(.2,scale)*(/^[xy]$/.test(parts[1])?.48:.68)))):originalFont,fill=cs.fill,anchor=t.getAttribute('text-anchor')||cs.textAnchor||'start',fraction=parts[1].includes('/');
   let x=b.x-2,y=b.y+(b.height-Math.max(b.height+4,font*(fraction?2.05:1.45)))/2,w=Math.max(b.width*(font/originalFont)+8,font*1.1),h=Math.max(b.height+4,font*(fraction?2.05:1.45));
   if(fraction)y=b.y+(b.height-h)/2;
   if(anchor==='end')x=b.x+b.width-w+2;else if(anchor==='middle')x=b.x+(b.width-w)/2;
