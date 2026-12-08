@@ -109,16 +109,16 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 11 | [mato1c/kapitel-1/rationella-uttryck/index.html](../mato1c/kapitel-1/rationella-uttryck/index.html) | Mergad #465 | 8/8 PASS | Live PASS | Del 11: MathML + pedagogiska block + före/efter [47931236008](https://github.com/jacobflinder/Lektioner/actions/runs/47931236008) |
 | 11 | [mato1c/kapitel-1/repetition-infor-provet/index.html](../mato1c/kapitel-1/repetition-infor-provet/index.html) | Mergad #465 | 8/8 PASS | Live PASS | Del 11: MathML + pedagogiska block + före/efter [47931236008](https://github.com/jacobflinder/Lektioner/actions/runs/47931236008) |
 | 11 | [mato1c/kapitel-1/tangent-och-sekant/index.html](../mato1c/kapitel-1/tangent-och-sekant/index.html) | Mergad #465 | 8/8 PASS | Live PASS | Del 11: MathML + pedagogiska block + före/efter [47931236008](https://github.com/jacobflinder/Lektioner/actions/runs/47931236008) |
-| 12 | [mato1c/kapitel-2/andringskvoter/index.html](../mato1c/kapitel-2/andringskvoter/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/begreppet-derivata/index.html](../mato1c/kapitel-2/begreppet-derivata/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/derivatans-definition/index.html](../mato1c/kapitel-2/derivatans-definition/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/deriveringsregler/index.html](../mato1c/kapitel-2/deriveringsregler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html](../mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/mer-om-polynom/index.html](../mato1c/kapitel-2/mer-om-polynom/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/numerisk-derivering/index.html](../mato1c/kapitel-2/numerisk-derivering/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/potensfunktioner/index.html](../mato1c/kapitel-2/potensfunktioner/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/tangenter-och-derivata/index.html](../mato1c/kapitel-2/tangenter-och-derivata/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 12 | [mato1c/kapitel-2/tillampningar/index.html](../mato1c/kapitel-2/tillampningar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 12 | [mato1c/kapitel-2/andringskvoter/index.html](../mato1c/kapitel-2/andringskvoter/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/begreppet-derivata/index.html](../mato1c/kapitel-2/begreppet-derivata/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/derivatans-definition/index.html](../mato1c/kapitel-2/derivatans-definition/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/deriveringsregler/index.html](../mato1c/kapitel-2/deriveringsregler/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html](../mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/mer-om-polynom/index.html](../mato1c/kapitel-2/mer-om-polynom/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/numerisk-derivering/index.html](../mato1c/kapitel-2/numerisk-derivering/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/potensfunktioner/index.html](../mato1c/kapitel-2/potensfunktioner/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/tangenter-och-derivata/index.html](../mato1c/kapitel-2/tangenter-och-derivata/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
+| 12 | [mato1c/kapitel-2/tillampningar/index.html](../mato1c/kapitel-2/tillampningar/index.html) | Mergad #466 | 8/8 PASS | Live PASS | Del 12: MathML + pedagogiska block + före/efter [47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731) |
 | 13 | [mato1c/kapitel-3/andraderivatan/index.html](../mato1c/kapitel-3/andraderivatan/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 13 | [mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html](../mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 13 | [mato1c/kapitel-3/blandade-problem/index.html](../mato1c/kapitel-3/blandade-problem/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
@@ -267,3 +267,8 @@ PR [#464](https://github.com/jacobflinder/Lektioner/pull/464) sammanslagen till 
 ## Del 11 – 15/15 publicerade och liveverifierade
 
 PR #465, [deljournal](mathml-del-11-ma3c-kap1.md). 14 nya fokuslektioner och en uppdaterad pilot; totalt 19/223 publicerade med fokus, 204 återstående kandidater. Övriga fyra piloter behåller tidigare pilotstatus men uppdateras vid respektive ordinarie del. 120/120 före/efter- och funktionstestfall på 151 bilder, 21/21 byteexakta livefiler, 30/30 live navigation. Ny blockindelning för Ma3c kapitel 1 opt-in; ingen ändring av andra motorers gruppering.
+
+
+## Del 12 – 10/10 publicerade och byteverifierade
+
+PR #466, [deljournal](mathml-del-12-ma3c-kap2.md). 10 nya fokuslektioner; totalt 29/223 publicerade med fokus, 194 återstående kandidater. 80/80 före/efter- och funktionstestfall på 102 bilder, 15/15 byteexakta livefiler. Kapitel 2-adapter för separata facitsteg och framklickade grafdelar; andra motorer oförändrade. Fysisk Spotlight 2 separat.
