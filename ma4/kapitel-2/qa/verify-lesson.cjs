@@ -9,7 +9,7 @@ const site = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const viewports = [[390, 844], [768, 900], [1280, 800], [1920, 1080]];
 
 async function semanticText(locator) {
-  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
+  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label],foreignObject[data-del17-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added],math[data-del17-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
 }
 
 exports.semanticText=semanticText;

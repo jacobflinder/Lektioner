@@ -26,7 +26,8 @@
   const chapter2=root.dataset.focusPedagogical==='ma3c-kap2';
   const chapter3=root.dataset.focusPedagogical==='ma3c-kap3';
   const chapter4=root.dataset.focusPedagogical==='ma3c-kap4';
-  const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2';
+  const ma4chapter3=root.dataset.focusPedagogical==='ma4-kap3';
+  const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
   const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':ma4chapter1?reveal+',.practice-status':reveal;
   const get=id=>document.getElementById(id);
@@ -226,7 +227,7 @@
     blocks=next;
     const nowVisible=new Set(blocks.filter(visible));
     if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
-    const graphReveal=chapter2||chapter4||ma4chapter1?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':ma4chapter2?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal],svg [data-tangent],svg [data-tangent-text],svg [data-minimum-step]':ma4chapter1?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal]':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
+    const graphReveal=chapter2||chapter4||ma4chapter1?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':ma4chapter3?'svg[data-graph],svg .tangent,svg [data-reveal-tangent],svg [data-minimum-step]':ma4chapter2?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal],svg [data-tangent],svg [data-tangent-text],svg [data-minimum-step]':ma4chapter1?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal]':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&isLessonReveal(block))active.add(block);

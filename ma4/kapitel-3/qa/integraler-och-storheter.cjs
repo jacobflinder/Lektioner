@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('../../kapitel-2/qa/verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('../../kapitel-2/qa/verify-lesson.cjs');
 
 async function inspectTank(slide) {
   const page = slide.page();
@@ -14,7 +14,7 @@ async function inspectTank(slide) {
     await select.selectOption(String(stop));
     assert.equal(await slide.locator('#sluttal').textContent(), String(stop));
     assert.equal(await slide.locator('#pafyllt').textContent(), added);
-    assert.equal(await slide.locator('#tankvolym').textContent(), `I tanken: 7 + ${added} = ${total} liter`);
+    assert.equal(await semanticText(slide.locator('#tankvolym')), `I tanken: 7 + ${added} = ${total} liter`);
     assert.equal(await slide.locator('[data-sluttid]:visible').count(), 1);
     const graph = slide.locator(`[data-sluttid="${stop}"] svg`);
     assert.ok(await graph.isVisible());
