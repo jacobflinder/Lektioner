@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -134,8 +136,8 @@ async function main() {
           await answer.locator('summary').focus();
           await page.keyboard.press('Enter');
           assert.ok(await section.locator('.answer-body').isVisible());
-          assert.ok((await section.locator('.answer-body').innerText()).includes(expected[id]));
-          if (id === 'din-tur') assert.match(await section.locator('.answer-body').innerText(), /10\s*cm/);
+          assert.ok((await semanticText(section.locator('.answer-body'))).includes(expected[id]));
+          if (id === 'din-tur') assert.match(await semanticText(section.locator('.answer-body')), /10\s*cm/);
           await inspectLayout(page, viewport, id, true);
           await page.screenshot({ path: path.join(screenshots, `${width}-${id}-facit.png`), fullPage: true });
         }
@@ -146,7 +148,7 @@ async function main() {
       await page.locator('#jump').selectOption('sida');
       assert.equal(await page.locator('#sida .answer-body').isVisible(), false);
       assert.equal(await page.locator('#sida select').inputValue(), '');
-      assert.equal(await page.locator('#sida .practice-status').innerText(), '');
+      assert.equal(await semanticText(page.locator('#sida .practice-status')), '');
       await page.locator('#sida summary').click();
       await page.locator('#mode').click();
       assert.equal(await page.locator('#sida .answer-body').isVisible(), false);
