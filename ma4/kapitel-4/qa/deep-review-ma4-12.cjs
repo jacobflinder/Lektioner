@@ -2,6 +2,7 @@
  * dolda facit, självständig polynomkontroll, matematisk typografi,
  * ≥16 px mellan självständiga uttryck, 390 px mobil, lärarläge och skärmbilder. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -81,10 +82,10 @@ for(const [k,c] of Object.entries(CASES)){
   assert.equal(await page.locator('.slide').count(),10,'Tio bilder utan fristående felanalys');
   assert.equal(await page.locator('#jump option').count(),10);
   await go(0);
-  assert.ok((await active().innerText()).includes('Tänk 20 sekunder'));
-  assert.ok((await active().innerText()).includes('2x³'));
+  assert.ok((await sourceText(active())).includes('Tänk 20 sekunder'));
+  assert.ok((await sourceText(active())).includes('2x³'));
   await shot('01-desktop');
-  await go(1);assert.ok((await active().innerText()).includes('Fyra frågor'));
+  await go(1);assert.ok((await sourceText(active())).includes('Fyra frågor'));
   await shot('02-desktop');
   await go(2);
   await testSpacing('.slide.active .math-givens > .math');
@@ -100,7 +101,7 @@ for(const [k,c] of Object.entries(CASES)){
    assert.ok((await example.locator('.source-check .task').innerText()).includes('Fråga till exempel '+(i+1)),'Fråga hör till valt exempel');
    assert.ok(await page.locator('#'+id).isHidden(),'Återkoppling först dold för '+id);
    await page.locator(`[data-reveal="${id}"]`).click();
-   assert.ok((await page.locator('#'+id).innerText()).includes(fragment),'Klickbar, exempelbunden återkoppling '+id);
+   assert.ok((await sourceText(page.locator('#'+id))).includes(fragment),'Klickbar, exempelbunden återkoppling '+id);
   }
   await page.locator('[data-source-choice="0"]').click();
   assert.ok(await page.locator('#source-feedback-1').isHidden(),'Återkoppling återställs vid flikbyte');
@@ -116,7 +117,7 @@ for(const [k,c] of Object.entries(CASES)){
   await go(6);await reveal('zero-help');await label('#zero-help','= x³ + 0x² − 4x + 3');
   await reveal('a8');await label('#a8','0x² − (−x²) = x²');
   const detail8=active().locator('details summary');await detail8.click();await engine('independent',true);await stepSpacing();await shot('08-desktop');
-  await go(7);const nok=await active().innerText();assert.ok(nok.includes('NOKflex')&&nok.includes('4421–4430')&&nok.includes('minst tre av fem nivåer'));
+  await go(7);const nok=await sourceText(active());assert.ok(nok.includes('NOKflex')&&nok.includes('4421–4430')&&nok.includes('minst tre av fem nivåer'));
   await page.locator('#next').click();assert.equal(await active().evaluate(el=>[...document.querySelectorAll('.slide')].indexOf(el)),9,'Huvudvägen hoppar över frivillig övning');
   await go(7);await page.locator('#polyExtra').click();assert.equal(await active().evaluate(el=>[...document.querySelectorAll('.slide')].indexOf(el)),8,'Frivillig aktivitet nås');
   await go(7);await shot('08-desktop');
