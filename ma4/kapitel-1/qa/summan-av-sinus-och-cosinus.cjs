@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -47,7 +49,7 @@ async function verifyActivity(slide) {
     }
     await form.selectOption('phase');
     assert.equal(await path.getAttribute('d'), sum);
-    assert.match(await slide.locator('#sum-result').innerText(), phasePattern);
+    assert.match(await semanticText(slide.locator('#sum-result')), phasePattern);
   }
 }
 
@@ -96,13 +98,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'grafer') await verifyActivity(slide);
@@ -122,7 +124,7 @@ async function main() {
           await slide.locator('summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           if (id === 'din-tur') {
-            assert.match(await solution.innerText(), /0°, 90° och 360°/);
+            assert.match(await semanticText(solution), /0°, 90° och 360°/);
             for (const x of [0, 90, 360].map(v => v * Math.PI / 180)) {
               near(3 * Math.sin(x) + 3 * Math.cos(x), 3);
             }

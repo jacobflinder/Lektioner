@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -58,7 +60,7 @@ async function verifyChord(slide, mobile) {
   const rotated = await chordState(slide);
   assert.notDeepEqual(initial.points, rotated.points);
   assert.equal(await alternate.getAttribute('aria-pressed'), 'true');
-  assert.match(await slide.locator('#chord-status').innerText(), /u = 165°, v = 55°.*1,638/);
+  assert.match(await semanticText(slide.locator('#chord-status')), /u = 165°, v = 55°.*1,638/);
   for (const [mode, state] of [initial, rotated].entries()) {
     const [cx, cy, r] = state.rim;
     const [p, q] = state.points;
@@ -123,13 +125,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'regler') {

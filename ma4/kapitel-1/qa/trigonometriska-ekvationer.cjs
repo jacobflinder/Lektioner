@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -42,7 +44,7 @@ async function submit(section, values, pattern) {
     else await field.fill(value);
   }
   await section.getByRole('button', { name: 'Kontrollera', exact: true }).click();
-  assert.match(await section.getByRole('status').innerText(), pattern);
+  assert.match(await semanticText(section.getByRole('status')), pattern);
 }
 
 async function checkFigure(section, id) {
@@ -142,10 +144,10 @@ async function main() {
           assert.equal(await section.locator('.figure-reveal').isVisible(), true);
           assert.equal(await section.locator('.answer-body').isVisible(), true);
           if (id === 'start') {
-            assert.match(await section.locator('.answer-body').innerText(), /ovanför cirkeln/);
+            assert.match(await semanticText(section.locator('.answer-body')), /ovanför cirkeln/);
           } else {
             await checkFigure(section, id);
-            const answer = o(await section.locator('.answer-body').innerText());
+            const answer = o(await semanticText(section.locator('.answer-body')));
             for (const value of expected[id]) assert.ok(answer.includes(value), `${id}: saknar ${value}`);
           }
           await checkLayout(page, id, width, height, true);
@@ -157,7 +159,7 @@ async function main() {
       await page.locator('#jump').selectOption('bokarbete');
       assert.equal(await bookSlide.locator('.answer-body').isVisible(), false);
       await bookSlide.locator('summary').press('Enter');
-      assert.match(await bookSlide.locator('.answer-body').innerText(), /Sinus och cosinus har perioden 360°. Tangens har perioden 180°/);
+      assert.match(await semanticText(bookSlide.locator('.answer-body')), /Sinus och cosinus har perioden 360°. Tangens har perioden 180°/);
       await checkLayout(page, 'bokarbete', width, height, true);
       await page.locator('#jump').selectOption('mal');
       for (const value of ['1125–1128', '1129–1138', '1139–1142', '1143–1145']) assert.ok(book.includes(value));
