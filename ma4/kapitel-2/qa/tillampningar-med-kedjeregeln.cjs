@@ -1,4 +1,8 @@
 'use strict';
+async function semanticText(locator) {
+  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
+}
+
 
 const assert = require('node:assert/strict');
 const { verifyLesson } = require('./verify-lesson.cjs');
@@ -22,7 +26,7 @@ async function inspectCircle(slide) {
     const area = sv.format(Math.PI * radius ** 2);
     const rate = sv.format(2 * Math.PI * radius * .2);
     assert.equal((await current.textContent()).replace(/\s/g, ''), `dAdt=2π·${radius}·0,20≈${rate}m²/s`);
-    assert.equal(await status.innerText(), `Arean är ungefär ${area} m². Den ökar med ungefär ${rate} m²/s.`);
+    assert.equal(await semanticText(status), `Arean är ungefär ${area} m². Den ökar med ungefär ${rate} m²/s.`);
     const circle = slide.locator('[data-circle-rim]');
     const rim = Number(await circle.getAttribute('cx')) + radius * 26;
     assert.equal(await circle.getAttribute('r'), String(radius * 26));
@@ -38,7 +42,7 @@ async function inspectCircle(slide) {
   await jump.selectOption('los-ut');
   await jump.selectOption('cirkel');
   assert.equal(await input.inputValue(), '1');
-  assert.match(await status.innerText(), /1,257 m²\/s/);
+  assert.match(await semanticText(status), /1,257 m²\/s/);
 }
 
 verifyLesson({

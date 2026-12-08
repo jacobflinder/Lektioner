@@ -8,6 +8,12 @@ const { chromium } = require('playwright');
 const site = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const viewports = [[390, 844], [768, 900], [1280, 800], [1920, 1080]];
 
+async function semanticText(locator) {
+  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
+}
+
+exports.semanticText=semanticText;
+
 async function checkLayout(slide, width, height) {
   const observed = await slide.evaluate(section => {
     const visible = node => !node.closest('details:not([open])') && node.getBoundingClientRect().width > 0;
@@ -34,13 +40,13 @@ async function confirmChoice(slide, choice, mobile) {
   const select = slide.locator('.practice select');
   const button = slide.getByRole('button', { name: 'Kontrollera' });
   const response = slide.locator('.practice-status');
-  assert.equal(await response.innerText(), '');
+  assert.equal(await semanticText(response), '');
   await select.selectOption({ value: wrong });
   if (mobile) await button.tap(); else await button.click();
-  assert.match(await response.innerText(), hint);
+  assert.match(await semanticText(response), hint);
   await select.selectOption({ value: right });
   await button.press('Enter');
-  assert.match(await response.innerText(), correction);
+  assert.match(await semanticText(response), correction);
 }
 
 exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = 'kapitel-2', bookInstruction = "två av nivåerna", inspect }) => {
@@ -83,7 +89,7 @@ exports.verifyLesson = async ({ slug, route, choices, answers, book, chapter = '
         if (await answer.count()) {
           await slide.locator('details.answer > summary').press('Enter');
           assert.ok(await answer.isVisible());
-          const calculation = (await answer.innerText()).normalize('NFKC').replace(/\s|\u2061/g, '');
+          const calculation = (await semanticText(answer)).normalize('NFKC').replace(/\s|\u2061/g, '');
           for (const expression of answers[id] || []) assert.match(calculation, expression);
           await page.evaluate(() => window.scrollTo(0, 0));
           await checkLayout(slide, width, height);

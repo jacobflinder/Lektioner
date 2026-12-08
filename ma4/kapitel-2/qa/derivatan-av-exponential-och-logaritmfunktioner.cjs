@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('./verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('./verify-lesson.cjs');
 
 function near(actual, expected, tolerance = 1e-5) {
   assert.ok(Math.abs(actual - expected) < tolerance, `${actual} ≠ ${expected}`);
@@ -70,7 +70,7 @@ verifyLesson({
       const expressions = await slide.locator('.math-givens math').evaluateAll(nodes =>
         nodes.map(node => node.textContent.replace(/\s|\u2061/g, '')));
       assert.deepEqual(expressions, ['D(ex)=ex', 'D(au)=au·lna·u′', 'D(lnx)=1x', 'D(ln(u))=1u·u′']);
-      assert.match(await slide.innerText(), /u > 0/);
+      assert.match(await semanticText(slide), /u > 0/);
     }
     if (id === 'invers') {
       const [q, p, expo, log] = await graphState(slide, ['[data-q]', '[data-p]', '[data-exponential]', '[data-logaritm]']);

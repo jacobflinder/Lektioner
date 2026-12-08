@@ -1,0 +1,206 @@
+[
+  {
+    "path": "ma4/kapitel-2/deriveringsregler-repetition/index.html",
+    "slides": 10,
+    "slideIds": [
+      "start",
+      "sekant",
+      "definition",
+      "regler",
+      "exponential",
+      "andraderivata",
+      "parallell",
+      "din-tur",
+      "bokarbete",
+      "mal"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 585,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 26396,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html",
+    "slides": 11,
+    "slideIds": [
+      "start",
+      "lutning",
+      "cykel",
+      "skillnadskvot",
+      "gransvarden",
+      "derivera",
+      "given-lutning",
+      "din-tur",
+      "bokarbete",
+      "mal",
+      "enhetscirkel"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 719,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 34025,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-2/kedjeregeln/index.html",
+    "slides": 11,
+    "slideIds": [
+      "start",
+      "sammansatt",
+      "potens",
+      "cosinus",
+      "exponential",
+      "rot",
+      "tre-led",
+      "din-tur",
+      "bokarbete",
+      "mal",
+      "bevis"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 521,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 23858,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-2/produktregeln/index.html",
+    "slides": 11,
+    "slideIds": [
+      "start",
+      "rektangel",
+      "polynom",
+      "kedja",
+      "exponential",
+      "kontroll",
+      "varden",
+      "din-tur",
+      "bokarbete",
+      "mal",
+      "bevis"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 523,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 22431,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-2/kvotregeln/index.html",
+    "slides": 11,
+    "slideIds": [
+      "start",
+      "delar",
+      "tva-termer",
+      "produkt",
+      "tangens",
+      "kedja",
+      "forenkla",
+      "din-tur",
+      "bokarbete",
+      "mal",
+      "bevis"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 595,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 34291,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+    "slides": 12,
+    "slideIds": [
+      "start",
+      "invers",
+      "harled-ln",
+      "exponential",
+      "tre-logaritmer",
+      "potens",
+      "inre-logaritm",
+      "kvot",
+      "din-tur",
+      "bokarbete",
+      "mal",
+      "basbyte"
+    ],
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap2\">"
+      },
+      {
+        "start": 633,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 44418,
+        "before": "",
+        "after": "<script defer src=\"../assets/del16-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  }
+]

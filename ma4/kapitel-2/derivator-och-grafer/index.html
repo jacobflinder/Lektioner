@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma4-kap2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
   <script src="../../kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
   <script src="../../kapitel-1/assets/practice.js" defer></script>
   <script src="tangenter.js" defer></script>
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
 </head>
 <body class="derivator-grafer">
 <header class="lesson-header">
@@ -246,5 +247,7 @@
 <details class="proof-extension"><summary>Varför fungerar andraderivatatestet?</summary><div class="math-steps"><p>Anta att f′(a) = 0 och att andraderivatan finns. Använd derivatans definition på f′.</p><math display="block"><mrow><msup><mi>f</mi><mo>″</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math><p>Om f″(a) &lt; 0 är kvoten negativ tillräckligt nära a. Till vänster är x − a negativt, så f′(x) är positiv. Till höger är x − a positivt, så f′(x) är negativ. Funktionen växer före a och avtar efter a: lokal maxpunkt.</p><p>Om f″(a) &gt; 0 får vi motsatt teckenbyte och en lokal minpunkt. Om f″(a) = 0 avgör inte testet saken; undersök f′ i en teckentabell.</p></div></details>
 </section>
 </main>
+<script defer src="../assets/del16-math.js"></script>
+<script defer src="../../../gemensamt/fokuslage.js"></script>
 </body>
 </html>

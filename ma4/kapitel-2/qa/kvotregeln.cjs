@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('./verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('./verify-lesson.cjs');
 
 function near(actual, expected, tolerance = 1e-9) {
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} ≠ ${expected}`);
@@ -47,7 +47,7 @@ verifyLesson({
       const expressions = await slide.locator('.math-givens math').evaluateAll(items =>
         items.map(item => item.textContent.replace(/\s/g, '')));
       assert.deepEqual(expressions, ['h(x)=f(x)g(x)', 'h′(x)=f′(x)·g(x)−f(x)·g′(x)(g(x))2', 'D(fg)=D(f)·g−f·D(g)g2']);
-      assert.match(await slide.innerText(), /g\(x\) ≠ 0/);
+      assert.match(await semanticText(slide), /g\(x\) ≠ 0/);
       assert.ok(await slide.locator('.math-givens').evaluate(node => node.nextElementSibling.matches('.task')));
     }
     if (id === 'din-tur') {

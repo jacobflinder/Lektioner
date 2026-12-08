@@ -1,4 +1,8 @@
 'use strict';
+async function semanticText(locator) {
+  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
+}
+
 
 const assert = require('node:assert/strict');
 const { verifyLesson } = require('./verify-lesson.cjs');
@@ -44,11 +48,11 @@ async function inspectModel(slide) {
   const width = page.viewportSize().width;
   await page.screenshot({ path: `/tmp/ma4-derivator-och-grafer-qa/${width}-lutning-positiv.png`, fullPage: width < 1280 });
   const status = slide.locator('#tangent-result');
-  assert.match(await status.innerText(), /P = \(2; 3\).*lutning är 4/);
+  assert.match(await semanticText(status), /P = \(2; 3\).*lutning är 4/);
   await control.focus();
   assert.ok(await control.evaluate(node => node === document.activeElement));
   await control.selectOption('-2');
-  assert.match(await status.innerText(), /P = \(−2; 3\).*lutning är −4/);
+  assert.match(await semanticText(status), /P = \(−2; 3\).*lutning är −4/);
   await page.screenshot({ path: `/tmp/ma4-derivator-och-grafer-qa/${width}-lutning-negativ.png`, fullPage: width < 1280 });
   const jump = page.locator('#jump');
   await jump.selectOption('start');
