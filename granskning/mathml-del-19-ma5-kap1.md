@@ -42,3 +42,6 @@ Renderad inventering i 48139617603 (8/8 godkända) visar kvarvarande statiska ut
 
 ## Samordnad slutkontroll
 Del 18:s två senare, avgränsade CSS-rättningar och dess journal är integrerade byteidentiskt från 922bf65. Ingen Ma5-elevfil, fokusmotor eller Ma5-test ändrad. Publiceringsordning oförändrad.
+
+## Integrering av de senaste avgränsade Ma4-rättningarna
+4ba6287 har 8/8 före/efter-jobb 48153511109 och samtliga push/PR-regressioner gröna. De fem senare Ma4-filerna från 7bd18c5 integreras byteidentiskt, utan överlapp mot Ma5-ändringarna. Alla Ma5-elevfiler, fokusmotor och testsele är oförändrade. Ingen del 19-publicering före del 18. Ny integrerad kontroll krävs.
