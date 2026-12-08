@@ -3,6 +3,7 @@
  * Det här testet ersätter inte ämnesgranskningen utan bevakar viktiga fel.
  */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -102,16 +103,16 @@ for(const z of [{re:1,im:Math.sqrt(3)},{re:-2,im:0},{re:1,im:-Math.sqrt(3)}]){co
   assert.ok(await page.locator('#roots-next').isDisabled(),'05 slutsteget låst');
   await page.locator('#k3-decision [data-answer="0"]').click();
   await page.locator('#k3-decision [data-decision-submit]').click();
-  assert.ok((await page.locator('#k3-decision .feedback').innerText()).includes('390°'),'05 återkoppling på vanligt fel');
+  assert.ok((await sourceText(page.locator('#k3-decision .feedback'))).includes('390°'),'05 återkoppling på vanligt fel');
   assert.ok(await page.locator('#roots-next').isDisabled(),'05 fel alternativ låser inte upp nästa steg');
   await page.locator('#k3-decision [data-answer="1"]').click();
   assert.ok(await page.locator('#roots-next').isDisabled(),'05 valbyte kräver ny kontroll');
   await page.locator('#k3-decision [data-decision-submit]').click();
-  assert.ok((await page.locator('#k3-decision .feedback').innerText()).includes('Rätt'),'05 korrekt feedback');
+  assert.ok((await sourceText(page.locator('#k3-decision .feedback'))).includes('Rätt'),'05 korrekt feedback');
   assert.ok(await page.locator('#roots-next').isEnabled(),'05 korrekt k3-svar låser upp');
   await page.locator('#roots-next').click();
   assert.ok((await page.locator('#roots-angle math').getAttribute('aria-label')).includes('390°'),'05 k3=390 visas EFTER beslut');
-  assert.ok((await page.locator('#roots-counter').innerText()).includes('upprepar z₁'),'05 ingen fjärde rot');
+  assert.ok((await sourceText(page.locator('#roots-counter'))).includes('upprepar z₁'),'05 ingen fjärde rot');
   await shot('05-desktop');
   await page.locator('#roots-back').click();
   assert.ok(await page.locator('#k3-decision').isVisible(),'05 back fungerar');
@@ -130,16 +131,16 @@ for(const z of [{re:1,im:Math.sqrt(3)},{re:-2,im:0},{re:1,im:-Math.sqrt(3)}]){co
   'z₃ = r(cos(v₃) + i sin(v₃))','= 2(0 − i)','= −2i',
   '3v₁ = π/2','3v₂ = 5π/2 = π/2 + 2π','3v₃ = 9π/2 = π/2 + 4π','r³ = 2³ = 8'])
     await containsMath('#rectangular',e,'06 fullständiga mellanled');
-  assert.ok((await page.locator('#rectangular').innerText()).includes('a = 0')===false,'06 inga felaktiga a=0-villkor');
+  assert.ok((await sourceText(page.locator('#rectangular'))).includes('a = 0')===false,'06 inga felaktiga a=0-villkor');
   await shot('06-desktop');console.log('PASS 06: tre exakta rötter, trigvärden, substitution, kontroll');
   // 7: vanligt misstag fångas. Efter eget försök visas fullständigt facit.
   await go(6);assert.ok(await page.locator('#selfans').isHidden());
   const quiz=page.locator('#self-roots-decision');
   assert.ok(await quiz.locator('[data-decision-submit]').isDisabled(),'07 inget förvalt svar');
   await quiz.locator('[data-answer="0"]').click();await quiz.locator('[data-decision-submit]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('+4'),'07 specifik felrespons');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('+4'),'07 specifik felrespons');
   await quiz.locator('[data-answer="1"]').click();await quiz.locator('[data-decision-submit]').click();
-  assert.ok((await quiz.locator('.feedback').innerText()).includes('−4'),'07 korrekt respons');
+  assert.ok((await sourceText(quiz.locator('.feedback'))).includes('−4'),'07 korrekt respons');
   await page.locator('[data-reveal="selfans"]').click();
   assert.equal(await page.locator('#selfans .ma4-final math').count(),2,'07 två fullständigt separata rötter');
   for(const e of ['r² = 4','r = √4','= 2','2v = π + 2πk',

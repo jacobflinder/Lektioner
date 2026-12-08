@@ -24,6 +24,14 @@ const evaluate=(poly,x)=>poly.reduce((sum,c)=>sum*x+c,0);
 const expected={main:'2x² − x − 3',guided:'x² − x − 2',independent:'x² + x − 3',
  extraA:'x + 3',extraB:'2x² + 3x − 2',extraC:'x² − 2x + 2',extraD:'x² + 4'};
 let assertions=0,shots=0;
+// Compare original mathematical notation rather than flattened MathML glyphs.
+async function sourceText(locator){
+ return locator.evaluate(el=>{
+  const copy=el.cloneNode(true);
+  for(const math of copy.querySelectorAll('math[data-del18-added][aria-label]'))math.replaceWith(document.createTextNode(math.getAttribute('aria-label')));
+  return copy.textContent.replace(/\s+/g,' ').trim();
+ });
+}
 function check(value,label){assert.ok(value,label);assertions++;}
 for(const [name,c] of Object.entries(CASES)){
  const product=multiply(c.q,c.d);product[product.length-1]+=c.r;
@@ -129,7 +137,7 @@ for(const [name,c] of Object.entries(CASES)){
     check((await sourcePart.locator('.source-check .task').innerText()).includes('Fråga till exempel '+(i+1)),v.name+': question belongs to example '+(i+1));
     check(await page.locator('#'+id).isHidden(),v.name+': feedback '+id+' is initially hidden');
     await page.locator(`[data-reveal="${id}"]`).click();
-    check((await page.locator('#'+id).innerText()).includes(fragment),v.name+': feedback '+id+' revealed on click');
+    check((await sourceText(page.locator('#'+id))).includes(fragment),v.name+': feedback '+id+' revealed on click');
    }
    await page.locator('[data-source-choice="0"]').click();
    check(await page.locator('#source-feedback-1').isHidden(),v.name+': old feedback hidden when switching tabs');
@@ -187,7 +195,7 @@ for(const [name,c] of Object.entries(CASES)){
   await go(6);await reveal('zero-help');
   const map=page.locator('#zero-help .degree-place-map');
   check(await map.locator('.degree-cell').count()===4,'four actual degree places');
-  check((await map.locator('.degree-zero').innerText()).includes('0x²'),'missing x² term actually occupies column');
+  check((await sourceText(map.locator('.degree-zero'))).includes('0x²'),'missing x² term actually occupies column');
 
   // 7C: only lesson-specific, opt-in summary. Test keyboard, no answers,
   // and reset after navigation and mode changes.
@@ -200,7 +208,7 @@ for(const [name,c] of Object.entries(CASES)){
   check(await recap.getAttribute('open')!==null,'keyboard Enter expands reminder');
   check(await recap.locator('math').count()>=1,'the stop condition has semantic MathML');
   check(await recap.locator('p').count()>=3,'three short lesson-relevant reminders');
-  const recapText=await recap.innerText();
+  const recapText=await sourceText(recap);
   check(recapText.includes('Division med rest')&&recapText.includes('Stoppa när')&&recapText.includes('Exakt delbarhet'),'division form, stop condition and zero remainder clarified');
   check(!recapText.includes('2x² − x − 3'),'no exercise answer leaked in summary');
   await go(9);await go(7);

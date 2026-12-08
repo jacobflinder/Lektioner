@@ -1,6 +1,7 @@
 /* v2.3 · Ma4 #18, figurgranskning 20/41.
    Självständig geometri- och ämneskontroll i fyra skärmstorlekar. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const URL='http://127.0.0.1:8123/ma4/kapitel-4/polar-multiplikation-division/';
 const dir='ma4-qa-screenshots/polar-mul-div-v23';fs.mkdirSync(dir,{recursive:true});
@@ -93,7 +94,7 @@ try{for(const [width,height] of [[390,844],[768,900],[1280,800],[1920,1080]]){
  await recap.locator('summary').focus();await page.keyboard.press('Enter');
  ok(await recap.evaluate(e=>e.open),'keyboard method toggle');ok(await recap.locator('.pd-method-card').count()===4,'four relevant method cards');
  for(const formula of ['r = r₁r₂','v = v₁ + v₂','r = r₁/r₂','v = v₁ − v₂','z₂ ≠ 0','(z₁/z₂)z₂ = z₁'])ok(await recap.locator('math[aria-label="'+formula+'"]').count()===1,'MathML '+formula);
- txt=await recap.innerText();ok(!['100°','−60°','180°','120°'].some(x=>txt.includes(x)),'no practice/exit answers');
+ txt=await sourceText(recap);ok(!['100°','−60°','180°','120°'].some(x=>txt.includes(x)),'no practice/exit answers');
  const bounds=await recap.evaluate(e=>{let r=e.getBoundingClientRect();return[r.left,r.right,document.documentElement.scrollWidth]});
  ok(bounds[0]>=-3&&bounds[1]<=width+4&&bounds[2]<=width+4,'recap fits');
  await shot('method-open');

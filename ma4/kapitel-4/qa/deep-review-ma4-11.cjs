@@ -3,6 +3,7 @@
  * digital återkoppling, alternativ metod, NOKflex, projektor och 390px mobil.
  * Testet kompletterar, men ersätter inte, den didaktiska ämnesgranskningen. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -88,7 +89,7 @@ for(const z of [c(2,3),c(2,-3)])check(z,[[c(-4),1],[c(13),0]],'13 bygg ekvation'
   // 03: allmän kvadratkomplettering utan numeriskt facit före huvudåterkoppling
   await go(2);await hidden('r3');
   const detail=page.locator('.slide.active details');await detail.locator('summary').click();
-  assert.ok(!(await detail.innerText()).includes('z + i = ±3i'),'Stöd får inte avslöja nästa facit');
+  assert.ok(!(await sourceText(detail)).includes('z + i = ±3i'),'Stöd får inte avslöja nästa facit');
   assert.ok(await detail.locator('mfrac').count()>=2,'Kvadratkompletteringen har bråk');
   await hidden('r3');await reveal('r3');
   for(const x of ['p = 2i','q = 8','z = −p/2 ± √((p/2)² − q)','z = −(2i)/2 ± √(((2i)/2)² − 8)','(p/2)² − q = ((2i)/2)² − 8','z₁ = −i + 3i = 2i','z₂ = −i − 3i = −4i'])await formula('#r3',x);

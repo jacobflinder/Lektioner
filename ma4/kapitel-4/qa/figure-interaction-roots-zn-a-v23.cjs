@@ -3,6 +3,7 @@
  * Skärmbilder ska dessutom inspekteras visuellt efter CI-körning.
  */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('node:fs');
@@ -149,7 +150,7 @@ for(const p of [[1,Math.sqrt(3)],[-2,0],[1,-Math.sqrt(3)]]){close(power(p,3)[0],
    for(const step of ['= 243(cos π + i sin π)','5v = π + k · 2π','v = (π + k · 2π)/5','= π/5 + k · 2π/5','v = π/5 + 4 · 2π/5','= 9π/5','z₅ = 3(cos(9π/5) + i sin(9π/5))'])
     ok(fifthMath.includes(step),'Filmens radianmetod, fullständigt led: '+step);
    ok(fifthMath.every(x=>!x.includes('°')),'Inga grader i filmens radianberäkning av de fem rötterna');
-   const fifthText=await page.locator('#source-fifth').innerText();
+   const fifthText=await sourceText(page.locator('#source-fifth'));
    ok(!fifthText.includes('°')&&fifthText.includes('argumentet π radianer'),'Även figurens slutkommentar använder filmens radianer');
    const fifth=await page.locator('#fifth-root-plane [data-fifth-root]').evaluateAll(es=>es.map(e=>({v:Number(e.dataset.v),x:Number(e.querySelector('circle').getAttribute('cx')),y:Number(e.querySelector('circle').getAttribute('cy'))})));
    ok(fifth.length===5,'fem rötter, inte tre eller fyra');

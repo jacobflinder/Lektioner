@@ -3,6 +3,7 @@
  * talplan, alla lägen och PDF:ens geometri. Testar uppmätt CSS-avstånd
  * på desktop och mobil och sparar visuella skärmbilder. */
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -48,11 +49,11 @@ try{
  await quiz1.locator('[data-answer="0"]').click();
  assert.ok(await quiz1.locator('.feedback').isHidden(),'01 svar dolt fram till kontroll');
  await quiz1.locator('[data-decision-submit]').click();
- assert.ok((await quiz1.locator('.feedback').innerText()).includes('u − z'),'01 orsaksspecifik feedback vid felval');
+ assert.ok((await sourceText(quiz1.locator('.feedback'))).includes('u − z'),'01 orsaksspecifik feedback vid felval');
  await quiz1.locator('[data-answer="1"]').click();
  assert.ok(await quiz1.locator('.feedback').isHidden(),'01 korrigerat val återställer feedback');
  await quiz1.locator('[data-decision-submit]').click();
- assert.ok((await quiz1.locator('.feedback').innerText()).includes('4 + 5i'),'01 korrekt summa förklarad');
+ assert.ok((await sourceText(quiz1.locator('.feedback'))).includes('4 + 5i'),'01 korrekt summa förklarad');
  await page.locator('[data-reveal="v-goals"]').click();
  assert.ok(await page.locator('#v-goals').isVisible(),'01 mål först efter försöket');
  await pic('01-desktop');
@@ -116,7 +117,7 @@ try{
  await seq.locator('[data-seq-reset]').click();
  assert.equal(await seq.locator('[data-seq-item]:not(.hidden)').count(),0,'03 reset fungerar');
  assert.ok(await page.locator('#v-minute').isHidden(),'03 minutsvar dolt');
- assert.ok(!(await page.locator('#algebra .panel').last().innerText()).includes('√13'),'03 minutuppgift läcker inte svaret');
+ assert.ok(!(await sourceText(page.locator('#algebra .panel').last())).includes('√13'),'03 minutuppgift läcker inte svaret');
  await page.locator('[data-reveal="v-minute"]').click();
  await one('#v-minute math[aria-label="= 2 + 3i + 1 − i"]','03 alla tecken i minutkontrollen');
  await one('#v-minute .ma4-final math[aria-label="|u − z| = √13"]','03 minutuppgiftens rätta längd');
@@ -140,7 +141,7 @@ try{
  assert.equal(await page.locator('#circle-plane g circle[fill="none"]').count(),0,'04 byte döljer cirkeln');
  assert.ok((await page.locator('#circle-equation math').getAttribute('aria-label')).includes('z − 2i'),'04 rätt centrum i formeln');
  await page.locator('#circle-show').click();
- assert.ok((await page.locator('#circle-explain').innerText()).includes('2i'),'04 centrumförklaring uppdateras');
+ assert.ok((await sourceText(page.locator('#circle-explain'))).includes('2i'),'04 centrumförklaring uppdateras');
  await pic('04-desktop');
  console.log('PASS bild 04: cirkelcentrum, exakt radie, omstart och dolt svar');
  // 5. Regioner: linje, undre heldragen/övre streckad och öppen skiva.

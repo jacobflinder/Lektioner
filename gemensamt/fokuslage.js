@@ -10,7 +10,10 @@
     if(saved&&Number.isFinite(saved.visibility)) state.visibility=Math.min(100,Math.max(5,saved.visibility));
   }catch(_){}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}};
-  const slideSelector='.slide';
+  const ma4workshop=root.dataset.focusPedagogical==='ma4-kap4-repetition';
+  const ma4complex=root.dataset.focusPedagogical==='ma4-kap4'||ma4workshop;
+  const slideSelector=ma4workshop?'main':'.slide';
+  let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
   const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token';
@@ -25,10 +28,10 @@
   const chapter4=root.dataset.focusPedagogical==='ma3c-kap4';
   const ma4chapter3=root.dataset.focusPedagogical==='ma4-kap3';
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
-  const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2;
+  const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
   const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':ma4chapter1?reveal+',.practice-status':reveal;
   const get=id=>document.getElementById(id);
-  function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
+  function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
     for(let ancestor=el;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
@@ -83,6 +86,7 @@
           if(!own&&el.children.length){[...el.children].forEach(descend);return}
         }
       }
+      if(ma4complex&&el.matches('.ma4-equation,.u-figure,.plane-wrap,.plot-box,.graph-card')&&!el.querySelector(lessonReveal)){result.push(el);return}
       if(ma4chapter1){
         if(el.matches('ol,ul,.math-steps,.math-givens,.answer-body,.calculation-pair,.cards,.work,.graph-pair,.ratio-list')&&!el.hasAttribute('data-focus-block')){
           const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
@@ -210,7 +214,8 @@
   function refresh(autoReveal=true){
     pending=false;
     const slide=currentSlide();
-    const slideChanged=slide!==current;
+    const newView=ma4workshop?[document.querySelector('[data-tab][aria-selected="true"]')?.dataset.tab,document.querySelector('.u-step:not([hidden])')?.dataset.uStep].join(':'):'';
+    const slideChanged=slide!==current||newView!==workshopView;workshopView=newView;
     if(slideChanged){current=slide;active=new WeakSet();previousVisible=new Set();blocks=[];closePanel()}
     if(!current){ui.hidden=true;return}
     ui.hidden=false;
@@ -337,7 +342,7 @@
           (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector)));
       }))schedule();
     });
-    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open']});
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected']});
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
     window.addEventListener('resize',()=>requestAnimationFrame(dockHandle));
     updateControls();refresh(false);

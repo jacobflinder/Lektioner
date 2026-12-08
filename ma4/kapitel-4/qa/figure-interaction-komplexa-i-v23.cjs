@@ -1,4 +1,5 @@
 'use strict';
+const {sourceText}=require('./semantic-visible-text.cjs');
 /* Register #12 / 14th reviewed lesson: independent v2.3 physics/figure and
  * optional methodology support review, not the prior 41/41 mathematical audit. */
 const {chromium}=require('playwright');
@@ -66,7 +67,7 @@ const power=(v,n)=>{let s=z(1,0);for(let j=0;j<n;j++)s=multiply(s,v);return s};
     for(const term of ['i² = −1','z = a + bi','Re(z) = a','Im(z) = b']){
       ok((await formulas.evaluateAll(all=>all.map(x=>x.getAttribute('aria-label')))).includes(term),'correct MathML: '+term);
     }
-    const support=await details.innerText();
+    const support=await sourceText(details);
     ok(support.includes('minustecknet')&&support.includes('alla produkterna'),'arithmetic rules match lesson');
     ok(!support.includes('3 + 11i')&&!support.includes('5 − 12i')&&!support.includes('4 − 3i'),'no answers to example or own questions shown in recap');
 
@@ -88,11 +89,11 @@ const power=(v,n)=>{let s=z(1,0);for(let j=0;j<n;j++)s=multiply(s,v);return s};
         const m=[...document.querySelectorAll('#i-method-recap math')].map(n=>n.getBoundingClientRect());
         const screen=document.documentElement;
         return {left:d.left,right:d.right,viewport:innerWidth,scroll:screen.scrollWidth,
-          math:m.map(x=>({width:x.width,height:x.height,left:x.left,right:x.right}))};
+          math:m.map((x,i)=>({label:document.querySelectorAll('#i-method-recap math')[i].getAttribute('aria-label'),width:x.width,height:x.height,left:x.left,right:x.right}))};
       });
       ok(g.scroll<=width+4,'no page overflow after recap opens '+width+': '+JSON.stringify(g));
       ok(g.left>=-3&&g.right<=width+3,'support stays inside viewport '+width);
-      ok(g.math.every(x=>x.width>12&&x.height>12),'readable rendered MathML '+width);
+      ok(g.math.every(x=>x.width>12&&x.height>12),'readable rendered MathML '+width+': '+JSON.stringify(g.math));
       await page.screenshot({path:path.join(OUT,'work-recap-open-'+width+'.png'),fullPage:true});shots++;
     }
     await details.locator('summary').focus();
@@ -112,7 +113,7 @@ const power=(v,n)=>{let s=z(1,0);for(let j=0;j<n;j++)s=multiply(s,v);return s};
     ok((await cycle.locator('.i-cycle-cell').allTextContents()).join(' | ').includes('−i'),'cycle includes all powers with correct negative signs');
     const values=await cycle.locator('.i-cycle-cell strong').allTextContents();
     ok(JSON.stringify(values)===JSON.stringify(['1','i','−1','−i']),'four distinct values in correct order under repeated multiplication by i');
-    ok((await cycle.locator('figcaption').innerText()).includes('i⁴ = 1'),'cycle closes into first value and is explained');
+    ok((await sourceText(cycle.locator('figcaption'))).includes('i⁴ = 1'),'cycle closes into first value and is explained');
     for(const [width,height] of [[390,844],[1280,800],[1920,1080]]){
       await page.setViewportSize({width,height});
       const items=await page.locator('.i-cycle-cell').evaluateAll(nodes=>nodes.map(n=>{

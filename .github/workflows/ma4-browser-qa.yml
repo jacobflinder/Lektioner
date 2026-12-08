@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   ma4-chapter4:
@@ -36,50 +36,63 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/ma4/kapitel-4/ >/dev/null && break; sleep 1; done
       - name: Check every Ma4 lesson on desktop and mobile
         run: |
-          node ma4/kapitel-4/qa/method-fidelity-static.cjs
-          node ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-15.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-14.cjs
-          node ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs
-          node ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-13.cjs
-          node ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-12.cjs
-          node ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs
-          node ma4/kapitel-4/qa/browser-smoke.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-01.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-02.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-03.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-04.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-05.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-06.cjs
-          node ma4/kapitel-4/qa/math-typography-pair-07.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-01.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-02.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-03.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-04.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-05.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-06.cjs
-          node ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-07.cjs
-          node ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-08.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-09.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-10.cjs
-          node ma4/kapitel-4/qa/deep-review-ma4-11.cjs
-          node ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs
-          node ma4/kapitel-4/qa/unit-circle-browser.cjs
-          node ma4/kapitel-4/qa/understand-browser.cjs
+          failed=0
+          for script in \
+            ma4/kapitel-4/qa/method-fidelity-static.cjs \
+            ma4/kapitel-4/qa/figure-interaction-polynomdivision-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-euler-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-quadratic-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-roots-zn-a-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-rotation-i-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-polar-form-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-vektorer-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-mult-division-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-konjugat-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-komplexa-i-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-enhetscirkeln-v23.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-15.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-14.cjs \
+            ma4/kapitel-4/qa/figure-interaction-hogre-grad-v23.cjs \
+            ma4/kapitel-4/qa/figure-interaction-faktorsatsen-v23.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-13.cjs \
+            ma4/kapitel-4/qa/faktorsatsen-visibility-regression.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-12.cjs \
+            ma4/kapitel-4/qa/figure-interaction-polynomdivision.cjs \
+            ma4/kapitel-4/qa/browser-smoke.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-01.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-02.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-03.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-04.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-05.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-06.cjs \
+            ma4/kapitel-4/qa/math-typography-pair-07.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-01.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-02.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-03.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-04.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-05.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-06.cjs \
+            ma4/kapitel-4/qa/figure-interaction-polar-mul-div-v23.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-07.cjs \
+            ma4/kapitel-4/qa/figure-interaction-de-moivre-v23.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-08.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-09.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-10.cjs \
+            ma4/kapitel-4/qa/deep-review-ma4-11.cjs \
+            ma4/kapitel-4/qa/equation-spacing-ma4-01-03.cjs \
+            ma4/kapitel-4/qa/unit-circle-browser.cjs \
+            ma4/kapitel-4/qa/understand-browser.cjs
+          do
+            echo "::group::$script"
+            if node "$script"; then
+              echo "PASS $script"
+            else
+              echo "::error::$script failed"
+              failed=1
+            fi
+            echo '::endgroup::'
+          done
+          exit "$failed"
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
