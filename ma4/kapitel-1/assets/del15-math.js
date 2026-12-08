@@ -60,10 +60,22 @@ function makeLabel(raw){
  }
  return make(raw);
 }
+const labelSources=new WeakMap(),labelViews=new WeakMap();
 function figureLabels(){
+ // The graph engine recreates tick nodes when the interval changes. Never
+ // leave a MathML overlay after its source label has been removed.
+ for(const fo of document.querySelectorAll('foreignObject[data-del15-label]')){
+  const source=labelSources.get(fo);
+  if(!source?.isConnected||source.nextElementSibling!==fo||source.textContent.trim()!==fo.getAttribute('data-del15-label')){
+   fo.remove();
+   if(source?.isConnected){source.style.removeProperty('opacity');source.removeAttribute('aria-hidden');labelViews.delete(source)}
+  }
+ }
  for(const t of document.querySelectorAll('.slide:not([hidden]) svg text')){
   const raw=t.textContent.trim(),old=t.nextElementSibling;
   if(old?.hasAttribute('data-del15-label')&&old.getAttribute('data-del15-label')!==raw){old.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden')}
+  const prior=labelViews.get(t);const position=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('transform')].join('|');
+  if(prior&&prior.position!==position){prior.fo.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden');labelViews.delete(t)}
   if(t.nextElementSibling?.hasAttribute('data-del15-label')||!labelPattern.test(raw)||!t.getClientRects().length)continue;
   const svg=t.ownerSVGElement,view=svg.viewBox.baseVal;
   let b;try{b=t.getBBox()}catch(_){continue}
@@ -80,7 +92,7 @@ function figureLabels(){
   for(const [k,v] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(v));
   fo.setAttribute('pointer-events','none');
   const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font-weight:'+cs.fontWeight+';white-space:nowrap;overflow:visible;pointer-events:none');box.append(math);fo.append(box);
-  t.after(fo);t.style.opacity='0';t.setAttribute('aria-hidden','true');
+  t.after(fo);labelSources.set(fo,t);labelViews.set(t,{fo,position});t.style.opacity='0';t.setAttribute('aria-hidden','true');
  }
 }
 
@@ -138,5 +150,5 @@ window.addEventListener('resize',()=>requestAnimationFrame(wrapLongRows));
 const style=document.createElement('style');style.textContent='.del15-inline{display:inline math;font-size:max(1em,18px);vertical-align:baseline;max-width:100%}';style.textContent+='\n@media(max-width:580px){html[data-focus-pedagogical="ma4-kap1"] .slide{grid-template-columns:minmax(0,1fr)}html[data-focus-pedagogical="ma4-kap1"] .slide :is(.math-givens,.math-steps,.answer-body,.work,.card,.task,details,.practice,.calculation-pair){min-width:0;max-width:100%}html[data-focus-pedagogical="ma4-kap1"] .slide :is(select,input){max-width:100%;min-width:0}html[data-focus-pedagogical="ma4-kap1"] .slide h1{overflow-wrap:anywhere}}';document.head.append(style);
 let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;patch();figureLabels();wrapLongRows()})}};
 patch();figureLabels();
-new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,details')||e.closest('svg')&&r.type==='childList'&&[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open','class']});
+new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,details')||e.closest('svg')&&(r.type==='childList'&&[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||r.type==='characterData'&&e.closest('text')||r.type==='attributes'&&e.matches('text')&&['x','y','transform'].includes(r.attributeName))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open','class','x','y','transform']});
 })();
