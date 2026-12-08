@@ -26,3 +26,6 @@ Del 20:s senaste adapter och tester från 4aef0e0 införs byteidentiskt genom me
 
 ## Fördjupad notationskontroll och WebKit
 Ytterligare 38 källuttryck konverterade, bland annat produktnotation, trigonometriska funktioner, differentialer och enheter. I WebKit blev etiketten −22.25 bredare som MathML än som SVG-text i homogena-andra-ordningen, bild 8. Grafetikettens placering och vid behov storlek anpassas nu till den befintliga axelmarginalen. Kurvans koordinater, axelvärden och beräkningar är oförändrade. Del 20:s senaste källrättningar är integrerade. Ingen publicering.
+
+## Språklig slutkontroll
+Åtta förekomster av det svenska pronomenet du återställda till vanlig text i substitution. Fem matematiska förekomster av differentialen du behålls som MathML, samt de sammansatta differentialuttrycken. Ingen ändring av text eller lösningsmetod. Netto 73 statiska konverteringar i del 21.
