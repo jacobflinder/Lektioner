@@ -25,7 +25,8 @@
   const chapter4=root.dataset.focusPedagogical==='ma3c-kap4';
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2';
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2;
-  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':ma4chapter1?reveal+',.practice-status':reveal;
+  const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1';
+  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status':reveal;
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
@@ -48,7 +49,7 @@
       if(heading&&el.contains(heading)){[...el.children].forEach(descend);return}
       if(el.matches('button,input,select,textarea,summary,label')&&!el.hasAttribute('data-focus-block'))return;
       // A closed details is a control plus separately focusable answer content.
-      if(ma4chapter1&&el.matches('form.practice')){[...el.children].forEach(descend);return}
+      if((ma4chapter1||ma5chapter1)&&el.matches('form.practice')){[...el.children].forEach(descend);return}
       if(el.matches('details')){[...el.children].forEach(descend);return}
       // Do not lump a hidden solution or future step into its visible question/card.
       if(!el.matches('[data-focus-block]')&&el.querySelector(lessonReveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
@@ -82,7 +83,8 @@
           if(!own&&el.children.length){[...el.children].forEach(descend);return}
         }
       }
-      if(ma4chapter1){
+      if(ma4chapter1||ma5chapter1){
+        if(ma5chapter1&&el.matches('.ma5-grid,.pascal')&&!el.querySelector(lessonReveal)){result.push(el);return}
         if(el.matches('ol,ul,.math-steps,.math-givens,.answer-body,.calculation-pair,.cards,.work,.graph-pair,.ratio-list')&&!el.hasAttribute('data-focus-block')){
           const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
           if(!own&&el.children.length){[...el.children].forEach(descend);return}

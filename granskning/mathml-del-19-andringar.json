@@ -1,0 +1,422 @@
+[
+  {
+    "path": "ma5/kapitel-1/introduktion/index.html",
+    "slides": 6,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 1420,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ],
+    "notation": 0
+  },
+  {
+    "path": "ma5/kapitel-1/ladprincipen/index.html",
+    "slides": 7,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 2624,
+        "before": "5·4·3·2·1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"5·4·3·2·1\" display=\"inline\"><mrow><mn>5</mn><mo>·</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 3466,
+        "before": "n + 1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n + 1\" display=\"inline\"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 4617,
+        "before": "n·k + 1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n·k + 1\" display=\"inline\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 4687,
+        "before": "k + 1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k + 1\" display=\"inline\"><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 6524,
+        "before": "10=<math><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "after": "<math data-del19-notation=\"\" aria-label=\"10=n·k+1\" display=\"inline\"><mrow><mn>10</mn><mo>=</mo><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      }
+    ],
+    "notation": 5
+  },
+  {
+    "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 1152,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 1842,
+        "before": "n·k+1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n·k+1\" display=\"inline\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 2747,
+        "before": "m·n",
+        "after": "<math data-del19-notation=\"\" aria-label=\"m·n\" display=\"inline\"><mrow><mi>m</mi><mo>·</mo><mi>n</mi></mrow></math>"
+      }
+    ],
+    "notation": 2
+  },
+  {
+    "path": "ma5/kapitel-1/permutationer/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 1051,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2648,
+        "before": "n! = n·(n−1)·…·2·1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n! = n·(n−1)·…·2·1\" display=\"inline\"><mrow><mi>n</mi><mo>!</mo><mo>=</mo><mi>n</mi><mo>·</mo><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mo>…</mo><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 3438,
+        "before": "n =",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math>"
+      },
+      {
+        "start": 3481,
+        "before": "k =",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math>"
+      },
+      {
+        "start": 5287,
+        "before": "6!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"6!\" display=\"inline\"><mrow><mn>6</mn><mo>!</mo></mrow></math>"
+      },
+      {
+        "start": 6296,
+        "before": "P(33,33)",
+        "after": "<math data-del19-notation=\"\" aria-label=\"P(33,33)\" display=\"inline\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>33</mn><mo>,</mo><mn>33</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6335,
+        "before": "0!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"0!\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo></mrow></math>"
+      },
+      {
+        "start": 8373,
+        "before": "2!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"2!\" display=\"inline\"><mrow><mn>2</mn><mo>!</mo></mrow></math>"
+      },
+      {
+        "start": 11931,
+        "before": "5!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"5!\" display=\"inline\"><mrow><mn>5</mn><mo>!</mo></mrow></math>"
+      },
+      {
+        "start": 11938,
+        "before": "0!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"0!\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo></mrow></math>"
+      }
+    ],
+    "notation": 9
+  },
+  {
+    "path": "ma5/kapitel-1/kombinationer/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 1103,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 3959,
+        "before": "n =",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math>"
+      },
+      {
+        "start": 4002,
+        "before": "k =",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math>"
+      },
+      {
+        "start": 4427,
+        "before": "k!",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k!\" display=\"inline\"><mrow><mi>k</mi><mo>!</mo></mrow></math>"
+      },
+      {
+        "start": 4984,
+        "before": "C(n,k)=C(n,n−k)",
+        "after": "<math data-del19-notation=\"\" aria-label=\"C(n,k)=C(n,n−k)\" display=\"inline\"><mrow><mi>C</mi><mrow><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mrow><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 13153,
+        "before": "10 över 7",
+        "after": "<math data-del19-notation=\"\" aria-label=\"10 över 7\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 13315,
+        "before": "10 över 7=120",
+        "after": "<math data-del19-notation=\"\" aria-label=\"10 över 7=120\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mn>120</mn></mrow></math>"
+      }
+    ],
+    "notation": 6
+  },
+  {
+    "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 2513,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 13199,
+        "before": "n = 7",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n = 7\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>"
+      },
+      {
+        "start": 13694,
+        "before": "k = 4",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k = 4\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      }
+    ],
+    "notation": 2
+  },
+  {
+    "path": "ma5/kapitel-1/binomialsatsen/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 2151,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2822,
+        "before": "(a+b)²",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(a+b)²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 5192,
+        "before": "k=0",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k=0\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 5203,
+        "before": "k=1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k=1\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 5219,
+        "before": "k=2",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k=2\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 5241,
+        "before": "k=n",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k=n\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow></math>"
+      },
+      {
+        "start": 6332,
+        "before": "n=0",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=0\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 6499,
+        "before": "n=2",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=2\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 6881,
+        "before": "n=0",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=0\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 6978,
+        "before": "n=2",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=2\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 6998,
+        "before": "n=3",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=3\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 7043,
+        "before": "(a+b)ⁿ",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(a+b)ⁿ\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>"
+      },
+      {
+        "start": 7076,
+        "before": "k=0,1,…,n",
+        "after": "<math data-del19-notation=\"\" aria-label=\"k=0,1,…,n\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>n</mi></mrow></math>"
+      },
+      {
+        "start": 7785,
+        "before": "1 ≤ k ≤ n−1",
+        "after": "<math data-del19-notation=\"\" aria-label=\"1 ≤ k ≤ n−1\" display=\"inline\"><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 7824,
+        "before": "5 över 2",
+        "after": "<math data-del19-notation=\"\" aria-label=\"5 över 2\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 7870,
+        "before": "n=4",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 8561,
+        "before": "(a+(−2b))¹²",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(a+(−2b))¹²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>)</mo></mrow><mn>12</mn></msup></mrow></math>"
+      },
+      {
+        "start": 8704,
+        "before": "−2b",
+        "after": "<math data-del19-notation=\"\" aria-label=\"−2b\" display=\"inline\"><mrow><mo>−</mo><mn>2</mn><mi>b</mi></mrow></math>"
+      },
+      {
+        "start": 10938,
+        "before": "(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>5</mn></msup><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12725,
+        "before": "n=4",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 12901,
+        "before": "n=5",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=5\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 15843,
+        "before": "b²",
+        "after": "<math data-del19-notation=\"\" aria-label=\"b²\" display=\"inline\"><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 15860,
+        "before": "n över 2",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n över 2\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 15871,
+        "before": "(a+b)ⁿ",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(a+b)ⁿ\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>"
+      },
+      {
+        "start": 15899,
+        "before": "n=4",
+        "after": "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 15954,
+        "before": "(x+2y)⁴",
+        "after": "<math data-del19-notation=\"\" aria-label=\"(x+2y)⁴\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>"
+      }
+    ],
+    "notation": 25
+  },
+  {
+    "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 465,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ],
+    "notation": 0
+  },
+  {
+    "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 458,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 1176,
+        "before": "|B|",
+        "after": "<math data-del19-notation=\"\" aria-label=\"|B|\" display=\"inline\"><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math>"
+      },
+      {
+        "start": 1192,
+        "before": "B = {1, 2, 3, 4, 5, 6}",
+        "after": "<math data-del19-notation=\"\" aria-label=\"B = {1, 2, 3, 4, 5, 6}\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>}</mo></mrow></mrow></math>"
+      }
+    ],
+    "notation": 2
+  },
+  {
+    "path": "ma5/kapitel-1/venndiagram/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap1\">"
+      },
+      {
+        "start": 454,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ],
+    "notation": 0
+  }
+]
