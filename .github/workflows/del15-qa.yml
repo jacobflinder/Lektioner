@@ -31,6 +31,7 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
           python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
           for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node --check ma4/kapitel-1/assets/del15-math.js
           node .github/qa/del15.cjs
       - uses: actions/upload-artifact@v4
         if: always()
