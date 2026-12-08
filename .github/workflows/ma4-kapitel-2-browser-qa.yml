@@ -43,18 +43,20 @@ jobs:
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma4/kapitel-2/ > /dev/null
       - name: Verify chapter 2 lessons in Chromium
         run: |
-          node ma4/kapitel-2/qa/deriveringsregler-repetition.cjs
-          node ma4/kapitel-2/qa/derivatan-av-sinus-och-cosinus.cjs
-          node ma4/kapitel-2/qa/kedjeregeln.cjs
-          node ma4/kapitel-2/qa/produktregeln.cjs
-          node ma4/kapitel-2/qa/kvotregeln.cjs
-          node ma4/kapitel-2/qa/derivatan-av-exponential-och-logaritmfunktioner.cjs
-          node ma4/kapitel-2/qa/derivator-och-grafer.cjs
-          node ma4/kapitel-2/qa/derivator-och-tillampningar.cjs
-          node ma4/kapitel-2/qa/tillampningar-med-kedjeregeln.cjs
-          node ma4/kapitel-2/qa/olika-typer-av-grafer-och-dominerande-term.cjs
-          node ma4/kapitel-2/qa/asymptoter.cjs
-          node ma4/kapitel-2/qa/skissa-grafer-med-derivata-och-asymptoter.cjs
+          failed=0
+          node ma4/kapitel-2/qa/deriveringsregler-repetition.cjs || failed=1
+          node ma4/kapitel-2/qa/derivatan-av-sinus-och-cosinus.cjs || failed=1
+          node ma4/kapitel-2/qa/kedjeregeln.cjs || failed=1
+          node ma4/kapitel-2/qa/produktregeln.cjs || failed=1
+          node ma4/kapitel-2/qa/kvotregeln.cjs || failed=1
+          node ma4/kapitel-2/qa/derivatan-av-exponential-och-logaritmfunktioner.cjs || failed=1
+          node ma4/kapitel-2/qa/derivator-och-grafer.cjs || failed=1
+          node ma4/kapitel-2/qa/derivator-och-tillampningar.cjs || failed=1
+          node ma4/kapitel-2/qa/tillampningar-med-kedjeregeln.cjs || failed=1
+          node ma4/kapitel-2/qa/olika-typer-av-grafer-och-dominerande-term.cjs || failed=1
+          node ma4/kapitel-2/qa/asymptoter.cjs || failed=1
+          node ma4/kapitel-2/qa/skissa-grafer-med-derivata-och-asymptoter.cjs || failed=1
+          exit "$failed"
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,4 +1,8 @@
 'use strict';
+async function semanticText(locator) {
+  return locator.evaluate(node => { const copy=node.cloneNode(true);for(const fo of copy.querySelectorAll('foreignObject[data-del16-label]'))fo.remove();for(const m of copy.querySelectorAll('math[data-del16-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return copy.textContent; });
+}
+
 
 const assert = require('node:assert/strict');
 const { verifyLesson } = require('./verify-lesson.cjs');
@@ -37,7 +41,7 @@ async function inspectWater(slide) {
     await control.selectOption(String(t));
     const content = (await formula.textContent()).replace(/\s|\u2061/g, '');
     assert.equal(content, `H′(${t})=π10·cos(π6·(${t}−2))${shown}`);
-    assert.match(await status.innerText(), feedback);
+    assert.match(await semanticText(status), feedback);
     const plotted = await slide.evaluate(node => {
       return ['level', 'rate'].map(id => {
         const mark = node.querySelector(`[data-point="${id}"]`);
