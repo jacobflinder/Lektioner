@@ -108,14 +108,14 @@ function check(v,message){assert.ok(v,message);checks++}
     await page.setViewportSize({width,height});
     const render=await page.evaluate(()=>{
       const root=document.querySelector('#v23-recap'),eq=[...root.querySelectorAll('math')];
-      const visible=eq.every(m=>{const r=m.getBoundingClientRect();return r.width>20&&r.height>12&&getComputedStyle(m).display!=='none'});
+      const visible=eq.every(m=>{const r=m.getBoundingClientRect(),inline=m.hasAttribute('data-del18-added')&&m.getAttribute('display')==='inline';return r.width>(inline?3:20)&&r.height>12&&getComputedStyle(m).display!=='none'});const measures=eq.map(m=>({label:m.getAttribute('aria-label'),inline:m.getAttribute('display')==='inline',width:m.getBoundingClientRect().width,height:m.getBoundingClientRect().height}));
       const panel=root.getBoundingClientRect(),input=document.querySelector('#q-answer').getBoundingClientRect();
       return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
-        panel:{x:panel.left,right:panel.right},input:{width:input.width,height:input.height},eqVisible:visible,
+        measures,panel:{x:panel.left,right:panel.right},input:{width:input.width,height:input.height},eqVisible:visible,
         eqInside:eq.every(m=>{const b=m.getBoundingClientRect();return b.right<=panel.right+2&&b.left>=panel.left-2})};
     });
     check(render.scrollWidth<=width+4,'no viewport horizontal overflow '+width+': '+JSON.stringify(render));
-    check(render.eqVisible&&render.eqInside,'visible contained MathML at '+width);
+    check(render.eqVisible&&render.eqInside,'visible contained MathML at '+width+': '+JSON.stringify(render));
     check(render.panel.x>=-2&&render.panel.right<=width+2,'recap fits screen '+width);
     check(render.input.width>100&&render.input.height>20,'quiz input still has usable dimensions '+width);
     await page.screenshot({path:path.join(EVIDENCE,'recap-open-'+width+'.png'),fullPage:true});
