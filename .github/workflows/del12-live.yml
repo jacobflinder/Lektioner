@@ -1,0 +1,31 @@
+name: Del 12 – verifiera publicerade Ma3c kapitel 2
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mato1c/kapitel-2/**"
+      - "gemensamt/fokuslage.js"
+      - "gemensamt/fokuslage.css"
+      - ".github/workflows/del12-live.yml"
+      - ".github/qa/del12-live.cjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/qa/del12-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del12-live-bytes
+          path: mato1c-qa-screenshots/del12/live/
+          retention-days: 14
