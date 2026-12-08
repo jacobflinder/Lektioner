@@ -6,18 +6,36 @@ if(!M)throw Error('Ma4Math missing');
 const approved=["cos v = x","sin v = y","sin 90° = 1","x = 0","y = 1","r = 1","v = s/r = s","v = s/r","x = cos v","y = sin v","150° = 180° − 30° = 5π/6","z = r(cos v + i sin v)","r = 2","v = 240°","z = a + bi","240° = 180° + 60° = 4π/3","cos 240° = −1/2","sin 240° = −√3/2","i² = −1","b = 0","z ≠ 0","z = 0","r > 0","r = 0","0° ≤ v < 360°","π/2","2π","r³","3v","z³ = 8i","x³ = 8","x = 2","cos v + i sin v","r cos v","r sin v","r = |z| > 0","2 · 3 = 6","π/6 + π/3 = π/2","6i","(2i)²","(1 − i)²","z² + 4z + 8 = 0","z = −2 ± 2i","(−2 + 2i)² + 4(−2 + 2i) + 8 = 0","q(x) ≠ 0","p(x)/q(x) = k(x) + rest/q(x)","x²","8 · 3 = 24","26 − 24 = 2","21 ÷ 3","x ≠ −2","(3x + 1) − 3(x + 2) = −5","x + 2","z̄","ū","f(x)","p(x)","q(x)","k(x)","f(a)","P(1)","z₁","z₂","z₃","z₄","z₅","√5","π/4","π/3","π/6","√2/2","√3/2","1/2","−1/2","−√3/2","−√2/2","cos v","sin v","x = 1","x = −1","y = 0","x = ?","y = ?","z = 2 − 3i","z = 3 + 4i","z = −3 + 2i","u = 1 − 3i","z = 2 + i","u = 3 + i","z = 1 + 4i","z = 4 + 3i","a + bi","−2i","−4i","2i","3i","4i","90°","180°","270°","360°","30°","45°","60°","120°","135°","150°","210°","225°","240°","300°","315°","330°","0°","v = 90°","Re z","Im z","3 + 2i","3 − 2i","−3 − 2i","2 + 2i","−2 − 2i","8i"];
 // Explicitly reviewed remaining expressions from the 65b6032 render audit.
 approved.push(...["i²","i³","i⁴","i⁵","i⁴ = 1","x³","b²","z³","z²","−a²","√3","√2","3π/2","5π/4","9π/4","z² = w","z² = −18i","z² − 4iz + 5 = 0","r₂ = 6 > 0","r₂ = 2","b/a = 1","cos(2v)","cos²v + sin²v = 1","p(z)=0","b ≠ 0","n = 2m","n = 2k + 1","f(z) = 0","z = 3","z = i","p(−1) = 0","x + 1","k = 1","k = 0","k = 2","z₀ = 0","w = 0","w ≠ 0","z²=w","z = −1 + i","u − z","r₂","w₂","20°","e²","−π","0x²","v = 5π/4","v = 9π/4","z² = w ≠ 0"]);
+// Exact remaining source expressions from final 390px render inventory.
+const reviewedMarkup={"Radianmått = båglängd / radie":"<mtext>Radianmått</mtext><mo>=</mo><mfrac><mtext>båglängd</mtext><mtext>radie</mtext></mfrac>","Hypotenusa = radie = 1":"<mtext>Hypotenusa</mtext><mo>=</mo><mtext>radie</mtext><mo>=</mo><mn>1</mn>","Ett halvt varv = 180° = π rad":"<mtext>Ett halvt varv</mtext><mo>=</mo><mn>180</mn><mo>°</mo><mo>=</mo><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","Ett helt varv = 360° = 2π rad":"<mtext>Ett helt varv</mtext><mo>=</mo><mn>360</mn><mo>°</mo><mo>=</mo><mn>2</mn><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","180° = π rad":"<mn>180</mn><mo>°</mo><mo>=</mo><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","360° = 2π rad":"<mn>360</mn><mo>°</mo><mo>=</mo><mn>2</mn><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","= π rad":"<mo>=</mo><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","π/3 rad":"<mfrac><mi>π</mi><mn>3</mn></mfrac><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","2π rad":"<mn>2</mn><mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","π rad":"<mi>π</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">rad</mi>","2π / 2 = π":"<mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mi>π</mi>","v/180° = radianmått/π":"<mfrac><mi>v</mi><mrow><mn>180</mn><mo>°</mo></mrow></mfrac><mo>=</mo><mfrac><mtext>radianmått</mtext><mi>π</mi></mfrac>","arctan(b/a)":"<mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><mi>b</mi><mi>a</mi></mfrac><mo>)</mo>","Summa = p":"<mtext>Summa</mtext><mo>=</mo><mi>p</mi>"};
+approved.push(...["z z̄ = |z|²","u = 2 + 3i","Im z = −1","Im z = 2","|z₂| = 3","2π/5","z = ±√(8i)","v = π/4","z = 2i","y = f(x)","(2 + 3i)(2 − 3i) = 4 + 9 = 13","− ( … )","−3 − 2 + 0 = −5","p(x) = q(x)·k(x) + rest","π","≤","v = 300°","26 − 24 = 2"],...Object.keys(reviewedMarkup));
 const escape=s=>s.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&');
 const explicit=approved.sort((a,b)=>b.length-a.length).map(escape).join('|');
 const pattern=new RegExp('(?<![\\p{L}\\p{N}\\u0304])(?:'+explicit+')(?![\\p{L}\\p{N}\\u0304])','gu');
 const mathLabel=/^(?:[−-]?\d+(?:[,.]\d+)?°?|[−-]?(?:\d+)?π(?:\/\d+)?|[−-]?√[23]\/2|[−-]?\d+\/\d+|[−-]?(?:\d+)?i|[−-]?\d+ [−+] \d*i|\([−0-9√π;/ ,]+\))$/;
 const excluded='math,svg,style,script,input,textarea,select,option,pre,code,[contenteditable],#pf-ui';
 function make(raw,kind='inline'){
- const template=document.createElement('template');template.innerHTML=M.typeFormula(raw,kind);
+ const template=document.createElement('template');template.innerHTML=Object.hasOwn(reviewedMarkup,raw)?'<math xmlns="'+NS+'" display="'+kind+'"><mrow>'+reviewedMarkup[raw]+'</mrow></math>':M.typeFormula(raw,kind);
  const n=template.content.firstElementChild;
  if(!n||n.namespaceURI!==NS)throw Error('invalid MathML '+raw);
  n.setAttribute('aria-label',raw);n.setAttribute('data-del18-added','');return n
 }
 function patchText(root){
+// Join only the two verified expressions that were split by bold HTML.
+ for(const strong of root.querySelectorAll('strong')){
+  if(strong.children.length)continue;
+  const previous=strong.previousSibling;
+  if(previous?.nodeType!==3)continue;
+  const candidate=[['v = ','300°','v = 300°'],['26 − 24 = ','2','26 − 24 = 2']].find(([prefix,value])=>previous.nodeValue.endsWith(prefix)&&strong.textContent===value);
+  if(!candidate)continue;
+  const [prefix,value,raw]=candidate,math=make(raw);
+  const number=[...math.querySelectorAll('mn')].at(-1);if(number)number.setAttribute('mathvariant','bold');
+  previous.nodeValue=previous.nodeValue.slice(0,-prefix.length);strong.replaceWith(math);
+ }
+ // Initial hidden axis answer uses the same notation as the existing dynamic renderer.
+ for(const [id,raw] of [['u-axis-sin','sin 90° = 1'],['u-axis-equation','cos 90° = 0']]){
+  const el=root.querySelector('#'+id);if(el&&!el.querySelector('math')&&el.textContent.trim()===raw)el.replaceChildren(make(raw,'block'));
+ }
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
  while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&!n.parentElement.closest(excluded)&&n.nodeValue.trim())nodes.push(n)}
  for(const n of nodes){
@@ -26,6 +44,7 @@ function patchText(root){
   const parent=n.parentElement;
   if(parent.closest('.math')&&!parent.closest('button'))continue;
   let matches=[...value.matchAll(pattern)];
+  if(value.includes('Den nedre gränsen −1 ingår eftersom')){const i=value.indexOf('−1',value.indexOf('Den nedre gränsen'));matches.push({0:'−1',index:i});matches.sort((a,b)=>a.index-b.index)}
   if(mathLabel.test(value.trim())&&parent.closest('button,label,.u-equation-row,#study-answer,#study-question,#q-solution,#q-feedback,[role="status"],.statusbar'))matches=[{0:value.trim(),index:value.indexOf(value.trim())}];
   let at=0;const parts=[];
   for(const match of matches){

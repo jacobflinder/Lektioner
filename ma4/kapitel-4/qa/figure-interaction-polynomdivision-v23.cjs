@@ -137,7 +137,7 @@ for(const [name,c] of Object.entries(CASES)){
     check((await sourcePart.locator('.source-check .task').innerText()).includes('Fråga till exempel '+(i+1)),v.name+': question belongs to example '+(i+1));
     check(await page.locator('#'+id).isHidden(),v.name+': feedback '+id+' is initially hidden');
     await page.locator(`[data-reveal="${id}"]`).click();
-    check((await page.locator('#'+id).innerText()).includes(fragment),v.name+': feedback '+id+' revealed on click');
+    check((await sourceText(page.locator('#'+id))).includes(fragment),v.name+': feedback '+id+' revealed on click');
    }
    await page.locator('[data-source-choice="0"]').click();
    check(await page.locator('#source-feedback-1').isHidden(),v.name+': old feedback hidden when switching tabs');

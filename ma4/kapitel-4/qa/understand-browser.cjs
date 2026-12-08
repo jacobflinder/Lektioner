@@ -33,7 +33,7 @@ function active(page){return page.locator('.u-step:not([hidden])')}
   assert.ok((await page.locator('#u-svg').getAttribute('aria-label')).includes('180'),'axelvinkel uppdateras');
   await page.screenshot({path:OUT+'/enhetscirkeln-forsta-koordinater.png',fullPage:true});
   await page.locator('#u-next').click();
-  assert.ok((await active(page)).innerText().then(s=>s.includes('Varifrån kommer π')),'radiansteget');
+  assert.ok(sourceText(await active(page)).then(s=>s.includes('Varifrån kommer π')),'radiansteget');
   assert.ok(await page.locator('#u-radian-answer').isHidden(),'radianer dolda initialt');
   assert.ok(await page.locator('#u-radian-challenge').isHidden(),'egen fråga kommer efter gemensam bågförklaring');
   await page.locator('#u-radian-slider').evaluate(el=>{el.value='180';el.dispatchEvent(new Event('input',{bubbles:true}))});
