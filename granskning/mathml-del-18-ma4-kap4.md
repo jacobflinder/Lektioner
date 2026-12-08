@@ -10,3 +10,6 @@ Rotation/spegling: testet läser semantisk MathML för tillagda uttryck men beva
 
 ## Navigation och mobil insättningsrad
 Körning 48080590535, WebKit 1280: 4 kvarvarande dokumentöverbredder kommer från `.controls` och dess native `#jump` (1301–1358 px), inte från elevens matematiska figurer. Lokalt flexutrymme och minbredd för navigationsväljaren rättas utan ändring av alternativ eller beteende. Chromium-regression 48080590642: lärarens fullständiga insättningsrad a² − (−1)² − 2(−1) + 8 = 0 behöver 191 px men har 186 px i mobilvyn; riktad mindre inre marginal och 16 px läsbar matematik. Anpassning triggas även vid öppning av befintlig lösning/sekvens. Samtliga befintliga assertions bevarade; ny matris och regression krävs.
+
+## Läsbart metodstöd på mobil
+48081922057: polynomdivision, Euler, andragradsekvationer (536 kontroller), zⁿ=a, rotation, polär form, vektorer, multiplikation/division och konjugat passerade. Nästa underkända assertion är Komplexa tal och i, öppnat metodstöd, 390 px: samtliga MathML-uttryck måste ha läsbara faktiska mått. Lokal större inline-MathML i just detta metodstöd; testkravet >12 px i bredd och höjd bevaras, med etikett och uppmätta mått tillagd vid eventuell fortsatt brist. Ny regression krävs.
