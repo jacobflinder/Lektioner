@@ -118,7 +118,7 @@ function patchText(root){
 let pending=false;
 function refresh(){pending=false;for(const slide of document.querySelectorAll('.slide'))patchText(slide)}
 const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(refresh)}};
-const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';document.head.append(style);
+const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .controls,html[data-focus-pedagogical="ma3c-kap3"] .controls>div{min-width:0;max-width:100%}html[data-focus-pedagogical="ma3c-kap3"] #jump{min-width:0!important;width:min(70vw,100%)!important;max-width:100%!important;box-sizing:border-box}}';document.head.append(style);
 refresh();
 new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg')))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true});
 window.Ma3cDel13Math=Object.freeze({make,refresh:schedule});
