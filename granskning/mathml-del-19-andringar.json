@@ -86,9 +86,14 @@
         "start": 2747,
         "before": "m·n",
         "after": "<math data-del19-notation=\"\" aria-label=\"m·n\" display=\"inline\"><mrow><mi>m</mi><mo>·</mo><mi>n</mi></mrow></math>"
+      },
+      {
+        "start": 5620,
+        "before": "B = byxa, T = tröja, D = doft.",
+        "after": "<math data-del19-notation=\"\" aria-label=\"B = byxa\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mtext>byxa</mtext></mrow></math>, <math data-del19-notation=\"\" aria-label=\"T = tröja\" display=\"inline\"><mrow><mi>T</mi><mo>=</mo><mtext>tröja</mtext></mrow></math>, <math data-del19-notation=\"\" aria-label=\"D = doft\" display=\"inline\"><mrow><mi>D</mi><mo>=</mo><mtext>doft</mtext></mrow></math>."
       }
     ],
-    "notation": 2
+    "notation": 5
   },
   {
     "path": "ma5/kapitel-1/permutationer/index.html",
@@ -125,6 +130,21 @@
         "after": "<math data-del19-notation=\"\" aria-label=\"6!\" display=\"inline\"><mrow><mn>6</mn><mo>!</mo></mrow></math>"
       },
       {
+        "start": 6070,
+        "before": "skriv 9!/(9−3)!.",
+        "after": "skriv <code>9!/(9−3)!</code>."
+      },
+      {
+        "start": 6101,
+        "before": "<section class=\"slide\" id=\"noll\" aria-labelledby=\"noll-title\">",
+        "after": "<section class=\"slide\" id=\"noll\" aria-labelledby=\"noll-title\" data-menu-title=\"Varför är 0! = 1?\">"
+      },
+      {
+        "start": 6197,
+        "before": "Varför är 0! = 1?",
+        "after": "Varför är <math data-del19-notation=\"\" aria-label=\"0! = 1\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow></math>?"
+      },
+      {
         "start": 6296,
         "before": "P(33,33)",
         "after": "<math data-del19-notation=\"\" aria-label=\"P(33,33)\" display=\"inline\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>33</mn><mo>,</mo><mn>33</mn><mo>)</mo></mrow></mrow></math>"
@@ -150,7 +170,7 @@
         "after": "<math data-del19-notation=\"\" aria-label=\"0!\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo></mrow></math>"
       }
     ],
-    "notation": 9
+    "notation": 10
   },
   {
     "path": "ma5/kapitel-1/kombinationer/index.html",
@@ -195,9 +215,14 @@
         "start": 13315,
         "before": "10 över 7=120",
         "after": "<math data-del19-notation=\"\" aria-label=\"10 över 7=120\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mn>120</mn></mrow></math>"
+      },
+      {
+        "start": 13330,
+        "before": "Festuppgiften=540",
+        "after": "<math data-del19-notation=\"\" aria-label=\"Festuppgiften=540\" display=\"inline\"><mrow><mtext>Festuppgiften</mtext><mo>=</mo><mn>540</mn></mrow></math>"
       }
     ],
-    "notation": 6
+    "notation": 7
   },
   {
     "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
@@ -244,6 +269,16 @@
         "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"260\" y=\"190\">½</text><foreignObject data-del19-svg-math=\"\" x=\"260\" y=\"170\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
       },
       {
+        "start": 11140,
+        "before": "<strong>n</strong> =",
+        "after": "<strong><math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math></strong>"
+      },
+      {
+        "start": 11221,
+        "before": "<strong>k</strong> =",
+        "after": "<strong><math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math></strong>"
+      },
+      {
         "start": 13199,
         "before": "n = 7",
         "after": "<math data-del19-notation=\"\" aria-label=\"n = 7\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>"
@@ -254,7 +289,7 @@
         "after": "<math data-del19-notation=\"\" aria-label=\"k = 4\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math>"
       }
     ],
-    "notation": 2
+    "notation": 4
   },
   {
     "path": "ma5/kapitel-1/binomialsatsen/index.html",
@@ -356,6 +391,16 @@
         "after": "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
       },
       {
+        "start": 8395,
+        "before": "<section class=\"slide\" id=\"tolv\" aria-labelledby=\"tolv-title\">",
+        "after": "<section class=\"slide\" id=\"tolv\" aria-labelledby=\"tolv-title\" data-menu-title=\"De tre första termerna i (a−2b)¹²\">"
+      },
+      {
+        "start": 8491,
+        "before": "De tre första termerna i (a−2b)¹²",
+        "after": "De tre första termerna i <math data-del19-notation=\"\" aria-label=\"(a−2b)¹²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mn>12</mn></msup></mrow></math>"
+      },
+      {
         "start": 8561,
         "before": "(a+(−2b))¹²",
         "after": "<math data-del19-notation=\"\" aria-label=\"(a+(−2b))¹²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>)</mo></mrow><mn>12</mn></msup></mrow></math>"
@@ -431,7 +476,7 @@
         "after": "status.replaceChildren('Rad ',rowLabel(rows.length-1),'. '+(symbolic?'Binomialkoefficienter.':'Taltriangel.'));"
       }
     ],
-    "notation": 25
+    "notation": 28
   },
   {
     "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
@@ -510,8 +555,13 @@
         "start": 454,
         "before": "",
         "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 3018,
+        "before": "G = månghörningar. A = trianglar. B = rektanglar.",
+        "after": "<math data-del19-notation=\"\" aria-label=\"G = månghörningar\" display=\"inline\"><mrow><mi>G</mi><mo>=</mo><mtext>månghörningar</mtext></mrow></math>. <math data-del19-notation=\"\" aria-label=\"A = trianglar\" display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mtext>trianglar</mtext></mrow></math>. <math data-del19-notation=\"\" aria-label=\"B = rektanglar\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mtext>rektanglar</mtext></mrow></math>."
       }
     ],
-    "notation": 0
+    "notation": 3
   }
 ]

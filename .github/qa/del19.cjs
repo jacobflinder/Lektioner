@@ -30,6 +30,7 @@ try{const [res,before]=await Promise.all([p.goto('http://127.0.0.1:8123/'+url),a
 if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
 // The original pilot already exposes focus on the baseline. Compare it with focus OFF.
 if(await a.locator('#pf-handle').count()&&await a.locator('html').getAttribute('data-pf-enabled')==='true')await panel(a,'pf-toggle');
+assert.deepEqual(await p.locator('#jump option').allTextContents(),await a.locator('#jump option').allTextContents(),slug+' exact navigation labels');
 assert.equal(await p.locator('.slide').count(),f.slides);assert.equal(await a.locator('.slide').count(),f.slides);
 for(let i=0;i<f.slides;i++){
  const label=slug+'-'+(i+1);
