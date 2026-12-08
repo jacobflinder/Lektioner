@@ -24,6 +24,7 @@
   const chapter3=root.dataset.focusPedagogical==='ma3c-kap3';
   const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':reveal;
   const get=id=>document.getElementById(id);
+  function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
     for(let ancestor=el;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
@@ -197,7 +198,7 @@
     const graphReveal=chapter2?new Set([...current.querySelectorAll('svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
-      for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(lessonReveal))active.add(block);
+      for(const block of nowVisible)if(!previousVisible.has(block)&&isLessonReveal(block))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
       if(chapter2)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
