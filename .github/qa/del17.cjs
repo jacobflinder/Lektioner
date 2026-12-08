@@ -29,7 +29,9 @@ const controls=['details > summary','input[type=range]','.slide select:not(#jump
 try{for(const f of ledger){const slug=f.path.split('/')[2],url=f.path.replace(/index.html$/,'');const p=await ctx.newPage(),a=await old.newPage(),errors=[];p.setDefaultTimeout(5000);a.setDefaultTimeout(5000);p.setDefaultNavigationTimeout(20000);a.setDefaultNavigationTimeout(20000);p.on('pageerror',e=>errors.push(e.message));let slides=0,steps=0,raw=[];
 try{await p.goto('http://127.0.0.1:8123/'+url);await a.goto('http://127.0.0.1:8124/'+url);await p.locator('#pf-handle').waitFor();await pause(p);await pause(a);if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
 const count=await p.locator('.slide').count();assert.equal(count,f.slides);for(let i=0;i<count;i++){
-const label=slug+' '+(i+1);await jump(p,i);await jump(a,i);let s=await snapshot(p);check(s,label+' off');assert.deepEqual(s.labelIssues,[],label+' native MathML figure labels');
+const label=slug+' '+(i+1);await jump(p,i);await jump(a,i);let s=await snapshot(p);check(s,label+' off');
+if(slug==='sannolikhetsfordelning'&&i===0&&width===390){const heading=await p.locator('#start h1').evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return {text:e.textContent.trim(),lines:[...r.getClientRects()].filter(b=>b.width>0&&b.height>0).length}});assert.equal(heading.text,'Sannolikhetsfördelning',label+' original title');assert.equal(heading.lines,1,label+' title fits on one line');}
+assert.deepEqual(s.labelIssues,[],label+' native MathML figure labels');
 const known=slug==='primitiva-funktioner'&&i===1?['C = 0','x = 1']:
 slug==='integralberakningar'&&i===0?['f(x) ≥ 0']:
 slug==='area-under-x-axeln'&&i===1?['x = 1','x = 3']:
