@@ -157,16 +157,25 @@ function makeLabel(raw){
  if(/^[−-]?\d{1,3}(?: \d{3})+$/.test(raw)){const e=m('math');e.setAttribute('aria-label',raw);e.append(mn(raw));return e}
  return make(raw);
 }
+const labelSources=new WeakMap(),labelViews=new WeakMap();
 function figureLabels(){
+ for(const fo of document.querySelectorAll('foreignObject[data-del13-label]')){
+  const source=labelSources.get(fo);
+  if(!source?.isConnected||source.nextElementSibling!==fo||source.textContent.trim()!==fo.getAttribute('data-del13-label')){
+   fo.remove();if(source?.isConnected){source.style.removeProperty('opacity');source.removeAttribute('aria-hidden');labelViews.delete(source)}
+  }
+ }
  for(const t of document.querySelectorAll('.slide.active svg text')){
   const raw=t.textContent.trim(),old=t.nextElementSibling;
   if(old?.hasAttribute('data-del13-label')&&old.getAttribute('data-del13-label')!==raw){old.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden')}
+  const prior=labelViews.get(t);const position=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('transform')].join('|');
+  if(prior&&prior.position!==position){prior.fo.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden');labelViews.delete(t)}
   if(t.nextElementSibling?.hasAttribute('data-del13-label')||!t.getClientRects().length)continue;
   const parts=labelParts(raw);if(!parts)continue;
   const svg=t.ownerSVGElement,view=svg.viewBox.baseVal;
   let b;try{b=t.getBBox()}catch(_){continue}
   if(!b.width||!b.height)continue;
-  const cs=getComputedStyle(t),originalFont=parseFloat(cs.fontSize)||16,ctm=t.getScreenCTM(),scale=ctm?Math.hypot(ctm.a,ctm.b):1,font=location.pathname.includes('/deriverbarhet/')?Math.max(originalFont,Math.ceil(13.5/(Math.max(.2,scale)*(/^[xy]$/.test(parts[1])?.48:.68)))):originalFont,fill=cs.fill,anchor=t.getAttribute('text-anchor')||cs.textAnchor||'start',fraction=parts[1].includes('/');
+  const cs=getComputedStyle(t),originalFont=parseFloat(cs.fontSize)||16,ctm=t.getScreenCTM(),scale=ctm?Math.hypot(ctm.a,ctm.b):1,font=/\/(?:deriverbarhet|blandade-problem)\//.test(location.pathname)?Math.max(originalFont,Math.ceil(13.5/(Math.max(.2,scale)*(/^[a-z]$/.test(parts[1])?.48:.68)))):originalFont,fill=cs.fill,anchor=t.getAttribute('text-anchor')||cs.textAnchor||'start',fraction=parts[1].includes('/');
   let x=b.x-2,y=b.y+(b.height-Math.max(b.height+4,font*(fraction?2.05:1.45)))/2,w=Math.max(b.width*(font/originalFont)+8,font*1.1),h=Math.max(b.height+4,font*(fraction?2.05:1.45));
   if(fraction)y=b.y+(b.height-h)/2;
   if(anchor==='end')x=b.x+b.width-w+2;else if(anchor==='middle')x=b.x+(b.width-w)/2;
@@ -177,7 +186,7 @@ function figureLabels(){
   for(const [k,v] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(v));
   fo.setAttribute('pointer-events','none');
   const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font:'+cs.fontWeight+' '+font+'px/1 system-ui;white-space:nowrap;overflow:visible;pointer-events:none');box.append(parts[0],math,parts[2]);fo.append(box);
-  t.after(fo);t.style.opacity='0';t.setAttribute('aria-hidden','true');
+  t.after(fo);labelSources.set(fo,t);labelViews.set(t,{fo,position});t.style.opacity='0';t.setAttribute('aria-hidden','true');
  }
 }
 
@@ -232,6 +241,6 @@ function refresh(){pending=false;for(const slide of document.querySelectorAll('.
 const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(refresh)}};
 const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .controls,html[data-focus-pedagogical="ma3c-kap3"] .controls>div{min-width:0;max-width:100%}html[data-focus-pedagogical="ma3c-kap3"] #jump{min-width:0!important;width:min(70vw,100%)!important;max-width:100%!important;box-sizing:border-box}}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"]{scroll-padding-bottom:110px}html[data-focus-pedagogical="ma3c-kap3"] .slide :is(button,summary){scroll-margin-block:110px}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"] .controls:has(#jump){min-width:0;max-width:100%;box-sizing:border-box}html[data-focus-pedagogical="ma3c-kap3"] #jump{appearance:none;-webkit-appearance:none;min-width:0!important;width:min(320px,64vw)!important;max-width:100%!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;contain:paint;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,#16334d 50%),linear-gradient(135deg,#16334d 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .slide :is(.solution-math-group,.math-givens,.eq,.mathline,.seq-item,.panel){min-width:0;max-width:100%;box-sizing:border-box}}';document.head.append(style);
 refresh();
-new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,.answer,.reveal,.seq-item,details')||e.closest('svg')&&r.type==='childList'&&[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open']});
+new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,.answer,.reveal,.seq-item,details')||e.closest('svg')&&(r.type==='childList'&&[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||r.type==='characterData'&&e.closest('text')||r.type==='attributes'&&e.matches('text')&&['x','y','transform'].includes(r.attributeName))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open','x','y','transform']});
 window.Ma3cDel13Math=Object.freeze({make,refresh:schedule});
 })();
