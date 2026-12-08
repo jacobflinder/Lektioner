@@ -115,11 +115,52 @@ function patchText(root){
  }
  correctExisting(root);
 }
+
+const SVG='http://www.w3.org/2000/svg',HTML='http://www.w3.org/1999/xhtml';
+const simpleLabel=/^(?:[A-Za-z][₀₁₂₃₄₅₆₇₈₉]?|[−-]?\d+(?:[,.]\d+)?(?: \d{3})*(?:\s*(?:cm³|cm²|cm|m\/s²|m\/s|m|s|liter))?|[A-Z]\d+|[−+])$/;
+const exactLabels=new Set(['y = f(x)','f(x) = x²','g(x) = 2x','f″ < 0','f″ > 0','f(x)','f′(x)','f″(x)','g₁(x)=−x','g₂(x)=−x+2','h′(x)=(x−1)(x−3)','y = 3 − x²','A(x) = 6x − 2x³','(20; 11)','g′(x) = (x−1)(x−3)²','y=f(x)','b=3','y=x+2','b=1','b=4','t=3 s','t=1 s','t=5 s','f(x) = x − 1','f(x) = 4 + 2x − x²','g(x) = 4','h(x) = 2x − 4','v(t) = 16 − 8t','ax+b','x²+1']);
+function labelParts(raw){
+ if(simpleLabel.test(raw)||exactLabels.has(raw))return ['',raw,''];
+ for(const [pre,post] of [['Undersök ',''],['Slutläge ',''],['Från vänster: ',''],['Sekanten går till ',''],['Blå: ',' före 1'],['Röd: ',' från 1'],['Vikkanter med höjd ',''],['V(t) i ',''],['bas = ',''],['Klippmått ',' (cm)'],['Volym ',' (cm³)'],['Biljettpris ',' (kr)'],['Intäkt ',' (kr)'],['',' (minuter)'],['',' (s)'],['',' (m/s)'],['',' (tusental kr/dag)'],['',' (lampor/dag)'],['min: ','']]){
+  if(raw.startsWith(pre)&&raw.endsWith(post)&&raw.length>pre.length+post.length){let f=raw.slice(pre.length,post?raw.length-post.length:undefined);if(pre==='V(t) i ')return ['', 'V(t)', ' i '+f];return [pre,f,post]}
+ }
+ return null;
+}
+function makeLabel(raw){
+ if(/^[−+]$/.test(raw)){const e=m('math');e.setAttribute('aria-label',raw);e.append(mo(raw));return e}
+ if(/^[A-Z]\d+$/.test(raw)){const e=m('math');e.setAttribute('aria-label',raw);e.append(sub(mi(raw[0]),mn(raw.slice(1))));return e}
+ if(/^[−-]?\d{1,3}(?: \d{3})+$/.test(raw)){const e=m('math');e.setAttribute('aria-label',raw);e.append(mn(raw));return e}
+ return make(raw);
+}
+function figureLabels(){
+ for(const t of document.querySelectorAll('.slide.active svg text')){
+  const raw=t.textContent.trim(),old=t.nextElementSibling;
+  if(old?.hasAttribute('data-del13-label')&&old.getAttribute('data-del13-label')!==raw){old.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden')}
+  if(t.nextElementSibling?.hasAttribute('data-del13-label')||!t.getClientRects().length)continue;
+  const parts=labelParts(raw);if(!parts)continue;
+  const svg=t.ownerSVGElement,view=svg.viewBox.baseVal;
+  let b;try{b=t.getBBox()}catch(_){continue}
+  if(!b.width||!b.height)continue;
+  const cs=getComputedStyle(t),font=parseFloat(cs.fontSize)||16,fill=cs.fill,anchor=t.getAttribute('text-anchor')||cs.textAnchor||'start',fraction=parts[1].includes('/');
+  let x=b.x-2,y=b.y-2,w=Math.max(b.width+8,font*1.1),h=Math.max(b.height+4,font*(fraction?2.05:1.45));
+  if(fraction)y=b.y+(b.height-h)/2;
+  if(anchor==='end')x=b.x+b.width-w+2;else if(anchor==='middle')x=b.x+(b.width-w)/2;
+  if(view.width){x=Math.max(view.x,Math.min(x,view.x+view.width-w));y=Math.max(view.y,Math.min(y,view.y+view.height-h))}
+  let math;try{math=makeLabel(parts[1])}catch(_){continue}
+  math.setAttribute('style','font-size:'+font+'px;display:inline math;white-space:nowrap;line-height:1;min-height:0');
+  const fo=document.createElementNS(SVG,'foreignObject');fo.setAttribute('data-del13-label',raw);
+  for(const [k,v] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(v));
+  fo.setAttribute('pointer-events','none');
+  const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font:'+cs.fontWeight+' '+font+'px/1 system-ui;white-space:nowrap;overflow:visible;pointer-events:none');box.append(parts[0],math,parts[2]);fo.append(box);
+  t.after(fo);t.style.opacity='0';t.setAttribute('aria-hidden','true');
+ }
+}
+
 let pending=false;
-function refresh(){pending=false;for(const slide of document.querySelectorAll('.slide'))patchText(slide)}
+function refresh(){pending=false;for(const slide of document.querySelectorAll('.slide'))patchText(slide);figureLabels()}
 const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(refresh)}};
 const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .controls,html[data-focus-pedagogical="ma3c-kap3"] .controls>div{min-width:0;max-width:100%}html[data-focus-pedagogical="ma3c-kap3"] #jump{min-width:0!important;width:min(70vw,100%)!important;max-width:100%!important;box-sizing:border-box}}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"]{scroll-padding-bottom:110px}html[data-focus-pedagogical="ma3c-kap3"] .slide :is(button,summary){scroll-margin-block:110px}';document.head.append(style);
 refresh();
-new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg')))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true});
+new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,.answer,.reveal,.seq-item,details')||e.closest('svg')&&r.type==='childList'&&[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open']});
 window.Ma3cDel13Math=Object.freeze({make,refresh:schedule});
 })();
