@@ -23,3 +23,6 @@ Baslinje `444d8faef261de2f2d02cc02a4f61fc3fca08fd1` (samordnad del 20, ännu ej 
 
 ## Modellnotation och integration
 Del 20:s senaste adapter och tester från 4aef0e0 införs byteidentiskt genom mergecommit. Derivata-/differentialekvationsmodellerna behåller sin befintliga beräkningsmotor; nya MathML-noder skapas från de befintliga faktiska modellvärdena, inklusive sekantens lutning och startvärden. SVG:s ursprungliga etiketter och koordinater bevaras; synlig etikett är native MathML foreignObject vid exakt ursprungsposition. Test av synlig glyph och faktisk containment i figuren; äldre numeriska förväntningar kvar via semantisk hjälpare. Ingen ny elevberäkning. Visuell inspektion och omtest krävs. Ingen publicering.
+
+## Fördjupad notationskontroll och WebKit
+Ytterligare 38 källuttryck konverterade, bland annat produktnotation, trigonometriska funktioner, differentialer och enheter. I WebKit blev etiketten −22.25 bredare som MathML än som SVG-text i homogena-andra-ordningen, bild 8. Grafetikettens placering och vid behov storlek anpassas nu till den befintliga axelmarginalen. Kurvans koordinater, axelvärden och beräkningar är oförändrade. Del 20:s senaste källrättningar är integrerade. Ingen publicering.

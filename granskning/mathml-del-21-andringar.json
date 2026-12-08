@@ -24,12 +24,22 @@
         "after": "<math data-del21-notation=\"\" aria-label=\"3,2 cm/min\" display=\"inline\"><mrow><mn>3,2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
       },
       {
+        "start": 11053,
+        "before": "3 cm/s",
+        "after": "<math data-del21-notation=\"\" aria-label=\"3 cm/s\" display=\"inline\"><mrow><mn>3</mn><mi mathvariant=\"normal\">cm</mi><mspace width=\".12em\"/><mo>/</mo><mi mathvariant=\"normal\">s</mi><mspace width=\".12em\"/></mrow></math>"
+      },
+      {
+        "start": 11098,
+        "before": "2 cm",
+        "after": "<math data-del21-notation=\"\" aria-label=\"2 cm\" display=\"inline\"><mrow><mn>2</mn><mi mathvariant=\"normal\">cm</mi><mspace width=\".12em\"/></mrow></math>"
+      },
+      {
         "start": 12053,
         "before": "cm²/s",
         "after": "<math data-del21-notation=\"\" aria-label=\"cm²/s\" display=\"inline\"><mrow><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup><mo>/</mo><mi mathvariant=\"normal\">s</mi></mrow></math>"
       }
     ],
-    "notation": 3,
+    "notation": 5,
     "found": {
       "2,0 dl/min = 0,20 dm³/min = 200 cm³/min": 1,
       "3,2 cm/min": 1,
@@ -51,9 +61,74 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n  <style>@media(max-width:600px){#regel .analys-math>math[data-del21-compact]{font-size:clamp(16px,4.4vw,18px)!important}}</style>\n"
       },
       {
+        "start": 1218,
+        "before": "x cos x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x cos x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 1587,
+        "before": "x sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x sin x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 2106,
+        "before": "Fg",
+        "after": "<math data-del21-notation=\"\" aria-label=\"Fg\" display=\"inline\"><mrow><mi>F</mi><mi>g</mi></mrow></math>"
+      },
+      {
+        "start": 2155,
+        "before": "fg",
+        "after": "<math data-del21-notation=\"\" aria-label=\"fg\" display=\"inline\"><mrow><mi>f</mi><mi>g</mi></mrow></math>"
+      },
+      {
         "start": 2189,
         "before": "<math display=\"block\">",
         "after": "<math display=\"block\" data-del21-compact=\"\">"
+      },
+      {
+        "start": 2637,
+        "before": "g′",
+        "after": "<math data-del21-notation=\"\" aria-label=\"g′\" display=\"inline\"><mrow><mi>g</mi><mo>′</mo></mrow></math>"
+      },
+      {
+        "start": 3147,
+        "before": "+ C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"+ C\" display=\"inline\"><mrow><mo>+</mo><mi>C</mi></mrow></math>"
+      },
+      {
+        "start": 3536,
+        "before": "ln x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3596,
+        "before": "arctan x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"arctan x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">arctan</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3611,
+        "before": "arcsin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"arcsin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">arcsin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3724,
+        "before": "sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3954,
+        "before": "x sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x sin x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4100,
+        "before": "sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4370,
+        "before": "x sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x sin x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
       },
       {
         "start": 4681,
@@ -64,9 +139,34 @@
         "start": 5987,
         "before": "g(x) = x",
         "after": "<math data-del21-notation=\"\" aria-label=\"g(x) = x\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 8617,
+        "before": "ln x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 15236,
+        "before": "+ C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"+ C\" display=\"inline\"><mrow><mo>+</mo><mi>C</mi></mrow></math>"
+      },
+      {
+        "start": 15881,
+        "before": "sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 16285,
+        "before": "ln x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 16481,
+        "before": "−sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"−sin x\" display=\"inline\"><mrow><mo>−</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
       }
     ],
-    "notation": 2,
+    "notation": 20,
     "found": {
       "g(x) = sin x": 1,
       "g(x) = x": 1
@@ -87,12 +187,22 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 8004,
+        "before": "ln x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
         "start": 10198,
         "before": "g(x) ≠ 0",
         "after": "<math data-del21-notation=\"\" aria-label=\"g(x) ≠ 0\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 10751,
+        "before": "sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
       }
     ],
-    "notation": 1,
+    "notation": 3,
     "found": {
       "g(x) ≠ 0": 1
     }
@@ -112,6 +222,66 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 1315,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 3253,
+        "before": "u′(x)dx",
+        "after": "<math data-del21-notation=\"\" aria-label=\"u′(x)dx\" display=\"inline\"><mrow><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".15em\"/><mi>d</mi><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3265,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 3327,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 4343,
+        "before": "2x dx",
+        "after": "<math data-del21-notation=\"\" aria-label=\"2x dx\" display=\"inline\"><mrow><mn>2</mn><mi>x</mi><mspace width=\".15em\"/><mi>d</mi><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4366,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 7312,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 7404,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 9027,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 11918,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 11951,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 11985,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
         "start": 13411,
         "before": "x = 0",
         "after": "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
@@ -120,9 +290,24 @@
         "start": 13421,
         "before": "x = 1",
         "after": "<math data-del21-notation=\"\" aria-label=\"x = 1\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 14259,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 14907,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      },
+      {
+        "start": 14929,
+        "before": "du",
+        "after": "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
       }
     ],
-    "notation": 2,
+    "notation": 17,
     "found": {
       "x = 0": 1,
       "x = 1": 1
@@ -423,6 +608,11 @@
         "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
       },
       {
+        "start": 2473,
+        "before": "sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      },
+      {
         "start": 4048,
         "before": "VL = HL",
         "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
@@ -438,7 +628,7 @@
         "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
       }
     ],
-    "notation": 4,
+    "notation": 5,
     "found": {
       "VL = HL": 3,
       "k = 3": 1
