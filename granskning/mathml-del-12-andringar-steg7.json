@@ -1,0 +1,49 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "edits": [
+      {
+        "start": 47112,
+        "end": 47247,
+        "before": "317. Ma3c ... Derivata 10 ... Talet <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math> mm ... SOC-36060013",
+        "after": "317. Ma3c ... Derivata 10 ... Talet e mm ... SOC-36060013"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "edits": []
+  }
+]

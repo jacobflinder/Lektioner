@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const semanticText = require('./semantic-text.cjs');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [['tangenter-och-derivata', 11]];
@@ -38,9 +39,10 @@ const lessons = [['tangenter-och-derivata', 11]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
-          if (i === 2) {assert.match(content,/y = 2,5x \+ 0,5/);assert.match(content,/Enpunktsform/);assert.match(content,/K-form/);}
-          if (i === 3) assert.match(content,/36 \+ 2 = 38/);
-          if (i === 4) assert.match(content,/\(1, 5\) och \(−1, −5\)/);
+          const semantic = await semanticText(slide);
+          if (i === 2) {assert.match(semantic, /y=2,5x\+0,5/);assert.match(content,/Enpunktsform/);assert.match(content,/K-form/);}
+          if (i === 3) assert.match(semantic, /36\+2=38/);
+          if (i === 4) assert.match(semantic, /\(1,5\)och\(−1,−5\)/);
           if (i >= 2 && i <= 6) {
             assert(await slide.locator('.tangenter').isVisible());
             assert(await slide.locator('svg').evaluate(svg=>[...svg.querySelectorAll('line[data-k]')].every(l=>{
@@ -48,15 +50,15 @@ const lessons = [['tangenter-och-derivata', 11]];
               return Math.abs(-dy/dx*Number(svg.dataset.sx)/Number(svg.dataset.sy)-Number(l.dataset.k))<.001;
             })));
           }
-          if (i === 6) assert.match(content,/y = 0,125x \+ 2/);
-          if (i === 7) assert.match(content,/6 m\/s/);
+          if (i === 6) assert.match(semantic, /y=0,125x\+2/);
+          if (i === 7) assert.match(semantic, /6m\/s/);
           if (i === 8) assert.match(content,/308\. Ma3c \.\.\. Derivata och tangent 2 \.\.\. SOC-41800247/);
           if (i === 9) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2249–2256','2257–2259','2260–2262']);
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl')];
+            const elements = [...slide.querySelectorAll('.eq, .frac, dl, math')];
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {

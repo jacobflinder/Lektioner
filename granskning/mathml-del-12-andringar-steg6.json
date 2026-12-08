@@ -1,0 +1,81 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "edits": [
+      {
+        "start": 538,
+        "end": 538,
+        "before": "",
+        "after": "<style>.kedja>div>math{display:inline-block;vertical-align:middle}.kedja>div>wbr{display:inline}</style>"
+      },
+      {
+        "start": 10254,
+        "end": 10730,
+        "before": "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>s</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>−</mo><mi>s</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>32</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>30</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>10</mn></math>",
+        "after": "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mi>s</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>−</mo><mi>s</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>4</mn><mo>−</mo><mn>1</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>32</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>30</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mn>10</mn></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "edits": [
+      {
+        "start": 542,
+        "end": 542,
+        "before": "",
+        "after": "<style>.kedja>div>math{display:inline-block;vertical-align:middle}.kedja>div>wbr{display:inline}</style>"
+      },
+      {
+        "start": 14678,
+        "end": 15057,
+        "before": "<math><mfrac><mrow><mi>h</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn><mo>−</mo><mn>28</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>12</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4</mn></math>",
+        "after": "<math><mfrac><mrow><mi>h</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>16</mn><mo>−</mo><mn>28</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>12</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mo>−</mo><mn>4</mn></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "edits": [
+      {
+        "start": 1004,
+        "end": 1004,
+        "before": "",
+        "after": "<style>.kedja>div>math{display:inline-block;vertical-align:middle}.kedja>div>wbr{display:inline}</style>"
+      },
+      {
+        "start": 8899,
+        "end": 9181,
+        "before": "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,01</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,01</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,0601</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,01</mn></mrow></mfrac><mo>=</mo><mn>6,01</mn></math>",
+        "after": "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,01</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,01</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mfrac><mrow><mn>9,0601</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,01</mn></mrow></mfrac></math><wbr><math><mo>=</mo><mn>6,01</mn></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "edits": []
+  }
+]

@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const semanticText = require('./semantic-text.cjs');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [['exponentialfunktioner-och-logaritmer', 13]];
@@ -38,9 +39,10 @@ const lessons = [['exponentialfunktioner-och-logaritmer', 13]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
+          const semantic = await semanticText(slide);
           if (i === 1 || i === 3) assert(await slide.locator('.reveal-graph').isVisible());
           if (i === 4) assert.match(content, /0,347/);
-          if (i === 7) assert.match(content, /2 ln 3/);
+          if (i === 7) assert.match(semantic, /2ln3/);
           if (i === 8) assert.match(content, /0,9608/);
           if (i === 10) assert.match(content, /317\. Ma3c \.\.\. Derivata 10 \.\.\. Talet e mm \.\.\. SOC-36060013/);
           if (i === 11) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2317–2326','2327–2335','2336–2338','2343–2352','2353–2357','2358–2360','2363–2370','2371–2379','2380–2381']);
@@ -48,7 +50,7 @@ const lessons = [['exponentialfunktioner-och-logaritmer', 13]];
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl')];
+            const elements = [...slide.querySelectorAll('.eq, .frac, dl, math')];
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {

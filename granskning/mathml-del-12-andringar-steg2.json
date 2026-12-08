@@ -1,0 +1,3636 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "inline": 24,
+    "labels": 6,
+    "edits": [
+      {
+        "start": 899,
+        "end": 900,
+        "before": "y",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi></mrow></math>"
+      },
+      {
+        "start": 930,
+        "end": 931,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 2790,
+        "end": 2791,
+        "before": "P",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 2795,
+        "end": 2805,
+        "before": "(2 s, 9 m)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi><mo>,</mo><mn>9</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 2810,
+        "end": 2811,
+        "before": "Q",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 2815,
+        "end": 2826,
+        "before": "(5 s, 36 m)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi><mo>,</mo><mn>36</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 2898,
+        "end": 2899,
+        "before": "P",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 2904,
+        "end": 2905,
+        "before": "Q",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 3497,
+        "end": 3526,
+        "before": "<text x=\"94\" y=\"106\">P</text>",
+        "after": "<foreignObject x=\"94\" y=\"91.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"P\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3526,
+        "end": 3555,
+        "before": "<text x=\"241\" y=\"51\">Q</text>",
+        "after": "<foreignObject x=\"241\" y=\"36.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"Q\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Q</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3555,
+        "end": 3586,
+        "before": "<text x=\"151\" y=\"113\">Δt</text>",
+        "after": "<foreignObject x=\"151\" y=\"98.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"Δt\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Δ</mi><mi>t</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3586,
+        "end": 3616,
+        "before": "<text x=\"244\" y=\"97\">Δs</text>",
+        "after": "<foreignObject x=\"244\" y=\"82.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"Δs\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Δ</mi><mi>s</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3616,
+        "end": 3650,
+        "before": "<text x=\"278\" y=\"160\">t (s)</text>",
+        "after": "<foreignObject x=\"277.2\" y=\"145.96\" width=\"52.8\" height=\"19.5\" data-math-axis-label=\"t (s)\" data-label-dx=\"0.8000000000000114\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>t</mi><mspace width=\"0.25em\"/><mo>(</mo><mi mathvariant=\"normal\">s</mi><mo>)</mo></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3650,
+        "end": 3681,
+        "before": "<text x=\"9\" y=\"22\">s (m)</text>",
+        "after": "<foreignObject x=\"9\" y=\"7.959999999999999\" width=\"52.8\" height=\"19.5\" data-math-axis-label=\"s (m)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>s</mi><mspace width=\"0.25em\"/><mo>(</mo><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4115,
+        "end": 4120,
+        "before": "9 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>9</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 4219,
+        "end": 4220,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 5721,
+        "end": 5724,
+        "before": "1 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 5729,
+        "end": 5732,
+        "before": "4 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 6644,
+        "end": 6650,
+        "before": "10 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>0</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 6757,
+        "end": 6762,
+        "before": "19 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>9</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 6770,
+        "end": 6775,
+        "before": "15 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 6787,
+        "end": 6792,
+        "before": "14 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>4</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 7538,
+        "end": 7542,
+        "before": "2 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 8997,
+        "end": 9001,
+        "before": "12 m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>12</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      },
+      {
+        "start": 9007,
+        "end": 9011,
+        "before": "30 m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>30</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      },
+      {
+        "start": 9019,
+        "end": 9022,
+        "before": "2 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 9027,
+        "end": 9030,
+        "before": "5 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 9095,
+        "end": 9097,
+        "before": "−3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 9519,
+        "end": 9524,
+        "before": "6 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 9567,
+        "end": 9574,
+        "before": "3 liter",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">liter</mi></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "inline": 22,
+    "labels": 15,
+    "edits": [
+      {
+        "start": 1552,
+        "end": 1572,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 1749,
+        "end": 1750,
+        "before": "P",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 2147,
+        "end": 2177,
+        "before": "<text x=\"296\" y=\"163\">x</text>",
+        "after": "<foreignObject x=\"296\" y=\"148.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2177,
+        "end": 2205,
+        "before": "<text x=\"22\" y=\"23\">y</text>",
+        "after": "<foreignObject x=\"22\" y=\"8.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2408,
+        "end": 2442,
+        "before": "<text x=\"47\" y=\"114\">(0, 2)</text>",
+        "after": "<foreignObject x=\"47\" y=\"99.96\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"(0, 2)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2442,
+        "end": 2476,
+        "before": "<text x=\"167\" y=\"28\">(2, 6)</text>",
+        "after": "<foreignObject x=\"167\" y=\"13.959999999999999\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"(2, 6)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2476,
+        "end": 2505,
+        "before": "<text x=\"104\" y=\"84\">P</text>",
+        "after": "<foreignObject x=\"104\" y=\"69.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"P\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2634,
+        "end": 2640,
+        "before": "(0, 2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 2645,
+        "end": 2651,
+        "before": "(2, 6)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 2661,
+        "end": 2662,
+        "before": "P",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 3063,
+        "end": 3093,
+        "before": "<text x=\"296\" y=\"163\">x</text>",
+        "after": "<foreignObject x=\"296\" y=\"148.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3093,
+        "end": 3121,
+        "before": "<text x=\"22\" y=\"23\">y</text>",
+        "after": "<foreignObject x=\"22\" y=\"8.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3324,
+        "end": 3358,
+        "before": "<text x=\"47\" y=\"114\">(0, 2)</text>",
+        "after": "<foreignObject x=\"47\" y=\"99.96\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"(0, 2)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3358,
+        "end": 3392,
+        "before": "<text x=\"167\" y=\"28\">(2, 6)</text>",
+        "after": "<foreignObject x=\"167\" y=\"13.959999999999999\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"(2, 6)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3392,
+        "end": 3421,
+        "before": "<text x=\"104\" y=\"84\">P</text>",
+        "after": "<foreignObject x=\"104\" y=\"69.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"P\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3466,
+        "end": 3486,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 3665,
+        "end": 3685,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4112,
+        "end": 4132,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4601,
+        "end": 4631,
+        "before": "<text x=\"296\" y=\"163\">x</text>",
+        "after": "<foreignObject x=\"296\" y=\"148.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4631,
+        "end": 4659,
+        "before": "<text x=\"22\" y=\"23\">y</text>",
+        "after": "<foreignObject x=\"22\" y=\"8.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4777,
+        "end": 4805,
+        "before": "<text x=\"81\" y=\"61\">A</text>",
+        "after": "<foreignObject x=\"81\" y=\"46.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"A\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>A</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4805,
+        "end": 4834,
+        "before": "<text x=\"156\" y=\"40\">B</text>",
+        "after": "<foreignObject x=\"156\" y=\"25.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"B\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>B</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4834,
+        "end": 4863,
+        "before": "<text x=\"227\" y=\"62\">C</text>",
+        "after": "<foreignObject x=\"227\" y=\"47.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"C\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>C</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4924,
+        "end": 4925,
+        "before": "A",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi></mrow></math>"
+      },
+      {
+        "start": 4927,
+        "end": 4928,
+        "before": "B",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>B</mi></mrow></math>"
+      },
+      {
+        "start": 4933,
+        "end": 4934,
+        "before": "C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>"
+      },
+      {
+        "start": 5056,
+        "end": 5057,
+        "before": "A",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi></mrow></math>"
+      },
+      {
+        "start": 5073,
+        "end": 5074,
+        "before": "B",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>B</mi></mrow></math>"
+      },
+      {
+        "start": 5095,
+        "end": 5096,
+        "before": "C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>"
+      },
+      {
+        "start": 5412,
+        "end": 5414,
+        "before": "°C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 5574,
+        "end": 5594,
+        "before": "<mi>T</mi><mo>′</mo>",
+        "after": "<msup><mi>T</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 5770,
+        "end": 5775,
+        "before": "12 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 5822,
+        "end": 5826,
+        "before": "2 °C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 6081,
+        "end": 6086,
+        "before": "28 cm",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mn>8</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>"
+      },
+      {
+        "start": 6114,
+        "end": 6119,
+        "before": "16 cm",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mn>6</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>"
+      },
+      {
+        "start": 6157,
+        "end": 6166,
+        "before": "−3 cm/min",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 6406,
+        "end": 6426,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6950,
+        "end": 6958,
+        "before": "3 cm/min",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 7033,
+        "end": 7041,
+        "before": "4 cm/min",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 8034,
+        "end": 8040,
+        "before": "(1, 3)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 8045,
+        "end": 8051,
+        "before": "(4, 9)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>4</mn><mo>,</mo><mn>9</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 8140,
+        "end": 8142,
+        "before": "−5",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 8556,
+        "end": 8564,
+        "before": "5 cm/min",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "inline": 9,
+    "labels": 5,
+    "edits": [
+      {
+        "start": 2908,
+        "end": 2941,
+        "before": "<text x=\"86\" y=\"157\">a − h</text>",
+        "after": "<foreignObject x=\"86\" y=\"142.96\" width=\"52.8\" height=\"19.5\" data-math-axis-label=\"a − h\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi><mo>−</mo><mi>h</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2941,
+        "end": 2971,
+        "before": "<text x=\"162\" y=\"157\">a</text>",
+        "after": "<foreignObject x=\"162\" y=\"142.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"a\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2971,
+        "end": 3005,
+        "before": "<text x=\"217\" y=\"157\">a + h</text>",
+        "after": "<foreignObject x=\"217\" y=\"142.96\" width=\"52.8\" height=\"19.5\" data-math-axis-label=\"a + h\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi><mo>+</mo><mi>h</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3005,
+        "end": 3035,
+        "before": "<text x=\"306\" y=\"131\">x</text>",
+        "after": "<foreignObject x=\"306\" y=\"116.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3035,
+        "end": 3063,
+        "before": "<text x=\"26\" y=\"22\">y</text>",
+        "after": "<foreignObject x=\"26\" y=\"7.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4390,
+        "end": 4391,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4412,
+        "end": 4415,
+        "before": "2,9",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2,9</mn></mrow></math>"
+      },
+      {
+        "start": 4436,
+        "end": 4437,
+        "before": "3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 4458,
+        "end": 4461,
+        "before": "3,1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3,1</mn></mrow></math>"
+      },
+      {
+        "start": 4508,
+        "end": 4509,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4519,
+        "end": 4522,
+        "before": "5,7",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5,7</mn></mrow></math>"
+      },
+      {
+        "start": 4531,
+        "end": 4534,
+        "before": "6,2",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6,2</mn></mrow></math>"
+      },
+      {
+        "start": 4543,
+        "end": 4546,
+        "before": "6,9",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6,9</mn></mrow></math>"
+      },
+      {
+        "start": 4605,
+        "end": 4625,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4814,
+        "end": 4834,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 5580,
+        "end": 5600,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6419,
+        "end": 6439,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6906,
+        "end": 6926,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8231,
+        "end": 8234,
+        "before": "= 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>3</mn></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "inline": 9,
+    "labels": 0,
+    "edits": [
+      {
+        "start": 1654,
+        "end": 1655,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 1869,
+        "end": 1870,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 2460,
+        "end": 2461,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 2467,
+        "end": 2468,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 2682,
+        "end": 2702,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 2750,
+        "end": 2762,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 3034,
+        "end": 3035,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 3067,
+        "end": 3068,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 3137,
+        "end": 3138,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 4922,
+        "end": 4942,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 5956,
+        "end": 5976,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6024,
+        "end": 6036,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 6311,
+        "end": 6323,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 6606,
+        "end": 6618,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 6859,
+        "end": 6871,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 7096,
+        "end": 7108,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 7288,
+        "end": 7289,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 7681,
+        "end": 7701,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 7769,
+        "end": 7789,
+        "before": "<mi>p</mi><mo>′</mo>",
+        "after": "<msup><mi>p</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8396,
+        "end": 8416,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8464,
+        "end": 8476,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 8751,
+        "end": 8763,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 8988,
+        "end": 9000,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 9141,
+        "end": 9153,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 9473,
+        "end": 9493,
+        "before": "<mi>p</mi><mo>′</mo>",
+        "after": "<msup><mi>p</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 9541,
+        "end": 9553,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 9828,
+        "end": 9840,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 10035,
+        "end": 10047,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 10789,
+        "end": 10809,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 11138,
+        "end": 11139,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 11222,
+        "end": 11242,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 11290,
+        "end": 11302,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 11577,
+        "end": 11589,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 11860,
+        "end": 11872,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 12113,
+        "end": 12125,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 12350,
+        "end": 12362,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "inline": 36,
+    "labels": 2,
+    "edits": [
+      {
+        "start": 1017,
+        "end": 1022,
+        "before": "h = 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 1194,
+        "end": 1195,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 1569,
+        "end": 1574,
+        "before": "y = 5",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 1579,
+        "end": 1589,
+        "before": "y = 2x − 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 1956,
+        "end": 1989,
+        "before": "<text x=\"255\" y=\"30\">y = 5</text>",
+        "after": "<foreignObject x=\"255\" y=\"12.719999999999999\" width=\"63.599999999999994\" height=\"24\" data-math-axis-label=\"y = 5\" data-label-dx=\"0\" data-label-dy=\"17.28\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:16px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:16px\"><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 1989,
+        "end": 2027,
+        "before": "<text x=\"144\" y=\"24\">y = 2x − 3</text>",
+        "after": "<foreignObject x=\"144\" y=\"6.719999999999999\" width=\"121.19999999999999\" height=\"24\" data-math-axis-label=\"y = 2x − 3\" data-label-dx=\"0\" data-label-dy=\"17.28\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:16px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:16px\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2109,
+        "end": 2115,
+        "before": "2x − 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 2319,
+        "end": 2339,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 2567,
+        "end": 2587,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 2701,
+        "end": 2711,
+        "before": "y = kx + m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math>"
+      },
+      {
+        "start": 2726,
+        "end": 2727,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 2729,
+        "end": 2730,
+        "before": "m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>"
+      },
+      {
+        "start": 2925,
+        "end": 2934,
+        "before": "f(x) = x²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 2939,
+        "end": 2948,
+        "before": "g(x) = x³",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 3621,
+        "end": 3622,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 3653,
+        "end": 3654,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 3850,
+        "end": 3870,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4089,
+        "end": 4092,
+        "before": "kx²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 4166,
+        "end": 4169,
+        "before": "kx²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 4175,
+        "end": 4178,
+        "before": "2kx",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>k</mi><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4376,
+        "end": 4387,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 4455,
+        "end": 4475,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4523,
+        "end": 4535,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 4718,
+        "end": 4729,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 4853,
+        "end": 4865,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 5016,
+        "end": 5027,
+        "before": "<mi>xh</mi>",
+        "after": "<mrow><mi>x</mi><mi>h</mi></mrow>"
+      },
+      {
+        "start": 5115,
+        "end": 5126,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5250,
+        "end": 5262,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 5339,
+        "end": 5350,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5394,
+        "end": 5406,
+        "before": "<mi>kxh</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi><mi>h</mi></mrow>"
+      },
+      {
+        "start": 5428,
+        "end": 5439,
+        "before": "<mi>kh</mi>",
+        "after": "<mrow><mi>k</mi><mi>h</mi></mrow>"
+      },
+      {
+        "start": 5485,
+        "end": 5496,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5620,
+        "end": 5632,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 5727,
+        "end": 5738,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5748,
+        "end": 5759,
+        "before": "<mi>kh</mi>",
+        "after": "<mrow><mi>k</mi><mi>h</mi></mrow>"
+      },
+      {
+        "start": 5869,
+        "end": 5881,
+        "before": "<mo>lim</mo>",
+        "after": "<mi mathvariant=\"normal\">lim</mi>"
+      },
+      {
+        "start": 5953,
+        "end": 5964,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5974,
+        "end": 5985,
+        "before": "<mi>kh</mi>",
+        "after": "<mrow><mi>k</mi><mi>h</mi></mrow>"
+      },
+      {
+        "start": 6015,
+        "end": 6026,
+        "before": "<mi>kx</mi>",
+        "after": "<mrow><mi>k</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 6052,
+        "end": 6057,
+        "before": "h ≠ 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 6099,
+        "end": 6100,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 6261,
+        "end": 6276,
+        "before": "f(x) = 5x³ + 7x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>7</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 6600,
+        "end": 6620,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6820,
+        "end": 6840,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 7046,
+        "end": 7047,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 7055,
+        "end": 7064,
+        "before": "f′(x) = 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 7288,
+        "end": 7306,
+        "before": "f(x) = x² − 3x + 2",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 7339,
+        "end": 7344,
+        "before": "x = 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 7760,
+        "end": 7780,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 7924,
+        "end": 7944,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8118,
+        "end": 8138,
+        "before": "<mi>y</mi><mo>₁</mo>",
+        "after": "<msub><mi>y</mi><mn>1</mn></msub>"
+      },
+      {
+        "start": 8188,
+        "end": 8208,
+        "before": "<mi>x</mi><mo>₁</mo>",
+        "after": "<msub><mi>x</mi><mn>1</mn></msub>"
+      },
+      {
+        "start": 8669,
+        "end": 8690,
+        "before": "s(t) = 15 + 10t − 5t²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>15</mn><mo>+</mo><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 8698,
+        "end": 8699,
+        "before": "t",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi></mrow></math>"
+      },
+      {
+        "start": 8816,
+        "end": 8825,
+        "before": "t = 1,5 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi><mo>=</mo><mn>1,5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 9026,
+        "end": 9046,
+        "before": "<mi>s</mi><mo>′</mo>",
+        "after": "<msup><mi>s</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 9793,
+        "end": 9798,
+        "before": "1,5 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1,5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 9814,
+        "end": 9819,
+        "before": "5 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 9849,
+        "end": 9852,
+        "before": "1 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 9864,
+        "end": 9868,
+        "before": "20 m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      },
+      {
+        "start": 10746,
+        "end": 10760,
+        "before": "<mi>eller</mi>",
+        "after": "<mtext> eller </mtext>"
+      },
+      {
+        "start": 11067,
+        "end": 11070,
+        "before": "3 s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      },
+      {
+        "start": 11087,
+        "end": 11093,
+        "before": "20 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mn>0</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 12140,
+        "end": 12152,
+        "before": "4x³ − 2x + 6",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 12241,
+        "end": 12255,
+        "before": "s′(2) = −7 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>s</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>7</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 12392,
+        "end": 12412,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 12581,
+        "end": 12586,
+        "before": "f′(a)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12612,
+        "end": 12621,
+        "before": "(a, f(a))",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12638,
+        "end": 12643,
+        "before": "7 m/s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>7</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "inline": 28,
+    "labels": 11,
+    "edits": [
+      {
+        "start": 1458,
+        "end": 1470,
+        "before": "3x² − 4x + 5",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 2712,
+        "end": 2737,
+        "before": "f(x) = 2x⁴ − 3x³ + 7x − 9",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>4</mn></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>7</mn><mi>x</mi><mo>−</mo><mn>9</mn></mrow></math>"
+      },
+      {
+        "start": 2988,
+        "end": 3008,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 3439,
+        "end": 3459,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 3870,
+        "end": 3886,
+        "before": "f(x) = (2x − 3)²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 3917,
+        "end": 3922,
+        "before": "f′(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 5017,
+        "end": 5037,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 5503,
+        "end": 5524,
+        "before": "g(x) = (x + 2)(x − 5)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6399,
+        "end": 6419,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6705,
+        "end": 6713,
+        "before": "y = f(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6722,
+        "end": 6724,
+        "before": "y′",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup></mrow></math>"
+      },
+      {
+        "start": 6726,
+        "end": 6731,
+        "before": "y′(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6733,
+        "end": 6738,
+        "before": "f′(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6740,
+        "end": 6745,
+        "before": "dy/dx",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 6747,
+        "end": 6749,
+        "before": "Df",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mi>f</mi></mrow></math>"
+      },
+      {
+        "start": 6754,
+        "end": 6759,
+        "before": "Df(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6788,
+        "end": 6793,
+        "before": "f′(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6798,
+        "end": 6803,
+        "before": "f′(2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6808,
+        "end": 6823,
+        "before": "f(x) = 2x³ − 5x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 7019,
+        "end": 7039,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8215,
+        "end": 8235,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8753,
+        "end": 8773,
+        "before": "f(x) = 12 + 8x − 2x²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 8786,
+        "end": 8787,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 9119,
+        "end": 9149,
+        "before": "<text x=\"115\" y=\"207\">1</text>",
+        "after": "<foreignObject x=\"115\" y=\"192.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9149,
+        "end": 9179,
+        "before": "<text x=\"160\" y=\"207\">2</text>",
+        "after": "<foreignObject x=\"160\" y=\"192.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9179,
+        "end": 9209,
+        "before": "<text x=\"205\" y=\"207\">3</text>",
+        "after": "<foreignObject x=\"205\" y=\"192.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9209,
+        "end": 9239,
+        "before": "<text x=\"250\" y=\"207\">4</text>",
+        "after": "<foreignObject x=\"250\" y=\"192.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9239,
+        "end": 9269,
+        "before": "<text x=\"295\" y=\"207\">5</text>",
+        "after": "<foreignObject x=\"295\" y=\"192.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9294,
+        "end": 9323,
+        "before": "<text x=\"63\" y=\"164\">5</text>",
+        "after": "<foreignObject x=\"63\" y=\"149.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9323,
+        "end": 9353,
+        "before": "<text x=\"63\" y=\"134\">10</text>",
+        "after": "<foreignObject x=\"63\" y=\"119.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9353,
+        "end": 9383,
+        "before": "<text x=\"63\" y=\"104\">15</text>",
+        "after": "<foreignObject x=\"63\" y=\"89.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"15\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>15</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9383,
+        "end": 9412,
+        "before": "<text x=\"63\" y=\"74\">20</text>",
+        "after": "<foreignObject x=\"63\" y=\"59.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"20\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9416,
+        "end": 9446,
+        "before": "<text x=\"345\" y=\"194\">x</text>",
+        "after": "<foreignObject x=\"339.2\" y=\"179.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"5.800000000000011\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9446,
+        "end": 9474,
+        "before": "<text x=\"76\" y=\"20\">y</text>",
+        "after": "<foreignObject x=\"76\" y=\"5.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 9907,
+        "end": 9927,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 10384,
+        "end": 10404,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 12174,
+        "end": 12193,
+        "before": "D(x/3 + x²/6 + 1/2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12211,
+        "end": 12216,
+        "before": "dy/dx",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 12221,
+        "end": 12238,
+        "before": "y = (ax³ − 6x²)/3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>a</mi><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 12244,
+        "end": 12245,
+        "before": "a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 14572,
+        "end": 14577,
+        "before": "h′(t)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 14582,
+        "end": 14587,
+        "before": "h′(4)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 14592,
+        "end": 14622,
+        "before": "h(t) = t(2t² − 3t) + 4t² − 2t³",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mi>t</mi><mrow><mo>(</mo><mn>2</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>t</mi><mo>)</mo></mrow><mo>+</mo><mn>4</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>t</mi><mrow><mn>3</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 15458,
+        "end": 15478,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 15703,
+        "end": 15723,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 16437,
+        "end": 16454,
+        "before": "(3x³ − 6x² + 9)/3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>9</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 16484,
+        "end": 16492,
+        "before": "(x + 3)²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 16538,
+        "end": 16539,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 16544,
+        "end": 16559,
+        "before": "y = x² − 8x + 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 17120,
+        "end": 17140,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 17730,
+        "end": 17750,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 17992,
+        "end": 18012,
+        "before": "<mi>y</mi><mo>′</mo>",
+        "after": "<msup><mi>y</mi><mo>′</mo></msup>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "inline": 36,
+    "labels": 9,
+    "edits": [
+      {
+        "start": 1411,
+        "end": 1413,
+        "before": "x²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1455,
+        "end": 1457,
+        "before": "√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 1623,
+        "end": 1625,
+        "before": "√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 1629,
+        "end": 1636,
+        "before": "1/(2√x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 1774,
+        "end": 1776,
+        "before": "√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 1791,
+        "end": 1818,
+        "before": "f(x) = √x = x<sup>1/2</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1820,
+        "end": 1828,
+        "before": "x &gt; 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 1902,
+        "end": 1903,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 2000,
+        "end": 2001,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 4372,
+        "end": 4373,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 4375,
+        "end": 4380,
+        "before": "h ≠ 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 4401,
+        "end": 4402,
+        "before": "h",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      },
+      {
+        "start": 4554,
+        "end": 4574,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 5836,
+        "end": 5844,
+        "before": "x &gt; 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 6230,
+        "end": 6250,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6430,
+        "end": 6432,
+        "before": "√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 8402,
+        "end": 8408,
+        "before": "y = √x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 8413,
+        "end": 8418,
+        "before": "x = 4",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 8607,
+        "end": 8627,
+        "before": "<mi>y</mi><mo>′</mo>",
+        "after": "<msup><mi>y</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8912,
+        "end": 8932,
+        "before": "<mi>y</mi><mo>′</mo>",
+        "after": "<msup><mi>y</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 9330,
+        "end": 9341,
+        "before": "f(x) = 3/x²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 9828,
+        "end": 9848,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 10178,
+        "end": 10198,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 10603,
+        "end": 10614,
+        "before": "g(x) = 4/√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 11155,
+        "end": 11175,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 11609,
+        "end": 11629,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 12095,
+        "end": 12118,
+        "before": "h(x) = 2x<sup>3/2</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 12130,
+        "end": 12135,
+        "before": "h′(4)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12340,
+        "end": 12360,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 12796,
+        "end": 12816,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 13160,
+        "end": 13161,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 13187,
+        "end": 13201,
+        "before": "f(x) = 2x² + 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 13232,
+        "end": 13237,
+        "before": "x = 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 13242,
+        "end": 13247,
+        "before": "x = 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 13262,
+        "end": 13267,
+        "before": "f′(1)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 13269,
+        "end": 13274,
+        "before": "f′(3)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 13282,
+        "end": 13283,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 13288,
+        "end": 13301,
+        "before": "2 ≤ f′(x) ≤ 6",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>≤</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>≤</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 13589,
+        "end": 13619,
+        "before": "<text x=\"120\" y=\"249\">1</text>",
+        "after": "<foreignObject x=\"120\" y=\"234.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13619,
+        "end": 13649,
+        "before": "<text x=\"200\" y=\"249\">2</text>",
+        "after": "<foreignObject x=\"200\" y=\"234.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13649,
+        "end": 13679,
+        "before": "<text x=\"280\" y=\"249\">3</text>",
+        "after": "<foreignObject x=\"280\" y=\"234.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13704,
+        "end": 13733,
+        "before": "<text x=\"33\" y=\"194\">5</text>",
+        "after": "<foreignObject x=\"33\" y=\"179.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13733,
+        "end": 13763,
+        "before": "<text x=\"33\" y=\"154\">10</text>",
+        "after": "<foreignObject x=\"33\" y=\"139.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13763,
+        "end": 13793,
+        "before": "<text x=\"33\" y=\"114\">15</text>",
+        "after": "<foreignObject x=\"33\" y=\"99.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"15\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>15</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13793,
+        "end": 13822,
+        "before": "<text x=\"33\" y=\"74\">20</text>",
+        "after": "<foreignObject x=\"33\" y=\"59.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"20\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13826,
+        "end": 13856,
+        "before": "<text x=\"372\" y=\"234\">x</text>",
+        "after": "<foreignObject x=\"369.2\" y=\"219.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"2.8000000000000114\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13856,
+        "end": 13884,
+        "before": "<text x=\"45\" y=\"18\">y</text>",
+        "after": "<foreignObject x=\"45\" y=\"3.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 15402,
+        "end": 15422,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 15639,
+        "end": 15659,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 15867,
+        "end": 15887,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 16856,
+        "end": 16861,
+        "before": "f′(2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 16883,
+        "end": 16895,
+        "before": "f(x) = 0,6x²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0,6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 17101,
+        "end": 17121,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 19942,
+        "end": 19947,
+        "before": "f′(3)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 19969,
+        "end": 19982,
+        "before": "f(x) = 4x + 7",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow></math>"
+      },
+      {
+        "start": 20188,
+        "end": 20208,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 22685,
+        "end": 22688,
+        "before": "5√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 22719,
+        "end": 22725,
+        "before": "x = 25",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>25</mn></mrow></math>"
+      },
+      {
+        "start": 22744,
+        "end": 22748,
+        "before": "2/x³",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 22808,
+        "end": 22810,
+        "before": "√x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 23008,
+        "end": 23028,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 23358,
+        "end": 23378,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "inline": 28,
+    "labels": 56,
+    "edits": [
+      {
+        "start": 1350,
+        "end": 1351,
+        "before": "s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi></mrow></math>"
+      },
+      {
+        "start": 1837,
+        "end": 1838,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 2014,
+        "end": 2015,
+        "before": "f",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi></mrow></math>"
+      },
+      {
+        "start": 2043,
+        "end": 2049,
+        "before": "x = x₁",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math>"
+      },
+      {
+        "start": 2476,
+        "end": 2496,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 3228,
+        "end": 3229,
+        "before": "m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>"
+      },
+      {
+        "start": 3303,
+        "end": 3304,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 3309,
+        "end": 3310,
+        "before": "m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>"
+      },
+      {
+        "start": 3397,
+        "end": 3398,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 3422,
+        "end": 3423,
+        "before": "m",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>"
+      },
+      {
+        "start": 3575,
+        "end": 3586,
+        "before": "y = 2x + √x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 3591,
+        "end": 3596,
+        "before": "x = 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 4034,
+        "end": 4085,
+        "before": "<text x=\"150\" y=\"256\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"139.6\" y=\"241.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4126,
+        "end": 4177,
+        "before": "<text x=\"250\" y=\"256\" text-anchor=\"middle\">2</text>",
+        "after": "<foreignObject x=\"239.6\" y=\"241.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4218,
+        "end": 4269,
+        "before": "<text x=\"350\" y=\"256\" text-anchor=\"middle\">3</text>",
+        "after": "<foreignObject x=\"339.6\" y=\"241.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4314,
+        "end": 4366,
+        "before": "<text x=\"43\" y=\"193.5556\" text-anchor=\"end\">2</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"179.5156\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"20.8\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4411,
+        "end": 4463,
+        "before": "<text x=\"43\" y=\"145.1111\" text-anchor=\"end\">4</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"131.0711\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"20.8\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4507,
+        "end": 4558,
+        "before": "<text x=\"43\" y=\"96.6667\" text-anchor=\"end\">6</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"82.6267\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"6\" data-label-dx=\"20.8\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>6</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4602,
+        "end": 4653,
+        "before": "<text x=\"43\" y=\"48.2222\" text-anchor=\"end\">8</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"34.1822\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"8\" data-label-dx=\"20.8\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>8</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4653,
+        "end": 4683,
+        "before": "<text x=\"383\" y=\"242\">x</text>",
+        "after": "<foreignObject x=\"379.2\" y=\"227.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"3.8000000000000114\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4683,
+        "end": 4711,
+        "before": "<text x=\"55\" y=\"14\">y</text>",
+        "after": "<foreignObject x=\"55\" y=\"0\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 8274,
+        "end": 8294,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 8964,
+        "end": 8984,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 10909,
+        "end": 10924,
+        "before": "f(x) = 3x³ + 2x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 10939,
+        "end": 10944,
+        "before": "x = 2",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 11289,
+        "end": 11345,
+        "before": "<text x=\"64.5455\" y=\"147\" text-anchor=\"middle\">-2</text>",
+        "after": "<foreignObject x=\"52.185500000000005\" y=\"132.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-2\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11391,
+        "end": 11448,
+        "before": "<text x=\"137.2727\" y=\"147\" text-anchor=\"middle\">-1</text>",
+        "after": "<foreignObject x=\"124.91269999999999\" y=\"132.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-1\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11494,
+        "end": 11550,
+        "before": "<text x=\"282.7273\" y=\"147\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"272.32730000000004\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11596,
+        "end": 11652,
+        "before": "<text x=\"355.4545\" y=\"147\" text-anchor=\"middle\">2</text>",
+        "after": "<foreignObject x=\"345.0545\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11696,
+        "end": 11749,
+        "before": "<text x=\"203\" y=\"214.75\" text-anchor=\"end\">-30</text>",
+        "after": "<foreignObject x=\"168.92000000000002\" y=\"200.71\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"-30\" data-label-dx=\"34.079999999999984\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>30</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11792,
+        "end": 11844,
+        "before": "<text x=\"203\" y=\"187.5\" text-anchor=\"end\">-20</text>",
+        "after": "<foreignObject x=\"168.92000000000002\" y=\"173.46\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"-20\" data-label-dx=\"34.079999999999984\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11888,
+        "end": 11941,
+        "before": "<text x=\"203\" y=\"160.25\" text-anchor=\"end\">-10</text>",
+        "after": "<foreignObject x=\"168.92000000000002\" y=\"146.21\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"-10\" data-label-dx=\"34.079999999999984\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 11985,
+        "end": 12037,
+        "before": "<text x=\"203\" y=\"105.75\" text-anchor=\"end\">10</text>",
+        "after": "<foreignObject x=\"178.28\" y=\"91.71\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"24.72\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 12079,
+        "end": 12129,
+        "before": "<text x=\"203\" y=\"78.5\" text-anchor=\"end\">20</text>",
+        "after": "<foreignObject x=\"178.28\" y=\"64.46\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"20\" data-label-dx=\"24.72\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 12172,
+        "end": 12223,
+        "before": "<text x=\"203\" y=\"51.25\" text-anchor=\"end\">30</text>",
+        "after": "<foreignObject x=\"178.28\" y=\"37.21\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"30\" data-label-dx=\"24.72\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>30</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 12223,
+        "end": 12253,
+        "before": "<text x=\"383\" y=\"133\">x</text>",
+        "after": "<foreignObject x=\"379.2\" y=\"118.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"3.8000000000000114\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 12253,
+        "end": 12282,
+        "before": "<text x=\"215\" y=\"14\">y</text>",
+        "after": "<foreignObject x=\"215\" y=\"0\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 15025,
+        "end": 15045,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 15344,
+        "end": 15364,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 15670,
+        "end": 15690,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 16151,
+        "end": 16166,
+        "before": "f(x) = 3x³ + 2x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 16605,
+        "end": 16656,
+        "before": "<text x=\"50\" y=\"147\" text-anchor=\"middle\">-2</text>",
+        "after": "<foreignObject x=\"37.64\" y=\"132.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-2\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 16697,
+        "end": 16749,
+        "before": "<text x=\"130\" y=\"147\" text-anchor=\"middle\">-1</text>",
+        "after": "<foreignObject x=\"117.64\" y=\"132.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-1\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 16790,
+        "end": 16841,
+        "before": "<text x=\"290\" y=\"147\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"279.6\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 16882,
+        "end": 16933,
+        "before": "<text x=\"370\" y=\"147\" text-anchor=\"middle\">2</text>",
+        "after": "<foreignObject x=\"359.6\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 16979,
+        "end": 17034,
+        "before": "<text x=\"203\" y=\"205.6667\" text-anchor=\"end\">-20</text>",
+        "after": "<foreignObject x=\"168.92000000000002\" y=\"191.6267\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"-20\" data-label-dx=\"34.079999999999984\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 17080,
+        "end": 17135,
+        "before": "<text x=\"203\" y=\"169.3333\" text-anchor=\"end\">-10</text>",
+        "after": "<foreignObject x=\"168.92000000000002\" y=\"155.29330000000002\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"-10\" data-label-dx=\"34.079999999999984\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 17180,
+        "end": 17233,
+        "before": "<text x=\"203\" y=\"96.6667\" text-anchor=\"end\">10</text>",
+        "after": "<foreignObject x=\"178.28\" y=\"82.6267\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"24.72\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 17278,
+        "end": 17331,
+        "before": "<text x=\"203\" y=\"60.3333\" text-anchor=\"end\">20</text>",
+        "after": "<foreignObject x=\"178.28\" y=\"46.2933\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"20\" data-label-dx=\"24.72\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 17331,
+        "end": 17361,
+        "before": "<text x=\"383\" y=\"133\">x</text>",
+        "after": "<foreignObject x=\"379.2\" y=\"118.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"3.8000000000000114\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 17361,
+        "end": 17390,
+        "before": "<text x=\"215\" y=\"14\">y</text>",
+        "after": "<foreignObject x=\"215\" y=\"0\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 20256,
+        "end": 20276,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 20490,
+        "end": 20510,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 22715,
+        "end": 22720,
+        "before": "k = 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 22770,
+        "end": 22771,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 22779,
+        "end": 22788,
+        "before": "g′(x) = 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 22820,
+        "end": 22839,
+        "before": "g(x) = −x² + 6x − 5",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 23204,
+        "end": 23260,
+        "before": "<text x=\"103.3333\" y=\"147\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"92.93329999999999\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23306,
+        "end": 23362,
+        "before": "<text x=\"156.6667\" y=\"147\" text-anchor=\"middle\">2</text>",
+        "after": "<foreignObject x=\"146.2667\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23403,
+        "end": 23454,
+        "before": "<text x=\"210\" y=\"147\" text-anchor=\"middle\">3</text>",
+        "after": "<foreignObject x=\"199.6\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23500,
+        "end": 23556,
+        "before": "<text x=\"263.3333\" y=\"147\" text-anchor=\"middle\">4</text>",
+        "after": "<foreignObject x=\"252.9333\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23602,
+        "end": 23658,
+        "before": "<text x=\"316.6667\" y=\"147\" text-anchor=\"middle\">5</text>",
+        "after": "<foreignObject x=\"306.2667\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23699,
+        "end": 23750,
+        "before": "<text x=\"370\" y=\"147\" text-anchor=\"middle\">6</text>",
+        "after": "<foreignObject x=\"359.6\" y=\"132.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"6\" data-label-dx=\"10.399999999999977\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>6</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23795,
+        "end": 23848,
+        "before": "<text x=\"43\" y=\"205.6667\" text-anchor=\"end\">-4</text>",
+        "after": "<foreignObject x=\"18.28\" y=\"191.6267\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-4\" data-label-dx=\"24.72\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23893,
+        "end": 23946,
+        "before": "<text x=\"43\" y=\"169.3333\" text-anchor=\"end\">-2</text>",
+        "after": "<foreignObject x=\"18.28\" y=\"155.29330000000002\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-2\" data-label-dx=\"24.72\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 23990,
+        "end": 24041,
+        "before": "<text x=\"43\" y=\"96.6667\" text-anchor=\"end\">2</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"82.6267\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"20.8\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 24085,
+        "end": 24136,
+        "before": "<text x=\"43\" y=\"60.3333\" text-anchor=\"end\">4</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"46.2933\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"20.8\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 24136,
+        "end": 24166,
+        "before": "<text x=\"383\" y=\"133\">x</text>",
+        "after": "<foreignObject x=\"379.2\" y=\"118.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"3.8000000000000114\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 24166,
+        "end": 24194,
+        "before": "<text x=\"55\" y=\"14\">y</text>",
+        "after": "<foreignObject x=\"55\" y=\"0\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 27017,
+        "end": 27037,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 28158,
+        "end": 28159,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 28259,
+        "end": 28265,
+        "before": "y = √x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 28270,
+        "end": 28276,
+        "before": "x = 16",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>16</mn></mrow></math>"
+      },
+      {
+        "start": 28610,
+        "end": 28661,
+        "before": "<text x=\"114\" y=\"256\" text-anchor=\"middle\">5</text>",
+        "after": "<foreignObject x=\"103.6\" y=\"241.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 28702,
+        "end": 28754,
+        "before": "<text x=\"178\" y=\"256\" text-anchor=\"middle\">10</text>",
+        "after": "<foreignObject x=\"165.64\" y=\"241.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 28795,
+        "end": 28847,
+        "before": "<text x=\"242\" y=\"256\" text-anchor=\"middle\">15</text>",
+        "after": "<foreignObject x=\"229.64\" y=\"241.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"15\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>15</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 28888,
+        "end": 28940,
+        "before": "<text x=\"306\" y=\"256\" text-anchor=\"middle\">20</text>",
+        "after": "<foreignObject x=\"293.64\" y=\"241.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"20\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 28981,
+        "end": 29033,
+        "before": "<text x=\"370\" y=\"256\" text-anchor=\"middle\">25</text>",
+        "after": "<foreignObject x=\"357.64\" y=\"241.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"25\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>25</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29078,
+        "end": 29130,
+        "before": "<text x=\"43\" y=\"205.6667\" text-anchor=\"end\">1</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"191.6267\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"20.8\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29175,
+        "end": 29227,
+        "before": "<text x=\"43\" y=\"169.3333\" text-anchor=\"end\">2</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"155.29330000000002\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"20.8\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29267,
+        "end": 29314,
+        "before": "<text x=\"43\" y=\"133\" text-anchor=\"end\">3</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"118.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"20.8\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29358,
+        "end": 29409,
+        "before": "<text x=\"43\" y=\"96.6667\" text-anchor=\"end\">4</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"82.6267\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"20.8\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29453,
+        "end": 29504,
+        "before": "<text x=\"43\" y=\"60.3333\" text-anchor=\"end\">5</text>",
+        "after": "<foreignObject x=\"22.2\" y=\"46.2933\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"20.8\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29504,
+        "end": 29534,
+        "before": "<text x=\"383\" y=\"242\">x</text>",
+        "after": "<foreignObject x=\"379.2\" y=\"227.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"3.8000000000000114\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 29534,
+        "end": 29562,
+        "before": "<text x=\"55\" y=\"14\">y</text>",
+        "after": "<foreignObject x=\"55\" y=\"0\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 33024,
+        "end": 33044,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 33675,
+        "end": 33695,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 34776,
+        "end": 34788,
+        "before": "s(t) = 1,5t²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>1,5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 34812,
+        "end": 34813,
+        "before": "t",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi></mrow></math>"
+      },
+      {
+        "start": 34841,
+        "end": 34853,
+        "before": "v(t) = s′(t)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>s</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 35252,
+        "end": 35284,
+        "before": "<text x=\"112\" y=\"30\">s(t)</text>",
+        "after": "<foreignObject x=\"112\" y=\"15.959999999999999\" width=\"43.44\" height=\"19.5\" data-math-axis-label=\"s(t)\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 35817,
+        "end": 35837,
+        "before": "<mi>s</mi><mo>′</mo>",
+        "after": "<msup><mi>s</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 36782,
+        "end": 36783,
+        "before": "s",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi></mrow></math>"
+      },
+      {
+        "start": 37283,
+        "end": 37293,
+        "before": "y = x² + 1",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 37298,
+        "end": 37303,
+        "before": "x = 2",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 37387,
+        "end": 37398,
+        "before": "y = x² − 6x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 38113,
+        "end": 38133,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 38374,
+        "end": 38394,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 40080,
+        "end": 40100,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "inline": 84,
+    "labels": 24,
+    "edits": [
+      {
+        "start": 1622,
+        "end": 1624,
+        "before": "eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1626,
+        "end": 1628,
+        "before": "ln",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>"
+      },
+      {
+        "start": 1633,
+        "end": 1635,
+        "before": "aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1716,
+        "end": 1717,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 1749,
+        "end": 1750,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 1862,
+        "end": 1864,
+        "before": "eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1869,
+        "end": 1883,
+        "before": "e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1921,
+        "end": 1923,
+        "before": "ln",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>"
+      },
+      {
+        "start": 1976,
+        "end": 1978,
+        "before": "aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 1989,
+        "end": 1990,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 2114,
+        "end": 2115,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 2151,
+        "end": 2152,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 2279,
+        "end": 2280,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 2294,
+        "end": 2305,
+        "before": "e ≈ 2,71828",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi><mo>≈</mo><mn>2,71828</mn></mrow></math>"
+      },
+      {
+        "start": 2372,
+        "end": 2381,
+        "before": "f(x) = eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 2388,
+        "end": 2398,
+        "before": "f′(x) = eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 2446,
+        "end": 2452,
+        "before": "y = eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 2457,
+        "end": 2462,
+        "before": "x = 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 2486,
+        "end": 2496,
+        "before": "g(x) = 4eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 2715,
+        "end": 2766,
+        "before": "<text x=\"80\" y=\"243\" text-anchor=\"middle\">-2</text>",
+        "after": "<foreignObject x=\"67.64\" y=\"228.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-2\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2807,
+        "end": 2859,
+        "before": "<text x=\"135\" y=\"243\" text-anchor=\"middle\">-1</text>",
+        "after": "<foreignObject x=\"122.64\" y=\"228.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-1\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2900,
+        "end": 2951,
+        "before": "<text x=\"245\" y=\"243\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"234.6\" y=\"228.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 2992,
+        "end": 3040,
+        "before": "<text x=\"181\" y=\"187\" text-anchor=\"end\">1</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"172.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3081,
+        "end": 3129,
+        "before": "<text x=\"181\" y=\"145\" text-anchor=\"end\">2</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"130.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3169,
+        "end": 3217,
+        "before": "<text x=\"181\" y=\"103\" text-anchor=\"end\">3</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"88.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3257,
+        "end": 3304,
+        "before": "<text x=\"181\" y=\"61\" text-anchor=\"end\">4</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"46.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3304,
+        "end": 3334,
+        "before": "<text x=\"325\" y=\"229\">x</text>",
+        "after": "<foreignObject x=\"319.2\" y=\"214.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"5.800000000000011\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 3334,
+        "end": 3363,
+        "before": "<text x=\"196\" y=\"17\">y</text>",
+        "after": "<foreignObject x=\"196\" y=\"2.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5771,
+        "end": 5805,
+        "before": "<text x=\"262\" y=\"56\">y = eˣ</text>",
+        "after": "<foreignObject x=\"262\" y=\"41.96\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"y = eˣ\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6023,
+        "end": 6053,
+        "before": "<text x=\"210\" y=\"201\">1</text>",
+        "after": "<foreignObject x=\"210\" y=\"186.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6053,
+        "end": 6083,
+        "before": "<text x=\"251\" y=\"163\">1</text>",
+        "after": "<foreignObject x=\"251\" y=\"148.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"0\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6552,
+        "end": 6572,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 6837,
+        "end": 6857,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 7110,
+        "end": 7130,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 7289,
+        "end": 7290,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 7326,
+        "end": 7327,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 7335,
+        "end": 7371,
+        "before": "(e<sup>kx</sup>)′ = k e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 7387,
+        "end": 7388,
+        "before": "C",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>"
+      },
+      {
+        "start": 7789,
+        "end": 7804,
+        "before": "5e<sup>3x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 7809,
+        "end": 7825,
+        "before": "−2e<sup>−x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 7845,
+        "end": 7874,
+        "before": "h(x) = 3x² + 2e<sup>−2x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 9054,
+        "end": 9074,
+        "before": "<mi>h</mi><mo>′</mo>",
+        "after": "<msup><mi>h</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 9696,
+        "end": 9698,
+        "before": "ln",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>"
+      },
+      {
+        "start": 9709,
+        "end": 9710,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 9716,
+        "end": 9721,
+        "before": "y > 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 9730,
+        "end": 9736,
+        "before": "y = eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 9751,
+        "end": 9759,
+        "before": "x = ln y",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>y</mi></mrow></math>"
+      },
+      {
+        "start": 9775,
+        "end": 9785,
+        "before": "ln(eˣ) = x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 9790,
+        "end": 9810,
+        "before": "e<sup>ln y</sup> = y",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>y</mi></mrow></msup><mo>=</mo><mi>y</mi></mrow></math>"
+      },
+      {
+        "start": 9836,
+        "end": 9842,
+        "before": "eˣ = 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 10119,
+        "end": 10170,
+        "before": "<text x=\"80\" y=\"243\" text-anchor=\"middle\">-2</text>",
+        "after": "<foreignObject x=\"67.64\" y=\"228.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-2\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10211,
+        "end": 10263,
+        "before": "<text x=\"135\" y=\"243\" text-anchor=\"middle\">-1</text>",
+        "after": "<foreignObject x=\"122.64\" y=\"228.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"-1\" data-label-dx=\"12.36\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10304,
+        "end": 10355,
+        "before": "<text x=\"245\" y=\"243\" text-anchor=\"middle\">1</text>",
+        "after": "<foreignObject x=\"234.6\" y=\"228.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10396,
+        "end": 10444,
+        "before": "<text x=\"181\" y=\"187\" text-anchor=\"end\">1</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"172.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"1\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10485,
+        "end": 10533,
+        "before": "<text x=\"181\" y=\"145\" text-anchor=\"end\">2</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"130.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"2\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10573,
+        "end": 10621,
+        "before": "<text x=\"181\" y=\"103\" text-anchor=\"end\">3</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"88.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"3\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10661,
+        "end": 10708,
+        "before": "<text x=\"181\" y=\"61\" text-anchor=\"end\">4</text>",
+        "after": "<foreignObject x=\"160.2\" y=\"46.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"4\" data-label-dx=\"20.80000000000001\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10708,
+        "end": 10738,
+        "before": "<text x=\"325\" y=\"229\">x</text>",
+        "after": "<foreignObject x=\"319.2\" y=\"214.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"x\" data-label-dx=\"5.800000000000011\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 10738,
+        "end": 10767,
+        "before": "<text x=\"196\" y=\"17\">y</text>",
+        "after": "<foreignObject x=\"196\" y=\"2.959999999999999\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"y\" data-label-dx=\"0\" data-label-dy=\"14.040000000000001\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13175,
+        "end": 13209,
+        "before": "<text x=\"262\" y=\"56\">y = eˣ</text>",
+        "after": "<foreignObject x=\"262\" y=\"41.96\" width=\"62.16\" height=\"19.5\" data-math-axis-label=\"y = eˣ\" data-label-dx=\"0\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13265,
+        "end": 13297,
+        "before": "<text x=\"36\" y=\"92\">y = 3</text>",
+        "after": "<foreignObject x=\"36\" y=\"77.96\" width=\"52.8\" height=\"19.5\" data-math-axis-label=\"y = 3\" data-label-dx=\"0\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 13461,
+        "end": 13530,
+        "before": "<text x=\"250.42367587674605\" y=\"218\" text-anchor=\"middle\">ln 3</text>",
+        "after": "<foreignObject x=\"228.70367587674605\" y=\"203.96\" width=\"43.44\" height=\"19.5\" data-math-axis-label=\"ln 3\" data-label-dx=\"21.72\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14593,
+        "end": 14595,
+        "before": "ln",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>"
+      },
+      {
+        "start": 14648,
+        "end": 14670,
+        "before": "f(x) = 3e<sup>2x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 14683,
+        "end": 14693,
+        "before": "f′(x) = 12",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math>"
+      },
+      {
+        "start": 14886,
+        "end": 14906,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 16584,
+        "end": 16585,
+        "before": "a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 16590,
+        "end": 16591,
+        "before": "b",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math>"
+      },
+      {
+        "start": 17643,
+        "end": 17649,
+        "before": "ln(2³)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 17654,
+        "end": 17667,
+        "before": "ln(6) − ln(2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 17678,
+        "end": 17688,
+        "before": "ln(4x) = 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 18506,
+        "end": 18512,
+        "before": "ln(4x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 18519,
+        "end": 18527,
+        "before": "x &gt; 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 19678,
+        "end": 19699,
+        "before": "2 = 10<sup>lg 2</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>=</mo><msup><mn>10</mn><mrow><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 20184,
+        "end": 20185,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 20205,
+        "end": 20206,
+        "before": "a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 20219,
+        "end": 20239,
+        "before": "a = e<sup>ln a</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 20726,
+        "end": 20728,
+        "before": "2ˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 20739,
+        "end": 20740,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 20768,
+        "end": 20769,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 21306,
+        "end": 21307,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 21311,
+        "end": 21315,
+        "before": "ln 2",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 21382,
+        "end": 21384,
+        "before": "aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 21424,
+        "end": 21438,
+        "before": "e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 21443,
+        "end": 21451,
+        "before": "k = ln a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 21944,
+        "end": 21964,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 23059,
+        "end": 23077,
+        "before": "f(x) = 500 · 1,02ˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 23082,
+        "end": 23103,
+        "before": "g(x) = 3<sup>2x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 23871,
+        "end": 23891,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 25189,
+        "end": 25209,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 25801,
+        "end": 25809,
+        "before": "a &gt; 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 25852,
+        "end": 25858,
+        "before": "C · aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 25865,
+        "end": 25883,
+        "before": "C · e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 25889,
+        "end": 25897,
+        "before": "k = ln a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 25902,
+        "end": 25919,
+        "before": "a = e<sup>k</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 25947,
+        "end": 25965,
+        "before": "f(x) = 800 · 1,03ˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mo>·</mo><msup><mn>1,03</mn><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 25976,
+        "end": 25977,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 25986,
+        "end": 25991,
+        "before": "f′(2)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 26005,
+        "end": 26033,
+        "before": "g(x) = 200e<sup>−0,04x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>200</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,04</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 26038,
+        "end": 26044,
+        "before": "C · aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 26594,
+        "end": 26614,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 27044,
+        "end": 27064,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 28490,
+        "end": 28491,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 28538,
+        "end": 28553,
+        "before": "ln(aˣ) = x ln a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 28590,
+        "end": 28601,
+        "before": "4 · 3ˣ = 20",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>20</mn></mrow></math>"
+      },
+      {
+        "start": 30030,
+        "end": 30031,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 30092,
+        "end": 30093,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 30564,
+        "end": 30566,
+        "before": "eˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 30707,
+        "end": 30709,
+        "before": "ln",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>"
+      },
+      {
+        "start": 30850,
+        "end": 30852,
+        "before": "aˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 31183,
+        "end": 31205,
+        "before": "f(x) = 7e<sup>2x</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>7</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 31219,
+        "end": 31225,
+        "before": "eˣ = 5",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 31241,
+        "end": 31247,
+        "before": "4 · 3ˣ",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 31258,
+        "end": 31259,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 31308,
+        "end": 31312,
+        "before": "ln 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 31511,
+        "end": 31531,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 33031,
+        "end": 33051,
+        "before": "<mi>g</mi><mo>′</mo>",
+        "after": "<msup><mi>g</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 33586,
+        "end": 33590,
+        "before": "ln 3",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 33603,
+        "end": 33604,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 33607,
+        "end": 33621,
+        "before": "e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "inline": 32,
+    "labels": 24,
+    "edits": [
+      {
+        "start": 2779,
+        "end": 2787,
+        "before": "x &gt; 0",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 3684,
+        "end": 3708,
+        "before": "f(x) = 160e<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 3735,
+        "end": 3736,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3749,
+        "end": 3750,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 3955,
+        "end": 3975,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 4143,
+        "end": 4144,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4167,
+        "end": 4168,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 4334,
+        "end": 4340,
+        "before": "160 m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>16</mn><mn>0</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 4377,
+        "end": 4383,
+        "before": "240 m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>24</mn><mn>0</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 4413,
+        "end": 4414,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 4443,
+        "end": 4447,
+        "before": "f(x)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 4459,
+        "end": 4461,
+        "before": "m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 4509,
+        "end": 4510,
+        "before": "e",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>"
+      },
+      {
+        "start": 4538,
+        "end": 4539,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 4731,
+        "end": 4781,
+        "before": "<text x=\"50\" y=\"257\" text-anchor=\"middle\">0</text>",
+        "after": "<foreignObject x=\"39.6\" y=\"242.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"0\" data-label-dx=\"10.399999999999999\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>0</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4822,
+        "end": 4873,
+        "before": "<text x=\"160\" y=\"257\" text-anchor=\"middle\">5</text>",
+        "after": "<foreignObject x=\"149.6\" y=\"242.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 4914,
+        "end": 4966,
+        "before": "<text x=\"270\" y=\"257\" text-anchor=\"middle\">10</text>",
+        "after": "<foreignObject x=\"257.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5007,
+        "end": 5059,
+        "before": "<text x=\"314\" y=\"257\" text-anchor=\"middle\">12</text>",
+        "after": "<foreignObject x=\"301.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"12\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>12</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5100,
+        "end": 5152,
+        "before": "<text x=\"358\" y=\"257\" text-anchor=\"middle\">14</text>",
+        "after": "<foreignObject x=\"345.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"14\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>14</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5192,
+        "end": 5241,
+        "before": "<text x=\"43\" y=\"200\" text-anchor=\"end\">100</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"185.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"100\" data-label-dx=\"34.08\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>100</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5281,
+        "end": 5330,
+        "before": "<text x=\"43\" y=\"158\" text-anchor=\"end\">200</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"143.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"200\" data-label-dx=\"34.08\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>200</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5370,
+        "end": 5419,
+        "before": "<text x=\"43\" y=\"116\" text-anchor=\"end\">300</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"101.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"300\" data-label-dx=\"34.08\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>300</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5458,
+        "end": 5506,
+        "before": "<text x=\"43\" y=\"74\" text-anchor=\"end\">400</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"59.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"400\" data-label-dx=\"34.08\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>400</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5545,
+        "end": 5593,
+        "before": "<text x=\"43\" y=\"32\" text-anchor=\"end\">500</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"17.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"500\" data-label-dx=\"34.08\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>500</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5593,
+        "end": 5621,
+        "before": "<text x=\"8\" y=\"12\">m²</text>",
+        "after": "<foreignObject x=\"8\" y=\"0\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"m²\" data-label-dx=\"0\" data-label-dy=\"12\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5621,
+        "end": 5652,
+        "before": "<text x=\"350\" y=\"273\">år</text>",
+        "after": "<foreignObject x=\"350\" y=\"255.5\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"år\" data-label-dx=\"0\" data-label-dy=\"17.5\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi mathvariant=\"normal\">år</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 8972,
+        "end": 8980,
+        "before": "k = ln a",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 9995,
+        "end": 9996,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 10033,
+        "end": 10043,
+        "before": "ln(eˣ) = x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 10080,
+        "end": 10103,
+        "before": "160e<sup>5k</sup> = 240",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>160</mn><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>240</mn></mrow></math>"
+      },
+      {
+        "start": 13926,
+        "end": 13932,
+        "before": "x = 12",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>12</mn></mrow></math>"
+      },
+      {
+        "start": 14021,
+        "end": 14027,
+        "before": "f′(12)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 14260,
+        "end": 14310,
+        "before": "<text x=\"50\" y=\"257\" text-anchor=\"middle\">0</text>",
+        "after": "<foreignObject x=\"39.6\" y=\"242.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"0\" data-label-dx=\"10.399999999999999\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>0</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14351,
+        "end": 14402,
+        "before": "<text x=\"160\" y=\"257\" text-anchor=\"middle\">5</text>",
+        "after": "<foreignObject x=\"149.6\" y=\"242.96\" width=\"20.8\" height=\"19.5\" data-math-axis-label=\"5\" data-label-dx=\"10.400000000000006\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14443,
+        "end": 14495,
+        "before": "<text x=\"270\" y=\"257\" text-anchor=\"middle\">10</text>",
+        "after": "<foreignObject x=\"257.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"10\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14536,
+        "end": 14588,
+        "before": "<text x=\"314\" y=\"257\" text-anchor=\"middle\">12</text>",
+        "after": "<foreignObject x=\"301.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"12\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>12</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14629,
+        "end": 14681,
+        "before": "<text x=\"358\" y=\"257\" text-anchor=\"middle\">14</text>",
+        "after": "<foreignObject x=\"345.64\" y=\"242.96\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"14\" data-label-dx=\"12.360000000000014\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>14</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14721,
+        "end": 14770,
+        "before": "<text x=\"43\" y=\"200\" text-anchor=\"end\">100</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"185.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"100\" data-label-dx=\"34.08\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>100</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14810,
+        "end": 14859,
+        "before": "<text x=\"43\" y=\"158\" text-anchor=\"end\">200</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"143.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"200\" data-label-dx=\"34.08\" data-label-dy=\"14.039999999999992\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>200</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14899,
+        "end": 14948,
+        "before": "<text x=\"43\" y=\"116\" text-anchor=\"end\">300</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"101.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"300\" data-label-dx=\"34.08\" data-label-dy=\"14.040000000000006\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>300</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 14987,
+        "end": 15035,
+        "before": "<text x=\"43\" y=\"74\" text-anchor=\"end\">400</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"59.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"400\" data-label-dx=\"34.08\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>400</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 15074,
+        "end": 15122,
+        "before": "<text x=\"43\" y=\"32\" text-anchor=\"end\">500</text>",
+        "after": "<foreignObject x=\"8.920000000000002\" y=\"17.96\" width=\"34.08\" height=\"19.5\" data-math-axis-label=\"500\" data-label-dx=\"34.08\" data-label-dy=\"14.04\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-end;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>500</mn></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 15122,
+        "end": 15150,
+        "before": "<text x=\"8\" y=\"12\">m²</text>",
+        "after": "<foreignObject x=\"8\" y=\"0\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"m²\" data-label-dx=\"0\" data-label-dy=\"12\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 15150,
+        "end": 15181,
+        "before": "<text x=\"350\" y=\"273\">år</text>",
+        "after": "<foreignObject x=\"350\" y=\"255.5\" width=\"24.72\" height=\"19.5\" data-math-axis-label=\"år\" data-label-dx=\"0\" data-label-dy=\"17.5\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#173149;font:13px/1 system-ui;display:flex;align-items:center;justify-content:flex-start;height:100%;white-space:nowrap;\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi mathvariant=\"normal\">år</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 18167,
+        "end": 18187,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 18843,
+        "end": 18863,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 19989,
+        "end": 19994,
+        "before": "34 m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mn>4</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 20722,
+        "end": 20742,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 21130,
+        "end": 21136,
+        "before": "100 m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>10</mn><mn>0</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 21153,
+        "end": 21159,
+        "before": "144 m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>14</mn><mn>4</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 21200,
+        "end": 21201,
+        "before": "x",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 21263,
+        "end": 21285,
+        "before": "f(x) = Ce<sup>kx</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 24005,
+        "end": 24025,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 24551,
+        "end": 24571,
+        "before": "<mi>f</mi><mo>′</mo>",
+        "after": "<msup><mi>f</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 25852,
+        "end": 25875,
+        "before": "A(t) = 80e<sup>kt</sup>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>80</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 25880,
+        "end": 25890,
+        "before": "A(5) = 120",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>120</mn></mrow></math>"
+      },
+      {
+        "start": 25899,
+        "end": 25900,
+        "before": "k",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>"
+      },
+      {
+        "start": 25918,
+        "end": 25923,
+        "before": "A(10)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 25941,
+        "end": 25947,
+        "before": "A′(10)",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 25971,
+        "end": 25972,
+        "before": "A",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi></mrow></math>"
+      },
+      {
+        "start": 25980,
+        "end": 25982,
+        "before": "m²",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 25987,
+        "end": 25988,
+        "before": "t",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi></mrow></math>"
+      },
+      {
+        "start": 28528,
+        "end": 28548,
+        "before": "<mi>A</mi><mo>′</mo>",
+        "after": "<msup><mi>A</mi><mo>′</mo></msup>"
+      },
+      {
+        "start": 29190,
+        "end": 29210,
+        "before": "<mi>A</mi><mo>′</mo>",
+        "after": "<msup><mi>A</mi><mo>′</mo></msup>"
+      }
+    ]
+  }
+]

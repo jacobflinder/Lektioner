@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const semanticText = require('./semantic-text.cjs');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [['mer-om-polynom', 10]];
@@ -38,9 +39,10 @@ const lessons = [['mer-om-polynom', 10]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
+          const semantic = await semanticText(slide);
           if (i === 8) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2219–2223','2224–2228','2229–2231']);
           if (i === 5) {
-            assert.match(content, /P = \(2, 20\)/);
+            assert.match(semantic, /P=\(2,20\)/);
             assert(await slide.locator('.tangent').isVisible());
             const points = await slide.locator('#parabel').evaluate(p => [0,.25,.5,.75,1].map(t=>{
               const x=25+270*t, y=178*(1-t)*(1-t)-76*t*(1-t)+178*t*t;
@@ -53,7 +55,7 @@ const lessons = [['mer-om-polynom', 10]];
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl')];
+            const elements = [...slide.querySelectorAll('.eq, .frac, dl, math')];
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {

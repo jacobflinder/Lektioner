@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const semanticText = require('./semantic-text.cjs');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [['tillampningar', 10]];
@@ -38,6 +39,7 @@ const lessons = [['tillampningar', 10]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
+          const semantic = await semanticText(slide);
           if (i === 2 || i === 5) {
             assert(await slide.locator('svg .area-curve').evaluate(p=>{
               const points=p.getAttribute('d').match(/[ML][\d.]+ [\d.]+/g).map(s=>s.slice(1).split(' ').map(Number));
@@ -45,10 +47,10 @@ const lessons = [['tillampningar', 10]];
             }));
           }
           if (i === 3) assert.match(content, /0,081093/);
-          if (i === 4) assert.match(content, /423 m²/);
+          if (i === 4) assert.match(semantic, /423m²/);
           if (i === 5) {
             assert(await slide.locator('.tangent').isVisible());
-            assert.match(content,/34 m²\/år/);
+            assert.match(semantic, /34m²\/år/);
             const tangent = await slide.locator('#area-tangent').evaluate(p=>{
               const n=p.getAttribute('d').match(/[\d.]+/g).map(Number);
               return {slope:-(n[3]-n[1])/(n[2]-n[0])*22/.42,y:n[1]+(n[3]-n[1])*(314-n[0])/(n[2]-n[0])};
@@ -57,14 +59,14 @@ const lessons = [['tillampningar', 10]];
             assert(Math.abs(tangent.slope-expected*Math.log(1.5)/5)<.001);
             assert(Math.abs(tangent.y-(238-.42*expected))<.001);
           }
-          if (i === 7) {assert.match(content,/172,8 m²/);assert.match(content,/15,8 m²\/år/);}
+          if (i === 7) {assert.match(semantic, /172,8m²/);assert.match(semantic, /15,8m²\/år/);}
           if (i === 8) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2384–2389','2390–2395','2396–2398']);
-          if (i === 9) {assert.match(content,/180 m²/);assert.match(content,/14,6 m²\/år/);}
+          if (i === 9) {assert.match(semantic, /180m²/);assert.match(semantic, /14,6m²\/år/);}
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl, svg')];
+            const elements = [...slide.querySelectorAll('.eq, .frac, dl, svg, math')];
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {
