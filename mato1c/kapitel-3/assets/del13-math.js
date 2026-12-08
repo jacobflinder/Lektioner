@@ -7,7 +7,7 @@ const mi=s=>m('mi',s),mo=s=>m('mo',s),mn=s=>m('mn',s),row=(...a)=>m('mrow',...a)
 const roman=s=>{const e=mi(s);e.setAttribute('mathvariant','normal');return e};
 const sups='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵃˣ',values='0123456789−+nkax',subs='₀₁₂₃₄₅₆₇₈₉ᵢ',subvals='0123456789i';
 const isVar=c=>/^[a-zA-ZΔπ]$/.test(c||'');
-const num=/^\d+(?:[,.]\d+)?/;
+const num=/^\d+(?:[ \u00a0\u202f]\d{3})*(?:[,.]\d+)?/;
 const operators='=≈≠≤≥<>±+−-·×→,;:⇒⇔';
 function parse(raw){
  let i=0,s=raw.trim(),a=[];
@@ -15,8 +15,8 @@ function parse(raw){
  function atom(){
    ws();let ch=s[i],v,t;
    if(!ch)throw Error('missing atom');
-   if('([{'.includes(ch)){
-     i++;const end={'(':')','[':']','{':'}'}[ch],body=seq(end);
+   if('([{ |'.replace(' ','').includes(ch)){
+     i++;const end={'(':')','[':']','{':'}','|':'|'}[ch],body=seq(end);
      if(s[i++]!==end)throw Error('unclosed bracket');
      v=ch==='{'?row(...body):row(mo(ch),...body,mo(end));
    }else if(ch==='√'){i++;v=m('msqrt',atom())}
@@ -49,7 +49,7 @@ function parse(raw){
  return a;
 }
 const frac=(a,b)=>m('mfrac',row(...a),row(...b));
-const units=new Set(['m','s','cm','min','minut','minuter','liter','kr','st','W','J','kJ','a.e.','m/s','m/s²','cm³','cm²','liter/min','liter/min²','liter/minut']);
+const units=new Set(['m','s','cm','min','minut','minuter','liter','kr','st','W','J','kJ','a.e.','m/s','m/s²','cm³','cm²','liter/min','liter/min²','liter/minut','g/min','biljetter']);
 function unit(u){
  if(u.includes('/')){let [a,b]=u.split('/');return frac([unit(a)],[unit(b)])}
  if(/[²³]$/.test(u))return up(roman(u.slice(0,-1)),mn(u.endsWith('²')?'2':'3'));
@@ -57,18 +57,26 @@ function unit(u){
 }
 function make(raw,display='inline'){
  const e=m('math');e.setAttribute('display',display);e.setAttribute('aria-label',raw);e.setAttribute('data-del13-added','');
- // Measurements with units are kept together; Swedish thousands separators are retained.
+ // Use a single numeric token for Swedish thousands, and upright units.
+ const measurement=s=>{
+  const hit=s.trim().match(/^([−-]?\d+(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?)\s+(.+)$/);
+  return hit&&units.has(hit[2])?row(mn(hit[1]),mspace(),unit(hit[2])):null;
+ };
  if(units.has(raw)){e.append(unit(raw));return e}
- const measure=raw.match(/^([−-]?\d+(?: \d{3})*(?:,\d+)?)\s*(m\/s²|m\/s|cm³|cm²|cm|m|s|min|liter\/min²|liter\/minut|liter\/min|liter|kr|st|W|J|kJ|a\.e\.)$/);
- if(measure){e.append(row(mn(measure[1]),mspace(),unit(measure[2])));return e}
- // The units at the end of a labelled equation are not algebraic variables.
- const eqUnit=raw.match(/^(.*?)(?:\s+)(m\/s²|m\/s|cm³|cm²|cm|m|s|min|liter\/min²|liter\/minut|liter\/min|liter|kr|st|W|J|kJ|a\.e\.)$/);
+ const measure=measurement(raw);
+ if(measure){e.append(measure);return e}
+ const chain=raw.split(/\s+([·×=≈])\s+/);
+ if(chain.length>1){
+  const converted=chain.map((part,i)=>i%2?mo(part):measurement(part));
+  if(converted.every(Boolean)){e.append(row(...converted));return e}
+ }
+ const eqUnit=raw.match(/^(.*?)\s+(m\/s²|m\/s|cm³|cm²|cm|m|s|min|liter\/min²|liter\/minut|liter\/min|g\/min|liter|kr|st|W|J|kJ|a\.e\.)$/);
  if(eqUnit&&/[=≈]/.test(eqUnit[1])){e.append(row(...parse(eqUnit[1]),mspace(),unit(eqUnit[2])));return e}
  e.append(row(...parse(raw)));return e;
 }
 function mspace(){const e=m('mspace');e.setAttribute('width','0.25em');return e}
 const escape=s=>s.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&');
-const vars='xytahbCkfFgGhHpPqQrRsSvVAKN';
+const vars='ΔxytahbCkfFgGhHpPqQrRsSvVAKN';
 const script='[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵃˣ₀₁₂₃₄₅₆₇₈₉ᵢ′″]*';
 const variable='['+vars+']'+script;
 const number='[−-]?\\d+(?:,\\d+)?';
@@ -78,7 +86,8 @@ const factor='(?:'+func+'|'+variable+'|'+number+'|√'+variable+')';
 const product='(?:'+factor+')+';
 const expr='[−-]?(?:'+product+')(?:\\s*[+−·×/]\\s*'+product+')*';
 const comparison='(?:'+expr+')(?:\\s*[=≈≠≤≥<>]\\s*'+expr+')+';
-const rawPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+comparison+'|'+func+'|['+vars+'][′″]|[−-]?['+vars+'][²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]|Δ[xt]|(?:'+number+')\\s+(?:m/s²|m/s|cm³|cm²|cm|liter/min²|liter/min|liter|kr|st|W|J|kJ|a\\.e\\.))(?![\\p{L}\\p{N}])','gu');
+const explicit=['q(x)=2|x−1|+2','p(x)=(x−1)²+2','100 kr × 500 biljetter = 50 000 kr','8 liter/minut · 3 minuter = 24 liter','500 W · 20 s = 10 000 J'];
+const rawPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+explicit.map(escape).join('|')+'|'+comparison+'|'+func+'|['+vars+'][′″]|[−-]?['+vars+'][²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]|Δ[xt]|(?:'+number+')\\s+(?:m/s²|m/s|cm³|cm²|cm|liter/min²|liter/minut|liter/min|g/min|liter|kr|st|W|J|kJ|a\\.e\\.))(?![\\p{L}\\p{N}])','gu');
 const exactSelector='.math-inline,.inline-math,.mathsmall,.math-sm,.eq-sm,.math-fresh,.mathline,.math-display,.math-work,.solution-equation,.method-math,.solution-math-inline,.math';
 const excluded='math,svg,style,script,textarea,select,option,pre,code,[contenteditable],#pf-ui';
 function correctExisting(root){
@@ -90,8 +99,24 @@ function correctExisting(root){
   const power=m('msup',prev.cloneNode(true),el.cloneNode(true));prev.replaceWith(power);el.remove();
  }
 }
+
+function exponentRecall(root){
+ for(const sup of root.querySelectorAll('p > sup')){
+  if(sup.textContent!=='−0,2t'||sup.previousSibling?.nodeType!==3||sup.nextSibling?.nodeType!==3)continue;
+  const before=sup.previousSibling,after=sup.nextSibling;
+  const match=before.nodeValue.match(/([VR])\(t\)=(120|30)\(1−e$/);
+  if(!match||!after.nodeValue.startsWith(')'))continue;
+  const formula=m('math');formula.setAttribute('display','inline');formula.setAttribute('data-del13-added','');
+  formula.setAttribute('data-del13-original',match[0]+sup.textContent+')');
+  formula.setAttribute('aria-label',match[1]+'(t)='+match[2]+'(1−e^(−0,2t))');
+  formula.append(row(mi(match[1]),mo('('),mi('t'),mo(')'),mo('='),mn(match[2]),mo('('),mn('1'),mo('−'),up(mi('e'),row(mo('−'),mn('0,2'),mi('t'))),mo(')')));
+  before.nodeValue=before.nodeValue.slice(0,-match[0].length);after.nodeValue=after.nodeValue.slice(1);sup.replaceWith(formula);
+ }
+}
+
 function patchText(root){
  if(!root?.querySelectorAll)return;
+ exponentRecall(root);
  // Fully marked formula spans first; keep markup and existing worked equations intact.
  for(const el of root.querySelectorAll(exactSelector)){
   if(el.closest(excluded)||el.querySelector('math,svg,button,input,select,a')||el.children.length)continue;
