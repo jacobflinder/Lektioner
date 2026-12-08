@@ -12,6 +12,12 @@ const prefix='figure-poly-';
  p.on('pageerror',e=>errors.push(e.message));
  const go=async i=>p.locator('#jump').selectOption(String(i));
  const shot=async label=>{await p.screenshot({path:OUT+'/'+prefix+label+'.png',fullPage:true});screens++};
+ // Preserve source notation in comparisons after native MathML conversion.
+ const semanticTexts=locator=>locator.evaluateAll(els=>els.map(el=>{
+  const copy=el.cloneNode(true);
+  for(const math of copy.querySelectorAll('math[data-del18-added][aria-label]'))math.replaceWith(document.createTextNode(math.getAttribute('aria-label')));
+  return copy.textContent;
+ }));
  const host=p.locator('[data-division="main"]'),steps=host.locator('.division-process');
  const phase=async name=>{
   const current=steps.locator('.process-tile.current');
@@ -44,8 +50,8 @@ const prefix='figure-poly-';
   ok((await integer.locator('table.source-integer').last().innerText()).includes('167'),'1169/7 quotient 167 above dividend');
   await go(3);
   ok(!await integer.isVisible(),'integer bridge hidden on next slide');
-  const columnNames=await host.locator('.chair-headers th[data-grade]').allTextContents();
-  ok(columnNames.join('|')==='x³|x²|x|Konst.','degree columns preserve descending order');
+  const columnNames=await semanticTexts(host.locator('.chair-headers th[data-grade]'));
+  ok(columnNames.join('|')==='x³|x²|x|Konst.','degree columns preserve descending order: '+JSON.stringify(columnNames));
   ok(await host.locator('.chair-divisor').count()===1,'divisor placed in the long-division chair');
   ok(await host.locator('.chair-quotient-cell').count()===1,'quotient placed above dividend');
   ok(await host.locator('.chair-quotient-cell math').count()===0,'quotient concealed before prediction');
@@ -97,7 +103,7 @@ const prefix='figure-poly-';
   await p.locator('button[data-reveal="zero-help"]').click();
   ok(await p.locator('#zero-help .degree-place-map').isVisible(),'zero-place visual revealed after learner response');
   ok(await p.locator('#zero-help .degree-place-map').evaluate(el=>el.previousElementSibling?.classList.contains('ma4-step')),'zero coefficient map immediately follows 0x² equation');
-  const places=await p.locator('#zero-help .degree-place-map .degree-cell').allTextContents();
+  const places=await semanticTexts(p.locator('#zero-help .degree-place-map .degree-cell'));
   ok(places.length===4&&places[0].includes('x³')&&places[1].includes('0x²')&&places[2].includes('−4x')&&places[3].includes('+3'),'correct polynomial columns and zero placeholder');
   await shot('08-zero-place');
   // Rendered layout and visual relationships at realistic display sizes.
