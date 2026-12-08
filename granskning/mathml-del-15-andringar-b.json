@@ -1,0 +1,149 @@
+[
+  {
+    "path": "ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 698,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 25306,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 685,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 18382,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/forskjutna-kurvor/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 767,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 30225,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 661,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 21707,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/tangensfunktioner/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 762,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 27500,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 675,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 23122,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/trigonometriska-modeller/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 660,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 25712,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  }
+]
