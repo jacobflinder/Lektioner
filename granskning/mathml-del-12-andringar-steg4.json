@@ -1,0 +1,491 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "edits": []
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "edits": [
+      {
+        "start": 3250,
+        "end": 3640,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>0</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 3679,
+        "end": 3989,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn></mrow></math>"
+      },
+      {
+        "start": 5499,
+        "end": 5748,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>12</mn><mo>+</mo><mn>0</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>12</mn><mo>+</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 7009,
+        "end": 7217,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 9033,
+        "end": 9297,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 10130,
+        "end": 10384,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 16601,
+        "end": 16849,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 17046,
+        "end": 17224,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 23241,
+        "end": 23429,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>h</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>t</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>t</mi></mrow></math>"
+      },
+      {
+        "start": 23468,
+        "end": 23686,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>h</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow></math>"
+      },
+      {
+        "start": 25521,
+        "end": 25775,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 26084,
+        "end": 26292,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 26334,
+        "end": 26499,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>y</mi><mo>′</mo></msup></msup><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>8</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>8</mn></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "edits": [
+      {
+        "start": 5562,
+        "end": 5983,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 7228,
+        "end": 7472,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 9762,
+        "end": 10006,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>y</mi><mo>′</mo></msup></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 10045,
+        "end": 10403,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>y</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>4</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>4</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 11134,
+        "end": 11431,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 11470,
+        "end": 11745,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 12576,
+        "end": 12975,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 13014,
+        "end": 13340,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 14050,
+        "end": 14451,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>h</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mn>3</mn><msqrt><mi>x</mi></msqrt></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mn>3</mn><msqrt><mi>x</mi></msqrt></mrow></math>"
+      },
+      {
+        "start": 14490,
+        "end": 14713,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>h</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>6</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 21699,
+        "end": 21887,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 21926,
+        "end": 22104,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 22143,
+        "end": 22322,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math>"
+      },
+      {
+        "start": 23614,
+        "end": 24058,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 24097,
+        "end": 24505,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0,6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>0,6</mn><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0,6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 24544,
+        "end": 24957,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mrow><mo>[</mo><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mn>4</mn><mo>]</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>0,6</mn><mrow><mo>[</mo><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mn>4</mn><mo>]</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 24996,
+        "end": 25336,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 25375,
+        "end": 25679,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mi>h</mi><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>0,6</mn><mi>h</mi><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 25718,
+        "end": 25961,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 26753,
+        "end": 27197,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 27236,
+        "end": 27641,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>4</mn><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>+</mo><mn>7</mn><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>7</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>+</mo><mn>7</mn><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>7</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 27680,
+        "end": 28001,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><mn>7</mn><mo>−</mo><mn>12</mn><mo>−</mo><mn>7</mn></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><mn>7</mn><mo>−</mo><mn>12</mn><mo>−</mo><mn>7</mn></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 28040,
+        "end": 28279,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>4</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>4</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 28318,
+        "end": 28516,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mn>4</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mn>4</mn><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 29872,
+        "end": 30159,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 30198,
+        "end": 30558,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>25</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>25</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>25</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>25</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "edits": [
+      {
+        "start": 2710,
+        "end": 2924,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 12567,
+        "end": 12923,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 13186,
+        "end": 13502,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>1</mn></msqrt></mrow></mfrac><mo>=</mo><mn>2,5</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>1</mn></msqrt></mrow></mfrac><mo>=</mo><mn>2,5</mn></mrow></math>"
+      },
+      {
+        "start": 24261,
+        "end": 24525,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 24564,
+        "end": 24808,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 24847,
+        "end": 25121,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 33702,
+        "end": 33881,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>11</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>11</mn></mrow></math>"
+      },
+      {
+        "start": 33920,
+        "end": 34164,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 45585,
+        "end": 45803,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 56485,
+        "end": 56821,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 57064,
+        "end": 57435,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>16</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mn>0,125</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>16</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mn>0,125</mn></mrow></math>"
+      },
+      {
+        "start": 59932,
+        "end": 60235,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msup><msup><mi>s</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>1,5</mn><mi>t</mi><mo>=</mo><mn>3</mn><mi>t</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>s</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>1,5</mn><mi>t</mi><mo>=</mo><mn>3</mn><mi>t</mi></mrow></math>"
+      },
+      {
+        "start": 62662,
+        "end": 62850,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 62889,
+        "end": 63087,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 64423,
+        "end": 64631,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "edits": [
+      {
+        "start": 13472,
+        "end": 13706,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 13745,
+        "end": 13969,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 14008,
+        "end": 14186,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 16757,
+        "end": 17114,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>h</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 28864,
+        "end": 29118,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 37532,
+        "end": 37994,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 39650,
+        "end": 40042,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 40841,
+        "end": 41169,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 43459,
+        "end": 43841,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 43880,
+        "end": 44197,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><mo>·</mo><msup><mn>1,03</mn><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><mo>·</mo><msup><mn>1,03</mn><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 49628,
+        "end": 49882,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>7</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>7</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 51000,
+        "end": 51328,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>g</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "edits": [
+      {
+        "start": 4155,
+        "end": 4401,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 29331,
+        "end": 29931,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 29970,
+        "end": 30572,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>12</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>12</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 31905,
+        "end": 32212,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>≈</mo><mn>34</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>≈</mo><mn>34</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math>"
+      },
+      {
+        "start": 35451,
+        "end": 35922,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 35961,
+        "end": 36432,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>f</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>6</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>6</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 40600,
+        "end": 41199,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>A</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>80</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>t</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>80</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>t</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      },
+      {
+        "start": 41238,
+        "end": 41606,
+        "before": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>A</mi><mo>′</mo></msup></msup><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>180</mn></mrow></math>",
+        "after": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>180</mn></mrow></math>"
+      }
+    ]
+  }
+]
