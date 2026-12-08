@@ -1,0 +1,170 @@
+[
+  {
+    "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 4147,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 27706,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 8243,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 33224,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/andraderivatan/index.html",
+    "slides": 8,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 4594,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 26194,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5655,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 39535,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+    "slides": 8,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 7290,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 38232,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5630,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 35269,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5259,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 39780,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 4494,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 37701,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  }
+]
