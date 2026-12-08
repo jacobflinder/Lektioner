@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -27,7 +29,7 @@ async function submit(section, values, expected) {
     await fields.nth(i).selectOption(value);
   }
   await section.getByRole('button', { name: 'Kontrollera', exact: true }).click();
-  assert.match(await section.locator('.practice-status').innerText(), expected);
+  assert.match(await semanticText(section.locator('.practice-status')), expected);
 }
 
 async function circlePoints(section) {
@@ -74,7 +76,7 @@ async function chooseAngle(section, angle, touch) {
   assert.equal(await button.getAttribute('aria-pressed'), 'true');
   assert.equal(await section.locator(`[data-exact-angle="${angle}"].current`).count(), 4);
   assert.equal(await section.locator('.exact-table .current').count(), 4);
-  assert.match(await section.locator('[data-exact-status]').innerText(), new RegExp(`${angle}°`));
+  assert.match(await semanticText(section.locator('[data-exact-status]')), new RegExp(`${angle}°`));
   const [point] = await circlePoints(section);
   const radians = angle * Math.PI / 180;
   assert.ok(point.visible);
@@ -165,7 +167,7 @@ async function main() {
           await checkExactTable(section);
         }
         if (id === 'ekvation') {
-          const answer = await section.locator('.answer-body').innerText();
+          const answer = await semanticText(section.locator('.answer-body'));
           for (const value of ['22,5°', '112,5°', '180°']) assert.ok(answer.includes(value));
         }
         await save(`${id}-facit`);

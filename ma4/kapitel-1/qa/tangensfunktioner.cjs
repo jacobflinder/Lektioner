@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -49,7 +51,7 @@ async function verifyActivity(slide) {
     }
     assert.ok(!poles.some(x => x > points[0][0] && x < points.at(-1)[0]));
   }
-  assert.match(await slide.locator('#tan-result').innerText(), /Period 90/);
+  assert.match(await semanticText(slide.locator('#tan-result')), /Period 90/);
   assert.equal(await equation.textContent(), 'y=tan⁡(2(x+30°))+2');
   await slide.locator('#tan-v').selectOption('-30');
   await slide.locator('#tan-b').selectOption('-2');
@@ -101,13 +103,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'forskjut') await verifyActivity(slide);

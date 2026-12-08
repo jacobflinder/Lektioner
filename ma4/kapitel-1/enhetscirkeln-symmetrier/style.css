@@ -9,6 +9,8 @@
 .circle .point.alternate { fill: #395b8c; }
 .triangle-pair svg { max-height: 290px; }
 .triangle-pair text { font-size: 18px; }
+/* Keep both diagram captions entirely within the existing viewBox. */
+#specialtrianglar .triangle-pair svg > text[y="29"] { font-size: 15px; }
 .triangle-pair .light-guide { stroke: #577b78; }
 .exact-reminder { display: none; padding: .5rem; }
 #exakta .split:has(.answer[open]) .exact-reminder { display: block; }

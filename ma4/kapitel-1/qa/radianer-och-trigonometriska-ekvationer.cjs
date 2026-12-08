@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -31,7 +33,7 @@ async function verifyArc(slide) {
     [2, 'half', Math.PI / 2, 'π'], [3, 'pi', Math.PI, '3π'], [2, 'turn', 2 * Math.PI, '4π']]) {
     await r.selectOption(String(radius));
     await v.selectOption(key);
-    assert.ok((await slide.locator('#rad-result').innerText()).endsWith(`Båglängd b = ${expected}.`));
+    assert.ok((await semanticText(slide.locator('#rad-result'))).endsWith(`Båglängd b = ${expected}.`));
     assert.ok((await equation.textContent()).endsWith('=' + expected.replace('/', '')));
     if (key === 'half') assert.equal(await equation.locator('[data-arc-angle] mfrac').count(), 1);
     const geo = await slide.locator('svg').evaluate(svg => ({
@@ -104,13 +106,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'start') assert.equal(await slide.getByRole('link').getAttribute('href'), 'https://www.youtube.com/watch?v=1CiXAP8XaBg');

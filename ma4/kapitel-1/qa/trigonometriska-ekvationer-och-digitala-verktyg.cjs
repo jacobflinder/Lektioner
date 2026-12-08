@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -89,13 +91,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         const marks = slide.locator('[data-marks]');
@@ -120,7 +122,7 @@ async function main() {
             await slide.locator('#equation-window').selectOption('360');
             assert.equal(await slide.locator('.tick-x').last().textContent(), '360°');
             await verifyIntersections(slide, id);
-            assert.match(await slide.locator('#window-result').innerText(), /valt fönster/);
+            assert.match(await semanticText(slide.locator('#window-result')), /valt fönster/);
           }
           await inspectLayout(page, slide, id, width, height);
           await save(`${id}-facit`);

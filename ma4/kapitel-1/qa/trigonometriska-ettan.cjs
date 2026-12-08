@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -118,11 +120,11 @@ async function main() {
           await select.selectOption(wrong);
           if (width === 390) await check.tap(); else await check.click();
           assert.equal(await select.getAttribute('aria-invalid'), 'true');
-          assert.match(await slide.locator('.practice-status').innerText(), hint);
+          assert.match(await semanticText(slide.locator('.practice-status')), hint);
           await select.selectOption(right);
           await check.click();
           assert.equal(await select.getAttribute('aria-invalid'), 'false');
-          assert.match(await slide.locator('.practice-status').innerText(), feedback);
+          assert.match(await semanticText(slide.locator('.practice-status')), feedback);
         }
         await layout(page, slide, width, height);
         const solution = slide.locator('.answer-body');
@@ -151,7 +153,7 @@ async function main() {
       await page.locator('#namnare [data-slide-link]').click();
       await book.getByRole('button', { name: 'Förkorta och faktorisera' }).click();
       assert.equal(await jump.inputValue(), 'konjugat');
-      assert.match(await page.locator('#konjugat .task').first().innerText(), /1\/tan x med sinus och cosinus/);
+      assert.match(await semanticText(page.locator('#konjugat .task').first()), /1\/tan x med sinus och cosinus/);
       await jump.selectOption('tecken');
       assert.equal(await page.locator('#tecken select').inputValue(), '');
       assert.equal(await page.locator('#tecken .figure-reveal').isVisible(), false);

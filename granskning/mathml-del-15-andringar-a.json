@@ -1,0 +1,170 @@
+[
+  {
+    "path": "ma4/kapitel-1/trigonometri-och-trianglar/index.html",
+    "slides": 8,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 511,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 14960,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/enhetscirkeln/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 694,
+        "before": "<script defer src=\"../../../gemensamt/fokuslage.js\"></script>",
+        "after": ""
+      },
+      {
+        "start": 23010,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/trigonometriska-ekvationer/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 671,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 24787,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 684,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 30562,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/trigonometriska-ettan/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 579,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 43296,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/additions-och-subtraktionsformler/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 593,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 42245,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 587,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 32624,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kapitel-1/ekvationer-och-formler/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma4-kap1\">"
+      },
+      {
+        "start": 540,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 28091,
+        "before": "",
+        "after": "\n<script src=\"../assets/del15-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  }
+]

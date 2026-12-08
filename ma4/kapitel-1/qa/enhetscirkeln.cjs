@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -148,7 +150,7 @@ async function run() {
           }
           if (id === 'intervall') {
             const angles = Array.from({ length: 9 }, (_, i) => 40 + i * 360).filter(angle => angle >= 1080 && angle <= 1500);
-            for (const angle of angles) assert.match(await section.locator('.answer-body').innerText(), new RegExp(`${angle}°`));
+            for (const angle of angles) assert.match(await semanticText(section.locator('.answer-body')), new RegExp(`${angle}°`));
             assert.equal(angles.length, 2);
           }
           await layout(page, id, width >= 1280, true);

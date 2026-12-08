@@ -23,7 +23,8 @@
   const chapter2=root.dataset.focusPedagogical==='ma3c-kap2';
   const chapter3=root.dataset.focusPedagogical==='ma3c-kap3';
   const chapter4=root.dataset.focusPedagogical==='ma3c-kap4';
-  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':reveal;
+  const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1';
+  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':ma4chapter1?reveal+',.practice-status':reveal;
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
@@ -46,6 +47,7 @@
       if(heading&&el.contains(heading)){[...el.children].forEach(descend);return}
       if(el.matches('button,input,select,textarea,summary,label')&&!el.hasAttribute('data-focus-block'))return;
       // A closed details is a control plus separately focusable answer content.
+      if(ma4chapter1&&el.matches('form.practice')){[...el.children].forEach(descend);return}
       if(el.matches('details')){[...el.children].forEach(descend);return}
       // Do not lump a hidden solution or future step into its visible question/card.
       if(!el.matches('[data-focus-block]')&&el.querySelector(lessonReveal)&&!el.matches('p,math,svg,figure,table,ul,ol')){
@@ -74,6 +76,17 @@
           if(!own&&el.children.length){[...el.children].forEach(descend);return}
         }
         if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.math-line,.question')&&!el.querySelector(lessonReveal)){result.push(el);return}
+        if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+      }
+      if(ma4chapter1){
+        if(el.matches('ol,ul,.math-steps,.math-givens,.answer-body,.calculation-pair,.cards,.work,.graph-pair,.ratio-list')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+        if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.task,.model-equation,.ratio-list > div')&&!el.querySelector(reveal)){result.push(el);return}
         if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
           const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
           if(!own&&el.children.length){[...el.children].forEach(descend);return}
@@ -207,19 +220,19 @@
     blocks=next;
     const nowVisible=new Set(blocks.filter(visible));
     if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
-    const graphReveal=chapter2||chapter4?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
+    const graphReveal=chapter2||chapter4||ma4chapter1?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':ma4chapter1?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal]':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&isLessonReveal(block))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
-      if(chapter2||chapter4)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
+      if(chapter2||chapter4||ma4chapter1)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
-      for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
+      for(const block of nowVisible)if(block.matches(ma4chapter1?'.feedback,.practice-status':'.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if((chapter3&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
+        if(((chapter3||ma4chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
-    for(const block of nowVisible)if(block.matches('.feedback'))previousFeedback.set(block,block.textContent);
+    for(const block of nowVisible)if(block.matches(ma4chapter1?'.feedback,.practice-status':'.feedback'))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
     applyVisibility();

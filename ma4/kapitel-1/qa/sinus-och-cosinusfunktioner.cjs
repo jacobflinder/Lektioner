@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -43,7 +45,7 @@ async function verifyConnection(slide) {
     near(y, 106 - 71 * v, .001);
     near(gx, 54 + 481 * angle / 360, .001);
     near(gy, 108 - 76 * expected, .001);
-    assert.match(await slide.locator('#cirkel-status').innerText(), new RegExp(`x = ${angle}°`));
+    assert.match(await semanticText(slide.locator('#cirkel-status')), new RegExp(`x = ${angle}°`));
   }
   assert.equal(await slide.getByRole('link').getAttribute('href'), 'https://www.geogebra.org/m/rqkfm83e');
 }
@@ -63,7 +65,7 @@ async function verifyGraph(slide) {
   await slide.locator('#graf-k').selectOption('2');
   assert.equal(await contents(), 'y=−2·cos(2x)');
   const plot = slide.locator('#aktivitet-graf');
-  assert.match(await slide.locator('#graf-status').innerText(), /Amplitud 2. Period 180°/);
+  assert.match(await semanticText(slide.locator('#graf-status')), /Amplitud 2. Period 180°/);
   const render = async () => {
     const raw = await plot.locator('[data-curve]').getAttribute('d');
     return [...raw.matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map(match => match.slice(1).map(Number));
@@ -79,7 +81,7 @@ async function verifyGraph(slide) {
   await slide.locator('#graf-k').selectOption('0.2');
   assert.equal(await contents(), 'y=−2·cos(0,2x)');
   assert.equal(await plot.locator('.tick-x').last().textContent(), '2160°');
-  assert.match(await slide.locator('#graf-status').innerText(), /Period 1.?800°/);
+  assert.match(await semanticText(slide.locator('#graf-status')), /Period 1.?800°/);
   const longNodes = await render();
   near(longNodes[150][1], 108 + 152 / 3 * Math.cos(.2 * 720 * Math.PI / 180), .006);
   assert.ok((await plot.locator('[data-reference]').getAttribute('d')).length > 500);
@@ -130,13 +132,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'koppling') await verifyConnection(slide);

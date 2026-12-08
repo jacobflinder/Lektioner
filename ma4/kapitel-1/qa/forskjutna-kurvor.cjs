@@ -1,5 +1,7 @@
 'use strict';
 
+
+const semanticText=require('./del15-semantic-text.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -48,7 +50,7 @@ async function verifyActivity(slide) {
   for (const offset of [-60, 0, 30, 60]) {
     await v.selectOption(String(offset));
     await assertEquation(slide, `y=−2·sin(1,5·(x${offset < 0 ? '−' : '+'}${Math.abs(offset)}°))+2`);
-    const readout = await slide.locator('#shift-result').innerText();
+    const readout = await semanticText(slide.locator('#shift-result'));
     assert.match(readout, /Amplitud 2. Period 240°. Mittlinje y = 2/);
     if (offset) assert.ok(readout.includes(`${Math.abs(offset)}° åt ${offset > 0 ? 'vänster' : 'höger'}`));
     const mid = 103 - 73 * 2 / 6;
@@ -116,13 +118,13 @@ async function main() {
           const select = slide.locator('select');
           const check = slide.getByRole('button', { name: 'Kontrollera' });
           const status = slide.locator('.practice-status');
-          assert.equal(await status.innerText(), '');
+          assert.equal(await semanticText(status), '');
           await select.selectOption(wrong);
           if (mobile) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption(right);
           await check.click();
-          assert.match(await status.innerText(), feedback);
+          assert.match(await semanticText(status), feedback);
         }
         await inspectLayout(page, slide, id, width, height);
         if (id === 'start') {
@@ -133,7 +135,8 @@ async function main() {
           assert.deepEqual(await names.locator('dt').allTextContents(), [
             'A – amplitudfaktor', 'k – vinkelfaktor', 'v – vinkeltillägg', 'B – höjdförskjutning'
           ]);
-          assert.equal(await slide.locator('math mn').count(), 0, 'Sambandsbilden ska föregå de numeriska exemplen');
+          assert.equal(await slide.locator('.math-givens math mn').count(), 0, 'Sambandsbilden ska föregå de numeriska exemplen');
+          assert.match(await semanticText(slide), /360°\/k/, 'Den ursprungliga periodregeln hör till teoribilden, inte numeriskt exempel');
           const finalEquation = await equations.last().boundingBox();
           const definition = await names.boundingBox();
           const question = await slide.locator('.task').boundingBox();
@@ -143,7 +146,7 @@ async function main() {
         if (id === 'vertikal') {
           const example = await slide.locator(':scope > .math-givens math').textContent();
           assert.equal(example.replace(/\s|\u2061/g, ''), 'y=cosx−2');
-          assert.match(await slide.innerText(), /B = −2/);
+          assert.match(await semanticText(slide), /B = −2/);
         }
         if (id === 'aktivitet') {
           await verifyActivity(slide);
