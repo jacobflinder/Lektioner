@@ -49,6 +49,16 @@
         "start": 6524,
         "before": "10=<math><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
         "after": "<math data-del19-notation=\"\" aria-label=\"10=n·k+1\" display=\"inline\"><mrow><mn>10</mn><mo>=</mo><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 8364,
+        "before": "<text x=\"137\" y=\"197\">2 m</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"137\" y=\"197\">2 m</text><foreignObject data-del19-svg-math=\"\" x=\"137\" y=\"176\" width=\"48\" height=\"28\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:18px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mn>2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 8396,
+        "before": "<text x=\"24\" y=\"101\">2 m</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"24\" y=\"101\">2 m</text><foreignObject data-del19-svg-math=\"\" x=\"24\" y=\"80\" width=\"48\" height=\"28\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:18px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mn>2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math></div></foreignObject>"
       }
     ],
     "notation": 5
@@ -204,6 +214,36 @@
         "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 5939,
+        "before": "<text x=\"95\" y=\"65\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"95\" y=\"65\">½</text><foreignObject data-del19-svg-math=\"\" x=\"95\" y=\"45\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5967,
+        "before": "<text x=\"95\" y=\"150\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"95\" y=\"150\">½</text><foreignObject data-del19-svg-math=\"\" x=\"95\" y=\"130\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 5996,
+        "before": "<text x=\"260\" y=\"24\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"260\" y=\"24\">½</text><foreignObject data-del19-svg-math=\"\" x=\"260\" y=\"4\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6025,
+        "before": "<text x=\"260\" y=\"84\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"260\" y=\"84\">½</text><foreignObject data-del19-svg-math=\"\" x=\"260\" y=\"64\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6054,
+        "before": "<text x=\"260\" y=\"134\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"260\" y=\"134\">½</text><foreignObject data-del19-svg-math=\"\" x=\"260\" y=\"114\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
+        "start": 6084,
+        "before": "<text x=\"260\" y=\"190\">½</text>",
+        "after": "<text data-del19-svg-source=\"\" aria-hidden=\"true\" style=\"opacity:0\" x=\"260\" y=\"190\">½</text><foreignObject data-del19-svg-math=\"\" x=\"260\" y=\"170\" width=\"24\" height=\"29\" pointer-events=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;font-size:17px;color:inherit;white-space:nowrap;line-height:1\"><math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div></foreignObject>"
+      },
+      {
         "start": 13199,
         "before": "n = 7",
         "after": "<math data-del19-notation=\"\" aria-label=\"n = 7\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>"
@@ -234,6 +274,16 @@
         "start": 2822,
         "before": "(a+b)²",
         "after": "<math data-del19-notation=\"\" aria-label=\"(a+b)²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>"
+      },
+      {
+        "start": 4109,
+        "before": "(a+b)<sup>n</sup>",
+        "after": "<math display=\"inline\" data-del19-notation=\"\" aria-label=\"(a+b)ⁿ\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>"
+      },
+      {
+        "start": 4195,
+        "before": "b<sup>k</sup>",
+        "after": "<math display=\"inline\" data-del19-notation=\"\" aria-label=\"bᵏ\"><mrow><msup><mi>b</mi><mi>k</mi></msup></mrow></math>"
       },
       {
         "start": 5192,
@@ -354,6 +404,26 @@
         "start": 15954,
         "before": "(x+2y)⁴",
         "after": "<math data-del19-notation=\"\" aria-label=\"(x+2y)⁴\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>"
+      },
+      {
+        "start": 16940,
+        "before": "function render(){box.replaceChildren();",
+        "after": "function rowLabel(n){const m=document.createElementNS('http://www.w3.org/1998/Math/MathML','math');m.setAttribute('display','inline');m.innerHTML='<mrow><mi>n</mi><mo>=</mo><mn>'+n+'</mn></mrow>';return m;}function rowNumber(n){const m=document.createElementNS('http://www.w3.org/1998/Math/MathML','math');m.setAttribute('display','inline');m.innerHTML='<mn>'+n+'</mn>';return m;}function render(){box.replaceChildren();"
+      },
+      {
+        "start": 17128,
+        "before": "label.textContent='n='+n;",
+        "after": "label.append(rowLabel(n));"
+      },
+      {
+        "start": 17295,
+        "before": "else span.textContent=v;",
+        "after": "else span.append(rowNumber(v));"
+      },
+      {
+        "start": 17585,
+        "before": "status.textContent='Rad n='+String(rows.length-1)+'. '+(symbolic?'Binomialkoefficienter.':'Taltriangel.');",
+        "after": "status.replaceChildren('Rad ',rowLabel(rows.length-1),'. '+(symbolic?'Binomialkoefficienter.':'Taltriangel.'));"
       }
     ],
     "notation": 25
@@ -398,6 +468,26 @@
         "start": 1192,
         "before": "B = {1, 2, 3, 4, 5, 6}",
         "after": "<math data-del19-notation=\"\" aria-label=\"B = {1, 2, 3, 4, 5, 6}\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>}</mo></mrow></mrow></math>"
+      },
+      {
+        "start": 6603,
+        "before": "<math><mrow><mi>P</mi><mo>∩</mo><mi>L</mi></mrow></math> = {Russian Doll, Vänner}",
+        "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"P∩L = {Russian Doll, Vänner}\"><math display=\"inline\"><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>}</mo></mrow></math></span>"
+      },
+      {
+        "start": 8053,
+        "before": "<math><mrow><mi>P</mi><mo>∪</mo><mi>L</mi></mrow></math> = {Russian Doll, Vänner, Dogs, Breaking Bad, The Crown, La Casa de Papel}",
+        "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"P∪L = {Russian Doll, Vänner, Dogs, Breaking Bad, The Crown, La Casa de Papel}\"><math display=\"inline\"><mrow><mi>P</mi><mo>∪</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Dogs</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>The Crown</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>La Casa de Papel</mtext><mo>}</mo></mrow></math></span>"
+      },
+      {
+        "start": 10078,
+        "before": "<math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math> = {Dogs, Breaking Bad}",
+        "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"P∖L = {Dogs, Breaking Bad}\"><math display=\"inline\"><mrow><mi>P</mi><mo>∖</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Dogs</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>}</mo></mrow></math></span>"
+      },
+      {
+        "start": 13725,
+        "before": "<math><mrow><mi>P</mi><mo>∩</mo><mi>L</mi></mrow></math> = {Russian Doll, Vänner}",
+        "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"P∩L = {Russian Doll, Vänner}\"><math display=\"inline\"><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math> <math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>}</mo></mrow></math></span>"
       }
     ],
     "notation": 2

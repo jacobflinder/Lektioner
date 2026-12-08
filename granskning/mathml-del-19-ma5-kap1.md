@@ -18,3 +18,6 @@ Totalt 51 statiska konverteringar; faktorial, potenser, binomialkoefficienter, v
 
 ## Ny före/efter-testmatris
 8 jobb Chromium/WebKit × fyra storlekar. Exakt källjournal, semantisk text och kontrollstatus, geometri, synlig matematik, fokusblock, native details, upptäckta modellknappar och formulär, arbets- och klassrumsvyer. Sparar renderade före/efter och öppnade svar i alla fyra storlekar. Testselen är ny och ännu ej verifierad. Modellspecifika oberoende numeriska assertioner, jump-link, full reglage-/sparinställningskontroll och manuell bildgranskning återstår; befintlig QA ersätts inte.
+
+## Andra riktade rättningen
+Lådprincipen: båda måtten 2 m i kvadraten renderas som native MathML med upprätt enhet. Sannolikhet: träddiagrammets sex ½ ersätts visuellt av riktiga MathML-bråk i SVG foreignObject; ursprungliga textankare och geometri bevaras för kontroll. Mängdoperatorer: snitt/union/differens tillsammans med listade serienamn (upprätt mtext, radbrytning mellan element). Binomialsatsen: (a+b)^n och b^k i löptext samt Pascals dynamiska radnummer, tal och status blir MathML. Befintliga modellvärden och interaktioner bevaras, exakta ändringar i ledger. Ny körning krävs, SVG-geometri och synliga MathML-mått kontrolleras. Ingen slutgodkänd visuell granskning.
