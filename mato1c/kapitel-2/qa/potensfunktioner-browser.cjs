@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const semanticText = require('./semantic-text.cjs');
 const { mkdir } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const lessons = [['potensfunktioner', 12]];
@@ -38,22 +39,23 @@ const lessons = [['potensfunktioner', 12]];
             assert.notEqual(await detail.getAttribute('open'), null);
           }
           const content = await slide.innerText();
+          const semantic = await semanticText(slide);
           if (i === 1) {
-            assert.match(content, /h ≠ 0/);
+            assert.match(semantic, /h≠0/);
             assert.match(content, /Därefter låter vi h gå mot noll/);
           }
           if (i === 7) {
             assert(await slide.locator('.tangenter').isVisible());
-            assert.match(content, /0,5 ≤ x ≤ 1,5/);
+            assert.match(semantic, /0,5≤x≤1,5/);
           }
-          if (i === 8) assert.match(content, /0,6 · 4 = 2,4/);
-          if (i === 9) assert.match(content, /4 = 4/);
+          if (i === 8) assert.match(semantic, /0,6·4=2,4/);
+          if (i === 9) assert.match(semantic, /4=4/);
           if (i === 10) assert.deepEqual(await slide.locator('dd').allTextContents(), ['2234–2239','2240–2243','2244–2246']);
           const geometry = await page.evaluate(() => {
             const slide = document.querySelector('.slide:not([hidden])');
             const left = slide.getBoundingClientRect().left;
             const right = slide.getBoundingClientRect().right;
-            const elements = [...slide.querySelectorAll('.eq, .frac, dl')];
+            const elements = [...slide.querySelectorAll('.eq, .frac, dl, math')];
             return {
               doc: document.documentElement.scrollWidth,
               fits: elements.every(el => {
