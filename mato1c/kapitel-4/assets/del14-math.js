@@ -16,7 +16,8 @@ function make(s){
   if(/^[₀₁₂₃₄₅₆₇₈₉]$/.test(p)){const n=r.lastElementChild;if(!n)throw Error('subscript');r.append(m('msub',n,mn(String('₀₁₂₃₄₅₆₇₈₉'.indexOf(p)))));continue}
   if(p==='²'){const n=r.lastElementChild;if(!n)throw Error('power');r.append(m('msup',n,mn('2')));continue}
   if(/^\d/.test(p))r.append(mn(p));
-  else if(/^(sin|cos|tan|cm|m)$/.test(p))r.append(roman(p));
+  else if(/^(cm|m)$/.test(p)&&r.lastElementChild?.localName==='mn'){const gap=m('mspace');gap.setAttribute('width','.25em');r.append(gap,roman(p));}
+  else if(/^(sin|cos|tan|cm)$/.test(p))r.append(roman(p));
   else if(/^[a-zA-Z]$/.test(p))r.append(mi(p));
   else r.append(mo(p==='-'?'−':p));
  }
