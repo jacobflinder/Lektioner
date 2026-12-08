@@ -98,13 +98,15 @@ function fitEquations(){
   const available=Math.min(contentWidth(host),card?contentWidth(card):Infinity);
   if(available<80)continue;
   const measure=()=>{const r=[...math.querySelectorAll('mi,mn,mo,mtext,mfrac,msqrt,msup,msub,mover,msubsup')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);return r.length?Math.max(...r.map(b=>b.right))-Math.min(...r.map(b=>b.left)):math.getBoundingClientRect().width};
-  if(measure()<=available-4&&host.scrollWidth<=host.clientWidth+2)continue;
+  const splitPolarExit=innerWidth<=600&&math.getAttribute('aria-label')==="z₁/z₂ = (3/2)(cos(−60°) + i sin(−60°))";
+  if(!splitPolarExit&&measure()<=available-4&&host.scrollWidth<=host.clientWidth+2)continue;
   const root=math.children.length===1&&math.firstElementChild.localName==='mrow'?math.firstElementChild:null;
   if(root&&root.children.length>=4){
    const nodes=[...root.children],breaks=[];let depth=0,absolute=false;
    for(let i=0;i<nodes.length;i++){const n=nodes[i],t=n.textContent;if(n.localName!=='mo')continue;if('([{'.includes(t)&&t.length===1)depth++;if(')]}'.includes(t)&&t.length===1)depth--;if(t==='|')absolute=!absolute;if(depth===0&&!absolute&&i>0&&['=','≈','+','−','⇒','⇔'].includes(t))breaks.push(i)}
    if(breaks.length){
     const widths=nodes.map(n=>n.getBoundingClientRect().width+1);let start=0,groups=[];
+    if(splitPolarExit){const equal=breaks.find(i=>nodes[i].textContent==='=');if(equal){groups=[nodes.slice(0,equal),nodes.slice(equal)];start=nodes.length}}
     while(start<nodes.length){let end=start,total=0,last=-1;while(end<nodes.length){if(end>start&&breaks.includes(end))last=end;if(total+widths[end]>available-10&&end>start)break;total+=widths[end++]}if(end===nodes.length){groups.push(nodes.slice(start));break}if(last>start){groups.push(nodes.slice(start,last));start=last}else{groups=[];break}}
     if(groups.length>1){
      const oldText=math.textContent,create=(tag,...children)=>{const e=document.createElementNS(NS,tag);e.append(...children);return e};
