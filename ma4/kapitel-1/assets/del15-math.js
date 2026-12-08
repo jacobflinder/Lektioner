@@ -58,7 +58,7 @@ function patch(){
   }
  }
 }
-const style=document.createElement('style');style.textContent='.del15-inline{display:inline-block;font-size:max(1em,18px);vertical-align:baseline;max-width:100%}';document.head.append(style);
+const style=document.createElement('style');style.textContent='.del15-inline{display:inline math;font-size:max(1em,18px);vertical-align:baseline;max-width:100%}';document.head.append(style);
 let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;patch()})}};
 patch();
 new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg')))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true});
