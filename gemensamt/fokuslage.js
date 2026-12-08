@@ -29,8 +29,9 @@
   const ma4chapter3=root.dataset.focusPedagogical==='ma4-kap3';
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
-  const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1';
-  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status':reveal;
+  const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
+  const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
+  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{

@@ -1,0 +1,19 @@
+# Del 20 – Ma5 kapitel 2: MathML och fokus
+
+Baslinje `c42aa9b2b0667cb2cff32f08b42cf3f9a05b40eb` (samordnad del 19, ännu inte mergad). 13 lektionssidor, 118 bilder. Uttryck jämförs mot befintlig tidigare lektionsversion, inte ny originalproduktion enligt avgränsningen i 22-delarsjournalen. Exakta källändringar i [ändringsjournal](mathml-del-20-andringar.json). 42 statiska notationsträffar konverterade. Samma befintliga lektionsmotor, målvärden, matematiska metoder, bokuppgifter och dolda facit. Fokus integrerat för kapitel 2 via gemensam Ma5-adapter, utan ändring av del 19:s adapterbeteende. Alla modeller och dynamiska textvärden, SVG/HTML-figurer, resterande notation, full testmatris och manuell bildgranskning återstår. Ej slutgodkänd, ej publicerad. Lärarbeslut: del 22 lämnas helt orörd, ingen merge innan separat publiceringsuppdrag.
+
+| Lektion | Bilder | Konverteringar |
+|---|---:|---:|
+| ma5/kapitel-2/bevis/direkta/index.html | 8 | 0 |
+| ma5/kapitel-2/bevis/indirekta/index.html | 9 | 2 |
+| ma5/kapitel-2/bevis/induktion/exempel/index.html | 6 | 0 |
+| ma5/kapitel-2/bevis/induktion/index.html | 9 | 27 |
+| ma5/kapitel-2/delbarhet-och-primtal/index.html | 9 | 1 |
+| ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html | 9 | 1 |
+| ma5/kapitel-2/kongruens-och-modulorakning/index.html | 12 | 0 |
+| ma5/kapitel-2/talfoljder/aritmetiska/index.html | 8 | 2 |
+| ma5/kapitel-2/talfoljder/geometriska/index.html | 11 | 1 |
+| ma5/kapitel-2/talfoljder/inledning/index.html | 11 | 2 |
+| ma5/kapitel-2/talfoljder/rekursionsformler/index.html | 9 | 6 |
+| ma5/kapitel-2/talfoljder/tillampningar/index.html | 8 | 0 |
+| ma5/kapitel-2/talsystem-med-olika-baser/index.html | 9 | 0 |
