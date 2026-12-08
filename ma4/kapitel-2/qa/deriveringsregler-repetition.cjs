@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const { semanticText } = require('./verify-lesson.cjs');
 
 const origin = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const evidence = process.env.MA4_DERIVATA_EVIDENCE || '/tmp/ma4-deriveringsregler-qa';
@@ -151,11 +152,11 @@ async function main() {
           const status = slide.locator('.practice-status');
           await select.selectOption({ value: wrong });
           if (w === 390) await check.tap(); else await check.click();
-          assert.match(await status.innerText(), hint);
+          assert.match(await semanticText(status), hint);
           await select.selectOption({ value: right });
           assert.equal(await select.inputValue(), right);
           await check.press('Enter');
-          assert.match(await status.innerText(), correct);
+          assert.match(await semanticText(status), correct);
         }
         await page.evaluate(() => window.scrollTo(0, 0));
         await checkLayout(slide, w, h);
