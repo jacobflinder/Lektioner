@@ -1,0 +1,51 @@
+name: Del 17 – independent final WebKit and Desmos verification
+on:
+  push:
+    branches: [qa/del17-final-verification]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: webkit
+            width: 768
+          - browser: webkit
+            width: 1920
+          - browser: chromium
+            width: desmos
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git diff --exit-code 7a591dea50bdbb43de5ab17f64f9b2920ddfc327 -- ma4 gemensamt .github/qa/del17.cjs granskning
+          git worktree add --detach /tmp/before d913b59844bae049e16e98f693a5aec9ab364758
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          if [ "$QA_WIDTH" = desmos ]; then
+            MA4_QA_LIVE_DESMOS=true node ma4/kapitel-3/qa/arean-mellan-tva-kurvor.cjs
+          else
+            node .github/qa/del17.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del17-independent-${{ matrix.browser }}-${{ matrix.width }}
+          path: |
+            mato1c-qa-screenshots/del17/
+            /tmp/ma4-arean-mellan-tva-kurvor-qa/
+          retention-days: 14
