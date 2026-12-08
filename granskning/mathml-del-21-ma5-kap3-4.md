@@ -14,3 +14,6 @@ Baslinje `444d8faef261de2f2d02cc02a4f61fc3fca08fd1` (samordnad del 20, ännu ej 
 | ma5/kapitel-4/inhomogena-forsta-ordningen/index.html | 9 | 2 |
 | ma5/kapitel-4/primitiva-funktioner/index.html | 9 | 6 |
 | ma5/kapitel-4/verifiering/index.html | 9 | 4 |
+
+## Ny före/efter-verifiering
+8 webbläsarkonfigurationer, exakt källjournal, semantisk text och modellgeometri, separat fokus AV/PÅ/visa alla, 5/20/100 % och oförändrad layout/bakgrund. Öppnar och stänger alla originalfacit. Samtliga reglage min/mitt/max och reset i derivata- och differentialekvationsmodeller, oberoende kontroll av sekantlutning, startvärden och 5 grafpunkter i alla sju differentialekvationsmodeller. Befintliga kapitelregressioner kvarstår. Ingen färdigstatus före verifiering.
