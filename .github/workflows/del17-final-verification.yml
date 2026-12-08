@@ -21,10 +21,16 @@ jobs:
         with:
           fetch-depth: 0
       - run: |
+          cd "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --show-toplevel
           git diff --exit-code 7a591dea50bdbb43de5ab17f64f9b2920ddfc327 -- ma4 gemensamt .github/qa/del17.cjs granskning
           git worktree add --detach /tmp/before d913b59844bae049e16e98f693a5aec9ab364758
-      - run: npm install --no-save --fetch-retries=2 --fetch-timeout=90000 playwright@1.56.1
       - run: |
+          cd "$GITHUB_WORKSPACE"
+          npm install --no-save --fetch-retries=2 --fetch-timeout=90000 playwright@1.56.1
+      - run: |
+          cd "$GITHUB_WORKSPACE"
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
           python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
           for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
