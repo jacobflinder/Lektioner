@@ -40,6 +40,7 @@ slug==='sannolikhetsfordelning'&&i===2?['μ = 50 g','σ = 5 g']:
 slug==='rotationsvolymer'&&i===1?['x₀ = 1','x₀ = 2','f(x₀)','A(x₀) · Δx']:
 slug==='integralberakningar'&&i===4?['f(0)','f(1)','f(2)']:
 slug==='area-under-x-axeln'&&i===3?['I(b)']:
+slug==='area-under-x-axeln'&&i===4?['b > 2','b − 2']:
 slug==='integraler-och-storheter'&&i===5?['N · m']:
 slug==='sannolikhetsfordelning'&&i===5?['1 − F(x)','μ']:[];
 for(const expr of known)assert.ok(await p.locator('.slide:not([hidden]) math').evaluateAll((es,f)=>es.some(e=>e.getAttribute('aria-label')===f),expr),label+' known expression '+expr);
