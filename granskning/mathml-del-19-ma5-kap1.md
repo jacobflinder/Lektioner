@@ -39,3 +39,6 @@ Renderad inventering i 48139617603 (8/8 godkända) visar kvarvarande statiska ut
 
 ## Verifierad Ma5-version och uppdaterad integration
 83da1d2: samtliga åtta matrisjobb 48145675400 samt samtliga tre Ma5-regressioner 48145675356, 48145675424 och 48145675590 godkända. Alla tio Ma5 HTML-filer, fokusmotor, källjournal och testsele är byteidentiska när 18 senare rättningar i del 18 integreras från 41fd0a5. Inga överlappande filer i de två ändringsmängderna mot d5753c0. Del 19 är ännu inte publicerad; inväntar verifierad del 18 och visuell slutkontroll.
+
+## Samordnad slutkontroll
+Del 18:s två senare, avgränsade CSS-rättningar och dess journal är integrerade byteidentiskt från 922bf65. Ingen Ma5-elevfil, fokusmotor eller Ma5-test ändrad. Publiceringsordning oförändrad.
