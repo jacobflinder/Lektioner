@@ -20,3 +20,6 @@ Baslinje `c42aa9b2b0667cb2cff32f08b42cf3f9a05b40eb` (samordnad del 19, ännu int
 
 ## Ny före/efter-verifiering
 8 webbläsarkonfigurationer, exakt källjournal, semantisk text och modellgeometri, separat fokus AV/PÅ/visa alla, 5/20/100 % och oförändrad layout/bakgrund. Alla öppningsbara svar; verkliga interaktioner med primtalsval, käpphästar, klocka, Hanoi (1/3/5 brickor), induktionskedja och talföljdernas visningssteg; oberoende numeriska kontrollvärden. Tester måste passera innan någon färdigstatus. Ny matris körs efter commit; befintliga kapitelregressioner kvarstår.
+
+## Dynamiska modeller och grafiskt fokus
+Befintliga modeller räknar och uppdaterar exakt som tidigare. Ny avgränsad MathML-adapter formaterar faktiska modellvärden från DOM efter deras ordinarie uppdatering: P(n) med oförändrade visat/återstår-symboler, käpphästarnas tider, klockans cykel, Hanoi-brickor och drag, följdtermer och delsummor. Matematisk etikett återger exakt källtext. Grafikmarkeringar i HTML-modeller ger fokus på själva figuren; interaktiva Hanoi-knappar förblir fullt synliga enligt kontrollkravet. Gemensam fokusadapter känner igen ny modellåterkoppling och separata figurer. Två äldre testskript läser samma originalnotation via semantisk hjälpare. Ingen ny elevberäkning, inga modellvärden eller facit ändrade. Ny QA och visuellt belägg krävs.
