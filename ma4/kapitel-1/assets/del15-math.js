@@ -96,8 +96,47 @@ function patch(){
   }
  }
 }
-const style=document.createElement('style');style.textContent='.del15-inline{display:inline math;font-size:max(1em,18px);vertical-align:baseline;max-width:100%}';document.head.append(style);
-let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;patch();figureLabels()})}};
+
+const wrapped=new WeakMap();
+function wrapLongRows(){
+ const narrow=innerWidth<=580;
+ for(const formula of document.querySelectorAll('.slide:not([hidden]) math[display="block"]')){
+  if(formula.closest('svg')||!formula.getClientRects().length)continue;
+  const prior=wrapped.get(formula);
+  if(prior){if(!narrow){formula.replaceChildren(prior);wrapped.delete(formula)}continue}
+  if(!narrow||formula.children.length!==1||formula.firstElementChild.localName!=='mrow')continue;
+  const original=formula.firstElementChild,nodes=[...original.children];
+  if(nodes.length<6)continue;
+  // Measure the actual mathematical row, not the CSS width of its grid.
+  const parent=formula.parentElement,pr=parent.getBoundingClientRect(),cs=getComputedStyle(parent);
+  const available=Math.min(pr.width-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0),innerWidth-58);
+  const natural=original.getBoundingClientRect().width;
+  if(natural<=available-4)continue;
+  const widths=nodes.map(n=>n.getBoundingClientRect().width+1);
+  const chunks=[];let start=0;
+  while(start<nodes.length){
+   let total=0,end=start,lastBreak=-1;
+   while(end<nodes.length){
+    const n=nodes[end];
+    if(end>start&&n.localName==='mo'&&/^[=+−]$/.test(n.textContent))lastBreak=end;
+    if(total+widths[end]>available-10&&end>start)break;
+    total+=widths[end++];
+   }
+   if(end===nodes.length){chunks.push(nodes.slice(start));break}
+   if(lastBreak>start)end=lastBreak;
+   else {chunks.length=0;break} // Never split within a factor or an application.
+   chunks.push(nodes.slice(start,end));start=end;
+  }
+  if(chunks.length<2)continue;
+  const table=m('mtable');table.setAttribute('columnalign','left');table.setAttribute('rowspacing','0.25em');table.setAttribute('displaystyle','true');
+  for(const chunk of chunks)table.append(m('mtr',m('mtd',row(...chunk.map(n=>n.cloneNode(true))))));
+  const outer=row(table);wrapped.set(formula,original);formula.replaceChildren(outer);
+ }
+}
+window.addEventListener('resize',()=>requestAnimationFrame(wrapLongRows));
+
+const style=document.createElement('style');style.textContent='.del15-inline{display:inline math;font-size:max(1em,18px);vertical-align:baseline;max-width:100%}';style.textContent+='\n@media(max-width:580px){html[data-focus-pedagogical="ma4-kap1"] .slide{grid-template-columns:minmax(0,1fr)}html[data-focus-pedagogical="ma4-kap1"] .slide :is(.math-givens,.math-steps,.answer-body,.work,.card,.task,details,.practice,.calculation-pair){min-width:0;max-width:100%}html[data-focus-pedagogical="ma4-kap1"] .slide :is(select,input){max-width:100%;min-width:0}html[data-focus-pedagogical="ma4-kap1"] .slide h1{overflow-wrap:anywhere}}';document.head.append(style);
+let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;patch();figureLabels();wrapLongRows()})}};
 patch();figureLabels();
 new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,details')||e.closest('svg')&&r.type==='childList'&&[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open','class']});
 })();
