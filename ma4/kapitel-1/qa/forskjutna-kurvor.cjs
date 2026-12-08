@@ -135,7 +135,8 @@ async function main() {
           assert.deepEqual(await names.locator('dt').allTextContents(), [
             'A – amplitudfaktor', 'k – vinkelfaktor', 'v – vinkeltillägg', 'B – höjdförskjutning'
           ]);
-          assert.equal(await slide.locator('math mn').count(), 0, 'Sambandsbilden ska föregå de numeriska exemplen');
+          assert.equal(await slide.locator('.math-givens math mn').count(), 0, 'Sambandsbilden ska föregå de numeriska exemplen');
+          assert.match(await semanticText(slide), /360°\/k/, 'Den ursprungliga periodregeln hör till teoribilden, inte numeriskt exempel');
           const finalEquation = await equations.last().boundingBox();
           const definition = await names.boundingBox();
           const question = await slide.locator('.task').boundingBox();
@@ -145,7 +146,7 @@ async function main() {
         if (id === 'vertikal') {
           const example = await slide.locator(':scope > .math-givens math').textContent();
           assert.equal(example.replace(/\s|\u2061/g, ''), 'y=cosx−2');
-          assert.match(await slide.innerText(), /B = −2/);
+          assert.match(await semanticText(slide), /B = −2/);
         }
         if (id === 'aktivitet') {
           await verifyActivity(slide);
