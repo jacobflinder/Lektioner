@@ -67,8 +67,11 @@ function check(v,message){assert.ok(v,message);checks++}
   await recap.locator('summary').focus();
   await page.keyboard.press('Enter');
   check(await recap.evaluate(n=>n.open),'native detail opens from keyboard');
-  const formulas=recap.locator('.v23-recap-item math');
-  check(await formulas.count()===2,'two relevant semantic MathML formulas, plus two methods');
+  const formulas=recap.locator('.v23-recap-item .v23-math-wrap > math');
+  check(await formulas.count()===2,'two original block formulas, independently of newly converted inline notation');
+  check(await recap.locator('.v23-recap-item').count()===4,'two relevant semantic MathML formulas, plus two methods');
+  check(await recap.locator('.v23-recap-item').nth(2).innerText().then(s=>s.includes('Härled från en')&&s.includes('halverad liksidig triangel')),'exact-value derivation method retained');
+  check(await recap.locator('.v23-recap-item').nth(3).innerText().then(s=>s.includes('Referensvinkeln')&&s.includes('tecknen')),'quadrant and reference-angle method retained');
   // A green DOM or visible-box test is insufficient: inspect actual MathML glyph baselines.
   const mathLayout=await formulas.evaluateAll(eqs=>{
     const first=[...eqs[0].querySelectorAll('mi')].filter(el=>['P','cos','sin'].includes(el.textContent.trim()));
