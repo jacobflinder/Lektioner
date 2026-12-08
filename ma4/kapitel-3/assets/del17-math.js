@@ -65,18 +65,20 @@ function unit(u){
 }
 function make(raw,kind='inline'){
  const n=el('math');n.setAttribute('display',kind);n.setAttribute('aria-label',raw);n.setAttribute('data-del17-added','');
+ if(raw==='N · m'){n.append(row(roman('N'),mo('·'),roman('m')));return n}
+ if(raw==='50 %'){n.append(row(mn('50'),space(),mo('%')));return n}
  if(raw==='37–47 g'){n.append(row(mn('37'),mo('–'),mn('47'),space(),unit('g')));return n}
  if(raw==='e upphöjt till ln x = x'){n.append(row(up(mi('e'),row(roman('ln'),mi('x'))),mo('='),mi('x')));return n}
  if(raw==='a = e upphöjt till ln a'){n.append(row(mi('a'),mo('='),up(mi('e'),row(roman('ln'),mi('a')))));return n}
  const axis=raw.match(/^([A-Za-z][′″]?(?:\([A-Za-z]\))?) \(([^)]+)\)$/);
- if(axis&&units.has(axis[2])){n.append(row(...parse(axis[1]),space(),mo('('),unit(axis[2]),mo(')')));return n}
+ if(axis&&units.has(axis[2])){n.append(row(...parse(axis[1]),space(),mo('('),(axis[2].includes('/')?row(roman(axis[2].split('/')[0]),mo('/'),roman(axis[2].split('/')[1])):unit(axis[2])),mo(')')));return n}
  const measurement=raw.match(/^(.*?)\s+([A-Za-zåäöÅÄÖ²³/]+)$/);
  if(measurement&&units.has(measurement[2])&&measurement[1]){n.append(row(...parse(measurement[1]),space(),unit(measurement[2])));return n}
  if(units.has(raw)&&raw.length>1){n.append(unit(raw));return n}
  if(/^[−+]$/.test(raw)){n.append(mo(raw));return n}
  n.append(row(...parse(raw)));return n
 }
-const approved=["C = 0","x = 1","C = 2","P = (1; 2)","n ≠ −1","6x²","6x³","2x³","f(x)=xⁿ","k ≠ 0","a > 0","a ≠ 1","1/x","x > 0","ln x","ln |x|","2x⁻²","2 ln x","u = 2x","x = 0","3 + C = 4","3/2 + C = 4","C = 4","F(0) = 3/2 + 5/2 = 4","F′","6/3 = 2","2/x","e⁰ = 1","f(x) ≥ 0","F′ = f","x = 3","F(x) = 2x² + x","F(x) = x² + x","F(x) = x² + 1","x = 2","ln 1 = 0","ln 1","b = 2","b = 4","2π/3","π/2","√3","4 − √3","x² − x + 1","x² + x + 1","x² + 1","C = −4","f(x) = g(x)","64/3","7 + 2,5 = 9,5 liter","t = 1 s","t = 4 s","t = 2 s","N′(t)","t = 1","t = 4","0 ≤ x ≤ 4","μ = 50 g","σ = 5 g","μ = 40 g","37–47 g","x ≥ 0","e^(−x/5)","−e^(−x/5)","(1/5)e^(−x/5)","x = 6","x₀ = 1","x₀ = 2","π(3 − x)²","π(3 − x)","2π(3 − x)","9π","9 − x⁴/9","9 − 2x² + x⁴/9","3 − x²/3","27π/2","4π","8π","16π","y = 1","y = 4","15π/2","−2x²","y = 0","y = 3","f + C","g + C","x+h","A(x)","ΔA","A₁","A₂","R = 3","r = 1","t (s)","r (l/s)","v (m/s)","P (W)","s (m)","F (N)","t (år)","N′ (individer/år)","f(x)","F(x)","g(x)","π","C = −2"];
+const approved=["C = 0","x = 1","C = 2","P = (1; 2)","n ≠ −1","6x²","6x³","2x³","f(x)=xⁿ","k ≠ 0","a > 0","a ≠ 1","1/x","x > 0","ln x","ln |x|","2x⁻²","2 ln x","u = 2x","x = 0","3 + C = 4","3/2 + C = 4","C = 4","F(0) = 3/2 + 5/2 = 4","F′","6/3 = 2","2/x","e⁰ = 1","f(x) ≥ 0","F′ = f","x = 3","F(x) = 2x² + x","F(x) = x² + x","F(x) = x² + 1","x = 2","ln 1 = 0","ln 1","b = 2","b = 4","2π/3","π/2","√3","4 − √3","x² − x + 1","x² + x + 1","x² + 1","C = −4","f(x) = g(x)","64/3","7 + 2,5 = 9,5 liter","t = 1 s","t = 4 s","t = 2 s","N′(t)","t = 1","t = 4","0 ≤ x ≤ 4","μ = 50 g","σ = 5 g","μ = 40 g","37–47 g","x ≥ 0","e^(−x/5)","−e^(−x/5)","(1/5)e^(−x/5)","x = 6","x₀ = 1","x₀ = 2","π(3 − x)²","π(3 − x)","2π(3 − x)","9π","9 − x⁴/9","9 − 2x² + x⁴/9","3 − x²/3","27π/2","4π","8π","16π","y = 1","y = 4","15π/2","−2x²","y = 0","y = 3","f + C","g + C","x+h","A(x)","ΔA","A₁","A₂","R = 3","r = 1","t (s)","r (l/s)","v (m/s)","P (W)","s (m)","F (N)","t (år)","N′ (individer/år)","f(x)","F(x)","g(x)","π","C = −2","2x","4x","2u","3/2","f(0)","f(1)","f(2)","F(1)","F(2)","14/3 ≈ 4,667","a < b","2x + 1","1/2","I(b)","20/3","r(t)","s(t)","N · m","μ","σ","1 − F(x)","1/3","50 %","f(x₀)","A(x₀) · Δx","Δx","Δy","kx","−1"];
 const escape=s=>s.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&');
 const explicit=approved.sort((a,b)=>b.length-a.length).map(escape).join('|');
 const numeral='[−-]?\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:,\\d+)?';

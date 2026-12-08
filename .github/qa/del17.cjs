@@ -35,7 +35,11 @@ slug==='integralberakningar'&&i===0?['f(x) ≥ 0']:
 slug==='area-under-x-axeln'&&i===1?['x = 1','x = 3']:
 slug==='arean-mellan-tva-kurvor'&&i===1?['x = 0','x = 2']:
 slug==='sannolikhetsfordelning'&&i===2?['μ = 50 g','σ = 5 g']:
-slug==='rotationsvolymer'&&i===1?['x₀ = 1','x₀ = 2']:[];
+slug==='rotationsvolymer'&&i===1?['x₀ = 1','x₀ = 2','f(x₀)','A(x₀) · Δx']:
+slug==='integralberakningar'&&i===4?['f(0)','f(1)','f(2)']:
+slug==='area-under-x-axeln'&&i===3?['I(b)']:
+slug==='integraler-och-storheter'&&i===5?['N · m']:
+slug==='sannolikhetsfordelning'&&i===5?['1 − F(x)','μ']:[];
 for(const expr of known)assert.ok(await p.locator('.slide:not([hidden]) math').evaluateAll((es,f)=>es.some(e=>e.getAttribute('aria-label')===f),expr),label+' known expression '+expr);
 raw.push({slide:i+1,svg:s.raw,text:s.rawText});same(await snapshot(a),s,label+' off');if(width===390||width===1920){await p.screenshot({path:out+'/'+slug+'-'+(i+1)+'-off.png',fullPage:true,animations:'disabled'});await a.screenshot({path:out+'/'+slug+'-'+(i+1)+'-before.png',fullPage:true,animations:'disabled'});}
 await panel(p,'pf-toggle');await panel(p,'pf-default');s=await snapshot(p);check(s,label+' dim');assert.ok(s.blocks.length,label+' no blocks');assert.ok(s.blocks.every(b=>b.active==='false'),label+' initial dim');

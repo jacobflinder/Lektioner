@@ -4,3 +4,6 @@ Baslinje `d913b59844bae049e16e98f693a5aec9ab364758`. Samtliga sju befintliga lek
 
 ## Publiceringsgrind
 STOPP: råtextinventering, hela testmatrisen (Chromium/WebKit i 390/768/1280/1920), full ordinarie kapitelregression, visuell före/efter-granskning och publiceringskontroll krävs. Lärarbeslut: del 16 inklusive rättning #471 måste vara fullständigt verifierad före publicering av del 17. Fysisk Spotlight 2 provas separat. Ingen schemalagd bevakning. Detta är inte slutgodkännande.
+
+## Första bildgranskning och restinventering
+Ordinarie kapitel-QA 48068801861: 28/28 godkända; del 16-regression 48068801880 och repetitions-QA 48068801858 gröna. Kontaktkartor av artefakt 16171935909 granskades delvis i 390 och 1920. Fördjupad råtextinventering med funktionsargument, bråk, multiplikation och grekiska symboler visade kvarvarande inline-uttryck (I(b), f(0), F(2), 1 − F(x), N · m, μ, σ, Δx, Δy m.fl.). Exakta uttryck kompletteras i den lokala konverteringen, N · m med upprätta enheter; SVG-axelenheterna använder MathML med snedstreck i stället för staplat bråk så att ursprunglig axelrubrik ryms och enheten behåller läsbar storlek. Inga elevvärden, formler eller ursprungliga HTML-texter ändras. Nya explicita uttrycksassertioner. Ny full QA och återstående visuella kontroller krävs; draft kvar.
