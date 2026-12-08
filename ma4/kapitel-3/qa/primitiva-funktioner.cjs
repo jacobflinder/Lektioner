@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('../../kapitel-2/qa/verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('../../kapitel-2/qa/verify-lesson.cjs');
 
 function near(x, y, tolerance = .025) {
   assert.ok(Math.abs(x - y) <= tolerance, `${x} ≠ ${y}`);
@@ -30,7 +30,7 @@ async function verifyFamily(slide) {
     assert.equal(await slide.locator('#punkt-varde').textContent(), String(shownHeight));
     const substitution = await slide.locator('.aktuell math').first().textContent();
     assert.equal(substitution.replace(/\s/g, ''), `F(1)=2·12+(${shownC})=${shownHeight}`);
-    assert.match(await status.innerText(), new RegExp(`\\(1; ${shownHeight}\\).*lutning är 4`));
+    assert.match(await semanticText(status), new RegExp(`\\(1; ${shownHeight}\\).*lutning är 4`));
     const svg = slide.locator('.modell-lage svg:visible');
     assert.equal(await svg.count(), 1);
     const yScale = 196 / 11;
@@ -53,7 +53,7 @@ async function verifyFamily(slide) {
   await page.locator('#jump').selectOption('start');
   await page.locator('#jump').selectOption('konstanten');
   assert.equal(await select.inputValue(), '0');
-  assert.match(await status.innerText(), /P = \(1; 2\)/);
+  assert.match(await semanticText(status), /P = \(1; 2\)/);
 }
 
 verifyLesson({
