@@ -1,0 +1,442 @@
+[
+  {
+    "path": "ma5/kapitel-3/implicit-derivering/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap3\">"
+      },
+      {
+        "start": 456,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 9376,
+        "before": "2,0 dl/min = 0,20 dm³/min = 200 cm³/min",
+        "after": "<math data-del21-notation=\"\" aria-label=\"2,0 dl/min = 0,20 dm³/min = 200 cm³/min\" display=\"inline\"><mrow><mn>2,0</mn><mi mathvariant=\"normal\">dl</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi><mo>=</mo><mn>0,20</mn><msup><mi mathvariant=\"normal\">dm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi><mo>=</mo><mn>200</mn><msup><mi mathvariant=\"normal\">cm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
+      },
+      {
+        "start": 9440,
+        "before": "3,2 cm/min",
+        "after": "<math data-del21-notation=\"\" aria-label=\"3,2 cm/min\" display=\"inline\"><mrow><mn>3,2</mn><mi mathvariant=\"normal\">cm</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
+      },
+      {
+        "start": 12053,
+        "before": "cm²/s",
+        "after": "<math data-del21-notation=\"\" aria-label=\"cm²/s\" display=\"inline\"><mrow><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup><mo>/</mo><mi mathvariant=\"normal\">s</mi></mrow></math>"
+      }
+    ],
+    "notation": 3,
+    "found": {
+      "2,0 dl/min = 0,20 dm³/min = 200 cm³/min": 1,
+      "3,2 cm/min": 1,
+      "cm²/s": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-3/partiell-integration/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap3\">"
+      },
+      {
+        "start": 457,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 4681,
+        "before": "g(x) = sin x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"g(x) = sin x\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math>"
+      },
+      {
+        "start": 5987,
+        "before": "g(x) = x",
+        "after": "<math data-del21-notation=\"\" aria-label=\"g(x) = x\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>"
+      }
+    ],
+    "notation": 2,
+    "found": {
+      "g(x) = sin x": 1,
+      "g(x) = x": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-3/repetition/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap3\">"
+      },
+      {
+        "start": 460,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 10198,
+        "before": "g(x) ≠ 0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"g(x) ≠ 0\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></mrow></math>"
+      }
+    ],
+    "notation": 1,
+    "found": {
+      "g(x) ≠ 0": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-3/substitution/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap3\">"
+      },
+      {
+        "start": 465,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 13411,
+        "before": "x = 0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 13421,
+        "before": "x = 1",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x = 1\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      }
+    ],
+    "notation": 2,
+    "found": {
+      "x = 0": 1,
+      "x = 1": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+    "slides": 10,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 445,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 5706,
+        "before": "r₀",
+        "after": "<math data-del21-notation=\"\" aria-label=\"r₀\" display=\"inline\"><mrow><msub><mi>r</mi><mn>0</mn></msub></mrow></math>"
+      },
+      {
+        "start": 14646,
+        "before": "x = 0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 14668,
+        "before": "y = −3",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y = −3\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 16799,
+        "before": "x = 0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 17279,
+        "before": "x=0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x=0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 22539,
+        "before": "y=2",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y=2\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 22547,
+        "before": "x=0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"x=0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      }
+    ],
+    "notation": 7,
+    "found": {
+      "r₀": 1,
+      "x = 0": 2,
+      "y = −3": 1,
+      "x=0": 2,
+      "y=2": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+    "slides": 8,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 442,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 3548,
+        "before": "y(0)=4",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y(0)=4\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 5129,
+        "before": "C = 1",
+        "after": "<math data-del21-notation=\"\" aria-label=\"C = 1\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 5778,
+        "before": "37 °C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"37 °C\" display=\"inline\"><mrow><mn>37</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 5819,
+        "before": "25 °C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"25 °C\" display=\"inline\"><mrow><mn>25</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 7576,
+        "before": "y = 25 °C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y = 25 °C\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mn>25</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 10373,
+        "before": "25 °C",
+        "after": "<math data-del21-notation=\"\" aria-label=\"25 °C\" display=\"inline\"><mrow><mn>25</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      },
+      {
+        "start": 10998,
+        "before": "y(0)=5",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y(0)=5\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 13333,
+        "before": "y(0)=6",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y(0)=6\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math>"
+      }
+    ],
+    "notation": 8,
+    "found": {
+      "y(0)=4": 1,
+      "C = 1": 1,
+      "37 °C": 1,
+      "25 °C": 2,
+      "y = 25 °C": 1,
+      "y(0)=5": 1,
+      "y(0)=6": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 451,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2209,
+        "before": "yₚ",
+        "after": "<math data-del21-notation=\"\" aria-label=\"yₚ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>p</mi></msub></mrow></math>"
+      },
+      {
+        "start": 2282,
+        "before": "yₕ",
+        "after": "<math data-del21-notation=\"\" aria-label=\"yₕ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>h</mi></msub></mrow></math>"
+      },
+      {
+        "start": 6078,
+        "before": "−2",
+        "after": "<math data-del21-notation=\"\" aria-label=\"−2\" display=\"inline\"><mrow><mo>−</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 7859,
+        "before": "yₕ",
+        "after": "<math data-del21-notation=\"\" aria-label=\"yₕ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>h</mi></msub></mrow></math>"
+      },
+      {
+        "start": 7866,
+        "before": "yₚ",
+        "after": "<math data-del21-notation=\"\" aria-label=\"yₚ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>p</mi></msub></mrow></math>"
+      },
+      {
+        "start": 7870,
+        "before": "D = 1",
+        "after": "<math data-del21-notation=\"\" aria-label=\"D = 1\" display=\"inline\"><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 13362,
+        "before": "r = −1",
+        "after": "<math data-del21-notation=\"\" aria-label=\"r = −1\" display=\"inline\"><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 13375,
+        "before": "−2",
+        "after": "<math data-del21-notation=\"\" aria-label=\"−2\" display=\"inline\"><mrow><mo>−</mo><mn>2</mn></mrow></math>"
+      }
+    ],
+    "notation": 8,
+    "found": {
+      "yₚ": 2,
+      "yₕ": 2,
+      "−2": 2,
+      "D = 1": 1,
+      "r = −1": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 452,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 1833,
+        "before": "y = yₕ + yₚ",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y = yₕ + yₚ\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mi>h</mi></msub><mo>+</mo><msub><mi>y</mi><mi>p</mi></msub></mrow></math>"
+      },
+      {
+        "start": 8470,
+        "before": "a = 3",
+        "after": "<math data-del21-notation=\"\" aria-label=\"a = 3\" display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      }
+    ],
+    "notation": 2,
+    "found": {
+      "y = yₕ + yₚ": 1,
+      "a = 3": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 455,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2568,
+        "before": "y(0)=a",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y(0)=a\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>a</mi></mrow></math>"
+      },
+      {
+        "start": 6787,
+        "before": "C = −2",
+        "after": "<math data-del21-notation=\"\" aria-label=\"C = −2\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 6798,
+        "before": "C = 2",
+        "after": "<math data-del21-notation=\"\" aria-label=\"C = 2\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 8850,
+        "before": "s(t)",
+        "after": "<math data-del21-notation=\"\" aria-label=\"s(t)\" display=\"inline\"><mrow><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math>"
+      },
+      {
+        "start": 8858,
+        "before": "s(0)=0",
+        "after": "<math data-del21-notation=\"\" aria-label=\"s(0)=0\" display=\"inline\"><mrow><mi>s</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>"
+      },
+      {
+        "start": 11897,
+        "before": "y(0)=3",
+        "after": "<math data-del21-notation=\"\" aria-label=\"y(0)=3\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>3</mn></mrow></math>"
+      }
+    ],
+    "notation": 6,
+    "found": {
+      "y(0)=a": 1,
+      "C = −2": 1,
+      "C = 2": 1,
+      "s(t)": 1,
+      "s(0)=0": 1,
+      "y(0)=3": 1
+    }
+  },
+  {
+    "path": "ma5/kapitel-4/verifiering/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 15,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma5-kap4\">"
+      },
+      {
+        "start": 433,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 1506,
+        "before": "VL = HL",
+        "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      },
+      {
+        "start": 4048,
+        "before": "VL = HL",
+        "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      },
+      {
+        "start": 11007,
+        "before": "k = 3",
+        "after": "<math data-del21-notation=\"\" aria-label=\"k = 3\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 11452,
+        "before": "VL = HL",
+        "after": "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      }
+    ],
+    "notation": 4,
+    "found": {
+      "VL = HL": 3,
+      "k = 3": 1
+    }
+  }
+]
