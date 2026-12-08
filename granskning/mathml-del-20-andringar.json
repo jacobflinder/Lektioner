@@ -12,9 +12,39 @@
         "start": 454,
         "before": "",
         "after": "  <link rel=\"stylesheet\" href=\"../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2100,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 2170,
+        "before": "Q",
+        "after": "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 3236,
+        "before": "ℤ",
+        "after": "<math data-del20-notation=\"\" aria-label=\"ℤ\" display=\"inline\"><mrow><mi>ℤ</mi></mrow></math>"
+      },
+      {
+        "start": 3390,
+        "before": "−6",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−6\" display=\"inline\"><mrow><mo>−</mo><mn>6</mn></mrow></math>"
+      },
+      {
+        "start": 3397,
+        "before": "−3",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−3\" display=\"inline\"><mrow><mo>−</mo><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 9803,
+        "before": "2m",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2m\" display=\"inline\"><mrow><mn>2</mn><mi>m</mi></mrow></math>"
       }
     ],
-    "notation": 0,
+    "notation": 6,
     "found": {}
   },
   {
@@ -32,6 +62,86 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 2673,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 2692,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 3098,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 3124,
+        "before": "Q",
+        "after": "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 3170,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 3176,
+        "before": "¬P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"¬P\" display=\"inline\"><mrow><mo>¬</mo><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 4255,
+        "before": "¬Q",
+        "after": "<math data-del20-notation=\"\" aria-label=\"¬Q\" display=\"inline\"><mrow><mo>¬</mo><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 4452,
+        "before": "¬P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"¬P\" display=\"inline\"><mrow><mo>¬</mo><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 5097,
+        "before": "<section class=\"slide\" id=\"udda\" aria-labelledby=\"udda-title\">",
+        "after": "<section class=\"slide\" id=\"udda\" aria-labelledby=\"udda-title\" data-menu-title=\"Exempel 2 – när 3n + 2 är udda\">"
+      },
+      {
+        "start": 5210,
+        "before": "3n + 2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 5281,
+        "before": "3n + 2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 5486,
+        "before": "P",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>"
+      },
+      {
+        "start": 5496,
+        "before": "3n + 2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 5532,
+        "before": "Q",
+        "after": "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>"
+      },
+      {
+        "start": 5858,
+        "before": "3n + 2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
+        "start": 6484,
+        "before": "3n + 2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>"
+      },
+      {
         "start": 11789,
         "before": "P ⇒ Q",
         "after": "<math data-del20-notation=\"\" aria-label=\"P ⇒ Q\" display=\"inline\"><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>"
@@ -42,7 +152,7 @@
         "after": "<math data-del20-notation=\"\" aria-label=\"¬Q ⇒ ¬P\" display=\"inline\"><mrow><mo>¬</mo><mi>Q</mi><mo>⇒</mo><mo>¬</mo><mi>P</mi></mrow></math>"
       }
     ],
-    "notation": 2,
+    "notation": 17,
     "found": {
       "P ⇒ Q": 1,
       "¬Q ⇒ ¬P": 1
@@ -61,9 +171,14 @@
         "start": 491,
         "before": "",
         "after": "  <link rel=\"stylesheet\" href=\"../../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 16868,
+        "before": "3k",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3k\" display=\"inline\"><mrow><mn>3</mn><mi>k</mi></mrow></math>"
       }
     ],
-    "notation": 0,
+    "notation": 1,
     "found": {}
   },
   {
@@ -84,6 +199,11 @@
         "start": 1217,
         "before": "a₀",
         "after": "<math data-del20-notation=\"\" aria-label=\"a₀\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>"
+      },
+      {
+        "start": 1374,
+        "before": "3, 8, 13 och 18",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3, 8, 13 och 18\" display=\"inline\"><mrow><mn>3</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>13</mn><mspace width=\".2em\"/><mtext>och</mtext><mn>18</mn></mrow></math>"
       },
       {
         "start": 1399,
@@ -119,6 +239,21 @@
         "start": 3484,
         "before": "P(0)",
         "after": "<math data-del20-notation=\"\" aria-label=\"P(0)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>"
+      },
+      {
+        "start": 3513,
+        "before": "P(1)",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P(1)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>"
+      },
+      {
+        "start": 3542,
+        "before": "P(2)",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P(2)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>"
+      },
+      {
+        "start": 3571,
+        "before": "P(3)",
+        "after": "<math data-del20-notation=\"\" aria-label=\"P(3)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow></math>"
       },
       {
         "start": 6883,
@@ -216,7 +351,7 @@
         "after": "<math data-del20-notation=\"\" aria-label=\"n ≥ 1\" display=\"inline\"><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>"
       }
     ],
-    "notation": 27,
+    "notation": 31,
     "found": {
       "a₀": 2,
       "aₙ = 3 + 5n": 1,
@@ -254,12 +389,52 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 2851,
+        "before": "{…, −2, −1, 0, 1, 2, …}",
+        "after": "<math data-del20-notation=\"\" aria-label=\"{…, −2, −1, 0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mo>…</mo><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>"
+      },
+      {
+        "start": 2976,
+        "before": "{1, 2, 3, …}",
+        "after": "<math data-del20-notation=\"\" aria-label=\"{1, 2, 3, …}\" display=\"inline\"><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>"
+      },
+      {
+        "start": 3078,
+        "before": "{0, 1, 2, …}",
+        "after": "<math data-del20-notation=\"\" aria-label=\"{0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>"
+      },
+      {
+        "start": 6383,
+        "before": "3",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3\" display=\"inline\"><mrow><mn>3</mn></mrow></math>"
+      },
+      {
+        "start": 6432,
+        "before": "×",
+        "after": "<math data-del20-notation=\"\" aria-label=\"×\" display=\"inline\"><mrow><mo>×</mo></mrow></math>"
+      },
+      {
+        "start": 6451,
+        "before": "5",
+        "after": "<math data-del20-notation=\"\" aria-label=\"5\" display=\"inline\"><mrow><mn>5</mn></mrow></math>"
+      },
+      {
+        "start": 6500,
+        "before": "=",
+        "after": "<math data-del20-notation=\"\" aria-label=\"=\" display=\"inline\"><mrow><mo>=</mo></mrow></math>"
+      },
+      {
+        "start": 6519,
+        "before": "15",
+        "after": "<math data-del20-notation=\"\" aria-label=\"15\" display=\"inline\"><mrow><mn>15</mn></mrow></math>"
+      },
+      {
         "start": 9933,
         "before": "1 + 0 + 7 = 8",
         "after": "<math data-del20-notation=\"\" aria-label=\"1 + 0 + 7 = 8\" display=\"inline\"><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>8</mn></mrow></math>"
       }
     ],
-    "notation": 1,
+    "notation": 9,
     "found": {
       "1 + 0 + 7 = 8": 1
     }
@@ -279,12 +454,77 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 9646,
+        "before": "90 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 9668,
+        "before": "80 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 9697,
+        "before": "60 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 9818,
+        "before": "90 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 9851,
+        "before": "80 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 9884,
+        "before": "60 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
         "start": 11373,
         "before": "720 s = 12 minuter",
         "after": "<math data-del20-notation=\"\" aria-label=\"720 s = 12 minuter\" display=\"inline\"><mrow><mn>720</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">s</mi><mo>=</mo><mn>12</mn><mspace width=\".2em\"/><mtext>minuter</mtext></mrow></math>"
+      },
+      {
+        "start": 11655,
+        "before": "60 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 12184,
+        "before": "90 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 12359,
+        "before": "80 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 12534,
+        "before": "60 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 13338,
+        "before": "60 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 13371,
+        "before": "720 s",
+        "after": "<math data-del20-notation=\"\" aria-label=\"720 s\" display=\"inline\"><mrow><mn>720</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>"
+      },
+      {
+        "start": 15432,
+        "before": "90 + 80 + 60",
+        "after": "<math data-del20-notation=\"\" aria-label=\"90 + 80 + 60\" display=\"inline\"><mrow><mn>90</mn><mo>+</mo><mn>80</mn><mo>+</mo><mn>60</mn></mrow></math>"
       }
     ],
-    "notation": 1,
+    "notation": 14,
     "found": {
       "720 s = 12 minuter": 1
     }
@@ -302,9 +542,29 @@
         "start": 592,
         "before": "",
         "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 9798,
+        "before": "−1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 12263,
+        "before": "<section class=\"slide\" id=\"exempel-4\" aria-labelledby=\"exempel-4-title\">",
+        "after": "<section class=\"slide\" id=\"exempel-4\" aria-labelledby=\"exempel-4-title\" data-menu-title=\"Exempel 4 · Använd −1 som representant\">"
+      },
+      {
+        "start": 12396,
+        "before": "−1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 12943,
+        "before": "−1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>"
       }
     ],
-    "notation": 0,
+    "notation": 3,
     "found": {}
   },
   {
@@ -322,6 +582,11 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 1264,
+        "before": "2, 5, 8, 11, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 5, 8, 11, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>11</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
         "start": 2438,
         "before": "a₁",
         "after": "<math data-del20-notation=\"\" aria-label=\"a₁\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>1</mn></mrow></msub></mrow></math>"
@@ -330,9 +595,24 @@
         "start": 2543,
         "before": "n−1",
         "after": "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 2624,
+        "before": "2, 5, 8, 11, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 5, 8, 11, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>11</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 5963,
+        "before": "1+2+…+100",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1+2+…+100\" display=\"inline\"><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>…</mo><mo>+</mo><mn>100</mn></mrow></math>"
+      },
+      {
+        "start": 12374,
+        "before": "10, 7, 4, 1, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"10, 7, 4, 1, …\" display=\"inline\"><mrow><mn>10</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo></mrow></math>"
       }
     ],
-    "notation": 2,
+    "notation": 6,
     "found": {
       "a₁": 1,
       "n−1": 1
@@ -353,12 +633,72 @@
         "after": "  <link rel=\"stylesheet\" href=\"../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
+        "start": 1264,
+        "before": "2, 4, 8, 16, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 4, 8, 16, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 1529,
+        "before": "×2: 4",
+        "after": "<math data-del20-notation=\"\" aria-label=\"×2: 4\" display=\"inline\"><mrow><mo>×</mo><mn>2</mn><mo>:</mo><mn>4</mn></mrow></math>"
+      },
+      {
+        "start": 1555,
+        "before": "×2: 8",
+        "after": "<math data-del20-notation=\"\" aria-label=\"×2: 8\" display=\"inline\"><mrow><mo>×</mo><mn>2</mn><mo>:</mo><mn>8</mn></mrow></math>"
+      },
+      {
+        "start": 1581,
+        "before": "×2: 16",
+        "after": "<math data-del20-notation=\"\" aria-label=\"×2: 16\" display=\"inline\"><mrow><mo>×</mo><mn>2</mn><mo>:</mo><mn>16</mn></mrow></math>"
+      },
+      {
+        "start": 1608,
+        "before": "×2: 32",
+        "after": "<math data-del20-notation=\"\" aria-label=\"×2: 32\" display=\"inline\"><mrow><mo>×</mo><mn>2</mn><mo>:</mo><mn>32</mn></mrow></math>"
+      },
+      {
+        "start": 7267,
+        "before": "0 < k < 1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"0 &lt; k &lt; 1\" display=\"inline\"><mrow><mn>0</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mn>1</mn></mrow></math>"
+      },
+      {
         "start": 9024,
         "before": "k ≠ 1",
         "after": "<math data-del20-notation=\"\" aria-label=\"k ≠ 1\" display=\"inline\"><mrow><mi>k</mi><mo>≠</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 9105,
+        "before": "<section class=\"slide\" id=\"summa-a\" aria-labelledby=\"summa-a-title\">",
+        "after": "<section class=\"slide\" id=\"summa-a\" aria-labelledby=\"summa-a-title\" data-menu-title=\"Exempel 3 – nio termer, 3, 15, 75, …\">"
+      },
+      {
+        "start": 9234,
+        "before": "3, 15, 75, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3, 15, 75, …\" display=\"inline\"><mrow><mn>3</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>75</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 10508,
+        "before": "<section class=\"slide\" id=\"summa-b\" aria-labelledby=\"summa-b-title\">",
+        "after": "<section class=\"slide\" id=\"summa-b\" aria-labelledby=\"summa-b-title\" data-menu-title=\"Exempel 4 – nio termer, 24, 12, 6, …\">"
+      },
+      {
+        "start": 10637,
+        "before": "24, 12, 6, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"24, 12, 6, …\" display=\"inline\"><mrow><mn>24</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>6</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 18576,
+        "before": "3, 15, 75, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3, 15, 75, …\" display=\"inline\"><mrow><mn>3</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>75</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 18691,
+        "before": "24, 12, 6, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"24, 12, 6, …\" display=\"inline\"><mrow><mn>24</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>6</mn><mo>,</mo><mo>…</mo></mrow></math>"
       }
     ],
-    "notation": 1,
+    "notation": 11,
     "found": {
       "k ≠ 1": 1
     }
@@ -386,9 +726,39 @@
         "start": 3148,
         "before": "n−1",
         "after": "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 3891,
+        "before": "1, 4, 9, 16, 25, …, 100",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1, 4, 9, 16, 25, …, 100\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>25</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>100</mn></mrow></math>"
+      },
+      {
+        "start": 7446,
+        "before": "2, 3, 5, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 3, 5, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 9808,
+        "before": "1, 3, 5, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1, 3, 5, …\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
+        "start": 12221,
+        "before": "2, 4, 6, 8",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 4, 6, 8\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn></mrow></math>"
+      },
+      {
+        "start": 12241,
+        "before": "1, 3, 5, 7",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1, 3, 5, 7\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn></mrow></math>"
+      },
+      {
+        "start": 15992,
+        "before": "3, 6, 9, 12, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3, 6, 9, 12, …\" display=\"inline\"><mrow><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>,</mo><mo>…</mo></mrow></math>"
       }
     ],
-    "notation": 2,
+    "notation": 8,
     "found": {
       "n−1": 2
     }
@@ -418,6 +788,11 @@
         "after": "<math data-del20-notation=\"\" aria-label=\"a₄\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>4</mn></mrow></msub></mrow></math>"
       },
       {
+        "start": 10379,
+        "before": "1, 3, 6, 10, 15, 21, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1, 3, 6, 10, 15, 21, …\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>21</mn><mo>,</mo><mo>…</mo></mrow></math>"
+      },
+      {
         "start": 13915,
         "before": "1 gammalt + 1 nytt = 2 par",
         "after": "<math data-del20-notation=\"\" aria-label=\"1 gammalt + 1 nytt = 2 par\" display=\"inline\"><mrow><mn>1</mn><mspace width=\".2em\"/><mtext>gammalt</mtext><mo>+</mo><mn>1</mn><mspace width=\".2em\"/><mtext>nytt</mtext><mo>=</mo><mn>2</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>"
@@ -438,12 +813,32 @@
         "after": "<math data-del20-notation=\"\" aria-label=\"5 gamla + 3 nya = 8 par\" display=\"inline\"><mrow><mn>5</mn><mspace width=\".2em\"/><mtext>gamla</mtext><mo>+</mo><mn>3</mn><mspace width=\".2em\"/><mtext>nya</mtext><mo>=</mo><mn>8</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>"
       },
       {
+        "start": 14778,
+        "before": "<i>n</i>",
+        "after": "<math data-del20-notation=\"\" aria-label=\"n\" display=\"inline\"><mrow><mi>n</mi></mrow></math>"
+      },
+      {
+        "start": 14813,
+        "before": "<i>n</i>−1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 14857,
+        "before": "<i>n</i>−2",
+        "after": "<math data-del20-notation=\"\" aria-label=\"n−2\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math>"
+      },
+      {
         "start": 16725,
         "before": "a₄",
         "after": "<math data-del20-notation=\"\" aria-label=\"a₄\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>4</mn></mrow></msub></mrow></math>"
+      },
+      {
+        "start": 17633,
+        "before": "2, 4, 8, 16, …",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2, 4, 8, 16, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mo>…</mo></mrow></math>"
       }
     ],
-    "notation": 6,
+    "notation": 11,
     "found": {
       "a₄": 2,
       "1 gammalt + 1 nytt = 2 par": 1,
@@ -465,9 +860,84 @@
         "start": 657,
         "before": "",
         "after": "  <link rel=\"stylesheet\" href=\"../../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../../gemensamt/fokuslage.js\"></script>\n"
+      },
+      {
+        "start": 2018,
+        "before": "2 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 2068,
+        "before": "3 %",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3 %\" display=\"inline\"><mrow><mn>3</mn><mo>%</mo></mrow></math>"
+      },
+      {
+        "start": 2267,
+        "before": "2 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 2296,
+        "before": "2 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 2339,
+        "before": "2 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 2369,
+        "before": "2 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 4251,
+        "before": "20 g",
+        "after": "<math data-del20-notation=\"\" aria-label=\"20 g\" display=\"inline\"><mrow><mn>20</mn><mspace width=\".2em\"/><mtext>g</mtext></mrow></math>"
+      },
+      {
+        "start": 4510,
+        "before": "20 g",
+        "after": "<math data-del20-notation=\"\" aria-label=\"20 g\" display=\"inline\"><mrow><mn>20</mn><mspace width=\".2em\"/><mtext>g</mtext></mrow></math>"
+      },
+      {
+        "start": 5184,
+        "before": "−1",
+        "after": "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>"
+      },
+      {
+        "start": 6379,
+        "before": "40 g",
+        "after": "<math data-del20-notation=\"\" aria-label=\"40 g\" display=\"inline\"><mrow><mn>40</mn><mspace width=\".2em\"/><mtext>g</mtext></mrow></math>"
+      },
+      {
+        "start": 6648,
+        "before": "2 500 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"2 500 000 kr\" display=\"inline\"><mrow><mn>2 500 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 6691,
+        "before": "3,5 %",
+        "after": "<math data-del20-notation=\"\" aria-label=\"3,5 %\" display=\"inline\"><mrow><mn>3,5</mn><mo>%</mo></mrow></math>"
+      },
+      {
+        "start": 10506,
+        "before": "151 685 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"151 685 kr\" display=\"inline\"><mrow><mn>151 685</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 12203,
+        "before": "1 000 kr",
+        "after": "<math data-del20-notation=\"\" aria-label=\"1 000 kr\" display=\"inline\"><mrow><mn>1 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      },
+      {
+        "start": 12240,
+        "before": "5 %",
+        "after": "<math data-del20-notation=\"\" aria-label=\"5 %\" display=\"inline\"><mrow><mn>5</mn><mo>%</mo></mrow></math>"
       }
     ],
-    "notation": 0,
+    "notation": 15,
     "found": {}
   },
   {

@@ -26,3 +26,6 @@ Befintliga modeller räknar och uppdaterar exakt som tidigare. Ny avgränsad Mat
 
 ## Första fulla körningens fel
 48182555993 Chromium 390: 11/13 godkända. Induktionsfördjupningens yttre details innehåller endast fyra fortfarande stängda delbevis; inget elevfacit får öppnas där. Testet kräver nu synliga nästlade summary-kontroller i detta enda tillstånd och kontrollerar sedan att varje faktiskt öppnat delbevis är fullt synligt. Geometriska delsummevärden har CSSOM:s decimalavrundning; toleransen är 0,0001 procentenhet för summerade renderade segmentbredder, fortfarande oberoende exakt geometrisk formel, samtliga termer och faktisk kontroll av resultat. Ingen elevkod i denna commit. Ny QA krävs.
+
+## Fördjupad notationskontroll
+Ytterligare 90 exakta källuttryck konverterade, bland annat mängder, logiska symboler, talföljder, villkoret 0 < k < 1 och ekonomiska enheter. Äldre repetitionsregression jämför fortfarande samtliga ursprungliga beräkningsled; den nya inline-notationen k ≠ 1 kontrolleras separat. Planeringen (del 22) är orörd.
