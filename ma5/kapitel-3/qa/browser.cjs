@@ -1,4 +1,5 @@
 'use strict';
+const {sourceText}=require('../../qa/semantic-model-text.cjs');
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -44,7 +45,7 @@ async function checkSecant(page) {
     [-10, '1', 40, 164], [-3, '1,7', 110, 147.34], [4, '2,4', 180, 97.36], [10, '3', 240, 28]
   ]) {
     await range.fill(String(h));
-    assert.match(await output.innerText(), new RegExp(`lutning är ${expected}\\.`));
+    assert.match(await sourceText(output), new RegExp(`lutning är ${expected}\\.`));
     assert(Math.abs(Number(await point.getAttribute('cx')) - x) < .02);
     assert(Math.abs(Number(await point.getAttribute('cy')) - y) < .02);
     const [x1, x2, y1, y2] = await Promise.all(['x1','x2','y1','y2'].map(key => line.getAttribute(key)));
@@ -53,7 +54,7 @@ async function checkSecant(page) {
     assert(Math.abs(graphSlope - Number(expected.replace(',', '.'))) < .0001);
   }
   await range.fill('0');
-  assert.match(await output.innerText(), /Tangentens lutning från gränsvärdet är 2/);
+  assert.match(await sourceText(output), /Tangentens lutning från gränsvärdet är 2/);
   assert.equal(await point.isVisible(), false);
   await model.getByRole('button', {name:'Återställ'}).click();
   assert.equal(await range.inputValue(), '6');

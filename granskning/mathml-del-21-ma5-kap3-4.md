@@ -17,3 +17,9 @@ Baslinje `444d8faef261de2f2d02cc02a4f61fc3fca08fd1` (samordnad del 20, ännu ej 
 
 ## Ny före/efter-verifiering
 8 webbläsarkonfigurationer, exakt källjournal, semantisk text och modellgeometri, separat fokus AV/PÅ/visa alla, 5/20/100 % och oförändrad layout/bakgrund. Öppnar och stänger alla originalfacit. Samtliga reglage min/mitt/max och reset i derivata- och differentialekvationsmodeller, oberoende kontroll av sekantlutning, startvärden och 5 grafpunkter i alla sju differentialekvationsmodeller. Befintliga kapitelregressioner kvarstår. Ingen färdigstatus före verifiering.
+
+## Första renderade kontrollen och konkreta rättningar
+48182671606 Chromium 390: samtliga tio godkända. WebKit 390: åtta godkända, två faktiska layoutfel. Artefakt 16228670809 inspekterad. Implicit derivering bild 6: sista min i volymtillväxtens enhetskedja går till x=394. Dela endast den befintliga enhetskedjan vid likhetstecknen, samma matematik, upprätta enheter och mellanrum. Partiell integration bild 2: produktregeln i klassrumsvyn ger dokumentbredd 406 px; endast den befintliga formeln får läsbar mobiltypografi 16–18 px. Ingen metod eller facit ändrad. Ny kontroll krävs.
+
+## Modellnotation och integration
+Del 20:s senaste adapter och tester från 4aef0e0 införs byteidentiskt genom mergecommit. Derivata-/differentialekvationsmodellerna behåller sin befintliga beräkningsmotor; nya MathML-noder skapas från de befintliga faktiska modellvärdena, inklusive sekantens lutning och startvärden. SVG:s ursprungliga etiketter och koordinater bevaras; synlig etikett är native MathML foreignObject vid exakt ursprungsposition. Test av synlig glyph och faktisk containment i figuren; äldre numeriska förväntningar kvar via semantisk hjälpare. Ingen ny elevberäkning. Visuell inspektion och omtest krävs. Ingen publicering.

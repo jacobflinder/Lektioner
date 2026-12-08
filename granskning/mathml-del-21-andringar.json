@@ -11,17 +11,17 @@
       {
         "start": 456,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 9376,
         "before": "2,0 dl/min = 0,20 dm³/min = 200 cm³/min",
-        "after": "<math data-del21-notation=\"\" aria-label=\"2,0 dl/min = 0,20 dm³/min = 200 cm³/min\" display=\"inline\"><mrow><mn>2,0</mn><mi mathvariant=\"normal\">dl</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi><mo>=</mo><mn>0,20</mn><msup><mi mathvariant=\"normal\">dm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi><mo>=</mo><mn>200</mn><msup><mi mathvariant=\"normal\">cm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
+        "after": "<span data-del21-notation=\"\" role=\"math\" aria-label=\"2,0 dl/min = 0,20 dm³/min = 200 cm³/min\" style=\"display:inline-flex;flex-wrap:wrap;gap:.12em .25em;max-width:100%;vertical-align:baseline;align-items:baseline\"><math display=\"inline\"><mrow><mn>2,0</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">dl</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math><math display=\"inline\"><mrow><mo>=</mo><mn>0,20</mn><mspace width=\".2em\"/><msup><mi mathvariant=\"normal\">dm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math><math display=\"inline\"><mrow><mo>=</mo><mn>200</mn><mspace width=\".2em\"/><msup><mi mathvariant=\"normal\">cm</mi><mn>3</mn></msup><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math></span>"
       },
       {
         "start": 9440,
         "before": "3,2 cm/min",
-        "after": "<math data-del21-notation=\"\" aria-label=\"3,2 cm/min\" display=\"inline\"><mrow><mn>3,2</mn><mi mathvariant=\"normal\">cm</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
+        "after": "<math data-del21-notation=\"\" aria-label=\"3,2 cm/min\" display=\"inline\"><mrow><mn>3,2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi><mo>/</mo><mi mathvariant=\"normal\">min</mi></mrow></math>"
       },
       {
         "start": 12053,
@@ -48,7 +48,12 @@
       {
         "start": 457,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n  <style>@media(max-width:600px){#regel .analys-math>math[data-del21-compact]{font-size:clamp(16px,4.4vw,18px)!important}}</style>\n"
+      },
+      {
+        "start": 2189,
+        "before": "<math display=\"block\">",
+        "after": "<math display=\"block\" data-del21-compact=\"\">"
       },
       {
         "start": 4681,
@@ -79,7 +84,7 @@
       {
         "start": 460,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 10198,
@@ -104,7 +109,7 @@
       {
         "start": 465,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 13411,
@@ -135,7 +140,7 @@
       {
         "start": 445,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 5706,
@@ -194,7 +199,7 @@
       {
         "start": 442,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 3548,
@@ -260,7 +265,7 @@
       {
         "start": 451,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 2209,
@@ -324,7 +329,7 @@
       {
         "start": 452,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 1833,
@@ -355,7 +360,7 @@
       {
         "start": 455,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 2568,
@@ -410,7 +415,7 @@
       {
         "start": 433,
         "before": "",
-        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+        "after": "  <link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n  <script defer src=\"../../../ma5/assets/model-math.js\"></script>\n  <script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
       },
       {
         "start": 1506,

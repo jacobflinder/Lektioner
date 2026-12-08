@@ -1,4 +1,5 @@
 'use strict';
+const {sourceText}=require('../../../qa/semantic-model-text.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -27,9 +28,9 @@ async function testModels(page,slug){
   const slide=await choose(page,'start'),model=slide.locator('[data-hanoi]');
   await model.locator('select').selectOption('2');
   const move=async(a,b)=>{await model.locator('[data-peg="'+a+'"]').click();await model.locator('[data-peg="'+b+'"]').click()};
-  await move(0,1);await move(0,1);assert.match(await model.locator('output').innerText(),/större bricka/);
-  await move(0,2);await move(1,2);assert.match(await model.locator('output').innerText(),/Drag: 3.*Alla brickor/);
-  await model.locator('[data-reset]').click();assert.match(await model.locator('output').innerText(),/Drag: 0/);
+  await move(0,1);await move(0,1);assert.match(await sourceText(model.locator('output')),/större bricka/);
+  await move(0,2);await move(1,2);assert.match(await sourceText(model.locator('output')),/Drag: 3.*Alla brickor/);
+  await model.locator('[data-reset]').click();assert.match(await sourceText(model.locator('output')),/Drag: 0/);
  }
  if(slug==='rekursionsformler'){
   const slide=await choose(page,'plus-tre');await slide.locator('summary').click();const model=slide.locator('[data-steps]');
@@ -44,11 +45,11 @@ async function testModels(page,slug){
   const value = model.locator('output');
   for (const [index, sum] of sums.entries()) {
    if (index > 0) await add.click();
-   assert.equal(await value.innerText(), `Termer: ${index + 1} · Summa: ${sum}`);
+   assert.equal(await sourceText(value), `Termer: ${index + 1} · Summa: ${sum}`);
   }
   assert(await add.isDisabled());
   await model.locator('[data-reset]').click();
-  assert.equal(await value.innerText(), 'Termer: 1 · Summa: 1');
+  assert.equal(await sourceText(value), 'Termer: 1 · Summa: 1');
   assert(await add.isEnabled());
  }
 }
