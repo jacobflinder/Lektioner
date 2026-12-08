@@ -19,7 +19,8 @@
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
   const excluded='script,style,template,nav,[data-focus-exclude],#pf-ui';
   let ui,current=null,blocks=[],active=new WeakSet(),previousVisible=new Set(),previousFeedback=new WeakMap(),pending=false;
-  let touchStart=null,lastTouch=null;
+  let touchStart=null,lastTouch=null,previousGraphReveal=new Set();
+  const chapter2=root.dataset.focusPedagogical==='ma3c-kap2';
   const get=id=>document.getElementById(id);
   const visible=el=>{
     if(!el||el.closest('[hidden]'))return false;
@@ -50,7 +51,8 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
-      if(root.dataset.focusPedagogical==='ma3c-kap1'){
+      if(root.dataset.focusPedagogical==='ma3c-kap1'||chapter2){
+        if(chapter2&&el.matches('li')&&el.children.length===1&&el.firstElementChild.matches('.kedja')&&![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())){descend(el.firstElementChild);return}
         // A plain-text feedback paragraph (possibly with inline mathematics) is one coherent block.
         if(el.matches('.kedja')&&[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())){result.push(el);return}
         if(el.matches('ol,ul,.kedja,.grafer,.diagrampar,.grafpar,.tvaspalt,.jamforelse,.jämförelse,.nivaer')&&!el.hasAttribute('data-focus-block')){
@@ -176,11 +178,13 @@
     }
     blocks=next;
     const nowVisible=new Set(blocks.filter(visible));
-    if(slideChanged)previousFeedback=new WeakMap();
+    if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
+    const graphReveal=chapter2?new Set([...current.querySelectorAll('svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&block.closest(reveal))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
+      if(chapter2)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches('.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
@@ -188,7 +192,7 @@
       }
     }
     for(const block of nowVisible)if(block.matches('.feedback'))previousFeedback.set(block,block.textContent);
-    previousVisible=nowVisible;
+    previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');

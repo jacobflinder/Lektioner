@@ -32,7 +32,7 @@ const snapshot=p=>p.evaluate(()=>{
   if(tag==='foreignObject'&&n.dataset.mathAxisLabel)return n.dataset.mathAxisLabel;
   return kids.map(tokens).join('');
  };
- const normalize=s=>s.replace(/½/g,'1/2').replace(/−/g,'-').replace(/ᵃ/g,'^a').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(x=>'0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(x)]).join('')).replace(/[₀₁₂₃₄₅₆₇₈₉]+/g,m=>'_'+[...m].map(x=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(x)).join('')).replace(/−/g,'-').replace(/a\^-/g,'a-').replace(/[\s()[\]]/g,'');
+ const normalize=s=>s.replace(/½/g,'1/2').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣᵃʳ]+/g,m=>'^'+[...m].map(x=>'0123456789−xar'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣᵃʳ'.indexOf(x)]).join('')).replace(/[₀₁₂₃₄₅₆₇₈₉]+/g,m=>'_'+[...m].map(x=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(x)).join('')).replace(/−/g,'-').replace(/[\s()[\]]/g,'');
  const vis=e=>{if(e.closest('[hidden]')||!e.getClientRects().length)return false;for(let p=e.parentElement;p&&p!==slide;p=p.parentElement)if(p.matches('details:not([open])')&&!p.querySelector(':scope > summary')?.contains(e))return false;return getComputedStyle(e).visibility!=='hidden'};
  const formula=[...slide.querySelectorAll('math')].filter(vis);
  const box=slide.getBoundingClientRect();
@@ -85,7 +85,7 @@ async function validate(p,label){
     assert.equal(s.nested,0,'no nested focus units');
     assert.ok(s.blocks.every(b=>b[2]==='false'),'slide begins dim');
     assert.equal(await p.locator('.slide:not([hidden]) h1').evaluate(e=>!!e.closest('[data-pf-block]')),false,'heading fully visible');
-    assert.equal(await p.locator('.slide:not([hidden]) ol > li,.slide:not([hidden]) ul > li').evaluateAll(es=>es.filter(e=>!e.closest('details:not([open])')).every(e=>e.hasAttribute('data-pf-block'))),true,'one block per list point');
+    assert.equal(await p.locator('.slide:not([hidden]) ol > li,.slide:not([hidden]) ul > li').evaluateAll(es=>es.filter(e=>!e.closest('details:not([open])')).every(e=>e.hasAttribute('data-pf-block')||(e.children.length===1&&e.firstElementChild.matches('.kedja')&&[...e.firstElementChild.children].every(c=>c.hasAttribute('data-pf-block'))))),true,'one block per list point');
     const beforeDetails=s.details;
     const visibleBlocks=p.locator('.slide:not([hidden]) [data-pf-block]:visible');
     if(await visibleBlocks.count()>=2){
@@ -109,6 +109,7 @@ async function validate(p,label){
      let state=await validate(p,slug+' '+i+' reveal '+k);
      const groups=await nh.evaluate(e=>[...e.parentElement.querySelectorAll('[data-pf-block]')].filter(b=>b.getClientRects().length).map(b=>b.getAttribute('data-pf-active')));
      assert.ok(groups.length&&groups.every(x=>x==='true'),'new answer full focus '+slug+' '+i);
+     assert.equal(await p.locator('.slide:not([hidden]) svg .tangent:visible,.slide:not([hidden]) svg .tangenter:visible,.slide:not([hidden]) svg .reveal-graph:visible').evaluateAll(es=>es.every(e=>e.closest('[data-pf-block]')?.getAttribute('data-pf-active')==='true')),true,'revealed graph full focus');
      if(!live)same(await snapshot(a),state,slug+' '+i+' reveal '+k);
      await p.screenshot({path:out+'/'+slug+'-'+(i+1)+'-reveal-'+k+'.png',fullPage:true,animations:'disabled'});
      await nh.click();if(!live)await oldHandles[k].click();await wait(p);if(!live)await wait(a);

@@ -1,0 +1,112 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "edits": [
+      {
+        "start": 32,
+        "end": 66,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "edits": [
+      {
+        "start": 32,
+        "end": 66,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "edits": [
+      {
+        "start": 32,
+        "end": 66,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "edits": [
+      {
+        "start": 32,
+        "end": 66,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "edits": [
+      {
+        "start": 31,
+        "end": 65,
+        "before": "data-focus-pedagogical=\"ma3c-kap1\"",
+        "after": "data-focus-pedagogical=\"ma3c-kap2\""
+      }
+    ]
+  }
+]
