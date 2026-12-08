@@ -156,10 +156,56 @@ function figureLabels(){
  }
 }
 
+
+const wrapped=new WeakMap();
+function wrapLongRows(){
+ const narrow=innerWidth<=600;
+ for(const formula of document.querySelectorAll('.slide.active math[display="block"]')){
+  if(formula.closest('svg')||!formula.getClientRects().length)continue;
+  const prior=wrapped.get(formula);
+  if(prior){if(!narrow){formula.replaceChildren(prior);wrapped.delete(formula)}continue}
+  if(!narrow||formula.children.length!==1||formula.firstElementChild.localName!=='mrow')continue;
+  const original=formula.firstElementChild,nodes=[...original.children];
+  if(nodes.length<5)continue;
+  const parent=formula.parentElement,pr=parent.getBoundingClientRect(),cs=getComputedStyle(parent);
+  const stage=formula.closest('.stage'),sr=stage?.getBoundingClientRect(),ss=stage&&getComputedStyle(stage);
+  const right=Math.min(innerWidth-16,sr?sr.right-parseFloat(ss.paddingRight||0):innerWidth-16);
+  const available=Math.min(pr.width-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0),right-pr.left,innerWidth-64);
+  if(available<=0||original.getBoundingClientRect().width<=available-4)continue;
+  const widths=nodes.map(n=>n.getBoundingClientRect().width+1);
+  let depth=0;const breaks=new Set();
+  for(let i=0;i<nodes.length;i++){
+    const n=nodes[i],t=n.textContent;
+    if(n.localName!=='mo')continue;
+    if(t==='('||t==='['||t==='{')depth++;
+    if(t===')'||t===']'||t==='}')depth--;
+    if(depth===0&&/^[=+−≈<>≤≥]$/.test(t)&&i>0)breaks.add(i);
+  }
+  const chunks=[];let start=0;
+  while(start<nodes.length){
+   let total=0,end=start,lastBreak=-1;
+   while(end<nodes.length){
+    if(end>start&&breaks.has(end))lastBreak=end;
+    if(total+widths[end]>available-10&&end>start)break;
+    total+=widths[end++];
+   }
+   if(end===nodes.length){chunks.push(nodes.slice(start));break}
+   if(lastBreak>start)end=lastBreak;
+   else {chunks.length=0;break}
+   chunks.push(nodes.slice(start,end));start=end;
+  }
+  if(chunks.length<2)continue;
+  const table=m('mtable');table.setAttribute('columnalign','left');table.setAttribute('rowspacing','0.25em');table.setAttribute('displaystyle','true');
+  for(const chunk of chunks)table.append(m('mtr',m('mtd',row(...chunk.map(n=>n.cloneNode(true))))));
+  wrapped.set(formula,original);formula.replaceChildren(row(table));
+ }
+}
+window.addEventListener('resize',()=>requestAnimationFrame(wrapLongRows));
+
 let pending=false;
-function refresh(){pending=false;for(const slide of document.querySelectorAll('.slide'))patchText(slide);figureLabels()}
+function refresh(){pending=false;for(const slide of document.querySelectorAll('.slide'))patchText(slide);figureLabels();wrapLongRows()}
 const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(refresh)}};
-const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .controls,html[data-focus-pedagogical="ma3c-kap3"] .controls>div{min-width:0;max-width:100%}html[data-focus-pedagogical="ma3c-kap3"] #jump{min-width:0!important;width:min(70vw,100%)!important;max-width:100%!important;box-sizing:border-box}}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"]{scroll-padding-bottom:110px}html[data-focus-pedagogical="ma3c-kap3"] .slide :is(button,summary){scroll-margin-block:110px}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"] .controls:has(#jump){min-width:0;max-width:100%;box-sizing:border-box}html[data-focus-pedagogical="ma3c-kap3"] #jump{appearance:none;-webkit-appearance:none;min-width:0!important;width:min(320px,64vw)!important;max-width:100%!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;contain:paint;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,#16334d 50%),linear-gradient(135deg,#16334d 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}';document.head.append(style);
+const style=document.createElement('style');style.textContent='html[data-focus-pedagogical="ma3c-kap3"] .slide math[display="inline"]{font-size:max(1em,20px);display:inline-block;vertical-align:baseline;max-width:100%;min-height:12px}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .controls,html[data-focus-pedagogical="ma3c-kap3"] .controls>div{min-width:0;max-width:100%}html[data-focus-pedagogical="ma3c-kap3"] #jump{min-width:0!important;width:min(70vw,100%)!important;max-width:100%!important;box-sizing:border-box}}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"]{scroll-padding-bottom:110px}html[data-focus-pedagogical="ma3c-kap3"] .slide :is(button,summary){scroll-margin-block:110px}';style.textContent+='\nhtml[data-focus-pedagogical="ma3c-kap3"] .controls:has(#jump){min-width:0;max-width:100%;box-sizing:border-box}html[data-focus-pedagogical="ma3c-kap3"] #jump{appearance:none;-webkit-appearance:none;min-width:0!important;width:min(320px,64vw)!important;max-width:100%!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;contain:paint;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,#16334d 50%),linear-gradient(135deg,#16334d 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}';style.textContent+='\n@media(max-width:600px){html[data-focus-pedagogical="ma3c-kap3"] .slide :is(.solution-math-group,.math-givens,.eq,.mathline,.seq-item,.panel){min-width:0;max-width:100%;box-sizing:border-box}}';document.head.append(style);
 refresh();
 new MutationObserver(records=>{if(records.some(r=>{const e=r.target.nodeType===1?r.target:r.target.parentElement;return e?.closest('.slide')&&(r.type==='attributes'&&e.matches('.slide,.answer,.reveal,.seq-item,details')||e.closest('svg')&&r.type==='childList'&&[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&n.matches('text,g,path,line,circle'))||!e.closest('math,svg')&&(r.type==='characterData'||[...r.addedNodes].some(n=>n.nodeType===3||n.nodeType===1&&!n.matches('math')&&!n.closest('math,svg'))))}))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open']});
 window.Ma3cDel13Math=Object.freeze({make,refresh:schedule});
