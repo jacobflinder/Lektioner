@@ -23,9 +23,9 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade via #459, riktad och full gren-QA samt Pages/live gröna; se [deljournal](mathml-del-10-fy1-kap9.md); WebKit del 22 |
 | 11 | Ma3c | kapitel-1 | 15 | 15/15 publicerade och liveverifierade via #465; MathML/fokus/före-efter 120/120, 21/21 byteexakta filer, 30/30 live navigation; [deljournal](mathml-del-11-ma3c-kap1.md) |
 | 12 | Ma3c | kapitel-2 | 10 | 10/10 publicerade och byteverifierade via #466; MathML/fokus/före-efter 80/80, 15/15 livefiler; [deljournal](mathml-del-12-ma3c-kap2.md) |
-| 13 | Ma3c | kapitel-3 | 16 | Ej påbörjad rättning |
-| 14 | Ma3c | kapitel-4 | 9 | Ej påbörjad rättning |
-| 15 | Ma4 | kapitel-1 | 15 | Ej påbörjad rättning |
+| 13 | Ma3c | kapitel-3 | 16 | Rättning och omtest i PR #467; ännu inte publiceringsgodkänd |
+| 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages och live navigation godkända; exakt bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 15 | Ma4 | kapitel-1 | 15 | Rättning i PR #469; dynamisk figuretikett återstår |
 | 16 | Ma4 | kapitel-2 | 12 | Ej påbörjad rättning |
 | 17 | Ma4 | kapitel-3 | 7 | Ej påbörjad rättning |
 | 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |

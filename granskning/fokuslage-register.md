@@ -135,15 +135,15 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 13 | [mato1c/kapitel-3/storsta-och-minsta-varde/index.html](../mato1c/kapitel-3/storsta-och-minsta-varde/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 13 | [mato1c/kapitel-3/tillampningar-av-integraler/index.html](../mato1c/kapitel-3/tillampningar-av-integraler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 13 | [mato1c/kapitel-3/vaxande-och-avtagande/index.html](../mato1c/kapitel-3/vaxande-och-avtagande/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/areasatsen/index.html](../mato1c/kapitel-4/areasatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/cosinussatsen/index.html](../mato1c/kapitel-4/cosinussatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/enhetscirkeln/index.html](../mato1c/kapitel-4/enhetscirkeln/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/exakta-trigonometriska-varden/index.html](../mato1c/kapitel-4/exakta-trigonometriska-varden/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/ratvinkliga-trianglar/index.html](../mato1c/kapitel-4/ratvinkliga-trianglar/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/sinussatsen/index.html](../mato1c/kapitel-4/sinussatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/sinussatsens-tva-fall/index.html](../mato1c/kapitel-4/sinussatsens-tva-fall/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/tillampningar-och-problemlosning/index.html](../mato1c/kapitel-4/tillampningar-och-problemlosning/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 14 | [mato1c/kapitel-4/trigonometriska-ekvationer/index.html](../mato1c/kapitel-4/trigonometriska-ekvationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 14 | [mato1c/kapitel-4/areasatsen/index.html](../mato1c/kapitel-4/areasatsen/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/cosinussatsen/index.html](../mato1c/kapitel-4/cosinussatsen/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/enhetscirkeln/index.html](../mato1c/kapitel-4/enhetscirkeln/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/exakta-trigonometriska-varden/index.html](../mato1c/kapitel-4/exakta-trigonometriska-varden/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/ratvinkliga-trianglar/index.html](../mato1c/kapitel-4/ratvinkliga-trianglar/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/sinussatsen/index.html](../mato1c/kapitel-4/sinussatsen/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/sinussatsens-tva-fall/index.html](../mato1c/kapitel-4/sinussatsens-tva-fall/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/tillampningar-och-problemlosning/index.html](../mato1c/kapitel-4/tillampningar-och-problemlosning/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | [mato1c/kapitel-4/trigonometriska-ekvationer/index.html](../mato1c/kapitel-4/trigonometriska-ekvationer/index.html) | Mergad #468 | 8/8 PASS | Pages/live navigation PASS | Bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
 | 15 | [ma4/kapitel-1/additions-och-subtraktionsformler/index.html](../ma4/kapitel-1/additions-och-subtraktionsformler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/ekvationer-och-formler/index.html](../ma4/kapitel-1/ekvationer-och-formler/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 15 | [ma4/kapitel-1/enhetscirkeln-symmetrier/index.html](../ma4/kapitel-1/enhetscirkeln-symmetrier/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
