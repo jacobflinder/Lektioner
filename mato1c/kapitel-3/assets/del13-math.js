@@ -208,7 +208,7 @@ function wrapLongRows(){
   const right=Math.min(innerWidth-16,sr?sr.right-parseFloat(ss.paddingRight||0):innerWidth-16);
   const available=Math.min(pr.width-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0),right-pr.left,innerWidth-64);
   const label=formula.getAttribute('aria-label')||'';
-  const forced=/^(?:K″\(1\)=6·1−18=−12<0|V″\(20\)=−80\/8000=−0,01<0)$/.test(label.replace(/\s+/g,''));
+  const forced=/^(?:K″\(1\)=6·1−18=−12<0|V″\(20\)=−80\/8000=−0,01<0|I′\(50\)=1000−10·50=500>0|I′\(150\)=1000−10·150=−500<0)$/.test(label.replace(/\s+/g,''));
   const natural=Math.max(original.getBoundingClientRect().width,formula.scrollWidth,Math.max(...nodes.map(n=>n.getBoundingClientRect().right))-Math.min(...nodes.map(n=>n.getBoundingClientRect().left)));
   if(available<=0||!forced&&natural<=available-4)continue;
   const widths=nodes.map(n=>n.getBoundingClientRect().width+1);
