@@ -9,6 +9,8 @@ const roman=x=>{const e=mi(x);e.setAttribute('mathvariant','normal');return e};
 const sups='⁰¹²³⁴⁵⁶⁷⁸⁹⁻',supvals='0123456789−',subs='₀₁₂₃₄₅₆₇₈₉',subvals='0123456789';
 function make(s){
  const out=m('math');out.setAttribute('display','inline');out.setAttribute('aria-label',s);out.classList.add('del15-inline');
+ const celsius=s.match(/^([−-]?\d+(?:[,.]\d+)?)?\s*°C$/);
+ if(celsius){const unit=roman('°C');const gap=m('mspace');gap.setAttribute('width','.25em');out.append(celsius[1]?row(mn(celsius[1]),gap,unit):unit);return out}
  const parts=s.match(/(?:[0-9]+(?:[,.][0-9]+)?|arcsin|arccos|arctan|sin|cos|tan|cm|rad|π|[a-zA-Z]|[°√⁰¹²³⁴⁵⁶⁷⁸⁹⁻₀₁₂₃₄₅₆₇₈₉−+≈=<>≤≥≠±,;()|·×*/\-]|\s+)/g)||[];
  if(parts.join('')!==s)throw Error('unsupported '+s);
  let i=0;
@@ -41,6 +43,7 @@ const num='\\d+(?:,\\d+)?',deg='[−+]?'+num+'°';
 const trig='(?:arcsin|arccos|arctan|sin|cos|tan)'+S;
 const arg='(?:\\([^()\\n]+\\)|[−+]?(?:'+num+')?'+V+'|'+deg+'|'+num+')';
 const approved=[
+'cos v ≠ 0','cos x = 0','a = arcsin(−0,6)','a = arccos 0,4','t = sin x','180° − (−45°) = 225°','P = (x; y)','Q = (−x; −y)','19 °C','23 °C','21 °C','°C',
 'sin x = −0,6','sin x = 0,6','sin x = 0,4','cos x = −0,4','cos x = 0,4','tan x = −1,2','tan x = 2','cos v = 0','cos 0° = 1','sin v = 0','sin v = ±1','sin x = ±1','tan x = −1','−1 ≤ c ≤ 1','0° ≤ x ≤ 360°','1080° ≤ x ≤ 1500°','cos(−45°)','cos(π/3)','cos(x − π/4)','y = √2/2','1/tan x','1 − sin² x','u − v','k > 0','A ≠ 0','x ≠ 0','n ≤ −1','n ≥ 4','x = π/2','x = 2π','(45°; 1,2)','(0°; 0)','(120°; 1,5)','(240°; 0)','(360°; −1,5)','(480°; 0)',
 '3(sin² x − cos² x)','3sin² x + 3cos² x','3(sin x + cos x)','sin v + cos v = 1','sin² v + cos² v = 1','sin² v − cos² v = 1','cos(2x) = cos² x − sin² x','cos² v + sin² v','cos² v − sin² v','sin² v − cos² v','cos² x − sin² x','sin² x − 1','2 sin v · cos v','2sin v cos v','2cos² x − 1','2cos² v − 1','1 − 2sin² x','1 − 2sin² v','1 − sin² x','1 + sin² x','1 − sin x','+2 sin x cos x','−2 sin x cos x','−sin x cos x','sin x cos x','cos 30° · cos x','sin 30° · sin x','cos 90° · cos v','sin 90° · sin v','sin x = 1/2','sin x = −3/2','−2 ≤ 2 sin x ≤ 2','y = A sin(k(x + v)) + B','y = tan(k(x + v)) + B','y = a sin x + b cos x','y = A sin kx','y = A cos kx','y = A sin x','y = A cos x','y = tan kx','y = tan 2x','y = 2 tan x','y = sin x','2 cos(x + 30°) + 1','2 cos(x − 60°) + 1','2 cos(x + 60°) + 1','3(x − 60°)','3(x − 20°)','3(x + 20°)','P = 360°/k','P = 180°/k','360°/k','180°/k','−1 ≤ c ≤ 1','180° − v₁','v₁ + 180°','−v₁','180° − v','180° + v','90° − v','2π − (−π/6)','π − (−π/6)','π + (−π/6)','x − π/4','v = arcsin c','v = arccos c','v = arctan c','b = r · v','Q = (−a; b)','S = (a; −b)','R = (−a; −b)','T = (b; a)','(cos v; sin v)','(cos u; sin u)','(cos x; sin x)','2πr','|A|','1/tan x','√2/2','√3/2','±π/6','±π/4','±π/3','−π/6','2π/3','π/180','180/π','π/12','π/10','π/2','π/3','π/4','2π','y/x','x/2','sin⁻¹','cos⁻¹','tan⁻¹','3x − 20°','1² − 1²','1² + 1²','2² + 1²','2² − 1²','0/4','1/4','2/4','3/4','4/4','−3/2','1/2','d²','h²'];
 const esc=x=>x.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&');
@@ -48,7 +51,7 @@ const compare='(?:'+trig+'\\s+'+arg+'|'+V+'(?:\\([^()]+\\))?)\\s*[=≈≠≤≥<
 const pattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+approved.sort((a,b)=>b.length-a.length).map(esc).join('|')+'|'+compare+'|'+trig+'\\s+'+arg+'|'+deg+'|π(?:/\\d+)?)(?![\\p{L}\\p{N}])','gu');
 
 const SVG='http://www.w3.org/2000/svg',HTML='http://www.w3.org/1999/xhtml';
-const labelPattern=/^(?:[A-Za-z][₀₁₂₃₄₅₆₇₈₉]?|[−-]?\d+(?:,\d+)?(?:°|\s*(?:cm|m|s|h))?|[−-]?\d+\/\d+|π(?:\/\d+)?|[A-Za-z]\s*=\s*(?:\?|[−-]?\d+(?:,\d+)?|\([−-]?[A-Za-z](?:,\s*|;\s*)[−-]?[A-Za-z]\))|\([−-]?[A-Za-z](?:,\s*|;\s*)[−-]?[A-Za-z]\)|[A-Za-z]\s*[−+]\s*[A-Za-z]|[2-9][A-Za-z]|[−-]?(?:sin|cos|tan) [a-z]|[a-z] \((?:h|m|s)\))$/;
+const labelPattern=/^(?:[A-Za-z][₀₁₂₃₄₅₆₇₈₉]?|[−-]?\d+(?:,\d+)?(?:°|\s*(?:cm|m|s|h))?|[−-]?\d+\/\d+|π(?:\/\d+)?|[A-Za-z]\s*=\s*(?:\?|[A-Za-z]|[−-]?\d+(?:,\d+)?|\([−-]?[A-Za-z](?:,\s*|;\s*)[−-]?[A-Za-z]\))|\([−-]?[A-Za-z](?:,\s*|;\s*)[−-]?[A-Za-z]\)|[A-Za-z]\s*[−+]\s*[A-Za-z]|[2-9][A-Za-z]|[−-]?(?:sin|cos|tan) [a-z]|[a-z] \((?:h|m|s)\))$/;
 function makeLabel(raw){
  const measure=raw.match(/^([−-]?\d+(?:,\d+)?)\s+(cm|m|s|h)$/);
  const axis=raw.match(/^([a-z]) \((h|m|s)\)$/);
@@ -76,7 +79,8 @@ function figureLabels(){
   if(old?.hasAttribute('data-del15-label')&&old.getAttribute('data-del15-label')!==raw){old.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden')}
   const prior=labelViews.get(t);const position=[t.getAttribute('x'),t.getAttribute('y'),t.getAttribute('transform')].join('|');
   if(prior&&prior.position!==position){prior.fo.remove();t.style.removeProperty('opacity');t.removeAttribute('aria-hidden');labelViews.delete(t)}
-  if(t.nextElementSibling?.hasAttribute('data-del15-label')||!labelPattern.test(raw)||!t.getClientRects().length)continue;
+  const directional=raw.match(/^([−-]?\d+(?:,\d+)?°)( moturs| medurs)$/);
+  if(t.nextElementSibling?.hasAttribute('data-del15-label')||(!labelPattern.test(raw)&&!directional)||!t.getClientRects().length)continue;
   const svg=t.ownerSVGElement,view=svg.viewBox.baseVal;
   let b;try{b=t.getBBox()}catch(_){continue}
   if(!b.width||!b.height)continue;
@@ -84,24 +88,47 @@ function figureLabels(){
   let x=b.x-2,y=b.y-2,w=Math.max(b.width+8,font*1.1),h=Math.max(b.height+4,font*(fraction?2.05:1.45));
   if(fraction)y=b.y+(b.height-h)/2;
   if(anchor==='end')x=b.x+b.width-w+2;else if(anchor==='middle')x=b.x+(b.width-w)/2;
+  // Separate the hypotenuse label from the neighbouring 30-degree angle.
+  if(raw==='2'&&svg.closest('#specialtrianglar')&&t.getAttribute('x')==='294')x-=19;
   if(view.width){x=Math.max(view.x,Math.min(x,view.x+view.width-w));y=Math.max(view.y,Math.min(y,view.y+view.height-h))}
-  let math;try{math=makeLabel(raw)}catch(_){continue}
+  let math;try{math=makeLabel(directional?directional[1]:raw)}catch(_){continue}
   math.setAttribute('style','font-size:'+font+'px;display:inline math;white-space:nowrap;line-height:1');
   math.classList.remove('del15-inline');
   const fo=document.createElementNS(SVG,'foreignObject');fo.setAttribute('data-del15-label',raw);
   for(const [k,v] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(v));
   fo.setAttribute('pointer-events','none');
-  const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font-weight:'+cs.fontWeight+';white-space:nowrap;overflow:visible;pointer-events:none');box.append(math);fo.append(box);
+  const box=document.createElementNS(HTML,'div');box.setAttribute('style','height:100%;width:100%;display:flex;align-items:center;justify-content:'+(anchor==='end'?'flex-end':anchor==='middle'?'center':'flex-start')+';color:'+fill+';font-weight:'+cs.fontWeight+';white-space:nowrap;overflow:visible;pointer-events:none');box.append(math);if(directional){const suffix=document.createElementNS(HTML,'span');suffix.textContent=directional[2];suffix.style.cssText='white-space:pre;font-size:'+font+'px';box.append(suffix)}fo.append(box);
   t.after(fo);labelSources.set(fo,t);labelViews.set(t,{fo,position});t.style.opacity='0';t.setAttribute('aria-hidden','true');
  }
 }
 
+
+/* Exact inspected expressions spanning an italic variable and adjacent text. */
+function patchMixed(slide){
+ const patterns=[
+  ['1080° ≤ ','v',' ≤ 1500°'],['cos ','v',' ≠ 0'],
+  ['sin ','x',' = 0,6'],['cos ','x',' = −0,4'],['tan ','x',' = −1,2'],
+  ['cos ','x',' = 0'],['','a',' = arcsin(−0,6)'],['','a',' = arccos 0,4'],
+  ['','d','²'],['','h','²'],['cos ','v',''],['sin ','v',''],['tan ','v',''],['−','a','']
+ ];
+ for(const el of slide.querySelectorAll('i,var')){
+  if(el.closest('math,svg,code,pre,a,option')||el.children.length||!/^[A-Za-z]$/.test(el.textContent))continue;
+  const variable=el.textContent,prev=el.previousSibling,next=el.nextSibling;
+  const match=patterns.find(([left,v,right])=>v===variable&&(!left||prev?.nodeType===3&&prev.nodeValue.endsWith(left))&&(!right||next?.nodeType===3&&next.nodeValue.startsWith(right)));
+  const [left,,right]=match||['',variable,''];let formula;
+  try{formula=make(left+variable+right)}catch(_){continue}
+  if(left)prev.nodeValue=prev.nodeValue.slice(0,-left.length);
+  if(right)next.nodeValue=next.nodeValue.slice(right.length);
+  el.replaceWith(formula);
+ }
+}
 function patch(){
  for(const slide of document.querySelectorAll('.slide')){
+  patchMixed(slide);
   const w=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT),nodes=[];
   while(w.nextNode()){const n=w.currentNode;if(!n.parentElement?.closest('math,svg,style,script,input,select,textarea,option,code,pre,a')&&n.nodeValue.trim())nodes.push(n)}
   for(const n of nodes){
-   const text=n.nodeValue;if(/SOC-\d|Socrative|GeoGebra|NOKflex|\*sin\(/.test(text))continue;
+   const text=n.nodeValue;if(/SOC-\d|Socrative|NOKflex|\*sin\(/.test(text)||/GeoGebra/.test(text)&&!text.startsWith('Hel linje visar dina val.'))continue;
    const parts=[];let end=0;
    for(const hit of text.matchAll(pattern)){try{const x=make(hit[0]);parts.push(text.slice(end,hit.index),x);end=hit.index+hit[0].length}catch(_){}}
    if(end){parts.push(text.slice(end));n.replaceWith(...parts)}
