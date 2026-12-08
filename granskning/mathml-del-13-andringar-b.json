@@ -1,0 +1,170 @@
+[
+  {
+    "path": "mato1c/kapitel-3/blandade-problem/index.html",
+    "slides": 11,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 4279,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 34658,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5507,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 35348,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5346,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 31594,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 6088,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 29627,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 8575,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 41916,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+    "slides": 9,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 5532,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 32627,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 7419,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 38706,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+    "slides": 12,
+    "edits": [
+      {
+        "start": 16,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap3\">"
+      },
+      {
+        "start": 537,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\">\n"
+      },
+      {
+        "start": 30439,
+        "before": "",
+        "after": "\n<script src=\"../assets/del13-math.js\"></script>\n<script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n"
+      }
+    ]
+  }
+]

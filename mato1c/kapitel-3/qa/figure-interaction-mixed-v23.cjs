@@ -141,7 +141,11 @@ const slides=['start','goal','water','water-feedback','robot','robot-feedback','
      for(const t of [0,5,10,20,25]){
       await page.locator('#water-t').evaluate((e,t)=>{e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))},t);
       await marker('#water-graph',87+23.2*t,410-2.8*V(t));
-      const val=Number((await page.locator('#water-inflow').innerText()).split(' ')[0].replace(',','.').replace('−','-'));
+      const val=await page.locator('#water-inflow').evaluate(e=>{
+       const math=e.querySelector('math[data-del13-added]');
+       const text=math?math.querySelector('mn')?.textContent:e.textContent.trim().split(/\s+/)[0];
+       return Number(text?.replace(',','.').replace('−','-'));
+      });
       ok(near(val,dV(t),.006),'tangent readout matches physical model '+t);
       const lines=await page.locator('#water-graph g line').last().evaluate(e=>[+e.getAttribute('x1'),+e.getAttribute('y1'),+e.getAttribute('x2'),+e.getAttribute('y2')]);
       ok(near((lines[3]-lines[1])/(lines[2]-lines[0]),-2.8*dV(t)/23.2,.0001),'tangent slope analytic '+t);

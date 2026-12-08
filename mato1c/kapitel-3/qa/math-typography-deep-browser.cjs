@@ -71,6 +71,7 @@ fs.mkdirSync(dir,{recursive:true});
       }
      }
     }
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const scan=await page.evaluate(()=>{
      const sel='.slide.active :is(.answer,[data-seq-item]) :is(p.math,p.mathline,p.math-display,p.math-work,p.math-fresh,p.eq,p.formula-line,p.solution-equation)';
      const rows=[...document.querySelectorAll(sel)].filter(el=>getComputedStyle(el).display!=='none').map(el=>{

@@ -1,3 +1,4 @@
+const semanticText=require('./del13-semantic-text.cjs');
 /* Ma3c 22/41 – all eleven slides, hidden solutions and original tasks,
  * independently recalculated water/robot/parameter/terrace/exit math,
  * real SVG geometry, genuine MathML, 390px mobile + classroom evidence.
@@ -81,15 +82,15 @@ for(let x=-20;x<=20;x+=.25)ok(h(x)>=-1,'quadratic complete square global min '+x
 // Slide 1 – formative expression selection and implied units.
 await go(1);
 await has('#start','V(t)=120(1−e^(−0,2t))');await has('#start','t≥0');
-ok(await page.locator('#start-feedback').innerText()==='', 'no answer revealed initially');
+ok(await semanticText(page.locator('#start-feedback'),'innerText')==='', 'no answer revealed initially');
 await page.locator('#start-check').click();
-ok((await page.locator('#start-feedback').textContent()).includes('Välj ett uttryck'),'empty answers diagnosed');
+ok((await semanticText(page.locator('#start-feedback'),'textContent')).includes('Välj ett uttryck'),'empty answers diagnosed');
 await page.locator('#choose-amount').selectOption('d1');await page.locator('#choose-rate').selectOption('V');await page.locator('#choose-accel').selectOption('d2');
 await page.locator('#start-check').click();
-ok((await page.locator('#start-feedback').textContent()).includes('liter'),'wrong quantity diagnosed');
+ok((await semanticText(page.locator('#start-feedback'),'textContent')).includes('liter'),'wrong quantity diagnosed');
 await page.locator('#choose-amount').selectOption('V');await page.locator('#choose-rate').selectOption('d1');
 await page.locator('#start-check').click();
-ok((await page.locator('#start-feedback').textContent()).startsWith('Rätt'),'correct selection and unit feedback');
+ok((await semanticText(page.locator('#start-feedback'),'textContent')).startsWith('Rätt'),'correct selection and unit feedback');
 await gaps('#start');await shot('desktop-01');
 // Slide 2 – unit, chain rule, precise MathML exponents.
 await go(2);
@@ -99,7 +100,7 @@ for(let i=1;i<=3;i++){await goal.locator('[data-seq-next]').click();ok(await goa
 for(const x of ['V(t)=120−120e^(−0,2t)','V′(t)=−120·(−0,2)e^(−0,2t)','V′(t)=24e^(−0,2t)','V″(t)=24·(−0,2)e^(−0,2t)','V″(t)=−4,8e^(−0,2t)'])await has('#goal',x);
 ok(!await page.locator('#prior-recall').isVisible(),'prior recall hidden');
 await reveal('prior-recall');ok(!await page.locator('#prior-recall-answer').isVisible(),'recall answer initially hidden');
-await reveal('prior-recall-answer');ok((await page.locator('#prior-recall-answer').textContent()).includes('globalt minimum'),'prior extrema recall');
+await reveal('prior-recall-answer');ok((await semanticText(page.locator('#prior-recall-answer'),'textContent')).includes('globalt minimum'),'prior extrema recall');
 await gaps('#goal');await shot('desktop-02');
 // Slide 3 – independent values and truly moving tangent.
 await go(3);
@@ -110,7 +111,7 @@ await reveal('water-readouts');
 for(const t of [0,1,5,10,20,25]){
 await page.locator('#water-t').evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event('input',{bubbles:true}))},t);
 for(const [id,formula] of [['water-amount',V],['water-inflow',dV],['water-change',d2V]]){
-const val=Number((await page.locator('#'+id).textContent()).split(' ')[0].replace(',','.').replace('−','-'));
+const val=Number((await semanticText(page.locator('#'+id),'textContent')).split(' ')[0].replace(',','.').replace('−','-'));
 ok(eq(val,Math.round(formula(t)*100)/100,.0051),'numerical water readout '+id+'/'+t);
 }
 await coords('#water-graph',87+23.2*t,410-2.8*V(t));
@@ -119,16 +120,16 @@ ok(eq(tangent[0],87+23.2*(t-3.2))&&eq(tangent[2],87+23.2*(t+3.2)),'tangent x pos
 ok(eq(tangent[1],410-2.8*(V(t)+dV(t)*(-3.2)))&&eq(tangent[3],410-2.8*(V(t)+dV(t)*3.2)),'tangent y slope equals derivative at '+t);
 }
 await reveal('water-signs');
-ok((await page.locator('#water-signs').textContent()).includes('allt långsammare'),'water amount grows despite decreasing rate');
+ok((await semanticText(page.locator('#water-signs'),'textContent')).includes('allt långsammare'),'water amount grows despite decreasing rate');
 await shot('desktop-03');
 // Slide 4 – asymptote and rate vs amount, no early maximum answer.
 await go(4);await has('#water-feedback','V(t)=120(1−e^(−0,2t))');await has('#water-feedback','t≥0');
 const water=page.locator('#water-feedback [data-sequence]');
 ok(await water.locator('[data-seq-item]:visible').count()===0,'water solution concealed');
-ok(!(await page.locator('#water-feedback .caution').textContent()).includes('ingen tidpunkt'),'outside solution does not leak conclusion');
+ok(!(await semanticText(page.locator('#water-feedback .caution'),'textContent')).includes('ingen tidpunkt'),'outside solution does not leak conclusion');
 for(let i=1;i<=4;i++){await water.locator('[data-seq-next]').click();ok(await water.locator('[data-seq-item]:visible').count()===i,'water step '+i)}
 for(const v of ['V(5)=120(1−e^(−0,2·5))','V(5)≈75,85','V′(5)=24e^(−1)','V′(5)≈8,83','V″(5)=−4,8e^(−1)','V″(5)≈−1,77','V′(0)=24','V(t)<120'])await has('#water-feedback',v);
-ok((await water.textContent()).includes('Inget största vattenvärde')||(await water.textContent()).includes('inget största vattenvärde'),'asymptote never attained');
+ok((await semanticText(water,'textContent')).includes('Inget största vattenvärde')||(await semanticText(water,'textContent')).includes('inget största vattenvärde'),'asymptote never attained');
 await water.locator('[data-seq-back]').click();ok(await water.locator('[data-seq-item]:visible').count()===3,'back hides limit conclusion');
 await water.locator('[data-seq-next]').click();await gaps('#water-feedback');await shot('desktop-04');
 // Slide 5 – robot alone, independent from helper.
@@ -146,11 +147,11 @@ for(let i=1;i<=4;i++){await robot.locator('[data-seq-next]').click();ok(await ro
 for(const v of ['s(t)=12(t+1)^(1/2)−12','s′(t)=12·(1/2)(t+1)^(−1/2)','s′(3)=6/2','s′(3)=3',
 's″(t)=6·(−1/2)(t+1)^(−3/2)','s″(3)=−3·4^(−3/2)','s″(3)=−3/8','s″(3)=−0,375',
 's′(0)=6','s(3)=12','y−12=3(t−3)','y=3t+3','s(3,1)≈12,3'])await has('#robot-feedback',v);
-ok((await robot.innerText()).includes('lokal linjär approximation'),'tangent approximation explicitly not exact');
+ok((await semanticText(robot,'innerText')).includes('lokal linjär approximation'),'tangent approximation explicitly not exact');
 await gaps('#robot-feedback');await shot('desktop-06');
 // Slide 7 – actual parameter, product derivative and type of requested point.
 await go(7);await has('#conditions','f(x)=x³+ax');await has('#conditions','g′(x)=(x−1)(x−3)²');
-ok((await page.locator('#conditions .task').first().textContent()).includes('minimipunkt'),'parameter goal still intact');
+ok((await semanticText(page.locator('#conditions .task').first(),'textContent')).includes('minimipunkt'),'parameter goal still intact');
 await shot('desktop-07');
 // Slide 8 – 2 independent sequences; graph must be locked until sign proof.
 await go(8);
@@ -170,12 +171,12 @@ for(const v of ['g′(x)=(x−1)(x−3)²','x=1','x=3',
 'g″(x)=(x−3)(3x−5)','g″(1)=(−2)(−2)=4>0','g″(3)=0',
 '(x−3)²','2(x−1)(x−3)','(x−3)+2(x−1)','3x−5',
 'g″(2,5)=−1,25<0','g″(3,5)=2,75>0','g′(3)=0'])await has('#conditions-feedback',v);
-ok((await seq.nth(1).innerText()).includes('inget besked'),'andraderivatatestets nollfall leder till teckenundersökning');
-ok((await seq.nth(1).innerText()).includes('y-koordinat kan inte bestämmas'),'unknown vertical position not invented');
+ok((await semanticText(seq.nth(1),'innerText')).includes('inget besked'),'andraderivatatestets nollfall leder till teckenundersökning');
+ok((await semanticText(seq.nth(1),'innerText')).includes('y-koordinat kan inte bestämmas'),'unknown vertical position not invented');
 await graphButton.click();ok(await page.locator('#sign-explorer').isVisible(),'graph revealed after proof');
 for(const x of [.5,1,2,3,3.5,4]){
 await page.locator('#sign-x').evaluate((e,x)=>{e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))},x);
-const val=Number((await page.locator('#sign-val').textContent()).split('=')[1].trim().replace('−','-').replace(',','.'));
+const val=Number((await semanticText(page.locator('#sign-val'),'textContent')).split('=')[1].trim().replace('−','-').replace(',','.'));
 ok(eq(val,dg(x),.0051),'gprime numeric interactive sign '+x);
 await coords('#sign-graph',87+130.5*x,237-16*dg(x));
 }
@@ -186,12 +187,12 @@ for(let i=0;i<4;i++)await seq.nth(1).locator('[data-seq-next]').click();
 await graphButton.click();await gaps('#conditions-feedback');await shot('desktop-08');
 // Slide 9 – preserve every book number / levels / self-work.
 await go(9);
-const book=await page.locator('#book').innerText();
+const book=await semanticText(page.locator('#book'),'innerText');
 for(const v of ['s. 174–176','3247–3253','3254–3265','3266–3271','3247 → 3249 → 3252 → 3254 → 3261','3258 → 3262 → 3266 → 3268 → 3271','20 minuter','minst två','3248 och 3260','3264'])ok(book.includes(v),'NOKflex preserved '+v);
 await shot('desktop-09');
 // Slide 10 – both independent exit questions.
 await go(10);await has('#exit','M(t)=50(1−e^(−0,1t))');await has('#exit','t≥0');await has('#exit','h(x)=x²+bx');
-ok((await page.locator('#exit .panel').textContent()).includes('Dagens mål'),'explicit learning-goal feedback');
+ok((await semanticText(page.locator('#exit .panel'),'textContent')).includes('Dagens mål'),'explicit learning-goal feedback');
 await gaps('#exit');await shot('desktop-10');
 // Slide 11 – two independent stage sequences + second derivative.
 await go(11);
@@ -204,7 +205,7 @@ for(const v of ['M(t)=50−50e^(−0,1t)','M′(t)=5e^(−0,1t)','M′(0)=5',
 'M″(t)=−0,5e^(−0,1t)<0','M(t)<50'])await has('#exit-feedback',v);
 for(let i=1;i<=3;i++){await exit.nth(1).locator('[data-seq-next]').click();ok(await exit.nth(1).locator('[data-seq-item]:visible').count()===i,'tangent exit progression '+i)}
 for(const v of ['h′(x)=2x+b','h′(1)=0','b=−2','h″(1)=2>0','h(x)=(x−1)²−1','h(1)=−1'])await has('#exit-feedback',v);
-ok((await page.locator('#exit-feedback').textContent()).includes('(1, −1)'),'minimum coordinate');
+ok((await semanticText(page.locator('#exit-feedback'),'textContent')).includes('(1, −1)'),'minimum coordinate');
 await gaps('#exit-feedback');await shot('desktop-11');
 // Each frame at mobile with original math and all revealed content.
 await page.setViewportSize({width:390,height:844});

@@ -1,0 +1,105 @@
+name: Del 13 – samtliga kapitel 3-regressioner parallellt
+on:
+  push:
+    branches: [qa/mathml-fokus-ma3c-del13]
+    paths: ["mato1c/kapitel-3/**", "gemensamt/fokuslage.js", ".github/workflows/del13-regressions.yml"]
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/lesson.log 2>&1 &
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
+          mkdir -p /tmp/del13-regression
+          fail=0
+          test_run() {
+            local name="${1}"
+            shift
+            echo "RUN $name"
+            if "$@" >/tmp/del13-regression/"$name".log 2>&1; then
+              echo "PASS $name"
+            else
+              echo "FAIL $name"
+              tail -n 40 /tmp/del13-regression/"$name".log
+              fail=1
+            fi
+          }
+          case "${{ matrix.group }}" in
+            0)
+              test_run figure-interaction-deriverbarhet-v23 node mato1c/kapitel-3/qa/figure-interaction-deriverbarhet-v23.cjs
+              test_run deep-review-mato1c-24 node mato1c/kapitel-3/qa/deep-review-mato1c-24.cjs
+              test_run figure-interaction-graph-role-v23 node mato1c/kapitel-3/qa/figure-interaction-graph-role-v23.cjs
+              test_run deep-review-mato1c-18 node mato1c/kapitel-3/qa/deep-review-mato1c-18.cjs
+              test_run deep-review-mato1c-21 node mato1c/kapitel-3/qa/deep-review-mato1c-21.cjs
+              test_run primitiva-funktioner-browser node mato1c/kapitel-3/qa/primitiva-funktioner-browser.cjs
+              test_run integralberakning-original-math node mato1c/kapitel-3/qa/integralberakning-original-math.cjs
+              test_run tillampningar-av-integraler-browser env QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-3/qa/tillampningar-av-integraler-browser.cjs
+              ;;
+            1)
+              test_run figure-interaction-mixed-v23 node mato1c/kapitel-3/qa/figure-interaction-mixed-v23.cjs
+              test_run figure-interaction-growing-v23 node mato1c/kapitel-3/qa/figure-interaction-growing-v23.cjs
+              test_run figure-interaction-derivative-graphs-v23 node mato1c/kapitel-3/qa/figure-interaction-derivative-graphs-v23.cjs
+              test_run funktionens-graf-browser node mato1c/kapitel-3/qa/funktionens-graf-browser.cjs
+              test_run modellering-fler-extremvardesproblem-browser node mato1c/kapitel-3/qa/modellering-fler-extremvardesproblem-browser.cjs
+              test_run primitiva-funktioner-v23-browser node mato1c/kapitel-3/qa/primitiva-funktioner-v23-browser.cjs
+              test_run integralberakning-notation-browser node mato1c/kapitel-3/qa/integralberakning-notation-browser.cjs
+              test_run math-typography-browser node mato1c/kapitel-3/qa/math-typography-browser.cjs
+              ;;
+            2)
+              test_run figure-interaction-modeling-v23 node mato1c/kapitel-3/qa/figure-interaction-modeling-v23.cjs
+              test_run extrempunkter-browser node mato1c/kapitel-3/qa/extrempunkter-browser.cjs
+              test_run deep-review-mato1c-16 node mato1c/kapitel-3/qa/deep-review-mato1c-16.cjs
+              test_run deep-review-mato1c-19 node mato1c/kapitel-3/qa/deep-review-mato1c-19.cjs
+              test_run deep-review-mato1c-22 node mato1c/kapitel-3/qa/deep-review-mato1c-22.cjs
+              test_run primitiva-villkor-math node mato1c/kapitel-3/qa/primitiva-villkor-math.cjs
+              test_run integralberakning-source-browser node mato1c/kapitel-3/qa/integralberakning-source-browser.cjs
+              test_run math-typography-deep-browser node mato1c/kapitel-3/qa/math-typography-deep-browser.cjs
+              ;;
+            3)
+              test_run figure-interaction-extrema-model-v23 node mato1c/kapitel-3/qa/figure-interaction-extrema-model-v23.cjs
+              test_run deep-review-mato1c-25 node mato1c/kapitel-3/qa/deep-review-mato1c-25.cjs
+              test_run andraderivatan-browser node mato1c/kapitel-3/qa/andraderivatan-browser.cjs
+              test_run storsta-minsta-browser node mato1c/kapitel-3/qa/storsta-minsta-browser.cjs
+              test_run blandade-problem-browser node mato1c/kapitel-3/qa/blandade-problem-browser.cjs
+              test_run primitiva-villkor-v23-browser node mato1c/kapitel-3/qa/primitiva-villkor-v23-browser.cjs
+              test_run mer-om-integraler-original-math node mato1c/kapitel-3/qa/mer-om-integraler-original-math.cjs
+              ;;
+            4)
+              test_run figure-interaction-global-extrema-v23 node mato1c/kapitel-3/qa/figure-interaction-global-extrema-v23.cjs
+              test_run figure-interaction-extrema-v23 node mato1c/kapitel-3/qa/figure-interaction-extrema-v23.cjs
+              test_run deep-review-mato1c-17 node mato1c/kapitel-3/qa/deep-review-mato1c-17.cjs
+              test_run deep-review-mato1c-20 node mato1c/kapitel-3/qa/deep-review-mato1c-20.cjs
+              test_run deep-review-mato1c-23 node mato1c/kapitel-3/qa/deep-review-mato1c-23.cjs
+              test_run integraler-area-math node mato1c/kapitel-3/qa/integraler-area-math.cjs
+              test_run mer-om-integraler-browser env QA_BASE_URL=http://127.0.0.1:8123 node mato1c/kapitel-3/qa/mer-om-integraler-browser.cjs
+              ;;
+            5)
+              test_run browser-smoke node mato1c/kapitel-3/qa/browser-smoke.cjs
+              test_run figure-interaction-second-derivative-v23 node mato1c/kapitel-3/qa/figure-interaction-second-derivative-v23.cjs
+              test_run andraderivatans-roll-browser node mato1c/kapitel-3/qa/andraderivatans-roll-browser.cjs
+              test_run extremvardesproblem-polynom-browser node mato1c/kapitel-3/qa/extremvardesproblem-polynom-browser.cjs
+              test_run deriverbarhet-browser node mato1c/kapitel-3/qa/deriverbarhet-browser.cjs
+              test_run integraler-area-v23-browser node mato1c/kapitel-3/qa/integraler-area-v23-browser.cjs
+              test_run tillampningar-av-integraler-original-math node mato1c/kapitel-3/qa/tillampningar-av-integraler-original-math.cjs
+              ;;
+          esac
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del13-regression-${{ matrix.group }}
+          path: /tmp/del13-regression/
+          retention-days: 14

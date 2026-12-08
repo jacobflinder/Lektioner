@@ -44,6 +44,19 @@ if(selector==='details > summary'){const result=await h.evaluate(e=>[...e.parent
 if((selector==='[data-reveal]'||selector==='details > summary')&&await h.isVisible()){if(width===390||width===1920)await p.screenshot({path:out+'/'+slug+'-'+(i+1)+'-reveal-'+steps+'.png',fullPage:true,animations:'disabled'});await h.click();await o.click();await pause(p);await pause(a);same(await snapshot(a),await snapshot(p),label+' close');}
 steps++;
 }}
+// Submit every original practice form, preserving wrong and correct feedback and full focus.
+const forms=p.locator('.slide:not([hidden]) form.practice'),oldForms=a.locator('.slide:not([hidden]) form.practice');assert.equal(await forms.count(),await oldForms.count(),label+' practice forms');
+for(let j=0;j<await forms.count();j++){const form=forms.nth(j),before=oldForms.nth(j);if(!await form.isVisible())continue;
+ for(const correct of [false,true]){
+  await panel(p,'pf-none');
+  for(const f of [form,before])await f.evaluate((e,correct)=>{for(const field of e.querySelectorAll('[data-answer]')){field.value=correct?field.dataset.answer:'';field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}))}},correct);
+  await form.locator('button[type="submit"],button:not([type])').first().click();await before.locator('button[type="submit"],button:not([type])').first().click();await pause(p);await pause(a);
+  const st=await snapshot(p);check(st,label+' practice '+correct);same(await snapshot(a),st,label+' practice '+correct);
+  const feedback=await form.locator('.practice-status').evaluate(e=>({text:e.textContent.trim(),active:e.closest('[data-pf-block]')?.getAttribute('data-pf-active')}));
+  assert.ok(feedback.text&&feedback.active==='true',label+' immediate full feedback '+JSON.stringify(feedback));
+  const marks=await form.locator('[data-answer]').evaluateAll(es=>es.map(e=>e.getAttribute('aria-invalid')));assert.ok(correct?marks.every(x=>x==='false'):marks.some(x=>x==='true'),label+' practice result');steps++;
+ }
+}
 await panel(p,'pf-toggle');slides++}
 assert.deepEqual(errors,[]);results.push({slug,slides,steps,raw,passed:true});console.log('PASS',slug,slides,steps);
 }catch(e){console.error('FAIL',slug,String(e.message).slice(0,1500));results.push({slug,slides,steps,passed:false,error:String(e.stack||e).slice(0,20000)});await p.screenshot({path:out+'/'+slug+'-FAIL.png',fullPage:true}).catch(()=>{})}finally{await p.close();await a.close()}}

@@ -1,3 +1,4 @@
+const semanticText=require('./del13-semantic-text.cjs');
 /* Ma3c lesson 24/41 – ten-slide independent mathematics and interaction audit.
    Exact SVG tangent geometry, slope signs, extrema, MathML gaps, original
    book/paper activities and desktop/mobile/classroom screenshot evidence. */
@@ -92,7 +93,7 @@ await shot('desktop-01');
 
 // Slide 2 objectives are unchanged and followed start.
 await go(2);
-const goal=await page.locator('#goal').innerText();
+const goal=await semanticText(page.locator('#goal'),'innerText');
 for(const v of ['derivatans tecken','teckentabell','växer och avtar','graf → lutning → derivata'])ok(goal.includes(v),'original goals '+v);
 await shot('desktop-02');
 
@@ -113,17 +114,17 @@ await shot('desktop-03');
 await go(4);
 ok(!await page.locator('#sign-solution').isVisible(),'sign table answer hidden');
 await page.locator('#check-signs').click();
-ok((await page.locator('#sign-feedback').innerText()).includes('Fyll i'),'missing choice feedback');
+ok((await semanticText(page.locator('#sign-feedback'),'innerText')).includes('Fyll i'),'missing choice feedback');
 await page.selectOption('#sign-left','-');
 await page.selectOption('#sign-middle','-');
 await page.selectOption('#sign-right','+');
 await page.locator('#check-signs').click();
-ok((await page.locator('#sign-feedback').innerText()).includes('Till vänster'),'diagnostic incorrect interval');
+ok((await semanticText(page.locator('#sign-feedback'),'innerText')).includes('Till vänster'),'diagnostic incorrect interval');
 ok(!await page.locator('#sign-solution').isVisible(),'wrong sign does not expose solution');
 await page.selectOption('#sign-left','+');
 await page.locator('#check-signs').click();
 ok(await page.locator('#sign-solution').isVisible(),'correct three signs reveals full solution');
-const table=await page.locator('#sign-solution .sign-table').innerText();
+const table=await semanticText(page.locator('#sign-solution .sign-table'),'innerText');
 for(const v of ['x<−1','−1<x<1','x>1','max','min'])ok(table.includes(v),'sign answer table '+v);
 ok(await page.locator('#sign-solution .sign-table tbody tr').count()===2,'two independently meaningful rows fprime/f');
 ok(await page.locator('#sign-graph g[clip-path] path').count()===3,'green red green SVG curves after validation');
@@ -137,12 +138,12 @@ ok(await ex.locator('[data-seq-item]:visible').count()===0,'worked example initi
 for(let i=1;i<=5;i++){
 await ex.locator('[data-seq-next]').click();
 ok(await ex.locator('[data-seq-item]:visible').count()===i,'sequential example reveal '+i);
-if(i<5)ok(!(await ex.innerText()).includes('Maximipunkten är'),'maximum answer not revealed before last '+i);
+if(i<5)ok(!(await semanticText(ex,'innerText')).includes('Maximipunkten är'),'maximum answer not revealed before last '+i);
 }
 for(const v of ['f(x)=6x−x²','(6x)′=6','(−x²)′=−2x','f′(x)=6−2x',
 '6−2x=0','−2x=−6','x=3','f′(1)=6−2·1','f′(1)=4>0',
 'f′(4)=6−2·4','f′(4)=−2<0','f(3)=6·3−3²','f(3)=18−9','f(3)=9'])await has('#example',v);
-ok((await ex.innerText()).includes('Maximipunkten är')&&(await lab('#example')).includes('(3; 9)'),'correct semantically typed extrema coordinate and global interpretation');
+ok((await semanticText(ex,'innerText')).includes('Maximipunkten är')&&(await lab('#example')).includes('(3; 9)'),'correct semantically typed extrema coordinate and global interpretation');
 await gap('#example');await ex.locator('[data-seq-back]').click();
 ok(await ex.locator('[data-seq-item]:visible').count()===4,'back step restores active student question');
 await ex.locator('[data-seq-next]').click();await shot('desktop-05');
@@ -152,17 +153,17 @@ await go(6);
 ok(!await page.locator('#own-hint').isVisible()&&!await page.locator('#own-solution').isVisible(),'independent paper exercise first');
 await page.locator('#own-zero').fill('5');
 await page.locator('#check-own').click();
-ok((await page.locator('#own-feedback').textContent()).includes('Kontrollera ekvationen'),'wrong critical point diagnosed');
+ok((await semanticText(page.locator('#own-feedback'),'textContent')).includes('Kontrollera ekvationen'),'wrong critical point diagnosed');
 await page.locator('#own-zero').fill('2');
 await page.selectOption('#own-left','+');
 await page.selectOption('#own-right','-');
 await page.locator('#check-own').click();
-ok((await page.locator('#own-feedback').textContent()).includes('Pröva'),'wrong signs diagnosed');
+ok((await semanticText(page.locator('#own-feedback'),'textContent')).includes('Pröva'),'wrong signs diagnosed');
 await page.selectOption('#own-left','-');
 await page.selectOption('#own-right','+');
 await page.locator('#check-own').click();
-ok((await page.locator('#own-feedback').textContent()).startsWith('Rätt'),'correct model gets feedback');
-await reveal('own-hint');ok((await page.locator('#own-hint').innerText()).includes('Pröva ett x'),'support preserved');
+ok((await semanticText(page.locator('#own-feedback'),'textContent')).startsWith('Rätt'),'correct model gets feedback');
+await reveal('own-hint');ok((await semanticText(page.locator('#own-hint'),'innerText')).includes('Pröva ett x'),'support preserved');
 await reveal('own-solution');
 for(const v of ['f′(x)=6x−12','6x−12=0','6x=12','x=2','f′(0)=−12<0','f′(3)=6>0','f(2)=12−24','f(2)=−12'])await has('#own-solution',v);
 ok((await lab('#own-solution')).includes('(2; −12)'),'semantic global quadratic minimum coordinates');
@@ -177,19 +178,19 @@ ok((await page.locator('#exception').getAttribute('data-optional'))==='true','op
 for(const v of ['g(x)=x³','g′(x)=3x²','g′(0)=0'])await has('#exception',v);
 ok(!await page.locator('#exception-solution').isVisible(),'counterexample proof hidden');
 await page.locator('#exception [data-correct="false"]').click();
-ok((await page.locator('#exception .feedback').textContent()).includes('Undersök'),'wrong belief diagnosed');
+ok((await semanticText(page.locator('#exception .feedback'),'textContent')).includes('Undersök'),'wrong belief diagnosed');
 await page.locator('#exception [data-correct="true"]').click();
-ok((await page.locator('#exception .feedback').textContent()).includes('Ingen extrempunkt'),'right answer on conceptual trap');
+ok((await semanticText(page.locator('#exception .feedback'),'textContent')).includes('Ingen extrempunkt'),'right answer on conceptual trap');
 await reveal('exception-solution');
 for(const v of ['g′(−1)=3>0','g′(0)=0','g′(1)=3>0'])await has('#exception-solution',v);
-ok((await page.locator('#exception-solution').innerText()).includes('terrasspunkt'),'horizontal point is inflection not extrema');
+ok((await semanticText(page.locator('#exception-solution'),'innerText')).includes('terrasspunkt'),'horizontal point is inflection not extrema');
 await gap('#exception');await shot('desktop-07');
 
 // Slide 8 original book and timetable protected; no invented Socrative.
 await go(8);
-const book=await page.locator('#book').innerText();
+const book=await semanticText(page.locator('#book'),'innerText');
 for(const v of ['s. 142','s. 143','s. 144','3103, 3105, 3106','3107–3109','3110','3111','minst två','beräkningar, teckentabell'])ok(book.includes(v),'book source preserved '+v);
-const guide=await page.locator('.route-guide').innerText();
+const guide=await semanticText(page.locator('.route-guide'),'innerText');
 ok(guide.includes('20 min')&&guide.includes('steg 1–6 och 8–10'),'teacher keeps 20min and core navigation');
 await shot('desktop-08');
 
@@ -202,14 +203,14 @@ await reveal('exit-answer');
 for(const v of ['f′(x)=4−2x','4−2x=0','−2x=−4','x=2',
 'f′(0)=4−2·0','f′(0)=4>0','f′(3)=4−2·3','f′(3)=−2<0',
 'g(x)=x³','g′(0)=0'])await has('#exit-answer',v);
-ok((await page.locator('#exit-answer').innerText()).includes('kan y-koordinaten inte bestämmas')||
-   (await page.locator('#exit-answer').innerText()).includes('kan y-koordinaten'),'no invented vertical coordinate');
+ok((await semanticText(page.locator('#exit-answer'),'innerText')).includes('kan y-koordinaten inte bestämmas')||
+   (await semanticText(page.locator('#exit-answer'),'innerText')).includes('kan y-koordinaten'),'no invented vertical coordinate');
 ok(await page.locator('#exit-answer .sign-table').count()===1,'real sign table conclusion');
 await gap('#exit');await shot('desktop-09');
 
 // Slide 10 objectives and unchanged original homework, summary MathML.
 await go(10);
-const summ=await page.locator('#summary').innerText();
+const summ=await semanticText(page.locator('#summary'),'innerText');
 for(const v of ['s. 144','3103','3105','3106','3107–3109','3110','3111','minst två nivåer','s. 142','s. 143'])ok(summ.includes(v),'summary original homework '+v);
 for(const v of ['f′(x)>0','f′(x)<0','f′(a)=0'])await has('#summary',v);
 ok(summ.includes('behöver inte'),'stationary does not necessarily imply extrema');

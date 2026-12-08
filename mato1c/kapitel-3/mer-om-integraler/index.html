@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,7 @@ h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.13;letter-spacing:-.025em;mar
 @media(max-width:790px){:root{font-size:16px}.grid,.three,.boxlevels{grid-template-columns:1fr}.slide{padding:19px;min-height:calc(100vh - 155px);border-radius:13px}main{padding:0 8px 95px;margin:7px auto}.card{padding:14px}.math-line{font-size:clamp(1.03rem,4.4vw,1.25rem);padding:8px 10px}.controls{gap:4px;padding:7px}.controls .btn{font-size:.83rem;padding:8px 9px}.controls select{font-size:.84rem;max-width:45vw;padding:8px 4px}header{padding:11px 13px}.plot{padding:5px}.math{font-size:1.18rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(max-width:600px){.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px}.controls .center{justify-content:center;min-width:0;width:100%}.controls select{display:block;width:100%;max-width:100%;min-width:0}.controls .count{display:none}.controls .btn{white-space:nowrap;min-height:42px;padding:8px 10px}main{padding-bottom:78px}}
 </style>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
 </head>
 <body>
 <header><a href="../">← Kapitel 3</a><strong>Matematik – fortsättning, nivå 1c · 3.3</strong><div class="headbtn"><button class="btn" id="mode" type="button" aria-pressed="false">Klassrumsläge</button><button class="btn" id="teacher-toggle" type="button" aria-expanded="false">Visa lärarstöd</button><button class="btn" id="ink-toggle" type="button" aria-expanded="false">Visa skrivyta</button></div></header>
@@ -167,5 +168,8 @@ h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.13;letter-spacing:-.025em;mar
 </main>
 <nav class="controls" aria-label="Lektionsnavigation"><button class="btn" id="prev" type="button">Föregående</button><div class="center"><span class="count" id="count">1 / 12</span><select id="jump" aria-label="Gå till bild"></select></div><button class="btn primary" id="next" type="button">Nästa</button></nav>
 <script src="lesson.js"></script>
+
+<script src="../assets/del13-math.js"></script>
+<script defer src="../../../gemensamt/fokuslage.js"></script>
 </body>
 </html>
