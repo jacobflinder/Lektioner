@@ -271,4 +271,4 @@ PR #465, [deljournal](mathml-del-11-ma3c-kap1.md). 14 nya fokuslektioner och en 
 
 ## Del 12 – 10/10 publicerade och byteverifierade
 
-PR #466, [deljournal](mathml-del-12-ma3c-kap2.md). 10 nya fokuslektioner; totalt 29/223 publicerade med fokus, 194 återstående kandidater. 80/80 före/efter- och funktionstestfall på 102 bilder, 15/15 byteexakta livefiler. Kapitel 2-adapter för separata facitsteg och framklickade grafdelar; andra motorer oförändrade. Fysisk Spotlight 2 separat.
+PR #466, [deljournal](mathml-del-12-ma3c-kap2.md). 10 nya fokuslektioner; totalt 29/223 publicerade med fokus, 194 återstående kandidater. 80/80 före/efter- och funktionstestfall på 102 bilder, 15/15 byteexakta livefiler, 20/20 live navigation. Kapitel 2-adapter för separata facitsteg och framklickade grafdelar; andra motorer oförändrade. Fysisk Spotlight 2 separat.
