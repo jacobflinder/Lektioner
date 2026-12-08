@@ -186,7 +186,7 @@ const pathPoints=d=>[...d.matchAll(/[ML](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)
     }
     if(n===5){
      await checkCurve('answer-p-graph',p);await checkCurve('answer-q-graph',q);
-     ok((await page.locator('#secant-answer').innerText()).includes('q′(1) finns inte'),'corner is correctly classified');
+     ok((await page.locator('#secant-answer').evaluate(e=>{const c=e.cloneNode(true);for(const m of c.querySelectorAll('math[data-del13-added]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));return c.textContent})).includes('q′(1) finns inte'),'corner is correctly classified');
     }
     if(n===6){
      for(const [idx,h] of [[0,1],[1,.5],[3,.1]]){

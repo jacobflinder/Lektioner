@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma3c-kap3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +73,10 @@
   padding:3px 0 9px;
  }
 }
+/* Keep emphasized page/exercise numbers inline in the summary homework. */
+#summary .task > strong ~ strong{display:inline;margin-bottom:0}
 </style>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
 </head>
 <body>
 <header>
@@ -324,5 +327,8 @@
 <script src="../../../ma4/kapitel-4/assets/math-presentation.js"></script>
 <script src="lesson.js"></script>
 <script src="math-polish.js"></script>
+
+<script src="../assets/del13-math.js"></script>
+<script defer src="../../../gemensamt/fokuslage.js"></script>
 </body>
 </html>
