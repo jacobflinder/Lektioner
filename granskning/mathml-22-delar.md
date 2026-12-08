@@ -26,7 +26,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 13 | Ma3c | kapitel-3 | 16 | 16/16 publicerade via #467, 128/128 före/efter och fokus, 32/32 livekontroller; [deljournal](mathml-del-13-ma3c-kap3.md) |
 | 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages, 18/18 live navigation och 15/15 byteexakta filer godkända; [deljournal](mathml-del-14-ma3c-kap4.md) |
 | 15 | Ma4 | kapitel-1 | 15 | 15/15 publicerade via #469, 120/120 före/efter och fokus, live verifierad; [deljournal](mathml-del-15-ma4-kap1.md) |
-| 16 | Ma4 | kapitel-2 | 12 | Arbetsgren #470: 12 lektioner integrerade; QA och slutgranskning pågår |
+| 16 | Ma4 | kapitel-2 | 12 | 12/12 publicerade och liveverifierade via #470, 96/96 före/efter- och fokusfall, 24/24 livekontroller; [deljournal](mathml-del-16-ma4-kap2.md) |
 | 17 | Ma4 | kapitel-3 | 7 | Ej påbörjad rättning |
 | 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |
 | 19 | Ma5 | kapitel-1 | 10 | Ej påbörjad rättning |
@@ -125,3 +125,6 @@ PR #464 mergad och Pages verifierat enligt [fokusregistret](fokuslage-register.m
 
 ## Del 15 – publicerad och liveverifierad
 #469 mergad `cce8e598486cf79d691f583d665a224aa67a2eda`. Testad head 7cf292b; 15 lektioner, 151 bilder, 120/120 lektionsfall i fyra bredder och båda webbläsarna. [QA 48034588427](https://github.com/jacobflinder/Lektioner/actions/runs/48034588427), [live 48036164275](https://github.com/jacobflinder/Lektioner/actions/runs/48036164275). Kapitel-, repetitions- och bred Ma4-QA gröna, även postmerge. Första liveförsöket fick HTTP 503 i Ma3c kapitel 4; omtestets jobb 147380062392 verifierade exakt mergecommit, 536 filer, 189 lektioner, 378 browserkontroller och 0 layoutvarningar. Visuell evidens och avgränsningar i [PR-kommentar 7513455616](https://github.com/jacobflinder/Lektioner/pull/469#issuecomment-7513455616). 153/221 MathML-sidor, 68/223 fokusintegrerade och liveverifierade inklusive tidigare piloter. Del 16 #470 påbörjad från `cce8e598486cf79d691f583d665a224aa67a2eda`. Fysisk Spotlight 2 separat.
+
+## Del 16 – publicerad och liveverifierad
+#470 mergad `c62b088cfabc1dcc58647bb49bbb4449239c8e13`. Testad head 665cbd08: 12 lektioner, 130 bilder, 96/96 lektionsfall och 593 interaktionssteg per browser/bredd (4744 totalt). [QA 48055038931](https://github.com/jacobflinder/Lektioner/actions/runs/48055038931), [live 48056829639](https://github.com/jacobflinder/Lektioner/actions/runs/48056829639). Kapitel-QA 48055038963, repetitions-QA 48055038802 och bred Ma4-QA 48055038877 gröna före merge. Livejobbet 147444401323 verifierade exakt mergecommit, 537 filer, 189 sidor, 378 browserkontroller och 0 layoutvarningar, inklusive 24/24 för del 16. [slutgranskning](https://github.com/jacobflinder/Lektioner/pull/470#issuecomment-7516450729); [deljournal](mathml-del-16-ma4-kap2.md). 165/221 MathML-sidor, 80/223 fokusintegrerade och liveverifierade inklusive tidigare piloter. Fysisk Spotlight 2 och native select-plattformstext redovisas separat. Ingen ny originalomsökning. Nästa del 17.
