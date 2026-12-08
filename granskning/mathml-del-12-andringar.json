@@ -1,0 +1,1938 @@
+[
+  {
+    "path": "mato1c/kapitel-2/andringskvoter/index.html",
+    "slides": 10,
+    "eq": 0,
+    "edits": [
+      {
+        "start": 16,
+        "end": 32,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 285,
+        "end": 285,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 1190,
+        "end": 1201,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 1214,
+        "end": 1225,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 1430,
+        "end": 1441,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 1530,
+        "end": 1541,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 1645,
+        "end": 1656,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 1669,
+        "end": 1680,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 2104,
+        "end": 2115,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 2128,
+        "end": 2139,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 3346,
+        "end": 3357,
+        "before": "<mi>Δs</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>s</mi></mrow>"
+      },
+      {
+        "start": 3370,
+        "end": 3381,
+        "before": "<mi>Δt</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>t</mi></mrow>"
+      },
+      {
+        "start": 4271,
+        "end": 4282,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 4406,
+        "end": 4417,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 4574,
+        "end": 4585,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 4598,
+        "end": 4609,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      },
+      {
+        "start": 5591,
+        "end": 5602,
+        "before": "<mi>Δs</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>s</mi></mrow>"
+      },
+      {
+        "start": 5615,
+        "end": 5626,
+        "before": "<mi>Δt</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>t</mi></mrow>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+    "slides": 9,
+    "eq": 0,
+    "edits": [
+      {
+        "start": 16,
+        "end": 32,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 289,
+        "end": 289,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 3539,
+        "end": 3550,
+        "before": "<mi>Δy</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>y</mi></mrow>"
+      },
+      {
+        "start": 3563,
+        "end": 3574,
+        "before": "<mi>Δx</mi>",
+        "after": "<mrow><mi>Δ</mi><mi>x</mi></mrow>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+    "slides": 8,
+    "eq": 0,
+    "edits": [
+      {
+        "start": 16,
+        "end": 32,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 751,
+        "end": 751,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+    "slides": 8,
+    "eq": 0,
+    "edits": [
+      {
+        "start": 16,
+        "end": 32,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 444,
+        "end": 444,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+    "slides": 11,
+    "eq": 0,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 530,
+        "end": 530,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+    "slides": 10,
+    "eq": 46,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 983,
+        "end": 983,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 1607,
+        "end": 1661,
+        "before": "<div class=\"eq\">(3x² − 4x + 5)′ = 3 · 2x − 4 + 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(3x² − 4x + 5)′ = 3 · 2x − 4 + 0\"><mrow><msup><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>+</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 1661,
+        "end": 1691,
+        "before": "<div class=\"eq\">= 6x − 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 6x − 4\"><mrow><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 2088,
+        "end": 2147,
+        "before": "<div class=\"eq\">f′(x) = 2 · 4x³ − 3 · 3x² + 7 · 1 − 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 2 · 4x³ − 3 · 3x² + 7 · 1 − 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 2147,
+        "end": 2190,
+        "before": "<div class=\"eq\">f′(x) = 8x³ − 9x² + 7</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 8x³ − 9x² + 7\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn></mrow></math></div>"
+      },
+      {
+        "start": 2500,
+        "end": 2545,
+        "before": "<div class=\"eq\">f(x) = (2x − 3)(2x − 3)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = (2x − 3)(2x − 3)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 2545,
+        "end": 2586,
+        "before": "<div class=\"eq\">= 4x² − 6x − 6x + 9</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 4x² − 6x − 6x + 9\"><mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math></div>"
+      },
+      {
+        "start": 2586,
+        "end": 2623,
+        "before": "<div class=\"eq\">= 4x² − 12x + 9</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 4x² − 12x + 9\"><mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math></div>"
+      },
+      {
+        "start": 2623,
+        "end": 2668,
+        "before": "<div class=\"eq\">f′(x) = 4 · 2x − 12 + 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 4 · 2x − 12 + 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>12</mn><mo>+</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 2668,
+        "end": 2699,
+        "before": "<div class=\"eq\">= 8x − 12</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 8x − 12\"><mrow><mo>=</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math></div>"
+      },
+      {
+        "start": 2959,
+        "end": 3005,
+        "before": "<div class=\"eq\">g(x) = x² − 5x + 2x − 10</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = x² − 5x + 2x − 10\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>10</mn></mrow></math></div>"
+      },
+      {
+        "start": 3005,
+        "end": 3046,
+        "before": "<div class=\"eq\">g(x) = x² − 3x − 10</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = x² − 3x − 10\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>10</mn></mrow></math></div>"
+      },
+      {
+        "start": 3046,
+        "end": 3082,
+        "before": "<div class=\"eq\">g′(x) = 2x − 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 2x − 3\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 3435,
+        "end": 3476,
+        "before": "<div class=\"eq\">f′(x) = 2 · 3x² − 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 2 · 3x² − 5\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 3476,
+        "end": 3507,
+        "before": "<div class=\"eq\">= 6x² − 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 6x² − 5\"><mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 3507,
+        "end": 3595,
+        "before": "<div class=\"eq\"><span class=\"frac\"><span>dy</span><span>dx</span></span> = 6x² − 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"dydx = 6x² − 5\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 3595,
+        "end": 3632,
+        "before": "<div class=\"eq\">Df(x) = 6x² − 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"Df(x) = 6x² − 5\"><mrow><mi>D</mi><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 3632,
+        "end": 3672,
+        "before": "<div class=\"eq\">f′(2) = 6 · 2² − 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(2) = 6 · 2² − 5\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 3672,
+        "end": 3707,
+        "before": "<div class=\"eq\">= 24 − 5 = 19</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 24 − 5 = 19\"><mrow><mo>=</mo><mn>24</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>19</mn></mrow></math></div>"
+      },
+      {
+        "start": 4886,
+        "end": 4930,
+        "before": "<div class=\"eq\">f′(x) = 0 + 8 − 2 · 2x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 0 + 8 − 2 · 2x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 4930,
+        "end": 4960,
+        "before": "<div class=\"eq\">= 8 − 4x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 8 − 4x\"><mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 4960,
+        "end": 4991,
+        "before": "<div class=\"eq\">f′(x) = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 4991,
+        "end": 5023,
+        "before": "<div class=\"eq\">8 − 4x = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"8 − 4x = 0\"><mrow><mn>8</mn><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 5023,
+        "end": 5051,
+        "before": "<div class=\"eq\">4x = 8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"4x = 8\"><mrow><mn>4</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 5051,
+        "end": 5078,
+        "before": "<div class=\"eq\">x = 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = 2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 5078,
+        "end": 5126,
+        "before": "<div class=\"eq\">f(2) = 12 + 8 · 2 − 2 · 2²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(2) = 12 + 8 · 2 − 2 · 2²\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>8</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 5126,
+        "end": 5166,
+        "before": "<div class=\"eq\">= 12 + 16 − 8 = 20</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 12 + 16 − 8 = 20\"><mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>16</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow></math></div>"
+      },
+      {
+        "start": 5166,
+        "end": 5199,
+        "before": "<div class=\"eq\">P = (2, 20)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (2, 20)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>20</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 5199,
+        "end": 5226,
+        "before": "<div class=\"eq\">k = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = 0\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 5606,
+        "end": 5800,
+        "before": "<div class=\"eq\">D(<span class=\"frac\"><span>x</span><span>3</span></span> + <span class=\"frac\"><span>x²</span><span>6</span></span> + <span class=\"frac\"><span>1</span><span>2</span></span>)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"D(x3 + x²6 + 12)\"><mrow><mi>D</mi><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 5800,
+        "end": 5940,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1</span><span>3</span></span> + <span class=\"frac\"><span>2x</span><span>6</span></span> + 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 13 + 2x6 + 0\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 5940,
+        "end": 6020,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1+x</span><span>3</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 1+x3\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 6020,
+        "end": 6108,
+        "before": "<div class=\"eq\">y = <span class=\"frac\"><span>a</span><span>3</span></span>x³ − 2x²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = a3x³ − 2x²\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6108,
+        "end": 6258,
+        "before": "<div class=\"eq\"><span class=\"frac\"><span>dy</span><span>dx</span></span> = <span class=\"frac\"><span>a</span><span>3</span></span> · 3x² − 2 · 2x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"dydx = a3 · 3x² − 2 · 2x\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 6258,
+        "end": 6347,
+        "before": "<div class=\"eq\"><span class=\"frac\"><span>dy</span><span>dx</span></span> = ax² − 4x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"dydx = ax² − 4x\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 6572,
+        "end": 6622,
+        "before": "<div class=\"eq\">h(t) = 2t³ − 3t² + 4t² − 2t³</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h(t) = 2t³ − 3t² + 4t² − 2t³\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>t</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>t</mi><mrow><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6622,
+        "end": 6648,
+        "before": "<div class=\"eq\">= t²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= t²\"><mrow><mo>=</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6648,
+        "end": 6680,
+        "before": "<div class=\"eq\">h′(t) = 2t</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h′(t) = 2t\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>t</mi></mrow></math></div>"
+      },
+      {
+        "start": 6680,
+        "end": 6719,
+        "before": "<div class=\"eq\">h′(4) = 2 · 4 = 8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h′(4) = 2 · 4 = 8\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 7523,
+        "end": 7567,
+        "before": "<div class=\"eq\">1. f(x) = x³ − 2x² + 3</div>",
+        "after": "<div class=\"eq\" data-focus-block>1. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = x³ − 2x² + 3\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 7567,
+        "end": 7605,
+        "before": "<div class=\"eq\">f′(x) = 3x² − 4x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 3x² − 4x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 7605,
+        "end": 7648,
+        "before": "<div class=\"eq\">2. g(x) = x² + 6x + 9</div>",
+        "after": "<div class=\"eq\" data-focus-block>2. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = x² + 6x + 9\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math></div>"
+      },
+      {
+        "start": 7648,
+        "end": 7684,
+        "before": "<div class=\"eq\">g′(x) = 2x + 6</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 2x + 6\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math></div>"
+      },
+      {
+        "start": 7684,
+        "end": 7720,
+        "before": "<div class=\"eq\">3. y′ = 2x − 8</div>",
+        "after": "<div class=\"eq\" data-focus-block>3. <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y′ = 2x − 8\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 7720,
+        "end": 7752,
+        "before": "<div class=\"eq\">2x − 8 = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2x − 8 = 0\"><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 7752,
+        "end": 7780,
+        "before": "<div class=\"eq\">2x = 8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2x = 8\"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 7780,
+        "end": 7807,
+        "before": "<div class=\"eq\">x = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = 4\"><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math></div>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+    "slides": 12,
+    "eq": 48,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 930,
+        "end": 930,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 1817,
+        "end": 1972,
+        "before": "<div class=\"eq\"><span class=\"frac\"><span>f(x+h) − f(x)</span><span>h</span></span> = <span class=\"frac\"><span>√(x+h) − √x</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x+h) − f(x)h = √(x+h) − √xh\"><mrow><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 1972,
+        "end": 2088,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>(√(x+h) − √x)(√(x+h) + √x)</span><span>h(√(x+h) + √x)</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= (√(x+h) − √x)(√(x+h) + √x)h(√(x+h) + √x)\"><mrow><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2088,
+        "end": 2187,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>(x+h) − x</span><span>h(√(x+h) + √x)</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= (x+h) − xh(√(x+h) + √x)\"><mrow><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>x</mi></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2187,
+        "end": 2278,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>h</span><span>h(√(x+h) + √x)</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= hh(√(x+h) + √x)\"><mrow><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2278,
+        "end": 2366,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1</span><span>√(x+h) + √x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 1√(x+h) + √x\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2437,
+        "end": 2549,
+        "before": "<div class=\"eq\">f′(x) = lim<sub>h→0</sub> <span class=\"frac\"><span>1</span><span>√(x+h) + √x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = limh→0 1√(x+h) + √x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2549,
+        "end": 2633,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1</span><span>√x + √x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 1√x + √x\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>x</mi></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2633,
+        "end": 2713,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1</span><span>2√x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 12√x\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 2713,
+        "end": 2754,
+        "before": "<div class=\"eq\">= ½x<sup>−1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= ½x−1/2\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 2958,
+        "end": 3015,
+        "before": "<div class=\"eq\">Om f(x) = xᵃ, så är f′(x) = a xᵃ⁻¹.</div>",
+        "after": "<div class=\"eq\" data-focus-block>Om <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = xᵃ\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mi>a</mi></mrow></msup></mrow></math>, så är <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = a xᵃ⁻¹\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>.</div>"
+      },
+      {
+        "start": 3158,
+        "end": 3200,
+        "before": "<div class=\"eq\">√x = x<sup>1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"√x = x1/2\"><mrow><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 3200,
+        "end": 3270,
+        "before": "<div class=\"eq\">(x<sup>1/2</sup>)′ = ½x<sup>−1/2</sup> = 1/(2√x)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(x1/2)′ = ½x−1/2 = 1/(2√x)\"><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 3349,
+        "end": 3391,
+        "before": "<div class=\"eq\">√x = x<sup>1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"√x = x1/2\"><mrow><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 3391,
+        "end": 3448,
+        "before": "<div class=\"eq\">(√x)′ = ½x<sup>−1/2</sup> = 1/(2√x)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(√x)′ = ½x−1/2 = 1/(2√x)\"><mrow><msup><mrow><mo>(</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 3638,
+        "end": 3672,
+        "before": "<div class=\"eq\">y′ = 1/(2√x)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y′ = 1/(2√x)\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 3672,
+        "end": 3715,
+        "before": "<div class=\"eq\">y′(4) = 1/(2√4) = 1/4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y′(4) = 1/(2√4) = 1/4\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>4</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 3952,
+        "end": 3996,
+        "before": "<div class=\"eq\">f(x) = 3x<sup>−2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 3x−2\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 3996,
+        "end": 4048,
+        "before": "<div class=\"eq\">f′(x) = 3 · (−2)x<sup>−3</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 3 · (−2)x−3\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 4048,
+        "end": 4091,
+        "before": "<div class=\"eq\">f′(x) = −6/x³,  x ≠ 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = −6/x³\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x ≠ 0\"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 4297,
+        "end": 4343,
+        "before": "<div class=\"eq\">g(x) = 4x<sup>−1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = 4x−1/2\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 4343,
+        "end": 4397,
+        "before": "<div class=\"eq\">g′(x) = 4 · (−½)x<sup>−3/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 4 · (−½)x−3/2\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 4397,
+        "end": 4456,
+        "before": "<div class=\"eq\">g′(x) = −2/x<sup>3/2</sup>,  x &gt; 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = −2/x3/2\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></mfrac></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x &gt; 0\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 4667,
+        "end": 4728,
+        "before": "<div class=\"eq\">h′(x) = 2 · 3/2 · x<sup>1/2</sup> = 3√x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h′(x) = 2 · 3/2 · x1/2 = 3√x\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mn>3</mn><msqrt><mi>x</mi></msqrt></mrow></math></div>"
+      },
+      {
+        "start": 4728,
+        "end": 4765,
+        "before": "<div class=\"eq\">h′(4) = 3√4 = 6</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h′(4) = 3√4 = 6\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>6</mn></mrow></math></div>"
+      },
+      {
+        "start": 6239,
+        "end": 6269,
+        "before": "<div class=\"eq\">f(1) = 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(1) = 3\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 6269,
+        "end": 6300,
+        "before": "<div class=\"eq\">f(3) = 19</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(3) = 19\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>19</mn></mrow></math></div>"
+      },
+      {
+        "start": 6300,
+        "end": 6456,
+        "before": "<div class=\"eq\"><span class=\"frac\"><span>f(3) − f(1)</span><span>3 − 1</span></span> = <span class=\"frac\"><span>19 − 3</span><span>2</span></span> = 8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(3) − f(1)3 − 1 = 19 − 32 = 8\"><mrow><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>19</mn><mo>−</mo><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 6456,
+        "end": 6488,
+        "before": "<div class=\"eq\">f′(x) = 4x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 4x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 6488,
+        "end": 6519,
+        "before": "<div class=\"eq\">f′(1) = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(1) = 4\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 6519,
+        "end": 6551,
+        "before": "<div class=\"eq\">f′(3) = 12</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(3) = 12\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math></div>"
+      },
+      {
+        "start": 6551,
+        "end": 6583,
+        "before": "<div class=\"eq\">2 ≤ 4x ≤ 6</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2 ≤ 4x ≤ 6\"><mrow><mn>2</mn><mo>≤</mo><mn>4</mn><mi>x</mi><mo>≤</mo><mn>6</mn></mrow></math></div>"
+      },
+      {
+        "start": 6583,
+        "end": 6618,
+        "before": "<div class=\"eq\">0,5 ≤ x ≤ 1,5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"0,5 ≤ x ≤ 1,5\"><mrow><mn>0,5</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1,5</mn></mrow></math></div>"
+      },
+      {
+        "start": 7223,
+        "end": 7337,
+        "before": "<div class=\"eq\">f′(2) = lim<sub>h→0</sub> <span class=\"frac\"><span>f(2+h) − f(2)</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(2) = limh→0 f(2+h) − f(2)h\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7337,
+        "end": 7450,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>0,6(2+h)² − 0,6·2²</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 0,6(2+h)² − 0,6·2²h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>0,6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7450,
+        "end": 7567,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>0,6[(4 + 4h + h²) − 4]</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 0,6[(4 + 4h + h²) − 4]h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mrow><mo>[</mo><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mn>4</mn><mo>]</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7567,
+        "end": 7674,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>0,6(4h + h²)</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 0,6(4h + h²)h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7674,
+        "end": 7778,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>0,6h(4+h)</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 0,6h(4+h)h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>0,6</mn><mi>h</mi><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7778,
+        "end": 7828,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> 0,6(4+h)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 0,6(4+h)\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mn>0,6</mn><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 7828,
+        "end": 7865,
+        "before": "<div class=\"eq\">= 0,6 · 4 = 2,4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 0,6 · 4 = 2,4\"><mrow><mo>=</mo><mn>0,6</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>2,4</mn></mrow></math></div>"
+      },
+      {
+        "start": 8147,
+        "end": 8261,
+        "before": "<div class=\"eq\">f′(3) = lim<sub>h→0</sub> <span class=\"frac\"><span>f(3+h) − f(3)</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(3) = limh→0 f(3+h) − f(3)h\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 8261,
+        "end": 8374,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>4(3+h)+7 − (4·3+7)</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 4(3+h)+7 − (4·3+7)h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>4</mn><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>+</mo><mn>7</mn><mo>−</mo><mrow><mo>(</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>7</mn><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 8374,
+        "end": 8483,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>12+4h+7 − 12−7</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 12+4h+7 − 12−7h\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mi>h</mi><mo>+</mo><mn>7</mn><mo>−</mo><mn>12</mn><mo>−</mo><mn>7</mn></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 8483,
+        "end": 8580,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> <span class=\"frac\"><span>4h</span><span>h</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 4hh\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mn>4</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 8580,
+        "end": 8627,
+        "before": "<div class=\"eq\">= lim<sub>h→0</sub> 4 = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= limh→0 4 = 4\"><mrow><mo>=</mo><msub><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mn>4</mn><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 9495,
+        "end": 9532,
+        "before": "<div class=\"eq\">f′(x) = 5/(2√x)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 5/(2√x)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 9532,
+        "end": 9577,
+        "before": "<div class=\"eq\">f′(25) = 5/(2√25) = 1/2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(25) = 5/(2√25) = 1/2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>25</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mn>25</mn></msqrt><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 9577,
+        "end": 9654,
+        "before": "<div class=\"eq\">(2/x³)′ = (2x<sup>−3</sup>)′ = −6x<sup>−4</sup> = −6/x⁴</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(2/x³)′ = (2x−3)′ = −6x−4 = −6/x⁴\"><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mo>−</mo><mn>6</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>=</mo><mo>−</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>4</mn></mrow></msup></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 9654,
+        "end": 9759,
+        "before": "<div class=\"eq\">Produkten (√(x+h) − √x)(√(x+h) + √x) = h, så h kan förkortas innan gränsvärdet tas.</div>",
+        "after": "<div class=\"eq\" data-focus-block>Produkten <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(√(x+h) − √x)(√(x+h) + √x) = h\"><mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mo>=</mo><mi>h</mi></mrow></math>, så <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> kan förkortas innan gränsvärdet tas.</div>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+    "slides": 11,
+    "eq": 65,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 929,
+        "end": 929,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 1808,
+        "end": 1840,
+        "before": "<div class=\"eq\">y₁ = f(x₁)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y₁ = f(x₁)\"><mrow><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 1840,
+        "end": 1872,
+        "before": "<div class=\"eq\">k = f′(x₁)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = f′(x₁)\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 1893,
+        "end": 1933,
+        "before": "<div class=\"eq\">y − y₁ = k(x − x₁)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y − y₁ = k(x − x₁)\"><mrow><mi>y</mi><mo>−</mo><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 1948,
+        "end": 1980,
+        "before": "<div class=\"eq\">y = kx + m</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = kx + m\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math></div>"
+      },
+      {
+        "start": 6139,
+        "end": 6182,
+        "before": "<div class=\"eq\">f(1) = 2 · 1 + √1 = 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(1) = 2 · 1 + √1 = 3\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>+</mo><msqrt><mn>1</mn></msqrt><mo>=</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 6182,
+        "end": 6214,
+        "before": "<div class=\"eq\">P = (1, 3)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (1, 3)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 6214,
+        "end": 6263,
+        "before": "<div class=\"eq\">f(x) = 2x + x<sup>1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 2x + x1/2\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6263,
+        "end": 6314,
+        "before": "<div class=\"eq\">f′(x) = 2 + ½x<sup>−1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 2 + ½x−1/2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6314,
+        "end": 6398,
+        "before": "<div class=\"eq\">= 2 + <span class=\"frac\"><span>1</span><span>2√x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 2 + 12√x\"><mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 6398,
+        "end": 6498,
+        "before": "<div class=\"eq\">k = f′(1) = 2 + <span class=\"frac\"><span>1</span><span>2√1</span></span> = 2,5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = f′(1) = 2 + 12√1 = 2,5\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>1</mn></msqrt></mrow></mfrac><mo>=</mo><mn>2,5</mn></mrow></math></div>"
+      },
+      {
+        "start": 6519,
+        "end": 6559,
+        "before": "<div class=\"eq\">y − 3 = 2,5(x − 1)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y − 3 = 2,5(x − 1)\"><mrow><mi>y</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>2,5</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 6559,
+        "end": 6599,
+        "before": "<div class=\"eq\">y = 2,5x − 2,5 + 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 2,5x − 2,5 + 3\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>−</mo><mn>2,5</mn><mo>+</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 6599,
+        "end": 6635,
+        "before": "<div class=\"eq\">y = 2,5x + 0,5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 2,5x + 0,5\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mn>0,5</mn></mrow></math></div>"
+      },
+      {
+        "start": 6650,
+        "end": 6684,
+        "before": "<div class=\"eq\">y = 2,5x + m</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 2,5x + m\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math></div>"
+      },
+      {
+        "start": 6684,
+        "end": 6721,
+        "before": "<div class=\"eq\">3 = 2,5 · 1 + m</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"3 = 2,5 · 1 + m\"><mrow><mn>3</mn><mo>=</mo><mn>2,5</mn><mo>·</mo><mn>1</mn><mo>+</mo><mi>m</mi></mrow></math></div>"
+      },
+      {
+        "start": 6721,
+        "end": 6760,
+        "before": "<div class=\"eq\">m = 3 − 2,5 = 0,5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"m = 3 − 2,5 = 0,5\"><mrow><mi>m</mi><mo>=</mo><mn>3</mn><mo>−</mo><mn>2,5</mn><mo>=</mo><mn>0,5</mn></mrow></math></div>"
+      },
+      {
+        "start": 6760,
+        "end": 6796,
+        "before": "<div class=\"eq\">y = 2,5x + 0,5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 2,5x + 0,5\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mn>0,5</mn></mrow></math></div>"
+      },
+      {
+        "start": 10969,
+        "end": 11010,
+        "before": "<div class=\"eq\">f′(x) = 3 · 3x² + 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 3 · 3x² + 2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11010,
+        "end": 11047,
+        "before": "<div class=\"eq\">f′(x) = 9x² + 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 9x² + 2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11047,
+        "end": 11091,
+        "before": "<div class=\"eq\">k = f′(2) = 9 · 2² + 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = f′(2) = 9 · 2² + 2\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>9</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11091,
+        "end": 11126,
+        "before": "<div class=\"eq\">= 36 + 2 = 38</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 36 + 2 = 38\"><mrow><mo>=</mo><mn>36</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>38</mn></mrow></math></div>"
+      },
+      {
+        "start": 15211,
+        "end": 15243,
+        "before": "<div class=\"eq\">f′(x) = 11</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 11\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>11</mn></mrow></math></div>"
+      },
+      {
+        "start": 15243,
+        "end": 15280,
+        "before": "<div class=\"eq\">f′(x) = 9x² + 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 9x² + 2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 15280,
+        "end": 15314,
+        "before": "<div class=\"eq\">9x² + 2 = 11</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"9x² + 2 = 11\"><mrow><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>=</mo><mn>11</mn></mrow></math></div>"
+      },
+      {
+        "start": 15314,
+        "end": 15343,
+        "before": "<div class=\"eq\">9x² = 9</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"9x² = 9\"><mrow><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>9</mn></mrow></math></div>"
+      },
+      {
+        "start": 15343,
+        "end": 15371,
+        "before": "<div class=\"eq\">x² = 1</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x² = 1\"><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math></div>"
+      },
+      {
+        "start": 15371,
+        "end": 15399,
+        "before": "<div class=\"eq\">x = ±1</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = ±1\"><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow></math></div>"
+      },
+      {
+        "start": 15399,
+        "end": 15446,
+        "before": "<div class=\"eq\">f(1) = 3 · 1³ + 2 · 1 = 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(1) = 3 · 1³ + 2 · 1 = 5\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>1</mn><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 15446,
+        "end": 15495,
+        "before": "<div class=\"eq\">f(−1) = 3(−1)³ + 2(−1) = −5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(−1) = 3(−1)³ + 2(−1) = −5\"><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 15495,
+        "end": 15550,
+        "before": "<div class=\"eq\">Punkterna är (1, 5) och (−1, −5).</div>",
+        "after": "<div class=\"eq\" data-focus-block>Punkterna är <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(1, 5)\"><mrow><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow></mrow></math> och <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(−1, −5)\"><mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>.</div>"
+      },
+      {
+        "start": 19640,
+        "end": 19706,
+        "before": "<div class=\"eq\">Grafen har en horisontell tangent där x = 3.</div>",
+        "after": "<div class=\"eq\" data-focus-block>Grafen har en horisontell tangent där <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = 3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>.</div>"
+      },
+      {
+        "start": 19706,
+        "end": 19743,
+        "before": "<div class=\"eq\">g′(x) = −2x + 6</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = −2x + 6\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></math></div>"
+      },
+      {
+        "start": 19743,
+        "end": 19776,
+        "before": "<div class=\"eq\">−2x + 6 = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"−2x + 6 = 0\"><mrow><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 19776,
+        "end": 19803,
+        "before": "<div class=\"eq\">x = 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = 3\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 19803,
+        "end": 19847,
+        "before": "<div class=\"eq\">g(3) = −9 + 18 − 5 = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(3) = −9 + 18 − 5 = 4\"><mrow><mi>g</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>9</mn><mo>+</mo><mn>18</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 19847,
+        "end": 19879,
+        "before": "<div class=\"eq\">P = (3, 4)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (3, 4)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 23994,
+        "end": 24031,
+        "before": "<div class=\"eq\">f(16) = √16 = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(16) = √16 = 4\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow><mo>=</mo><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 24031,
+        "end": 24064,
+        "before": "<div class=\"eq\">P = (16, 4)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (16, 4)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>16</mn><mo>,</mo><mn>4</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 24064,
+        "end": 24108,
+        "before": "<div class=\"eq\">f(x) = x<sup>1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = x1/2\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 24108,
+        "end": 24155,
+        "before": "<div class=\"eq\">f′(x) = ½x<sup>−1/2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = ½x−1/2\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 24155,
+        "end": 24235,
+        "before": "<div class=\"eq\">= <span class=\"frac\"><span>1</span><span>2√x</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 12√x\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 24235,
+        "end": 24392,
+        "before": "<div class=\"eq\">k = f′(16) = <span class=\"frac\"><span>1</span><span>2√16</span></span> = <span class=\"frac\"><span>1</span><span>8</span></span> = 0,125</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = f′(16) = 12√16 = 18 = 0,125\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>16</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mn>0,125</mn></mrow></math></div>"
+      },
+      {
+        "start": 24392,
+        "end": 24435,
+        "before": "<div class=\"eq\">y − 4 = 0,125(x − 16)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y − 4 = 0,125(x − 16)\"><mrow><mi>y</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0,125</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>16</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 24435,
+        "end": 24475,
+        "before": "<div class=\"eq\">y = 0,125x − 2 + 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 0,125x − 2 + 4\"><mrow><mi>y</mi><mo>=</mo><mn>0,125</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>+</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 24475,
+        "end": 24511,
+        "before": "<div class=\"eq\">y = 0,125x + 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 0,125x + 2\"><mrow><mi>y</mi><mo>=</mo><mn>0,125</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 25231,
+        "end": 25265,
+        "before": "<div class=\"eq\">s(t) = 1,5t²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"s(t) = 1,5t²\"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>1,5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 25265,
+        "end": 25315,
+        "before": "<div class=\"eq\">v(t) = s′(t) = 2 · 1,5t = 3t</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"v(t) = s′(t) = 2 · 1,5t = 3t\"><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>s</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>1,5</mn><mi>t</mi><mo>=</mo><mn>3</mn><mi>t</mi></mrow></math></div>"
+      },
+      {
+        "start": 25315,
+        "end": 25357,
+        "before": "<div class=\"eq\">v(2) = 3 · 2 = 6 m/s</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"v(2) = 3 · 2 = 6 m/s\"><mrow><mi>v</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>6</mn><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 26502,
+        "end": 26541,
+        "before": "<div class=\"eq\">f(2) = 2² + 1 = 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(2) = 2² + 1 = 5\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 26541,
+        "end": 26573,
+        "before": "<div class=\"eq\">P = (2, 5)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (2, 5)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 26573,
+        "end": 26605,
+        "before": "<div class=\"eq\">f′(x) = 2x</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 2x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math></div>"
+      },
+      {
+        "start": 26605,
+        "end": 26640,
+        "before": "<div class=\"eq\">k = f′(2) = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = f′(2) = 4\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 26661,
+        "end": 26699,
+        "before": "<div class=\"eq\">y − 5 = 4(x − 2)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y − 5 = 4(x − 2)\"><mrow><mi>y</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>4</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 26699,
+        "end": 26735,
+        "before": "<div class=\"eq\">y = 4x − 8 + 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 4x − 8 + 5\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>8</mn><mo>+</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 26735,
+        "end": 26767,
+        "before": "<div class=\"eq\">y = 4x − 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 4x − 3\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 26782,
+        "end": 26814,
+        "before": "<div class=\"eq\">y = 4x + m</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 4x + m\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math></div>"
+      },
+      {
+        "start": 26814,
+        "end": 26849,
+        "before": "<div class=\"eq\">5 = 4 · 2 + m</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"5 = 4 · 2 + m\"><mrow><mn>5</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>2</mn><mo>+</mo><mi>m</mi></mrow></math></div>"
+      },
+      {
+        "start": 26849,
+        "end": 26877,
+        "before": "<div class=\"eq\">m = −3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"m = −3\"><mrow><mi>m</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 26877,
+        "end": 26909,
+        "before": "<div class=\"eq\">y = 4x − 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"y = 4x − 3\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 26931,
+        "end": 26967,
+        "before": "<div class=\"eq\">f′(x) = 2x − 6</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 2x − 6\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math></div>"
+      },
+      {
+        "start": 26967,
+        "end": 26999,
+        "before": "<div class=\"eq\">2x − 6 = 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2x − 6 = 2\"><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 26999,
+        "end": 27027,
+        "before": "<div class=\"eq\">2x = 8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2x = 8\"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 27027,
+        "end": 27054,
+        "before": "<div class=\"eq\">x = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = 4\"><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 27054,
+        "end": 27098,
+        "before": "<div class=\"eq\">f(4) = 4² − 6 · 4 = −8</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(4) = 4² − 6 · 4 = −8\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><msup><mn>4</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mo>·</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>8</mn></mrow></math></div>"
+      },
+      {
+        "start": 27098,
+        "end": 27131,
+        "before": "<div class=\"eq\">P = (4, −8)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"P = (4, −8)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>4</mn><mo>,</mo><mo>−</mo><mn>8</mn><mo>)</mo></mrow></mrow></math></div>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+    "slides": 13,
+    "eq": 64,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 1231,
+        "end": 1231,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 5913,
+        "end": 5948,
+        "before": "<div class=\"eq\">f(0) = e⁰ = 1</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(0) = e⁰ = 1\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math></div>"
+      },
+      {
+        "start": 5948,
+        "end": 5984,
+        "before": "<div class=\"eq\">f′(0) = e⁰ = 1</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(0) = e⁰ = 1\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math></div>"
+      },
+      {
+        "start": 5984,
+        "end": 6017,
+        "before": "<div class=\"eq\">g′(x) = 4eˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 4eˣ\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6017,
+        "end": 6048,
+        "before": "<div class=\"eq\">g′(0) = 4</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(0) = 4\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></mrow></math></div>"
+      },
+      {
+        "start": 6244,
+        "end": 6305,
+        "before": "<div class=\"eq\">(C e<sup>kx</sup>)′ = Ck e<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(C ekx)′ = Ck ekx\"><mrow><msup><mrow><mo>(</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>C</mi><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6485,
+        "end": 6566,
+        "before": "<div class=\"eq\">(5e<sup>3x</sup>)′ = 5 · 3e<sup>3x</sup> = 15e<sup>3x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(5e3x)′ = 5 · 3e3x = 15e3x\"><mrow><msup><mrow><mo>(</mo><mn>5</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>5</mn><mo>·</mo><mn>3</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>15</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6566,
+        "end": 6650,
+        "before": "<div class=\"eq\">(−2e<sup>−x</sup>)′ = (−2)(−1)e<sup>−x</sup> = 2e<sup>−x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(−2e−x)′ = (−2)(−1)e−x = 2e−x\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6650,
+        "end": 6712,
+        "before": "<div class=\"eq\">h′(x) = 3 · 2x + 2 · (−2)e<sup>−2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"h′(x) = 3 · 2x + 2 · (−2)e−2x\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6712,
+        "end": 6757,
+        "before": "<div class=\"eq\">= 6x − 4e<sup>−2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 6x − 4e−2x\"><mrow><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 10777,
+        "end": 10805,
+        "before": "<div class=\"eq\">eˣ = 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"eˣ = 3\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 10805,
+        "end": 10840,
+        "before": "<div class=\"eq\">ln(eˣ) = ln 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(eˣ) = ln 3\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 10840,
+        "end": 10870,
+        "before": "<div class=\"eq\">x = ln 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = ln 3\"><mrow><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 10870,
+        "end": 10898,
+        "before": "<div class=\"eq\">≈ 1,10</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 1,10\"><mrow><mo>≈</mo><mn>1,10</mn></mrow></math></div>"
+      },
+      {
+        "start": 11212,
+        "end": 11261,
+        "before": "<div class=\"eq\">f′(x) = 3 · 2e<sup>2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 3 · 2e2x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 11261,
+        "end": 11300,
+        "before": "<div class=\"eq\">= 6e<sup>2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 6e2x\"><mrow><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 11300,
+        "end": 11342,
+        "before": "<div class=\"eq\">6e<sup>2x</sup> = 12</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"6e2x = 12\"><mrow><mn>6</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>12</mn></mrow></math></div>"
+      },
+      {
+        "start": 11342,
+        "end": 11382,
+        "before": "<div class=\"eq\">e<sup>2x</sup> = 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"e2x = 2\"><mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11382,
+        "end": 11429,
+        "before": "<div class=\"eq\">ln(e<sup>2x</sup>) = ln 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(e2x) = ln 2\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11429,
+        "end": 11460,
+        "before": "<div class=\"eq\">2x = ln 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2x = ln 2\"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11460,
+        "end": 11551,
+        "before": "<div class=\"eq\">x = <span class=\"frac\"><span>ln 2</span><span>2</span></span> ≈ 0,347</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = ln 22 ≈ 0,347\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>0,347</mn></mrow></math></div>"
+      },
+      {
+        "start": 11667,
+        "end": 11709,
+        "before": "<div class=\"eq\">ln(ab) = ln a + ln b</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(ab) = ln a + ln b\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mi>a</mi><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>+</mo><mi mathvariant=\"normal\">ln</mi><mi>b</mi></mrow></math></div>"
+      },
+      {
+        "start": 11709,
+        "end": 11752,
+        "before": "<div class=\"eq\">ln(a/b) = ln a − ln b</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(a/b) = ln a − ln b\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mi>b</mi></mrow></math></div>"
+      },
+      {
+        "start": 11752,
+        "end": 11789,
+        "before": "<div class=\"eq\">ln(aʳ) = r ln a</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(aʳ) = r ln a\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>r</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>r</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math></div>"
+      },
+      {
+        "start": 11929,
+        "end": 11966,
+        "before": "<div class=\"eq\">ln(2³) = 3 ln 2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(2³) = 3 ln 2\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math></div>"
+      },
+      {
+        "start": 11966,
+        "end": 12016,
+        "before": "<div class=\"eq\">ln 6 − ln 2 = ln(6/2) = ln 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln 6 − ln 2 = ln(6/2) = ln 3\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>6</mn><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 12049,
+        "end": 12081,
+        "before": "<div class=\"eq\">ln(4x) = 3</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(4x) = 3\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math></div>"
+      },
+      {
+        "start": 12081,
+        "end": 12126,
+        "before": "<div class=\"eq\">e<sup>ln(4x)</sup> = e³</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"eln(4x) = e³\"><mrow><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12126,
+        "end": 12155,
+        "before": "<div class=\"eq\">4x = e³</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"4x = e³\"><mrow><mn>4</mn><mi>x</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12155,
+        "end": 12243,
+        "before": "<div class=\"eq\">x = <span class=\"frac\"><span>e³</span><span>4</span></span> ≈ 5,02</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = e³4 ≈ 5,02\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>≈</mo><mn>5,02</mn></mrow></math></div>"
+      },
+      {
+        "start": 12386,
+        "end": 12455,
+        "before": "<div class=\"eq\">2ˣ = (10<sup>lg 2</sup>)ˣ = 10<sup>x lg 2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2ˣ = (10lg 2)ˣ = 10x lg 2\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mn>10</mn><mrow><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mn>10</mn><mrow><mi>x</mi><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12557,
+        "end": 12625,
+        "before": "<div class=\"eq\">aˣ = (e<sup>ln a</sup>)ˣ = e<sup>x ln a</sup>.</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"aˣ = (eln a)ˣ = ex ln a\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>.</div>"
+      },
+      {
+        "start": 12760,
+        "end": 12827,
+        "before": "<div class=\"eq\">2ˣ = (e<sup>ln 2</sup>)ˣ = e<sup>x ln 2</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"2ˣ = (eln 2)ˣ = ex ln 2\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12999,
+        "end": 13051,
+        "before": "<div class=\"eq\">f(x) = aˣ = e<sup>x ln a</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = aˣ = ex ln a\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13051,
+        "end": 13116,
+        "before": "<div class=\"eq\">f′(x) = (ln a)e<sup>x ln a</sup> = (ln a)aˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = (ln a)ex ln a = (ln a)aˣ\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13116,
+        "end": 13174,
+        "before": "<div class=\"eq\">a<sup>kx</sup> = e<sup>kx ln a</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"akx = ekx ln a\"><mrow><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13174,
+        "end": 13241,
+        "before": "<div class=\"eq\">(a<sup>kx</sup>)′ = k · ln a · a<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(akx)′ = k · ln a · akx\"><mrow><msup><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>k</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13380,
+        "end": 13420,
+        "before": "<div class=\"eq\">f(x) = 500 · 1,02ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 500 · 1,02ˣ\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13420,
+        "end": 13469,
+        "before": "<div class=\"eq\">= 500e<sup>x ln(1,02)</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 500ex ln(1,02)\"><mrow><mo>=</mo><mn>500</mn><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13469,
+        "end": 13535,
+        "before": "<div class=\"eq\">f′(x) = 500 · ln(1,02)e<sup>x ln(1,02)</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 500 · ln(1,02)ex ln(1,02)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13535,
+        "end": 13581,
+        "before": "<div class=\"eq\">= 500 · ln(1,02) · 1,02ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 500 · ln(1,02) · 1,02ˣ\"><mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13581,
+        "end": 13623,
+        "before": "<div class=\"eq\">ln(1,02) ≈ 0,0198026</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(1,02) ≈ 0,0198026\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><mo>≈</mo><mn>0,0198026</mn></mrow></math></div>"
+      },
+      {
+        "start": 13623,
+        "end": 13671,
+        "before": "<div class=\"eq\">g(x) = e<sup>2x ln 3</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = e2x ln 3\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13671,
+        "end": 13729,
+        "before": "<div class=\"eq\">g′(x) = 2 ln 3 · e<sup>2x ln 3</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 2 ln 3 · e2x ln 3\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13729,
+        "end": 13776,
+        "before": "<div class=\"eq\">= 2 ln 3 · 3<sup>2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 2 ln 3 · 32x\"><mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14176,
+        "end": 14230,
+        "before": "<div class=\"eq\">f(x) = 800e<sup>x ln(1,03)</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 800ex ln(1,03)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>800</mn><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14230,
+        "end": 14294,
+        "before": "<div class=\"eq\">f′(x) = 800 ln(1,03)e<sup>x ln(1,03)</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 800 ln(1,03)ex ln(1,03)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14294,
+        "end": 14344,
+        "before": "<div class=\"eq\">f′(2) = 800 ln(1,03) · 1,03²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(2) = 800 ln(1,03) · 1,03²\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,03</mn><mo>)</mo></mrow><mo>·</mo><msup><mn>1,03</mn><mrow><mn>2</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14344,
+        "end": 14373,
+        "before": "<div class=\"eq\">≈ 25,09</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 25,09\"><mrow><mo>≈</mo><mn>25,09</mn></mrow></math></div>"
+      },
+      {
+        "start": 14387,
+        "end": 14439,
+        "before": "<div class=\"eq\">g(x) = 200(e<sup>−0,04</sup>)ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = 200(e−0,04)ˣ\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>200</mn><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,04</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14439,
+        "end": 14491,
+        "before": "<div class=\"eq\">a = e<sup>−0,04</sup> ≈ 0,9608</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"a = e−0,04 ≈ 0,9608\"><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,04</mn></mrow></msup><mo>≈</mo><mn>0,9608</mn></mrow></math></div>"
+      },
+      {
+        "start": 14491,
+        "end": 14543,
+        "before": "<div class=\"eq\">g(x) = 200(e<sup>−0,04</sup>)ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = 200(e−0,04)ˣ\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>200</mn><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,04</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14849,
+        "end": 14882,
+        "before": "<div class=\"eq\">4 · 3ˣ = 20</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"4 · 3ˣ = 20\"><mrow><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>20</mn></mrow></math></div>"
+      },
+      {
+        "start": 14882,
+        "end": 14910,
+        "before": "<div class=\"eq\">3ˣ = 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"3ˣ = 5\"><mrow><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 14910,
+        "end": 14945,
+        "before": "<div class=\"eq\">ln(3ˣ) = ln 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(3ˣ) = ln 5\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 14945,
+        "end": 14980,
+        "before": "<div class=\"eq\">x ln 3 = ln 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x ln 3 = ln 5\"><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 14980,
+        "end": 15073,
+        "before": "<div class=\"eq\">x = <span class=\"frac\"><span>ln 5</span><span>ln 3</span></span> ≈ 1,46</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = ln 5ln 3 ≈ 1,46\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>1,46</mn></mrow></math></div>"
+      },
+      {
+        "start": 16501,
+        "end": 16550,
+        "before": "<div class=\"eq\">f′(x) = 7 · 2e<sup>2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 7 · 2e2x\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>7</mn><mo>·</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 16550,
+        "end": 16590,
+        "before": "<div class=\"eq\">= 14e<sup>2x</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 14e2x\"><mrow><mo>=</mo><mn>14</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 16590,
+        "end": 16625,
+        "before": "<div class=\"eq\">ln(eˣ) = ln 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(eˣ) = ln 5\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 16625,
+        "end": 16655,
+        "before": "<div class=\"eq\">x = ln 5</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"x = ln 5\"><mrow><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math></div>"
+      },
+      {
+        "start": 16655,
+        "end": 16690,
+        "before": "<div class=\"eq\">g(x) = 4 · 3ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g(x) = 4 · 3ˣ\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 16690,
+        "end": 16733,
+        "before": "<div class=\"eq\">= 4e<sup>x ln 3</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 4ex ln 3\"><mrow><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 16733,
+        "end": 16792,
+        "before": "<div class=\"eq\">g′(x) = 4 · ln 3 · e<sup>x ln 3</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"g′(x) = 4 · ln 3 · ex ln 3\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 16792,
+        "end": 16829,
+        "before": "<div class=\"eq\">= 4 · ln 3 · 3ˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 4 · ln 3 · 3ˣ\"><mrow><mo>=</mo><mn>4</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      }
+    ]
+  },
+  {
+    "path": "mato1c/kapitel-2/tillampningar/index.html",
+    "slides": 10,
+    "eq": 50,
+    "edits": [
+      {
+        "start": 15,
+        "end": 31,
+        "before": "<html lang=\"sv\">",
+        "after": "<html lang=\"sv\" data-focus-pedagogical=\"ma3c-kap1\">"
+      },
+      {
+        "start": 937,
+        "end": 937,
+        "before": "",
+        "after": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script><style>.eq>math{font-size:1em;max-width:100%;vertical-align:middle}.eq{max-width:100%}</style>"
+      },
+      {
+        "start": 1938,
+        "end": 1968,
+        "before": "<div class=\"eq\">(C)′ = 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(C)′ = 0\"><mrow><msup><mrow><mo>(</mo><mi>C</mi><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 1968,
+        "end": 2003,
+        "before": "<div class=\"eq\">(xᵃ)′ = axᵃ⁻¹</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(xᵃ)′ = axᵃ⁻¹\"><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mi>a</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 2065,
+        "end": 2124,
+        "before": "<div class=\"eq\">(Ce<sup>kx</sup>)′ = Cke<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(Cekx)′ = Ckekx\"><mrow><msup><mrow><mo>(</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>C</mi><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 2124,
+        "end": 2178,
+        "before": "<div class=\"eq\">(Caˣ)′ = C · ln a · aˣ, a &gt; 0</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"(Caˣ)′ = C · ln a · aˣ\"><mrow><msup><mrow><mo>(</mo><mi>C</mi><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>C</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"a &gt; 0\"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math></div>"
+      },
+      {
+        "start": 2363,
+        "end": 2411,
+        "before": "<div class=\"eq\">f′(x) = 160ke<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = 160kekx\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6345,
+        "end": 6377,
+        "before": "<div class=\"eq\">f(0) = 160</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(0) = 160\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>160</mn></mrow></math></div>"
+      },
+      {
+        "start": 6377,
+        "end": 6409,
+        "before": "<div class=\"eq\">f(5) = 240</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(5) = 240\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>240</mn></mrow></math></div>"
+      },
+      {
+        "start": 6409,
+        "end": 6444,
+        "before": "<div class=\"eq\">f(x) = C · aˣ</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = C · aˣ\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6444,
+        "end": 6486,
+        "before": "<div class=\"eq\">= C · e<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= C · ekx\"><mrow><mo>=</mo><mi>C</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6509,
+        "end": 6554,
+        "before": "<div class=\"eq\">f(0) = C · e⁰ = C = 160</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(0) = C · e⁰ = C = 160\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mo>·</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>=</mo><mi>C</mi><mo>=</mo><mn>160</mn></mrow></math></div>"
+      },
+      {
+        "start": 6554,
+        "end": 6600,
+        "before": "<div class=\"eq\">f(x) = 160e<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 160ekx\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 6600,
+        "end": 6652,
+        "before": "<div class=\"eq\">f(5) = 160e<sup>5k</sup> = 240</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(5) = 160e5k = 240\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>240</mn></mrow></math></div>"
+      },
+      {
+        "start": 6963,
+        "end": 7008,
+        "before": "<div class=\"eq\">160e<sup>5k</sup> = 240</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"160e5k = 240\"><mrow><mn>160</mn><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>240</mn></mrow></math></div>"
+      },
+      {
+        "start": 7008,
+        "end": 7162,
+        "before": "<div class=\"eq\">e<sup>5k</sup> = <span class=\"frac\"><span>240</span><span>160</span></span> = <span class=\"frac\"><span>3</span><span>2</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"e5k = 240160 = 32\"><mrow><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>=</mo><mfrac><mrow><mn>240</mn></mrow><mrow><mn>160</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 7162,
+        "end": 7263,
+        "before": "<div class=\"eq\">ln(e<sup>5k</sup>) = ln(<span class=\"frac\"><span>3</span><span>2</span></span>)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(e5k) = ln(32)\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 7263,
+        "end": 7348,
+        "before": "<div class=\"eq\">5k = ln(<span class=\"frac\"><span>3</span><span>2</span></span>)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"5k = ln(32)\"><mrow><mn>5</mn><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 7348,
+        "end": 7450,
+        "before": "<div class=\"eq\">k = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span> ≈ 0,081093 år⁻¹</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = ln(3/2)5 ≈ 0,081093 år⁻¹\"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>≈</mo><mn>0,081093</mn><msup><mi mathvariant=\"normal\">år</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 7851,
+        "end": 7897,
+        "before": "<div class=\"eq\">f(x) = 160e<sup>kx</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 160ekx\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 7897,
+        "end": 7947,
+        "before": "<div class=\"eq\">= 160e<sup>x·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 160ex·ln(3/2)/5\"><mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 7947,
+        "end": 8004,
+        "before": "<div class=\"eq\">f(12) = 160e<sup>12·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(12) = 160e12·ln(3/2)/5\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>12</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 8004,
+        "end": 8038,
+        "before": "<div class=\"eq\">≈ 423,388 m²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 423,388 m²\"><mrow><mo>≈</mo><mn>423,388</mn><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div>"
+      },
+      {
+        "start": 8038,
+        "end": 8068,
+        "before": "<div class=\"eq\">≈ 423 m²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 423 m²\"><mrow><mo>≈</mo><mn>423</mn><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div>"
+      },
+      {
+        "start": 11831,
+        "end": 11886,
+        "before": "<div class=\"eq\">f(x) = 160e<sup>x·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 160ex·ln(3/2)/5\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 11886,
+        "end": 12005,
+        "before": "<div class=\"eq\">f′(x) = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span> · 160e<sup>x·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = ln(3/2)5 · 160ex·ln(3/2)/5\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12005,
+        "end": 12126,
+        "before": "<div class=\"eq\">f′(12) = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span> · 160e<sup>12·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(12) = ln(3/2)5 · 160e12·ln(3/2)/5\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>160</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>12</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 12126,
+        "end": 12161,
+        "before": "<div class=\"eq\">≈ 34,33 m²/år</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 34,33 m²/år\"><mrow><mo>≈</mo><mn>34,33</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 12161,
+        "end": 12193,
+        "before": "<div class=\"eq\">≈ 34 m²/år</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 34 m²/år\"><mrow><mo>≈</mo><mn>34</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 12581,
+        "end": 12617,
+        "before": "<div class=\"eq\">f(12) ≈ 423 m²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(12) ≈ 423 m²\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>≈</mo><mn>423</mn><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div>"
+      },
+      {
+        "start": 12617,
+        "end": 12656,
+        "before": "<div class=\"eq\">f′(12) ≈ 34 m²/år</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(12) ≈ 34 m²/år\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>12</mn><mo>)</mo></mrow><mo>≈</mo><mn>34</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 13099,
+        "end": 13135,
+        "before": "<div class=\"eq\">f(0) = C = 100</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(0) = C = 100\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mo>=</mo><mn>100</mn></mrow></math></div>"
+      },
+      {
+        "start": 13135,
+        "end": 13180,
+        "before": "<div class=\"eq\">144 = 100e<sup>4k</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"144 = 100e4k\"><mrow><mn>144</mn><mo>=</mo><mn>100</mn><msup><mi>e</mi><mrow><mn>4</mn><mi>k</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13180,
+        "end": 13223,
+        "before": "<div class=\"eq\">e<sup>4k</sup> = 1,44</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"e4k = 1,44\"><mrow><msup><mi>e</mi><mrow><mn>4</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>1,44</mn></mrow></math></div>"
+      },
+      {
+        "start": 13223,
+        "end": 13273,
+        "before": "<div class=\"eq\">ln(e<sup>4k</sup>) = ln 1,44</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(e4k) = ln 1,44\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>4</mn><mi>k</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow></math></div>"
+      },
+      {
+        "start": 13273,
+        "end": 13307,
+        "before": "<div class=\"eq\">4k = ln 1,44</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"4k = ln 1,44\"><mrow><mn>4</mn><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow></math></div>"
+      },
+      {
+        "start": 13307,
+        "end": 13408,
+        "before": "<div class=\"eq\">k = <span class=\"frac\"><span>ln 1,44</span><span>4</span></span> ≈ 0,09116 år⁻¹</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = ln 1,444 ≈ 0,09116 år⁻¹\"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>≈</mo><mn>0,09116</mn><msup><mi mathvariant=\"normal\">år</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13408,
+        "end": 13464,
+        "before": "<div class=\"eq\">f(x) = 100e<sup>x·ln(1,44)/4</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(x) = 100ex·ln(1,44)/4\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13464,
+        "end": 13531,
+        "before": "<div class=\"eq\">f(6) = 100e<sup>6·ln(1,44)/4</sup> ≈ 172,8 m²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f(6) = 100e6·ln(1,44)/4 ≈ 172,8 m²\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>=</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>6</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup><mo>≈</mo><mn>172,8</mn><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div>"
+      },
+      {
+        "start": 13531,
+        "end": 13651,
+        "before": "<div class=\"eq\">f′(x) = <span class=\"frac\"><span>ln 1,44</span><span>4</span></span> · 100e<sup>x·ln(1,44)/4</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(x) = ln 1,444 · 100ex·ln(1,44)/4\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13651,
+        "end": 13771,
+        "before": "<div class=\"eq\">f′(6) = <span class=\"frac\"><span>ln 1,44</span><span>4</span></span> · 100e<sup>6·ln(1,44)/4</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"f′(6) = ln 1,444 · 100e6·ln(1,44)/4\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>1,44</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mn>100</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>6</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,44</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 13771,
+        "end": 13805,
+        "before": "<div class=\"eq\">≈ 15,8 m²/år</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 15,8 m²/år\"><mrow><mo>≈</mo><mn>15,8</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 14635,
+        "end": 14679,
+        "before": "<div class=\"eq\">120 = 80e<sup>5k</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"120 = 80e5k\"><mrow><mn>120</mn><mo>=</mo><mn>80</mn><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14679,
+        "end": 14721,
+        "before": "<div class=\"eq\">e<sup>5k</sup> = 3/2</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"e5k = 3/2\"><mrow><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 14721,
+        "end": 14771,
+        "before": "<div class=\"eq\">ln(e<sup>5k</sup>) = ln(3/2)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"ln(e5k) = ln(3/2)\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>5</mn><mi>k</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 14771,
+        "end": 14805,
+        "before": "<div class=\"eq\">5k = ln(3/2)</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"5k = ln(3/2)\"><mrow><mn>5</mn><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>"
+      },
+      {
+        "start": 14805,
+        "end": 14891,
+        "before": "<div class=\"eq\">k = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"k = ln(3/2)5\"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math></div>"
+      },
+      {
+        "start": 14891,
+        "end": 14947,
+        "before": "<div class=\"eq\">A(10) = 80e<sup>10·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"A(10) = 80e10·ln(3/2)/5\"><mrow><mi>A</mi><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow><mo>=</mo><mn>80</mn><msup><mi>e</mi><mrow><mfrac><mrow><mn>10</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 14947,
+        "end": 14988,
+        "before": "<div class=\"eq\">= 80(3/2)² = 180 m²</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"= 80(3/2)² = 180 m²\"><mrow><mo>=</mo><mn>80</mn><msup><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>180</mn><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math></div>"
+      },
+      {
+        "start": 14988,
+        "end": 15106,
+        "before": "<div class=\"eq\">A′(t) = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span> · 80e<sup>t·ln(3/2)/5</sup></div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"A′(t) = ln(3/2)5 · 80et·ln(3/2)/5\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>80</mn><msup><mi>e</mi><mrow><mfrac><mrow><mi>t</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math></div>"
+      },
+      {
+        "start": 15106,
+        "end": 15203,
+        "before": "<div class=\"eq\">A′(10) = <span class=\"frac\"><span>ln(3/2)</span><span>5</span></span> · 180</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"A′(10) = ln(3/2)5 · 180\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>10</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>5</mn></mrow></mfrac><mo>·</mo><mn>180</mn></mrow></math></div>"
+      },
+      {
+        "start": 15203,
+        "end": 15237,
+        "before": "<div class=\"eq\">≈ 14,6 m²/år</div>",
+        "after": "<div class=\"eq\" data-focus-block><math xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"≈ 14,6 m²/år\"><mrow><mo>≈</mo><mn>14,6</mn><mfrac><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant=\"normal\">år</mi></mrow></mfrac></mrow></math></div>"
+      }
+    ]
+  }
+]
