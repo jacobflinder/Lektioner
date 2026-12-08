@@ -368,7 +368,7 @@
       {
         "start": 10938,
         "before": "(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)",
-        "after": "<math data-del19-notation=\"\" aria-label=\"(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>5</mn></msup><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></math>"
+        "after": "<span data-del19-notation=\"\" role=\"math\" aria-label=\"(2x+y)⁵ = (2x+y)(2x+y)(2x+y)(2x+y)(2x+y)\" style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;max-width:100%\"><math display=\"inline\"><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>5</mn></msup><mo>=</mo></mrow></math><math display=\"inline\" style=\"font-size:clamp(16px,4.35vw,1em);max-width:100%\"><mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></math></span>"
       },
       {
         "start": 12725,
