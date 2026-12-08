@@ -24,7 +24,7 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 11 | Ma3c | kapitel-1 | 15 | 15/15 publicerade och liveverifierade via #465; MathML/fokus/före-efter 120/120, 21/21 byteexakta filer, 30/30 live navigation; [deljournal](mathml-del-11-ma3c-kap1.md) |
 | 12 | Ma3c | kapitel-2 | 10 | 10/10 publicerade och byteverifierade via #466; MathML/fokus/före-efter 80/80, 15/15 livefiler; [deljournal](mathml-del-12-ma3c-kap2.md) |
 | 13 | Ma3c | kapitel-3 | 16 | Rättning och omtest i PR #467; ännu inte publiceringsgodkänd |
-| 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages och live navigation godkända; exakt bytekontroll pågår; [deljournal](mathml-del-14-ma3c-kap4.md) |
+| 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages, 18/18 live navigation och 15/15 byteexakta filer godkända; [deljournal](mathml-del-14-ma3c-kap4.md) |
 | 15 | Ma4 | kapitel-1 | 15 | Rättning i PR #469; dynamisk figuretikett återstår |
 | 16 | Ma4 | kapitel-2 | 12 | Ej påbörjad rättning |
 | 17 | Ma4 | kapitel-3 | 7 | Ej påbörjad rättning |
@@ -116,3 +116,6 @@ PR #464 mergad och Pages verifierat enligt [fokusregistret](fokuslage-register.m
 ## Del 12 – publicerad och verifierad
 
 10 lektioner, 102 bilder, 80/80 lektionsfall i båda webbläsarna och fyra storlekar. [Deljournal](mathml-del-12-ma3c-kap2.md), [PR #466](https://github.com/jacobflinder/Lektioner/pull/466), [full premerge QA 47996989731](https://github.com/jacobflinder/Lektioner/actions/runs/47996989731), [Pages 47998101307](https://github.com/jacobflinder/Lektioner/actions/runs/47998101307) och [live-byte-QA 47998102333](https://github.com/jacobflinder/Lektioner/actions/runs/47998102333) godkända. 15/15 livefiler exakt match. 113/221 MathML-sidor publicerade/verifierade inom respektive spår, 29/223 fokusintegrerade och byteverifierade (inklusive tidigare piloter). [Ordinarie webbplats-QA 47998102366](https://github.com/jacobflinder/Lektioner/actions/runs/47998102366) success: 533/533 filer, 189 lektioner, 378 browserkontroller, noll layoutvarningar. Del 12: 20/20 live navigation i 390 och 1280, 102 lektionsbilder per bredd. Nästa del 13, Ma3c kapitel 3. Fysisk Spotlight 2 återstår separat; ingen ny originalomsökning. Ingen schemalagd bevakning.
+
+## Del 14 – publicerad och liveverifierad
+9/9 lektioner, 92 bilder, 72/72 före/efter- och fokusfall. [PR #468](https://github.com/jacobflinder/Lektioner/pull/468), [deljournal](mathml-del-14-ma3c-kap4.md). 122/221 MathML-sidor, 38/223 fokusintegrerade och liveverifierade (inklusive tidigare piloter). Del 13 och 15 är ännu inte slutgodkända.
