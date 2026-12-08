@@ -1,3 +1,4 @@
+const semanticText=require('./del13-semantic-text.cjs');
 /* Ma3c 21 of 41: 12-slide Chromium verification.
    Complete mathematical independence, student response controls,
    model validity, SVG geometry, semantic MathML, 390px, 1920px. */
@@ -84,14 +85,14 @@ for(const x of [.5,1,2,3,4,5,10,50]){
 }
 await go(1);
 ok(await page.locator('#box-start rect').count()>=6,'original 50 by 30 cardboard SVG');
-ok((await page.locator('#start').innerText()).includes('50 × 30 cm'),'original dimensions');
+ok((await semanticText(page.locator('#start'),'innerText')).includes('50 × 30 cm'),'original dimensions');
 await screenshot('desktop-01');
 await go(2);
 for(const t of ['V(x)=x(50−2x)(30−2x)','x>0','50−2x>0','30−2x>0','0 < x < 15'])await has('#goal',t);
 ok(!await page.locator('#prior-recall').isVisible(),'optional old lesson recall hidden');
 await reveal('prior-recall');ok(!await page.locator('#prior-recall-answer').isVisible(),'recall answer concealed');
 await reveal('prior-recall-answer');
-ok((await page.locator('#prior-recall-answer').innerText()).includes('4 000 kr per dag'),'units of recalled lesson');
+ok((await semanticText(page.locator('#prior-recall-answer'),'innerText')).includes('4 000 kr per dag'),'units of recalled lesson');
 await spacing('#goal');
 await screenshot('desktop-02');
 await go(3);
@@ -100,7 +101,7 @@ ok(await page.locator('#box-volume path').count()===1,'one exact volume polynomi
 await reveal('box-readouts');
 for(const x of [3,6,10]){
  await page.locator('#box-x').evaluate((el,x)=>{el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}))},x);
- const val=(await page.locator('#box-value').textContent()).split(' ')[0].replace(',', '.');
+ const val=(await semanticText(page.locator('#box-value'),'textContent')).split(' ')[0].replace(',', '.');
  ok(close(Number(val),volume(x),.06),'box volume readout '+x);
  const b=await page.locator('#box-dynamic rect').nth(1).evaluate(e=>({x:+e.getAttribute('x'),y:+e.getAttribute('y'),w:+e.getAttribute('width'),h:+e.getAttribute('height')}));
  ok(close(b.x,76+10*x)&&close(b.y,69+10*x)&&close(b.w,500-20*x)&&close(b.h,300-20*x),'cut sheet real SVG geometry '+x);
@@ -117,14 +118,14 @@ for(const t of ['V(x)=x(1500−100x−60x+4x²)','V(x)=4x³−160x²+1500x',
 'V′(x)=12x²−320x+1500','3x²−80x+375=0',
 'x=(80±√(6400−4500))/6','x₁=(40−5√(19))/3≈6,07','x₂=(40+5√(19))/3≈20,60',
 'V′(3)=648>0','V′(10)=−500<0','V(a)≈4104,41'])ok(boxMath.includes(t),'box complete algebra '+t);
-ok((await box.innerText()).includes('Största volymen är cirka 4 100 cm³'),'box final units');
+ok((await semanticText(box,'innerText')).includes('Största volymen är cirka 4 100 cm³'),'box final units');
 await spacing('#box-solution');
 await box.locator('[data-seq-back]').click();ok(await box.locator('[data-seq-item]:visible').count()===4,'back hides box conclusion');
 await box.locator('[data-seq-next]').click();
 await screenshot('desktop-04');
 await go(5);
 ok(await page.locator('#rectangle-preview path').count()===1,'symmetric curve shown');
-ok(!(await page.locator('#rectangle-preview').textContent()).includes('bas = 2x'),'preview without revealed base');
+ok(!(await semanticText(page.locator('#rectangle-preview'),'textContent')).includes('bas = 2x'),'preview without revealed base');
 ok(!await page.locator('#rect-base-hint').isVisible(),'base hint concealed until request');
 await screenshot('desktop-05');
 await go(6);
@@ -132,7 +133,7 @@ ok(!await page.locator('#rect-readouts').isVisible(),'area values hidden before 
 await reveal('rect-readouts');
 for(const x of [.5,1,1.5]){
  await page.locator('#rectangle-x').evaluate((el,x)=>{el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}))},x);
- const arr=[...await Promise.all(['rect-width','rect-height','rect-area-value'].map(async id=>Number((await page.locator('#'+id).textContent()).replace(',','.'))))];
+ const arr=[...await Promise.all(['rect-width','rect-height','rect-area-value'].map(async id=>Number((await semanticText(page.locator('#'+id),'textContent')).replace(',','.'))))];
  ok(close(arr[0],2*x,.006)&&close(arr[1],3-x*x,.006)&&close(arr[2],area(x),.006),'rectangle values '+x);
  await checkGeometry('#rectangle-area',x,area,x=>77+304*x,y=>406-78*y);
 }
@@ -142,20 +143,20 @@ const rect=page.locator('#rectangle-solution [data-sequence]');
 ok(await rect.locator('[data-seq-item]:visible').count()===0,'rectangle answer hidden');
 for(let k=1;k<=4;k++){await rect.locator('[data-seq-next]').click();ok(await rect.locator('[data-seq-item]:visible').count()===k,'rectangle progressive step '+k)}
 for(const t of ['A(x)=2x(3−x²)','0<x<√(3)','A′(x)=6−6x²','x=1','x=−1','A′(0,5)=4,5>0','A′(1,5)=−7,5<0','A(1)=4'])await has('#rectangle-solution',t);
-ok((await rect.innerText()).includes('4 areaenheter'),'correct dimensionless original area');
+ok((await semanticText(rect,'innerText')).includes('4 areaenheter'),'correct dimensionless original area');
 await spacing('#rectangle-solution');
 await screenshot('desktop-07');
 await go(8);
 await has('#fraction-own','V(x)=15−0,1x−40/x');
 await has('#fraction-own','x≥4');
-ok((await page.locator('#fraction-own .lead').textContent()).includes('heltal'),'discrete lamp counts explained');
+ok((await semanticText(page.locator('#fraction-own .lead'),'textContent')).includes('heltal'),'discrete lamp counts explained');
 ok(!await page.locator('#frac-check').isVisible(),'sign quiz hidden');
 ok(!await page.locator('#frac-hint').isVisible(),'working hint hidden');
 await reveal('frac-check');
 await page.locator('#fraction-own [data-correct="false"]').first().click();
-ok((await page.locator('#fraction-own .feedback').innerText()).includes('potensregeln'),'wrong sign diagnosed');
+ok((await semanticText(page.locator('#fraction-own .feedback'),'innerText')).includes('potensregeln'),'wrong sign diagnosed');
 await page.locator('#fraction-own [data-correct="true"]').click();
-ok((await page.locator('#fraction-own .feedback').innerText()).includes('+40/x²'),'right sign acknowledged');
+ok((await semanticText(page.locator('#fraction-own .feedback'),'innerText')).includes('+40/x²'),'right sign acknowledged');
 await screenshot('desktop-08');
 await go(9);
 const fs=page.locator('#fraction-solution [data-sequence]');
@@ -181,14 +182,14 @@ ok(!await page.locator('#fraction-graph-wrap').isVisible(),'reset hides already 
 for(let k=0;k<4;k++)await fs.locator('[data-seq-next]').click();
 await graphButton.click();await screenshot('desktop-09');
 await go(10);
-const book=await page.locator('#book').innerText();
+const book=await semanticText(page.locator('#book'),'innerText');
 for(const v of ['s. 168–170','s. 172','3217–3221','3222–3228','3229–3232',
 '3234–3238','3239–3241','3242–3244','3217 → 3222 → 3234 → 3239',
 '3225 → 3230 → 3241 → 3242','20 minuter','3221 och 3236','3241'])ok(book.includes(v),'original NOKflex '+v);
 await screenshot('desktop-10');
 await go(11);
 await has('#exit','C(x)=x+9/x');await has('#exit','x>0');
-ok((await page.locator('#exit').textContent()).includes('y=6−x'),'original rectangle exit');
+ok((await semanticText(page.locator('#exit'),'textContent')).includes('y=6−x'),'original rectangle exit');
 await spacing('#exit');await screenshot('desktop-11');
 await go(12);
 const exit=page.locator('#exit-feedback [data-sequence]');
@@ -200,7 +201,7 @@ for(const t of ['A(x)=x(6−x)','A(x)=6x−x²','0<x<6','A′(x)=6−2x','−2x=
 for(let k=0;k<3;k++)await exit.nth(1).locator('[data-seq-next]').click();
 for(const t of ['C(x)=x+9x⁻¹','C′(x)=1−9x⁻²','C′(x)=1−9/x²',
 '1−9/x²=0','x²=9','x=−3','C′(x)=(x²−9)/x²','C′(1)=−8<0','C′(4)=7/16>0','C(3)=6'])await has('#exit-feedback',t);
-const exitText=await page.locator('#exit-feedback').innerText();
+const exitText=await semanticText(page.locator('#exit-feedback'),'innerText');
 ok(exitText.includes('Största arean är 9 areaenheter')&&exitText.includes('Minsta värdet är 6 vid x=3'),'both correct exit answers');
 await spacing('#exit-feedback');await screenshot('desktop-12');
 await page.setViewportSize({width:390,height:844});

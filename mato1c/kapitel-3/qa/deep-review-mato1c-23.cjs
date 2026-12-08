@@ -1,3 +1,4 @@
+const semanticText=require('./del13-semantic-text.cjs');
 /* Ma3c 23/41 deep independent browser QA. All 12 slides, actual
    MathML limits and fraction structures, independent geometry, secant
    derivatives, genuine one-sided limits, book tasks, 390px, projector. */
@@ -64,7 +65,7 @@ ok(await page.locator('#start-b path').count()===1,'B corner graph');
 ok(await page.locator('#start-c circle').count()===2,'C genuinely open and filled points');
 ok(!await page.locator('#start-answer').isVisible(),'start answer concealed');
 await reveal('start-answer');
-ok((await page.locator('#start-answer').innerText()).includes('kontinuerlig'),'original conceptual answer');
+ok((await semanticText(page.locator('#start-answer'),'innerText')).includes('kontinuerlig'),'original conceptual answer');
 await shot('desktop-01');
 // Slide 2: book notation actual MathML limit with h>0 on both sides.
 await go(2);
@@ -82,24 +83,24 @@ ok(eqs.length===2,'two separately rendered one-sided definitions');
 for(const e of eqs)ok(e.fractions===1&&e.under===1&&e.denominator==='h'&&e.limit.includes('h→0+'),'book-form math semantics '+JSON.stringify(e));
 ok(!await page.locator('#prior-recall').isVisible(),'retrieval optional');
 await reveal('prior-recall');ok(!await page.locator('#prior-recall-answer').isVisible(),'retrieval answer concealed');
-await reveal('prior-recall-answer');ok((await page.locator('#prior-recall-answer').innerText()).includes('inget största värde'),'last lesson correctly recalled');
+await reveal('prior-recall-answer');ok((await semanticText(page.locator('#prior-recall-answer'),'innerText')).includes('inget största värde'),'last lesson correctly recalled');
 await spacing('#goal');await shot('desktop-02');
 // Slide 3 predicts both left/right before optional slider.
 await go(3);
 await has('#predict','p(x)=(x−1)²+2');await has('#predict','q(x)=2|x−1|+2');
-ok(/förutsägelse|förutsäg/i.test(await page.locator('#predict').textContent()),'student prediction prior to graph');
+ok(/förutsägelse|förutsäg/i.test(await semanticText(page.locator('#predict'),'textContent')),'student prediction prior to graph');
 await shot('desktop-03');
 // Slide 4: both SVG functions and actual same h secants, texts hidden.
 await go(4);
 ok(!await page.locator('#secant-readouts').isVisible(),'optional slopes hidden before user effort');
-ok(!(await page.locator('#p-graph').textContent()).includes('V:'),'SVG does not disclose slope');
+ok(!(await semanticText(page.locator('#p-graph'),'textContent')).includes('V:'),'SVG does not disclose slope');
 ok(await page.locator('#p-graph path').count()===1&&await page.locator('#q-graph path').count()===1,'analytic SVG curves');
 await reveal('secant-readouts');
 for(const h of [1,.5,.2,.1,.05,.02]){
  const step=[1,.5,.2,.1,.05,.02].indexOf(h);
  await page.locator('#secant-h').evaluate((el,step)=>{el.value=step;el.dispatchEvent(new Event('input',{bubbles:true}))},step);
- const pv=(await page.locator('#p-slopes').innerText()).replace('−','-').split(' / ').map(v=>Number(v.replace(',','.')));
- const qv=(await page.locator('#q-slopes').innerText()).replace('−','-').split(' / ').map(v=>Number(v.replace(',','.')));
+ const pv=(await semanticText(page.locator('#p-slopes'),'innerText')).replace('−','-').split(' / ').map(v=>Number(v.replace(',','.')));
+ const qv=(await semanticText(page.locator('#q-slopes'),'innerText')).replace('−','-').split(' / ').map(v=>Number(v.replace(',','.')));
  ok(close(pv[0],-h)&&close(pv[1],h),'correct parabolic left/right numeric slope h='+h);
  ok(close(qv[0],-2)&&close(qv[1],2),'correct corner left/right numeric slope h='+h);
  const X=x=>96+(x+.5)*162,Y=y=>355-y*56;
@@ -116,8 +117,8 @@ for(const eq of ['p(1)=2','p(1−h)=h²+2','p(1+h)=h²+2','q(1)=2','q(1−h)=2h+
  await has('#secant-answer',eq);
 for(const eq of ['(p(1)−p(1−h))/h=−h','(q(1)−q(1−h))/h=−2','(q(1+h)−q(1))/h=2'])
  ok((await labels('#secant-answer')).some(x=>x?.includes(eq)),'independent secant quotient '+eq);
-ok((await page.locator('#secant-answer').innerText()).includes('q′(1) finns inte'),'corner not differentiable');
-ok((await page.locator('#secant-answer').innerText()).includes('p′(1)=0'),'parabola differentiable');
+ok((await semanticText(page.locator('#secant-answer'),'innerText')).includes('q′(1) finns inte'),'corner not differentiable');
+ok((await semanticText(page.locator('#secant-answer'),'innerText')).includes('p′(1)=0'),'parabola differentiable');
 await spacing('#secant-answer');await shot('desktop-05');
 // Slide 6: jumps, actual anchored point at height 3.
 await go(6);
@@ -126,7 +127,7 @@ ok(!await page.locator('#jump-readouts').isVisible(),'jump numbers concealed');
 await reveal('jump-readouts');
 for(const [idx,h] of [1,.5,.2,.1,.05].entries()){
  await page.locator('#jump-h').evaluate((e,i)=>{e.value=i;e.dispatchEvent(new Event('input',{bubbles:true}))},idx);
- const actual=Number((await page.locator('#jump-left').innerText()).replace(',','.').replace('−','-'));
+ const actual=Number((await semanticText(page.locator('#jump-left'),'innerText')).replace(',','.').replace('−','-'));
  ok(close(actual,2/h,.0051),'jump secant numeric h='+h);
  const X=x=>71+135*x,Y=y=>372-81*y;
  await coords('jump-graph',0,X(2),Y(1));await coords('jump-graph',1,X(2),Y(3));
@@ -136,7 +137,7 @@ for(const [idx,h] of [1,.5,.2,.1,.05].entries()){
 await spacing('#jump-model');await shot('desktop-06');
 // Slide 7: true quotient, divergent left limit, finite right.
 await go(7);
-ok((await page.locator('#jump-answer').innerText()).includes('Ingen ändlig')||(await page.locator('#jump-answer').innerText()).includes('ändligt tal'),'jump not differentiable');
+ok((await semanticText(page.locator('#jump-answer'),'innerText')).includes('Ingen ändlig')||(await semanticText(page.locator('#jump-answer'),'innerText')).includes('ändligt tal'),'jump not differentiable');
 ok(await page.locator('#jump-answer math mfrac').count()>=3,'genuine fractions at jump');
 for(const s of ['(r(2)−r(2−h))/h=(3−1)/h','lim_(h→0⁺) 2/h = +∞'])
  ok((await labels('#jump-answer')).some(x=>x?.includes(s)),'rigorous jump quotient '+s);
@@ -149,7 +150,7 @@ await reveal('stitch-check');
 for(const [a,b,key] of [[1,1,'hörn'],[2,1,'hopp'],[2,0,'deriverbar'],[1,0,'Olika']]){
  await page.locator('#stitch-a').evaluate((e,x)=>{e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))},a);
  await page.locator('#stitch-b').evaluate((e,x)=>{e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))},b);
- ok((await page.locator('#stitch-status').innerText()).includes(key),'correct stitch feedback '+key);
+ ok((await semanticText(page.locator('#stitch-status'),'innerText')).includes(key),'correct stitch feedback '+key);
  await coords('stitch-graph',0,391,385-65*(a+b));
  await coords('stitch-graph',1,391,385-65*2);
 }
@@ -171,7 +172,7 @@ ok(await stitch.locator('[data-seq-item]:visible').count()===2,'back button conc
 await stitch.locator('[data-seq-next]').click();await spacing('#stitch-answer');await shot('desktop-09');
 // Slide 10: exact original NOKflex references, no invented Socrative.
 await go(10);
-const book=await page.locator('#book').innerText();
+const book=await semanticText(page.locator('#book'),'innerText');
 for(const v of ['s. 178','3272–3274','3275 a–b','3276–3277',
 '3272 → 3273 → 3275 a–b','3275 a–b → 3277 → 3276',
 '20 minuter','minst två','3274 och 3275','3277'])ok(book.includes(v),'original exercises and homework '+v);
@@ -179,7 +180,7 @@ await shot('desktop-10');
 // Slide 11: independent paper exit with no visible result.
 await go(11);
 for(const v of ['F(x)=cx+d','x<2','F(x)=x²','x≥2'])await has('#exit',v);
-ok((await page.locator('#exit .task').innerText()).includes('c=4 och d=0'),'original misconception preserved');
+ok((await semanticText(page.locator('#exit .task'),'innerText')).includes('c=4 och d=0'),'original misconception preserved');
 await spacing('#exit');await shot('desktop-11');
 // Slide 12: all five stages, complete actual left/right difference quotients.
 await go(12);
