@@ -24,6 +24,15 @@ function radian(source){
  const m=source.match(/^(\d*)π(?:\/(\d+))?$/);assert.ok(m,'Radianmått saknar normaliserad π-form: '+source);
  return (m[1]?Number(m[1]):1)*Math.PI/Number(m[2]||1);
 }
+// Read the original mathematical notation, not browser-dependent flattened glyphs.
+// Only the new inline MathML is replaced by its exact source label.
+async function semanticText(locator){
+ return locator.evaluate(el=>{
+  const copy=el.cloneNode(true);
+  for(const math of copy.querySelectorAll('math[data-del18-added][aria-label]'))math.replaceWith(document.createTextNode(math.getAttribute('aria-label')));
+  return copy.textContent.replace(/\s+/g,' ').trim();
+ });
+}
 async function stage(page,n){
  while(!(await page.locator('#u-prev').isDisabled()))await page.locator('#u-prev').click();
  for(let i=0;i<n;i++)await page.locator('#u-next').click();
@@ -62,7 +71,7 @@ async function gap(page,selector,min=2){
    await page.locator('[data-u-axis="'+degrees+'"]').click();
    await assertMath('#u-axis-equation','cos '+degrees+'° = '+values[0]);
    await assertMath('#u-axis-sin','sin '+degrees+'° = '+values[1]);
-   assert.ok((await page.locator('#u-axis-explain').innerText()).includes('Vid '+degrees+'°'),'Förklaringen följer aktiva axeln '+degrees);
+   assert.ok((await semanticText(page.locator('#u-axis-explain'))).includes('Vid '+degrees+'°'),'Förklaringen följer aktiva axeln '+degrees);
    const pt=await page.locator('#u-svg circle.u-dot').evaluate(e=>({x:+e.getAttribute('cx'),y:+e.getAttribute('cy')}));
    assert.ok(close(pt.x,230+147*values[0])&&close(pt.y,230-147*values[1]),'SVG-axelpunkten är fel '+degrees+': '+JSON.stringify(pt));
    assert.ok((await page.locator('#u-svg').getAttribute('aria-label')).includes('Koordinaterna är '+values[0]+' och '+values[1]),'Tillgänglighet följer grafen '+degrees);
@@ -74,11 +83,11 @@ async function gap(page,selector,min=2){
   await assertMath('[data-u-step="1"]','v = s/r = s');
   assert.ok(await page.locator('#u-radian-answer').isHidden());
   await page.locator('#u-radian-reveal').click();
-  assert.ok((await page.locator('#u-radian-answer').innerText()).includes('π rad'));
+  assert.ok((await semanticText(page.locator('#u-radian-answer'))).includes('π rad'));
   await page.locator('#u-radian-slider').evaluate(el=>{el.value='60';el.dispatchEvent(new Event('input',{bubbles:true}))});
   assert.ok(await page.locator('#u-radian-answer').isHidden(),'Ändrad vinkel döljer gammalt facit');
   await page.locator('#u-radian-reveal').click();
-  assert.ok((await page.locator('#u-radian-work').innerText()).includes('π/3 rad'));
+  assert.ok((await semanticText(page.locator('#u-radian-work'))).includes('π/3 rad'));
   await shot('02-radianer-desktop');
   // Steg 3: 45,30,60 stannar på sin korrekta triangel i figuren.
   await page.locator('#u-next').click();
@@ -87,7 +96,7 @@ async function gap(page,selector,min=2){
    await page.locator('[data-u-triangle="'+d+'"]').click();
    assert.ok(await page.locator('#u-triangle-answer').isHidden(),'Ny triangel kräver elevförutsägelse');
    for(let n=1;n<=3;n++)await page.locator('#u-triangle-reveal').click();
-   const got=await page.locator('#u-triangle-answer').innerText();
+   const got=await semanticText(page.locator('#u-triangle-answer'));
    assert.ok(got.includes(d===45?'√2/2':d===30?'√3/2':'1/2'),'Exakt katet ska visas i '+d);
    const p=await page.locator('#u-svg circle.u-dot').evaluate(e=>({x:+e.getAttribute('cx'),y:+e.getAttribute('cy')}));
    assert.ok(close(p.x,230+147*Math.cos(d*Math.PI/180))&&close(p.y,230-147*Math.sin(d*Math.PI/180)),'Triangelpunkt fel: '+d);
@@ -98,16 +107,16 @@ async function gap(page,selector,min=2){
   assert.ok(await page.locator('#u-reflect-reveal').isDisabled());
   await page.locator('#u-reflect-mirror').click();
   await page.locator('[data-u-answer="mirror"] button[data-u-option="both"]').click();
-  assert.ok((await page.locator('#u-mirror-feedback').innerText()).includes('samma höjd'));
+  assert.ok((await semanticText(page.locator('#u-mirror-feedback'))).includes('samma höjd'));
   await page.locator('[data-u-answer="mirror"] button[data-u-option="x"]').click();
   await page.locator('#u-reflect-reveal').click();
-  assert.ok((await page.locator('#u-reflect-answer').innerText()).includes('5π/6'));
+  assert.ok((await semanticText(page.locator('#u-reflect-answer'))).includes('5π/6'));
   await shot('04-spegling-desktop');
   // Steg 5: kontroll av fel tecken, korrekt 210-graders par utan läcka.
   await page.locator('#u-next').click();
   assert.ok(await page.locator('#u-210-answer').isHidden());
   await page.locator('#u-210-input').fill('sqrt(3)/2;1/2');await page.locator('#u-210-check').click();
-  assert.ok((await page.locator('#u-210-feedback').innerText()).includes('tredje kvadranten'));
+  assert.ok((await semanticText(page.locator('#u-210-feedback'))).includes('tredje kvadranten'));
   await page.locator('#u-210-input').fill('-sqrt(3)/2;-1/2');await page.locator('#u-210-check').click();
   assert.ok(await page.locator('#u-210-answer').isVisible(),'Förklaring först efter försök');
   await shot('05-210-desktop');
@@ -115,7 +124,7 @@ async function gap(page,selector,min=2){
   await page.locator('#u-next').click();
   await gap(page,'[data-u-step="5"] .unit-math-givens.u-math-rule > .math',1);
   await page.locator('#u-240-input').fill('-1/2-√3/2i');await page.locator('#u-240-check').click();
-  assert.ok((await page.locator('#u-240-feedback').innerText()).includes('beloppet 2'));
+  assert.ok((await semanticText(page.locator('#u-240-feedback'))).includes('beloppet 2'));
   await page.locator('#u-240-input').fill('-1-sqrt(3)i');await page.locator('#u-240-check').click();
   assert.ok(await page.locator('#u-240-answer').isVisible());
   await assertMath('#u-240-answer','cos 240° = −1/2');
@@ -136,12 +145,12 @@ async function gap(page,selector,min=2){
    const phi=deg*Math.PI/180;
    assert.ok(close(p.x,230+157*Math.cos(phi))&&close(p.y,230-157*Math.sin(phi)),'SVG skiljer sig från analytisk trigonometri vid '+deg+'°');
    await page.locator('#study-reveal').click();
-   assert.equal((await page.locator('#study-deg').innerText()).trim(),deg+'°');
-   const rad=(await page.locator('#study-rad').innerText()).trim();
+   assert.equal((await semanticText(page.locator('#study-deg'))).trim(),deg+'°');
+   const rad=(await semanticText(page.locator('#study-rad'))).trim();
    assert.ok(close(radian(rad),phi),'Radianvärdet är inte det analytiska: '+deg+' → '+rad);
-   const x=numeric((await page.locator('#study-cos').innerText()).trim()),y=numeric((await page.locator('#study-sin').innerText()).trim());
+   const x=numeric((await semanticText(page.locator('#study-cos'))).trim()),y=numeric((await semanticText(page.locator('#study-sin'))).trim());
    assert.ok(close(x,Math.cos(phi))&&close(y,Math.sin(phi)),'Exakt värde matchar inte vinkeln '+deg);
-   const explanation=await page.locator('#study-explain').innerText();
+   const explanation=await semanticText(page.locator('#study-explain'));
    if([0,90,180,270,360].includes(deg))assert.ok(!explanation.includes('spetsiga referensvinkeln'),'Axelvinkeln har inte spetsig referensvinkel: '+deg);
    else{
     const acute=Math.min(deg%180,180-(deg%180));
@@ -150,7 +159,7 @@ async function gap(page,selector,min=2){
   }
   await shot('07-utforska-desktop');
   await page.locator('#study-units').selectOption('radians');
-  assert.equal((await page.locator('#angle-buttons button[data-angle="330"]').innerText()).trim(),'11π/6');
+  assert.equal((await semanticText(page.locator('#angle-buttons button[data-angle="330"]'))).trim(),'11π/6');
   await shot('08-radianval-desktop');
   await page.locator('#tab-train').click();await shot('09-trana-desktop');
   await page.locator('#tab-challenge').click();

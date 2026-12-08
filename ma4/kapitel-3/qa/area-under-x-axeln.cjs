@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { verifyLesson } = require('../../kapitel-2/qa/verify-lesson.cjs');
+const { verifyLesson, semanticText } = require('../../kapitel-2/qa/verify-lesson.cjs');
 
 const modelCases = [
   { b: 1, integral: '1,5', positive: '1,5', negative: '0', total: '1,5' },
@@ -30,7 +30,7 @@ async function inspectModel(slide) {
     await control.selectOption(String(b));
     assert.equal(await slide.locator('#aktuellt-b').textContent(), String(b));
     assert.equal(await slide.locator('#integralvarde').textContent(), integral);
-    assert.equal(await slide.locator('#delareor').textContent(), `Över: ${positive} · Under: ${negative} · Total area: ${total}`);
+    assert.equal(await semanticText(slide.locator('#delareor')), `Över: ${positive} · Under: ${negative} · Total area: ${total}`);
     assert.equal(await slide.locator('#negativ-del').isVisible(), b > 2);
 
     const graph = await slide.locator('svg').evaluate(svg => {

@@ -88,11 +88,11 @@ const power=(v,n)=>{let s=z(1,0);for(let j=0;j<n;j++)s=multiply(s,v);return s};
         const m=[...document.querySelectorAll('#i-method-recap math')].map(n=>n.getBoundingClientRect());
         const screen=document.documentElement;
         return {left:d.left,right:d.right,viewport:innerWidth,scroll:screen.scrollWidth,
-          math:m.map(x=>({width:x.width,height:x.height,left:x.left,right:x.right}))};
+          math:m.map((x,i)=>({label:document.querySelectorAll('#i-method-recap math')[i].getAttribute('aria-label'),width:x.width,height:x.height,left:x.left,right:x.right}))};
       });
       ok(g.scroll<=width+4,'no page overflow after recap opens '+width+': '+JSON.stringify(g));
       ok(g.left>=-3&&g.right<=width+3,'support stays inside viewport '+width);
-      ok(g.math.every(x=>x.width>12&&x.height>12),'readable rendered MathML '+width);
+      ok(g.math.every(x=>x.width>12&&x.height>12),'readable rendered MathML '+width+': '+JSON.stringify(g.math));
       await page.screenshot({path:path.join(OUT,'work-recap-open-'+width+'.png'),fullPage:true});shots++;
     }
     await details.locator('summary').focus();

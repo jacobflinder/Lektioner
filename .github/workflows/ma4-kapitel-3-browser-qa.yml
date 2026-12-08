@@ -43,13 +43,15 @@ jobs:
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma4/kapitel-3/ > /dev/null
       - name: Verify chapter 3 lessons in Chromium
         run: |
-          node ma4/kapitel-3/qa/primitiva-funktioner.cjs
-          node ma4/kapitel-3/qa/integralberakningar.cjs
-          node ma4/kapitel-3/qa/area-under-x-axeln.cjs
-          node ma4/kapitel-3/qa/arean-mellan-tva-kurvor.cjs
-          node ma4/kapitel-3/qa/integraler-och-storheter.cjs
-          node ma4/kapitel-3/qa/sannolikhetsfordelning.cjs
-          node ma4/kapitel-3/qa/rotationsvolymer.cjs
+          failed=0
+          node ma4/kapitel-3/qa/primitiva-funktioner.cjs || failed=1
+          node ma4/kapitel-3/qa/integralberakningar.cjs || failed=1
+          node ma4/kapitel-3/qa/area-under-x-axeln.cjs || failed=1
+          node ma4/kapitel-3/qa/arean-mellan-tva-kurvor.cjs || failed=1
+          node ma4/kapitel-3/qa/integraler-och-storheter.cjs || failed=1
+          node ma4/kapitel-3/qa/sannolikhetsfordelning.cjs || failed=1
+          node ma4/kapitel-3/qa/rotationsvolymer.cjs || failed=1
+          exit "$failed"
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
