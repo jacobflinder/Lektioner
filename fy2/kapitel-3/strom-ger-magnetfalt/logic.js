@@ -220,6 +220,7 @@ $("download-btn").addEventListener("click",async()=>{
  ["task-setting","read-setting","next-setting","topic-setting","homework-setting"].forEach(id=>$(id).setAttribute("value",$(id).value));
  try {
   const clone=document.documentElement.cloneNode(true);
+  window.PedagogicalFocus?.stripExport(clone);
   clone.querySelector("#slides").innerHTML="";
   clone.querySelector("#jump").replaceChildren(); // Repopulate only once when saved document runs.
   clone.querySelector("#editor").hidden=true;

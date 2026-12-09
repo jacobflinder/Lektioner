@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Spolar och solenoider · Fysik 2</title>
+<html lang="sv" data-focus-pedagogical="fy2-kap3-coils"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Spolar och solenoider · Fysik 2</title>
 <style>
 :root{font:19px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#ecf3f6;color:#183645}
 *{box-sizing:border-box}body{margin:0}a{color:#076f85}button,select,input,textarea{font:inherit}button{border:1px solid #bad2d9;color:#193948;border-radius:11px;padding:10px 15px;background:#fff;cursor:pointer;font-weight:620}button.primary{background:#096c81;color:#fff;border-color:#096c81}button.selected{background:#d6edf3;border-color:#087b91}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){filter:brightness(.96)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eaa143;outline-offset:2px}
@@ -78,7 +78,15 @@ textarea{width:100%;min-height:88px;border:1px solid #a8c8d1;padding:12px;border
 @media (max-width: 800px) {
  .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }
 }
-</style></head>
+/* Keep the original worked solution inside the phone viewport. */
+@media (max-width: 480px) {
+ .grid,.two,.comparison { grid-template-columns: minmax(0, 1fr) }
+ .grid > *, .two > *, .comparison > * { min-width: 0 }
+ .math { font-size: clamp(1.05rem, 4.7vw, 1.4rem) }
+}
+/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */
+html[data-focus-pedagogical] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}
+</style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script></head>
 <body>
 <header><div class="brand">FYSIK 2 / SPOLAR OCH SOLENOIDER <span>Från strömvarv till elektromagnet · Strömvarv · magnetisk kärna · flödestäthet</span></div><div class="controls"><button id="class-btn" class="selected" aria-pressed="true">Klassrum</button><button id="repeat-btn" aria-pressed="false">Repetition</button><button id="setting-btn">Arbetsbild</button><button id="fullscreen-btn" title="Helskärm för projektor">Helskärm</button></div></header>
 <nav class="crumb" aria-label="Bibliotek"><a href="../../../index.html">Alla kurser</a><span>›</span><a href="../../index.html">Fysik, nivå 2</a><span>›</span><a href="../index.html">Elektromagnetism</a><span>›</span><strong>Spolar och solenoider</strong></nav>

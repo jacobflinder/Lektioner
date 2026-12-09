@@ -24,13 +24,13 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 1 | [fy2/kapitel-4/veckokoll-vagegenskaper/index.html](../fy2/kapitel-4/veckokoll-vagegenskaper/index.html) | Mergad #483 | 8/8 PASS; visuell mobilgranskning | Live PASS | Del 22F: [QA 48272743154](https://github.com/jacobflinder/Lektioner/actions/runs/48272743154); [regression/live 48304496089](https://github.com/jacobflinder/Lektioner/actions/runs/48304496089). |
 | 2 | [fy2/kapitel-3/avslutning-elektromagnetism/index.html](../fy2/kapitel-3/avslutning-elektromagnetism/index.html) | Mergad #486 | 8/8 PASS; visuell granskning | Driftsatt; byteomtest kvar | [QA 48316955385](https://github.com/jacobflinder/Lektioner/actions/runs/48316955385); [Pages 48318016659](https://github.com/jacobflinder/Lektioner/actions/runs/48318016659); [live 48318017449](https://github.com/jacobflinder/Lektioner/actions/runs/48318017449). |
 | 2 | [fy2/kapitel-3/demonstrationer-elektromagnetism/index.html](../fy2/kapitel-3/demonstrationer-elektromagnetism/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 2 | [fy2/kapitel-3/elektriska-falt/index.html](../fy2/kapitel-3/elektriska-falt/index.html) | Draft #487 | Ej slutgodkänd | Ej publicerad | [QA 48320749497](https://github.com/jacobflinder/Lektioner/actions/runs/48320749497); figur- och synlighetsrättningar samt offlinekontroll. |
+| 2 | [fy2/kapitel-3/elektriska-falt/index.html](../fy2/kapitel-3/elektriska-falt/index.html) | Mergad #487 | 8/8 PASS; visuell granskning | Live 8/8 PASS | [QA 48342741148](https://github.com/jacobflinder/Lektioner/actions/runs/48342741148); [live 48346536580](https://github.com/jacobflinder/Lektioner/actions/runs/48346536580). |
 | 2 | [fy2/kapitel-3/induktion/index.html](../fy2/kapitel-3/induktion/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 2 | [fy2/kapitel-3/jordens-magnetfalt/index.html](../fy2/kapitel-3/jordens-magnetfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 2 | [fy2/kapitel-3/laddade-partiklar/index.html](../fy2/kapitel-3/laddade-partiklar/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 2 | [fy2/kapitel-3/magnetism/index.html](../fy2/kapitel-3/magnetism/index.html) | Draft #487 | Ej slutgodkänd | Ej publicerad | [QA 48320749497](https://github.com/jacobflinder/Lektioner/actions/runs/48320749497); figur- och synlighetsrättningar samt offlinekontroll. |
+| 2 | [fy2/kapitel-3/magnetism/index.html](../fy2/kapitel-3/magnetism/index.html) | Mergad #487 | 8/8 PASS; visuell granskning | Live 8/8 PASS | [QA 48342741148](https://github.com/jacobflinder/Lektioner/actions/runs/48342741148); [live 48346536580](https://github.com/jacobflinder/Lektioner/actions/runs/48346536580). |
 | 2 | [fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html](../fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
-| 2 | [fy2/kapitel-3/raknestuga/index.html](../fy2/kapitel-3/raknestuga/index.html) | Draft #487 | Ej slutgodkänd | Ej publicerad | [QA 48320749497](https://github.com/jacobflinder/Lektioner/actions/runs/48320749497); figur- och synlighetsrättningar samt offlinekontroll. |
+| 2 | [fy2/kapitel-3/raknestuga/index.html](../fy2/kapitel-3/raknestuga/index.html) | Mergad #487 | 8/8 PASS; visuell granskning | Live 8/8 PASS | [QA 48342741148](https://github.com/jacobflinder/Lektioner/actions/runs/48342741148); [live 48346536580](https://github.com/jacobflinder/Lektioner/actions/runs/48346536580). |
 | 2 | [fy2/kapitel-3/spolar-och-solenoider/index.html](../fy2/kapitel-3/spolar-och-solenoider/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 2 | [fy2/kapitel-3/strom-ger-magnetfalt/index.html](../fy2/kapitel-3/strom-ger-magnetfalt/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
 | 3 | [fy1/kapitel-2/densitet/index.html](../fy1/kapitel-2/densitet/index.html) | Ej | Ej | Ej | Retroaktiv fokusgranskning |
@@ -292,3 +292,6 @@ Del 1: 14/16 sidor slutförda i 22F1–3, inklusive regression/live på `c613d2e
 
 ## Status 2026-12-09 – 22F4–F6
 Kapitel 4: 16/16 liveverifierade. Kapitel 3: växelström/effektivvärde mergad och driftsatt, byteexakt omtest kvar. Tre statiska lektionsmotorer bearbetade i draft #487, ej publiceringsklara. Sju dynamiska sidor inventerade i [arbetsplan 22F7](mathml-del-22f7-dynamiska-inventering.md). Ingen ny originalgranskning påstås.
+
+
+22F6 #487 mergad till e15f3de, 24/24 lektionsfall, 8/8 livebytekontroller. 22F3 och 22F4:s äldre matriser har enbart fel i livebytefasen (48346536509 och 48346536759); browserfasen passerade. Ny gemensam livekontroll behövs, orsak ännu inte verifierad. 22F7A två motorer i arbetsgren, inte godkända.

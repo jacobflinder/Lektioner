@@ -85,7 +85,7 @@ const calc=(law,subSteps,result,note)=>'<div class="calc-chain">'+
  '<div class="calc-steps">'+subSteps.map(x=>'<div class="math-sm">'+ml(x)+'</div>').join('')+'</div>'+
  '<details class="calc-final"><summary>3 · Visa slutsvar och tolkning</summary>'+
  '<div class="math-sm">'+ml(result)+'</div><p class="small">'+note+'</p></details></details></div>';
-const unit=x=>'<mspace width="0.18em"/><mtext>'+x+'</mtext>';
+const unit=x=>'<mspace width="0.18em"/>'+(x==='m⁻¹'?'<msup><mi mathvariant="normal">m</mi><mn>−1</mn></msup>':x==='A/m'?'<mfrac><mi mathvariant="normal">A</mi><mi mathvariant="normal">m</mi></mfrac>':x==='T·m/A'?'<mfrac><mrow><mi mathvariant="normal">T</mi><mo>·</mo><mi mathvariant="normal">m</mi></mrow><mi mathvariant="normal">A</mi></mfrac>':'<mi mathvariant="normal">'+x+'</mi>');
 const num=(n,d=2,u='')=>'<mn>'+swFmt(n,d)+'</mn>'+(u?unit(u):'');
 const sciMu='<mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup>'+unit('T·m/A');
 const mu='<msub><mi>μ</mi><mn>0</mn></msub>';
@@ -188,7 +188,7 @@ function renderSol(){
  calc('<mi>B</mi><mo>≈</mo><mfrac><mrow>'+mu+'<mi>N</mi><mi>I</mi></mrow><mi>L</mi></mfrac>',subSteps,
  '<mi>B</mi><mo>≈</mo>'+num(mT,3,'mT'),
  'Idealiserad luftsolenoid långt från ändarna. Inuti pekar B '+(solDir>0?'åt höger (N till höger)':'åt vänster (N till vänster)')+
- '. Beloppet är '+swFmt(relSol,2)+' gånger utgångsfallet. Den separata blå stapeln har linjär mätskala; fältlinjerna inne i spolen ligger parallellt och jämnt, med mindre avstånd när B ökar.') :
+ '. Beloppet är '+inlineMath('<mn>'+swFmt(relSol,2)+'</mn>')+' gånger utgångsfallet. Den separata blå stapeln har linjär mätskala; fältlinjerna inne i spolen ligger parallellt och jämnt, med mindre avstånd när B ökar.') :
  "Förutsäg först belopp och riktning. Ändra en storhet i taget och visa sedan sambandet.";
  if(solShown){$("sol-result").querySelector(".calc-ins").open=prevSteps;$("sol-result").querySelector(".calc-final").open=prevFinal}
  $("sol-show").textContent=solShown?"Dölj beräkning och fält":"Visa beräkning och fält";
@@ -225,7 +225,7 @@ function renderFlat(){
  calc('<mi>B</mi><mo>≈</mo><mfrac><mrow>'+mu+'<mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac>',subSteps,
  '<mi>B</mi><mo>≈</mo>'+num(B,1,'μT'),
  'I centrum pekar B '+(flatDir>0?'ut ur bilden':'in i bilden')+
- '. Beloppet är '+swFmt(relFlat,2)+' gånger utgångsfallet. Formeln gäller täta lika stora varv i luft. Den separata blå mätskalan är linjär.') :
+ '. Beloppet är '+inlineMath('<mn>'+swFmt(relFlat,2)+'</mn>')+' gånger utgångsfallet. Formeln gäller täta lika stora varv i luft. Den separata blå mätskalan är linjär.') :
  "Förutsäg innan facit. Varje gång r ändras måste cm först omvandlas till meter.";
  if(flatShown){$("flat-result").querySelector(".calc-ins").open=prevSteps;$("flat-result").querySelector(".calc-final").open=prevFinal}
  $("flat-show").textContent=flatShown?"Dölj beräkning och riktning":"Visa beräkning och riktning";
@@ -249,6 +249,7 @@ $("download-btn").addEventListener("click",async()=>{
  for(const id of ["read-setting","task-setting","next-setting"])$(id).setAttribute("value",$(id).value);
  try{
   const copy=document.documentElement.cloneNode(true);
+  window.PedagogicalFocus?.stripExport(copy);
   copy.querySelector("#slides").innerHTML="";
   copy.querySelector("#jump").replaceChildren(); // Rebuilt by the offline script.
   copy.querySelector("#editor").hidden=true;
