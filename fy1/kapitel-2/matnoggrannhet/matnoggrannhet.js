@@ -154,10 +154,10 @@
          </div>`,
         `<p>Mittvärdet är medelvärdet av gränserna. Felmarginalen är avståndet från mittvärdet till någon av gränserna.</p>
          ${eq(mean, f(sub(rho, 'max') + o('+') + sub(rho, 'min'), n(2)))}
-         ${approx(mean, f(n('0,0819859') + o('+') + n('0,0740877'), n(2)) + gcm3)}
+         ${approx(mean, f(n('0,0819859') + o('+') + n('0,0740877'), n(2)) + gcm3).replace('class="chapter-math"', 'class="chapter-math chapter-math-long"')}
          ${approx(mean, q('0,0780368', gcm3))}
          ${eq(delta, mean + o('−') + sub(rho, 'min'))}
-         ${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3)}
+         ${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3).replace('class="chapter-math"', 'class="chapter-math chapter-math-long"')}
          ${approx(delta, q('0,0039491', gcm3))}
          ${approx(rho, paren(n('0,078') + o('±') + n('0,004')) + '<mspace width=".24em"></mspace>' + gcm3)}
          <p>Densiteten ligger ungefär mellan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,074</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0,082</mn><mspace width=".24em"/><mfrac><mrow><mi mathvariant="normal">g</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">cm</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>. Mittvärdet och felmarginalen anges till samma decimalposition.</p>`
