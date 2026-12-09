@@ -1,0 +1,3 @@
+# Del 22G1 – Fy1 kapitel 2
+
+Baslinje f57c18585e92ff704505d3af9553dc96ab76e418. Fyra befintliga lektionsmotorer med gemensamt app.js, varav SI-systemet har egen data-/modellmodul. Avgränsad opt-in-adapter, ingen ändring av befintligt undervisningsinnehåll eller modellfunktioner. Separata naturliga text-, figur-, lösnings- och utmatningsblock; explicit modell-/quizåterkoppling aktiveras direkt. Originalets dolda svar och reglage lämnas oförändrade. Mobil dock begränsas till aktuell viewport. Beroende av 22F7B. Exakt källjämförelse, bild-/interaktionstest, historisk MathML-restkontroll och live återstår. Ej publiceringsklar.
