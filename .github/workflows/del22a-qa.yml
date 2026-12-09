@@ -1,0 +1,60 @@
+name: Del 22A – Ma3c planering
+on:
+  push:
+    branches: [main, qa/del22a-ma3c-planering]
+    paths:
+      - "mato1c/planering/**"
+      - ".github/workflows/del22a-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node mato1c/planering/build.cjs
+          git diff --exit-code -- mato1c/planering/index.html
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check unchanged planning source and all 73 entries
+        run: |
+          git diff --exit-code c71f3ce6b3017bd9e0a9557e8accf100b7202638 -- mato1c/planering/planering-data.json
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('fs'),{execFileSync}=require('child_process');
+          const file='mato1c/planering/index.html';
+          const rows=s=>[...s.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0].replace(/<math aria-label="([ea]ˣ)" display="inline"><msup><mi>[ea]<\/mi><mi>x<\/mi><\/msup><\/math>/g,'$1'));
+          const before=rows(execFileSync('git',['show','c71f3ce6b3017bd9e0a9557e8accf100b7202638:'+file],{encoding:'utf8'}));
+          assert.equal(before.length,73);assert.deepEqual(rows(fs.readFileSync(file,'utf8')),before);
+          NODE
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/planering-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/mato1c/planering/ >/dev/null && break; sleep 1; done
+          node mato1c/planering/qa/planering-browser.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published HTML exactly
+        run: |
+          for i in {1..30}; do
+            if curl -fsS "https://jacobflinder.github.io/Lektioner/mato1c/planering/index.html?qa=${GITHUB_SHA}-$i" -o /tmp/plan-live.html && cmp -s /tmp/plan-live.html mato1c/planering/index.html; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22a-${{ matrix.browser }}
+          path: mato1c-qa-screenshots/planering/
+          retention-days: 14

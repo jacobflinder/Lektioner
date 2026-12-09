@@ -68,7 +68,7 @@
     .week-theme{font-size:.96rem;color:var(--muted)}
     .current-pill{background:var(--teal-soft);color:#07574c;border-radius:50px;padding:4px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
     .items{padding:0 20px 6px}
-    .lesson{display:grid;grid-template-columns:132px minmax(0,1fr);gap:17px;padding:15px 0;border-top:1px solid #e0e9ee}
+    .lesson{scroll-margin-top:15px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:17px;padding:15px 0;border-top:1px solid #e0e9ee}
     .lesson.assessment{border-left:4px solid #bb8846;padding-left:13px;background:linear-gradient(90deg,#fffbf3,transparent)}
     .lesson.holiday{color:var(--muted)}
     .date{font-size:.9rem;color:var(--muted);font-weight:700;padding-top:3px}
@@ -176,18 +176,44 @@
       document.getElementById('next-text').textContent='Alla planerade prov och andra chansen har passerat.';
     }
     const toggle=document.getElementById('toggle-all');
+    const syncToggle=()=>{
+      const allOpen=all.every(w=>w.open);
+      toggle.textContent=allOpen?'Stäng alla':'Öppna alla';
+      toggle.setAttribute('aria-pressed',String(allOpen));
+    };
+    all.forEach(w=>w.addEventListener('toggle',syncToggle));
     toggle.addEventListener('click',()=>{
       const shouldOpen=all.some(w=>!w.open);
       all.forEach(w=>w.open=shouldOpen);
-      toggle.textContent=shouldOpen?'Stäng alla':'Öppna alla';
-      toggle.setAttribute('aria-pressed',String(shouldOpen));
+      syncToggle();
     });
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
-      const target=document.getElementById(a.hash.slice(1));if(target)target.open=true;
-    }));
-    const hashTarget=document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if(hashTarget&&hashTarget.matches('details'))hashTarget.open=true;
-    window.addEventListener('beforeprint',()=>all.forEach(w=>w.open=true));
+    const targetFromHash=hash=>{
+      try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch(_){return null;}
+    };
+    const revealTarget=target=>{
+      const week=target?.closest('.week');
+      if(!week)return false;
+      week.open=true;
+      syncToggle();
+      return true;
+    };
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revealTarget(targetFromHash(a.hash))));
+    const revealHash=()=>{
+      const target=targetFromHash(location.hash);
+      if(revealTarget(target))requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    };
+    revealHash();
+    window.addEventListener('hashchange',revealHash);
+    let printState=null;
+    window.addEventListener('beforeprint',()=>{
+      if(!printState)printState=all.map(w=>w.open);
+      all.forEach(w=>w.open=true);
+      syncToggle();
+    });
+    window.addEventListener('afterprint',()=>{
+      if(printState){all.forEach((w,i)=>w.open=printState[i]);printState=null;syncToggle();}
+    });
+    syncToggle();
   })();
   </script>
 </body>
