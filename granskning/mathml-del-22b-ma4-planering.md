@@ -13,3 +13,6 @@ Ny 8-delad testmatris jämför samtliga 77 ursprungliga repetitionspunkter, 8 ko
 
 ## SVG och tidigare MathML
 73 gradtal i befintliga mn-noder delas i tal + gradsymbol, 1 sammansatta enhetsuttryck får native bråk/potens. Sju uttryck i den äldre formelrenderingen får explicita operatornamn och derivataprimer utan att ändra källformeln. 100 granskade distinkta matematiska etiketter (331 förekomster) återges genom MathML-overlay; sex vanliga förklarande etiketter förblir text. Originalets SVG-text, koordinater, kurvor och färger bevaras som jämförelsebaslinje. NP-kopior bygger egna synliga etiketter. Ny QA kontrollerar att alla avsedda etiketter faktiskt renderas och stannar i SVG. Om en etikett inte kan visas läsbart lämnas originalet synligt och QA flaggar bristen. Inte slutgodkänt före faktisk visuell och funktionell kontroll.
+
+### Regression efter figurkonvertering
+Chromium 390/768/1280/1920 godkända i körning 48246451567. WebKit flaggade två längre uttryck i rotationsvolymbilden (r=f(x), f(x)=3−x). Etikettboxarna får extra bredd med oförändrad ankare/figurkoordinat och fortsatt kontroll mot SVG:s gränser. Ny kontroll krävs före publicering.
