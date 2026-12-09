@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{chromium,webkit}=require('playwright');
+const engine=process.env.QA_BROWSER||'chromium',width=Number(process.env.QA_WIDTH||390),height={390:844,768:1024,1280:800,1920:1080}[width],out='fy2-planering-qa/del22e/'+engine+'-'+width;
+const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+const snap=page=>page.locator('.lesson').evaluateAll(es=>es.map(e=>{const c=e.cloneNode(true);for(const n of c.querySelectorAll('[data-del22e-svg-label]'))n.remove();for(const n of c.querySelectorAll('[data-del22e-svg-original]')){const prior=n.getAttribute('data-del22e-prior-aria');if(prior===null)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden',prior);n.removeAttribute('data-del22e-svg-original');n.removeAttribute('data-del22e-prior-aria');}for(const m of c.querySelectorAll('math[data-del22e-inline]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));for(const m of c.querySelectorAll('mi[mathvariant=normal]'))if(['sin','cos','tan','arcsin','arctan'].includes(m.textContent))m.removeAttribute('mathvariant');return c.outerHTML}));
+const check=loc=>loc.evaluate(el=>{
+ const errors=[],vis=e=>e.getBoundingClientRect().width>0&&e.getClientRects().length>0;
+ const prose=["Platt spole","Lång solenoid","Sett från sidan","Sett uppifrån","ökar","konstant","minskar","centralriktning","mot maximum","Gitter","Skärm","Två punkter i motsvarande","lägen i spaltens halvor.","Hårstrå","Första min","Vägg","CD","Första maximum","Infallande ljus / central reflex","normal","gränsyta","elektron","metall","metall 1","Metall 2","Infallande våg","Vågfronter","Medium 1","Medium 2","Djupare","Grundare","Summa","Samma position och tid"];
+ for(const t of el.querySelectorAll('svg text')){const raw=t.textContent.trim();if(prose.includes(raw)||!vis(t))continue;const f=t.nextElementSibling,m=f?.querySelector('math');if(!t.hasAttribute('data-del22e-svg-original')||f?.getAttribute('data-del22e-svg-label')!==raw||!m||!vis(m)){errors.push({type:'SVG label missing',raw});continue;}const r=m.getBoundingClientRect(),v=t.ownerSVGElement.getBoundingClientRect();if(r.left<v.left-2||r.right>v.right+2||r.top<v.top-2||r.bottom>v.bottom+2)errors.push({type:'SVG label overflow',raw,box:[r.left,r.top,r.right,r.bottom],view:[v.left,v.top,v.right,v.bottom]});}
+ for(const m of el.querySelectorAll('math')){if(m.namespaceURI!=='http://www.w3.org/1998/Math/MathML')errors.push({type:'namespace',raw:m.textContent});for(const n of m.querySelectorAll('mfrac,msup,msub,mover,mroot,msubsup,munderover'))if(n.children.length!==(['msubsup','munderover'].includes(n.localName)?3:2))errors.push({type:'arity',raw:n.outerHTML});if(!vis(m))continue;const r=m.getBoundingClientRect(),host=m.closest('svg,.assessment-explanation,summary')||el,b=host.getBoundingClientRect();if(r.left<Math.max(b.left,-1)-2||r.right>Math.min(b.right,innerWidth)+2||m.scrollWidth>m.clientWidth+2)errors.push({type:'overflow',raw:m.getAttribute('aria-label')||m.textContent});if(m.hasAttribute('data-del22e-inline')&&getComputedStyle(m).display!=='inline-block')errors.push({type:'inline display',raw:m.getAttribute('aria-label')});}
+ return {errors,math:el.querySelectorAll('math').length,scroll:document.documentElement.scrollWidth};
+});
+(async()=>{await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const p=await ctx.newPage(),a=await ctx.newPage(),errors=[],reports=[];p.on('pageerror',e=>errors.push(e.message));try{
+for(const [page,port] of [[p,8123],[a,8124]]){await page.clock.install({time:new Date('2026-12-02T10:00:00+01:00')});assert.equal((await page.goto('http://127.0.0.1:'+port+'/fy2/planering/')).status(),200);await pause(page);}
+assert.deepEqual(await snap(p),await snap(a),'All original 72 entries preserved');
+assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),18);assert.equal(await p.locator('.links a').count(),27);
+assert.equal(await p.locator('math[data-del22e-inline]').count(),230);assert.equal(await p.locator('.review-math math').count(),179);assert.equal(await p.locator('svg').count(),33);
+assert.equal(await p.locator('.week.is-current').getAttribute('id'),'v2026-49');assert.match(await p.locator('#next-text').textContent(),/vecka 50/);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
+await p.locator('.assessment-entry.is-next a').click();assert.equal(new URL(p.url()).hash,'#pass-2026-50-2');
+await p.screenshot({path:out+'/overview.png'});
+await p.locator('#toggle-all').click();assert.equal(await p.locator('.week[open]').count(),40);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
+await a.locator('#toggle-all').click();assert.equal(await a.locator('.week[open]').count(),40);
+const groups=await p.locator('.assessment-topics').evaluateAll(es=>es.map(e=>({id:e.closest('article').id,count:e.querySelectorAll('.assessment-topic').length})));
+assert.equal(groups.reduce((n,g)=>n+g.count,0),42);
+for(const g of groups)for(let i=0;i<g.count;i++){
+const after=p.locator('#'+g.id+' .assessment-topic').nth(i),before=a.locator('#'+g.id+' .assessment-topic').nth(i);
+for(const t of [after,before]){assert.equal(await t.getAttribute('open'),null);await t.locator('summary').click();}
+await pause(p);await pause(a);
+assert.deepEqual(await snap(p),await snap(a),'exact before/after '+g.id+' '+i);
+assert.equal(await p.locator('#'+g.id+' .assessment-topic[open]').count(),1);
+const result=await check(after);reports.push({id:g.id,i,...result});if(result.errors.length||result.scroll>width+2)console.error('FAIL',g.id,i,JSON.stringify(result.errors));
+await after.screenshot({path:out+'/'+g.id+'-'+i+'.png',animations:'disabled'});
+for(const t of [after,before])await t.locator('summary').click();
+}
+assert.equal(await p.locator('.assessment-topic[open]').count(),0);assert.equal(await p.locator('.week[open]').count(),40);
+await p.locator('#v2027-17 > summary').click();await p.waitForFunction(()=>document.querySelector('#toggle-all').getAttribute('aria-pressed')==='false');
+await p.locator('#toggle-all').click();assert.equal(await p.locator('.week[open]').count(),40);await p.locator('#toggle-all').click();assert.equal(await p.locator('.week[open]').count(),0);
+await p.goto('http://127.0.0.1:8123/fy2/planering/#pass-2026-45-2');assert(await p.locator('#pass-2026-45-2').isVisible());
+const prev=await p.locator('.week').evaluateAll(es=>es.map(e=>e.open));await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));assert.equal(await p.locator('.week[open]').count(),40);await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));assert.deepEqual(await p.locator('.week').evaluateAll(es=>es.map(e=>e.open)),prev);
+await p.evaluate(()=>location.hash='v2027-16');await p.waitForFunction(()=>document.querySelector('#v2027-16').open);await p.goto('http://127.0.0.1:8123/fy2/planering/#%ZZ');
+const urls=await p.locator('.links a').evaluateAll(es=>[...new Set(es.map(e=>e.href))]);for(const url of urls)assert.equal((await p.request.get(url)).status(),200,url);
+assert.deepEqual(errors,[]);assert.equal(reports.length,42);assert.ok(reports.every(r=>!r.errors.length&&r.scroll<=width+2),'rendered notation and layout gate; inspect results.json');console.log('PASS',engine,width,42,'topics and',urls.length,'local links');
+}finally{await fs.writeFile(out+'/results.json',JSON.stringify({engine,width,reports,errors},null,2));await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
