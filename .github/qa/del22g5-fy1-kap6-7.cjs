@@ -80,7 +80,11 @@ for(const mode of ['class','repeat']){
    const verify=async label=>{assert.ok(await shown(),name+' explicit result');if(hasOutput)await focused(output,name+' result');for(const fig of await model.locator('svg:visible').all())await focused(fig,name+' figure');await check(name+' '+label);};
    if(selection){
     for(let k=0;k<await buttons.count();k++){await clickButton(k);assert.equal(await buttons.nth(k).getAttribute('aria-pressed'),'true');await verify('choice-'+k);}
-    const hits=model.locator('[data-phase],[data-graph-point]');for(let k=0;k<await hits.count();k++){const hit=hits.nth(k),other=oldModel.locator('[data-phase],[data-graph-point]').nth(k);await hit.click();await other.click();await Promise.all([pause(p),pause(a)]);steps++;await verify('graph-choice-'+k);}
+    const hits=model.locator('[data-phase],[data-graph-point]');
+    // SVG strokes can have a zero-height geometry box while still being real clickable areas.
+    // Use the physical midpoint on the stroke, verify the browser's hit target, then deliver pointer input.
+    async function clickHit(page,hit){if(await hit.evaluate(e=>e instanceof SVGGeometryElement&&e.matches('path[data-phase]'))){await hit.locator('xpath=ancestor::svg[1]').scrollIntoViewIfNeeded();const point=await hit.evaluate(e=>{const local=e.getPointAtLength(e.getTotalLength()/2),screen=new DOMPoint(local.x,local.y).matrixTransform(e.getScreenCTM());return {x:screen.x,y:screen.y,target:document.elementFromPoint(screen.x,screen.y)===e}});assert.ok(point.target,name+' phase stroke receives actual pointer');if(width===390)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);}else await hit.click();}
+    for(let k=0;k<await hits.count();k++){const hit=hits.nth(k),other=oldModel.locator('[data-phase],[data-graph-point]').nth(k);const phase=await hit.getAttribute('data-phase');await clickHit(p,hit);await clickHit(a,other);await Promise.all([pause(p),pause(a)]);if(phase!==null){for(const m of [model,oldModel]){assert.equal(await m.locator('.thermal-controls button').nth(Number(phase)).getAttribute('aria-pressed'),'true',name+' intended phase selected');assert.equal(await m.locator('#phase-active').getAttribute('d'),await m.locator('[data-phase="'+phase+'"]').getAttribute('d'),name+' intended phase visibly highlighted');}}steps++;await verify('graph-choice-'+k);}
     continue;
    }
    assert.equal(await shown(),false,name+' initial answer hidden');
