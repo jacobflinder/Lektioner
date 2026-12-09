@@ -278,3 +278,6 @@ footer {
 
 /* NP: choose one way to navigate, with the original five areas preserved. */
 .np-switch{display:flex;gap:.3rem;padding:.25rem;background:#edf2f8;border-radius:.55rem;margin:.65rem 0}.np-switch button{flex:1;min-width:0;cursor:pointer;border:1px solid transparent;border-radius:.4rem;padding:.55rem .25rem;background:transparent;color:var(--ink);font:inherit;font-weight:650;line-height:1.3}.np-switch button[aria-pressed=true]{background:white;border-color:var(--border)}.np-switch button:focus-visible{outline:2px solid var(--link)}.np-cross{border-top:1px solid var(--border);padding:.6rem .3rem;font-size:.875rem}.np-cross a{display:block;padding:.3rem 0}.combo-area>p{margin:.5rem .3rem}.np-repetition [hidden]{display:none!important}.combo-preview math{font-size:clamp(.9rem,2.7vw,1.08rem)}
+
+/* Del 22B: mathematical notation embedded in existing sentences. */
+.repetition-math math[data-del22b-inline],.repetition-topic summary math[data-del22b-inline]{display:inline math;font-size:1em;margin:0;max-width:none;vertical-align:baseline}

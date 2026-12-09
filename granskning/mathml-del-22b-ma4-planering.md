@@ -1,0 +1,6 @@
+# Del 22B – Ma4 kursplanering
+
+Baslinje `adcf33f2fc9dac4b551ce01b3267c808dc075ce6`. Inledande statisk inventering: 567 befintliga math-element, 175 data-rep-formula, 38 SVG, 90 details. Matematik i löptext, rubriker, givna värden, enheter, figurer och beräkningssteg måste granskas separat. Första riktade rättningen: 102 exakta textnoder, 296 explicita matematikspann till native MathML. Oförändrade ord, tal, uttryck, villkor, metoder, uppgifter, datum och länkar; exakt före/efter-ledger. Ingen konvertering av vanlig prosatext. Inline-CSS endast för nya markerade uttryck; befintlig blockmatematik lämnas oförändrad. Kvarstår: fullständigt test av nya uttrycks semantik och layout, genomgång av resterande textnoder, befintliga 175 data-rep-formula inklusive operatornamn och bråk, liggande stolen, SVG-etiketter, NP-kopior samt visuell kontroll, regressionsmatris och faktisk publicering. Ej slutgodkänd, ej publicerad. Del 22A har publicerats och byteverifierats separat.
+
+Ej träffade textnoder (ingen gissad ersättning):
+- Sätt f(x) = cos x. Använd samma differenskvot och additionsformeln för cosinus. Här är x och h i radianer.
