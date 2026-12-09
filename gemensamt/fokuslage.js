@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token';
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -233,11 +233,12 @@
     const nowVisible=new Set(blocks.filter(visible));
     if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
     const graphReveal=chapter2||chapter4||ma4chapter1?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':ma4chapter3?'svg[data-graph],svg .tangent,svg [data-reveal-tangent],svg [data-minimum-step]':ma4chapter2?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal],svg [data-tangent],svg [data-tangent-text],svg [data-minimum-step]':ma4chapter1?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal]':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
+    if(root.dataset.focusPedagogical==='ma5-kap1')for(const part of current.querySelectorAll('figure.sets-figure .venn [data-reveal]'))if(visible(part))graphReveal.add(part);
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&isLessonReveal(block))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
-      if(chapter2||chapter4||ma4chapter1)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
+      if(chapter2||chapter4||ma4chapter1||root.dataset.focusPedagogical==='ma5-kap1')for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
