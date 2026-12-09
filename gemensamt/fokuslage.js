@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -33,10 +33,11 @@
   const fy2em=root.dataset.focusPedagogical==='fy2-kap4-em';
   const fy2interference=root.dataset.focusPedagogical==='fy2-kap4-interferens';
   const fy2ac=root.dataset.focusPedagogical==='fy2-kap3-ac';
-  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac;
+  const fy2static=/^fy2-kap3-(magnetism|efield|study)$/.test(root.dataset.focusPedagogical||'');
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
-  const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':fy2ac?',.work-step':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
+  const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':fy2ac?',.work-step':fy2static?',.math-summary,#explore-panel,#flux-mobile-labels,.s4-proton-explore':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
@@ -71,6 +72,7 @@
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
       if(fy2shared){
+        if(fy2static&&el.matches('#domain-grid,#domain-state,#flux-result,#flux-mobile-labels,.s4-speed-readout,.results,#x-status,.feedback,#electron-feedback,#flux-feedback')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         // AC model readouts are stable containers; redrawing their contents must not reset focus.
         if(fy2ac&&el.matches('.readout,.fig,.work-step')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(el.matches('.picture')){result.push(el);return;}
@@ -252,12 +254,13 @@
     const nowVisible=new Set(blocks.filter(visible));
     if(slideChanged){previousFeedback=new WeakMap();previousGraphReveal=new Set()}
     const graphReveal=chapter2||chapter4||ma4chapter1?new Set([...current.querySelectorAll(chapter4?'svg .after-case,svg .diagram-after,.filled,.teacher-answer':ma4chapter3?'svg[data-graph],svg .tangent,svg [data-reveal-tangent],svg [data-minimum-step]':ma4chapter2?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal],svg [data-tangent],svg [data-tangent-text],svg [data-minimum-step]':ma4chapter1?'svg .tangent,svg .tangenter,svg .reveal-graph,svg [data-focus-reveal]':'svg .tangent,svg .tangenter,svg .reveal-graph')].filter(visible)):new Set();
+    if(fy2static)for(const part of current.querySelectorAll('svg [data-reveal],svg .force-reveal,svg .trajectory-reveal,svg .field-reveal,svg .flux-result-reveal,svg #compass-needle,svg #flux-figure-results'))if(visible(part))graphReveal.add(part);
     if(root.dataset.focusPedagogical==='ma5-kap1')for(const part of current.querySelectorAll('figure.sets-figure .venn [data-reveal]'))if(visible(part))graphReveal.add(part);
     if(state.enabled&&autoReveal&&!slideChanged){
       // Explicitly opened answers/steps are immediately legible, not a second focus click.
       for(const block of nowVisible)if(!previousVisible.has(block)&&isLessonReveal(block))active.add(block);
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
-      if(chapter2||chapter4||ma4chapter1||root.dataset.focusPedagogical==='ma5-kap1')for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
+      if(chapter2||chapter4||ma4chapter1||fy2static||root.dataset.focusPedagogical==='ma5-kap1')for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
@@ -346,6 +349,23 @@
       setBlock(block,!active.has(block));
       lastTouch={block,time:performance.now()};
     },{passive:true});
+    if(fy2static)document.addEventListener('click',e=>{
+      const b=e.target instanceof Element?e.target.closest('#flux-show,#domain-field,#motion-btn,#explore-toggle,button[data-choice],button[data-answer],#reveal-next,#next-reveal,#reveal,button[data-reveal]'):null;
+      if(!b||!state.enabled||!current)return;
+      const slide=current;
+      requestAnimationFrame(()=>{
+        if(!state.enabled||current!==slide||currentSlide()!==slide)return;
+        refresh();
+        const activate=target=>{if(!target||!slide.contains(target))return;for(const block of blocks)if(block===target||block.contains(target)||target.contains(block))setBlock(block,true)};
+        if(b.id==='domain-field'){activate(get('domain-grid'));activate(get('domain-state'));activate(get('domain-applied-field'));}
+        if(b.id==='flux-show'&&get('flux-show').textContent.startsWith('Dölj')){activate(get('flux-svg'));activate(get('flux-result'));activate(get('flux-mobile-labels'));}
+        if(b.id==='motion-btn')activate(get('s5-svg'));
+        if(b.id==='explore-toggle'&&get('explore-panel').classList.contains('open'))activate(get('explore-panel'));
+        if(b.hasAttribute('data-choice')){activate(get('u-feedback'));activate(get('v-feedback'));}
+        if(b.hasAttribute('data-answer'))activate(get(b.closest('[data-check]')?.dataset.check+'-feedback'));
+        if(b.matches('#reveal-next,#next-reveal,#reveal,button[data-reveal]'))for(const part of slide.querySelectorAll('svg [data-reveal],svg .force-reveal,svg .trajectory-reveal,svg .field-reveal,svg .flux-result-reveal,svg #compass-needle'))if(visible(part)&&!previousGraphReveal.has(part))activate(part.ownerSVGElement);
+      });
+    },true);
     if(fy2ac)document.addEventListener('click',e=>{
       const b=e.target instanceof Element?e.target.closest('#phaseShow,#sineShow,#transformShow,button[data-reveal="heatAns"],#quiz button[data-v],#exitCheck'):null;
       if(!b||!state.enabled||!current?.contains(b))return;
@@ -419,14 +439,25 @@
       if(records.some(rec=>{
         const el=rec.target instanceof Element?rec.target:rec.target.parentElement;
         return el&&!ui.contains(el)&&!el.closest('svg,canvas')&&
-          (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector)));
+          ((fy2static&&el===document.body&&rec.type==='attributes')||
+          (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector))));
       }))schedule();
     });
-    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected']});
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected','data-mode']});
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
     window.addEventListener('resize',()=>requestAnimationFrame(dockHandle));
     updateControls();refresh(false);
-    window.PedagogicalFocus=Object.freeze({refresh:schedule,version:1});
+    function stripExport(copy){
+      copy.querySelector('#pf-ui')?.remove();
+      copy.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());
+      copy.removeAttribute('data-focus-pedagogical');
+      for(const e of [copy,...copy.querySelectorAll('[data-pf-block],[data-pf-ink],[data-pf-graphic]')]){
+        for(const a of [...e.attributes])if(a.name.startsWith('data-pf-'))e.removeAttribute(a.name);
+        for(const prop of [...e.style])if(prop.startsWith('--pf-'))e.style.removeProperty(prop);
+        if(e.hasAttribute('style')&&!e.getAttribute('style').trim())e.removeAttribute('style');
+      }
+    }
+    window.PedagogicalFocus=Object.freeze({refresh:schedule,stripExport,version:1});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

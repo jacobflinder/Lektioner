@@ -1,0 +1,155 @@
+[
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "const initialSource='<!doctype html>\\n'+document.documentElement.outerHTML;",
+    "after": "const offlineRoot=document.documentElement.cloneNode(true);offlineRoot.removeAttribute('data-focus-pedagogical');offlineRoot.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());const initialSource='<!doctype html>\\n'+offlineRoot.outerHTML;"
+  },
+  {
+    "path": "fy2/kapitel-3/raknestuga/index.html",
+    "before": "let copy=document.documentElement.cloneNode(true);",
+    "after": "let copy=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(copy);"
+  },
+  {
+    "path": "fy2/kapitel-3/magnetism/logic.js",
+    "before": "const clone=document.documentElement.cloneNode(true);",
+    "after": "const clone=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(clone);"
+  },
+  {
+    "path": "fy2/kapitel-3/magnetism/index.html",
+    "before": "x=\"9\" y=\"165\" width=\"90\" height=\"25\" transform=\"rotate(-90 9 182)\"",
+    "after": "x=\"12\" y=\"160\" width=\"94\" height=\"25\"",
+    "renderBaseline": true,
+    "reason": "Måttetiketten 4,0 cm låg delvis utanför SVG. Flyttad till vänster om samma rektangel, utan ändrat mått eller geometri."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1,602</mn><mo>·</mo><msup><mn>10</mn><mn>−19</mn></msup><mspace width=\"0.25em\"/><mtext>C</mtext><mo>)</mo><mo>(</mo><mn>2,0</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=\"0.25em\"/><mtext>N/C</mtext><mo>)</mo></mrow><mrow><mn>9,109</mn><mo>·</mo><msup><mn>10</mn><mn>−31</mn></msup><mspace width=\"0.25em\"/><mtext>kg</mtext></mrow></mfrac><mo>≈</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext></math></div></details>",
+    "after": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1,602</mn><mo>·</mo><msup><mn>10</mn><mn>−19</mn></msup><mspace width=\"0.25em\"/><mtext>C</mtext><mo>)</mo><mo>(</mo><mn>2,0</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=\"0.25em\"/><mtext>N/C</mtext><mo>)</mo></mrow><mrow><mn>9,109</mn><mo>·</mo><msup><mn>10</mn><mn>−31</mn></msup><mspace width=\"0.25em\"/><mtext>kg</mtext></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>≈</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext></mrow></mtd></mtr></mtable></math></div></details>",
+    "renderBaseline": true,
+    "reason": "Lång numerisk insättning bryts före sista likhets-/approximationsledet i samma MathML-uttryck; samtliga termer och ordning bevaras."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><msup><mrow><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>6,87</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mspace width=\"0.25em\"/><mtext>m</mtext></math></div></details>",
+    "after": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><msup><mrow><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>≈</mo><mn>6,87</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mspace width=\"0.25em\"/><mtext>m</mtext></mrow></mtd></mtr></mtable></math></div></details>",
+    "renderBaseline": true,
+    "reason": "Lång numerisk insättning bryts före sista likhets-/approximationsledet i samma MathML-uttryck; samtliga termer och ordning bevaras."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>v</mi><mi>y</mi></msub><mo>≈</mo><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo><mo>=</mo><mn>2,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></math></div></details>",
+    "after": "<details class=\"small\"><summary>Visa insättningen</summary><div class=\"mathline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>≈</mo><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>2,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></mrow></mtd></mtr></mtable></math></div></details>",
+    "renderBaseline": true,
+    "reason": "Lång numerisk insättning bryts före sista likhets-/approximationsledet i samma MathML-uttryck; samtliga termer och ordning bevaras."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": ".visual-solution{margin:9px 0;border:1px solid #bed9df;background:#f5fafb;border-radius:12px;padding:10px}",
+    "after": "\n/* Keep the electron example inside its actual grid columns when substitutions are expanded. */\n.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list{min-width:0;grid-template-columns:minmax(0,1fr)}\n.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list > *, .slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details,.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list .mathline{min-width:0}\n@media(max-width:850px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .content-2.wide{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:600px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details .mathline math{font-size:clamp(15px,3.8vw,19px)}}\n.visual-solution{margin:9px 0;border:1px solid #bed9df;background:#f5fafb;border-radius:12px;padding:10px}",
+    "renderBaseline": true,
+    "reason": "Begränsa rutnätets minsta kolumnbredd och anpassa storleken på långa insättningar på telefon; figuren och övriga textblock ändras inte av fokusläge."
+  },
+  {
+    "path": "fy2/kapitel-3/magnetism/index.html",
+    "before": "<button data-reveal>2. Omvandla flödet</button><div class=\"answer\"><div class=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width=\"0.25em\"/><mtext>mWb</mtext><mo>=</mo><mn>9,6</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width=\"0.25em\"/><mtext>Wb</mtext></math></div></div>",
+    "after": "<button data-reveal>2. Omvandla flödet</button><div class=\"answer\"><div class=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width=\"0.25em\"/><mtext>mWb</mtext></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>9,6</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width=\"0.25em\"/><mtext>Wb</mtext></mrow></mtd></mtr></mtable></math></div></div>",
+    "renderBaseline": true,
+    "reason": "Flödesomvandlingen delas vid andra likhetstecknet i samma MathML-uttryck för att hela kedjan ska synas även i WebKit 390."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Fysikalisk tid mellan plattorna: 6,25 ns.",
+    "after": "Fysikalisk tid mellan plattorna: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>6,25</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi></math>.",
+    "renderBaseline": true,
+    "reason": "Tid och enhet i löptext native MathML."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Ingen horisontell kraft ⇒ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mi>x</mi></msub></math> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mn>0</mn></msub></math>.",
+    "after": "Ingen horisontell kraft ⇒ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub></math>.",
+    "renderBaseline": true,
+    "reason": "Sammanhängande hastighetslikhet, bevarad förklaring."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Halva plattavståndet är d/2 = 0,030 m/2 = <strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>15</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">mm</mi></math></strong>.",
+    "after": "Halva plattavståndet är <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>0,030</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn mathvariant=\"bold\">15</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">mm</mi></math>.",
+    "renderBaseline": true,
+    "reason": "Fullständig redan undervisad avståndskedja med bråk och enheter; varken tal eller slutsats ändras."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.E,0)+' V/m</mtext>",
+    "after": "<mn>'+fmt(p.E,0)+'</mn><mspace width=\"0.25em\"/><mfrac><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">m</mi></mfrac>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.t*1e9,2)+' ns</mtext>",
+    "after": "<mn>'+fmt(p.t*1e9,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.y*1000,2)+' mm</mtext>",
+    "after": "<mn>'+fmt(p.y*1000,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">mm</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(tHit*1e9,2)+' ns</mtext>",
+    "after": "<mn>'+fmt(tHit*1e9,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.xhit*100,2)+' cm</mtext>",
+    "after": "<mn>'+fmt(p.xhit*100,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.angle,2)+'°</mtext>",
+    "after": "<mn>'+fmt(p.angle,2)+'</mn><mo>°</mo>",
+    "renderBaseline": true,
+    "reason": "Vinkeln med semantiskt tal och gradoperator."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mi>arctan</mi><mo>(</mo><mfrac><msub><mi>v</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></mfrac>",
+    "after": "<mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><msub><mi>v</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></mfrac>",
+    "renderBaseline": true,
+    "reason": "Upprätt funktionsnamn i modellens uträkning."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "@media(max-width:600px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details .mathline math{font-size:clamp(15px,3.8vw,19px)}}",
+    "after": "@media(max-width:600px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details .mathline math{font-size:clamp(15px,3.8vw,19px)}}\n@media(max-width:600px){#x-workings .mathline math{font-size:clamp(15px,3.8vw,19px)}#x-workings .step{min-width:0}#x-workings{grid-template-columns:minmax(0,1fr)}}",
+    "renderBaseline": true,
+    "reason": "Samma läsbara mobilstorlek för utfällda dynamiska insättningar."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "offlineRoot.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());",
+    "after": "offlineRoot.querySelectorAll('[data-focus-asset],script[src=\"./practice.js\"],#offline-practice').forEach(e=>e.remove());",
+    "reason": "Exportens rena ursprungssnapshot får aldrig innehålla en andra repetitionsexekvering."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "const scriptText=await(await fetch('./practice.js')).text();const practiceAnchor='<script src=\"./practice.js\"></'+'script>';const practiceInline='<script>'+scriptText+'</'+'script>';source=source.includes(practiceAnchor)?source.replace(practiceAnchor,practiceInline):source.replace('</body></html>',practiceInline+'</body></html>');",
+    "after": "const embedded=document.getElementById('offline-practice');let scriptText;if(embedded){scriptText=embedded.textContent;}else{const response=await fetch('./practice.js');if(!response.ok)throw new Error('Repetitionsstödet kunde inte hämtas');scriptText=await response.text();}const practiceInline='<script id=\"offline-practice\">'+scriptText.replace(/<\\/script/gi,'<\\\\/script')+'</'+'script>';const closing=source.lastIndexOf('</body>');if(closing<0)throw new Error('Offlinefilens dokumentstruktur saknas');source=source.slice(0,closing)+practiceInline+source.slice(closing);",
+    "reason": "Bädda in exakt befintligt repetitionsscript vid dokumentets verkliga sista body-tagg, inte vid en strängliteral inne i exportfunktionen. Offlinefilen kan också exporteras igen utan nät."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": ".modal{position:fixed;inset:0;background:rgba(14,37,48,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}",
+    "after": ".modal{position:fixed;inset:0;background:rgba(14,37,48,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:2147483100}",
+    "renderBaseline": true,
+    "reason": "Lärarens modal ska vara över sticky navigation (25) och fokusreglage (2147483000). Mobilens exportknapp var blockerad i båda motorerna."
+  }
+]

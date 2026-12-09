@@ -218,7 +218,7 @@ $("download").addEventListener("click",async()=>{
  refs();
  for(const id of ["tasks-setting","reading-setting","next-setting"])$(id).setAttribute("value",$(id).value);
  try{
-  const clone=document.documentElement.cloneNode(true);
+  const clone=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(clone);
   clone.querySelectorAll(".review").forEach(el=>el.remove());
   // The standalone document must recreate SVG marks and domain tiles exactly once.
   clone.querySelectorAll("#domain-grid,#flux-dots,#example-dots").forEach(el=>el.replaceChildren());
