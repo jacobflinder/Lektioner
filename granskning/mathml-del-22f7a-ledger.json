@@ -53,7 +53,7 @@
     "repairs": [
       {
         "before": "</style>",
-        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\n#pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
+        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\nhtml[data-focus-pedagogical] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
         "reason": "Prevent stale absolute focus dock from extending document width during viewport changes; no lesson element styles changed."
       }
     ]
@@ -73,7 +73,7 @@
       },
       {
         "before": "</style>",
-        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\n#pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
+        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\nhtml[data-focus-pedagogical] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
         "reason": "Prevent stale absolute focus dock from extending document width during viewport changes; no lesson element styles changed."
       }
     ],
