@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,9 @@
   <script src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js" defer></script>
   <script src="../../kapitel-1/mangdlara.js" defer></script>
   <script src="../talteori.js" defer></script>
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">2.1 Talteori</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -137,11 +140,11 @@
 </section>
 <section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
   <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Käpphästträning</h1>
-  <p>Jacob, Martin och Jonas startar samtidigt i arbetsrum 2031. Varje varv går till Salt och Peppar och tillbaka. Martin skrittar på 90 s, Jacob travar på 80 s och Jonas galopperar på 60 s. De slutar när alla tre möts vid 2031 igen. Då bjuder Martin på espresso.</p>
+  <p>Jacob, Martin och Jonas startar samtidigt i arbetsrum 2031. Varje varv går till Salt och Peppar och tillbaka. Martin skrittar på <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>, Jacob travar på <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> och Jonas galopperar på <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>. De slutar när alla tre möts vid 2031 igen. Då bjuder Martin på espresso.</p>
   <ul class="periods">
-  <li>Martin · 90 s per varv</li>
-  <li>Jacob · 80 s per varv</li>
-  <li>Jonas · 60 s per varv</li>
+  <li>Martin · <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
+  <li>Jacob · <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
+  <li>Jonas · <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> per varv</li>
   </ul>
   <p class="task">Hur länge varar träningen? Räkna för hand och jämför med en kamrat. Varför söker vi en multipel?</p>
   <details class="answer">
@@ -153,13 +156,13 @@
   <p>Vi behöver fyra tvåor för 80, två treor för 90 och en femma. Det räcker också för 60.</p>
   <div class="tal-math"><math display="block"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math><math display="block"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>
   </div>
-  <p>Första mötet sker efter <strong>720 s = 12 minuter</strong>.</p>
+  <p>Första mötet sker efter <strong><math data-del20-notation="" aria-label="720 s = 12 minuter" display="inline"><mrow><mn>720</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi><mo>=</mo><mn>12</mn><mspace width=".2em"/><mtext>minuter</mtext></mrow></math></strong>.</p>
   </div>
   </details>
 </section>
 <section class="slide" id="prova-varvtider" aria-labelledby="prova-varvtider-title">
   <h1 id="prova-varvtider-title" tabindex="-1">Exempel 3 · Kontrollera mötet vid 2031</h1>
-  <p class="task">Vem är tillbaka efter 60 s? När möts alla igen efter första mötet? Förutsäg innan du provar.</p>
+  <p class="task">Vem är tillbaka efter <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math>? När möts alla igen efter första mötet? Förutsäg innan du provar.</p>
   <details class="answer">
   <summary>Visa lösningen</summary>
   <div class="answer-body">
@@ -169,15 +172,15 @@
       <figcaption>Ett varv går från 2031 till Salt och Peppar och tillbaka.</figcaption>
       <div class="horse-ends" aria-hidden="true"><span>2031</span><span>Salt och Peppar</span>
   </div>
-      <div class="horse-row" data-period="90"><strong>Martin · 90 s</strong>
+      <div class="horse-row" data-period="90"><strong>Martin · <math data-del20-notation="" aria-label="90 s" display="inline"><mrow><mn>90</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math></strong>
   <div class="horse-track" aria-hidden="true"><span></span>
   </div><output>Vid 2031</output>
   </div>
-  <div class="horse-row" data-period="80"><strong>Jacob · 80 s</strong>
+  <div class="horse-row" data-period="80"><strong>Jacob · <math data-del20-notation="" aria-label="80 s" display="inline"><mrow><mn>80</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math></strong>
   <div class="horse-track" aria-hidden="true"><span></span>
   </div><output>Vid 2031</output>
   </div>
-  <div class="horse-row" data-period="60"><strong>Jonas · 60 s</strong>
+  <div class="horse-row" data-period="60"><strong>Jonas · <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math></strong>
   <div class="horse-track" aria-hidden="true"><span></span>
   </div><output>Vid 2031</output>
   </div>
@@ -192,7 +195,7 @@
   </div>
   <div class="work">
   <p>Dra tidsreglaget för att pröva din tid. Varje markör rör sig från 2031 till Salt och Peppar och tillbaka.</p>
-  <p>Efter 60 s är bara Jonas tillbaka. Vid 720 s har Martin gjort 8 varv, Jacob 9 och Jonas 12. Nästa gemensamma tid är <math><mrow><mn>2</mn><mo>·</mo><mn>720</mn><mo>=</mo><mn>1 440</mn></mrow></math> s.</p>
+  <p>Efter <math data-del20-notation="" aria-label="60 s" display="inline"><mrow><mn>60</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> är bara Jonas tillbaka. Vid <math data-del20-notation="" aria-label="720 s" display="inline"><mrow><mn>720</mn><mspace width=".2em"/><mtext>s</mtext></mrow></math> har Martin gjort 8 varv, Jacob 9 och Jonas 12. Nästa gemensamma tid är <math><mrow><mn>2</mn><mo>·</mo><mn>720</mn><mo>=</mo><mn>1 440</mn></mrow></math> s.</p>
   <p><a href="https://www.geogebra.org/classic/e9jm9jfr">Öppna käpphästmodellen i GeoGebra</a>
   </p>
   </div>
@@ -234,7 +237,7 @@
   <ol>
   <li>Varför får bara två tvåor ingå i SGD för 48 och 60?</li>
   <li>Vilka primfaktorer ingår i deras MGM?</li>
-  <li>Varför är 90 + 80 + 60 ingen metod för att hitta nästa gemensamma start?</li>
+  <li>Varför är <math data-del20-notation="" aria-label="90 + 80 + 60" display="inline"><mrow><mn>90</mn><mo>+</mo><mn>80</mn><mo>+</mo><mn>60</mn></mrow></math> ingen metod för att hitta nästa gemensamma start?</li>
   </ol>
   <details class="answer">
   <summary>Visa återkoppling</summary>

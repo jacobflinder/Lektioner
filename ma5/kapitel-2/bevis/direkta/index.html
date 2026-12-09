@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../bevis.css">
   <script defer src="../../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
   <script defer src="../bevis.js"></script>
+  <link rel="stylesheet" href="../../../../gemensamt/fokuslage.css">
+  <script defer src="../../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">Bevis</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -36,8 +39,8 @@
 <h1 id="metod-title" tabindex="-1">Vad gör ett bevis direkt?</h1>
 <p>Ett direkt bevis utgår från en förutsättning och härleder slutsatsen i logiska steg.</p>
 <dl class="proof-notes">
-<div><dt>Förutsättning, P</dt><dd>Det vi får använda som givet.</dd></div>
-<div><dt>Slutsats, Q</dt><dd>Det vi ska visa.</dd></div>
+<div><dt>Förutsättning, <math data-del20-notation="" aria-label="P" display="inline"><mrow><mi>P</mi></mrow></math></dt><dd>Det vi får använda som givet.</dd></div>
+<div><dt>Slutsats, <math data-del20-notation="" aria-label="Q" display="inline"><mrow><mi>Q</mi></mrow></math></dt><dd>Det vi ska visa.</dd></div>
 </dl>
 <div class="proof-math">
 <math display="block"><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>
@@ -54,8 +57,8 @@
 <div><dt>Jämnt heltal</dt><dd><math><mrow><mn>2</mn><mi>k</mi></mrow></math> där <math><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</dd></div>
 <div><dt>Udda heltal</dt><dd><math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> där <math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</dd></div>
 </dl>
-<p>ℤ är mängden av alla heltal, även noll och negativa tal. Använd olika parametrar när heltalen får väljas oberoende av varandra.</p>
-<p class="task">Skriv −6 och −3 i de två formerna. Vilka parametrar får du?</p>
+<p><math data-del20-notation="" aria-label="ℤ" display="inline"><mrow><mi>ℤ</mi></mrow></math> är mängden av alla heltal, även noll och negativa tal. Använd olika parametrar när heltalen får väljas oberoende av varandra.</p>
+<p class="task">Skriv <math data-del20-notation="" aria-label="−6" display="inline"><mrow><mo>−</mo><mn>6</mn></mrow></math> och <math data-del20-notation="" aria-label="−3" display="inline"><mrow><mo>−</mo><mn>3</mn></mrow></math> i de två formerna. Vilka parametrar får du?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="proof-math">
 <math display="block"><mrow><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>
@@ -124,7 +127,7 @@
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Förutsättningen är att båda heltalen är jämna. Slutsatsen är att summan är jämn.</li>
-<li>Skriv <math><mrow><mn>2</mn><mi>k</mi></mrow></math> och 2m, där k och m är heltal.</li>
+<li>Skriv <math><mrow><mn>2</mn><mi>k</mi></mrow></math> och <math data-del20-notation="" aria-label="2m" display="inline"><mrow><mn>2</mn><mi>m</mi></mrow></math>, där k och m är heltal.</li>
 <li><math><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo>=</mo><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mo>)</mo></mrow></math>. Eftersom <math><mrow><mi>k</mi><mo>+</mo><mi>m</mi></mrow></math> är ett heltal är summan jämn. □</li>
 </ol>
 </div></details>

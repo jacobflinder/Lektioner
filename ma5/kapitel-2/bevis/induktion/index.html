@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../bevis.css">
   <script defer src="../../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
   <script defer src="../bevis.js"></script>
+  <link rel="stylesheet" href="../../../../gemensamt/fokuslage.css">
+  <script defer src="../../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">Bevis</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -21,9 +24,9 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Induktionsbevis</h1>
-<p class="task">En talföljd börjar på 3 och ökar med 5. Skriv de fyra första termerna, med a₀ som första term. Vilken sluten formel verkar passa?</p>
+<p class="task">En talföljd börjar på 3 och ökar med 5. Skriv de fyra första termerna, med <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> som första term. Vilken sluten formel verkar passa?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Termerna är 3, 8, 13 och 18. Formeln aₙ = 3 + 5n stämmer för dessa fyra termer. Vi ska visa att den gäller för alla heltal n ≥ 0.</p>
+<p>Termerna är <math data-del20-notation="" aria-label="3, 8, 13 och 18" display="inline"><mrow><mn>3</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>13</mn><mspace width=".2em"/><mtext>och</mtext><mn>18</mn></mrow></math>. Formeln <math data-del20-notation="" aria-label="aₙ = 3 + 5n" display="inline"><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math> stämmer för dessa fyra termer. Vi ska visa att den gäller för alla heltal <math data-del20-notation="" aria-label="n ≥ 0" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -43,12 +46,12 @@
 <div><dt>4. Slutsats</dt><dd>Basfallet och induktionssteget visar att påståendet gäller för varje heltal <math><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>.</dd></div>
 </dl>
 </div><div>
-<p class="task">Om P(0) är visat och steget från P(p) till P(p + 1) fungerar för varje p ≥ 0, vad blir nästa fall vi får och varför?</p>
+<p class="task">Om <math data-del20-notation="" aria-label="P(0)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> är visat och steget från <math data-del20-notation="" aria-label="P(p)" display="inline"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></math> till <math data-del20-notation="" aria-label="P(p + 1)" display="inline"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> fungerar för varje <math data-del20-notation="" aria-label="p ≥ 0" display="inline"><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>, vad blir nästa fall vi får och varför?</p>
 <details class="answer"><summary>Visa hur fallen följer</summary><div class="answer-body">
 <figure class="proof-model" data-induction>
   <figcaption>Följ hur ett visat fall ger nästa.</figcaption>
   <div class="proof-chain">
-    <span data-case>P(0) ○</span><span data-case>P(1) ○</span><span data-case>P(2) ○</span><span data-case>P(3) ○</span>
+    <span data-case><math data-del20-notation="" aria-label="P(0)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> ○</span><span data-case><math data-del20-notation="" aria-label="P(1)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math> ○</span><span data-case><math data-del20-notation="" aria-label="P(2)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math> ○</span><span data-case><math data-del20-notation="" aria-label="P(3)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow></math> ○</span>
   </div>
   <div class="proof-controls">
     <button type="button" data-prove-next>Visa basfallet</button>
@@ -85,14 +88,14 @@
 </section>
 <section class="slide" id="notation" aria-labelledby="notation-title">
 <h1 id="notation-title" tabindex="-1">Samma summa på två sätt</h1>
-<p>Skriv summan term för term eller med summatecknet Σ. Index k anger vilken term vi tittar på, från 1 till n. Uttrycket k(k + 1) ger värdet på den termen.</p>
+<p>Skriv summan term för term eller med summatecknet <math data-del20-notation="" aria-label="Σ" display="inline"><mrow><mo>Σ</mo></mrow></math>. Index k anger vilken term vi tittar på, från 1 till n. Uttrycket <math data-del20-notation="" aria-label="k(k + 1)" display="inline"><mrow><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> ger värdet på den termen.</p>
 <div class="proof-math">
 <math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
 </div>
-<p class="task">Vilka två delar får du om en summa går till p + 1 och du bryter ut den sista termen? Skriv på båda sätten.</p>
+<p class="task">Vilka två delar får du om en summa går till <math data-del20-notation="" aria-label="p + 1" display="inline"><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math> och du bryter ut den sista termen? Skriv på båda sätten.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Den tidigare summan går till p, så dess sista term är p(p + 1). Den nya termen får du genom att sätta k = p + 1.</p><div class="proof-math">
+<p>Den tidigare summan går till p, så dess sista term är <math data-del20-notation="" aria-label="p(p + 1)" display="inline"><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>. Den nya termen får du genom att sätta <math data-del20-notation="" aria-label="k = p + 1" display="inline"><mrow><mi>k</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>.</p><div class="proof-math">
 <math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
 <math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>
@@ -140,7 +143,7 @@
 <div><h2>2. Induktionsantagande</h2><p>Anta att <math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> för ett godtyckligt heltal <math><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow></math>. Då finns ett heltal k sådant att</p><div class="proof-math">
 <math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn><mi>k</mi></mrow></math>
 </div></div>
-<div><h2>3. Induktionssteg</h2><p>Skriv om nästa uttryck så att samma del dyker upp. Ersätt den sedan med 3k.</p><div class="proof-math">
+<div><h2>3. Induktionssteg</h2><p>Skriv om nästa uttryck så att samma del dyker upp. Ersätt den sedan med <math data-del20-notation="" aria-label="3k" display="inline"><mrow><mn>3</mn><mi>k</mi></mrow></math>.</p><div class="proof-math">
 <math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>
 <math display="block"><mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>
 <math display="block"><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
@@ -156,7 +159,7 @@
 <p class="task">Säg först till en kamrat var induktionsantagandet används i varje typ av bevis.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <dl class="proof-notes">
-<div><dt>Rekursion</dt><dd>Den rekursiva regeln uttrycker aₚ₊₁ med aₚ. Byt ut aₚ mot det antagna uttrycket.</dd></div>
+<div><dt>Rekursion</dt><dd>Den rekursiva regeln uttrycker <math data-del20-notation="" aria-label="aₚ₊₁" display="inline"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math> med <math data-del20-notation="" aria-label="aₚ" display="inline"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>. Byt ut <math data-del20-notation="" aria-label="aₚ" display="inline"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math> mot det antagna uttrycket.</dd></div>
 <div><dt>Summa</dt><dd>Dela upp summan i summan till p och en ny term. Byt ut summan till p mot uttrycket i antagandet.</dd></div>
 <div><dt>Delbarhet</dt><dd>Skriv om nästa uttryck så att delen som är delbar enligt antagandet syns. Faktorisera ut delaren.</dd></div>
 </dl>
@@ -173,7 +176,7 @@
 <details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body"><ol>
 <li>Visa första tillåtna fallet.</li>
 <li>Anta påståendet för ett godtyckligt p i området.</li>
-<li>Visa påståendet för p + 1 med hjälp av antagandet.</li>
+<li>Visa påståendet för <math data-del20-notation="" aria-label="p + 1" display="inline"><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math> med hjälp av antagandet.</li>
 <li>Avsluta med var påståendet därmed gäller.</li>
 </ol></div></details>
 <p><a href="../../../planering/#v2027-14">Se datum för veckokollet i planeringen</a></p>
@@ -183,15 +186,15 @@
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
-<li>Vilket basfall använder du för en följd som börjar vid a₀ och för en summa vars första term har index 1?</li>
+<li>Vilket basfall använder du för en följd som börjar vid <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> och för en summa vars första term har index 1?</li>
 <li>Om <math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>, vilket uttryck byter du ut? Vilken ny term tillkommer i <math><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>?</li>
 <li>Uttrycket <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> har skrivits <math><mrow><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>. Hur använder du antagandet, och för vilka n gäller slutsatsen i exempel 3?</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
-<li>Använd n = 0 för följden och n = 1 för summan. Antagandet görs för ett godtyckligt p inom respektive område.</li>
-<li>Ersätt aₚ med formeln för aₚ ur antagandet. Den nya summatermen är (p + 1)(p + 2).</li>
-<li>Ersätt <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> med 3k, där k är ett heltal. Nu är båda termer delbara med 3. Basfallet n = 1 och steget ger resultatet för alla heltal n ≥ 1.</li>
+<li>Använd <math data-del20-notation="" aria-label="n = 0" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math> för följden och <math data-del20-notation="" aria-label="n = 1" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> för summan. Antagandet görs för ett godtyckligt p inom respektive område.</li>
+<li>Ersätt <math data-del20-notation="" aria-label="aₚ" display="inline"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math> med formeln för <math data-del20-notation="" aria-label="aₚ" display="inline"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math> ur antagandet. Den nya summatermen är <math data-del20-notation="" aria-label="(p + 1)(p + 2)" display="inline"><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>.</li>
+<li>Ersätt <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> med <math data-del20-notation="" aria-label="3k" display="inline"><mrow><mn>3</mn><mi>k</mi></mrow></math>, där k är ett heltal. Nu är båda termer delbara med 3. Basfallet <math data-del20-notation="" aria-label="n = 1" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> och steget ger resultatet för alla heltal <math data-del20-notation="" aria-label="n ≥ 1" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>.</li>
 </ol>
 </div></details>
 </section>

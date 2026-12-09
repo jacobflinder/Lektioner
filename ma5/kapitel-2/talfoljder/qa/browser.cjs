@@ -1,4 +1,5 @@
 'use strict';
+const {sourceText}=require('../../../qa/semantic-model-text.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -27,9 +28,9 @@ async function testModels(page,slug){
   const slide=await choose(page,'start'),model=slide.locator('[data-hanoi]');
   await model.locator('select').selectOption('2');
   const move=async(a,b)=>{await model.locator('[data-peg="'+a+'"]').click();await model.locator('[data-peg="'+b+'"]').click()};
-  await move(0,1);await move(0,1);assert.match(await model.locator('output').innerText(),/större bricka/);
-  await move(0,2);await move(1,2);assert.match(await model.locator('output').innerText(),/Drag: 3.*Alla brickor/);
-  await model.locator('[data-reset]').click();assert.match(await model.locator('output').innerText(),/Drag: 0/);
+  await move(0,1);await move(0,1);assert.match(await sourceText(model.locator('output')),/större bricka/);
+  await move(0,2);await move(1,2);assert.match(await sourceText(model.locator('output')),/Drag: 3.*Alla brickor/);
+  await model.locator('[data-reset]').click();assert.match(await sourceText(model.locator('output')),/Drag: 0/);
  }
  if(slug==='rekursionsformler'){
   const slide=await choose(page,'plus-tre');await slide.locator('summary').click();const model=slide.locator('[data-steps]');
@@ -44,11 +45,11 @@ async function testModels(page,slug){
   const value = model.locator('output');
   for (const [index, sum] of sums.entries()) {
    if (index > 0) await add.click();
-   assert.equal(await value.innerText(), `Termer: ${index + 1} · Summa: ${sum}`);
+   assert.equal(await sourceText(value), `Termer: ${index + 1} · Summa: ${sum}`);
   }
   assert(await add.isDisabled());
   await model.locator('[data-reset]').click();
-  assert.equal(await value.innerText(), 'Termer: 1 · Summa: 1');
+  assert.equal(await sourceText(value), 'Termer: 1 · Summa: 1');
   assert(await add.isEnabled());
  }
 }
@@ -102,8 +103,9 @@ async function testModels(page,slug){
     const proof=link.includes('motivering-summa');
     assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
     if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
-    const lessonMath=await page.locator(proof?'#motivering-summa math':'#formel > .seq-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
+    const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math':'#formel > .seq-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
+    if(i===3)assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
    }
    assert.deepEqual(errors,[]);await page.close();
@@ -126,7 +128,7 @@ async function testModels(page,slug){
     const proof=await choose(page,'summa');const rationale=proof.locator('#motivering-summa');assert.equal(await rationale.count(),1);
     assert.equal(await rationale.locator('.answer-body').isVisible(),false);
     await rationale.locator('summary').click();assert(await rationale.locator('.answer-body').isVisible());
-    assert.equal(await rationale.locator('math').count(),slug==='aritmetiska'?4:5);
+    assert.equal(await rationale.locator('.seq-math math').count(),slug==='aritmetiska'?4:5);
     const review=await choose(page,'eget-arbete');await review.locator('summary').click();
     await review.locator('a[href="#motivering-summa"]').click();
     assert.equal(await page.locator('#jump').inputValue(),'summa');
