@@ -261,6 +261,15 @@
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
+    else if(fy2shared){
+      // WebKit can recalculate MathML table metrics when per-token inline styles persist.
+      // Remove only focus-owned attributes/properties when the adapter is disabled.
+      for(const el of document.querySelectorAll('.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
+        for(const attr of ['data-pf-block','data-pf-active','data-pf-ink','data-pf-math-ink','data-pf-graphic'])el.removeAttribute(attr);
+        for(const prop of ['--pf-ink','--pf-color','--pf-base-opacity'])el.style.removeProperty(prop);
+        if(el.hasAttribute('style')&&!el.getAttribute('style').trim())el.removeAttribute('style');
+      }
+    }
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');
     updatePicker();
