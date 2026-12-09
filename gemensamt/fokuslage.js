@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(root.dataset.focusPedagogical==='fy2-kap4-diffraktion'?',math':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -32,10 +32,11 @@
   const fy2diff=root.dataset.focusPedagogical==='fy2-kap4-diffraktion';
   const fy2em=root.dataset.focusPedagogical==='fy2-kap4-em';
   const fy2interference=root.dataset.focusPedagogical==='fy2-kap4-interferens';
-  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference;
+  const fy2ac=root.dataset.focusPedagogical==='fy2-kap3-ac';
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
-  const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
+  const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':fy2ac?',.work-step':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
@@ -70,6 +71,8 @@
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
       if(fy2shared){
+        // AC model readouts are stable containers; redrawing their contents must not reset focus.
+        if(fy2ac&&el.matches('.readout,.fig,.work-step')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(el.matches('.picture')){result.push(el);return;}
         if(el.matches('ol,ul,.chain,.grid,.spaced,.model,.reveal:not(button)')&&!el.hasAttribute('data-focus-block')){
           const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
@@ -343,6 +346,22 @@
       setBlock(block,!active.has(block));
       lastTouch={block,time:performance.now()};
     },{passive:true});
+    if(fy2ac)document.addEventListener('click',e=>{
+      const b=e.target instanceof Element?e.target.closest('#phaseShow,#sineShow,#transformShow,button[data-reveal="heatAns"],#quiz button[data-v],#exitCheck'):null;
+      if(!b||!state.enabled||!current?.contains(b))return;
+      const slide=current;
+      requestAnimationFrame(()=>{
+        if(!state.enabled||current!==slide)return;
+        refresh();
+        const activate=target=>{if(!target)return;for(const block of blocks)if(block===target||block.contains(target)||target.contains(block))setBlock(block,true)};
+        if(b.id==='phaseShow'){activate(get('phaseSvg'));activate(get('phaseRead'));}
+        if(b.id==='sineShow'){activate(get('sineSvg'));activate(get('sineRead'));}
+        if(b.id==='transformShow'){activate(get('transformSvg'));activate(get('transformRead'));}
+        if(b.dataset.reveal==='heatAns'&&get('heatAns').classList.contains('open')){activate(get('powerSvg'));activate(get('heatRead'));}
+        if(b.matches('#quiz button[data-v]'))activate(get('quizReply'));
+        if(b.id==='exitCheck')activate(get('exitReply'));
+      });
+    },true);
     if(fy2em||fy2interference)document.addEventListener('click',e=>{
       const b=e.target instanceof Element?e.target.closest('button.investigate,button.reveal,#showSim'):null;
       if(!b||!state.enabled||!current?.contains(b))return;
