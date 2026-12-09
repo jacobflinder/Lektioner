@@ -1,0 +1,139 @@
+[
+  {
+    "model": "aktivitet-och-halveringstid",
+    "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.css",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/lararstod.html",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/tarningsdemo.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "elektromagnetisk-stralning",
+    "path": "fy1/kapitel-9/elektromagnetisk-stralning/index.html",
+    "slides": 12,
+    "files": [
+      "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.css",
+      "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+      "fy1/kapitel-9/elektromagnetisk-stralning/lararstod.html",
+      "fy1/kapitel-9/elektromagnetisk-stralning/vagmodell.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "fusion-och-fission",
+    "path": "fy1/kapitel-9/fusion-och-fission/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/fusion-och-fission/demo-autoheight.js",
+      "fy1/kapitel-9/fusion-och-fission/elevvy.js",
+      "fy1/kapitel-9/fusion-och-fission/karnmodell.html",
+      "fy1/kapitel-9/fusion-och-fission/lektion.css",
+      "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "isotoper-och-nuklider",
+    "path": "fy1/kapitel-9/isotoper-och-nuklider/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/kapitel-9/isotoper-och-nuklider/innehallskomplettering.js",
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css",
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "fy1/kapitel-9/isotoper-och-nuklider/lararstod.html",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "karnreaktioner",
+    "path": "fy1/kapitel-9/karnreaktioner/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/kapitel-9/karnreaktioner/beta-modell.js",
+      "fy1/kapitel-9/karnreaktioner/karnreaktioner.css",
+      "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "fy1/kapitel-9/karnreaktioner/lararstod.html",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "medicinska-metoder",
+    "path": "fy1/kapitel-9/medicinska-metoder/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/kapitel-9/medicinska-metoder/demo-autoheight.js",
+      "fy1/kapitel-9/medicinska-metoder/dosmodell.html",
+      "fy1/kapitel-9/medicinska-metoder/elevvy.js",
+      "fy1/kapitel-9/medicinska-metoder/lektion.css",
+      "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
+      "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "standardmodellen",
+    "path": "fy1/kapitel-9/standardmodellen/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/standardmodellen/lararstod.html",
+      "fy1/kapitel-9/standardmodellen/standardmodellen.css",
+      "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "fy1/kapitel-9/standardmodellen/youtube-start.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "straldoser",
+    "path": "fy1/kapitel-9/straldoser/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/straldoser/dosmodell-resize.js",
+      "fy1/kapitel-9/straldoser/dosmodell.html",
+      "fy1/kapitel-9/straldoser/lararstod.html",
+      "fy1/kapitel-9/straldoser/straldoser.css",
+      "fy1/kapitel-9/straldoser/straldoser.js",
+      "fy1/kapitel-9/straldoser/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": true
+  },
+  {
+    "model": "stralning-moter-materia",
+    "path": "fy1/kapitel-9/stralning-moter-materia/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/stralning-moter-materia/attenuation-model.js",
+      "fy1/kapitel-9/stralning-moter-materia/demo.html",
+      "fy1/kapitel-9/stralning-moter-materia/gm-frame.js",
+      "fy1/kapitel-9/stralning-moter-materia/lararstod.html",
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.css",
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "fy1/kapitel-9/stralning-moter-materia/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  }
+]

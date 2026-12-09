@@ -1,0 +1,59 @@
+name: Del 22G7 – Fy1 Partikel- och kärnfysik
+on:
+  push:
+    branches: [main, qa/del22g7-fy1-karnfysik]
+    paths:
+      - 'fy1/kapitel-9/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22g7-fy1-kap9.cjs'
+      - 'granskning/mathml-del-22g7-ledger.json'
+      - '.github/workflows/del22g7-fy1-kap9-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before fcfe41f890edf19ec885e8bd851a97c34bfd03f3
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22g7-fy1-kap9.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in fy1/kapitel-9/aktivitet-och-halveringstid/index.html fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.css fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js fy1/kapitel-9/aktivitet-och-halveringstid/lararstod.html fy1/kapitel-9/aktivitet-och-halveringstid/tarningsdemo.js fy1/gemensamt/app.js fy1/gemensamt/lektion.css fy1/kapitel-9/elektromagnetisk-stralning/index.html fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.css fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js fy1/kapitel-9/elektromagnetisk-stralning/lararstod.html fy1/kapitel-9/elektromagnetisk-stralning/vagmodell.js fy1/kapitel-9/fusion-och-fission/index.html fy1/kapitel-9/fusion-och-fission/demo-autoheight.js fy1/kapitel-9/fusion-och-fission/elevvy.js fy1/kapitel-9/fusion-och-fission/karnmodell.html fy1/kapitel-9/fusion-och-fission/lektion.css fy1/kapitel-9/fusion-och-fission/lektion.js fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js fy1/kapitel-9/isotoper-och-nuklider/index.html fy1/kapitel-9/isotoper-och-nuklider/innehallskomplettering.js fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js fy1/kapitel-9/isotoper-och-nuklider/lararstod.html fy1/kapitel-9/karnreaktioner/index.html fy1/kapitel-9/karnreaktioner/beta-modell.js fy1/kapitel-9/karnreaktioner/karnreaktioner.css fy1/kapitel-9/karnreaktioner/karnreaktioner.js fy1/kapitel-9/karnreaktioner/lararstod.html fy1/kapitel-9/medicinska-metoder/index.html fy1/kapitel-9/medicinska-metoder/demo-autoheight.js fy1/kapitel-9/medicinska-metoder/dosmodell.html fy1/kapitel-9/medicinska-metoder/elevvy.js fy1/kapitel-9/medicinska-metoder/lektion.css fy1/kapitel-9/medicinska-metoder/lektion.js fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js fy1/kapitel-9/standardmodellen/index.html fy1/kapitel-9/standardmodellen/lararstod.html fy1/kapitel-9/standardmodellen/standardmodellen.css fy1/kapitel-9/standardmodellen/standardmodellen.js fy1/kapitel-9/standardmodellen/youtube-start.js fy1/kapitel-9/straldoser/index.html fy1/kapitel-9/straldoser/dosmodell-resize.js fy1/kapitel-9/straldoser/dosmodell.html fy1/kapitel-9/straldoser/lararstod.html fy1/kapitel-9/straldoser/straldoser.css fy1/kapitel-9/straldoser/straldoser.js fy1/kapitel-9/straldoser/val-aterkoppling.js fy1/kapitel-9/stralning-moter-materia/index.html fy1/kapitel-9/stralning-moter-materia/attenuation-model.js fy1/kapitel-9/stralning-moter-materia/demo.html fy1/kapitel-9/stralning-moter-materia/gm-frame.js fy1/kapitel-9/stralning-moter-materia/lararstod.html fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.css fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js fy1/kapitel-9/stralning-moter-materia/val-aterkoppling.js gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22g7-fy1-kap9-${{ matrix.browser }}-${{ matrix.width }}
+          path: fy1-kap9-focus-qa/
+          retention-days: 14
