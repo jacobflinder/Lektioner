@@ -13,5 +13,10 @@
     "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
     "before": "<link rel=\"stylesheet\" href=\"../_shared/lesson.css?v=20261201-reveal\">",
     "after": "<link rel=\"stylesheet\" href=\"../_shared/lesson.css?v=20261201-reveal\"><style>@media(max-width:480px){.slide .chain.math{min-width:0;font-size:1rem}.slide .chain.math>div{min-width:0}.slide .chain.math math[display=\"block\"]{font-size:1rem;max-width:100%}.slide p math[display=\"inline\"]{font-size:inherit}}</style>"
+  },
+  {
+    "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+    "before": "<link rel=\"stylesheet\" href=\"../_shared/lesson.css?v=20261201-reveal\">",
+    "after": "<link rel=\"stylesheet\" href=\"../_shared/lesson.css?v=20261201-reveal\"><style>/* Stable independent row borders in WebKit; same cell spacing and content. */ .slide table{border-collapse:separate;border-spacing:0}</style>"
   }
 ]
