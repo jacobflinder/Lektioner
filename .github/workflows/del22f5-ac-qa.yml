@@ -1,0 +1,58 @@
+name: Del 22F5 – Fy2 växelström och effektivvärde
+on:
+  push:
+    branches: [main, qa/del22f5-fy2-ac]
+    paths:
+      - 'fy2/kapitel-3/avslutning-elektromagnetism/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22f5-ac.cjs'
+      - '.github/workflows/del22f5-ac-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before 610f8cf4fc93d1be84268676556242b78849b53c
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22f5-ac.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in $(node -p "require('./granskning/mathml-del-22f5-ledger.json').map(f=>f.path).join(' ')") gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22f5-ac-${{ matrix.browser }}-${{ matrix.width }}
+          path: fy2-ac-focus-qa/
+          retention-days: 14

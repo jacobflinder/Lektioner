@@ -1,0 +1,3 @@
+# 22F5 – Växelström och effektivvärde
+
+Baslinje 610f8cf4fc93d1be84268676556242b78849b53c. 10 statiska bilder. Exakt HTML bevarad förutom fokusreferenser och opt-in. Ingen ny originalgranskning eller ämnesändring. Fyra modeller: fasvinkel och flöde, sinusens amplitud/frekvens, värmeeffekt, transformator; fyra framklickade räkneled; quiz, bokresumé, avslutningsfråga, lärarstöd. Stabilt fokusblock per dynamisk avläsning så reglageuppdatering inte förlorar fokus. Avsiktliga modellvisningar och elevfeedback aktiveras direkt. Testar före/efter DOM, geometri, färg, dold status, alla bilder, modellvärden, lösningssteg och länkar i åtta miljöer. Historisk MathML-källjämförelse, visuell kontroll och faktisk QA/live återstår. Ingen färdigstatus.
