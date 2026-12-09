@@ -6,6 +6,7 @@ const root = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(root, 'planering-data.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'template.html'), 'utf8');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const renderText = value => escape(value).replace(/[ea]ˣ/g, term => `<math aria-label="${term}" display="inline"><msup><mi>${term[0]}</mi><mi>x</mi></msup></math>`);
 const weekday = new Intl.DateTimeFormat('sv-SE', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
 const isoWeek = dateStr => {
   const date = new Date(`${dateStr}T00:00:00Z`);
@@ -45,8 +46,8 @@ const renderWeek = week => {
     const cls = ['lesson', kind].join(' ');
     const date = item.date ? `<time datetime="${item.date}">${escape(weekday.format(new Date(`${item.date}T12:00:00Z`)))}</time>` : 'Datum ej bekräftat';
     const tags = [item.pages && `<p class="pages"><strong>Boksidor:</strong> ${escape(item.pages)}</p>`,
-      item.topics?.length && `<ul class="subject-list">${item.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}</ul>`,
-      item.tasks && `<p class="tasks"><strong>Uppgifter:</strong> ${escape(item.tasks)}</p>`,
+      item.topics?.length && `<ul class="subject-list">${item.topics.map(topic => `<li>${renderText(topic)}</li>`).join('')}</ul>`,
+      item.tasks && `<p class="tasks"><strong>Uppgifter:</strong> ${renderText(item.tasks)}</p>`,
       item.note && `<p class="source-note">${escape(item.note)}</p>`,
       links.length && `<div class="links" aria-label="Webblektioner">${links.map(([name, href]) => `<a href="../${escape(href)}">${escape(name)}</a>`).join('')}</div>`,
       isBuilding && '<span class="building">Under uppbyggnad</span>'].filter(Boolean).join('');
@@ -66,14 +67,14 @@ ${items}
 const schedule = data.weeks.map(renderWeek).join('\n');
 if (data.weeks.length !== 25) throw Error(`Expected 25 source weeks, got ${data.weeks.length}`);
 const assessments = data.weeks.flatMap(week => week.items
-  .filter(item => item.kind === 'assessment' && /^(Prov|Andra chansen) – /.test(item.title))
-  .map(item => ({ ...item, year: week.year, week: week.week })));
+  .map((item, index) => ({ ...item, year: week.year, week: week.week, target: `pass-${week.year}-${week.week}-${index + 1}` }))
+  .filter(item => item.kind === 'assessment' && /^(Prov|Andra chansen) – /.test(item.title)));
 if (assessments.some(item => !item.date)) throw Error('Exam without a confirmed date');
 assessments.sort((a, b) => a.date.localeCompare(b.date));
 if (new Set(assessments.map(item => item.date)).size !== assessments.length) throw Error('Duplicate exam date');
 const shortDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 const assessmentList = assessments.map(item => `          <li class="assessment-entry" data-date="${escape(item.date)}">
-            <a href="#v${item.year}-${item.week}"><time datetime="${escape(item.date)}">${escape(shortDate.format(new Date(`${item.date}T12:00:00Z`)))} <span>${item.year}</span></time><span class="assessment-name">${escape(item.title)}</span><span class="next-tag" hidden>Nästa</span></a>
+            <a href="#${item.target}"><time datetime="${escape(item.date)}">${escape(shortDate.format(new Date(`${item.date}T12:00:00Z`)))} <span>${item.year}</span></time><span class="assessment-name">${escape(item.title)}</span><span class="next-tag" hidden>Nästa</span></a>
           </li>`).join('\n');
 if (!template.includes('<!-- SCHEDULE -->') || !template.includes('<!-- ASSESSMENTS -->')) throw Error('Missing schedule or assessment placeholder');
 const html = template.replace('<!-- SCHEDULE -->', schedule).replace('<!-- ASSESSMENTS -->', assessmentList);
