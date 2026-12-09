@@ -10,3 +10,6 @@ Baslinje `46f86542066bf8d86ac9c78d1a92e4746a716d9c`. Fem sidor, 27 bilder. Endas
 
 ## Granskning och merge
 [Slutmatris 48272743154](https://github.com/jacobflinder/Lektioner/actions/runs/48272743154) 8/8, 216 bildkonfigurationer. Support 48272518666, CD 48272743146 och kapitel 48272743294 gröna. Visuell mobilgranskning av alla 27 bilder med fokus av/alla/20 % och två öppnade labbsvar, artefakt 16268620208 från exakt samma elevkod (sista commit ändrar endast testselektor). Historisk jämförelse mot `24ae8568fd26e8ee8c1f6941392bd2dbf3a50eee`: CD:s 790 nm, vägskillnad 2h, lambda/2 och 198 nm bevarade, inga andra semantiska skillnader i den extraherade bildtexten. Fotoeffektens tidigare #429 avsiktliga ersättning av en specifik provuppgiftshänvisning med generell grafrepetition är oförändrad; energisamband och lutning bevarade. Inga nya bedömningsledtrådar. [#483](https://github.com/jacobflinder/Lektioner/pull/483) merge `2b5dfc41ab7b0f1eeac419c1b141e5bae081a8a5`; exakt live 48273460780 pågår.
+
+## Slutstatus
+[Live 48273460780](https://github.com/jacobflinder/Lektioner/actions/runs/48273460780) PASS 8/8, samtliga fem sidor och angivna beroenden byteverifierade. Avgränsad fokusinsats publicerad/liveverifierad. Fysisk Spotlight 2 ej prövad.
