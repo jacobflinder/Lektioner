@@ -1,0 +1,51 @@
+name: Del 22C – Ma5 planering
+on:
+  push:
+    branches: [main, qa/del22c-ma5-planering]
+    paths:
+      - "ma5/planering/**"
+      - ".github/workflows/del22c-qa.yml"
+      - ".github/qa/del22c-browser.cjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before e0f0012f24a0a75e522e792f5e723ac2062a974c
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22c-browser.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published HTML exactly
+        run: |
+          for i in {1..30}; do
+            if curl -fsS "https://jacobflinder.github.io/Lektioner/ma5/planering/index.html?qa=${GITHUB_SHA}-$i" -o /tmp/live22c && cmp -s /tmp/live22c ma5/planering/index.html; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22c-${{ matrix.browser }}
+          path: ma5-planering-qa/
+          retention-days: 14
