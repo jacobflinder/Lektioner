@@ -1,0 +1,62 @@
+[
+  {
+    "model": "arkimedes-princip",
+    "path": "fy1/kapitel-6/arkimedes-princip/index.html",
+    "script": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+    "slides": 10
+  },
+  {
+    "model": "extra-tryck-och-gaser",
+    "path": "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+    "script": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+    "slides": 8
+  },
+  {
+    "model": "ideala-gaslagen",
+    "path": "fy1/kapitel-6/ideala-gaslagen/index.html",
+    "script": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+    "slides": 10
+  },
+  {
+    "model": "repetition-infor-veckokoll-tryck",
+    "path": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/index.html",
+    "script": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/repetition-infor-veckokoll-tryck.js",
+    "slides": 8
+  },
+  {
+    "model": "tryck",
+    "path": "fy1/kapitel-6/tryck/index.html",
+    "script": "fy1/kapitel-6/tryck/tryck.js",
+    "slides": 10
+  },
+  {
+    "model": "laboration-specifik-varmekapacitet",
+    "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+    "script": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-tryck-och-varme",
+    "path": "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
+    "script": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+    "slides": 8
+  },
+  {
+    "model": "smalta-och-stelna",
+    "path": "fy1/kapitel-7/smalta-och-stelna/index.html",
+    "script": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+    "slides": 10
+  },
+  {
+    "model": "uppgifter-och-labbrapport",
+    "path": "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+    "script": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+    "slides": 8
+  },
+  {
+    "model": "varme-och-temperatur",
+    "path": "fy1/kapitel-7/varme-och-temperatur/index.html",
+    "script": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+    "slides": 10
+  }
+]

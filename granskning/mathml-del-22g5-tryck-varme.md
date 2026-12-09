@@ -1,0 +1,3 @@
+# 22G5 – Fy1 Tryck och värme
+
+Baslinje 25ec293c212554516ad9480b76b76fa46d37f552. Tio lektioner, 90 bilder enligt befintliga kapiteltester. Faktiska modeller i samtliga tio lektionskällor inventerade, inklusive fasmodellens klickområden, rapportens val av två grafpunkter och video. Gemensam naturlig blockindelning med stabila SVG/outputblock. Grafiska modellklick undantas från fokusväxling och väljer ursprungligt modellresultat; återkoppling aktiveras direkt. Inga ändrade lektionskällor eller beräkningar. Beroende av 22G4; före/efter, båda lägen, samtliga steg/modeller, historisk MathML, visuell kontroll och live återstår. Ej publiceringsklar.
