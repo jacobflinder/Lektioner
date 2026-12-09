@@ -20,6 +20,20 @@
         "after": "@media (max-width: 800px) {\n .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }\n}\n/* Keep the original worked solution inside the phone viewport. */\n@media (max-width: 480px) {\n .grid,.two,.comparison { grid-template-columns: minmax(0, 1fr) }\n .grid > *, .two > *, .comparison > * { min-width: 0 }\n .math { font-size: clamp(1.05rem, 4.7vw, 1.4rem) }\n}",
         "reason": "Mobil: beräkningspanelen på bild 14 hade 29 px dokumentoverflow i WebKit 390. Minsta gridspår noll, anpassad matematikstorlek; samma innehåll och formelstruktur."
       }
+    ],
+    "fileRepairs": [
+      {
+        "name": "practice.js",
+        "before": "[\"B≈(4π·10⁻⁷·5·0,80)/(2·0,040)=6,28·10⁻⁵ T≈63 μT\",\"<mi>B</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>·</mo><mn>5</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>0,040</mn></mrow></mfrac><mo>=</mo><mn>6,28</mn><mo>·</mo><msup><mn>10</mn><mn>−5</mn></msup><mtext> T</mtext><mo>≈</mo><mn>63</mn><mtext> μT</mtext>\"]",
+        "after": "[\"B≈(4π·10⁻⁷·5·0,80)/(2·0,040)=6,28·10⁻⁵ T≈63 μT\",\"<mtable columnalign=\\\"left\\\" rowspacing=\\\"0.35em\\\"><mtr><mtd><mrow><mi>B</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>·</mo><mn>5</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>0,040</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>6,28</mn><mo>·</mo><msup><mn>10</mn><mn>−5</mn></msup><mtext> T</mtext><mo>≈</mo><mn>63</mn><mtext> μT</mtext></mrow></mtd></mtr></mtable>\"]",
+        "reason": "Semantisk MathML-radbrytning vid likhetstecken; identiska termer, värden och repetitionsfrågor."
+      },
+      {
+        "name": "practice.js",
+        "before": "[\"B≈(4π·10⁻⁷)·300·0,80/0,30=1,005·10⁻³ T ≈1,0 mT\",\"<mi>B</mi><mo>≈</mo><mfrac><mrow><mo>(</mo><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>)</mo><mo>·</mo><mn>300</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>0,30</mn></mrow></mfrac><mo>=</mo><mn>1,005</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mtext> T</mtext><mo>≈</mo><mn>1,0</mn><mtext> mT</mtext>\"]",
+        "after": "[\"B≈(4π·10⁻⁷)·300·0,80/0,30=1,005·10⁻³ T ≈1,0 mT\",\"<mtable columnalign=\\\"left\\\" rowspacing=\\\"0.35em\\\"><mtr><mtd><mrow><mi>B</mi><mo>≈</mo><mfrac><mrow><mo>(</mo><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>)</mo><mo>·</mo><mn>300</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>0,30</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>1,005</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mtext> T</mtext><mo>≈</mo><mn>1,0</mn><mtext> mT</mtext></mrow></mtd></mtr></mtable>\"]",
+        "reason": "Semantisk MathML-radbrytning vid likhetstecken; identiska termer, värden och repetitionsfrågor."
+      }
     ]
   }
 ]

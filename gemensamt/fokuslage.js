@@ -479,7 +479,7 @@
     });
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected','data-mode']});
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
-    window.addEventListener('resize',()=>requestAnimationFrame(dockHandle));
+    window.addEventListener('resize',()=>{if(fy2outer){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
     updateControls();refresh(false);
     function stripExport(copy){
       copy.querySelector('#pf-ui')?.remove();
