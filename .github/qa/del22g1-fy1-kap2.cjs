@@ -9,7 +9,8 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap2"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
 async function exactSource(){for(const f of ledger){
  assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap2"','').replace(addon,''),git('show',baseline+':'+f.path),f.path);
- for(const path of [f.script,f.path.replace('index.html','lararstod.html')])assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);
+ assert.equal(await fs.readFile(f.script,'utf8'),git('show',baseline+':'+f.script),f.script);
+ const teacher=f.path.replace('index.html','lararstod.html');assert.equal(git('ls-tree','--name-only',baseline,teacher).trim(),'');await assert.rejects(fs.access(teacher),{code:'ENOENT'});
 }for(const path of ['fy1/gemensamt/app.js','fy1/gemensamt/lektion.css','fy1/kapitel-2/lektion.js','fy1/kapitel-2/lektion.css','fy1/kapitel-2/si-systemet/si-systemet.css','gemensamt/fokuslage.css'])assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');
@@ -74,7 +75,7 @@ for(const mode of ['class','repeat']){
    if(id==='#precision-ruler'){for(const v of ['coarse','fine']){await input('#precision-scale',v);await both('#precision-check');await focused(model.locator('output'),name+' ruler '+v);await check(name+' ruler-'+v);}}
    if(id==='#instrument-choice'){for(const [q,tool] of [['length','ruler'],['time','watch'],['mass','scale'],['temperature','thermometer']]){await input('#instrument-quantity',q);await input('#instrument-tool',tool);await both(id+' button');assert.match(await model.locator('output').innerText(),/^Rätt/);await focused(model.locator('output'),name+' instrument '+q);await check(name+' instrument-'+q);}}
   }
-  await both('#reset');await panel(p,'pf-toggle');await compare(p,a,name+' reset off');visits++;
+  await both('#reset');await panel(p,'pf-toggle');await compare(p,a,name+' reset off');if(mode==='class'){await both('#teacher-toggle');await compare(p,a,name+' teacher notes');await both('#teacher-toggle');await compare(p,a,name+' teacher notes hidden');}visits++;
  }
 }
 assert.deepEqual(errors,[]);results.push({slug,visits,steps,raw,pass:true});console.log('PASS',slug,visits,steps);

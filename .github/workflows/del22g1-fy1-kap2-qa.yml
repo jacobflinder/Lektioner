@@ -44,7 +44,7 @@ jobs:
         run: |
           for i in {1..30}; do
             ok=1
-            for file in fy1/kapitel-2/si-systemet/index.html fy1/kapitel-2/si-systemet/si-systemet.js fy1/kapitel-2/si-systemet/lararstod.html fy1/kapitel-2/densitet/index.html fy1/kapitel-2/densitet/densitet.js fy1/kapitel-2/densitet/lararstod.html fy1/kapitel-2/matnoggrannhet/index.html fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js fy1/kapitel-2/matnoggrannhet/lararstod.html fy1/kapitel-2/storheter-och-enheter/index.html fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js fy1/kapitel-2/storheter-och-enheter/lararstod.html fy1/gemensamt/app.js fy1/gemensamt/lektion.css fy1/kapitel-2/lektion.js fy1/kapitel-2/lektion.css fy1/kapitel-2/si-systemet/si-systemet.css gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+            for file in fy1/kapitel-2/si-systemet/index.html fy1/kapitel-2/si-systemet/si-systemet.js fy1/kapitel-2/densitet/index.html fy1/kapitel-2/densitet/densitet.js fy1/kapitel-2/matnoggrannhet/index.html fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js fy1/kapitel-2/storheter-och-enheter/index.html fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js fy1/gemensamt/app.js fy1/gemensamt/lektion.css fy1/kapitel-2/lektion.js fy1/kapitel-2/lektion.css fy1/kapitel-2/si-systemet/si-systemet.css gemensamt/fokuslage.js gemensamt/fokuslage.css; do
               curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
             done
             if [ "$ok" = 1 ]; then exit 0; fi
