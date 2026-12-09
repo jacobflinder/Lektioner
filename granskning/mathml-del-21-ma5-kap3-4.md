@@ -29,3 +29,8 @@ Ytterligare 38 källuttryck konverterade, bland annat produktnotation, trigonome
 
 ## Språklig slutkontroll
 Åtta förekomster av det svenska pronomenet du återställda till vanlig text i substitution. Fem matematiska förekomster av differentialen du behålls som MathML, samt de sammansatta differentialuttrycken. Ingen ändring av text eller lösningsmetod. Netto 73 statiska konverteringar i del 21.
+
+
+## Samordnad slutkontroll 2026-12-09
+
+Den tidigare head `59e03ebb2d1ebad4c127615033f0defb7afe65d3` är verifierad mot faktiska Actions-jobb: 8/8 PASS i 48186927182 (Chromium/WebKit i 390/768/1280/1920), samt befintliga Ma5-regressioner. 10 lektionssidor, 94 bilder, 73 statiska källnotationer efter språklig slutkontroll. Integrerar därefter del 20 med del 19:s riktade fokusfix och förstärkta regression. Alla del 21:s lektionsfiler, grafberäkningar, modelladapter och källjournal bevaras byteidentiskt. Ny integrerad QA krävs före publicering. Del 22 orörd.

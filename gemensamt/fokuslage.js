@@ -32,7 +32,7 @@
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
   const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
-  const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':ma4chapter1?'.feedback,.practice-status':'.feedback';
+  const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
@@ -241,7 +241,7 @@
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if(((chapter3||ma4chapter1||ma5later)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
+        if(((chapter3||ma4chapter1||ma5chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);

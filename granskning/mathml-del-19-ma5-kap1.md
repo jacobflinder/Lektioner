@@ -45,3 +45,8 @@ Del 18:s två senare, avgränsade CSS-rättningar och dess journal är integrera
 
 ## Integrering av de senaste avgränsade Ma4-rättningarna
 4ba6287 har 8/8 före/efter-jobb 48153511109 och samtliga push/PR-regressioner gröna. De fem senare Ma4-filerna från 7bd18c5 integreras byteidentiskt, utan överlapp mot Ma5-ändringarna. Alla Ma5-elevfiler, fokusmotor och testsele är oförändrade. Ingen del 19-publicering före del 18. Ny integrerad kontroll krävs.
+
+
+## Verifiering och riktad fokusåtgärd 2026-12-09
+
+Del 18:s faktiska publicerade webbplats verifierad i 48172586490. Del 19:s samordnade head `c42aa9b2b0667cb2cff32f08b42cf3f9a05b40eb` har 8/8 PASS i 48171975839; diff mot main omfattar endast del 19 och dess gemensamma fokusintegration. Chromium 390-artefakt 16222367908 har inspekterats via mobilöversikter i klassrumsvy för alla 90 bilder. Ny konkret brist i fokusmotorn identifierad vid kodgranskning: Ma5 kapitel 1:s redan synliga `.practice-status` följdes inte vid ändrad återkoppling. Efter manuell nedtoning av föregående svar kunde nästa ändrade svar förbli nedtonat. Inkluderar Ma5 kapitel 1 i befintlig återkopplingsdetektor; ingen ändrad elevmatematik, svarstext, lektionsfil eller modell. Regression provar fel → manuellt nedtonad återkoppling → rätt → manuellt nedtonad återkoppling → fel, i mus- och touchkonfigurationer. Ny matris krävs. Full visuell inspektion av alla återkopplingslägen och storlekar återstår; originalunderlag för mängdläran har ännu inte återfunnits och binomialsatsens äldre Fredagssmys-punkt är inte verifierad. Del 22 orörd.
