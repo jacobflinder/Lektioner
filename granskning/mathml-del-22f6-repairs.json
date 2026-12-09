@@ -13,5 +13,12 @@
     "path": "fy2/kapitel-3/magnetism/logic.js",
     "before": "const clone=document.documentElement.cloneNode(true);",
     "after": "const clone=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(clone);"
+  },
+  {
+    "path": "fy2/kapitel-3/magnetism/index.html",
+    "before": "x=\"9\" y=\"165\" width=\"90\" height=\"25\" transform=\"rotate(-90 9 182)\"",
+    "after": "x=\"12\" y=\"160\" width=\"94\" height=\"25\"",
+    "renderBaseline": true,
+    "reason": "Måttetiketten 4,0 cm låg delvis utanför SVG. Flyttad till vänster om samma rektangel, utan ändrat mått eller geometri."
   }
 ]
