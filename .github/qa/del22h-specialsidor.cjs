@@ -58,6 +58,7 @@ for(const mode of f.kind==='combo'?['elev','klassrum']:['normal']){
   const setInput=async(sel,v,i=0)=>{for(const q of [p,a])await q.locator(sel).nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);await Promise.all([pause(p),pause(a)]);steps++};
   if(f.kind==='combo'){
    assert.deepEqual(await p.locator('.slide:visible .chair td').evaluateAll(es=>es.filter(e=>e.textContent.trim()&&!e.querySelector('math')).map(e=>e.textContent)),[],name+' all division cells semantic');
+   assert.deepEqual(await p.locator('.slide:visible .choice').evaluateAll(es=>es.filter(e=>!e.querySelector('math')&&/[π=⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.textContent)).map(e=>e.textContent)),[],name+' mathematical answer buttons semantic');
    if(await p.locator('#gap-x').isVisible()){const range=await p.locator('#gap-x').evaluate(e=>[e.min,e.max,e.value]);for(const v of [...new Set(range)]){await setInput('#gap-x',v);await check(name+' gap '+v)}}
   }
   if(f.kind==='tone'){

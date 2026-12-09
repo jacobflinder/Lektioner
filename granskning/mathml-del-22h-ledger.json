@@ -45,6 +45,181 @@
       {
         "before": "<table class=\"chair\" aria-label=\"Liggande stolen, hela produkter subtraheras\"><colgroup><col style=\"width:7%\"><col style=\"width:23%\"><col style=\"width:23%\"><col style=\"width:23%\"><col style=\"width:24%\"></colgroup><thead><tr><th colspan=\"5\" class=\"quotient\"><div class=\"combo-math\" data-formula=\"x + 2\">x + 2</div></th></tr></thead><tbody><tr class=\"dividend\"><td></td><td>x²</td><td>+3x</td><td>+4</td><td class=\"divisor\"><div class=\"combo-math\" data-formula=\"x + 1\">x + 1</div></td></tr><tr class=\"subtraction\"><td>−</td><td>(x²</td><td>+x)</td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td>2x</td><td>+4</td><td></td></tr><tr class=\"subtraction\"><td></td><td>−</td><td>(2x</td><td>+2)</td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td>2</td><td></td></tr></tbody></table>",
         "after": "<table class=\"chair\" aria-label=\"Liggande stolen, hela produkter subtraheras\"><colgroup><col style=\"width:7%\"><col style=\"width:23%\"><col style=\"width:23%\"><col style=\"width:23%\"><col style=\"width:24%\"></colgroup><thead><tr><th colspan=\"5\" class=\"quotient\"><div class=\"combo-math\" data-formula=\"x + 2\">x + 2</div></th></tr></thead><tbody><tr class=\"dividend\"><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>3</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>4</mn></mrow></math></td><td class=\"divisor\"><div class=\"combo-math\" data-formula=\"x + 1\">x + 1</div></td></tr><tr class=\"subtraction\"><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math></td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>2</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>4</mn></mrow></math></td><td></td></tr><tr class=\"subtraction\"><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></math></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>2</mn></mrow></math></td><td></td></tr></tbody></table>"
+      },
+      {
+        "before": "<table class=\"chair cubic-chair\"><thead><tr><th colspan=\"6\" class=\"quotient\"><div class=\"combo-math\" data-formula=\"x²+x−6\">x²+x−6</div></th></tr></thead><tbody><tr><td></td><td>x³</td><td>+0x²</td><td>−7x</td><td>+6</td><td class=\"divisor\">x−1</td></tr><tr class=\"subtraction\"><td>−</td><td>(x³</td><td>−x²)</td><td></td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td>x²</td><td>−7x</td><td>+6</td><td></td></tr><tr class=\"subtraction\"><td></td><td>−</td><td>(x²</td><td>−x)</td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td>−6x</td><td>+6</td><td></td></tr><tr class=\"subtraction\"><td></td><td></td><td>−</td><td>(−6x</td><td>+6)</td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td></td><td>0</td><td></td></tr></tbody></table>",
+        "after": "<table class=\"chair cubic-chair\"><thead><tr><th colspan=\"6\" class=\"quotient\"><div class=\"combo-math\" data-formula=\"x²+x−6\">x²+x−6</div></th></tr></thead><tbody><tr><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>0</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mn>7</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>6</mn></mrow></math></td><td class=\"divisor\">x−1</td></tr><tr class=\"subtraction\"><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow></math></td><td></td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mn>7</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>6</mn></mrow></math></td><td></td></tr><tr class=\"subtraction\"><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math></td><td></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mn>6</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>6</mn></mrow></math></td><td></td></tr><tr class=\"subtraction\"><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>6</mn><mi>x</mi></mrow></math></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>+</mo><mn>6</mn><mo stretchy=\"false\">)</mo></mrow></math></td><td></td></tr><tr class=\"remainder\"><td></td><td></td><td></td><td></td><td><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>0</mn></mrow></math></td><td></td></tr></tbody></table>",
+        "reason": "Third-degree long division: preserve all terms, signs and cell boundaries; use semantic MathML."
+      },
+      {
+        "before": "Som i asymptotlektionen söker vi en linje y=kx+m så att skillnaden i y-led går mot noll. Vi känner nu också till polynomdivision:",
+        "after": "Som i asymptotlektionen söker vi en linje <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math> så att skillnaden i y-led går mot noll. Vi känner nu också till polynomdivision:",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Här betecknar k(x) kvotpolynomet. Dividera med liggande stolen. Välj kvotterm, multiplicera hela divisorn och subtrahera hela produkten.",
+        "after": "Här betecknar <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>k</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math> kvotpolynomet. Dividera med liggande stolen. Välj kvotterm, multiplicera hela divisorn och subtrahera hela produkten.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Utan polynomdivision kan man söka samma linje genom att skriva täljaren som (x+1)(2x+1)+3. Divisionen ger en systematisk väg dit. Eftersom täljaren är skild från noll vid x=−1 är x=−1 även en lodrät asymptot.",
+        "after": "Utan polynomdivision kan man söka samma linje genom att skriva täljaren som <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mn>3</mn></mrow></math>. Divisionen ger en systematisk väg dit. Eftersom täljaren är skild från noll vid <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> är <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> även en lodrät asymptot.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Bestäm den sneda asymptoten till (x²+x−6)/(x−1).",
+        "after": "Bestäm den sneda asymptoten till <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Beräkna integralen av (x²+2x+2)/(x+1) från 0 till 1.",
+        "after": "Beräkna integralen av <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math> från 0 till 1.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Faktorsatsen ger faktorn x−1. Liggande stolen, med den saknade x²-termen i sin egen gradkolumn, ger kvoten x²+x−6 och rest noll.",
+        "after": "Faktorsatsen ger faktorn <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>. Liggande stolen, med den saknade <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>-termen i sin egen gradkolumn, ger kvoten <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math> och rest noll.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Vilka är x-koordinaterna för de stationära punkterna till g(x)=x⁴−6x²+8x?",
+        "after": "Vilka är x-koordinaterna för de stationära punkterna till <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi></mrow></math>?",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Polynomdivision med x−1 ger x²+x−2, rest 0. Vid x=−2 byter g′ tecken från minus till plus. Vid x=1 byter g′ inte tecken. Där finns en terrasspunkt.",
+        "after": "Polynomdivision med <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math> ger <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math>, rest 0. Vid <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math> byter <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>g</mi><mo>′</mo></msup></mrow></math> tecken från minus till plus. Vid <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math> byter <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>g</mi><mo>′</mo></msup></mrow></math> inte tecken. Där finns en terrasspunkt.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Beräkna integralen av cos²x från 0 till π/2.",
+        "after": "Beräkna integralen av <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi mathvariant=\"normal\">cos</mi><mn>2</mn></msup><mi>x</mi></mrow></math> från 0 till <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "En tank innehåller 10 liter från början. Flödet Q′(t) mäts i liter/minut. Undersök 0≤t≤5. När är volymen störst? När ökar den snabbast? Hur mycket har volymen ändrats mellan t=0 och t=4?",
+        "after": "En tank innehåller 10 liter från början. Flödet <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></math> mäts i liter/minut. Undersök <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>. När är volymen störst? När ökar den snabbast? Hur mycket har volymen ändrats mellan <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math> och <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow></math>?",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Största volym: lös Q′(t)=0 och jämför ändpunkterna.",
+        "after": "Största volym: lös <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>Q</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></math> och jämför ändpunkterna.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Sätt c₁=cos α, s₁=sin α, c₂=cos β och s₂=sin β. Utveckla produkten enligt genomgången.",
+        "after": "Sätt <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mi>α</mi></mrow></math>, <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>α</mi></mrow></math>, <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mi>β</mi></mrow></math> och <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>s</mi><mn>2</mn></msub><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>β</mi></mrow></math>. Utveckla produkten enligt genomgången.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Absolutbeloppen ger dessutom faktorn r₁r₂. I exemplet:",
+        "after": "Absolutbeloppen ger dessutom faktorn <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mrow></math>. I exemplet:",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Vilken produkt får du om absolutbeloppen är 3 och 4 samt argumenten 120° och 60°?",
+        "after": "Vilken produkt får du om absolutbeloppen är 3 och 4 samt argumenten <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>120</mn><mo>°</mo></mrow></math> och <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>60</mn><mo>°</mo></mrow></math>?",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "k är heltal. Välj k=0,1,2,3; därefter upprepas riktningarna.",
+        "after": "k är heltal. Välj <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow></math>; därefter upprepas riktningarna.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Vilket vinkelavstånd finns mellan rötterna till z³=−8?",
+        "after": "Vilket vinkelavstånd finns mellan rötterna till <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msup><mi>z</mi><mn>3</mn></msup><mo>=</mo><mo>−</mo><mn>8</mn></mrow></math>?",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Området under y=sin x från x=0 till x=π roteras kring x-axeln. Bestäm volymen exakt.",
+        "after": "Området under <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math> från <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> till <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo><mi>π</mi></mrow></math> roteras kring x-axeln. Bestäm volymen exakt.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Varje tvärsnitt är en cirkel. Radien r=sin x är icke-negativ på intervallet.",
+        "after": "Varje tvärsnitt är en cirkel. Radien <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>r</mi><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math> är icke-negativ på intervallet.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Volymen är π²/2 volymenheter.",
+        "after": "Volymen är <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> volymenheter.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "Blå: f(x). Orange: sned asymptot. Grön: skillnaden i y-led.",
+        "after": "Blå: <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math>. Orange: sned asymptot. Grön: skillnaden i y-led.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "De fyra rötterna ligger på samma cirkel med 90° mellan riktningarna.",
+        "after": "De fyra rötterna ligger på samma cirkel med <math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>90</mn><mo>°</mo></mrow></math> mellan riktningarna.",
+        "reason": "Convert only existing mathematical fragments in prose/figcaption; preserve wording and values."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kontrollera kvotens konstanta term.\">y=x−1</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kontrollera kvotens konstanta term.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Resttermen går mot noll.\">y=x+2</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Resttermen går mot noll.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"−4 är resten, inte en linje som grafen närmar sig.\">y=−4</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"−4 är resten, inte en linje som grafen närmar sig.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kontrollera integralen av x.\">1+ln 2</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kontrollera integralen av x.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>1</mn><mo>+</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Kvoten är x+1 och resten är 1.\">3/2+ln 2</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Kvoten är x+1 och resten är 1.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"Resttermen ger också en integral.\">3/2</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"Resttermen ger också en integral.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kom ihåg faktorn 1/2.\">π/2</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Kom ihåg faktorn 1/2.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Sinustermen är noll vid båda gränserna.\">π/4</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Sinustermen är noll vid båda gränserna.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Argumentet blir 180°, inte 90°.\">12i</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Argumentet blir 180°, inte 90°.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>12</mn><mi>i</mi></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Produkten ligger på negativa realaxeln.\">−12</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. Produkten ligger på negativa realaxeln.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mn>12</mn></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Tre lika delar av ett helt varv krävs.\">π/3</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"0\" data-correct=\"false\" data-feedback=\"Tre lika delar av ett helt varv krävs.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. 2π divideras med 3.\">2π/3</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"1\" data-correct=\"true\" data-feedback=\"Rätt. 2π divideras med 3.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"2π ger samma riktning.\">2π</button>",
+        "after": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"2π ger samma riktning.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>2</mn><mi>π</mi></mrow></math></button>",
+        "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
       }
     ]
   }
