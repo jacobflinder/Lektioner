@@ -30,10 +30,12 @@
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
   const fy2diff=root.dataset.focusPedagogical==='fy2-kap4-diffraktion';
-  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff;
+  const fy2em=root.dataset.focusPedagogical==='fy2-kap4-em';
+  const fy2interference=root.dataset.focusPedagogical==='fy2-kap4-interferens';
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
-  const lessonReveal=fy2shared?reveal+',.reveal:not(button)':chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
+  const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
@@ -341,6 +343,22 @@
       setBlock(block,!active.has(block));
       lastTouch={block,time:performance.now()};
     },{passive:true});
+    if(fy2em||fy2interference)document.addEventListener('click',e=>{
+      const b=e.target instanceof Element?e.target.closest('button.investigate,button.reveal,#showSim'):null;
+      if(!b||!state.enabled||!current?.contains(b))return;
+      const slide=current;
+      requestAnimationFrame(()=>{
+        if(!state.enabled||current!==slide)return;
+        refresh();
+        const activate=target=>{if(!target)return;for(const block of blocks)if(block===target||block.contains(target)||target.contains(block))setBlock(block,true)};
+        if(fy2em&&b.matches('.investigate')&&b.getAttribute('aria-pressed')==='true'){
+          const id=b.dataset.sim;activate(get({distance:'sphere',medium:'mediumWave',pol:'polAxis'}[id])?.ownerSVGElement);
+          activate(get({distance:'intensityResults',medium:'mediumResults',pol:'polResults'}[id]));
+        }
+        if(fy2em&&b.matches('.reveal')&&b.getAttribute('aria-expanded')==='true'&&get('crossAfter')?.getAttribute('visibility')==='visible'&&slide.contains(get('crossAfter')))activate(get('crossAfter').ownerSVGElement);
+        if(fy2interference&&b.id==='showSim'&&!get('simFigure').hidden)activate(get('simFigure'));
+      });
+    },true);
     if(fy2diff)document.addEventListener('click',e=>{
       if(!state.enabled||!(e.target instanceof Element)||!e.target.closest('#mark-min'))return;
       // The original simulation changes the graph and its live result in the same click.
