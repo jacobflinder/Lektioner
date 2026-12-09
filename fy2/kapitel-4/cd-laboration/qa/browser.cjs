@@ -12,7 +12,7 @@ const fs=require('fs');
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(url);
     if(await page.locator('.slide').count()!==7)throw Error('Fel antal bilder');
-    if(!await page.locator('link[rel=stylesheet]').evaluate(el=>el.sheet))throw Error('Stilmall saknas');
+    if(!await page.locator('link[rel=stylesheet][href*="_shared/lesson.css"]').evaluate(el=>el.sheet))throw Error('Stilmall saknas');
     if(await page.locator('.slide.active').count()!==1)throw Error('Navigering saknas');
     for(let i=0;i<7;i++){
       if(i>0)await page.locator('#next').click();

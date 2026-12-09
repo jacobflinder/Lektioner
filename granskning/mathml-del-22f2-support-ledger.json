@@ -1,0 +1,37 @@
+[
+  {
+    "path": "fy2/kapitel-4/cd-laboration/index.html",
+    "model": "cd-laboration",
+    "slides": 7,
+    "math": 30,
+    "reveals": 2
+  },
+  {
+    "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
+    "model": "raknestuga-v7-v8",
+    "slides": 5,
+    "math": 0,
+    "reveals": 0
+  },
+  {
+    "path": "fy2/kapitel-4/veckokoll-vagegenskaper/index.html",
+    "model": "veckokoll-vagegenskaper",
+    "slides": 5,
+    "math": 0,
+    "reveals": 0
+  },
+  {
+    "path": "fy2/kapitel-4/veckokoll-fotoeffekt/index.html",
+    "model": "veckokoll-fotoeffekt",
+    "slides": 5,
+    "math": 10,
+    "reveals": 0
+  },
+  {
+    "path": "fy2/kapitel-4/andra-chansen-em-vagor/index.html",
+    "model": "andra-chansen-em-vagor",
+    "slides": 5,
+    "math": 0,
+    "reveals": 0
+  }
+]

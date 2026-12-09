@@ -10,7 +10,7 @@ const lessons=['raknestuga-v7-v8','veckokoll-vagegenskaper','andra-chansen-em-va
   for(const [w,h] of [[390,844],[768,1024],[1280,800],[1920,1080]]){
    const page=await browser.newPage({viewport:{width:w,height:h}});const errors=[];
    page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+file);
-   if(!await page.locator('link[rel=stylesheet]').evaluate(el=>!!el.sheet))throw Error(`${slug}: stilmall saknas`);
+   if(!await page.locator('link[rel=stylesheet][href*="_shared/lesson.css"]').evaluate(el=>!!el.sheet))throw Error(`${slug}: stilmall saknas`);
    const slides=await page.locator('.slide').count();if(slides!==5)throw Error(`${slug}: ${slides} bilder`);
    for(let i=0;i<slides;i++){
     if(i>0)await page.locator('#next').click();
