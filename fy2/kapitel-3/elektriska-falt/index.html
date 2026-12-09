@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="fy2-kap3-efield">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><title>Elektriska fält – Fysik 2 • interaktiv lektion</title>
@@ -92,7 +92,7 @@ body[data-mode="klassrum"] .app-footer{position:sticky;bottom:0;z-index:25;backg
 @media(min-width:1050px){.slide[data-title="Pröva själv · boken och Socrative"] .visual-solution svg{max-height:185px}}
 @media(max-width:600px){.visual-solution{padding:6px}.visual-solution figcaption{font-size:14px}.visual-solution svg{max-height:225px}}
 </style>
-</head>
+<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script></head>
 <body data-mode="klassrum">
 <script id="lesson-data" type="application/json">{"bookTasks":"301–309","todayReading":"126–131","nextReading":"144–148","nextTopic":"magnetism, magnetiskt flöde och flödestäthet","socrative":"Fy2 301. Elektriska fält","socrativeCode":"SOC-37286742"}</script>
 <script>if(new URLSearchParams(location.search).get('larare')==='1')document.body.classList.add('teacher-ui');</script>
@@ -172,7 +172,7 @@ body[data-mode="klassrum"] .app-footer{position:sticky;bottom:0;z-index:25;backg
 <script>
 (() => { 'use strict';
 const slides=[...document.querySelectorAll('.slide')];
-const initialSource='<!doctype html>\n'+document.documentElement.outerHTML;
+const offlineRoot=document.documentElement.cloneNode(true);offlineRoot.removeAttribute('data-focus-pedagogical');offlineRoot.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());const initialSource='<!doctype html>\n'+offlineRoot.outerHTML;
 const cfg=JSON.parse(document.querySelector('#lesson-data').textContent);
 let index=0, mode='klassrum', rev=slides.map(()=>0), showAllMath=false, particle='e',pointSign='+', choices={u:null,v:null};
 const $=id=>document.getElementById(id), fmt=(x,n=2)=>Number(x).toLocaleString('sv-SE',{minimumFractionDigits:n,maximumFractionDigits:n});

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "const initialSource='<!doctype html>\\n'+document.documentElement.outerHTML;",
+    "after": "const offlineRoot=document.documentElement.cloneNode(true);offlineRoot.removeAttribute('data-focus-pedagogical');offlineRoot.querySelectorAll('[data-focus-asset]').forEach(e=>e.remove());const initialSource='<!doctype html>\\n'+offlineRoot.outerHTML;"
+  },
+  {
+    "path": "fy2/kapitel-3/raknestuga/index.html",
+    "before": "let copy=document.documentElement.cloneNode(true);",
+    "after": "let copy=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(copy);"
+  },
+  {
+    "path": "fy2/kapitel-3/magnetism/logic.js",
+    "before": "const clone=document.documentElement.cloneNode(true);",
+    "after": "const clone=document.documentElement.cloneNode(true);window.PedagogicalFocus?.stripExport(clone);"
+  }
+]

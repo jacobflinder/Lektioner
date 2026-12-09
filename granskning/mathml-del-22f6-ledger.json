@@ -1,0 +1,20 @@
+[
+  {
+    "path": "fy2/kapitel-3/magnetism/index.html",
+    "model": "magnetism",
+    "mode": "fy2-kap3-magnetism",
+    "slides": 10
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "model": "elektriska-falt",
+    "mode": "fy2-kap3-efield",
+    "slides": 9
+  },
+  {
+    "path": "fy2/kapitel-3/raknestuga/index.html",
+    "model": "raknestuga",
+    "mode": "fy2-kap3-study",
+    "slides": 7
+  }
+]
