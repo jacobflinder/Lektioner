@@ -111,7 +111,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   await goto(9);
   check((await slide().innerText()).includes('0,24'),'rod result 0.24 V');
   const units=await slide().locator('math mspace').count();check(units>=3,'MathML spacing before units in separate results');check(await slide().locator('.ind-result-proof math').count()===3,'independent law, numerical substitution and final answer in separate blocks');
-  check((await slide().innerText()).includes('Wb/s'),'unit proof T m²/s = V');
+  const unitProof=await slide().locator('math').evaluateAll(es=>es.some(e=>{const fractions=[...e.querySelectorAll('mfrac')].map(f=>[...f.children].map(c=>c.textContent.replace(/\s/g,'')));return fractions.some(f=>f[0]==='T·m2'&&f[1]==='s')&&fractions.some(f=>f[0]==='Wb'&&f[1]==='s')&&[...e.querySelectorAll('msup')].some(p=>p.textContent==='m2')&&e.textContent.replace(/\s/g,'')==='T·m2s=Wbs=V'}));check(unitProof,'structured unit proof T m²/s = Wb/s = V');
   // 10 & 11 actual PhET demo, physical stationary zero, moving polarity reversal.
   await goto(10);check(await slide().locator('a[href="https://phet.colorado.edu/en/simulations/faradays-law"]').count()===1,'original PhET Faraday link kept');
   for(const word of ['stilla','långsamt','snabbare','dras ut'])check((await slide().innerText()).includes(word),'original PhET scenario '+word);

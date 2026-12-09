@@ -30,7 +30,9 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
         hidden:slides.length>1 && getComputedStyle(slides[1]).display==='none',
         counter:document.getElementById('counter')?.textContent,
         navigationOptions:document.querySelectorAll('#jump option').length,
-        externalAssets:document.querySelectorAll('script[src],link[rel="stylesheet"][href]').length,
+        externalAssets:[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].filter(e=>!e.matches('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]')).length,
+        focusAssets:document.querySelectorAll('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').length,
+        focusMode:document.documentElement.dataset.focusPedagogical==='fy2-kap3-bundled',
         warning:!!document.querySelector('#slides [role="alert"]')
        };
       });
@@ -40,7 +42,8 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
       check(state.counter==='1 / '+expected,label+' counter not initialized: '+state.counter);
       check(state.navigationOptions===expected,label+' jump selector has '+state.navigationOptions+' options, expected '+expected);
       check(!state.warning,label+' lesson start warning is visible');
-      check(state.externalAssets===0,label+' bundled page still relies on external scripts or CSS');
+      check(state.externalAssets===0,label+' bundled page relies on unapproved external scripts or CSS');
+      check(state.focusAssets===(state.focusMode?2:0),label+' exact opt-in focus asset count');
      }
      const next=page.locator('#next-slide, #next, #next-btn').last();
      check(await next.count()===1,label+' missing Next button');
