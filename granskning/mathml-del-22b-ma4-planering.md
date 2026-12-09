@@ -19,3 +19,6 @@ Chromium 390/768/1280/1920 godkända i körning 48246451567. WebKit flaggade tv�
 
 ### Visuell kontroll i WebKit
 Alla åtta jobb i 48247028930 godkända efter etikettbreddsrättningen; ordinarie repetitionsregression också godkänd. Den faktiska mobilbilden visade däremot att CSS-värdet `inline math` gav egna rader för inline-formler i WebKit. Rättat till `inline-block`, med explicit kontroll av både beräknat display-värde och radgeometrin i rotationsvolymens mening. Ny matris samt visuell kontroll krävs. Ingen ändring av ämnesinnehållet.
+
+## Slutstatus 2026-12-09
+Publicerad [#478](https://github.com/jacobflinder/Lektioner/pull/478), merge `6ffebe56704f8fc75f3095326647df364dd976bb`. Slutlig [matris](https://github.com/jacobflinder/Lektioner/actions/runs/48249063874) 8/8, 1296 före/efter-jämförelser; [repetition](https://github.com/jacobflinder/Lektioner/actions/runs/48249063942) grön; [exakt live](https://github.com/jacobflinder/Lektioner/actions/runs/48250726121) 8/8. Slutliga mobil- och desktopbilder i WebKit och Chromium kontrollerade. Orange radieetikett i rotationsbilden ligger nära den ursprungliga sneda linjen men är läsbar; ursprunglig geometri bevarad. Tidigare WebKit-avvikelse rättad. 334 inline-uttryck, 73 gradtal, en enhet, sju dynamiska formelrättningar, 331 etikettförekomster. Ingen ändring av metod/innehåll.

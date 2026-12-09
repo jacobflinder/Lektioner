@@ -1,3 +1,6 @@
 # Del 22D – Fy1 kursplanering
 
 Baslinje `e0f0012f24a0a75e522e792f5e723ac2062a974c`. 65 veckor, 106 planeringspass, 17 bedömningstillfällen och 19 befintliga repetitionskort. 63 unika lokala målfiler finns i Git-trädet (80 länkvarianter inklusive 17 bildankare). 19 matematiska uttryck inklusive index, kraftlagen, tyngdkraft, kraftmoment, tryck, variabler och enheter får native MathML. Oförändrade fysikaliska samband, värden, enheter, teckenkonventioner och metod; inte en ny originalgranskning. Exakta bedömningsankare läggs till utan ändring av datum, klockslag, lokaler eller uppgifter. Veckonavigering och utskrift följer Ma3c. Alla ursprungliga externa länkar bevaras; extern tjänst/inloggning provas inte av det lokala testet. Kvarstår full renderad jämförelse, länkprov, visuell kontroll och faktisk publicering.
+
+## Slutstatus 2026-12-09
+Publicerad [#480](https://github.com/jacobflinder/Lektioner/pull/480), merge `4f1aabd0fcd79bb75eabffaf8e830554b9440623`. [Matris](https://github.com/jacobflinder/Lektioner/actions/runs/48249779260) båda browserjobben med fyra bredder godkända; [exakt live](https://github.com/jacobflinder/Lektioner/actions/runs/48250979996) godkänd. Samtliga 19 kort visuellt inspekterade i mobilmontage; 106 pass, 17 bedömningstillfällen, 80 lokala länkvarianter bevarade. Tredjepartstjänster och fysisk Spotlight 2 inte provade.
