@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,10 @@
   <link rel="stylesheet" href="../analys.css">
   <script defer src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
   <script defer src="../analys.js"></script>
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <style>@media(max-width:600px){#regel .analys-math>math[data-del21-compact]{font-size:clamp(16px,4.4vw,18px)!important}}</style>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">Derivator och integraler</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -21,9 +25,9 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Partiell integration</h1>
-<p class="task">Vilka två termer får du när du deriverar produkten x cos x? Varför kan det vara användbart när du vill integrera en produkt?</p>
+<p class="task">Vilka två termer får du när du deriverar produkten <math data-del21-notation="" aria-label="x cos x" display="inline"><mrow><mi>x</mi><mi mathvariant="normal">cos</mi><mspace width=".12em"/><mi>x</mi></mrow></math>? Varför kan det vara användbart när du vill integrera en produkt?</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Derivatan är <math><mrow><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mi>x</mi><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math>. En av termerna kan lösas ut, vilket kopplar integralen av x sin x till en enklare integral.</p>
+<p>Derivatan är <math><mrow><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mi>x</mi><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math>. En av termerna kan lösas ut, vilket kopplar integralen av <math data-del21-notation="" aria-label="x sin x" display="inline"><mrow><mi>x</mi><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math> till en enklare integral.</p>
 </div></details>
 <h2>Mål</h2>
 <ol>
@@ -34,37 +38,37 @@
 </section>
 <section class="slide" id="regel" aria-labelledby="regel-title">
 <h1 id="regel-title" tabindex="-1">Produktregeln baklänges</h1>
-<p>Sätt <math><mrow><mi>F</mi><mo>′</mo><mo>=</mo><mi>f</mi></mrow></math>. Derivera Fg med produktregeln på papper och lös ut termen fg.</p>
+<p>Sätt <math><mrow><mi>F</mi><mo>′</mo><mo>=</mo><mi>f</mi></mrow></math>. Derivera <math data-del21-notation="" aria-label="Fg" display="inline"><mrow><mi>F</mi><mi>g</mi></mrow></math> med produktregeln på papper och lös ut termen <math data-del21-notation="" aria-label="fg" display="inline"><mrow><mi>f</mi><mi>g</mi></mrow></math>.</p>
 <div class="analys-math">
-<math display="block"><mrow><mo>(</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+<math display="block" data-del21-compact=""><mrow><mo>(</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 </div>
-<p>Integrera den omskrivna likheten. Formeln använder en primitiv funktion F till f och derivatan g′ till g.</p>
+<p>Integrera den omskrivna likheten. Formeln använder en primitiv funktion F till f och derivatan <math data-del21-notation="" aria-label="g′" display="inline"><mrow><mi>g</mi><mo>′</mo></mrow></math> till g.</p>
 <div class="analys-math">
 <math display="block"><mrow><mo>∫</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 </div>
-<p>Vid obestämda integraler skrivs konstanten + C i slutsvaret.</p>
+<p>Vid obestämda integraler skrivs konstanten <math data-del21-notation="" aria-label="+ C" display="inline"><mrow><mo>+</mo><mi>C</mi></mrow></math> i slutsvaret.</p>
 </section>
 <section class="slide" id="val" aria-labelledby="val-title">
 <h1 id="val-title" tabindex="-1">Välj g så att den nya integralen blir enklare</h1>
 <p>LIATE är en tumregel för att välja den faktor som ska deriveras. Leta efter den första funktionstypen i listan som förekommer i produkten.</p>
 <div class="analys-columns"><div><ol>
-<li>Logaritm, till exempel ln x.</li>
-<li>Invers trigonometrisk funktion, till exempel arctan x eller arcsin x.</li>
+<li>Logaritm, till exempel <math data-del21-notation="" aria-label="ln x" display="inline"><mrow><mi mathvariant="normal">ln</mi><mspace width=".12em"/><mi>x</mi></mrow></math>.</li>
+<li>Invers trigonometrisk funktion, till exempel <math data-del21-notation="" aria-label="arctan x" display="inline"><mrow><mi mathvariant="normal">arctan</mi><mspace width=".12em"/><mi>x</mi></mrow></math> eller <math data-del21-notation="" aria-label="arcsin x" display="inline"><mrow><mi mathvariant="normal">arcsin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>.</li>
 <li>Algebraisk funktion, till exempel ett polynom.</li>
-<li>Trigonometrisk funktion, till exempel sin x.</li>
+<li>Trigonometrisk funktion, till exempel <math data-del21-notation="" aria-label="sin x" display="inline"><mrow><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>.</li>
 <li>Exponentialfunktion, till exempel e upphöjt till x.</li>
-</ol></div><div><p><a href="https://youtu.be/-reFBJ4R9iA">I Integrate By Parts – musikvideo</a></p><p class="task">Vilken faktor väljer du som g i produkten x sin x? Motivera för en kamrat.</p><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
-<p>Polynomet x kommer före sin x. När x deriveras återstår den konstanta faktorn 1.</p>
+</ol></div><div><p><a href="https://youtu.be/-reFBJ4R9iA">I Integrate By Parts – musikvideo</a></p><p class="task">Vilken faktor väljer du som g i produkten <math data-del21-notation="" aria-label="x sin x" display="inline"><mrow><mi>x</mi><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>? Motivera för en kamrat.</p><details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<p>Polynomet x kommer före <math data-del21-notation="" aria-label="sin x" display="inline"><mrow><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>. När x deriveras återstår den konstanta faktorn 1.</p>
 </div></details></div></div>
 </section>
 <section class="slide" id="sinus" aria-labelledby="sinus-title">
 <h1 id="sinus-title" tabindex="-1">Exempel 1 – jämför två val</h1>
-<p class="task">Bestäm integralen av x sin x. Prova att förutse hur den nya integralen ändras för varje val av g.</p>
+<p class="task">Bestäm integralen av <math data-del21-notation="" aria-label="x sin x" display="inline"><mrow><mi>x</mi><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>. Prova att förutse hur den nya integralen ändras för varje val av g.</p>
 <div class="analys-math">
 <math display="block"><mrow><mo>∫</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 </div>
-<div class="analys-columns"><div><details class="answer"><summary>Pröva g(x) = sin x</summary><div class="answer-body">
+<div class="analys-columns"><div><details class="answer"><summary>Pröva <math data-del21-notation="" aria-label="g(x) = sin x" display="inline"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math></summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>
 <math display="block"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
@@ -73,7 +77,7 @@
 <math display="block"><mrow><mo>∫</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>−</mo><mo>∫</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 </div><p>Polynomgraden ökar i den nya integralen. Det här valet ger ett krångligare uttryck.</p>
-</div></details></div><div><details class="answer"><summary>Pröva g(x) = x</summary><div class="answer-body">
+</div></details></div><div><details class="answer"><summary>Pröva <math data-del21-notation="" aria-label="g(x) = x" display="inline"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math></summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>
@@ -96,7 +100,7 @@
 <math display="block"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
 <math display="block"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
 <math display="block"><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>
-</div><p>När ln x deriveras försvinner logaritmen i integralen. Förenkla <math><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> till <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>.</p></div><div><div class="analys-math">
+</div><p>När <math data-del21-notation="" aria-label="ln x" display="inline"><mrow><mi mathvariant="normal">ln</mi><mspace width=".12em"/><mi>x</mi></mrow></math> deriveras försvinner logaritmen i integralen. Förenkla <math><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> till <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>.</p></div><div><div class="analys-math">
 <math display="block"><mrow><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>
@@ -150,7 +154,7 @@
 <ol>
 <li>Välj vilken faktor som ska deriveras och vilken du ska integrera.</li>
 <li>Skriv <math><mrow><mi>F</mi><mi>g</mi><mo>−</mo><mo>∫</mo><mi>F</mi><mi>g</mi><mo>′</mo><mi>d</mi><mi>x</mi></mrow></math> och kontrollera om den nya integralen är enklare.</li>
-<li>Skriv + C i slutsvaret vid obestämd integral.</li>
+<li>Skriv <math data-del21-notation="" aria-label="+ C" display="inline"><mrow><mo>+</mo><mi>C</mi></mrow></math> i slutsvaret vid obestämd integral.</li>
 </ol>
 </div></details>
 <p><a href="../../planering/#v2027-16">Se datum för veckokollet i planeringen</a></p>
@@ -162,13 +166,13 @@
 <ol>
 <li>Vilken deriveringsregel ligger bakom partiell integration?</li>
 <li>Vilken faktor skulle du derivera i produkten <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">ln</mi><mi>x</mi></mrow></math>, och varför?</li>
-<li>Vilket blir tecknet framför sin x när du förenklar <math><mrow><mo>−</mo><mi>x</mi><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mo>∫</mo><mo>(</mo><mo>−</mo><mi mathvariant="normal">cos</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>? Vad behöver du lägga till efter integreringen?</li>
+<li>Vilket blir tecknet framför <math data-del21-notation="" aria-label="sin x" display="inline"><mrow><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math> när du förenklar <math><mrow><mo>−</mo><mi>x</mi><mi mathvariant="normal">cos</mi><mi>x</mi><mo>−</mo><mo>∫</mo><mo>(</mo><mo>−</mo><mi mathvariant="normal">cos</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>? Vad behöver du lägga till efter integreringen?</li>
 </ol>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Produktregeln.</li>
-<li>ln x. Derivatan <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> gör att logaritmen försvinner ur den nya integralen.</li>
-<li>Plus, eftersom du subtraherar −sin x. Lägg till integrationskonstanten C.</li>
+<li><math data-del21-notation="" aria-label="ln x" display="inline"><mrow><mi mathvariant="normal">ln</mi><mspace width=".12em"/><mi>x</mi></mrow></math>. Derivatan <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> gör att logaritmen försvinner ur den nya integralen.</li>
+<li>Plus, eftersom du subtraherar <math data-del21-notation="" aria-label="−sin x" display="inline"><mrow><mo>−</mo><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math>. Lägg till integrationskonstanten C.</li>
 </ol>
 </div></details>
 </section>

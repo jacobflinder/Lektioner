@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../analys.css">
   <script defer src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
   <script defer src="../analys.js"></script>
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">Derivator och integraler</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -70,17 +73,17 @@
 <section class="slide" id="regler" aria-labelledby="regler-title">
 <h1 id="regler-title" tabindex="-1">Derivator av grundfunktioner</h1>
 <div class="analys-columns"><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><msup><mi>x</mi><mrow><mi>k</mi></mrow></msup></mrow></math></td><td><math><mrow><mi>k</mi><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></td></tr><tr><td><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math></td><td><math><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></td></tr><tr><td><math><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></td><td><math><mrow><mi>k</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></td></tr><tr><td><math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math></td><td><math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mi>ln</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math></td></tr></tbody></table><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mo>−</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>tan</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math></td></tr></tbody></table></div>
-<p>Använd reglerna där uttrycken är definierade och deriverbara. För <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> krävs <math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>, för ln x krävs <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och för <math><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> krävs <math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. För allmän reell exponent k gäller potensregeln för <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Vinklar anges i radianer.</p>
+<p>Använd reglerna där uttrycken är definierade och deriverbara. För <math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> krävs <math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>, för <math data-del21-notation="" aria-label="ln x" display="inline"><mrow><mi mathvariant="normal">ln</mi><mspace width=".12em"/><mi>x</mi></mrow></math> krävs <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och för <math><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> krävs <math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. För allmän reell exponent k gäller potensregeln för <math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Vinklar anges i radianer.</p>
 </section>
 <section class="slide" id="kombinera" aria-labelledby="kombinera-title">
 <h1 id="kombinera-title" tabindex="-1">Summa, konstant faktor, produkt och kvot</h1>
 <div class="analys-columns"><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>k</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>k</mi><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr></tbody></table><table class="analys-table"><thead><tr><th scope="col">Funktion</th><th scope="col">Derivata</th></tr></thead><tbody><tr><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td></tr><tr><td><math><mrow><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math></td><td><math><mrow><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></td></tr></tbody></table></div>
-<p>Kvotregeln kräver g(x) ≠ 0.</p>
+<p>Kvotregeln kräver <math data-del21-notation="" aria-label="g(x) ≠ 0" display="inline"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></mrow></math>.</p>
 <p class="task">Välj regel och derivera <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">sin</mi><mi>x</mi></mrow></math> på papper.</p>
 <details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
 <div class="analys-math">
 <math display="block"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
-</div><p>Produktregeln ger en term där sin x deriveras och en där <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> deriveras.</p>
+</div><p>Produktregeln ger en term där <math data-del21-notation="" aria-label="sin x" display="inline"><mrow><mi mathvariant="normal">sin</mi><mspace width=".12em"/><mi>x</mi></mrow></math> deriveras och en där <math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> deriveras.</p>
 </div></details>
 </section>
 <section class="slide" id="andra" aria-labelledby="andra-title">

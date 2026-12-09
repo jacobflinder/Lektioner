@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-focus-pedagogical="ma5-kap3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../analys.css">
   <script defer src="../../../ma4/kapitel-1/trigonometri-och-trianglar/lesson.js"></script>
   <script defer src="../analys.js"></script>
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../../ma5/assets/model-math.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">Derivator och integraler</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -41,8 +44,8 @@
 </div>
 <dl class="analys-notes">
 <div><dt>1. Välj u</dt><dd>Identifiera den inre funktionen u(x).</dd></div>
-<div><dt>2. Skriv om differentialen</dt><dd><math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>. Ersätt hela faktorn u′(x)dx med du.</dd></div>
-<div><dt>3. Integrera i u</dt><dd>Använd u och du i hela integralen. Återgå till x i svaret vid obestämd integral.</dd></div>
+<div><dt>2. Skriv om differentialen</dt><dd><math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>. Ersätt hela faktorn <math data-del21-notation="" aria-label="u′(x)dx" display="inline"><mrow><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=".15em"/><mi>d</mi><mi>x</mi></mrow></math> med <math data-del21-notation="" aria-label="du" display="inline"><mrow><mspace width=".15em"/><mi>d</mi><mi>u</mi></mrow></math>.</dd></div>
+<div><dt>3. Integrera i u</dt><dd>Använd u och <math data-del21-notation="" aria-label="du" display="inline"><mrow><mspace width=".15em"/><mi>d</mi><mi>u</mi></mrow></math> i hela integralen. Återgå till x i svaret vid obestämd integral.</dd></div>
 </dl>
 </section>
 <section class="slide" id="exponent" aria-labelledby="exponent-title">
@@ -54,7 +57,7 @@
 <math display="block"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
 <math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>
 <math display="block"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>
-</div><p>Ersätt först exponenten med u. Faktorn 2x dx ersätts sedan av du.</p></div><div><div class="analys-math">
+</div><p>Ersätt först exponenten med u. Faktorn <math data-del21-notation="" aria-label="2x dx" display="inline"><mrow><mn>2</mn><mi>x</mi><mspace width=".15em"/><mi>d</mi><mi>x</mi></mrow></math> ersätts sedan av <math data-del21-notation="" aria-label="du" display="inline"><mrow><mspace width=".15em"/><mi>d</mi><mi>u</mi></mrow></math>.</p></div><div><div class="analys-math">
 <math display="block"><mrow><mo>∫</mo><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>·</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mi>d</mi><mi>u</mi></mrow></math>
 <math display="block"><mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>
@@ -125,7 +128,7 @@
 <math display="block"><mrow><mi>A</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>
 <math display="block"><mrow><msubsup><mrow><mo>[</mo><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>
-</div><p>Den primitiva funktionen är nu skriven i x. Därför använder vi x = 0 och x = 1.</p>
+</div><p>Den primitiva funktionen är nu skriven i x. Därför använder vi <math data-del21-notation="" aria-label="x = 0" display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> och <math data-del21-notation="" aria-label="x = 1" display="inline"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>.</p>
 </div></details>
 </section>
 <section class="slide" id="arbete" aria-labelledby="arbete-title">
@@ -138,7 +141,7 @@
 <details class="answer"><summary>Visa sammanfattningen</summary><div class="answer-body">
 <ol>
 <li>Hitta u och kontrollera att den inre derivatan passar som faktor.</li>
-<li>Skriv om hela integralen med u och du.</li>
+<li>Skriv om hela integralen med u och <math data-del21-notation="" aria-label="du" display="inline"><mrow><mspace width=".15em"/><mi>d</mi><mi>u</mi></mrow></math>.</li>
 <li>Vid obestämd integral, återgå till x. Vid bestämd integral, matcha gränserna med variabeln.</li>
 </ol>
 </div></details>
@@ -149,7 +152,7 @@
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
 <ol>
-<li>I produkten <math><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>, vad väljer du som u och vad blir du?</li>
+<li>I produkten <math><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>)</mo></mrow><mn>4</mn></msup></mrow></math>, vad väljer du som u och vad blir <math data-del21-notation="" aria-label="du" display="inline"><mrow><mspace width=".15em"/><mi>d</mi><mi>u</mi></mrow></math>?</li>
 <li>Bestäm en primitiv funktion till produkten och kontrollera den genom derivering.</li>
 <li>Om x går från 0 till 2 i samma integral, vilka blir gränserna i u?</li>
 </ol>

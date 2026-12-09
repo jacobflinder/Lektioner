@@ -53,7 +53,25 @@ function graphLabels(){
   fo.style.overflow='visible';fo.style.pointerEvents='none';
   const holder=document.createElementNS(HTML,'div');holder.style.cssText='display:flex;justify-content:center;align-items:center;width:100%;height:100%;overflow:visible;color:'+getComputedStyle(t).fill+';font-size:'+size+'px;line-height:1';
   const m=make(raw);m.style.cssText='font-size:'+size+'px;max-width:none;flex:none;margin:0';
-  holder.append(m);fo.append(holder);t.after(fo);t.setAttribute('data-ma5-svg-source','');t.setAttribute('aria-hidden','true');
+  holder.append(m);fo.append(holder);t.after(fo);
+  // Preserve the graph's original axis anchor even when WebKit's MathML font
+  // is wider than its SVG text font. Fit only the label, never the plot.
+  const svg=t.closest('svg'),vb=svg.viewBox.baseVal,ctm=t.getScreenCTM();
+  if(vb.width&&ctm){
+   const sx=Math.hypot(ctm.a,ctm.b),sy=Math.hypot(ctm.c,ctm.d);
+   const anchor=getComputedStyle(t).textAnchor,margin=1;
+   if(sx&&sy){
+    let r=m.getBoundingClientRect();
+    const right=b.x+b.width,left=b.x,center=b.x+b.width/2;
+    const available=anchor==='end'?right-vb.x-margin:anchor==='start'?vb.x+vb.width-left-margin:vb.width-2*margin;
+    if(available>0&&r.width/sx>available){m.style.fontSize=Math.max(8,size*available/(r.width/sx)*.98)+'px';r=m.getBoundingClientRect()}
+    const actual=r.width/sx;
+    const target=anchor==='end'?right-actual/2:anchor==='start'?left+actual/2:center;
+    const clamped=Math.max(vb.x+margin+actual/2,Math.min(vb.x+vb.width-margin-actual/2,target));
+    fo.setAttribute('x',String(clamped-w/2));
+   }
+  }
+  t.setAttribute('data-ma5-svg-source','');t.setAttribute('aria-hidden','true');
  }
 }
 function chapter34(){
