@@ -29,9 +29,9 @@ All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt ren
 | 16 | Ma4 | kapitel-2 | 12 | 12/12 publicerade och liveverifierade via #470, 96/96 före/efter- och fokusfall, 24/24 livekontroller; [deljournal](mathml-del-16-ma4-kap2.md) |
 | 17 | Ma4 | kapitel-3 | 7 | Arbetsgren #472: 7/7 integrerade, 70 bilder; QA och slutgranskning pågår |
 | 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |
-| 19 | Ma5 | kapitel-1 | 10 | Ej påbörjad rättning |
-| 20 | Ma5 | kapitel-2 | 13 | Ej påbörjad rättning |
-| 21 | Ma5 | kapitel-3–4 | 10 | Ej påbörjad rättning |
+| 19 | Ma5 | kapitel-1 | 10 | 10/10 publicerade #474; 90 bilder; 8/8 QA [48233730931](https://github.com/jacobflinder/Lektioner/actions/runs/48233730931); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
+| 20 | Ma5 | kapitel-2 | 13 | 13/13 publicerade #475; 118 bilder; 8/8 QA [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
+| 21 | Ma5 | kapitel-3–4 | 10 | 10/10 publicerade #476; 94 bilder; 8/8 QA [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | Ej påbörjad rättning |
 
 Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
@@ -131,3 +131,8 @@ PR #464 mergad och Pages verifierat enligt [fokusregistret](fokuslage-register.m
 
 ## Del 16 – efterkontroll stängd; del 17 påbörjad
 #471 mergad `d913b59844bae049e16e98f693a5aec9ab364758`. Samtliga fyra mergecommitkontroller gröna (48067257710, 48067258322, 48067257858 och [live 48067257683](https://github.com/jacobflinder/Lektioner/actions/runs/48067257683)). Live 24/24 för del 16, 537 filer totalt, 378 browserkontroller, 0 layoutvarningar. Del 17 #472 skapad som draft från exakt denna baslinje: sju integrallektioner, 70 bilder. Ingen publicering av del 17 innan samtliga egna granskningsgrindar passerat. Ingen ändring av publicerade totalsiffror.
+
+
+## Del 19–21 – slutpublicering 2026-12-09
+
+Del 19 `303df4133e0e1c469d02c4c107e69a2c3bd9c7d8`, del 20 `9100714ebfd9286f610d5eb68da2111c175b9666`, del 21 `8448301d05dbabd0b7a741735f421f1066515436`. Publiceringsordning bevarad; del 19 och 20:s livepiloter godkända före nästa merge. Del 21:s två sista QA-filer ändrar inte den redan godkända elevkoden. Gemensam [exakt HTTPS-kontroll](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) PASS: 52/52 filer, 33 lektionssidor samt 19 lokala beroenden. Ingen ny originalgranskning enligt lärarbeslut 2026-12-09; före/efter jämför befintliga webblektioner, metod och innehåll bevaras. Samtliga tre delmatriser 8/8. Del 22 fortsatt orörd. Fysisk Spotlight 2 och klassrumsprövning separat.

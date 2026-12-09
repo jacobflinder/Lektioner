@@ -34,3 +34,8 @@ Ytterligare 90 exakta källuttryck konverterade, bland annat mängder, logiska s
 ## Samordnad slutkontroll 2026-12-09
 
 Den tidigare head `d56b7770855faf79e7fe9186d060d17bdb5ce458` är nu verifierad mot faktiska Actions-jobb: 8/8 PASS i 48185429325 (Chromium/WebKit i 390/768/1280/1920), samt Ma5:s tidigare talteori-, mängdlära-, bevis-, talföljds- och pilotregressioner. 132 statiska källnotationer (42 + 90), 13 lektionssidor och 118 bilder. Tidigare dokumenterad mobilinspektion finns i PR #475. Integrerar därefter del 19:s riktade fokusfix och förstärkta regression utan att ersätta kapitel 2:s dynamiska modelladapter, lektionsfiler eller källjournal. Ny integrerad QA krävs före publicering. Del 22 orörd.
+
+
+## Slutpublicering 2026-12-09
+
+Lärarbeslut: original-PDF:er fanns lokalt vid skapandet; i denna avgränsade MathML- och fokusgranskning jämförs befintlig webblektion före/efter. Metod och innehåll får inte ändras. Ingen ny fullständig originalgranskning påstås. 13/13 lektionssidor och 118 bilder, 8/8 testmatris [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973), alla klassrumsmobilbilder inspekterade i översikt och riktade öppnade lösningar. PR #475 mergad i publiceringsordning, merge `9100714ebfd9286f610d5eb68da2111c175b9666`. Gemensam slutlig Pages-byteverifiering [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) PASS på `8448301d05dbabd0b7a741735f421f1066515436`: 52/52 filer, alla 33 Ma5-sidor och 19 lokala beroenden. Fysisk Spotlight 2 och klassrumsprövning separat; del 22 orörd.

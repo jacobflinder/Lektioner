@@ -34,3 +34,8 @@ Ytterligare 38 källuttryck konverterade, bland annat produktnotation, trigonome
 ## Samordnad slutkontroll 2026-12-09
 
 Den tidigare head `59e03ebb2d1ebad4c127615033f0defb7afe65d3` är verifierad mot faktiska Actions-jobb: 8/8 PASS i 48186927182 (Chromium/WebKit i 390/768/1280/1920), samt befintliga Ma5-regressioner. 10 lektionssidor, 94 bilder, 73 statiska källnotationer efter språklig slutkontroll. Integrerar därefter del 20 med del 19:s riktade fokusfix och förstärkta regression. Alla del 21:s lektionsfiler, grafberäkningar, modelladapter och källjournal bevaras byteidentiskt. Ny integrerad QA krävs före publicering. Del 22 orörd.
+
+
+## Slutpublicering 2026-12-09
+
+Lärarbeslut: original-PDF:er fanns lokalt vid skapandet; i denna avgränsade MathML- och fokusgranskning jämförs befintlig webblektion före/efter. Metod och innehåll får inte ändras. Ingen ny fullständig originalgranskning påstås. 10/10 lektionssidor och 94 bilder, 8/8 testmatris [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774), alla klassrumsmobilbilder inspekterade i översikt och riktade öppnade lösningar. PR #476 mergad i publiceringsordning, merge `8448301d05dbabd0b7a741735f421f1066515436`. Gemensam slutlig Pages-byteverifiering [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) PASS på `8448301d05dbabd0b7a741735f421f1066515436`: 52/52 filer, alla 33 Ma5-sidor och 19 lokala beroenden. Fysisk Spotlight 2 och klassrumsprövning separat; del 22 orörd.
