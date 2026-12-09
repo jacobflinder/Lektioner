@@ -528,6 +528,19 @@
     ]
   },
   {
+    "start": 322241,
+    "before": "a och b är reella. Imaginärdelen är b, inte bi. i-potenserna upprepas eftersom i⁴=1.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math> är reella. Imaginärdelen är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math>, inte <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"bi\"><mrow><mi>b</mi><mi>i</mi></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i\"><mrow><mi>i</mi></mrow></math>-potenserna upprepas eftersom <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i⁴=1\"><mrow><msup><mi>i</mi><mn>4</mn></msup><mo>=</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "a",
+      "b",
+      "b",
+      "bi",
+      "i",
+      "i⁴=1"
+    ]
+  },
+  {
     "start": 322805,
     "before": "Samla realdelar och i-termer; utveckla parenteser och använd i²=−1.",
     "after": "Samla realdelar och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i\"><mrow><mi>i</mi></mrow></math>-termer; utveckla parenteser och använd <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i²=−1\"><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.",
@@ -688,6 +701,174 @@
     ]
   },
   {
+    "start": 378394,
+    "before": "2x² − x − 3",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2x² − x − 3\"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>",
+    "expressions": [
+      "2x² − x − 3"
+    ]
+  },
+  {
+    "start": 378441,
+    "before": "2x³",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2x³\"><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></math>",
+    "expressions": [
+      "2x³"
+    ]
+  },
+  {
+    "start": 378453,
+    "before": "+3x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+3x²\"><mrow><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "+3x²"
+    ]
+  },
+  {
+    "start": 378466,
+    "before": "−5x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−5x\"><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−5x"
+    ]
+  },
+  {
+    "start": 378478,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378505,
+    "before": "x + 2",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x + 2\"><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>",
+    "expressions": [
+      "x + 2"
+    ]
+  },
+  {
+    "start": 378550,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378560,
+    "before": "(2x³",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(2x³\"><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></math>",
+    "expressions": [
+      "(2x³"
+    ]
+  },
+  {
+    "start": 378573,
+    "before": "+4x²)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+4x²)\"><mrow><mo>+</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow></math>",
+    "expressions": [
+      "+4x²)"
+    ]
+  },
+  {
+    "start": 378660,
+    "before": "−x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−x²\"><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "−x²"
+    ]
+  },
+  {
+    "start": 378672,
+    "before": "−5x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−5x\"><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−5x"
+    ]
+  },
+  {
+    "start": 378684,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378744,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378754,
+    "before": "(−x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−x²\"><mrow><mo>(</mo><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "(−x²"
+    ]
+  },
+  {
+    "start": 378767,
+    "before": "−2x)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−2x)\"><mrow><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math>",
+    "expressions": [
+      "−2x)"
+    ]
+  },
+  {
+    "start": 378853,
+    "before": "−3x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−3x\"><mrow><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−3x"
+    ]
+  },
+  {
+    "start": 378865,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378934,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378944,
+    "before": "(−3x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−3x\"><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "(−3x"
+    ]
+  },
+  {
+    "start": 378957,
+    "before": "−6)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−6)\"><mrow><mo>−</mo><mn>6</mn><mo>)</mo></mrow></math>",
+    "expressions": [
+      "−6)"
+    ]
+  },
+  {
+    "start": 379042,
+    "before": "12",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"12\"><mrow><mn>12</mn></mrow></math>",
+    "expressions": [
+      "12"
+    ]
+  },
+  {
     "start": 380223,
     "before": "Resten r är konstant vid division med x−a. Skriv polynomidentiteten, som gäller även när x=a.",
     "after": "Resten <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math> är konstant vid division med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x−a\"><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></math>. Skriv polynomidentiteten, som gäller även när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=a\"><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></math>.",
@@ -770,6 +951,70 @@
       "30°",
       "45°",
       "60°"
+    ]
+  },
+  {
+    "start": 423438,
+    "before": "sin v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin v\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "sin v"
+    ]
+  },
+  {
+    "start": 423464,
+    "before": "cos v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos v\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "cos v"
+    ]
+  },
+  {
+    "start": 423490,
+    "before": "tan v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"tan v\"><mrow><mi mathvariant=\"normal\">tan</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "tan v"
+    ]
+  },
+  {
+    "start": 423540,
+    "before": "0°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0°\"><mrow><mn>0</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "0°"
+    ]
+  },
+  {
+    "start": 423758,
+    "before": "30°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"30°\"><mrow><mn>30</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "30°"
+    ]
+  },
+  {
+    "start": 424160,
+    "before": "45°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"45°\"><mrow><mn>45</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "45°"
+    ]
+  },
+  {
+    "start": 424511,
+    "before": "60°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"60°\"><mrow><mn>60</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "60°"
+    ]
+  },
+  {
+    "start": 424862,
+    "before": "90°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"90°\"><mrow><mn>90</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "90°"
     ]
   },
   {
@@ -981,6 +1226,16 @@
     "after": "För det andra gränsvärdet förlänger vi med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1 + cos h\"><mrow><mn>1</mn><mo>+</mo><mi mathvariant=\"normal\">cos</mi><mi>h</mi></mrow></math> och använder trigonometriska ettan.",
     "expressions": [
       "1 + cos h"
+    ]
+  },
+  {
+    "start": 521025,
+    "before": " Sätt f(x) = cos x. Använd samma differenskvot och additionsformeln för cosinus. Här är x och h i radianer.",
+    "after": " Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x) = cos x\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mi>x</mi></mrow></math>. Använd samma differenskvot och additionsformeln för cosinus. Här är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> i radianer.",
+    "expressions": [
+      "f(x) = cos x",
+      "x",
+      "h"
     ]
   },
   {

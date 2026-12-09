@@ -4,3 +4,6 @@ Baslinje `adcf33f2fc9dac4b551ce01b3267c808dc075ce6`. Inledande statisk inventeri
 
 Ej träffade textnoder (ingen gissad ersättning):
 - Sätt f(x) = cos x. Använd samma differenskvot och additionsformeln för cosinus. Här är x och h i radianer.
+
+## Andra riktade rättningen
+Liggande stolens samtliga 22 synliga icke-tomma celler får native MathML utan att tabellceller, kolumner, operationer eller rader förändras. Vinkeltabellens rad- och kolumnrubriker konverteras. Två återstående prosastycken konverteras med exakt källtext. Totalt 133 journalförda textnoder och 334 explicita spann. Den visuella tabellgeometrin måste verifieras; ingen slutgodkänd status.
