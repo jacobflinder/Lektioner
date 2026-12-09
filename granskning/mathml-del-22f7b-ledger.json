@@ -8,6 +8,11 @@
         "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
         "after": "<mi>B</mi>",
         "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "Läs beroendet i F = qvB.",
+        "after": "Läs beroendet i <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></math>.",
+        "reason": "Existing repetition hint; semantic formula, identical dependence."
       }
     ],
     "contentRepairs": [
@@ -15,6 +20,11 @@
         "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
         "after": "<mi>B</mi>",
         "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "Läs beroendet i F = qvB.",
+        "after": "Läs beroendet i <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></math>.",
+        "reason": "Existing repetition hint; semantic formula, identical dependence."
       }
     ]
   },
@@ -83,6 +93,11 @@
         "before": "@media(max-width:550px){.ind-mean-proof math[display=\"block\"]{font-size:clamp(15px,4.4vw,19px)}}",
         "after": "@media(max-width:550px){.ind-mean-proof math[display=\"block\"]{font-size:clamp(15px,4.4vw,19px)}}\n/* Preserve the entire worked voltage chain at narrow widths. */\n@media(max-width:550px){.slide[data-title=\"Olika lutningar\"] .grid{grid-template-columns:minmax(0,1fr)}.slide[data-title=\"Olika lutningar\"] .grid>.panel{min-width:0}.slide[data-title=\"Olika lutningar\"] .math-sm{font-size:clamp(16px,4.2vw,20px)}}",
         "reason": "WebKit 390 slide 22 overflow 409px: allow grid to shrink and preserve full voltage equation at readable size."
+      },
+      {
+        "before": "<math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>U</mi></math> = potentialen i övre änden minus potentialen i undre. Positiv v är åt höger.",
+        "after": "<math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>U</mi><mo>=</mo></math> potentialen i övre änden minus potentialen i undre. Positiv <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>v</mi></math> är åt höger.",
+        "reason": "Preserve sign convention with semantic variable/equality."
       }
     ],
     "contentRepairs": [
@@ -105,6 +120,11 @@
         "before": "(πt betyder π gånger t i sekunder)",
         "after": "(<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi><mi>t</mi></math> betyder <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi></math> gånger <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>t</mi></math> i sekunder)",
         "reason": "Oförändrad förklaring med semantiska symboler."
+      },
+      {
+        "before": "<math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>U</mi></math> = potentialen i övre änden minus potentialen i undre. Positiv v är åt höger.",
+        "after": "<math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>U</mi><mo>=</mo></math> potentialen i övre änden minus potentialen i undre. Positiv <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>v</mi></math> är åt höger.",
+        "reason": "Preserve sign convention with semantic variable/equality."
       }
     ]
   },
