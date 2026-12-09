@@ -1,7 +1,7 @@
 name: Del 22B – Ma4 planering
 on:
   push:
-    branches: [qa/del22b-ma4-planering]
+    branches: [main, qa/del22b-ma4-planering]
     paths:
       - "ma4/planering/**"
       - "granskning/mathml-del-22b-*"
@@ -39,6 +39,18 @@ jobs:
           python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
           for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
           node .github/qa/del22b-browser.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in ma4/planering/index.html ma4/planering/style.css ma4/planering/repetition-math.js ma4/planering/repetition-labels.js ma4/planering/np-repetition.js ma4/planering/np-combinations.js; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22b && cmp -s /tmp/live22b "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

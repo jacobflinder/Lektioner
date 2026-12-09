@@ -16,3 +16,6 @@ Ny 8-delad testmatris jämför samtliga 77 ursprungliga repetitionspunkter, 8 ko
 
 ### Regression efter figurkonvertering
 Chromium 390/768/1280/1920 godkända i körning 48246451567. WebKit flaggade två längre uttryck i rotationsvolymbilden (r=f(x), f(x)=3−x). Etikettboxarna får extra bredd med oförändrad ankare/figurkoordinat och fortsatt kontroll mot SVG:s gränser. Ny kontroll krävs före publicering.
+
+### Visuell kontroll i WebKit
+Alla åtta jobb i 48247028930 godkända efter etikettbreddsrättningen; ordinarie repetitionsregression också godkänd. Den faktiska mobilbilden visade däremot att CSS-värdet `inline math` gav egna rader för inline-formler i WebKit. Rättat till `inline-block`, med explicit kontroll av både beräknat display-värde och radgeometrin i rotationsvolymens mening. Ny matris samt visuell kontroll krävs. Ingen ändring av ämnesinnehållet.
