@@ -1,0 +1,38 @@
+[
+  {
+    "path": "fy2/kapitel-5/grupparbete/index.html",
+    "mode": "fy2-kap4-shared",
+    "rel": "../../../",
+    "slides": 6,
+    "kind": "group",
+    "addon": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"fy2-kap4-shared\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>",
+    "repairs": []
+  },
+  {
+    "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+    "mode": "fy2-toner",
+    "rel": "../../../",
+    "slides": 1,
+    "kind": "tone",
+    "addon": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"fy2-toner\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>",
+    "repairs": [
+      {
+        "before": "Grundtonens frekvens är f₁; delton nummer n har frekvensen fₙ = n · f₁.",
+        "after": "Grundtonens frekvens är <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>f</mi><mn>1</mn></msub></math>; delton nummer <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>n</mi></math> har frekvensen <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></math>."
+      },
+      {
+        "before": "<span>0 ms</span>",
+        "after": "<span><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">ms</mi></math></span>"
+      }
+    ]
+  },
+  {
+    "path": "ma4/kombinera-metoder/index.html",
+    "mode": "ma4-kombinera",
+    "rel": "../../",
+    "slides": 8,
+    "kind": "combo",
+    "addon": "<link rel=\"stylesheet\" href=\"../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"ma4-kombinera\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>",
+    "repairs": []
+  }
+]
