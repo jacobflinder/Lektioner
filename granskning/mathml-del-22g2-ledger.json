@@ -1,0 +1,38 @@
+[
+  {
+    "model": "hastighet",
+    "path": "fy1/kapitel-3/hastighet/index.html",
+    "script": "fy1/kapitel-3/hastighet/hastighet.js",
+    "slides": 11
+  },
+  {
+    "model": "s-t-graf",
+    "path": "fy1/kapitel-3/s-t-graf/index.html",
+    "script": "fy1/kapitel-3/s-t-graf/s-t-graf.js",
+    "slides": 10
+  },
+  {
+    "model": "hastigheten-for-en-vagn",
+    "path": "fy1/kapitel-3/hastigheten-for-en-vagn/index.html",
+    "script": "fy1/kapitel-3/hastigheten-for-en-vagn/hastigheten-for-en-vagn.js",
+    "slides": 8
+  },
+  {
+    "model": "acceleration",
+    "path": "fy1/kapitel-3/acceleration/index.html",
+    "script": "fy1/kapitel-3/acceleration/acceleration.js",
+    "slides": 9
+  },
+  {
+    "model": "v-t-och-a-t-grafer",
+    "path": "fy1/kapitel-3/v-t-och-a-t-grafer/index.html",
+    "script": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
+    "slides": 9
+  },
+  {
+    "model": "konstant-acceleration",
+    "path": "fy1/kapitel-3/konstant-acceleration/index.html",
+    "script": "fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js",
+    "slides": 10
+  }
+]

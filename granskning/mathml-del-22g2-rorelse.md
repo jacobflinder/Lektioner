@@ -1,0 +1,3 @@
+# 22G2 – Fy1 Rörelse
+
+Baslinje 179afed4192329ee4f3a15c973ba87a1694fad8c. Sex befintliga lektioner, 57 bilder enligt ordinarie kapiteltester. Samma Fy1Motion/Fy1Chapter2/app.js-motor som kapitel 2, med sju namngivna modellbehållare. Gemensam naturlig blockindelning, separata stabila SVG- och outputblock; första explicit visade modellsvaret får fokus, reglage/omritning och uppspelning ska behålla tillstånd. Lektionskällor och modeller ändras inte. Beroende av 22G1. Exakt källreplay, båda lägen, alla steg, modeller, animering, historisk MathML, visuell kontroll och live återstår. Ej publiceringsklar.
