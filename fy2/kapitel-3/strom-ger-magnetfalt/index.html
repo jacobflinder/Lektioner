@@ -79,6 +79,8 @@ details{margin:12px 0;padding:10px;border:1px solid #c7dfe4;border-radius:9px}su
  button{padding:8px 12px}.mode-info .only-class{line-height:1.35}
 }
 @media print{.answer{display:block!important}.lesson-content{display:block!important}.foot{display:none!important}}
+/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */
+#pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}
 </style><link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script></head>
 <body>
 <header><div class="brand">FYSIK 2 / STRÖM GER MAGNETFÄLT <span>Lång rak ledare · högerhandsregeln · magnetisk flödestäthet</span></div><div class="controls"><button id="class-btn" class="selected" aria-pressed="true">Klassrum</button><button id="repeat-btn" aria-pressed="false">Repetition</button><button id="setting-btn">Arbetsbild</button><button id="fullscreen-btn" title="Helskärm för projektor">Helskärm</button></div></header>

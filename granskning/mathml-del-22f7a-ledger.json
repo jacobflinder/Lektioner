@@ -49,6 +49,13 @@
         "after": "<h1>${key==='optional'?title.replace('2πr',\"<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mn>2</mn><mi>π</mi><mi>r</mi></math>\"):title}</h1>",
         "reason": "Synlig rubrik med MathML; data-title och native select behåller tillgänglig text."
       }
+    ],
+    "repairs": [
+      {
+        "before": "</style>",
+        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\n#pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
+        "reason": "Prevent stale absolute focus dock from extending document width during viewport changes; no lesson element styles changed."
+      }
     ]
   },
   {
@@ -63,6 +70,11 @@
         "before": "@media (max-width: 800px) {\n .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }\n}",
         "after": "@media (max-width: 800px) {\n .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }\n}\n/* Keep the original worked solution inside the phone viewport. */\n@media (max-width: 480px) {\n .grid,.two,.comparison { grid-template-columns: minmax(0, 1fr) }\n .grid > *, .two > *, .comparison > * { min-width: 0 }\n .math { font-size: clamp(1.05rem, 4.7vw, 1.4rem) }\n}",
         "reason": "Mobil: beräkningspanelen på bild 14 hade 29 px dokumentoverflow i WebKit 390. Minsta gridspår noll, anpassad matematikstorlek; samma innehåll och formelstruktur."
+      },
+      {
+        "before": "</style>",
+        "after": "/* Bound a previously docked focus handle immediately on viewport resize, before JS re-docks it. */\n#pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}\n</style>",
+        "reason": "Prevent stale absolute focus dock from extending document width during viewport changes; no lesson element styles changed."
       }
     ],
     "fileRepairs": [
