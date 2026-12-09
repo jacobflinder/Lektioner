@@ -1,0 +1,59 @@
+name: Del 22G6 – Fy1 Elektricitet
+on:
+  push:
+    branches: [main, qa/del22g6-fy1-elektricitet]
+    paths:
+      - 'fy1/kapitel-8/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22g6-fy1-kap8.cjs'
+      - 'granskning/mathml-del-22g6-ledger.json'
+      - '.github/workflows/del22g6-fy1-kap8-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before c1db1336f97dc1175ed3e6292332114a63673471
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22g6-fy1-kap8.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in fy1/kapitel-8/coulombs-lag/index.html fy1/gemensamt/lektion.css fy1/kapitel-8/coulombs-lag/coulomb.css fy1/gemensamt/sjalvtest.css fy1/gemensamt/matematik-typografi.css fy1/gemensamt/models.js fy1/kapitel-8/electric-mathml.js fy1/kapitel-8/coulombs-lag/coulomb-model.js fy1/gemensamt/app.js fy1/gemensamt/sjalvtest.js fy1/gemensamt/matematik-typografi.js fy1/kapitel-8/coulombs-lag/lararstod.html fy1/kapitel-8/effekt/index.html fy1/kapitel-8/effekt/effekt.css fy1/kapitel-8/effekt/effekt-models.js fy1/kapitel-8/effekt/effekt-ui.js fy1/kapitel-8/effekt/lararstod.html fy1/kapitel-8/elektriska-falt/index.html fy1/kapitel-8/elektriska-falt/falt.css fy1/kapitel-8/elektriska-falt/falt-models.js fy1/kapitel-8/elektriska-falt/falt-ui.js fy1/kapitel-8/elektriska-falt/lararstod.html fy1/kapitel-8/elektriska-kretsar/index.html fy1/kapitel-8/elektriska-kretsar/kretsar.css fy1/kapitel-8/elektriska-kretsar/kretsar-models.js fy1/kapitel-8/elektriska-kretsar/lararstod.html fy1/kapitel-8/potential/index.html fy1/kapitel-8/potential/potential.css fy1/kapitel-8/potential/potential-models.js fy1/kapitel-8/potential/potential-ui.js fy1/kapitel-8/potential/lararstod.html fy1/kapitel-8/serie-parallell/index.html fy1/kapitel-8/serie-parallell/serie-parallell.css fy1/kapitel-8/serie-parallell/serie-parallell-model.js fy1/kapitel-8/serie-parallell/lararstod.html gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22g6-fy1-kap8-${{ matrix.browser }}-${{ matrix.width }}
+          path: fy1-kap8-focus-qa/
+          retention-days: 14
