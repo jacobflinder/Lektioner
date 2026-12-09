@@ -13,6 +13,13 @@
     "slides": 15,
     "path": "fy2/kapitel-3/spolar-och-solenoider/index.html",
     "logic": "fy2/kapitel-3/spolar-och-solenoider/logic.js",
-    "clone": "copy"
+    "clone": "copy",
+    "repairs": [
+      {
+        "before": "@media (max-width: 800px) {\n .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }\n}",
+        "after": "@media (max-width: 800px) {\n .hand-layout { grid-template-columns: minmax(0, 1fr); gap: 10px }\n}\n/* Keep the original worked solution inside the phone viewport. */\n@media (max-width: 480px) {\n .grid,.two,.comparison { grid-template-columns: minmax(0, 1fr) }\n .grid > *, .two > *, .comparison > * { min-width: 0 }\n .math { font-size: clamp(1.05rem, 4.7vw, 1.4rem) }\n}",
+        "reason": "Mobil: beräkningspanelen på bild 14 hade 29 px dokumentoverflow i WebKit 390. Minsta gridspår noll, anpassad matematikstorlek; samma innehåll och formelstruktur."
+      }
+    ]
   }
 ]
