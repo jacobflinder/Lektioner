@@ -1,0 +1,26 @@
+[
+  {
+    "model": "si-systemet",
+    "slides": 11,
+    "path": "fy1/kapitel-2/si-systemet/index.html",
+    "script": "fy1/kapitel-2/si-systemet/si-systemet.js"
+  },
+  {
+    "model": "densitet",
+    "slides": 11,
+    "path": "fy1/kapitel-2/densitet/index.html",
+    "script": "fy1/kapitel-2/densitet/densitet.js"
+  },
+  {
+    "model": "matnoggrannhet",
+    "slides": 9,
+    "path": "fy1/kapitel-2/matnoggrannhet/index.html",
+    "script": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js"
+  },
+  {
+    "model": "storheter-och-enheter",
+    "slides": 8,
+    "path": "fy1/kapitel-2/storheter-och-enheter/index.html",
+    "script": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js"
+  }
+]

@@ -1,3 +1,5 @@
 # Del 22G1 – Fy1 kapitel 2
 
 Baslinje f57c18585e92ff704505d3af9553dc96ab76e418. Fyra befintliga lektionsmotorer med gemensamt app.js, varav SI-systemet har egen data-/modellmodul. Avgränsad opt-in-adapter, ingen ändring av befintligt undervisningsinnehåll eller modellfunktioner. Separata naturliga text-, figur-, lösnings- och utmatningsblock; explicit modell-/quizåterkoppling aktiveras direkt. Originalets dolda svar och reglage lämnas oförändrade. Mobil dock begränsas till aktuell viewport. Beroende av 22F7B. Exakt källjämförelse, bild-/interaktionstest, historisk MathML-restkontroll och live återstår. Ej publiceringsklar.
+
+Källverifierat antal enligt befintliga kapiteltester: 11+11+9+8=39. Ny specialmatris: exakt källjämförelse, både klassrum/repetition, varje ursprunglig bild och lösningssteg, detaljer, dolda svar, quiz, modellkontroller och svar, två oberoende fokusblock, 5/20/100 %, före/efter-geometri, MathML-noder och rånoteringslogg, åtta miljöer och live. Inga godkända nya testresultat ännu.
