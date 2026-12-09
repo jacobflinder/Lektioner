@@ -7,3 +7,6 @@ Källdata jämförs fullständigt via journalförda ändringar och normaliseras 
 
 ## Visuell slutkontroll
 Omtest 48252379732 8/8 och ordinarie planeringsregression 48252379728 godkända. 42 mobilkort i WebKit granskade via montage, fotoeffektgrafen i full mobil- och desktopstorlek. Δf synlig, men både Δf och ΔWₖ ligger nära den blå linjen. Flyttar endast dessa två MathML-overlayetiketter till fria ytor utan att ändra ursprunglig SVG, kurvor eller mätpunkter. Ny matris och visuell kontroll krävs innan merge.
+
+## Slutstatus 2026-12-09
+[#481](https://github.com/jacobflinder/Lektioner/pull/481) mergad `ff8403f69e060985ce4235e3a6b0e974ee5d889a`. [Slutlig matris 48254859862](https://github.com/jacobflinder/Lektioner/actions/runs/48254859862) 8/8, 336 öppnade tillstånd; [ordinarie QA 48254859795](https://github.com/jacobflinder/Lektioner/actions/runs/48254859795) PASS. Samtliga 42 mobilkort i WebKit granskade, slutlig fotoeffektgraf med flyttade Δf/ΔWₖ i 390/1280 inspekterad. [Exakt live 48255645049](https://github.com/jacobflinder/Lektioner/actions/runs/48255645049) 8/8, ordinarie postmerge QA 48255645096 och sajtkontroll 48255645198 PASS. Inga ändrade fysikaliska samband, pass, bedömningar eller länkar. Ingen ny originalgranskning. 22E klar för den avgränsade typografi-/navigeringsinsatsen.
