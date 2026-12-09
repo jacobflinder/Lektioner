@@ -18,9 +18,9 @@ function refresh(){
   }
   let b;try{b=t.getBBox()}catch(_){continue}if(!b.width||!b.height)continue;
   const svg=t.ownerSVGElement,v=svg.viewBox.baseVal,c=getComputedStyle(t),font=parseFloat(c.fontSize)||12,anchor=t.getAttribute('text-anchor')||c.textAnchor||'start';
-  // WebKit needs additional width for these two longer rotation-volume formulas.
-  const extra=raw.length>8?font*2:Math.max(6,font*.65);
-  const w=Math.min(v.width||Infinity,Math.max(b.width+extra,font*1.1)),h=Math.min(v.height||Infinity,Math.max(b.height+3,font*(raw.includes('/')?1.95:1.55)));
+  // WebKit needs additional room for the delta-frequency glyphs in the photoelectric graph.
+  const extra=raw==='Δf'?font*2:raw.length>8?font*2:Math.max(6,font*.65);
+  const w=Math.min(v.width||Infinity,Math.max(b.width+extra,font*1.1)),h=Math.min(v.height||Infinity,Math.max(b.height+3,font*(raw.includes('/')?1.95:raw==='Δf'?1.9:1.55)));
   let x=anchor==='middle'?b.x+(b.width-w)/2:anchor==='end'?b.x+b.width-w:b.x,y=b.y+(b.height-h)/2;
   if(v.width){x=Math.max(v.x,Math.min(x,v.x+v.width-w));y=Math.max(v.y,Math.min(y,v.y+v.height-h))}
   const fo=document.createElementNS(SVG,'foreignObject');fo.setAttribute('data-del22e-svg-label',raw);
