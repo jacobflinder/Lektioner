@@ -29,9 +29,10 @@
   const ma4chapter3=root.dataset.focusPedagogical==='ma4-kap3';
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared';
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
-  const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
+  const lessonReveal=fy2shared?reveal+',.reveal:not(button)':chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
@@ -65,6 +66,18 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if(fy2shared){
+        if(el.matches('.picture')){result.push(el);return;}
+        if(el.matches('ol,ul,.chain,.grid,.spaced,.model,.reveal:not(button)')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+        if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.math,.question')&&!el.querySelector(lessonReveal)){result.push(el);return}
+        if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
+          const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+          if(!own&&el.children.length){[...el.children].forEach(descend);return}
+        }
+      }
       if(chapter3){
         if(el.matches('ol,ul,.solution-math-group,.formulas,.math-givens,.eq-chain,.mathstack,.math-chain,.math-working,.seq-item,.answer,.reveal:not(button),.feedback')&&!el.hasAttribute('data-focus-block')){
           const own=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
@@ -248,6 +261,15 @@
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
+    else if(fy2shared){
+      // WebKit can recalculate MathML table metrics when per-token inline styles persist.
+      // Remove only focus-owned attributes/properties when the adapter is disabled.
+      for(const el of document.querySelectorAll('.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
+        for(const attr of ['data-pf-block','data-pf-active','data-pf-ink','data-pf-math-ink','data-pf-graphic'])el.removeAttribute(attr);
+        for(const prop of ['--pf-ink','--pf-color','--pf-base-opacity'])el.style.removeProperty(prop);
+        if(el.hasAttribute('style')&&!el.getAttribute('style').trim())el.removeAttribute('style');
+      }
+    }
     applyVisibility();
     if(state.enabled)root.setAttribute('data-pf-enabled','true');
     updatePicker();

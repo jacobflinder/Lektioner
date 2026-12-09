@@ -11,7 +11,7 @@ const expected=Number(process.env.SLIDE_COUNT||12);
   const page=await browser.newPage({viewport:{width:w,height:h}});const errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
   if(await page.locator('.slide').count()!==expected)throw Error(`${slug}: fel antal bilder`);
-  if(!await page.locator('link[rel=stylesheet]').evaluate(el=>!!el.sheet))throw Error('Stilmall saknas');
+  if(!await page.locator('link[rel=stylesheet][href*="_shared/lesson.css"]').evaluate(el=>!!el.sheet))throw Error('Stilmall saknas');
   for(let i=0;i<expected;i++){
    if(i>0)await page.locator('#next').click();
    if(await page.locator('#count').innerText()!==`${i+1} / ${expected}`)throw Error('Navigering fel');
