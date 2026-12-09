@@ -55,5 +55,82 @@
     "after": "<button data-reveal>2. Omvandla flödet</button><div class=\"answer\"><div class=\"math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width=\"0.25em\"/><mtext>mWb</mtext></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>9,6</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width=\"0.25em\"/><mtext>Wb</mtext></mrow></mtd></mtr></mtable></math></div></div>",
     "renderBaseline": true,
     "reason": "Flödesomvandlingen delas vid andra likhetstecknet i samma MathML-uttryck för att hela kedjan ska synas även i WebKit 390."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Fysikalisk tid mellan plattorna: 6,25 ns.",
+    "after": "Fysikalisk tid mellan plattorna: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>6,25</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi></math>.",
+    "renderBaseline": true,
+    "reason": "Tid och enhet i löptext native MathML."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Ingen horisontell kraft ⇒ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mi>x</mi></msub></math> = <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mn>0</mn></msub></math>.",
+    "after": "Ingen horisontell kraft ⇒ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub></math>.",
+    "renderBaseline": true,
+    "reason": "Sammanhängande hastighetslikhet, bevarad förklaring."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "Halva plattavståndet är d/2 = 0,030 m/2 = <strong><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>15</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">mm</mi></math></strong>.",
+    "after": "Halva plattavståndet är <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>0,030</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn mathvariant=\"bold\">15</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">mm</mi></math>.",
+    "renderBaseline": true,
+    "reason": "Fullständig redan undervisad avståndskedja med bråk och enheter; varken tal eller slutsats ändras."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.E,0)+' V/m</mtext>",
+    "after": "<mn>'+fmt(p.E,0)+'</mn><mspace width=\"0.25em\"/><mfrac><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">m</mi></mfrac>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.t*1e9,2)+' ns</mtext>",
+    "after": "<mn>'+fmt(p.t*1e9,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.y*1000,2)+' mm</mtext>",
+    "after": "<mn>'+fmt(p.y*1000,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">mm</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(tHit*1e9,2)+' ns</mtext>",
+    "after": "<mn>'+fmt(tHit*1e9,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">ns</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.xhit*100,2)+' cm</mtext>",
+    "after": "<mn>'+fmt(p.xhit*100,2)+'</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi>",
+    "renderBaseline": true,
+    "reason": "Modellens beräknade tal och enheter som semantiska MathML-noder; samma formattering och beräkningsvärde."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mtext>'+fmt(p.angle,2)+'°</mtext>",
+    "after": "<mn>'+fmt(p.angle,2)+'</mn><mo>°</mo>",
+    "renderBaseline": true,
+    "reason": "Vinkeln med semantiskt tal och gradoperator."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "<mi>arctan</mi><mo>(</mo><mfrac><msub><mi>v</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></mfrac>",
+    "after": "<mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><msub><mi>v</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></mfrac>",
+    "renderBaseline": true,
+    "reason": "Upprätt funktionsnamn i modellens uträkning."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": "@media(max-width:600px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details .mathline math{font-size:clamp(15px,3.8vw,19px)}}",
+    "after": "@media(max-width:600px){.slide[data-title=\"Hur långt böjs elektronen av?\"] .equation-list details .mathline math{font-size:clamp(15px,3.8vw,19px)}}\n@media(max-width:600px){#x-workings .mathline math{font-size:clamp(15px,3.8vw,19px)}#x-workings .step{min-width:0}#x-workings{grid-template-columns:minmax(0,1fr)}}",
+    "renderBaseline": true,
+    "reason": "Samma läsbara mobilstorlek för utfällda dynamiska insättningar."
   }
 ]
