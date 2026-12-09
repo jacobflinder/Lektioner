@@ -6,7 +6,12 @@
     "slides": 6,
     "kind": "group",
     "addon": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"fy2-kap4-shared\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>",
-    "repairs": []
+    "repairs": [],
+    "dependencies": [
+      "fy2/kapitel-4/_shared/lesson.js",
+      "fy2/kapitel-4/_shared/lesson.css",
+      "gemensamt/fokuslage.css"
+    ]
   },
   {
     "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
@@ -24,6 +29,9 @@
         "before": "<span>0 ms</span>",
         "after": "<span><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">ms</mi></math></span>"
       }
+    ],
+    "dependencies": [
+      "gemensamt/fokuslage.css"
     ]
   },
   {
@@ -220,7 +228,112 @@
         "before": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"2π ger samma riktning.\">2π</button>",
         "after": "<button type=\"button\" class=\"choice\" data-choice=\"2\" data-correct=\"false\" data-feedback=\"2π ger samma riktning.\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>2</mn><mi>π</mi></mrow></math></button>",
         "reason": "Preserve choice meaning, feedback and correct-answer metadata; semantic notation in button."
+      },
+      {
+        "before": "<text x=\"389\" y=\"130\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">x</text>",
+        "after": "<foreignObject x=\"379\" y=\"117\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"197\" y=\"14\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">y</text>",
+        "after": "<foreignObject x=\"187\" y=\"1\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"181.42857142857142\" y=\"224\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">−1</text>",
+        "after": "<foreignObject x=\"169.42857142857142\" y=\"211\" width=\"24\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mo>−</mo><mn>1</mn></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"302\" y=\"32\" fill=\"#205fa9\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">f(x)</text>",
+        "after": "<foreignObject x=\"284\" y=\"19\" width=\"36\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#205fa9;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"80\" y=\"190\" fill=\"#a45b0b\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">y=2x+1</text>",
+        "after": "<foreignObject x=\"49\" y=\"177\" width=\"62\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#a45b0b;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"383\" y=\"135\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">Re</text>",
+        "after": "<foreignObject x=\"370\" y=\"122\" width=\"26\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi mathvariant=\"normal\">Re</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"215\" y=\"15\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">Im</text>",
+        "after": "<foreignObject x=\"202\" y=\"2\" width=\"26\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi mathvariant=\"normal\">Im</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"210\" y=\"23\" fill=\"#205fa9\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"start\">z₂</text>",
+        "after": "<foreignObject x=\"210\" y=\"10\" width=\"24\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#205fa9;font:12px system-ui,sans-serif;line-height:1.15;text-align:left;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>z</mi><mn>2</mn></msub></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"102\" y=\"111\" fill=\"#205fa9\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"end\">z₃</text>",
+        "after": "<foreignObject x=\"78\" y=\"98\" width=\"24\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#205fa9;font:12px system-ui,sans-serif;line-height:1.15;text-align:right;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>z</mi><mn>3</mn></msub></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"210\" y=\"199\" fill=\"#205fa9\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"start\">z₄</text>",
+        "after": "<foreignObject x=\"210\" y=\"186\" width=\"24\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#205fa9;font:12px system-ui,sans-serif;line-height:1.15;text-align:left;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>z</mi><mn>4</mn></msub></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"298\" y=\"111\" fill=\"#205fa9\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"start\">z₁</text>",
+        "after": "<foreignObject x=\"298\" y=\"98\" width=\"24\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#205fa9;font:12px system-ui,sans-serif;line-height:1.15;text-align:left;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><msub><mi>z</mi><mn>1</mn></msub></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"389\" y=\"220\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">x</text>",
+        "after": "<foreignObject x=\"379\" y=\"207\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"32\" y=\"14\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">y</text>",
+        "after": "<foreignObject x=\"22\" y=\"1\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>y</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"158\" y=\"83.44819766852262\" fill=\"#a45b0b\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"start\">r=sin x</text>",
+        "after": "<foreignObject x=\"158\" y=\"70.44819766852262\" width=\"64\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#a45b0b;font:12px system-ui,sans-serif;line-height:1.15;text-align:left;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>r</mi><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"40\" y=\"224\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">0</text>",
+        "after": "<foreignObject x=\"30\" y=\"211\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>0</mn></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "<text x=\"369.99999999999994\" y=\"224\" fill=\"#172338\" font-size=\"12\" font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">π</text>",
+        "after": "<foreignObject x=\"359.99999999999994\" y=\"211\" width=\"20\" height=\"20\" stroke=\"none\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"color:#172338;font:12px system-ui,sans-serif;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>π</mi></mrow></math></div></foreignObject>",
+        "reason": "Convert exact mathematical SVG label to MathML at its original anchor, preserving text colour and graph coordinates. Rendering still requires browser visual QA."
+      },
+      {
+        "before": "Flytta punkten åt höger: x = <output id=\"gap-value\">2</output>",
+        "after": "Flytta punkten åt höger: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo></mrow></math> <output id=\"gap-value\">2</output>",
+        "reason": "Keep original variable/equality and live slider readout."
       }
-    ]
+    ],
+    "dependencies": [
+      "ma4/kombinera-metoder/lesson.js",
+      "ma4/kombinera-metoder/style.css",
+      "ma4/kapitel-4/assets/math-presentation.js",
+      "gemensamt/fokuslage.css"
+    ],
+    "dependencyRepairs": {
+      "ma4/kombinera-metoder/lesson.js": [
+        {
+          "before": "output.textContent=choice.dataset.feedback;",
+          "after": "const typedFeedback={\"−4 är resten, inte en linje som grafen närmar sig.\":\"<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mo>−</mo><mn>4</mn></mrow></math> är resten, inte en linje som grafen närmar sig.\",\"Kontrollera integralen av x.\":\"Kontrollera integralen av <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mi>x</mi></mrow></math>.\",\"Rätt. Kvoten är x+1 och resten är 1.\":\"Rätt. Kvoten är <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math> och resten är 1.\",\"Kontrollera g′(1).\":\"Kontrollera <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy=\\\"false\\\">(</mo><mn>1</mn><mo stretchy=\\\"false\\\">)</mo></mrow></math>.\",\"g′(0) är inte noll.\":\"<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy=\\\"false\\\">(</mo><mn>0</mn><mo stretchy=\\\"false\\\">)</mo></mrow></math> är inte noll.\",\"Kom ihåg faktorn 1/2.\":\"Kom ihåg faktorn <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>.\",\"Största volymen kräver jämförelse av Q.\":\"Största volymen kräver jämförelse av <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mi>Q</mi></mrow></math>.\",\"Snabbaste ökning kräver jämförelse av Q′.\":\"Snabbaste ökning kräver jämförelse av <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><msup><mi>Q</mi><mo>′</mo></msup></mrow></math>.\",\"Argumentet blir 180°, inte 90°.\":\"Argumentet blir <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mn>180</mn><mo>°</mo></mrow></math>, inte <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mn>90</mn><mo>°</mo></mrow></math>.\",\"Rätt. 2π divideras med 3.\":\"Rätt. <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mn>2</mn><mi>π</mi></mrow></math> divideras med 3.\",\"2π ger samma riktning.\":\"<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\" style=\\\"display:inline-block;font-size:inherit;margin:0\\\"><mrow><mn>2</mn><mi>π</mi></mrow></math> ger samma riktning.\"};if(Object.hasOwn(typedFeedback,choice.dataset.feedback)){output.innerHTML=typedFeedback[choice.dataset.feedback]}else{output.textContent=choice.dataset.feedback;}",
+          "reason": "Only fixed, reviewed strings from the existing answer feedback map use MathML; retain literal text fallback and correctness metadata."
+        },
+        {
+          "before": "document.querySelector('#gap-result').textContent='Skillnaden i y-led: '+r.toLocaleString('sv-SE',{maximumFractionDigits:3})+' = 3/(x+1).';",
+          "after": "document.querySelector('#gap-result').innerHTML='Skillnaden i y-led: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mn>'+r.toLocaleString('sv-SE',{maximumFractionDigits:3})+'</mn><mo>=</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>.';",
+          "reason": "Use MathML for the existing decimal result and 3/(x+1); calculation and slider behaviour are unchanged."
+        }
+      ]
+    }
   }
 ]

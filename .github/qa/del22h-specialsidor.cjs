@@ -12,6 +12,7 @@ async function exactSource(){for(const f of ledger){
  assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="'+f.mode+'"','').replace(f.addon,''),s,f.path);
  // Compare the same typeset content, then separately review every intentional repair.
  if(f.repairs.length)await fs.writeFile('/tmp/before/'+f.path,s);
+ for(const path of f.dependencies||[]){let original=git('show',baseline+':'+path);const repairs=f.dependencyRepairs?.[path]||[];for(const edit of repairs){assert.equal(original.split(edit.before).length,2,path+' unique edit');original=original.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),original,path);if(repairs.length)await fs.writeFile('/tmp/before/'+path,original);}
 }}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active')||[...document.querySelectorAll('.slide')].find(e=>!e.hidden&&e.getClientRects().length)||document.body;
@@ -54,12 +55,12 @@ for(const mode of f.kind==='combo'?['elev','klassrum']:['normal']){
   const details=p.locator(selector+' details'),od=a.locator(selector+' details');
   for(let j=0;j<await details.count();j++)if(await details.nth(j).locator('summary').first().isVisible()&&!await details.nth(j).evaluate(e=>e.open)){await details.nth(j).locator('summary').first().click();await od.nth(j).locator('summary').first().click();await pause(p);await pause(a);steps++;await check(name+' details-'+j)}
   const choices=p.locator(selector+' .choice:visible'),oc=a.locator(selector+' .choice:visible');
-  for(let j=0;j<await choices.count();j++){await choices.nth(j).click();await oc.nth(j).click();await pause(p);await pause(a);steps++;await check(name+' choice-'+j)}
+  for(let j=0;j<await choices.count();j++){await choices.nth(j).click();await oc.nth(j).click();await pause(p);await pause(a);steps++;if(f.kind==='combo'){const needs=await choices.nth(j).evaluate(e=>/[π′°]|1\/2|x\+1/.test(e.dataset.feedback||''));if(needs)assert.ok(await p.locator('.slide:visible .feedback math').count(),name+' mathematical feedback');}await check(name+' choice-'+j)}
   const setInput=async(sel,v,i=0)=>{for(const q of [p,a])await q.locator(sel).nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);await Promise.all([pause(p),pause(a)]);steps++};
   if(f.kind==='combo'){
    assert.deepEqual(await p.locator('.slide:visible .chair td').evaluateAll(es=>es.filter(e=>e.textContent.trim()&&!e.querySelector('math')).map(e=>e.textContent)),[],name+' all division cells semantic');
    assert.deepEqual(await p.locator('.slide:visible .choice').evaluateAll(es=>es.filter(e=>!e.querySelector('math')&&/[π=⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.textContent)).map(e=>e.textContent)),[],name+' mathematical answer buttons semantic');
-   if(await p.locator('#gap-x').isVisible()){const range=await p.locator('#gap-x').evaluate(e=>[e.min,e.max,e.value]);for(const v of [...new Set(range)]){await setInput('#gap-x',v);await check(name+' gap '+v)}}
+   if(await p.locator('#gap-x').isVisible()){const range=await p.locator('#gap-x').evaluate(e=>[e.min,e.max,e.value]);for(const v of [...new Set(range)]){await setInput('#gap-x',v);assert.equal(await p.locator('#gap-result math mfrac').count(),1,name+' gap MathML fraction');assert.equal(await p.locator('#gap-result math mn').first().textContent(),(3/(Number(v)+1)).toLocaleString('sv-SE',{maximumFractionDigits:3}),name+' gap numerical value');await check(name+' gap '+v)}}
   }
   if(f.kind==='tone'){
    for(const id of ['next','all','reset']){await both('#'+id);await check(name+' '+id)}

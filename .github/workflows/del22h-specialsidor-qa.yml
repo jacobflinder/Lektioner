@@ -46,7 +46,7 @@ jobs:
         run: |
           for i in {1..30}; do
             ok=1
-            for file in fy2/kapitel-5/grupparbete/index.html fy2/kapitel-2/grundton-overtoner-klang/index.html ma4/kombinera-metoder/index.html gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+            for file in fy2/kapitel-5/grupparbete/index.html fy2/kapitel-2/grundton-overtoner-klang/index.html ma4/kombinera-metoder/index.html ma4/kombinera-metoder/lesson.js ma4/kombinera-metoder/style.css ma4/kapitel-4/assets/math-presentation.js fy2/kapitel-4/_shared/lesson.js fy2/kapitel-4/_shared/lesson.css gemensamt/fokuslage.js gemensamt/fokuslage.css; do
               curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
             done
             if [ "$ok" = 1 ]; then exit 0; fi
