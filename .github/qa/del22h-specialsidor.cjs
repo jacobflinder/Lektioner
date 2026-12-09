@@ -55,7 +55,21 @@ for(const mode of f.kind==='combo'?['elev','klassrum']:['normal']){
   for(let j=0;j<await details.count();j++)if(await details.nth(j).locator('summary').first().isVisible()&&!await details.nth(j).evaluate(e=>e.open)){await details.nth(j).locator('summary').first().click();await od.nth(j).locator('summary').first().click();await pause(p);await pause(a);steps++;await check(name+' details-'+j)}
   const choices=p.locator(selector+' .choice:visible'),oc=a.locator(selector+' .choice:visible');
   for(let j=0;j<await choices.count();j++){await choices.nth(j).click();await oc.nth(j).click();await pause(p);await pause(a);steps++;await check(name+' choice-'+j)}
-  if(f.kind==='tone'){for(const id of ['next','all','reset']){await both('#'+id);await check(name+' '+id)}}
+  const setInput=async(sel,v,i=0)=>{for(const q of [p,a])await q.locator(sel).nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);await Promise.all([pause(p),pause(a)]);steps++};
+  if(f.kind==='combo'){
+   assert.deepEqual(await p.locator('.slide:visible .chair td').evaluateAll(es=>es.filter(e=>e.textContent.trim()&&!e.querySelector('math')).map(e=>e.textContent)),[],name+' all division cells semantic');
+   if(await p.locator('#gap-x').isVisible()){const range=await p.locator('#gap-x').evaluate(e=>[e.min,e.max,e.value]);for(const v of [...new Set(range)]){await setInput('#gap-x',v);await check(name+' gap '+v)}}
+  }
+  if(f.kind==='tone'){
+   for(const id of ['next','all','reset']){await both('#'+id);await check(name+' '+id)}
+   for(const v of [110,220,440]){await setInput('#freq',v);assert.equal(await p.locator('#fval').innerText(),v+' Hz');await check(name+' frequency '+v)}
+   for(const v of [0,40,100]){await setInput('#volume',v);assert.equal(await p.locator('#vval').innerText(),v+' %');await check(name+' volume '+v)}
+   for(let j=0;j<await p.locator('#modes input[type=checkbox]').count();j++){await both('#modes input[type=checkbox]',j);await check(name+' overtone '+j);for(const v of [0,50,100]){await setInput('#modes input[type=range]',v,j);await check(name+' amplitude '+j+' '+v)}}
+   await both('#pause');await both('#pause');await check(name+' animation pause and resume');
+   // Exercise actual Web Audio start/stop on both origins, without claiming physical audio verification.
+   for(const q of [p,a]){await q.locator('#play').click();await q.waitForFunction(()=>document.querySelector('#play').textContent.includes('Stoppa ljud'));await q.locator('#play').click();await q.waitForFunction(()=>document.querySelector('#play').textContent.includes('Spela ljud'))}
+   steps+=2;await check(name+' audio stopped');
+  }
   await panel(p,'pf-toggle');visits++;
  }
 }
