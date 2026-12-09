@@ -137,8 +137,8 @@
            ${eq(vm,f(v0+o('+')+v1,n(2)),q(9,speed))}
            ${eq(ds,mul(vm,time),q(36,meters))}`,
           `<p><b>Area.</b> Dela upp i en rektangel och en triangel. Triangelns höjd är hastighetsökningen.</p>
-           ${eq(sub(ds,'rektangel'),mul(v0,time),q(12,meters))}
-           ${eq(sub(ds,'triangel'),f(mul(o('(')+v1+o('−')+v0+o(')'),time),n(2)),q(24,meters))}
+           ${eq(sub('<mrow>'+ds+'</mrow>','rektangel'),mul(v0,time),q(12,meters))}
+           ${eq(sub('<mrow>'+ds+'</mrow>','triangel'),f(mul(o('(')+v1+o('−')+v0+o(')'),time),n(2)),q(24,meters))}
            ${eq(ds,q(12,meters)+o('+')+q(24,meters),q(36,meters))}`,
           `<p><b>Formel.</b> Triangelns höjd är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>t</mi></mrow></math>. Med startpunkten som noll blir sträckan vid konstant acceleration rektangeln plus triangeln. När starthastigheten är noll återstår bara triangeln.</p>
           ${eq(s,mul(v0,time)+o('+')+f(mul(a,p(time,n(2))),n(2)))}

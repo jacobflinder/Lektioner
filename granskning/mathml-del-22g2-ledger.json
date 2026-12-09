@@ -27,7 +27,19 @@
     "model": "v-t-och-a-t-grafer",
     "path": "fy1/kapitel-3/v-t-och-a-t-grafer/index.html",
     "script": "fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js",
-    "slides": 9
+    "slides": 9,
+    "scriptRepairs": [
+      {
+        "before": "sub(ds,'rektangel')",
+        "after": "sub('<mrow>'+ds+'</mrow>','rektangel')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      },
+      {
+        "before": "sub(ds,'triangel')",
+        "after": "sub('<mrow>'+ds+'</mrow>','triangel')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      }
+    ]
   },
   {
     "model": "konstant-acceleration",
