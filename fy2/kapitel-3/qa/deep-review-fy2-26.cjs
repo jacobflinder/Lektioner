@@ -27,7 +27,7 @@ const almost=(a,b,tol=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=tol;
  test(await page.locator('#slides > .slide').count()===6,'six original demo cards preserved');
  test(await page.locator('script[data-fy2-bundled]').count()===4,'four self-contained original bundled scripts preserved');
  test(await page.evaluate(()=>document.documentElement.dataset.fy2DemoPhysics)==='ready','new model initialized '+exceptions.join(';'));
- test(await page.locator('script[src],link[rel="stylesheet"][href]').count()===0,'no external CSS or script requests');
+ test(await page.locator('script[src],link[rel="stylesheet"][href]').count()===2 && await page.locator('script[src="../../../gemensamt/fokuslage.js"][data-focus-asset],link[rel="stylesheet"][href="../../../gemensamt/fokuslage.css"][data-focus-asset]').count()===2,'only exact opt-in focus assets; original demo motor stays bundled');
  test(await page.locator('[role="alert"]').count()===0,'no fallback failure');
  test(await page.locator('#jump option').count()===6,'all six navigation options');
  const titles=await page.locator('#jump option').allTextContents();
