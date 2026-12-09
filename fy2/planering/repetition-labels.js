@@ -22,6 +22,9 @@ function refresh(){
   const extra=raw==='Δf'?font*2:raw.length>8?font*2:Math.max(6,font*.65);
   const w=Math.min(v.width||Infinity,Math.max(b.width+extra,font*1.1)),h=Math.min(v.height||Infinity,Math.max(b.height+3,font*(raw.includes('/')?1.95:raw==='Δf'?1.9:1.55)));
   let x=anchor==='middle'?b.x+(b.width-w)/2:anchor==='end'?b.x+b.width-w:b.x,y=b.y+(b.height-h)/2;
+  // Photoelectric graph: retain all original geometry, separate labels from the blue line.
+  if(raw==='Δf' && t.getAttribute('x')==='151' && t.getAttribute('y')==='153')x-=9;
+  if(raw==='ΔWₖ' && t.getAttribute('x')==='202' && t.getAttribute('y')==='109'){x+=35;y-=5;}
   if(v.width){x=Math.max(v.x,Math.min(x,v.x+v.width-w));y=Math.max(v.y,Math.min(y,v.y+v.height-h))}
   const fo=document.createElementNS(SVG,'foreignObject');fo.setAttribute('data-del22e-svg-label',raw);
   for(const [k,val] of Object.entries({x,y,width:w,height:h}))fo.setAttribute(k,String(val));

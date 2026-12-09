@@ -4,3 +4,6 @@ Baslinje `4f1aabd0fcd79bb75eabffaf8e830554b9440623`. 40 veckor, 72 pass, 11 kont
 
 ## Verifiering
 Källdata jämförs fullständigt via journalförda ändringar och normaliseras tillbaka till originalet. Generatorns HTML måste vara exakt identisk med incheckad HTML. 42 öppnade tillstånd i åtta miljöer med full före/efter-DOM, etikettgeometri, MathML-aritet, layout, länkar, dolda svar och ankare. Meterns enhet i vågsambandet återges upprätt. Inget godkännande före genomförd QA och visuell kontroll.
+
+## Visuell slutkontroll
+Omtest 48252379732 8/8 och ordinarie planeringsregression 48252379728 godkända. 42 mobilkort i WebKit granskade via montage, fotoeffektgrafen i full mobil- och desktopstorlek. Δf synlig, men både Δf och ΔWₖ ligger nära den blå linjen. Flyttar endast dessa två MathML-overlayetiketter till fria ytor utan att ändra ursprunglig SVG, kurvor eller mätpunkter. Ny matris och visuell kontroll krävs innan merge.
