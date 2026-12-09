@@ -144,5 +144,12 @@
     "before": "const scriptText=await(await fetch('./practice.js')).text();const practiceAnchor='<script src=\"./practice.js\"></'+'script>';const practiceInline='<script>'+scriptText+'</'+'script>';source=source.includes(practiceAnchor)?source.replace(practiceAnchor,practiceInline):source.replace('</body></html>',practiceInline+'</body></html>');",
     "after": "const embedded=document.getElementById('offline-practice');let scriptText;if(embedded){scriptText=embedded.textContent;}else{const response=await fetch('./practice.js');if(!response.ok)throw new Error('Repetitionsstödet kunde inte hämtas');scriptText=await response.text();}const practiceInline='<script id=\"offline-practice\">'+scriptText.replace(/<\\/script/gi,'<\\\\/script')+'</'+'script>';const closing=source.lastIndexOf('</body>');if(closing<0)throw new Error('Offlinefilens dokumentstruktur saknas');source=source.slice(0,closing)+practiceInline+source.slice(closing);",
     "reason": "Bädda in exakt befintligt repetitionsscript vid dokumentets verkliga sista body-tagg, inte vid en strängliteral inne i exportfunktionen. Offlinefilen kan också exporteras igen utan nät."
+  },
+  {
+    "path": "fy2/kapitel-3/elektriska-falt/index.html",
+    "before": ".modal{position:fixed;inset:0;background:rgba(14,37,48,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}",
+    "after": ".modal{position:fixed;inset:0;background:rgba(14,37,48,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:2147483100}",
+    "renderBaseline": true,
+    "reason": "Lärarens modal ska vara över sticky navigation (25) och fokusreglage (2147483000). Mobilens exportknapp var blockerad i båda motorerna."
   }
 ]
