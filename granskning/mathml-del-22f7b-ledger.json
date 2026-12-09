@@ -9,19 +9,39 @@
         "after": "<mi>B</mi>",
         "reason": "Remove invalid nested math token while preserving the original vector symbol."
       }
+    ],
+    "contentRepairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
+        "after": "<mi>B</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      }
     ]
   },
   {
     "model": "jordens-magnetfalt",
     "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
     "slides": 13,
-    "repairs": []
+    "repairs": [],
+    "contentRepairs": []
   },
   {
     "model": "raknestuga-kraft-jordfalt",
     "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
     "slides": 4,
     "repairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>L</mi></mrow></math></mi>",
+        "after": "<mi>L</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
+        "after": "<mi>B</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      }
+    ],
+    "contentRepairs": [
       {
         "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>L</mi></mrow></math></mi>",
         "after": "<mi>L</mi>",
@@ -64,12 +84,35 @@
         "after": "@media(max-width:550px){.ind-mean-proof math[display=\"block\"]{font-size:clamp(15px,4.4vw,19px)}}\n/* Preserve the entire worked voltage chain at narrow widths. */\n@media(max-width:550px){.slide[data-title=\"Olika lutningar\"] .grid{grid-template-columns:minmax(0,1fr)}.slide[data-title=\"Olika lutningar\"] .grid>.panel{min-width:0}.slide[data-title=\"Olika lutningar\"] .math-sm{font-size:clamp(16px,4.2vw,20px)}}",
         "reason": "WebKit 390 slide 22 overflow 409px: allow grid to shrink and preserve full voltage equation at readable size."
       }
+    ],
+    "contentRepairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>Φ</mi></mrow></math></mi>",
+        "after": "<mi>Φ</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "T·m²/s = Wb/s = V",
+        "after": "<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mfrac><mrow><mi mathvariant=\\\"normal\\\">T</mi><mo>·</mo><msup><mi mathvariant=\\\"normal\\\">m</mi><mn>2</mn></msup></mrow><mi mathvariant=\\\"normal\\\">s</mi></mfrac><mo>=</mo><mfrac><mi mathvariant=\\\"normal\\\">Wb</mi><mi mathvariant=\\\"normal\\\">s</mi></mfrac><mo>=</mo><mi mathvariant=\\\"normal\\\">V</mi></math>",
+        "reason": "Semantisk enhetskontroll, identiska enheter."
+      },
+      {
+        "before": "enligt √A.",
+        "after": "enligt <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><msqrt><mi>A</mi></msqrt></math>.",
+        "reason": "Areaillustrationens rot som MathML."
+      },
+      {
+        "before": "(πt betyder π gånger t i sekunder)",
+        "after": "(<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi><mi>t</mi></math> betyder <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi></math> gånger <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>t</mi></math> i sekunder)",
+        "reason": "Oförändrad förklaring med semantiska symboler."
+      }
     ]
   },
   {
     "model": "demonstrationer-elektromagnetism",
     "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
     "slides": 6,
-    "repairs": []
+    "repairs": [],
+    "contentRepairs": []
   }
 ]

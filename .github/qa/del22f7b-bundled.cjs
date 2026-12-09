@@ -16,6 +16,7 @@ async function exactSource(){for(const f of ledger){
  const after=(await fs.readFile(f.path,'utf8')).replace(modeAttr,'').replace(addon,'').replace(dock,'').replace(exportHook,'');
  assert.equal(after,original,f.path+' exact content with documented repairs');
  await fs.writeFile('/tmp/before/'+f.path,original);
+ const content=f.path.replace('index.html','content.js');let source=git('show',baseline+':'+content);for(const edit of f.contentRepairs||[]){assert.equal(source.split(edit.before).length,2,content);source=source.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(content,'utf8'),source,content+' exact source');const bundled=(await fs.readFile(f.path,'utf8')).match(/<script data-fy2-bundled="content">([\s\S]*?)<\/script>/)?.[1];assert.equal(bundled?.trim(),source.trim(),content+' synchronized bundle');await fs.writeFile('/tmp/before/'+content,source);
  const teacher=f.path.replace('index.html','lararstod.html');assert.equal(await fs.readFile(teacher,'utf8'),git('show',baseline+':'+teacher),teacher);
  }
  const path='fy2/kapitel-3/gemensamt/base.js';assert.equal((await fs.readFile(path,'utf8')).replace(exportHook,''),git('show',baseline+':'+path),path);

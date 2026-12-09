@@ -44,7 +44,7 @@ jobs:
         run: |
           for i in {1..30}; do
             ok=1
-            for file in fy2/kapitel-3/laddade-partiklar/index.html fy2/kapitel-3/laddade-partiklar/lararstod.html fy2/kapitel-3/jordens-magnetfalt/index.html fy2/kapitel-3/jordens-magnetfalt/lararstod.html fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html fy2/kapitel-3/raknestuga-kraft-jordfalt/lararstod.html fy2/kapitel-3/induktion/index.html fy2/kapitel-3/induktion/lararstod.html fy2/kapitel-3/demonstrationer-elektromagnetism/index.html fy2/kapitel-3/demonstrationer-elektromagnetism/lararstod.html fy2/kapitel-3/gemensamt/base.js gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+            for file in fy2/kapitel-3/laddade-partiklar/index.html fy2/kapitel-3/laddade-partiklar/lararstod.html fy2/kapitel-3/jordens-magnetfalt/index.html fy2/kapitel-3/jordens-magnetfalt/lararstod.html fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html fy2/kapitel-3/raknestuga-kraft-jordfalt/lararstod.html fy2/kapitel-3/induktion/index.html fy2/kapitel-3/induktion/lararstod.html fy2/kapitel-3/demonstrationer-elektromagnetism/index.html fy2/kapitel-3/demonstrationer-elektromagnetism/lararstod.html fy2/kapitel-3/gemensamt/base.js gemensamt/fokuslage.js gemensamt/fokuslage.css fy2/kapitel-3/laddade-partiklar/content.js fy2/kapitel-3/jordens-magnetfalt/content.js fy2/kapitel-3/raknestuga-kraft-jordfalt/content.js fy2/kapitel-3/induktion/content.js fy2/kapitel-3/demonstrationer-elektromagnetism/content.js; do
               curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
             done
             if [ "$ok" = 1 ]; then exit 0; fi
