@@ -401,7 +401,7 @@
         const b=e.target instanceof Element?e.target.closest('button'):null;
         if(!b||!state.enabled||!current)return;
         const slide=current,selector=models[b.id],quiz=b.closest('[data-quiz]'),revealAction=b.id==='step'||b.hasAttribute('data-reveal');
-        const demo=Object.keys(b.dataset).some(k=>k.startsWith('demo'));
+        const demo=b.matches('[data-force-i],[data-force-b],[data-coil-dir],[data-mag-motion],[data-mag-pole],[data-ring-action],[data-pipe-body],[data-trace-sign]');
         if(!selector&&!quiz&&!revealAction&&!demo)return;
         const candidates=[...slide.querySelectorAll(bundledTargets)];
         const sig=el=>[visible(el),el.innerHTML].join('|');

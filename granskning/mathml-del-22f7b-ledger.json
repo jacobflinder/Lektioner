@@ -2,26 +2,69 @@
   {
     "model": "laddade-partiklar",
     "path": "fy2/kapitel-3/laddade-partiklar/index.html",
-    "slides": 19
+    "slides": 19,
+    "repairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
+        "after": "<mi>B</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      }
+    ]
   },
   {
     "model": "jordens-magnetfalt",
     "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
-    "slides": 13
+    "slides": 13,
+    "repairs": []
   },
   {
     "model": "raknestuga-kraft-jordfalt",
     "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
-    "slides": 4
+    "slides": 4,
+    "repairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>L</mi></mrow></math></mi>",
+        "after": "<mi>L</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>B</mi></mrow></math></mi>",
+        "after": "<mi>B</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      }
+    ]
   },
   {
     "model": "induktion",
     "path": "fy2/kapitel-3/induktion/index.html",
-    "slides": 24
+    "slides": 24,
+    "repairs": [
+      {
+        "before": "<mi><math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mrow><mi>Φ</mi></mrow></math></mi>",
+        "after": "<mi>Φ</mi>",
+        "reason": "Remove invalid nested math token while preserving the original vector symbol."
+      },
+      {
+        "before": "T·m²/s = Wb/s = V",
+        "after": "<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mfrac><mrow><mi mathvariant=\\\"normal\\\">T</mi><mo>·</mo><msup><mi mathvariant=\\\"normal\\\">m</mi><mn>2</mn></msup></mrow><mi mathvariant=\\\"normal\\\">s</mi></mfrac><mo>=</mo><mfrac><mi mathvariant=\\\"normal\\\">Wb</mi><mi mathvariant=\\\"normal\\\">s</mi></mfrac><mo>=</mo><mi mathvariant=\\\"normal\\\">V</mi></math>",
+        "reason": "Semantisk enhetskontroll, identiska enheter."
+      },
+      {
+        "before": "enligt √A.",
+        "after": "enligt <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><msqrt><mi>A</mi></msqrt></math>.",
+        "reason": "Areaillustrationens rot som MathML."
+      },
+      {
+        "before": "(πt betyder π gånger t i sekunder)",
+        "after": "(<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi><mi>t</mi></math> betyder <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>π</mi></math> gånger <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mi>t</mi></math> i sekunder)",
+        "reason": "Oförändrad förklaring med semantiska symboler."
+      }
+    ]
   },
   {
     "model": "demonstrationer-elektromagnetism",
     "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
-    "slides": 6
+    "slides": 6,
+    "repairs": []
   }
 ]
