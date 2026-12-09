@@ -73,7 +73,7 @@
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
       if(fy2shared){
-        if(fy2outer&&el.matches('[data-wire-plot],#view-holder,#solenoid-visual,#flat-visual,.fig:has(#core-svg),#current-comparison,#distance-comparison,#model-svg,#model-strength,#view-caption,#core-explanation,.inquiry-feedback,.repeat-quiz .status,.repeat-quiz .hint')&&!el.querySelector(lessonReveal)){result.push(el);return;}
+        if(fy2outer&&el.matches('[data-wire-plot],#view-holder,#solenoid-visual,#flat-visual,.coil-interaction > .fig,#current-comparison,#distance-comparison,#model-svg,#model-strength,#view-caption,#core-explanation,.inquiry-feedback,.repeat-quiz .status,.repeat-quiz .hint')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(fy2static&&el.matches('#domain-grid,#domain-state,#flux-result,#flux-mobile-labels,.s4-speed-readout,.results,#x-status,.feedback,#electron-feedback,#flux-feedback')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         // AC model readouts are stable containers; redrawing their contents must not reset focus.
         if(fy2ac&&el.matches('.readout,.fig,.work-step')&&!el.querySelector(lessonReveal)){result.push(el);return;}
@@ -352,7 +352,7 @@
       lastTouch={block,time:performance.now()};
     },{passive:true});
     if(fy2outer){
-      const modelTargets={'model-show':'#model-svg,#model-strength,#model-result','view-reveal':'#view-holder,#view-caption','core-insert':'#core-svg,#core-explanation,#core-comparison','core-remove':'#core-svg,#core-explanation','core-direction':'#core-svg,#core-explanation','sol-show':'#solenoid-visual,#sol-result,[data-inquiry="sol"] .inquiry-feedback','flat-show':'#flat-visual,#flat-result,[data-inquiry="flat"] .inquiry-feedback'};
+      const modelTargets={'model-show':'#model-svg,#model-strength,#model-result','view-reveal':'#view-holder,#view-caption','core-insert':'.coil-interaction > .fig,#core-explanation,#core-comparison','core-remove':'.coil-interaction > .fig,#core-explanation','core-direction':'.coil-interaction > .fig,#core-explanation','sol-show':'#solenoid-visual,#sol-result,[data-inquiry="sol"] .inquiry-feedback','flat-show':'#flat-visual,#flat-result,[data-inquiry="flat"] .inquiry-feedback'};
       document.addEventListener('click',e=>{
         const b=e.target instanceof Element?e.target.closest('button'):null;
         if(!b||!state.enabled||!current)return;

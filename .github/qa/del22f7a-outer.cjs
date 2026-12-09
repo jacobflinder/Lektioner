@@ -62,7 +62,7 @@ for(const mode of ['class','repeat']){
   for(const [button,targets,params,reset] of [
    ['model-show',['#model-svg','#model-result'],[['i-slider',[1,12,6]],['r-slider',[2,12,4]],['dir-select',['in','out']]],'model-reset'],
    ['view-reveal',['#view-holder','#view-caption'],[],'view-reset'],
-   ['core-insert',['#core-svg','#core-explanation'],[],null],
+   ['core-insert',['.coil-interaction > .fig','#core-explanation'],[],null],
    ['sol-show',['#solenoid-visual'],[['sol-i',null],['sol-n',null],['sol-l',null]],'sol-reset'],
    ['flat-show',['#flat-visual'],[['flat-i',null],['flat-n',null],['flat-r',null]],'flat-reset']
   ])if(await visible('#'+button)){
