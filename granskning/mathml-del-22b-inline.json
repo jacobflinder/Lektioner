@@ -1,5 +1,11 @@
 [
   {
+    "start": 477,
+    "before": "",
+    "after": "\n  <script src=\"repetition-labels.js\" defer></script>",
+    "expressions": []
+  },
+  {
     "start": 8864,
     "before": "När båda sidor ökar tillkommer två remsor och ett hörn. Hörnets bidrag per x-steg, (df/h) · dg, går mot noll.",
     "after": "När båda sidor ökar tillkommer två remsor och ett hörn. Hörnets bidrag per <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>-steg, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(df/h) · dg\"><mrow><mrow><mo>(</mo><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>)</mo></mrow><mo>·</mo><mi>d</mi><mi>g</mi></mrow></math>, går mot noll.",
@@ -255,6 +261,12 @@
       "9 cm",
       "1,2 cm/min"
     ]
+  },
+  {
+    "start": 87759,
+    "before": "<mtext>cm²/min</mtext>",
+    "after": "<mfrac data-del22b-token=\"\" aria-label=\"cm²/min\"><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup><mi mathvariant=\"normal\">min</mi></mfrac>",
+    "expressions": []
   },
   {
     "start": 87853,
@@ -916,6 +928,30 @@
     ]
   },
   {
+    "start": 405268,
+    "before": "<mn>24,6°</mn>",
+    "after": "<mrow><mn>24,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405324,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405346,
+    "before": "<mn>24,6°</mn>",
+    "after": "<mrow><mn>24,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405370,
+    "before": "<mn>65,4°</mn>",
+    "after": "<mrow><mn>65,4</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 405677,
     "before": "Läs av koordinaterna och förklara varför perioderna är 360° och 180°.",
     "after": "Läs av koordinaterna och förklara varför perioderna är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"360°\"><mrow><mn>360</mn><mo>°</mo></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"180°\"><mrow><mn>180</mn><mo>°</mo></mrow></math>.",
@@ -923,6 +959,30 @@
       "360°",
       "180°"
     ]
+  },
+  {
+    "start": 409009,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 409292,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 409662,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 410133,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
   },
   {
     "start": 412272,
@@ -935,6 +995,102 @@
     ]
   },
   {
+    "start": 412578,
+    "before": "<mn>36,9°</mn>",
+    "after": "<mrow><mn>36,9</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412677,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412743,
+    "before": "<mn>143,1°</mn>",
+    "after": "<mrow><mn>143,1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412820,
+    "before": "<mn>36,9°</mn>",
+    "after": "<mrow><mn>36,9</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412864,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412939,
+    "before": "<mn>143,1°</mn>",
+    "after": "<mrow><mn>143,1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412984,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413305,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413468,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413545,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413590,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413675,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413720,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414030,
+    "before": "<mn>50,2°</mn>",
+    "after": "<mrow><mn>50,2</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414116,
+    "before": "<mn>50,2°</mn>",
+    "after": "<mrow><mn>50,2</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414160,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 414774,
     "before": "Skriv först båda vinkelfamiljerna för hela uttrycket. Lös sedan ut x. Sätt a = arccos 0,4.",
     "after": "Skriv först båda vinkelfamiljerna för hela uttrycket. Lös sedan ut <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>. Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a = arccos 0,4\"><mrow><mi>a</mi><mo>=</mo><mi mathvariant=\"normal\">arccos</mi><mn>0,4</mn></mrow></math>.",
@@ -942,6 +1098,108 @@
       "x",
       "a = arccos 0,4"
     ]
+  },
+  {
+    "start": 415010,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415126,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415198,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415313,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415355,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415479,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415521,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415641,
+    "before": "<mn>28,8°</mn>",
+    "after": "<mrow><mn>28,8</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415685,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415770,
+    "before": "<mn>15,5°</mn>",
+    "after": "<mrow><mn>15,5</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415814,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 418492,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 418755,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 419628,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 419901,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 420229,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 420491,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
   },
   {
     "start": 420923,
@@ -1065,6 +1323,30 @@
     ]
   },
   {
+    "start": 454773,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455427,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455512,
+    "before": "<mn>70,5°</mn>",
+    "after": "<mrow><mn>70,5</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455556,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 456126,
     "before": "Skriv om så att enbart sinus återstår. Sätt t = sin x och använd pq-formeln.",
     "after": "Skriv om så att enbart sinus återstår. Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"t = sin x\"><mrow><mi>t</mi><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math> och använd pq-formeln.",
@@ -1082,6 +1364,30 @@
       "−1",
       "1"
     ]
+  },
+  {
+    "start": 459230,
+    "before": "<mn>30°</mn>",
+    "after": "<mrow><mn>30</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459272,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459347,
+    "before": "<mn>150°</mn>",
+    "after": "<mrow><mn>150</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459390,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
   },
   {
     "start": 461775,
@@ -1103,6 +1409,48 @@
     ]
   },
   {
+    "start": 467783,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 467877,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 467960,
+    "before": "<mn>240°</mn>",
+    "after": "<mrow><mn>240</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474249,
+    "before": "<mn>0°</mn>",
+    "after": "<mrow><mn>0</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474290,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474345,
+    "before": "<mn>30°</mn>",
+    "after": "<mrow><mn>30</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474393,
+    "before": "<mn>150°</mn>",
+    "after": "<mrow><mn>150</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 481152,
     "before": "Amplitud |A|, mittlinje y = B, period 360°/k för k > 0 och A ≠ 0. Förskjutningen i x-led är −v. Bryt ut k innan du läser av v.",
     "after": "Amplitud <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|A|\"><mrow><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mrow></math>, mittlinje <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y = B\"><mrow><mi>y</mi><mo>=</mo><mi>B</mi></mrow></math>, period <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"360°/k\"><mrow><mfrac><mrow><mn>360</mn><mo>°</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math> för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k &gt; 0\"><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"A ≠ 0\"><mrow><mi>A</mi><mo>≠</mo><mn>0</mn></mrow></math>. Förskjutningen i <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>-led är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−v\"><mrow><mo>−</mo><mi>v</mi></mrow></math>. Bryt ut <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> innan du läser av <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math>.",
@@ -1119,6 +1467,60 @@
     ]
   },
   {
+    "start": 481454,
+    "before": "<mn>60°</mn>",
+    "after": "<mrow><mn>60</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481568,
+    "before": "<mn>60°</mn>",
+    "after": "<mrow><mn>60</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481630,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481848,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481981,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 482062,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 488212,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489076,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489118,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 489148,
     "before": "När argumentet är kx är perioden 180°/k för k > 0. En förskjutning flyttar även asymptoterna.",
     "after": "När argumentet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"kx\"><mrow><mi>k</mi><mi>x</mi></mrow></math> är perioden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"180°/k\"><mrow><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math> för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k &gt; 0\"><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. En förskjutning flyttar även asymptoterna.",
@@ -1127,6 +1529,18 @@
       "180°/k",
       "k > 0"
     ]
+  },
+  {
+    "start": 489312,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489393,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
   },
   {
     "start": 490810,
@@ -1138,6 +1552,18 @@
     ]
   },
   {
+    "start": 490980,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491065,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
     "start": 491115,
     "before": "Vinkeln v i radianer är båglängden b dividerad med radien r. Båglängden blir b = r · v.",
     "after": "Vinkeln <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math> i radianer är båglängden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math> dividerad med radien <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math>. Båglängden blir <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b = r · v\"><mrow><mi>b</mi><mo>=</mo><mi>r</mi><mo>·</mo><mi>v</mi></mrow></math>.",
@@ -1147,6 +1573,30 @@
       "r",
       "b = r · v"
     ]
+  },
+  {
+    "start": 491234,
+    "before": "<mn>1°</mn>",
+    "after": "<mrow><mn>1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491437,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491937,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 492018,
+    "before": "<mn>105°</mn>",
+    "after": "<mrow><mn>105</mn><mo>°</mo></mrow>",
+    "expressions": []
   },
   {
     "start": 492478,

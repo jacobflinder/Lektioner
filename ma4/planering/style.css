@@ -281,3 +281,7 @@ footer {
 
 /* Del 22B: mathematical notation embedded in existing sentences. */
 .repetition-math math[data-del22b-inline],.repetition-topic summary math[data-del22b-inline]{display:inline math;font-size:1em;margin:0;max-width:none;vertical-align:baseline}
+
+/* Native MathML overlays retain the original graph paths and label anchors. */
+svg text[data-del22b-svg-original]{opacity:0}
+.rep-figure foreignObject math{display:inline math;margin:0;max-width:none}
