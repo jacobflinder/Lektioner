@@ -1,0 +1,140 @@
+[
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mi>θ</mi></math>",
+    "after": "<math display=\"block\"><mrow><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mi>θ</mi></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>u</mi><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>u</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mi>ω</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi></math>",
+    "after": "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mi>ω</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mover><mi>U</mi><mo>^</mo></mover><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo></math>",
+    "after": "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mover><mi>U</mi><mo>^</mo></mover><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></math>",
+    "after": "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mn>2</mn></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><msqrt><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover></msqrt><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><msqrt><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover></msqrt><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>I</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>I</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>I</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>I</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><msub><mi>U</mi><mtext>eff</mtext></msub></math>",
+    "after": "<math display=\"block\"><mrow><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><msub><mi>U</mi><mtext>eff</mtext></msub></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>·</mo><mn>230</mn><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>325</mn><mspace width=\".2em\"/><mtext>V</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>·</mo><mn>230</mn><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>325</mn><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>50</mn><mspace width=\".2em\"/><mtext>Hz</mtext></mrow></mfrac><mo>=</mo><mn>0,020</mn><mspace width=\".2em\"/><mtext>s</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>50</mn><mspace width=\".2em\"/><mtext>Hz</mtext></mrow></mfrac><mo>=</mo><mn>0,020</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>100</mn><mi>π</mi><mspace width=\".2em\"/><mtext>rad/s</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>100</mn><mi>π</mi><mspace width=\".2em\"/><mtext>rad/s</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>325</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo><mspace width=\".2em\"/><mtext>V</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>325</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mn>120</mn><msqrt><mn>2</mn></msqrt></mfrac><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>84,9</mn><mspace width=\".2em\"/><mtext>V</mtext></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mn>120</mn><msqrt><mn>2</mn></msqrt></mfrac><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>84,9</mn><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mn>25</mn></mfrac><mspace width=\".2em\"/><mtext>s</mtext><mo>=</mo><mn>0,040</mn><mspace width=\".2em\"/><mtext>s</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mn>25</mn></mfrac><mspace width=\".2em\"/><mtext>s</mtext><mo>=</mo><mn>0,040</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mn>170</mn><msqrt><mn>2</mn></msqrt></mfrac><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>120</mn><mspace width=\".2em\"/><mtext>V</mtext></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mn>170</mn><msqrt><mn>2</mn></msqrt></mfrac><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>120</mn><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>",
+    "count": 2
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><msub><mi>u</mi><mtext>ind</mtext></msub><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+    "after": "<math display=\"block\"><mrow><msub><mi>u</mi><mtext>ind</mtext></msub><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "<math display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>50</mn><mspace width=\".2em\"/><mtext>Hz</mtext></mrow></mfrac><mo>=</mo><mn>0,020</mn><mspace width=\".2em\"/><mtext>s</mtext></math>",
+    "after": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>50</mn><mspace width=\".2em\"/><mtext>Hz</mtext></mrow></mfrac><mo>=</mo><mn>0,020</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+    "count": 1
+  },
+  {
+    "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "before": "display=\"block\">'+body+'</math></div>'",
+    "after": "display=\"block\"><mrow>'+body+'</mrow></math></div>'",
+    "count": 1
+  }
+]
