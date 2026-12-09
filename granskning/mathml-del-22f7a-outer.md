@@ -1,0 +1,3 @@
+# 22F7A – Ström ger magnetfält och Spolar och solenoider
+
+Baslinje e15f3de19235f8272a753522753d046372c56ce1; 17 + 15 bilder enligt inventering 22F7. Befintliga content.js, practice.js och lärarstöd oförändrade; exakt källkontroll för samtliga fem filer per lektion. Opt-in adapter i gemensamt fokus för stabila figurer, återkoppling, modellens explicit öppnade steg och reglageomritning. Export rensar fokusartefakter före befintlig serialisering. Ingen ämnesmetod ändrad. QA kontrollerar faktiskt antal bilder, båda lägen, visning/dold information, modellparametrar, detaljer, återkoppling, offline, före/efter och fyra skärmbredder i två motorer. Ingen färdigstatus före godkända testresultat, visuell kontroll, historisk MathML-jämförelse och live. Fysisk Spotlight 2 separat.
