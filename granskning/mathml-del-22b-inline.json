@@ -1,0 +1,1717 @@
+[
+  {
+    "start": 477,
+    "before": "",
+    "after": "\n  <script src=\"repetition-labels.js\" defer></script>",
+    "expressions": []
+  },
+  {
+    "start": 8864,
+    "before": "När båda sidor ökar tillkommer två remsor och ett hörn. Hörnets bidrag per x-steg, (df/h) · dg, går mot noll.",
+    "after": "När båda sidor ökar tillkommer två remsor och ett hörn. Hörnets bidrag per <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>-steg, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(df/h) · dg\"><mrow><mrow><mo>(</mo><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>)</mo></mrow><mo>·</mo><mi>d</mi><mi>g</mi></mrow></math>, går mot noll.",
+    "expressions": [
+      "x",
+      "(df/h) · dg"
+    ]
+  },
+  {
+    "start": 8980,
+    "before": "Sätt y = f(x) · g(x). Lägg till och dra ifrån f(x)g(x+h) i differenskvoten.",
+    "after": "Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y = f(x) · g(x)\"><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>·</mo><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>. Lägg till och dra ifrån <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)g(x+h)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math> i differenskvoten.",
+    "expressions": [
+      "y = f(x) · g(x)",
+      "f(x)g(x+h)"
+    ]
+  },
+  {
+    "start": 11054,
+    "before": "g(x+h) går mot g(x), eftersom g är deriverbar och därmed kontinuerlig. Differenskvoterna går mot respektive derivata.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"g(x+h)\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math> går mot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"g(x)\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>, eftersom <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"g\"><mrow><mi>g</mi></mrow></math> är deriverbar och därmed kontinuerlig. Differenskvoterna går mot respektive derivata.",
+    "expressions": [
+      "g(x+h)",
+      "g(x)",
+      "g"
+    ]
+  },
+  {
+    "start": 19843,
+    "before": "x mäts i radianer och cos x ≠ 0. Skriv tangens som en kvot.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> mäts i radianer och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos x ≠ 0\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>. Skriv tangens som en kvot.",
+    "expressions": [
+      "x",
+      "cos x ≠ 0"
+    ]
+  },
+  {
+    "start": 23700,
+    "before": "Härled basfaktorn ln a och använd den inre derivatan.",
+    "after": "Härled basfaktorn <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"ln a\"><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math> och använd den inre derivatan.",
+    "expressions": [
+      "ln a"
+    ]
+  },
+  {
+    "start": 23838,
+    "before": "För a &gt; 0 skriver vi aˣ med basen e. ln a är konstant.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a &gt; 0\"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math> skriver vi <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"aˣ\"><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> med basen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"e\"><mrow><mi>e</mi></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"ln a\"><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math> är konstant.",
+    "expressions": [
+      "a > 0",
+      "aˣ",
+      "e",
+      "ln a"
+    ]
+  },
+  {
+    "start": 25049,
+    "before": "Om exponenten är en inre funktion u kommer även u′ med.",
+    "after": "Om exponenten är en inre funktion <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u\"><mrow><mi>u</mi></mrow></math> kommer även <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u′\"><mrow><msup><mi>u</mi><mo>′</mo></msup></mrow></math> med.",
+    "expressions": [
+      "u",
+      "u′"
+    ]
+  },
+  {
+    "start": 26003,
+    "before": "Härled 1/x ur inverssambandet mellan eˣ och ln x.",
+    "after": "Härled <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1/x\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> ur inverssambandet mellan <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"eˣ\"><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"ln x\"><mrow><mi mathvariant=\"normal\">ln</mi><mi>x</mi></mrow></math>.",
+    "expressions": [
+      "1/x",
+      "eˣ",
+      "ln x"
+    ]
+  },
+  {
+    "start": 26137,
+    "before": "För x &gt; 0 gäller inverssambandet. Derivera båda leden och använd kedjeregeln.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x &gt; 0\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> gäller inverssambandet. Derivera båda leden och använd kedjeregeln.",
+    "expressions": [
+      "x > 0"
+    ]
+  },
+  {
+    "start": 27258,
+    "before": "När argumentet är u måste u &gt; 0.",
+    "after": "När argumentet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u\"><mrow><mi>u</mi></mrow></math> måste <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u &gt; 0\"><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "u",
+      "u > 0"
+    ]
+  },
+  {
+    "start": 30171,
+    "before": "Lös f′(x) = 0. För en stationär punkt ger f″ &lt; 0 lokal maxpunkt och f″ &gt; 0 lokal minpunkt.",
+    "after": "Lös <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(x) = 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. För en stationär punkt ger <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″ &lt; 0\"><mrow><msup><mi>f</mi><mo>″</mo></msup><mo>&lt;</mo><mn>0</mn></mrow></math> lokal maxpunkt och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″ &gt; 0\"><mrow><msup><mi>f</mi><mo>″</mo></msup><mo>&gt;</mo><mn>0</mn></mrow></math> lokal minpunkt.",
+    "expressions": [
+      "f′(x) = 0",
+      "f″ < 0",
+      "f″ > 0"
+    ]
+  },
+  {
+    "start": 42876,
+    "before": "Anta att f′(a) = 0 och att andraderivatan finns. Använd derivatans definition på f′.",
+    "after": "Anta att <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(a) = 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> och att andraderivatan finns. Använd derivatans definition på <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′\"><mrow><msup><mi>f</mi><mo>′</mo></msup></mrow></math>.",
+    "expressions": [
+      "f′(a) = 0",
+      "f′"
+    ]
+  },
+  {
+    "start": 43661,
+    "before": "Om f″(a) &lt; 0 är kvoten negativ tillräckligt nära a. Till vänster är x − a negativt, så f′(x) är positiv. Till höger är x − a positivt, så f′(x) är negativ. Funktionen växer före a och avtar efter a: lokal maxpunkt.",
+    "after": "Om <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″(a) &lt; 0\"><mrow><msup><mi>f</mi><mo>″</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow></math> är kvoten negativ tillräckligt nära <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math>. Till vänster är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x − a\"><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></math> negativt, så <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(x)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> är positiv. Till höger är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x − a\"><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></math> positivt, så <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(x)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> är negativ. Funktionen växer före <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math> och avtar efter <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math>: lokal maxpunkt.",
+    "expressions": [
+      "f″(a) < 0",
+      "a",
+      "x − a",
+      "f′(x)",
+      "x − a",
+      "f′(x)",
+      "a",
+      "a"
+    ]
+  },
+  {
+    "start": 43885,
+    "before": "Om f″(a) &gt; 0 får vi motsatt teckenbyte och en lokal minpunkt. Om f″(a) = 0 avgör inte testet saken; undersök f′ i en teckentabell.",
+    "after": "Om <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″(a) &gt; 0\"><mrow><msup><mi>f</mi><mo>″</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></math> får vi motsatt teckenbyte och en lokal minpunkt. Om <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″(a) = 0\"><mrow><msup><mi>f</mi><mo>″</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> avgör inte testet saken; undersök <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′\"><mrow><msup><mi>f</mi><mo>′</mo></msup></mrow></math> i en teckentabell.",
+    "expressions": [
+      "f″(a) > 0",
+      "f″(a) = 0",
+      "f′"
+    ]
+  },
+  {
+    "start": 55931,
+    "before": "På −π &lt; x &lt; 0 och 0 &lt; x &lt; π är f′(x) positiv, medan f′(0) = 0. Grafen fortsätter alltså växa genom (0; 0).",
+    "after": "På <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−π &lt; x &lt; 0\"><mrow><mo>−</mo><mi>π</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 &lt; x &lt; π\"><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>π</mi></mrow></math> är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(x)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> positiv, medan <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(0) = 0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Grafen fortsätter alltså växa genom <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(0; 0)\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>)</mo></mrow></mrow></math>.",
+    "expressions": [
+      "−π < x < 0",
+      "0 < x < π",
+      "f′(x)",
+      "f′(0) = 0",
+      "(0; 0)"
+    ]
+  },
+  {
+    "start": 57267,
+    "before": "I intervallet 0 ≤ x ≤ 5 jämförs f(0)=1, f(2)=−3 och f(5)=6. Minsta värde är −3, största är 6.",
+    "after": "I intervallet <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 ≤ x ≤ 5\"><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>5</mn></mrow></math> jämförs <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(0)=1\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(2)=−3\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(5)=6\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn></mrow></math>. Minsta värde är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−3\"><mrow><mo>−</mo><mn>3</mn></mrow></math>, största är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"6\"><mrow><mn>6</mn></mrow></math>.",
+    "expressions": [
+      "0 ≤ x ≤ 5",
+      "f(0)=1",
+      "f(2)=−3",
+      "f(5)=6",
+      "−3",
+      "6"
+    ]
+  },
+  {
+    "start": 57781,
+    "before": "Plattformens läge s mäts i centimeter och t i sekunder. Hastigheten har enheten cm/s. Tecknet ger riktning; farten är hastighetens belopp.",
+    "after": "Plattformens läge <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"s\"><mrow><mi>s</mi></mrow></math> mäts i centimeter och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"t\"><mrow><mi>t</mi></mrow></math> i sekunder. Hastigheten har enheten <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cm/s\"><mrow><mfrac><mi mathvariant=\"normal\">cm</mi><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math>. Tecknet ger riktning; farten är hastighetens belopp.",
+    "expressions": [
+      "s",
+      "t",
+      "cm/s"
+    ]
+  },
+  {
+    "start": 59622,
+    "before": "Efter sex sekunder rör sig plattformen nedåt med farten 5π cm/s.",
+    "after": "Efter sex sekunder rör sig plattformen nedåt med farten <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"5π cm/s\"><mrow><mn>5</mn><mi>π</mi><mspace width=\".2em\"/><mfrac><mi mathvariant=\"normal\">cm</mi><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math>.",
+    "expressions": [
+      "5π cm/s"
+    ]
+  },
+  {
+    "start": 59979,
+    "before": "Maximera rätt funktion – f eller f′.",
+    "after": "Maximera rätt funktion – <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f\"><mrow><mi>f</mi></mrow></math> eller <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′\"><mrow><msup><mi>f</mi><mo>′</mo></msup></mrow></math>.",
+    "expressions": [
+      "f",
+      "f′"
+    ]
+  },
+  {
+    "start": 60100,
+    "before": "Tankens volym Q mäts i liter, t i minuter. Vi undersöker 0 ≤ t ≤ 5.",
+    "after": "Tankens volym <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q\"><mrow><mi>Q</mi></mrow></math> mäts i liter, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"t\"><mrow><mi>t</mi></mrow></math> i minuter. Vi undersöker <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 ≤ t ≤ 5\"><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>5</mn></mrow></math>.",
+    "expressions": [
+      "Q",
+      "t",
+      "0 ≤ t ≤ 5"
+    ]
+  },
+  {
+    "start": 71489,
+    "before": "Jämför Q(0)=30, Q(4)=94 och Q(5)=80. Största volymen är 94 liter efter fyra minuter.",
+    "after": "Jämför <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q(0)=30\"><mrow><mi>Q</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>30</mn></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q(4)=94\"><mrow><mi>Q</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>94</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q(5)=80\"><mrow><mi>Q</mi><mrow><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>80</mn></mrow></math>. Största volymen är 94 liter efter fyra minuter.",
+    "expressions": [
+      "Q(0)=30",
+      "Q(4)=94",
+      "Q(5)=80"
+    ]
+  },
+  {
+    "start": 81915,
+    "before": "För snabbaste ökning söker vi i stället största värdet av Q′.",
+    "after": "För snabbaste ökning söker vi i stället största värdet av <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q′\"><mrow><msup><mi>Q</mi><mo>′</mo></msup></mrow></math>.",
+    "expressions": [
+      "Q′"
+    ]
+  },
+  {
+    "start": 82824,
+    "before": "Ändpunkterna ger 0 respektive −30 liter/min. Snabbaste ökningen är 24 liter/min efter två minuter.",
+    "after": "Ändpunkterna ger <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0\"><mrow><mn>0</mn></mrow></math> respektive <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−30 liter/min\"><mrow><mo>−</mo><mn>30</mn><mspace width=\".2em\"/><mfrac><mi mathvariant=\"normal\">liter</mi><mi mathvariant=\"normal\">min</mi></mfrac></mrow></math>. Snabbaste ökningen är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"24 liter/min\"><mrow><mn>24</mn><mspace width=\".2em\"/><mfrac><mi mathvariant=\"normal\">liter</mi><mi mathvariant=\"normal\">min</mi></mfrac></mrow></math> efter två minuter.",
+    "expressions": [
+      "0",
+      "−30 liter/min",
+      "24 liter/min"
+    ]
+  },
+  {
+    "start": 83358,
+    "before": "Ett rektangulärt område längs en vägg ska omges av 16 m stängsel på tre sidor. Två sidor är x och den tredje b.",
+    "after": "Ett rektangulärt område längs en vägg ska omges av <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"16 m\"><mrow><mn>16</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math> stängsel på tre sidor. Två sidor är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> och den tredje <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math>.",
+    "expressions": [
+      "16 m",
+      "x",
+      "b"
+    ]
+  },
+  {
+    "start": 85111,
+    "before": "0 &lt; x &lt; 8. Arean är noll vid gränserna och andraderivatan är −4. Vid x=4 blir b=8 och den största arean är 32 m².",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 &lt; x &lt; 8\"><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>8</mn></mrow></math>. Arean är noll vid gränserna och andraderivatan är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−4\"><mrow><mo>−</mo><mn>4</mn></mrow></math>. Vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=4\"><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math> blir <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b=8\"><mrow><mi>b</mi><mo>=</mo><mn>8</mn></mrow></math> och den största arean är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"32 m²\"><mrow><mn>32</mn><mspace width=\".2em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></math>.",
+    "expressions": [
+      "0 < x < 8",
+      "−4",
+      "x=4",
+      "b=8",
+      "32 m²"
+    ]
+  },
+  {
+    "start": 86665,
+    "before": "Kvadratens sida är 9 cm och växer med 1,2 cm/min.",
+    "after": "Kvadratens sida är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"9 cm\"><mrow><mn>9</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math> och växer med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1,2 cm/min\"><mrow><mn>1,2</mn><mspace width=\".2em\"/><mfrac><mi mathvariant=\"normal\">cm</mi><mi mathvariant=\"normal\">min</mi></mfrac></mrow></math>.",
+    "expressions": [
+      "9 cm",
+      "1,2 cm/min"
+    ]
+  },
+  {
+    "start": 87759,
+    "before": "<mtext>cm²/min</mtext>",
+    "after": "<mfrac data-del22b-token=\"\" aria-label=\"cm²/min\"><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup><mi mathvariant=\"normal\">min</mi></mfrac>",
+    "expressions": []
+  },
+  {
+    "start": 87853,
+    "before": "Sidan är 9 cm och arean ökar med 7,2 cm²/min.",
+    "after": "Sidan är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"9 cm\"><mrow><mn>9</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math> och arean ökar med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"7,2 cm²/min\"><mrow><mn>7,2</mn><mspace width=\".2em\"/><mfrac><msup><mi mathvariant=\"normal\">cm</mi><mn>2</mn></msup><mi mathvariant=\"normal\">min</mi></mfrac></mrow></math>.",
+    "expressions": [
+      "9 cm",
+      "7,2 cm²/min"
+    ]
+  },
+  {
+    "start": 90733,
+    "before": "En kon är 12 cm djup och radien vid toppen är 4 cm. Inflödet är 8π cm³/s. Bestäm dh/dt när h = 6 cm.",
+    "after": "En kon är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"12 cm\"><mrow><mn>12</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math> djup och radien vid toppen är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"4 cm\"><mrow><mn>4</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>. Inflödet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"8π cm³/s\"><mrow><mn>8</mn><mi>π</mi><mspace width=\".2em\"/><mfrac><msup><mi mathvariant=\"normal\">cm</mi><mn>3</mn></msup><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math>. Bestäm <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"dh/dt\"><mrow><mfrac><mrow><mi>d</mi><mi>h</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math> när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h = 6 cm\"><mrow><mi>h</mi><mo>=</mo><mn>6</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>.",
+    "expressions": [
+      "12 cm",
+      "4 cm",
+      "8π cm³/s",
+      "dh/dt",
+      "h = 6 cm"
+    ]
+  },
+  {
+    "start": 93189,
+    "before": "När vätskedjupet är 6 cm stiger ytan med 2 cm/s.",
+    "after": "När vätskedjupet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"6 cm\"><mrow><mn>6</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math> stiger ytan med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2 cm/s\"><mrow><mn>2</mn><mspace width=\".2em\"/><mfrac><mi mathvariant=\"normal\">cm</mi><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math>.",
+    "expressions": [
+      "6 cm",
+      "2 cm/s"
+    ]
+  },
+  {
+    "start": 93273,
+    "before": "Volymen ökar med 20 cm³/s vid radien 5 cm. Lös ut dr/dt.",
+    "after": "Volymen ökar med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"20 cm³/s\"><mrow><mn>20</mn><mspace width=\".2em\"/><mfrac><msup><mi mathvariant=\"normal\">cm</mi><mn>3</mn></msup><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math> vid radien <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"5 cm\"><mrow><mn>5</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>. Lös ut <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"dr/dt\"><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>.",
+    "expressions": [
+      "20 cm³/s",
+      "5 cm",
+      "dr/dt"
+    ]
+  },
+  {
+    "start": 95969,
+    "before": "Kvadratroten: x ≥ 0, y ≥ 0. ln x: x &gt; 0 och alla reella y. Stegfunktionen: alla reella x, värdemängd {0, 2}; språng vid x=0.",
+    "after": "Kvadratroten: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x ≥ 0\"><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y ≥ 0\"><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"ln x\"><mrow><mi mathvariant=\"normal\">ln</mi><mi>x</mi></mrow></math>: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x &gt; 0\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och alla reella <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y\"><mrow><mi>y</mi></mrow></math>. Stegfunktionen: alla reella <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>, värdemängd <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"{0, 2}\"><mrow><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>}</mo></mrow></mrow></math>; språng vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "x ≥ 0",
+      "y ≥ 0",
+      "ln x",
+      "x > 0",
+      "y",
+      "x",
+      "{0, 2}",
+      "x=0"
+    ]
+  },
+  {
+    "start": 96398,
+    "before": "För båda reciprokfunktionerna gäller x ≠ 0. För 1/x är y ≠ 0, för 1/x² är y &gt; 0.",
+    "after": "För båda reciprokfunktionerna gäller <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x ≠ 0\"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>. För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1/x\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y ≠ 0\"><mrow><mi>y</mi><mo>≠</mo><mn>0</mn></mrow></math>, för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1/x²\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow></math> är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y &gt; 0\"><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "x ≠ 0",
+      "1/x",
+      "y ≠ 0",
+      "1/x²",
+      "y > 0"
+    ]
+  },
+  {
+    "start": 97736,
+    "before": "Nära noll dominerar −12x. Vid |x|=5 är |x³|=125 och |−12x|=60. Då dominerar x³.",
+    "after": "Nära noll dominerar <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−12x\"><mrow><mo>−</mo><mn>12</mn><mi>x</mi></mrow></math>. Vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|x|=5\"><mrow><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow></math> är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|x³|=125\"><mrow><mrow><mo>|</mo><msup><mi>x</mi><mn>3</mn></msup><mo>|</mo></mrow><mo>=</mo><mn>125</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|−12x|=60\"><mrow><mrow><mo>|</mo><mo>−</mo><mn>12</mn><mi>x</mi><mo>|</mo></mrow><mo>=</mo><mn>60</mn></mrow></math>. Då dominerar <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x³\"><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow></math>.",
+    "expressions": [
+      "−12x",
+      "|x|=5",
+      "|x³|=125",
+      "|−12x|=60",
+      "x³"
+    ]
+  },
+  {
+    "start": 138312,
+    "before": "En lodrät asymptot x=a kräver att f(x) går mot ±∞ från minst en sida. Nämnarens nollställe är bara en kandidat.",
+    "after": "En lodrät asymptot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=a\"><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></math> kräver att <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> går mot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"±∞\"><mrow><mo>±</mo><mo>∞</mo></mrow></math> från minst en sida. Nämnarens nollställe är bara en kandidat.",
+    "expressions": [
+      "x=a",
+      "f(x)",
+      "±∞"
+    ]
+  },
+  {
+    "start": 139541,
+    "before": "En vågrät asymptot y=m uppstår när f(x) går mot m vid +∞ eller −∞.",
+    "after": "En vågrät asymptot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y=m\"><mrow><mi>y</mi><mo>=</mo><mi>m</mi></mrow></math> uppstår när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> går mot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"m\"><mrow><mi>m</mi></mrow></math> vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+∞\"><mrow><mo>+</mo><mo>∞</mo></mrow></math> eller <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−∞\"><mrow><mo>−</mo><mo>∞</mo></mrow></math>.",
+    "expressions": [
+      "y=m",
+      "f(x)",
+      "m",
+      "+∞",
+      "−∞"
+    ]
+  },
+  {
+    "start": 141870,
+    "before": "För tangens är cos x=0 vid x=π/2+nπ. Sinus är då skild från noll, vilket ger lodräta asymptoter.",
+    "after": "För tangens är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos x=0\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=π/2+nπ\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>n</mi><mi>π</mi></mrow></math>. Sinus är då skild från noll, vilket ger lodräta asymptoter.",
+    "expressions": [
+      "cos x=0",
+      "x=π/2+nπ"
+    ]
+  },
+  {
+    "start": 162317,
+    "before": "Grafen följer y=kx+m när skillnaden i höjd mellan graf och linje går mot noll.",
+    "after": "Grafen följer <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y=kx+m\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math> när skillnaden i höjd mellan graf och linje går mot noll.",
+    "expressions": [
+      "y=kx+m"
+    ]
+  },
+  {
+    "start": 163269,
+    "before": "I exemplet är y=x sned asymptot och x=0 lodrät asymptot. Resttermen 2/x avgör vilken sida om linjen grafen ligger på.",
+    "after": "I exemplet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y=x\"><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math> sned asymptot och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=0\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> lodrät asymptot. Resttermen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2/x\"><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> avgör vilken sida om linjen grafen ligger på.",
+    "expressions": [
+      "y=x",
+      "x=0",
+      "2/x"
+    ]
+  },
+  {
+    "start": 165624,
+    "before": "Sätt f′(x)=0 och klassificera med f″. Beräkna y-värdena med f.",
+    "after": "Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(x)=0\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> och klassificera med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f″\"><mrow><msup><mi>f</mi><mo>″</mo></msup></mrow></math>. Beräkna <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y\"><mrow><mi>y</mi></mrow></math>-värdena med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f\"><mrow><mi>f</mi></mrow></math>.",
+    "expressions": [
+      "f′(x)=0",
+      "f″",
+      "y",
+      "f"
+    ]
+  },
+  {
+    "start": 167199,
+    "before": "Lokalt max (−3; −6), lokalt min (3; 6). f′ är positiv för |x| &gt; 3 och negativ för 0 &lt; |x| &lt; 3. Stödpunkter: (−6; −7,5), (−1; −10), (1; 10), (6; 7,5).",
+    "after": "Lokalt max <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−3; −6)\"><mrow><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>;</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>, lokalt min <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(3; 6)\"><mrow><mrow><mo>(</mo><mn>3</mn><mo>;</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′\"><mrow><msup><mi>f</mi><mo>′</mo></msup></mrow></math> är positiv för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|x| &gt; 3\"><mrow><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mo>&gt;</mo><mn>3</mn></mrow></math> och negativ för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 &lt; |x| &lt; 3\"><mrow><mn>0</mn><mo>&lt;</mo><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow><mo>&lt;</mo><mn>3</mn></mrow></math>. Stödpunkter: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−6; −7,5)\"><mrow><mrow><mo>(</mo><mo>−</mo><mn>6</mn><mo>;</mo><mo>−</mo><mn>7,5</mn><mo>)</mo></mrow></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−1; −10)\"><mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mo>−</mo><mn>10</mn><mo>)</mo></mrow></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(1; 10)\"><mrow><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>10</mn><mo>)</mo></mrow></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(6; 7,5)\"><mrow><mrow><mo>(</mo><mn>6</mn><mo>;</mo><mn>7,5</mn><mo>)</mo></mrow></mrow></math>.",
+    "expressions": [
+      "(−3; −6)",
+      "(3; 6)",
+      "f′",
+      "|x| > 3",
+      "0 < |x| < 3",
+      "(−6; −7,5)",
+      "(−1; −10)",
+      "(1; 10)",
+      "(6; 7,5)"
+    ]
+  },
+  {
+    "start": 192077,
+    "before": "Förklara F′=f och varför C är godtycklig.",
+    "after": "Förklara <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"F′=f\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>=</mo><mi>f</mi></mrow></math> och varför <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"C\"><mrow><mi>C</mi></mrow></math> är godtycklig.",
+    "expressions": [
+      "F′=f",
+      "C"
+    ]
+  },
+  {
+    "start": 203070,
+    "before": "Exempel: f(x)=2x har F(x)=x²+C och F′(x)=2x.",
+    "after": "Exempel: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)=2x\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math> har <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"F(x)=x²+C\"><mrow><mi>F</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"F′(x)=2x\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>.",
+    "expressions": [
+      "f(x)=2x",
+      "F(x)=x²+C",
+      "F′(x)=2x"
+    ]
+  },
+  {
+    "start": 203533,
+    "before": "För f(x)=xⁿ, n ≠ −1, prövar vi en primitiv funktion och kontrollerar genom derivering.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)=xⁿ\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mi>n</mi></msup></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"n ≠ −1\"><mrow><mi>n</mi><mo>≠</mo><mo>−</mo><mn>1</mn></mrow></math>, prövar vi en primitiv funktion och kontrollerar genom derivering.",
+    "expressions": [
+      "f(x)=xⁿ",
+      "n ≠ −1"
+    ]
+  },
+  {
+    "start": 207682,
+    "before": "k ≠ 0. Dividera med vinkelfaktorn k och kontrollera genom derivering.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k ≠ 0\"><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow></math>. Dividera med vinkelfaktorn <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> och kontrollera genom derivering.",
+    "expressions": [
+      "k ≠ 0",
+      "k"
+    ]
+  },
+  {
+    "start": 209388,
+    "before": "För e upphöjt till kx delas med k. För aˣ gäller a &gt; 0 och a ≠ 1. För 1/x ligger intervallet på ena sidan om noll.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"e\"><mrow><mi>e</mi></mrow></math> upphöjt till <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"kx\"><mrow><mi>k</mi><mi>x</mi></mrow></math> delas med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math>. För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"aˣ\"><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> gäller <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a &gt; 0\"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a ≠ 1\"><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow></math>. För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1/x\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math> ligger intervallet på ena sidan om noll.",
+    "expressions": [
+      "e",
+      "kx",
+      "k",
+      "aˣ",
+      "a > 0",
+      "a ≠ 1",
+      "1/x"
+    ]
+  },
+  {
+    "start": 219950,
+    "before": "Låt A(x) vara integralen från a till x. För en kontinuerlig funktion får vi när x ökar med ett litet h:",
+    "after": "Låt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"A(x)\"><mrow><mi>A</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> vara integralen från <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math> till <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>. För en kontinuerlig funktion får vi när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> ökar med ett litet <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math>:",
+    "expressions": [
+      "A(x)",
+      "a",
+      "x",
+      "x",
+      "h"
+    ]
+  },
+  {
+    "start": 234557,
+    "before": "När h går mot noll går medelvärdet av den kontinuerliga funktionen på intervallet mot f(x), från båda håll.",
+    "after": "När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> går mot noll går medelvärdet av den kontinuerliga funktionen på intervallet mot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x)\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>, från båda håll.",
+    "expressions": [
+      "h",
+      "f(x)"
+    ]
+  },
+  {
+    "start": 278320,
+    "before": "För x² och 2x i intervallet 0 till 4 byter kurvorna plats vid x=2.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x²\"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2x\"><mrow><mn>2</mn><mi>x</mi></mrow></math> i intervallet 0 till 4 byter kurvorna plats vid <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>.",
+    "expressions": [
+      "x²",
+      "2x",
+      "x=2"
+    ]
+  },
+  {
+    "start": 282271,
+    "before": "En tank innehåller 7 liter från början. Flödet r mäts i liter/s.",
+    "after": "En tank innehåller 7 liter från början. Flödet <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math> mäts i <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"liter/s\"><mrow><mfrac><mi mathvariant=\"normal\">liter</mi><mi mathvariant=\"normal\">s</mi></mfrac></mrow></math>.",
+    "expressions": [
+      "r",
+      "liter/s"
+    ]
+  },
+  {
+    "start": 305774,
+    "before": "Vid rotation kring x-axeln är r=f(x) när profilen är ovanför axeln. Tvärsnittet och skivan har samma radie.",
+    "after": "Vid rotation kring <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>-axeln är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r=f(x)\"><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> när profilen är ovanför axeln. Tvärsnittet och skivan har samma radie.",
+    "expressions": [
+      "x",
+      "r=f(x)"
+    ]
+  },
+  {
+    "start": 318870,
+    "before": "Ekvationen zⁿ = a",
+    "after": "Ekvationen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"zⁿ = a\"><mrow><msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><mi>a</mi></mrow></math>",
+    "expressions": [
+      "zⁿ = a"
+    ]
+  },
+  {
+    "start": 321717,
+    "before": "Reella tal har icke-negativa kvadrater. Vi utvidgar talområdet med i²=−1.",
+    "after": "Reella tal har icke-negativa kvadrater. Vi utvidgar talområdet med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i²=−1\"><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "i²=−1"
+    ]
+  },
+  {
+    "start": 322241,
+    "before": "a och b är reella. Imaginärdelen är b, inte bi. i-potenserna upprepas eftersom i⁴=1.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math> är reella. Imaginärdelen är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math>, inte <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"bi\"><mrow><mi>b</mi><mi>i</mi></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i\"><mrow><mi>i</mi></mrow></math>-potenserna upprepas eftersom <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i⁴=1\"><mrow><msup><mi>i</mi><mn>4</mn></msup><mo>=</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "a",
+      "b",
+      "b",
+      "bi",
+      "i",
+      "i⁴=1"
+    ]
+  },
+  {
+    "start": 322805,
+    "before": "Samla realdelar och i-termer; utveckla parenteser och använd i²=−1.",
+    "after": "Samla realdelar och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i\"><mrow><mi>i</mi></mrow></math>-termer; utveckla parenteser och använd <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i²=−1\"><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "i",
+      "i²=−1"
+    ]
+  },
+  {
+    "start": 324348,
+    "before": "Förklara speglingen, avståndet och varför z z̄ = |z|².",
+    "after": "Förklara speglingen, avståndet och varför <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z z̄ = |z|²\"><mrow><mi>z</mi><mover><mi>z</mi><mo>¯</mo></mover><mo>=</mo><msup><mrow><mo>|</mo><mi>z</mi><mo>|</mo></mrow><mn>2</mn></msup></mrow></math>.",
+    "expressions": [
+      "z z̄ = |z|²"
+    ]
+  },
+  {
+    "start": 330746,
+    "before": "u=a+bi och u≠0. Förläng med nämnarens konjugat delat med sig självt.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u=a+bi\"><mrow><mi>u</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u≠0\"><mrow><mi>u</mi><mo>≠</mo><mn>0</mn></mrow></math>. Förläng med nämnarens konjugat delat med sig självt.",
+    "expressions": [
+      "u=a+bi",
+      "u≠0"
+    ]
+  },
+  {
+    "start": 343810,
+    "before": "Alla punkter på cirkeln har avståndet r till centrum z₀. Likhet beskriver randen; &lt; beskriver punkter innanför utan randen; ≤ inkluderar randen.",
+    "after": "Alla punkter på cirkeln har avståndet <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math> till centrum <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z₀\"><mrow><msub><mi>z</mi><mn>0</mn></msub></mrow></math>. Likhet beskriver randen; <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"&lt;\"><mrow><mo>&lt;</mo></mrow></math> beskriver punkter innanför utan randen; <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"≤\"><mrow><mo>≤</mo></mrow></math> inkluderar randen.",
+    "expressions": [
+      "r",
+      "z₀",
+      "<",
+      "≤"
+    ]
+  },
+  {
+    "start": 349962,
+    "before": "När a≠0 bestämmer vi argumentet med tangens och väljer n så att riktningen stämmer med punkten.",
+    "after": "När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a≠0\"><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></math> bestämmer vi argumentet med tangens och väljer <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"n\"><mrow><mi>n</mi></mrow></math> så att riktningen stämmer med punkten.",
+    "expressions": [
+      "a≠0",
+      "n"
+    ]
+  },
+  {
+    "start": 350683,
+    "before": "På imaginära axeln avläses riktningen direkt. För z=0 saknas argument.",
+    "after": "På imaginära axeln avläses riktningen direkt. För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z=0\"><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> saknas argument.",
+    "expressions": [
+      "z=0"
+    ]
+  },
+  {
+    "start": 356579,
+    "before": "Använd distributiva lagen, i²=−1 och additionsformlerna, som i lektionen.",
+    "after": "Använd distributiva lagen, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"i²=−1\"><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> och additionsformlerna, som i lektionen.",
+    "expressions": [
+      "i²=−1"
+    ]
+  },
+  {
+    "start": 357722,
+    "before": "Multiplicera dessutom med r₁r₂.",
+    "after": "Multiplicera dessutom med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r₁r₂\"><mrow><msub><mi>r</mi><mn>1</mn></msub><msub><mi>r</mi><mn>2</mn></msub></mrow></math>.",
+    "expressions": [
+      "r₁r₂"
+    ]
+  },
+  {
+    "start": 358396,
+    "before": "Sätt w=z₁/z₂ för z₂≠0. När båda talen är skilda från noll har de argument.",
+    "after": "Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"w=z₁/z₂\"><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><msub><mi>z</mi><mn>1</mn></msub></mrow><mrow><msub><mi>z</mi><mn>2</mn></msub></mrow></mfrac></mrow></math> för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z₂≠0\"><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>≠</mo><mn>0</mn></mrow></math>. När båda talen är skilda från noll har de argument.",
+    "expressions": [
+      "w=z₁/z₂",
+      "z₂≠0"
+    ]
+  },
+  {
+    "start": 364690,
+    "before": "Multiplikation roterar 90° moturs, division 90° medurs. Konjugering är i stället spegling.",
+    "after": "Multiplikation roterar <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"90°\"><mrow><mn>90</mn><mo>°</mo></mrow></math> moturs, division <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"90°\"><mrow><mn>90</mn><mo>°</mo></mrow></math> medurs. Konjugering är i stället spegling.",
+    "expressions": [
+      "90°",
+      "90°"
+    ]
+  },
+  {
+    "start": 366065,
+    "before": "Varje ny faktor multiplicerar längden med r och adderar v till argumentet. För z≠0 gäller formeln för alla heltal n.",
+    "after": "Varje ny faktor multiplicerar längden med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math> och adderar <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math> till argumentet. För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z≠0\"><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></math> gäller formeln för alla heltal <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"n\"><mrow><mi>n</mi></mrow></math>.",
+    "expressions": [
+      "r",
+      "v",
+      "z≠0",
+      "n"
+    ]
+  },
+  {
+    "start": 366373,
+    "before": "Potensekvationen zⁿ = a",
+    "after": "Potensekvationen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"zⁿ = a\"><mrow><msup><mi>z</mi><mi>n</mi></msup><mo>=</mo><mi>a</mi></mrow></math>",
+    "expressions": [
+      "zⁿ = a"
+    ]
+  },
+  {
+    "start": 370887,
+    "before": "k=0,1,2 ger tre olika argument. Nästa k ger samma riktning som det första. Lägg till hela varv innan argumentet divideras.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k=0,1,2\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></math> ger tre olika argument. Nästa <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> ger samma riktning som det första. Lägg till hela varv innan argumentet divideras.",
+    "expressions": [
+      "k=0,1,2",
+      "k"
+    ]
+  },
+  {
+    "start": 376157,
+    "before": "Ekvationer med ansatsen z = a + bi",
+    "after": "Ekvationer med ansatsen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z = a + bi\"><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow></math>",
+    "expressions": [
+      "z = a + bi"
+    ]
+  },
+  {
+    "start": 376379,
+    "before": "Sätt z=a+bi där a och b är reella, i samma ekvation som i genomgången.",
+    "after": "Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z=a+bi\"><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow></math> där <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math> är reella, i samma ekvation som i genomgången.",
+    "expressions": [
+      "z=a+bi",
+      "a",
+      "b"
+    ]
+  },
+  {
+    "start": 376905,
+    "before": "Fall 1: a=0.",
+    "after": "Fall 1: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a=0\"><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "a=0"
+    ]
+  },
+  {
+    "start": 377204,
+    "before": "Fall 2: b=−1.",
+    "after": "Fall 2: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b=−1\"><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "b=−1"
+    ]
+  },
+  {
+    "start": 377997,
+    "before": "Villkor: q(x)≠0. Exemplet från lektionen: (2x³+3x²−5x+6) dividerat med (x+2).",
+    "after": "Villkor: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"q(x)≠0\"><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math>. Exemplet från lektionen: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(2x³+3x²−5x+6)\"><mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>)</mo></mrow></mrow></math> dividerat med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(x+2)\"><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>.",
+    "expressions": [
+      "q(x)≠0",
+      "(2x³+3x²−5x+6)",
+      "(x+2)"
+    ]
+  },
+  {
+    "start": 378394,
+    "before": "2x² − x − 3",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2x² − x − 3\"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>3</mn></mrow></math>",
+    "expressions": [
+      "2x² − x − 3"
+    ]
+  },
+  {
+    "start": 378441,
+    "before": "2x³",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2x³\"><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></math>",
+    "expressions": [
+      "2x³"
+    ]
+  },
+  {
+    "start": 378453,
+    "before": "+3x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+3x²\"><mrow><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "+3x²"
+    ]
+  },
+  {
+    "start": 378466,
+    "before": "−5x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−5x\"><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−5x"
+    ]
+  },
+  {
+    "start": 378478,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378505,
+    "before": "x + 2",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x + 2\"><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>",
+    "expressions": [
+      "x + 2"
+    ]
+  },
+  {
+    "start": 378550,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378560,
+    "before": "(2x³",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(2x³\"><mrow><mo>(</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow></math>",
+    "expressions": [
+      "(2x³"
+    ]
+  },
+  {
+    "start": 378573,
+    "before": "+4x²)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+4x²)\"><mrow><mo>+</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow></math>",
+    "expressions": [
+      "+4x²)"
+    ]
+  },
+  {
+    "start": 378660,
+    "before": "−x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−x²\"><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "−x²"
+    ]
+  },
+  {
+    "start": 378672,
+    "before": "−5x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−5x\"><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−5x"
+    ]
+  },
+  {
+    "start": 378684,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378744,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378754,
+    "before": "(−x²",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−x²\"><mrow><mo>(</mo><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+    "expressions": [
+      "(−x²"
+    ]
+  },
+  {
+    "start": 378767,
+    "before": "−2x)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−2x)\"><mrow><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math>",
+    "expressions": [
+      "−2x)"
+    ]
+  },
+  {
+    "start": 378853,
+    "before": "−3x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−3x\"><mrow><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "−3x"
+    ]
+  },
+  {
+    "start": 378865,
+    "before": "+6",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"+6\"><mrow><mo>+</mo><mn>6</mn></mrow></math>",
+    "expressions": [
+      "+6"
+    ]
+  },
+  {
+    "start": 378934,
+    "before": "−",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−\"><mrow><mo>−</mo></mrow></math>",
+    "expressions": [
+      "−"
+    ]
+  },
+  {
+    "start": 378944,
+    "before": "(−3x",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(−3x\"><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>",
+    "expressions": [
+      "(−3x"
+    ]
+  },
+  {
+    "start": 378957,
+    "before": "−6)",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−6)\"><mrow><mo>−</mo><mn>6</mn><mo>)</mo></mrow></math>",
+    "expressions": [
+      "−6)"
+    ]
+  },
+  {
+    "start": 379042,
+    "before": "12",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"12\"><mrow><mn>12</mn></mrow></math>",
+    "expressions": [
+      "12"
+    ]
+  },
+  {
+    "start": 380223,
+    "before": "Resten r är konstant vid division med x−a. Skriv polynomidentiteten, som gäller även när x=a.",
+    "after": "Resten <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math> är konstant vid division med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x−a\"><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></math>. Skriv polynomidentiteten, som gäller även när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x=a\"><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></math>.",
+    "expressions": [
+      "r",
+      "x−a",
+      "x=a"
+    ]
+  },
+  {
+    "start": 380683,
+    "before": "Alltså är x−a en faktor precis när f(a)=0.",
+    "after": "Alltså är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x−a\"><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></math> en faktor precis när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(a)=0\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "x−a",
+      "f(a)=0"
+    ]
+  },
+  {
+    "start": 382875,
+    "before": "Om z är en rot är p(z)=0. Konjugera båda leden.",
+    "after": "Om <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"z\"><mrow><mi>z</mi></mrow></math> är en rot är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"p(z)=0\"><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Konjugera båda leden.",
+    "expressions": [
+      "z",
+      "p(z)=0"
+    ]
+  },
+  {
+    "start": 383445,
+    "before": "Exempel: x³−3x²+16x−48=0 har roten 4i. Även −4i är en rot, eftersom koefficienterna är reella. Dividera med x²+16 med liggande stolen.",
+    "after": "Exempel: <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x³−3x²+16x−48=0\"><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn><mi>x</mi><mo>−</mo><mn>48</mn><mo>=</mo><mn>0</mn></mrow></math> har roten <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"4i\"><mrow><mn>4</mn><mi>i</mi></mrow></math>. Även <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−4i\"><mrow><mo>−</mo><mn>4</mn><mi>i</mi></mrow></math> är en rot, eftersom koefficienterna är reella. Dividera med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x²+16\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow></math> med liggande stolen.",
+    "expressions": [
+      "x³−3x²+16x−48=0",
+      "4i",
+      "−4i",
+      "x²+16"
+    ]
+  },
+  {
+    "start": 392172,
+    "before": "När resttermen går mot noll återstår linjen y=2x+1.",
+    "after": "När resttermen går mot noll återstår linjen <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y=2x+1\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "y=2x+1"
+    ]
+  },
+  {
+    "start": 405268,
+    "before": "<mn>24,6°</mn>",
+    "after": "<mrow><mn>24,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405324,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405346,
+    "before": "<mn>24,6°</mn>",
+    "after": "<mrow><mn>24,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405370,
+    "before": "<mn>65,4°</mn>",
+    "after": "<mrow><mn>65,4</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 405677,
+    "before": "Läs av koordinaterna och förklara varför perioderna är 360° och 180°.",
+    "after": "Läs av koordinaterna och förklara varför perioderna är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"360°\"><mrow><mn>360</mn><mo>°</mo></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"180°\"><mrow><mn>180</mn><mo>°</mo></mrow></math>.",
+    "expressions": [
+      "360°",
+      "180°"
+    ]
+  },
+  {
+    "start": 409009,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 409292,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 409662,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 410133,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412272,
+    "before": "Sinus: punkterna har samma y-koordinat. Första vinkeln v₁ fås med arcsin; den andra är 180° − v₁. Lägg till hela varv i båda fallen.",
+    "after": "Sinus: punkterna har samma <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y\"><mrow><mi>y</mi></mrow></math>-koordinat. Första vinkeln <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v₁\"><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> fås med arcsin; den andra är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"180° − v₁\"><mrow><mn>180</mn><mo>°</mo><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub></mrow></math>. Lägg till hela varv i båda fallen.",
+    "expressions": [
+      "y",
+      "v₁",
+      "180° − v₁"
+    ]
+  },
+  {
+    "start": 412578,
+    "before": "<mn>36,9°</mn>",
+    "after": "<mrow><mn>36,9</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412677,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412743,
+    "before": "<mn>143,1°</mn>",
+    "after": "<mrow><mn>143,1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412820,
+    "before": "<mn>36,9°</mn>",
+    "after": "<mrow><mn>36,9</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412864,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412939,
+    "before": "<mn>143,1°</mn>",
+    "after": "<mrow><mn>143,1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 412984,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413305,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413468,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413545,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413590,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413675,
+    "before": "<mn>113,6°</mn>",
+    "after": "<mrow><mn>113,6</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 413720,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414030,
+    "before": "<mn>50,2°</mn>",
+    "after": "<mrow><mn>50,2</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414116,
+    "before": "<mn>50,2°</mn>",
+    "after": "<mrow><mn>50,2</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414160,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 414774,
+    "before": "Skriv först båda vinkelfamiljerna för hela uttrycket. Lös sedan ut x. Sätt a = arccos 0,4.",
+    "after": "Skriv först båda vinkelfamiljerna för hela uttrycket. Lös sedan ut <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>. Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a = arccos 0,4\"><mrow><mi>a</mi><mo>=</mo><mi mathvariant=\"normal\">arccos</mi><mn>0,4</mn></mrow></math>.",
+    "expressions": [
+      "x",
+      "a = arccos 0,4"
+    ]
+  },
+  {
+    "start": 415010,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415126,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415198,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415313,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415355,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415479,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415521,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415641,
+    "before": "<mn>28,8°</mn>",
+    "after": "<mrow><mn>28,8</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415685,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415770,
+    "before": "<mn>15,5°</mn>",
+    "after": "<mrow><mn>15,5</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 415814,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 418492,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 418755,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 419628,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 419901,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 420229,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 420491,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 420923,
+    "before": "Härled värdena för 30°, 45° och 60° från två trianglar.",
+    "after": "Härled värdena för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"30°\"><mrow><mn>30</mn><mo>°</mo></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"45°\"><mrow><mn>45</mn><mo>°</mo></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"60°\"><mrow><mn>60</mn><mo>°</mo></mrow></math> från två trianglar.",
+    "expressions": [
+      "30°",
+      "45°",
+      "60°"
+    ]
+  },
+  {
+    "start": 423438,
+    "before": "sin v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin v\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "sin v"
+    ]
+  },
+  {
+    "start": 423464,
+    "before": "cos v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos v\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "cos v"
+    ]
+  },
+  {
+    "start": 423490,
+    "before": "tan v",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"tan v\"><mrow><mi mathvariant=\"normal\">tan</mi><mi>v</mi></mrow></math>",
+    "expressions": [
+      "tan v"
+    ]
+  },
+  {
+    "start": 423540,
+    "before": "0°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0°\"><mrow><mn>0</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "0°"
+    ]
+  },
+  {
+    "start": 423758,
+    "before": "30°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"30°\"><mrow><mn>30</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "30°"
+    ]
+  },
+  {
+    "start": 424160,
+    "before": "45°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"45°\"><mrow><mn>45</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "45°"
+    ]
+  },
+  {
+    "start": 424511,
+    "before": "60°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"60°\"><mrow><mn>60</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "60°"
+    ]
+  },
+  {
+    "start": 424862,
+    "before": "90°",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"90°\"><mrow><mn>90</mn><mo>°</mo></mrow></math>",
+    "expressions": [
+      "90°"
+    ]
+  },
+  {
+    "start": 427506,
+    "before": "På enhetscirkeln har P koordinaterna (cos v; sin v). Radien är 1. Pythagoras ger:",
+    "after": "På enhetscirkeln har <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"P\"><mrow><mi>P</mi></mrow></math> koordinaterna <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"(cos v; sin v)\"><mrow><mrow><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mi>v</mi><mo>;</mo><mi mathvariant=\"normal\">sin</mi><mi>v</mi><mo>)</mo></mrow></mrow></math>. Radien är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1\"><mrow><mn>1</mn></mrow></math>. Pythagoras ger:",
+    "expressions": [
+      "P",
+      "(cos v; sin v)",
+      "1"
+    ]
+  },
+  {
+    "start": 428357,
+    "before": "Exempel: bestäm cos v när sin v = 5/13 och v ligger i andra kvadranten.",
+    "after": "Exempel: bestäm <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos v\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>v</mi></mrow></math> när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin v = 5/13\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>13</mn></mrow></mfrac></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math> ligger i andra kvadranten.",
+    "expressions": [
+      "cos v",
+      "sin v = 5/13",
+      "v"
+    ]
+  },
+  {
+    "start": 430970,
+    "before": "En identitet gäller där båda uttrycken är definierade. Skriv om VL tills du får HL. Här måste cos x ≠ 0.",
+    "after": "En identitet gäller där båda uttrycken är definierade. Skriv om VL tills du får HL. Här måste <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"cos x ≠ 0\"><mrow><mi mathvariant=\"normal\">cos</mi><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>.",
+    "expressions": [
+      "cos x ≠ 0"
+    ]
+  },
+  {
+    "start": 437153,
+    "before": "P = (cos v; sin v), Q = (cos u; sin u). Båda radierna är 1. Vi beräknar samma sträcka PQ på två sätt.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"P = (cos v; sin v)\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mi>v</mi><mo>;</mo><mi mathvariant=\"normal\">sin</mi><mi>v</mi><mo>)</mo></mrow></mrow></math>, <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q = (cos u; sin u)\"><mrow><mi>Q</mi><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mi>u</mi><mo>;</mo><mi mathvariant=\"normal\">sin</mi><mi>u</mi><mo>)</mo></mrow></mrow></math>. Båda radierna är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1\"><mrow><mn>1</mn></mrow></math>. Vi beräknar samma sträcka <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"PQ\"><mrow><mi>P</mi><mi>Q</mi></mrow></math> på två sätt.",
+    "expressions": [
+      "P = (cos v; sin v)",
+      "Q = (cos u; sin u)",
+      "1",
+      "PQ"
+    ]
+  },
+  {
+    "start": 446638,
+    "before": "Sätt u = v i additionsformlerna.",
+    "after": "Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u = v\"><mrow><mi>u</mi><mo>=</mo><mi>v</mi></mrow></math> i additionsformlerna.",
+    "expressions": [
+      "u = v"
+    ]
+  },
+  {
+    "start": 454773,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455427,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455512,
+    "before": "<mn>70,5°</mn>",
+    "after": "<mrow><mn>70,5</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 455556,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 456126,
+    "before": "Skriv om så att enbart sinus återstår. Sätt t = sin x och använd pq-formeln.",
+    "after": "Skriv om så att enbart sinus återstår. Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"t = sin x\"><mrow><mi>t</mi><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math> och använd pq-formeln.",
+    "expressions": [
+      "t = sin x"
+    ]
+  },
+  {
+    "start": 458635,
+    "before": "Byt tillbaka till sin x. Värdet −3/2 är omöjligt eftersom sinus ligger mellan −1 och 1.",
+    "after": "Byt tillbaka till <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin x\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math>. Värdet <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−3/2\"><mrow><mfrac><mrow><mo>−</mo><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> är omöjligt eftersom sinus ligger mellan <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−1\"><mrow><mo>−</mo><mn>1</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1\"><mrow><mn>1</mn></mrow></math>.",
+    "expressions": [
+      "sin x",
+      "−3/2",
+      "−1",
+      "1"
+    ]
+  },
+  {
+    "start": 459230,
+    "before": "<mn>30°</mn>",
+    "after": "<mrow><mn>30</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459272,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459347,
+    "before": "<mn>150°</mn>",
+    "after": "<mrow><mn>150</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 459390,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 461775,
+    "before": "Kurvan y = a sin x + b cos x",
+    "after": "Kurvan <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y = a sin x + b cos x\"><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mi mathvariant=\"normal\">sin</mi><mi>x</mi><mo>+</mo><mi>b</mi><mi mathvariant=\"normal\">cos</mi><mi>x</mi></mrow></math>",
+    "expressions": [
+      "y = a sin x + b cos x"
+    ]
+  },
+  {
+    "start": 467454,
+    "before": "Amplituden är |A|. När k > 0 och A ≠ 0 måste argumentet öka med 360° för en hel period.",
+    "after": "Amplituden är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|A|\"><mrow><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mrow></math>. När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k &gt; 0\"><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"A ≠ 0\"><mrow><mi>A</mi><mo>≠</mo><mn>0</mn></mrow></math> måste argumentet öka med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"360°\"><mrow><mn>360</mn><mo>°</mo></mrow></math> för en hel period.",
+    "expressions": [
+      "|A|",
+      "k > 0",
+      "A ≠ 0",
+      "360°"
+    ]
+  },
+  {
+    "start": 467783,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 467877,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 467960,
+    "before": "<mn>240°</mn>",
+    "after": "<mrow><mn>240</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474249,
+    "before": "<mn>0°</mn>",
+    "after": "<mrow><mn>0</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474290,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474345,
+    "before": "<mn>30°</mn>",
+    "after": "<mrow><mn>30</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 474393,
+    "before": "<mn>150°</mn>",
+    "after": "<mrow><mn>150</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481152,
+    "before": "Amplitud |A|, mittlinje y = B, period 360°/k för k > 0 och A ≠ 0. Förskjutningen i x-led är −v. Bryt ut k innan du läser av v.",
+    "after": "Amplitud <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"|A|\"><mrow><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mrow></math>, mittlinje <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y = B\"><mrow><mi>y</mi><mo>=</mo><mi>B</mi></mrow></math>, period <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"360°/k\"><mrow><mfrac><mrow><mn>360</mn><mo>°</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math> för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k &gt; 0\"><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"A ≠ 0\"><mrow><mi>A</mi><mo>≠</mo><mn>0</mn></mrow></math>. Förskjutningen i <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math>-led är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"−v\"><mrow><mo>−</mo><mi>v</mi></mrow></math>. Bryt ut <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> innan du läser av <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math>.",
+    "expressions": [
+      "|A|",
+      "y = B",
+      "360°/k",
+      "k > 0",
+      "A ≠ 0",
+      "x",
+      "−v",
+      "k",
+      "v"
+    ]
+  },
+  {
+    "start": 481454,
+    "before": "<mn>60°</mn>",
+    "after": "<mrow><mn>60</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481568,
+    "before": "<mn>60°</mn>",
+    "after": "<mrow><mn>60</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481630,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481848,
+    "before": "<mn>20°</mn>",
+    "after": "<mrow><mn>20</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 481981,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 482062,
+    "before": "<mn>120°</mn>",
+    "after": "<mrow><mn>120</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 488212,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489076,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489118,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489148,
+    "before": "När argumentet är kx är perioden 180°/k för k > 0. En förskjutning flyttar även asymptoterna.",
+    "after": "När argumentet är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"kx\"><mrow><mi>k</mi><mi>x</mi></mrow></math> är perioden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"180°/k\"><mrow><mfrac><mrow><mn>180</mn><mo>°</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math> för <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k &gt; 0\"><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. En förskjutning flyttar även asymptoterna.",
+    "expressions": [
+      "kx",
+      "180°/k",
+      "k > 0"
+    ]
+  },
+  {
+    "start": 489312,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 489393,
+    "before": "<mn>90°</mn>",
+    "after": "<mrow><mn>90</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 490810,
+    "before": "En radian är vinkeln som täcker en cirkelbåge lika lång som radien. Ett helt varv har båglängden 2πr. Därför är ett helt varv 2π radianer.",
+    "after": "En radian är vinkeln som täcker en cirkelbåge lika lång som radien. Ett helt varv har båglängden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2πr\"><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></math>. Därför är ett helt varv <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2π\"><mrow><mn>2</mn><mi>π</mi></mrow></math> radianer.",
+    "expressions": [
+      "2πr",
+      "2π"
+    ]
+  },
+  {
+    "start": 490980,
+    "before": "<mn>360°</mn>",
+    "after": "<mrow><mn>360</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491065,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491115,
+    "before": "Vinkeln v i radianer är båglängden b dividerad med radien r. Båglängden blir b = r · v.",
+    "after": "Vinkeln <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math> i radianer är båglängden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math> dividerad med radien <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"r\"><mrow><mi>r</mi></mrow></math>. Båglängden blir <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"b = r · v\"><mrow><mi>b</mi><mo>=</mo><mi>r</mi><mo>·</mo><mi>v</mi></mrow></math>.",
+    "expressions": [
+      "v",
+      "b",
+      "r",
+      "b = r · v"
+    ]
+  },
+  {
+    "start": 491234,
+    "before": "<mn>1°</mn>",
+    "after": "<mrow><mn>1</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491437,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 491937,
+    "before": "<mn>180°</mn>",
+    "after": "<mrow><mn>180</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 492018,
+    "before": "<mn>105°</mn>",
+    "after": "<mrow><mn>105</mn><mo>°</mo></mrow>",
+    "expressions": []
+  },
+  {
+    "start": 492478,
+    "before": "Första vinkeln v fås med arcus eller ett exakt värde. Sinus och cosinus upprepas efter 2π, tangens efter π. n är ett heltal.",
+    "after": "Första vinkeln <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math> fås med arcus eller ett exakt värde. Sinus och cosinus upprepas efter <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2π\"><mrow><mn>2</mn><mi>π</mi></mrow></math>, tangens efter <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"π\"><mrow><mi>π</mi></mrow></math>. <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"n\"><mrow><mi>n</mi></mrow></math> är ett heltal.",
+    "expressions": [
+      "v",
+      "2π",
+      "π",
+      "n"
+    ]
+  },
+  {
+    "start": 495150,
+    "before": "t är tid och h(t) modellvärdet. Perioden motsvarar ett helt varv, så kP = 2π. Från extremvärdena får vi amplitud och mittlinje. Exempel: lampans lägsta höjd är 1 m, högsta 4 m, varvtiden 20 s och lampan startar högst upp.",
+    "after": "<math display=\"inline\" data-del22b-inline=\"\" aria-label=\"t\"><mrow><mi>t</mi></mrow></math> är tid och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h(t)\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math> modellvärdet. Perioden motsvarar ett helt varv, så <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"kP = 2π\"><mrow><mi>k</mi><mi>P</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow></math>. Från extremvärdena får vi amplitud och mittlinje. Exempel: lampans lägsta höjd är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1 m\"><mrow><mn>1</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>, högsta <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"4 m\"><mrow><mn>4</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>, varvtiden <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"20 s\"><mrow><mn>20</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">s</mi></mrow></math> och lampan startar högst upp.",
+    "expressions": [
+      "t",
+      "h(t)",
+      "kP = 2π",
+      "1 m",
+      "4 m",
+      "20 s"
+    ]
+  },
+  {
+    "start": 504244,
+    "before": "Sekanten går genom P där x = 2 och Q där x = 2+h. När h går mot noll blir sekantens lutning tangentens lutning.",
+    "after": "Sekanten går genom <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"P\"><mrow><mi>P</mi></mrow></math> där <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x = 2\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"Q\"><mrow><mi>Q</mi></mrow></math> där <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x = 2+h\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>h</mi></mrow></math>. När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> går mot noll blir sekantens lutning tangentens lutning.",
+    "expressions": [
+      "P",
+      "x = 2",
+      "Q",
+      "x = 2+h",
+      "h"
+    ]
+  },
+  {
+    "start": 506605,
+    "before": "Derivera term för term och använd y = kx + m för tangenten.",
+    "after": "Derivera term för term och använd <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"y = kx + m\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math> för tangenten.",
+    "expressions": [
+      "y = kx + m"
+    ]
+  },
+  {
+    "start": 508540,
+    "before": "För aˣ gäller a > 0. Derivera förstaderivatan en gång till för andraderivatan. Bestäm lutning och punkt innan du sätter in i linjens ekvation.",
+    "after": "För <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"aˣ\"><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math> gäller <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"a &gt; 0\"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Derivera förstaderivatan en gång till för andraderivatan. Bestäm lutning och punkt innan du sätter in i linjens ekvation.",
+    "expressions": [
+      "aˣ",
+      "a > 0"
+    ]
+  },
+  {
+    "start": 512051,
+    "before": "När 0 &lt; h &lt; π/2 ligger cirkelsektorns area mellan de två trianglarnas areor. Höjderna är sin h och tan h. Vinkeln mäts i radianer.",
+    "after": "När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"0 &lt; h &lt; π/2\"><mrow><mn>0</mn><mo>&lt;</mo><mi>h</mi><mo>&lt;</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> ligger cirkelsektorns area mellan de två trianglarnas areor. Höjderna är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin h\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>h</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"tan h\"><mrow><mi mathvariant=\"normal\">tan</mi><mi>h</mi></mrow></math>. Vinkeln mäts i radianer.",
+    "expressions": [
+      "0 < h < π/2",
+      "sin h",
+      "tan h"
+    ]
+  },
+  {
+    "start": 512545,
+    "before": "Multiplicera med 2 och dividera med sin h (som är positiv här).",
+    "after": "Multiplicera med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"2\"><mrow><mn>2</mn></mrow></math> och dividera med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"sin h\"><mrow><mi mathvariant=\"normal\">sin</mi><mi>h</mi></mrow></math> (som är positiv här).",
+    "expressions": [
+      "2",
+      "sin h"
+    ]
+  },
+  {
+    "start": 513921,
+    "before": "För det andra gränsvärdet förlänger vi med 1 + cos h och använder trigonometriska ettan.",
+    "after": "För det andra gränsvärdet förlänger vi med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"1 + cos h\"><mrow><mn>1</mn><mo>+</mo><mi mathvariant=\"normal\">cos</mi><mi>h</mi></mrow></math> och använder trigonometriska ettan.",
+    "expressions": [
+      "1 + cos h"
+    ]
+  },
+  {
+    "start": 521025,
+    "before": " Sätt f(x) = cos x. Använd samma differenskvot och additionsformeln för cosinus. Här är x och h i radianer.",
+    "after": " Sätt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f(x) = cos x\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mi>x</mi></mrow></math>. Använd samma differenskvot och additionsformeln för cosinus. Här är <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> i radianer.",
+    "expressions": [
+      "f(x) = cos x",
+      "x",
+      "h"
+    ]
+  },
+  {
+    "start": 524149,
+    "before": "Låt u = g(x) och k vara ändringen i u när x ändras med h. Om k ≠ 0 kan differenskvoten delas i två faktorer.",
+    "after": "Låt <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u = g(x)\"><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> vara ändringen i <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"u\"><mrow><mi>u</mi></mrow></math> när <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"x\"><mrow><mi>x</mi></mrow></math> ändras med <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math>. Om <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k ≠ 0\"><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow></math> kan differenskvoten delas i två faktorer.",
+    "expressions": [
+      "u = g(x)",
+      "k",
+      "u",
+      "x",
+      "h",
+      "k ≠ 0"
+    ]
+  },
+  {
+    "start": 525542,
+    "before": "När h går mot noll går k också mot noll. Faktorerna går mot f′(u) och g′(x). När k = 0 sätter vi den första faktorn till f′(u); den andra faktorn och ursprungskvoten är då noll.",
+    "after": "När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"h\"><mrow><mi>h</mi></mrow></math> går mot noll går <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k\"><mrow><mi>k</mi></mrow></math> också mot noll. Faktorerna går mot <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(u)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow></mrow></math> och <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"g′(x)\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>. När <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"k = 0\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> sätter vi den första faktorn till <math display=\"inline\" data-del22b-inline=\"\" aria-label=\"f′(u)\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow></mrow></math>; den andra faktorn och ursprungskvoten är då noll.",
+    "expressions": [
+      "h",
+      "k",
+      "f′(u)",
+      "g′(x)",
+      "k = 0",
+      "f′(u)"
+    ]
+  }
+]
