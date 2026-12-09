@@ -249,6 +249,7 @@ $("download-btn").addEventListener("click",async()=>{
  for(const id of ["read-setting","task-setting","next-setting"])$(id).setAttribute("value",$(id).value);
  try{
   const copy=document.documentElement.cloneNode(true);
+  window.PedagogicalFocus?.stripExport(copy);
   copy.querySelector("#slides").innerHTML="";
   copy.querySelector("#jump").replaceChildren(); // Rebuilt by the offline script.
   copy.querySelector("#editor").hidden=true;
