@@ -6,7 +6,6 @@ const engine=process.env.QA_BROWSER||'chromium',width=Number(process.env.QA_WIDT
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script>';
-const mode=' data-focus-pedagogical="fy2-kap4-diffraktion"';
 async function exactSource(){for(const f of ledger){assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="'+f.mode+'"','').replace(addon,''),git('show',baseline+':'+f.path));assert.equal((await fs.readFile(f.logic,'utf8')).replace('\n  window.PedagogicalFocus?.stripExport('+f.clone+');',''),git('show',baseline+':'+f.logic));for(const name of ['content.js','practice.js','lararstod.html']){const path=f.path.replace('index.html',name);assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path)}}assert.equal(await fs.readFile('gemensamt/fokuslage.css','utf8'),git('show',baseline+':gemensamt/fokuslage.css'));}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');
@@ -70,6 +69,8 @@ for(const mode of ['class','repeat']){
    await both('#'+button);for(const target of targets){await active(target)}await check(name+' '+button);
    await details(name+' '+button);
    for(const [id,values] of params){const vals=values??await s.locator('#'+id).evaluate(e=>[e.min,e.max,e.value]);for(const v of vals){await input(id,v);await check(name+' '+id+'-'+v)}}
+   // Change a slider after focusing a single result line; the redraw must not change its state.
+   if(params.length){const host=s.locator('#model-result,#sol-result,#flat-result');const target=host.locator('[data-pf-block]:visible').filter({hasText:/[0-9]/}).first();if(await target.count()&&await target.isVisible()){await panel(p,'pf-none');const index=await target.evaluate(e=>[...e.closest('.slide').querySelectorAll('[data-pf-block]')].indexOf(e));await p.locator('#pf-handle').click();await p.locator('#pf-block-picker').selectOption(String(index));await p.locator('#pf-block-toggle').click();await p.locator('#pf-close').click();assert.equal(await target.getAttribute('data-pf-active'),'true',name+' selected result');const id=params[0][0];const val=await s.locator('#'+id).evaluate(e=>e.value===e.min?e.max:e.min);await input(id,val);assert.equal(await target.getAttribute('data-pf-active'),'true',name+' preserved result focus');await check(name+' stable focus redraw');}}
    for(const id of (button==='view-reveal'?['view-right','view-flip','view-reveal','view-side']:button==='core-insert'?['core-direction','core-remove','core-insert']:button==='sol-show'?['sol-flip']:button==='flat-show'?['flat-flip']:[])){await both('#'+id);await check(name+' '+id)}
    if(reset){await both('#'+reset);await check(name+' '+reset)}
   }

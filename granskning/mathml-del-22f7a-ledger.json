@@ -2,7 +2,7 @@
   {
     "model": "strom-ger-magnetfalt",
     "mode": "fy2-kap3-wire",
-    "slides": 17,
+    "slides": 19,
     "path": "fy2/kapitel-3/strom-ger-magnetfalt/index.html",
     "logic": "fy2/kapitel-3/strom-ger-magnetfalt/logic.js",
     "clone": "clone"

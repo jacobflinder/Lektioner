@@ -6,6 +6,7 @@ on:
       - 'fy2/kapitel-3/**'
       - 'gemensamt/fokuslage.*'
       - '.github/qa/del22f7a-outer.cjs'
+      - 'granskning/mathml-del-22f7a-ledger.json'
       - '.github/workflows/del22f7a-outer-qa.yml'
   workflow_dispatch:
 permissions:
