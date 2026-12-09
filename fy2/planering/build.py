@@ -21,7 +21,7 @@ def review_markup(item, key, index):
     config = data["review_groups"][group]
     chunks = []
     for topic in config["topics"]:
-        chunks.append(f'<details class="assessment-topic" name="veckokoll-{key}-{index}"><summary><span class="assessment-topic-label"><strong>{esc(topic["title"])}</strong><span>{esc(topic["description"])}</span></span></summary><div class="assessment-topic-body"><div class="assessment-explanation">{topic["body"]}</div></div></details>')
+        chunks.append(f'<details class="assessment-topic" name="veckokoll-{key}-{index}"><summary><span class="assessment-topic-label"><strong>{esc(topic["title"])}</strong><span>{topic.get("description_math") or esc(topic["description"])}</span></span></summary><div class="assessment-topic-body"><div class="assessment-explanation">{topic["body"]}</div></div></details>')
     return f'<p><strong>{esc(config["heading"])}</strong> – försök förklara själv innan du öppnar.</p><div class="assessment-topics">{"".join(chunks)}</div>'
 
 if len(data["weeks"]) != 40:
@@ -72,7 +72,7 @@ for week in data["weeks"]:
         items.append(f'<article class="lesson {esc(kind)}" id="pass-{key}-{index}"><div class="date">{esc(label)}</div>'
                      f'<div><h3>{esc(item["title"])}</h3>{"".join(details)}</div></article>')
         if kind == "assessment":
-            checks.append((year, number, item["title"]))
+            checks.append((year, number, index, item["title"]))
     opening = "open" if len(seen) == 1 else ""
     schedule.append(f'<details class="week" id="v{key}" data-year="{year}" data-week="{number}" {opening}>'
                     f'<summary><span class="week-number">Vecka {number} <span class="week-year">{year}</span></span>'
@@ -80,9 +80,9 @@ for week in data["weeks"]:
                     f'</summary><div class="items">{"".join(items)}</div></details>')
 
 assessment_html = []
-for year, week, title in checks:
+for year, week, index, title in checks:
     assessment_html.append(f'<li class="assessment-entry" data-year="{year}" data-week="{week}">'
-                           f'<a href="#v{year}-{week}"><span class="assessment-week">v. {week}<span>{year}</span></span>'
+                           f'<a href="#pass-{year}-{week}-{index}"><span class="assessment-week">v. {week}<span>{year}</span></span>'
                            f'<span class="assessment-name">{esc(title)}</span><span class="next-tag" hidden>Nästa</span></a></li>')
 if "<!-- SCHEDULE -->" not in template or "<!-- ASSESSMENTS -->" not in template:
     raise ValueError("Missing HTML placeholder")
