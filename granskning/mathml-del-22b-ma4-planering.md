@@ -6,4 +6,7 @@ Ej träffade textnoder (ingen gissad ersättning):
 - Sätt f(x) = cos x. Använd samma differenskvot och additionsformeln för cosinus. Här är x och h i radianer.
 
 ## Andra riktade rättningen
-Liggande stolens samtliga 22 synliga icke-tomma celler får native MathML utan att tabellceller, kolumner, operationer eller rader förändras. Vinkeltabellens rad- och kolumnrubriker konverteras. Två återstående prosastycken konverteras med exakt källtext. Totalt 133 journalförda textnoder och 334 explicita spann. Den visuella tabellgeometrin måste verifieras; ingen slutgodkänd status.
+Liggande stolens samtliga 21 synliga icke-tomma celler får native MathML utan att tabellceller, kolumner, operationer eller rader förändras. Vinkeltabellens rad- och kolumnrubriker konverteras. Två återstående prosastycken konverteras med exakt källtext. Totalt 133 journalförda textnoder och 334 explicita spann. Den visuella tabellgeometrin måste verifieras; ingen slutgodkänd status.
+
+## Första renderade kontrollen
+Ny 8-delad testmatris jämför samtliga 77 ursprungliga repetitionspunkter, 8 kombinationsuppgifter och 77 NP-kopior mot låst föreversion (162 öppnade tillstånd per miljö). Verifierar semantisk text, beräkningsled, länkar, tabellstruktur, SVG-geometri, nya MathML-spannens tokenföljd, aritet och layout. Tidigare testsele läser korrekt även MathML i summary, utan att förväxla rubrikmatematik med öppnat svar. Matrisen måste faktiskt passera. SVG-etiketter och befintlig dynamisk MathML återstår; del 22B fortfarande ej slutgodkänd.
