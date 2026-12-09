@@ -29,3 +29,8 @@ Befintliga modeller räknar och uppdaterar exakt som tidigare. Ny avgränsad Mat
 
 ## Fördjupad notationskontroll
 Ytterligare 90 exakta källuttryck konverterade, bland annat mängder, logiska symboler, talföljder, villkoret 0 < k < 1 och ekonomiska enheter. Äldre repetitionsregression jämför fortfarande samtliga ursprungliga beräkningsled; den nya inline-notationen k ≠ 1 kontrolleras separat. Planeringen (del 22) är orörd.
+
+
+## Samordnad slutkontroll 2026-12-09
+
+Den tidigare head `d56b7770855faf79e7fe9186d060d17bdb5ce458` är nu verifierad mot faktiska Actions-jobb: 8/8 PASS i 48185429325 (Chromium/WebKit i 390/768/1280/1920), samt Ma5:s tidigare talteori-, mängdlära-, bevis-, talföljds- och pilotregressioner. 132 statiska källnotationer (42 + 90), 13 lektionssidor och 118 bilder. Tidigare dokumenterad mobilinspektion finns i PR #475. Integrerar därefter del 19:s riktade fokusfix och förstärkta regression utan att ersätta kapitel 2:s dynamiska modelladapter, lektionsfiler eller källjournal. Ny integrerad QA krävs före publicering. Del 22 orörd.
