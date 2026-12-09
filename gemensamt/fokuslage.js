@@ -31,6 +31,7 @@
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1';
   const lessonReveal=chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status':reveal;
+  const feedbackSelector=(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
   const visible=el=>{
@@ -236,12 +237,12 @@
       for(const block of previousVisible)if(!nowVisible.has(block))active.delete(block);
       if(chapter2||chapter4||ma4chapter1)for(const part of graphReveal)if(!previousGraphReveal.has(part)){const block=blocks.find(b=>b.contains(part));if(block)active.add(block)}
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
-      for(const block of nowVisible)if(block.matches(ma4chapter1?'.feedback,.practice-status':'.feedback')&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
+      for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if(((chapter3||ma4chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
+        if(((chapter3||ma4chapter1||ma5chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
-    for(const block of nowVisible)if(block.matches(ma4chapter1?'.feedback,.practice-status':'.feedback'))previousFeedback.set(block,block.textContent);
+    for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
     applyVisibility();
