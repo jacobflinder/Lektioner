@@ -1,3 +1,5 @@
 # 22F6 – Magnetism, elektriska fält, räknestuga
 
 Baslinje bb69705cfa02ce4efe3c8a4f1f26e84b15f6771f; 26 bilder. Opt-in för tre befintliga motorer. Exakt källjämförelse, endast fokusreferenser och borttagning av fokusartefakter från den tidigare fristående HTML-exporten (ingen ny nätberoende funktion i offlinefilen). Fokusadapter för CSS-visade SVG-delar, stabila avläsningar, steg, quiz och modellvisning. Bevarade originalalgoritmer, innehåll, Socrative, uppgifter och lärarstöd. Före/efter-test båda visningslägena, 8 miljöer, alla bilder, varje reveal, modell och reset; ordinarie kapiteltester kompletterar. Faktiska testresultat, visuell kontroll, offlineexporttest, historisk MathML-jämförelse och live återstår. Ej godkänd eller publicerad.
+
+Offline-QA tillagd: export från aktivt fokusläge, nedladdad fil laddas som file://, inga klonade fokusblock eller externa fokusresurser, exakt första bild mot baslinjen och fungerande nästa steg. Domängrafik behandlas som grafik, inte sex lösa textfragment. Ny matris krävs.
