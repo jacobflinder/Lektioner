@@ -1,0 +1,3 @@
+# Del 22F3 – Fy2 diffraktion
+
+Baslinje `46f86542066bf8d86ac9c78d1a92e4746a716d9c`. Nio bilder, tre reglage, fyra befintliga återkopplingsknappar och en knapp för första minima. Endast fokusreferenser och opt-in i elevfilen; exakt ursprungskälla kan återskapas. Avgränsad adapter aktiverar graf och resultatrad när läraren uttryckligen markerar minima. Ingen ändring av modellalgoritm, graf, mätvärden, härledning eller elevuppgifter. Full matris med tre reglagens ändlägen och standard, kontroll mot ursprunglig DOM/geometri och analytiskt minimumavstånd, dolda svar, grafikfokus under uppdatering och MathML. Ingen ny originalgranskning. Kvarstår QA, historisk MathML-jämförelse, visuell kontroll och publicering.

@@ -29,7 +29,8 @@
   const ma4chapter3=root.dataset.focusPedagogical==='ma4-kap3';
   const ma4chapter2=root.dataset.focusPedagogical==='ma4-kap2'||ma4chapter3;
   const ma4chapter1=root.dataset.focusPedagogical==='ma4-kap1'||ma4chapter2||ma4complex;
-  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared';
+  const fy2diff=root.dataset.focusPedagogical==='fy2-kap4-diffraktion';
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
   const lessonReveal=fy2shared?reveal+',.reveal:not(button)':chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
@@ -340,6 +341,20 @@
       setBlock(block,!active.has(block));
       lastTouch={block,time:performance.now()};
     },{passive:true});
+    if(fy2diff)document.addEventListener('click',e=>{
+      if(!state.enabled||!(e.target instanceof Element)||!e.target.closest('#mark-min'))return;
+      // The original simulation changes the graph and its live result in the same click.
+      // Show the requested markings and result immediately, without changing its calculations.
+      requestAnimationFrame(()=>{
+        if(!state.enabled||!current?.contains(get('mark-min')))return;
+        refresh();
+        const showing=get('mark-min').textContent.trim()==='Dölj markeringar';
+        for(const target of [get('pattern'),get('model-result')]){
+          const block=blocks.find(b=>b===target||b.contains(target));
+          if(block)setBlock(block,showing);
+        }
+      });
+    },true);
     if(chapter4)document.addEventListener('click',e=>{
       const b=e.target instanceof Element?e.target.closest('button[data-symmetry-step],button[data-circle-step],button[data-case-select],button[data-reveal],button[data-table-reveal]'):null;
       if(!b||!state.enabled||!current?.contains(b))return;
