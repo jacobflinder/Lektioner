@@ -1,0 +1,7 @@
+[
+  {
+    "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+    "before": "</style>",
+    "after": "@media(max-width:480px){.practice>div{min-width:0}.practice p math{display:inline-block;font-size:1em;vertical-align:baseline}}\n</style>"
+  }
+]
