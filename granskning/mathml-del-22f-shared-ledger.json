@@ -1,0 +1,42 @@
+[
+  {
+    "path": "fy2/kapitel-4/temperaturstralning/index.html",
+    "slides": 11,
+    "model": "temperaturstralning"
+  },
+  {
+    "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+    "slides": 11,
+    "model": "fotoelektrisk-effekt"
+  },
+  {
+    "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+    "slides": 12,
+    "model": "compton-parbildning-annihilation"
+  },
+  {
+    "path": "fy2/kapitel-4/rontgen/index.html",
+    "slides": 11,
+    "model": "rontgen"
+  },
+  {
+    "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+    "slides": 11,
+    "model": "partiklars-vagegenskaper"
+  },
+  {
+    "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+    "slides": 11,
+    "model": "atomens-elektronstruktur"
+  },
+  {
+    "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+    "slides": 12,
+    "model": "kvanttal-pauliprincipen"
+  },
+  {
+    "path": "fy2/kapitel-4/brytningslagen/index.html",
+    "slides": 12,
+    "model": "brytningslagen"
+  }
+]
