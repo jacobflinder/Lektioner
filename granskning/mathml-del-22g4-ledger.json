@@ -15,7 +15,19 @@
     "model": "effekt-och-verkningsgrad",
     "path": "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
     "script": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
-    "slides": 10
+    "slides": 10,
+    "scriptRepairs": [
+      {
+        "before": "sub(E,'nyttig')",
+        "after": "sub('<mrow>'+E+'</mrow>','nyttig')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      },
+      {
+        "before": "sub(E,'tillförd')",
+        "after": "sub('<mrow>'+E+'</mrow>','tillförd')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      }
+    ]
   },
   {
     "model": "elastiska-och-oelastiska-stotar",
