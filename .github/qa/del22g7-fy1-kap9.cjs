@@ -83,7 +83,7 @@ for(const mode of ['class','repeat']){
    }
    await check(name+' embedded-'+j);
   }
-  await both('#reset');await panel(p,'pf-toggle');await compare(p,a,name+' reset off');if(mode==='class'){await both('#teacher-toggle');await compare(p,a,name+' teacher notes');await both('#teacher-toggle');await compare(p,a,name+' teacher notes hidden');}visits++;
+  await both('#reset');await panel(p,'pf-toggle');await compare(p,a,name+' reset off');if(mode==='class'){if(['fusion-och-fission','medicinska-metoder'].includes(slug)){/* Original elevvy.js removes internal teacher controls and notes in both versions. Require this, rather than inventing a teacher mode. */for(const q of [p,a]){assert.equal(await q.locator('#teacher-toggle,#teacher-link,.teacher-note,.source-note').count(),0,name+' original clean student view');assert.equal(await q.locator('body').evaluate(e=>e.classList.contains('teacher-on')),false,name+' teacher mode remains off');}await compare(p,a,name+' original student view');}else{assert.equal(await p.locator('#teacher-toggle').count(),1,name+' teacher control present');assert.equal(await a.locator('#teacher-toggle').count(),1,name+' baseline teacher control present');await both('#teacher-toggle');await compare(p,a,name+' teacher notes');await both('#teacher-toggle');await compare(p,a,name+' teacher notes hidden');}}visits++;
  }
 }
 assert.deepEqual(errors,[]);results.push({slug,visits,steps,raw,pass:true});console.log('PASS',slug,visits,steps);
