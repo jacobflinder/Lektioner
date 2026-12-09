@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -35,10 +35,12 @@
   const fy2ac=root.dataset.focusPedagogical==='fy2-kap3-ac';
   const fy2static=/^fy2-kap3-(magnetism|efield|study)$/.test(root.dataset.focusPedagogical||'');
   const fy2outer=/^fy2-kap3-(wire|coils)$/.test(root.dataset.focusPedagogical||'');
-  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static||fy2outer;
+  const fy2bundled=root.dataset.focusPedagogical==='fy2-kap3-bundled';
+  const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static||fy2outer||fy2bundled;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
   const ma5chapter1=root.dataset.focusPedagogical==='ma5-kap1'||ma5later;
   const lessonReveal=fy2shared?reveal+',.reveal:not(button)'+(fy2em?',#intensityResults,#mediumResults,#polResults':fy2interference?',#simFigure':fy2ac?',.work-step':fy2static?',.math-summary,#explore-panel,#flux-mobile-labels,.s4-proton-explore':fy2outer?',.hint,#core-comparison':''):chapter3?reveal+',.reveal:not(button),.seq-item,.feedback':chapter4?reveal+',.case-panel,.series-result':(ma4chapter1||ma5chapter1)?reveal+',.practice-status'+(ma5later?', [data-feedback], [data-step]':''):reveal;
+  const bundledTargets='#coil-before,#coil-feedback-before,#coil-feedback-after,#particle-dynamic,#particle-note,#mag-conductor,#conductor-feedback,#double-visual,#double-feedback,#earth-proton-question,#earth-proton-feedback,#earth-components,#earth-components-result,#earth-compass,#earth-compass-result,#earth-vector,#earth-readout,#ind-rod-dynamic,#rod-result,#ind-flux-angle,#flux-angle-result,#ind-loop,#loop-result,#ind-flux-graph,#flux-time-result,#ind-tangent-graph,#ind-tangent-result,#lenz-compare,#lenz-feedback,#pass-scene,#pass-feedback,#pass-plots,#voltage-feedback-1,#voltage-feedback-2,#voltage-feedback-3,#transfer-feedback,#demo-force,#demo-force-text,#demo-compass,#demo-compass-text,#demo-induction,#demo-induction-text,#demo-ring,#demo-ring-text,#demo-pipe,#demo-pipe-text,#demo-voltage,#demo-voltage-text,.feedback';
   const feedbackSelector=ma5later?'.feedback,.practice-status,[data-feedback],output,figure[data-horses],figure[data-clock],figure[data-induction],figure[data-secant],figure[data-diff-graph]':(ma4chapter1||ma5chapter1)?'.feedback,.practice-status':'.feedback';
   const get=id=>document.getElementById(id);
   function isLessonReveal(block){if(block.closest(lessonReveal))return true;if(ma4complex&&[...current.querySelectorAll('button[data-reveal],button[data-show]')].some(b=>get(b.dataset.reveal||b.dataset.show)?.contains(block)))return true;if(!chapter3)return false;return [...current.querySelectorAll('[data-reveal]')].some(b=>get(b.dataset.reveal)?.contains(block));}
@@ -73,6 +75,7 @@
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
       if(fy2shared){
+        if(fy2bundled&&el.matches(bundledTargets)&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(fy2outer&&el.matches('[data-wire-plot],#view-holder,#solenoid-visual,#flat-visual,.coil-interaction > .fig,#current-comparison,#distance-comparison,#model-svg,#model-strength,#view-caption,#core-explanation,.inquiry-feedback,.repeat-quiz .status,.repeat-quiz .hint')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(fy2static&&el.matches('#domain-grid,#domain-state,#flux-result,#flux-mobile-labels,.s4-speed-readout,.results,#x-status,.feedback,#electron-feedback,#flux-feedback')&&!el.querySelector(lessonReveal)){result.push(el);return;}
         // AC model readouts are stable containers; redrawing their contents must not reset focus.
@@ -383,6 +386,38 @@
         });
       },true);
     }
+    if(fy2bundled){
+      const models={
+        'particle-v':'#particle-dynamic,#particle-note','particle-force':'#particle-dynamic,#particle-note','particle-play':'#particle-dynamic',
+        'conductor-show':'#mag-conductor,#conductor-feedback',
+        'earth-components-reveal':'#earth-components,#earth-components-result','earth-compass-show':'#earth-compass,#earth-compass-result',
+        'rod-show':'#ind-rod-dynamic,#rod-result','rod-start':'#ind-rod-dynamic','rod-stop':'#ind-rod-dynamic','rod-reverse':'#ind-rod-dynamic',
+        'flux-angle-show':'#ind-flux-angle,#flux-angle-result','loop-show':'#ind-loop,#loop-result','loop-play':'#ind-loop',
+        'flux-time-show':'#ind-flux-graph,#flux-time-result','ind-tangent-show':'#ind-tangent-graph,#ind-tangent-result',
+        'lenz-check':'#lenz-compare,#lenz-feedback','pass-play':'#pass-scene','pass-graphs':'#pass-plots,#pass-feedback','pass-current':'#pass-scene,#pass-feedback','pass-force':'#pass-scene,#pass-feedback',
+        'voltage-check':'#voltage-feedback-1,#voltage-feedback-2,#voltage-feedback-3','transfer-check':'#transfer-feedback'
+      };
+      document.addEventListener('click',e=>{
+        const b=e.target instanceof Element?e.target.closest('button'):null;
+        if(!b||!state.enabled||!current)return;
+        const slide=current,selector=models[b.id],quiz=b.closest('[data-quiz]'),revealAction=b.id==='step'||b.hasAttribute('data-reveal');
+        const demo=Object.keys(b.dataset).some(k=>k.startsWith('demo'));
+        if(!selector&&!quiz&&!revealAction&&!demo)return;
+        const candidates=[...slide.querySelectorAll(bundledTargets)];
+        const sig=el=>[visible(el),el.innerHTML].join('|');
+        const before=new Map(candidates.map(el=>[el,sig(el)]));
+        requestAnimationFrame(()=>{
+          if(!state.enabled||current!==slide||currentSlide()!==slide)return;
+          refresh();
+          const activate=el=>{if(!el||!visible(el))return;for(const block of blocks)if(visible(block)&&(block===el||block.contains(el)||el.contains(block)))setBlock(block,true)};
+          if(selector)slide.querySelectorAll(selector).forEach(el=>{
+            if(before.get(el)!==sig(el)||b.id.endsWith('-play'))activate(el);
+          });
+          if(quiz&&(b.hasAttribute('data-choice')||b.hasAttribute('data-feedback')))activate(quiz.querySelector('.feedback'));
+          if(revealAction||demo)for(const el of candidates)if(before.get(el)!==sig(el))activate(el);
+        });
+      },true);
+    }
     if(fy2static)document.addEventListener('click',e=>{
       const b=e.target instanceof Element?e.target.closest('#flux-show,#domain-field,#motion-btn,#explore-toggle,button[data-choice],button[data-answer],#reveal-next,#next-reveal,#reveal,button[data-reveal]'):null;
       if(!b||!state.enabled||!current)return;
@@ -473,13 +508,13 @@
       if(records.some(rec=>{
         const el=rec.target instanceof Element?rec.target:rec.target.parentElement;
         return el&&!ui.contains(el)&&!el.closest('svg,canvas')&&
-          (((fy2static||fy2outer)&&el===document.body&&rec.type==='attributes')||
+          (((fy2static||fy2outer||fy2bundled)&&el===document.body&&rec.type==='attributes')||
           (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector))));
       }))schedule();
     });
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected','data-mode']});
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
-    window.addEventListener('resize',()=>{if(fy2outer){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
+    window.addEventListener('resize',()=>{if(fy2outer||fy2bundled){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
     updateControls();refresh(false);
     function stripExport(copy){
       copy.querySelector('#pf-ui')?.remove();

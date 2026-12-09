@@ -1,0 +1,27 @@
+[
+  {
+    "model": "laddade-partiklar",
+    "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+    "slides": 19
+  },
+  {
+    "model": "jordens-magnetfalt",
+    "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+    "slides": 13
+  },
+  {
+    "model": "raknestuga-kraft-jordfalt",
+    "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+    "slides": 4
+  },
+  {
+    "model": "induktion",
+    "path": "fy2/kapitel-3/induktion/index.html",
+    "slides": 24
+  },
+  {
+    "model": "demonstrationer-elektromagnetism",
+    "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+    "slides": 6
+  }
+]
