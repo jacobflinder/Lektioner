@@ -1,0 +1,16 @@
+[
+  {
+    "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+    "model": "elektromagnetiska-vagor",
+    "mode": "fy2-kap4-em",
+    "hadFocus": false,
+    "slides": 10
+  },
+  {
+    "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+    "model": "interferens-spalt-gitter",
+    "mode": "fy2-kap4-interferens",
+    "hadFocus": true,
+    "slides": 10
+  }
+]
