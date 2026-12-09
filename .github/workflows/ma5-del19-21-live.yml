@@ -1,0 +1,40 @@
+name: Ma5 del 19–21 – verify exact published files
+on:
+  push:
+    branches: [main, qa/mathml-fokus-ma5-del21]
+    paths:
+      - "ma5/kapitel-1/**"
+      - "ma5/kapitel-2/**"
+      - "ma5/kapitel-3/**"
+      - "ma5/kapitel-4/**"
+      - "ma5/assets/**"
+      - "gemensamt/fokuslage.*"
+      - "ma4/kapitel-1/**"
+      - "granskning/mathml-del-19-andringar.json"
+      - "granskning/mathml-del-20-andringar.json"
+      - "granskning/mathml-del-21-andringar.json"
+      - ".github/qa/ma5-del19-21-live.cjs"
+      - ".github/workflows/ma5-del19-21-live.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check .github/qa/ma5-del19-21-live.cjs
+      - if: github.ref != 'refs/heads/main'
+        run: node .github/qa/ma5-del19-21-live.cjs --manifest-only
+      - if: github.ref == 'refs/heads/main'
+        run: node .github/qa/ma5-del19-21-live.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-del19-21-live-evidence
+          path: ma5-live-evidence/
+          retention-days: 14
