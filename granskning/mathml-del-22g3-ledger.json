@@ -1,0 +1,80 @@
+[
+  {
+    "model": "extra-ovning-kraftkapitlet",
+    "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html",
+    "script": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+    "slides": 8
+  },
+  {
+    "model": "extra-ovning-newtons-lagar",
+    "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html",
+    "script": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+    "slides": 8
+  },
+  {
+    "model": "friktion",
+    "path": "fy1/kapitel-4/friktion/index.html",
+    "script": "fy1/kapitel-4/friktion/friktion.js",
+    "slides": 9
+  },
+  {
+    "model": "hookes-lag-och-gravitationslagen",
+    "path": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html",
+    "script": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/hookes-lag-och-gravitationslagen.js",
+    "slides": 9
+  },
+  {
+    "model": "kraftmoment-och-tyngdpunkt",
+    "path": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html",
+    "script": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/kraftmoment-och-tyngdpunkt.js",
+    "slides": 8
+  },
+  {
+    "model": "lutande-plan",
+    "path": "fy1/kapitel-4/lutande-plan/index.html",
+    "script": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
+    "slides": 8
+  },
+  {
+    "model": "newtons-andra-lag",
+    "path": "fy1/kapitel-4/newtons-andra-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js",
+    "slides": 10
+  },
+  {
+    "model": "newtons-forsta-lag",
+    "path": "fy1/kapitel-4/newtons-forsta-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-forsta-lag/newtons-forsta-lag.js",
+    "slides": 10
+  },
+  {
+    "model": "newtons-tredje-lag",
+    "path": "fy1/kapitel-4/newtons-tredje-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-tredje-lag/newtons-tredje-lag.js",
+    "slides": 9
+  },
+  {
+    "model": "olika-krafter",
+    "path": "fy1/kapitel-4/olika-krafter/index.html",
+    "script": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+    "slides": 9
+  },
+  {
+    "model": "phet-newtons-andra-lag",
+    "path": "fy1/kapitel-4/phet-newtons-andra-lag/index.html",
+    "script": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+    "slides": 8
+  },
+  {
+    "model": "tyngdkraft-och-normalkraft",
+    "path": "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html",
+    "script": "fy1/kapitel-4/tyngdkraft-och-normalkraft/tyngdkraft-och-normalkraft.js",
+    "slides": 9
+  },
+  {
+    "model": "vagn-och-vikt",
+    "path": "fy1/kapitel-4/vagn-och-vikt/index.html",
+    "script": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+    "slides": 8
+  }
+]
