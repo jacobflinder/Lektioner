@@ -1,0 +1,80 @@
+[
+  {
+    "model": "arbete-och-energi",
+    "path": "fy1/kapitel-5/arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/arbete-och-energi/arbete-och-energi.js",
+    "slides": 10
+  },
+  {
+    "model": "bokarbete-arbete-och-energi",
+    "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "effekt-och-verkningsgrad",
+    "path": "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
+    "script": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
+    "slides": 10
+  },
+  {
+    "model": "elastiska-och-oelastiska-stotar",
+    "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
+    "script": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
+    "slides": 10
+  },
+  {
+    "model": "extra-ovning-energi",
+    "path": "fy1/kapitel-5/extra-ovning-energi/index.html",
+    "script": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "extra-vagnens-energi",
+    "path": "fy1/kapitel-5/extra-vagnens-energi/index.html",
+    "script": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "extra-vinschens-effekt",
+    "path": "fy1/kapitel-5/extra-vinschens-effekt/index.html",
+    "script": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+    "slides": 8
+  },
+  {
+    "model": "laboration-impuls-och-rorelsemangd",
+    "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+    "script": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+    "slides": 9
+  },
+  {
+    "model": "lage-och-rorelseenergi",
+    "path": "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
+    "script": "fy1/kapitel-5/lage-och-rorelseenergi/lage-och-rorelseenergi.js",
+    "slides": 11
+  },
+  {
+    "model": "repetition-arbete-och-energi",
+    "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-effekt-och-verkningsgrad",
+    "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
+    "script": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-infor-veckokoll-rorelsemangd",
+    "path": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/index.html",
+    "script": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/repetition-infor-veckokoll-rorelsemangd.js",
+    "slides": 8
+  },
+  {
+    "model": "rorelsemangd-och-impuls",
+    "path": "fy1/kapitel-5/rorelsemangd-och-impuls/index.html",
+    "script": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
+    "slides": 10
+  }
+]
