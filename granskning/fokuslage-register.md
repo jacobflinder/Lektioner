@@ -193,16 +193,16 @@ Beslut 2026-12-07. Inventering av faktiskt versionshanterade lektions-/aktivitet
 | 18 | [ma4/kapitel-4/polar-form/index.html](../ma4/kapitel-4/polar-form/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 18 | [ma4/kapitel-4/polar-multiplikation-division/index.html](../ma4/kapitel-4/polar-multiplikation-division/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 18 | [ma4/kapitel-4/polynomdivision/index.html](../ma4/kapitel-4/polynomdivision/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/binomialsatsen/index.html](../ma5/kapitel-1/binomialsatsen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/introduktion/index.html](../ma5/kapitel-1/introduktion/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/kombinationer/index.html](../ma5/kapitel-1/kombinationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html](../ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/binomialsatsen/index.html](../ma5/kapitel-1/binomialsatsen/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/introduktion/index.html](../ma5/kapitel-1/introduktion/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/kombinationer/index.html](../ma5/kapitel-1/kombinationer/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html](../ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
 | 19 | [ma5/kapitel-1/ladprincipen/index.html](../ma5/kapitel-1/ladprincipen/index.html) | Mergad #464 | Pilot-QA PASS | Live PASS | Båda spåren ska följas ; Premerge 40/40 funktion och 40/40 före/efter; [47917365988](https://github.com/jacobflinder/Lektioner/actions/runs/47917365988). |
-| 19 | [ma5/kapitel-1/mangder-grundbegrepp/index.html](../ma5/kapitel-1/mangder-grundbegrepp/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/mangdoperatorer/index.html](../ma5/kapitel-1/mangdoperatorer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html](../ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/permutationer/index.html](../ma5/kapitel-1/permutationer/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
-| 19 | [ma5/kapitel-1/venndiagram/index.html](../ma5/kapitel-1/venndiagram/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
+| 19 | [ma5/kapitel-1/mangder-grundbegrepp/index.html](../ma5/kapitel-1/mangder-grundbegrepp/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/mangdoperatorer/index.html](../ma5/kapitel-1/mangdoperatorer/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html](../ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/permutationer/index.html](../ma5/kapitel-1/permutationer/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
+| 19 | [ma5/kapitel-1/venndiagram/index.html](../ma5/kapitel-1/venndiagram/index.html) | Arbetsgren del 19 | Ej sluttestad | Ej | MathML och fokus pågår |
 | 20 | [ma5/kapitel-2/bevis/direkta/index.html](../ma5/kapitel-2/bevis/direkta/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 20 | [ma5/kapitel-2/bevis/indirekta/index.html](../ma5/kapitel-2/bevis/indirekta/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
 | 20 | [ma5/kapitel-2/bevis/induktion/exempel/index.html](../ma5/kapitel-2/bevis/induktion/exempel/index.html) | Ej | Ej | Ej | Båda spåren ska följas |
