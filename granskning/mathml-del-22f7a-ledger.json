@@ -5,7 +5,51 @@
     "slides": 19,
     "path": "fy2/kapitel-3/strom-ger-magnetfalt/index.html",
     "logic": "fy2/kapitel-3/strom-ger-magnetfalt/logic.js",
-    "clone": "clone"
+    "clone": "clone",
+    "fileRepairs": [
+      {
+        "name": "content.js",
+        "before": "Pröva r₀, 2r₀ och 3r₀. Anteckna motsvarande andel av B₀.",
+        "after": "Pröva <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>r</mi><mn>0</mn></msub></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn><msub><mi>r</mi><mn>0</mn></msub></math> och <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>3</mn><msub><mi>r</mi><mn>0</mn></msub></math>. Anteckna motsvarande andel av <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>B</mi><mn>0</mn></msub></math>.",
+        "reason": "Referensindex och multipler i elevfråga."
+      },
+      {
+        "name": "content.js",
+        "before": "Den bleka referenspilen visar B₀;",
+        "after": "Den bleka referenspilen visar <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>B</mi><mn>0</mn></msub></math>;",
+        "reason": "Referensindex i figurtext."
+      },
+      {
+        "name": "content.js",
+        "before": "Beräkna B för 6 A och 4 cm på papper.",
+        "after": "Beräkna <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>B</mi></math> för <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>6</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">A</mi></math> och <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">cm</mi></math> på papper.",
+        "reason": "Givna storheter och enheter i elevfråga."
+      },
+      {
+        "name": "content.js",
+        "before": "fast skala 0–120 μT,",
+        "after": "fast skala <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0</mn><mo>–</mo><mn>120</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">μT</mi></math>,",
+        "reason": "Skalans värden och enhet i figurtext."
+      },
+      {
+        "name": "content.js",
+        "before": "förra exemplets 30 μT.",
+        "after": "förra exemplets <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>30</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">μT</mi></math>.",
+        "reason": "Referensvärde i elevuppdrag."
+      },
+      {
+        "name": "content.js",
+        "before": "Frivillig fördjupning: varför 2πr?",
+        "after": "Frivillig fördjupning: varför <math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mn>2</mn><mi>π</mi><mi>r</mi></math>?",
+        "reason": "Synlig fördjupningsknapp; oförändrad navigationsfunktion."
+      },
+      {
+        "name": "content.js",
+        "before": "<h1>${title}</h1>",
+        "after": "<h1>${key==='optional'?title.replace('2πr',\"<math xmlns=\\\"http://www.w3.org/1998/Math/MathML\\\" display=\\\"inline\\\"><mn>2</mn><mi>π</mi><mi>r</mi></math>\"):title}</h1>",
+        "reason": "Synlig rubrik med MathML; data-title och native select behåller tillgänglig text."
+      }
+    ]
   },
   {
     "model": "spolar-och-solenoider",
@@ -33,6 +77,24 @@
         "before": "[\"B≈(4π·10⁻⁷)·300·0,80/0,30=1,005·10⁻³ T ≈1,0 mT\",\"<mi>B</mi><mo>≈</mo><mfrac><mrow><mo>(</mo><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>)</mo><mo>·</mo><mn>300</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>0,30</mn></mrow></mfrac><mo>=</mo><mn>1,005</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mtext> T</mtext><mo>≈</mo><mn>1,0</mn><mtext> mT</mtext>\"]",
         "after": "[\"B≈(4π·10⁻⁷)·300·0,80/0,30=1,005·10⁻³ T ≈1,0 mT\",\"<mtable columnalign=\\\"left\\\" rowspacing=\\\"0.35em\\\"><mtr><mtd><mrow><mi>B</mi><mo>≈</mo><mfrac><mrow><mo>(</mo><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>)</mo><mo>·</mo><mn>300</mn><mo>·</mo><mn>0,80</mn></mrow><mrow><mn>0,30</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>1,005</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mtext> T</mtext><mo>≈</mo><mn>1,0</mn><mtext> mT</mtext></mrow></mtd></mtr></mtable>\"]",
         "reason": "Semantisk MathML-radbrytning vid likhetstecken; identiska termer, värden och repetitionsfrågor."
+      },
+      {
+        "name": "logic.js",
+        "before": "const unit=x=>'<mspace width=\"0.18em\"/><mtext>'+x+'</mtext>';",
+        "after": "const unit=x=>'<mspace width=\"0.18em\"/>'+(x==='m⁻¹'?'<msup><mi mathvariant=\"normal\">m</mi><mn>−1</mn></msup>':x==='A/m'?'<mfrac><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">m</mi></mfrac>':x==='T·m/A'?'<mfrac><mrow><mi mathvariant=\"normal\">T</mi><mo>·</mo><mi mathvariant=\"normal\">m</mi></mrow><mi mathvariant=\"normal\">A</mi></mfrac>':'<mi mathvariant=\"normal\">'+x+'</mi>');",
+        "reason": "Semantiska enheter och inversmeter i oförändrad beräkningskedja."
+      },
+      {
+        "name": "logic.js",
+        "before": "'. Beloppet är '+swFmt(relSol,2)+' gånger utgångsfallet.",
+        "after": "'. Beloppet är '+inlineMath('<mn>'+swFmt(relSol,2)+'</mn>')+' gånger utgångsfallet.",
+        "reason": "Dynamisk kvot som MathML-tal."
+      },
+      {
+        "name": "logic.js",
+        "before": "'. Beloppet är '+swFmt(relFlat,2)+' gånger utgångsfallet.",
+        "after": "'. Beloppet är '+inlineMath('<mn>'+swFmt(relFlat,2)+'</mn>')+' gånger utgångsfallet.",
+        "reason": "Dynamisk kvot som MathML-tal."
       }
     ]
   }
