@@ -9,3 +9,7 @@ Kvar: syntax-/funktionsverifiering av ny testkod, färdigställa 22G/H, slutmatr
 ## Förprovning av testkoden
 
 Separat lokal förprovning på denna gren: en verifierat fokusansluten lektion per kurs, Chromium 390 och WebKit 1280, verklig navigering, oberoende val av två fokusblock via listan, återställning och sparat tillstånd över kursgränser. Kontrollerar start- och slutbildens dokumentbredd. Lokal körning har egen loggmarkör och kan aldrig godkänna den publika slutkontrollen. Den publika kontrollen använder oförändrat endast verklig HTTPS-webb och kräver hela inventariet. Förprovningen är ännu inte körd/godkänd.
+
+## Avstämning 2026-12-10 – fullständig lektionsinventering
+
+Kontroll mot verkliga git-trädet `d8413e9f95dcba1dbf134d95584d3636b2a689d2` och den godkända deljournalen för Ma5 kapitel 2 visade att tidigare fasta sökvägsdjup gav 216 kandidater: nio faktiska bevis-/talföljdslektioner saknades och två rena navigationssidor räknades felaktigt som lektioner. Den korrigerade rekursiva inventeringen ger 223 lektions-/aktivitetssidor (Fy1 61, Fy2 29, Ma4 50, Ma3c 50, Ma5 33). Samtliga nio tidigare godkända djupa sökvägar krävs uttryckligen. Bevis- och talföljdsöversikterna kontrolleras som navigation, inte som fokuslektioner. Slutmatrisen inkluderar även kurs- och kapitelöversikter. Förprovningen utökad med alla nio djupa lektioner och båda översikterna; ingen publicerad elevkod ändrad. Tidigare förprovning 48518572446 PASS, ny utökad förprovning krävs. Ingen ny fullständig originalgranskning.

@@ -34,7 +34,19 @@ for (const file of files) {
   if (file !== 'index.html' && (!/^(fy1|fy2|ma4|mato1c|ma5|gemensamt)\//.test(file) || !/\.(html|css|js|svg|json|png|jpe?g|webp|gif)$/i.test(file) || file.split('/').includes('qa'))) continue;
   expected.set(file,digest(git('show',SHA+':'+file)));
 }
-const lessons=[...expected.keys()].filter(p=>/^(fy1|fy2|ma4|mato1c|ma5)\/[^/]+\/[^/]+\/index\.html$/.test(p)||p==='ma4/kombinera-metoder/index.html');
+// Chapter descendants may be nested more deeply than one lesson directory.
+const navigationHubs=new Set(['ma5/kapitel-2/bevis/index.html','ma5/kapitel-2/talfoljder/index.html']);
+const nestedMa5=[
+ 'ma5/kapitel-2/bevis/direkta/index.html',
+ 'ma5/kapitel-2/bevis/indirekta/index.html',
+ 'ma5/kapitel-2/bevis/induktion/index.html',
+ 'ma5/kapitel-2/bevis/induktion/exempel/index.html',
+ ...['aritmetiska','geometriska','inledning','rekursionsformler','tillampningar'].map(p=>'ma5/kapitel-2/talfoljder/'+p+'/index.html')
+];
+const lessons=[...expected.keys()].filter(p=>(/^(fy1|fy2|ma4|mato1c|ma5)\/kapitel-[0-9]+\/.+\/index\.html$/.test(p)||p==='ma4/kombinera-metoder/index.html')&&!navigationHubs.has(p));
+for(const p of nestedMa5)assert.ok(lessons.includes(p),'Missing previously approved nested lesson '+p);
+for(const p of navigationHubs)assert.ok(expected.has(p)&&!lessons.includes(p),'Misclassified navigation hub '+p);
+const navigationPages=[...expected.keys()].filter(p=>p==='index.html'||(/^(fy1|fy2|ma4|mato1c|ma5)\//.test(p)&&p.endsWith('/index.html')&&!lessons.includes(p)));
 assert.ok(lessons.length>0,'No lesson pages discovered');
 for(const course of COURSES) assert.ok(lessons.some(p=>p.startsWith(course+'/')),'Missing course '+course);
 for(const required of ['gemensamt/fokuslage.js','gemensamt/fokuslage.css','ma4/kombinera-metoder/index.html','fy2/kapitel-2/grundton-overtoner-klang/index.html','fy2/kapitel-5/grupparbete/index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])])assert.ok(expected.has(required),'Missing required file '+required);
@@ -48,8 +60,10 @@ const pilots={
  ma5:'ma5/kapitel-1/binomialsatsen/index.html'
 };
 if(PREFLIGHT)for(const path of Object.values(pilots))assert.ok(lessonSet.has(path),'Missing preflight lesson '+path);
-const pages=PREFLIGHT?COURSES.map(c=>pilots[c]):FINAL?[...lessons,'index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])]:lessons;
-fs.writeFileSync(path.join(OUT,'inventory.json'),JSON.stringify({commit:SHA,files:[...expected.keys()],courses:inventory,lessons,pages},null,2));
+const pages=PREFLIGHT?[...COURSES.map(c=>pilots[c]),...nestedMa5,...navigationHubs]:FINAL?[...lessons,...navigationPages]:lessons;
+assert.equal(new Set(pages).size,pages.length,'Duplicate browser inventory');
+if(FINAL)for(const p of [...lessons,...navigationPages])assert.ok(pages.includes(p),'Missing browser inventory '+p);
+fs.writeFileSync(path.join(OUT,'inventory.json'),JSON.stringify({commit:SHA,files:[...expected.keys()],courses:inventory,lessons,navigationPages,pages},null,2));
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const urlFor = (file,tag,canonical=false) => {
   const name=canonical ? file.replace(/index\.html$/,'') : file;
