@@ -59,6 +59,13 @@
         "after": "${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
         "reason": "Two invalid three-child MathML msub nodes: group the unchanged ΔT quantity as one base; retain the ice index and complete computation."
       }
+    ],
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-6 .step math{font-size:.85em!important}}</style>",
+        "reason": "WebKit 390 reported energy chain extends beyond viewport; local responsive sizing only."
+      }
     ]
   },
   {
