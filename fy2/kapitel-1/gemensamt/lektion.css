@@ -8,7 +8,8 @@
   --ink: #172f36;
   --accent: #14594e;
   --velocity: #205985;
-  --result: #b04720;
+  --result: #aa3828;
+  --weight: #654482;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -55,6 +56,7 @@ p { margin: .55em 0; }
   margin-inline: 0;
 }
 .figure-work .disclosure { margin-top: 0; }
+.disclosure + .figure-work { margin-top: .7rem; }
 .figure-work .figure-note { margin-top: .35rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .85rem; }
 .panel, .answer, .prompt {
@@ -89,7 +91,14 @@ figure { margin: 0; }
 .diagram .arrow { stroke-width: 3; stroke-linecap: round; }
 .diagram .velocity { stroke: var(--velocity); }
 .diagram .force { stroke: var(--accent); }
-.diagram .result { stroke: var(--result); stroke-dasharray: 7 3; }
+.diagram .result { stroke: var(--result); stroke-dasharray: 4 3; }
+.diagram .weight { stroke: var(--weight); }
+.normal-ink, .diagram .normal-ink { color: var(--accent); }
+.weight-ink, .diagram .weight-ink { color: var(--weight); }
+.result-ink, .diagram .result-ink { color: var(--result); }
+html[data-pf-enabled="true"] [data-pf-block] .diagram[data-pf-graphic]:has([data-force-overlay]:not([hidden])) {
+  opacity: 1 !important;
+}
 .diagram .label { font-weight: 650; }
 figcaption { margin-top: .35rem; font-size: .88rem; color: #365951; }
 .video-frame {

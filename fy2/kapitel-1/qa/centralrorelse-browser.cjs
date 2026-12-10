@@ -230,7 +230,12 @@ async function runFocus(page, base, touch) {
   assert.equal(await angle.getAttribute('aria-valuetext'), '90 grader');
   const tangent = page.locator('[data-tangent]');
   assert.equal(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
-  await page.locator('[data-release]').click();
+  const release = page.locator('[data-release]');
+  assert.equal(await release.isDisabled(), true);
+  await page.locator('[data-play-orbit]').click();
+  await page.waitForFunction(() => document.getElementById('orbit-angle').value !== '90');
+  assert.equal(await release.isEnabled(), true);
+  await release.click();
   assert.notEqual(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
   const geometry = await tangent.evaluate(element => ({
     x: Number(element.getAttribute('x1')), y: Number(element.getAttribute('y1')),
@@ -238,6 +243,15 @@ async function runFocus(page, base, touch) {
     dy: Number(element.getAttribute('y2')) - Number(element.getAttribute('y1')),
   }));
   assert.ok(Math.abs((geometry.x - 183) * geometry.dx + (geometry.y - 91) * geometry.dy) < 0.001);
+  await page.waitForFunction(({ x, y }) => {
+    const point = document.querySelector('.slide.active [data-point]');
+    return Math.hypot(Number(point.getAttribute('cx')) - x, Number(point.getAttribute('cy')) - y) > 10;
+  }, geometry);
+  const position = await graphic.locator('[data-point]').evaluate(point => [
+    Number(point.getAttribute('cx')), Number(point.getAttribute('cy')),
+  ]);
+  assert.ok(Math.abs((position[0] - geometry.x) * geometry.dy - (position[1] - geometry.y) * geometry.dx) < 0.001);
+  assert.ok((position[0] - geometry.x) * geometry.dx + (position[1] - geometry.y) * geometry.dy > 0);
   await page.waitForFunction(() => document.getElementById('orbit-result').dataset.pfActive === 'true');
   if (screenshotDir) {
     const userAgent = await page.evaluate(() => navigator.userAgent.includes('Chrome') ? 'chromium' : 'webkit');
@@ -250,17 +264,20 @@ async function runFocus(page, base, touch) {
   const button = page.locator('.slide.active [data-disclose]').first();
   const answer = page.locator('#' + await button.getAttribute('aria-controls'));
   assert.equal(await answer.isVisible(), false);
-  assert.equal(await page.locator('#pendulum-before [data-figure-given]:visible').count(), 3);
+  assert.equal(await page.locator('.slide.active [data-figure-given]:visible').count(), 3);
+  assert.equal(await page.locator('#pendulum-forces').isVisible(), false);
   await button.click();
   await page.waitForFunction(id => {
     const panel = document.getElementById(id);
     return panel.dataset.pfActive === 'true' || panel.querySelector('[data-pf-active="true"]');
   }, await answer.getAttribute('id'));
   assert.match(await answer.textContent(), /1,15/);
-  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#pendulum-after svg')).opacity) === 1);
-  assert.equal(await page.locator('#pendulum-after [data-figure-given]:visible').count(), 3);
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#pendulum-forces').ownerSVGElement).opacity) === 1);
+  assert.equal(await page.locator('.slide.active [data-figure-given]:visible').count(), 3);
+  assert.equal(await page.locator('#pendulum-forces').isVisible(), true);
+  assert.equal(await page.locator('#pendulum-forces .arrow').count(), 3);
   await button.click();
-  assert.equal(await page.locator('#pendulum-after').isVisible(), false);
+  assert.equal(await page.locator('#pendulum-forces').isVisible(), false);
   await page.locator('#slide-picker').selectOption('3');
   const nisseButton = page.locator('.slide.active [data-disclose]').first();
   const nisseAnswer = page.locator('#' + await nisseButton.getAttribute('aria-controls'));
@@ -272,6 +289,21 @@ async function runFocus(page, base, touch) {
     return firstLine.closest('[data-pf-block]')?.dataset.pfActive === 'true';
   }, await nisseAnswer.getAttribute('id'));
   await nisseButton.click();
+  await page.locator('#slide-picker').selectOption('6');
+  const derivation = page.locator('#disc-derivation');
+  assert.equal(await derivation.isVisible(), false);
+  assert.match(await page.locator('.slide.active > .formula').textContent(), /Ffr=Fc=4/);
+  await page.locator('[aria-controls="disc-derivation"]').click();
+  await page.waitForFunction(() => document.querySelector('#disc-derivation .formula').dataset.pfActive === 'true');
+  await page.locator('[aria-controls="disc-derivation"]').click();
+  await page.locator('#slide-picker').selectOption('7');
+  assert.equal(await page.locator('#bridge-forces').isVisible(), false);
+  await page.locator('[aria-controls="reveal-57"]').click();
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#bridge-forces').ownerSVGElement).opacity) === 1);
+  assert.equal(await page.locator('#bridge-forces').isVisible(), true);
+  assert.equal(await page.locator('#bridge-forces .arrow').count(), 3);
+  await page.locator('[aria-controls="reveal-57"]').click();
+  await page.locator('#slide-picker').selectOption('3');
   await focus.click();
   const picker = page.locator('#pf-block-picker');
   assert.ok(await picker.locator('option').count() > 0);
