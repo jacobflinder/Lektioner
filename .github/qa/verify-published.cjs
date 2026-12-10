@@ -84,8 +84,9 @@ async function pool(items,limit,fn){
 async function verifyStatic(){
   let pending=[...expected.keys()];
   const deadline=Date.now()+10*60*1000;
-  let attempt=0, failures=[];
+  let attempt=0, failures=[], wholeInventoryMatched=false;
   do{
+    const checkingWholeInventory=pending.length===expected.size;
     attempt++; failures=[];
     await pool(pending,8,async file=>{
       try{
@@ -98,12 +99,20 @@ async function verifyStatic(){
     });
     console.log('Published byte check attempt '+attempt+': '+(expected.size-failures.length)+'/'+expected.size+' matched');
     pending=failures.map(f=>f.file);
-    if(!pending.length)break;
+    if(!pending.length){
+      if(checkingWholeInventory){wholeInventoryMatched=true;break;}
+      // A file that matched in an earlier attempt may have changed during deployment.
+      // Require one complete clean sweep, not a union of different revisions over time.
+      pending=[...expected.keys()];
+      console.log('Retry subset matched; confirming the entire pinned inventory again');
+      continue;
+    }
     console.log('Still mismatching: '+JSON.stringify(failures.slice(0,12)));
     if(Date.now()<deadline)await sleep(20000);
-  }while(Date.now()<deadline);
-  fs.writeFileSync(path.join(OUT,'static.json'),JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,attempt,failures},null,2));
+  }while(Date.now()<deadline||(!failures.length&&!wholeInventoryMatched));
+  fs.writeFileSync(path.join(OUT,'static.json'),JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,attempt,wholeInventoryMatched,failures},null,2));
   assert.equal(failures.length,0,'Published bytes do not match pinned revision');
+  assert.ok(wholeInventoryMatched,'No complete clean inventory sweep for the pinned revision');
 }
 async function focusSmoke(page){
   const root=page.locator('html'),handle=page.locator('#pf-handle');
@@ -245,7 +254,8 @@ async function browserCheck(browser,file,viewport){
 }
 (async()=>{
   console.log('Verifying public HTTPS site at '+BASE+' against commit '+SHA);
-  if(PHASE!=='browser')await verifyStatic();
+  // Exercise the same static verification during local preflight, without claiming public HTTPS success.
+  if(PHASE!=='browser'||PREFLIGHT)await verifyStatic();
   if(PHASE==='static')return;
   const browser=await (ENGINE==='webkit'?webkit:chromium).launch({headless:true});
   const results=[];
