@@ -38,6 +38,16 @@
         "before": "sub(ds,'triangel')",
         "after": "sub('<mrow>'+ds+'</mrow>','triangel')",
         "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      },
+      {
+        "before": "sub(dv,'1')",
+        "after": "sub('<mrow>'+dv+'</mrow>','1')",
+        "reason": "Group Δv as the single base of the index."
+      },
+      {
+        "before": "sub(dv,'2')",
+        "after": "sub('<mrow>'+dv+'</mrow>','2')",
+        "reason": "Group Δv as the single base of the index."
       }
     ]
   },
