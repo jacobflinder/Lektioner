@@ -31,3 +31,10 @@ Samtliga 16 eftermatriser för 22F1–F7B på G6- och G7-mergarna (128 jobb) har
 | 22F7B | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523787869) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890347) |
 
 G4 #502 live [48555496712](https://github.com/jacobflinder/Lektioner/actions/runs/48555496712) PASS 541/541 filer, 378 browserkontroller inklusive 26/26 G4; riktad efter-QA 48555496765 13/13. Full eftermatris 48555496760 och G5:s sista Chromium-omtest 48537927204 pågår vid denna avstämning. G7 48536890284 8/8 eftermerge PASS. Del 17 48079737558 8/8 efter riktat WebKit-omtest. #501 premerge 48537060796 8/8, tidigare visuell granskning bevarad. Publiceringsgrinden för #501 och #503 hålls tills återstående relevanta tester är verifierade. Inga nya original-, ämnes- eller hårdvarugodkännanden.
+
+
+## Aktuell slutgrind – samtliga elevpaket mergade
+
+G4 48555496760 och G5 48537927204 har nu 8/8 PASS inklusive exakt livebytefas. G4:s breda Fy1-regression 48555496736 PASS. H #501 är mergad i `bc04d0cabb3226b4231947b867ab5c9b25b43b57`; de elva avsedda filerna är identiska med den godkända publiceringskandidaten, inga oavsiktliga överlapp. H:s eftermatris [48559228350](https://github.com/jacobflinder/Lektioner/actions/runs/48559228350) och live [48559228603](https://github.com/jacobflinder/Lektioner/actions/runs/48559228603) är fortfarande i kö. Alla 26 push-workflows på H-mergen har kontrollerats avseende status. Ingen omstart av redan väntande jobb och ingen ny schemaläggning. Sluttestkod och workflows i #503 är exakt oförändrade sedan godkänd lokal förprovning `ffaec93d`; endast fyra granskningsdokument har ändrats. #503 ändrar ingen elevkod, och inga överlapp finns mot main.
+
+Lärarbesked: Spotlight 2 tillsammans med vanlig Logitechmus fungerar redan i klassrummet. Ingen ny fysisk hårdvaruprovning är en releaseblockerare; bevara funktionerna. Förslaget om nya knappbindningar för Spotlight skjuts uttryckligen upp och ingår inte. Endast kvarvarande webbläsar-/livekrav gäller denna leverans. H:s efterkontroller måste passera före #503:s slutkontroll.
