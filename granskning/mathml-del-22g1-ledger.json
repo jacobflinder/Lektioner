@@ -1,0 +1,45 @@
+[
+  {
+    "model": "si-systemet",
+    "slides": 11,
+    "path": "fy1/kapitel-2/si-systemet/index.html",
+    "script": "fy1/kapitel-2/si-systemet/si-systemet.js"
+  },
+  {
+    "model": "densitet",
+    "slides": 11,
+    "path": "fy1/kapitel-2/densitet/index.html",
+    "script": "fy1/kapitel-2/densitet/densitet.js"
+  },
+  {
+    "model": "matnoggrannhet",
+    "slides": 9,
+    "path": "fy1/kapitel-2/matnoggrannhet/index.html",
+    "script": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+    "scriptRepairs": [
+      {
+        "before": "${approx(mean, f(n('0,0819859') + o('+') + n('0,0740877'), n(2)) + gcm3)}",
+        "after": "${approx(mean, f(n('0,0819859') + o('+') + n('0,0740877'), n(2)) + gcm3).replace('class=\"chapter-math\"', 'class=\"chapter-math chapter-math-long\"')}",
+        "reason": "Mark only the two existing wide expressions for narrow-screen typography; math nodes identical."
+      },
+      {
+        "before": "${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3)}",
+        "after": "${approx(delta, paren(n('0,0780368') + o('−') + n('0,0740877')) + gcm3).replace('class=\"chapter-math\"', 'class=\"chapter-math chapter-math-long\"')}",
+        "reason": "Mark only the two existing wide expressions for narrow-screen typography; math nodes identical."
+      }
+    ],
+    "htmlRepairs": [
+      {
+        "before": "  <link rel=\"stylesheet\" href=\"../lektion.css\">",
+        "after": "  <link rel=\"stylesheet\" href=\"../lektion.css\">\n  <style>@media(max-width:480px){.chapter-math-long{font-size:.90em}}</style>",
+        "reason": "WebKit 390 slide 6: two long numerical expressions extend to x393/396; local font sizing maintains complete equations at narrow widths."
+      }
+    ]
+  },
+  {
+    "model": "storheter-och-enheter",
+    "slides": 8,
+    "path": "fy1/kapitel-2/storheter-och-enheter/index.html",
+    "script": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js"
+  }
+]

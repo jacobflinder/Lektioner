@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -35,6 +35,7 @@
   const fy2ac=root.dataset.focusPedagogical==='fy2-kap3-ac';
   const fy2static=/^fy2-kap3-(magnetism|efield|study)$/.test(root.dataset.focusPedagogical||'');
   const fy2outer=/^fy2-kap3-(wire|coils)$/.test(root.dataset.focusPedagogical||'');
+  const fy1chapter2=root.dataset.focusPedagogical==='fy1-kap2';
   const fy2bundled=root.dataset.focusPedagogical==='fy2-kap3-bundled';
   const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static||fy2outer||fy2bundled;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
@@ -61,6 +62,7 @@
     const heading=slide.querySelector('.page-title,h1,h2'), result=[];
     function descend(el){
       if(!(el instanceof Element)||el.matches(excluded)||el===heading)return;
+      if(fy1chapter2&&el.matches('.page-head,.source-note,.steps-label'))return;
       if(heading&&el.contains(heading)){[...el.children].forEach(descend);return}
       if(el.matches('button,input,select,textarea,summary,label')&&!el.hasAttribute('data-focus-block'))return;
       // A closed details is a control plus separately focusable answer content.
@@ -74,6 +76,21 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if(fy1chapter2){
+        // Keep the entire heading and its lesson metadata at full contrast.
+        if(el.matches('.page-head,.source-note,.steps-label'))return;
+        if(el.matches('output,#density-volume-value,#rounding-value,[data-given],.feedback')){
+          if(el.textContent.trim()||el.children.length)result.push(el);
+          return;
+        }
+        if(el.matches('ol,ul,.step,.answer,.chapter-columns,.chapter-model,.si-model,.feedback-box')&&!el.hasAttribute('data-focus-block')){
+          if(![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())&&el.children.length){[...el.children].forEach(descend);return}
+        }
+        if(el.matches('figure,li,table,p,blockquote,pre,math,svg,img,video,iframe,.chapter-math,.question')&&!el.querySelector(lessonReveal)){result.push(el);return}
+        if(el.matches('div,section,article,aside')&&!el.hasAttribute('data-focus-block')){
+          if(![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())&&el.children.length){[...el.children].forEach(descend);return}
+        }
+      }
       if(fy2shared){
         if(fy2bundled&&el.matches(bundledTargets)&&!el.querySelector(lessonReveal)){result.push(el);return;}
         if(fy2outer&&el.matches('[data-wire-plot],#view-holder,#solenoid-visual,#flat-visual,.coil-interaction > .fig,#current-comparison,#distance-comparison,#model-svg,#model-strength,#view-caption,#core-explanation,.inquiry-feedback,.repeat-quiz .status,.repeat-quiz .hint')&&!el.querySelector(lessonReveal)){result.push(el);return;}
@@ -275,7 +292,7 @@
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
-    else if(fy2shared){
+    else if(fy2shared||fy1chapter2){
       // WebKit can recalculate MathML table metrics when per-token inline styles persist.
       // Remove only focus-owned attributes/properties when the adapter is disabled.
       for(const el of document.querySelectorAll('.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
@@ -383,6 +400,26 @@
           const saved=redraw;redraw=null;if(!saved||!state.enabled||current!==saved.slide)return;
           refresh(false);const next=blocks.filter(b=>saved.host.contains(b)&&visible(b));
           if(next.length===saved.states.length)next.forEach((b,i)=>setBlock(b,saved.states[i]));
+        });
+      },true);
+    }
+    if(fy1chapter2){
+      const selector='#density-model,#rounding-model,#precision-ruler,#dimension-model,#instrument-choice';
+      document.addEventListener('click',e=>{
+        const b=e.target instanceof Element?e.target.closest('button'):null;
+        if(!b||!state.enabled||!current)return;
+        const slide=current,model=b.closest(selector),quiz=b.closest('.quiz');
+        if(!model&&!quiz)return;
+        requestAnimationFrame(()=>{
+          if(!state.enabled||current!==slide||currentSlide()!==slide)return;
+          refresh();
+          const activate=el=>{if(!el||!visible(el))return;for(const block of blocks)if(visible(block)&&(block===el||block.contains(el)||el.contains(block)))setBlock(block,true)};
+          if(model){
+            const output=model.querySelector('output');
+            if(output?.textContent.trim())activate(output);
+            if(b.matches('[data-shape]')||output?.textContent.trim()){activate(model.querySelector('svg'));activate(model.querySelector('[data-given]'))}
+          }
+          if(quiz&&/^Dölj/.test(quiz.querySelector('.feedback-toggle')?.textContent||''))activate(quiz.querySelector('.feedback'));
         });
       },true);
     }
@@ -508,13 +545,13 @@
       if(records.some(rec=>{
         const el=rec.target instanceof Element?rec.target:rec.target.parentElement;
         return el&&!ui.contains(el)&&!el.closest('svg,canvas')&&
-          (((fy2static||fy2outer||fy2bundled)&&el===document.body&&rec.type==='attributes')||
+          (((fy2static||fy2outer||fy2bundled||fy1chapter2)&&el===document.body&&rec.type==='attributes')||
           (rec.type==='childList'?Boolean(el.closest(slideSelector)||[...rec.addedNodes].some(n=>n instanceof Element&&(n.matches(slideSelector)||n.querySelector(slideSelector)))):Boolean(el.closest(slideSelector))));
       }))schedule();
     });
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','open','aria-selected','data-mode']});
     window.addEventListener('pageshow',()=>{schedule();requestAnimationFrame(dockHandle)});
-    window.addEventListener('resize',()=>{if(fy2outer||fy2bundled){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
+    window.addEventListener('resize',()=>{if(fy2outer||fy2bundled||fy1chapter2){ui.removeAttribute('data-pf-docked');ui.removeAttribute('data-pf-footer');ui.style.removeProperty('--pf-dock-left');ui.style.removeProperty('--pf-dock-top');}requestAnimationFrame(dockHandle)});
     updateControls();refresh(false);
     function stripExport(copy){
       copy.querySelector('#pf-ui')?.remove();
