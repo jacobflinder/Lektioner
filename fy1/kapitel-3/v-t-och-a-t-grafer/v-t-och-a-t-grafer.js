@@ -137,8 +137,8 @@
            ${eq(vm,f(v0+o('+')+v1,n(2)),q(9,speed))}
            ${eq(ds,mul(vm,time),q(36,meters))}`,
           `<p><b>Area.</b> Dela upp i en rektangel och en triangel. Triangelns höjd är hastighetsökningen.</p>
-           ${eq(sub(ds,'rektangel'),mul(v0,time),q(12,meters))}
-           ${eq(sub(ds,'triangel'),f(mul(o('(')+v1+o('−')+v0+o(')'),time),n(2)),q(24,meters))}
+           ${eq(sub('<mrow>'+ds+'</mrow>','rektangel'),mul(v0,time),q(12,meters))}
+           ${eq(sub('<mrow>'+ds+'</mrow>','triangel'),f(mul(o('(')+v1+o('−')+v0+o(')'),time),n(2)),q(24,meters))}
            ${eq(ds,q(12,meters)+o('+')+q(24,meters),q(36,meters))}`,
           `<p><b>Formel.</b> Triangelns höjd är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>t</mi></mrow></math>. Med startpunkten som noll blir sträckan vid konstant acceleration rektangeln plus triangeln. När starthastigheten är noll återstår bara triangeln.</p>
           ${eq(s,mul(v0,time)+o('+')+f(mul(a,p(time,n(2))),n(2)))}
@@ -151,8 +151,8 @@
         body:`<p>Höjden i a–t-grafen är accelerationen. Arean med tecken är <i><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>v</mi></mrow></math></i>. För konstant acceleration är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Δ</mo><mi>v</mi><mo>=</mo><mi>a</mi><mo>·</mo><mo>Δ</mo><mi>t</mi></mrow></math>. Enheten är <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><msup><mrow><mi mathvariant="normal">s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math> gånger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">s</mi></mrow></math>, alltså <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mfrac><mrow><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></mfrac></mrow></math>.</p>
          ${question('Hur mycket ändras hastigheten under <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>–</mo><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>–</mo><mn>5</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math>? Lägg ihop ändringarna med rätt tecken.')}`,
         side:picture(pieceA.svg,'Rektangeln ligger ovanför tidsaxeln, triangeln under.'),
-        steps:[`${eq(sub(dv,'1'),mul(q(5,acceleration),q(2,seconds)),q(10,speed))}
-          ${eq(sub(dv,'2'),f(mul(q('−4',acceleration),q(3,seconds)),n(2)),q('−6',speed))}
+        steps:[`${eq(sub('<mrow>'+dv+'</mrow>','1'),mul(q(5,acceleration),q(2,seconds)),q(10,speed))}
+          ${eq(sub('<mrow>'+dv+'</mrow>','2'),f(mul(q('−4',acceleration),q(3,seconds)),n(2)),q('−6',speed))}
           ${eq(dv,q(10,speed)+o('−')+q(6,speed),q(4,speed))}
           <p>Om föremålet har positiv hastighet vid <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math> börjar det bromsa när accelerationen blir negativ. Vid negativ hastighet kan en negativ acceleration i stället öka farten.</p>`]
       },

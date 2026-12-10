@@ -1,0 +1,59 @@
+name: Del 22G3 – Fy1 Kraft
+on:
+  push:
+    branches: [main, qa/del22g3-fy1-kraft, qa/del22g-godkand-publicering]
+    paths:
+      - 'fy1/kapitel-4/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22g3-fy1-kap4.cjs'
+      - 'granskning/mathml-del-22g3-ledger.json'
+      - '.github/workflows/del22g3-fy1-kap4-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before f6c60a10a90cd2ef244002494c994ea1d5b91a10
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22g3-fy1-kap4.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js fy1/kapitel-4/extra-ovning-newtons-lagar/index.html fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js fy1/kapitel-4/friktion/index.html fy1/kapitel-4/friktion/friktion.js fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html fy1/kapitel-4/hookes-lag-och-gravitationslagen/hookes-lag-och-gravitationslagen.js fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html fy1/kapitel-4/kraftmoment-och-tyngdpunkt/kraftmoment-och-tyngdpunkt.js fy1/kapitel-4/lutande-plan/index.html fy1/kapitel-4/lutande-plan/lutande-plan.js fy1/kapitel-4/newtons-andra-lag/index.html fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js fy1/kapitel-4/newtons-forsta-lag/index.html fy1/kapitel-4/newtons-forsta-lag/newtons-forsta-lag.js fy1/kapitel-4/newtons-tredje-lag/index.html fy1/kapitel-4/newtons-tredje-lag/newtons-tredje-lag.js fy1/kapitel-4/olika-krafter/index.html fy1/kapitel-4/olika-krafter/olika-krafter.js fy1/kapitel-4/phet-newtons-andra-lag/index.html fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html fy1/kapitel-4/tyngdkraft-och-normalkraft/tyngdkraft-och-normalkraft.js fy1/kapitel-4/vagn-och-vikt/index.html fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js fy1/gemensamt/app.js fy1/gemensamt/lektion.css fy1/kapitel-2/lektion.js fy1/kapitel-2/lektion.css fy1/kapitel-3/rorelse.js fy1/kapitel-4/kraftdiagram.js gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22g3-fy1-kap4-${{ matrix.browser }}-${{ matrix.width }}
+          path: fy1-kap4-focus-qa/
+          retention-days: 14
