@@ -7,8 +7,8 @@
     "htmlRepairs": [
       {
         "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
-        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-3 .step math{font-size:.80em!important}}</style>",
-        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-3 .step math{font-size:.80em!important}#work-drag output>span:last-child math{font-size:.78em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged. WebKit 390 model show: long work equation extends to x=397.2; size only its final output row on small screens. All original mathematical tokens and model logic preserved."
       }
     ]
   },
