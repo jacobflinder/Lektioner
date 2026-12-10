@@ -12,11 +12,13 @@
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}};
   const ma4workshop=root.dataset.focusPedagogical==='ma4-kap4-repetition';
   const ma4complex=root.dataset.focusPedagogical==='ma4-kap4'||ma4workshop;
-  const slideSelector=ma4workshop?'main':'.slide';
+  const fy2tone=root.dataset.focusPedagogical==='fy2-toner';
+  const ma4combo=root.dataset.focusPedagogical==='ma4-kombinera';
+  const slideSelector=fy2tone?'body':ma4workshop?'main':'.slide';
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5','fy1-kap6-7','fy1-kap8','fy1-kap9'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5','fy1-kap6-7','fy1-kap8','fy1-kap9','fy2-toner','ma4-kombinera'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -85,6 +87,10 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if((ma4combo||fy2tone)&&el.matches('.feedback,#gap-result,#status,.combo-math,math,figure,canvas,table,p,li')){result.push(el);return}
+      if((ma4combo||fy2tone)&&el.matches('.task,.practice,.solution-body,.mode,.graph,.toolbar,.settings,main,div,section,article')&&!el.hasAttribute('data-focus-block')){
+        if(![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim())&&el.children.length){[...el.children].forEach(descend);return}
+      }
       if(fy1nuclear&&el.matches(fy1nuclearStable)){result.push(el);return}
       if(fy1electric&&el.matches(fy1electricStable)){result.push(el);return}
       if(fy1common){
@@ -297,16 +303,16 @@
       // Some engines replace text in an already visible feedback element rather than revealing a new node.
       for(const block of nowVisible)if(block.matches(feedbackSelector)&&previousFeedback.has(block)&&previousFeedback.get(block)!==block.textContent){
         const toggle=block.closest('.quiz')?.querySelector('.feedback-toggle');
-        if(((chapter3||ma4chapter1||ma5chapter1)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
+        if(((chapter3||ma4chapter1||ma5chapter1||ma4combo)&&block.textContent.trim())||(toggle&&/^Dölj/.test(toggle.textContent.trim())))active.add(block);
       }
     }
     for(const block of nowVisible)if(block.matches(feedbackSelector))previousFeedback.set(block,block.textContent);
     previousVisible=nowVisible;previousGraphReveal=graphReveal;
     if(state.enabled)blocks.forEach(markBlock);
-    else if(fy2shared||fy1common){
+    else if(fy2shared||fy1common||ma4combo||fy2tone){
       // WebKit can recalculate MathML table metrics when per-token inline styles persist.
       // Remove only focus-owned attributes/properties when the adapter is disabled.
-      for(const el of document.querySelectorAll('.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
+      for(const el of document.querySelectorAll(fy2tone?'[data-pf-block],[data-pf-ink],[data-pf-graphic]':'.slide [data-pf-block],.slide [data-pf-ink],.slide [data-pf-graphic]')){
         for(const attr of ['data-pf-block','data-pf-active','data-pf-ink','data-pf-math-ink','data-pf-graphic'])el.removeAttribute(attr);
         for(const prop of ['--pf-ink','--pf-color','--pf-base-opacity'])el.style.removeProperty(prop);
         if(el.hasAttribute('style')&&!el.getAttribute('style').trim())el.removeAttribute('style');
