@@ -10,6 +10,13 @@
         "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-3 .step math{font-size:.80em!important}#work-drag output>span:last-child math{font-size:.78em!important}#bild-10 .step math{font-size:.76em!important}}</style>",
         "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged. WebKit 390 model show: long work equation extends to x=397.2; size only its final output row on small screens. All original mathematical tokens and model logic preserved. Additional WebKit mobile failure: scope font sizing to the reported worked example, keep all equation tokens and steps."
       }
+    ],
+    "scriptRepairs": [
+      {
+        "before": "answer:'<p>W = F<sub>s</sub> Δs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'",
+        "after": "answer:'<p>W = FₛΔs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'",
+        "reason": "Exact matching of the existing energyMath full-chain conversion (already defines this equation). Preserve formula, values, units and all equalities. Avoid fragmented prose operators in the goal answer."
+      }
     ]
   },
   {
