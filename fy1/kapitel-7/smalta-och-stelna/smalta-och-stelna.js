@@ -143,7 +143,7 @@
         steps:[
           wrapped(`<p>Saften avger energi när den kyls.</p>${eq(ea,cv+m+par(t0+minus+ts))}
             <p>Isen värms till 0 °C, smälter och det smälta vattnet värms till samma sluttemperatur som saften.</p>
-            ${eq(e1,ci+mi+sub(dT,'is'))}${eq(sub(dT,'is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}
+            ${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}
             ${eq(e2,ls+mi)}${eq(e3,cv+mi+par(ts+minus+n(0)))}${eq(eu,e1+plus+e2+plus+e3)}`),
           wrapped(`<p>Sätt upptagen energi lika med avgiven energi och multiplicera in parentesen.</p>
             ${eq(eu,ea)}${eq(e1+plus+e2+plus+e3,ea)}

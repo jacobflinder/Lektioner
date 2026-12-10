@@ -52,7 +52,14 @@
     "model": "smalta-och-stelna",
     "path": "fy1/kapitel-7/smalta-och-stelna/index.html",
     "script": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
-    "slides": 10
+    "slides": 10,
+    "scriptRepairs": [
+      {
+        "before": "${eq(e1,ci+mi+sub(dT,'is'))}${eq(sub(dT,'is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
+        "after": "${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
+        "reason": "Two invalid three-child MathML msub nodes: group the unchanged ΔT quantity as one base; retain the ice index and complete computation."
+      }
+    ]
   },
   {
     "model": "uppgifter-och-labbrapport",
