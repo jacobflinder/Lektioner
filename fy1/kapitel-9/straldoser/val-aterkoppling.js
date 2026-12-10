@@ -22,8 +22,9 @@ for(const section of document.querySelectorAll('.slide')){
  const lock=()=>{toggle.disabled=true;toggle.textContent='Välj svar först';};
  choices.forEach(b=>b.addEventListener('click',()=>{
    // Nytt val får aldrig visa förra eller nya facit automatiskt, inte ens i repetitionsläget.
-   if(visible())toggle.click();
+   // Repetition can open the shared quiz before this listener runs; the initial locked button must be enabled before closing it.
    toggle.disabled=false;
+   if(visible())toggle.click();
    toggle.textContent='Visa återkoppling';
  }));
  toggle.addEventListener('click',explain);

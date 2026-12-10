@@ -9,7 +9,8 @@
     if (!frame || event.source !== frame.contentWindow) return;
     const height = Number(event.data.height);
     if (Number.isFinite(height) && height >= 300 && height <= 5000) {
-      frame.style.height = `${Math.ceil(height) + 8}px`;
+      const next = `${Math.ceil(height) + 8}px`;
+      if(frame.style.height !== next) frame.style.height = next;
     }
   });
 })();
