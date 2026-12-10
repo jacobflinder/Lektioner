@@ -1,0 +1,174 @@
+[
+  {
+    "model": "coulombs-lag",
+    "path": "fy1/kapitel-8/coulombs-lag/index.html",
+    "slides": 9,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/coulombs-lag/coulomb.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/coulombs-lag/coulomb-model.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/coulombs-lag/lararstod.html"
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  },
+  {
+    "model": "effekt",
+    "path": "fy1/kapitel-8/effekt/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/effekt/effekt.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/effekt/effekt-models.js",
+      "fy1/gemensamt/app.js",
+      "fy1/kapitel-8/effekt/effekt-ui.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/effekt/lararstod.html"
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  },
+  {
+    "model": "elektriska-falt",
+    "path": "fy1/kapitel-8/elektriska-falt/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/elektriska-falt/falt.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/elektriska-falt/falt-models.js",
+      "fy1/gemensamt/app.js",
+      "fy1/kapitel-8/elektriska-falt/falt-ui.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/elektriska-falt/lararstod.html"
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  },
+  {
+    "model": "elektriska-kretsar",
+    "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+    "slides": 9,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/elektriska-kretsar/kretsar.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/elektriska-kretsar/kretsar-models.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/elektriska-kretsar/lararstod.html"
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  },
+  {
+    "model": "potential",
+    "path": "fy1/kapitel-8/potential/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/potential/potential.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/potential/potential-models.js",
+      "fy1/gemensamt/app.js",
+      "fy1/kapitel-8/potential/potential-ui.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/potential/lararstod.html"
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  },
+  {
+    "model": "serie-parallell",
+    "path": "fy1/kapitel-8/serie-parallell/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-8/serie-parallell/serie-parallell.css",
+      "fy1/gemensamt/sjalvtest.css",
+      "fy1/gemensamt/matematik-typografi.css",
+      "fy1/gemensamt/models.js",
+      "fy1/kapitel-8/electric-mathml.js",
+      "fy1/kapitel-8/serie-parallell/serie-parallell-model.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/sjalvtest.js",
+      "fy1/gemensamt/matematik-typografi.js",
+      "fy1/kapitel-8/serie-parallell/lararstod.html"
+    ],
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-11 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile math typography, preserve all equation tokens."
+      }
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
+  }
+]

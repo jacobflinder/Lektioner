@@ -58,6 +58,8 @@ const compoundUnits={
 // Exact self-test expressions retain the original notation and verbal factors.
 const mi=s=>element('mi',esc(s)),mo=s=>element('mo',esc(s)),mn=s=>element('mn',esc(s)),mt=s=>element('mtext',esc(s)),row=s=>element('mrow',s),abs=s=>row(mo('|')+mi(s)+mo('|'));
 const fixedExpressions={
+ // Kirchhoff: keep the complete current equation and its original direction labels together.
+ '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=".2em"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=".2em"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=".2em"/>'+mt('A ut')),
  'F₂/F₁ = (ny/gammal laddningsprodukt) · (gammalt/nytt avstånd)²':row(ratio(element('msub',mi('F')+mn('2')),element('msub',mi('F')+mn('1')))+mo('=')+mo('(')+ratio(mt('ny'),mt('gammal laddningsprodukt'))+mo(')')+mo('·')+element('msup',row(mo('(')+ratio(mt('gammalt'),mt('nytt avstånd'))+mo(')'))+mn('2'))),
  'N = |Q|/e':row(mi('N')+mo('=')+ratio(abs('Q'),mi('e'))),
  '|E| = U/d':row(abs('E')+mo('=')+ratio(mi('U'),mi('d'))),
