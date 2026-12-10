@@ -1,0 +1,93 @@
+[
+  {
+    "model": "arkimedes-princip",
+    "path": "fy1/kapitel-6/arkimedes-princip/index.html",
+    "script": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-5 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile math typography, preserve all equation tokens."
+      }
+    ]
+  },
+  {
+    "model": "extra-tryck-och-gaser",
+    "path": "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+    "script": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+    "slides": 8
+  },
+  {
+    "model": "ideala-gaslagen",
+    "path": "fy1/kapitel-6/ideala-gaslagen/index.html",
+    "script": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+    "slides": 10
+  },
+  {
+    "model": "repetition-infor-veckokoll-tryck",
+    "path": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/index.html",
+    "script": "fy1/kapitel-6/repetition-infor-veckokoll-tryck/repetition-infor-veckokoll-tryck.js",
+    "slides": 8
+  },
+  {
+    "model": "tryck",
+    "path": "fy1/kapitel-6/tryck/index.html",
+    "script": "fy1/kapitel-6/tryck/tryck.js",
+    "slides": 10
+  },
+  {
+    "model": "laboration-specifik-varmekapacitet",
+    "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+    "script": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-tryck-och-varme",
+    "path": "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
+    "script": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+    "slides": 8
+  },
+  {
+    "model": "smalta-och-stelna",
+    "path": "fy1/kapitel-7/smalta-och-stelna/index.html",
+    "script": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+    "slides": 10,
+    "scriptRepairs": [
+      {
+        "before": "${eq(e1,ci+mi+sub(dT,'is'))}${eq(sub(dT,'is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
+        "after": "${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
+        "reason": "Two invalid three-child MathML msub nodes: group the unchanged ΔT quantity as one base; retain the ice index and complete computation."
+      },
+      {
+        "before": "  const wrapped=content=>`<div class=\"thermal-math\">${content}</div>`;",
+        "after": "  const wrapped=content=>`<div class=\"thermal-math\">${content}</div>`;\n  // Keep the entire equality chain in one focus block; break only at a natural equality.\n  const energyChain=(lhs,formula,calculation,result)=>eq('<mtable columnalign=\"left\" rowspacing=\".25em\"><mtr><mtd><mrow>'+lhs+o('=')+formula+'</mrow></mtd></mtr><mtr><mtd><mrow>'+o('=')+calculation+o('=')+result+'</mrow></mtd></mtr></mtable>');",
+        "reason": "Local two-line presentation of an existing equality chain, same MathML values, one focus block."
+      },
+      {
+        "before": "${eq(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}\n            ${eq(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}\n            ${eq(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}",
+        "after": "${energyChain(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}\n            ${energyChain(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}\n            ${energyChain(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}",
+        "reason": "Preserve all three energy chains and every term, with natural line breaks after the symbolic equation. No new method or arithmetic."
+      }
+    ],
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-6 .step math{font-size:.85em!important}}</style>",
+        "reason": "WebKit 390 reported energy chain extends beyond viewport; local responsive sizing only."
+      }
+    ]
+  },
+  {
+    "model": "uppgifter-och-labbrapport",
+    "path": "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+    "script": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+    "slides": 8
+  },
+  {
+    "model": "varme-och-temperatur",
+    "path": "fy1/kapitel-7/varme-och-temperatur/index.html",
+    "script": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+    "slides": 10
+  }
+]

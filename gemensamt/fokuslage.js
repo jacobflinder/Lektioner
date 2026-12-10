@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4','fy1-kap5','fy1-kap6-7','fy1-kap8'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -39,7 +39,10 @@
   const fy1motion=root.dataset.focusPedagogical==='fy1-kap3';
   const fy1force=root.dataset.focusPedagogical==='fy1-kap4';
   const fy1energy=root.dataset.focusPedagogical==='fy1-kap5';
-  const fy1common=fy1chapter2||fy1motion||fy1force||fy1energy;
+  const fy1thermal=root.dataset.focusPedagogical==='fy1-kap6-7';
+  const fy1electric=root.dataset.focusPedagogical==='fy1-kap8';
+  const fy1electricStable='.model-root .drawing,.model-root .coulomb-visual,.model-root .model-result,.model-root .coulomb-result,.model-root .energy-flow,.model-root .model-scales,.model-root .compare-strip,.model-root .figcap';
+  const fy1common=fy1chapter2||fy1motion||fy1force||fy1energy||fy1thermal||fy1electric;
   const fy2bundled=root.dataset.focusPedagogical==='fy2-kap3-bundled';
   const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static||fy2outer||fy2bundled;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
@@ -80,6 +83,7 @@
       // Course opt-in: the teacher's natural units, not arbitrary HTML containers.
       // Keep each figure/caption, question, paragraph, and calculation line together.
       // Lists are one item at a time; each existing solution line can be focused independently.
+      if(fy1electric&&el.matches(fy1electricStable)){result.push(el);return}
       if(fy1common){
         // Keep the entire heading and its lesson metadata at full contrast.
         if(el.matches('.page-head,.source-note,.steps-label'))return;
@@ -336,7 +340,7 @@
     updatePicker();
   }
   function blockFor(target){
-    if(!state.enabled||!(target instanceof Element)||ui.contains(target)||target.closest(interactive)||fy1energy&&target.closest('#fall-track'))return null;
+    if(!state.enabled||!(target instanceof Element)||ui.contains(target)||target.closest(interactive)||fy1energy&&target.closest('#fall-track')||fy1thermal&&target.closest('[data-phase],[data-graph-point]'))return null;
     const block=target.closest('[data-pf-block]');
     if(!block||!current?.contains(block))return null;
     const graphic=target.closest('svg,canvas,iframe');
@@ -407,10 +411,22 @@
         });
       },true);
     }
-    if(fy1common){
-      const selector=fy1energy?'.chapter-model,#airbag-player':fy1force?'.chapter-model':fy1motion?'#relative-train,#walk-model,#tangent-model,#cart-interval,#fall-model,#linked-motion,#uniform-area':'#density-model,#rounding-model,#precision-ruler,#dimension-model,#instrument-choice';
+    if(fy1electric){
       document.addEventListener('click',e=>{
-        const b=e.target instanceof Element?e.target.closest('button'):null;
+        const b=e.target instanceof Element?e.target.closest('.reveal-model,.play-motion'):null;
+        const model=b?.closest('.model-root'),slide=current;
+        if(!model||!state.enabled||!slide)return;
+        requestAnimationFrame(()=>{
+          if(!state.enabled||current!==slide||currentSlide()!==slide||!/^Dölj/.test(model.querySelector('.reveal-model')?.textContent||''))return;
+          refresh();
+          for(const block of blocks)if(visible(block)&&model.contains(block)&&block.matches(fy1electricStable))setBlock(block,true);
+        });
+      },true);
+    }
+    if(fy1common){
+      const selector=fy1thermal?'.chapter-model,.thermal-model,#ice-player':fy1energy?'.chapter-model,#airbag-player':fy1force?'.chapter-model':fy1motion?'#relative-train,#walk-model,#tangent-model,#cart-interval,#fall-model,#linked-motion,#uniform-area':'#density-model,#rounding-model,#precision-ruler,#dimension-model,#instrument-choice';
+      document.addEventListener('click',e=>{
+        const b=e.target instanceof Element?e.target.closest(fy1thermal?'button,[data-phase],[data-graph-point]':'button'):null;
         if(!b||!state.enabled||!current)return;
         const slide=current,model=b.closest(selector),quiz=b.closest('.quiz');
         if(!model&&!quiz)return;
@@ -421,7 +437,7 @@
           const activate=el=>{if(!el||!visible(el))return;for(const block of blocks)if(visible(block)&&(block===el||block.contains(el)||el.contains(block)))setBlock(block,true)};
           if(model&&(!(fy1motion||fy1force||fy1energy)||!wasShown||fy1energy&&b.hasAttribute('data-lamp'))){
             const output=model.querySelector('output');
-            if(fy1energy&&model.id==='airbag-player')activate(model.querySelector('iframe'));
+            if(fy1energy&&model.id==='airbag-player'||fy1thermal&&model.id==='ice-player')model.querySelectorAll('iframe,video').forEach(activate);
             if(output?.textContent.trim())activate(output);
             if(b.matches('[data-shape]')||output?.textContent.trim()||((fy1force||fy1energy)&&!output&&b.getAttribute('aria-expanded')==='true')){model.querySelectorAll('svg').forEach(activate);activate(model.querySelector('[data-given]'))}
           }
