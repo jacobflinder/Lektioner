@@ -1,6 +1,6 @@
 # MathML – samtliga kurser, 22 delar
 
-Beslut av Jacob 2026-12-06. Repo: jacobflinder/Lektioner. Detta är arbetsjournal och överlämningspunkt, inte ett slutgodkännande. Läs AGENTS.md och kursens egna AGENTS/kravspecifikationer först. Elevsidan är inte en källa till att originalet är korrekt återgivet. Ändra inte matematisk/fysikalisk metod, lösningsordning, värden, elevaktiviteter eller facit för att åtgärda typografi. Avvikelse kräver dokumentation och godkännande enligt AGENTS.md.
+Beslut av Jacob 2026-12-06. Repo: jacobflinder/Lektioner. Detta är arbetsjournal för det avgränsade typografi-/fokusuppdraget; slutstatus nedan. Läs AGENTS.md och kursens egna AGENTS/kravspecifikationer först. Elevsidan är inte en källa till att originalet är korrekt återgivet. Ändra inte matematisk/fysikalisk metod, lösningsordning, värden, elevaktiviteter eller facit för att åtgärda typografi. Avvikelse kräver dokumentation och godkännande enligt AGENTS.md.
 
 ## Avgränsning, uttryckligt lärarbeslut 2026-12-06
 Detta är en matematisk typografi-/MathML-rättning av tidigare källgranskade lektioner. Originalen fanns vid skapandet; ny sökning efter original-PDF/filmer ingår inte. Befintlig lektion och tidigare källkarta är baslinje för att bevara alla metoder, uttryck, värden, lösningsled, uppgifter, elevaktiviteter och tänketid. Att originalen inte kan återöppnas stoppar inte en ren typografireparation. Dokumentera verkliga innehållskonflikter separat. Detta ersätter tidigare krav i denna journal på ny originalgranskning för denna avgränsade rättning.
@@ -9,18 +9,20 @@ Detta är en matematisk typografi-/MathML-rättning av tidigare källgranskade l
 All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt renderade gränssnittet: även inline i löpande text, rubriker, givna värden, målsättningar, frågor, svarsalternativ, återkoppling, diagram, axlar, modeller, reglage, tabeller, facit, lärarvy och arbetsvy samt repetition i planering. Korrekt fungerande LaTeX-rendering till MathML kan accepteras om den faktiskt ger korrekt semantisk MathML. Använd inte rå Unicode-index/exponenter, vanlig kursiv eller snedstreck som ersättning för matematik. Enheter upprätta, variabler kursiva, korrekta operatorer och mellanrum, riktiga mfrac/msub/msup/msqrt/mroot m.m. Separera oberoende ekvationer och bevara alla avgörande mellanled. SVG/Canvas-etiketter kräver visuell och semantisk kontroll; skapa vid behov HTML/MathML-overlay eller en robust SVG foreignObject-lösning som provas även i Safari/WebKit. Vanliga sidnummer, uppgiftsnummer, datum, klockslag, ordningsnummer och rena navigationssiffror är inte matematiska uttryck. För enkla axeltickar och symboler: kontrollera betydelsen och dokumentera eventuella verkliga tekniska begränsningar; markera inte undantag som godkända på eget initiativ.
 
 ## Status per del
+
+**Slutstatus 2026-12-10: slutförd och publiceringsverifierad inom det avgränsade MathML-/fokusuppdraget.** Elevversion `f171dff4d19891297e2b50c3085cf3dde57b0337`. Gemensam slutmatris [48580253686](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686): 597/597 exakta HTTPS-resurser (ett komplett rent svep), 223 lektions-/aktivitetssidor + 29 navigationssidor = 252 sidor i åtta miljöer, 2 016/2 016 sidkontroller, 1 784/1 784 fokusprov, 8/8 kursöverskridande inställnings-/återställningskontroller, noll fel och layoutvarningar. Samtliga åtta JSON-resultat kontrollerade mot identiskt inventarium och samtliga 223 unika registervägar (sorterad FNV-1a-kontrollsumma b109e4fe). Alla tidigare delmatriser och före/efter-belägg bevaras. Slutmatrisen kompletterar dessa, inte ersätter dem. Ingen ny fullständig ämnes-, original- eller fysisk hårdvarugranskning och inget påstående om lärandeeffekt. Separat innehållsfråga i Fy1 kapitel 8 (#463 enligt tidigare journal) är inte avgjord av denna tekniska leverans.
 Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och status för retroaktiv QA. Inte ett nytt ämnesgodkännande. Full gemensam slutregression och fysisk Spotlight 2 redovisas separat. Se lektionsregistret för individuella belägg.
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
-| 1 | Fy2 | kapitel-4 | 16 | 16/16 publicerade; 22F1–F4: Chromium/WebKit 8/8 per underdel; senaste gemensamma slutverifiering kvar |
-| 2 | Fy2 | kapitel-3 | 11 | 11/11 publicerade; 22F5–F7B: Chromium/WebKit 8/8 per underdel; senaste gemensamma slutverifiering kvar |
-| 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade; 22G1: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
-| 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade; 22G2: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
-| 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade; 22G3: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
+| 1 | Fy2 | kapitel-4 | 16 | 16/16 publicerade; 22F1–F4: Chromium/WebKit 8/8 per underdel; gemensam slutmatris 8/8 PASS |
+| 2 | Fy2 | kapitel-3 | 11 | 11/11 publicerade; 22F5–F7B: Chromium/WebKit 8/8 per underdel; gemensam slutmatris 8/8 PASS |
+| 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade; 22G1: Chromium/WebKit godkända, gemensam live PASS; gemensam slutmatris 8/8 PASS |
+| 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade; 22G2: Chromium/WebKit godkända, gemensam live PASS; gemensam slutmatris 8/8 PASS |
+| 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade; 22G3: Chromium/WebKit godkända, gemensam live PASS; gemensam slutmatris 8/8 PASS |
 | 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade #502; för- och eftermatris 8/8, riktad efter-QA 13/13 och live PASS |
 | 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
-| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade; 22G6: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar; separat innehållsfråga #463 |
+| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade; 22G6: Chromium/WebKit godkända, gemensam live PASS; gemensam slutmatris 8/8 PASS; separat innehållsfråga #463 |
 | 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade #499; 22G7 för- och eftermatris 8/8 PASS inklusive live |
 | 11 | Ma3c | kapitel-1 | 15 | 15/15 publicerade och liveverifierade via #465; MathML/fokus/före-efter 120/120, 21/21 byteexakta filer, 30/30 live navigation; [deljournal](mathml-del-11-ma3c-kap1.md) |
 | 12 | Ma3c | kapitel-2 | 10 | 10/10 publicerade och byteverifierade via #466; MathML/fokus/före-efter 80/80, 15/15 livefiler; [deljournal](mathml-del-12-ma3c-kap2.md) |
@@ -33,7 +35,7 @@ Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och statu
 | 19 | Ma5 | kapitel-1 | 10 | 10/10 publicerade #474; 90 bilder; 8/8 QA [48233730931](https://github.com/jacobflinder/Lektioner/actions/runs/48233730931); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 20 | Ma5 | kapitel-2 | 13 | 13/13 publicerade #475; 118 bilder; 8/8 QA [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 21 | Ma5 | kapitel-3–4 | 10 | 10/10 publicerade #476; 94 bilder; 8/8 QA [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
-| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–H publicerade; G4/G5/G7/H eftermatriser 8/8; 22I första fulla live-matris 223/223 lektioner i åtta miljöer; två Ma5-navigationer underkända i 390, rättnings-PR #504 |
+| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–I publicerade och verifierade; Ma5-mobilrest rättad #504, gemensam slutmatris 8/8 PASS; 2 016/2 016 kontroller |
 
 Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
 
@@ -184,3 +186,10 @@ MathML och fokus följs separat i deljournalerna och [lektionsregistret](fokusla
 ## Avstämning – första femkurs-slutkontrollen
 
 Slutmatris 48566652171: 597/597 exakt live, 2012/2016 breda sidkontroller PASS; alla 223 lektions-/aktivitetssidor PASS i åtta miljöer. Två navigationssidor i Ma5 har dokumentbredd 397 respektive 522 vid 390. #504 rättar dem, full relevant branch-QA och efterföljande slutmatris krävs. 22H eftermatris 48559228350 nu 8/8 PASS. Kvarvarande fel och arbetsgång i [mobilrestjournalen](mathml-del-22i-ma5-mobilrest.md). Ingen ny originalgranskning eller ny fysisk hårdvarugrind, oförändrade skärmkrav.
+
+
+## Avslut 2026-12-10
+
+**Slutstatus 2026-12-10: slutförd och publiceringsverifierad inom det avgränsade MathML-/fokusuppdraget.** Elevversion `f171dff4d19891297e2b50c3085cf3dde57b0337`. Gemensam slutmatris [48580253686](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686): 597/597 exakta HTTPS-resurser (ett komplett rent svep), 223 lektions-/aktivitetssidor + 29 navigationssidor = 252 sidor i åtta miljöer, 2 016/2 016 sidkontroller, 1 784/1 784 fokusprov, 8/8 kursöverskridande inställnings-/återställningskontroller, noll fel och layoutvarningar. Samtliga åtta JSON-resultat kontrollerade mot identiskt inventarium och samtliga 223 unika registervägar (sorterad FNV-1a-kontrollsumma b109e4fe). Alla tidigare delmatriser och före/efter-belägg bevaras. Slutmatrisen kompletterar dessa, inte ersätter dem. Ingen ny fullständig ämnes-, original- eller fysisk hårdvarugranskning och inget påstående om lärandeeffekt. Separat innehållsfråga i Fy1 kapitel 8 (#463 enligt tidigare journal) är inte avgjord av denna tekniska leverans.
+
+Alla 22 delar avslutade inom uppdragets avgränsning. Fokusstatus individuellt i [registret](fokuslage-register.md). Inget nytt lektionspaket eller kodfel kvarstår i detta arbete. Fortsatt allmän kursutveckling, framtida lektioner, separat ämnesgranskning och uppskjuten Spotlight-knappfunktion är andra uppdrag.

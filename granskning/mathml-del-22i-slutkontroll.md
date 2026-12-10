@@ -1,4 +1,8 @@
-# Del 22I – gemensam slutkontroll (förberedd, ej godkänd)
+# Del 22I – gemensam slutkontroll (slutförd)
+
+**Slutstatus 2026-12-10: slutförd och publiceringsverifierad inom det avgränsade MathML-/fokusuppdraget.** Elevversion `f171dff4d19891297e2b50c3085cf3dde57b0337`. Gemensam slutmatris [48580253686](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686): 597/597 exakta HTTPS-resurser (ett komplett rent svep), 223 lektions-/aktivitetssidor + 29 navigationssidor = 252 sidor i åtta miljöer, 2 016/2 016 sidkontroller, 1 784/1 784 fokusprov, 8/8 kursöverskridande inställnings-/återställningskontroller, noll fel och layoutvarningar. Samtliga åtta JSON-resultat kontrollerade mot identiskt inventarium och samtliga 223 unika registervägar (sorterad FNV-1a-kontrollsumma b109e4fe). Alla tidigare delmatriser och före/efter-belägg bevaras. Slutmatrisen kompletterar dessa, inte ersätter dem. Ingen ny fullständig ämnes-, original- eller fysisk hårdvarugranskning och inget påstående om lärandeeffekt. Separat innehållsfråga i Fy1 kapitel 8 (#463 enligt tidigare journal) är inte avgjord av denna tekniska leverans.
+
+Nedan följer historiska avstämningar i arbetsordning; öppna teststatusar där är ersatta av slutstatusen ovan.
 
 Baslinje 743f4b69cd417047d51271bb7e59d14122a01b75. Ingen elevkod ändrad. Starta inte slutmatrisen förrän 22G2–G7 och 22H har klarat sina respektive grindar och samtliga relevanta delar finns på main. G1 har passerat förhandsmatrisen 48411198351 (8/8), mergats i #490, men publicerad bytekontroll 48477201280 har misslyckats i hittills avslutade jobb. Diagnos separat i qa/del22g1-live-diagnos. Inga nya original- eller ämnesgodkännanden påstås.
 
@@ -54,3 +58,21 @@ Arbetsordningsbeslut för att undvika onödig seriell väntan: #503 får mergas 
 ## Första fulla femkurs-slutmatrisen och mobilrest
 
 [48566652171](https://github.com/jacobflinder/Lektioner/actions/runs/48566652171), `74e02ec16e21ac5d8362785c51db7ba95ee5d224`: exakt komplett svep 597/597 PASS, sex browserjobb 252/252 PASS (Chromium/WebKit 768/1280/1920), två 390-jobb 250/252. Endast `ma5/index.html` (397 px) och `ma5/kapitel-4/index.html` (522 px) vid viewport 390 px fallerade. Alla 223 lektioner PASS även i 390; 2012/2016 totala sidkontroller godkända. Normal publicerad femkurs-QA 48566652281 PASS 446/446. Separat H-eftermatris 48559228350 nu 8/8 PASS efter WebKit-projektoromtest. #504 rättar två navigationssidor med bevarade texter/länkar, semantisk matematik i befintlig ekvation och naturlig avstavning. Se [mobilrestens deljournal](mathml-del-22i-ma5-mobilrest.md). Ingen ändring av lektionsmotorer. Full ny exakt live-matris ska starta vid merge av #504. Slutgodkännande först när denna och visuell kontroll passerat.
+
+
+## Slutligt verifieringsprotokoll – 2026-12-10
+
+**Slutstatus 2026-12-10: slutförd och publiceringsverifierad inom det avgränsade MathML-/fokusuppdraget.** Elevversion `f171dff4d19891297e2b50c3085cf3dde57b0337`. Gemensam slutmatris [48580253686](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686): 597/597 exakta HTTPS-resurser (ett komplett rent svep), 223 lektions-/aktivitetssidor + 29 navigationssidor = 252 sidor i åtta miljöer, 2 016/2 016 sidkontroller, 1 784/1 784 fokusprov, 8/8 kursöverskridande inställnings-/återställningskontroller, noll fel och layoutvarningar. Samtliga åtta JSON-resultat kontrollerade mot identiskt inventarium och samtliga 223 unika registervägar (sorterad FNV-1a-kontrollsumma b109e4fe). Alla tidigare delmatriser och före/efter-belägg bevaras. Slutmatrisen kompletterar dessa, inte ersätter dem. Ingen ny fullständig ämnes-, original- eller fysisk hårdvarugranskning och inget påstående om lärandeeffekt. Separat innehållsfråga i Fy1 kapitel 8 (#463 enligt tidigare journal) är inte avgjord av denna tekniska leverans.
+
+| Miljö | Sidkontroller | Fokusprov | Layoutvarningar | Jobb | Artefakt |
+|---|---:|---:|---:|---|---|
+| Chromium 390 | 252/252 | 223/223 | 0 | [149272078284](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078284) | 16420598605 |
+| Chromium 768 | 252/252 | 223/223 | 0 | [149272078242](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078242) | 16420813197 |
+| Chromium 1280 | 252/252 | 223/223 | 0 | [149272078159](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078159) | 16420529491 |
+| Chromium 1920 | 252/252 | 223/223 | 0 | [149272078193](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078193) | 16421746643 |
+| WebKit 390 | 252/252 | 223/223 | 0 | [149272078322](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078322) | 16422645498 |
+| WebKit 768 | 252/252 | 223/223 | 0 | [149272078195](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078195) | 16423137142 |
+| WebKit 1280 | 252/252 | 223/223 | 0 | [149272078239](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078239) | 16420984656 |
+| WebKit 1920 | 252/252 | 223/223 | 0 | [149272078274](https://github.com/jacobflinder/Lektioner/actions/runs/48580253686/job/149272078274) | 16422830393 |
+
+Exakt inventarium artefakt 16421985961. Varje miljö innehåller 453 faktiska start-/slutskärmbilder (3 624 totalt); alla 8 resultatfiler granskade för full täckning, unika sökvägar, resursversioner, fokus och layout. Tidigare dokumenterade visuella delgranskningar och riktad visuell inspektion av 16 rättade Ma5-navigationsbilder bevaras, med pixelidentisk eftermerge-jämförelse. Kompletterande visuell livekontroll genom representativa startbilder i varje miljö, inklusive sista WebKit 768 (densitet, diffraktion, additions-/subtraktionsformler, absolutbelopp, binomialsatsen, Ma5 kursstart, Ma5 kapitel 4 och Kombinera metoder). Detta är inte ett påstående att samtliga 3 624 bilder har inspekterats individuellt på nytt. Samtliga övriga pushjobb på elevversionen passerade, inklusive ordinarie live 48580253282 446/446, riktad Ma5-eftermatris 48580253292 8/8, Ma5 differentialekvationer, mängdlära, talteori, pilot och del 19–21. H eftermatris 48559228350 8/8. De äldre dokumenterade byteversionsfelen ersätts av den slutliga exakta verifieringen, inte genom borttagna testkrav. Ingen ändring av elevresurser i slutdokumentationen. Ingen ny schemaläggning eller Spotlight-funktion.
