@@ -1,5 +1,9 @@
 name: Del 22I – gemensam slutkontroll på publicerad webb
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/del22i-slutkontroll.yml'
   workflow_dispatch:
 permissions:
   contents: read
