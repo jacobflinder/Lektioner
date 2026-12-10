@@ -42,12 +42,24 @@
       "chapter": 1,
       "items": [
         {
-          "title": "Räkning av läxan och cirkulär centralrörelse",
-          "tasks": "Läxa 112–122"
+          "title": "Cirkulär centralrörelse",
+          "tasks": "Läxa 112–122",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/cirkular-centralrorelse/"
+            ]
+          ]
         },
         {
           "title": "Cirkulär centralrörelse fortsätter – Nisse-blad",
-          "note": "Fortsättning med fler uppgifter."
+          "note": "Fortsättning med fler uppgifter.",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/fortsatt-cirkular-centralrorelse/"
+            ]
+          ]
         }
       ]
     },

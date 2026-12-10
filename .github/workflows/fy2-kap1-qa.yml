@@ -1,0 +1,44 @@
+name: Fy2 chapter 1 browser QA
+
+on:
+  pull_request:
+    paths:
+      - 'fy2/index.html'
+      - 'fy2/kapitel-1/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/workflows/fy2-kap1-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fy2/index.html'
+      - 'fy2/kapitel-1/**'
+      - 'gemensamt/fokuslage.*'
+      - '.github/workflows/fy2-kap1-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Check both lessons, MathML and pedagogical focus
+        env:
+          FY2_SCREENSHOTS: fy2-kap1-qa
+        run: node fy2/kapitel-1/qa/centralrorelse-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy2-kap1-browser-evidence
+          path: fy2-kap1-qa
+          if-no-files-found: warn

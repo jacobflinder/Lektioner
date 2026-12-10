@@ -4,7 +4,7 @@ Huvudkälla: `Planering/01. NaTe24 Fy2 Plan.docx`, veckotabellen V33–V51 och V
 
 | Källa och beslut | Plats | Kontroll |
 | --- | --- | --- |
-| Kapitel 1: rörelse, moment, centralrörelse, gravitation och kast | 2026 V34–38 | Läxor 101–138, laboration och veckokoll; varje ännu saknad webblektion hänvisar till Teams enligt Jacobs senare besked |
+| Kapitel 1: rörelse, moment, centralrörelse, gravitation och kast | 2026 V34–38 | Läxor 101–138, laboration och veckokoll. Båda passen om cirkulär centralrörelse i V35 länkas till sina webblektioner. Övriga pass med webblektioner under produktion hänvisar till Teams. |
 | Kapitel 2: harmonisk rörelse, ljud, stående vågor, interferens | 2026 V39–45 | Läxor 201–248, undantag 239–240, uppgift 268 och orienterande sidor s. 91–103; Teams-text på de planerade lektionerna |
 | Kapitel 3: elektromagnetism och induktion | 2026 V46–51; 2027 V02–04 | Endast befintliga publicerade lektionsvägar länkas; V04 innehåller även första kapitlet 4-passet |
 | Kapitel 4: elektromagnetiska vågor till kvanttal | 2027 V04–16 | Bokuppgifter, CD-labb, stödpass, veckokoll och webblektioner i planens ordning |
