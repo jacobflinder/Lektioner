@@ -1,0 +1,183 @@
+[
+  {
+    "model": "aktivitet-och-halveringstid",
+    "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.css",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/lararstod.html",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/tarningsdemo.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "  <script src=\"tarningsdemo.js\"></script>",
+        "after": "  <script src=\"tarningsdemo.js\"></script>\n  <script>\n  /* Keep the original escaped source metadata and headings, typeset only their two exact formulas. */\n  (()=>{const math=body=>'<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"text-transform:none\"><mrow>'+body+'</mrow></math>';\n  const relation=math('<mi>A</mi><mo>=</mo><mi>λ</mi><mi>N</mi>');\n  const time=math('<mi>A</mi><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup>');\n  for(const node of document.querySelectorAll('#bild-8 .source-note .text'))if(node.textContent==='Originalets A=λN och A=A0e^(−λt)')node.innerHTML='Originalets '+relation+' och '+time;\n  const heading=document.querySelector('#bild-8 .eyebrow');if(heading&&heading.textContent==='9.5 · Partikel- och kärnfysik · A = λN · räkna steg för steg')heading.innerHTML='9.5 · Partikel- och kärnfysik · '+relation+' · räkna steg för steg';})();\n  </script>",
+        "reason": "Render the two existing activity formulas in source metadata and the heading as MathML, preserving original text/data and values; only local exact strings."
+      }
+    ]
+  },
+  {
+    "model": "elektromagnetisk-stralning",
+    "path": "fy1/kapitel-9/elektromagnetisk-stralning/index.html",
+    "slides": 12,
+    "files": [
+      "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.css",
+      "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+      "fy1/kapitel-9/elektromagnetisk-stralning/lararstod.html",
+      "fy1/kapitel-9/elektromagnetisk-stralning/vagmodell.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "fusion-och-fission",
+    "path": "fy1/kapitel-9/fusion-och-fission/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/fusion-och-fission/demo-autoheight.js",
+      "fy1/kapitel-9/fusion-och-fission/elevvy.js",
+      "fy1/kapitel-9/fusion-och-fission/karnmodell.html",
+      "fy1/kapitel-9/fusion-och-fission/lektion.css",
+      "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "isotoper-och-nuklider",
+    "path": "fy1/kapitel-9/isotoper-och-nuklider/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/kapitel-9/isotoper-och-nuklider/innehallskomplettering.js",
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css",
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "fy1/kapitel-9/isotoper-och-nuklider/lararstod.html",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "karnreaktioner",
+    "path": "fy1/kapitel-9/karnreaktioner/index.html",
+    "slides": 14,
+    "files": [
+      "fy1/kapitel-9/karnreaktioner/beta-modell.js",
+      "fy1/kapitel-9/karnreaktioner/karnreaktioner.css",
+      "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "fy1/kapitel-9/karnreaktioner/lararstod.html",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-10 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography; preserve equation tokens."
+      }
+    ]
+  },
+  {
+    "model": "medicinska-metoder",
+    "path": "fy1/kapitel-9/medicinska-metoder/index.html",
+    "slides": 11,
+    "files": [
+      "fy1/kapitel-9/medicinska-metoder/demo-autoheight.js",
+      "fy1/kapitel-9/medicinska-metoder/dosmodell.html",
+      "fy1/kapitel-9/medicinska-metoder/elevvy.js",
+      "fy1/kapitel-9/medicinska-metoder/lektion.css",
+      "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
+      "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  },
+  {
+    "model": "standardmodellen",
+    "path": "fy1/kapitel-9/standardmodellen/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/standardmodellen/lararstod.html",
+      "fy1/kapitel-9/standardmodellen/standardmodellen.css",
+      "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "fy1/kapitel-9/standardmodellen/youtube-start.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-7 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography; preserve equation tokens."
+      }
+    ]
+  },
+  {
+    "model": "straldoser",
+    "path": "fy1/kapitel-9/straldoser/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/straldoser/dosmodell-resize.js",
+      "fy1/kapitel-9/straldoser/dosmodell.html",
+      "fy1/kapitel-9/straldoser/lararstod.html",
+      "fy1/kapitel-9/straldoser/straldoser.css",
+      "fy1/kapitel-9/straldoser/straldoser.js",
+      "fy1/kapitel-9/straldoser/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": true,
+    "dependencyRepairs": {
+      "fy1/kapitel-9/straldoser/dosmodell.html": [
+        {
+          "before": "if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.querySelector('main'));",
+          "after": "if('ResizeObserver' in window){let heightFrame=0;new ResizeObserver(()=>{if(!heightFrame)heightFrame=requestAnimationFrame(()=>{heightFrame=0;reportHeight()})}).observe(document.querySelector('main'));}",
+          "reason": "Schedule height report outside ResizeObserver callback; preserve measurement."
+        }
+      ],
+      "fy1/kapitel-9/straldoser/dosmodell-resize.js": [
+        {
+          "before": "      frame.style.height = `${Math.ceil(height) + 8}px`;",
+          "after": "      const next = `${Math.ceil(height) + 8}px`;\n      if(frame.style.height !== next) frame.style.height = next;",
+          "reason": "Avoid redundant iframe resize writes."
+        }
+      ],
+      "fy1/kapitel-9/straldoser/val-aterkoppling.js": [
+        {
+          "before": "   if(visible())toggle.click();\n   toggle.disabled=false;",
+          "after": "   // Repetition can open the shared quiz before this listener runs; the initial locked button must be enabled before closing it.\n   toggle.disabled=false;\n   if(visible())toggle.click();",
+          "reason": "Restore the pre-existing explicitly documented choose-first/explicit-feedback behavior in repetition mode. Disabled button previously ignored its synthetic close click, revealing the answer and raw hint before explicit feedback. No changes to question, options, feedback wording or physics."
+        }
+      ]
+    }
+  },
+  {
+    "model": "stralning-moter-materia",
+    "path": "fy1/kapitel-9/stralning-moter-materia/index.html",
+    "slides": 10,
+    "files": [
+      "fy1/kapitel-9/stralning-moter-materia/attenuation-model.js",
+      "fy1/kapitel-9/stralning-moter-materia/demo.html",
+      "fy1/kapitel-9/stralning-moter-materia/gm-frame.js",
+      "fy1/kapitel-9/stralning-moter-materia/lararstod.html",
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.css",
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "fy1/kapitel-9/stralning-moter-materia/val-aterkoppling.js",
+      "fy1/gemensamt/app.js",
+      "fy1/gemensamt/lektion.css"
+    ],
+    "pilot": false
+  }
+]
