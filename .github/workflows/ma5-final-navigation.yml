@@ -1,0 +1,45 @@
+name: Ma5 – final navigation layout regression
+on:
+  push:
+    branches: [qa/del22i-ma5-mobilrest, main]
+    paths:
+      - 'ma5/index.html'
+      - 'ma5/kapitel-4/index.html'
+      - '.github/qa/ma5-final-navigation.cjs'
+      - '.github/workflows/ma5-final-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+          git worktree add --detach /tmp/before 74e02ec16e21ac5d8362785c51db7ba95ee5d224
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          curl --fail --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ma5/
+          curl --fail --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8124/ma5/
+          node .github/qa/ma5-final-navigation.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-nav-${{ matrix.browser }}-${{ matrix.width }}
+          path: ma5-nav-evidence/
+          retention-days: 14

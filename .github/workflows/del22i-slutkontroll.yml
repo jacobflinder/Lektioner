@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/del22i-slutkontroll.yml'
+      - 'ma5/index.html'
+      - 'ma5/kapitel-4/index.html'
   workflow_dispatch:
 permissions:
   contents: read
