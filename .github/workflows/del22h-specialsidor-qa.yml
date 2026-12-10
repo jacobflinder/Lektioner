@@ -1,0 +1,63 @@
+name: Del 22H – Specialsidor
+on:
+  push:
+    branches: [main, qa/del22h-specialsidor, qa/del22h-main-publicering]
+    paths:
+      - 'fy2/kapitel-5/grupparbete/**'
+      - 'fy2/kapitel-2/grundton-overtoner-klang/**'
+      - 'ma4/kombinera-metoder/**'
+      - 'ma4/kapitel-4/polar-multiplikation-division/index.html'
+      - 'ma4/planering/qa/combinations.cjs'
+      - 'gemensamt/fokuslage.*'
+      - '.github/qa/del22h-specialsidor.cjs'
+      - 'granskning/mathml-del-22h-ledger.json'
+      - '.github/workflows/del22h-specialsidor-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/before 8f911c3c34357ec4f6d54e99a6e1f77dc978c9a2
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/before >/tmp/before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/del22h-specialsidor.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in fy2/kapitel-5/grupparbete/index.html fy2/kapitel-2/grundton-overtoner-klang/index.html ma4/kapitel-4/polar-multiplikation-division/index.html ma4/kombinera-metoder/index.html ma4/kombinera-metoder/lesson.js ma4/kombinera-metoder/style.css ma4/kapitel-4/assets/math-presentation.js fy2/kapitel-4/_shared/lesson.js fy2/kapitel-4/_shared/lesson.css gemensamt/fokuslage.js gemensamt/fokuslage.css; do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live22f && cmp -s /tmp/live22f "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del22h-specialsidor-${{ matrix.browser }}-${{ matrix.width }}
+          path: specialsidor-focus-qa/
+          retention-days: 14
