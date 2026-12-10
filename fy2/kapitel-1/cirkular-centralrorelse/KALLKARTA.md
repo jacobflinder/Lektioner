@@ -15,3 +15,5 @@ Kursbokens avsnitt om cirkulär centralrörelse styr lektionsvalet. Innehåll oc
 | Fortsättning med uppgifter om cirkelrörelse | Avsluta med förhandsbesked om nästa pass. Nisse-bladet hör till det passet. | Bevaras. |
 
 Vid genomgång av figurer och facit tillämpas MathML- och fokuskraven i [Fy2-projektets instruktioner](../../../../Projektinstruktioner/Start-här.md).
+
+Pilotens givna värden sitter i både uppgifts- och lösningsfiguren. I bokstödet visas givna storheter i eller direkt vid figurerna till 112, 118 och 120. Formler och räkneled som hör till en figur börjar direkt intill den eller under den på en smal skärm.
