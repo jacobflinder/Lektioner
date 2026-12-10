@@ -96,7 +96,8 @@ figure { margin: 0; }
 .normal-ink, .diagram .normal-ink { color: var(--accent); }
 .weight-ink, .diagram .weight-ink { color: var(--weight); }
 .result-ink, .diagram .result-ink { color: var(--result); }
-html[data-pf-enabled="true"] [data-pf-block] .diagram[data-pf-graphic]:has([data-force-overlay]:not([hidden])) {
+html[data-pf-enabled="true"] [data-pf-block] .diagram[data-pf-graphic]:has([data-force-overlay]:not([hidden])),
+html[data-pf-enabled="true"] figure[data-release-while-moving]:has([data-play-orbit][aria-pressed="true"], [data-release][aria-expanded="true"]) .diagram[data-pf-graphic] {
   opacity: 1 !important;
 }
 .diagram .label { font-weight: 650; }

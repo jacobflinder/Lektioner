@@ -235,7 +235,9 @@ async function runFocus(page, base, touch) {
   await page.locator('[data-play-orbit]').click();
   await page.waitForFunction(() => document.getElementById('orbit-angle').value !== '90');
   assert.equal(await release.isEnabled(), true);
+  assert.equal(await graphic.evaluate(el => Number(getComputedStyle(el).opacity)), 1);
   await release.click();
+  assert.equal(await graphic.evaluate(el => Number(getComputedStyle(el).opacity)), 1);
   assert.notEqual(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
   const geometry = await tangent.evaluate(element => ({
     x: Number(element.getAttribute('x1')), y: Number(element.getAttribute('y1')),
