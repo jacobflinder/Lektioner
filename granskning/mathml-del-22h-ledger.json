@@ -19,7 +19,7 @@
     "rel": "../../../",
     "slides": 1,
     "kind": "tone",
-    "addon": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"fy2-toner\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>",
+    "addon": "<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\" data-focus-asset><script defer src=\"../../../gemensamt/fokuslage.js\" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical=\"fy2-toner\"] #pf-ui[data-pf-docked=\"true\"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}html[data-focus-pedagogical=\"fy2-toner\"] #pf-ui[data-pf-footer=\"true\"]{position:absolute!important;top:14px;right:max(14px,calc((100vw - 1100px)/2 + 24px));left:auto;width:56px;height:36px;padding:0}</style>",
     "repairs": [
       {
         "before": "Grundtonens frekvens är f₁; delton nummer n har frekvensen fₙ = n · f₁.",
@@ -313,6 +313,11 @@
         "before": "Flytta punkten åt höger: x = <output id=\"gap-value\">2</output>",
         "after": "Flytta punkten åt höger: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>=</mo></mrow></math> <output id=\"gap-value\">2</output>",
         "reason": "Keep original variable/equality and live slider readout."
+      },
+      {
+        "before": "<td class=\"divisor\">x−1</td>",
+        "after": "<td class=\"divisor\"><math display=\"inline\" style=\"display:inline-block;font-size:inherit;margin:0\"><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></td>",
+        "reason": "Last raw divisor cell in cubic long division; exact same polynomial."
       }
     ],
     "dependencies": [

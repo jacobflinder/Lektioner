@@ -44,7 +44,7 @@ try{for(const f of ledger){const p=await ctx.newPage(),a=await old.newPage(),err
 for(const q of [p,a]){q.setDefaultTimeout(12000);q.on('pageerror',e=>errors.push(e.message))}
 const both=async(sel,i=0)=>{await p.locator(sel).nth(i).click();await a.locator(sel).nth(i).click();await Promise.all([pause(p),pause(a)]);steps++};
 const check=async(n)=>{const x=await compare(p,a,n+' dim',false);raw.push({state:n,text:x.raw});await panel(p,'pf-all');await compare(p,a,n+' all');await shot(p,n);await panel(p,'pf-none')};
-try{await Promise.all([p.goto('http://127.0.0.1:8123/'+f.path),a.goto('http://127.0.0.1:8124/'+f.path)]);await p.locator('#pf-handle').waitFor();await pause(p);if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
+try{await Promise.all([p.goto('http://127.0.0.1:8123/'+f.path),a.goto('http://127.0.0.1:8124/'+f.path)]);await p.locator('#pf-handle').waitFor();await pause(p);if(f.kind==='tone'){const dock=await p.evaluate(()=>{const a=document.querySelector('body>a').getBoundingClientRect(),b=document.querySelector('#pf-handle').getBoundingClientRect(),h=document.querySelector('h1').getBoundingClientRect();return b.right<=innerWidth+1&&b.left>=0&&b.top>=0&&b.bottom<=h.top+1&&!(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)});assert.ok(dock,'tone focus handle stays in available top margin');}if(await p.locator('html').getAttribute('data-pf-enabled')==='true')await panel(p,'pf-toggle');
 for(const mode of f.kind==='combo'?['elev','klassrum']:['normal']){
  if(mode==='klassrum')await both('#mode');
  for(let i=0;i<f.slides;i++){
