@@ -117,7 +117,7 @@ li + li { margin-top: .4rem; }
   .split { grid-template-columns: 1fr; }
   .figure-work { grid-template-columns: minmax(0, min(43%, 21rem)) minmax(0, 1fr); }
 }
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .figure-work { grid-template-columns: minmax(0, 1fr); }
   .figure-work figure { max-width: 26rem; }
   .figure-work .answer { margin-block-start: .4rem; padding-block: .6rem; }

@@ -65,7 +65,7 @@ async function checkGeometry(page, context) {
       if (!figure || !formula) continue;
       const image = figure.getBoundingClientRect();
       const calculation = formula.firstElementChild.getBoundingClientRect();
-      if (innerWidth > 720) {
+      if (innerWidth > 820) {
         if (calculation.left - image.right > 45 || calculation.top - image.bottom > 65) {
           errors.push('beräkningen ligger långt från figuren: ' + formula.textContent);
         }
