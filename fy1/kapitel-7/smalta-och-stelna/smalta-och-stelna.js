@@ -10,6 +10,8 @@
   const par=content=>o('(')+content+o(')');
   const q=(value,unit)=>quantity(value,unit);
   const wrapped=content=>`<div class="thermal-math">${content}</div>`;
+  // Keep the entire equality chain in one focus block; break only at a natural equality.
+  const energyChain=(lhs,formula,calculation,result)=>eq('<mtable columnalign="left" rowspacing=".25em"><mtr><mtd><mrow>'+lhs+o('=')+formula+'</mrow></mtd></mtr><mtr><mtd><mrow>'+o('=')+calculation+o('=')+result+'</mrow></mtd></mtr></mtable>');
   const film=(id,title)=>`<details class="chapter-details thermal-film" data-video="${id}" data-title="${title}">
     <summary>Spela ${title}</summary><div class="thermal-player"></div>
     <p><a href="https://youtu.be/${id}" target="_blank" rel="noopener">Öppna ${title} på YouTube</a></p></details>`;
@@ -143,7 +145,7 @@
         steps:[
           wrapped(`<p>Saften avger energi när den kyls.</p>${eq(ea,cv+m+par(t0+minus+ts))}
             <p>Isen värms till 0 °C, smälter och det smälta vattnet värms till samma sluttemperatur som saften.</p>
-            ${eq(e1,ci+mi+sub(dT,'is'))}${eq(sub(dT,'is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}
+            ${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}
             ${eq(e2,ls+mi)}${eq(e3,cv+mi+par(ts+minus+n(0)))}${eq(eu,e1+plus+e2+plus+e3)}`),
           wrapped(`<p>Sätt upptagen energi lika med avgiven energi och multiplicera in parentesen.</p>
             ${eq(eu,ea)}${eq(e1+plus+e2+plus+e3,ea)}
@@ -161,9 +163,9 @@
       {title:'Er tur – från iskub till ånga',label:'Räkna tre delenergier',body:`<p>En iskub med sidan 1 m och temperaturen 0 °C ska bli vattenånga vid 100 °C. Beräkna den totala energin. Jämför sedan smältningen och förångningen var för sig med uppvärmningen.</p>${question('Skissa de tre stegen, räkna massan och välj ett samband för varje steg. Jämför din indelning med en kamrats innan ni visar lösningen.')}`,side:cube,
         steps:[
           wrapped(`${eq(m,v('ρ')+v('V'))}${eq(m,mul(n(917),n(1))+kg,q(917,kg))}
-            ${eq(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}
-            ${eq(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}
-            ${eq(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}`),
+            ${energyChain(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}
+            ${energyChain(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}
+            ${energyChain(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}`),
           wrapped(`${eq(sub(E,'tot'),e1+plus+e2+plus+e3,q('2 762 004 000',J))}${eq(sub(E,'tot')+approx+q('2,76',u('GJ')))}
           ${eq(f(e3,e2)+approx+n('5,4'))}${eq(f(e1,e2)+approx+n('0,80'))}
           <p>Förångningen kräver cirka 5,4 gånger så mycket energi som uppvärmningen. Smältningen kräver ungefär 80 % av energin för uppvärmningen.</p>`)
