@@ -3,7 +3,14 @@
     "model": "arbete-och-energi",
     "path": "fy1/kapitel-5/arbete-och-energi/index.html",
     "script": "fy1/kapitel-5/arbete-och-energi/arbete-och-energi.js",
-    "slides": 10
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-3 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ]
   },
   {
     "model": "bokarbete-arbete-och-energi",
@@ -63,7 +70,14 @@
     "model": "lage-och-rorelseenergi",
     "path": "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
     "script": "fy1/kapitel-5/lage-och-rorelseenergi/lage-och-rorelseenergi.js",
-    "slides": 11
+    "slides": 11,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-4 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ]
   },
   {
     "model": "repetition-arbete-och-energi",
@@ -87,6 +101,13 @@
     "model": "rorelsemangd-och-impuls",
     "path": "fy1/kapitel-5/rorelsemangd-och-impuls/index.html",
     "script": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
-    "slides": 10
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-6 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ]
   }
 ]
