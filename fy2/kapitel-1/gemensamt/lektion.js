@@ -7,7 +7,11 @@
   let current = 0;
 
   function show(index, moveFocus = false) {
-    current = Math.max(0, Math.min(slides.length - 1, index));
+    const position = Math.max(0, Math.min(slides.length - 1, index));
+    if (position !== current) {
+      slides[current].querySelector('[data-video-toggle][aria-expanded="true"]')?.click();
+    }
+    current = position;
     slides.forEach((slide, position) => {
       slide.hidden = position !== current;
       slide.classList.toggle('active', position === current);
@@ -37,6 +41,7 @@
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     const before = document.getElementById(button.dataset.figureBefore || '');
     const after = document.getElementById(button.dataset.figureAfter || '');
+    const video = panel.querySelector('iframe[data-video-src]');
     const showLabel = button.textContent;
     button.addEventListener('click', () => {
       const opening = panel.hidden;
@@ -44,6 +49,10 @@
       if (before && after) {
         before.hidden = opening;
         after.hidden = !opening;
+      }
+      if (video) {
+        if (opening) video.src = video.dataset.videoSrc;
+        else video.removeAttribute('src');
       }
       button.setAttribute('aria-expanded', opening);
       button.textContent = opening ? button.dataset.hideLabel : showLabel;

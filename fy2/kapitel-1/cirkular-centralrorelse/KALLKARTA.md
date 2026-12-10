@@ -4,7 +4,7 @@ Kursbokens avsnitt om cirkulär centralrörelse styr lektionsvalet. Innehåll oc
 
 | I originalet | Plats i webblektionen | Bedömning |
 | --- | --- | --- |
-| Inledande karusellklipp och frågan om vad som händer | Inledning. Eleverna förutsäger rörelsen när greppet släpper. Den lärarledda observationen kopplas till kraftens riktning. | Bevaras. Kontrollera videolänken inför publicering. |
+| Inledande karusellklipp och frågan om vad som händer | Inledning. Eleverna förutsäger rörelsen när greppet släpper. Läraren öppnar klippet vid behov och kopplar observationen till kraftens riktning. | Bevarat. YouTube-länken är verifierad mot originalet och samma klipp bäddas in efter klick. |
 | Banans radie, tangentiell banhastighet, period, frekvens och vinkelhastighet | Samma cirkelfigur medan storheterna och deras enheter introduceras. Visa hur lika stor fart kan ge ändrad hastighet. | Bevaras. |
 | Lärarens uppställning för banhastighet, centripetalacceleration och centripetalkraft | Bild 2–4 visar storheterna, Newtons andra lag och mindmapens formelval i separata MathML-block. Längre härledningar kan öppnas vid behov. | Bevarat och förtydligat. Härledningen med två trianglar kompletterar PDF-originalet med bokens geometriska metod. |
 | Flygplan i loop, kula i snöre, bil på krön och bil i kurva | Jämför kraftbilder. Låt eleverna rita krafterna innan resultanten visas. Håll resultanten visuellt åtskild från enskilda krafter. | Bevaras med fördröjt facit. |

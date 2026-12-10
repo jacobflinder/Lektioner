@@ -79,6 +79,15 @@ figure { margin: 0; }
 .diagram .result { stroke: var(--result); stroke-dasharray: 7 3; }
 .diagram .label { font-weight: 650; }
 figcaption { margin-top: .35rem; font-size: .88rem; color: #365951; }
+.video-frame {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .4rem;
+  background: #172f36;
+}
 .controls { display: flex; align-items: center; gap: .45rem .7rem; flex-wrap: wrap; margin-block: .7rem; }
 .controls label { font-weight: 650; }
 input[type="range"] { accent-color: var(--accent); max-width: 100%; }

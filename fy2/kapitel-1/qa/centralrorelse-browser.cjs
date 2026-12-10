@@ -7,6 +7,7 @@ const { chromium, webkit } = require('playwright');
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-1/';
 const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse'];
+const carouselVideo = 'https://www.youtube-nocookie.com/embed/XoNW1MQictc';
 const sizes = [[390, 844], [768, 1024], [1280, 800], [1920, 1080]];
 const screenshotDir = process.env.FY2_SCREENSHOTS;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
@@ -30,7 +31,13 @@ async function checkGeometry(page, context) {
   const faults = await page.evaluate(() => {
     const slide = document.querySelector('.slide.active');
     const errors = [];
-    if (document.documentElement.scrollWidth > innerWidth + 1) errors.push('sidledes scroll');
+    if (document.documentElement.scrollWidth > innerWidth + 1) {
+      const overflowing = [...document.querySelectorAll('body *')].filter(el => {
+        const bounds = el.getBoundingClientRect();
+        return bounds.width && bounds.right + scrollX > innerWidth + 1;
+      }).slice(0, 7).map(el => el.tagName + ' ' + el.textContent.trim().slice(0, 65));
+      errors.push('sidledes scroll ' + document.documentElement.scrollWidth + '/' + innerWidth + ': ' + overflowing.join(' | '));
+    }
     for (const formula of slide.querySelectorAll('.formula > math, .slide h2 > math')) {
       if (!formula.getClientRects().length) continue;
       const bounds = formula.parentElement.getBoundingClientRect();
@@ -70,9 +77,15 @@ async function runLesson(page, base, slug, name) {
     for (const button of await buttons.all()) {
       if (!await button.isVisible()) continue;
       const panel = page.locator('#' + await button.getAttribute('aria-controls'));
+      const video = panel.locator('[data-video-src]');
+      const embedsVideo = await video.count() === 1;
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
+      const videoRequest = embedsVideo ? page.waitForRequest(carouselVideo) : null;
       await button.click();
+      if (videoRequest) await videoRequest;
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
       await checkGeometry(page, key + ' ' + await button.textContent());
       const before = await button.getAttribute('data-figure-before');
       if (before) {
@@ -95,6 +108,7 @@ async function runLesson(page, base, slug, name) {
       }
       await button.click();
       assert.equal(await panel.isVisible(), false);
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
       if (before) assert.equal(await page.locator('#' + before).isVisible(), true);
     }
   }
@@ -184,6 +198,7 @@ async function runFocus(page, base, touch) {
       for (const [width, height] of sizes) {
         const touch = width === 390;
         const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch });
+        await page.route(carouselVideo, route => route.fulfill({ contentType: 'text/html', body: '<title>YouTube test stub</title>' }));
         await page.goto(base + '/fy2/');
         await page.locator('a[href="kapitel-1/index.html"]').click();
         assert.equal(await page.locator('.chapter-list a').count(), 2);
