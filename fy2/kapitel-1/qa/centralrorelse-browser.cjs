@@ -120,6 +120,24 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
       if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
+      if (await panel.locator('[data-carousel-reason="delta"]').count()) {
+        const [first, second, difference] = await panel.locator('[data-carousel-reason]').evaluateAll(lines =>
+          lines.map(line => ['x1', 'y1', 'x2', 'y2'].map(name => Number(line.getAttribute(name)))));
+        assert.deepEqual(first.slice(0, 2), second.slice(0, 2));
+        assert.equal(Math.hypot(first[2] - first[0], first[3] - first[1]),
+          Math.hypot(second[2] - second[0], second[3] - second[1]));
+        const tangents = await panel.locator('[data-carousel-tangent]').evaluateAll(lines =>
+          lines.map(line => ['x1', 'y1', 'x2', 'y2'].map(name => Number(line.getAttribute(name)))));
+        for (const [index, [x, y, tipX, tipY]] of tangents.entries()) {
+          const vector = [first, second][index];
+          assert.equal((x - 92) * (tipX - x) + (y - 85) * (tipY - y), 0);
+          assert.deepEqual([tipX - x, tipY - y], [vector[2] - vector[0], vector[3] - vector[1]]);
+        }
+        assert.equal(tangents.length, 2);
+        assert.deepEqual(difference, [...first.slice(2), ...second.slice(2)]);
+        assert.ok(difference[2] < difference[0] && difference[3] === difference[1]);
+        assert.match(await panel.textContent(), i === 0 ? /Newtons andra lag/ : /Trianglarna är likformiga/);
+      }
       await checkGeometry(page, key + ' ' + await button.textContent());
       const before = await button.getAttribute('data-figure-before');
       if (before) {

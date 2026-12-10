@@ -53,9 +53,40 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-14" aria-expanded="false" data-hide-label="Dölj återkopplingen">Diskutera riktningen</button>
+<p>Föreställ dig två lägen strax före och efter samma punkt på banan. Rita de två hastighetspilarna med gemensam startpunkt. Åt vilket håll pekar förändringen?</p>
+<button type="button" data-disclose aria-controls="reveal-14" aria-expanded="false" data-hide-label="Dölj motiveringen">Varför pekar accelerationen och kraftresultanten inåt?</button>
 <div id="reveal-14" class="answer" data-focus-reveal hidden>
-<p>Hastigheten är tangent till cirkeln vid varje tillfälle. När den inåtriktade kraften upphör fortsätter föremålet för ögonblicket i tangentens riktning.</p>
+<figure data-focus-block>
+  <svg class="diagram" viewBox="0 0 366 172" role="img" aria-label="Två lika långa tangentpilar vid A och B. När pilarna får gemensam start pekar pilen från den första spetsen till den andra åt vänster, mot cirkelns centrum.">
+    <defs>
+      <marker id="carousel-reason-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker>
+      <marker id="carousel-reason-change" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker>
+    </defs>
+    <circle class="track" cx="92" cy="85" r="56.46"/>
+    <circle cx="92" cy="85" r="3" fill="#172f36"/>
+    <path class="guide" d="M92 85 H148"/>
+    <circle class="object" cx="144" cy="107" r="4"/>
+    <circle class="object" cx="144" cy="63" r="4"/>
+    <line class="arrow velocity" data-carousel-tangent="a" x1="144" y1="107" x2="166" y2="55" marker-end="url(#carousel-reason-velocity)"/>
+    <line class="arrow velocity" data-carousel-tangent="b" x1="144" y1="63" x2="122" y2="11" marker-end="url(#carousel-reason-velocity)"/>
+    <foreignObject x="166" y="51" width="38" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>A</mi></msub></math></div></foreignObject>
+    <foreignObject x="83" y="7" width="36" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>B</mi></msub></math></div></foreignObject>
+    <text x="150" y="124">A</text>
+    <text x="152" y="75">B</text>
+    <text x="41" y="108">Centrum</text>
+    <line class="arrow velocity" data-carousel-reason="a" x1="276" y1="115" x2="298" y2="63" marker-end="url(#carousel-reason-velocity)"/>
+    <line class="arrow velocity" data-carousel-reason="b" x1="276" y1="115" x2="254" y2="63" marker-end="url(#carousel-reason-velocity)"/>
+    <line class="arrow result" data-carousel-reason="delta" x1="298" y1="63" x2="254" y2="63" marker-end="url(#carousel-reason-change)"/>
+    <foreignObject x="299" y="71" width="43" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>A</mi></msub></math></div></foreignObject>
+    <foreignObject x="225" y="71" width="43" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>B</mi></msub></math></div></foreignObject>
+    <foreignObject x="258" y="30" width="56" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mover accent="true"><mi>v</mi><mo>→</mo></mover></mrow></math></div></foreignObject>
+    <text x="37" y="159">Två lägen på banan</text>
+    <text x="202" y="159">Gemensam startpunkt</text>
+  </svg>
+  <figcaption>Den streckade pilen går från den första hastighetspilens spets till den andras. Den visar hur hastigheten ändras.</figcaption>
+</figure>
+<p>Vid konstant fart är hastighetspilarna lika långa. De pekar ändå åt olika håll. För två lika nära lägen på var sin sida om punkten vi undersöker riktas hastighetsändringen in mot centrum. När tidsintervallet mellan lägena går mot noll får accelerationen samma riktning.</p>
+<p>Enligt Newtons andra lag, <math><mrow><mover accent="true"><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent="true"><mi>a</mi><mo>→</mo></mover></mrow></math>, pekar kraftresultanten åt samma håll som accelerationen. I karusellmodellen ger greppet den inåtriktade kraften. När greppet släpper börjar figuren röra sig längs tangenten.</p>
 </div>
 </div>
 </div>
@@ -143,23 +174,39 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Lägestriangel med två radier och en korda. Hastighetstriangel med två hastighetsvektorer och deras differens."><defs><marker id="g1-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g1-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g1-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M57 139L80 50 118 70Z"/><path class="guide" d="M231 139L254 50 292 70Z"/><line x1="231" y1="139" x2="254" y2="50" class="arrow velocity" marker-end="url(#g1-velocity)" /><line x1="231" y1="139" x2="292" y2="70" class="arrow velocity" marker-end="url(#g1-velocity)" /><line x1="254" y1="50" x2="292" y2="70" class="arrow result" marker-end="url(#g1-result)" /><foreignObject x="38" y="85" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
-</div></foreignObject><foreignObject x="104" y="96" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
-</div></foreignObject><foreignObject x="90" y="25" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow></math>
-</div></foreignObject><foreignObject x="214" y="74" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">A</mi></msub></mrow></math>
-</div></foreignObject><foreignObject x="286" y="88" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">B</mi></msub></mrow></math>
-</div></foreignObject><foreignObject x="270" y="31" width="70" height="31">
-<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow></math>
-</div></foreignObject><text class="label" x="39" y="162">Lägestriangel</text><text class="label" x="211" y="162">Hastighetstriangel</text>
-</svg>
-<figcaption>Höger triangel fås genom att lägga hastighetsvektorerna med samma startpunkt.</figcaption>
+<svg class="diagram" viewBox="0 0 366 172" role="img" aria-label="En cirkel med två radier och kordan AB. Två lika långa tangentpilar vid A och B. När pilarna får gemensam start pekar pilen från den första spetsen till den andra åt vänster, mot cirkelns centrum.">
+    <defs>
+      <marker id="derivation-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker>
+      <marker id="derivation-change" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker>
+    </defs>
+    <circle class="track" cx="92" cy="85" r="56.46"/>
+    <circle cx="92" cy="85" r="3" fill="#172f36"/>
+    <path class="guide" d="M92 85 H148"/>
+    <path class="guide" d="M144 107 L92 85 L144 63 V107"/>
+    <foreignObject x="96" y="57" width="24" height="25"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>r</mi></math></div></foreignObject>
+    <foreignObject x="113" y="101" width="24" height="25"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mi>r</mi></math></div></foreignObject>
+    <foreignObject x="152" y="83" width="38" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mi>r</mi></mrow></math></div></foreignObject>
+    <circle class="object" cx="144" cy="107" r="4"/>
+    <circle class="object" cx="144" cy="63" r="4"/>
+    <line class="arrow velocity" data-carousel-tangent="a" x1="144" y1="107" x2="166" y2="55" marker-end="url(#derivation-velocity)"/>
+    <line class="arrow velocity" data-carousel-tangent="b" x1="144" y1="63" x2="122" y2="11" marker-end="url(#derivation-velocity)"/>
+    <foreignObject x="166" y="51" width="38" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>A</mi></msub></math></div></foreignObject>
+    <foreignObject x="83" y="7" width="36" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>B</mi></msub></math></div></foreignObject>
+    <text x="150" y="124">A</text>
+    <text x="152" y="75">B</text>
+    <text x="41" y="108">Centrum</text>
+    <line class="arrow velocity" data-carousel-reason="a" x1="276" y1="115" x2="298" y2="63" marker-end="url(#derivation-velocity)"/>
+    <line class="arrow velocity" data-carousel-reason="b" x1="276" y1="115" x2="254" y2="63" marker-end="url(#derivation-velocity)"/>
+    <line class="arrow result" data-carousel-reason="delta" x1="298" y1="63" x2="254" y2="63" marker-end="url(#derivation-change)"/>
+    <foreignObject x="299" y="71" width="43" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>A</mi></msub></math></div></foreignObject>
+    <foreignObject x="225" y="71" width="43" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><msub><mi>v</mi><mi>B</mi></msub></math></div></foreignObject>
+    <foreignObject x="258" y="30" width="56" height="27"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mover accent="true"><mi>v</mi><mo>→</mo></mover></mrow></math></div></foreignObject>
+    <text x="37" y="159">Två lägen på banan</text>
+    <text x="202" y="159">Gemensam startpunkt</text>
+  </svg>
+<figcaption>Till vänster syns hastighetspilarna längs tangenterna i A och B. Till höger har samma pilar flyttats parallellt till en gemensam startpunkt.</figcaption>
 </figure>
-<p>De två trianglarna har samma vinkel vid spetsen. Radierna är vinkelräta mot var sin hastighetsvektor.</p>
+<p>Varje radie är vinkelrät mot sin hastighetspil. Vinkeln mellan radierna är därför lika stor som vinkeln mellan hastighetspilarna. Trianglarna är likformiga eftersom båda är likbenta och har samma toppvinkel.</p>
 </div>
 <div>
 <div class="equations">
@@ -170,7 +217,7 @@
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>·</mo><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
 </div>
 </div>
-<p>När lägena närmar sig varandra går kordans längd per tidsintervall mot farten. Hastighetsändringen pekar då radiellt inåt.</p>
+<p>Den streckade pilen mellan spetsarna pekar parallellt med radien inåt vid punkten mitt mellan A och B. När tidsintervallet går mot noll går kordans längd per tidsintervall mot farten. Accelerationen pekar inåt.</p>
 </div>
 </div>
 </div>
