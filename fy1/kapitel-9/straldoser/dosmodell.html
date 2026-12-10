@@ -74,6 +74,6 @@ function reportHeight(){
  const height=Math.ceil(main.getBoundingClientRect().bottom+window.scrollY+padding);
  if(window.parent!==window)window.parent.postMessage({type:'fy1-dose-model-height',height},window.location.origin);
 }
-if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.querySelector('main'));
+if('ResizeObserver' in window){let heightFrame=0;new ResizeObserver(()=>{if(!heightFrame)heightFrame=requestAnimationFrame(()=>{heightFrame=0;reportHeight()})}).observe(document.querySelector('main'));}
 window.addEventListener('load',reportHeight);
 })();</script></body></html>
