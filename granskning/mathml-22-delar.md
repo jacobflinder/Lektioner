@@ -9,30 +9,31 @@ Detta är en matematisk typografi-/MathML-rättning av tidigare källgranskade l
 All matematisk notation ska vara semantisk och läsbar MathML i det faktiskt renderade gränssnittet: även inline i löpande text, rubriker, givna värden, målsättningar, frågor, svarsalternativ, återkoppling, diagram, axlar, modeller, reglage, tabeller, facit, lärarvy och arbetsvy samt repetition i planering. Korrekt fungerande LaTeX-rendering till MathML kan accepteras om den faktiskt ger korrekt semantisk MathML. Använd inte rå Unicode-index/exponenter, vanlig kursiv eller snedstreck som ersättning för matematik. Enheter upprätta, variabler kursiva, korrekta operatorer och mellanrum, riktiga mfrac/msub/msup/msqrt/mroot m.m. Separera oberoende ekvationer och bevara alla avgörande mellanled. SVG/Canvas-etiketter kräver visuell och semantisk kontroll; skapa vid behov HTML/MathML-overlay eller en robust SVG foreignObject-lösning som provas även i Safari/WebKit. Vanliga sidnummer, uppgiftsnummer, datum, klockslag, ordningsnummer och rena navigationssiffror är inte matematiska uttryck. För enkla axeltickar och symboler: kontrollera betydelsen och dokumentera eventuella verkliga tekniska begränsningar; markera inte undantag som godkända på eget initiativ.
 
 ## Status per del
+Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och status för retroaktiv QA. Inte ett nytt ämnesgodkännande. Full gemensam slutregression och fysisk Spotlight 2 redovisas separat. Se lektionsregistret för individuella belägg.
 | Del | Kurs | Avgränsning | Inventerade lektions-/aktivitetssidor | Status |
 |---:|---|---|---:|---|
-| 1 | Fy2 | kapitel-4 | 16 | 16/16 publicerade och Chromium/live verifierade; WebKit del 22 |
-| 2 | Fy2 | kapitel-3 | 11 | 11/11 publicerade; #455 slutrest mergad, QA/live gröna; WebKit del 22 |
-| 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade via #447, regression/live gröna; WebKit del 22 |
-| 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade via #448, regression/live gröna; WebKit del 22 |
-| 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade via #449, regression/live gröna; WebKit del 22 |
-| 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade via #450, regression/live gröna; WebKit del 22 |
-| 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade via #454, regression/live gröna; WebKit del 22 |
-| 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade via #457, riktad QA/live och full gren-QA gröna; postmerge full avbruten; WebKit del 22 |
-| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade, visuellt granskade och verifierade via #458/#461/#462; full gren-QA och live gröna, se [deljournal](mathml-del-09-fy1-kap8.md); WebKit del 22 |
-| 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade via #459, riktad och full gren-QA samt Pages/live gröna; se [deljournal](mathml-del-10-fy1-kap9.md); WebKit del 22 |
+| 1 | Fy2 | kapitel-4 | 16 | 16/16 publicerade; 22F1–F4: Chromium/WebKit 8/8 per underdel; senaste gemensamma slutverifiering kvar |
+| 2 | Fy2 | kapitel-3 | 11 | 11/11 publicerade; 22F5–F7B: Chromium/WebKit 8/8 per underdel; senaste gemensamma slutverifiering kvar |
+| 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade; 22G1: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
+| 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade; 22G2: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
+| 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade; 22G3: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
+| 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade #502; förhandsmatris 8/8, riktad efter-QA 13/13 och live PASS; full eftermatris pågår |
+| 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
+| 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
+| 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade; 22G6: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar; separat innehållsfråga #463 |
+| 10 | Fy1 | kapitel-9 | 9 | 9/9 publicerade #499; 22G7 för- och eftermatris 8/8 PASS inklusive live |
 | 11 | Ma3c | kapitel-1 | 15 | 15/15 publicerade och liveverifierade via #465; MathML/fokus/före-efter 120/120, 21/21 byteexakta filer, 30/30 live navigation; [deljournal](mathml-del-11-ma3c-kap1.md) |
 | 12 | Ma3c | kapitel-2 | 10 | 10/10 publicerade och byteverifierade via #466; MathML/fokus/före-efter 80/80, 15/15 livefiler; [deljournal](mathml-del-12-ma3c-kap2.md) |
 | 13 | Ma3c | kapitel-3 | 16 | 16/16 publicerade via #467, 128/128 före/efter och fokus, 32/32 livekontroller; [deljournal](mathml-del-13-ma3c-kap3.md) |
 | 14 | Ma3c | kapitel-4 | 9 | 9/9 publicerade via #468, 72/72 premerge-QA, Pages, 18/18 live navigation och 15/15 byteexakta filer godkända; [deljournal](mathml-del-14-ma3c-kap4.md) |
 | 15 | Ma4 | kapitel-1 | 15 | 15/15 publicerade via #469, 120/120 före/efter och fokus, live verifierad; [deljournal](mathml-del-15-ma4-kap1.md) |
 | 16 | Ma4 | kapitel-2 | 12 | 12/12 publicerade och liveverifierade via #470, 96/96 före/efter- och fokusfall, 24/24 livekontroller; [deljournal](mathml-del-16-ma4-kap2.md) |
-| 17 | Ma4 | kapitel-3 | 7 | Arbetsgren #472: 7/7 integrerade, 70 bilder; QA och slutgranskning pågår |
-| 18 | Ma4 | kapitel-4 | 15 | Ej påbörjad rättning |
+| 17 | Ma4 | kapitel-3 | 7 | 7/7 publicerade #472; slutheadens 8/8 PASS efter riktat WebKit-omtest, tidigare live PASS |
+| 18 | Ma4 | kapitel-4 | 15 | 15/15 publicerade #473; 8/8 PASS och live PASS; riktad rättning av polär multiplikation/division i #501 ännu ej mergad |
 | 19 | Ma5 | kapitel-1 | 10 | 10/10 publicerade #474; 90 bilder; 8/8 QA [48233730931](https://github.com/jacobflinder/Lektioner/actions/runs/48233730931); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 20 | Ma5 | kapitel-2 | 13 | 13/13 publicerade #475; 118 bilder; 8/8 QA [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 21 | Ma5 | kapitel-3–4 | 10 | 10/10 publicerade #476; 94 bilder; 8/8 QA [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
-| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | Ej påbörjad rättning |
+| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–G publicerade, G4 eftermatris pågår; 22H förhandsmatris 8/8; 22I lokal förprovning PASS, gemensam live slutkontroll kvar |
 
 Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
 
@@ -168,3 +169,8 @@ Del 22A Ma3c-planering färdig, publicerad och liveverifierad i [#477](https://g
 ## Aktuell avstämning 2026-12-10 – 22G/H/I (ersätter äldre statusuppgifter)
 
 MathML och fokus följs separat i deljournalerna och [lektionsregistret](fokuslage-register.md). Avgränsningen är typografi och fokus med befintliga tidigare källgranskade lektioner som baslinje; ingen ny fullständig originalgranskning. Alla sju Fy1-källgrenar och specialsidor har 8/8 dokumenterade matriser. G1–G3/G6 finns i main och tidigare gemensam live PASS [48523788157](https://github.com/jacobflinder/Lektioner/actions/runs/48523788157). G5/G7 är mergade i #500/#499 efter nya huvudgrensmatriser; senaste Pages/live inväntas. G4 och H har godkända källgrenar och visuellt belägg, men deras huvudgrensbaserade PR #502/#501 måste passera nya tester innan merge. 22I:s inventering är korrigerad för nio djupa Ma5-lektionsvägar och två navigationshubbar: 223 faktiska undervisningssidor och 29 navigationssidor på kontrollerad main, totalt 252 sidvisningar per miljö. Ny förprovning [48539400417](https://github.com/jacobflinder/Lektioner/actions/runs/48539400417) inväntas. Del 17: tidigare fullmatris och visuella belägg, slutheadens före/efter-matris avbruten; ordinarie regression och gemensam live PASS. Exakt evidenslucka ska följas upp. Inga nya elevfiler eller godkännanden i denna registerändring.
+
+
+## Avstämning 2026-12-10 – eftermatriser och aktuell rest
+
+[22G5 eftermatris](https://github.com/jacobflinder/Lektioner/actions/runs/48537927204) nu 8/8 PASS efter riktat omtest. #502 G4 publicerad, live 48555496712 PASS och riktad efter-QA 13/13; full eftermatris 48555496760 inväntas. 22H #501 8/8 PASS före merge. 22I lokal förprovning 48544226725 PASS. Äldre röda 22F-eftermatriser har 128/128 godkända browsersteg; 68 jobb föll endast i exakt livebytefas, se [slutjournalen](mathml-del-22i-slutkontroll.md). Aktuell inventering 223 lektions-/aktivitetssidor, 29 navigationssidor; ursprungliga 221-räkningen ovan är historisk. Inga nya original- eller hårdvarugodkännanden.
