@@ -4,7 +4,7 @@ Lektionsvalet följer kursbokens avsnitt om cirkulär centralrörelse. Innehåll
 
 | Original | Webblektionen | Bedömning |
 | --- | --- | --- |
-| Demo med kula och böjd bana, tangent efter att sidkraften upphör | Visningsbild med elevförutsägelse, lärarledd demo och modell där kulan kan släppas från valfritt läge. | Bevarat och förtydligat. |
+| Demo med kula och böjd bana, tangent efter att sidkraften upphör | Visningsbild med elevförutsägelse, lärarledd demo och modell där kulan rullar på banan före släppet och fortsätter längs tangenten. | Bevarat och förtydligat. |
 | Socrative från originalet och koniska pendeln | Exakt namn och kod på elevbilden. Eleverna ritar först. Facit visar parallellförflyttningen av tyngden och krafttriangeln med tangens och sinus i samma ordning. Pythagoras ligger bakom en egen knapp. | Bevarat. Avrundningarna i de givna krafterna ger en skillnad på ungefär 0,01 N vid Pythagoraskontrollen. |
 | Nisse-bladets två första exempel | Bilen som accelererar och Nisse i karusellen är egna bilder med originalets värden. Eleverna ritar pilarna i häftet, beräknar och öppnar facit vid behov. | Bevarat. |
 | Kraftpilar för bil vid plan väg, krön och svacka. Anteckning om lodrät loop. | Tre nya scheman med jämförbara kraftpilar. Separat klickbar figur visar normalkraftens riktning överst inne i en loop. | Bevarat med explicit skillnad mellan krön och loop. |
@@ -13,4 +13,6 @@ Lektionsvalet följer kursbokens avsnitt om cirkulär centralrörelse. Innehåll
 
 Kraftmoment och hävarm ingår inte. Kulan ur den äldre parkollen används enbart för den cirkelrörelse som hör till detta pass. Utcheckningen är ny och återknyter till lektionsmålen.
 
-Givna värden sitter på pendelfiguren, bilen, karusellen, skivan och bron. Hastighet och acceleration markeras där de är givna med pilar och beloppet intill pilen. Karusellbanan visas rakt uppifrån, med tangentpilen åt höger i Nisses läge och en rätvinkelmarkering mot radien. När pendelns lösning öppnas byts uppgiftsfiguren på samma plats mot den märkta krafttriangeln. Beräkningarna börjar direkt intill respektive figur eller direkt under den på en smal skärm.
+Givna värden sitter på pendelfiguren, bilen, karusellen, skivan och bron. Hastighet och acceleration markeras där de är givna med pilar och beloppet intill pilen. Karusellbanan visas rakt uppifrån, med tangentpilen åt höger i Nisses läge och en rätvinkelmarkering mot radien. När lösningen öppnas visas kraftpilarna i uppgiftsfiguren för pendeln och bron. Bron använder samma färgkod för symbolerna i figuren och uträkningen. Klossens formel står före uppgiften med en klickbar härledning. Beräkningarna börjar direkt intill respektive figur eller direkt under den på en smal skärm.
+
+Lektion 2 inleds med en kort återkallning av formlerna från lektion 1. Sambanden och härledningen av centripetalkraften kan visas efter elevens eget försök.

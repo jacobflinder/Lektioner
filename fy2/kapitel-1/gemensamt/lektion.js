@@ -49,10 +49,8 @@
     button.addEventListener('click', () => {
       const opening = panel.hidden;
       panel.hidden = !opening;
-      if (before && after) {
-        before.hidden = opening;
-        after.hidden = !opening;
-      }
+      if (before) before.hidden = opening;
+      if (after) after.toggleAttribute('hidden', !opening);
       if (video) {
         if (opening) video.src = video.dataset.videoSrc;
         else video.removeAttribute('src');
@@ -78,6 +76,10 @@
     const velocity = figure.querySelector('[data-velocity]');
     const acceleration = figure.querySelector('[data-acceleration]');
     const caption = document.getElementById(vectorButton?.getAttribute('aria-controls')?.split(' ').at(-1) || '');
+    const movingRelease = figure.hasAttribute('data-release-while-moving');
+    const degreesPerMillisecond = 0.06;
+    const orbitRadius = 57;
+    const playLabel = play?.textContent;
     let activeFrame = 0;
     let startedAt;
     let startAngle;
@@ -87,8 +89,9 @@
       activeFrame = 0;
       if (play) {
         play.setAttribute('aria-pressed', 'false');
-        play.textContent = 'Starta rotationen';
+        play.textContent = playLabel;
       }
+      if (movingRelease) release.disabled = tangent.hasAttribute('hidden');
     }
 
     function drawLine(line, x, y, endX, endY) {
@@ -101,8 +104,8 @@
     function update() {
       const degrees = Number(angle.value);
       const theta = degrees * Math.PI / 180;
-      const x = 183 + 57 * Math.cos(theta);
-      const y = 91 - 57 * Math.sin(theta);
+      const x = 183 + orbitRadius * Math.cos(theta);
+      const y = 91 - orbitRadius * Math.sin(theta);
       const pointOnTangent = length => [x - length * Math.sin(theta), y - length * Math.cos(theta)];
       const [x2, y2] = pointOnTangent(67);
       const [arrowX, arrowY] = pointOnTangent(31);
@@ -128,6 +131,10 @@
       release.setAttribute('aria-expanded', released);
       release.textContent = released ? 'Återställ ' + object : 'Släpp ' + object;
       if (play) play.disabled = released;
+      if (movingRelease) {
+        angle.disabled = released;
+        release.disabled = !released;
+      }
       if (vectorButton) {
         vectorButton.disabled = released;
         const showVectors = !released && vectorButton.getAttribute('aria-expanded') === 'true';
@@ -138,12 +145,29 @@
 
     function step(now) {
       startedAt ??= now;
-      const degrees = Math.round(startAngle + (now - startedAt) * 0.06) % 360;
+      const degrees = Math.round(startAngle + (now - startedAt) * degreesPerMillisecond) % 360;
       if (degrees !== Number(angle.value)) {
         angle.value = degrees;
         update();
+        if (movingRelease) release.disabled = false;
       }
       activeFrame = requestAnimationFrame(step);
+    }
+
+    function animateReleasedPoint() {
+      const x = Number(tangent.getAttribute('x1'));
+      const y = Number(tangent.getAttribute('y1'));
+      const theta = Number(angle.value) * Math.PI / 180;
+      const speed = orbitRadius * degreesPerMillisecond * Math.PI / 180;
+      let start;
+      function followTangent(now) {
+        start ??= now;
+        const distance = Math.min(59, speed * (now - start));
+        point.setAttribute('cx', x - Math.sin(theta) * distance);
+        point.setAttribute('cy', y - Math.cos(theta) * distance);
+        activeFrame = distance < 59 ? requestAnimationFrame(followTangent) : 0;
+      }
+      activeFrame = requestAnimationFrame(followTangent);
     }
 
     stopOrbit.set(figure, stop);
@@ -155,7 +179,7 @@
       startedAt = undefined;
       startAngle = Number(angle.value);
       play.setAttribute('aria-pressed', 'true');
-      play.textContent = 'Pausa rotationen';
+      play.textContent = movingRelease ? 'Pausa kulan' : 'Pausa rotationen';
       activeFrame = requestAnimationFrame(step);
     });
     vectorButton?.addEventListener('click', () => {
@@ -166,8 +190,11 @@
       vectorButton.textContent = showing ? 'Dölj pilarna' : 'Visa pilarna före släppet';
     });
     release.addEventListener('click', () => {
+      const releasing = tangent.hasAttribute('hidden');
       stop();
-      setReleased(tangent.hasAttribute('hidden'));
+      setReleased(releasing);
+      if (movingRelease && releasing) animateReleasedPoint();
+      if (movingRelease && !releasing) update();
     });
     angle.addEventListener('input', () => {
       stop();
