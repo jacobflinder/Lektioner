@@ -56,7 +56,7 @@ p { margin: .55em 0; }
 .disclosure > button { font-weight: 650; }
 .formula, .equations { margin-block: .65rem; }
 .formula math { font-size: 1.12em; }
-.equations { display: grid; gap: 16px; }
+.equations { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .equations > .formula { margin: 0; }
 math[display="block"] { text-align: left; }
 .annotation { color: #405d52; font-size: .9em; }
@@ -100,10 +100,12 @@ li + li { margin-top: .4rem; }
 .chapter-list { display: grid; gap: .85rem; padding: 0; list-style: none; }
 .chapter-list li { margin: 0; }
 .chapter-list a { font-weight: 700; }
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+}
 @media (max-width: 670px) {
   :root { font-size: 17px; }
   .top, main, .navigation { width: calc(100% - 1rem); }
-  .split { grid-template-columns: 1fr; }
   .slide { padding: .85rem; }
   .navigation {
     display: grid;
