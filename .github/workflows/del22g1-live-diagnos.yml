@@ -1,0 +1,51 @@
+name: Del 22G1 – diagnostisera livebyteavvikelser
+on:
+  push:
+    branches: [qa/del22g1-live-diagnos]
+    paths: ['.github/workflows/del22g1-live-diagnos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Identify each differing live file
+        shell: bash
+        run: |
+          set -uo pipefail
+          expected=743f4b69cd417047d51271bb7e59d14122a01b75
+          files=(fy1/kapitel-2/si-systemet/index.html fy1/kapitel-2/si-systemet/si-systemet.js fy1/kapitel-2/densitet/index.html fy1/kapitel-2/densitet/densitet.js fy1/kapitel-2/matnoggrannhet/index.html fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js fy1/kapitel-2/storheter-och-enheter/index.html fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js fy1/gemensamt/app.js fy1/gemensamt/lektion.css fy1/kapitel-2/lektion.js fy1/kapitel-2/lektion.css fy1/kapitel-2/si-systemet/si-systemet.css gemensamt/fokuslage.js gemensamt/fokuslage.css)
+          git fetch origin main
+          bad=0
+          for file in "${files[@]}"; do
+            git show "$expected:$file" > /tmp/expected22g1
+            url="https://jacobflinder.github.io/Lektioner/$file?diagnose=${GITHUB_RUN_ID}"
+            if ! curl --connect-timeout 10 --max-time 25 -fsSL -D /tmp/headers22g1 "$url" -o /tmp/live22g1; then
+              echo "FETCH FAIL: $file"
+              bad=$((bad+1))
+              continue
+            fi
+            if cmp -s /tmp/live22g1 /tmp/expected22g1; then
+              echo "MATCH: $file"
+            else
+              echo "DIFF: $file"
+              echo "Expected/live SHA256:"
+              sha256sum /tmp/expected22g1 /tmp/live22g1
+              echo "Live HTTP headers:"
+              grep -Ei '^(HTTP/|date:|last-modified:|etag:|age:|content-type:|x-cache:)' /tmp/headers22g1 || true
+              live_blob=$(git hash-object /tmp/live22g1)
+              echo "Live Git blob: $live_blob"
+              for revision in "$expected" "$expected^1" "$expected^2" origin/main; do
+                blob=$(git rev-parse "$revision:$file" 2>/dev/null || true)
+                if [ "$blob" = "$live_blob" ]; then echo "Matches revision: $revision"; fi
+              done
+              bad=$((bad+1))
+            fi
+          done
+          echo "Differing files: $bad / ${#files[@]}"
+          test "$bad" -eq 0
