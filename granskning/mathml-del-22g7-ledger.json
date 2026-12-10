@@ -11,7 +11,14 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "  <script src=\"tarningsdemo.js\"></script>",
+        "after": "  <script src=\"tarningsdemo.js\"></script>\n  <script>\n  /* Keep the original escaped source metadata and headings, typeset only their two exact formulas. */\n  (()=>{const math=body=>'<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"text-transform:none\"><mrow>'+body+'</mrow></math>';\n  const relation=math('<mi>A</mi><mo>=</mo><mi>λ</mi><mi>N</mi>');\n  const time=math('<mi>A</mi><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup>');\n  for(const node of document.querySelectorAll('#bild-8 .source-note .text'))if(node.textContent==='Originalets A=λN och A=A0e^(−λt)')node.innerHTML='Originalets '+relation+' och '+time;\n  const heading=document.querySelector('#bild-8 .eyebrow');if(heading&&heading.textContent==='9.5 · Partikel- och kärnfysik · A = λN · räkna steg för steg')heading.innerHTML='9.5 · Partikel- och kärnfysik · '+relation+' · räkna steg för steg';})();\n  </script>",
+        "reason": "Render the two existing activity formulas in source metadata and the heading as MathML, preserving original text/data and values; only local exact strings."
+      }
+    ]
   },
   {
     "model": "elektromagnetisk-stralning",
@@ -145,6 +152,13 @@
           "before": "      frame.style.height = `${Math.ceil(height) + 8}px`;",
           "after": "      const next = `${Math.ceil(height) + 8}px`;\n      if(frame.style.height !== next) frame.style.height = next;",
           "reason": "Avoid redundant iframe resize writes."
+        }
+      ],
+      "fy1/kapitel-9/straldoser/val-aterkoppling.js": [
+        {
+          "before": "   if(visible())toggle.click();\n   toggle.disabled=false;",
+          "after": "   // Repetition can open the shared quiz before this listener runs; the initial locked button must be enabled before closing it.\n   toggle.disabled=false;\n   if(visible())toggle.click();",
+          "reason": "Restore the pre-existing explicitly documented choose-first/explicit-feedback behavior in repetition mode. Disabled button previously ignored its synthetic close click, revealing the answer and raw hint before explicit feedback. No changes to question, options, feedback wording or physics."
         }
       ]
     }

@@ -32,5 +32,13 @@
   <script src="aktivitet-och-halveringstid.js?v=20261127-elevinfo"></script>
   <script src="../../gemensamt/app.js"></script>
   <script src="tarningsdemo.js"></script>
+  <script>
+  /* Keep the original escaped source metadata and headings, typeset only their two exact formulas. */
+  (()=>{const math=body=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" style="text-transform:none"><mrow>'+body+'</mrow></math>';
+  const relation=math('<mi>A</mi><mo>=</mo><mi>λ</mi><mi>N</mi>');
+  const time=math('<mi>A</mi><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup>');
+  for(const node of document.querySelectorAll('#bild-8 .source-note .text'))if(node.textContent==='Originalets A=λN och A=A0e^(−λt)')node.innerHTML='Originalets '+relation+' och '+time;
+  const heading=document.querySelector('#bild-8 .eyebrow');if(heading&&heading.textContent==='9.5 · Partikel- och kärnfysik · A = λN · räkna steg för steg')heading.innerHTML='9.5 · Partikel- och kärnfysik · '+relation+' · räkna steg för steg';})();
+  </script>
 </body>
 </html>
