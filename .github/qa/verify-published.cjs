@@ -10,7 +10,9 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const SHA = process.env.EXPECTED_SHA;
 assert.match(SHA || '', /^[0-9a-f]{40}$/);
-const BASE = new URL('https://jacobflinder.github.io/Lektioner/');
+const PREFLIGHT=process.env.QA_PREFLIGHT==='1';
+if(PREFLIGHT)assert.equal(process.env.GITHUB_REF,'refs/heads/qa/del22i-slutkontroll','Local preflight must not replace the production gate');
+const BASE = new URL(PREFLIGHT?'http://127.0.0.1:8123/':'https://jacobflinder.github.io/Lektioner/');
 const OUT = 'published-site-evidence';
 fs.mkdirSync(OUT, {recursive:true});
 const git = (...args) => execFileSync('git', args, {maxBuffer:64*1024*1024});
@@ -18,6 +20,8 @@ const digest = b => createHash('sha256').update(b).digest('hex');
 const expected = new Map();
 const COURSES=['fy1','fy2','ma4','mato1c','ma5'];
 const FINAL=process.env.QA_FINAL==='1';
+assert.ok(!(FINAL&&PREFLIGHT),'Local preflight cannot claim final live verification');
+const STRICT=FINAL||PREFLIGHT;
 const PHASE=process.env.QA_PHASE||'both';
 const ENGINE=process.env.QA_BROWSER||'chromium';
 const WIDTH=process.env.QA_WIDTH?Number(process.env.QA_WIDTH):0;
@@ -36,7 +40,15 @@ for(const course of COURSES) assert.ok(lessons.some(p=>p.startsWith(course+'/'))
 for(const required of ['gemensamt/fokuslage.js','gemensamt/fokuslage.css','ma4/kombinera-metoder/index.html','fy2/kapitel-2/grundton-overtoner-klang/index.html','fy2/kapitel-5/grupparbete/index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])])assert.ok(expected.has(required),'Missing required file '+required);
 const inventory=Object.fromEntries(COURSES.map(c=>[c,lessons.filter(p=>p.startsWith(c+'/'))]));
 const lessonSet=new Set(lessons);
-const pages=FINAL?[...lessons,'index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])]:lessons;
+const pilots={
+ fy1:'fy1/kapitel-2/densitet/index.html',
+ fy2:'fy2/kapitel-4/diffraktion/index.html',
+ ma4:'ma4/kapitel-1/additions-och-subtraktionsformler/index.html',
+ mato1c:'mato1c/kapitel-1/absolutbelopp/index.html',
+ ma5:'ma5/kapitel-1/binomialsatsen/index.html'
+};
+if(PREFLIGHT)for(const path of Object.values(pilots))assert.ok(lessonSet.has(path),'Missing preflight lesson '+path);
+const pages=PREFLIGHT?COURSES.map(c=>pilots[c]):FINAL?[...lessons,'index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])]:lessons;
 fs.writeFileSync(path.join(OUT,'inventory.json'),JSON.stringify({commit:SHA,files:[...expected.keys()],courses:inventory,lessons,pages},null,2));
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const urlFor = (file,tag,canonical=false) => {
@@ -102,6 +114,22 @@ async function focusSmoke(page){
     let states=await visibleState();
     assert.ok(states.length>0,'No visible focus blocks on the starting view');
     assert.ok(states.every(s=>s==='false'),'Tone down all visible blocks');
+    const picker=page.locator('#pf-block-picker'),blockToggle=page.locator('#pf-block-toggle');
+    const choices=await picker.locator('option').evaluateAll(es=>es.map(e=>e.value));
+    assert.equal(choices.length,states.length,'Picker covers visible blocks without hidden content');
+    await picker.selectOption(choices[0]);await blockToggle.click();
+    const first=await visibleState();
+    assert.equal(first.filter(v=>v==='true').length,1,'One selected block becomes active');
+    if(choices.length>1){
+      await picker.selectOption(choices[1]);await blockToggle.click();
+      const two=await visibleState();
+      assert.equal(two.filter(v=>v==='true').length,2,'Second block is independently active');
+      assert.ok(first.every((v,i)=>v!=='true'||two[i]==='true'),'First block stays active');
+      await picker.selectOption(choices[0]);await blockToggle.click();
+      const last=await visibleState();
+      assert.equal(last.filter(v=>v==='true').length,1,'First block dims without clearing second');
+      assert.ok(last.every((v,i)=>v==='true'?(two[i]==='true'&&first[i]==='false'):true),'Correct second block remains');
+    }
     await page.locator('#pf-all').click();
     states=await visibleState();
     assert.ok(states.length>0&&states.every(s=>s==='true'),'Show all visible blocks');
@@ -119,7 +147,7 @@ async function crossCourse(browser,viewport){
   const visits=[];
   try{
     for(const [i,course] of COURSES.entries()){
-      const file=inventory[course][0],r=await page.goto(urlFor(file,SHA,true),{waitUntil:'load',timeout:45000});
+      const file=PREFLIGHT?pilots[course]:inventory[course][0],r=await page.goto(urlFor(file,SHA,true),{waitUntil:'load',timeout:45000});
       assert.ok(r&&r.ok(),'Cross-course navigation '+course);
       const handle=page.locator('#pf-handle'),range=page.locator('#pf-range');
       await handle.waitFor({state:'visible',timeout:8000});
@@ -136,7 +164,7 @@ async function crossCourse(browser,viewport){
       await page.locator('#pf-close').click();
     }
     await page.locator('#pf-handle').click();await page.locator('#pf-default').click();await page.locator('#pf-toggle').click();await page.locator('#pf-close').click();
-    const first=inventory[COURSES[0]][0],r=await page.goto(urlFor(first,SHA,true),{waitUntil:'load',timeout:45000});
+    const first=PREFLIGHT?pilots[COURSES[0]]:inventory[COURSES[0]][0],r=await page.goto(urlFor(first,SHA,true),{waitUntil:'load',timeout:45000});
     assert.ok(r&&r.ok());
     await page.locator('#pf-handle').waitFor({state:'visible',timeout:8000});
     assert.equal(await page.locator('#pf-handle').getAttribute('data-on'),'false','Disabled state persists across courses');
@@ -166,7 +194,10 @@ async function browserCheck(browser,file,viewport){
     await page.locator('body').waitFor({state:'visible'});
     assert.ok((await page.locator('body').innerText()).trim().length>20,'Empty pupil page');
     await page.screenshot({path:path.join(OUT,key+'-start.png'),animations:'disabled',timeout:10000});
-    if(FINAL&&lessonSet.has(file)){await focusSmoke(page);result.focus='start off, 20%, all/none, 5/100%, reset, hidden details preserved';}
+    if(STRICT&&lessonSet.has(file)){await focusSmoke(page);result.focus='start off, 20%, independent picker blocks, all/none, 5/100%, reset, hidden details preserved';}
+    const layoutStates=[];
+    async function layoutState(state){const widths=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));layoutStates.push({state,...widths});if(STRICT)assert.ok(widths.scrollWidth<=widths.viewport+4,state+' horizontal document overflow '+JSON.stringify(widths));}
+    await layoutState('start');
     const jump=page.locator('select#jump');
     if(lessonSet.has(file)&&await jump.count() && await jump.isVisible()){
       const options=await jump.locator('option').count();
@@ -174,6 +205,7 @@ async function browserCheck(browser,file,viewport){
       const target=await jump.locator('option').last().getAttribute('value');
       await jump.selectOption({index:options-1});
       if(target!==null)assert.equal(await jump.inputValue(),target);
+      await layoutState('last');
       await page.screenshot({path:path.join(OUT,key+'-last.png'),animations:'disabled',timeout:10000});
       await jump.selectOption({index:0});
       result.navigation='jump: '+options+' options; last and first opened';
@@ -182,14 +214,15 @@ async function browserCheck(browser,file,viewport){
       if(lessonSet.has(file)&&await tabs.count()>=2){
         await tabs.nth(1).click();
         assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','Workshop tab selection failed');
-        result.navigation='workshop tab selected';
+        await layoutState('second tab');result.navigation='workshop tab selected';
       }else result.navigation=lessonSet.has(file)?'no standard jump menu or tab set':'course or planning page';
     }
     result.documentWidth=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
     // Course-specific layout assertions remain in the separate detailed QA.
     if(result.documentWidth.scrollWidth>result.documentWidth.viewport+4)result.layoutWarning='Horizontal document overflow: inspect evidence';
     await Promise.all(checks);
-    if(FINAL)assert.ok(!result.layoutWarning,result.layoutWarning);
+    result.layoutStates=layoutStates;
+    if(STRICT)assert.ok(!result.layoutWarning,result.layoutWarning);
     assert.ok(resources.has(file),'No verified browser response for pupil page');
     result.resources=[...resources].sort();
   }catch(e){issues.push(String(e.stack||e));}
@@ -209,10 +242,10 @@ async function browserCheck(browser,file,viewport){
       const result=await browserCheck(browser,file,viewport);results.push(result);
       console.log((result.issues.length?'FAIL':'PASS')+' '+file+' @ '+viewport.width+' '+(result.navigation||'')+(result.issues.length?' '+JSON.stringify(result.issues):''));
     });
-    if(FINAL)for(const viewport of viewports)await crossCourse(browser,viewport);
+    if(STRICT)for(const viewport of viewports)await crossCourse(browser,viewport);
   }finally{await browser.close();}
   const failed=results.filter(r=>r.issues.length);
-  fs.writeFileSync(path.join(OUT,'browser.json'),JSON.stringify({commit:SHA,engine:ENGINE,final:FINAL,lessons:lessons.length,pages:pages.length,checks:results.length,failed:failed.length,results},null,2));
+  fs.writeFileSync(path.join(OUT,'browser.json'),JSON.stringify({commit:SHA,engine:ENGINE,final:FINAL,preflight:PREFLIGHT,lessons:lessons.length,pages:pages.length,checks:results.length,failed:failed.length,results},null,2));
   assert.equal(failed.length,0,'Published browser verification failures');
-  console.log('PUBLISHED_SITE_PASS '+JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,browserChecks:results.length,layoutWarnings:results.filter(r=>r.layoutWarning).length}));
+  console.log((PREFLIGHT?'LOCAL_PREFLIGHT_PASS ':'PUBLISHED_SITE_PASS ')+JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,browserChecks:results.length,layoutWarnings:results.filter(r=>r.layoutWarning).length}));
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
