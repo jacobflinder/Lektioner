@@ -8,8 +8,26 @@ Kvar: syntax-/funktionsverifiering av ny testkod, färdigställa 22G/H, slutmatr
 
 ## Förprovning av testkoden
 
-Separat lokal förprovning på denna gren: en verifierat fokusansluten lektion per kurs, Chromium 390 och WebKit 1280, verklig navigering, oberoende val av två fokusblock via listan, återställning och sparat tillstånd över kursgränser. Kontrollerar start- och slutbildens dokumentbredd. Lokal körning har egen loggmarkör och kan aldrig godkänna den publika slutkontrollen. Den publika kontrollen använder oförändrat endast verklig HTTPS-webb och kräver hela inventariet. Förprovningen är ännu inte körd/godkänd.
+Separat lokal förprovning på denna gren: en verifierat fokusansluten lektion per kurs, Chromium 390 och WebKit 1280, verklig navigering, oberoende val av två fokusblock via listan, återställning och sparat tillstånd över kursgränser. Kontrollerar start- och slutbildens dokumentbredd. Lokal körning har egen loggmarkör och kan aldrig godkänna den publika slutkontrollen. Den publika kontrollen använder oförändrat endast verklig HTTPS-webb och kräver hela inventariet. Slutkod `ffaec93dbce1b86e6403f0288e16805b657b9ac7`: [förprovning 48544226725](https://github.com/jacobflinder/Lektioner/actions/runs/48544226725) PASS. Chromium 390 och WebKit 1280: 597/597 exakta lokala filer vardera, 16+16 sidkontroller, noll layoutvarningar. Bytekontrollen kräver en fullständig ren kontrollomgång efter eventuella delomförsök. Detta är inte livegodkännande.
 
 ## Avstämning 2026-12-10 – fullständig lektionsinventering
 
 Kontroll mot verkliga git-trädet `d8413e9f95dcba1dbf134d95584d3636b2a689d2` och den godkända deljournalen för Ma5 kapitel 2 visade att tidigare fasta sökvägsdjup gav 216 kandidater: nio faktiska bevis-/talföljdslektioner saknades och två rena navigationssidor räknades felaktigt som lektioner. Den korrigerade rekursiva inventeringen ger 223 lektions-/aktivitetssidor (Fy1 61, Fy2 29, Ma4 50, Ma3c 50, Ma5 33). Samtliga nio tidigare godkända djupa sökvägar krävs uttryckligen. Bevis- och talföljdsöversikterna kontrolleras som navigation, inte som fokuslektioner. Slutmatrisen inkluderar även kurs- och kapitelöversikter. Förprovningen utökad med alla nio djupa lektioner och båda översikterna; ingen publicerad elevkod ändrad. Tidigare förprovning 48518572446 PASS, ny utökad förprovning krävs. Ingen ny fullständig originalgranskning.
+
+
+## Avstämning av äldre röda efterkontroller 2026-12-10
+
+Samtliga 16 eftermatriser för 22F1–F7B på G6- och G7-mergarna (128 jobb) har granskats på stegnivå. Samtliga webbläsarsteg passerade; 68 jobb blev röda i steget `Verify published files exactly` (inte innehålls-, fokus- eller webbläsartester). De äldre låsta revisionerna ska inte omtestas mot en nyare publicerad fokusmotor. Tidigare per-lektionsbevis behålls; gemensam slutkontroll måste verifiera den senaste låsta revisionen.
+
+| Del | G6-merge, browser PASS | G7-merge, browser PASS |
+|---|---|---|
+| 22F1 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523788029) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890246) |
+| 22F2 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523787923) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890340) |
+| 22F3 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523788130) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890370) |
+| 22F4 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523788034) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890286) |
+| 22F5 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523788149) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890292) |
+| 22F6 | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523787837) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890406) |
+| 22F7A | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523788071) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890631) |
+| 22F7B | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48523787869) | [8/8](https://github.com/jacobflinder/Lektioner/actions/runs/48536890347) |
+
+G4 #502 live [48555496712](https://github.com/jacobflinder/Lektioner/actions/runs/48555496712) PASS 541/541 filer, 378 browserkontroller inklusive 26/26 G4; riktad efter-QA 48555496765 13/13. Full eftermatris 48555496760 och G5:s sista Chromium-omtest 48537927204 pågår vid denna avstämning. G7 48536890284 8/8 eftermerge PASS. Del 17 48079737558 8/8 efter riktat WebKit-omtest. #501 premerge 48537060796 8/8, tidigare visuell granskning bevarad. Publiceringsgrinden för #501 och #503 hålls tills återstående relevanta tester är verifierade. Inga nya original-, ämnes- eller hårdvarugodkännanden.
