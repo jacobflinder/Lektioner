@@ -70,7 +70,7 @@ async function checkGeometry(page, context) {
           errors.push('beräkningen ligger långt från figuren: ' + formula.textContent);
         }
       } else if (calculation.top < image.bottom || calculation.top - image.bottom > 250) {
-        errors.push('beräkningen ligger långt under figuren: ' + formula.textContent);
+        errors.push('beräkningen ligger ' + Math.round(calculation.top - image.bottom) + ' px under figuren: ' + formula.textContent);
       }
     }
     return errors;
@@ -127,6 +127,16 @@ async function runLesson(page, base, slug, name) {
     assert.equal(await slide.locator('.answer:visible').count(), 0);
     const key = name + '-' + slug + '-' + String(i + 1).padStart(2, '0');
     await checkGeometry(page, key);
+    if (await slide.locator('[data-nisse-velocity]').count()) {
+      const direction = await slide.locator('[data-nisse-velocity]').evaluate(arrow => {
+        const orbit = arrow.ownerSVGElement.querySelector('[data-nisse-orbit]');
+        const number = (element, name) => Number(element.getAttribute(name));
+        return number(arrow, 'x1') === number(orbit, 'cx') + number(orbit, 'rx') &&
+          number(arrow, 'y1') === number(orbit, 'cy') &&
+          number(arrow, 'x2') === number(arrow, 'x1') && number(arrow, 'y2') < number(arrow, 'y1');
+      });
+      assert.equal(direction, true, 'Nisses hastighet visas längs tangenten i hans läge');
+    }
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, key + '.png'), fullPage: true });
     const buttons = slide.locator('[data-disclose]');
     for (const button of await buttons.all()) {

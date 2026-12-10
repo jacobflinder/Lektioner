@@ -120,6 +120,7 @@ li + li { margin-top: .4rem; }
 @media (max-width: 720px) {
   .figure-work { grid-template-columns: minmax(0, 1fr); }
   .figure-work figure { max-width: 26rem; }
+  .figure-work .answer { margin-block-start: .4rem; padding-block: .6rem; }
 }
 @media (max-width: 670px) {
   :root { font-size: 17px; }
