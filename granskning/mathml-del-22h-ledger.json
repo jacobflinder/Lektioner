@@ -342,6 +342,11 @@
           "before": "document.querySelectorAll('[data-formula]').forEach(el=>Ma4Math.setFormula(el,el.dataset.formula,'block'));",
           "after": "document.querySelectorAll('[data-formula]').forEach(el=>{const formula=el.dataset.formula;Ma4Math.setFormula(el,formula,'block');if(/[αβθγ]/.test(formula)){el.innerHTML=Ma4Math.typeFormula(formula,'block').replace(/<mo>([αβθγ])<\\/mo>/g,'<mi>$1</mi>');}});",
           "reason": "Local formula parser currently classifies Greek variables as operators; correct their semantics to identifiers on this page, preserve all original formula sources and all other tokens. No shared parser change."
+        },
+        {
+          "before": "document.querySelectorAll('[data-formula]').forEach(el=>{const formula=el.dataset.formula;Ma4Math.setFormula(el,formula,'block');if(/[αβθγ]/.test(formula)){el.innerHTML=Ma4Math.typeFormula(formula,'block').replace(/<mo>([αβθγ])<\\/mo>/g,'<mi>$1</mi>');}});",
+          "after": "document.querySelectorAll('[data-formula]').forEach(el=>{const formula=el.dataset.formula;Ma4Math.setFormula(el,formula,'block');if(/[αβθγ]|\\b(?:eller|rest)\\b/.test(formula)){el.innerHTML=Ma4Math.typeFormula(formula,'block').replace(/<mo>([αβθγ])<\\/mo>/g,'<mi>$1</mi>').replace(/<mi mathvariant=\"normal\">eller<\\/mi>/g,'<mspace width=\".35em\"/><mtext>eller</mtext><mspace width=\".35em\"/>').replace(/<mi mathvariant=\"normal\">rest<\\/mi>/g,'<mtext>rest</mtext>');}});",
+          "reason": "Render the existing Swedish connective 'eller' as spaced MathML text, and the word 'rest' as text in the quotient expression. Preserve all formula sources and all mathematical tokens and order. Local special-page only."
         }
       ]
     }
