@@ -117,3 +117,6 @@ li + li { margin-top: .4rem; }
   #slide-position { grid-area: position; text-align: center; }
   #slide-picker { grid-area: picker; width: 100%; max-width: none; }
 }
+@media (max-width: 430px) {
+  .formula math { font-size: 1em; }
+}
