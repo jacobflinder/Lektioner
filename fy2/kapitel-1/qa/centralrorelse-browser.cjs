@@ -1,0 +1,248 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium, webkit } = require('playwright');
+
+const root = path.resolve(__dirname, '../../..');
+const chapter = '/fy2/kapitel-1/';
+const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse'];
+const carouselVideo = 'https://www.youtube-nocookie.com/embed/XoNW1MQictc';
+const sizes = [[390, 844], [768, 1024], [1280, 800], [1920, 1080]];
+const screenshotDir = process.env.FY2_SCREENSHOTS;
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
+const server = http.createServer(async (request, response) => {
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const relative = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+  const file = path.resolve(root, '.' + relative);
+  if (!file.startsWith(root + path.sep)) {
+    response.writeHead(403).end();
+    return;
+  }
+  try {
+    const body = await fs.readFile(file);
+    response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }).end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+
+async function checkGeometry(page, context) {
+  const faults = await page.evaluate(() => {
+    const slide = document.querySelector('.slide.active');
+    const errors = [];
+    if (document.documentElement.scrollWidth > innerWidth + 1) {
+      const overflowing = [...document.querySelectorAll('body *')].filter(el => {
+        const bounds = el.getBoundingClientRect();
+        return bounds.width && bounds.right + scrollX > innerWidth + 1;
+      }).slice(0, 7).map(el => el.tagName + ' ' + el.textContent.trim().slice(0, 65));
+      errors.push('sidledes scroll ' + document.documentElement.scrollWidth + '/' + innerWidth + ': ' + overflowing.join(' | '));
+    }
+    for (const formula of slide.querySelectorAll('.formula > math, .slide h2 > math')) {
+      if (!formula.getClientRects().length) continue;
+      const bounds = formula.parentElement.getBoundingClientRect();
+      const math = formula.firstElementChild.getBoundingClientRect();
+      if (math.right > bounds.right + 2 || math.left < bounds.left - 2) errors.push(formula.textContent);
+    }
+    for (const stack of slide.querySelectorAll('.equations')) {
+      const items = [...stack.children].filter(element => element.getClientRects().length);
+      for (let i = 1; i < items.length; i++) {
+        const gap = items[i].getBoundingClientRect().top - items[i - 1].getBoundingClientRect().bottom;
+        if (gap < 15.9) errors.push('avstånd mellan matematikblock: ' + gap);
+      }
+    }
+    return errors;
+  });
+  assert.deepEqual(faults, [], context);
+}
+
+async function checkCarousel(page, panel) {
+  const play = panel.locator('[data-play-orbit]');
+  const angle = panel.locator('#orbit-angle');
+  const showVectors = panel.locator('[data-show-vectors]');
+  const vectors = panel.locator('[data-before-release]');
+  const release = panel.locator('[data-release]');
+  const initialAngle = await angle.inputValue();
+  await play.click();
+  await page.waitForFunction(value => document.querySelector('#orbit-angle').value !== value, initialAngle);
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+  await angle.fill('0');
+  assert.equal(await vectors.getAttribute('hidden'), '');
+  await showVectors.click();
+  assert.equal(await vectors.getAttribute('hidden'), null);
+  const directions = await vectors.evaluate(group => {
+    const [velocity, acceleration] = group.querySelectorAll('line');
+    return {
+      tangent: Number(velocity.getAttribute('x2')) === Number(velocity.getAttribute('x1')),
+      inward: Number(acceleration.getAttribute('x2')) < Number(acceleration.getAttribute('x1')) &&
+        Number(acceleration.getAttribute('y2')) === Number(acceleration.getAttribute('y1')),
+    };
+  });
+  assert.deepEqual(directions, { tangent: true, inward: true });
+  await release.click();
+  assert.equal(await vectors.getAttribute('hidden'), '');
+  assert.equal(await panel.locator('[data-tangent]').getAttribute('hidden'), null);
+  assert.equal(await panel.locator('[data-orbit-status]').isVisible(), true);
+  await release.click();
+  assert.equal(await panel.locator('[data-tangent]').getAttribute('hidden'), '');
+  await showVectors.click();
+}
+
+async function runLesson(page, base, slug, name) {
+  const errors = [];
+  const handleError = error => errors.push(error.message);
+  page.on('pageerror', handleError);
+  await page.goto(base + chapter + slug + '/');
+  assert.equal(await page.locator('#pf-handle').count(), 1);
+  assert.equal(await page.locator('math').count() > 25, true);
+  assert.equal(await page.getByText(/hävarm|kraftmoment/i).count(), 0);
+  const count = await page.locator('.slide').count();
+  for (let i = 0; i < count; i++) {
+    await page.locator('#slide-picker').selectOption(String(i));
+    const slide = page.locator('.slide.active');
+    assert.equal(await slide.count(), 1);
+    assert.equal(await slide.locator('.answer:visible').count(), 0);
+    const key = name + '-' + slug + '-' + String(i + 1).padStart(2, '0');
+    await checkGeometry(page, key);
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, key + '.png'), fullPage: true });
+    const buttons = slide.locator('[data-disclose]');
+    for (const button of await buttons.all()) {
+      if (!await button.isVisible()) continue;
+      const panel = page.locator('#' + await button.getAttribute('aria-controls'));
+      const video = panel.locator('[data-video-src]');
+      const embedsVideo = await video.count() === 1;
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
+      const videoRequest = embedsVideo ? page.waitForRequest(carouselVideo) : null;
+      await button.click();
+      if (videoRequest) await videoRequest;
+      assert.equal(await panel.isVisible(), true);
+      assert.equal(await button.getAttribute('aria-expanded'), 'true');
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
+      if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
+      await checkGeometry(page, key + ' ' + await button.textContent());
+      const before = await button.getAttribute('data-figure-before');
+      if (before) {
+        const after = await button.getAttribute('data-figure-after');
+        assert.equal(await page.locator('#' + before).isVisible(), false);
+        assert.equal(await page.locator('#' + after).isVisible(), true);
+        if (page.viewportSize().width >= 1280) {
+          assert.ok(await panel.evaluate(el => el.getBoundingClientRect().bottom + scrollY <= innerHeight));
+        }
+      }
+      const nested = panel.locator('[data-disclose]');
+      for (const child of await nested.all()) {
+        await child.click();
+        await checkGeometry(page, key + ' ' + await child.textContent());
+        await child.click();
+      }
+      if (screenshotDir) {
+        const id = await panel.getAttribute('id');
+        await page.screenshot({ path: path.join(screenshotDir, key + '-' + id + '.png'), fullPage: true });
+      }
+      await button.click();
+      assert.equal(await panel.isVisible(), false);
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
+      if (before) assert.equal(await page.locator('#' + before).isVisible(), true);
+    }
+  }
+  assert.deepEqual(errors, [], slug);
+  page.off('pageerror', handleError);
+}
+
+async function runFocus(page, base, touch) {
+  await page.goto(base + chapter + lessons[1] + '/');
+  const focus = page.locator('#pf-handle');
+  await focus.click();
+  await page.locator('#pf-toggle').click();
+  assert.equal(await page.locator('#pf-value').textContent(), '20 %');
+  await page.locator('#pf-close').click();
+  const firstItem = page.locator('.slide.active li').first();
+  const firstBlock = firstItem.locator('xpath=ancestor-or-self::*[@data-pf-block][1]');
+  assert.equal(await firstBlock.getAttribute('data-pf-active'), 'false');
+  const mutedText = await firstItem.evaluate(el => getComputedStyle(el).webkitTextFillColor);
+  if (touch) await firstItem.tap(); else await firstItem.click();
+  assert.equal(await firstBlock.getAttribute('data-pf-active'), 'true');
+  assert.notEqual(await firstItem.evaluate(el => getComputedStyle(el).webkitTextFillColor), mutedText);
+  await page.locator('.slide.active h1').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.match(await page.locator('.slide.active h2').textContent(), /^Demo/);
+  await page.waitForFunction(() => {
+    const diagram = document.querySelector('.slide.active [data-orbit] svg');
+    return diagram?.hasAttribute('data-pf-graphic');
+  });
+  assert.equal(await page.locator('.slide.active [data-pf-active="true"]').count(), 0);
+  const graphic = page.locator('[data-orbit] svg');
+  assert.equal(await graphic.evaluate(el => Number(getComputedStyle(el).opacity)), 0.2);
+
+  const angle = page.locator('#orbit-angle');
+  await angle.fill('90');
+  assert.equal(await angle.getAttribute('aria-valuetext'), '90 grader');
+  const tangent = page.locator('[data-tangent]');
+  assert.equal(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
+  await page.locator('[data-release]').click();
+  assert.notEqual(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
+  const geometry = await tangent.evaluate(element => ({
+    x: Number(element.getAttribute('x1')), y: Number(element.getAttribute('y1')),
+    dx: Number(element.getAttribute('x2')) - Number(element.getAttribute('x1')),
+    dy: Number(element.getAttribute('y2')) - Number(element.getAttribute('y1')),
+  }));
+  assert.ok(Math.abs((geometry.x - 183) * geometry.dx + (geometry.y - 91) * geometry.dy) < 0.001);
+  await page.waitForFunction(() => document.getElementById('orbit-result').dataset.pfActive === 'true');
+  if (screenshotDir) {
+    const userAgent = await page.evaluate(() => navigator.userAgent.includes('Chrome') ? 'chromium' : 'webkit');
+    await page.screenshot({ path: path.join(screenshotDir, userAgent + '-' + page.viewportSize().width + '-fokus.png'), fullPage: true });
+  }
+  await page.locator('[data-release]').click();
+  assert.equal(await tangent.evaluate(el => getComputedStyle(el).display), 'none');
+
+  await page.locator('#slide-picker').selectOption('2');
+  const button = page.locator('.slide.active [data-disclose]').first();
+  const answer = page.locator('#' + await button.getAttribute('aria-controls'));
+  assert.equal(await answer.isVisible(), false);
+  await button.click();
+  await page.waitForFunction(id => {
+    const panel = document.getElementById(id);
+    return panel.dataset.pfActive === 'true' || panel.querySelector('[data-pf-active="true"]');
+  }, await answer.getAttribute('id'));
+  assert.match(await answer.textContent(), /1,15/);
+  await button.click();
+  await focus.click();
+  const picker = page.locator('#pf-block-picker');
+  assert.ok(await picker.locator('option').count() > 0);
+  await page.locator('#pf-block-toggle').click();
+  assert.ok(await page.locator('.slide.active [data-pf-active="true"]:visible').count() > 0);
+  await page.locator('#pf-range').fill('40');
+  assert.match(await page.locator('#pf-value').textContent(), /^40 /);
+  await page.goto(base + chapter + lessons[0] + '/');
+  await focus.click();
+  assert.equal(await page.locator('#pf-toggle').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#pf-value').textContent(), /^40 /);
+  await page.locator('#pf-default').click();
+  assert.match(await page.locator('#pf-value').textContent(), /^20 /);
+}
+
+(async () => {
+  if (screenshotDir) await fs.mkdir(screenshotDir, { recursive: true });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  for (const engine of [chromium, webkit]) {
+    const browser = await engine.launch();
+    try {
+      for (const [width, height] of sizes) {
+        const touch = width === 390;
+        const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch });
+        await page.route(carouselVideo, route => route.fulfill({ contentType: 'text/html', body: '<title>YouTube test stub</title>' }));
+        await page.goto(base + '/fy2/');
+        await page.locator('a[href="kapitel-1/index.html"]').click();
+        assert.equal(await page.locator('.chapter-list a').count(), 2);
+        for (const slug of lessons) await runLesson(page, base, slug, engine.name() + '-' + width);
+        await runFocus(page, base, touch);
+        await page.close();
+        console.log(engine.name(), width, '– båda lektionerna godkända');
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

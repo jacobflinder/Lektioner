@@ -1,0 +1,14 @@
+# Cirkulär centralrörelse fortsätter – källkarta
+
+Lektionsvalet följer kursbokens avsnitt om cirkulär centralrörelse. Innehållet följer `240829 Cikelrörelse fortsätter Na22.pdf` och mindmapgrenen för cirkulär rörelse i `Original-PDF/Na22 Kap1/`. Transkriptionen `230830 Cikelrörelse fortsätter Fy2 2308` förklarar demon och ordningen i lärarens trigonometriska lösning. Uppgifter 112–122 följer den äldre boken och planeringen för V35.
+
+| Original | Webblektionen | Bedömning |
+| --- | --- | --- |
+| Demo med kula och böjd bana, tangent efter att sidkraften upphör | Visningsbild med elevförutsägelse, lärarledd demo och modell där kulan kan släppas från valfritt läge. | Bevarat och förtydligat. |
+| Socrative från originalet och koniska pendeln | Exakt namn och kod på elevbilden. Eleverna ritar först. Facit visar parallellförflyttningen av tyngden och krafttriangeln med tangens och sinus i samma ordning. Pythagoras ligger bakom en egen knapp. | Bevarat. Avrundningarna i de givna krafterna ger en skillnad på ungefär 0,01 N vid Pythagoraskontrollen. |
+| Nisse-bladets två första exempel | Bilen som accelererar och Nisse i karusellen är egna bilder med originalets värden. Eleverna ritar pilarna i häftet, beräknar och öppnar facit vid behov. | Bevarat. |
+| Kraftpilar för bil vid plan väg, krön och svacka. Anteckning om lodrät loop. | Tre nya scheman med jämförbara kraftpilar. Separat klickbar figur visar normalkraftens riktning överst inne i en loop. | Bevarat med explicit skillnad mellan krön och loop. |
+| Kloss på roterande skiva och bilen på bron | Två lösningar som går från kraftbild till centripetalresultant och sökt friktion, radie eller normalkraft. | Bevarat med mellanled. |
+| Fortsatt arbete i boken och tre förberedelsefilmer | Bokuppgifter 112–122 och de tre gravitationsfilmerna inför nästa lektion. | Bevarat. |
+
+Kraftmoment och hävarm ingår inte. Kulan ur den äldre parkollen används enbart för den cirkelrörelse som hör till detta pass. Utcheckningen är ny och återknyter till lektionsmålen.

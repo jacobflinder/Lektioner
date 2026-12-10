@@ -18,21 +18,28 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.week').count(),40);
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
-   assert.equal(await page.locator('.lesson .building').count(),18);
-   assert.equal(await page.locator('.links a').count(),27);
+   assert.equal(await page.locator('.lesson .building').count(),16);
+   assert.equal(await page.locator('.links a').count(),29);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
    assert.match(await page.locator('#next-text').innerText(),/vecka 50/);
    assert.equal(await page.locator('.assessment-entry.is-next').count(),1);
    assert.match(await page.locator('#v2026-34').textContent(),/under produktion[\s\S]*Teams/);
+   const week35=page.locator('#v2026-35');
+   assert.equal(await week35.locator('.building, .pages').count(),0);
+   assert.deepEqual(await week35.locator('.links a').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href'))),[
+    '../kapitel-1/cirkular-centralrorelse/',
+    '../kapitel-1/fortsatt-cirkular-centralrorelse/'
+   ]);
+   assert.match(await week35.locator('.tasks').textContent(),/112–122/);
    assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
    assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);
    assert.match(await page.locator('#v2027-16').textContent(),/läser sitt område själva/);
    const staticLinks=await page.locator('.links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
-   assert(staticLinks.every(href=>/^\.\.\/kapitel-[345]\/[a-z0-9-]+\/$/.test(href)));
+   assert(staticLinks.every(href=>/^\.\.\/kapitel-[1-5]\/[a-z0-9-]+\/$/.test(href)));
    await page.screenshot({path:path.join(shots,'oversikt-'+w+'.png')});
    await page.locator('#toggle-all').click();
    assert.equal(await page.locator('.week[open]').count(),40);

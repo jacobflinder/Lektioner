@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cirkulär centralrörelse – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 1</span>
+</header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Cirkulär centralrörelse</h1>
+<div class="split">
+<div>
+<p class="intro">Hur kan ett föremål accelerera fast det håller samma fart?</p>
+<ol>
+<li>Rita hastighet och acceleration i en cirkelbana.</li>
+<li>Beräkna banhastighet och centripetalacceleration med rätt radie.</li>
+<li>Identifiera vilka krafter som tillsammans ger centripetalkraften.</li>
+</ol>
+</div>
+<div>
+<p>Titta på karusellklippet. Pausa före avsnittet där greppet släpper. Rita vart personen är på väg just då.</p>
+<div class="disclosure">
+<button type="button" data-disclose data-video-toggle aria-controls="reveal-11" aria-expanded="false" data-hide-label="Stäng karuselldemon">Visa karuselldemon</button>
+<div id="reveal-11" class="answer" data-focus-reveal hidden>
+<iframe class="video-frame" title="Karuselldemon på YouTube" data-video-src="https://www.youtube-nocookie.com/embed/XoNW1MQictc" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/XoNW1MQictc" target="_blank" rel="noopener">Öppna klippet direkt i YouTube</a>
+</p>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-13" aria-expanded="false" data-hide-label="Stäng karusellmodellen">Prova karusellmodellen</button>
+<div id="reveal-13" class="answer" data-focus-reveal hidden>
+<figure data-focus-block data-orbit>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Karusell sedd uppifrån med markerad mittpunkt."><defs><marker id="g12-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g12-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g12-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="57"/><circle cx="183" cy="91" r="3" fill="#172f36"/><line class="guide" x1="183" y1="91" x2="229" y2="57" data-radius/><circle class="object" cx="229" cy="57" r="7" data-point/><line class="guide" data-tangent hidden/><line x1="229" y1="57" x2="210" y2="29" class="arrow velocity" marker-end="url(#g12-velocity)" data-vector hidden/><g id="orbit-initial-vectors" data-before-release hidden><line x1="229" y1="57" x2="210" y2="29" class="arrow velocity" marker-end="url(#g12-velocity)" data-velocity/><line x1="229" y1="57" x2="194" y2="81" class="arrow result" marker-end="url(#g12-result)" data-acceleration/></g>
+</svg>
+<figcaption>Välj ett läge eller starta rotationen. Förutsäg rörelsen innan du släpper figuren.</figcaption>
+<div class="controls"><label for="orbit-angle">Läge på banan</label><input id="orbit-angle" type="range" min="0" max="359" value="36">
+<math><mrow><mn data-angle>36</mn><mo>°</mo></mrow></math>
+<button type="button" data-play-orbit aria-pressed="false">Starta rotationen</button>
+<button type="button" data-show-vectors aria-controls="orbit-initial-vectors orbit-vectors-note" aria-expanded="false">Visa pilarna före släppet</button>
+<button type="button" data-release data-object="figuren" aria-controls="orbit-result" aria-expanded="false">Släpp figuren</button>
+</div>
+</figure>
+<p id="orbit-vectors-note" data-focus-reveal hidden>Den blå pilen visar hastigheten längs tangenten. Den streckade pilen visar accelerationen in mot centrum så länge figuren följer banan.</p>
+<p id="orbit-result" data-orbit-status data-focus-reveal hidden>Figuren börjar röra sig längs tangenten i det ögonblick den släpps. Modellen visar rörelsen sedd ovanifrån.</p>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-14" aria-expanded="false" data-hide-label="Dölj återkopplingen">Diskutera riktningen</button>
+<div id="reveal-14" class="answer" data-focus-reveal hidden>
+<p>Hastigheten är tangent till cirkeln vid varje tillfälle. När den inåtriktade kraften upphör fortsätter föremålet för ögonblicket i tangentens riktning.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Banhastighet, period och frekvens</h2>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Radie från centrum till föremålet. Hastigheten är tangent till cirkeln och accelerationen är in mot centrum."><defs><marker id="g15-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g15-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g15-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="57"/><circle cx="183" cy="91" r="3" fill="#172f36"/><line class="guide" x1="183" y1="91" x2="229" y2="57" data-radius/><circle class="object" cx="229" cy="57" r="7" data-point/><foreignObject x="200" y="68" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
+</div></foreignObject><line x1="229" y1="57" x2="197" y2="35" class="arrow velocity" marker-end="url(#g15-velocity)" /><foreignObject x="196" y="13" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
+</div></foreignObject><line x1="229" y1="57" x2="188" y2="88" class="arrow result" marker-end="url(#g15-result)" /><foreignObject x="230" y="77" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Heldragen blå pil visar hastigheten. Den streckade pilen visar accelerationen.</figcaption>
+</figure>
+</div>
+<div>
+<p><math><mrow><mi>r</mi></mrow></math> är banans radie. <math><mrow><mi>T</mi></mrow></math> är tiden för ett varv, i sekunder. <math><mrow><mi>f</mi></mrow></math> anger varv per sekund och mäts i hertz.</p>
+<p><math><mrow><mi>v</mi></mrow></math> är banhastigheten och <math><mrow><mi>ω</mi></mrow></math> är vinkelhastigheten i radianer per sekund.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>f</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mi>ω</mi><mi>r</mi></mrow></math>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-3" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen ur ett varv</button>
+<div id="reveal-3" class="answer" data-focus-reveal hidden>
+<p>På tiden <math><mrow><mi>T</mi></mrow></math> går föremålet ett varv. Dela först varvets längd och sedan varvets vinkel med omloppstiden.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mi>ω</mi><mi>r</mi></mrow></math>
+</div>
+</div>
+<p>Eftersom frekvensen är ett varv delat med omloppstiden kan du också skriva om båda uttrycken i frekvens.</p>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Accelerationen pekar mot centrum</h2>
+<p>Hastighetens storlek är konstant i likformig cirkelrörelse. Hastighetsvektorn ändrar ändå riktning hela tiden.</p>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Radie från centrum till föremålet. Hastigheten är tangent till cirkeln och accelerationen är in mot centrum."><defs><marker id="g16-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g16-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g16-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="57"/><circle cx="183" cy="91" r="3" fill="#172f36"/><line class="guide" x1="183" y1="91" x2="229" y2="57" data-radius/><circle class="object" cx="229" cy="57" r="7" data-point/><foreignObject x="200" y="68" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
+</div></foreignObject><line x1="229" y1="57" x2="197" y2="35" class="arrow velocity" marker-end="url(#g16-velocity)" /><foreignObject x="196" y="13" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
+</div></foreignObject><line x1="229" y1="57" x2="188" y2="88" class="arrow result" marker-end="url(#g16-result)" /><foreignObject x="230" y="77" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Heldragen blå pil visar hastigheten. Den streckade pilen visar accelerationen.</figcaption>
+</figure>
+</div>
+<div>
+<p>När hastigheten vrids i varje ögonblick blir hastighetsändringen radiell. Du använder den aktuella banradien när du räknar.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-2" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen av centripetalaccelerationen</button>
+<div id="reveal-2" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Lägestriangel med två radier och en korda. Hastighetstriangel med två hastighetsvektorer och deras differens."><defs><marker id="g1-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g1-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g1-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M57 139L80 50 118 70Z"/><path class="guide" d="M231 139L254 50 292 70Z"/><line x1="231" y1="139" x2="254" y2="50" class="arrow velocity" marker-end="url(#g1-velocity)" /><line x1="231" y1="139" x2="292" y2="70" class="arrow velocity" marker-end="url(#g1-velocity)" /><line x1="254" y1="50" x2="292" y2="70" class="arrow result" marker-end="url(#g1-result)" /><foreignObject x="38" y="85" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
+</div></foreignObject><foreignObject x="104" y="96" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
+</div></foreignObject><foreignObject x="90" y="25" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow></math>
+</div></foreignObject><foreignObject x="214" y="74" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">A</mi></msub></mrow></math>
+</div></foreignObject><foreignObject x="286" y="88" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">B</mi></msub></mrow></math>
+</div></foreignObject><foreignObject x="270" y="31" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow></math>
+</div></foreignObject><text class="label" x="39" y="162">Lägestriangel</text><text class="label" x="211" y="162">Hastighetstriangel</text>
+</svg>
+<figcaption>Höger triangel fås genom att lägga hastighetsvektorerna med samma startpunkt.</figcaption>
+</figure>
+<p>De två trianglarna har samma vinkel vid spetsen. Radierna är vinkelräta mot var sin hastighetsvektor.</p>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow><mrow><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>·</mo><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+</div>
+<p>När lägena närmar sig varandra går kordans längd per tidsintervall mot farten. Hastighetsändringen pekar då radiellt inåt.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-17" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen av formelvarianterna</button>
+<div id="reveal-17" class="answer" data-focus-reveal hidden>
+<p>Sätt in banhastigheten från ett varv. Samma omskrivning kan göras med frekvens eller vinkelhastighet.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Centripetalkraft är kraftresultanten</h2>
+<div class="split">
+<div>
+<p>Rita varje kraft för sig. Lägg ihop krafterna som vektorer. Kraftresultanten pekar åt samma håll som accelerationen.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+</div>
+<p>Om farten är konstant i cirkeln riktas resultanten in mot centrum. Den kan komma från en enda kraft eller från flera krafter.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-4" aria-expanded="false" data-hide-label="Dölj härledningen">Visa sambandet steg för steg</button>
+<div id="reveal-4" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mover accent="true"><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent="true"><mi>a</mi><mo>→</mo></mover><mo>=</mo><mi>m</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mover accent="true"><mi>v</mi><mo>→</mo></mover></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></mrow></math>
+</div>
+</div>
+<p>Vid konstant fart i en cirkel har accelerationen bara den radiella komponenten. Kraftresultanten får samma riktning.</p>
+</div>
+</div>
+</div>
+<div>
+<section class="panel">
+<h3>Mindmap – välj känd storhet</h3>
+<p>Börja med radie och någon av banhastighet, omloppstid, frekvens eller vinkelhastighet.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mi>m</mi><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>
+</div>
+</div>
+</section>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-10" aria-expanded="false" data-hide-label="Dölj kopplingen">Visa kopplingen till gravitation</button>
+<div id="reveal-10" class="answer" data-focus-reveal hidden>
+<p>Vid en cirkulär satellitbana är det den gravitationella attraktionskraften som ger den radiella resultanten. M är den centrala kroppens massa och m satellitens massa.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">G</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Fyra kraftbilder ur mindmapen</h2>
+<p>Rita i häftet. Markera centrum. Rita först de verkliga krafterna och sedan resultanten separat.</p>
+<div class="cards">
+<section class="panel">
+<h3>Flygplan i loop</h3>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Flygplan i botten av en lodrät loop."><defs><marker id="g18-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g18-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g18-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M35 32Q180 194 332 32"/><path class="track" d="M150 103H210L223 97M160 103L150 93M174 103L163 114"/><circle class="object" cx="183" cy="109" r="7" />
+</svg>
+<figcaption>Pilot i loopens botten.</figcaption>
+</figure>
+</section>
+<section class="panel">
+<h3>Kula i snöre</h3>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula i en konisk pendel. Snöret lutar från lodlinjen."><defs><marker id="g19-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g19-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g19-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M136 22H239"/><path class="track" d="M188 22L113 110"/><ellipse class="guide" cx="188" cy="111" rx="75" ry="25"/><path class="guide" d="M188 24V111"/><circle class="object" cx="113" cy="110" r="7" />
+</svg>
+<figcaption>Lodlinjen går genom cirkelns centrum.</figcaption>
+</figure>
+</section>
+<section class="panel">
+<h3>Bil över ett krön</h3>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön"><defs><marker id="g20-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g20-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g20-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g20-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Bilen vid toppen av ett krön</figcaption>
+</figure>
+</section>
+<section class="panel">
+<h3>Bil i plan kurva</h3>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bil i en horisontell kurva, sedd uppifrån."><defs><marker id="g21-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g21-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g21-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M116 0Q35 91 116 182M251 0Q170 91 251 182"/><path class="guide" d="M183 0Q101 91 183 182"/><rect x="140" y="66" width="21" height="47" rx="6" fill="#205985"/>
+</svg>
+<figcaption>Bilen sedd uppifrån.</figcaption>
+</figure>
+</section>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-26" aria-expanded="false" data-hide-label="Dölj återkopplingen">Visa kraftbilder och förklaringar</button>
+<div id="reveal-26" class="answer" data-focus-reveal hidden>
+<ul>
+<li>I loopens botten pekar normalkraften uppåt och tyngden nedåt. Resultanten är uppåt.</li>
+<li>Snörkraften är snett uppåt och tyngden nedåt. De lodräta komponenterna tar ut varandra och resultanten pekar horisontellt inåt.</li>
+<li>På krönet pekar tyngden nedåt och normalkraften uppåt. Resultanten är nedåt.</li>
+<li>I en plan kurva balanserar normalkraften tyngden. Sidkraften från vägen, genom statisk friktion, ger resultanten inåt.</li>
+</ul>
+<div class="cards">
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="I loopens botten pekar normalkraften uppåt, tyngden nedåt och resultanten uppåt."><defs><marker id="g22-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g22-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g22-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M35 32Q180 194 332 32"/><path class="track" d="M150 103H210L223 97M160 103L150 93M174 103L163 114"/><line x1="183" y1="109" x2="183" y2="40" class="arrow force" marker-end="url(#g22-force)" /><foreignObject x="188" y="24" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
+</div></foreignObject><line x1="183" y1="109" x2="183" y2="151" class="arrow force" marker-end="url(#g22-force)" /><foreignObject x="192" y="134" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
+</div></foreignObject><line x1="126" y1="109" x2="126" y2="69" class="arrow result" marker-end="url(#g22-result)" /><foreignObject x="66" y="47" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
+</div></foreignObject><circle class="object" cx="183" cy="109" r="7" />
+</svg>
+<figcaption>Pilot i loopens botten.</figcaption>
+</figure>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Snörkraften är snett uppåt, tyngden nedåt och kraftresultanten horisontellt inåt."><defs><marker id="g23-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g23-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g23-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M136 22H239"/><path class="track" d="M188 22L113 110"/><ellipse class="guide" cx="188" cy="111" rx="75" ry="25"/><path class="guide" d="M188 24V111"/><circle class="object" cx="113" cy="110" r="7" /><line x1="113" y1="110" x2="167" y2="47" class="arrow force" marker-end="url(#g23-force)" /><foreignObject x="126" y="46" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">s</mi></msub></mrow></math>
+</div></foreignObject><line x1="113" y1="110" x2="113" y2="173" class="arrow force" marker-end="url(#g23-force)" /><foreignObject x="121" y="153" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
+</div></foreignObject><line x1="113" y1="110" x2="171" y2="110" class="arrow result" marker-end="url(#g23-result)" /><foreignObject x="171" y="96" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
+</div></foreignObject><text class="label" x="164" y="63">35°</text>
+</svg>
+<figcaption>Lodlinjen går genom cirkelns centrum.</figcaption>
+</figure>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön. Tyngden är större än normalkraften. Resultanten är nedåt."><defs><marker id="g24-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g24-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g24-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g24-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
+</div></foreignObject><line x1="183" y1="90" x2="183" y2="62" class="arrow force" marker-end="url(#g24-force)" /><foreignObject x="190" y="44" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
+</div></foreignObject><line x1="183" y1="90" x2="183" y2="145" class="arrow force" marker-end="url(#g24-force)" /><foreignObject x="190" y="129" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
+</div></foreignObject><line x1="122" y1="90" x2="122" y2="129" class="arrow result" marker-end="url(#g24-result)" /><foreignObject x="57" y="112" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Bilen vid toppen av ett krön. Tyngden är större än normalkraften. Resultanten är nedåt.</figcaption>
+</figure>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen sedd uppifrån. Statisk friktion ger kraftresultanten inåt i kurvan."><defs><marker id="g25-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g25-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g25-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M116 0Q35 91 116 182M251 0Q170 91 251 182"/><path class="guide" d="M183 0Q101 91 183 182"/><rect x="140" y="66" width="21" height="47" rx="6" fill="#205985"/><line x1="149" y1="90" x2="81" y2="90" class="arrow result" marker-end="url(#g25-result)" /><foreignObject x="73" y="98" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Bilen sedd uppifrån.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Socrative – cirkelrörelse</h2>
+<p><span class="code">Fy2 102. Cirkelrörelse ... SOC-41411496</span>
+</p>
+<p>Öppna <a href="https://b.socrative.com/login/student/" target="_blank" rel="noopener">Socrative för elever</a> och gå in i rummet läraren anger.</p>
+<p>Gör uppgifterna enskilt. Gå sedan igenom pilotfrågan tillsammans på nästa bild.</p>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Piloten i loopens botten</h2>
+<div class="split">
+<div>
+<div id="pilot-before">
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Flygplan i botten av en lodrät loop."><defs><marker id="g27-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g27-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g27-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M35 32Q180 194 332 32"/><path class="track" d="M150 103H210L223 97M160 103L150 93M174 103L163 114"/><circle class="object" cx="183" cy="109" r="7" />
+</svg>
+<figcaption>Pilot i loopens botten.</figcaption>
+</figure>
+</div>
+<div id="pilot-after" data-focus-reveal hidden>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="I loopens botten pekar normalkraften uppåt, tyngden nedåt och resultanten uppåt."><defs><marker id="g28-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g28-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g28-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="guide" d="M35 32Q180 194 332 32"/><path class="track" d="M150 103H210L223 97M160 103L150 93M174 103L163 114"/><line x1="183" y1="109" x2="183" y2="40" class="arrow force" marker-end="url(#g28-force)" /><foreignObject x="188" y="24" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
+</div></foreignObject><line x1="183" y1="109" x2="183" y2="151" class="arrow force" marker-end="url(#g28-force)" /><foreignObject x="192" y="134" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
+</div></foreignObject><line x1="126" y1="109" x2="126" y2="69" class="arrow result" marker-end="url(#g28-result)" /><foreignObject x="66" y="47" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
+</div></foreignObject><circle class="object" cx="183" cy="109" r="7" />
+</svg>
+<figcaption>Pilot i loopens botten.</figcaption>
+</figure>
+</div>
+<p>Hur fort rör sig piloten? Rita krafterna och lös ut hastigheten på papper först.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>m</mi><mo>=</mo><mn>80</mn><mspace width=".2em"/><mi mathvariant="normal">kg</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub><mo>=</mo><mn>5 000</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mn>1 000</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math>
+</div>
+</div>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-before="pilot-before" data-figure-after="pilot-after" aria-controls="reveal-29" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="reveal-29" class="answer" data-focus-reveal hidden>
+<p>I botten av loopen pekar centrum uppåt. Normalkraften verkar uppåt och tyngden nedåt. Den givna kraften är redan resultanten.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mi>N</mi><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>5 000</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>r</mi><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mi>r</mi><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mi>m</mi></mrow></mfrac></msqrt></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>1 000</mn><mo>·</mo><mn>5 000</mn></mrow><mrow><mn>80</mn></mrow></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mn>250</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mn>250</mn><mo>·</mo><mn>3,6</mn><mspace width=".2em"/><mi mathvariant="normal">km</mi><mo>/</mo><mi mathvariant="normal">h</mi><mo>=</mo><mn>900</mn><mspace width=".2em"/><mi mathvariant="normal">km</mi><mo>/</mo><mi mathvariant="normal">h</mi></mrow></math>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Bokuppgifter 112–122</h2>
+<p>Arbeta vidare i den gamla boken. Uppgifter som du inte hinner klart gör du hemma.</p>
+<p>Visa stöd för en uppgift i taget efter ett eget försök.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-30" aria-expanded="false" data-hide-label="Dölj stöd till 112">Stöd till 112 – sekundvisaren</button>
+<div id="reveal-30" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Sekundvisaren i ett ur."><defs><marker id="g5-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g5-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g5-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="90" r="55"/><path class="track" d="M183 90L209 47"/><circle class="object" cx="209" cy="47" r="7" />
+</svg>
+<figcaption>Markera visarlängden mellan centrum och spets.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>60</mn><mspace width=".2em"/><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>60</mn></mrow></mfrac><mspace width=".2em"/><mi mathvariant="normal">rad</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>≈</mo><mn>0,105</mn><mspace width=".2em"/><mi mathvariant="normal">rad</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>≈</mo><msup><mn>0,105</mn><mrow><mn>2</mn></mrow></msup><mo>·</mo><mn>0,020</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>≈</mo><mn>2,2</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></math>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-31" aria-expanded="false" data-hide-label="Dölj stöd till 114">Stöd till 114 – raksträcka och kurvor</button>
+<div id="reveal-31" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Rundad bana med A och C i kurvorna och B på en raksträcka."><defs><marker id="g6-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g6-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g6-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><rect class="track" x="97" y="49" width="172" height="79" rx="39"/><text class="label" x="267" y="94">A</text><text class="label" x="173" y="41">B</text><text class="label" x="75" y="94">C</text>
+</svg>
+<figcaption>A och C ligger i var sin kurva. B ligger på raksträckan.</figcaption>
+</figure>
+</div>
+<div>
+<p>I A och C pekar accelerationen mot respektive kurvas centrum. I B är riktning och fart konstanta, så accelerationen är noll.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-32" aria-expanded="false" data-hide-label="Dölj stöd till 115">Stöd till 115 – lådorna på skivan</button>
+<div id="reveal-32" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Tre lådor på en roterande skiva. A och C ligger lika långt från axeln och B ligger närmare."><defs><marker id="g7-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g7-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g7-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="81" y="92" width="24" height="22" rx="3" fill="#205985"/><rect x="201" y="92" width="24" height="22" rx="3" fill="#205985"/><rect x="263" y="92" width="24" height="22" rx="3" fill="#205985"/><text class="label" x="87" y="86">A</text><text class="label" x="205" y="86">B</text><text class="label" x="268" y="86">C</text>
+</svg>
+<figcaption>Skivan sedd snett ovanifrån.</figcaption>
+</figure>
+</div>
+<div>
+<p>När lådorna följer skivan är det den statiska friktionen som ger den radiella resultanten.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">fr,max</mi></msub><mo>=</mo><mi>μ</mi><mi>m</mi><mi>g</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>μ</mi><mi>m</mi><mi>g</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>μ</mi><mi>g</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+</div>
+<p>För samma friktionskoefficient och omloppstid avgör radien vilken låda som glider först. A och C glider före B.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-33" aria-expanded="false" data-hide-label="Dölj stöd till 118">Stöd till 118 – varvtal och acceleration</button>
+<div id="reveal-33" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ett föremål ligger på en horisontell roterande skiva."><defs><marker id="g8-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g8-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g8-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="252" y="89" width="26" height="23" rx="3" fill="#205985"/><path class="guide" d="M183 103H252"/><foreignObject x="215" y="78" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
+</div></foreignObject>
+</svg>
+<figcaption>Radien mäts från rotationsaxeln till föremålet.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1 600</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mspace width=".2em"/><mi mathvariant="normal">Hz</mi><mo>≈</mo><mn>26,7</mn><mspace width=".2em"/><mi mathvariant="normal">Hz</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>≈</mo><mn>168</mn><mspace width=".2em"/><mi mathvariant="normal">rad</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>≈</mo><msup><mn>168</mn><mrow><mn>2</mn></mrow></msup><mo>·</mo><mn>0,15</mn><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">c</mi></msub><mo>≈</mo><mn>4,2</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></math>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-34" aria-expanded="false" data-hide-label="Dölj stöd till 120">Stöd till 120 – elektronens cirkelbana</button>
+<div id="reveal-34" class="answer" data-focus-reveal hidden>
+<div class="split">
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Idealiserad elektronbana. Attraktionskraften pekar från elektronen in mot protonen."><defs><marker id="g9-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g9-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g9-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="52"/><circle class="object" cx="183" cy="91" r="7" /><circle class="object" cx="235" cy="91" r="7" /><line x1="228" y1="91" x2="191" y2="91" class="arrow result" marker-end="url(#g9-result)" /><foreignObject x="197" y="57" width="70" height="31">
+<div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">e</mi></msub></mrow></math>
+</div></foreignObject><text class="label" x="125" y="132">proton</text><text class="label" x="243" y="96">elektron</text>
+</svg>
+<figcaption>I räkneexemplet behandlas banan klassiskt.</figcaption>
+</figure>
+</div>
+<div>
+<p>Sätt den elektriska attraktionskraftens belopp lika med den radiella kraftresultanten.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">e</mi></msub></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>e</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>e</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mi>r</mi></mrow></mfrac></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mi>k</mi><msup><mi>e</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mi>r</mi></mrow></mfrac></msqrt></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>k</mi><msup><mi>e</mi><mrow><mn>2</mn></mrow></msup><mo>≈</mo><mn>2,304</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>28</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">N</mi><msup><mi>m</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mi>r</mi><mo>≈</mo><mn>4,83</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>41</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">kg</mi><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>≈</mo><msqrt><mfrac><mrow><mn>2,304</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>28</mn></mrow></msup></mrow><mrow><mn>4,83</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>41</mn></mrow></msup></mrow></mfrac></msqrt><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>≈</mo><mn>2,2</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>6</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></math>
+</div>
+</div>
+<p>Här är <math><mrow><mi>k</mi><mo>≈</mo><mn>9,0</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">N·m²/C²</mi></mrow></math>, laddningarnas belopp <math><mrow><mi>e</mi><mo>=</mo><mn>1,60</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">C</mi></mrow></math>, elektronens massa <math><mrow><msub><mi>m</mi><mi mathvariant="normal">e</mi></msub><mo>≈</mo><mn>9,11</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">kg</mi></mrow></math> och banradien <math><mrow><mi>r</mi><mo>≈</mo><mn>5,3</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mspace width=".2em"/><mi mathvariant="normal">m</mi></mrow></math>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>Rita hur hastighetspilen och accelerationspilen pekar i samma punkt på en cirkel.</li>
+<li>Vad händer med accelerationen om farten fördubblas och radien är oförändrad?</li>
+<li>Vilken kraft ger den horisontella resultanten för en bil i en plan kurva?</li>
+</ol>
+<p>Svara enskilt och jämför sedan med facit.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="reveal-35" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="reveal-35" class="answer" data-focus-reveal hidden>
+<ul>
+<li>Hastigheten pekar längs tangenten och accelerationen in mot mitten.</li>
+<li>Accelerationen blir fyra gånger större.</li>
+<li>Statisk friktion mellan däck och väg ger resultanten in mot kurvans centrum.</li>
+</ul>
+</div>
+</div>
+<p>Nästa pass fortsätter med en demonstration och fler kraftuppgifter.</p>
+<p><a href="../fortsatt-cirkular-centralrorelse/index.html">Gå till nästa lektion</a>
+</p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Cirkulär centralrörelse</option>
+<option value="1">2. Banhastighet, period och frekvens</option>
+<option value="2">3. Accelerationen pekar mot centrum</option>
+<option value="3">4. Centripetalkraft är kraftresultanten</option>
+<option value="4">5. Fyra kraftbilder ur mindmapen</option>
+<option value="5">6. Socrative – cirkelrörelse</option>
+<option value="6">7. Piloten i loopens botten</option>
+<option value="7">8. Bokuppgifter 112–122</option>
+<option value="8">9. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>

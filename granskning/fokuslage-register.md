@@ -322,3 +322,10 @@ G4:s eftermatris 48555496760 är nu 8/8 PASS och G5:s eftermatris 48537927204 8/
 ## Första fulla live-slutmatrisen – 2026-12-10
 
 [48566652171](https://github.com/jacobflinder/Lektioner/actions/runs/48566652171) mot `74e02ec16e21ac5d8362785c51db7ba95ee5d224`: 597/597 exakta filer; 223/223 faktiska lektions-/aktivitetssidor passerade startfokus, oberoende blockval, visa/tona ned alla, 5/100 %, reset, dold details, navigation och sidbredd i samtliga åtta miljöer (1 784 lektionskontroller). De sex bredare miljöerna passerade 252/252 sidor; båda mobilmiljöerna passerade 250/252. Endast två navigationssidor utanför lektionsregistret (Ma5 kursstart och kapitel 4) fallerade bredd. Detta är kompletterande bred liveverifiering, inte ersättning för de lektionsvisa detaljerade beläggen. 22H eftermatris 8/8 PASS efter riktat omtest. #504 rättar de två översikterna; full ny matris krävs på exakt publicerad slutrevision. Inga nya original-, hårdvaru- eller lärandeeffektgodkännanden.
+
+## Nya Fy2-lektioner efter slutmatrisen 22I
+
+| Del | Lektion/aktivitet (filväg) | Fokusintegration | Funktion/visuell QA | Pages (fokus) | Delbevis | MathML-spår |
+|---:|---|---|---|---|---|---|
+| Ny | [fy2/kapitel-1/cirkular-centralrorelse/index.html](../fy2/kapitel-1/cirkular-centralrorelse/index.html) | Gemensam motor och semantiska fokusblock | Riktad Chromium/WebKit-matris, visuell kontroll | Verifieras vid driftsättning | [Källkarta](../fy2/kapitel-1/cirkular-centralrorelse/KALLKARTA.md) och Fy2 kapitel 1 browser QA | Inbyggd MathML, separata räkneled och kontrollerad rendering |
+| Ny | [fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html](../fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html) | Gemensam motor, självständig modellåterkoppling | Riktad Chromium/WebKit-matris, visuell kontroll | Verifieras vid driftsättning | [Källkarta](../fy2/kapitel-1/fortsatt-cirkular-centralrorelse/KALLKARTA.md) och Fy2 kapitel 1 browser QA | Inbyggd MathML i genomgång, figur och facit |
