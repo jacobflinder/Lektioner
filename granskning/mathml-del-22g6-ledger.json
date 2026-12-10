@@ -108,6 +108,13 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/serie-parallell/lararstod.html"
+    ],
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-11 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile math typography, preserve all equation tokens."
+      }
     ]
   }
 ]

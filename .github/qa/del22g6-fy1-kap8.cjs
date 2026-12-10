@@ -8,7 +8,10 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*
 
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap8"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
 async function exactSource(){for(const f of ledger){
- assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap8"','').replace(addon,''),git('show',baseline+':'+f.path),f.path);
+ let original=git('show',baseline+':'+f.path);
+ for(const edit of f.htmlRepairs||[]){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}
+ assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap8"','').replace(addon,''),original,f.path);
+ if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,original);
  for(const path of f.files)assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);
 }}
 async function snapshot(p){return p.evaluate(()=>{
