@@ -33,7 +33,7 @@ Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och statu
 | 19 | Ma5 | kapitel-1 | 10 | 10/10 publicerade #474; 90 bilder; 8/8 QA [48233730931](https://github.com/jacobflinder/Lektioner/actions/runs/48233730931); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 20 | Ma5 | kapitel-2 | 13 | 13/13 publicerade #475; 118 bilder; 8/8 QA [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 21 | Ma5 | kapitel-3–4 | 10 | 10/10 publicerade #476; 94 bilder; 8/8 QA [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
-| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–H publicerade; G4/G5/G7 eftermatriser 8/8; H gemensam live PASS, detaljerad eftermatris kvar; 22I lokal förprovning PASS, slutmatris startas utan ändring av elevkod |
+| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–H publicerade; G4/G5/G7/H eftermatriser 8/8; 22I första fulla live-matris 223/223 lektioner i åtta miljöer; två Ma5-navigationer underkända i 390, rättnings-PR #504 |
 
 Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
 
@@ -179,3 +179,8 @@ MathML och fokus följs separat i deljournalerna och [lektionsregistret](fokusla
 ## Avstämning – samtliga elevpaket live, slutverifiering kvar
 
 #501 mergad `bc04d0cabb3226b4231947b867ab5c9b25b43b57`; [gemensam live 48559228603](https://github.com/jacobflinder/Lektioner/actions/runs/48559228603) PASS 541/541 filer, 378/378 webbläsarkontroller, noll layoutvarningar. Full G4 eftermatris och bred Fy1-QA PASS. H:s detaljerade eftermatris 48559228350 inte färdig; två miljöer PASS, WebKit 1920 funktion PASS men äldre byteverifiering röd, fem köade. 22I #503 ändrar endast testkod och granskningsdokument; slutteststart kan ske parallellt med kvarvarande H-kontroller utan ändrade elevbytes. Se [slutjournal](mathml-del-22i-slutkontroll.md). Alla åtta miljöer, faktisk bildgranskning och individuell evidens kvar som krav före slutgodkännande. Ingen ny fysisk Spotlight-provning som blockerare enligt lärarbesked, ingen ny knappfunktion.
+
+
+## Avstämning – första femkurs-slutkontrollen
+
+Slutmatris 48566652171: 597/597 exakt live, 2012/2016 breda sidkontroller PASS; alla 223 lektions-/aktivitetssidor PASS i åtta miljöer. Två navigationssidor i Ma5 har dokumentbredd 397 respektive 522 vid 390. #504 rättar dem, full relevant branch-QA och efterföljande slutmatris krävs. 22H eftermatris 48559228350 nu 8/8 PASS. Kvarvarande fel och arbetsgång i [mobilrestjournalen](mathml-del-22i-ma5-mobilrest.md). Ingen ny originalgranskning eller ny fysisk hårdvarugrind, oförändrade skärmkrav.
