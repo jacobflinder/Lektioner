@@ -17,7 +17,7 @@ Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och statu
 | 3 | Fy1 | kapitel-2 | 4 | 4/4 publicerade; 22G1: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
 | 4 | Fy1 | kapitel-3 | 6 | 6/6 publicerade; 22G2: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
 | 5 | Fy1 | kapitel-4 | 13 | 13/13 publicerade; 22G3: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar |
-| 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade #502; förhandsmatris 8/8, riktad efter-QA 13/13 och live PASS; full eftermatris pågår |
+| 6 | Fy1 | kapitel-5 | 13 | 13/13 publicerade #502; för- och eftermatris 8/8, riktad efter-QA 13/13 och live PASS |
 | 7 | Fy1 | kapitel-6 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
 | 8 | Fy1 | kapitel-7 | 5 | 5/5 publicerade #500; 22G5 för- och eftermatris 8/8 PASS inklusive live |
 | 9 | Fy1 | kapitel-8 | 6 | 6/6 publicerade; 22G6: Chromium/WebKit godkända, gemensam live PASS; slutregression kvar; separat innehållsfråga #463 |
@@ -29,11 +29,11 @@ Avstämd 2026-12-10; tabellen redovisar det avgränsade MathML-spåret och statu
 | 15 | Ma4 | kapitel-1 | 15 | 15/15 publicerade via #469, 120/120 före/efter och fokus, live verifierad; [deljournal](mathml-del-15-ma4-kap1.md) |
 | 16 | Ma4 | kapitel-2 | 12 | 12/12 publicerade och liveverifierade via #470, 96/96 före/efter- och fokusfall, 24/24 livekontroller; [deljournal](mathml-del-16-ma4-kap2.md) |
 | 17 | Ma4 | kapitel-3 | 7 | 7/7 publicerade #472; slutheadens 8/8 PASS efter riktat WebKit-omtest, tidigare live PASS |
-| 18 | Ma4 | kapitel-4 | 15 | 15/15 publicerade #473; 8/8 PASS och live PASS; riktad rättning av polär multiplikation/division i #501 ännu ej mergad |
+| 18 | Ma4 | kapitel-4 | 15 | 15/15 publicerade #473; 8/8 PASS och live PASS; riktad rättning av polär multiplikation/division i #501 mergad, gemensam live PASS |
 | 19 | Ma5 | kapitel-1 | 10 | 10/10 publicerade #474; 90 bilder; 8/8 QA [48233730931](https://github.com/jacobflinder/Lektioner/actions/runs/48233730931); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 20 | Ma5 | kapitel-2 | 13 | 13/13 publicerade #475; 118 bilder; 8/8 QA [48233745973](https://github.com/jacobflinder/Lektioner/actions/runs/48233745973); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
 | 21 | Ma5 | kapitel-3–4 | 10 | 10/10 publicerade #476; 94 bilder; 8/8 QA [48233758774](https://github.com/jacobflinder/Lektioner/actions/runs/48233758774); exakt live [48239868049](https://github.com/jacobflinder/Lektioner/actions/runs/48239868049) |
-| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–G publicerade, G4 eftermatris pågår; 22H förhandsmatris 8/8; 22I lokal förprovning PASS, gemensam live slutkontroll kvar |
+| 22 | Alla | planeringar + slutkontroll + Fy2 kap 5 grupparbete | 1 | 22A–H publicerade; G4/G5/G7 eftermatriser 8/8; H gemensam live PASS, detaljerad eftermatris kvar; 22I lokal förprovning PASS, slutmatris startas utan ändring av elevkod |
 
 Summa 221 inventerade lektions-/aktivitetssidor och fem kursplaneringar enligt översikterna. Fy2 kapitel 5-grupparbete ligger i del 22 så att inget glöms. Fy2 kapitel 1–2 saknade publicerade lektionslänkar vid inventeringen; kontrollera åter om de tillkommit. Fy1 PhET-PDF ligger utanför HTML-inventeringen men måste kontrolleras separat om typografikravet tillämpas där. Inventeringen var en statisk kontroll, inte ett bevis för att alla träffar är renderade fel eller att alla fel hittats. Del 1 genomförd i Chromium och verifierad live; separat WebKit-verifiering kvar som övergripande kontroll i del 22. Inga påståenden om ny fullständig originalgranskning.
 
@@ -174,3 +174,8 @@ MathML och fokus följs separat i deljournalerna och [lektionsregistret](fokusla
 ## Avstämning 2026-12-10 – eftermatriser och aktuell rest
 
 [22G5 eftermatris](https://github.com/jacobflinder/Lektioner/actions/runs/48537927204) nu 8/8 PASS efter riktat omtest. #502 G4 publicerad, live 48555496712 PASS och riktad efter-QA 13/13; full eftermatris 48555496760 inväntas. 22H #501 8/8 PASS före merge. 22I lokal förprovning 48544226725 PASS. Äldre röda 22F-eftermatriser har 128/128 godkända browsersteg; 68 jobb föll endast i exakt livebytefas, se [slutjournalen](mathml-del-22i-slutkontroll.md). Aktuell inventering 223 lektions-/aktivitetssidor, 29 navigationssidor; ursprungliga 221-räkningen ovan är historisk. Inga nya original- eller hårdvarugodkännanden.
+
+
+## Avstämning – samtliga elevpaket live, slutverifiering kvar
+
+#501 mergad `bc04d0cabb3226b4231947b867ab5c9b25b43b57`; [gemensam live 48559228603](https://github.com/jacobflinder/Lektioner/actions/runs/48559228603) PASS 541/541 filer, 378/378 webbläsarkontroller, noll layoutvarningar. Full G4 eftermatris och bred Fy1-QA PASS. H:s detaljerade eftermatris 48559228350 inte färdig; två miljöer PASS, WebKit 1920 funktion PASS men äldre byteverifiering röd, fem köade. 22I #503 ändrar endast testkod och granskningsdokument; slutteststart kan ske parallellt med kvarvarande H-kontroller utan ändrade elevbytes. Se [slutjournal](mathml-del-22i-slutkontroll.md). Alla åtta miljöer, faktisk bildgranskning och individuell evidens kvar som krav före slutgodkännande. Ingen ny fysisk Spotlight-provning som blockerare enligt lärarbesked, ingen ny knappfunktion.
