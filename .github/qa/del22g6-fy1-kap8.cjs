@@ -12,7 +12,7 @@ async function exactSource(){for(const f of ledger){
  for(const edit of f.htmlRepairs||[]){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}
  assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap8"','').replace(addon,''),original,f.path);
  if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,original);
- for(const path of f.files)assert.equal(await fs.readFile(path,'utf8'),git('show',baseline+':'+path),path);
+ for(const path of f.files){let expected=git('show',baseline+':'+path);const repairs=f.dependencyRepairs?.[path]||[];for(const edit of repairs){assert.equal(expected.split(edit.before).length,2,path+' unique edit');expected=expected.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),expected,path);if(repairs.length)await fs.writeFile('/tmp/before/'+path,expected);}
 }}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');
@@ -62,7 +62,7 @@ for(const mode of ['class','repeat']){
   // Never use "Visa alla" to reveal a hidden step. Click the original lesson control.
   for(let j=0;j<await s.locator('.step').count();j++){if(await s.locator('.step').nth(j).isVisible())continue;await both('#step');assert.equal(await s.locator('.step').nth(j).isVisible(),true,name+' step '+j);await focused(s.locator('.step').nth(j),name+' step '+j);await check(name+' step-'+j)}
   const quiz=s.locator('.quiz');if(await quiz.count()&&await quiz.isVisible()){
-   for(let j=0;j<await quiz.locator('[data-choice]').count();j++){await quiz.locator('[data-choice]').nth(j).click();await os.locator('.quiz [data-choice]').nth(j).click();await Promise.all([pause(p),pause(a)]);steps++;if(mode==='repeat')await focused(quiz.locator('.feedback'),name+' repeat feedback');await check(name+' choice-'+j)}
+   for(let j=0;j<await quiz.locator('[data-choice]').count();j++){await quiz.locator('[data-choice]').nth(j).click();await os.locator('.quiz [data-choice]').nth(j).click();await Promise.all([pause(p),pause(a)]);steps++;if(mode==='repeat')await focused(quiz.locator('.feedback'),name+' repeat feedback');if(slug==='elektriska-kretsar'&&i===3&&mode==='repeat'&&j===0){const equation=quiz.locator('.feedback math').filter({has: p.locator('annotation[encoding="text/plain"]').filter({hasText:"0,50 A in = 0,20 A ut + 0,30 A ut"})});assert.equal(await equation.count(),1,name+' full Kirchhoff equation in one MathML expression');assert.deepEqual(await equation.locator('mn').allTextContents(),['0,50','0,20','0,30']);assert.deepEqual(await equation.locator('mtext').allTextContents(),['A in','A ut','A ut']);assert.deepEqual(await equation.locator('mo').allTextContents(),['=','+']);}await check(name+' choice-'+j)}
    if(await quiz.locator('.feedback-toggle').isVisible()){await both('.slide.active .quiz .feedback-toggle');if(/^Dölj/.test(await quiz.locator('.feedback-toggle').innerText()))await focused(quiz.locator('.feedback'),name+' explicit feedback');await check(name+' feedback')}
   }
   // Electrical models: original controls, stable rendered output and no answer leakage.

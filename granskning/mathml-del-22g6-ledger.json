@@ -15,7 +15,16 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/coulombs-lag/lararstod.html"
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   },
   {
     "model": "effekt",
@@ -34,7 +43,16 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/effekt/lararstod.html"
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   },
   {
     "model": "elektriska-falt",
@@ -53,7 +71,16 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/elektriska-falt/lararstod.html"
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   },
   {
     "model": "elektriska-kretsar",
@@ -71,7 +98,16 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/elektriska-kretsar/lararstod.html"
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   },
   {
     "model": "potential",
@@ -90,7 +126,16 @@
       "fy1/gemensamt/sjalvtest.js",
       "fy1/gemensamt/matematik-typografi.js",
       "fy1/kapitel-8/potential/lararstod.html"
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   },
   {
     "model": "serie-parallell",
@@ -115,6 +160,15 @@
         "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-11 .step math{font-size:.80em!important}}</style>",
         "reason": "Local mobile math typography, preserve all equation tokens."
       }
-    ]
+    ],
+    "dependencyRepairs": {
+      "fy1/gemensamt/matematik-typografi.js": [
+        {
+          "before": "const fixedExpressions={",
+          "after": "const fixedExpressions={\n // Kirchhoff: keep the complete current equation and its original direction labels together.\n '0,50 A in = 0,20 A ut + 0,30 A ut':row(mn('0,50')+'<mspace width=\".2em\"/>'+mt('A in')+mo('=')+mn('0,20')+'<mspace width=\".2em\"/>'+mt('A ut')+mo('+')+mn('0,30')+'<mspace width=\".2em\"/>'+mt('A ut')),",
+          "reason": "One exact authored feedback equation: preserve all three current values, units, direction words and equality/plus operators in one MathML expression."
+        }
+      ]
+    }
   }
 ]
