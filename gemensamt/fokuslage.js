@@ -16,7 +16,7 @@
   let workshopView='';
   const layout='.layout,.body-copy,.side,.split,.two,.grid,.cards,.columns,.card-grid,.grid-2,.grid-3,.goal-check,.steps,.steps-grid,.stack,.lesson-grid,.content,.row,.main-content,.grafpar';
   const group='[data-focus-block],figure,details,table,ul,ol,p,blockquote,pre,math,svg,img,canvas,video,iframe,object,.panel,.card,.question,.fraga,.task,.answer,.answer-body,.step,.reveal-step,.formula,.math-block,.model-root,.goal,.science-card,.lesson-action,.feedback-box,.ma5-grid';
-  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
+  const graphics='svg,img,canvas,video,iframe,object,[data-focus-graphic],.ma5-token'+(['fy2-kap4-diffraktion','fy2-kap3-ac','fy2-kap3-magnetism','fy2-kap3-efield','fy2-kap3-study','fy2-kap3-wire','fy2-kap3-coils','fy2-kap3-bundled','fy1-kap2','fy1-kap3','fy1-kap4'].includes(root.dataset.focusPedagogical)?',math':'')+(root.dataset.focusPedagogical==='fy2-kap3-magnetism'?',#domain-grid':'')+(root.dataset.focusPedagogical==='ma5-kap1'?',.sets-figure .venn,.sets-figure .nest,.single-set .set-ring,.sets-figure .hair-comparison':'');
   const interactive='button,input,select,textarea,summary,label,a[href],[role="button"],[role="slider"],[contenteditable],[data-focus-no-toggle]';
   const controls=interactive;
   const reveal='.step,.answer,.answer-body,.reveal-step,[data-seq-item],[data-step],[data-focus-reveal],.feedback,.figure-reveal,details';
@@ -37,7 +37,8 @@
   const fy2outer=/^fy2-kap3-(wire|coils)$/.test(root.dataset.focusPedagogical||'');
   const fy1chapter2=root.dataset.focusPedagogical==='fy1-kap2';
   const fy1motion=root.dataset.focusPedagogical==='fy1-kap3';
-  const fy1common=fy1chapter2||fy1motion;
+  const fy1force=root.dataset.focusPedagogical==='fy1-kap4';
+  const fy1common=fy1chapter2||fy1motion||fy1force;
   const fy2bundled=root.dataset.focusPedagogical==='fy2-kap3-bundled';
   const fy2shared=root.dataset.focusPedagogical==='fy2-kap4-shared'||fy2diff||fy2em||fy2interference||fy2ac||fy2static||fy2outer||fy2bundled;
   const ma5later=/^ma5-kap[234]$/.test(root.dataset.focusPedagogical||'');
@@ -406,7 +407,7 @@
       },true);
     }
     if(fy1common){
-      const selector=fy1motion?'#relative-train,#walk-model,#tangent-model,#cart-interval,#fall-model,#linked-motion,#uniform-area':'#density-model,#rounding-model,#precision-ruler,#dimension-model,#instrument-choice';
+      const selector=fy1force?'.chapter-model':fy1motion?'#relative-train,#walk-model,#tangent-model,#cart-interval,#fall-model,#linked-motion,#uniform-area':'#density-model,#rounding-model,#precision-ruler,#dimension-model,#instrument-choice';
       document.addEventListener('click',e=>{
         const b=e.target instanceof Element?e.target.closest('button'):null;
         if(!b||!state.enabled||!current)return;
@@ -417,10 +418,10 @@
           if(!state.enabled||current!==slide||currentSlide()!==slide)return;
           refresh();
           const activate=el=>{if(!el||!visible(el))return;for(const block of blocks)if(visible(block)&&(block===el||block.contains(el)||el.contains(block)))setBlock(block,true)};
-          if(model&&(!fy1motion||!wasShown)){
+          if(model&&(!(fy1motion||fy1force)||!wasShown)){
             const output=model.querySelector('output');
             if(output?.textContent.trim())activate(output);
-            if(b.matches('[data-shape]')||output?.textContent.trim()){model.querySelectorAll('svg').forEach(activate);activate(model.querySelector('[data-given]'))}
+            if(b.matches('[data-shape]')||output?.textContent.trim()||(fy1force&&!output&&b.getAttribute('aria-expanded')==='true')){model.querySelectorAll('svg').forEach(activate);activate(model.querySelector('[data-given]'))}
           }
           if(quiz&&/^Dölj/.test(quiz.querySelector('.feedback-toggle')?.textContent||''))activate(quiz.querySelector('.feedback'));
         });
