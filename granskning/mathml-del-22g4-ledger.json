@@ -1,0 +1,127 @@
+[
+  {
+    "model": "arbete-och-energi",
+    "path": "fy1/kapitel-5/arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/arbete-och-energi/arbete-och-energi.js",
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-3 .step math{font-size:.80em!important}#work-drag output>span:last-child math{font-size:.78em!important}#bild-10 .step math{font-size:.76em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged. WebKit 390 model show: long work equation extends to x=397.2; size only its final output row on small screens. All original mathematical tokens and model logic preserved. Additional WebKit mobile failure: scope font sizing to the reported worked example, keep all equation tokens and steps."
+      }
+    ],
+    "scriptRepairs": [
+      {
+        "before": "answer:'<p>W = F<sub>s</sub> Δs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'",
+        "after": "answer:'<p>W = FₛΔs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'",
+        "reason": "Exact matching of the existing energyMath full-chain conversion (already defines this equation). Preserve formula, values, units and all equalities. Avoid fragmented prose operators in the goal answer."
+      }
+    ]
+  },
+  {
+    "model": "bokarbete-arbete-och-energi",
+    "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "effekt-och-verkningsgrad",
+    "path": "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
+    "script": "fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js",
+    "slides": 10,
+    "scriptRepairs": [
+      {
+        "before": "sub(E,'nyttig')",
+        "after": "sub('<mrow>'+E+'</mrow>','nyttig')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      },
+      {
+        "before": "sub(E,'tillförd')",
+        "after": "sub('<mrow>'+E+'</mrow>','tillförd')",
+        "reason": "Group the existing Δ and quantity into one MathML base; preserve the index and all calculation values."
+      }
+    ]
+  },
+  {
+    "model": "elastiska-och-oelastiska-stotar",
+    "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
+    "script": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js",
+    "slides": 10
+  },
+  {
+    "model": "extra-ovning-energi",
+    "path": "fy1/kapitel-5/extra-ovning-energi/index.html",
+    "script": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+    "slides": 8,
+    "scriptRepairs": [
+      {
+        "before": "      pendulumModel.querySelector('#pendulum-position').textContent = position;",
+        "after": "      pendulumModel.querySelector('#pendulum-position').innerHTML = degrees === 0 ? 'botten' : '<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>'+Math.abs(degrees)+'</mn><mo>°</mo></mrow></math> '+(degrees<0?'vänster':'höger');",
+        "reason": "Typeset only the dynamic angle, keep original direction words, aria-valuetext and numerical model."
+      }
+    ]
+  },
+  {
+    "model": "extra-vagnens-energi",
+    "path": "fy1/kapitel-5/extra-vagnens-energi/index.html",
+    "script": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "extra-vinschens-effekt",
+    "path": "fy1/kapitel-5/extra-vinschens-effekt/index.html",
+    "script": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+    "slides": 8
+  },
+  {
+    "model": "laboration-impuls-och-rorelsemangd",
+    "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+    "script": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+    "slides": 9
+  },
+  {
+    "model": "lage-och-rorelseenergi",
+    "path": "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
+    "script": "fy1/kapitel-5/lage-och-rorelseenergi/lage-och-rorelseenergi.js",
+    "slides": 11,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-4 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ]
+  },
+  {
+    "model": "repetition-arbete-och-energi",
+    "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
+    "script": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-effekt-och-verkningsgrad",
+    "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
+    "script": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+    "slides": 8
+  },
+  {
+    "model": "repetition-infor-veckokoll-rorelsemangd",
+    "path": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/index.html",
+    "script": "fy1/kapitel-5/repetition-infor-veckokoll-rorelsemangd/repetition-infor-veckokoll-rorelsemangd.js",
+    "slides": 8
+  },
+  {
+    "model": "rorelsemangd-och-impuls",
+    "path": "fy1/kapitel-5/rorelsemangd-och-impuls/index.html",
+    "script": "fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js",
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-6 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography for the reported overflowing math; all calculation tokens unchanged."
+      }
+    ]
+  }
+]

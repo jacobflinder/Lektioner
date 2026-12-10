@@ -129,7 +129,7 @@
         text:'Förklara vad arbete betyder i fysiken och beräkna det med kraften längs förflyttningen.',
         exercises:'501 a, 502–504, 506 och 510.',
         check:'Hur stort arbete uträttar en kraft på 10 N som verkar parallellt med en förflyttning på 3,0 m?',
-        answer:'<p>W = F<sub>s</sub> Δs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'
+        answer:'<p>W = FₛΔs = 10 N · 3,0 m = 30 Nm = 30 J.</p>'
       },
       {
         text:'Beräkna lägesenergi och förklara hur energi kan överföras och omvandlas.',
