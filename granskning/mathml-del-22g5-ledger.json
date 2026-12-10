@@ -58,6 +58,16 @@
         "before": "${eq(e1,ci+mi+sub(dT,'is'))}${eq(sub(dT,'is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
         "after": "${eq(e1,ci+mi+sub('<mrow>'+dT+'</mrow>','is'))}${eq(sub('<mrow>'+dT+'</mrow>','is'),par(n(0)+minus+par(minus+n(18)))+u('K'),q(18,u('K')))}",
         "reason": "Two invalid three-child MathML msub nodes: group the unchanged ΔT quantity as one base; retain the ice index and complete computation."
+      },
+      {
+        "before": "  const wrapped=content=>`<div class=\"thermal-math\">${content}</div>`;",
+        "after": "  const wrapped=content=>`<div class=\"thermal-math\">${content}</div>`;\n  // Keep the entire equality chain in one focus block; break only at a natural equality.\n  const energyChain=(lhs,formula,calculation,result)=>eq('<mtable columnalign=\"left\" rowspacing=\".25em\"><mtr><mtd><mrow>'+lhs+o('=')+formula+'</mrow></mtd></mtr><mtr><mtd><mrow>'+o('=')+calculation+o('=')+result+'</mrow></mtd></mtr></mtable>');",
+        "reason": "Local two-line presentation of an existing equality chain, same MathML values, one focus block."
+      },
+      {
+        "before": "${eq(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}\n            ${eq(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}\n            ${eq(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}",
+        "after": "${energyChain(e1,ls+m,mul(n('334 000'),n(917))+J,q('306 278 000',J))}\n            ${energyChain(e2,cv+m+dT,mul(n('4 180'),n(917),n(100))+J,q('383 306 000',J))}\n            ${energyChain(e3,la+m,mul(n('2 260 000'),n(917))+J,q('2 072 420 000',J))}",
+        "reason": "Preserve all three energy chains and every term, with natural line breaks after the symbolic equation. No new method or arithmetic."
       }
     ],
     "htmlRepairs": [
