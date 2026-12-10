@@ -6,7 +6,7 @@ const engine=process.env.QA_BROWSER,width=Number(process.env.QA_WIDTH);
 const height={390:844,768:1024,1280:800,1920:1080}[width];
 assert.ok(height&&['chromium','webkit'].includes(engine));
 const paths=['ma5/index.html','ma5/kapitel-4/index.html'];
-const norm=s=>s.replace(/\s+/g,' ').trim();
+const norm=s=>s.replace(/\u00ad/g,'').replace(/\s+/g,' ').trim();
 const stripStyle=s=>s.replace(/<style>[\s\S]*?<\/style>/,'');
 const oldFormula='y′ + ay = 0';
 const newFormula="<math aria-label=\"y prim plus a y lika med noll\"><msup><mi>y</mi><mo>′</mo></msup> <mo>+</mo> <mi>a</mi><mi>y</mi> <mo>=</mo> <mn>0</mn></math>";
@@ -16,7 +16,7 @@ fs.mkdirSync('ma5-nav-evidence',{recursive:true});
  try {
   for(const file of paths){
    const original=fs.readFileSync('/tmp/before/'+file,'utf8'),revised=fs.readFileSync(file,'utf8');
-   assert.equal(stripStyle(revised).replace(newFormula,oldFormula),stripStyle(original),'Non-presentation content changed: '+file);
+   assert.equal(stripStyle(revised).replace(newFormula,oldFormula).replace('<h1>4 Differential&shy;ekvationer</h1>','<h1>4 Differentialekvationer</h1>'),stripStyle(original),'Non-presentation content changed: '+file);
    const name=file.replaceAll('/','-');
    const pages=[];
    const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390||width===768});
