@@ -46,7 +46,14 @@
     "model": "extra-ovning-energi",
     "path": "fy1/kapitel-5/extra-ovning-energi/index.html",
     "script": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
-    "slides": 8
+    "slides": 8,
+    "scriptRepairs": [
+      {
+        "before": "      pendulumModel.querySelector('#pendulum-position').textContent = position;",
+        "after": "      pendulumModel.querySelector('#pendulum-position').innerHTML = degrees === 0 ? 'botten' : '<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>'+Math.abs(degrees)+'</mn><mo>°</mo></mrow></math> '+(degrees<0?'vänster':'höger');",
+        "reason": "Typeset only the dynamic angle, keep original direction words, aria-valuetext and numerical model."
+      }
+    ]
   },
   {
     "model": "extra-vagnens-energi",

@@ -92,7 +92,7 @@
         element.setAttribute(keyY,y);
       }
       const position = degrees === 0 ? 'botten' : `${Math.abs(degrees)}° ${degrees<0?'vänster':'höger'}`;
-      pendulumModel.querySelector('#pendulum-position').textContent = position;
+      pendulumModel.querySelector('#pendulum-position').innerHTML = degrees === 0 ? 'botten' : '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>'+Math.abs(degrees)+'</mn><mo>°</mo></mrow></math> '+(degrees<0?'vänster':'höger');
       angle.setAttribute('aria-valuetext',position);
       const percent = 100*(1-Math.cos(radians))/(1-Math.cos(Math.PI/4));
       for (const [type,value] of [['ep',percent],['ek',100-percent]]) {
