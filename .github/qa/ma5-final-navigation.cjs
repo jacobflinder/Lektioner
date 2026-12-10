@@ -16,7 +16,7 @@ fs.mkdirSync('ma5-nav-evidence',{recursive:true});
  try {
   for(const file of paths){
    const original=fs.readFileSync('/tmp/before/'+file,'utf8'),revised=fs.readFileSync(file,'utf8');
-   assert.equal(stripStyle(revised).replace(newFormula,oldFormula).replace('<h1>4 Differential&shy;ekvationer</h1>','<h1>4 Differentialekvationer</h1>'),stripStyle(original),'Non-presentation content changed: '+file);
+   assert.equal(stripStyle(revised).replace(newFormula,oldFormula).replace('<h1>4 Differential&shy;ekvationer</h1>','<h1>4 Differentialekvationer</h1>').replace('href="kapitel-4/">4 Differential&shy;ekvationer</a>','href="kapitel-4/">4 Differentialekvationer</a>'),stripStyle(original),'Non-presentation content changed: '+file);
    const name=file.replaceAll('/','-');
    const pages=[];
    const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390||width===768});
@@ -29,7 +29,7 @@ fs.mkdirSync('ma5-nav-evidence',{recursive:true});
      const metrics=await page.evaluate(()=>{
       const body=document.body;
       const text=body.textContent.replace(/\s+/g,' ').trim();
-      const links=[...body.querySelectorAll('a')].map(a=>[a.textContent.replace(/\s+/g,' ').trim(),a.getAttribute('href')]);
+      const links=[...body.querySelectorAll('a')].map(a=>[a.textContent.replace(/\u00ad/g,'').replace(/\s+/g,' ').trim(),a.getAttribute('href')]);
       const over=[...body.querySelectorAll('h1,h2,a,small,.check-list span')].flatMap(e=>{const range=document.createRange();range.selectNodeContents(e);return [...range.getClientRects()].filter(r=>r.right>innerWidth+1||r.left< -1).map(r=>({text:e.textContent,right:r.right,left:r.left}));});
       return {text,links,width:document.documentElement.scrollWidth,viewport:innerWidth,over};
      });
