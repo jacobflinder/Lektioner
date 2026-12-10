@@ -70,7 +70,14 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-10 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography; preserve equation tokens."
+      }
+    ]
   },
   {
     "model": "medicinska-metoder",
@@ -101,7 +108,14 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-7 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile typography; preserve equation tokens."
+      }
+    ]
   },
   {
     "model": "straldoser",
@@ -117,7 +131,23 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": true
+    "pilot": true,
+    "dependencyRepairs": {
+      "fy1/kapitel-9/straldoser/dosmodell.html": [
+        {
+          "before": "if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.querySelector('main'));",
+          "after": "if('ResizeObserver' in window){let heightFrame=0;new ResizeObserver(()=>{if(!heightFrame)heightFrame=requestAnimationFrame(()=>{heightFrame=0;reportHeight()})}).observe(document.querySelector('main'));}",
+          "reason": "Schedule height report outside ResizeObserver callback; preserve measurement."
+        }
+      ],
+      "fy1/kapitel-9/straldoser/dosmodell-resize.js": [
+        {
+          "before": "      frame.style.height = `${Math.ceil(height) + 8}px`;",
+          "after": "      const next = `${Math.ceil(height) + 8}px`;\n      if(frame.style.height !== next) frame.style.height = next;",
+          "reason": "Avoid redundant iframe resize writes."
+        }
+      ]
+    }
   },
   {
     "model": "stralning-moter-materia",
