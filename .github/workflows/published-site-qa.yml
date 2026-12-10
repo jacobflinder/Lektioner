@@ -8,6 +8,8 @@ on:
       - "fy1/**"
       - "fy2/**"
       - "mato1c/**"
+      - "ma5/**"
+      - "gemensamt/**"
       - ".github/workflows/published-site-qa.yml"
       - ".github/qa/verify-published.cjs"
   pull_request:

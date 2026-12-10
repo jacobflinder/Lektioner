@@ -2,7 +2,7 @@
  * Match bytes against a pinned commit, then load each actual pupil page.
  * This complements, not replaces, the detailed course browser tests. */
 'use strict';
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
@@ -16,14 +16,28 @@ fs.mkdirSync(OUT, {recursive:true});
 const git = (...args) => execFileSync('git', args, {maxBuffer:64*1024*1024});
 const digest = b => createHash('sha256').update(b).digest('hex');
 const expected = new Map();
+const COURSES=['fy1','fy2','ma4','mato1c','ma5'];
+const FINAL=process.env.QA_FINAL==='1';
+const PHASE=process.env.QA_PHASE||'both';
+const ENGINE=process.env.QA_BROWSER||'chromium';
+const WIDTH=process.env.QA_WIDTH?Number(process.env.QA_WIDTH):0;
+const HEIGHTS={390:844,768:1024,1280:800,1920:1080};
+assert.ok(['both','static','browser'].includes(PHASE),'Invalid QA_PHASE');
+assert.ok(['chromium','webkit'].includes(ENGINE),'Invalid QA_BROWSER');
+assert.ok(WIDTH===0||Object.hasOwn(HEIGHTS,WIDTH),'Invalid QA_WIDTH');
 const files = git('ls-tree','-r','--name-only','-z',SHA).toString().split('\0').filter(Boolean);
 for (const file of files) {
-  if (file !== 'index.html' && (!/^(fy1|fy2|ma4|mato1c)\//.test(file) || !/\.(html|css|js|svg|json|png|jpe?g|webp|gif)$/i.test(file) || file.split('/').includes('qa'))) continue;
+  if (file !== 'index.html' && (!/^(fy1|fy2|ma4|mato1c|ma5|gemensamt)\//.test(file) || !/\.(html|css|js|svg|json|png|jpe?g|webp|gif)$/i.test(file) || file.split('/').includes('qa'))) continue;
   expected.set(file,digest(git('show',SHA+':'+file)));
 }
-const lessons = [...expected.keys()].filter(p=>/^(fy1|fy2|ma4|mato1c)\/[^/]+\/[^/]+\/index\.html$/.test(p));
+const lessons=[...expected.keys()].filter(p=>/^(fy1|fy2|ma4|mato1c|ma5)\/[^/]+\/[^/]+\/index\.html$/.test(p)||p==='ma4/kombinera-metoder/index.html');
 assert.ok(lessons.length>0,'No lesson pages discovered');
-for(const course of ['fy1','fy2','ma4','mato1c']) assert.ok(lessons.some(p=>p.startsWith(course+'/')), 'Missing course '+course);
+for(const course of COURSES) assert.ok(lessons.some(p=>p.startsWith(course+'/')),'Missing course '+course);
+for(const required of ['gemensamt/fokuslage.js','gemensamt/fokuslage.css','ma4/kombinera-metoder/index.html','fy2/kapitel-2/grundton-overtoner-klang/index.html','fy2/kapitel-5/grupparbete/index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])])assert.ok(expected.has(required),'Missing required file '+required);
+const inventory=Object.fromEntries(COURSES.map(c=>[c,lessons.filter(p=>p.startsWith(c+'/'))]));
+const lessonSet=new Set(lessons);
+const pages=FINAL?[...lessons,'index.html',...COURSES.flatMap(c=>[c+'/index.html',c+'/planering/index.html'])]:lessons;
+fs.writeFileSync(path.join(OUT,'inventory.json'),JSON.stringify({commit:SHA,files:[...expected.keys()],courses:inventory,lessons,pages},null,2));
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const urlFor = (file,tag,canonical=false) => {
   const name=canonical ? file.replace(/index\.html$/,'') : file;
@@ -65,8 +79,73 @@ async function verifyStatic(){
   fs.writeFileSync(path.join(OUT,'static.json'),JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,attempt,failures},null,2));
   assert.equal(failures.length,0,'Published bytes do not match pinned revision');
 }
+async function focusSmoke(page){
+  const root=page.locator('html'),handle=page.locator('#pf-handle');
+  await handle.waitFor({state:'visible',timeout:8000});
+  assert.equal(await handle.getAttribute('data-on'),'false','Fresh lesson must start with focus disabled');
+  await handle.click();
+  const toggle=page.locator('#pf-toggle'),range=page.locator('#pf-range');
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false','Fresh focus toggle off');
+  assert.equal(await range.inputValue(),'20','Default focus visibility 20%');
+  await toggle.click();
+  assert.equal(await root.getAttribute('data-pf-enabled'),'true','Focus enabled');
+  const factor=()=>root.evaluate(e=>Number(getComputedStyle(e).getPropertyValue('--pf-factor')));
+  assert.equal(await factor(),.2,'Actual CSS factor');
+  const visibleState=()=>page.evaluate(()=>Array.from(document.querySelectorAll('[data-pf-block]')).filter(e=>{
+    if(!e.getClientRects().length||e.closest('[hidden]')||getComputedStyle(e).visibility==='hidden')return false;
+    for(let a=e.parentElement;a;a=a.parentElement)if(a.matches('details:not([open])')&&!a.querySelector(':scope > summary')?.contains(e))return false;
+    return true;
+  }).map(e=>e.getAttribute('data-pf-active')));
+  const closed=await page.evaluateHandle(()=>[...document.querySelectorAll('details:not([open])')].filter(e=>!e.closest('#pf-ui')));
+  try{
+    await page.locator('#pf-none').click();
+    let states=await visibleState();
+    assert.ok(states.length>0,'No visible focus blocks on the starting view');
+    assert.ok(states.every(s=>s==='false'),'Tone down all visible blocks');
+    await page.locator('#pf-all').click();
+    states=await visibleState();
+    assert.ok(states.length>0&&states.every(s=>s==='true'),'Show all visible blocks');
+    assert.ok(await page.evaluate(nodes=>nodes.every(e=>e.isConnected&&!e.open),closed),'Show all opened/removed a closed solution');
+    for(const n of [5,100]){await range.evaluate((e,value)=>{e.value=String(value);e.dispatchEvent(new Event('input',{bubbles:true}))},n);assert.equal(await factor(),n/100,'Actual adjustable visibility');}
+    await page.locator('#pf-default').click();
+    assert.equal(await range.inputValue(),'20');assert.equal(await factor(),.2);
+    await toggle.click();
+    assert.equal(await root.getAttribute('data-pf-enabled'),null,'Focus disabled again');
+    await page.locator('#pf-close').click();
+  }finally{await closed.dispose();}
+}
+async function crossCourse(browser,viewport){
+  const context=await browser.newContext({viewport,serviceWorkers:'block'}),page=await context.newPage();
+  const visits=[];
+  try{
+    for(const [i,course] of COURSES.entries()){
+      const file=inventory[course][0],r=await page.goto(urlFor(file,SHA,true),{waitUntil:'load',timeout:45000});
+      assert.ok(r&&r.ok(),'Cross-course navigation '+course);
+      const handle=page.locator('#pf-handle'),range=page.locator('#pf-range');
+      await handle.waitFor({state:'visible',timeout:8000});
+      await handle.click();
+      if(i===0){
+        assert.equal(await page.locator('#pf-toggle').getAttribute('aria-pressed'),'false');
+        await page.locator('#pf-toggle').click();
+        await range.evaluate(e=>{e.value='55';e.dispatchEvent(new Event('input',{bubbles:true}))});
+      }
+      assert.equal(await page.locator('#pf-toggle').getAttribute('aria-pressed'),'true',course+' preserves enabled focus');
+      assert.equal(await range.inputValue(),'55',course+' preserves adjustable visibility');
+      assert.equal(await page.locator('html').evaluate(e=>Number(getComputedStyle(e).getPropertyValue('--pf-factor'))),.55);
+      visits.push({course,file,enabled:true,visibility:55});
+      await page.locator('#pf-close').click();
+    }
+    await page.locator('#pf-handle').click();await page.locator('#pf-default').click();await page.locator('#pf-toggle').click();await page.locator('#pf-close').click();
+    const first=inventory[COURSES[0]][0],r=await page.goto(urlFor(first,SHA,true),{waitUntil:'load',timeout:45000});
+    assert.ok(r&&r.ok());
+    await page.locator('#pf-handle').waitFor({state:'visible',timeout:8000});
+    assert.equal(await page.locator('#pf-handle').getAttribute('data-on'),'false','Disabled state persists across courses');
+    await page.locator('#pf-handle').click();assert.equal(await page.locator('#pf-range').inputValue(),'20','Reset visibility persists across courses');
+    fs.writeFileSync(path.join(OUT,'cross-course-'+viewport.width+'.json'),JSON.stringify({commit:SHA,engine:ENGINE,viewport,visits,resetVerified:true},null,2));
+  }finally{await context.close();}
+}
 async function browserCheck(browser,file,viewport){
-  const key=file.replace(/\/index\.html$/,'').replaceAll('/','-')+'-'+viewport.width;
+  const key=file.replace(/\/index\.html$/,'').replaceAll('/','-')+'-'+ENGINE+'-'+viewport.width;
   const context=await browser.newContext({viewport,serviceWorkers:'block'});
   const page=await context.newPage();
   const issues=[],checks=[],resources=new Set();
@@ -87,8 +166,9 @@ async function browserCheck(browser,file,viewport){
     await page.locator('body').waitFor({state:'visible'});
     assert.ok((await page.locator('body').innerText()).trim().length>20,'Empty pupil page');
     await page.screenshot({path:path.join(OUT,key+'-start.png'),animations:'disabled',timeout:10000});
+    if(FINAL&&lessonSet.has(file)){await focusSmoke(page);result.focus='start off, 20%, all/none, 5/100%, reset, hidden details preserved';}
     const jump=page.locator('select#jump');
-    if(await jump.count() && await jump.isVisible()){
+    if(lessonSet.has(file)&&await jump.count() && await jump.isVisible()){
       const options=await jump.locator('option').count();
       assert.ok(options>=2,'Lesson navigation not populated');
       const target=await jump.locator('option').last().getAttribute('value');
@@ -99,16 +179,17 @@ async function browserCheck(browser,file,viewport){
       result.navigation='jump: '+options+' options; last and first opened';
     }else{
       const tabs=page.locator('[role="tab"]:visible');
-      if(await tabs.count()>=2){
+      if(lessonSet.has(file)&&await tabs.count()>=2){
         await tabs.nth(1).click();
         assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','Workshop tab selection failed');
         result.navigation='workshop tab selected';
-      }else result.navigation='no standard jump menu or tab set';
+      }else result.navigation=lessonSet.has(file)?'no standard jump menu or tab set':'course or planning page';
     }
     result.documentWidth=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
     // Course-specific layout assertions remain in the separate detailed QA.
     if(result.documentWidth.scrollWidth>result.documentWidth.viewport+4)result.layoutWarning='Horizontal document overflow: inspect evidence';
     await Promise.all(checks);
+    if(FINAL)assert.ok(!result.layoutWarning,result.layoutWarning);
     assert.ok(resources.has(file),'No verified browser response for pupil page');
     result.resources=[...resources].sort();
   }catch(e){issues.push(String(e.stack||e));}
@@ -117,18 +198,21 @@ async function browserCheck(browser,file,viewport){
 }
 (async()=>{
   console.log('Verifying public HTTPS site at '+BASE+' against commit '+SHA);
-  await verifyStatic();
-  const browser=await chromium.launch({headless:true});
+  if(PHASE!=='browser')await verifyStatic();
+  if(PHASE==='static')return;
+  const browser=await (ENGINE==='webkit'?webkit:chromium).launch({headless:true});
   const results=[];
   try{
-    const cases=lessons.flatMap(file=>[{file,viewport:{width:1280,height:800}},{file,viewport:{width:390,height:844}}]);
+    const viewports=WIDTH?[{width:WIDTH,height:HEIGHTS[WIDTH]}]:[{width:1280,height:800},{width:390,height:844}];
+    const cases=pages.flatMap(file=>viewports.map(viewport=>({file,viewport})));
     await pool(cases,4,async({file,viewport})=>{
       const result=await browserCheck(browser,file,viewport);results.push(result);
       console.log((result.issues.length?'FAIL':'PASS')+' '+file+' @ '+viewport.width+' '+(result.navigation||'')+(result.issues.length?' '+JSON.stringify(result.issues):''));
     });
+    if(FINAL)for(const viewport of viewports)await crossCourse(browser,viewport);
   }finally{await browser.close();}
   const failed=results.filter(r=>r.issues.length);
-  fs.writeFileSync(path.join(OUT,'browser.json'),JSON.stringify({commit:SHA,lessons:lessons.length,checks:results.length,failed:failed.length,results},null,2));
+  fs.writeFileSync(path.join(OUT,'browser.json'),JSON.stringify({commit:SHA,engine:ENGINE,final:FINAL,lessons:lessons.length,pages:pages.length,checks:results.length,failed:failed.length,results},null,2));
   assert.equal(failed.length,0,'Published browser verification failures');
   console.log('PUBLISHED_SITE_PASS '+JSON.stringify({commit:SHA,files:expected.size,lessons:lessons.length,browserChecks:results.length,layoutWarnings:results.filter(r=>r.layoutWarning).length}));
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
