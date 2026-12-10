@@ -44,6 +44,18 @@ p { margin: .55em 0; }
 .intro { max-width: 65ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(.85rem, 2.5vw, 1.7rem); }
 .split > *, .cards > * { min-width: 0; }
+.figure-work {
+  grid-template-columns: minmax(0, min(43%, 21rem)) minmax(0, 1fr);
+  gap: .75rem;
+  justify-content: start;
+}
+.figure-work .formula > math {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: 0;
+}
+.figure-work .disclosure { margin-top: 0; }
+.figure-work .figure-note { margin-top: .35rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .85rem; }
 .panel, .answer, .prompt {
   padding: .8rem .95rem;
@@ -70,6 +82,7 @@ figure { margin: 0; }
   border-radius: .55rem;
 }
 .diagram text, .diagram .svg-math { color: #1b383b; fill: #1b383b; font: 17px system-ui, sans-serif; }
+.diagram [data-figure-given] .svg-math { font-weight: 650; }
 .diagram .track { fill: none; stroke: #476b5d; stroke-width: 3; }
 .diagram .guide { fill: none; stroke: #759285; stroke-width: 2; stroke-dasharray: 6 5; }
 .diagram .object { fill: #205985; stroke: #fff; stroke-width: 2; }
@@ -102,6 +115,12 @@ li + li { margin-top: .4rem; }
 .chapter-list a { font-weight: 700; }
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }
+  .figure-work { grid-template-columns: minmax(0, min(43%, 21rem)) minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .figure-work { grid-template-columns: minmax(0, 1fr); }
+  .figure-work figure { max-width: 26rem; }
+  .figure-work .answer { margin-block-start: .4rem; padding-block: .6rem; }
 }
 @media (max-width: 670px) {
   :root { font-size: 17px; }

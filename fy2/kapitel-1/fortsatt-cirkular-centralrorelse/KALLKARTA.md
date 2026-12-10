@@ -12,3 +12,5 @@ Lektionsvalet följer kursbokens avsnitt om cirkulär centralrörelse. Innehåll
 | Fortsatt arbete i boken och tre förberedelsefilmer | Bokuppgifter 112–122 och de tre gravitationsfilmerna inför nästa lektion. | Bevarat. |
 
 Kraftmoment och hävarm ingår inte. Kulan ur den äldre parkollen används enbart för den cirkelrörelse som hör till detta pass. Utcheckningen är ny och återknyter till lektionsmålen.
+
+Givna värden sitter på pendelfiguren, bilen, karusellen, skivan och bron. Hastighet och acceleration markeras där de är givna med pilar och beloppet intill pilen. Karusellbanan visas rakt uppifrån, med tangentpilen åt höger i Nisses läge och en rätvinkelmarkering mot radien. När pendelns lösning öppnas byts uppgiftsfiguren på samma plats mot den märkta krafttriangeln. Beräkningarna börjar direkt intill respektive figur eller direkt under den på en smal skärm.

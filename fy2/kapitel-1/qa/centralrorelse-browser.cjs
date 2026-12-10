@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-1/';
 const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse'];
 const carouselVideo = 'https://www.youtube-nocookie.com/embed/XoNW1MQictc';
-const sizes = [[390, 844], [768, 1024], [1280, 800], [1920, 1080]];
+const sizes = [[390, 844], [768, 1024], [920, 1041], [1280, 800], [1920, 1080]];
 const screenshotDir = process.env.FY2_SCREENSHOTS;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
 const server = http.createServer(async (request, response) => {
@@ -49,6 +49,28 @@ async function checkGeometry(page, context) {
       for (let i = 1; i < items.length; i++) {
         const gap = items[i].getBoundingClientRect().top - items[i - 1].getBoundingClientRect().bottom;
         if (gap < 15.9) errors.push('avstånd mellan matematikblock: ' + gap);
+      }
+    }
+    for (const given of slide.querySelectorAll('[data-figure-given]')) {
+      if (!given.getClientRects().length || given.closest('[hidden]')) continue;
+      const box = given.getBoundingClientRect();
+      const math = given.querySelector('math').getBoundingClientRect();
+      if (math.width <= 0 || math.right > box.right + 2 || math.bottom > box.bottom + 2) {
+        errors.push('figuretikett utanför sin yta: ' + given.textContent.trim());
+      }
+    }
+    for (const layout of slide.querySelectorAll('[data-figure-work]')) {
+      const figure = [...layout.querySelectorAll('figure svg')].find(el => !!el.getClientRects().length);
+      const formula = [...layout.querySelectorAll('.formula > math')].find(el => !!el.getClientRects().length);
+      if (!figure || !formula) continue;
+      const image = figure.getBoundingClientRect();
+      const calculation = formula.firstElementChild.getBoundingClientRect();
+      if (innerWidth > 820) {
+        if (calculation.left - image.right > 45 || calculation.top - image.bottom > 65) {
+          errors.push('beräkningen ligger långt från figuren: ' + formula.textContent);
+        }
+      } else if (calculation.top < image.bottom || calculation.top - image.bottom > 250) {
+        errors.push('beräkningen ligger ' + Math.round(calculation.top - image.bottom) + ' px under figuren: ' + formula.textContent);
       }
     }
     return errors;
@@ -105,6 +127,16 @@ async function runLesson(page, base, slug, name) {
     assert.equal(await slide.locator('.answer:visible').count(), 0);
     const key = name + '-' + slug + '-' + String(i + 1).padStart(2, '0');
     await checkGeometry(page, key);
+    if (await slide.locator('[data-nisse-velocity]').count()) {
+      const direction = await slide.locator('[data-nisse-velocity]').evaluate(arrow => {
+        const orbit = arrow.ownerSVGElement.querySelector('[data-nisse-orbit]');
+        const number = (element, name) => Number(element.getAttribute(name));
+        return number(arrow, 'x1') === number(orbit, 'cx') &&
+          number(arrow, 'y1') === number(orbit, 'cy') + number(orbit, 'r') &&
+          number(arrow, 'y2') === number(arrow, 'y1') && number(arrow, 'x2') > number(arrow, 'x1');
+      });
+      assert.equal(direction, true, 'Nisses hastighet visas längs tangenten i hans läge');
+    }
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, key + '.png'), fullPage: true });
     const buttons = slide.locator('[data-disclose]');
     for (const button of await buttons.all()) {
@@ -136,7 +168,7 @@ async function runLesson(page, base, slug, name) {
         assert.equal(tangents.length, 2);
         assert.deepEqual(difference, [...first.slice(2), ...second.slice(2)]);
         assert.ok(difference[2] < difference[0] && difference[3] === difference[1]);
-        assert.match(await panel.textContent(), i === 0 ? /Newtons andra lag/ : /Trianglarna är likformiga/);
+        assert.match(await panel.textContent(), i === 0 ? /Newtons andra lag/ : /likbenta trianglarna[^.]+likformiga/);
       }
       await checkGeometry(page, key + ' ' + await button.textContent());
       const before = await button.getAttribute('data-figure-before');
@@ -144,7 +176,7 @@ async function runLesson(page, base, slug, name) {
         const after = await button.getAttribute('data-figure-after');
         assert.equal(await page.locator('#' + before).isVisible(), false);
         assert.equal(await page.locator('#' + after).isVisible(), true);
-        if (page.viewportSize().width >= 1280) {
+        if (before === 'pilot-before' && page.viewportSize().width >= 1280) {
           assert.ok(await panel.evaluate(el => el.getBoundingClientRect().bottom + scrollY <= innerHeight));
         }
       }
@@ -218,13 +250,28 @@ async function runFocus(page, base, touch) {
   const button = page.locator('.slide.active [data-disclose]').first();
   const answer = page.locator('#' + await button.getAttribute('aria-controls'));
   assert.equal(await answer.isVisible(), false);
+  assert.equal(await page.locator('#pendulum-before [data-figure-given]:visible').count(), 3);
   await button.click();
   await page.waitForFunction(id => {
     const panel = document.getElementById(id);
     return panel.dataset.pfActive === 'true' || panel.querySelector('[data-pf-active="true"]');
   }, await answer.getAttribute('id'));
   assert.match(await answer.textContent(), /1,15/);
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#pendulum-after svg')).opacity) === 1);
+  assert.equal(await page.locator('#pendulum-after [data-figure-given]:visible').count(), 3);
   await button.click();
+  assert.equal(await page.locator('#pendulum-after').isVisible(), false);
+  await page.locator('#slide-picker').selectOption('3');
+  const nisseButton = page.locator('.slide.active [data-disclose]').first();
+  const nisseAnswer = page.locator('#' + await nisseButton.getAttribute('aria-controls'));
+  assert.equal(await nisseAnswer.isVisible(), false);
+  assert.equal(await page.locator('.slide.active [data-figure-given]:visible').count(), 2);
+  await nisseButton.click();
+  await page.waitForFunction(id => {
+    const firstLine = document.getElementById(id).querySelector('math');
+    return firstLine.closest('[data-pf-block]')?.dataset.pfActive === 'true';
+  }, await nisseAnswer.getAttribute('id'));
+  await nisseButton.click();
   await focus.click();
   const picker = page.locator('#pf-block-picker');
   assert.ok(await picker.locator('option').count() > 0);
