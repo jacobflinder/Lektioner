@@ -3,7 +3,14 @@
     "model": "arkimedes-princip",
     "path": "fy1/kapitel-6/arkimedes-princip/index.html",
     "script": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
-    "slides": 10
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\">",
+        "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-5 .step math{font-size:.80em!important}}</style>",
+        "reason": "Local mobile math typography, preserve all equation tokens."
+      }
+    ]
   },
   {
     "model": "extra-tryck-och-gaser",
