@@ -131,9 +131,9 @@ async function runLesson(page, base, slug, name) {
       const direction = await slide.locator('[data-nisse-velocity]').evaluate(arrow => {
         const orbit = arrow.ownerSVGElement.querySelector('[data-nisse-orbit]');
         const number = (element, name) => Number(element.getAttribute(name));
-        return number(arrow, 'x1') === number(orbit, 'cx') + number(orbit, 'rx') &&
-          number(arrow, 'y1') === number(orbit, 'cy') &&
-          number(arrow, 'x2') === number(arrow, 'x1') && number(arrow, 'y2') < number(arrow, 'y1');
+        return number(arrow, 'x1') === number(orbit, 'cx') &&
+          number(arrow, 'y1') === number(orbit, 'cy') + number(orbit, 'r') &&
+          number(arrow, 'y2') === number(arrow, 'y1') && number(arrow, 'x2') > number(arrow, 'x1');
       });
       assert.equal(direction, true, 'Nisses hastighet visas längs tangenten i hans läge');
     }
