@@ -14,3 +14,5 @@ Lektionsvalet följer kursbokens avsnitt om cirkulär centralrörelse. Innehåll
 Kraftmoment och hävarm ingår inte. Kulan ur den äldre parkollen används enbart för den cirkelrörelse som hör till detta pass. Utcheckningen är ny och återknyter till lektionsmålen.
 
 Givna värden sitter på pendelfiguren, bilen, karusellen, skivan och bron. Hastighet och acceleration markeras där de är givna med pilar och beloppet intill pilen. Karusellbanan visas rakt uppifrån, med tangentpilen åt höger i Nisses läge och en rätvinkelmarkering mot radien. När lösningen öppnas visas kraftpilarna i uppgiftsfiguren för pendeln och bron. Bron använder samma färgkod för symbolerna i figuren och uträkningen. Klossens formel står före uppgiften med en klickbar härledning. Beräkningarna börjar direkt intill respektive figur eller direkt under den på en smal skärm.
+
+Lektion 2 inleds med en kort återkallning av formlerna från lektion 1. Sambanden och härledningen av centripetalkraften kan visas efter elevens eget försök.

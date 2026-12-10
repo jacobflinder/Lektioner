@@ -86,6 +86,7 @@ figure { margin: 0; }
 .diagram text, .diagram .svg-math { color: #1b383b; fill: #1b383b; font: 17px system-ui, sans-serif; }
 .diagram [data-figure-given] .svg-math { font-weight: 650; }
 .diagram .track { fill: none; stroke: #476b5d; stroke-width: 3; }
+.diagram .right-angle { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .diagram .guide { fill: none; stroke: #759285; stroke-width: 2; stroke-dasharray: 6 5; }
 .diagram .object { fill: #205985; stroke: #fff; stroke-width: 2; }
 .diagram .arrow { stroke-width: 3; stroke-linecap: round; }

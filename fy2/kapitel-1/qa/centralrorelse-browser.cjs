@@ -138,6 +138,18 @@ async function runLesson(page, base, slug, name) {
       assert.equal(direction, true, 'Nisses hastighet visas längs tangenten i hans läge');
     }
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, key + '.png'), fullPage: true });
+    const orthogonalVelocity = page.locator('.slide.active [data-orthogonal-velocity]');
+    if (await orthogonalVelocity.count()) {
+      assert.ok(await orthogonalVelocity.evaluate(velocity => {
+        const diagram = velocity.ownerSVGElement;
+        const acceleration = diagram.querySelector('[data-orthogonal-acceleration]');
+        const coordinates = line => ['x1', 'y1', 'x2', 'y2'].map(key => Number(line.getAttribute(key)));
+        const [x, y, vx, vy] = coordinates(velocity);
+        const [ax, ay, endX, endY] = coordinates(acceleration);
+        return x === ax && y === ay && diagram.querySelector('[data-right-angle]') &&
+          (vx - x) * (endX - x) + (vy - y) * (endY - y) === 0;
+      }));
+    }
     const buttons = slide.locator('[data-disclose]');
     for (const button of await buttons.all()) {
       if (!await button.isVisible()) continue;
@@ -152,6 +164,17 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
       if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
+      const curveResult = panel.locator('[data-curve-result]');
+      if (await curveResult.count()) {
+        assert.ok(await curveResult.evaluate(arrow => {
+          const center = arrow.ownerSVGElement.querySelector('[data-curve-centre]');
+          const number = (element, name) => Number(element.getAttribute(name));
+          return number(arrow, 'x1') < number(arrow, 'x2') &&
+            number(arrow, 'x2') < number(center, 'cx') &&
+            number(arrow, 'y1') === number(arrow, 'y2') &&
+            number(arrow, 'y2') === number(center, 'cy');
+        }));
+      }
       if (await panel.locator('[data-carousel-reason="delta"]').count()) {
         const [first, second, difference] = await panel.locator('[data-carousel-reason]').evaluateAll(lines =>
           lines.map(line => ['x1', 'y1', 'x2', 'y2'].map(name => Number(line.getAttribute(name)))));
@@ -214,6 +237,12 @@ async function runFocus(page, base, touch) {
   if (touch) await firstItem.tap(); else await firstItem.click();
   assert.equal(await firstBlock.getAttribute('data-pf-active'), 'true');
   assert.notEqual(await firstItem.evaluate(el => getComputedStyle(el).webkitTextFillColor), mutedText);
+  const recall = page.locator('#recall-circular-motion');
+  const recallButton = page.locator('[aria-controls="recall-circular-motion"]');
+  assert.equal(await recall.isVisible(), false);
+  await recallButton.click();
+  await page.waitForFunction(() => document.querySelector('#recall-circular-motion math').closest('[data-pf-block]')?.dataset.pfActive === 'true');
+  await recallButton.click();
   await page.locator('.slide.active h1').focus();
   await page.keyboard.press('ArrowRight');
   assert.match(await page.locator('.slide.active h2').textContent(), /^Demo/);
