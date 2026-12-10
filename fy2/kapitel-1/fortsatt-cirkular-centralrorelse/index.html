@@ -31,15 +31,17 @@
 </div>
 <div>
 <figure data-focus-block data-orbit>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula i en cirkelbana med markerat centrum."><defs><marker id="g43-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g43-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g43-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="57"/><circle cx="183" cy="91" r="3" fill="#172f36"/><line class="guide" x1="183" y1="91" x2="229" y2="57" data-radius/><circle class="object" cx="229" cy="57" r="7" data-point/><line class="guide" data-tangent hidden/><line x1="229" y1="57" x2="210" y2="29" class="arrow velocity" marker-end="url(#g43-velocity)" data-vector hidden/>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula i en cirkelbana med markerat centrum."><defs><marker id="g45-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g45-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g45-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="57"/><circle cx="183" cy="91" r="3" fill="#172f36"/><line class="guide" x1="183" y1="91" x2="229" y2="57" data-radius/><circle class="object" cx="229" cy="57" r="7" data-point/><line class="guide" data-tangent hidden/><line x1="229" y1="57" x2="210" y2="29" class="arrow velocity" marker-end="url(#g45-velocity)" data-vector hidden/>
 </svg>
 <figcaption>Flytta kulan innan du släpper den.</figcaption>
-<div class="controls"><label for="orbit-angle">Kulans läge</label><input id="orbit-angle" type="range" min="0" max="359" value="36">
+<div class="controls"><label for="orbit-angle">Läge på banan</label><input id="orbit-angle" type="range" min="0" max="359" value="36">
 <math><mrow><mn data-angle>36</mn><mo>°</mo></mrow></math>
-<button type="button" data-release aria-controls="orbit-result" aria-expanded="false">Släpp kulan</button>
+
+<button type="button" data-release data-object="kulan" aria-controls="orbit-result" aria-expanded="false">Släpp kulan</button>
 </div>
 </figure>
-<p id="orbit-result" data-orbit-status data-focus-reveal hidden>Kulan fortsätter längs tangenten, i den riktning hastigheten hade när den släpptes.</p>
+
+<p id="orbit-result" data-orbit-status data-focus-reveal hidden>Kulan börjar röra sig längs tangenten i det ögonblick den släpps. Modellen visar rörelsen sedd ovanifrån.</p>
 </div>
 </div>
 </section>
@@ -51,7 +53,7 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula i en konisk pendel. Snöret lutar från lodlinjen."><defs><marker id="g44-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g44-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g44-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M136 22H239"/><path class="track" d="M188 22L113 110"/><ellipse class="guide" cx="188" cy="111" rx="75" ry="25"/><path class="guide" d="M188 24V111"/><circle class="object" cx="113" cy="110" r="7" />
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula i en konisk pendel. Snöret lutar från lodlinjen."><defs><marker id="g46-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g46-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g46-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M136 22H239"/><path class="track" d="M188 22L113 110"/><ellipse class="guide" cx="188" cy="111" rx="75" ry="25"/><path class="guide" d="M188 24V111"/><circle class="object" cx="113" cy="110" r="7" />
 </svg>
 <figcaption>Lodlinjen går genom cirkelns centrum.</figcaption>
 </figure>
@@ -70,16 +72,16 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-36" aria-expanded="false" data-hide-label="Dölj lösningen">Visa krafttriangeln och de två metoderna</button>
-<div id="reveal-36" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-38" aria-expanded="false" data-hide-label="Dölj lösningen">Visa krafttriangeln och de två metoderna</button>
+<div id="reveal-38" class="answer" data-focus-reveal hidden>
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Krafttriangel. Snörkraften är hypotenusan. Tyngden är den flyttade lodräta kateten, och resultanten är den horisontella kateten."><defs><marker id="g34-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g34-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g34-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><line x1="240" y1="150" x2="164" y2="42" class="arrow force" marker-end="url(#g34-force)" /><foreignObject x="202" y="77" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Krafttriangel. Snörkraften är hypotenusan. Tyngden är den flyttade lodräta kateten, och resultanten är den horisontella kateten."><defs><marker id="g36-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g36-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g36-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><line x1="240" y1="150" x2="164" y2="42" class="arrow force" marker-end="url(#g36-force)" /><foreignObject x="202" y="77" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">s</mi></msub></mrow></math>
-</div></foreignObject><line x1="164" y1="42" x2="164" y2="150" class="arrow force" marker-end="url(#g34-force)" /><foreignObject x="108" y="70" width="70" height="31">
+</div></foreignObject><line x1="164" y1="42" x2="164" y2="150" class="arrow force" marker-end="url(#g36-force)" /><foreignObject x="108" y="70" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
-</div></foreignObject><line x1="240" y1="150" x2="164" y2="150" class="arrow result" marker-end="url(#g34-result)" /><foreignObject x="194" y="150" width="70" height="31">
+</div></foreignObject><line x1="240" y1="150" x2="164" y2="150" class="arrow result" marker-end="url(#g36-result)" /><foreignObject x="194" y="150" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow></math>
 </div></foreignObject><path class="guide" d="M164 70Q174 69 181 65"/><foreignObject x="180" y="52" width="44" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mn>35</mn><mo>°</mo></mrow></math>
@@ -107,8 +109,8 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-35" aria-expanded="false" data-hide-label="Dölj kontrollen">Visa kontroll med Pythagoras sats</button>
-<div id="reveal-35" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-37" aria-expanded="false" data-hide-label="Dölj kontrollen">Visa kontroll med Pythagoras sats</button>
+<div id="reveal-37" class="answer" data-focus-reveal hidden>
 <p>Triangeln är rätvinklig. Med de avrundade värdena kan sista decimalen skilja sig från trigonometrisvaren.</p>
 <div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msup><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>m</mi><mi>g</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><msub><mi>F</mi><mi mathvariant="normal">s</mi></msub><mrow><mn>2</mn></mrow></msup></mrow></math>
@@ -128,7 +130,7 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Nisse sitter i en bil som accelererar åt höger."><defs><marker id="g45-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g45-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g45-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M53 131H316"/><rect x="112" y="75" width="119" height="47" rx="15" fill="#d3e2da" stroke="#476b5d" stroke-width="2"/><circle cx="136" cy="123" r="9" fill="#476b5d"/><circle cx="204" cy="123" r="9" fill="#476b5d"/><path class="track" d="M155 89V110H181"/><circle class="object" cx="166" cy="84" r="7" /><line x1="230" y1="65" x2="283" y2="65" class="arrow velocity" marker-end="url(#g45-velocity)" /><foreignObject x="285" y="49" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Nisse sitter i en bil som accelererar åt höger."><defs><marker id="g47-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g47-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g47-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M53 131H316"/><rect x="112" y="75" width="119" height="47" rx="15" fill="#d3e2da" stroke="#476b5d" stroke-width="2"/><circle cx="136" cy="123" r="9" fill="#476b5d"/><circle cx="204" cy="123" r="9" fill="#476b5d"/><path class="track" d="M155 89V110H181"/><circle class="object" cx="166" cy="84" r="7" /><line x1="230" y1="65" x2="283" y2="65" class="arrow velocity" marker-end="url(#g47-velocity)" /><foreignObject x="285" y="49" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>a</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -144,8 +146,8 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-46" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
-<div id="reveal-46" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-48" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="reveal-48" class="answer" data-focus-reveal hidden>
 <p>Tyngden och normalkraften från sitsen tar ut varandra. Den horisontella kraften från sätet ger accelerationen framåt.</p>
 <div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>80</mn><mo>·</mo><mn>9,82</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi><mo>≈</mo><mn>786</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi></mrow></math>
@@ -165,7 +167,7 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ett föremål ligger på en horisontell roterande skiva."><defs><marker id="g47-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g47-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g47-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="252" y="89" width="26" height="23" rx="3" fill="#205985"/><path class="guide" d="M183 103H252"/><foreignObject x="215" y="78" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ett föremål ligger på en horisontell roterande skiva."><defs><marker id="g49-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g49-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g49-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="252" y="89" width="26" height="23" rx="3" fill="#205985"/><path class="guide" d="M183 103H252"/><foreignObject x="215" y="78" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -183,8 +185,8 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-48" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
-<div id="reveal-48" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-50" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="reveal-50" class="answer" data-focus-reveal hidden>
 <p>Tyngd och normalkraft tar ut varandra i höjdled. Sätet eller stödet ger den horisontella kraften in mot mitten.</p>
 <div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>80</mn><mo>·</mo><mn>9,82</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi><mo>≈</mo><mn>786</mn><mspace width=".2em"/><mi mathvariant="normal">N</mi></mrow></math>
@@ -208,21 +210,21 @@
 <p>Bilen håller samma fart i alla tre fallen. Försumma friktion och luftmotstånd. Rita av bilarna och gör kraftpilarna så långa att skillnaderna syns.</p>
 <div class="cards">
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen på en plan väg"><defs><marker id="g37-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g37-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g37-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 113 H351"/><rect x="163" y="95" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="103" x2="268" y2="103" class="arrow velocity" marker-end="url(#g37-velocity)" /><foreignObject x="270" y="88" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen på en plan väg"><defs><marker id="g39-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g39-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g39-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 113 H351"/><rect x="163" y="95" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="103" x2="268" y2="103" class="arrow velocity" marker-end="url(#g39-velocity)" /><foreignObject x="270" y="88" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
 </div></foreignObject>
 </svg>
 <figcaption>Bilen på en plan väg</figcaption>
 </figure>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön"><defs><marker id="g38-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g38-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g38-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g38-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön"><defs><marker id="g40-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g40-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g40-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g40-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
 </div></foreignObject>
 </svg>
 <figcaption>Bilen vid toppen av ett krön</figcaption>
 </figure>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen i botten av en svacka"><defs><marker id="g39-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g39-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g39-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 48 Q100 58 147 115 Q182 145 219 115 Q266 58 351 48"/><rect x="163" y="115" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="123" x2="268" y2="123" class="arrow velocity" marker-end="url(#g39-velocity)" /><foreignObject x="270" y="108" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen i botten av en svacka"><defs><marker id="g41-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g41-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g41-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 48 Q100 58 147 115 Q182 145 219 115 Q266 58 351 48"/><rect x="163" y="115" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="123" x2="268" y2="123" class="arrow velocity" marker-end="url(#g41-velocity)" /><foreignObject x="270" y="108" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -231,41 +233,41 @@
 </div>
 <p>Vilka två krafter är lika stora? Vilket håll har resultanten i varje läge?</p>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-49" aria-expanded="false" data-hide-label="Dölj kraftbilderna">Visa de tre kraftbilderna</button>
-<div id="reveal-49" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-51" aria-expanded="false" data-hide-label="Dölj kraftbilderna">Visa de tre kraftbilderna</button>
+<div id="reveal-51" class="answer" data-focus-reveal hidden>
 <div class="cards">
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen på en plan väg. Tyngden och normalkraften tar ut varandra."><defs><marker id="g40-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g40-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g40-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 113 H351"/><rect x="163" y="95" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="103" x2="268" y2="103" class="arrow velocity" marker-end="url(#g40-velocity)" /><foreignObject x="270" y="88" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen på en plan väg. Tyngden och normalkraften tar ut varandra."><defs><marker id="g42-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g42-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g42-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 113 H351"/><rect x="163" y="95" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="103" x2="268" y2="103" class="arrow velocity" marker-end="url(#g42-velocity)" /><foreignObject x="270" y="88" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="103" x2="183" y2="58" class="arrow force" marker-end="url(#g40-force)" /><foreignObject x="190" y="40" width="70" height="31">
+</div></foreignObject><line x1="183" y1="103" x2="183" y2="58" class="arrow force" marker-end="url(#g42-force)" /><foreignObject x="190" y="40" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="103" x2="183" y2="148" class="arrow force" marker-end="url(#g40-force)" /><foreignObject x="190" y="132" width="70" height="31">
+</div></foreignObject><line x1="183" y1="103" x2="183" y2="148" class="arrow force" marker-end="url(#g42-force)" /><foreignObject x="190" y="132" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
 </div></foreignObject>
 </svg>
 <figcaption>Bilen på en plan väg. Tyngden och normalkraften tar ut varandra.</figcaption>
 </figure>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön. Tyngden är större än normalkraften. Resultanten är nedåt."><defs><marker id="g41-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g41-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g41-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g41-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön. Tyngden är större än normalkraften. Resultanten är nedåt."><defs><marker id="g43-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g43-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g43-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g43-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="90" x2="183" y2="62" class="arrow force" marker-end="url(#g41-force)" /><foreignObject x="190" y="44" width="70" height="31">
+</div></foreignObject><line x1="183" y1="90" x2="183" y2="62" class="arrow force" marker-end="url(#g43-force)" /><foreignObject x="190" y="44" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="90" x2="183" y2="145" class="arrow force" marker-end="url(#g41-force)" /><foreignObject x="190" y="129" width="70" height="31">
+</div></foreignObject><line x1="183" y1="90" x2="183" y2="145" class="arrow force" marker-end="url(#g43-force)" /><foreignObject x="190" y="129" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
-</div></foreignObject><line x1="122" y1="90" x2="122" y2="129" class="arrow result" marker-end="url(#g41-result)" /><foreignObject x="57" y="112" width="70" height="31">
+</div></foreignObject><line x1="122" y1="90" x2="122" y2="129" class="arrow result" marker-end="url(#g43-result)" /><foreignObject x="57" y="112" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
 </div></foreignObject>
 </svg>
 <figcaption>Bilen vid toppen av ett krön. Tyngden är större än normalkraften. Resultanten är nedåt.</figcaption>
 </figure>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen i botten av en svacka. Normalkraften är större än tyngden. Resultanten är uppåt."><defs><marker id="g42-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g42-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g42-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 48 Q100 58 147 115 Q182 145 219 115 Q266 58 351 48"/><rect x="163" y="115" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="123" x2="268" y2="123" class="arrow velocity" marker-end="url(#g42-velocity)" /><foreignObject x="270" y="108" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen i botten av en svacka. Normalkraften är större än tyngden. Resultanten är uppåt."><defs><marker id="g44-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g44-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g44-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 48 Q100 58 147 115 Q182 145 219 115 Q266 58 351 48"/><rect x="163" y="115" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="123" x2="268" y2="123" class="arrow velocity" marker-end="url(#g44-velocity)" /><foreignObject x="270" y="108" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="123" x2="183" y2="64" class="arrow force" marker-end="url(#g42-force)" /><foreignObject x="190" y="46" width="70" height="31">
+</div></foreignObject><line x1="183" y1="123" x2="183" y2="64" class="arrow force" marker-end="url(#g44-force)" /><foreignObject x="190" y="46" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
-</div></foreignObject><line x1="183" y1="123" x2="183" y2="151" class="arrow force" marker-end="url(#g42-force)" /><foreignObject x="190" y="135" width="70" height="31">
+</div></foreignObject><line x1="183" y1="123" x2="183" y2="151" class="arrow force" marker-end="url(#g44-force)" /><foreignObject x="190" y="135" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
-</div></foreignObject><line x1="122" y1="123" x2="122" y2="84" class="arrow result" marker-end="url(#g42-result)" /><foreignObject x="57" y="66" width="70" height="31">
+</div></foreignObject><line x1="122" y1="123" x2="122" y2="84" class="arrow result" marker-end="url(#g44-result)" /><foreignObject x="57" y="66" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">res</mi></msub></mrow></math>
 </div></foreignObject>
 </svg>
@@ -276,14 +278,14 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-51" aria-expanded="false" data-hide-label="Dölj jämförelsen">Jämför med toppen inne i en loop</button>
-<div id="reveal-51" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-53" aria-expanded="false" data-hide-label="Dölj jämförelsen">Jämför med toppen inne i en loop</button>
+<div id="reveal-53" class="answer" data-focus-reveal hidden>
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Inne i en lodrät loop. I översta punkten pekar normalkraften och tyngden nedåt, mot mittpunkten."><defs><marker id="g50-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g50-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g50-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="67"/><circle cx="183" cy="91" r="3" fill="#172f36"/><circle class="object" cx="183" cy="24" r="7" /><line x1="177" y1="29" x2="177" y2="73" class="arrow force" marker-end="url(#g50-force)" /><foreignObject x="143" y="43" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Inne i en lodrät loop. I översta punkten pekar normalkraften och tyngden nedåt, mot mittpunkten."><defs><marker id="g52-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g52-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g52-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="183" cy="91" r="67"/><circle cx="183" cy="91" r="3" fill="#172f36"/><circle class="object" cx="183" cy="24" r="7" /><line x1="177" y1="29" x2="177" y2="73" class="arrow force" marker-end="url(#g52-force)" /><foreignObject x="143" y="43" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>N</mi></mrow></math>
-</div></foreignObject><line x1="189" y1="29" x2="189" y2="78" class="arrow force" marker-end="url(#g50-force)" /><foreignObject x="197" y="57" width="70" height="31">
+</div></foreignObject><line x1="189" y1="29" x2="189" y2="78" class="arrow force" marker-end="url(#g52-force)" /><foreignObject x="197" y="57" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -308,7 +310,7 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ett föremål ligger på en horisontell roterande skiva."><defs><marker id="g52-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g52-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g52-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="252" y="89" width="26" height="23" rx="3" fill="#205985"/><path class="guide" d="M183 103H252"/><foreignObject x="215" y="78" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ett föremål ligger på en horisontell roterande skiva."><defs><marker id="g54-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g54-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g54-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><ellipse class="track" cx="183" cy="103" rx="122" ry="48"/><line class="guide" x1="183" y1="38" x2="183" y2="103"/><circle cx="183" cy="103" r="4" fill="#172f36"/><rect x="252" y="89" width="26" height="23" rx="3" fill="#205985"/><path class="guide" d="M183 103H252"/><foreignObject x="215" y="78" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -328,8 +330,8 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-53" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
-<div id="reveal-53" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-55" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="reveal-55" class="answer" data-focus-reveal hidden>
 <p>Friktionen ger den radiella kraftresultanten. Normalkraften och tyngden balanserar varandra.</p>
 <div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">fr</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>
@@ -357,7 +359,7 @@
 <div class="split">
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön"><defs><marker id="g54-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g54-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g54-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g54-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bilen vid toppen av ett krön"><defs><marker id="g56-velocity" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker><marker id="g56-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker><marker id="g56-result" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#b04720" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M15 152 Q102 145 155 108 Q183 90 211 108 Q264 145 351 152"/><rect x="163" y="82" width="40" height="15" rx="4" fill="#205985"/><line x1="210" y1="90" x2="268" y2="90" class="arrow velocity" marker-end="url(#g56-velocity)" /><foreignObject x="270" y="75" width="70" height="31">
 <div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math>
 </div></foreignObject>
 </svg>
@@ -375,8 +377,8 @@
 </div>
 </div>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-55" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
-<div id="reveal-55" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-57" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="reveal-57" class="answer" data-focus-reveal hidden>
 <p>Välj inåt, nedåt, som positiv riktning. Normalkraften är uppåtriktad på krönet.</p>
 <div class="equations">
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>
@@ -410,8 +412,8 @@
 <li>Behöver en kloss längre ut på samma roterande skiva större eller mindre friktion för att hålla sig kvar? Motivera.</li>
 </ol>
 <div class="disclosure">
-<button type="button" data-disclose aria-controls="reveal-56" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
-<div id="reveal-56" class="answer" data-focus-reveal hidden>
+<button type="button" data-disclose aria-controls="reveal-58" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="reveal-58" class="answer" data-focus-reveal hidden>
 <ul>
 <li>Föremålet fortsätter momentant längs tangenten.</li>
 <li>Normalkraften är större. Kraftresultanten ska vara uppåt.</li>

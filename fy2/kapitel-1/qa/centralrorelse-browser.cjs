@@ -56,6 +56,39 @@ async function checkGeometry(page, context) {
   assert.deepEqual(faults, [], context);
 }
 
+async function checkCarousel(page, panel) {
+  const play = panel.locator('[data-play-orbit]');
+  const angle = panel.locator('#orbit-angle');
+  const showVectors = panel.locator('[data-show-vectors]');
+  const vectors = panel.locator('[data-before-release]');
+  const release = panel.locator('[data-release]');
+  const initialAngle = await angle.inputValue();
+  await play.click();
+  await page.waitForFunction(value => document.querySelector('#orbit-angle').value !== value, initialAngle);
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+  await angle.fill('0');
+  assert.equal(await vectors.getAttribute('hidden'), '');
+  await showVectors.click();
+  assert.equal(await vectors.getAttribute('hidden'), null);
+  const directions = await vectors.evaluate(group => {
+    const [velocity, acceleration] = group.querySelectorAll('line');
+    return {
+      tangent: Number(velocity.getAttribute('x2')) === Number(velocity.getAttribute('x1')),
+      inward: Number(acceleration.getAttribute('x2')) < Number(acceleration.getAttribute('x1')) &&
+        Number(acceleration.getAttribute('y2')) === Number(acceleration.getAttribute('y1')),
+    };
+  });
+  assert.deepEqual(directions, { tangent: true, inward: true });
+  await release.click();
+  assert.equal(await vectors.getAttribute('hidden'), '');
+  assert.equal(await panel.locator('[data-tangent]').getAttribute('hidden'), null);
+  assert.equal(await panel.locator('[data-orbit-status]').isVisible(), true);
+  await release.click();
+  assert.equal(await panel.locator('[data-tangent]').getAttribute('hidden'), '');
+  await showVectors.click();
+}
+
 async function runLesson(page, base, slug, name) {
   const errors = [];
   const handleError = error => errors.push(error.message);
@@ -86,6 +119,7 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
+      if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
       await checkGeometry(page, key + ' ' + await button.textContent());
       const before = await button.getAttribute('data-figure-before');
       if (before) {
