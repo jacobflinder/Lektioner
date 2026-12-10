@@ -294,7 +294,7 @@ async function runFocus(page, base, touch) {
   assert.equal(await derivation.isVisible(), false);
   assert.match(await page.locator('.slide.active > .formula').textContent(), /Ffr=Fc=4/);
   await page.locator('[aria-controls="disc-derivation"]').click();
-  await page.waitForFunction(() => document.querySelector('#disc-derivation .formula').dataset.pfActive === 'true');
+  await page.waitForFunction(() => document.querySelector('#disc-derivation math').closest('[data-pf-block]')?.dataset.pfActive === 'true');
   await page.locator('[aria-controls="disc-derivation"]').click();
   await page.locator('#slide-picker').selectOption('7');
   assert.equal(await page.locator('#bridge-forces').isVisible(), false);
