@@ -1,0 +1,108 @@
+[
+  {
+    "model": "extra-ovning-kraftkapitlet",
+    "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html",
+    "script": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+    "slides": 8
+  },
+  {
+    "model": "extra-ovning-newtons-lagar",
+    "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html",
+    "script": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+    "slides": 8
+  },
+  {
+    "model": "friktion",
+    "path": "fy1/kapitel-4/friktion/index.html",
+    "script": "fy1/kapitel-4/friktion/friktion.js",
+    "slides": 9
+  },
+  {
+    "model": "hookes-lag-och-gravitationslagen",
+    "path": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html",
+    "script": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/hookes-lag-och-gravitationslagen.js",
+    "slides": 9
+  },
+  {
+    "model": "kraftmoment-och-tyngdpunkt",
+    "path": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html",
+    "script": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/kraftmoment-och-tyngdpunkt.js",
+    "slides": 8
+  },
+  {
+    "model": "lutande-plan",
+    "path": "fy1/kapitel-4/lutande-plan/index.html",
+    "script": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
+    "slides": 8
+  },
+  {
+    "model": "newtons-andra-lag",
+    "path": "fy1/kapitel-4/newtons-andra-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js",
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "  <link rel=\"stylesheet\" href=\"../../kapitel-2/lektion.css\">",
+        "after": "  <link rel=\"stylesheet\" href=\"../../kapitel-2/lektion.css\">\n  <style>@media(max-width:480px){#crate-model,#crate-model output,#crate-model select,#crate-model button{min-width:0;max-width:100%;box-sizing:border-box}#crate-model select{width:100%;font-size:.78rem;text-overflow:ellipsis}#crate-model select + *{min-width:0;max-width:100%;overflow-wrap:anywhere}#crate-model button{white-space:normal;overflow-wrap:anywhere}#crate-model .crate-result-line{display:block;font-size:.90em;margin:.2rem 0}}</style>",
+        "reason": "WebKit 390 slide 4 loaded-case output causes document width 396; constrain local controls and give the two original formula lines room on narrow screens. WebKit loaded case still had 6px document overflow; selected native option is now narrower, full original selected math remains in existing readout."
+      }
+    ],
+    "scriptRepairs": [
+      {
+        "before": "result.innerHTML = shown ? `${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}. ${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.` : '';",
+        "after": "result.innerHTML = shown ? `<span class=\"crate-result-line\">${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}.</span> <span class=\"crate-result-line\">${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.</span>` : '';",
+        "reason": "Wrap existing result and acceleration in distinct typographic spans; preserve both expressions, punctuation, calculations and visibility logic."
+      }
+    ]
+  },
+  {
+    "model": "newtons-forsta-lag",
+    "path": "fy1/kapitel-4/newtons-forsta-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-forsta-lag/newtons-forsta-lag.js",
+    "slides": 10,
+    "htmlRepairs": [
+      {
+        "before": "  <link rel=\"stylesheet\" href=\"../../kapitel-2/lektion.css\">",
+        "after": "  <link rel=\"stylesheet\" href=\"../../kapitel-2/lektion.css\">\n  <style>@media(max-width:480px){.chapter-math-long{font-size:.84em}}</style>",
+        "reason": "WebKit 390 slide 5: complete unchanged 40+90=130 N chain exceeds viewport; local responsive type size only."
+      }
+    ],
+    "scriptRepairs": [
+      {
+        "before": "${eq(res, F1 + plus + F2, q(40, N) + plus + q(90, N), q(130, N))}",
+        "after": "${eq(res, F1 + plus + F2, q(40, N) + plus + q(90, N), q(130, N)).replace('class=\"chapter-math\"','class=\"chapter-math chapter-math-long\"')}",
+        "reason": "Mark only the overflowing line; no MathML tokens, values or ordering changed."
+      }
+    ]
+  },
+  {
+    "model": "newtons-tredje-lag",
+    "path": "fy1/kapitel-4/newtons-tredje-lag/index.html",
+    "script": "fy1/kapitel-4/newtons-tredje-lag/newtons-tredje-lag.js",
+    "slides": 9
+  },
+  {
+    "model": "olika-krafter",
+    "path": "fy1/kapitel-4/olika-krafter/index.html",
+    "script": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+    "slides": 9
+  },
+  {
+    "model": "phet-newtons-andra-lag",
+    "path": "fy1/kapitel-4/phet-newtons-andra-lag/index.html",
+    "script": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+    "slides": 8
+  },
+  {
+    "model": "tyngdkraft-och-normalkraft",
+    "path": "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html",
+    "script": "fy1/kapitel-4/tyngdkraft-och-normalkraft/tyngdkraft-och-normalkraft.js",
+    "slides": 9
+  },
+  {
+    "model": "vagn-och-vikt",
+    "path": "fy1/kapitel-4/vagn-och-vikt/index.html",
+    "script": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+    "slides": 8
+  }
+]

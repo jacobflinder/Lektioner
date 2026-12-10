@@ -102,7 +102,7 @@
       group.toggleAttribute('hidden',!shown);
       model.querySelector('#crate-a-arrow').setAttribute('d',accel===0?'':'M214 207H'+tip+' m-7-4 7 4-7 4');
       window.Fy1Force.setLabel(model.querySelector('#crate-a-text'),'a = '+decimal(accel)+' m/s²');
-      result.innerHTML = shown ? `${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}. ${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.` : '';
+      result.innerHTML = shown ? `<span class="crate-result-line">${inline(res+o('=')+n(current.push)+minus+n(current.friction)+o('=')+q(net,N))}.</span> <span class="crate-result-line">${inline(a+o('=')+f(q(net,N),q(current.mass,kg))+o('≈')+q(decimal(net/current.mass),acceleration))}.</span>` : '';
       button.textContent = shown ? 'Dölj resultant och acceleration' : 'Visa resultant och acceleration';
       button.setAttribute('aria-expanded', shown);
     }

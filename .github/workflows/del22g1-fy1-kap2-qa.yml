@@ -1,7 +1,7 @@
 name: Del 22G1 – Fy1 kapitel 2
 on:
   push:
-    branches: [main, qa/del22g1-fy1-kapitel-2]
+    branches: [main, qa/del22g1-fy1-kapitel-2, qa/del22g-godkand-publicering]
     paths:
       - 'fy1/kapitel-2/**'
       - 'gemensamt/fokuslage.*'

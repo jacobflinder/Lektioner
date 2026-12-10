@@ -146,7 +146,7 @@
         body: `<p>Vid vektoraddition flyttar du en kopia av en pil utan att vrida den. Lägg svansen vid den första pilens spets eller använd parallellogrammens diagonal. Två krafter åt samma håll kan adderas direkt. Vid rät vinkel kan du använda Pythagoras.</p>
           ${question('Rita resultanten till 40 N och 90 N åt höger. Vad skulle ändras om 40 N i stället var riktad åt vänster?')}`,
         side: addFigure,
-        steps: [`${eq(res, F1 + plus + F2, q(40, N) + plus + q(90, N), q(130, N))}
+        steps: [`${eq(res, F1 + plus + F2, q(40, N) + plus + q(90, N), q(130, N)).replace('class="chapter-math"','class="chapter-math chapter-math-long"')}
           <p>Resultanten är 130 N åt höger. I det andra fallet blir den 90 − 40 = 50 N åt höger.</p>`]
       },
       {

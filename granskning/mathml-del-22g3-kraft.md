@@ -1,0 +1,5 @@
+# 22G3 – Fy1 Kraft
+
+Baslinje f6c60a10a90cd2ef244002494c994ea1d5b91a10. Tretton lektioner, 113 bilder enligt ordinarie kapiteltester. Faktiska modeller i samtliga 13 lektionskällor inventerade: två pulkor, rörelsefall, friktion, Hooke/gravitation, moment, lutande plan, låda och boll, Newton 1/3, fjäderlabb, PhET, stödyta, vagn/vikt. Gemensam Fy1Force/Fy1Motion/Fy1Chapter2/app.js-motor. Opt-in adapter för befintliga chapter-model, med separat stabil output och SVG, explicit öppning via ursprunglig knapp (inklusive bollmodell utan output). Inga ändrade lektionskällor eller beräkningsfunktioner. Beroende av 22G2. Exakt källreplay, båda lägen, alla steg och modeller, historisk MathML, visuell kontroll och live återstår. Ej publiceringsklar.
+
+Ny specialmatris: samtliga 113 bilder i båda lägena, ursprungliga steg, lärarnotiser, quiz och befintliga chapter-model, inklusive modeller utan output (aria-expanded). Alla selectalternativ, reglagens min/max/standard, dölj och återöppna med direkt fokus. Exakt källreplay och visuell jämförelse mot tidigare revision, native MathML och overflow. Åtta miljöer och live. Inga nya godkända testresultat ännu.
