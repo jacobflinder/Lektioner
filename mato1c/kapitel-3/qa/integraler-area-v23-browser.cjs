@@ -36,8 +36,8 @@ try{
    const bad=await page.locator('.slide.active .formula').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).fontSize.replace('px','')<17).map(e=>e.textContent.slice(0,30)));
    yes(bad.length===0,label+' math minimum visual font size '+n+': '+bad.join(';'));
   }
-  await go(1);yes(!await page.locator('#start-answer').isVisible(),label+' opening not leaked');yes(!await page.locator('#goals').isVisible(),label+' goals follow the starter');await shot(label+'-start');
-  await page.locator('[data-reveal="start-answer"]').click();yes(await page.locator('#start-answer math').count()===2,label+' opening equations semantic');yes(await page.locator('#goals ol.numbered > li').count()===3&&await page.locator('#goals').isVisible(),label+' three goals appear after start');await shot(label+'-three-goals');await go(2);await go(1);yes(!await page.locator('#start-answer').isVisible(),label+' opening reset');
+  await go(1);yes(!await page.locator('#start-answer').isVisible(),label+' opening not leaked');yes(await page.locator('[data-lesson-goals]').isVisible(),label+' goals visible before revealing the starter');await shot(label+'-start');
+  await page.locator('[data-reveal="start-answer"]').click();yes(await page.locator('#start-answer math').count()===2,label+' opening equations semantic');yes(await page.locator('[data-lesson-goals] > li').count()===3&&await page.locator('[data-lesson-goals]').isVisible(),label+' three goals remain visible after start');await shot(label+'-three-goals');await go(2);await go(1);yes(!await page.locator('#start-answer').isVisible(),label+' opening reset');
   await go(3);yes(!await page.locator('#notation-answer').isVisible(),label+' numeric integral not shown before pupils write it');await shot(label+'-notation');
   yes(await page.locator('#notation svg[aria-label*="krökt graf"]').count()===1,label+' general curved region from original');
   await page.locator('[data-reveal="notation-answer"]').click();yes(await page.locator('#notation-answer').isVisible(),label+' notation reveals pupil-written integral');
