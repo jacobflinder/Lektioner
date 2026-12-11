@@ -9,6 +9,12 @@
   <script defer src="../gemensamt/lektion.js"></script>
   <script defer src="../../../gemensamt/fokuslage.js"></script>
   <script defer src="fallmodell.js"></script>
+  <style>
+    .vertical-throw .diagram { max-height: none; }
+    @media (min-width: 821px) {
+      .vertical-throw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
 <header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 5</span></header>
@@ -34,7 +40,7 @@
 </section>
 <section class="slide" hidden>
 <h2 tabindex="-1">Vertikalt kast och fritt fall</h2>
-<p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work" data-figure-work>
+<p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work vertical-throw" data-figure-work>
 <div>
 <figure data-focus-block>
 <svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Tre ögonblick av samma lodräta kast. Bollen är på samma höjd på uppvägen som på nedvägen. I den mellersta bilden är den i högsta punkten.">
@@ -42,7 +48,9 @@
     <marker id="vertical-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker>
     <marker id="vertical-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker>
   </defs>
-  <path data-label-obstacle d="M122 16V168 M256 16V168" fill="none" stroke="#bfd3cb"/>
+  <rect x="4" y="6" width="115" height="170" rx="8" fill="#fafcf9"/>
+  <rect x="126" y="6" width="126" height="170" rx="8" fill="#fafcf9"/>
+  <rect x="259" y="6" width="103" height="170" rx="8" fill="#fafcf9"/>
   <g data-vertical-moment="up">
     <line data-label-obstacle class="guide" x1="45" y1="31" x2="45" y2="149"/>
     <circle class="object" cx="45" cy="99" r="6"/>
