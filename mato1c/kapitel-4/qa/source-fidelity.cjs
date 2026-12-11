@@ -19,7 +19,7 @@ for (const lesson of lessons) {
   check(slides.length === lesson.count, `${lesson.id}: ${lesson.count} bilder`);
   const newGoals=html.match(/<ol\b[^>]*data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/);
   if(newGoals){
-    const end=html.match(/aria-labelledby="goals-and-exercises"[\s\S]*?<ol\b[^>]*>([\s\S]*?)<\/ol>/);
+    const end=html.match(/<div\b[^>]*aria-labelledby="goals-and-exercises"[^>]*>[\s\S]*?<ol\b[^>]*>([\s\S]*?)<\/ol>/);
     const goals=[...newGoals[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1].trim());
     const endGoals=end?[...end[1].matchAll(/<li>([\s\S]*?)<small data-goal-exercise>([\s\S]*?)<\/small><\/li>/g)]:[];
     check(goals.length===3&&goals.every(g=>g.length>0), `${lesson.id}: tre synliga mål`);
