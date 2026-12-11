@@ -53,7 +53,7 @@ async function checkGeometry(page, context) {
         if (gap < 15.9) errors.push('avstånd mellan matematikblock: ' + gap);
       }
     }
-    for (const given of slide.querySelectorAll('[data-figure-given]')) {
+    for (const given of slide.querySelectorAll('[data-figure-given], #vertical-vectors foreignObject')) {
       if (!given.getClientRects().length || given.closest('[hidden]')) continue;
       const box = given.getBoundingClientRect();
       const math = given.querySelector('math').getBoundingClientRect();
@@ -201,6 +201,35 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
+      if (await panel.getAttribute('id') === 'vertical-answer') {
+        const diagram = slide.locator('svg.diagram');
+        const vectors = diagram.locator('#vertical-vectors');
+        assert.equal(await vectors.isVisible(), true);
+        const snapshots = await diagram.locator('[data-vertical-moment]').evaluateAll(balls => balls.map(ball => {
+          const vector = ball.ownerSVGElement.querySelector('[data-vertical-vector="' + ball.dataset.verticalMoment + '"]');
+          const n = (element, attribute) => Number(element.getAttribute(attribute));
+          const x = n(ball, 'cx');
+          const y = n(ball, 'cy');
+          return {
+            x,
+            y,
+            vertical: n(vector, 'x1') === x && n(vector, 'x2') === x,
+            startsAtBall: n(vector, 'y1') === y,
+            change: n(vector, 'y2') - y,
+            acceleration: vector.classList.contains('result'),
+          };
+        }));
+        assert.deepEqual(snapshots, [
+          {x: 162, y: 102, vertical: true, startsAtBall: true, change: -40, acceleration: false},
+          {x: 183, y: 31, vertical: true, startsAtBall: true, change: 45, acceleration: true},
+          {x: 204, y: 102, vertical: true, startsAtBall: true, change: 40, acceleration: false},
+        ]);
+        const path = diagram.locator('[data-vertical-path]');
+        assert.equal(await path.count(), 1);
+        assert.equal(await path.getAttribute('x1'), '183');
+        assert.equal(await path.getAttribute('x2'), '183');
+        assert.match(await vectors.textContent(), /vy=0/);
+      }
       if (await panel.getAttribute('id') === 'flight-directions') {
         const vectors = slide.locator('#flight-vectors');
         assert.equal(await vectors.isVisible(), true);

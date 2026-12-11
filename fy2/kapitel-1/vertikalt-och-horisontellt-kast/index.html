@@ -37,10 +37,29 @@
 <p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work" data-figure-work>
 <div>
 <figure data-focus-block>
-<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Vertikalt kast i tre lägen. Uppåt är positiv riktning. Maxhöjden är ovanför startpunkten.">
-<defs><marker id="vertical-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#46655d" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="vertical-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="vertical-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M50 152V36" marker-end="url(#vertical-axis)"/><path class="guide" d="M104 141V56H266V141"/><circle class="object" cx="104" cy="141" r="6"/><circle class="object" cx="186" cy="56" r="6"/><circle class="object" cx="266" cy="141" r="6"/><foreignObject x="32" y="16" width="30" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>y</mi></mrow></math></div></foreignObject><g id="vertical-vectors" data-force-overlay hidden><line class="arrow velocity" x1="104" y1="141" x2="104" y2="102" marker-end="url(#vertical-v)"/><line class="arrow velocity" x1="266" y1="141" x2="266" y2="170" marker-end="url(#vertical-v)"/><line class="arrow result" x1="186" y1="56" x2="186" y2="106" marker-end="url(#vertical-g)"/><foreignObject x="203" y="12" width="78" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div></foreignObject><foreignObject x="194" y="71" width="68" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div></foreignObject></g>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Tre ögonblick av samma lodräta kast. Bollen är på samma höjd på uppvägen som på nedvägen. I den mellersta bilden är den i högsta punkten.">
+  <defs>
+    <marker id="vertical-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker>
+    <marker id="vertical-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker>
+  </defs>
+  <line data-vertical-path data-label-obstacle class="guide" x1="183" y1="31" x2="183" y2="151"/>
+  <circle data-vertical-moment="up" class="object" cx="162" cy="102" r="6"/>
+  <circle data-vertical-moment="top" class="object" cx="183" cy="31" r="6"/>
+  <circle data-vertical-moment="down" class="object" cx="204" cy="102" r="6"/>
+  <text x="202" y="24">Högst upp</text>
+  <text x="152" y="165" text-anchor="end">På väg upp</text>
+  <text x="214" y="165">På väg ned</text>
+  <g id="vertical-vectors" data-force-overlay hidden>
+    <line data-label-obstacle class="arrow velocity" data-vertical-vector="up" x1="162" y1="102" x2="162" y2="62" marker-end="url(#vertical-v)"/>
+    <line data-label-obstacle class="arrow result" data-vertical-vector="top" x1="183" y1="31" x2="183" y2="76" marker-end="url(#vertical-g)"/>
+    <line data-label-obstacle class="arrow velocity" data-vertical-vector="down" x1="204" y1="102" x2="204" y2="142" marker-end="url(#vertical-v)"/>
+    <foreignObject x="94" y="65" width="64" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math></div></foreignObject>
+    <foreignObject x="202" y="25" width="75" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div></foreignObject>
+    <foreignObject x="202" y="53" width="80" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div></foreignObject>
+    <foreignObject x="217" y="108" width="73" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></math></div></foreignObject>
+  </g>
 </svg>
-<figcaption>Lägena är förskjutna i sidled i skissen. Hela kastet går lodrätt.</figcaption>
+<figcaption>Bollen går rakt upp och ned längs den streckade linjen. De två lägre lägena visas bredvid varandra på samma höjd så att pilarna får plats. Uppåt är positiv riktning.</figcaption>
 </figure>
 </div>
 <div>
@@ -51,7 +70,7 @@
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>−</mo><mi>g</mi><mi>t</mi></mrow></math></div>
 <div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
-</div><p>På väg upp är hastigheten positiv. I vändläget är hastigheten noll och accelerationen fortfarande nedåt. Vid fritt fall från vila är begynnelsehastigheten noll.</p>
+</div><p>De blå pilarna visar hastigheten på samma höjd på uppvägen och på nedvägen. Farten är då lika stor om vi bortser från luftmotstånd. I högsta punkten är hastigheten noll. Den röda pilen visar accelerationen, som pekar nedåt under hela kastet. Vid fritt fall från vila är begynnelsehastigheten noll.</p>
 </div>
 </div>
 </div>
