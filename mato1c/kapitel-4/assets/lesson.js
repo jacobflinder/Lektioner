@@ -42,7 +42,7 @@ document.querySelectorAll('[data-reveal]').forEach(button=>{
  const target=document.getElementById(button.dataset.reveal);if(!target)throw Error(`Saknar återkoppling ${button.dataset.reveal}`);
  const original=button.textContent;button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',target.id);
  button.addEventListener('click',()=>{
-  const on=target.classList.toggle('on');button.textContent=on?'Dölj återkoppling':original;
+  const on=target.classList.toggle('on');if(target.hasAttribute('data-start-recall'))target.hidden=!on;button.textContent=on?'Dölj återkoppling':original;
   button.setAttribute('aria-expanded',String(on));
   button.closest('.slide').querySelectorAll('[data-reveal-label]').forEach(label=>{
    if(label.dataset.revealLabel===target.id)label.textContent=on?label.dataset.after:label.dataset.before;
@@ -57,6 +57,12 @@ document.querySelectorAll('[data-table-reveal]').forEach(button=>{
   button.textContent=on?'Dölj tabellen':'Visa den färdiga tabellen';
  });
 });
+document.querySelectorAll('[data-open-proof]').forEach(button=>button.addEventListener('click',()=>{
+ const target=document.getElementById(button.dataset.openProof);
+ if(!target)return;
+ go(slides.indexOf(target.closest('.slide')));
+ if(!target.classList.contains('on'))target.closest('.slide').querySelector('[data-reveal="'+target.id+'"]')?.click();
+}));
 const ns='http://www.w3.org/2000/svg';
 function add(parent,name,attributes={},content){
  const el=document.createElementNS(ns,name);
@@ -64,7 +70,7 @@ function add(parent,name,attributes={},content){
  if(content!==undefined)el.textContent=content;
  parent.append(el);return el;
 }
-function drawCircle(svg,angles,{symmetry=false,projectSine=false}={}){
+function drawCircle(svg,angles,{symmetry=false,projectSine=false,projectBoth=false}={}){
  svg.replaceChildren();svg.setAttribute('viewBox','0 0 540 440');
  const cx=268,cy=219,r=163;
  const xy=(deg)=>{const rad=deg*Math.PI/180;return [cx+r*Math.cos(rad),cy-r*Math.sin(rad)]};
@@ -83,6 +89,15 @@ function drawCircle(svg,angles,{symmetry=false,projectSine=false}={}){
   add(svg,'line',{x1:cx,y1:cy,x2:px,y2:py,stroke:color,'stroke-width':3.6});
   add(svg,'line',{x1:px,y1:py,x2:px,y2:cy,stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 6'});
   add(svg,'line',{x1:cx,y1:cy,x2:px,y2:cy,stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 6'});
+  if(!projectSine){
+   add(svg,'line',{x1:cx,y1:py,x2:px,y2:py,stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 6'});
+  }
+  if(projectBoth){
+   add(svg,'line',{'data-role':'cosine-segment',x1:cx,y1:cy,x2:px,y2:cy,stroke:'#126c9a','stroke-width':4.2,'stroke-linecap':'round'});
+   add(svg,'line',{'data-role':'sine-segment',x1:cx,y1:cy,x2:cx,y2:py,stroke:'#bf782c','stroke-width':4.2,'stroke-linecap':'round'});
+   const rv=((angle%360)+360)%360,rr=39;
+   if(rv>0.001&&rv<359.999)add(svg,'path',{d:`M ${cx+rr} ${cy} A ${rr} ${rr} 0 ${rv>180?1:0} 0 ${cx+rr*Math.cos(rv*Math.PI/180)} ${cy-rr*Math.sin(rv*Math.PI/180)}`,fill:'none',stroke:'#60758a','stroke-width':2});
+  }
   if(projectSine){
    // Den vågräta projektionen visar vilken y-koordinat (= sinus) punkten har.
    add(svg,'line',{'data-role':'sine-guide',x1:cx,y1:py,x2:px,y2:py,stroke:color,'stroke-width':1.8,'stroke-dasharray':'5 6'});
@@ -130,8 +145,13 @@ document.querySelectorAll('[data-circle-demo]').forEach(root=>{
  const choose=(angle)=>{
   const v=Number(angle);if(range)range.value=String(v);
   const rad=v*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
-  drawCircle(svg,[v]);if(readout)readout.textContent=`${v}°`;
-  if(coord)coord.textContent=`P ≈ (${cos.toFixed(2).replace('.',',')}; ${sin.toFixed(2).replace('.',',')})`;
+  drawCircle(svg,[v],{projectBoth:true});if(readout)readout.textContent=`${v}°`;
+  if(coord){
+   const fmt=x=>(Math.abs(x)<0.0000001?0:x).toFixed(2).replace('.',',');
+   coord.textContent=`P ≈ (${fmt(cos)}; ${fmt(sin)})`;
+   const values=root.querySelector('[data-projection-values]');
+   if(values){values.querySelector('[data-cos-readout]').textContent=fmt(cos);values.querySelector('[data-sin-readout]').textContent=fmt(sin)}
+  }
   root.querySelectorAll('[data-angle]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.angle)===v)));
  };
  if(range)range.addEventListener('input',()=>choose(range.value));
