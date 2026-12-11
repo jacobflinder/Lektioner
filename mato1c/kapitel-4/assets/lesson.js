@@ -95,8 +95,8 @@ function drawCircle(svg,angles,{symmetry=false,projectSine=false,projectBoth=fal
   if(projectBoth){
    add(svg,'line',{'data-role':'cosine-segment',x1:cx,y1:cy,x2:px,y2:cy,stroke:'#126c9a','stroke-width':4.2,'stroke-linecap':'round'});
    add(svg,'line',{'data-role':'sine-segment',x1:cx,y1:cy,x2:cx,y2:py,stroke:'#bf782c','stroke-width':4.2,'stroke-linecap':'round'});
-   const rv=((angle%360)+360)%360,rr=39;
-   if(rv>0.001&&rv<359.999)add(svg,'path',{d:`M ${cx+rr} ${cy} A ${rr} ${rr} 0 ${rv>180?1:0} 0 ${cx+rr*Math.cos(rv*Math.PI/180)} ${cy-rr*Math.sin(rv*Math.PI/180)}`,fill:'none',stroke:'#60758a','stroke-width':2});
+   const rv=angle,rr=39;
+   if(Math.abs(rv)>0.001&&Math.abs(rv)<359.999)add(svg,'path',{d:`M ${cx+rr} ${cy} A ${rr} ${rr} 0 ${Math.abs(rv)>180?1:0} ${rv<0?1:0} ${cx+rr*Math.cos(rv*Math.PI/180)} ${cy-rr*Math.sin(rv*Math.PI/180)}`,fill:'none',stroke:'#60758a','stroke-width':2});
   }
   if(projectSine){
    // Den vågräta projektionen visar vilken y-koordinat (= sinus) punkten har.
