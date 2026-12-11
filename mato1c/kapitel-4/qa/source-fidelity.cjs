@@ -17,10 +17,17 @@ for (const lesson of lessons) {
   content[lesson.id] = html;
   const slides = html.match(/<section class="slide(?: active)?"/g) || [];
   check(slides.length === lesson.count, `${lesson.id}: ${lesson.count} bilder`);
-  check((html.match(/class="card green"><strong>\d\. /g)||[]).length === 3, `${lesson.id}: tre synliga mål`);
+  const newGoals=html.match(/<ol\b[^>]*data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/);
+  if(newGoals){
+    const end=html.match(/aria-labelledby="goals-and-exercises"[\s\S]*?<ol\b[^>]*>([\s\S]*?)<\/ol>/);
+    const goals=[...newGoals[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1].trim());
+    const endGoals=end?[...end[1].matchAll(/<li>([\s\S]*?)<small data-goal-exercise>([\s\S]*?)<\/small><\/li>/g)]:[];
+    check(goals.length===3&&goals.every(g=>g.length>0), `${lesson.id}: tre synliga mål`);
+    check(endGoals.length===3&&endGoals.every((m,i)=>m[1].trim()===goals[i]&&m[2].trim().length>0), `${lesson.id}: samma mål och uppgiftskoppling`);
+  }else check((html.match(/class="card green"><strong>\d\. /g)||[]).length === 3, `${lesson.id}: tre synliga mål`);
   check(html.includes('20 minuter'), `${lesson.id}: obruten arbetstid minst 20 minuter`);
   check(/alla deluppgifter|alla uppgifter och deluppgifter|inklusive deluppgifter/.test(html), `${lesson.id}: alla deluppgifter`);
-  check((html.match(/class="goal-list"/g)||[]).length === 1, `${lesson.id}: mål kopplade till redan gjorda lösningar`);
+  check(newGoals ? html.includes('aria-labelledby="goals-and-exercises"') : (html.match(/class="goal-list"/g)||[]).length === 1, `${lesson.id}: mål kopplade till redan gjorda lösningar`);
   check((html.match(/class="book-number"/g)||[]).length === 3, `${lesson.id}: alla tre boknivåerna`);
   for (const number of lesson.levels) check(html.includes(number), `${lesson.id}: nivå ${number}`);
   check(!/youtu\.be|youtube\.com/.test(html), `${lesson.id}: inga filmer i webblektionen`);
