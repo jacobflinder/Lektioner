@@ -310,7 +310,8 @@ async function inspectLayout(page,id,width,i){
      assert.equal(await figure.locator('svg circle').count(),3);checks++;
      assert((await figure.locator('svg').textContent()).includes(coordinate));checks++;
     }
-    await page.locator('#jump').selectOption('10');
+    const optionalIndex=await page.locator('.slide[data-title="Extra: se vinkeln röra sig"]').evaluate(e=>[...document.querySelectorAll('.slide')].indexOf(e));
+    await page.locator('#jump').selectOption(String(optionalIndex));
     const circle=page.locator('[data-circle-demo]');await circle.locator('[data-angle="150"]').click();
     assert.match(await circle.locator('[data-coordinates]').innerText(),/0,50/);checks++;
    }

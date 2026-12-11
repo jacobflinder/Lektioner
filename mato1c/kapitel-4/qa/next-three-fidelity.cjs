@@ -19,8 +19,17 @@ for(const item of cases){
  htmls[item.id]=html;
  check((html.match(/<section class="slide(?: active)?"/g)||[]).length===item.slides,item.id+': antal bilder');
  check((html.match(/data-optional="true"/g)||[]).length===item.optional,item.id+': antal extrasaker');
- check((html.match(/class="card green"><strong>\d\./g)||[]).length===3,item.id+': tre elevmål');
- check((html.match(/class="goal-list"/g)||[]).length===1,item.id+': mål återkopplas');
+ const opening=html.match(/<ol\b[^>]*data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/);
+ const ending=html.match(/<div\b[^>]*aria-labelledby="goals-and-exercises"[^>]*>[\s\S]*?<ol\b[^>]*>([\s\S]*?)<\/ol>/);
+ if(opening){
+  const goals=[...opening[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1].trim());
+  const endGoals=ending?[...ending[1].matchAll(/<li>([\s\S]*?)<small data-goal-exercise>([\s\S]*?)<\/small><\/li>/g)]:[];
+  check(goals.length===3&&goals.every(g=>g.length>0),item.id+': tre elevmål');
+  check(endGoals.length===3&&endGoals.every((m,i)=>m[1].trim()===goals[i]&&m[2].trim().length>0),item.id+': identiska mål med uppgiftskoppling');
+ }else{
+  check((html.match(/class="card green"><strong>\d\./g)||[]).length===3,item.id+': tre elevmål');
+  check((html.match(/class="goal-list"/g)||[]).length===1,item.id+': mål återkopplas');
+ }
  check(/20[^.]{0,40}minut/.test(html),item.id+': bokarbete');
  check(/hela nivåer|hela nivåerna/.test(html),item.id+': hela nivåer');
  check(html.includes('deluppgifter'),item.id+': deluppgifter');
@@ -30,7 +39,7 @@ for(const item of cases){
  check(ids.length===new Set(ids).size,item.id+': unika id');
  for(const b of html.matchAll(/data-reveal="([\w-]+)"/g))check(ids.includes(b[1]),item.id+': facit finns');
  check(item.socrative?html.includes(item.socrative):!html.includes('SOC-3727'),item.id+': Socrative original');
- check(html.indexOf('class="goal-list"')>html.lastIndexOf('class="book-number"'),item.id+': mål efter boknivåer');
+ check(html.lastIndexOf('class="goal-list"')>html.lastIndexOf('class="book-number"'),item.id+': mål efter boknivåer');
  check(html.includes('lesson.js'),item.id+': navigation');
  check(!/<mi>(?:m|cm)<\/mi>/.test(html),item.id+': enheter ska vara upprätta, inte kursiverade variabler');
  check(!html.includes('class="math-inline"'),item.id+': matematisk notation använder MathML');
