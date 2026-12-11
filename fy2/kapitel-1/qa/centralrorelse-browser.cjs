@@ -179,6 +179,15 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
       if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
+      if (await panel.getAttribute('id') === 'orbit-ratios') {
+        assert.deepEqual(await panel.locator('.formula > math').allTextContents(), [
+          'T22r23=T12r13=4π2GM',
+          'T22T12=(r2r1)3',
+          'T2T1=23',
+          'v2v1=r1r2=12'
+        ]);
+        assert.match(await panel.locator(':scope > p').first().textContent(), /båda satelliterna kretsar kring jorden/);
+      }
       const curveResult = panel.locator('[data-curve-result]');
       if (await curveResult.count()) {
         assert.ok(await curveResult.evaluate(arrow => {
