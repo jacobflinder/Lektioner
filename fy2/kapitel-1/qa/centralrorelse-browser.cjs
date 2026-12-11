@@ -201,6 +201,32 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
+      if (await panel.getAttribute('id') === 'vertical-answer') {
+        const diagram = slide.locator('svg.diagram');
+        const vectors = diagram.locator('#vertical-vectors');
+        assert.equal(await vectors.isVisible(), true);
+        const snapshots = await diagram.locator('[data-vertical-moment]').evaluateAll(moments => moments.map(moment => {
+          const guide = moment.querySelector('line');
+          const ball = moment.querySelector('circle');
+          const vector = moment.ownerSVGElement.querySelector('[data-vertical-vector="' + moment.dataset.verticalMoment + '"]');
+          const n = (element, attribute) => Number(element.getAttribute(attribute));
+          const x = n(ball, 'cx');
+          const y = n(ball, 'cy');
+          return {
+            vertical: [n(guide, 'x1'), n(guide, 'x2'), n(vector, 'x1'), n(vector, 'x2')].every(value => value === x),
+            startsAtBall: n(vector, 'y1') === y,
+            y,
+            change: n(vector, 'y2') - y,
+            acceleration: vector.classList.contains('result'),
+          };
+        }));
+        assert.deepEqual(snapshots, [
+          {vertical: true, startsAtBall: true, y: 99, change: -40, acceleration: false},
+          {vertical: true, startsAtBall: true, y: 31, change: 45, acceleration: true},
+          {vertical: true, startsAtBall: true, y: 99, change: 40, acceleration: false},
+        ]);
+        assert.match(await vectors.textContent(), /vy=0/);
+      }
       if (await panel.getAttribute('id') === 'flight-directions') {
         const vectors = slide.locator('#flight-vectors');
         assert.equal(await vectors.isVisible(), true);
