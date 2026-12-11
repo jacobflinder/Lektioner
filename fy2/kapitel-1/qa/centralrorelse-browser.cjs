@@ -205,26 +205,29 @@ async function runLesson(page, base, slug, name) {
         const diagram = slide.locator('svg.diagram');
         const vectors = diagram.locator('#vertical-vectors');
         assert.equal(await vectors.isVisible(), true);
-        const snapshots = await diagram.locator('[data-vertical-moment]').evaluateAll(moments => moments.map(moment => {
-          const guide = moment.querySelector('line');
-          const ball = moment.querySelector('circle');
-          const vector = moment.ownerSVGElement.querySelector('[data-vertical-vector="' + moment.dataset.verticalMoment + '"]');
+        const snapshots = await diagram.locator('[data-vertical-moment]').evaluateAll(balls => balls.map(ball => {
+          const vector = ball.ownerSVGElement.querySelector('[data-vertical-vector="' + ball.dataset.verticalMoment + '"]');
           const n = (element, attribute) => Number(element.getAttribute(attribute));
           const x = n(ball, 'cx');
           const y = n(ball, 'cy');
           return {
-            vertical: [n(guide, 'x1'), n(guide, 'x2'), n(vector, 'x1'), n(vector, 'x2')].every(value => value === x),
-            startsAtBall: n(vector, 'y1') === y,
+            x,
             y,
+            vertical: n(vector, 'x1') === x && n(vector, 'x2') === x,
+            startsAtBall: n(vector, 'y1') === y,
             change: n(vector, 'y2') - y,
             acceleration: vector.classList.contains('result'),
           };
         }));
         assert.deepEqual(snapshots, [
-          {vertical: true, startsAtBall: true, y: 99, change: -40, acceleration: false},
-          {vertical: true, startsAtBall: true, y: 31, change: 45, acceleration: true},
-          {vertical: true, startsAtBall: true, y: 99, change: 40, acceleration: false},
+          {x: 162, y: 102, vertical: true, startsAtBall: true, change: -40, acceleration: false},
+          {x: 183, y: 31, vertical: true, startsAtBall: true, change: 45, acceleration: true},
+          {x: 204, y: 102, vertical: true, startsAtBall: true, change: 40, acceleration: false},
         ]);
+        const path = diagram.locator('[data-vertical-path]');
+        assert.equal(await path.count(), 1);
+        assert.equal(await path.getAttribute('x1'), '183');
+        assert.equal(await path.getAttribute('x2'), '183');
         assert.match(await vectors.textContent(), /vy=0/);
       }
       if (await panel.getAttribute('id') === 'flight-directions') {

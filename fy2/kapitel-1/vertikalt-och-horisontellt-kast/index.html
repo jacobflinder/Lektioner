@@ -9,12 +9,6 @@
   <script defer src="../gemensamt/lektion.js"></script>
   <script defer src="../../../gemensamt/fokuslage.js"></script>
   <script defer src="fallmodell.js"></script>
-  <style>
-    .vertical-throw .diagram { max-height: none; }
-    @media (min-width: 821px) {
-      .vertical-throw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    }
-  </style>
 </head>
 <body>
 <header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 5</span></header>
@@ -40,7 +34,7 @@
 </section>
 <section class="slide" hidden>
 <h2 tabindex="-1">Vertikalt kast och fritt fall</h2>
-<p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work vertical-throw" data-figure-work>
+<p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work" data-figure-work>
 <div>
 <figure data-focus-block>
 <svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Tre ögonblick av samma lodräta kast. Bollen är på samma höjd på uppvägen som på nedvägen. I den mellersta bilden är den i högsta punkten.">
@@ -48,35 +42,24 @@
     <marker id="vertical-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker>
     <marker id="vertical-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker>
   </defs>
-  <rect x="4" y="6" width="115" height="170" rx="8" fill="#fafcf9"/>
-  <rect x="126" y="6" width="126" height="170" rx="8" fill="#fafcf9"/>
-  <rect x="259" y="6" width="103" height="170" rx="8" fill="#fafcf9"/>
-  <g data-vertical-moment="up">
-    <line data-label-obstacle class="guide" x1="45" y1="31" x2="45" y2="149"/>
-    <circle class="object" cx="45" cy="99" r="6"/>
-    <text x="61" y="169" text-anchor="middle">På väg upp</text>
-  </g>
-  <g data-vertical-moment="top">
-    <line data-label-obstacle class="guide" x1="168" y1="31" x2="168" y2="149"/>
-    <circle class="object" cx="168" cy="31" r="6"/>
-    <text x="183" y="169" text-anchor="middle">Högst upp</text>
-  </g>
-  <g data-vertical-moment="down">
-    <line data-label-obstacle class="guide" x1="289" y1="31" x2="289" y2="149"/>
-    <circle class="object" cx="289" cy="99" r="6"/>
-    <text x="305" y="169" text-anchor="middle">På väg ned</text>
-  </g>
+  <line data-vertical-path data-label-obstacle class="guide" x1="183" y1="31" x2="183" y2="151"/>
+  <circle data-vertical-moment="up" class="object" cx="162" cy="102" r="6"/>
+  <circle data-vertical-moment="top" class="object" cx="183" cy="31" r="6"/>
+  <circle data-vertical-moment="down" class="object" cx="204" cy="102" r="6"/>
+  <text x="202" y="24">Högst upp</text>
+  <text x="152" y="165" text-anchor="end">På väg upp</text>
+  <text x="214" y="165">På väg ned</text>
   <g id="vertical-vectors" data-force-overlay hidden>
-    <line data-label-obstacle class="arrow velocity" data-vertical-vector="up" x1="45" y1="99" x2="45" y2="59" marker-end="url(#vertical-v)"/>
-    <line data-label-obstacle class="arrow result" data-vertical-vector="top" x1="168" y1="31" x2="168" y2="76" marker-end="url(#vertical-g)"/>
-    <line data-label-obstacle class="arrow velocity" data-vertical-vector="down" x1="289" y1="99" x2="289" y2="139" marker-end="url(#vertical-v)"/>
-    <foreignObject x="56" y="61" width="64" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math></div></foreignObject>
-    <foreignObject x="180" y="13" width="63" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div></foreignObject>
-    <foreignObject x="177" y="50" width="78" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div></foreignObject>
-    <foreignObject x="300" y="103" width="62" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></math></div></foreignObject>
+    <line data-label-obstacle class="arrow velocity" data-vertical-vector="up" x1="162" y1="102" x2="162" y2="62" marker-end="url(#vertical-v)"/>
+    <line data-label-obstacle class="arrow result" data-vertical-vector="top" x1="183" y1="31" x2="183" y2="76" marker-end="url(#vertical-g)"/>
+    <line data-label-obstacle class="arrow velocity" data-vertical-vector="down" x1="204" y1="102" x2="204" y2="142" marker-end="url(#vertical-v)"/>
+    <foreignObject x="94" y="65" width="64" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math></div></foreignObject>
+    <foreignObject x="202" y="25" width="75" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div></foreignObject>
+    <foreignObject x="202" y="53" width="80" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div></foreignObject>
+    <foreignObject x="217" y="108" width="73" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></math></div></foreignObject>
   </g>
 </svg>
-<figcaption>Tre ögonblick av samma kast. Bollen följer den lodräta banan både upp och ned. Uppåt är positiv riktning.</figcaption>
+<figcaption>Bollen går rakt upp och ned längs den streckade linjen. De två lägre lägena visas bredvid varandra på samma höjd så att pilarna får plats. Uppåt är positiv riktning.</figcaption>
 </figure>
 </div>
 <div>
