@@ -53,7 +53,7 @@ async function checkGeometry(page, context) {
         if (gap < 15.9) errors.push('avstånd mellan matematikblock: ' + gap);
       }
     }
-    for (const given of slide.querySelectorAll('[data-figure-given]')) {
+    for (const given of slide.querySelectorAll('[data-figure-given], #vertical-vectors foreignObject')) {
       if (!given.getClientRects().length || given.closest('[hidden]')) continue;
       const box = given.getBoundingClientRect();
       const math = given.querySelector('math').getBoundingClientRect();
