@@ -6,11 +6,11 @@ const snap=(page,released=false)=>page.locator('.lesson').evaluateAll((es,releas
 function restoreWeek35Baseline(entry,released){
  if(!released)return;
  const checked={
-  'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/'],
-  'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/'],
+  'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
+  'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
  }[entry.id];
  if(!checked)return;
- const [title,originalTitle,href]=checked;
+ const [title,originalTitle,href,tasks]=checked;
  const heading=entry.querySelector('h3');
  const links=entry.querySelectorAll('.links');
  if(heading.textContent!==title||links.length!==1||entry.querySelector('.building')||entry.querySelectorAll('a').length!==1){
@@ -19,6 +19,18 @@ function restoreWeek35Baseline(entry,released){
  const anchor=links[0].firstElementChild;
  if(links[0].childElementCount!==1||anchor?.tagName!=='A'||anchor.getAttribute('href')!==href||anchor.textContent!=='Öppna lektionen'){
   throw new Error('Unexpected published week 35 link: '+entry.id);
+ }
+ const task=entry.querySelector('.tasks');
+ if(entry.querySelectorAll('.tasks').length!==1||task.textContent!=='Uppgifter: '+tasks){
+  throw new Error('Unexpected published week 35 assignments: '+entry.id);
+ }
+ if(entry.id==='pass-2026-35-1'){
+  task.lastChild.textContent=' Läxa 112–122';
+ }else{
+  const originalNote=document.createElement('p');
+  originalNote.className='source-note';
+  originalNote.textContent='Fortsättning med fler uppgifter.';
+  task.replaceWith(originalNote);
  }
  const originalNotice=document.createElement('span');
  originalNotice.className='building';

@@ -12,14 +12,16 @@ assert.equal(originalWeek35.items.length,2);
 assert.equal(originalWeek35.items[0].title,'Räkning av läxan och cirkulär centralrörelse');
 assert.equal(originalWeek35.items[1].title,'Cirkulär centralrörelse fortsätter – Nisse-blad');
 assert.ok(originalWeek35.items.every(item=>!item.links),'Original week 35 only had Teams entries');
+const { note: originalNote, ...secondItem }=originalWeek35.items[1];
+assert.equal(originalNote,'Fortsättning med fler uppgifter.');
 const releasedWeek35={
  ...originalWeek35,
  items:[
-  {...originalWeek35.items[0],title:'Cirkulär centralrörelse',links:[['Öppna lektionen','kapitel-1/cirkular-centralrorelse/']]},
-  {...originalWeek35.items[1],links:[['Öppna lektionen','kapitel-1/fortsatt-cirkular-centralrorelse/']]},
+  {...originalWeek35.items[0],title:'Cirkulär centralrörelse',tasks:'101, 103, 106, 108–112 och 114',links:[['Öppna lektionen','kapitel-1/cirkular-centralrorelse/']]},
+  {...secondItem,tasks:'102, 104–105, 107, 109, 113 och 115–117',links:[['Öppna lektionen','kapitel-1/fortsatt-cirkular-centralrorelse/']]},
  ],
 };
-assert.deepEqual(after.weeks[week35Index],releasedWeek35,'Only the approved chapter 1 links and title change in week 35');
+assert.deepEqual(after.weeks[week35Index],releasedWeek35,'Only the approved chapter 1 title, links and book assignments change in week 35');
 before.weeks[week35Index]=releasedWeek35;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');
