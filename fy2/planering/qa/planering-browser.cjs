@@ -32,7 +32,10 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     '../kapitel-1/cirkular-centralrorelse/',
     '../kapitel-1/fortsatt-cirkular-centralrorelse/'
    ]);
-   assert.match(await week35.locator('.tasks').textContent(),/112–122/);
+   assert.deepEqual(await week35.locator('.tasks').allTextContents(), [
+    'Uppgifter: 101, 103, 106, 108–112 och 114',
+    'Uppgifter: 102, 104–105, 107, 109, 113 och 115–117'
+   ]);
    assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
