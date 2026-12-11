@@ -98,25 +98,21 @@
     <p class="formula" data-formula="A(x)=2x³−3x">A(x) = 2x³ − 3x</p>
     <p class="formula" data-formula="B(x)=2x³−3x+7">B(x) = 2x³ − 3x + 7</p>
   </div>
-  <div class="task"><strong>Förutsäg:</strong> Blir derivatorna lika eller olika? Vad betyder resultatet för möjligheten att gå <em>bakåt</em> från en derivata?</div>
-  <button type="button" data-reveal="start-answer" class="reveal">Visa återkoppling efter försöket</button>
-  <div class="answer hidden" id="start-answer">
+  <div data-start-question><div class="task"><p><strong>Förutsäg:</strong> Blir derivatorna lika eller olika? Vad betyder resultatet för möjligheten att gå <em>bakåt</em> från en derivata?</p></div>
+  <button type="button" data-reveal="start-answer" aria-controls="start-answer" aria-expanded="false" class="reveal">Visa återkoppling efter försöket</button>
+  <div class="answer hidden" id="start-answer" data-start-recall hidden>
     <div class="formulas">
       <p class="formula" data-formula="A′(x)=6x²−3">A′(x) = 6x² − 3</p>
       <p class="formula" data-formula="B′(x)=6x²−3">B′(x) = 6x² − 3</p>
     </div>
     <p>Konstanten 7 försvinner när vi deriverar. Om derivatan är given finns det alltså <strong>flera möjliga ursprungsfunktioner</strong>.</p>
   </div>
-</section>
+</div><h2>Efter lektionen ska du kunna</h2><ol data-lesson-goals class="goal-strip"><li>Förklara <strong>primitiv funktion</strong> och varför vi skriver <strong>+ C</strong>.</li><li>Bestämma alla primitiva funktioner till <strong>potenser, summor och e-funktioner</strong>.</li><li>Kontrollera genom att <strong>derivera tillbaka</strong>.</li></ol></section>
 
 <section class="slide" id="goal" data-teacher="Efter startfrågan: gå igenom tre elevmål. Läs F′=f åt båda håll; stor F och liten f är en hjälpsam konvention. Låt eleverna testa F=3x²−4x, jämför därefter +100 och −8. Alla primitiva funktioner skrivs F+C.">
   <div class="eyebrow">02 · Mål och begrepp · s. 179–181</div>
   <h2>Vad betyder primitiv funktion?</h2>
-  <ol class="goal-strip" aria-label="Efter lektionen ska du kunna">
-    <li>Förklara <strong>primitiv funktion</strong> och varför vi skriver <strong>+ C</strong>.</li>
-    <li>Bestämma alla primitiva funktioner till <strong>potenser, summor och e-funktioner</strong>.</li>
-    <li>Kontrollera genom att <strong>derivera tillbaka</strong>.</li>
-  </ol>
+  
   <div class="goal-definition"><p>Nu går vi bakåt från en derivata: <strong>F</strong> är en primitiv funktion till <strong>f</strong> när derivatan av F är f.</p><p class="formula emphasis" data-formula="F′(x)=f(x)">F′(x) = f(x)</p></div>
   <div class="explain-grid">
     <div class="explain-card"><h3>Derivera framåt</h3>
@@ -131,7 +127,7 @@
   <div class="task"><strong>Kontrollfråga:</strong> Är <span class="inline-math" data-formula-inline="3x²−4x+100"></span> också en primitiv funktion? Och <span class="inline-math" data-formula-inline="3x²−4x−8"></span>? Förklara.</div>
   <button type="button" class="reveal" data-reveal="meaning-answer">Visa förklaring</button>
   <div class="answer hidden" id="meaning-answer"><p><strong>Ja, båda.</strong> Derivatan av en konstant är 0. Därför får vi <strong>alla</strong> primitiva funktioner i den gemensamma formen</p><p class="formula" data-formula="F(x)=3x²−4x+C"></p><p>där C är ett godtyckligt reellt tal.</p></div>
-  <p class="small-print">Läroboken: teori och genomgång s. 179–180; uppgifter s. 181.</p>
+  <p class="small-print">Boken: teori och genomgång s. 179–180; uppgifter s. 181.</p>
 </section>
 
 <section class="slide" id="graph" data-teacher="Låt alla rita en grov skiss av F för C=0 och förutsäga förskjutningen vid C=2. Visa först därefter reglaget. De tre kurvorna använder samma koordinatsystem och skala: vald F är blå, C=0 streckad och derivatan f=F′ grön. Fråga: hur påverkas varje tangentlutning av förskjutningen?">
@@ -174,7 +170,7 @@
     <p class="formula" data-formula="F(x)=3x⁴−3x²+C">F(x) = 3x⁴ − 3x² + C</p>
     <p class="formula" data-formula="F′(x)=12x³−6x">F′(x) = 12x³ − 6x</p>
   </div><p>Eftersom derivatan tillbaka blir den givna funktionen är svaret kontrollerat.</p></div>
-</section>
+<details class="lesson-motivation"><summary>Varför ökar vi exponenten och delar med den nya exponenten?</summary><p>Kontrollera med den potensregel du redan kan. För n ≠ −1, på ett intervall där potensen är definierad och deriverbar, får vi</p><math display="block"><mrow><mo>(</mo><mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>)</mo><mo>′</mo><mo>=</mo><mfrac><mi>n</mi><mo>+</mo><mn>1</mn><mi>n</mi><mo>+</mo><mn>1</mn></mfrac><mo>·</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn></mrow></msup></mrow></math><math display="block"><mrow><mo>=</mo><msup><mi>x</mi><mi>n</mi></msup></mrow></math><p>Den nya exponenten förkortas bort när vi deriverar. En godtycklig konstant påverkar inte derivatan.</p></details></section>
 
 <section class="slide" id="fractional" data-optional="true" data-teacher="Fördjupning om negativa och brutna exponenter inför bl.a. uppgift 3314. Lägg vid behov; gå vidare från potenssteget om eleverna ännu inte behärskar grundregeln. För x>0 kan √x skrivas x^(1/2). Undantaget n=−1 omfattas inte av potensformeln.">
   <div class="eyebrow">05 · Valbar fördjupning</div>
@@ -321,7 +317,7 @@
   </div>
   <div class="statement"><strong>Ta med dig:</strong> Att hitta en primitiv funktion är att vända på deriveringen – men vi måste komma ihåg + C och alltid kunna kontrollera svaret.</div>
   </div>
-</section>
+<section aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol class="goal-strip"><li>Förklara <strong>primitiv funktion</strong> och varför vi skriver <strong>+ C</strong>.<p data-goal-exercise class="goal-exercises">Boken: 3312–3314: resonera om primitiva funktioner och grafer.</p></li><li>Bestämma alla primitiva funktioner till <strong>potenser, summor och e-funktioner</strong>.<p data-goal-exercise class="goal-exercises">Boken: 3304–3311: hitta primitiva funktioner.</p></li><li>Kontrollera genom att <strong>derivera tillbaka</strong>.<p data-goal-exercise class="goal-exercises">Boken: 3304–3311: kontrollera genom derivering.</p></li></ol><p>Gör klart alla uppgifter och deluppgifter på minst två hela nivåer före nästa lektion.</p></section></section>
 </div>
 
 <div id="inkpanel" class="inkpanel">
@@ -336,7 +332,7 @@
   <div><button type="button" id="prev" class="secondary">← Föregående</button><button type="button" id="next">Nästa →</button><span class="pill" id="progress" aria-live="polite"></span></div>
   <div><label for="jump">Gå till</label><select id="jump" aria-label="Välj lektionens avsnitt"></select></div>
 </div>
-<footer>Matematik – fortsättning, nivå 1c · Kapitel 3.3 · Primitiva funktioner · Läroboken s. 179–181. Inga elevsvar skickas eller lagras.</footer>
+<footer>Matematik – fortsättning, nivå 1c · Kapitel 3.3 · Primitiva funktioner · Boken s. 179–181. Inga elevsvar skickas eller lagras.</footer>
 </main>
 <script src="../assets/lesson-core.js"></script>
 <script src="../../../ma4/kapitel-4/assets/math-presentation.js"></script>
@@ -345,4 +341,4 @@
 
 <script src="../assets/del13-math.js"></script>
 <script defer src="../../../gemensamt/fokuslage.js"></script>
-</body></html>
+<script>document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('[data-start-recall]'),b=document.querySelector('[aria-controls="start-answer"]');if(!r||!b)return;const sync=()=>{r.hidden=r.classList.contains('hidden');b.setAttribute('aria-expanded',String(!r.hidden))};new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['class']});sync()});</script></body></html>
