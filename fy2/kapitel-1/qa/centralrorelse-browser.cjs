@@ -119,6 +119,12 @@ async function runLesson(page, base, slug, name) {
   assert.equal(await page.locator('#pf-handle').count(), 1);
   assert.equal(await page.locator('math').count() > 25, true);
   assert.equal(await page.getByText(/hävarm|kraftmoment/i).count(), 0);
+  const start = page.locator('.slide.active [data-start-question]');
+  assert.equal(await start.count(), 1);
+  assert.match(await start.locator('p').first().textContent(), /\?/);
+  const recall = start.locator('[data-start-recall]');
+  assert.equal(await recall.isVisible(), false);
+  assert.equal(await start.locator('button').first().getAttribute('aria-controls'), await recall.getAttribute('id'));
   const count = await page.locator('.slide').count();
   for (let i = 0; i < count; i++) {
     await page.locator('#slide-picker').selectOption(String(i));

@@ -12,6 +12,7 @@ LESSON = re.compile(r"[^/]+/kapitel-\d+/(?:[^/]+/)+index\.html")
 REFERENCES = {
     "fy2/kapitel-1/cirkular-centralrorelse/index.html",
     "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+    "fy2/kapitel-1/gravitation-och-keplers-lagar/index.html",
 }
 GOAL_SECTION = "goals-and-exercises"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -79,6 +80,29 @@ def check_lesson(source):
         return ["Lektionsbilder med klassen slide saknas."]
 
     errors = []
+    start = next((element for element in slides[0].elements() if "data-start-question" in element.attributes), None)
+    if start is None or "hidden" in start.attributes:
+        errors.append("Första bilden behöver en synlig startfråga från föregående lektion.")
+    else:
+        prompt = next((element for element in start.elements() if element.tag == "p"), None)
+        if prompt is None or "hidden" in prompt.attributes or "?" not in normalized(prompt.text()):
+            errors.append("Formulera en synlig fråga före återblicken.")
+        recall = next((element for element in start.elements() if "data-start-recall" in element.attributes), None)
+        if recall is None or not normalized(recall.text()):
+            errors.append("Startfrågan behöver tidigare samband som går att visa efter tänketid.")
+        else:
+            references = recall.attributes.get("id")
+            button = next((element for element in start.elements() if element.tag == "button" and references
+                           and element.attributes.get("aria-controls") == references), None)
+            closed_details = recall.tag == "details" and "open" not in recall.attributes and any(
+                element.tag == "summary" and normalized(element.text()) for element in recall.elements()
+            )
+            closed_panel = "hidden" in recall.attributes and button is not None and (
+                button.attributes.get("aria-expanded") == "false"
+            )
+            if not (closed_details or closed_panel):
+                errors.append("Återblicken ska vara stängd vid start och kunna visas med ett klick.")
+
     opening_lists = [element for element in slides[0].elements() if element.tag == "ol"]
     opening = next((element for element in opening_lists if "data-lesson-goals" in element.attributes), None)
     if opening is None and opening_lists:
