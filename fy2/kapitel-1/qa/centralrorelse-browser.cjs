@@ -6,8 +6,8 @@ const { chromium, webkit } = require('playwright');
 
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-1/';
-const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse'];
-const carouselVideo = 'https://www.youtube-nocookie.com/embed/XoNW1MQictc';
+const gravityLesson = 'gravitation-och-keplers-lagar';
+const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse', gravityLesson];
 const sizes = [[390, 844], [768, 1024], [920, 1041], [1280, 800], [1920, 1080]];
 const screenshotDir = process.env.FY2_SCREENSHOTS;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
@@ -157,12 +157,13 @@ async function runLesson(page, base, slug, name) {
       const video = panel.locator('[data-video-src]');
       const embedsVideo = await video.count() === 1;
       if (embedsVideo) assert.equal(await video.getAttribute('src'), null);
-      const videoRequest = embedsVideo ? page.waitForRequest(carouselVideo) : null;
+      const videoURL = embedsVideo ? await video.getAttribute('data-video-src') : null;
+      const videoRequest = videoURL ? page.waitForRequest(videoURL) : null;
       await button.click();
       if (videoRequest) await videoRequest;
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
-      if (embedsVideo) assert.equal(await video.getAttribute('src'), carouselVideo);
+      if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
       if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
       const curveResult = panel.locator('[data-curve-result]');
       if (await curveResult.count()) {
@@ -350,6 +351,67 @@ async function runFocus(page, base, touch) {
   assert.match(await page.locator('#pf-value').textContent(), /^20 /);
 }
 
+async function checkGravityFocus(page, base) {
+  await page.goto(base + chapter + gravityLesson + '/');
+  await page.locator('#pf-handle').click();
+  const toggle = page.locator('#pf-toggle');
+  if (await toggle.getAttribute('aria-pressed') !== 'true') await toggle.click();
+  await page.locator('#pf-close').click();
+  const picker = page.locator('#slide-picker');
+  await picker.selectOption('2');
+  await page.locator('[aria-controls="equal-areas"]').click();
+  const model = page.locator('#equal-areas');
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#orbit-geometry').ownerSVGElement).opacity) === 1);
+  const geometry = page.locator('#orbit-geometry');
+  const areas = await geometry.locator('[data-area]').evaluateAll(paths => paths.map(area => {
+    const length = area.getTotalLength();
+    const points = Array.from({ length: 720 }, (_, index) => area.getPointAtLength(length * index / 720));
+    const sum = points.reduce((total, point, index) => {
+      const next = points[(index + 1) % points.length];
+      return total + point.x * next.y - next.x * point.y;
+    }, 0);
+    return Math.abs(sum / 2);
+  }));
+  assert.ok(areas[0] > 0 && Math.abs(areas[0] / areas[1] - 1) < 0.01);
+  const slider = model.locator('#planet-time');
+  const position = async value => {
+    await slider.fill(String(value));
+    assert.equal(await slider.getAttribute('aria-valuetext'), value + ' procent av omloppstiden');
+    return geometry.locator('[data-planet]').evaluate(point => [
+      Number(point.getAttribute('cx')), Number(point.getAttribute('cy')),
+    ]);
+  };
+  const near = await position(0);
+  const nearAfter = await position(1);
+  const far = await position(50);
+  const farAfter = await position(51);
+  const end = await position(100);
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  assert.ok(distance(near, nearAfter) > distance(far, farAfter));
+  assert.ok(distance(near, end) < 0.001);
+  assert.equal(await page.locator('[data-time-value]').textContent(), '100');
+
+  await picker.selectOption('5');
+  const uranus = page.locator('#uranus-solution');
+  assert.equal(await uranus.isVisible(), false);
+  await page.locator('[aria-controls="uranus-solution"]').click();
+  await page.waitForFunction(() => document.querySelector('#uranus-solution math').closest('[data-pf-block]')?.dataset.pfActive === 'true');
+  assert.match(await uranus.textContent(), /82,8 jordår/);
+
+  await picker.selectOption('6');
+  const force = page.locator('#satellite-force-layer');
+  assert.equal(await force.isVisible(), false);
+  await page.locator('[aria-controls="sat-example"]').click();
+  assert.equal(await force.isVisible(), true);
+  assert.ok(await force.locator('line').evaluate(arrow => {
+    const x = name => Number(arrow.getAttribute(name));
+    return x('x1') === 190 && x('x2') < x('x1') && x('y1') === x('y2') &&
+      Number(getComputedStyle(arrow.ownerSVGElement).opacity) === 1;
+  }));
+  await page.locator('[aria-controls="sat-example"]').click();
+  assert.equal(await force.isVisible(), false);
+}
+
 (async () => {
   if (screenshotDir) await fs.mkdir(screenshotDir, { recursive: true });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -360,14 +422,15 @@ async function runFocus(page, base, touch) {
       for (const [width, height] of sizes) {
         const touch = width === 390;
         const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch });
-        await page.route(carouselVideo, route => route.fulfill({ contentType: 'text/html', body: '<title>YouTube test stub</title>' }));
+        await page.route('https://www.youtube-nocookie.com/embed/**', route => route.fulfill({ contentType: 'text/html', body: '<title>YouTube test stub</title>' }));
         await page.goto(base + '/fy2/');
         await page.locator('a[href="kapitel-1/index.html"]').click();
-        assert.equal(await page.locator('.chapter-list a').count(), 2);
+        assert.equal(await page.locator('.chapter-list a').count(), lessons.length);
         for (const slug of lessons) await runLesson(page, base, slug, engine.name() + '-' + width);
         await runFocus(page, base, touch);
+        await checkGravityFocus(page, base);
         await page.close();
-        console.log(engine.name(), width, '– båda lektionerna godkända');
+        console.log(engine.name(), width, '– tre lektioner godkända');
       }
     } finally {
       await browser.close();

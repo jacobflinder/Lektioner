@@ -18,8 +18,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.week').count(),40);
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
-   assert.equal(await page.locator('.lesson .building').count(),16);
-   assert.equal(await page.locator('.links a').count(),29);
+   assert.equal(await page.locator('.lesson .building').count(),15);
+   assert.equal(await page.locator('.links a').count(),30);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -36,6 +36,10 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
     'Uppgifter: 101, 103, 106, 108–112 och 114',
     'Uppgifter: 102, 104–105, 107, 109, 113 och 115–117'
    ]);
+   const gravity = page.locator('#pass-2026-36-1');
+   assert.equal(await gravity.locator('.tasks').textContent(), 'Uppgifter: Läxa 118–125');
+   assert.equal(await gravity.locator('a').getAttribute('href'), '../kapitel-1/gravitation-och-keplers-lagar/');
+   assert.equal(await page.locator('#pass-2026-36-2 .building').count(), 1);
    assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
