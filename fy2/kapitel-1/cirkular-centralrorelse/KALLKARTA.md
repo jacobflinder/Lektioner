@@ -17,3 +17,5 @@ Kursbokens avsnitt om cirkulär centralrörelse styr lektionsvalet. Innehåll oc
 Vid genomgång av figurer och facit tillämpas MathML- och fokuskraven i [Fy2-projektets instruktioner](../../../../Projektinstruktioner/Start-här.md).
 
 Pilotens givna värden sitter i både uppgifts- och lösningsfiguren. I bokstödet visas givna storheter i eller direkt vid figurerna till 112, 118 och 120. Formler och räkneled som hör till en figur börjar direkt intill den eller under den på en smal skärm.
+
+Utcheckningen återger öppningsbildens tre lektionsmål och kopplar dem till uppgifterna 112–122. Kopplingen är kontrollerad mot lösningsförslagen till gamla Impuls Fysik 2, kapitel 1. Uppgift 114 kompletteras på webben med att eleverna även ritar hastighetspilar.
