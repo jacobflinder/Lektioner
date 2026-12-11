@@ -79,7 +79,14 @@
           ]
         },
         {
-          "title": "Gravitation och Keplers lagar fortsätter"
+          "title": "Gravitation och Keplers lagar fortsätter",
+          "tasks": "Läxa 121–125",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/gravitation-och-keplers-lagar-fortsatter/"
+            ]
+          ]
         }
       ]
     },
@@ -90,7 +97,13 @@
       "items": [
         {
           "title": "Vertikalt och horisontellt kast",
-          "tasks": "Läxa 130–138"
+          "tasks": "Läxa 126, 128, 132, 135 och 137",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/vertikalt-och-horisontellt-kast/"
+            ]
+          ]
         },
         {
           "title": "Snett kast"
