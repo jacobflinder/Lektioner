@@ -84,9 +84,20 @@ async function inspectLayout(page,id,width,i){
    assert(count>=minSlides&&count<=maxSlides,`${lesson.id}: expected ${minSlides}–${maxSlides} slides, got ${count}`);checks++;
    assert.equal(await page.locator('.slide[data-optional="true"]').count(),lesson.extras);checks++;
    assert.equal(await page.locator('.slide.active .goal-list > div').count(),0); // goals are visibly at the start, no goal review there
-   assert.equal(await page.locator('.slide').first().locator('.grid.three .card > strong').count(),3,`${lesson.id}: 3 goals`);checks++;
+   const newGoals=page.locator('.slide').first().locator('[data-lesson-goals] > li');
+   if(await newGoals.count()){
+    assert.equal(await newGoals.count(),3);
+    const endGoals=page.locator('[aria-labelledby="goals-and-exercises"] li');
+    assert.equal(await endGoals.count(),3);
+    for(let i=0;i<3;i++){
+     assert(await newGoals.nth(i).isVisible());
+     assert.equal(await endGoals.nth(i).locator('[data-goal-exercise]').count(),1);
+     assert((await endGoals.nth(i).locator('[data-goal-exercise]').textContent()).trim().length>0);
+     assert.equal(await endGoals.nth(i).evaluate(e=>{const c=e.cloneNode(true);c.querySelector('[data-goal-exercise]').remove();return c.textContent.trim()}),(await newGoals.nth(i).textContent()).trim());
+    }
+   }else assert.equal(await page.locator('.slide').first().locator('.grid.three .card > strong').count(),3,`${lesson.id}: 3 goals`);checks++;
    assert.deepEqual(await page.locator('.book-number').allTextContents(),lesson.levels,`${lesson.id}: full book levels`);checks++;
-   assert.equal(await page.locator('.goal-list > div').count(),3,`${lesson.id}: goal to work mapping`);checks++;
+   assert.equal(await page.locator((await newGoals.count())?'[aria-labelledby="goals-and-exercises"] li':' .goal-list > div').count(),3,`${lesson.id}: goal to work mapping`);checks++;
    const studentContent=await page.locator('main').textContent();
    for(const [number,name,code] of socrativeActivities[lesson.id]||[]){
     assert(studentContent.includes(`Socrative ${number}`)&&studentContent.includes(name)&&studentContent.includes(code),`${lesson.id}: fullständigt Socrative-namn och kod ${number} syns för eleverna`);checks++;
