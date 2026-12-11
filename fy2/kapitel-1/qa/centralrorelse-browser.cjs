@@ -527,7 +527,9 @@ async function checkNewLessonFocus(page, base, touch) {
   await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#table-path').ownerSVGElement).opacity) === 1);
 }
 
-(async () => {
+module.exports = { checkGeometry };
+
+if (require.main === module) (async () => {
   if (screenshotDir) await fs.mkdir(screenshotDir, { recursive: true });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = 'http://127.0.0.1:' + server.address().port;

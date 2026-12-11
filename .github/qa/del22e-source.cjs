@@ -59,5 +59,17 @@ const releasedWeek38={
 };
 assert.deepEqual(after.weeks[week38Index],releasedWeek38,'Week 38 links the planning lesson and records the existing attempt before the weekly check');
 before.weeks[week38Index]=releasedWeek38;
+const week39Index=before.weeks.findIndex(week=>week.year===2026&&week.week===39);
+assert.ok(week39Index>=0,'Week 39 exists in the review baseline');
+const originalWeek39=before.weeks[week39Index];
+const releasedWeek39={
+ ...originalWeek39,
+ items:[
+  {...originalWeek39.items[0],tasks:'Läxa 138–145',links:[['Öppna lektionen','kapitel-2/hookes-lag/']]},
+  {...originalWeek39.items[1],tasks:'Läxa 146–153',links:[['Öppna lektionen','kapitel-2/harmoniska-svangningar-introduktion/']]},
+ ],
+};
+assert.deepEqual(after.weeks[week39Index],releasedWeek39,'Week 39 gets current book numbers and the two lesson links');
+before.weeks[week39Index]=releasedWeek39;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');
