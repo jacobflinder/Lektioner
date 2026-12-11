@@ -9,7 +9,7 @@ const chapter = '/fy2/kapitel-1/';
 const gravityLesson = 'gravitation-och-keplers-lagar';
 const gravityReview = 'gravitation-och-keplers-lagar-fortsatter';
 const throwsLesson = 'vertikalt-och-horisontellt-kast';
-const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse', gravityLesson, gravityReview, throwsLesson];
+const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse', gravityLesson, gravityReview, throwsLesson, 'snett-kast', 'traffa-hinken'];
 const sizes = [[390, 844], [768, 1024], [920, 1041], [1280, 800], [1920, 1080]];
 const screenshotDir = process.env.FY2_SCREENSHOTS;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
@@ -59,6 +59,29 @@ async function checkGeometry(page, context) {
       const math = given.querySelector('math').getBoundingClientRect();
       if (math.width <= 0 || math.right > box.right + 2 || math.bottom > box.bottom + 2) {
         errors.push('figuretikett utanför sin yta: ' + given.textContent.trim());
+      }
+    }
+    for (const diagram of slide.querySelectorAll('svg.diagram:has([data-label-obstacle])')) {
+      const obstacles = [...diagram.querySelectorAll('[data-label-obstacle]')]
+        .filter(mark => !mark.closest('[hidden]') && mark.getScreenCTM());
+      for (const label of diagram.querySelectorAll('foreignObject math')) {
+        const box = label.getBoundingClientRect();
+        if (!box.width || label.closest('[hidden]')) continue;
+        for (const mark of obstacles) {
+          const style = getComputedStyle(mark);
+          const toMark = mark.getScreenCTM().inverse();
+          let covered = 0;
+          for (let x = box.left + 2; x < box.right - 1; x += 2) {
+            for (let y = box.top + 2; y < box.bottom - 1; y += 2) {
+              const point = new DOMPoint(x, y).matrixTransform(toMark);
+              if ((style.fill !== 'none' && mark.isPointInFill(point)) ||
+                  (style.stroke !== 'none' && mark.isPointInStroke(point))) covered++;
+            }
+          }
+          if (covered >= 2) {
+            errors.push('figuretikett korsas av ' + (mark.getAttribute('class') || mark.tagName) + ': ' + label.textContent);
+          }
+        }
       }
     }
     for (const layout of slide.querySelectorAll('[data-figure-work]')) {
@@ -178,6 +201,15 @@ async function runLesson(page, base, slug, name) {
       assert.equal(await panel.isVisible(), true);
       assert.equal(await button.getAttribute('aria-expanded'), 'true');
       if (embedsVideo) assert.equal(await video.getAttribute('src'), videoURL);
+      if (await panel.getAttribute('id') === 'flight-directions') {
+        const vectors = slide.locator('#flight-vectors');
+        assert.equal(await vectors.isVisible(), true);
+        const acceleration = await vectors.locator('line.result').evaluateAll(lines => lines.map(line => [
+          Number(line.getAttribute('x2')) - Number(line.getAttribute('x1')),
+          Number(line.getAttribute('y2')) - Number(line.getAttribute('y1'))
+        ]));
+        assert.deepEqual(acceleration, [[0, 43], [0, 43], [0, 43]]);
+      }
       if (await panel.locator('[data-play-orbit]').count()) await checkCarousel(page, panel);
       if (await panel.getAttribute('id') === 'orbit-ratios') {
         assert.deepEqual(await panel.locator('.formula > math').allTextContents(), [
@@ -485,7 +517,7 @@ async function checkNewLessonFocus(page, base, touch) {
         await checkGravityFocus(page, base);
         await checkNewLessonFocus(page, base, touch);
         await page.close();
-        console.log(engine.name(), width, '– fem lektioner godkända');
+        console.log(engine.name(), width, '– Kapitel 1 godkänt');
       }
     } finally {
       await browser.close();

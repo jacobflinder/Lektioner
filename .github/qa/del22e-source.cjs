@@ -42,10 +42,22 @@ const releasedWeek37={
  ...originalWeek37,
  items:[
   {...originalWeek37.items[0],tasks:'Läxa 126, 128, 132, 135 och 137',links:[['Öppna lektionen','kapitel-1/vertikalt-och-horisontellt-kast/']]},
-  originalWeek37.items[1],
+  {...originalWeek37.items[1],tasks:'Läxa 127, 129–131, 133–134 och 136',links:[['Öppna lektionen','kapitel-1/snett-kast/']]},
  ],
 };
 assert.deepEqual(after.weeks[week37Index],releasedWeek37,'Week 37 includes only the approved release and book assignments');
 before.weeks[week37Index]=releasedWeek37;
+const week38Index=before.weeks.findIndex(week=>week.year===2026&&week.week===38);
+assert.ok(week38Index>=0,'Week 38 exists in the review baseline');
+const originalWeek38=before.weeks[week38Index];
+const releasedWeek38={
+ ...originalWeek38,
+ items:[
+  {...originalWeek38.items[0],tasks:'Repetition 126, 127, 129 och 134 a',links:[['Öppna lektionen','kapitel-1/traffa-hinken/']]},
+  {...originalWeek38.items[1],note:"Börja med hinkförsöket. Använd gruppens beräkning från föregående pass. Därefter veckokoll om kast."},
+ ],
+};
+assert.deepEqual(after.weeks[week38Index],releasedWeek38,'Week 38 links the planning lesson and records the existing attempt before the weekly check');
+before.weeks[week38Index]=releasedWeek38;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');

@@ -106,7 +106,14 @@
           ]
         },
         {
-          "title": "Snett kast"
+          "title": "Snett kast",
+          "tasks": "Läxa 127, 129–131, 133–134 och 136",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/snett-kast/"
+            ]
+          ]
         }
       ]
     },
@@ -116,10 +123,18 @@
       "chapter": 1,
       "items": [
         {
-          "title": "Gemensam laboration"
+          "title": "Gemensam laboration",
+          "tasks": "Repetition 126, 127, 129 och 134 a",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/traffa-hinken/"
+            ]
+          ]
         },
         {
           "title": "Veckokoll – kast",
+          "note": "Börja med hinkförsöket. Använd gruppens beräkning från föregående pass. Därefter veckokoll om kast.",
           "kind": "assessment"
         }
       ]

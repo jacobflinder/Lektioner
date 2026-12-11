@@ -18,8 +18,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.week').count(),40);
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
-   assert.equal(await page.locator('.lesson .building').count(),13);
-   assert.equal(await page.locator('.links a').count(),32);
+   assert.equal(await page.locator('.lesson .building').count(),11);
+   assert.equal(await page.locator('.links a').count(),34);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -41,14 +41,20 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await gravity.locator('a').getAttribute('href'), '../kapitel-1/gravitation-och-keplers-lagar/');
    for (const [id, slug, assignments] of [
     ['pass-2026-36-2', 'gravitation-och-keplers-lagar-fortsatter', '121–125'],
-    ['pass-2026-37-1', 'vertikalt-och-horisontellt-kast', '126, 128, 132, 135 och 137']
+    ['pass-2026-37-1', 'vertikalt-och-horisontellt-kast', '126, 128, 132, 135 och 137'],
+    ['pass-2026-37-2', 'snett-kast', '127, 129–131, 133–134 och 136']
    ]) {
     const lesson = page.locator('#' + id);
     assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: Läxa ' + assignments);
     assert.equal(await lesson.locator('a').getAttribute('href'), '../kapitel-1/' + slug + '/');
     assert.equal(await lesson.locator('.building').count(), 0);
    }
-   assert.equal(await page.locator('#pass-2026-37-2 .building').count(), 1);
+   const lab = page.locator('#pass-2026-38-1');
+   assert.equal(await lab.locator('.tasks').textContent(), 'Uppgifter: Repetition 126, 127, 129 och 134 a');
+   assert.equal(await lab.locator('a').getAttribute('href'), '../kapitel-1/traffa-hinken/');
+   assert.equal(await lab.locator('.building').count(), 0);
+   assert.match(await page.locator('#pass-2026-38-2 h3').textContent(), /Veckokoll – kast/);
+   assert.match(await page.locator('#pass-2026-38-2 .source-note').textContent(), /Börja med hinkförsöket/);
    assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);

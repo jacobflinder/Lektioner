@@ -5,12 +5,22 @@ const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAn
 const snap=(page,released=false)=>page.locator('.lesson').evaluateAll((es,released)=>{
 function restoreChapterOneBaseline(entry,released){
  if(!released)return;
+ if(entry.id==='pass-2026-38-2'){
+  const note=entry.querySelector('.source-note');
+  if(note?.textContent!=='Börja med hinkförsöket. Använd gruppens beräkning från föregående pass. Därefter veckokoll om kast.'){
+   throw new Error('Missing reminder to carry out the lab before the weekly check');
+  }
+  note.remove();
+  return;
+ }
  const checked={
   'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
   'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
   'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','Läxa 118–125'],
   'pass-2026-36-2':['Gravitation och Keplers lagar fortsätter','Gravitation och Keplers lagar fortsätter','../kapitel-1/gravitation-och-keplers-lagar-fortsatter/','Läxa 121–125'],
   'pass-2026-37-1':['Vertikalt och horisontellt kast','Vertikalt och horisontellt kast','../kapitel-1/vertikalt-och-horisontellt-kast/','Läxa 126, 128, 132, 135 och 137'],
+  'pass-2026-37-2':['Snett kast','Snett kast','../kapitel-1/snett-kast/','Läxa 127, 129–131, 133–134 och 136'],
+  'pass-2026-38-1':['Gemensam laboration','Gemensam laboration','../kapitel-1/traffa-hinken/','Repetition 126, 127, 129 och 134 a'],
  }[entry.id];
  if(!checked)return;
  const [title,originalTitle,href,tasks]=checked;
@@ -31,7 +41,7 @@ function restoreChapterOneBaseline(entry,released){
   task.lastChild.textContent=' Läxa 112–122';
  }else if(entry.id==='pass-2026-36-1'){
   task.lastChild.textContent=' Läxa 123–129';
- }else if(entry.id==='pass-2026-36-2'){
+ }else if(['pass-2026-36-2','pass-2026-37-2','pass-2026-38-1'].includes(entry.id)){
   task.remove();
  }else if(entry.id==='pass-2026-37-1'){
   task.lastChild.textContent=' Läxa 130–138';
@@ -60,7 +70,7 @@ const check=loc=>loc.evaluate(el=>{
 (async()=>{await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const p=await ctx.newPage(),a=await ctx.newPage(),errors=[],reports=[];p.on('pageerror',e=>errors.push(e.message));try{
 for(const [page,port] of [[p,8123],[a,8124]]){await page.clock.install({time:new Date('2026-12-02T10:00:00+01:00')});assert.equal((await page.goto('http://127.0.0.1:'+port+'/fy2/planering/')).status(),200);await pause(page);}
 assert.deepEqual(await snap(p,true),await snap(a),'All original 72 entries preserved');
-assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),13);assert.equal(await p.locator('.links a').count(),32);
+assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),11);assert.equal(await p.locator('.links a').count(),34);
 assert.equal(await p.locator('math[data-del22e-inline]').count(),230);assert.equal(await p.locator('.review-math math').count(),179);assert.equal(await p.locator('svg').count(),33);
 assert.equal(await p.locator('.week.is-current').getAttribute('id'),'v2026-49');assert.match(await p.locator('#next-text').textContent(),/vecka 50/);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
 await p.locator('.assessment-entry.is-next a').click();assert.equal(new URL(p.url()).hash,'#pass-2026-50-2');

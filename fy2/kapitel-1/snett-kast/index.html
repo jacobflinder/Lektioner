@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snett kast – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 6</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Snett kast</h1>
+<div data-start-question>
+<p class="intro">I förra lektionen föll den horisontellt ivägskjutna kulan lika länge som den släppta kulan. Om du i stället skjuter den första kulan snett uppåt med samma horisontella fart, vilken når golvet först? Förklara innan du visar sambanden.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj sambanden">Visa sambanden från förra lektionen</button>
+<div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>Den släppta kulan når golvet först. Den snett kastade kulan har en begynnelsehastighet uppåt och är därför i luften längre. Rörelsen i x-led påverkar fortfarande inte rörelsen i y-led.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div><ol>
+<li>Dela upp begynnelsehastigheten i två vinkelräta komponenter.</li>
+<li>Rita och förklara hastighetens och accelerationens riktning längs kastbanan.</li>
+<li>Beräkna tiden i den ena riktningen och använd den i den andra.</li>
+</ol>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Dela upp begynnelsehastigheten</h2>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En hastighetspil snett upp åt höger och dess vågräta och lodräta komponenter. Vinkeln mäts från horisontalen.">
+<defs><marker id="component-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="var(--velocity)" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="component-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#476b5d" d="M0 0L10 5 0 10Z"/></marker></defs><line data-label-obstacle class="arrow force" x1="52" y1="145" x2="327" y2="145" marker-end="url(#component-axis)"/><line data-label-obstacle class="arrow force" x1="52" y1="145" x2="52" y2="13" marker-end="url(#component-axis)"/><foreignObject x="333" y="131" width="24" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>x</mi></mrow></math></div></foreignObject><foreignObject x="37" y="5" width="21" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>y</mi></mrow></math></div></foreignObject><line data-label-obstacle class="arrow velocity" x1="52" y1="145" x2="135" y2="62" marker-end="url(#component-tip)"/><line data-label-obstacle class="arrow velocity" x1="52" y1="145" x2="135" y2="145" marker-end="url(#component-tip)"/><line data-label-obstacle class="arrow velocity" x1="135" y1="145" x2="135" y2="62" marker-end="url(#component-tip)"/><path data-label-obstacle class="guide" d="M81 145A29 29 0 0 0 72.5 124.5"/><circle data-label-obstacle class="object" cx="52" cy="145" r="5"/><foreignObject x="96" y="51" width="30" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub></mrow></math></div></foreignObject><foreignObject x="81" y="148" width="60" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub></mrow></math></div></foreignObject><foreignObject x="146" y="92" width="64" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub></mrow></math></div></foreignObject><foreignObject x="91" y="119" width="24" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>α</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Den blå diagonala pilen är begynnelsehastigheten. De kortare blå pilarna är komponenterna.</figcaption>
+</figure>
+</div>
+<div>
+<p>Rita komponenterna i ditt häfte. Vilken katet ligger intill kastvinkeln?</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub><mi>cos</mi><mi>α</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub><mi>sin</mi><mi>α</mi></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="component-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa hur komponenterna fås</button>
+<div id="component-derive" class="answer" data-focus-reveal hidden>
+<p>Begynnelsehastighetens storlek är hypotenusan. Den horisontella komponenten ligger intill vinkeln och den lodräta ligger mittemot.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>cos</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub></mrow><mrow><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub></mrow><mrow><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub></mrow></mfrac></mrow></math></div>
+</div><p>Multiplicera båda leden i vart och ett av sambanden med <math><mrow><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub></mrow></math>.</p>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vid högsta punkten</h2>
+<p>Rita hastighet och acceleration i de tre markerade lägena. Har bollen någon fart i sidled i högsta punkten?</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En kastparabel med en boll på väg upp, en vid toppen och en på väg ner. Jämför hastighet och acceleration i de tre lägena.">
+<defs><marker id="flight-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="var(--velocity)" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="flight-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="var(--result)" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M25 151Q172 -61 319 151"/><circle class="object" cx="92" cy="76" r="5"/><circle class="object" cx="172" cy="45" r="5"/><circle class="object" cx="252" cy="76" r="5"/><g id="flight-vectors" data-reveal="flight-directions" data-force-overlay hidden><line class="arrow velocity" x1="92" y1="76" x2="141" y2="38" marker-end="url(#flight-v)"/><line class="arrow result" x1="92" y1="76" x2="92" y2="119" marker-end="url(#flight-a)"/><line class="arrow velocity" x1="172" y1="45" x2="221" y2="45" marker-end="url(#flight-v)"/><line class="arrow result" x1="172" y1="45" x2="172" y2="88" marker-end="url(#flight-a)"/><line class="arrow velocity" x1="252" y1="76" x2="301" y2="114" marker-end="url(#flight-v)"/><line class="arrow result" x1="252" y1="76" x2="252" y2="119" marker-end="url(#flight-a)"/><foreignObject x="146" y="16" width="30" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math></div></foreignObject><foreignObject x="265" y="110" width="25" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>a</mi></mrow></math></div></foreignObject></g>
+</svg>
+<figcaption>Blå pilar visar hastigheten. Röda streckade pilar visar accelerationen när du öppnar förklaringen.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="flight-vectors" aria-controls="flight-directions" aria-expanded="false" data-hide-label="Dölj pilarna och sambanden">Visa pilarna och sambanden</button>
+<div id="flight-directions" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math><p>Bortse från luftmotstånd. Hastigheten är tangent till banan och accelerationen har hela tiden samma storlek och riktning, lodrätt nedåt. I högsta punkten är bara den lodräta hastighetskomponenten noll.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Samma tid i två riktningar</h2>
+<p>Välj startpunkten som origo. Höger och upp är positiva riktningar. Tyngden ger accelerationen nedåt. Vi bortser från luftmotstånd.</p>
+<div class="split"><div><section class="panel"><h3>x-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+</div></section></div><div><section class="panel"><h3>y-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>−</mo><mi>g</mi><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div></section></div></div><div class="disclosure">
+<button type="button" data-disclose aria-controls="flight-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa hur rörelseformlerna förenklas</button>
+<div id="flight-derive" class="answer" data-focus-reveal hidden>
+<p>Utgå från rörelse vid konstant acceleration. I x-led är accelerationen noll. I y-led ersätter vi accelerationen med <math><mrow><mo>−</mo><mi>g</mi></mrow></math>.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mi mathvariant="normal">x</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="flight-speed" aria-expanded="false" data-hide-label="Dölj sambanden">Visa hur du räknar ut fart och riktning</button>
+<div id="flight-speed" class="answer" data-focus-reveal hidden>
+<p>Komponenterna bildar en rätvinklig triangel. Pythagoras ger farten. Tangens ger vinkeln mot horisontalen: positiv uppåt och negativ nedåt när <math><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub><mo>></mo><mn>0</mn></mrow></math>.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>tan</mi><mi>β</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub></mrow><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Hur långt bort ska hinken stå?</h2>
+<p>I demonstrationen ligger hinkens öppning på samma höjd som bollens startpunkt. Räkna först i y-led. Varför får du två tider?</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Bollens begynnelsehastighet är 4,81 meter per sekund, riktad 60 grader över horisontalen. Hinkens kant ligger i starthöjd.">
+<defs><marker id="equal-level" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="var(--velocity)" d="M0 0L10 5 0 10Z"/></marker></defs><path data-label-obstacle class="track" d="M24 130H342"/><path class="guide" data-label-obstacle d="M54 130Q140 -19 226 130"/><path data-label-obstacle class="track" d="M213 130L218 150H234L239 130"/><line data-label-obstacle class="arrow velocity" x1="54" y1="130" x2="86" y2="74.6" marker-end="url(#equal-level)"/><circle data-label-obstacle class="object" cx="54" cy="130" r="5"/><foreignObject x="18" y="34" width="115" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub><mo>=</mo><mn>4,81</mn><mspace width=".24em"/><mi mathvariant="normal">m/s</mi></mrow></math></div></foreignObject><foreignObject x="99" y="95" width="92" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>α</mi><mo>=</mo><mn>60</mn><mo>°</mo></mrow></math></div></foreignObject><path data-label-obstacle class="guide" d="M88 130A34 34 0 0 0 71 100.6"/><foreignObject x="250" y="102" width="105" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject><line data-label-obstacle class="guide" x1="54" y1="157" x2="226" y2="157"/><foreignObject x="123" y="130" width="45" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Avståndet mäts från startpunkten till mitten av hinkens öppning. Figuren är schematisk.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="equal-solution" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen · y-led före x-led</button>
+<div id="equal-solution" class="answer" data-focus-reveal hidden>
+<h3>y-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub><mi>sin</mi><mi>α</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>≈</mo><mn>4,17</mn><mspace width=".24em"/><mi mathvariant="normal">m/s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mn>0</mn><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>t</mi><mrow><mo>(</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>−</mo><mfrac><mrow><mi>g</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>t</mi><mi mathvariant="normal">1</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>t</mi><mi mathvariant="normal">2</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub></mrow><mrow><mi>g</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>t</mi><mi mathvariant="normal">2</mi></msub><mo>≈</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>4,166</mn></mrow><mrow><mn>9,82</mn></mrow></mfrac><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>t</mi><mi mathvariant="normal">2</mi></msub><mo>≈</mo><mn>0,848</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+</div><p>Den första tiden är när bollen lämnar startpunkten. Den andra tiden är när bollen kommer tillbaka till samma höjd.</p>
+<h3>x-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0</mi></msub><mi>cos</mi><mi>α</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>≈</mo><mn>2,405</mn><mo>·</mo><mn>0,848</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>≈</mo><mn>2,04</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+</div><p>Använd den andra tiden och räkna med orundade komponenter.</p>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Börja med 127 och 129. Fortsätt med 130, 131 och 133. Jämför uppgift 134 a med demonstrationen: vilken lodrät förflyttning behöver du nu sätta in? Uppgift 136 är en fördjupning.</p>
+<p>I 130 och 133 är avståndet i x-led givet. Bestäm tiden med x-sambandet och använd den sedan i y-led när höjden efterfrågas.</p>
+<div class="disclosure">
+<button type="button" data-disclose data-video-toggle aria-controls="oblique-video" aria-expanded="false" data-hide-label="Stäng videon">Visa genomgången av snett kast</button>
+<div id="oblique-video" class="answer" data-focus-reveal hidden>
+<iframe class="video-frame" title="genomgången av snett kast" data-video-src="https://www.youtube-nocookie.com/embed/Hw1vn9k_swo" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/Hw1vn9k_swo" target="_blank" rel="noopener">Öppna videon direkt på YouTube</a></p>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>Vilken funktion ger den horisontella komponenten när vinkeln mäts från horisontalen?</li>
+<li>Åt vilket håll pekar accelerationen ovanför startpunkten och vid toppen?</li>
+<li>Vilken av tiderna använder du för hinken när start och öppning ligger lika högt?</li>
+</ol><p>Svara först med egna ord.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="exit-answer" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="exit-answer" class="answer" data-focus-reveal hidden>
+<ul>
+<li>Cosinus. Den horisontella komponenten är kateten intill vinkeln.</li>
+<li>Lodrätt nedåt i båda lägena.</li>
+<li>Den positiva tiden då bollen återvänder till starthöjden.</li>
+</ul>
+</div>
+</div><section aria-labelledby="goals-and-exercises" style="margin-block-start: .8rem">
+<h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3>
+<ul>
+<li>Dela upp begynnelsehastigheten i två vinkelräta komponenter.<br><span class="annotation">Uppgift 127 och 131.</span></li>
+<li>Rita och förklara hastighetens och accelerationens riktning längs kastbanan.<br><span class="annotation">Uppgift 129 och 131 b.</span></li>
+<li>Beräkna tiden i den ena riktningen och använd den i den andra.<br><span class="annotation">Uppgift 130, 133 och 134.</span></li>
+</ul>
+</section><p><a href="../traffa-hinken/index.html">Gå till laborationen Träffa hinken</a></p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Snett kast</option>
+<option value="1">2. Dela upp begynnelsehastigheten</option>
+<option value="2">3. Vid högsta punkten</option>
+<option value="3">4. Samma tid i två riktningar</option>
+<option value="4">5. Hur långt bort ska hinken stå?</option>
+<option value="5">6. Arbeta vidare i boken</option>
+<option value="6">7. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>
