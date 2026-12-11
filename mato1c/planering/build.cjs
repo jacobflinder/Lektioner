@@ -45,7 +45,8 @@ const renderWeek = week => {
     if (isBuilding) missingCount++;
     const cls = ['lesson', kind].join(' ');
     const date = item.date ? `<time datetime="${item.date}">${escape(weekday.format(new Date(`${item.date}T12:00:00Z`)))}</time>` : 'Datum ej bekräftat';
-    const tags = [item.pages && `<p class="pages"><strong>Boksidor:</strong> ${escape(item.pages)}</p>`,
+    const revision = item.date === '2026-12-15' && kind === 'review' ? fs.readFileSync(path.join(root, 'integral-revision.html'), 'utf8').trim() : '';
+    const tags = [revision, item.pages && `<p class="pages"><strong>Boksidor:</strong> ${escape(item.pages)}</p>`,
       item.topics?.length && `<ul class="subject-list">${item.topics.map(topic => `<li>${renderText(topic)}</li>`).join('')}</ul>`,
       item.tasks && `<p class="tasks"><strong>Uppgifter:</strong> ${renderText(item.tasks)}</p>`,
       item.note && `<p class="source-note">${escape(item.note)}</p>`,
