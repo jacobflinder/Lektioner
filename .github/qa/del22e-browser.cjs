@@ -3,29 +3,32 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),{chrom
 const engine=process.env.QA_BROWSER||'chromium',width=Number(process.env.QA_WIDTH||390),height={390:844,768:1024,1280:800,1920:1080}[width],out='fy2-planering-qa/del22e/'+engine+'-'+width;
 const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const snap=(page,released=false)=>page.locator('.lesson').evaluateAll((es,released)=>{
-function restoreWeek35Baseline(entry,released){
+function restoreChapterOneBaseline(entry,released){
  if(!released)return;
  const checked={
   'pass-2026-35-1':['Cirkulär centralrörelse','Räkning av läxan och cirkulär centralrörelse','../kapitel-1/cirkular-centralrorelse/','101, 103, 106, 108–112 och 114'],
   'pass-2026-35-2':['Cirkulär centralrörelse fortsätter – Nisse-blad','Cirkulär centralrörelse fortsätter – Nisse-blad','../kapitel-1/fortsatt-cirkular-centralrorelse/','102, 104–105, 107, 109, 113 och 115–117'],
+  'pass-2026-36-1':['Gravitation och Keplers lagar','Gravitation och Keplers lagar','../kapitel-1/gravitation-och-keplers-lagar/','Läxa 118–125'],
  }[entry.id];
  if(!checked)return;
  const [title,originalTitle,href,tasks]=checked;
  const heading=entry.querySelector('h3');
  const links=entry.querySelectorAll('.links');
  if(heading.textContent!==title||links.length!==1||entry.querySelector('.building')||entry.querySelectorAll('a').length!==1){
-  throw new Error('Unexpected published week 35 entry: '+entry.id);
+  throw new Error('Unexpected published chapter 1 entry: '+entry.id);
  }
  const anchor=links[0].firstElementChild;
  if(links[0].childElementCount!==1||anchor?.tagName!=='A'||anchor.getAttribute('href')!==href||anchor.textContent!=='Öppna lektionen'){
-  throw new Error('Unexpected published week 35 link: '+entry.id);
+  throw new Error('Unexpected published chapter 1 link: '+entry.id);
  }
  const task=entry.querySelector('.tasks');
  if(entry.querySelectorAll('.tasks').length!==1||task.textContent!=='Uppgifter: '+tasks){
-  throw new Error('Unexpected published week 35 assignments: '+entry.id);
+  throw new Error('Unexpected published chapter 1 assignments: '+entry.id);
  }
  if(entry.id==='pass-2026-35-1'){
   task.lastChild.textContent=' Läxa 112–122';
+ }else if(entry.id==='pass-2026-36-1'){
+  task.lastChild.textContent=' Läxa 123–129';
  }else{
   const originalNote=document.createElement('p');
   originalNote.className='source-note';
@@ -39,7 +42,7 @@ function restoreWeek35Baseline(entry,released){
  links[0].replaceWith(originalNotice);
 }
 
-return es.map(e=>{const c=e.cloneNode(true);for(const n of c.querySelectorAll('[data-del22e-svg-label]'))n.remove();for(const n of c.querySelectorAll('[data-del22e-svg-original]')){const prior=n.getAttribute('data-del22e-prior-aria');if(prior===null)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden',prior);n.removeAttribute('data-del22e-svg-original');n.removeAttribute('data-del22e-prior-aria');}for(const m of c.querySelectorAll('math[data-del22e-inline]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));for(const m of c.querySelectorAll('mi[mathvariant=normal]'))if(['sin','cos','tan','arcsin','arctan'].includes(m.textContent))m.removeAttribute('mathvariant');restoreWeek35Baseline(c,released);return c.outerHTML});
+return es.map(e=>{const c=e.cloneNode(true);for(const n of c.querySelectorAll('[data-del22e-svg-label]'))n.remove();for(const n of c.querySelectorAll('[data-del22e-svg-original]')){const prior=n.getAttribute('data-del22e-prior-aria');if(prior===null)n.removeAttribute('aria-hidden');else n.setAttribute('aria-hidden',prior);n.removeAttribute('data-del22e-svg-original');n.removeAttribute('data-del22e-prior-aria');}for(const m of c.querySelectorAll('math[data-del22e-inline]'))m.replaceWith(document.createTextNode(m.getAttribute('aria-label')));for(const m of c.querySelectorAll('mi[mathvariant=normal]'))if(['sin','cos','tan','arcsin','arctan'].includes(m.textContent))m.removeAttribute('mathvariant');restoreChapterOneBaseline(c,released);return c.outerHTML});
 },released);
 const check=loc=>loc.evaluate(el=>{
  const errors=[],vis=e=>e.getBoundingClientRect().width>0&&e.getClientRects().length>0;
@@ -51,7 +54,7 @@ const check=loc=>loc.evaluate(el=>{
 (async()=>{await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});const p=await ctx.newPage(),a=await ctx.newPage(),errors=[],reports=[];p.on('pageerror',e=>errors.push(e.message));try{
 for(const [page,port] of [[p,8123],[a,8124]]){await page.clock.install({time:new Date('2026-12-02T10:00:00+01:00')});assert.equal((await page.goto('http://127.0.0.1:'+port+'/fy2/planering/')).status(),200);await pause(page);}
 assert.deepEqual(await snap(p,true),await snap(a),'All original 72 entries preserved');
-assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),16);assert.equal(await p.locator('.links a').count(),29);
+assert.equal(await p.locator('.week').count(),40);assert.equal(await p.locator('.lesson').count(),72);assert.equal(await p.locator('.assessment-entry').count(),11);assert.equal(await p.locator('.lesson .building').count(),15);assert.equal(await p.locator('.links a').count(),30);
 assert.equal(await p.locator('math[data-del22e-inline]').count(),230);assert.equal(await p.locator('.review-math math').count(),179);assert.equal(await p.locator('svg').count(),33);
 assert.equal(await p.locator('.week.is-current').getAttribute('id'),'v2026-49');assert.match(await p.locator('#next-text').textContent(),/vecka 50/);assert.equal(await p.locator('.assessment-topic[open]').count(),0);
 await p.locator('.assessment-entry.is-next a').click();assert.equal(new URL(p.url()).hash,'#pass-2026-50-2');

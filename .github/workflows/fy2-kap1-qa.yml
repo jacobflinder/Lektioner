@@ -32,7 +32,7 @@ jobs:
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium webkit
-      - name: Check both lessons, MathML and pedagogical focus
+      - name: Check chapter lessons, MathML and pedagogical focus
         env:
           FY2_SCREENSHOTS: fy2-kap1-qa
         run: node fy2/kapitel-1/qa/centralrorelse-browser.cjs

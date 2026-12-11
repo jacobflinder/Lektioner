@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravitation och Keplers lagar – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <script defer src="planetbana.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 3</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Gravitation och Keplers lagar</h1>
+<ol>
+<li>Rita en planetbana och förklara var planeten rör sig snabbast.</li>
+<li>Använd Keplers tredje lag för att jämföra banor runt samma himlakropp.</li>
+<li>Beräkna gravitationskraften och använd den som centripetalkraft i en cirkelbana.</li>
+</ol>
+<p>Rita en satellit i cirkelbana runt jorden. Peka ut radien och hastigheten. Vilken riktning måste kraftresultanten ha? Försök först skriva sambandet från förra lektionen.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="recall" aria-expanded="false" data-hide-label="Dölj sambanden">Visa sambanden från förra lektionen</button>
+<div id="recall" class="answer" data-focus-reveal hidden>
+<p>Hastigheten är tangent till cirkeln. Resultanten pekar mot jordens centrum.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Keplers första lag</h2>
+<div class="split">
+<div>
+<p>Planetens bana är en ellips med solen i en av de två brännpunkterna. Tycho Brahes mätningar hjälpte Kepler att hitta en modell som stämde bättre än cirkelbanorna.</p>
+<p>Rita en ellips med solen i en brännpunkt. Markera var planeten är närmast respektive längst från solen.</p>
+<div class="disclosure">
+<button type="button" data-disclose data-video-toggle aria-controls="kepler-event" aria-expanded="false" data-hide-label="Stäng videon">Visa demon med Keplers lagar</button>
+<div id="kepler-event" class="answer" data-focus-reveal hidden>
+<iframe class="video-frame" title="demon med Keplers lagar" data-video-src="https://www.youtube-nocookie.com/embed/P7vc4e8efus" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/P7vc4e8efus" target="_blank" rel="noopener">Öppna videon direkt på YouTube</a></p>
+</div>
+</div>
+</div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ellips med två brännpunkter. Solen ligger i den högra brännpunkten.">
+<ellipse class="track" cx="183" cy="91" rx="109" ry="82.83"/><circle cx="112.15" cy="91" r="3" fill="#46655d"/><circle cx="253.85" cy="91" r="8" fill="#995d14"/><text x="224" y="58">Solen</text><path class="guide" d="M251 65V79"/><foreignObject x="96" y="96" width="44" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">2</mi></msub></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Den markerade punkten till vänster är ellipsens andra brännpunkt.</figcaption>
+</figure>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="string" aria-expanded="false" data-hide-label="Dölj ritstödet">Visa hur du kan rita en ellips</button>
+<div id="string" class="answer" data-focus-reveal hidden>
+<p>Fäst ändarna på ett snöre i två punkter. Håll snöret sträckt med en penna och rita. Summan av avstånden till fästena är densamma längs hela ellipsen. Fästena är brännpunkterna.</p>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Keplers andra lag</h2>
+<div class="split">
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Planeten på en elliptisk bana. Solen ligger i högra brännpunkten.">
+<ellipse class="track" cx="183" cy="91" rx="109" ry="82.83"/>
+<g id="orbit-geometry" data-force-overlay hidden>
+  <path data-area="near" fill="#f3cb7c" opacity=".8"/>
+  <path data-area="far" fill="#a5d6bd" opacity=".9"/>
+  <line class="guide" x1="253.85" y1="91" x2="292" y2="91" data-radius-line/>
+  <circle class="object" cx="292" cy="91" r="6" data-planet/>
+</g>
+<circle cx="112.15" cy="91" r="3" fill="#46655d"/><circle cx="253.85" cy="91" r="8" fill="#995d14"/><text x="213" y="58">Solen</text>
+</svg>
+<figcaption>Ellipsen är överdrivet utdragen för att visa skillnaden.</figcaption>
+</figure>
+<div>
+<p>Linjen från solen till planeten sveper över lika stora areor under lika långa tidsintervall.</p>
+<p>Tänk dig två lika långa tidsintervall, ett nära solen och ett längre bort. Skissa de två areorna. Var måste planeten färdas längst på samma tid?</p>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="orbit-geometry" aria-controls="equal-areas" aria-expanded="false" data-hide-label="Dölj modellen">Visa de lika stora areorna</button>
+<div id="equal-areas" class="answer" data-focus-reveal hidden>
+<p>De färgade areorna är lika stora. Bågen nära solen är längre än den på motsatt sida.</p>
+<div class="controls">
+<label for="planet-time">Tid sedan närmaste läget</label>
+<input id="planet-time" type="range" min="0" max="100" step="1" value="0">
+<math><mrow><mn data-time-value>0</mn><mo>%</mo></mrow></math>
+</div>
+<p>Dra reglaget lika många steg nära solen som långt bort. Var förflyttar sig planeten längst längs banan?</p>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Keplers tredje lag</h2>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Ellips där den stora halvaxeln r mäts från ellipsens mitt till dess högra ändpunkt. Solen ligger i den högra brännpunkten.">
+<ellipse class="track" cx="183" cy="91" rx="109" ry="82.83"/><circle cx="112.15" cy="91" r="3" fill="#46655d"/><circle cx="253.85" cy="91" r="8" fill="#995d14"/><circle cx="183" cy="91" r="3" fill="#172f36"/><path class="guide" d="M183 91V124H292V91"/><foreignObject x="228" y="122" width="55" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math></div></foreignObject><text x="263" y="72">Solen</text>
+</svg>
+<figcaption>Boken betecknar den stora halvaxeln med <math><mrow><mi>r</mi></mrow></math>. Solen ligger i en brännpunkt.</figcaption>
+</figure>
+</div>
+<div>
+<p><math><mrow><mi>T</mi></mrow></math> är tiden för ett varv. När planeterna kretsar kring samma sol har kvoten samma värde.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mi>k</mi></mrow></math></div>
+</div>
+<p>I år och astronomiska enheter blir kvoten ungefär ett för vårt solsystem. En astronomisk enhet motsvarar ungefär jordens stora halvaxel.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="why-third" aria-expanded="false" data-hide-label="Dölj förklaringen">Visa vad konstanten betyder</button>
+<div id="why-third" class="answer" data-focus-reveal hidden>
+<p>Planeternas omloppstid blir längre när banan blir större. För jordens bana är både omloppstiden i år och avståndet i AU ungefär ett.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mn>1</mn><mspace width=".24em"/><mi mathvariant="normal">AU</mi><mo>=</mo><mn>1,496</mn><mo>·</mo><msup><mn>10</mn><mn>11</mn></msup><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+</div><p>På nästa bild härleder vi kvoten genom att sätta gravitationskraften lika med centripetalkraften i en cirkelbana.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Newtons gravitationslag</h2>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Två massor med lika stora, motriktade attraktionskrafter. Avståndet r mäts mellan deras centrum.">
+<defs><marker id="grav-pair" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#14594e" d="M0 0L10 5 0 10Z"/></marker></defs><circle cx="77" cy="91" r="24" fill="#93b9d1" stroke="#205985" stroke-width="2"/><circle cx="287" cy="91" r="16" fill="#b9c9b8" stroke="#476b5d" stroke-width="2"/><line class="arrow force" x1="77" y1="91" x2="124" y2="91" marker-end="url(#grav-pair)"/><line class="arrow force" x1="287" y1="91" x2="240" y2="91" marker-end="url(#grav-pair)"/><path class="guide" d="M77 92V137H287V92"/><foreignObject x="64" y="40" width="52" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>m</mi><mi mathvariant="normal">1</mi></msub></mrow></math></div></foreignObject><foreignObject x="272" y="44" width="55" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>m</mi><mi mathvariant="normal">2</mi></msub></mrow></math></div></foreignObject><foreignObject x="128" y="74" width="45" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>F</mi></mrow></math></div></foreignObject><foreignObject x="219" y="74" width="40" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>F</mi></mrow></math></div></foreignObject><foreignObject x="177" y="134" width="40" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Krafterna är lika stora, verkar på olika kroppar och pekar mot den andra kroppens centrum.</figcaption>
+</figure>
+</div>
+<div>
+<p>Massorna attraherar varandra. Mät avståndet mellan kropparnas centrum.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><msub><mi>m</mi><mi mathvariant="normal">1</mi></msub><msub><mi>m</mi><mi mathvariant="normal">2</mi></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mo>=</mo><mn>6,67</mn><mo>·</mo><msup><mn>10</mn><mn>−11</mn></msup><mspace width=".24em"/><mi mathvariant="normal">N</mi><msup><mi>m</mi><mn>2</mn></msup><mo>/</mo><msup><mi>kg</mi><mn>2</mn></msup></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="gravity-why" aria-expanded="false" data-hide-label="Dölj härledningen">Visa avståndets betydelse och härled tredje lagen</button>
+<div id="gravity-why" class="answer" data-focus-reveal hidden>
+<p>Modellen gäller punktmassor och utanför sfäriskt symmetriska kroppar. Om avståndet fördubblas blir kraften en fjärdedel. Vid jordytan kan tyngdkraften skrivas <math><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math>. Här är <math><mrow><mi>g</mi></mrow></math> den lokala tyngdaccelerationen. <math><mrow><mi>G</mi></mrow></math> har samma värde överallt.</p><p>Anta cirkelbana kring en central kropp med massan <math><mrow><mi>M</mi></mrow></math>. Anta också att planeten är mycket lättare än centralkroppen.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mfrac><mrow><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mi>M</mi><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>r</mi><mn>3</mn></msup></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mi>G</mi><mi>M</mi></mrow></mfrac><mo>=</mo><mi>k</mi></mrow></math></div>
+</div><p>Planetmassan förkortas bort. Konstanten beror på den centrala massan, så jämför banor runt samma himlakropp. För en elliptisk bana använder du den stora halvaxeln i tredje lagen.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Hur långt är ett Uranusår?</h2>
+<p>Uppgift 120 i boken. Hur många jordår tar ett varv för Uranus? Börja med att skriva en relation mellan omloppstiderna.</p><div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Solen, jorden och Uranus i en schematisk avståndsfigur där båda avstånden mäts från solen.">
+<circle cx="47" cy="78" r="12" fill="#995d14"/><circle cx="134" cy="78" r="7" fill="#205985"/><circle cx="307" cy="78" r="7" fill="#476b5d"/><text x="28" y="53">Solen</text><text x="107" y="53">Jorden</text><text x="283" y="53">Uranus</text><path class="guide" d="M47 91V151H307V87M134 87V115H47"/><foreignObject x="81" y="111" width="55" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>r</mi><mi mathvariant="normal">J</mi></msub></mrow></math></div></foreignObject><foreignObject x="177" y="119" width="150" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>r</mi><mi mathvariant="normal">U</mi></msub><mo>=</mo><mn>19</mn><msub><mi>r</mi><mi mathvariant="normal">J</mi></msub></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Avstånden mäts från solen. Figuren är schematisk.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="uranus-solution" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="uranus-solution" class="answer" data-focus-reveal hidden>
+<p>Sätt Uranusåret till en faktor <math><mrow><mi>α</mi></mrow></math> gånger jordåret. Sätt in båda förhållandena i tredje lagen.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>T</mi><mi mathvariant="normal">U</mi></msub><mo>=</mo><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">J</mi></msub></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><msub><mi>T</mi><mi mathvariant="normal">J</mi></msub><mn>2</mn></msup></mrow><mrow><msup><msub><mi>r</mi><mi mathvariant="normal">J</mi></msub><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><msub><mi>T</mi><mi mathvariant="normal">U</mi></msub><mn>2</mn></msup></mrow><mrow><msup><msub><mi>r</mi><mi mathvariant="normal">U</mi></msub><mn>3</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><msub><mi>T</mi><mi mathvariant="normal">J</mi></msub><mn>2</mn></msup></mrow><mrow><msup><msub><mi>r</mi><mi mathvariant="normal">J</mi></msub><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mi>α</mi><msub><mi>T</mi><mi mathvariant="normal">J</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mn>19</mn><msub><mi>r</mi><mi mathvariant="normal">J</mi></msub><mo>)</mo></mrow><mn>3</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mn>1</mn><mo>=</mo><mfrac><mrow><msup><mi>α</mi><mn>2</mn></msup></mrow><mrow><msup><mn>19</mn><mn>3</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>α</mi><mn>2</mn></msup><mo>=</mo><msup><mn>19</mn><mn>3</mn></msup></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>α</mi><mo>=</mo><msqrt><mrow><msup><mn>19</mn><mn>3</mn></msup></mrow></msqrt><mo>≈</mo><mn>82,8</mn></mrow></math></div>
+</div><p>Jordens tid och avstånd förkortas bort i bråket. Ett Uranusår är ungefär 82,8 jordår.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Satellit i cirkelbana</h2>
+<p>En satellit går i en cirkelbana på höjden som visas. Rita kraftpilen och beräkna satellitens fart. Använd jordens centrum för att bestämma banradien.</p><div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En satellit i en cirkelbana runt jorden. Banradien mäts från jordens centrum. Höjden 3 200 km mäts från ytan. Jordradien är 6,37 gånger 10 upphöjt till 6 meter och jordens massa är 5,97 gånger 10 upphöjt till 24 kilogram.">
+<defs><marker id="satellite-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="satellite-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker></defs><circle cx="116" cy="87" r="38" fill="#a6c5d5" stroke="#205985" stroke-width="2"/><circle cx="116" cy="87" r="74" class="track" opacity=".55"/><circle cx="116" cy="87" r="3" fill="#172f36"/><path class="guide" d="M116 88V116H190V91M154 87V116"/><path class="guide" d="M117 86H189"/><circle cx="190" cy="87" r="6" class="object"/><line class="arrow velocity" x1="190" y1="87" x2="190" y2="41" marker-end="url(#satellite-v)"/><g id="satellite-force-layer" data-force-overlay hidden><line class="arrow result" x1="190" y1="87" x2="146" y2="87" marker-end="url(#satellite-force)"/><foreignObject x="146" y="56" width="40" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub></mrow></math></div></foreignObject></g><foreignObject x="200" y="24" width="42" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>v</mi></mrow></math></div></foreignObject><foreignObject x="130" y="113" width="35" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>R</mi></mrow></math></div></foreignObject><foreignObject x="166" y="113" width="30" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>h</mi></mrow></math></div></foreignObject><foreignObject x="198" y="96" width="150" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>h</mi><mo>=</mo><mn>3 200</mn><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math></div></foreignObject><foreignObject x="198" y="65" width="161" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>R</mi><mo>=</mo><mn>6,37</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject><foreignObject x="191" y="130" width="175" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>M</mi><mo>=</mo><mn>5,97</mn><mo>·</mo><msup><mn>10</mn><mn>24</mn></msup><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Banradien går från centrum till satelliten. Höjden mäts från ytan. Figuren är schematisk.</figcaption>
+</figure>
+</div>
+<div>
+<p>I en cirkelbana ger gravitationen hela centripetalkraften.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mi>R</mi><mo>+</mo><mi>h</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="sat-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen av farten</button>
+<div id="sat-derive" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant="normal">c</mi></msub></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mfrac><mrow><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+</div><p>Satellitens massa förkortas bort. En satellit längre ut behöver därför lägre fart i en cirkelbana runt samma jord.</p>
+</div>
+</div><div class="disclosure">
+<button type="button" data-disclose data-figure-after="satellite-force-layer" aria-controls="sat-example" aria-expanded="false" data-hide-label="Dölj beräkningen">Visa beräkningen och kraftpilen</button>
+<div id="sat-example" class="answer" data-focus-reveal hidden>
+<p>Gör om höjden till meter och lägg till jordradien.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mn>6,37</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mo>+</mo><mn>3,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mn>9,57</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>6,67</mn><mo>·</mo><msup><mn>10</mn><mn>−11</mn></msup><mo>·</mo><mn>5,97</mn><mo>·</mo><msup><mn>10</mn><mn>24</mn></msup></mrow><mrow><mn>9,57</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac></mrow></msqrt><mspace width=".24em"/><mi mathvariant="normal">m/s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>≈</mo><mn>6,5</mn><mspace width=".24em"/><mi mathvariant="normal">km/s</mi></mrow></math></div>
+</div><p>Satelliten faller hela tiden mot jorden. Dess tangentiella fart gör att banan hela tiden böjer av runt jorden.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Socrative och uppgifter i boken</h2>
+<p class="code">Fy2 103. Cirkelrörelse ... SOC-35682401</p>
+<p>Öppna <a href="https://b.socrative.com/login/student/" target="_blank" rel="noopener">Socrative för elever</a> och gå in i rummet du får på lektionen.</p>
+<p>Gör sedan uppgifterna 118–125 i boken. Börja med 118–120 och 124 a. Gå vidare med satelliterna och de övriga deluppgifterna.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="more-films" aria-expanded="false" data-hide-label="Dölj filmerna">Visa filmer för repetition</button>
+<div id="more-films" class="answer" data-focus-reveal hidden>
+<ul>
+<li><a href="https://youtu.be/fdtdX0PEzkk" target="_blank" rel="noopener">Keplers lagar</a></li>
+<li><a href="https://youtu.be/v4DiR5mpTlo" target="_blank" rel="noopener">Newtons gravitationslag</a></li>
+<li><a href="https://youtu.be/ySdOx8EqguA" target="_blank" rel="noopener">Satelliter och Newtons gravitationslag</a></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>Var i den elliptiska banan är farten störst? Förklara med de svepta areorna.</li>
+<li>Varför kan du jämföra jorden och Uranus med samma konstant i tredje lagen?</li>
+<li>Vilken kraft böjer satellitens bana? Varifrån mäter du banradien?</li>
+</ol><p>Svara först med egna ord.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="exit-answer" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="exit-answer" class="answer" data-focus-reveal hidden>
+<ul>
+<li>När planeten är närmast solen. Där krävs en längre banbåge för att svepa över samma area på lika lång tid.</li>
+<li>Båda kretsar runt solen. Konstanten beror på samma centrala massa.</li>
+<li>Gravitationen pekar mot jordens centrum. Banradien mäts från jordens centrum till satelliten.</li>
+</ul>
+</div>
+</div><section aria-labelledby="goals-and-exercises" style="margin-block-start: .8rem">
+<h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3>
+<ul>
+<li>Rita en planetbana och förklara var planeten rör sig snabbast.<br><span class="annotation">Uppgift 124 a. Börja gärna med frågan om ellipsen i Fundera och diskutera 1.4.</span></li>
+<li>Använd Keplers tredje lag för att jämföra banor runt samma himlakropp.<br><span class="annotation">Uppgift 118, 120 och 123.</span></li>
+<li>Beräkna gravitationskraften och använd den som centripetalkraft i en cirkelbana.<br><span class="annotation">Uppgift 119, 121–122, 124 b–c och 125.</span></li>
+</ul>
+</section><p>Nästa pass fortsätter med fler tillämpningar av gravitation och Keplers lagar.</p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Gravitation och Keplers lagar</option>
+<option value="1">2. Keplers första lag</option>
+<option value="2">3. Keplers andra lag</option>
+<option value="3">4. Keplers tredje lag</option>
+<option value="4">5. Newtons gravitationslag</option>
+<option value="5">6. Hur långt är ett Uranusår?</option>
+<option value="6">7. Satellit i cirkelbana</option>
+<option value="7">8. Socrative och uppgifter i boken</option>
+<option value="8">9. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>

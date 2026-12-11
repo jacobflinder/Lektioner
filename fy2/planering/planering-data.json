@@ -70,7 +70,13 @@
       "items": [
         {
           "title": "Gravitation och Keplers lagar",
-          "tasks": "Läxa 123–129"
+          "tasks": "Läxa 118–125",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-1/gravitation-och-keplers-lagar/"
+            ]
+          ]
         },
         {
           "title": "Gravitation och Keplers lagar fortsätter"
