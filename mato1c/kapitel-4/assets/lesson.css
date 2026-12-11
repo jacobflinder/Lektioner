@@ -44,3 +44,19 @@ math[display=inline]{font:1.09em "Cambria Math","STIX Two Math",serif;vertical-a
 .deferred-series.on .series-result{display:block}
 @media(max-width:790px){.illustrated-solution{grid-template-columns:1fr}.illustrated-solution .math-line{font-size:clamp(1.06rem,4.45vw,1.24rem);padding:8px 10px}}
 @media(max-width:600px){.case-gallery{grid-template-columns:1fr}.case-gallery .diagram svg{max-height:175px}}
+
+/* Ny lektionsstandard: mål och korta, öppningsbara motiveringar. */
+.goal-list[data-lesson-goals],div[aria-labelledby="goals-and-exercises"] .goal-list{padding-left:1.55em}
+.goal-list>li{padding:.35rem .5rem;min-width:0}
+.chapter-proof{margin-top:16px}
+.chapter-proof .math-line{margin:8px 0}
+[data-start-recall][hidden],[data-ssa-result][hidden]{display:none!important}
+.ssa-model .diagram{max-width:740px;margin:12px auto}
+.ssa-model .diagram svg{max-height:420px}
+.ssa-model .choices .btn{min-width:4.7rem}
+.ssa-model .circle-controls output{min-width:3.5em}
+.ssa-model .circle-controls{margin:10px 0}
+.ssa-model [data-ssa-result]{margin-top:12px;border-left:4px solid var(--green);padding:10px 14px;background:var(--pale);border-radius:8px}
+.projection-values{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.projection-values .cos-readout{color:#126c9a}.projection-values .sin-readout{color:#a6611f}
+@media(max-width:600px){.ssa-model .circle-controls input{min-width:100px;max-width:100%}.chapter-proof{padding:10px}}
