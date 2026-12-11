@@ -1,0 +1,40 @@
+name: Ma3c kapitel 4 – lektionsstandard 1
+on:
+  pull_request:
+    paths:
+      - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
+      - '.github/qa/ma3c-kap4-standard-01.cjs'
+      - '.github/workflows/ma3c-kap4-standard-01.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 .github/qa/lesson-standard.py mato1c/kapitel-4/ratvinkliga-trianglar/index.html
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/lesson.log 2>&1 &
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
+          node .github/qa/ma3c-kap4-standard-01.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma3c-standard-${{ matrix.browser }}-${{ matrix.width }}
+          path: ma3c-standard-qa/
+          retention-days: 14
