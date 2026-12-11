@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravitation och Keplers lagar fortsätter – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 4</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Gravitation och Keplers lagar fortsätter</h1>
+<div data-start-question>
+<p class="intro">Förra lektionen jämförde vi jordens och Uranus banor. Två satelliter kretsar nu runt jorden. Den ena är dubbelt så långt från jordens centrum. Vilken går fortast, och vilken hinner ett varv först? Motivera innan du visar sambanden.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj sambanden">Visa sambanden från förra lektionen</button>
+<div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>Den inre satelliten går fortare och blir klar med sitt varv tidigare. Båda banorna har samma centralkropp.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><msup><mi>r</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mi>k</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div><ol>
+<li>Jämför omloppstid och banfart för banor runt samma himlakropp.</li>
+<li>Bestäm en centralkropps massa från en satellits bana.</li>
+<li>Förklara den skenbara tyngdlösheten i en rymdstation.</li>
+</ol>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vilken satellit går fortast?</h2>
+<p>Skriv först vad som är lika för båda banorna. Jämför sedan omloppstid och banfart utan att sätta in jordens massa.</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Två cirkelbanor med samma centrum och olika radier. Den kortare radien går uppåt, den längre går åt höger.">
+<circle class="track" cx="174" cy="90" r="72"/><circle class="track" cx="174" cy="90" r="36"/><circle cx="174" cy="90" r="9" fill="#aa681e"/><path class="guide" d="M174 54V90H246"/><circle class="object" cx="174" cy="54" r="5"/><circle class="object" cx="246" cy="90" r="5"/><foreignObject x="138" y="60" width="35" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>r</mi><mi mathvariant="normal">1</mi></msub></mrow></math></div></foreignObject><foreignObject x="194" y="92" width="90" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>r</mi><mi mathvariant="normal">2</mi></msub><mo>=</mo><mn>2</mn><msub><mi>r</mi><mi mathvariant="normal">1</mi></msub></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Avståndet mäts från centrum i båda fallen.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="orbit-ratios" aria-expanded="false" data-hide-label="Dölj jämförelsen">Visa jämförelsen</button>
+<div id="orbit-ratios" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msup><msub><mi>T</mi><mi mathvariant="normal">2</mi></msub><mn>2</mn></msup></mrow><mrow><msup><msub><mi>T</mi><mi mathvariant="normal">1</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><msub><mi>r</mi><mi mathvariant="normal">2</mi></msub></mrow><mrow><msub><mi>r</mi><mi mathvariant="normal">1</mi></msub></mrow></mfrac><mo>)</mo></mrow><mn>3</mn></msup></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msub><mi>T</mi><mi mathvariant="normal">2</mi></msub></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">1</mi></msub></mrow></mfrac><mo>=</mo><msqrt><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></msqrt></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mfrac><mrow><msub><mi>v</mi><mi mathvariant="normal">2</mi></msub></mrow><mrow><msub><mi>v</mi><mi mathvariant="normal">1</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac></mrow></math></div>
+</div><p>Samma centralkropp ger samma värde på kvoten i Keplers tredje lag. I fartformeln är också produkten <math><mrow><mi>G</mi><mi>M</mi></mrow></math> densamma.</p><p>Den yttre satelliten har ungefär 2,8 gånger så lång omloppstid och cirka 71 procent av den inres fart.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Väg Jupiter med hjälp av en måne</h2>
+<p>Uppgift 122 i boken. Hur kan du få Jupiters massa ur Ganymedes omloppstid och banradie? Skriv två uttryck för samma kraft innan du räknar.</p><div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Schematisk cirkelbana för Ganymedes runt Jupiter. Tiden för ett varv och avståndet mellan kropparnas centrum är angivna.">
+<circle cx="87" cy="87" r="31" fill="#d2ab82" stroke="#795434" stroke-width="2"/><circle cx="87" cy="87" r="3" fill="#172f36"/><circle class="track" cx="87" cy="87" r="62"/><circle class="object" cx="149" cy="87" r="6"/><path class="guide" d="M87 87V125H149V87"/><text x="167" y="46">Ganymedes</text><foreignObject x="164" y="51" width="170" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>T</mi><mo>=</mo><mn>7,15</mn><mspace width=".24em"/><mi mathvariant="normal">dygn</mi></mrow></math></div></foreignObject><foreignObject x="162" y="96" width="185" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>r</mi><mo>=</mo><mn>1,07</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=".24em"/><mi mathvariant="normal">km</mi></mrow></math></div></foreignObject><foreignObject x="92" y="56" width="40" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>M</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Jupiters massa är sökt. Figuren är schematisk.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>r</mi><mn>3</mn></msup></mrow><mrow><mi>G</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="jupiter-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen</button>
+<div id="jupiter-derive" class="answer" data-focus-reveal hidden>
+<p>Gravitationen ger centripetalkraften. Använd cirkelmodellen och förkorta månens massa.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mfrac><mrow><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>G</mi><mi>M</mi><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>r</mi><mn>3</mn></msup></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>r</mi><mn>3</mn></msup></mrow><mrow><mi>G</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="jupiter-solution" aria-expanded="false" data-hide-label="Dölj beräkningen">Visa beräkningen</button>
+<div id="jupiter-solution" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>T</mi><mo>=</mo><mn>7,15</mn><mo>·</mo><mn>86 400</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi><mo>=</mo><mn>617 760</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>r</mi><mo>=</mo><mn>1,07</mn><mo>·</mo><msup><mn>10</mn><mn>9</mn></msup><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1,07</mn><mo>·</mo><msup><mn>10</mn><mn>9</mn></msup><mo>)</mo></mrow><mn>3</mn></msup></mrow><mrow><mn>6,67</mn><mo>·</mo><msup><mn>10</mn><mn>−11</mn></msup><mo>·</mo><msup><mn>617 760</mn><mn>2</mn></msup></mrow></mfrac><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>M</mi><mo>≈</mo><mn>1,9</mn><mo>·</mo><msup><mn>10</mn><mn>27</mn></msup><mspace width=".24em"/><mi mathvariant="normal">kg</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Varför svävar astronauterna?</h2>
+<div class="split">
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En astronaut och en rymdstation i samma bana. Båda tyngdkraftspilarna pekar mot jordens centrum.">
+<defs><marker id="iss-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker></defs><circle class="track" cx="182" cy="150" r="104"/><circle cx="182" cy="150" r="26" fill="#a6c5d5" stroke="#205985" stroke-width="2"/><circle cx="182" cy="150" r="3" fill="#172f36"/><rect x="162" y="38" width="40" height="15" rx="3" fill="#205985"/><circle cx="205" cy="62" r="5" class="object"/><g id="iss-gravity" data-force-overlay hidden><line class="arrow result" x1="182" y1="46" x2="182" y2="100" marker-end="url(#iss-g)"/><line class="arrow result" x1="205" y1="62" x2="195" y2="100" marker-end="url(#iss-g)"/><foreignObject x="147" y="75" width="31" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub></mrow></math></div></foreignObject><foreignObject x="208" y="79" width="31" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub></mrow></math></div></foreignObject></g><text x="115" y="30">Rymdstation</text><text x="219" y="66">Astronaut</text>
+</svg>
+<figcaption>Båda färdas runt jorden. Figurerna är schematiska.</figcaption>
+</figure>
+<div><p>Uppgift 121 c i boken. Om gravitationen håller kvar rymdstationen i banan, varför står då astronauterna inte på golvet? Rita kraftpilar för stationen och astronauten först.</p>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="iss-gravity" aria-controls="iss-answer" aria-expanded="false" data-hide-label="Dölj förklaringen">Visa kraftbilden och förklaringen</button>
+<div id="iss-answer" class="answer" data-focus-reveal hidden>
+<p>Gravitationen accelererar både stationen och astronauten mot jordens centrum. De faller tillsammans. Astronauten behöver inget stöd från golvet och känner sig därför tyngdlös.</p>
+</div>
+</div></div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Arbeta med uppgifterna 121–125. Börja med att markera vilken kropp som är i banan och vilken massa som finns i banans centrum.</p>
+<ul>
+<li>Uppgift 121 och 122. Rita en radie från centrum och skriv två uttryck för kraften.</li>
+<li>Uppgift 123. Jämför två banor kring jorden med Keplers tredje lag.</li>
+<li>Uppgift 124 och 125. Skilj på varierande fart i en ellips och fart i en cirkelbana.</li>
+</ul>
+<p>Om du har fått extra övningar till repetitionen i Kunskapsmatrisen, välj området Centralrörelse.</p>
+<p><a href="https://km.se/" target="_blank" rel="noopener">Öppna Kunskapsmatrisen</a></p>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>En satellits banradie ökar runt samma centralkropp. Vad händer med banfarten och omloppstiden?</li>
+<li>Vilka uppgifter om en månes bana räcker för att bestämma planetens massa?</li>
+<li>Varför flyter en astronaut bredvid rymdstationens golv?</li>
+</ol><p>Svara först med egna ord.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="exit-answer" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="exit-answer" class="answer" data-focus-reveal hidden>
+<ul>
+<li>Banfarten minskar i cirkelmodellen och omloppstiden ökar.</li>
+<li>Banradien och omloppstiden. Sätt gravitationskraften lika med centripetalkraften.</li>
+<li>Astronauten och stationen faller tillsammans och golvet behöver därför inte ge någon normalkraft.</li>
+</ul>
+</div>
+</div><section aria-labelledby="goals-and-exercises" style="margin-block-start: .8rem">
+<h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3>
+<ul>
+<li>Jämför omloppstid och banfart för banor runt samma himlakropp.<br><span class="annotation">Uppgift 123–125.</span></li>
+<li>Bestäm en centralkropps massa från en satellits bana.<br><span class="annotation">Uppgift 122 och 124 b–c.</span></li>
+<li>Förklara den skenbara tyngdlösheten i en rymdstation.<br><span class="annotation">Uppgift 121 c.</span></li>
+</ul>
+</section><p><a href="../vertikalt-och-horisontellt-kast/index.html">Gå till nästa lektion om kast</a></p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Gravitation och Keplers lagar fortsätter</option>
+<option value="1">2. Vilken satellit går fortast?</option>
+<option value="2">3. Väg Jupiter med hjälp av en måne</option>
+<option value="3">4. Varför svävar astronauterna?</option>
+<option value="4">5. Arbeta vidare i boken</option>
+<option value="5">6. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>

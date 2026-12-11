@@ -7,7 +7,9 @@ const { chromium, webkit } = require('playwright');
 const root = path.resolve(__dirname, '../../..');
 const chapter = '/fy2/kapitel-1/';
 const gravityLesson = 'gravitation-och-keplers-lagar';
-const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse', gravityLesson];
+const gravityReview = 'gravitation-och-keplers-lagar-fortsatter';
+const throwsLesson = 'vertikalt-och-horisontellt-kast';
+const lessons = ['cirkular-centralrorelse', 'fortsatt-cirkular-centralrorelse', gravityLesson, gravityReview, throwsLesson];
 const sizes = [[390, 844], [768, 1024], [920, 1041], [1280, 800], [1920, 1080]];
 const screenshotDir = process.env.FY2_SCREENSHOTS;
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css' };
@@ -117,7 +119,7 @@ async function runLesson(page, base, slug, name) {
   page.on('pageerror', handleError);
   await page.goto(base + chapter + slug + '/');
   assert.equal(await page.locator('#pf-handle').count(), 1);
-  assert.equal(await page.locator('math').count() > 25, true);
+  assert.ok(await page.locator('math').count() >= (slug === gravityReview ? 21 : 26));
   assert.equal(await page.getByText(/hävarm|kraftmoment/i).count(), 0);
   const openingSlide = page.locator('.slide.active');
   const start = openingSlide.locator('[data-start-question]');
@@ -424,6 +426,37 @@ async function checkGravityFocus(page, base) {
   assert.equal(await force.isVisible(), false);
 }
 
+async function checkNewLessonFocus(page, base, touch) {
+  await page.goto(base + chapter + gravityReview + '/');
+  assert.equal(await page.locator('html').getAttribute('data-pf-enabled'), 'true');
+  await page.locator('#slide-picker').selectOption('2');
+  await page.locator('[aria-controls="jupiter-solution"]').click();
+  await page.waitForFunction(() => document.querySelector('#jupiter-solution math').closest('[data-pf-block]')?.dataset.pfActive === 'true');
+  assert.match(await page.locator('#jupiter-solution').textContent(), /1,9/);
+
+  await page.goto(base + chapter + throwsLesson + '/');
+  await page.locator('#slide-picker').selectOption('2');
+  const modelButton = page.locator('[aria-controls="fall-model"]');
+  if (touch) await modelButton.tap(); else await modelButton.click();
+  const slider = page.locator('#flight-time');
+  for (const [percent, expectedY, expectedX] of [[0, 42, 103], [50, 68, 213], [100, 146, 323]]) {
+    await slider.fill(String(percent));
+    assert.equal(await slider.getAttribute('aria-valuetext'), percent + ' procent av falltiden');
+    assert.equal(await page.locator('[data-drop]').getAttribute('cy'), String(expectedY));
+    assert.equal(await page.locator('[data-projectile]').getAttribute('cy'), String(expectedY));
+    assert.equal(await page.locator('[data-projectile]').getAttribute('cx'), String(expectedX));
+    assert.equal(await page.locator('[data-same-height]').getAttribute('y1'), String(expectedY));
+  }
+  await page.locator('#slide-picker').selectOption('5');
+  const path = page.locator('#table-path');
+  assert.equal(await path.isVisible(), false);
+  await page.locator('[aria-controls="table-solution"]').click();
+  assert.equal(await path.isVisible(), true);
+  assert.match(await page.locator('#table-solution').textContent(), /0,45/);
+  assert.match(await page.locator('#table-solution').textContent(), /0,90/);
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#table-path').ownerSVGElement).opacity) === 1);
+}
+
 (async () => {
   if (screenshotDir) await fs.mkdir(screenshotDir, { recursive: true });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -441,8 +474,9 @@ async function checkGravityFocus(page, base) {
         for (const slug of lessons) await runLesson(page, base, slug, engine.name() + '-' + width);
         await runFocus(page, base, touch);
         await checkGravityFocus(page, base);
+        await checkNewLessonFocus(page, base, touch);
         await page.close();
-        console.log(engine.name(), width, '– tre lektioner godkända');
+        console.log(engine.name(), width, '– fem lektioner godkända');
       }
     } finally {
       await browser.close();

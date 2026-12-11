@@ -30,10 +30,22 @@ const releasedWeek36={
  ...originalWeek36,
  items:[
   {...originalWeek36.items[0],tasks:'Läxa 118–125',links:[['Öppna lektionen','kapitel-1/gravitation-och-keplers-lagar/']]},
-  originalWeek36.items[1],
+  {...originalWeek36.items[1],tasks:'Läxa 121–125',links:[['Öppna lektionen','kapitel-1/gravitation-och-keplers-lagar-fortsatter/']]},
  ],
 };
 assert.deepEqual(after.weeks[week36Index],releasedWeek36,'Week 36 includes only the approved release and book assignments');
 before.weeks[week36Index]=releasedWeek36;
+const week37Index=before.weeks.findIndex(week=>week.year===2026&&week.week===37);
+assert.ok(week37Index>=0,'Week 37 exists in the review baseline');
+const originalWeek37=before.weeks[week37Index];
+const releasedWeek37={
+ ...originalWeek37,
+ items:[
+  {...originalWeek37.items[0],tasks:'Läxa 126, 128, 132, 135 och 137',links:[['Öppna lektionen','kapitel-1/vertikalt-och-horisontellt-kast/']]},
+  originalWeek37.items[1],
+ ],
+};
+assert.deepEqual(after.weeks[week37Index],releasedWeek37,'Week 37 includes only the approved release and book assignments');
+before.weeks[week37Index]=releasedWeek37;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');

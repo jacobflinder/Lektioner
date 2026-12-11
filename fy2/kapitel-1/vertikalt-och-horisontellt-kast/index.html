@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vertikalt och horisontellt kast – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <script defer src="fallmodell.js"></script>
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 1</a><span class="lesson-number">Kapitel 1 · Lektion 5</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Vertikalt och horisontellt kast</h1>
+<div data-start-question>
+<p class="intro">I förra lektionen föll astronauten och rymdstationen tillsammans. Här släpper du en kula från ett bord samtidigt som du föser iväg en annan vågrätt från samma höjd. Vilken når golvet först? Förklara din gissning innan du visar sambanden.</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj sambanden">Visa sambanden från förra lektionen</button>
+<div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>Båda påverkas av tyngdkraften. De börjar med noll hastighet uppåt eller nedåt och får samma acceleration nedåt. I modellen utan luftmotstånd träffar de golvet samtidigt.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div><ol>
+<li>Förklara hur gravitationen påverkar hastigheten under vertikalt kast och fritt fall.</li>
+<li>Beskriv ett horisontellt kast som två oberoende rörelser med samma tid.</li>
+<li>Beräkna falltid, kastvidd eller utgångsfart genom att arbeta i y-led före x-led.</li>
+</ol>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vertikalt kast och fritt fall</h2>
+<p>Kasta en boll rakt upp eller följ demonstrationen. Rita hastigheten på vägen upp, i högsta punkten och på vägen ned. Vilket håll har accelerationen i högsta punkten?</p><div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Vertikalt kast i tre lägen. Uppåt är positiv riktning. Maxhöjden är ovanför startpunkten.">
+<defs><marker id="vertical-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#46655d" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="vertical-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="vertical-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#aa3828" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M50 152V36" marker-end="url(#vertical-axis)"/><path class="guide" d="M104 141V56H266V141"/><circle class="object" cx="104" cy="141" r="6"/><circle class="object" cx="186" cy="56" r="6"/><circle class="object" cx="266" cy="141" r="6"/><foreignObject x="32" y="16" width="30" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>y</mi></mrow></math></div></foreignObject><g id="vertical-vectors" data-force-overlay hidden><line class="arrow velocity" x1="104" y1="141" x2="104" y2="102" marker-end="url(#vertical-v)"/><line class="arrow velocity" x1="266" y1="141" x2="266" y2="170" marker-end="url(#vertical-v)"/><line class="arrow result" x1="186" y1="56" x2="186" y2="106" marker-end="url(#vertical-g)"/><foreignObject x="191" y="33" width="64" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div></foreignObject><foreignObject x="194" y="71" width="68" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div></foreignObject></g>
+</svg>
+<figcaption>Lägena är förskjutna i sidled i skissen. Hela kastet går lodrätt.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="vertical-vectors" aria-controls="vertical-answer" aria-expanded="false" data-hide-label="Dölj pilarna">Visa pilarna och sambanden</button>
+<div id="vertical-answer" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mo>−</mo><mi>g</mi><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div><p>På väg upp är hastigheten positiv. I vändläget är hastigheten noll och accelerationen fortfarande nedåt. Vid fritt fall från vila är begynnelsehastigheten noll.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vilken kula landar först?</h2>
+<p>Skissa banorna för båda kulorna. Markera var de är vid några lika stora steg i tid innan du provar modellen.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="fall-model" aria-expanded="false" data-hide-label="Dölj modellen">Visa och prova modellen</button>
+<div id="fall-model" class="answer" data-focus-reveal hidden>
+<div data-fall-model>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Två kulor börjar på samma höjd. Den ena släpps från vila och den andra får en horisontell begynnelsehastighet. Vid samma tid är de på samma höjd.">
+<path class="track" d="M35 42H103M35 146H339"/><path class="guide" d="M59 42V146M103 42Q213 42 323 146"/><line class="guide" x1="59" y1="42" x2="103" y2="42" data-same-height/><circle data-drop cx="59" cy="42" r="7" class="object"/><circle data-projectile cx="103" cy="42" r="7" fill="#aa3828" stroke="#fff" stroke-width="2"/>
+</svg>
+<figcaption>Samma fallhöjd och samma starttid. Den röda kulan har också en rörelse åt höger.</figcaption>
+</figure>
+<div class="controls"><label for="flight-time">Andel av falltiden</label>
+<input id="flight-time" type="range" min="0" max="100" step="1" value="0">
+<math><mrow><mn data-flight-time>0</mn><mo>%</mo></mrow></math></div>
+</div>
+<p>Dra reglaget. Jämför höjden längs den streckade linjen.</p>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Demonstration med den fallande apan</h2>
+<div class="split">
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En kula skjuts horisontellt mot en apa i en demonstrationsmodell. Apan släpps från samma höjd när kulan lämnar startpunkten.">
+<path class="guide" d="M50 48H310M310 48V147"/><circle class="object" cx="50" cy="48" r="6"/><rect x="298" y="37" width="24" height="22" rx="5" fill="#995d14"/><text x="29" y="28">Kula</text><text x="290" y="28">Apa</text><g id="monkey-paths" data-force-overlay hidden><path class="track" d="M50 48Q180 48 310 134"/><path class="guide" d="M310 61V134"/><circle cx="310" cy="134" r="7" fill="#aa3828"/></g>
+</svg>
+<figcaption>Båda startar på samma höjd. Punkten i facit visar var banorna möts vid samma tid.</figcaption>
+</figure>
+<div><p>Kulan börjar röra sig vågrätt mot apan. Apan släpps när kulan lämnar startpunkten. Rita vad som händer med båda och förutsäg om kulan träffar.</p>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="monkey-paths" aria-controls="monkey-answer" aria-expanded="false" data-hide-label="Dölj banorna">Visa banorna och förklaringen</button>
+<div id="monkey-answer" class="answer" data-focus-reveal hidden>
+<p>Från samma startögonblick minskar bådas höjd lika mycket. När kulan når samma läge i sidled som apan har de också samma höjd, om ingen hunnit nå golvet.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Samma tid i x-led och y-led</h2>
+<p>Välj origo där kulan lämnar kanten, höger som positiv x-riktning och uppåt som positiv y-riktning. Bortse från luftmotstånd.</p>
+<div class="split">
+<section class="panel"><h3>Horisontellt</h3><p>Ingen kraft i x-led. Hastigheten i sidled är konstant.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+</div></section>
+<section class="panel"><h3>Vertikalt</h3><p>Begynnelsehastigheten i y-led är noll. Tyngden ger fritt fall.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mi>g</mi><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div></section>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="xy-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa hur rörelselagarna blir två samband</button>
+<div id="xy-derive" class="answer" data-focus-reveal hidden>
+<p>Sätt in noll för accelerationen i x-led och för begynnelsehastigheten i y-led. Samma tid gäller i båda riktningarna.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mi mathvariant="normal">x</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0y</mi></msub><mi>t</mi><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mi mathvariant="normal">y</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Hur långt från bordet hamnar kulan?</h2>
+<p>Rita de positiva riktningarna. Vilken rörelse kan du använda för att bestämma tiden, och hur kommer du sedan fram till avståndet?</p><div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kula rullar åt höger från ett bord. Höjden är 1,0 meter och begynnelsehastigheten är 2,0 meter per sekund.">
+<defs><marker id="table-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M48 66H139V157M44 157H310"/><circle class="object" cx="139" cy="66" r="6"/><path class="guide" d="M139 67H187V156H139"/><line class="arrow velocity" x1="139" y1="66" x2="195" y2="66" marker-end="url(#table-v)"/><foreignObject x="158" y="24" width="175" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mo>=</mo><mn>2,0</mn><mspace width=".24em"/><mi mathvariant="normal">m/s</mi></mrow></math></div></foreignObject><foreignObject x="194" y="87" width="130" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>h</mi><mo>=</mo><mn>1,0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div></foreignObject><g id="table-path" data-force-overlay hidden><path class="track" d="M139 66Q202 66 265 157"/><circle class="object" cx="265" cy="157" r="5"/><path class="guide" d="M139 159V173H265V159"/><foreignObject x="199" y="148" width="34" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub></mrow></math></div></foreignObject></g>
+</svg>
+<figcaption>Uppåt är positivt. Kulan startar vid bordskanten. Figuren är schematisk.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose data-figure-after="table-path" aria-controls="table-solution" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen med y-led först</button>
+<div id="table-solution" class="answer" data-focus-reveal hidden>
+<p>Bestäm falltiden i y-led. Använd sedan samma tid i x-led.</p><div class="split"><section><h3>y-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mn>1,0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">y</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>2,0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow><mrow><mi>g</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>t</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2,0</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow><mrow><mn>9,82</mn><mspace width=".24em"/><mi mathvariant="normal">m/s²</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>t</mi><mo>≈</mo><mn>0,45</mn><mspace width=".24em"/><mi mathvariant="normal">s</mi></mrow></math></div>
+</div></section><section><h3>x-led</h3><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><mn>2,0</mn><mo>·</mo><mn>0,45</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>≈</mo><mn>0,90</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+</div></section></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Gör uppgifterna 126, 128, 132, 135 och 137 i boken. Börja med 126 och 128. När du ritar en pil, skriv vilken storhet pilen visar.</p>
+<p>I uppgift 132 b behöver du också riktningen på hastigheten. Rita komponenterna vid nedslaget. Vinkeln nedåt från horisontalen följer av förhållandet mellan den lodräta fartkomponenten och den horisontella.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>tan</mi><mi>β</mi><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>v</mi><mi mathvariant="normal">y</mi></msub><mo>|</mo></mrow><mrow><msub><mi>v</mi><mi mathvariant="normal">x</mi></msub></mrow></mfrac></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="kast-vinkel" aria-expanded="false" data-hide-label="Dölj förklaringen">Visa varför tangens ger vinkeln</button>
+<div id="kast-vinkel" class="answer" data-focus-reveal hidden>
+<p>Lägg den lodräta komponentens pil vid spetsen av den vågräta. Då bildar komponenterna en rätvinklig triangel med hastighetspilen som hypotenusa. Vinkeln mäts från horisontalen, så längden på den lodräta komponenten är motstående katet och den vågräta är närliggande katet.</p>
+</div>
+</div><div class="disclosure">
+<button type="button" data-disclose data-video-toggle aria-controls="kast-video" aria-expanded="false" data-hide-label="Stäng videon">Visa genomgången av horisontellt kast</button>
+<div id="kast-video" class="answer" data-focus-reveal hidden>
+<iframe class="video-frame" title="genomgången av horisontellt kast" data-video-src="https://www.youtube-nocookie.com/embed/UdE0K5gSdOY" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p><a href="https://youtu.be/UdE0K5gSdOY" target="_blank" rel="noopener">Öppna videon direkt på YouTube</a></p>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>Vad är bollens vertikala hastighet och acceleration precis i högsta läget?</li>
+<li>Vad händer med falltiden om en kula får dubbelt så stor fart i x-led från samma höjd?</li>
+<li>Varför kan du använda tiden från y-led i beräkningen av kastvidden?</li>
+</ol><p>Svara först med egna ord.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="exit-answer" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="exit-answer" class="answer" data-focus-reveal hidden>
+<ul>
+<li>Hastigheten är noll. Accelerationen är fortfarande riktad nedåt.</li>
+<li>Falltiden är lika lång. Kulan kommer dubbelt så långt i sidled i den ideala modellen.</li>
+<li>x- och y-rörelsen pågår samtidigt. Falltiden är också den tid kulan rör sig i sidled.</li>
+</ul>
+</div>
+</div><section aria-labelledby="goals-and-exercises" style="margin-block-start: .8rem">
+<h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3>
+<ul>
+<li>Förklara hur gravitationen påverkar hastigheten under vertikalt kast och fritt fall.<br><span class="annotation">Uppgift 135. Jämför med bollens vändläge i demonstrationen.</span></li>
+<li>Beskriv ett horisontellt kast som två oberoende rörelser med samma tid.<br><span class="annotation">Uppgift 126 och 137.</span></li>
+<li>Beräkna falltid, kastvidd eller utgångsfart genom att arbeta i y-led före x-led.<br><span class="annotation">Uppgift 128, 132 och 137.</span></li>
+</ul>
+</section><p>Nästa pass handlar om snett kast.</p><p><a href="https://youtu.be/Hw1vn9k_swo" target="_blank" rel="noopener">Se genomgången om snett kast</a></p>
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Vertikalt och horisontellt kast</option>
+<option value="1">2. Vertikalt kast och fritt fall</option>
+<option value="2">3. Vilken kula landar först?</option>
+<option value="3">4. Demonstration med den fallande apan</option>
+<option value="4">5. Samma tid i x-led och y-led</option>
+<option value="5">6. Hur långt från bordet hamnar kulan?</option>
+<option value="6">7. Arbeta vidare i boken</option>
+<option value="7">8. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>
