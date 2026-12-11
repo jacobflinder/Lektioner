@@ -46,7 +46,7 @@ const widths=[[390,844],[768,900],[1280,800],[1920,1080]];
    check(!await page.locator('#start-answer').isVisible(),label+': reveal resets after navigation');
 
    await go(2);
-   check(await page.locator('#goal .goal-strip li').count()===3,label+': three concrete goals alongside the mathematical definition');
+   check(await page.locator('[data-lesson-goals] li').count()===3,label+': three concrete goals on the opening slide');
    check(await page.locator('#goal math[aria-label="F′(x)=f(x)"]').count()===1,label+': mathematical definition preserved on goals slide');
    check(!await page.locator('#meaning-answer').isVisible(),label+': explanation is not shown prematurely');
    await shot(label+'-goals-and-meaning');
