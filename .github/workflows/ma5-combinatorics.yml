@@ -1,0 +1,31 @@
+name: Ma5 combinatorics review
+on:
+  pull_request:
+    paths:
+      - 'ma5/kapitel-1/**'
+      - 'ma5/planering/**'
+      - '.github/qa/ma5-combinatorics.cjs'
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BROWSER: ${{ matrix.browser }}
+      WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps "$BROWSER"
+      - run: python3 -m http.server 8765 & node .github/qa/ma5-combinatorics.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ma5-review-${{ matrix.browser }}-${{ matrix.width }}
+          path: qa-artifacts
