@@ -2,11 +2,15 @@
 
 Gäller samtliga befintliga och nya webblektioner i Fysik 2 / Fysik nivå 2, inklusive kursplanering, repetition, Andra chansen och kvalitetsgranskning. Lärarbeslut 2026-12-03. Läs och följ även [repositoryts AGENTS.md](../AGENTS.md) och kursens didaktiska källdokument. Senare uttryckliga lärarbeslut gäller före generiska mallar.
 
+## Gemensam lektionsstandard i Fy2
+
+Följ [standarden för alla kurser](../AGENTS.md#första-versionen-ska-vara-undervisningsklar-alla-kurser-lärarbeslut-2026-12-11). Använd aktuell bok för uppgiftsnumren och kalla den ”boken” i elevvyn. Lektionsmål och uppgiftsnummer ska stämma med kursplaneringen, och samma mål med tillhörande bokuppgifter ska visas på varje lektions sista bild. För kapitel 1–2 anges uppgiftsnummer i planeringen. Universum genomförs som grupparbete. Lärarens original och mindmap styr metod och undervisningsordning.
+
 ## Källtrohet och fysikalisk förståelse
 
 - Förbättra befintliga lektioner, inte parallella versioner. Inventera originalfilmer, PDF, transkriptioner, laborationer, demonstrationer och aktuell planering. Upprätta källkarta med begrepp, formler, motiveringar, härledningar, modellvillkor, beräkningsmetoder, figurer, observationer och elevaktiviteter. Markera bevarat, didaktiskt förbättrat och föreslagen avvikelse.
 - Motivera centrala samband där de introduceras, före första tillämpningen: varför, betydelsen av storheterna, hur de påverkar varandra, villkoren samt relevant figur, modell eller observation. Välj kort fysikalisk/geometrisk förklaring eller fullständig matematisk härledning på originalets nivå. Längre motiveringar får öppnas vid behov. Bevara lärarens metod, notation, teckenkonventioner, räkneordning, tänketid och elevaktivitet. Ingen ny specialteori eller konkurrerande metod utan uttryckligt godkännande.
-- Bevara datum, klockslag, positioner, läxor, bokuppgifter, originalets Socrative, demonstrationer och laborationer. Skapa inga nya bedömningstillfällen. Inga skyddade provuppgifter eller facit får publiceras, inte heller i GitHub-utkast eller QA-data.
+- Bevara datum, klockslag, positioner, originalets Socrative, demonstrationer och laborationer. Kontrollera läxor och bokuppgifter mot kursens aktuella bok och senaste lärarbeslut. Skapa inga nya bedömningstillfällen. Inga skyddade provuppgifter eller facit får publiceras, inte heller i GitHub-utkast eller QA-data.
 
 ## Permanent standard för Veckokoll och Andra chansen
 
@@ -25,4 +29,4 @@ Arbeta område för område. Kontrollera original-till-webb-kartan, fullständig
 
 ## Inventering 2026-12-04 (lärarens korrigering, arbetsindex, inte provavgränsningar)
 
-Läraren har 2026-12-04 uttryckligen fastställt de enskilda Veckokollen: 2026 v45 (mekaniska vågor), v50 (elektromagnetism); 2027 v3 (induktion), v7 (elektromagnetiska vågor), v12 (fotoelektrisk effekt), samt Andra chansen v10 2027 för elektromagnetiska vågor. Det är fem ordinarie enskilda Veckokoll och ett Andra chansen-tillfälle. Övriga planerade koll (2026 v38, v40, v42, v48; 2027 v16) bevaras men är inte enskilda Veckokoll enligt lärarens korrigering. Exakt fem repetitionsblock, ett vid varje enskilt Veckokoll (första chansen). Andra chansen får inget eget repetitionsblock. Vecka 16 är obekräftad och ingår inte i repetitionsarbetet; inga övriga avgränsningar eller bedömningsformer antas. Kapitel 1–2 har enligt planeringen ännu inga färdiga webblektioner; befintlig Teams-hänvisning bevaras. Arbetsindexet innebär inte att något Veckokoll har slutgranskats.
+Läraren har 2026-12-04 uttryckligen fastställt de enskilda Veckokollen: 2026 v45 (mekaniska vågor), v50 (elektromagnetism); 2027 v3 (induktion), v7 (elektromagnetiska vågor), v12 (fotoelektrisk effekt), samt Andra chansen v10 2027 för elektromagnetiska vågor. Det är fem ordinarie enskilda Veckokoll och ett Andra chansen-tillfälle. Övriga planerade koll (2026 v38, v40, v42, v48; 2027 v16) bevaras men är inte enskilda Veckokoll enligt lärarens korrigering. Exakt fem repetitionsblock, ett vid varje enskilt Veckokoll (första chansen). Andra chansen får inget eget repetitionsblock. Vecka 16 är obekräftad och ingår inte i repetitionsarbetet; inga övriga avgränsningar eller bedömningsformer antas. Aktuell publiceringsstatus för kapitel 1–2 framgår av kursplaneringen. Arbetsindexet innebär inte att något Veckokoll har slutgranskats.

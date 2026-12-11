@@ -1,0 +1,32 @@
+name: Lektionsstandard
+
+on:
+  pull_request:
+    paths:
+      - '**/kapitel-*/**/index.html'
+      - 'AGENTS.md'
+      - '.github/qa/lesson-standard.py'
+      - '.github/workflows/lesson-standard.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/kapitel-*/**/index.html'
+      - 'AGENTS.md'
+      - '.github/qa/lesson-standard.py'
+      - '.github/workflows/lesson-standard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Kontrollera mål, uppgifter och figurmärkning
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/qa/lesson-standard.py --base "$BASE"
