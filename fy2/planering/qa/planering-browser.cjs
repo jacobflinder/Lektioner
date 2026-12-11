@@ -18,8 +18,8 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await page.locator('.week').count(),40);
    assert.equal(await page.locator('.lesson').count(),72);
    assert.equal(await page.locator('.assessment-entry').count(),11);
-   assert.equal(await page.locator('.lesson .building').count(),11);
-   assert.equal(await page.locator('.links a').count(),34);
+   assert.equal(await page.locator('.lesson .building').count(),9);
+   assert.equal(await page.locator('.links a').count(),36);
    assert.equal(await page.locator('.week.is-current').count(),1);
    assert.match(await page.locator('#now-title').innerText(),/Vecka 49/);
    assert.equal(await page.locator('#v2026-49').getAttribute('open'),'');
@@ -55,7 +55,16 @@ const shots=process.env.QA_SCREENSHOT_DIR||'/tmp/fy2-planering-qa';
    assert.equal(await lab.locator('.building').count(), 0);
    assert.match(await page.locator('#pass-2026-38-2 h3').textContent(), /Veckokoll – kast/);
    assert.match(await page.locator('#pass-2026-38-2 .source-note').textContent(), /Börja med hinkförsöket/);
-   assert.match(await page.locator('#v2026-39').textContent(),/under produktion[\s\S]*Teams/);
+   for (const [id, slug, assignments] of [
+    ['pass-2026-39-1', 'hookes-lag', '138–145'],
+    ['pass-2026-39-2', 'harmoniska-svangningar-introduktion', '146–153']
+   ]) {
+    const lesson = page.locator('#' + id);
+    assert.equal(await lesson.locator('.tasks').textContent(), 'Uppgifter: Läxa ' + assignments);
+    assert.equal(await lesson.locator('a').getAttribute('href'), '../kapitel-2/' + slug + '/');
+    assert.equal(await lesson.locator('.building').count(), 0);
+   }
+   assert.match(await page.locator('#v2026-40').textContent(),/under produktion[\s\S]*Teams/);
    assert.equal(await page.locator('#v2026-46 .building').count(),0);
    assert.match(await page.locator('#v2027-5').textContent(),/doppler på s\. 231 ingår inte[\s\S]*inte 424–427/);
    assert.match(await page.locator('#v2027-14').textContent(),/inte s\. 266[\s\S]*inte 468, 470, 471/);

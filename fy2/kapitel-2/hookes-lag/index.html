@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="sv" data-focus-pedagogical="fy2-kap2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hookes lag – Fysik nivå 2</title>
+  <link rel="stylesheet" href="../../kapitel-1/gemensamt/lektion.css">
+  <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
+  <script defer src="../../kapitel-1/gemensamt/lektion.js"></script>
+  <script defer src="../../../gemensamt/fokuslage.js"></script>
+  
+</head>
+<body>
+<header class="top"><a href="../index.html">← Kapitel 2</a><span class="lesson-number">Kapitel 2 · Lektion 1</span></header>
+<main id="lektion">
+<section class="slide active">
+<h1 tabindex="-1">Hookes lag</h1>
+<div data-start-question>
+<p class="intro">I hinkförsöket behövde vi veta bollens begynnelsefart. Om utskjutaren har en fjäder: startar bollen normalt fortare när vi trycker ihop fjädern mer? Vad behöver vi veta om fjädern för att kunna räkna på det?</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="start-recall" aria-expanded="false" data-hide-label="Dölj sambanden">Visa sambanden från förra lektionen</button>
+<div id="start-recall" class="answer" data-start-recall data-focus-reveal hidden>
+<p>I förra kapitlet använde vi begynnelsefarten för att förutsäga banan. En mer ihoptryckt fjäder kan överföra mer energi till bollen. Nu ska vi ta reda på hur kraften och energin beror på hur mycket fjädern deformeras.</p><div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>s</mi><mi mathvariant="normal">x</mi></msub><mo>=</mo><msub><mi>v</mi><mi mathvariant="normal">0x</mi></msub><mi>t</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>E</mi><mi mathvariant="normal">k</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div>
+</div><ol>
+<li>Bestäm fjäderkonstanten från en ändring av kraften och förlängningen.</li>
+<li>Förklara hur fjäderkraft och tyngd verkar på en vikt i och utanför jämviktsläget.</li>
+<li>Beräkna lagrad elastisk energi med hjälp av en kraft–förlängningsgraf.</li>
+</ol>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">När börjar gummibandet dra?</h2>
+<p>Tänk på bungyhoppet i uppgift 144. Rita krafterna på hopparen precis före och strax efter att bandet börjar sträckas. Vad krävs för att hopparen till sist ska börja bromsas?</p>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="bungy-think" aria-expanded="false" data-hide-label="Dölj kraftresonemanget">Visa kraftresonemanget</button>
+<div id="bungy-think" class="answer" data-focus-reveal hidden>
+<p>Innan bandet sträcks är dess kraft ungefär noll. När bandet börjar sträckas drar det uppåt. Hopparen kan fortfarande röra sig nedåt. För att farten nedåt ska minska behöver bandets kraft uppåt bli större än tyngden.</p>
+<p>Hookes lag är en ideal modell. En verklig gummilina behöver undersökas i det intervall där man vill använda modellen.</p>
+
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Demo – lägg till en vikt</h2>
+<p>Läs av fjäderns läge före och efter extravikten. Vänta tills vikterna står stilla. Hur stor ändring av förlängningen beror på just extravikten?</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Två stillastående avläsningar, 57 cm före och 72 cm efter att 50 gram lagts till.">
+<path class="track" d="M75 21L142 21" data-label-obstacle/><path class="track" d="M254 21L326 21" data-label-obstacle/><path class="track" d="M111.00 22.00L111.00 27.00L102.00 31.23L120.00 35.46L102.00 39.69L120.00 43.92L102.00 48.15L120.00 52.38L102.00 56.62L120.00 60.85L102.00 65.08L120.00 69.31L102.00 73.54L120.00 77.77L111.00 82.00L111.00 87.00" data-label-obstacle/><path class="track" d="M287.00 22.00L287.00 27.00L278.00 33.46L296.00 39.92L278.00 46.38L296.00 52.85L278.00 59.31L296.00 65.77L278.00 72.23L296.00 78.69L278.00 85.15L296.00 91.62L278.00 98.08L296.00 104.54L287.00 111.00L287.00 116.00" data-label-obstacle/><rect x="100" y="87" width="22" height="17" rx="3" fill="#205985" /><rect x="276" y="116" width="22" height="17" rx="3" fill="#205985" /><rect x="276" y="133" width="22" height="17" rx="3" fill="#aa3828" /><path class="guide" d="M122 95H208 M208 124H274 M208 95V124" data-label-obstacle/><foreignObject x="6" y="64" width="100" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>L</mi><mi mathvariant="normal">1</mi></msub><mo>=</mo><mn>57</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math></div></foreignObject><foreignObject x="150" y="60" width="126" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>L</mi><mi mathvariant="normal">2</mi></msub><mo>=</mo><mn>72</mn><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math></div></foreignObject><foreignObject x="165" y="141" width="143" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mi>m</mi><mo>=</mo><mn>50</mn><mspace width=".24em"/><mi mathvariant="normal">g</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Markeringarna är avläsningar på samma skala. Den röda vikten hängs på sist.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>F</mi><mo>=</mo><mi>k</mi><mi>Δ</mi><mi>L</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>F</mi></mrow><mrow><mi>Δ</mi><mi>L</mi></mrow></mfrac></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="hook-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa varför två avläsningar räcker</button>
+<div id="hook-derive" class="answer" data-focus-reveal hidden>
+<p>I varje stillastående läge balanserar fjäderkraften tyngden. I det linjära området är skillnaden mellan fjäderkrafterna proportionell mot ändringen av förlängningen. Därför räcker det att läsa av skillnaden.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>F</mi><mo>=</mo><mi>k</mi><mrow><mo>(</mo><msub><mi>x</mi><mi mathvariant="normal">2</mi></msub><mo>−</mo><msub><mi>x</mi><mi mathvariant="normal">1</mi></msub><mo>)</mo></mrow><mo>=</mo><mi>k</mi><mi>Δ</mi><mi>L</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>F</mi><mo>=</mo><mi>Δ</mi><mi>m</mi><mi>g</mi></mrow></math></div>
+</div>
+</div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="hook-demo-solution" aria-expanded="false" data-hide-label="Dölj mätberäkningen">Visa mätberäkningen</button>
+<div id="hook-demo-solution" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mrow><mo>(</mo><mn>72</mn><mo>−</mo><mn>57</mn><mo>)</mo></mrow><mspace width=".24em"/><mi mathvariant="normal">cm</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mn>0,15</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>F</mi><mo>=</mo><mn>0,050</mn><mo>·</mo><mn>9,82</mn><mspace width=".24em"/><mi mathvariant="normal">N</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>F</mi><mo>=</mo><mn>0,491</mn><mspace width=".24em"/><mi mathvariant="normal">N</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>k</mi><mo>≈</mo><mfrac><mrow><mn>0,491</mn></mrow><mrow><mn>0,15</mn></mrow></mfrac><mspace width=".24em"/><mi mathvariant="normal">N/m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>k</mi><mo>≈</mo><mn>3,27</mn><mspace width=".24em"/><mi mathvariant="normal">N/m</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Fjäderkraft, tyngd och jämvikt</h2>
+<p>Vänster vikt står stilla i jämviktsläget. Höger vikt släpps från ett lägre läge. Rita krafterna direkt efter släppet.</p>
+<p>Förlängningen räknas från fjäderns obelastade längd.</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Samma vikt i en fjäder. Till vänster i jämvikt, till höger strax efter att den släppts under jämviktsläget.">
+<defs><marker id="hook-weight-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><defs><marker id="hook-weight-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#8f3650" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M72 20L126 20" data-label-obstacle/><path class="track" d="M99.00 21.00L99.00 26.00L90.00 30.31L108.00 34.62L90.00 38.92L108.00 43.23L90.00 47.54L108.00 51.85L90.00 56.15L108.00 60.46L90.00 64.77L108.00 69.08L90.00 73.38L108.00 77.69L99.00 82.00L99.00 87.00" data-label-obstacle/><rect x="88" y="87" width="22" height="17" rx="3" fill="#205985" /><path class="track" d="M232 20L286 20" data-label-obstacle/><path class="track" d="M259.00 21.00L259.00 26.00L250.00 31.69L268.00 37.38L250.00 43.08L268.00 48.77L250.00 54.46L268.00 60.15L250.00 65.85L268.00 71.54L250.00 77.23L268.00 82.92L250.00 88.62L268.00 94.31L259.00 100.00L259.00 105.00" data-label-obstacle/><rect x="248" y="105" width="22" height="17" rx="3" fill="#205985" /><path class="guide" d="M114 94H310" data-label-obstacle/><text x="6" y="161" text-anchor="start">Jämviktsläge</text><text x="183" y="161" text-anchor="start">Under jämviktsläget</text><g id="hook-forces" data-force-overlay hidden><line class="arrow velocity" x1="99" y1="95" x2="99" y2="60" marker-end="url(#hook-weight-f)" data-label-obstacle/><line class="arrow weight" x1="99" y1="95" x2="99" y2="130" marker-end="url(#hook-weight-g)" data-label-obstacle/><line class="arrow velocity" x1="259" y1="113" x2="259" y2="59" marker-end="url(#hook-weight-f)" data-label-obstacle/><line class="arrow weight" x1="259" y1="113" x2="259" y2="148" marker-end="url(#hook-weight-g)" data-label-obstacle/><foreignObject x="113" y="44" width="55" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub></mrow></math></div></foreignObject><foreignObject x="112" y="111" width="54" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math></div></foreignObject><foreignObject x="273" y="44" width="58" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub></mrow></math></div></foreignObject><foreignObject x="275" y="114" width="52" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>m</mi><mi>g</mi></mrow></math></div></foreignObject></g>
+</svg>
+<figcaption>Den streckade linjen markerar viktens jämviktsläge.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub><mo>=</mo><mi>k</mi><mi>Δ</mi><mi>L</mi></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose data-figure-after="hook-forces" aria-controls="hook-forces-answer" aria-expanded="false" data-hide-label="Dölj krafterna">Visa krafterna</button>
+<div id="hook-forces-answer" class="answer" data-focus-reveal hidden>
+<p>I jämvikt är krafterna lika stora. Efter släppet är fjädern längre medan tyngden är densamma. Resultanten pekar uppåt mot jämviktsläget.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Energin är arean under grafen</h2>
+<p>Kraften växer från noll när en ideal fjäder dras ut långsamt. Hur mycket arbete har du gjort när du nått den markerade förlängningen?</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="Kraft som funktion av förlängning för en ideal fjäder. Den skuggade triangeln visar arbetet.">
+<defs><marker id="hook-axes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#48695d" d="M0 0L10 5 0 10Z"/></marker></defs><line class="arrow force" x1="65" y1="137" x2="325" y2="137" marker-end="url(#hook-axes)" data-label-obstacle/><line class="arrow force" x1="65" y1="137" x2="65" y2="20" marker-end="url(#hook-axes)" data-label-obstacle/><path d="M66 136L227 53V136Z" fill="#cae0d3"/><path class="track" d="M65 137L254 39" data-label-obstacle/><path class="guide" d="M65 53H227V137" data-label-obstacle/><foreignObject x="24" y="18" width="35" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>F</mi></mrow></math></div></foreignObject><foreignObject x="284" y="146" width="69" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mi>L</mi></mrow></math></div></foreignObject><foreignObject x="19" y="43" width="43" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub></mrow></math></div></foreignObject><foreignObject x="213" y="145" width="62" height="31"><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>Δ</mi><mi>L</mi></mrow></math></div></foreignObject><text x="135" y="111" text-anchor="start">Arbete</text>
+</svg>
+<figcaption>Lutningen ger fjäderkonstanten. Triangelns bas är förlängningen och höjden är slutkraften.</figcaption>
+</figure>
+</div>
+<div>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>E</mi><mi mathvariant="normal">p</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mrow><mo>(</mo><mi>Δ</mi><mi>L</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div><div class="disclosure">
+<button type="button" data-disclose aria-controls="hook-energy-derive" aria-expanded="false" data-hide-label="Dölj härledningen">Visa härledningen från grafen</button>
+<div id="hook-energy-derive" class="answer" data-focus-reveal hidden>
+<p>När vi drar långsamt är dragkraften lika stor som fjäderkraften. Triangelns area är arbetet som lagras i fjädern. Enheten blir newtonmeter, alltså joule.</p>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><mi>W</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>L</mi><mo>·</mo><msub><mi>F</mi><mi mathvariant="normal">fj</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>E</mi><mi mathvariant="normal">p</mi></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>L</mi><mo>·</mo><mi>k</mi><mi>Δ</mi><mi>L</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mrow><mo>(</mo><mi>Δ</mi><mi>L</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Socrative – hur mycket töjs fjädern?</h2>
+<p><strong>Fy2 201. Hookes lag · SOC-36059068</strong></p>
+<p>Öppna <a href="https://b.socrative.com/login/student/" target="_blank" rel="noopener">Socrative för elever</a> och använd rummet som läraren anger. Motivera först med en figur, ett samband eller ett räkneled.</p>
+<p>Fråga 1. Bestäm förlängningen. Visa hur du löser ut den innan du sätter in värdena.</p>
+<div class="split figure-work" data-figure-work>
+<div>
+<figure data-focus-block>
+<svg class="diagram" viewBox="0 0 366 182" role="img" aria-label="En fjäder dras vågrätt åt höger med 850 newton. Fjäderkonstanten är 3 400 newton per meter.">
+<defs><marker id="hook-pull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#205985" d="M0 0L10 5 0 10Z"/></marker></defs><path class="track" d="M29 68L29 115" data-label-obstacle/><path class="track" d="M29 91H43L51 80L64 102L77 80L90 102L103 80L116 102L129 80L142 102L150 91H191" data-label-obstacle/><line class="arrow velocity" x1="191" y1="91" x2="324" y2="91" marker-end="url(#hook-pull)" data-label-obstacle/><foreignObject x="185" y="49" width="159" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><msub><mi>F</mi><mi mathvariant="normal">drag</mi></msub><mo>=</mo><mn>850</mn><mspace width=".24em"/><mi mathvariant="normal">N</mi></mrow></math></div></foreignObject><foreignObject x="44" y="119" width="190" height="31" data-figure-given><div class="svg-math" xmlns="http://www.w3.org/1999/xhtml"><math><mrow><mi>k</mi><mo>=</mo><mn>3 400</mn><mspace width=".24em"/><mi mathvariant="normal">N/m</mi></mrow></math></div></foreignObject>
+</svg>
+<figcaption>Blå pil visar den yttre dragkraften.</figcaption>
+</figure>
+</div>
+<div>
+<div class="disclosure">
+<button type="button" data-disclose aria-controls="hook-example" aria-expanded="false" data-hide-label="Dölj lösningen">Visa lösningen</button>
+<div id="hook-example" class="answer" data-focus-reveal hidden>
+<div class="equations">
+<div class="formula" data-focus-block><math display="block"><mrow><msub><mi>F</mi><mi mathvariant="normal">drag</mi></msub><mo>=</mo><mi>k</mi><mi>Δ</mi><mi>L</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi mathvariant="normal">drag</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mfrac><mrow><mn>850</mn></mrow><mrow><mn>3 400</mn></mrow></mfrac><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+<div class="formula" data-focus-block><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mn>0,25</mn><mspace width=".24em"/><mi mathvariant="normal">m</mi></mrow></math></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Arbeta vidare i boken</h2>
+<p>Gör uppgift 138–145. Börja med 138–139. Rita och jämför krafterna i 140 och 145. I 143 använder du mätvärden och en graf. Uppgift 142 återknyter till snett kast. I 144 prövar du modellen på bungyhoppet.</p>
+
+</section>
+<section class="slide" hidden>
+<h2 tabindex="-1">Vad tar du med dig?</h2>
+<ol>
+<li>Hur bestämmer du fjäderkonstanten från två avläsningar?</li>
+<li>Åt vilket håll pekar kraftresultanten precis när en neddragen vikt släpps?</li>
+<li>Vad händer med energin i den ideala fjädern om förlängningen fördubblas?</li>
+</ol><p>Svara först med egna ord.</p><div class="disclosure">
+<button type="button" data-disclose aria-controls="exit-answer" aria-expanded="false" data-hide-label="Dölj facit">Visa facit</button>
+<div id="exit-answer" class="answer" data-focus-reveal hidden>
+<ul>
+<li>Dividera kraftändringen med ändringen av förlängningen.</li>
+<li>Uppåt mot jämviktsläget. Fjäderkraften är större än tyngden just då.</li>
+<li>Den blir fyra gånger större.</li>
+</ul>
+</div>
+</div><section aria-labelledby="goals-and-exercises" style="margin-block-start: .8rem">
+<h3 id="goals-and-exercises">Lektionsmål och uppgifter i boken</h3>
+<ul>
+<li>Bestäm fjäderkonstanten från en ändring av kraften och förlängningen.<br><span class="annotation">Uppgift 138, 140 c och 143 a–b.</span></li>
+<li>Förklara hur fjäderkraft och tyngd verkar på en vikt i och utanför jämviktsläget.<br><span class="annotation">Uppgift 140 a–b och d–f samt 145.</span></li>
+<li>Beräkna lagrad elastisk energi med hjälp av en kraft–förlängningsgraf.<br><span class="annotation">Uppgift 139, 141 b och 143 c.</span></li>
+</ul>
+</section><p><a href="../harmoniska-svangningar-introduktion/index.html">Gå till nästa lektion om harmoniska svängningar</a></p>
+
+</section>
+</main>
+<nav class="navigation" aria-label="Lektionsbilder">
+<button id="previous" type="button">← Föregående</button>
+<select id="slide-picker" aria-label="Välj lektionsbild">
+<option value="0">1. Hookes lag</option>
+<option value="1">2. När börjar gummibandet dra?</option>
+<option value="2">3. Demo – lägg till en vikt</option>
+<option value="3">4. Fjäderkraft, tyngd och jämvikt</option>
+<option value="4">5. Energin är arean under grafen</option>
+<option value="5">6. Socrative – hur mycket töjs fjädern?</option>
+<option value="6">7. Arbeta vidare i boken</option>
+<option value="7">8. Vad tar du med dig?</option>
+</select>
+<span id="slide-position" aria-live="polite"></span>
+<button id="next" type="button">Nästa →</button>
+</nav>
+</body>
+</html>

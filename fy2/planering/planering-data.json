@@ -146,11 +146,23 @@
       "items": [
         {
           "title": "Hookes lag",
-          "tasks": "Läxa 201–208"
+          "tasks": "Läxa 138–145",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/hookes-lag/"
+            ]
+          ]
         },
         {
           "title": "Harmoniska svängningar – introduktion",
-          "tasks": "Läxa 209–217"
+          "tasks": "Läxa 146–153",
+          "links": [
+            [
+              "Öppna lektionen",
+              "kapitel-2/harmoniska-svangningar-introduktion/"
+            ]
+          ]
         }
       ]
     },
