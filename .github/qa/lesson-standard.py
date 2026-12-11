@@ -81,8 +81,11 @@ def check_lesson(source):
 
     errors = []
     start = next((element for element in slides[0].elements() if "data-start-question" in element.attributes), None)
-    if start is None or "hidden" in start.attributes:
-        errors.append("Första bilden behöver en synlig startfråga från föregående lektion.")
+    if start is None:
+        if "data-course-opening" not in slides[0].attributes:
+            errors.append("Första bilden behöver en synlig startfråga från föregående lektion.")
+    elif "hidden" in start.attributes:
+        errors.append("Startfrågan ska synas på första bilden.")
     else:
         prompt = next((element for element in start.elements() if element.tag == "p"), None)
         if prompt is None or "hidden" in prompt.attributes or "?" not in normalized(prompt.text()):
