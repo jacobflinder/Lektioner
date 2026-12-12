@@ -17,6 +17,10 @@
       {
         "before": "</head>",
         "after": "<style id=\"spring-goals-layout\">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-kvoter\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-kvoter\""
       }
     ],
     "ma4/kapitel-1/enhetscirkeln/index.html": [
@@ -43,6 +47,14 @@
       {
         "before": "</head>",
         "after": "<style id=\"spring-goals-layout\">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-koordinater\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-koordinater\""
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-helvarv\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-helvarv\""
       }
     ],
     "ma4/kapitel-1/trigonometriska-ekvationer/index.html": [
@@ -69,6 +81,18 @@
       {
         "before": "</head>",
         "after": "<style id=\"spring-goals-layout\">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-sinus\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-sinus\""
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-cosinus\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-cosinus\""
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-tangens\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-tangens\""
       }
     ],
     "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html": [
@@ -159,6 +183,18 @@
       {
         "before": "<details class=\"proof-extension\"><summary>Härled de övriga tre formlerna</summary>",
         "after": "<details class=\"proof-extension\" id=\"harledning-ovriga-formler\" data-reasoning=\"derivation\"><summary>Härled de övriga tre formlerna</summary>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"formler-kordbevis\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"formler-kordbevis\""
+      },
+      {
+        "before": "<details class=\"answer\" id=\"formler-ovriga-harledningar\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"formler-ovriga-harledningar\""
+      },
+      {
+        "before": "<details class=\"answer\" data-start-recall>",
+        "after": "<details class=\"answer\" data-spring-added data-start-recall>"
       }
     ],
     "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html": [
@@ -185,6 +221,14 @@
       {
         "before": "</head>",
         "after": "<style id=\"spring-goals-layout\">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-dubbla\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-dubbla\""
+      },
+      {
+        "before": "<details class=\"answer\" data-start-recall>",
+        "after": "<details class=\"answer\" data-spring-added data-start-recall>"
       }
     ],
     "ma4/kapitel-1/ekvationer-och-formler/index.html": [
@@ -203,6 +247,10 @@
       {
         "before": "</head>",
         "after": "<style id=\"spring-goals-layout\">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>"
+      },
+      {
+        "before": "<details class=\"answer\" id=\"motivering-nollprodukt\"",
+        "after": "<details class=\"answer\" data-spring-added id=\"motivering-nollprodukt\""
       }
     ]
   }

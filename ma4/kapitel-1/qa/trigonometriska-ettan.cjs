@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const site = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const evidence = process.env.MA4_ETTAN_QA_SCREENSHOTS || '/tmp/ma4-ettan-qa';
 const sizes = [[390, 844], [768, 900], [1280, 800], [1920, 1080]];
-const route = ['start', 'tecken', 'vansterled', 'kvot', 'forenkla', 'tva-led', 'din-tur', 'bokarbete', 'mal', 'namnare', 'konjugat'];
+const route = ['start', 'tecken', 'vansterled', 'kvot', 'forenkla', 'tva-led', 'din-tur', 'bokarbete', 'namnare', 'konjugat', 'mal'];
 const choices = {
   start: ['1', '2', /adderar kateternas/, /radien i kvadrat/],
   tecken: ['1', '2', /horisontella koordinaten/, /till vänster om y-axeln/],
