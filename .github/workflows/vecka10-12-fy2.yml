@@ -1,0 +1,65 @@
+name: Week 10–12 Fy2 lesson and source-preservation QA
+on:
+  pull_request:
+    paths:
+      - 'fy2/kapitel-4/temperaturstralning/**'
+      - 'fy2/kapitel-4/fotoelektrisk-effekt/**'
+      - 'fy2/kapitel-4/compton-parbildning-annihilation/**'
+      - 'granskning/vecka10-12-fy2-edits.json'
+      - '.github/qa/vecka10-12-fy2.cjs'
+      - '.github/workflows/vecka10-12-fy2.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'granskning/vecka10-12-fy2-edits.json'
+      - '.github/qa/vecka10-12-fy2.cjs'
+      - '.github/workflows/vecka10-12-fy2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git worktree add --detach /tmp/spring-before 8973c5e635e7badb75f3d5516382b163fd412dfe
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/spring-after.log 2>&1 &
+          python3 -m http.server 8124 --bind 127.0.0.1 --directory /tmp/spring-before >/tmp/spring-before.log 2>&1 &
+          for port in 8123 8124; do curl --fail --retry 12 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/" >/dev/null; done
+          node .github/qa/vecka10-12-fy2.cjs
+      - if: github.ref == 'refs/heads/main'
+        name: Verify published files exactly
+        run: |
+          for i in {1..30}; do
+            ok=1
+            for file in $(node -p "Object.keys(require('./granskning/vecka10-12-fy2-edits.json').edits).join(' ')"); do
+              curl -fsS "https://jacobflinder.github.io/Lektioner/$file?qa=${GITHUB_SHA}-$i" -o /tmp/live-spring && cmp -s /tmp/live-spring "$file" || ok=0
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week10-12-fy2-${{ matrix.browser }}-${{ matrix.width }}
+          path: spring-week10-12-fy2/
+          retention-days: 14
