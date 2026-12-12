@@ -12,11 +12,17 @@ on:
       - "fy2/kapitel-4/interferens-spalt-gitter/index.html"
       - ".github/workflows/fokuslage-live.yml"
       - ".github/qa/focus-live.cjs"
+      - ".github/qa/focus-pilot.cjs"
+  pull_request:
+    paths:
+      - ".github/qa/focus-pilot.cjs"
+      - ".github/workflows/fokuslage-live.yml"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   live:
+    if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
@@ -40,5 +46,34 @@ jobs:
         if: always()
         with:
           name: focus-live-${{ matrix.browser }}
+          path: focus-qa/
+          retention-days: 14
+
+  local-pilot:
+    if: github.event_name == 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FOCUS_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/focus.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/ >/dev/null && break; sleep 1; done
+      - run: node .github/qa/focus-pilot.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focus-local-${{ matrix.browser }}
           path: focus-qa/
           retention-days: 14
