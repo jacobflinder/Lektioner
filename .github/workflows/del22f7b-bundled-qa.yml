@@ -8,6 +8,10 @@ on:
       - '.github/qa/del22f7b-bundled.cjs'
       - 'granskning/mathml-del-22f7b-ledger.json'
       - '.github/workflows/del22f7b-bundled-qa.yml'
+  pull_request:
+    paths:
+      - '.github/qa/del22f7b-bundled.cjs'
+      - '.github/workflows/del22f7b-bundled-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

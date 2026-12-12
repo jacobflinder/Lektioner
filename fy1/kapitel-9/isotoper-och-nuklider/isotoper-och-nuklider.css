@@ -66,3 +66,13 @@
 ol.exit-grid{padding-left:1.55rem;list-style:decimal}
 ol.exit-grid>li{min-width:0;border:1px solid #cbdfe5;background:#f1f8fa;border-radius:12px;padding:12px 14px}
 ol.exit-grid>li::marker{font-weight:700;color:#12667a}
+
+/* Short projector viewport: keep the complete closed explanation and navigation visible. */
+@media (min-width:1001px) and (max-height:860px){
+  body:has(#bild-6.slide.active) .stage,body:has(#bild-7.slide.active) .stage{padding:18px 30px}
+  #bild-6 .page-title,#bild-7 .page-title{font-size:2.45rem;margin:5px 0 9px}
+  #bild-6 .body-copy>p{margin:8px 0;line-height:1.4}
+  #bild-6 .level-primer{margin:6px 0;padding-top:0;padding-bottom:0;line-height:1.4}
+  #bild-6 .lesson-motivation:not([open]){margin:8px 0;padding:8px 12px}
+  body:has(#bild-6.slide.active) .end-controls,body:has(#bild-7.slide.active) .end-controls{padding:8px 2px 12px}
+}
