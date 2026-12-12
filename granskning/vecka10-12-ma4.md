@@ -9,7 +9,7 @@ Baslinje: 8973c5e635e7badb75f3d5516382b163fd412dfe. Tidigare publicerade lektion
 | Trigonometriska ekvationer | Samma arcus- och periodmetod; motivering av lösningsfamiljer med cirkelns symmetrier. |
 | Symmetrier och exakta värden | Befintlig koordinatgeometri, Pythagoras och exakta värden bevarade; härledningsblock märkta. |
 | Trigonometriska ettan | Befintligt Pythagorasbevis och identitetskedjor märkta; målbild sist, två frivilliga stöd kvar med direktlänk förbi dem. |
-| Additions- och subtraktionsformler | Befintligt kordbevis och dess tre följdhärledningar bevarade på bevisbilden, direktlänk vid formlerna. Samma-bild-kravet inte bokstavligen uppfyllt här: separat befintlig interaktiv bevisbild används för att bevara arbetssättet och undvika duplicering. |
+| Additions- och subtraktionsformler | Befintligt kordbevis och dess tre följdhärledningar bevarade på bevisbilden. Exakt samma algebraiska kedjor återges i klickbara block direkt vid formelsamlingen; statisk figur använder samma koordinater som den interaktiva figurens första läge. Ingen konkurrerande metod. Direktlänk till den vridbara bevisbilden kvar. Kontrollera båda visningarna. |
 | Dubbla vinkeln | Kompletterad återblick och öppningsbar härledning vid första formeln, befintliga övningskedjor kvar. |
 | Ekvationer och formler | Nollproduktregel motiverad; tidigare kontroll av division och substitutionsvillkor kvar. |
 
