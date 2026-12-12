@@ -30,7 +30,7 @@ yes(html.includes('id="twoCurves"')&&html.includes('id="twoCurvesArt"')&&html.in
 yes(html.includes('function f(x){return 6*x-3*x*x+4;}')&&html.includes('function g(x){return 2*x;}'),'Graph implementation uses exactly the displayed functions');
 yes(html.includes('f(x) = 6x − 3x² + 4')&&html.includes('g(x) = 2x'),'Graph labels agree with formulas');
 yes(html.includes('(2, 4)')&&html.includes('5,0</strong> längdenheter'),'Intersection and probe initial readout consistent');
-yes(html.includes('<mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn>')&&html.includes('<mn>4</mn><mi>x</mi><mo>]</mo>'),'Difference and primitive terms represented in MathML');
+yes(html.includes('<mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn>')&&/<mn>4<\/mn><mi>x<\/mi><mo(?: stretchy="false")?>\]<\/mo>/.test(html),'Difference and primitive terms represented in MathML');
 yes(html.includes('2</mn><msup><mi>x</mi><mn>2')||html.includes('<mn>2</mn><msup><mi>x</mi><mn>2'),'Integral primitive includes 2x²');
 yes(html.includes('<mn>8</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn>'),'Substitution simplification full chain retained');
 yes(html.includes('<mn>8</mn><mtext> a.e.</mtext>'),'Area of new principal two-curve example is eight square units');
