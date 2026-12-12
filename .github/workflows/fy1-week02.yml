@@ -1,0 +1,32 @@
+name: Fy1 week 2 derivation review
+on:
+  pull_request:
+    paths:
+      - 'fy1/kapitel-9/aktivitet-och-halveringstid/**'
+      - '.github/qa/fy1-week02.cjs'
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BROWSER: ${{ matrix.browser }}
+      WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps "$BROWSER"
+      - run: python3 -m http.server 8765 & node .github/qa/fy1-week02.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-week02-${{ matrix.browser }}-${{ matrix.width }}
+          path: qa-artifacts
