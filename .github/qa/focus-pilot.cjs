@@ -78,8 +78,14 @@ async function navigate(page,index){const j=page.locator('#jump');assert.ok(awai
       if(!checkedGraphic){const g=slide(page).locator('[data-pf-graphic]:visible').first();if(await g.count()){
         const dim=await g.evaluate(e=>Number(getComputedStyle(e).opacity));await button(page,'pf-all');const full=await g.evaluate(e=>Number(getComputedStyle(e).opacity));assert.ok(full>0&&Math.abs(dim/full-.2)<.01,'graphic dim ratio');await button(page,'pf-none');await closePanel(page);checkedGraphic=true;
       }}
-      if(!checkedMath){const m=slide(page).locator('math[data-pf-math-ink]:visible,math [data-pf-math-ink]:visible').first();if(await m.count()){
-        const dim=await m.evaluate(e=>getComputedStyle(e).color);await button(page,'pf-all');const full=await m.evaluate(e=>getComputedStyle(e).color);assert.notEqual(dim,full,'MathML ink actually changes');await button(page,'pf-none');await closePanel(page);checkedMath=true;
+      if(!checkedMath){const m=slide(page).locator('math[data-pf-math-ink]:visible,math [data-pf-math-ink]:visible,math[data-pf-graphic]:visible').first();if(await m.count()){
+        const graphic=await m.evaluate(e=>e.matches('math[data-pf-graphic]'));
+        if(graphic){
+          const dim=await m.evaluate(e=>Number(getComputedStyle(e).opacity));await button(page,'pf-all');const full=await m.evaluate(e=>Number(getComputedStyle(e).opacity));assert.ok(full>0&&Math.abs(dim/full-.2)<.01,'MathML graphic opacity actually changes to 20%');
+        }else{
+          const dim=await m.evaluate(e=>getComputedStyle(e).color);await button(page,'pf-all');const full=await m.evaluate(e=>getComputedStyle(e).color);assert.notEqual(dim,full,'MathML ink actually changes');
+        }
+        await button(page,'pf-none');await closePanel(page);checkedMath=true;
       }}
       if(!checkedInk){const t=slide(page).locator('[data-pf-ink]:not([data-pf-math-ink]):visible').first();if(await t.count()){
         const dim=await t.evaluate(e=>getComputedStyle(e).webkitTextFillColor);await button(page,'pf-all');const full=await t.evaluate(e=>getComputedStyle(e).webkitTextFillColor);assert.notEqual(dim,full,'HTML ink actually changes');await button(page,'pf-none');await closePanel(page);checkedInk=true;
