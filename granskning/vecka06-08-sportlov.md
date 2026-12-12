@@ -22,3 +22,8 @@ Startfråga och återblick är sammanförda med befintliga mål; slutmål återg
 - Mängdoperatorernas startfråga har faktisk frågeform. Kongruensens två specialbevis är preciserade till de påståenden de faktiskt bevisar.
 - Huygens härledning får geometriskt konsekvent figur: två rätvinkliga trianglar, gemensam hypotenusa, samma tid, vågfronter vinkelräta mot utbredningsriktning. Gränsvinkel härleds efter brytningslagen. CD-labbens ursprungliga slutfrågor flyttade direkt under samma mål; ingen fråga försvunnen.
 - Äldre test av brytningslagen förutsatte endast en stilmall; nu verifieras att båda stilmallarna verkligen är laddade. Del 22F1/F2 bevarar historisk föreversion och spelar endast upp den exakta, dokumenterade journalen för de två ändrade lektionerna; alla tidigare jämförelser kvar. Del 22C fortsätter kontrollera alla 73 planeringsrader samt de två nya repetitionsblocken. Nya tester är inte körverifierade än.
+
+## Mobilrättning efter WebKit 390-testet
+- Kongruens: räknelagstabellens cellmarginal och textstorlek anpassas på smala skärmar; inga uttryck eller kolumner tas bort.
+- Talsystem: utvecklad form i exempel 2 behåller exakt samma MathML och får ordinarie textstorlek på smala skärmar, även i klassrumsläge. Inga dolda överflöden.
+- Ny full kontroll krävs på senaste commit.
