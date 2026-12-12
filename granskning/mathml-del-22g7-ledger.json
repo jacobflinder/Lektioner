@@ -18,7 +18,11 @@
         "after": "  <script src=\"tarningsdemo.js\"></script>\n  <script>\n  /* Keep the original escaped source metadata and headings, typeset only their two exact formulas. */\n  (()=>{const math=body=>'<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" style=\"text-transform:none\"><mrow>'+body+'</mrow></math>';\n  const relation=math('<mi>A</mi><mo>=</mo><mi>λ</mi><mi>N</mi>');\n  const time=math('<mi>A</mi><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup>');\n  for(const node of document.querySelectorAll('#bild-8 .source-note .text'))if(node.textContent==='Originalets A=λN och A=A0e^(−λt)')node.innerHTML='Originalets '+relation+' och '+time;\n  const heading=document.querySelector('#bild-8 .eyebrow');if(heading&&heading.textContent==='9.5 · Partikel- och kärnfysik · A = λN · räkna steg för steg')heading.innerHTML='9.5 · Partikel- och kärnfysik · '+relation+' · räkna steg för steg';})();\n  </script>",
         "reason": "Render the two existing activity formulas in source metadata and the heading as MathML, preserving original text/data and values; only local exact strings."
       }
-    ]
+    ],
+    "approvedSources": {
+      "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   },
   {
     "model": "elektromagnetisk-stralning",
@@ -49,7 +53,11 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "approvedSources": {
+      "fy1/kapitel-9/fusion-och-fission/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/fusion-och-fission/lektion.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   },
   {
     "model": "isotoper-och-nuklider",
@@ -61,9 +69,15 @@
       "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
       "fy1/kapitel-9/isotoper-och-nuklider/lararstod.html",
       "fy1/gemensamt/app.js",
-      "fy1/gemensamt/lektion.css"
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-9/isotoper-och-nuklider/lektionsstandard.js"
     ],
-    "pilot": false
+    "pilot": false,
+    "approvedSources": {
+      "fy1/kapitel-9/isotoper-och-nuklider/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/isotoper-och-nuklider/lektionsstandard.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   },
   {
     "model": "karnreaktioner",
@@ -75,7 +89,8 @@
       "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
       "fy1/kapitel-9/karnreaktioner/lararstod.html",
       "fy1/gemensamt/app.js",
-      "fy1/gemensamt/lektion.css"
+      "fy1/gemensamt/lektion.css",
+      "fy1/kapitel-9/karnreaktioner/lektionsstandard.js"
     ],
     "pilot": false,
     "htmlRepairs": [
@@ -84,7 +99,12 @@
         "after": "<link rel=\"stylesheet\" href=\"../../gemensamt/lektion.css\"><style>@media(max-width:480px){#bild-10 .step math{font-size:.80em!important}}</style>",
         "reason": "Local mobile typography; preserve equation tokens."
       }
-    ]
+    ],
+    "approvedSources": {
+      "fy1/kapitel-9/karnreaktioner/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/karnreaktioner/karnreaktioner.css": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/karnreaktioner/lektionsstandard.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   },
   {
     "model": "medicinska-metoder",
@@ -101,7 +121,11 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "approvedSources": {
+      "fy1/kapitel-9/medicinska-metoder/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/medicinska-metoder/lektion.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   },
   {
     "model": "standardmodellen",
@@ -161,6 +185,10 @@
           "reason": "Restore the pre-existing explicitly documented choose-first/explicit-feedback behavior in repetition mode. Disabled button previously ignored its synthetic close click, revealing the answer and raw hint before explicit feedback. No changes to question, options, feedback wording or physics."
         }
       ]
+    },
+    "approvedSources": {
+      "fy1/kapitel-9/straldoser/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/straldoser/straldoser.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
     }
   },
   {
@@ -178,6 +206,10 @@
       "fy1/gemensamt/app.js",
       "fy1/gemensamt/lektion.css"
     ],
-    "pilot": false
+    "pilot": false,
+    "approvedSources": {
+      "fy1/kapitel-9/stralning-moter-materia/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
+      "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    }
   }
 ]

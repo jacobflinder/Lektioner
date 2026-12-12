@@ -142,7 +142,7 @@ const semantic = locator => locator.evaluate(e => {const copy=e.cloneNode(true);
     const realLesson = await request.goto(`${baseURL}/mato1c/kapitel-3/primitiva-funktioner/`);
     assert.equal(realLesson.status(), 200, 'Linked lesson should be published at its target path');
     for(const href of [...new Set(data.weeks.flatMap(w=>w.items.flatMap(i=>(i.links||[]).map(l=>l[1]))))]) {
-      const result = await request.goto(`${baseURL}/mato1c/${href}`);
+      const result = await request.goto(`${baseURL}/mato1c/${href}?qa-link=1`);
       assert.equal(result.status(), 200, `New planning link must load: ${href}`);
     }
     await request.close();

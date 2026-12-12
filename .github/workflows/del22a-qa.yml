@@ -5,6 +5,10 @@ on:
     paths:
       - "mato1c/planering/**"
       - ".github/workflows/del22a-qa.yml"
+  pull_request:
+    paths:
+      - "mato1c/planering/**"
+      - ".github/workflows/del22a-qa.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,7 +42,13 @@ jobs:
           const file='mato1c/planering/index.html';
           const rows=s=>[...s.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m=>m[0].replace(/<math aria-label="([ea]ˣ)" display="inline"><msup><mi>[ea]<\/mi><mi>x<\/mi><\/msup><\/math>/g,'$1'));
           const before=rows(execFileSync('git',['show','c71f3ce6b3017bd9e0a9557e8accf100b7202638:'+file],{encoding:'utf8'}));
-          assert.equal(before.length,73);assert.deepEqual(rows(fs.readFileSync(file,'utf8')),before);
+          const current=fs.readFileSync(file,'utf8');
+          const revision=fs.readFileSync('mato1c/planering/integral-revision.html','utf8').trim();
+          assert.equal(revision.match(/class="revision-topic"/g).length,6);
+          const review=rows(current).filter(row=>row.includes('id="pass-2026-51-1"'));
+          assert.equal(review.length,1);assert.ok(review[0].includes(revision));
+          assert.equal(current.split(revision).length,2,'Repetition only at intended pass');
+          assert.equal(before.length,73);assert.deepEqual(rows(current.replace(revision,'')),before);
           NODE
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/planering-http.log 2>&1 &

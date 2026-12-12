@@ -7,12 +7,16 @@ const pause=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAn
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 
 const addon='<link rel="stylesheet" href="../../../gemensamt/fokuslage.css" data-focus-asset><script defer src="../../../gemensamt/fokuslage.js" data-focus-asset></script><style data-focus-asset>html[data-focus-pedagogical="fy1-kap9"] #pf-ui[data-pf-docked="true"]{left:clamp(0px,var(--pf-dock-left,0px),max(0px,calc(100vw - 56px)))}</style>';
+// The original focus-only baseline stays in force for all unchanged files.
+ // Explicit approved lesson updates are pinned per file, never to a moving branch.
 async function exactSource(){for(const f of ledger){
  let originalHTML=git('show',baseline+':'+f.path).replace(f.pilot?"<link rel=\"stylesheet\" href=\"../../../gemensamt/fokuslage.css\"><script defer src=\"../../../gemensamt/fokuslage.js\"></script>\n":'\u0000','');
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
+ const approvedHTML=f.approvedSources?.[f.path];
+ if(approvedHTML){originalHTML=git('show',approvedHTML+':'+f.path).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');}
  assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,''),originalHTML,f.path);
- if(f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
- for(const path of f.files){let original=git('show',baseline+':'+path);const repairs=f.dependencyRepairs?.[path]||[];for(const edit of repairs){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),original,path);if(repairs.length)await fs.writeFile('/tmp/before/'+path,original);}
+ if(approvedHTML||f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
+ for(const path of f.files){const approved=f.approvedSources?.[path];let original=git('show',(approved||baseline)+':'+path);const repairs=approved?[]:(f.dependencyRepairs?.[path]||[]);for(const edit of repairs){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(path,'utf8'),original,path);if(approved||repairs.length)await fs.writeFile('/tmp/before/'+path,original);}
 }}
 async function snapshot(p){return p.evaluate(()=>{
  const s=document.querySelector('.slide.active');

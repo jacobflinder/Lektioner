@@ -93,3 +93,8 @@
 
 /* Explicit separation of independent steps in optional reasoning. */
 .lesson-motivation{margin:16px 0;padding:14px;border:1px solid #c8dce0;border-radius:10px;background:#fff}.lesson-motivation summary{cursor:pointer;font-weight:720;color:#164b59}.lesson-motivation[open] summary{margin-bottom:14px}.lesson-motivation math[display="block"]{display:block;max-width:100%;margin:16px auto;padding:3px 0;line-height:1.55;font-size:clamp(1.05rem,2vw,1.42rem);overflow-x:auto}.lesson-motivation p{margin:12px 0}
+
+/* Three original exit questions, now under the same three lesson goals. */
+ol.exit-grid{padding-left:1.55rem;list-style:decimal}
+ol.exit-grid>li{min-width:0;border:1px solid #cbdfe5;background:#f1f8fa;border-radius:12px;padding:12px 14px}
+ol.exit-grid>li::marker{font-weight:700;color:#12667a}
