@@ -20,7 +20,7 @@ const fs=require('fs');
       if(!bounds||bounds.width>w+1)throw Error(`Horisontellt spill i bild ${i+1}, ${w}`);
       if(w>=1280&&bounds.height>h+3)throw Error(`Projektorbild ${i+1} kräver scroll: ${bounds.height} > ${h}`);
       await page.screenshot({path:`${output}/${w}x${h}-bild-${i+1}.png`});
-      if(i===8){
+      if(i===7){
         const out=page.locator('#model-result');await page.locator('#mark-min').click();
         if(!(await out.locator('math').last().locator('mn').allTextContents()).includes('2,00'))throw Error('Första minima vid startvärden fel');
         await page.locator('#width').fill('40');
