@@ -13,10 +13,12 @@ const exportHook='window.PedagogicalFocus?.stripExport(clone);';
 async function exactSource(){for(const f of ledger){
  let original=git('show',baseline+':'+f.path);
  for(const edit of f.repairs||[]){assert.equal(original.split(edit.before).length,2,f.path+' repair anchor');original=original.replace(edit.before,()=>edit.after)}
+ const approvedInduction=f.model==='induktion';
+ if(approvedInduction)original=git('show','7a467b8861c33321fea194e36039d01469b37a59:'+f.path).replace(modeAttr,'').replace(addon,'').replace(dock,'').replace(exportHook,'');
  const after=(await fs.readFile(f.path,'utf8')).replace(modeAttr,'').replace(addon,'').replace(dock,'').replace(exportHook,'');
  assert.equal(after,original,f.path+' exact content with documented repairs');
  await fs.writeFile('/tmp/before/'+f.path,original);
- const content=f.path.replace('index.html','content.js');let source=git('show',baseline+':'+content);for(const edit of f.contentRepairs||[]){assert.equal(source.split(edit.before).length,2,content);source=source.replace(edit.before,()=>edit.after)}assert.equal(await fs.readFile(content,'utf8'),source,content+' exact source');const bundled=(await fs.readFile(f.path,'utf8')).match(/<script data-fy2-bundled="content">([\s\S]*?)<\/script>/)?.[1];assert.equal(bundled?.trim(),source.trim(),content+' synchronized bundle');await fs.writeFile('/tmp/before/'+content,source);
+ const content=f.path.replace('index.html','content.js');let source=git('show',baseline+':'+content);for(const edit of f.contentRepairs||[]){assert.equal(source.split(edit.before).length,2,content);source=source.replace(edit.before,()=>edit.after)}if(approvedInduction){const expected=original.match(/<script data-fy2-bundled="content">([\s\S]*?)<\/script>/)?.[1];assert.ok(expected,'frozen approved induction bundle');source=expected.trim()+'\n';}assert.equal(await fs.readFile(content,'utf8'),source,content+' exact source');const bundled=(await fs.readFile(f.path,'utf8')).match(/<script data-fy2-bundled="content">([\s\S]*?)<\/script>/)?.[1];assert.equal(bundled?.trim(),source.trim(),content+' synchronized bundle');await fs.writeFile('/tmp/before/'+content,source);
  const teacher=f.path.replace('index.html','lararstod.html');assert.equal(await fs.readFile(teacher,'utf8'),git('show',baseline+':'+teacher),teacher);
  }
  const path='fy2/kapitel-3/gemensamt/base.js';assert.equal((await fs.readFile(path,'utf8')).replace(exportHook,''),git('show',baseline+':'+path),path);

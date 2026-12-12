@@ -6,6 +6,10 @@ on:
       - "ma5/planering/**"
       - ".github/workflows/del22c-qa.yml"
       - ".github/qa/del22c-browser.cjs"
+  pull_request:
+    paths:
+      - '.github/qa/del22c-browser.cjs'
+      - '.github/workflows/del22c-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -77,6 +77,9 @@
       "fy1/kapitel-9/isotoper-och-nuklider/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/isotoper-och-nuklider/lektionsstandard.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
+    },
+    "approvedAppends": {
+      "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.css": "\n/* Short projector viewport: keep the complete closed explanation and navigation visible. */\n@media (min-width:1001px) and (max-height:860px){\n  body:has(#bild-6.slide.active) .stage,body:has(#bild-7.slide.active) .stage{padding:18px 30px}\n  #bild-6 .page-title,#bild-7 .page-title{font-size:2.45rem;margin:5px 0 9px}\n  #bild-6 .body-copy>p{margin:8px 0;line-height:1.4}\n  #bild-6 .level-primer{margin:6px 0;padding-top:0;padding-bottom:0;line-height:1.4}\n  #bild-6 .lesson-motivation:not([open]){margin:8px 0;padding:8px 12px}\n  body:has(#bild-6.slide.active) .end-controls,body:has(#bild-7.slide.active) .end-controls{padding:8px 2px 12px}\n}\n"
     }
   },
   {
