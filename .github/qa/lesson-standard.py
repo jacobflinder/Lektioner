@@ -4,6 +4,7 @@ import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
 from subprocess import check_output
 
 
@@ -72,6 +73,15 @@ def list_items(container):
 
 
 def check_lesson(source):
+    # Bundled Fy2 lessons contain their actual slide HTML in a JSON array.
+    # Parse the same data the browser renders, rather than bypassing validation.
+    bundled = re.search(r'<script data-fy2-bundled="content">\s*\(\(\)=>\{"use strict";const pages=(.*?)\s*;document\.getElementById\("slides"\)\.innerHTML=pages\.map', source, re.S)
+    if bundled:
+        try:
+            pages = json.loads(bundled.group(1))
+            source = "".join('<section class="slide">' + body + '</section>' for title, body in pages)
+        except (ValueError, TypeError):
+            return ["Kunde inte läsa lektionsbildernas bundlade innehåll."]
     parser = LessonParser()
     parser.feed(source)
     elements = list(parser.document.elements())

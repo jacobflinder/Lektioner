@@ -41,7 +41,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   check(!!match&&Number(match[4])>Number(match[2]),'actual SVG electron Lorentz-force arrow downward');
   check((await slide().innerText()).includes('positiv laddning')&&(await slide().innerText()).includes('nedåt'),'right-hand rule reconciles q<0 with vector reversal');
   // 3: learning goals and U=BLv, Faraday and Lenz.
-  await goto(3);for(const v of ['laddningsseparation','flödesändring','Lenz lag'])check((await slide().innerText()).includes(v),'learning goal '+v);
+  await goto(1);const openingGoals=await slide().locator('[data-lesson-goals]').innerText();for(const v of ['laddningsseparation','flödesändring','Lenz lag'])check(openingGoals.includes(v),'learning goal '+v);await goto(3);
   // 4: Physical welding demonstration maintained.
   await goto(4);check((await slide().innerText()).includes('svetsen'),'welding demonstration unchanged');check((await slide().innerText()).includes('säkerhetsrutiner'),'classroom safety preserved');
   // 5: rod prompt has not shown result polarity prematurely.
