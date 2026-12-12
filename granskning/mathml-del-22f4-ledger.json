@@ -4,13 +4,15 @@
     "model": "elektromagnetiska-vagor",
     "mode": "fy2-kap4-em",
     "hadFocus": false,
-    "slides": 10
+    "slides": 10,
+    "approvedSource": "f6fce1bf829d34a769b485dc7c7d33359e4f755f"
   },
   {
     "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
     "model": "interferens-spalt-gitter",
     "mode": "fy2-kap4-interferens",
     "hadFocus": true,
-    "slides": 10
+    "slides": 10,
+    "approvedSource": "1bff9c8693e242fb2b91e079a38bdd4813007138"
   }
 ]
