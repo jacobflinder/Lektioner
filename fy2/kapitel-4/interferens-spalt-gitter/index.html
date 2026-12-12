@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="lesson.js" defer></script>
 <link rel="stylesheet" href="../../../gemensamt/fokuslage.css"><script defer src="../../../gemensamt/fokuslage.js"></script>
-</head>
+<style>.lesson-motivation,[data-start-recall]{margin:12px 0;padding:12px 14px;border:1px solid #c8dce0;border-radius:10px;background:#fff}.lesson-motivation summary,[data-start-recall] summary{font-weight:700;color:#164b59;cursor:pointer}.reasoning-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}.lesson-motivation math[display="block"]{margin:12px auto;font-size:clamp(1.05rem,1.7vw,1.4rem)}.reasoning-grid svg{width:100%;height:auto;max-height:300px}ol.tasks{padding-left:1.6rem}.tasks li{min-width:0}[data-start-question]{margin-bottom:10px}@media(max-width:800px){.reasoning-grid{grid-template-columns:1fr}}</style></head>
 <body>
 <header>
  <span class="eyebrow">Fysik 2 · Vågor och partiklar</span>
@@ -21,7 +21,7 @@
  <section class="slide" data-title="Interferens i spalt och gitter">
   <div class="eyebrow">01 · Start och demonstration</div>
   <h1>Interferens i spalt och gitter</h1>
-  <div class="two">
+  <div data-start-question><div class="question"><p>Förra gången beskrev vi ljus som en våg. Vad händer när två vågor med samma frekvens möts i fas? Vad händer i motfas om amplituderna är lika stora?</p></div><details data-start-recall><summary>Visa återblicken</summary><p>Enligt superpositionsprincipen adderas vågornas utslag. I fas förstärker vågorna varandra. I motfas kan lika stora utslag ta ut varandra. Nu prövar vi det med ljus från två eller flera spalter.</p></details></div><div class="two">
    <div>
     <div class="question"><h3>Vad händer med ljuspunkterna?</h3><p>Vi lyser genom samma gitter med en <strong>röd</strong> och en <strong>grön</strong> laser. Förutsäg: vilken färg får störst avstånd mellan centralmax och första sidomaximum?</p></div>
     <button class="reveal" aria-expanded="false">Visa efter att alla har valt</button>
@@ -30,10 +30,7 @@
    </div>
    <div class="panel">
     <h3>Efter lektionen ska du kunna</h3>
-    <div class="goal"><span class="tag">Mål 1</span><p>Förklara diffraktion och hur ljusmaxima och ljusminima uppkommer.</p></div>
-    <div class="goal"><span class="tag">Mål 2</span><p>Använda <span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi mathvariant="normal">sin</mi><mspace width="0.22em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math></span> för att bestämma våglängd eller vinkel.</p></div>
-    <div class="goal"><span class="tag">Mål 3</span><p>Beräkna avståndet till ett ljusmaximum på en skärm.</p></div>
-   </div>
+    <ol data-lesson-goals><li>Förklara diffraktion och hur ljusmaxima och ljusminima uppkommer.</li><li>Använda <span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi mathvariant="normal">sin</mi><mspace width="0.22em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math></span> för att bestämma våglängd eller vinkel.</li><li>Beräkna avståndet till ett ljusmaximum på en skärm.</li></ol></div>
   </div>
  </section>
 
@@ -143,7 +140,7 @@
     <p class="caption">Principskiss: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math> mäts mot riktningen för centralmax, inte mot själva spalten.</p>
    </div>
   </div>
- </section>
+ <details class="lesson-motivation" data-reasoning="derivation" id="harledning-gitterekvationen"><summary>Visa härledningen av gitterekvationen</summary><div class="reasoning-grid"><div class="figure"><svg viewBox="0 0 360 238" role="img" aria-label="Två parallella strålar och en rätvinklig projektion av spaltavståndet. Den korta kateten BC är vägskillnaden."><g stroke="#147d8d" stroke-width="2.5" fill="none"><path d="M75 74L194 5 M75 194L330 47"/><path d="M75 74V194L127 164L75 74" stroke="#435e67"/><path d="M118 169L113 160L122 155" stroke="#435e67"/><path d="M75 104A30 30 0 0 0 90 100"/><path d="M75 194H175" stroke-dasharray="5 5"/><path d="M112 194A37 37 0 0 0 107 175"/></g><path d="M75 194L127 164" stroke="#d1872b" stroke-width="5"/><g fill="#163743"><circle cx="75" cy="74" r="4"/><circle cx="75" cy="194" r="4"/><circle cx="127" cy="164" r="4"/></g><foreignObject x="49" y="51" width="24" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi></mrow></math></div></foreignObject><foreignObject x="48" y="191" width="24" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi></mrow></math></div></foreignObject><foreignObject x="135" y="154" width="24" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></div></foreignObject><foreignObject x="49" y="119" width="24" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math></div></foreignObject><foreignObject x="90" y="102" width="45" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mi>k</mi></msub></mrow></math></div></foreignObject><foreignObject x="118" y="179" width="52" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mi>k</mi></msub></mrow></math></div></foreignObject><foreignObject x="123" y="135" width="90" height="28"><div xmlns="http://www.w3.org/1999/xhtml" style="font:18px system-ui;color:#163743"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow></mrow></math></div></foreignObject></svg><p class="caption">Förstorad geometri nära spalterna. Strålarna är nästan parallella när skärmen ligger långt bort.</p></div><div><p>Ljuset faller vinkelrätt mot spalterna, så vågorna startar i fas. Dra en linje från A vinkelrätt mot strålen från B. Den skär strålen i C. Sträckan AB är spaltavståndet. I modellen med parallella strålar motsvarar BC vägskillnaden.</p><p>Vinkeln vid A är samma som avlänkningsvinkeln, eftersom AB är vinkelrät mot centralriktningen och AC är vinkelrät mot strålriktningen. I triangeln ABC gäller</p><math display="block"><mrow><mi mathvariant="normal">sin</mi><mspace width=".2em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>B</mi><mi>C</mi></mrow><mi>d</mi></mfrac></mrow></math><math display="block"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow><mo>≈</mo><mi>d</mi><mo>·</mo><mi mathvariant="normal">sin</mi><mspace width=".2em"/><msub><mi>α</mi><mi>k</mi></msub></mrow></math><p>Förstärkning uppstår när vägskillnaden är ett helt antal våglängder, så vågorna anländer i fas.</p><math display="block"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math><math display="block"><mrow><mi>d</mi><mi mathvariant="normal">sin</mi><mspace width=".2em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math><p>Sambandet gäller i den använda fjärrfältsmodellen. Samma maxvillkor gäller för intilliggande spalter i ett gitter.</p></div></div></details></section>
 
  <section class="slide" data-title="Gitter, färg och maxima">
   <div class="eyebrow">05 · Undersök själv</div>
@@ -326,29 +323,19 @@
   <div class="eyebrow">10 · Individuell slutkontroll</div>
   <h2>Vad kan du nu?</h2>
   <p>Svara först på papper. Kontrollera sedan ett mål i taget och markera vad du vill träna vidare.</p>
-  <div class="tasks">
-   <div class="panel">
-    <span class="tag">Mål 1 · Förklara</span>
+  <div aria-labelledby="goals-and-exercises"><h3 id="goals-and-exercises">Stäm av målen</h3><ol class="tasks"><li class="panel"><p class="goal-text">Förklara diffraktion och hur ljusmaxima och ljusminima uppkommer.</p><div data-goal-exercise><p class="note">Boken: 410–420: begrepp och förklaring av mönstret; Socrative Fy2 402.</p>
     <h3>Varför blir det ljust och mörkt?</h3>
     <p>Beskriv diffraktion, interferens och skillnaden mellan ljusmax och ljusmin.</p>
     <button class="reveal" aria-expanded="false">Visa kriterier</button>
-    <div class="answer" hidden>Öppningarna sprider vågorna. Vågorna samverkar; i fas ger förstärkning, i motfas kan ge utsläckning.</div>
-   </div>
-   <div class="panel">
-    <span class="tag">Mål 2 · Använd formeln</span>
+    <div class="answer" hidden>Öppningarna sprider vågorna. Vågorna samverkar; i fas ger förstärkning, i motfas kan ge utsläckning.</div></div></li><li class="panel"><p class="goal-text">Använda <span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mi mathvariant="normal">sin</mi><mspace width="0.22em"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math></span> för att bestämma våglängd eller vinkel.</p><div data-goal-exercise><p class="note">Boken: 410–420: beräkningar med gitterekvationen.</p>
     <h3>Räkna vinkeln</h3>
     <p>För <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>2,0</mn><mspace width="0.22em"/><mi mathvariant="normal">µm</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi><mo>=</mo><mn>500</mn><mspace width="0.22em"/><mi mathvariant="normal">nm</mi></mrow></math>, beräkna <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub></mrow></math>.</p>
     <button class="reveal" aria-expanded="false">Visa lösningen</button>
-    <div class="answer" hidden><span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">sin</mi><mspace width="0.22em"/><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mn>0,25</mn></mrow></math></span><p><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>≈</mo><mn>14,5</mn><mo>°</mo></mrow></math>.</strong></p></div>
-   </div>
-   <div class="panel">
-    <span class="tag">Mål 3 · Tolka avstånd</span>
+    <div class="answer" hidden><span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">sin</mi><mspace width="0.22em"/><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mn>0,25</mn></mrow></math></span><p><strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>≈</mo><mn>14,5</mn><mo>°</mo></mrow></math>.</strong></p></div></div></li><li class="panel"><p class="goal-text">Beräkna avståndet till ett ljusmaximum på en skärm.</p><div data-goal-exercise><p class="note">Boken: 410–420: beräkningar av skärmläge, som i exempel 2.</p>
     <h3>Vilken sträcka är <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math>?</h3>
     <p>Vad betecknar <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> i <span class="formula small"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">tan</mi><mspace width="0.22em"/><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>L</mi></mrow></mfrac></mrow></math></span>? Vilken färg hamnar längst bort om <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> och <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi></mrow></math> är lika?</p>
     <button class="reveal" aria-expanded="false">Visa kriterier</button>
-    <div class="answer" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> är avståndet från centralmax på skärmen. Rött får större <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math> och därmed större <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> än grönt.</div>
-   </div>
-  </div>
+    <div class="answer" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> är avståndet från centralmax på skärmen. Rött får större <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math> och därmed större <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> än grönt.</div></div></li></ol></div>
  </section>
 </main>
 <footer>

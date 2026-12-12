@@ -1,0 +1,36 @@
+name: Fy2 week 5 derivation review
+on:
+  pull_request:
+    paths:
+      - 'fy2/kapitel-4/interferens-spalt-gitter/**'
+      - 'fy2/kapitel-4/diffraktion/**'
+      - '.github/qa/fy2-week05.cjs'
+      - '.github/workflows/fy2-week05.yml'
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      QA_BROWSER: ${{ matrix.browser }}
+      QA_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps "$QA_BROWSER"
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          node .github/qa/fy2-week05.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy2-week05-${{ matrix.browser }}-${{ matrix.width }}
+          path: qa-artifacts
