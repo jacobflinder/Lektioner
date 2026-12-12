@@ -53,8 +53,8 @@ async function checkMath(page, width, slide) {
       assert.equal(await slides.count(),12);checks++;
       assert.equal(await page.locator('.slide[data-optional="true"]').count(),2);checks++;
       assert.equal(await page.locator('.levels .book-number').allTextContents().then(x=>x.join('|')),'3382–3386|3387–3393|3394–3395');checks++;
-      assert.equal(await page.locator('.goal-review .goal-exercises').count(),3,'Alla tre mål ska kopplas till bokuppgifter');checks++;
-      assert.equal(await page.locator('.slide').nth(9).getByText('Individuell slutkontroll').count(),0,'Inga nya räkneuppgifter i målåterkopplingen');checks++;
+      assert.equal(await page.locator('[aria-labelledby="goals-and-exercises"] [data-goal-exercise]').count(),3,'Alla tre mål ska kopplas till bokuppgifter');checks++;
+      assert.equal(await page.locator('.slide').last().getByText('Individuell slutkontroll').count(),0,'Inga nya räkneuppgifter i målåterkopplingen');checks++;
       assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).fontSize!=='0px'),true);checks++;
       if(width<=390){
         const nav=await page.evaluate(()=>{

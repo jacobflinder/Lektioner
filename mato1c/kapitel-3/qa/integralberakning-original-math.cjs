@@ -7,13 +7,14 @@ const source=fs.readFileSync(path+'KALLGRANSKNING.md','utf8');
 let checks=0;
 const yes=(v,msg)=>{assert.ok(v,msg);checks++};
 const near=(v,expected,msg,tol=1e-9)=>yes(Math.abs(v-expected)<=tol,msg+': '+v+' != '+expected);
-const stages=[...html.matchAll(/<section class="slide(?: active)?" data-title="([^"]+)"/g)].map(x=>x[1]);
+const stages=[...html.matchAll(/<section class="slide(?: active)?"[^>]*\bdata-title="([^"]+)"/g)].map(x=>x[1]);
 yes(stages.length===9,'Nine meaningful core slides');
 yes(stages.join('|')==='Start och mål|Fundamentalsatsen|Enkel area|Beräkna samma integral|Två kurvor|Ställ upp integralen|Fullständig lösning|Pröva själv|Bokarbete och kontroll','Source order preserved');
 for(const label of ['original → webb','fundamentalsats','övre','undre','NOKflex','Socrative','2026-11-21']){
  yes(source.toLowerCase().includes(label.toLowerCase()),'Written source map: '+label);
 }
-yes((html.match(/class="goal"/g)||[]).length===3,'Three measurable goals');
+const openingGoals=html.match(/<ol data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/)?.[1]||'';
+yes((openingGoals.match(/<li>/g)||[]).length===3,'Three measurable goals');
 yes(html.includes('Individuell slutkontroll')&&html.includes('1.</strong>')&&html.includes('2.</strong>')&&html.includes('3.</strong>'),'Three matching individual closing tasks');
 yes(html.indexOf('data-title="Fundamentalsatsen"')<html.indexOf('data-title="Beräkna samma integral"'),'Theorem comes before first definite-integral calculation');
 yes(html.includes('fundamental-step-notation')&&html.includes('F(b) − F(a)'),'Fundamental theorem includes bracket and full upper minus lower difference');
@@ -29,7 +30,7 @@ yes(html.includes('id="twoCurves"')&&html.includes('id="twoCurvesArt"')&&html.in
 yes(html.includes('function f(x){return 6*x-3*x*x+4;}')&&html.includes('function g(x){return 2*x;}'),'Graph implementation uses exactly the displayed functions');
 yes(html.includes('f(x) = 6x − 3x² + 4')&&html.includes('g(x) = 2x'),'Graph labels agree with formulas');
 yes(html.includes('(2, 4)')&&html.includes('5,0</strong> längdenheter'),'Intersection and probe initial readout consistent');
-yes(html.includes('<mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn>')&&html.includes('<mn>4</mn><mi>x</mi><mo>]</mo>'),'Difference and primitive terms represented in MathML');
+yes(html.includes('<mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn>')&&/<mn>4<\/mn><mi>x<\/mi><mo(?: stretchy="false")?>\]<\/mo>/.test(html),'Difference and primitive terms represented in MathML');
 yes(html.includes('2</mn><msup><mi>x</mi><mn>2')||html.includes('<mn>2</mn><msup><mi>x</mi><mn>2'),'Integral primitive includes 2x²');
 yes(html.includes('<mn>8</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn>'),'Substitution simplification full chain retained');
 yes(html.includes('<mn>8</mn><mtext> a.e.</mtext>'),'Area of new principal two-curve example is eight square units');

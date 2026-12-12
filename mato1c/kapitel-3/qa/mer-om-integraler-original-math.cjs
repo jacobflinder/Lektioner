@@ -14,7 +14,8 @@ function near(actual, expected, message) { yes(Math.abs(actual - expected) < 1e-
 const sections = [...html.matchAll(/<section class="slide(?: active)?"[^>]*>/g)].map(x => x[0]);
 yes(sections.length === 12, 'Tio huvudbilder och två valfria extra');
 yes(sections.filter(s => s.includes('data-optional="true"')).length === 2, 'Extra tydligt avgränsat');
-yes(/Efter lektionen ska du kunna[\s\S]*<strong>1\. Beräkna<\/strong>[\s\S]*<strong>2\. Tolka<\/strong>[\s\S]*<strong>3\. Bestämma<\/strong>/.test(html), 'Tre kontrollerbara mål');
+const g=html.match(/<ol data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/)?.[1]||'';
+yes((g.match(/<li>/g)||[]).length===3&&['Beräkna','Tolka','Bestämma'].every(word=>g.includes(word)), 'Tre kontrollerbara mål');
 yes(html.indexOf('Integralkalkylens fundamentalsats') < html.indexOf('En sammanhängande beräkning'), 'Satsen före första genomarbetade beräkningen');
 yes(/F\(b\) − F\(a\)/.test(html), 'Lärarens fundamentalsatsmetod bevarad');
 yes((html.match(/<mo>−<\/mo><mi>F<\/mi>/g) || []).length >= 5, 'F(b)−F(a) synligt i fullständiga räknekedjor');

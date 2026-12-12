@@ -15,3 +15,6 @@ h1{font-size:clamp(2rem,4.2vw,3.05rem);line-height:1.13;letter-spacing:-.022em;m
 @media(max-width:600px){.math-line.compact{font-size:1rem}}
 @media(max-width:385px){.controls select{max-width:39vw}.controls .middle{gap:4px}.controls .btn{padding:7px}.math-line{font-size:1.04rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Explicit separation of independent steps in optional reasoning. */
+.lesson-motivation{margin:16px 0;padding:14px;border:1px solid #c8dce0;border-radius:10px;background:#fff}.lesson-motivation summary{cursor:pointer;font-weight:720;color:#164b59}.lesson-motivation[open] summary{margin-bottom:14px}.lesson-motivation math[display="block"]{display:block;max-width:100%;margin:16px auto;padding:3px 0;line-height:1.55;font-size:clamp(1.05rem,2vw,1.42rem);overflow-x:auto}.lesson-motivation p{margin:12px 0}

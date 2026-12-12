@@ -28,7 +28,7 @@ const viewports=[[390,844],[768,900],[1280,800],[1920,1080]];
    };
    await page.goto(url,{waitUntil:'networkidle'});
    yes(await page.locator('section.slide').count()===9,tag+' nine lesson sections');
-   yes(await page.locator('.goal').count()===3,tag+' exactly three objectives');
+   yes(await page.locator('[data-lesson-goals] > li').count()===3,tag+' exactly three objectives');
    for(let n=1;n<=9;n++){await go(n);await overflow('slide '+n)}
    await go(1);await shot(page,tag+'-start');
    yes((await semanticText(page.locator('section.slide.active'),'innerText')).includes('integralkalkylens fundamentalsats'),tag+' recap of lesson 44');

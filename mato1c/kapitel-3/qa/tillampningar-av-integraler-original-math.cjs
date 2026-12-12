@@ -14,7 +14,8 @@ function near(actual, expected, message) { yes(Math.abs(actual - expected) < 1e-
 const slides = [...html.matchAll(/<section class="slide(?: active)?"[^>]*>/g)].map(m => m[0]);
 yes(slides.length === 12, '10 huvudbilder och två extra');
 yes(slides.filter(s => s.includes('data-optional="true"')).length === 2, 'Båda extra avgränsade');
-yes((html.match(/<div class="card green"><strong>[123]\. /g) || []).length === 3, 'Tre specifika mål');
+const g=html.match(/<ol data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/)?.[1]||'';
+yes((g.match(/<li>/g)||[]).length===3&&['Tolka','Beräkna','Bestämma'].every(word=>g.includes(word)), 'Tre specifika mål');
 yes(html.indexOf('Integralkalkylens fundamentalsats') < html.indexOf('En boll kastas uppåt'), 'Satsen definieras före den algebraiska tillämpningen');
 yes(html.includes('<mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi>'), 'Hela F(b)−F(a) visas');
 yes((html.match(/<mo>−<\/mo><mi>F<\/mi>/g) || []).length >= 6, 'F(b)−F(a) även i räknekedjorna');
@@ -25,7 +26,7 @@ yes(html.includes('3382–3386') && html.includes('3387–3393') && html.include
 yes(html.includes('alla uppgifter och samtliga deluppgifter'), 'Kravet är två hela nivåer');
 yes(html.includes('Kunskapsmatrisen'), 'Originalets arbete i Kunskapsmatrisen bevarat');
 yes(html.includes('Stäm av de tre målen med dina lösningar') && !html.includes('Individuell slutkontroll'), 'Slutåterkoppling använder gjorda bokuppgifter, inga nya slutproblem');
-yes((html.match(/class="goal-exercises"/g) || []).length === 3, 'Varje elevmål har bokkoppling');
+yes((html.match(/data-goal-exercise\b/g) || []).length === 3, 'Varje elevmål har bokkoppling');
 yes(html.includes('3383, 3388 a–c, 3392') && html.includes('3382, 3383, 3384 b, 3393') && html.includes('3385 b, 3386 b'), 'Bokkopplingen täcker tolkning, beräkning och startvärde');
 yes(html.indexOf('Stäm av de tre målen') < html.lastIndexOf('Kunskapsmatrisen'), 'Självbedömning följs av originalets Kunskapsmatrisen');
 const methodStep = html.match(/<li>Skriv hela kedjan (.*?)<\/li>/)?.[1] ?? '';

@@ -89,7 +89,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     @media print{body{background:white}header{background:white;color:black;padding:10px 0}header a,.quick-nav,.panel .btn{display:none}.overview{display:none}.week{break-inside:avoid}.items{display:block!important}.week summary::after{display:none}}
   </style>
-</head>
+<style>.revision-topics{margin-top:12px;min-width:0}.revision-topic{border:1px solid #cbd5e1;border-radius:8px;margin:6px 0;background:#fff}.week .revision-topic summary{display:block;cursor:pointer;padding:12px 30px 12px 12px;position:relative;background:transparent}.week .revision-topic summary::after{content:"⌄";position:absolute;right:12px;top:12px}.week .revision-topic[open] summary::after{content:"⌃"}.revision-topic summary span{display:block;font-size:.88rem;font-weight:400;margin-top:3px}.revision-topic>div{padding:0 12px 12px;overflow-x:auto}.revision-topic math{margin:8px 0;max-width:100%;font-size:1.04em}</style></head>
 <body>
   <header>
     <div class="wrap">
@@ -216,5 +216,5 @@
     syncToggle();
   })();
   </script>
-</body>
+<script>document.querySelectorAll('.revision-topic').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)el.parentElement.querySelectorAll('.revision-topic').forEach(other=>{if(other!==el)other.open=false})}));</script></body>
 </html>

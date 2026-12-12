@@ -34,7 +34,7 @@ fs.mkdirSync(evidence,{recursive:true});
   await page.locator('#mode').click();
   ok(await page.locator('body.classroom').count()===0,'Repetitionsläge');
   await go(2);
-  ok(await page.locator('#goal .goal-strip li').count()===3,'Tre konkreta elevmål på begreppssidan');
+  ok(await page.locator('[data-lesson-goals] li').count()===3,'Tre konkreta elevmål på startbilden');
   ok(await page.locator('#goal math[aria-label="F′(x)=f(x)"]').count()===1,'Korrekt definition F primitiv till f');
   ok(!await page.locator('#meaning-answer').isVisible(),'Begreppsfacit fördröjt');
   await go(3);

@@ -25,13 +25,14 @@
     teacher.textContent = slides[active].dataset.teacher || '';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  prev.addEventListener('click', () => show(active - 1));
-  next.addEventListener('click', () => show(active + 1));
+  function move(delta) { let i=active+delta; while(i>0 && i<slides.length-1 && slides[i].dataset.optional==='true') i+=delta; show(i); }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
   jump.addEventListener('change', () => show(jump.value));
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('button,input,select,summary,textarea,[contenteditable]')) return;
-    if (event.key === 'ArrowRight') show(active + 1);
-    if (event.key === 'ArrowLeft') show(active - 1);
+    if (event.key === 'ArrowRight') move(1);
+    if (event.key === 'ArrowLeft') move(-1);
   });
 
   const modeButton = document.getElementById('mode');

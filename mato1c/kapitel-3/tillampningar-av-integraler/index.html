@@ -24,14 +24,10 @@
   <div class="kicker">01 · Start · läroboken s. 200–202</div>
   <h1>Vad får vi när vi integrerar en hastighet?</h1>
   <p class="lead">Förra lektionen beräknade vi integraler. Nu använder vi <strong>samma metod</strong> för att ta reda på hur något förändras i verkligheten.</p>
-  <div class="question">Startfråga: En kran ger 8 liter per minut under 3 minuter. Hur mycket vatten har runnit ut? Vilken enhet ska svaret ha?</div>
+  <div data-start-question><div class="question"><p>Startfråga: En kran ger 8 liter per minut under 3 minuter. Hur mycket vatten har runnit ut? Vilken enhet ska svaret ha?</p></div><details data-start-recall><summary>Visa startfrågans återkoppling</summary><p><strong>24 liter.</strong> Hastighet gånger tid ger mängd: <span class="math-inline">8 liter/minut · 3 minuter = 24 liter</span>. Med varierande hastighet behöver vi summera små delar.</p></details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <div class="grid three">
-    <div class="card green"><strong>1. Tolka</strong><p>en bestämd integral som förändring och ange rätt enhet.</p></div>
-    <div class="card green"><strong>2. Beräkna</strong><p>förändringen med integralkalkylens fundamentalsats.</p></div>
-    <div class="card green"><strong>3. Bestämma</strong><p>en total mängd när även startvärdet är känt.</p></div>
-  </div>
-  <details><summary>Visa startfrågans återkoppling</summary><p><strong>24 liter.</strong> Hastighet gånger tid ger mängd: <span class="math-inline">8 liter/minut · 3 minuter = 24 liter</span>. Med varierande hastighet behöver vi summera små delar.</p></details>
+  <ol data-lesson-goals class="goal-strip"><li>Tolka en bestämd integral som förändring och ange rätt enhet.</li><li>Beräkna förändringen med integralkalkylens fundamentalsats.</li><li>Bestämma en total mängd när även startvärdet är känt.</li></ol>
+  
   <div class="endnote">Räkna på papper under genomgången. Bokens uppgifter finns samlade mot slutet.</div>
 </section>
 
@@ -73,7 +69,7 @@
     <div class="card"><h3>Arbetsgången sitter redan</h3><ol><li>Ställ upp integralen med rätt gränser.</li><li>Bestäm en primitiv funktion.</li><li>Skriv hela kedjan <span class="math-inline"><math><mrow><msubsup><mrow><mo stretchy="false">[</mo><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></span>.</li><li>Räkna klart och tolka enheten.</li></ol></div>
   </div>
   <p class="note">Vi kommer inte att byta metod när frågan handlar om sträcka, vatten, hastighet eller population.</p>
-</section>
+<details class="lesson-motivation"><summary>Varför blir totalen startvärdet plus integralen?</summary><p>Om s är en storhet och s′ är dess förändringshastighet, säger fundamentalsatsen hur mycket storheten förändrats.</p><math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>s</mi><mo>′</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup></mrow></math><math display="block"><mrow><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>s</mi><mo>′</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi></mrow></math><p>Integralen ger förändringen. Startvärdet måste adderas om vi söker hela mängden.</p></details></section>
 
 <section class="slide" data-title="Bollen och sträckan" data-teacher="Samma exempeltyp och samma notation som på originalfilmens tavla, men andra siffror för att inte kopiera uppgift 3382. Låt eleverna först välja 0 och 1,5 samt skriva en primitiv funktion. Öppna sedan hela kedjan samlat. Snabb rimlighetskontroll: v är fortfarande positiv under intervallet.">
   <div class="kicker">05 · Tillämpning med samma beräkningsmetod</div>
@@ -126,7 +122,7 @@
   <div class="answer" id="accel-answer"><div class="eq-chain"><div class="math-line"><math display="block"><mrow><mi>Δ</mi><mi>v</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mn>3</mn><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mn>3</mn><mi>t</mi><mo stretchy="false">]</mo></mrow><mn>0</mn><mn>4</mn></msubsup></mrow></math></div><div class="math-line"><math display="block"><mrow><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>−</mo><mn>3</mn><mo>·</mo><mn>0</mn></mrow></math></div><div class="math-line good"><math display="block"><mrow><mo>=</mo><mn>12</mn><mtext> m/s</mtext></mrow></math></div></div><p>Detta är en <strong>hastighetsändring</strong>, inte en sträcka.</p></div>
 </section>
 
-<section class="slide" data-title="När det finns ett startvärde" data-teacher="Bokens uppgifter 3385–3386 ber eleverna bestämma både förändring och ny population. Introducera först sambandet slutvärde = startvärde + förändring, därefter samma kompletta integralkedja. Djurexemplet är omskrivet, inte hämtat från boken.">
+<section class="slide" id="repetition" data-title="När det finns ett startvärde" data-teacher="Bokens uppgifter 3385–3386 ber eleverna bestämma både förändring och ny population. Introducera först sambandet slutvärde = startvärde + förändring, därefter samma kompletta integralkedja. Djurexemplet är omskrivet, inte hämtat från boken.">
   <div class="kicker">08 · Förändring och totalt antal</div>
   <h1>Hur många finns det till slut?</h1>
   <p>En sjö innehåller från början <strong>90 fiskar</strong>. Under de kommande åren ökar antalet med hastigheten <span class="math-inline">N′(t) = 6 + 2t</span> fiskar/år. Tiden <span class="math-inline">t</span> räknas i år.</p>
@@ -149,25 +145,6 @@
   <div class="answer" id="meaning-answer"><p><strong>A.</strong> Energin som apparaten använder under 20 sekunder: <span class="math-inline">500 W · 20 s = 10 000 J</span>.</p><p><strong>B.</strong> Ökningen av antalet träd från år 2 till år 5, med enheten träd.</p><p><strong>C.</strong> Kilometer. Kilometer/timme gånger timmar ger kilometer.</p></div>
 </section>
 
-<section class="slide" data-title="Sammanfattning och bokarbete" data-teacher="Original-PDF:n: arbeta med uppgifter, sedan Kunskapsmatrisen; filmen avslutar med arbetsuppgifter och berättar om nästa dags kattungeaktivitet (ett framtida moment, inte denna lektion). Nya boken: tre nivåer med 3382–3395, minst två HELA nivåer. Ingen Socrative finns i det här originalet. De tre målen återkopplas direkt till redan befintliga bokuppgifter, utan extra avslutningsproblem.">
-  <div class="kicker">10 · Sammanfatta · öva ordentligt</div>
-  <h1>Ta med dig den här metoden</h1>
-  <div class="summary-list"><div><strong>1. Tolka:</strong> Integralen av en förändringshastighet ger <strong>förändringen</strong>. Enheten blir hastighetens enhet gånger tidsenheten.</div><div><strong>2. Beräkna:</strong> Med <span class="math-inline">F′(t) = f(t)</span> använder vi alltid samma kedja:</div></div>
-  <div class="math-line good"><math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></div>
-  <div class="summary-list"><div><strong>3. Bestäm totalen:</strong> Slutvärde = startvärde + förändring. Det är bara när startvärdet är noll som integralen ensam ger hela mängden.</div></div>
-  <h2 style="margin-top:24px">Läroboken s. 201–202</h2>
-  <p>Välj <strong>minst två av tre nivåer</strong>. Gör <strong>alla uppgifter och samtliga deluppgifter</strong> på båda valda nivåerna – inte bara ett urval.</p>
-  <div class="levels"><div class="card"><h3>Nivå 1 · s. 201</h3><p class="book-number">3382–3386</p></div><div class="card green"><h3>Nivå 2 · s. 202</h3><p class="book-number">3387–3393</p></div><div class="card"><h3>Nivå 3 · s. 202</h3><p class="book-number">3394–3395</p></div></div>
-  <h2 class="goal-review-heading">Stäm av de tre målen med dina lösningar</h2>
-  <p>Du behöver inga nya uppgifter här. Använd det du redan räknat i boken och se vad du kan förklara.</p>
-  <div class="grid three goal-review">
-    <div class="card green"><h3>1 · Tolka</h3><p>Kan du förklara <strong>vad integralen betyder</strong> och ange rätt enhet?</p><p class="goal-exercises">Uppgifter: <strong>3383, 3388 a–c, 3392</strong></p></div>
-    <div class="card green"><h3>2 · Beräkna</h3><p>Kan du använda <strong>fundamentalsatsen</strong> och visa hela kedjan till svaret?</p><p class="goal-exercises">Uppgifter: <strong>3382, 3383, 3384 b, 3393</strong></p></div>
-    <div class="card green"><h3>3 · Bestämma totalen</h3><p>Kan du skilja mellan <strong>förändringen</strong> och mängden när ett startvärde är givet?</p><p class="goal-exercises">Uppgifter: <strong>3385 b, 3386 b</strong></p></div>
-  </div>
-  <p class="note">När du har arbetat med boken och stämt av målen fortsätter du i <strong>Kunskapsmatrisen</strong>, som i originallektionens planering.</p>
-</section>
-
 <section class="slide" data-optional="true" data-title="Extra: effekt och energi" data-teacher="Boken har även effekt→energi. Använd bara om tid finns; annars är matchningsfrågan i bild 9 tillräcklig. Algebraisk beräkning görs fortfarande med samma sats.">
   <span class="extra-label">Extra · om tid finns</span><div class="kicker">11 · Energi från effekt</div><h1>Hur mycket energi använder apparaten?</h1>
   <p>En apparat har effekten <span class="math-inline">P(t) = 300 + 10t</span> W under de första 20 sekunderna.</p>
@@ -185,11 +162,30 @@
   <details><summary>Visa algebraiskt kontrollsvar</summary><div class="eq-chain"><div class="math-line"><math display="block"><mrow><mi>Δ</mi><mi>E</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mn>100</mn><mi>t</mi><mo>+</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>0,05</mn><mn>3</mn></mfrac><msup><mi>t</mi><mn>3</mn></msup><mo stretchy="false">]</mo></mrow><mn>0</mn><mn>60</mn></msubsup></mrow></math></div><div class="math-line"><math display="block"><mrow><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mn>60</mn><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></div><div class="math-line"><math display="block"><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>6 000</mn><mo>+</mo><mn>7 200</mn><mo>+</mo><mn>3 600</mn><mo stretchy="false">)</mo><mo>−</mo><mn>0</mn></mrow></math></div><div class="math-line good"><math display="block"><mrow><mo>=</mo><mn>16 800</mn><mtext> J</mtext></mrow></math></div></div></details>
   <p class="note">Samma fundamentalsats – programmet är en kontroll, inte en ny beräkningsnorm.</p>
 </section>
+
+<section class="slide" data-title="Sammanfattning och bokarbete" data-teacher="Original-PDF:n: arbeta med uppgifter, sedan Kunskapsmatrisen; filmen avslutar med arbetsuppgifter och berättar om nästa dags kattungeaktivitet (ett framtida moment, inte denna lektion). Nya boken: tre nivåer med 3382–3395, minst två HELA nivåer. Ingen Socrative finns i det här originalet. De tre målen återkopplas direkt till redan befintliga bokuppgifter, utan extra avslutningsproblem.">
+  <div class="kicker">10 · Sammanfatta · öva ordentligt</div>
+  <h1>Ta med dig den här metoden</h1>
+  <div class="summary-list"><div><strong>1. Tolka:</strong> Integralen av en förändringshastighet ger <strong>förändringen</strong>. Enheten blir hastighetens enhet gånger tidsenheten.</div><div><strong>2. Beräkna:</strong> Med <span class="math-inline">F′(t) = f(t)</span> använder vi alltid samma kedja:</div></div>
+  <div class="math-line good"><math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></div>
+  <div class="summary-list"><div><strong>3. Bestäm totalen:</strong> Slutvärde = startvärde + förändring. Det är bara när startvärdet är noll som integralen ensam ger hela mängden.</div></div>
+  <h2 style="margin-top:24px">Boken s. 201–202</h2>
+  <p>Välj <strong>minst två av tre nivåer</strong>. Gör <strong>alla uppgifter och samtliga deluppgifter</strong> på båda valda nivåerna – inte bara ett urval.</p>
+  <div class="levels"><div class="card"><h3>Nivå 1 · s. 201</h3><p class="book-number">3382–3386</p></div><div class="card green"><h3>Nivå 2 · s. 202</h3><p class="book-number">3387–3393</p></div><div class="card"><h3>Nivå 3 · s. 202</h3><p class="book-number">3394–3395</p></div></div>
+  <h2 class="goal-review-heading">Stäm av de tre målen med dina lösningar</h2>
+  <p>Du behöver inga nya uppgifter här. Använd det du redan räknat i boken och se vad du kan förklara.</p>
+  <div class="grid three goal-review">
+    <div class="card green"><h3>1 · Tolka</h3><p>Kan du förklara <strong>vad integralen betyder</strong> och ange rätt enhet?</p><p class="goal-exercises">Uppgifter: <strong>3383, 3388 a–c, 3392</strong></p></div>
+    <div class="card green"><h3>2 · Beräkna</h3><p>Kan du använda <strong>fundamentalsatsen</strong> och visa hela kedjan till svaret?</p><p class="goal-exercises">Uppgifter: <strong>3382, 3383, 3384 b, 3393</strong></p></div>
+    <div class="card green"><h3>3 · Bestämma totalen</h3><p>Kan du skilja mellan <strong>förändringen</strong> och mängden när ett startvärde är givet?</p><p class="goal-exercises">Uppgifter: <strong>3385 b, 3386 b</strong></p></div>
+  </div>
+  <p class="note">När du har arbetat med boken och stämt av målen fortsätter du i <strong>Kunskapsmatrisen</strong>, som i originallektionens planering.</p>
+<div class="question"><p>Kontrollera själv: En tank innehåller 20 liter. Inflödet är 2 + t liter/minut. Hur mycket finns efter 3 minuter?</p></div><details class="lesson-motivation"><summary>Visa kontrollen</summary><math display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="false">[</mo><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo stretchy="false">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math><math display="block"><mrow><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo stretchy="false">)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>10,5</mn><mtext> liter</mtext></mrow></math><math display="block"><mrow><mn>20</mn><mo>+</mo><mn>10,5</mn><mo>=</mo><mn>30,5</mn><mtext> liter</mtext></mrow></math></details><div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol class="goal-strip"><li>Tolka en bestämd integral som förändring och ange rätt enhet.<p data-goal-exercise class="goal-exercises">Boken: 3383, 3388 a–c, 3392</p></li><li>Beräkna förändringen med integralkalkylens fundamentalsats.<p data-goal-exercise class="goal-exercises">Boken: 3382, 3383, 3384 b, 3393</p></li><li>Bestämma en total mängd när även startvärdet är känt.<p data-goal-exercise class="goal-exercises">Boken: 3385 b, 3386 b</p></li></ol><p>Gör klart alla uppgifter och deluppgifter på minst två hela nivåer före nästa lektion.</p></div></section>
 </main>
 <nav class="controls" aria-label="Lektionsnavigation"><button id="prev" class="btn" type="button">Föregående</button><div class="middle"><span class="counter" id="count">1 / 12</span><label class="hidden-label" for="jump">Gå till bild</label><select id="jump"></select></div><button id="next" class="btn primary" type="button">Nästa</button></nav>
 <script src="lesson.js"></script>
 
 <script src="../assets/del13-math.js"></script>
 <script defer src="../../../gemensamt/fokuslage.js"></script>
-</body>
+<script src="../assets/repetition-link.js"></script></body>
 </html>
