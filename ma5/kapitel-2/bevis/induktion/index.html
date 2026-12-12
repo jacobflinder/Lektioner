@@ -24,12 +24,12 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Induktionsbevis</h1>
-<p class="task">En talföljd börjar på 3 och ökar med 5. Skriv de fyra första termerna, med <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> som första term. Vilken sluten formel verkar passa?</p>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div data-start-question><p class="task">En talföljd börjar på 3 och ökar med 5. Skriv de fyra första termerna, med <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> som första term. Vilken sluten formel verkar passa?</p>
+<details class="answer" data-start-recall><summary>Visa lösningen</summary><div class="answer-body">
 <p>Termerna är <math data-del20-notation="" aria-label="3, 8, 13 och 18" display="inline"><mrow><mn>3</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>13</mn><mspace width=".2em"/><mtext>och</mtext><mn>18</mn></mrow></math>. Formeln <math data-del20-notation="" aria-label="aₙ = 3 + 5n" display="inline"><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math> stämmer för dessa fyra termer. Vi ska visa att den gäller för alla heltal <math data-del20-notation="" aria-label="n ≥ 0" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p>
-</div></details>
+</div></details></div>
 <h2>Mål</h2>
-<ol>
+<ol data-lesson-goals>
 <li>Välj rätt basfall och formulera ett induktionsantagande.</li>
 <li>Visa en sluten formel från en rekursiv regel och dela upp en summa i gamla termer och en ny.</li>
 <li>Använd ett induktionsantagande i ett delbarhetsbevis och formulera slutsatsen.</li>
@@ -47,7 +47,7 @@
 </dl>
 </div><div>
 <p class="task">Om <math data-del20-notation="" aria-label="P(0)" display="inline"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> är visat och steget från <math data-del20-notation="" aria-label="P(p)" display="inline"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></math> till <math data-del20-notation="" aria-label="P(p + 1)" display="inline"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> fungerar för varje <math data-del20-notation="" aria-label="p ≥ 0" display="inline"><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>, vad blir nästa fall vi får och varför?</p>
-<details class="answer"><summary>Visa hur fallen följer</summary><div class="answer-body">
+<details class="answer" id="motivering-princip" data-reasoning="motivation"><summary>Visa hur fallen följer</summary><div class="answer-body">
 <figure class="proof-model" data-induction>
   <figcaption>Följ hur ett visat fall ger nästa.</figcaption>
   <div class="proof-chain">
@@ -69,7 +69,7 @@
 <div><dt>Startvärde</dt><dd><math><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math></dd></div>
 <div><dt>Rekursiv regel</dt><dd><math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math></dd></div>
 </dl>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-rekursion-1" data-reasoning="proof"><summary>Visa induktionsbeviset</summary><div class="answer-body">
 <div class="proof-steps">
 <div><h2>1. Basfall</h2><p>Kontrollera <math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>. Den slutna formeln ger</p><div class="proof-math">
 <math display="block"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>0</mn><mo>=</mo><mn>3</mn><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>
@@ -110,7 +110,7 @@
 <math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>
 </div>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-summa" data-reasoning="proof"><summary>Visa induktionsbeviset</summary><div class="answer-body">
 <div class="proof-steps">
 <div><h2>1. Basfall</h2><p>För <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> har vi bara första termen. Båda leden är 2.</p><div class="proof-math">
 <math display="block"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow></math>
@@ -135,7 +135,7 @@
 <h1 id="delbarhet-title" tabindex="-1">Exempel 3 – delbarhet</h1>
 <p class="task">Visa med induktion att <math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> för alla heltal <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. Hur kan du få fram uttrycket från induktionsantagandet när n ökar med 1?</p>
 <p><math><mrow><mn>3</mn><mo>∣</mo><mi>x</mi></mrow></math> betyder att x kan skrivas som 3 gånger ett heltal.</p>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-delbarhet" data-reasoning="proof"><summary>Visa induktionsbeviset</summary><div class="answer-body">
 <div class="proof-steps">
 <div><h2>1. Basfall</h2><p>Kontrollera <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>. Tre är en multipel av 3.</p><div class="proof-math">
 <math display="block"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>·</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>
@@ -185,11 +185,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
-<ol>
-<li>Vilket basfall använder du för en följd som börjar vid <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> och för en summa vars första term har index 1?</li>
-<li>Om <math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>, vilket uttryck byter du ut? Vilken ny term tillkommer i <math><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>?</li>
-<li>Uttrycket <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> har skrivits <math><mrow><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>. Hur använder du antagandet, och för vilka n gäller slutsatsen i exempel 3?</li>
-</ol>
+<div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Välj rätt basfall och formulera ett induktionsantagande.<div data-goal-exercise><p>Vilket basfall använder du för en följd som börjar vid <math data-del20-notation="" aria-label="a₀" display="inline"><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math> och för en summa vars första term har index 1?</p><p><a href="#princip">Induktionsprincipen.</a></p></div></li><li>Visa en sluten formel från en rekursiv regel och dela upp en summa i gamla termer och en ny.<div data-goal-exercise><p>Om <math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>, vilket uttryck byter du ut? Vilken ny term tillkommer i <math><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>?</p><p><a href="#summa">Exempel 1 och 2: rekursion och summa.</a></p></div></li><li>Använd ett induktionsantagande i ett delbarhetsbevis och formulera slutsatsen.<div data-goal-exercise><p>Uttrycket <math><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> har skrivits <math><mrow><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>. Hur använder du antagandet, och för vilka n gäller slutsatsen i exempel 3?</p><p><a href="#delbarhet">Exempel 3: delbarhet.</a></p></div></li></ol><p>Arbeta med samtliga uppgifter 2401–2413 på minst tre av fem nivåer.</p></div>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Använd <math data-del20-notation="" aria-label="n = 0" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math> för följden och <math data-del20-notation="" aria-label="n = 1" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> för summan. Antagandet görs för ett godtyckligt p inom respektive område.</li>

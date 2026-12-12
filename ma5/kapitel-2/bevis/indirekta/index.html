@@ -24,12 +24,12 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Indirekta bevis</h1>
-<p class="task">Påståendet är ”minst ett av de två talen är större än 10”. Formulera negationen och testa vad som händer om båda talen är exakt 10.</p>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div data-start-question><p class="task">Påståendet är ”minst ett av de två talen är större än 10”. Formulera negationen och testa vad som händer om båda talen är exakt 10.</p>
+<details class="answer" data-start-recall><summary>Visa lösningen</summary><div class="answer-body">
 <p>Inget av talen är större än 10. Om båda är 10 är det ursprungliga påståendet falskt och negationen sann.</p>
-</div></details>
+</div></details></div>
 <h2>Mål</h2>
-<ol>
+<ol data-lesson-goals>
 <li>Formulera negationen av ett påstående.</li>
 <li>Bevisa en implikation med dess kontraposition.</li>
 <li>Visa och förklara motsägelsen i ett motsägelsebevis.</li>
@@ -65,7 +65,7 @@
 <h1 id="faktorer-title" tabindex="-1">Exempel 1 – produkten av två positiva tal</h1>
 <p class="task">Visa att om produkten av två positiva reella tal är större än 100 så är minst en faktor större än 10. Formulera först kontrapositionen med ord och symboler.</p>
 
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-faktorer" data-reasoning="proof"><summary>Visa beviset med kontraposition</summary><div class="answer-body">
 <p>Låt <math><mrow><mi>P</mi></mrow></math> vara <math><mrow><mi>x</mi><mi>y</mi><mo>&gt;</mo><mn>100</mn></mrow></math> och <math><mrow><mi>Q</mi></mrow></math> vara ”minst en av faktorerna är större än 10”.</p><p>Om ingen faktor är större än 10, så är produkten högst 100. Faktorer lika med 10 och produkten lika med 100 ingår i negationerna.</p><dl class="proof-notes">
 <div><dt><math data-del20-notation="" aria-label="¬Q" display="inline"><mrow><mo>¬</mo><mi>Q</mi></mrow></math></dt><dd><math><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>10</mn></mrow></math> och <math><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>≤</mo><mn>10</mn></mrow></math></dd></div>
 <div><dt><math data-del20-notation="" aria-label="¬P" display="inline"><mrow><mo>¬</mo><mi>P</mi></mrow></math></dt><dd><math><mrow><mi>x</mi><mi>y</mi><mo>≤</mo><mn>100</mn></mrow></math></dd></div>
@@ -80,7 +80,7 @@
 <h1 id="udda-title" tabindex="-1">Exempel 2 – när <math data-del20-notation="" aria-label="3n + 2" display="inline"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math> är udda</h1>
 <p class="task">Låt n vara ett heltal. Visa att om <math data-del20-notation="" aria-label="3n + 2" display="inline"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math> är udda, så är n udda. Vilken förutsättning använder du i kontrapositionen?</p>
 
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-udda" data-reasoning="proof"><summary>Visa beviset med kontraposition</summary><div class="answer-body">
 <dl class="proof-notes">
 <div><dt><math data-del20-notation="" aria-label="P" display="inline"><mrow><mi>P</mi></mrow></math></dt><dd><math data-del20-notation="" aria-label="3n + 2" display="inline"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math> är udda.</dd></div>
 <div><dt><math data-del20-notation="" aria-label="Q" display="inline"><mrow><mi>Q</mi></mrow></math></dt><dd>n är udda.</dd></div>
@@ -108,7 +108,7 @@
 <h1 id="roten-title" tabindex="-1">Exempel 3 – roten ur två är irrationell</h1>
 <p class="task">Visa att <math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> är irrationellt. Börja med att formulera det motsatta antagandet. Var letar du efter en motsägelse?</p>
 
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-roten" data-reasoning="proof"><summary>Visa motsägelsebeviset</summary><div class="answer-body">
 <div class="proof-columns"><div><h2>Antagande och täljare</h2><p>Anta att <math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> är rationellt. Skriv <math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math> som ett förkortat bråk, där a och b är heltal och <math><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow></math>.</p><div class="proof-math">
 <math display="block"><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
 <math display="block"><mrow><mn>2</mn><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>
@@ -140,11 +140,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
-<ol>
-<li>Vad är negationen av ”båda talen är större än 10”?</li>
-<li>Skriv kontrapositionen till ”Om ett heltal är udda, så är dess kvadrat udda”.</li>
-<li>Vad är motsägelsen i beviset om roten ur två?</li>
-</ol>
+<div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Formulera negationen av ett påstående.<div data-goal-exercise><p>Vad är negationen av ”båda talen är större än 10”?</p><p><a href="#fyra-horn">Fyra hörn.</a></p></div></li><li>Bevisa en implikation med dess kontraposition.<div data-goal-exercise><p>Skriv kontrapositionen till ”Om ett heltal är udda, så är dess kvadrat udda”.</p><p><a href="#faktorer">Exempel 1 och 2: kontraposition.</a></p></div></li><li>Visa och förklara motsägelsen i ett motsägelsebevis.<div data-goal-exercise><p>Vad är motsägelsen i beviset om roten ur två?</p><p><a href="#roten">Exempel 3: roten ur två.</a></p></div></li></ol><p>Arbeta med samtliga uppgifter 2312–2324 på minst tre av fem nivåer.</p></div>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Minst ett av talen är mindre än eller lika med 10.</li>
