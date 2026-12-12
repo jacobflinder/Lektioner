@@ -10,7 +10,7 @@
   <script src="lesson.js" defer></script>
   <script src="../assets/practice.js" defer></script>
 <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
-</head>
+<style id="spring-goals-layout">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>
 <body>
 <header class="lesson-header">
   <div class="wrap">
@@ -45,10 +45,10 @@
   </figure>
   <div class="work">
 
-    <p class="task">Peka ut hypotenusan och båda kateterna. Vilken katet ligger mittemot vinkeln <i>v</i>?</p>
-    <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body"><p><i>c</i> är hypotenusan. <i>b</i> är motstående katet till <i>v</i> och <i>a</i> är närliggande katet.</p></div></details>
+    <div data-start-question><p class="task">Tänk tillbaka på de rätvinkliga trianglarna i Ma3c. Peka ut hypotenusan och båda kateterna. Vilken katet ligger mittemot vinkeln <i>v</i>?</p>
+    <details class="answer" data-start-recall><summary>Visa återkoppling</summary><div class="answer-body"><p><i>c</i> är hypotenusan. <i>b</i> är motstående katet till <i>v</i> och <i>a</i> är närliggande katet.</p></div></details></div>
     <h2>Efter lektionen ska du kunna</h2>
-    <ol>
+    <ol data-lesson-goals>
       <li>Välja sinus, cosinus eller tangens utifrån triangelns sidor.</li>
       <li>Ställa upp en ekvation och beräkna en okänd sida.</li>
       <li>Beräkna en okänd vinkel med arcus och kontrollera vinkelsumman.</li>
@@ -77,7 +77,7 @@
 <dl class="math-givens ratio-list"><div><dt>Motstående katet / hypotenusa</dt><dd><math display="block"><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>v</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></dd></div><div><dt>Närliggande katet / hypotenusa</dt><dd><math display="block"><mrow><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>v</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></dd></div><div><dt>Motstående katet / närliggande katet</dt><dd><math display="block"><mrow><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>v</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math></dd></div></dl>
   </div>
 </div>
-</section>
+<details class="answer" id="motivering-kvoter" data-reasoning="motivation"><summary>Visa motiveringen – varför beror kvoterna bara på vinkeln?</summary><div class="answer-body"><p>Två rätvinkliga trianglar med samma spetsiga vinkel är likformiga. Om alla sidor i den ena triangeln är q gånger så långa, förkortas q bort i varje kvot (q &gt; 0).</p><math display="block"><mrow><mfrac><mrow><mi>q</mi><mi>b</mi></mrow><mrow><mi>q</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mfrac><mrow><mi>q</mi><mi>a</mi></mrow><mrow><mi>q</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mfrac><mrow><mi>q</mi><mi>b</mi></mrow><mrow><mi>q</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math><p>Därför är sinus, cosinus och tangens bestämda av vinkeln, inte av triangelns storlek.</p></div></details></section>
 <section class="slide" id="sida" aria-labelledby="sida-title">
   <h1 id="sida-title" tabindex="-1">Beräkna en katet</h1>
 <div class="split">
@@ -196,11 +196,7 @@
 <section class="slide" id="mal" aria-labelledby="mal-title">
   <h1 id="mal-title" tabindex="-1">Stäm av målen med dina lösningar</h1>
   <p class="lead">Använd dina egna lösningar från s. 11. Visa och förklara hur du tänkte.</p>
-  <div class="cards goals">
-    <article class="card"><h2>Välj kvot</h2><p>Peka ut de två sidorna som avgör kvotvalet i en del av <strong>1102 eller 1107</strong>.</p></article>
-    <article class="card"><h2>Beräkna en sida</h2><p>Visa ekvationen och det steg som frilägger sidan i <strong>1102 eller 1107</strong>.</p></article>
-    <article class="card"><h2>Beräkna en vinkel</h2><p>Visa ditt arcussteg i <strong>1103 eller 1106</strong>. Kontrollera att de spetsiga vinklarna tillsammans blir 90°.</p></article>
-  </div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Motivera kvoten med sidornas roller. Skriv först ekvationen med den givna kvoten. Frilägg sedan sidan eller använd rätt arcusfunktion i gradläge.</p></div></details>
+  <div class="goal-exit" aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Dina tre mål och uppgifter</h2><ol><li>Välja sinus, cosinus eller tangens utifrån triangelns sidor.<div class="card" data-goal-exercise><h2>Välj kvot</h2><p>Peka ut de två sidorna som avgör kvotvalet i en del av <strong>1102 eller 1107</strong>.</p></div></li><li>Ställa upp en ekvation och beräkna en okänd sida.<div class="card" data-goal-exercise><h2>Beräkna en sida</h2><p>Visa ekvationen och det steg som frilägger sidan i <strong>1102 eller 1107</strong>.</p></div></li><li>Beräkna en okänd vinkel med arcus och kontrollera vinkelsumman.<div class="card" data-goal-exercise><h2>Beräkna en vinkel</h2><p>Visa ditt arcussteg i <strong>1103 eller 1106</strong>. Kontrollera att de spetsiga vinklarna tillsammans blir 90°.</p></div></li></ol></div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Motivera kvoten med sidornas roller. Skriv först ekvationen med den givna kvoten. Frilägg sedan sidan eller använd rätt arcusfunktion i gradläge.</p></div></details>
 </section>
 </main>
 

@@ -11,7 +11,7 @@
   <script src="../trigonometri-och-trianglar/lesson.js" defer></script>
   <script src="../assets/practice.js" defer></script>
 <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
-</head>
+<style id="spring-goals-layout">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>
 <body class="omforma">
 <header class="lesson-header">
   <div class="wrap">
@@ -31,11 +31,11 @@
   <h1 id="start-title" tabindex="-1">Ekvationer och formler</h1>
 <p>Skriv om till en grundekvation eller till en produkt som är noll. För två faktorer A och B gäller nollproduktregeln.</p><math display="block"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>A</mi><mo>=</mo><mn>0</mn><mtext>&nbsp;eller&nbsp;</mtext><mi>B</mi><mo>=</mo><mn>0</mn></mrow></math><div class="math-givens">
 <math display="block"><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>x</mi><mo>(</mo><mn>2</mn><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>
-</div><p class="task">Vilken grundekvation måste ingå när du löser produkten?</p><form class="practice" data-success="Det stämmer. Pröva båda faktorerna var för sig." novalidate><div class="practice-fields"><label>Möjlig grundekvation<select data-answer="2" data-hint="En produkt kan bli noll när den första faktorn är noll."><option value="">Välj</option><option value="1">sin x = 1</option><option value="2">sin x = 0</option><option value="3">cos x = 0</option></select></label></div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer"><summary>Visa de två fallen</summary><div class="answer-body"><div class="math-givens">
+</div><div data-start-question><p class="task">Tänk tillbaka på nollproduktregeln. Vilken grundekvation måste ingå när du löser produkten?</p><form class="practice" data-success="Det stämmer. Pröva båda faktorerna var för sig." novalidate><div class="practice-fields"><label>Möjlig grundekvation<select data-answer="2" data-hint="En produkt kan bli noll när den första faktorn är noll."><option value="">Välj</option><option value="1">sin x = 1</option><option value="2">sin x = 0</option><option value="3">cos x = 0</option></select></label></div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer" data-start-recall><summary>Visa de två fallen</summary><div class="answer-body"><div class="math-givens">
 <math display="block"><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block"><mrow><mn>2</mn><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>x</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>
-</div><p>Om vi dividerar med sin x direkt försvinner lösningar från den första faktorn.</p></div></details><h2>Efter lektionen ska du kunna</h2><ol><li>Välja en omskrivning och behålla alla lösningar.</li><li>Lösa en trigonometrisk nollprodukt faktor för faktor.</li><li>Använda substitution och kontrollera möjliga sinusvärden.</li></ol>
-</section>
+</div><p>Om vi dividerar med sin x direkt försvinner lösningar från den första faktorn.</p></div></details></div><h2>Efter lektionen ska du kunna</h2><ol data-lesson-goals><li>Välja en omskrivning och behålla alla lösningar.</li><li>Lösa en trigonometrisk nollprodukt faktor för faktor.</li><li>Använda substitution och kontrollera möjliga sinusvärden.</li></ol>
+<details class="answer" id="motivering-nollprodukt" data-reasoning="proof"><summary>Visa varför nollproduktregeln gäller</summary><div class="answer-body"><p>Om en faktor är noll är produkten noll. Om produkten är noll och A inte är noll kan vi dela båda leden med A.</p><math display="block"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>0</mn></mrow></math><math display="block"><mrow><mfrac><mrow><mi>A</mi><mi>B</mi></mrow><mrow><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0</mn></mrow><mrow><mi>A</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow></math><p>Alltså måste minst en faktor vara noll. Vi får inte dela med en faktor utan att först kontrollera om den kan vara noll.</p></div></details></section>
 
 <section class="slide" id="tangens" aria-labelledby="tangens-title">
   <h1 id="tangens-title" tabindex="-1">Kontrollera nämnaren före division</h1>
@@ -203,11 +203,7 @@
   <h1 id="mal-title" tabindex="-1">Stäm av vad du kan och vad som återstår</h1>
 
   <p class="lead">Visa en egen lösning. Jämför med en klasskamrat och notera vad du behöver göra klart före nästa lektion.</p>
-  <div class="cards goals">
-    <article class="card"><h2>Omskrivning</h2><p>Visa varför en division är giltig eller hur du använde dubbla vinkeln, som i 1270 eller 1275.</p></article>
-    <article class="card"><h2>Nollprodukt</h2><p>Visa resultaten från båda faktorerna, till exempel i 1268 eller <em>Din tur</em>.</p></article>
-    <article class="card"><h2>Substitution</h2><p>Visa hur du kontrollerar de två rötterna från genomgången eller relevant bokuppgift mot tillåtna värden.</p></article>
-  </div>
+  <div class="goal-exit" aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Dina tre mål och uppgifter</h2><ol><li>Välja en omskrivning och behålla alla lösningar.<div class="card" data-goal-exercise><h2>Omskrivning</h2><p>Visa varför en division är giltig eller hur du använde dubbla vinkeln, som i 1270 eller 1275.</p></div></li><li>Lösa en trigonometrisk nollprodukt faktor för faktor.<div class="card" data-goal-exercise><h2>Nollprodukt</h2><p>Visa resultaten från båda faktorerna, till exempel i 1268 eller <em>Din tur</em>.</p></div></li><li>Använda substitution och kontrollera möjliga sinusvärden.<div class="card" data-goal-exercise><h2>Substitution</h2><p>Visa hur du kontrollerar de två rötterna från genomgången eller relevant bokuppgift mot tillåtna värden.</p></div></li></ol></div>
 </section>
 </main>
 

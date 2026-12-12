@@ -1,0 +1,18 @@
+# Ma4 v10–12 – ändringsgranskning före påsklovet
+
+Baslinje: 8973c5e635e7badb75f3d5516382b163fd412dfe. Tidigare publicerade lektioner och den dokumenterade kapitel-1-granskningen i mathml-del-15-ma4-kap1.md återanvänds. Ingen ny fullständig originalfilm- eller bokgranskning påstås. Exakta ändringar i vecka10-12-ma4-edits.json. Befintliga uppgiftsnummer och krav på två hela nivåer kvar.
+
+| Lektion | Källbevarande och förändring |
+|---|---|
+| Trigonometri och trianglar | Sidroller, definitioner, arcus, exempel och figurer bevarade; likformighet motiverar kvoterna. |
+| Enhetscirkeln | Koordinater och perioder bevarade; härledning från radie ett och motivering av hela varv, befintlig halvvarvshärledning märkt. |
+| Trigonometriska ekvationer | Samma arcus- och periodmetod; motivering av lösningsfamiljer med cirkelns symmetrier. |
+| Symmetrier och exakta värden | Befintlig koordinatgeometri, Pythagoras och exakta värden bevarade; härledningsblock märkta. |
+| Trigonometriska ettan | Befintligt Pythagorasbevis och identitetskedjor märkta; målbild sist, två frivilliga stöd kvar med direktlänk förbi dem. |
+| Additions- och subtraktionsformler | Befintligt kordbevis och dess tre följdhärledningar bevarade på bevisbilden, direktlänk vid formlerna. Samma-bild-kravet inte bokstavligen uppfyllt här: separat befintlig interaktiv bevisbild används för att bevara arbetssättet och undvika duplicering. |
+| Dubbla vinkeln | Kompletterad återblick och öppningsbar härledning vid första formeln, befintliga övningskedjor kvar. |
+| Ekvationer och formler | Nollproduktregel motiverad; tidigare kontroll av division och substitutionsvillkor kvar. |
+
+Alla startmål återges ordagrant i mål–uppgift-avslutningen. Befintliga uppgiftsreferenser, Socrative, modeller och matematiska metoder bevarade. Inga nya bedömningsuppgifter. Långfredag 26 mars finns i planeringen; ändra inte passdatum utan verifierat besked om schemat. Lektionen förbereds ändå.
+
+Status: utkast, inte publicerat eller slutgodkänt. Ny kontroll i Chromium/WebKit vid 390, 768, 1280, 1920 px, inklusive källbevarande, fokus och återblick. Befintliga modell- och regressionsflöden krävs också. Visuell och ämnesmässig slutgranskning återstår.

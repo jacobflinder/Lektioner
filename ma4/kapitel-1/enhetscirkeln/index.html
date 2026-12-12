@@ -12,7 +12,7 @@
   <script src="../assets/practice.js" defer></script>
   <script src="period.js" defer></script>
 <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
-</head>
+<style id="spring-goals-layout">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>
 <body>
 <header class="lesson-header">
   <div class="wrap">
@@ -45,9 +45,9 @@
   </svg>
 </figure>
 <div class="work">
-<p class="task">Titta på punkten P. Är x-koordinaten och y-koordinaten positiva eller negativa? Motivera med axlarna.</p><form class="practice" novalidate><div class="practice-fields">
+<div data-start-question><p class="task">Tänk tillbaka på sinus och cosinus i den rätvinkliga triangeln. Titta på punkten P. Är x-koordinaten och y-koordinaten positiva eller negativa? Motivera med axlarna.</p><form class="practice" novalidate><div class="practice-fields">
 <label>x-koordinat<select data-answer="-1" data-hint="Läs det vågräta läget mot x-axelns skala."><option value="">Välj</option><option value="-1">Negativ</option><option value="1">Positiv</option></select></label><label>y-koordinat<select data-answer="1" data-hint="Läs det lodräta läget mot y-axelns skala."><option value="">Välj</option><option value="-1">Negativ</option><option value="1">Positiv</option></select></label>
-</div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer"><summary>Visa återkoppling</summary><div class="answer-body"><p>P ligger till vänster om y-axeln och ovanför x-axeln. Därför är x negativt och y positivt.</p></div></details><h2>Efter lektionen ska du kunna</h2><ol><li>Läsa av sinus och cosinus som koordinater och beräkna tangens.</li><li>Hitta vinklar som slutar i samma punkt efter hela varv.</li><li>Förklara varför tangens har perioden 180°.</li></ol>
+</div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer" data-start-recall><summary>Visa återkoppling</summary><div class="answer-body"><p>P ligger till vänster om y-axeln och ovanför x-axeln. Därför är x negativt och y positivt.</p></div></details></div><h2>Efter lektionen ska du kunna</h2><ol data-lesson-goals><li>Läsa av sinus och cosinus som koordinater och beräkna tangens.</li><li>Hitta vinklar som slutar i samma punkt efter hela varv.</li><li>Förklara varför tangens har perioden 180°.</li></ol>
 </div>
 </div>
 </section>
@@ -74,7 +74,7 @@
 </div><p>På hela cirkeln är cos <i>v</i> punktens x-koordinat och sin <i>v</i> dess y-koordinat. Tangens är definierad när x ≠ 0. Använd sambanden på kommande bilder när du läser av en punkt på cirkeln.</p>
 </div>
 </div>
-</section>
+<details class="answer" id="motivering-koordinater" data-reasoning="derivation"><summary>Visa härledningen – från sidkvot till koordinat</summary><div class="answer-body"><p>Utgå från triangeln i första kvadranten. Radien är 1, närliggande katet är x och motstående katet är y.</p><math display="block"><mrow><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>v</mi><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mi>x</mi></mrow></math><math display="block"><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>v</mi><mo>=</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mi>y</mi></mrow></math><math display="block"><mrow><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mi>v</mi><mo>=</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>v</mi></mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>v</mi></mrow></mfrac></mrow></math><p>På resten av enhetscirkeln används de riktade koordinaterna. Tangens kräver att x inte är noll.</p></div></details></section>
 <section class="slide" id="riktning" aria-labelledby="riktning-title">
   <h1 id="riktning-title" tabindex="-1">Vrid från den positiva x-axeln</h1>
 <div class="split">
@@ -124,7 +124,7 @@
     <p class="turn-status" aria-live="polite"></p></div></details>
 </div>
 </div>
-</section>
+<details class="answer" id="motivering-helvarv" data-reasoning="motivation"><summary>Visa motiveringen – samma koordinater</summary><div class="answer-body"><p>En vridning med ett helt varv lämnar radien i samma riktning. Punkten har samma x- och y-koordinater. Det gäller även flera hela varv och varv medurs.</p><math display="block"><mrow><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mo>(</mo><mi>v</mi><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn><mo>)</mo><mo>=</mo><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>v</mi></mrow></math><math display="block"><mrow><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mo>(</mo><mi>v</mi><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn><mo>)</mo><mo>=</mo><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>v</mi></mrow></math><p>n är ett heltal.</p></div></details></section>
 <section class="slide" id="halvvarv" aria-labelledby="halvvarv-title">
   <h1 id="halvvarv-title" tabindex="-1">Vad händer med tangens efter ett halvvarv?</h1>
 <div class="split">
@@ -143,7 +143,7 @@
 <div class="work">
 <p>Efter 180° hamnar radien mitt emot P. Tangens är kvoten av y- och x-koordinaten när x ≠ 0.</p><p class="task">Skriv koordinaterna för den motsatta punkten. Vad händer med kvoten när båda koordinaterna byter tecken?</p><form class="practice" novalidate><div class="practice-fields">
 <label>Tangenskvoten<select data-answer="1" data-hint="Skriv upp kvoten med båda de nya tecknen."><option value="">Välj</option><option value="1">Samma värde</option><option value="-1">Motsatt tecken</option><option value="0">Alltid odefinierad</option></select></label>
-</div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer"><summary>Visa lösningen</summary><div class="answer-body"><div class="math-steps">
+</div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer" id="motivering-tangensperiod" data-reasoning="derivation"><summary>Visa lösningen och härledningen</summary><div class="answer-body"><div class="math-steps">
 <math display="block"><mrow><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mo>(</mo><mi>v</mi><mo>+</mo><mn>180°</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mrow><mo>−</mo><mi>y</mi></mrow></mrow><mrow><mrow><mo>−</mo><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>v</mi></mrow></math>
 </div><p>Båda minustecknen förkortas bort. Perioden för tangens är 180°.</p><div class="math-steps">
 <math display="block"><mrow><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mo>(</mo><mi>v</mi><mo>+</mo><mi>n</mi><mo>·</mo><mn>180°</mn><mo>)</mo><mo>=</mo><mi mathvariant="normal">tan</mi><mo>&#x2061;</mo><mspace width="0.12em"/><mi>v</mi></mrow></math>
@@ -221,11 +221,7 @@
   <h1 id="mal-title" tabindex="-1">Stäm av målen med dina lösningar</h1>
 
   <p class="lead">Välj lösningar du redan har arbetat med på dina två nivåer.</p>
-  <div class="cards goals">
-    <article class="card"><h2>Koordinater</h2><p>Visa var du läser av sinus och cosinus i exempelvis 1110, 1119 eller 1124.</p></article>
-    <article class="card"><h2>Hela varv</h2><p>Förklara hur vridningen och slutpunkten hänger ihop i exempelvis 1116 eller 1122.</p></article>
-    <article class="card"><h2>Tangens</h2><p>Förklara halvvarvet i 1118. Du kan också använda din figur från 1119 eller 1124 och markera den motsatta punkten.</p></article>
-  </div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Punktens x-koordinat ger cosinus och y-koordinaten ger sinus. Ett helt varv ger samma punkt. Ett halvvarv byter tecken på båda koordinaterna, så tangenskvoten är densamma där den är definierad.</p></div></details>
+  <div class="goal-exit" aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Dina tre mål och uppgifter</h2><ol><li>Läsa av sinus och cosinus som koordinater och beräkna tangens.<div class="card" data-goal-exercise><h2>Koordinater</h2><p>Visa var du läser av sinus och cosinus i exempelvis 1110, 1119 eller 1124.</p></div></li><li>Hitta vinklar som slutar i samma punkt efter hela varv.<div class="card" data-goal-exercise><h2>Hela varv</h2><p>Förklara hur vridningen och slutpunkten hänger ihop i exempelvis 1116 eller 1122.</p></div></li><li>Förklara varför tangens har perioden 180°.<div class="card" data-goal-exercise><h2>Tangens</h2><p>Förklara halvvarvet i 1118. Du kan också använda din figur från 1119 eller 1124 och markera den motsatta punkten.</p></div></li></ol></div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Punktens x-koordinat ger cosinus och y-koordinaten ger sinus. Ett helt varv ger samma punkt. Ett halvvarv byter tecken på båda koordinaterna, så tangenskvoten är densamma där den är definierad.</p></div></details>
 </section>
 </main>
 
