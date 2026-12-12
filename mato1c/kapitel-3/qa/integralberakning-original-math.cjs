@@ -7,13 +7,14 @@ const source=fs.readFileSync(path+'KALLGRANSKNING.md','utf8');
 let checks=0;
 const yes=(v,msg)=>{assert.ok(v,msg);checks++};
 const near=(v,expected,msg,tol=1e-9)=>yes(Math.abs(v-expected)<=tol,msg+': '+v+' != '+expected);
-const stages=[...html.matchAll(/<section class="slide(?: active)?" data-title="([^"]+)"/g)].map(x=>x[1]);
+const stages=[...html.matchAll(/<section class="slide(?: active)?"[^>]*\bdata-title="([^"]+)"/g)].map(x=>x[1]);
 yes(stages.length===9,'Nine meaningful core slides');
 yes(stages.join('|')==='Start och mål|Fundamentalsatsen|Enkel area|Beräkna samma integral|Två kurvor|Ställ upp integralen|Fullständig lösning|Pröva själv|Bokarbete och kontroll','Source order preserved');
 for(const label of ['original → webb','fundamentalsats','övre','undre','NOKflex','Socrative','2026-11-21']){
  yes(source.toLowerCase().includes(label.toLowerCase()),'Written source map: '+label);
 }
-yes((html.match(/class="goal"/g)||[]).length===3,'Three measurable goals');
+const openingGoals=html.match(/<ol data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/)?.[1]||'';
+yes((openingGoals.match(/<li>/g)||[]).length===3,'Three measurable goals');
 yes(html.includes('Individuell slutkontroll')&&html.includes('1.</strong>')&&html.includes('2.</strong>')&&html.includes('3.</strong>'),'Three matching individual closing tasks');
 yes(html.indexOf('data-title="Fundamentalsatsen"')<html.indexOf('data-title="Beräkna samma integral"'),'Theorem comes before first definite-integral calculation');
 yes(html.includes('fundamental-step-notation')&&html.includes('F(b) − F(a)'),'Fundamental theorem includes bracket and full upper minus lower difference');
