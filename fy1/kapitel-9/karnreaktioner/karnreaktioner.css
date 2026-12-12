@@ -90,3 +90,6 @@
 
 /* Keep the beta diagram beside the nuclear equations. */
 @media(min-width:1180px){#bild-4 .layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}#bild-4 .decay-grid{grid-template-columns:1fr;margin:8px 0}#bild-4 .decay-grid>section{padding:9px 12px}#bild-4 .decay-grid .math-block{margin:5px 0}#bild-4 .beta-model{margin:0}}
+
+/* Explicit separation of independent steps in optional reasoning. */
+.lesson-motivation{margin:16px 0;padding:14px;border:1px solid #c8dce0;border-radius:10px;background:#fff}.lesson-motivation summary{cursor:pointer;font-weight:720;color:#164b59}.lesson-motivation[open] summary{margin-bottom:14px}.lesson-motivation math[display="block"]{display:block;max-width:100%;margin:16px auto;padding:3px 0;line-height:1.55;font-size:clamp(1.05rem,2vw,1.42rem);overflow-x:auto}.lesson-motivation p{margin:12px 0}
