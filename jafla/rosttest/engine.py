@@ -1,4 +1,4 @@
-import ast, json, re
+import ast, json, re, html
 import sympy as s
 from sympy.printing.mathml import mathml
 x,t,C=s.symbols('x t C', real=True)
@@ -40,7 +40,7 @@ def parse(value, allowed=()):
     if result.has(s.zoo,s.nan,s.oo,-s.oo): raise ValueError('Uttrycket är inte ändligt.')
     return result
 def result(label,e):
-    return {'label':label,'text':str(e),'mathml':mathml(e,printer='presentation')}
+    return {'label':label,'text':str(e),'mathml':html.unescape(mathml(e,printer='presentation'))}
 def compute(job):
     kind=job['kind']; d=job['values']
     rows=[]; verdict='Beräknat med SymPy.'
