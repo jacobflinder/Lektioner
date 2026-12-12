@@ -9,7 +9,7 @@ const fs=require('fs');
     const page=await browser.newPage({viewport:{width:w,height:h}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
     if(await page.locator('.slide').count()!==12)throw Error('Fel antal bilder');
-    if(!await page.locator('link[rel=stylesheet]').evaluate(el=>!!el.sheet))throw Error('Stilmall saknas');
+    if(!await page.locator('link[rel=stylesheet]').evaluateAll(els=>els.length>=2&&els.every(el=>!!el.sheet)))throw Error('Stilmall saknas');
     for(let i=0;i<12;i++){
       if(i>0)await page.locator('#next').click();
       if(await page.locator('#count').innerText()!==`${i+1} / 12`)throw Error('Navigering fel');
