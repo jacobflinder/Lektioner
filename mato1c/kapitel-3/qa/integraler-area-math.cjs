@@ -8,7 +8,7 @@ let checks=0;
 const yes=(x,s)=>{assert.ok(x,s);checks++}, near=(a,b,s,t=1e-9)=>yes(Math.abs(a-b)<=t,s+' actual '+a+' expected '+b);
 yes((html.match(/<section class="slide(?: active)?"/g)||[]).length===12,'12 lesson stages, with nine core slides and three optional visualizations');
 yes((html.match(/<section class="slide"[^>]+data-optional="true"/g)||[]).length===3,'Exactly three clearly optional visualizations');
-const goals=html.match(/id="goals"[\s\S]*?<ol class="numbered">([\s\S]*?)<\/ol>/)?.[1]||'';
+const goals=html.match(/<ol data-lesson-goals[^>]*>([\s\S]*?)<\/ol>/)?.[1]||'';
 yes((goals.match(/<li>/g)||[]).length===3,'Exactly three clearly stated lesson goals');
 for(const phrase of ['Tolka en bestämd integral','Använda integralkalkylens fundamentalsats','Kontrollera ett integralvärde geometriskt'])yes(goals.includes(phrase),'Observable goal: '+phrase);
 const goalCheck=html.match(/id="goal-check"[\s\S]*?<ol class="numbered">([\s\S]*?)<\/ol>/)?.[1]||'';
