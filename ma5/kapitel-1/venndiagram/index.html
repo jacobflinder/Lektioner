@@ -37,17 +37,17 @@
   </div>
   <div class="work">
   <p>Ett venndiagram visar sambandet mellan två eller tre mängder. Med fler mängder blir det svårare att läsa. Diagrammet har fått sitt namn av den brittiske logikern John Venn (1834–1923).</p>
-  <p class="task">Peka ut överlappningen. Vilket ord använde vi för den vid förra lektionen?</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Peka ut överlappningen. Vilket ord använde vi för den vid förra lektionen?</p>
+  <details class="answer" data-start-recall>
   <summary>Visa begreppet</summary>
   <div class="answer-body">
   <p>Överlappningen visar <strong>snittet</strong>.</p>
   </div>
-  </details>
+  </details></div>
   </div>
   </div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Avläsa grundmängd, delmängder och disjunkta mängder.</li>
   <li>Placera element i ett venndiagram med tre mängder, från mitten och utåt.</li>
   <li>Beräkna unionens kardinalitet med PIE och förklara varför trippelsnittet läggs till.</li>
@@ -259,8 +259,7 @@
   <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>
   </div>
   <p class="task">Använd listorna och ditt diagram. Vad händer med en titel som ligger i alla tre listor om du först adderar listornas längder och sedan drar av alla tre parsnitt?</p>
-  <details class="answer">
-  <summary>Visa lösningen</summary>
+  <details class="answer" id="bevis-pie-tre" data-reasoning="proof"><summary>Visa beviset och lösningen – varför läggs trippelsnittet till?</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
@@ -279,7 +278,7 @@
   <p>Varje lista har fyra titlar och varje parsnitt har två. Vänner räknas tre gånger när listorna adderas och tas bort tre gånger när parsnitten subtraheras. Lägg tillbaka trippelsnittet en gång.</p>
   <div class="math-steps"><math display="block"><mrow><mo>|</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>P</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>+</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math><math display="block"><mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math><math display="block"><mrow><mo>=</mo><mn>12</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>
   </div>
-  <p>Diagrammet ger en direkt kontroll när titlarna är kända. När uppgiften ger antal i stället för titlar kan vi använda PIE direkt.</p>
+  <p>Allmänt för ändliga mängder: ett element i en mängd räknas en gång; ett element i två mängder räknas två gånger och tas bort en gång; ett element i tre mängder räknas tre gånger, tas bort tre gånger och läggs tillbaka en gång.</p><math display="block"><mrow><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math><math display="block"><mrow><mn>3</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math><p>Varje element i unionen räknas alltså exakt en gång, oavsett vilken region det tillhör. Det är det allmänna beviset för tre mängder.</p><p>Diagrammet ger en direkt kontroll när titlarna är kända. När uppgiften ger antal i stället för titlar kan vi använda PIE direkt.</p>
   </div>
   </div>
   </div>
@@ -316,11 +315,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Vad är snittet mellan trianglar och rektanglar i grundmängden månghörningar?</li>
-  <li>Var placerar du The Crown i seriediagrammet? Motivera med listorna.</li>
-  <li>Varför adderar vi trippelsnittet i PIE?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Avläsa grundmängd, delmängder och disjunkta mängder.<div data-goal-exercise><p><strong>Kontroll:</strong> Vad är snittet mellan trianglar och rektanglar i grundmängden månghörningar?</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Placera element i ett venndiagram med tre mängder, från mitten och utåt.<div data-goal-exercise><p><strong>Kontroll:</strong> Var placerar du The Crown i seriediagrammet? Motivera med listorna.</p><p><strong>Repetera:</strong> Exempel 2 a.</p></div></li><li>Beräkna unionens kardinalitet med PIE och förklara varför trippelsnittet läggs till.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför adderar vi trippelsnittet i PIE?</p><p><strong>Repetera:</strong> Exempel 2 b.</p></div></li></ol></div><p><strong>NOKflex:</strong> 1223–1230. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">

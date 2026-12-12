@@ -25,15 +25,15 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Delbarhet och primtal</h1>
-  <p class="task">Skriv 14 som en produkt av två heltal större än 1. Vilka tal är faktorer?</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Tänk på mängden av positiva delare. Skriv 14 som en produkt av två heltal större än 1. Vilka tal är faktorer?</p>
+  <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
   <p><math><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>. Talet 14 är en multipel av både 2 och 7.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Använda delbarhetssymbolerna och välja rätt delbarhetsregel.</li>
   <li>Primtalsfaktorisera ett heltal och förklara varför faktoriseringen är entydig.</li>
   <li>Avgöra om ett tal är primtal och motivera var testningen kan sluta.</li>
@@ -59,12 +59,12 @@
   <div class="tal-math"><math display="block"><mrow><mn>12</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>
   </div>
   <p class="task">Vad skulle hända med primtalsfaktoriseringen av 6 om vi räknade 1 som primtal?</p>
-  <details class="answer">
-  <summary>Visa resonemanget</summary>
+  <details class="answer" id="motivering-primfaktorisering" data-reasoning="motivation"><summary>Visa motiveringen – varför är 1 inte ett primtal?</summary>
   <div class="answer-body">
   <p>Vi skulle kunna lägga till hur många ettor som helst i produkten <math><mrow><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>. Då vore faktoriseringen inte entydig.</p>
   </div>
   </details>
+<details class="answer" id="motivering-fundamentalsatsen" data-reasoning="motivation"><summary>Visa motiveringen – varför kan vi alltid primtalsfaktorisera?</summary><div class="answer-body"><p>Om heltalet är ett primtal är vi klara. Annars kan vi skriva det som en produkt av två mindre positiva heltal, båda större än 1. Upprepa på de faktorer som inte är primtal. Eftersom talen blir strikt mindre måste processen ta slut.</p><p>Det förklarar varför en primtalsfaktorisering finns. Satsens entydighet är den andra delen av aritmetikens fundamentalsats: ett fullständigt bevis kräver bland annat att en primfaktor till en produkt delar minst en av faktorerna. Det bevisas inte här.</p></div></details>
 </section>
 <section class="slide" id="delbarhetsregler" aria-labelledby="delbarhetsregler-title">
   <h1 id="delbarhetsregler-title" tabindex="-1">Sex delbarhetsregler</h1>
@@ -98,6 +98,7 @@
   </details>
   </div>
   </div>
+<details class="answer" id="bevis-delbarhetsregler" data-reasoning="proof"><summary>Visa beviset – varför fungerar delbarhetsreglerna?</summary><div class="answer-body"><p>Skriv ett positivt heltal med den sista siffran som rest r och de tidigare siffrorna som q.</p><math display="block"><mrow><mi>N</mi><mo>=</mo><mn>10</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math><p>10 är delbart med 2 och 5. Därför avgör r delbarheten med 2 respektive 5.</p><math display="block"><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math><p>När r i stället är de två sista siffrorna avgör r delbarheten med 4, eftersom 100 är delbart med 4. För 3 och 9: varje tiopotens med positiv exponent är 1 plus ett tal bestående av nior, som är delbart med både 3 och 9. Entalets platsvärde är också 1. När vi utvecklar ett tal blir därför skillnaden mellan talet och siffersumman delbar med både 3 och 9. Delbarhet med 6 innebär delbarhet med både 2 och 3: om talet är delbart med båda har primtalsfaktoriseringen både 2 och 3 som faktorer, och därmed också produkten 6.</p></div></details>
 </section>
 <section class="slide" id="kvadratrot" aria-labelledby="kvadratrot-title">
   <h1 id="kvadratrot-title" tabindex="-1">Hur långt måste vi testa?</h1>
@@ -108,6 +109,7 @@
   <figcaption>Hittar vi 3 som delare får vi 5 från kvoten. Det räcker att leta efter den mindre faktorn.</figcaption>
   </figure>
   <p>Vid primtalstest behöver vi därför bara pröva primtal upp till och med <math><msqrt><mi>N</mi></msqrt></math>.</p>
+<details class="answer" id="bevis-kvadratrot" data-reasoning="proof"><summary>Visa beviset – varför räcker primtal till kvadratroten?</summary><div class="answer-body"><p>Om ett heltal N större än 1 är sammansatt finns heltalsfaktorer a och b sådana att</p><math display="block"><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math><math display="block"><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>≥</mo><mi>a</mi><mo>·</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math><math display="block"><mrow><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Talet a har minst en primfaktor p. Den är högst a och delar även N.</p><math display="block"><mrow><mi>p</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math><p>Varje sammansatt N har alltså en primfaktor högst kvadratroten ur N. Hittar vi ingen sådan är N ett primtal.</p></div></details>
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Primtalsfaktorisera 15 732</h1>
@@ -181,11 +183,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Varför gäller <math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</li>
-  <li>Skriv 12 som en produkt av enbart primtal.</li>
-  <li>Varför behöver vi inte pröva 11 när vi undersöker 107?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Använda delbarhetssymbolerna och välja rätt delbarhetsregel.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför gäller <math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>?</p><p><strong>Repetera:</strong> Delbarhetsregler och Exempel 1.</p></div></li><li>Primtalsfaktorisera ett heltal och förklara varför faktoriseringen är entydig.<div data-goal-exercise><p><strong>Kontroll:</strong> Skriv 12 som en produkt av enbart primtal.</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Avgöra om ett tal är primtal och motivera var testningen kan sluta.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför behöver vi inte pröva 11 när vi undersöker 107?</p><p><strong>Repetera:</strong> Exempel 2.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2101–2114. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
