@@ -13,6 +13,15 @@
   <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
   <script defer src="../../../ma5/assets/model-math.js"></script>
   <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <style>
+    @media (max-width: 580px) {
+  #exempel-2 .tal-math math[display="block"] { font-size: .92rem; }
+}
+    @media (max-width: 580px) {
+      .slide .answer-body, .slide .tal-math { grid-template-columns: minmax(0, 1fr); }
+      .slide math[display="block"] { font-size: .92rem; justify-self: start; }
+    }
+  </style>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">2.1 Talteori</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -25,15 +34,15 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Talsystem med olika baser</h1>
-  <p class="task">I talet 6 157 förekommer siffran 1. Vad är ettan värd just här? Vad skulle den vara värd längst till höger?</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Förra lektionen arbetade vi med rester. I talet 6 157 förekommer siffran 1. Vad är ettan värd just här? Vad skulle den vara värd längst till höger?</p>
+  <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
-  <p>På den här platsen är 1 värd ett hundratal. Längst till höger hade den varit värd ett ental.</p>
+  <p>När vi delar 6 157 med 10 får vi resten 7. Det är entalssiffran. På den här platsen är 1 värd ett hundratal. Längst till höger hade den varit värd ett ental.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Förklara vad siffror och positionsvärden betyder i bas två, åtta, tio och sexton.</li>
   <li>Skriva tal i utvecklad form och byta från en annan bas till bas tio.</li>
   <li>Byta från bas tio till en annan bas genom att ta största användbara positionsvärde först.</li>
@@ -97,6 +106,7 @@
   <p>Det ryms ett tvåtal och noll ental.</p>
   </div>
   </details>
+<details class="answer" id="motivering-positionssystem" data-reasoning="motivation"><summary>Visa motiveringen – varför räcker basens siffror?</summary><div class="answer-body"><p>I en heltalsbas b större än 1 är varje plats värd b gånger platsen till höger. När vi samlar b enheter på en plats kan vi byta dem mot en enhet på nästa plats.</p><math display="block"><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mi>b</mi></mrow></math><p>Därför räcker siffrorna från 0 till b minus 1 på varje plats. Vid omvandling från bas tio tar vi största platsvärdet som ryms. Om vi väljer så många sådana grupper som möjligt blir återstoden mindre än platsvärdet. Samma resonemang upprepas på nästa plats tills återstoden är noll. En plats där ingen grupp ryms måste markeras med siffran 0, så att de andra siffrorna behåller rätt platsvärde.</p></div></details>
 </section>
 <section class="slide" id="exempel-2" aria-labelledby="exempel-2-title">
   <h1 id="exempel-2-title" tabindex="-1">Exempel 2 · Skriv tal från tre baser i utvecklad form</h1>
@@ -259,11 +269,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Varför får C ingå i bas sexton? Vilket värde har den?</li>
-  <li>Vilken bas och exponent använder du för siffran längst till vänster i <math><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>?</li>
-  <li>Vad säger nollan i <math><mrow><msub><mn>1401</mn><mtext>åtta</mtext></msub></mrow></math> och varför behövs den?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Förklara vad siffror och positionsvärden betyder i bas två, åtta, tio och sexton.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför får C ingå i bas sexton? Vilket värde har den?</p><p><strong>Repetera:</strong> Exempel 1–2.</p></div></li><li>Skriva tal i utvecklad form och byta från en annan bas till bas tio.<div data-goal-exercise><p><strong>Kontroll:</strong> Vilken bas och exponent använder du för siffran längst till vänster i <math><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>?</p><p><strong>Repetera:</strong> Exempel 2–3.</p></div></li><li>Byta från bas tio till en annan bas genom att ta största användbara positionsvärde först.<div data-goal-exercise><p><strong>Kontroll:</strong> Vad säger nollan i <math><mrow><msub><mn>1401</mn><mtext>åtta</mtext></msub></mrow></math> och varför behövs den?</p><p><strong>Repetera:</strong> Exempel 4 a–b.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2153–2166. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">

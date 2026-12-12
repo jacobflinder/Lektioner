@@ -25,15 +25,15 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Gemensamma och icke gemensamma faktorer</h1>
-  <p class="task">Primtalsfaktorisera 12 och 18. Vilka primfaktorer kan du para ihop en och en?</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Primtalsfaktorisera 12 och 18. Vilka primfaktorer kan du para ihop en och en?</p>
+  <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
   <p><math><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>, <math><mrow><mn>18</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn></mrow></math>. En tvåa och en trea kan paras ihop.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Bestämma största gemensamma delare genom att para ihop primfaktorer.</li>
   <li>Bestämma minsta gemensamma multipel och förklara hur gemensamma och omatchade faktorer räknas.</li>
   <li>Använda minsta gemensamma multipel för att avgöra när flera perioder sammanfaller.</li>
@@ -52,6 +52,7 @@
   <p>2 och 3 saknar gemensam primfaktor. För 2 och 4 räcker 4, eftersom det redan är en multipel av 2.</p>
   </div>
   </details>
+<details class="answer" id="motivering-sgd-mgm" data-reasoning="proof"><summary>Visa beviset – varför fungerar matchning av primfaktorer?</summary><div class="answer-body"><p>En gemensam delare måste ha primfaktorer som finns i båda talens primtalsfaktoriseringar. Den kan inte innehålla fler exemplar av en primfaktor än det minsta antalet i de båda talen. Om vi tar med alla matchade par får vi därför största möjliga gemensamma delare.</p><p>En gemensam positiv multipel måste innehålla alla primfaktorer från vart och ett av talen, med minst så många exemplar som i respektive faktorisering. Vi räknar varje matchat par en gång och behåller alla omatchade faktorer. Det ger precis det minsta antal faktorer som behövs. Produkten är därför den minsta positiva gemensamma multipeln.</p><p>Resonemanget gäller för positiva heltal och bygger på aritmetikens fundamentalsats.</p></div></details>
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Största gemensamma delare</h1>
@@ -234,11 +235,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Varför får bara två tvåor ingå i SGD för 48 och 60?</li>
-  <li>Vilka primfaktorer ingår i deras MGM?</li>
-  <li>Varför är <math data-del20-notation="" aria-label="90 + 80 + 60" display="inline"><mrow><mn>90</mn><mo>+</mo><mn>80</mn><mo>+</mo><mn>60</mn></mrow></math> ingen metod för att hitta nästa gemensamma start?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Bestämma största gemensamma delare genom att para ihop primfaktorer.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför får bara två tvåor ingå i SGD för 48 och 60?</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Bestämma minsta gemensamma multipel och förklara hur gemensamma och omatchade faktorer räknas.<div data-goal-exercise><p><strong>Kontroll:</strong> Vilka primfaktorer ingår i deras MGM?</p><p><strong>Repetera:</strong> Exempel 2.</p></div></li><li>Använda minsta gemensamma multipel för att avgöra när flera perioder sammanfaller.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför är <math data-del20-notation="" aria-label="90 + 80 + 60" display="inline"><mrow><mn>90</mn><mo>+</mo><mn>80</mn><mo>+</mo><mn>60</mn></mrow></math> ingen metod för att hitta nästa gemensamma start?</p><p><strong>Repetera:</strong> Exempel 3.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2115–2127. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">

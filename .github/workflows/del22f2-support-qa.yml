@@ -7,6 +7,12 @@ on:
       - 'gemensamt/fokuslage.*'
       - '.github/qa/del22f2-support.cjs'
       - '.github/workflows/del22f2-support-qa.yml'
+  pull_request:
+    paths:
+      - 'fy2/kapitel-4/cd-laboration/**'
+      - '.github/qa/del22f2-support.cjs'
+      - 'granskning/vecka06-08-edits.json'
+      - '.github/workflows/del22f2-support-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -13,6 +13,18 @@
   <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
   <script defer src="../../../ma5/assets/model-math.js"></script>
   <script defer src="../../../gemensamt/fokuslage.js"></script>
+  <style>
+    @media (max-width: 580px) {
+  #raknelagar .numbers th, #raknelagar .numbers td { padding: .3rem .32rem; }
+  #raknelagar .numbers { font-size: 1rem; }
+  #raknelagar .numbers math { font-size: 1rem; }
+  #raknelagar .numbers td:first-child { overflow-wrap: anywhere; }
+}
+    @media (max-width: 580px) {
+      .slide .answer-body, .slide .tal-math { grid-template-columns: minmax(0, 1fr); }
+      .slide math[display="block"] { font-size: .92rem; justify-self: start; }
+    }
+  </style>
 </head>
 <body>
   <header class="lesson-header"><div class="wrap"><a href="../">2.1 Talteori</a><button type="button" id="mode" aria-pressed="false">Klassrumsläge</button></div></header>
@@ -25,17 +37,17 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Kongruens och moduloräkning</h1>
-  <p class="task">Dela 32 och 2 med 10 i huvudet. Vad har divisionerna gemensamt? Tänk enskilt och jämför med en kamrat.</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Tänk på delbarhet och multipler. Dela 32 och 2 med 10 i huvudet. Vad har divisionerna gemensamt? Tänk enskilt och jämför med en kamrat.</p>
+  <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
   <div class="tal-math"><math display="block"><mrow><mn>32</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math><math display="block"><mrow><mn>2</mn><mo>=</mo><mn>0</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>2</mn></mrow></math>
   </div>
   <p>Båda ger resten 2. Skillnaden mellan 32 och 2 är 30, som är delbar med 10.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Förklara vad modulo och kongruens betyder och skilja en rest från en kongruent representant.</li>
   <li>Använda räknelagarna för att förenkla uttryck och motivera delbarhet.</li>
   <li>Bestämma ett läge i en återkommande cykel med hjälp av en rest.</li>
@@ -73,6 +85,7 @@
   <p>6 och 10 har båda rest 0 modulo 2. Både 6 och 11 har rest 1 modulo 5.</p>
   </div>
   </details>
+<details class="answer" id="bevis-raknelagar" data-reasoning="proof"><summary>Visa beviset – de fyra räknelagarna</summary><div class="answer-body"><p>Enligt definitionen finns heltal k och l så att</p><math display="block"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math><math display="block"><mrow><mi>c</mi><mo>−</mo><mi>d</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math><p><strong>1. Summa:</strong></p><math display="block"><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math><math display="block"><mrow><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math><p>Differensen är delbar med n.</p><p><strong>2. Produkt:</strong></p><math display="block"><mrow><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>=</mo><mi>c</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math><math display="block"><mrow><mo>=</mo><mi>c</mi><mi>k</mi><mi>n</mi><mo>+</mo><mi>b</mi><mi>l</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>c</mi><mi>k</mi><mo>+</mo><mi>b</mi><mi>l</mi><mo>)</mo></mrow></math><p>Även denna differens är delbar med n.</p><p><strong>3. Heltalsfaktor:</strong> För ett heltal t gäller</p><math display="block"><mrow><mi>t</mi><mi>a</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>=</mo><mi>t</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>t</mi><mi>k</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>t</mi><mi>k</mi><mo>)</mo></mrow></math><p><strong>4. Potens:</strong> Upprepa produktlagen för m positiva heltalsfaktorer. Varje faktor a får ersättas med b, så</p><math display="block"><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mi>n</mi><mo>)</mo></mrow></math><p>Alla fyra lagar följer alltså av definitionen av kongruens.</p></div></details>
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Läs symbolerna</h1>
@@ -131,8 +144,7 @@
 <section class="slide" id="exempel-3" aria-labelledby="exempel-3-title">
   <h1 id="exempel-3-title" tabindex="-1">Exempel 3 · Förklara siffersumman</h1>
   <p class="task">Visa att 8 523 är delbart med 3 om siffersumman är det. Börja med att skriva talet i utvecklad form.</p>
-  <details class="answer">
-  <summary>Visa lösningen</summary>
+  <details class="answer" id="bevis-siffersumma" data-reasoning="proof"><summary>Visa beviset – delbarhet för talet 8 523</summary>
   <div class="answer-body">
   <p>9, 99 och 999 är delbara med 3. Därför gäller <math><mrow><mn>1 000</mn><mo>≡</mo><mn>100</mn><mo>≡</mo><mn>10</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>3</mn><mo>)</mo></mrow></math>.</p>
   <div class="tal-math"><math display="block"><mrow><mn>8 523</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>1 000</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>100</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>3</mn></mrow></math>
@@ -147,8 +159,7 @@
 <section class="slide" id="exempel-4" aria-labelledby="exempel-4-title" data-menu-title="Exempel 4 · Använd −1 som representant">
   <h1 id="exempel-4-title" tabindex="-1">Exempel 4 · Använd <math data-del20-notation="" aria-label="−1" display="inline"><mrow><mo>−</mo><mn>1</mn></mrow></math> som representant</h1>
   <p class="task">Visa att <math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></math> är delbart med 8 för alla positiva jämna heltal <math><mrow><mi>n</mi></mrow></math>. Vilket litet tal är 47 kongruent med modulo 8?</p>
-  <details class="answer">
-  <summary>Visa lösningen</summary>
+  <details class="answer" id="bevis-jamn-potens" data-reasoning="proof"><summary>Visa beviset – varför uttrycket är delbart med 8 vid jämn exponent</summary>
   <div class="answer-body">
   <p><math><mrow><mn>47</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>8</mn><mo>−</mo><mn>1</mn></mrow></math>. Vi kan därför använda <math data-del20-notation="" aria-label="−1" display="inline"><mrow><mo>−</mo><mn>1</mn></mrow></math> i potenslagen.</p>
   <div class="tal-math"><math display="block"><mrow><mn>47</mn><mo>≡</mo><mn>7</mn><mo>≡</mo><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>8</mn><mo>)</mo></mrow></math><math display="block"><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>8</mn><mo>)</mo></mrow></math><math display="block"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>
@@ -161,8 +172,7 @@
   <h1 id="exempel-5-title" tabindex="-1">Exempel 5 · Visa att kongruens är transitiv</h1>
   <p>Låt <math><mrow><mi>a</mi></mrow></math>, <math><mrow><mi>b</mi></mrow></math> och <math><mrow><mi>c</mi></mrow></math> vara heltal och låt <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> vara ett heltal. Anta <math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math> och <math><mrow><mi>b</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>.</p>
   <p class="task">Visa att <math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mi>n</mi><mo>)</mo></mrow></math>. Använd definitionen och skriv båda differenserna som multipler.</p>
-  <details class="answer">
-  <summary>Visa lösningen</summary>
+  <details class="answer" id="bevis-transitivitet" data-reasoning="proof"><summary>Visa beviset – kongruens är transitiv</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
@@ -276,11 +286,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Varför kan <math><mrow><mo>−</mo><mn>1</mn></mrow></math> byta plats med 7 i en kongruens modulo 8? Vilket av talen är den vanliga resten?</li>
-  <li>Vilken räknelag gör att du kan byta 13 mot 2 i <math><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>?</li>
-  <li>Vad säger resten 2 i <math><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math> om veckodagen från måndag?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Förklara vad modulo och kongruens betyder och skilja en rest från en kongruent representant.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför kan <math><mrow><mo>−</mo><mn>1</mn></mrow></math> byta plats med 7 i en kongruens modulo 8? Vilket av talen är den vanliga resten?</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Använda räknelagarna för att förenkla uttryck och motivera delbarhet.<div data-goal-exercise><p><strong>Kontroll:</strong> Vilken räknelag gör att du kan byta 13 mot 2 i <math><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>11</mn><mo>)</mo></mrow></math>?</p><p><strong>Repetera:</strong> Exempel 2–5.</p></div></li><li>Bestämma ett läge i en återkommande cykel med hjälp av en rest.<div data-goal-exercise><p><strong>Kontroll:</strong> Vad säger resten 2 i <math><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width="0.22em"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math> om veckodagen från måndag?</p><p><strong>Repetera:</strong> Exempel 6–7.</p></div></li></ol></div><p><strong>NOKflex:</strong> 2128–2150. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">

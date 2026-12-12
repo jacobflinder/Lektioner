@@ -23,15 +23,15 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Mängdoperatorer</h1>
-  <p class="task">Förklara vad <math data-del19-notation="" aria-label="|B|" display="inline"><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math> betyder när <math data-del19-notation="" aria-label="B = {1, 2, 3, 4, 5, 6}" display="inline"><mrow><mi>B</mi><mo>=</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>}</mo></mrow></mrow></math>. Svara enskilt och jämför sedan med en kamrat.</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Vad betyder <math data-del19-notation="" aria-label="|B|" display="inline"><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math> när <math data-del19-notation="" aria-label="B = {1, 2, 3, 4, 5, 6}" display="inline"><mrow><mi>B</mi><mo>=</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>}</mo></mrow></mrow></math>? Svara enskilt och jämför sedan med en kamrat.</p>
+  <details class="answer" data-start-recall>
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
   <p><math><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math>. Klamrarna anger elementen i mängden och strecken kring B anger hur många de är.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Bestämma kardinalitet och snitt med hjälp av listor eller ett venndiagram.</li>
   <li>Bestämma en union och motivera varför snittet subtraheras när unionens kardinalitet beräknas.</li>
   <li>Skilja på mängddifferens och komplement och ange rätt grundmängd.</li>
@@ -77,6 +77,7 @@
   </dl>
   </div>
   </div>
+<details class="answer" id="bevis-pie-tva" data-reasoning="proof"><summary>Visa beviset – varför subtraherar vi snittet?</summary><div class="answer-body"><p>För två ändliga mängder räknas varje element som bara finns i en mängd exakt en gång. Varje element i snittet räknas två gånger när kardinaliteterna adderas.</p><math display="block"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></mrow></math><p>När snittets kardinalitet subtraheras räknas också dessa element exakt en gång. Därför gäller likheten för alla två ändliga mängder.</p></div></details>
 </section>
 <section class="slide" id="exempel-1" aria-labelledby="exempel-1-title">
   <h1 id="exempel-1-title" tabindex="-1">Exempel 1 · Vad gillar Jakob och Jonas?</h1>
@@ -265,11 +266,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Ange Pelles och Lisas snitt och snittets kardinalitet.</li>
-  <li>Förklara varför det står −2 i deras beräkning av unionens kardinalitet.</li>
-  <li>Vilken av <math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math> och <math><mrow><msup><mi>L</mi><mi>c</mi></msup></mrow></math> omfattar serier som både Pelle och Lisa har valt bort?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Bestämma kardinalitet och snitt med hjälp av listor eller ett venndiagram.<div data-goal-exercise><p><strong>Kontroll:</strong> Ange Pelles och Lisas snitt och snittets kardinalitet.</p><p><strong>Repetera:</strong> Exempel 2 a.</p></div></li><li>Bestämma en union och motivera varför snittet subtraheras när unionens kardinalitet beräknas.<div data-goal-exercise><p><strong>Kontroll:</strong> Förklara varför det står −2 i deras beräkning av unionens kardinalitet.</p><p><strong>Repetera:</strong> Exempel 1 och 2 b.</p></div></li><li>Skilja på mängddifferens och komplement och ange rätt grundmängd.<div data-goal-exercise><p><strong>Kontroll:</strong> Vilken av <math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math> och <math><mrow><msup><mi>L</mi><mi>c</mi></msup></mrow></math> omfattar serier som både Pelle och Lisa har valt bort?</p><p><strong>Repetera:</strong> Exempel 2 c–d.</p></div></li></ol></div><p><strong>NOKflex:</strong> 1214–1222. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">

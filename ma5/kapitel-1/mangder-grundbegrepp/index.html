@@ -23,15 +23,15 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
   <h1 id="start-title" tabindex="-1">Mängder – grundbegrepp</h1>
-  <p class="task">Tänk tillbaka på kombinatoriken. I en klass med fyra elever ska två utses till en grupp. Blir gruppen en annan om namnen skrivs i omvänd ordning?</p>
-  <details class="answer">
+  <div data-start-question><p class="task">Tänk tillbaka på kombinatoriken. I en klass med fyra elever ska två utses till en grupp. Blir gruppen en annan om namnen skrivs i omvänd ordning?</p>
+  <details class="answer" data-start-recall>
   <summary>Visa sambandet</summary>
   <div class="answer-body">
   <p>Nej. I en grupp med samma två elever spelar ordningen ingen roll. På samma sätt avgörs en mängd av vilka element den innehåller.</p>
   </div>
-  </details>
+  </details></div>
   <h2>Efter lektionen ska du kunna</h2>
-  <ol>
+  <ol data-lesson-goals>
   <li>Avgöra om en beskrivning är väldefinierad och motivera varför.</li>
   <li>Växla mellan lista och mängdbyggare och ange kardinalitet när mängden är ändlig.</li>
   <li>Förklara varför delmängderna ger summan av en rad i Pascals triangel.</li>
@@ -144,8 +144,7 @@
   <div class="math-steps"><math display="block"><mrow><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mo>…</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>n</mi></mfrac><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></math>
   </div>
   <p class="task">Rad n är raden med koefficienterna för n val. Utgå från en klass med n elever. Förklara vad vänsterledet och högerledet räknar.</p>
-  <details class="answer">
-  <summary>Visa lösningen</summary>
+  <details class="answer" id="bevis-delmangder" data-reasoning="proof"><summary>Visa beviset – två sätt att räkna alla delmängder</summary>
   <div class="answer-body">
   <div class="split set-split">
   <div class="work">
@@ -246,11 +245,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
   <h1 id="avslutning-title" tabindex="-1">Kontrollera vad du kan</h1>
   <p class="task">Svara enskilt utan att titta tillbaka. Kontrollera sedan dina svar.</p>
-  <ol>
-  <li>Varför räcker ”alla rika personer i Sverige” inte för att avgöra om en person tillhör mängden?</li>
-  <li>Skriv B med talen 1 till 6 med mängdbyggaren. Ange |B|.</li>
-  <li>Varför kan både Pascals rad och <math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math> räkna samma delmängder?</li>
-  </ol>
+  <div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Avgöra om en beskrivning är väldefinierad och motivera varför.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför räcker ”alla rika personer i Sverige” inte för att avgöra om en person tillhör mängden?</p><p><strong>Repetera:</strong> Exempel 1.</p></div></li><li>Växla mellan lista och mängdbyggare och ange kardinalitet när mängden är ändlig.<div data-goal-exercise><p><strong>Kontroll:</strong> Skriv B med talen 1 till 6 med mängdbyggaren. Ange |B|.</p><p><strong>Repetera:</strong> Exempel 2 a–b och 3.</p></div></li><li>Förklara varför delmängderna ger summan av en rad i Pascals triangel.<div data-goal-exercise><p><strong>Kontroll:</strong> Varför kan både Pascals rad och <math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math> räkna samma delmängder?</p><p><strong>Repetera:</strong> Exempel 4.</p></div></li></ol></div><p><strong>NOKflex:</strong> 1201–1213. Gör alla angivna uppgifter på minst 3 av 5 nivåer.</p>
   <details class="answer">
   <summary>Visa återkoppling</summary>
   <div class="answer-body">
