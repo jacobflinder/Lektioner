@@ -20,6 +20,10 @@
   #raknelagar .numbers math { font-size: 1rem; }
   #raknelagar .numbers td:first-child { overflow-wrap: anywhere; }
 }
+    @media (max-width: 580px) {
+      .slide .answer-body, .slide .tal-math { grid-template-columns: minmax(0, 1fr); }
+      .slide math[display="block"] { font-size: .92rem; justify-self: start; }
+    }
   </style>
 </head>
 <body>

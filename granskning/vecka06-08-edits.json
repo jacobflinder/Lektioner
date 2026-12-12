@@ -127,6 +127,10 @@
       {
         "before": "</head>",
         "after": "  <style>\n    @media (max-width: 580px) {\n  #raknelagar .numbers th, #raknelagar .numbers td { padding: .3rem .32rem; }\n  #raknelagar .numbers { font-size: 1rem; }\n  #raknelagar .numbers math { font-size: 1rem; }\n  #raknelagar .numbers td:first-child { overflow-wrap: anywhere; }\n}\n  </style>\n</head>"
+      },
+      {
+        "before": "  </style>\n</head>",
+        "after": "    @media (max-width: 580px) {\n      .slide .answer-body, .slide .tal-math { grid-template-columns: minmax(0, 1fr); }\n      .slide math[display=\"block\"] { font-size: .92rem; justify-self: start; }\n    }\n  </style>\n</head>"
       }
     ],
     "ma5/kapitel-2/talsystem-med-olika-baser/index.html": [
@@ -145,6 +149,14 @@
       {
         "before": "</head>",
         "after": "  <style>\n    @media (max-width: 580px) {\n  #exempel-2 .tal-math math[display=\"block\"] { font-size: 1rem; }\n}\n  </style>\n</head>"
+      },
+      {
+        "before": "  </style>\n</head>",
+        "after": "    @media (max-width: 580px) {\n      .slide .answer-body, .slide .tal-math { grid-template-columns: minmax(0, 1fr); }\n      .slide math[display=\"block\"] { font-size: .92rem; justify-self: start; }\n    }\n  </style>\n</head>"
+      },
+      {
+        "before": "  #exempel-2 .tal-math math[display=\"block\"] { font-size: 1rem; }",
+        "after": "  #exempel-2 .tal-math math[display=\"block\"] { font-size: .92rem; }"
       }
     ],
     "fy2/kapitel-4/cd-laboration/index.html": [

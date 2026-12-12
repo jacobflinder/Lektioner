@@ -27,3 +27,5 @@ Startfråga och återblick är sammanförda med befintliga mål; slutmål återg
 - Kongruens: räknelagstabellens cellmarginal och textstorlek anpassas på smala skärmar; inga uttryck eller kolumner tas bort.
 - Talsystem: utvecklad form i exempel 2 behåller exakt samma MathML och får ordinarie textstorlek på smala skärmar, även i klassrumsläge. Inga dolda överflöden.
 - Ny full kontroll krävs på senaste commit.
+
+- Efter första mobilrättningen hittade den fortsatta WebKit-matrisen två ytterligare breda öppnade lösningar. Smala vyer för just kongruens och talsystem använder därför en krympbar enkelkolumn för svar och uträkningar, samt 0,92 rem för blockmatematik. Alla matematikuttryck, mellanled och tecken är ordagrant oförändrade. Inget överflöde döljs.
