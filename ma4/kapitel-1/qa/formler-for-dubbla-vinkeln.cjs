@@ -150,10 +150,10 @@ async function main() {
           assert.match(text, /alla uppgifter och deluppgifter på båda dina valda nivåer/);
         }
         await save(`${id}-fore`);
-        const solution = slide.locator('.answer-body');
+        const solution = slide.locator('details:not([data-spring-added]) > .answer-body');
         if (await solution.count()) {
           assert.equal(await solution.isVisible(), false);
-          await slide.locator('summary').press('Enter');
+          await slide.locator('details:not([data-spring-added]) > summary').press('Enter');
           assert.equal(await solution.isVisible(), true);
           if (id === 'kvadrant') {
             await slide.locator('.double-controls').waitFor({ state: 'visible' });
@@ -177,11 +177,11 @@ async function main() {
       const quadrants = page.locator('#kvadrant');
       assert.equal(await quadrants.locator('.double-controls').isVisible(), false);
       assert.equal(await quadrants.locator('select').inputValue(), '');
-      await quadrants.locator('summary').click();
+      await quadrants.locator('details:not([data-spring-added]) > summary').click();
       await quadrants.getByRole('button', { name: 'Kvadrant III', exact: true }).click();
       await page.locator('#mode').click();
       assert.equal(await quadrants.locator('.figure-reveal').isVisible(), false);
-      await quadrants.locator('summary').click();
+      await quadrants.locator('details:not([data-spring-added]) > summary').click();
       await quadrants.locator('.double-controls').waitFor({ state: 'visible' });
       assert.equal(await quadrants.locator('[data-quadrant="2"]').getAttribute('aria-pressed'), 'true');
       assert.doesNotMatch(await page.locator('main').textContent(), /Original-PDF|NaTe22|240326/);

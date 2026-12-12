@@ -115,7 +115,7 @@ async function main() {
           const section = page.locator(`#${id}`);
           const answer = section.locator('.answer');
           assert.equal(await answer.getAttribute('open'), null);
-          assert.equal(await section.locator('.answer-body').isVisible(), false);
+          assert.equal(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible(), false);
           await inspectLayout(page, viewport, id, false);
           if (id === 'sida') {
             await inspectTriangle(page, id, Math.tan(35 * Math.PI / 180));
@@ -133,11 +133,11 @@ async function main() {
           if (id === 'vinkel') await inspectTriangle(page, id, 5 / Math.sqrt(144 - 25));
           if (id === 'din-tur') await inspectTriangle(page, id, 6 / 8);
           if (id === 'valj-kvot') await inspectTriangle(page, id, 12 / 9);
-          await answer.locator('summary').focus();
+          await answer.locator(':scope > summary').focus();
           await page.keyboard.press('Enter');
-          assert.ok(await section.locator('.answer-body').isVisible());
-          assert.ok((await semanticText(section.locator('.answer-body'))).includes(expected[id]));
-          if (id === 'din-tur') assert.match(await semanticText(section.locator('.answer-body')), /10\s*cm/);
+          assert.ok(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible());
+          assert.ok((await semanticText(section.locator('details:not([data-spring-added]) > .answer-body'))).includes(expected[id]));
+          if (id === 'din-tur') assert.match(await semanticText(section.locator('details:not([data-spring-added]) > .answer-body')), /10\s*cm/);
           await inspectLayout(page, viewport, id, true);
           await page.screenshot({ path: path.join(screenshots, `${width}-${id}-facit.png`), fullPage: true });
         }
