@@ -218,3 +218,18 @@ for(const [a,b] of [[.2,.7],[1.3,-.4],[-1.2,2.4]]){
  near(Math.cos(a)*Math.sin(b)+Math.sin(a)*Math.cos(b),Math.sin(a+b));
 }
 console.log("PASS Ma4 source proof completeness and division arithmetic");
+
+
+ // Regression of JAFLA-MA4-004-005: complete source chains, not teacher approval.
+for(const [id,needle] of [
+ ["ma4-komplex-andragradsekvationer-7","z₀=2√2(cos(π/4)+i sin(π/4))=2√2(√2/2+i√2/2)=2+2i"],
+ ["ma4-komplex-andragradsekvationer-7","z₁=2√2(cos(5π/4)+i sin(5π/4))=2√2(−√2/2−i√2/2)=−2−2i"],
+ ["ma4-komplex-andragradsekvationer-7","k=2 återger k=0"],
+ ["ma4-komplex-andragradsekvationer-8","a²=4 ⇒ a=±2 och b=a"],
+ ["ma4-komplex-andragradsekvationer-10","(z−z₀)(z+z₀)=0 ⇔ z=z₀ eller z=−z₀"],
+ ["ma4-komplex-andragradsekvationer-10","en dubbelrot"]
+])assert.ok(findCard(id).body.includes(needle),id);
+for(const [a,b] of [[2,2],[-2,-2]]){near(a*a-b*b,0);near(2*a*b,8);}
+const quadraticMap=k.ma4Chapter4Backfill.lessons.find(l=>l.path.endsWith("/andragradsekvationer/index.html"));
+for(const slide of [5,6])assert.ok(quadraticMap.exclusions.some(e=>e.slide===slide&&e.reason.includes("ma4-komplex-andragradsekvationer-7")));
+console.log("PASS Ma4 quadratic roots: complete calculations and proof regression");
