@@ -48,15 +48,13 @@ def sanitize(data, crop=None):
                     if not (0<=x1<x2<=oriented.width and 0<=y1<y2<=oriented.height):
                         raise ImageRejected("invalid-crop")
                     oriented=oriented.crop(crop)
+                if max(oriented.size)>3000 or oriented.width*oriented.height>6_000_000:
+                    raise ImageRejected("crop-required")
                 # Reconstruct pixels on a new opaque RGB image. Never copy .info,
                 # ICC profiles, EXIF, XMP, text chunks, or trailing original bytes.
                 rgba=oriented.convert("RGBA")
                 clean=Image.new("RGB",rgba.size,"white")
                 clean.paste(rgba,(0,0),rgba.getchannel("A"))
-                # Refuse instead of silently shrinking handwriting. User must crop
-                # or explicitly prepare a smaller copy and review legibility.
-                if max(clean.size)>3000 or clean.width*clean.height>6_000_000:
-                    raise ImageRejected("crop-required")
                 out=io.BytesIO()
                 clean.save(out,format="PNG",compress_level=6)
                 result=out.getvalue()
