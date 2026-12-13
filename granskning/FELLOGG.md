@@ -206,6 +206,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: komplettera kort med källans metoder, hela räkneleden och explicita fördjupningsgränser; håll individuell utcheckning utanför. Ingen ny metod eller ändring av elevlektionen.
 - Rättelse: Jaflas kort kompletterade i `ebb561a701df72c3200706f290d3dcd2a6452c41`; regressioner i `216dbd808af89b5904fa3d32f49e4178a3c2cf1d`. Webbkällans uttryck och metod kontrollerade; fullständig original- och visuell kontroll samt lärarattest återstår. Inga ordinarie elevlektioner ändrade.
 
+### JAFLA-MA4-004-012 – Enhetscirkeln: äldre pilotkort saknar uttryckliga exakta värden
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning från repetitionsverkstaden.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/enhetscirkeln/index.html` (blob `e8bd2bd5d783351ed504906ee67b71686b5d6b84`), Förstå från början steg 1–4 och Utforska; `understand.js` (blob `ea30529633177eb8040b17a47ca3e2062909ebc0`), AXIS_VALUES, triangleStages och återkopplingsprinciper.
+- Belägg: pilotkorten beskriver trianglarna men anger inte uttryckligen alla tre cosinus-/sinusparen. Axelvinklarna, omräkningsmetoden och generellt stöd vid överföring till komplexa tal kan göras tydligare.
+- Åtgärd: fördjupa befintliga fyra pilotkort med visade samband, exakta värden och generella pedagogiska ledtrådar. Inga svar på de individuella träningsuppgifterna importeras. Repetitionsstöd, inte nytt obligatoriskt stoff.
+- Rättelse och verifiering: återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
