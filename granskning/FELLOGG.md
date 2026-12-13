@@ -45,6 +45,33 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Jafla: det felaktiga ledet har utelämnats; generell metod med höjd i meter återges. Ingen lärarattest. Källavvikelsen finns även i knowledge.json/fy1Chapter5Backfill.sourceIssues.
 - Rättelse och verifiering: återstår. Ingen ordinarie lektion har ändrats.
 
+### FY2-003-001 – Induktion och räknestuga – handregel för elektronen
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Utreds (metodkonflikt). Prioritet: P1.
+- Lektion/bild: Kraften på elektronen.
+- Källfil: `fy2/kapitel-3/induktion/index.html` (blob `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`).
+- Belägg och konsekvens: Lektionen instruerar först handregel för positiv laddning och sedan vändning av kraften. Laddade partiklar i magnetfält föreskriver i stället att tummen följer konventionell ström (motsatt elektronens v) och att ingen extra vändning ska göras. Fysikaliskt samma resultat, men olika arbetsgång. Samma konflikt återkommer i räknestuga-kraft-jordfalt/index.html, Återkalla innan boken och Utcheckning.
+- Föreslagen åtgärd: Kontrollera mot Jacobs original. Samordna instruktionerna med beslutad metod utan att ändra fysiken; kontrollera handfigur och återkoppling. Jafla återger den uttryckliga handregeln i huvudlektionen, inte konkurrerande instruktion.
+- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+
+### FY2-004-001 – Interferens i spalt och gitter – färgbeteckning
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Öppen (verifierat). Prioritet: P2.
+- Lektion/bild: Vilken våglängd har det violetta ljuset?.
+- Källfil: `fy2/kapitel-4/interferens-spalt-gitter/index.html` (blob `78f54737f758be66180770662c4c24bc95040224`).
+- Belägg och konsekvens: Det beräknade värdet är cirka 470 nm, vilket ligger i det blå området snarare än violett. Räknevägen och resultatet kan vara korrekta även om färgbeteckningen är missvisande.
+- Föreslagen åtgärd: Kontrollera originalets färgbeteckning, givna värden och avrundning. Ändra inte givna värden utan källkontroll. Färgexemplets tal/facit importeras inte.
+- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+
+### FY2-004-002 – CD-laboration – våglängd vid spårdjup
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Utreds (modellvillkor). Prioritet: P2.
+- Lektion/bild: Hur djupt är fördjupningen?.
+- Källfil: `fy2/kapitel-4/cd-laboration/index.html` (blob `14a12303612adc1a20e771b876fdfc8211c3abf3`).
+- Belägg och konsekvens: Källans förenklade modell använder angiven laservåglängd direkt i h=λ/4. För verklig avläsning genom material behöver våglängd i mediet och reflektionsfas kontrolleras; källan anger redan förenkling och samma reflektionsfas. Inte ett konstaterat fel i den uttalade idealmodellen.
+- Föreslagen åtgärd: Verifiera om originalets 790 nm avser våglängden i material eller vakuum och om idealiseringen ska behållas. Jafla anger endast modellen och villkoret; ingen faktisk konstruktionsdimension.
+- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

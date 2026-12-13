@@ -7744,6 +7744,1779 @@
       "body": "Eγ=ΔW=hf. Från c=fλ följer f=c/λ, alltså ΔW=hc/λ och λ=hc/ΔW. När ΔW fördubblas halveras λ. Kärnans rekyl försummas i modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-release",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Från cirkelbana till tangent",
+      "keywords": [
+        "från",
+        "cirkelbana",
+        "till",
+        "tangent"
+      ],
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "location": "Demo – när kulan lämnar banan",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "body": "När sidkraften upphör fortsätter kulan momentant längs tangenten med samma hastighet. Modellen visas uppifrån. Välj in mot centrum som positiv riktning: F_c=ma_c=mv²/r. Dubbla v vid samma r ger fyra gånger resultanten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-nisse",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Nisses krafter i bil och karusell",
+      "keywords": [
+        "nisses",
+        "krafter",
+        "bil",
+        "och",
+        "karusell"
+      ],
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "location": "Nisse på karusellen",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "body": "Rita tyngd och normalkraft i vertikalplanet; de balanserar i källans horisontella modeller. Sätet/stödet ger horisontell kraft. Karusell: a_c=v²/r; F_c=ma_c. I accelererande bil används F_res=ma framåt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-road",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Kraftbilder på plan väg, krön och svacka",
+      "keywords": [
+        "kraftbilder",
+        "plan",
+        "väg",
+        "krön",
+        "och",
+        "svacka"
+      ],
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "location": "Plan väg, krön och svacka",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "body": "På plan väg N=mg. Vid krön, nedåt positivt: F_c=mg−N=mv²/r; N=mg−mv²/r. I svacka, uppåt positivt: F_c=N−mg. Överst inuti en loop är både N och mg riktade nedåt, F_c=N+mg. Markera centrum och skilj kraftresultant från enskilda krafter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-friction",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Kloss på roterande skiva",
+      "keywords": [
+        "kloss",
+        "roterande",
+        "skiva"
+      ],
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "location": "Kloss på roterande skiva",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "body": "Friktionen är enda horisontella kraften. F_fr=F_c=mv²/r. Sätt v=2πrf: F_fr=m(2πrf)²/r=4π²mrf². Vid glidgräns r_max=F_fr,max/(4π²mf²). Konstant f ger större friktionskrav längre ut.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-circle-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: fortsatt cirkelrörelse",
+      "keywords": [
+        "bokarbete",
+        "fortsatt",
+        "cirkelrörelse"
+      ],
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+      "location": "Arbeta vidare i boken",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "body": "Uppgifter 102, 104–105, 107, 109, 113 och 115–117. Markera centrum och skriv Newton II radiellt. Socrative enligt källan; frågan och lösningen importeras inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-eforce",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Elektriskt fält, kraft och acceleration",
+      "keywords": [
+        "elektriskt",
+        "fält",
+        "kraft",
+        "och",
+        "acceleration"
+      ],
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+      "location": "Fältet bestämmer kraften",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "body": "F⃗=qE⃗, a⃗=F⃗/m. Positiv laddning med fältet, negativ mot fältet. Samma laddningsbelopp ger samma kraftbelopp, elektronen får större acceleration än protonen på grund av mindre massa. E=U/d för homogent fält mellan ideala parallella plattor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-eenergy",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Från elektriskt arbete till fart",
+      "keywords": [
+        "från",
+        "elektriskt",
+        "arbete",
+        "till",
+        "fart"
+      ],
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+      "location": "Från elektriskt arbete till fart",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "body": "Definiera ΔV=V_slut−V_start. ΔE_k=−qΔV. När en proton accelereras från vila genom positivt spänningsbelopp U: |q|U=mv²/2; 2|q|U=mv²; v²=2|q|U/m; v=√(2|q|U/m). Källans 250 V ger cirka 2,19·10⁵ m/s. Beloppsformen gäller denna accelererande situation, inte godtycklig ΔV.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-edeflect",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Avböjning i elektriskt fält: sex steg",
+      "keywords": [
+        "avböjning",
+        "elektriskt",
+        "fält",
+        "sex",
+        "steg"
+      ],
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+      "location": "Hur långt böjs elektronen av?",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "body": "Övre plattan positiv, elektron vågrätt in, acceleration uppåt. 1 E=U/d. 2 a_y=|q|E/m_e. 3 v_x=v₀, t=L/v₀. 4 y=a_yt²/2. 5 v_y=a_yt. 6 α=arctan(v_y/v_x). Kontrollera y<d/2 vid start mitt i gapet. Källans exempel U=60 V, d=0,030 m, L=0,050 m, v₀=8,0·10⁶ m/s: E=2000 V/m, a_y≈3,52·10¹⁴ m/s², t=6,25 ns, y≈6,87 mm, v_y≈2,20·10⁶ m/s, α≈15,4°. Randfält och andra krafter försummas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-eproportion",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Avböjning och modellens proportioner",
+      "keywords": [
+        "avböjning",
+        "och",
+        "modellens",
+        "proportioner"
+      ],
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+      "location": "Varför blir banan böjd?",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "body": "Ingen horisontell kraft, konstant v_x. Med samma v₀,d,L är y proportionell mot U. Från y=a_y L²/(2v₀²) följer att dubbel ingångsfart ger en fjärdedel av avböjningen, om partikeln går fri från plattorna.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-efield-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: elektriska fält",
+      "keywords": [
+        "bokarbete",
+        "elektriska",
+        "fält"
+      ],
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+      "location": "Pröva själv · boken och Socrative",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "body": "Uppgifter 301–309, s. 132. Inför nästa läs gula rutorna s. 144–148. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-materials",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Dia-, para- och ferromagnetism",
+      "keywords": [
+        "dia-",
+        "para-",
+        "och",
+        "ferromagnetism"
+      ],
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+      "location": "Samma magnet · olika material",
+      "url": "fy2/kapitel-3/magnetism/",
+      "body": "Diamagnetisk respons svagt mot yttre fält; i ojämnt fält mot svagare fält. Paramagnetiska moment riktas delvis längs fältet; svagt mot starkare fält. Järn, kobolt och nickel är ferromagnetiska; domäner kan växa/vridas och ge stark magnetisering. Aluminium påverkas svagt, inte noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-domains",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetiska domäner och koercivitet",
+      "keywords": [
+        "magnetiska",
+        "domäner",
+        "och",
+        "koercivitet"
+      ],
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+      "location": "Domäner förklarar järnets respons",
+      "url": "fy2/kapitel-3/magnetism/",
+      "body": "Domäner har ordnade magnetiska moment men kan ta ut varandra makroskopiskt. Yttre fält gynnar vissa riktningar; magnetisering kan finnas kvar. Koercivitet beskriver motriktat fält som behövs för att reducera magnetiseringen till noll efter mättnad.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-flux",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetiskt flöde och flödestäthet",
+      "keywords": [
+        "magnetiskt",
+        "flöde",
+        "och",
+        "flödestäthet"
+      ],
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+      "location": "Flöde och flödestäthet",
+      "url": "fy2/kapitel-3/magnetism/",
+      "body": "Kompassens nordände följer lokalt B; fältlinjer går N→S utanför och S→N inuti magneten. Φ=BA för homogent fält vinkelrätt mot ytan. Allmänt Φ=BA cos θ där θ är vinkeln mellan fält och normal. 1 T=1 Wb/m². Ändrad area vid samma B ändrar Φ, inte B.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-fluxcalc",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Beräkna flödestäthet med rätt areaenhet",
+      "keywords": [
+        "beräkna",
+        "flödestäthet",
+        "med",
+        "rätt",
+        "areaenhet"
+      ],
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+      "location": "Beräkna flödestätheten",
+      "url": "fy2/kapitel-3/magnetism/",
+      "body": "4,0 cm=0,040 m, 6,0 cm=0,060 m, A=0,040·0,060 m²=0,0024 m². Φ=0,96 mWb=0,00096 Wb. B=Φ/A=0,40 T för vinkelrätt homogent fält. Areaomvandling 1 cm²=10⁻⁴ m².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-mag-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: magnetism",
+      "keywords": [
+        "bokarbete",
+        "magnetism"
+      ],
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+      "location": "Bokarbete",
+      "url": "fy2/kapitel-3/magnetism/",
+      "body": "Läs s. 144–148; uppgifter 323,324,326,330,331. Inför nästa innehållslektion gula rutorna s. 148–151.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-wire-hand",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Högerhandsregel kring rak ledare",
+      "keywords": [
+        "högerhandsregel",
+        "kring",
+        "rak",
+        "ledare"
+      ],
+      "path": "fy2/kapitel-3/strom-ger-magnetfalt/content.js",
+      "blob": "97c160bb690e697df7e6a3901845ecdc5cdbdec9",
+      "location": "Högerhandsregeln · modellera",
+      "url": "fy2/kapitel-3/strom-ger-magnetfalt/",
+      "body": "Höger tumme i konventionell strömriktning; böjda fingrar följer B runt ledaren. ⊙ ström ut ur bilden ger moturs fält, ⊗ in ger medurs. B är tangent till cirkeln, inte radiell. Elektroner i metall går mot konventionell ström.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-wire-law",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetfält från lång rak ledare",
+      "keywords": [
+        "magnetfält",
+        "från",
+        "lång",
+        "rak",
+        "ledare"
+      ],
+      "path": "fy2/kapitel-3/strom-ger-magnetfalt/content.js",
+      "blob": "97c160bb690e697df7e6a3901845ecdc5cdbdec9",
+      "location": "Samla sambanden · beräkna B",
+      "url": "fy2/kapitel-3/strom-ger-magnetfalt/",
+      "body": "B=μ₀I/(2πr), μ₀≈4π·10⁻⁷ Tm/A. Gäller lång rak ledare i luft/vakuum, utanför ledaren långt från ändar. r mäts från mittaxeln. B∝I vid fast r, B∝1/r vid fast I; inte inverskvadrat. Riktningen bestäms separat.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-wire-calc",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Räkneexempel: rak ledare",
+      "keywords": [
+        "räkneexempel",
+        "rak",
+        "ledare"
+      ],
+      "path": "fy2/kapitel-3/strom-ger-magnetfalt/content.js",
+      "blob": "97c160bb690e697df7e6a3901845ecdc5cdbdec9",
+      "location": "Räkneexempel · tänk vid varje steg",
+      "url": "fy2/kapitel-3/strom-ger-magnetfalt/",
+      "body": "I=6,0 A, r=4,0 cm=0,040 m. B=(4π·10⁻⁷ Tm/A·6,0 A)/(2π·0,040 m)=3,0·10⁻⁵ T=30 μT. Kontrollera T och r i meter. Halverad I och dubbelt r ger en fjärdedel av B.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-coil-hand",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Högerhandsregel för strömvarv och spole",
+      "keywords": [
+        "högerhandsregel",
+        "för",
+        "strömvarv",
+        "och",
+        "spole"
+      ],
+      "path": "fy2/kapitel-3/spolar-och-solenoider/content.js",
+      "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
+      "location": "Fingrarna följer strömmen",
+      "url": "fy2/kapitel-3/spolar-och-solenoider/",
+      "body": "Fingrar följer strömmen runt varven, tumme visar B längs spolens axel. Perspektivet kan ändras utan att fysiken ändras. Sett längs axeln medurs ström ger B in i bilden, moturs ut.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-permeability",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Järnkärna och permeabilitet",
+      "keywords": [
+        "järnkärna",
+        "och",
+        "permeabilitet"
+      ],
+      "path": "fy2/kapitel-3/spolar-och-solenoider/content.js",
+      "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
+      "location": "Permeabilitet och magnetfält",
+      "url": "fy2/kapitel-3/spolar-och-solenoider/",
+      "body": "Järnkärna magnetiseras och bidrar till B. μ=μ_r μ₀, luft μ_r≈1. Lång solenoid B≈μNI/L. För ferromagnetisk kärna beror förstärkning på material, geometri och ström; mättnad begränsar den enkla modellen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-coil-model",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Platt spole eller lång solenoid",
+      "keywords": [
+        "platt",
+        "spole",
+        "eller",
+        "lång",
+        "solenoid"
+      ],
+      "path": "fy2/kapitel-3/spolar-och-solenoider/content.js",
+      "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
+      "location": "Platt spole eller lång solenoid?",
+      "url": "fy2/kapitel-3/spolar-och-solenoider/",
+      "body": "Platt cirkulär luftspole: B≈μ₀NI/(2r) i centrum. Lång luftsolenoid: B≈μ₀NI/L långt från ändarna. N antal varv, I ström, r radie, L spolens längd. Välj formel efter geometrin. B proportionell mot I och N, omvänt mot respektive längd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-coil-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: spolar",
+      "keywords": [
+        "bokarbete",
+        "spolar"
+      ],
+      "path": "fy2/kapitel-3/spolar-och-solenoider/content.js",
+      "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
+      "location": "Tillämpa och följ upp",
+      "url": "fy2/kapitel-3/spolar-och-solenoider/",
+      "body": "Läs s. 154–161; uppgifter 335–342. Inför nästa gula rutorna s. 162 och 164, hoppa över s. 163. Socrative enligt källan; inga frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-lorentz-hand",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetkraftens tre riktningar – Jacobs handregel",
+      "keywords": [
+        "magnetkraftens",
+        "tre",
+        "riktningar",
+        "jacobs",
+        "handregel"
+      ],
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+      "location": "Tre riktningar",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "body": "Tumme konventionell I (för positiv partikel samma som v, för elektron motsatt v), pekfinger B, långfinger F. Ingen extra vändning efter att tummen vänts för elektronen. Vektorsamband F⃗=q(v⃗×B⃗). Kraften är vinkelrät mot hastigheten och utför inget arbete.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-lorentz-size",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetisk kraft på laddning",
+      "keywords": [
+        "magnetisk",
+        "kraft",
+        "laddning"
+      ],
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+      "location": "Hur stor är kraften?",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "body": "F=|q|vB sin θ, θ mellan v och B; för vinkelrät rörelse F=|q|vB. Parallell eller antiparallell rörelse ger noll kraft. Positivt laddningsbelopp i storleksformeln, tecken används för riktningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-radius",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled radien i homogent magnetfält",
+      "keywords": [
+        "härled",
+        "radien",
+        "homogent",
+        "magnetfält"
+      ],
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+      "location": "Härled banradien",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "body": "Vinkelrätt v mot homogent B, endast magnetkraft, icke-relativistiskt. F_c=mv²/r=|q|vB. Dividera med v>0: mv/r=|q|B. Lös r=mv/(|q|B). Frivilligt: ω=v/r=|q|B/m; T=2π/ω=2πm/(|q|B).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-wireforce",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Magnetkraft på strömförande ledare",
+      "keywords": [
+        "magnetkraft",
+        "strömförande",
+        "ledare"
+      ],
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+      "location": "Kraft på en ledare",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "body": "F=BIL sin θ, L är raka ledarlängden inom homogent fält. Vid 90° F=BIL; vid 0°/180° F=0. Tumme I, pekfinger B, långfinger F. Om båda I och B vänds är kraften oförändrad. Källans exempel 0,25 T·3,0 A·0,080 m=0,060 N.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-particle-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: magnetisk kraft",
+      "keywords": [
+        "bokarbete",
+        "magnetisk",
+        "kraft"
+      ],
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+      "location": "Bokarbete och utcheckning",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "body": "Läs 162 och 164–166; uppgifter 343–350 till räknestugan. Inför nästa s. 167–170, studera exemplet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-earth",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Jordfält, inklination och missvisning",
+      "keywords": [
+        "jordfält",
+        "inklination",
+        "och",
+        "missvisning"
+      ],
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+      "location": "Två vinklar i två plan",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "body": "Inklination i är lutning från horisontalplanet i vertikalt plan. Missvisning D är vinkeln mellan geografiskt norr och magnetiskt norr i horisontalplanet. Horisontell kompass följer B_h. Vid magnetiska poler B_h=0; ideal dipols magnetiska ekvator B_v=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-earth-component",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Jordfältets komponenter",
+      "keywords": [
+        "jordfältets",
+        "komponenter"
+      ],
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+      "location": "Fältets komponenter",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "body": "B_h=B cos i, B_v=B sin i med tecken enligt valt koordinatsystem. B=42 μT, i=73° är källans övningsvärden, inte lokal mätning. B_h≈12,3 μT.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-compass",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Kompassavvikelse i spole",
+      "keywords": [
+        "kompassavvikelse",
+        "spole"
+      ],
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+      "location": "Tre steg till avvikelsen",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "body": "Vertikal cirkulär spole i nord–syd-planet; spolfält horisontellt och vinkelrätt mot B_h. Först B_h=B cos i; sedan r=d/2 och B_sp=μ₀NI/(2r); slutligen α=arctan(B_sp/B_h). Källans N=3, I=1,5 A, d=12 cm ger B_sp≈47,1 μT och med B_h≈12,3 μT α≈75,4°. Vänd strömmen: nålen vrids åt andra sidan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-earth-inverse",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Från kompassmätning till jordfält",
+      "keywords": [
+        "från",
+        "kompassmätning",
+        "till",
+        "jordfält"
+      ],
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+      "location": "Från komponent till hela fältet",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "body": "För vinkelräta horisontella fält: B_h=B_sp/tan α, därefter B=B_h/cos i. Kontrollera att B≥B_h. Skilj α ovanifrån från i i vertikalplanet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-earth-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: jordens magnetfält",
+      "keywords": [
+        "bokarbete",
+        "jordens",
+        "magnetfält"
+      ],
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+      "location": "Arbeta med boken och avsluta",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "body": "Läs s. 167–170; uppgifter 351–357. Inför nästa 171–182.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-motional",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled rörelseinduktion i en stav",
+      "keywords": [
+        "härled",
+        "rörelseinduktion",
+        "stav"
+      ],
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "location": "Laddningsseparationen når jämvikt",
+      "url": "fy2/kapitel-3/induktion/",
+      "body": "Stav, v och B parvis vinkelräta. Magnetkraft på elektron separerar laddningar tills elektrisk kraft balanserar. |q|vB=|q|U/L ⇒ vB=U/L ⇒ U=BLv (belopp). Stav åt höger och B inåt: övre änden positiv. Vänd v: polaritet vänds. Spänning kan finnas utan sluten krets.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-faraday",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Flödesändring och Faradays induktionslag",
+      "keywords": [
+        "flödesändring",
+        "och",
+        "faradays",
+        "induktionslag"
+      ],
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "location": "Magnetiskt flöde genom en yta",
+      "url": "fy2/kapitel-3/induktion/",
+      "body": "Φ=BA cos θ relativt vald normal. U_med=−NΔΦ/Δt, momentant u=−N dΦ/dt. Flödets ändringstakt avgör spänningen, inte dess storlek. Konstant flöde ger noll. Omvandla mWb till Wb. Tecken relativt vald positiv omloppsriktning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-lenz",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Lenz lag och energiprincipen",
+      "keywords": [
+        "lenz",
+        "lag",
+        "och",
+        "energiprincipen"
+      ],
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "location": "Lenz lag och energin",
+      "url": "fy2/kapitel-3/induktion/",
+      "body": "Inducerad ströms magnetiska verkan motverkar förändringen i flöde, inte alltid själva fältet. När flödet inåt ökar ger strömmen fält utåt (moturs). I rörlig stav uppstår bromsande kraft; tillfört mekaniskt arbete blir elektrisk energi/värme.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-indgraph",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Graflutning och momentan inducerad spänning",
+      "keywords": [
+        "graflutning",
+        "och",
+        "momentan",
+        "inducerad",
+        "spänning"
+      ],
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "location": "På en böjd graf – tangenten",
+      "url": "fy2/kapitel-3/induktion/",
+      "body": "Bestäm ΔΦ/Δt över rätlinjigt intervall, multiplicera med −N. För böjd graf använd tangentens lutning dΦ/dt. Positiv lutning ger negativ u med vald orientering. Flödesmaximum ger momentan nollspänning. Grafmodellen är inte uppmätt signal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-indbook",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: induktion",
+      "keywords": [
+        "bokarbete",
+        "induktion"
+      ],
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "location": "Visa vad du kan – nästa demo",
+      "url": "fy2/kapitel-3/induktion/",
+      "body": "Läs 171–182; uppgifter 358–366 under denna och nästa lektion. Förbered demo med fallande magnet genom spole. Inga exitfrågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-generator",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Generator: flöde och sinusformad spänning",
+      "keywords": [
+        "generator",
+        "flöde",
+        "och",
+        "sinusformad",
+        "spänning"
+      ],
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "location": "Spolens vinkel och flöde",
+      "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
+      "body": "Φ=BA cos θ med θ mellan normal och B. Vid jämn rotation θ=ωt (vald startfas). u=−N dΦ/dt=NBAω sin θ. Maxflöde ger nollspänning, nollflöde vid 90° ger maximal positiv spänning enligt vald orientering. Stoppad spole ger ingen induktion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-ac",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Växelspänningens graf",
+      "keywords": [
+        "växelspänningens",
+        "graf"
+      ],
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "location": "Sinuskurvans storheter",
+      "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
+      "body": "u(t)=Û sin(ωt), ω=2πf, T=1/f. Û toppvärde, u ögonblicksvärde, U_eff effektivvärde. För sinus U_eff=Û/√2 och I_eff=Î/√2. T i s, f i Hz.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-rms",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled effektivvärdet för sinus",
+      "keywords": [
+        "härled",
+        "effektivvärdet",
+        "för",
+        "sinus"
+      ],
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "location": "Fysiken bakom effektivvärdet",
+      "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
+      "body": "Konstant R: p(t)=u²(t)/R. sin²θ+cos²θ=1; kvadratmedelvärden över hel period lika, alltså medel(sin²)=1/2. Medeleffekt=Û²/(2R). Likställ U_eff²/R=Û²/(2R), så U_eff²=Û²/2 och U_eff=Û/√2. Medelvärdet av tecknad sinus är noll, inte dess kvadrat.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-acbook",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: växelström",
+      "keywords": [
+        "bokarbete",
+        "växelström"
+      ],
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "location": "Bokarbete",
+      "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
+      "body": "Uppgifter 373–379, stöd s. 188–191. Frivillig transformator: ideal U₁/U₂=N₁/N₂; kräver växlande flöde. Uppgifter 380–385 separat fortsättning. Nästa områdes läsning/läxa bekräftas av läraren. Socrative utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-demo-method",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Demonstration: förutsäg, observera, förklara",
+      "keywords": [
+        "demonstration",
+        "förutsäg",
+        "observera",
+        "förklara"
+      ],
+      "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+      "blob": "65a78b67b91b79940e98c64551ae2dd97af6b236",
+      "location": "Demopass – arbetssätt",
+      "url": "fy2/kapitel-3/demonstrationer-elektromagnetism/",
+      "body": "Skriv hypotes och motivering, observera det faktiskt genomförda försöket, förklara med relevant fält-, kraft-, flödes- eller energisamband. Ändra en variabel åt gången. Modeller är idealiseringar, inte mätningar. Bara genomförda demonstrationer hör till dagens arbete.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-demo-force",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Ledare, folie och kompass",
+      "keywords": [
+        "ledare",
+        "folie",
+        "och",
+        "kompass"
+      ],
+      "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+      "blob": "65a78b67b91b79940e98c64551ae2dd97af6b236",
+      "location": "Ledare och folie",
+      "url": "fy2/kapitel-3/demonstrationer-elektromagnetism/",
+      "body": "Lärarledd säker strömbegränsad uppställning. Rita I och B från verkliga orienteringen; tumme I, pekfinger B, långfinger F. F=BIL sin θ för rak ledare i ungefär homogent fält. Vid spole/kompass tan α=|B_sp|/B_h när horisontella fälten är vinkelräta.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-demo-lenz",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Ring, ledande rör och magnet genom spole",
+      "keywords": [
+        "ring",
+        "ledande",
+        "rör",
+        "och",
+        "magnet",
+        "genom",
+        "spole"
+      ],
+      "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+      "blob": "65a78b67b91b79940e98c64551ae2dd97af6b236",
+      "location": "Ring och ledande rör",
+      "url": "fy2/kapitel-3/demonstrationer-elektromagnetism/",
+      "body": "Vid förändrat flöde induceras strömmar vars magnetiska verkan motverkar ändringen. Virvelströmmar kan bromsa en fallande magnet och omvandla mekanisk energi till värme. Magnet genom spole: motsatta utslag när flödet först ökar och sedan minskar, med oförändrad koppling. Faktisk kurva mäts, förutsätt inte resultat. Inga nya bokuppgifter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-review-work",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Räknestuga: elektriska fält och magnetism",
+      "keywords": [
+        "räknestuga",
+        "elektriska",
+        "fält",
+        "och",
+        "magnetism"
+      ],
+      "path": "fy2/kapitel-3/raknestuga/index.html",
+      "blob": "c2659763bdcc4f21f3bef13e7366b551edb8698d",
+      "location": "Arbetstid i boken",
+      "url": "fy2/kapitel-3/raknestuga/",
+      "body": "Läxa 1: 301–309. Läxa 2: 323,324,326,330,331. Inventera vad som är klart och var du fastnar; figur, modell, mellanled, enhet, riktning och rimlighet. Försök igen efter hjälp. Stöd A: E=U/d, a_y=|q|E/m_e, t=L/v₀, y=a_yt²/2, v_y=a_yt, tan α=v_y/v_x. Stöd B: Φ=BA vinkelrätt, B=Φ/A, omvandla cm² och mWb.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-review-magnetic",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Räknestuga: magnetkraft och jordfält",
+      "keywords": [
+        "räknestuga",
+        "magnetkraft",
+        "och",
+        "jordfält"
+      ],
+      "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+      "blob": "e069395c01a25efc781d9588a36113055f90d389",
+      "location": "Sammanhängande bokarbete",
+      "url": "fy2/kapitel-3/raknestuga-kraft-jordfalt/",
+      "body": "Uppgifter 343–350 och 351–357. Läsning 162,164–170, förbered 171–182. Rita fält och krafter; F=|q|vB sin θ och F=BIL sin θ. Skilj inklination och kompassavvikelse. B_h=B cos i, B_v=B sin i; tan α=B_sp/B_h vid vinkelräta horisontella fält. Markera exakt steg där hjälp behövs.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-em-wave",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Elektromagnetisk våg och Huygens princip",
+      "keywords": [
+        "elektromagnetisk",
+        "våg",
+        "och",
+        "huygens",
+        "princip"
+      ],
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "location": "Vad visar att ljus har vågegenskaper?",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "body": "I plan våg i vakuum svänger E och B i fas, vinkelrätt mot varandra och utbredningsriktningen. Huygens princip: varje punkt på vågfronten fungerar som källa till elementarvågor vars omslutande yta bildar nästa vågfront. Ljusstrålar kan överlagras och fortsätta i sina riktningar vid vanliga intensiteter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-em-intensity",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Intensitet från isotrop källa",
+      "keywords": [
+        "intensitet",
+        "från",
+        "isotrop",
+        "källa"
+      ],
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "location": "Ljusintensitet",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "body": "I=P/A, W/m². Isotrop punktkälla: A=4πr², alltså I=P/(4πr²). Dubbelt avstånd ger fyra gånger area och en fjärdedel av intensiteten vid konstant P. Källans egna exempel P=80 W, r=2,0 m: A≈50,3 m², I≈1,6 W/m².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-em-speed",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Våglängd, frekvens och brytningsindex",
+      "keywords": [
+        "våglängd",
+        "frekvens",
+        "och",
+        "brytningsindex"
+      ],
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "location": "Våglängd, frekvens och hastighet",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "body": "c=λf i vakuum, c≈2,998·10⁸ m/s. I medium v=λf och n=c/v. Frekvensen är oförändrad vid stillastående gränsyta; större n ger mindre v och λ. Beräkna f=c/λ efter omvandling av nm till m. Källans synliga intervall cirka 400–750 nm. Numrerade bokexempel importeras inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-em-polarization",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Polarisationsfilter och vågens E-fält",
+      "keywords": [
+        "polarisationsfilter",
+        "och",
+        "vågens",
+        "e-fält"
+      ],
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "location": "Två ytterligare vågegenskaper",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "body": "Filter släpper igenom E-fältets komponent längs transmissionsaxeln. Två ideala filter: relativ intensitet efter andra jämfört med efter första är 100 % vid parallella axlar, 50 % vid 45° och 0 % vid vinkelräta axlar. Detta gäller inte djupseende.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-em-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: elektromagnetiska vågor",
+      "keywords": [
+        "bokarbete",
+        "elektromagnetiska",
+        "vågor"
+      ],
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "location": "Socrative och bokarbete",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "body": "Läs s. 217–222; alla 401–409 på s. 222. Inför nästa gula rutorna 223–229. Socrative enligt källan; inga frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-interference",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Superposition, diffraktion och interferens",
+      "keywords": [
+        "superposition",
+        "diffraktion",
+        "och",
+        "interferens"
+      ],
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "location": "Diffraktion och interferens",
+      "url": "fy2/kapitel-4/interferens-spalt-gitter/",
+      "body": "Diffraktion: våg sprids efter öppning. Interferens: vågor adderas. Lika utslag i fas förstärker, i motfas tar ut varandra. Vägskillnad Δs=s₂−s₁, konstruktivt Δs=kλ för källor i fas. Centralmaximum k=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-grating-proof",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härledning av gitterekvationen",
+      "keywords": [
+        "härledning",
+        "gitterekvationen"
+      ],
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "location": "Youngs dubbelspalt",
+      "url": "fy2/kapitel-4/interferens-spalt-gitter/",
+      "body": "Vinkelrätt infall, spalter med fast fasförhållande, avlägsen skärm. d är avstånd mellan spalters mittpunkter, α_k mäts från centralriktningen. Nästan parallella strålar ger sin α_k≈Δs/d, alltså Δs≈d sin α_k. Maxvillkor Δs=kλ ger d sin α_k=kλ. Samma maxvillkor för intilliggande spalter i gitter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-grating-screen",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Gitterkonstant, vinkel och avstånd på skärm",
+      "keywords": [
+        "gitterkonstant",
+        "vinkel",
+        "och",
+        "avstånd",
+        "skärm"
+      ],
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "location": "Från gitter till skärm",
+      "url": "fy2/kapitel-4/interferens-spalt-gitter/",
+      "body": "d=10⁻³ m/(antal spalter per mm). Först d, sedan sin α_k=kλ/d, α_k=arcsin(kλ/d), slutligen x_k=L tan α_k. x är från centralmaximum, inte mellan två symmetriska maxima (då halveras det uppmätta avståndet). Kräv möjlig ordning kλ≤d; för ändligt skärmavstånd måste vinkeln ligga under 90°. Större λ ger större vinkel vid samma d och k.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-grating-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: interferens i spalt och gitter",
+      "keywords": [
+        "bokarbete",
+        "interferens",
+        "spalt",
+        "och",
+        "gitter"
+      ],
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "blob": "78f54737f758be66180770662c4c24bc95040224",
+      "location": "Mindmap, Socrative och bokarbete",
+      "url": "fy2/kapitel-4/interferens-spalt-gitter/",
+      "body": "Läs s. 223–229; samtliga 410–420. Inför nästa diffraktion s. 230,232–234; inte Doppler s. 231 eller 424–427. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-diffraction-minima",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled mörka minima vid enkelspalt och hårstrå",
+      "keywords": [
+        "härled",
+        "mörka",
+        "minima",
+        "vid",
+        "enkelspalt",
+        "och",
+        "hårstrå"
+      ],
+      "path": "fy2/kapitel-4/diffraktion/index.html",
+      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "location": "Visa härledningen av de mörka minima",
+      "url": "fy2/kapitel-4/diffraktion/",
+      "body": "Dela jämnt belyst spalt i två halvor och para motsvarande punkter. Vägskillnad Δs≈(d/2)sin α₁. Motfas när Δs=λ/2; (d/2)sin α₁=λ/2 ⇒ d sin α₁=λ. För k: dela i 2k lika delar och para intilliggande delar, (d/(2k))sin α_k=λ/2 ⇒ d sin α_k=kλ. k börjar på 1 för mörka minima. Babinet: motsvarande hårstrå ger samma mönster utanför direkta framåtriktningen i idealmodellen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-hair",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Gemensam hårstråmätning och tjocklek",
+      "keywords": [
+        "gemensam",
+        "hårstråmätning",
+        "och",
+        "tjocklek"
+      ],
+      "path": "fy2/kapitel-4/diffraktion/index.html",
+      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "location": "Vilka samband behöver vi?",
+      "url": "fy2/kapitel-4/diffraktion/",
+      "body": "Mät L till skärm och bredd 2y mellan första mörka minima. Halvera bredden: y=bredd/2. tan α=y/L, α=arctan(y/L), d sin α=λ, d=λ/sin α. Samma enhet för y,L; omvandla λ till m, d till μm. Behåll oavrundad vinkel. Tunnare hårstrå eller längre λ ger bredare centralmaximum vid samma L. Läraren hanterar lasern.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-diffraction-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: diffraktion",
+      "keywords": [
+        "bokarbete",
+        "diffraktion"
+      ],
+      "path": "fy2/kapitel-4/diffraktion/index.html",
+      "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+      "location": "Boken och nästa lektion",
+      "url": "fy2/kapitel-4/diffraktion/",
+      "body": "Läs s. 230 och 232–234; inte Doppler s. 231. Uppgifter 421–423 på s. 234; 424–427 ingår inte. Nästa CD-laboration.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-cd-measure",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "CD-laboration: gemensam klassmätning",
+      "keywords": [
+        "cd-laboration",
+        "gemensam",
+        "klassmätning"
+      ],
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "location": "Rikta och märk",
+      "url": "fy2/kapitel-4/cd-laboration/",
+      "body": "Läraren och hela klassen mäter samma uppställning med nära vinkelrätt infall. Markera centralriktning och första ljusmaximum, mät L till vägg och y från mitten. tan α=y/L ⇒ α=arctan(y/L); d sin α=nλ ⇒ d=nλ/sin α. Vid känt d: λ=d sin α/n, n≠0. Använd egna gemensamma mätvärden och kontrollera laser/reflexer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-cd-depth",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "CD:s fördjupning: destruktiv interferens",
+      "keywords": [
+        "fördjupning",
+        "destruktiv",
+        "interferens"
+      ],
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "location": "Hur djupt är fördjupningen?",
+      "url": "fy2/kapitel-4/cd-laboration/",
+      "body": "Källans förenklade modell med samma reflektionsfas vid båda lägena och angiven våglängd: vägskillnad Δs=2h. För första destruktiva läget Δs=λ/2, alltså 2h=λ/2 och h=λ/4. Giltigheten beror på våglängden i materialet; importeras som idealiserad modell, inte verkligt konstruktionsmått.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-cd-length",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Uppskatta CD:ns spårlängd",
+      "keywords": [
+        "uppskatta",
+        "spårlängd"
+      ],
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "location": "Hur långt är spåret?",
+      "url": "fy2/kapitel-4/cd-laboration/",
+      "body": "Konstant spåravstånd d. Inre och yttre inspelad radie r_i respektive r_y. N≈(r_y−r_i)/d, r_medel=(r_i+r_y)/2, s≈N·2πr_medel. Medelvarv per minut N/t; inte konstant varvtal. Sätt in klassens d i samma enhet som radierna.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-cd-report",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Redovisa gemensam CD-laboration",
+      "keywords": [
+        "redovisa",
+        "gemensam",
+        "cd-laboration"
+      ],
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+      "location": "Redovisa laborationen",
+      "url": "fy2/kapitel-4/cd-laboration/",
+      "body": "Rita uppställning med strålar och mått, ange gemensamma mätvärden och egna beräkningsled, enheter och rimlighetskontroll. Jämför med rimligt spåravstånd och diskutera största mätosäkerheten. Inga elevrapporter importeras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-refraction",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Brytningsindex, normal och vinklar",
+      "keywords": [
+        "brytningsindex",
+        "normal",
+        "och",
+        "vinklar"
+      ],
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "location": "Normal och vinklar",
+      "url": "fy2/kapitel-4/brytningslagen/",
+      "body": "Vinklar i (infall) och b (brytning) mäts från normalen. n=c/v. v=λf; frekvensen är konstant vid gränsen, λ=c/(nf). Större n ger mindre v och λ, brytning mot normalen när ljuset går in i optiskt tätare medium. Reflektionsvinkeln är lika med infallsvinkeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-snell-proof",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled brytningslagen med Huygens princip",
+      "keywords": [
+        "härled",
+        "brytningslagen",
+        "med",
+        "huygens",
+        "princip"
+      ],
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "location": "Visa härledningen – varför gäller brytningslagen?",
+      "url": "fy2/kapitel-4/brytningslagen/",
+      "body": "Plan våg vid stillastående plan gränsyta. Samma Δt, gemensam hypotenusa s. sin i=v₁Δt/s, sin b=v₂Δt/s. Dividera: sin i/sin b=v₁/v₂. Med v₁=c/n₁, v₂=c/n₂ fås sin i/sin b=n₂/n₁ ⇒ n₁ sin i=n₂ sin b. Lös b=arcsin(n₁ sin i/n₂) när bryten stråle finns; kontrollera figuren.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-total-reflection",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Totalreflektion och prisma",
+      "keywords": [
+        "totalreflektion",
+        "och",
+        "prisma"
+      ],
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "location": "När ljuset inte lämnar glaset",
+      "url": "fy2/kapitel-4/brytningslagen/",
+      "body": "Vid övergång från optiskt tätare till tunnare medium växer brytningsvinkeln snabbare än infallsvinkeln. Gränsvinkel då b=90°, över den uppstår totalreflektion. Optisk fiber utnyttjar detta. Prisma: olika våglängder bryts olika mycket; violett bryts mer än rött i källans demonstration.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-refraction-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: brytningslagen",
+      "keywords": [
+        "bokarbete",
+        "brytningslagen"
+      ],
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/brytningslagen/",
+      "body": "Läs s. 241–245, uppgifter 438–442 på s. 245. Rita figuren, visa avgörande led. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-optics-review",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Räknestuga: välj modell i vågoptiken",
+      "keywords": [
+        "räknestuga",
+        "välj",
+        "modell",
+        "vågoptiken"
+      ],
+      "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
+      "blob": "3bef026cb7479ac36830ace915fbf8f82815ec64",
+      "location": "Fyra läxor",
+      "url": "fy2/kapitel-4/raknestuga-v7-v8/",
+      "body": "Elektromagnetiska vågor 401–409, s. 217–222; gitter 410–420, s. 223–229; diffraktion 421–423, s. 230,232–234; brytningslagen 438–442, s. 241–245. Doppler s. 231 och 424–427 ingår inte. Rita figur och välj samband beroende på ljust maximum, mörkt minimum eller bruten stråle. Träna i Kunskapsmatrisen enligt lärarens anvisning, utan bedömningsfacit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-blackbody",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Temperaturstrålning och Plancks energikvanta",
+      "keywords": [
+        "temperaturstrålning",
+        "och",
+        "plancks",
+        "energikvanta"
+      ],
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "location": "Plancks energikvanta",
+      "url": "fy2/kapitel-4/temperaturstralning/",
+      "body": "Kroppar över 0 K avger temperaturstrålning. Uppmätta svartkroppskurvor har maximum och avtar mot korta våglängder, till skillnad från klassisk förutsägelse. Planck: energi utbyts i kvanta. E=hf=hc/λ.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-stefan",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Stefan–Boltzmanns lag",
+      "keywords": [
+        "stefan",
+        "boltzmanns",
+        "lag"
+      ],
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "location": "Stefan–Boltzmanns lag",
+      "url": "fy2/kapitel-4/temperaturstralning/",
+      "body": "Emittans M=P/A i W/m², arean under svartkroppens spektralkurva. M=σT⁴, σ=5,67·10⁻⁸ W/(m²K⁴), T i K. M₂/M₁=(T₂/T₁)⁴, dubbelt T ger 16 gånger M.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-wien",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Wiens förskjutningslag",
+      "keywords": [
+        "wiens",
+        "förskjutningslag"
+      ],
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "location": "Wiens förskjutningslag",
+      "url": "fy2/kapitel-4/temperaturstralning/",
+      "body": "λ_max T=2,90·10⁻³ mK ⇒ λ_max=2,90·10⁻³ mK/T. λ_max är kurvans maximum, inte längsta utsända våglängden. Dubbelt T i kelvin ger halva λ_max. Normaliserad webbmodell visar toppläge, inte emittans; använd PhET för area.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-blackbody-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: temperaturstrålning",
+      "keywords": [
+        "bokarbete",
+        "temperaturstrålning"
+      ],
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/temperaturstralning/",
+      "body": "Läs s. 235–240, uppgifter 428–437. Nästa fotoelektrisk effekt s. 252–257. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-threshold",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Utträdesarbete och tröskelfrekvens",
+      "keywords": [
+        "utträdesarbete",
+        "och",
+        "tröskelfrekvens"
+      ],
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "location": "Utträdesarbete",
+      "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
+      "body": "W_u=hf₀. Vid f<f₀ sker ingen emission i idealmodellen oavsett intensitet. Över tröskeln kan ökad intensitet ge fler emitterade elektroner, men höjer inte deras maximala rörelseenergi vid samma f.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-photoenergy",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Fotoelektriska effektens energibalans",
+      "keywords": [
+        "fotoelektriska",
+        "effektens",
+        "energibalans"
+      ],
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "location": "Energins väg",
+      "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
+      "body": "hf=W_u+W_k,max, alltså W_k,max=hf−W_u=h(f−f₀). W_k,max=mv_max²/2. Vid tröskeln är max rörelseenergi noll. Skriv energibalansen först, kontrollera enheter och villkor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-stopping",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bromsspänningens graf",
+      "keywords": [
+        "bromsspänningens",
+        "graf"
+      ],
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "location": "Bromsspänning och graf",
+      "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
+      "body": "eU_stopp=W_k,max=hf−W_u. U_stopp=(h/e)f−W_u/e. Lutning i U(f)-grafen är h/e, för eU(f) är lutningen h. Bytt metall ändrar utträdesarbete och tröskelfrekvens, inte lutning. Fotonens rörelsemängd p=h/λ.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-photo-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: fotoelektrisk effekt",
+      "keywords": [
+        "bokarbete",
+        "fotoelektrisk",
+        "effekt"
+      ],
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
+      "body": "Läs s. 252–257, uppgifter 449–456 på s. 257. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-compton",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Comptonspridning: energi och rörelsemängd",
+      "keywords": [
+        "comptonspridning",
+        "energi",
+        "och",
+        "rörelsemängd"
+      ],
+      "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "location": "Energibalans",
+      "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
+      "body": "Fotonens E=hf=hc/λ, p=h/λ. Vid spridning mot elektron i vila: hf₁=hf₂+W_k,elektron, p⃗₁=p⃗₂+p⃗_e. Fotonen tappar energi, f₂<f₁ och λ₂>λ₁ vid icke-noll energiöverföring. Rörelsemängd bevaras som vektor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-pair",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Parbildning och annihilation",
+      "keywords": [
+        "parbildning",
+        "och",
+        "annihilation"
+      ],
+      "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "location": "Energi blir massa",
+      "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
+      "body": "Nära kärna kan foton bilda elektron och positron; kärnan tar upp rekyl. Minsta sammanlagda viloenergi 2m_ec²≈1,022 MeV. Överskott går till rörelseenergi och rekyl. Vid annihilation av elektron och positron i vila kan två motriktade fotoner bevara både energi och rörelsemängd. En ensam foton skulle inte bevara rörelsemängden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-compton-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: Compton, parbildning och annihilation",
+      "keywords": [
+        "bokarbete",
+        "compton",
+        "parbildning",
+        "och",
+        "annihilation"
+      ],
+      "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+      "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
+      "body": "Läs s. 258–263. Arbeta tillsammans med instuderingsuppgifterna på s. 263 och 457–465 enligt aktuell planering. Figur och bevarandelagar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-xray-spectrum",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Röntgenrör och spektrum",
+      "keywords": [
+        "röntgenrör",
+        "och",
+        "spektrum"
+      ],
+      "path": "fy2/kapitel-4/rontgen/index.html",
+      "blob": "899ed6279b670ca0d692613eed0dadd89c765f0e",
+      "location": "Två slags strålning",
+      "url": "fy2/kapitel-4/rontgen/",
+      "body": "Elektroner accelereras mot metallanod. Bromsstrålning ger kontinuerligt spektrum; karakteristiska linjer uppstår när elektroner fyller luckor i anodmaterialets elektronskal. Gränsvåglängd bestäms av accelerationsspänning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-xray-limit",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Härled kortaste röntgenvåglängd",
+      "keywords": [
+        "härled",
+        "kortaste",
+        "röntgenvåglängd"
+      ],
+      "path": "fy2/kapitel-4/rontgen/index.html",
+      "blob": "899ed6279b670ca0d692613eed0dadd89c765f0e",
+      "location": "Kortaste våglängden",
+      "url": "fy2/kapitel-4/rontgen/",
+      "body": "Gränsfall: hela elektronens rörelseenergi överförs till en foton. W=eU=hc/λ_min ⇒ λ_min=hc/(eU). Dubbel U ger halva λ_min. Källans U=33 kV=33·10³ V: E=eU≈5,29·10⁻¹⁵ J; λ_min≈3,76·10⁻¹¹ m=0,0376 nm.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-xray-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: röntgen",
+      "keywords": [
+        "bokarbete",
+        "röntgen"
+      ],
+      "path": "fy2/kapitel-4/rontgen/index.html",
+      "blob": "899ed6279b670ca0d692613eed0dadd89c765f0e",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/rontgen/",
+      "body": "Läs s. 264–265 och 267–268; inte s. 266. Uppgifter 466,467,469; inte 468,470,471. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-matter-wave",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Elektrondubbelspalt och osäkerhet",
+      "keywords": [
+        "elektrondubbelspalt",
+        "och",
+        "osäkerhet"
+      ],
+      "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+      "blob": "f5d076fb83f37d0c28944d4857774aab20845dcc",
+      "location": "Bred och smal spalt",
+      "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
+      "body": "Enskild elektron registreras som lokal träff; många bygger interferensmönster. Inte uppmätt klassisk bana. Smalare spalt begränsar position i sidled mer och ökar spridningen av rörelsemängdens sidokomponent.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-atom-history",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Atommodellerna Thomson, Rutherford, Bohr",
+      "keywords": [
+        "atommodellerna",
+        "thomson",
+        "rutherford",
+        "bohr"
+      ],
+      "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+      "blob": "f5d076fb83f37d0c28944d4857774aab20845dcc",
+      "location": "Thomson och Rutherford",
+      "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
+      "body": "Thomson: elektroner i utbredd positiv laddning. Rutherford: de flesta alfapartiklar går igenom folie men några sprids kraftigt, stöd för liten koncentrerad positiv kärna. Bohr: diskreta energinivåer, foton vid övergång till lägre nivå.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-debroglie",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "de Broglies våglängd",
+      "keywords": [
+        "broglies",
+        "våglängd"
+      ],
+      "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+      "blob": "f5d076fb83f37d0c28944d4857774aab20845dcc",
+      "location": "Partikeln har våglängd",
+      "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
+      "body": "λ=h/p. I icke-relativistiskt fall p=mv ⇒ λ=h/(mv). p₂=2p₁ ger λ₂=h/(2p₁), λ₂/λ₁=1/2. Elektrondiffraktion gav stöd för materievågor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-matterwave-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: partiklars vågegenskaper",
+      "keywords": [
+        "bokarbete",
+        "partiklars",
+        "vågegenskaper"
+      ],
+      "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+      "blob": "f5d076fb83f37d0c28944d4857774aab20845dcc",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
+      "body": "Läs s. 269–273, uppgifter 472–479. Nästa Bohr s. 274–278 och spektrum 279–285. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-bohr",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bohrs väteatom: diskreta energinivåer",
+      "keywords": [
+        "bohrs",
+        "väteatom",
+        "diskreta",
+        "energinivåer"
+      ],
+      "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+      "blob": "1114077cede716d0ef580dd124264e7683e7a32f",
+      "location": "Diskreta nivåer",
+      "url": "fy2/kapitel-4/atomens-elektronstruktur/",
+      "body": "E_n=−13,6 eV/n² för väte, n=1,2,3,… Högre n ger högre (mindre negativ) energi. Stationära tillåtna banor strålar inte i modellen. Vid emission E_foton=E_före−E_efter>0; absorption tar upp motsvarande energi.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-balmer",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Balmer: från nivåskillnad till våglängd",
+      "keywords": [
+        "balmer",
+        "från",
+        "nivåskillnad",
+        "till",
+        "våglängd"
+      ],
+      "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+      "blob": "1114077cede716d0ef580dd124264e7683e7a32f",
+      "location": "Synlig övergång till",
+      "url": "fy2/kapitel-4/atomens-elektronstruktur/",
+      "body": "Balmer-serien går från högre nivåer till n=2. Källans 3→2: E₃≈−1,51 eV, E₂=−3,40 eV; E_foton=E₃−E₂≈1,89 eV. Omvandla till J: ≈3,03·10⁻¹⁹ J. λ=hc/E≈6,56·10⁻⁷ m=656 nm.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-spectra",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Fyra spektrumtyper",
+      "keywords": [
+        "fyra",
+        "spektrumtyper"
+      ],
+      "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+      "blob": "1114077cede716d0ef580dd124264e7683e7a32f",
+      "location": "Fyra spektrumtyper",
+      "url": "fy2/kapitel-4/atomens-elektronstruktur/",
+      "body": "Kontinuerligt: sammanhängande från varm tät källa. Emission: ljusa atomlinjer. Bandspektrum: grupper av molekyllinjer. Absorption: mörka linjer när gas tar upp vissa våglängder längs siktlinjen; återutsänt ljus kan gå åt annat håll. Samma nivåskillnader styr absorption och emission.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-bohr-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: Bohr och spektrum",
+      "keywords": [
+        "bokarbete",
+        "bohr",
+        "och",
+        "spektrum"
+      ],
+      "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+      "blob": "1114077cede716d0ef580dd124264e7683e7a32f",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/atomens-elektronstruktur/",
+      "body": "Läs s. 274–278 om Bohr och 279–285 om spektrum. Uppgifter 480–487 och 488–492. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-orbital",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Från Bohrbana till orbital",
+      "keywords": [
+        "från",
+        "bohrbana",
+        "till",
+        "orbital"
+      ],
+      "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+      "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
+      "location": "Från bana till orbital",
+      "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
+      "body": "Schrödingers vågmekanik beskriver tillåtna stationära vågtillstånd. En orbital beskriver sannolikhetsfördelning för elektronens läge, inte en klassisk bana.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-quantum-numbers",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Fyra kvanttal och underskal",
+      "keywords": [
+        "fyra",
+        "kvanttal",
+        "och",
+        "underskal"
+      ],
+      "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+      "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
+      "location": "Fyra beskrivningar",
+      "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
+      "body": "n huvudnivå/skal, l underskal, m_l orbitalens magnetiska orientering, m_s spinn. n,l,m_l anger orbital. l heltal 0 till n−1; l=0 s, l=1 p, l=2 d. n=1:1s; n=2:2s,2p; n=3:3s,3p,3d. m_s=±1/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-pauli",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Pauliprincipen och två elektroner i orbital",
+      "keywords": [
+        "pauliprincipen",
+        "och",
+        "två",
+        "elektroner",
+        "orbital"
+      ],
+      "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+      "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
+      "location": "Två i samma orbital",
+      "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
+      "body": "Två elektroner i samma atom får inte ha samma fyra kvanttal. Om n,l,m_l är lika måste m_s skilja sig; bara två möjliga spinnvärden, därför högst två elektroner per orbital.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-quantum-book",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Bokarbete: kvanttal och Pauliprincipen",
+      "keywords": [
+        "bokarbete",
+        "kvanttal",
+        "och",
+        "pauliprincipen"
+      ],
+      "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+      "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
+      "location": "Bokarbete och läxa",
+      "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
+      "body": "Läs s. 280–282 och arbeta med uppgifterna om kvanttal och Pauli på s. 285 enligt lärarens anvisning. Inget exakt uppgiftsnummer anges här. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-astro-topics",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Astronomigrupparbete: sju valbara områden",
+      "keywords": [
+        "astronomigrupparbete",
+        "sju",
+        "valbara",
+        "områden"
+      ],
+      "path": "fy2/kapitel-5/grupparbete/index.html",
+      "blob": "df407e3e197aa22be1cad86dfe93be9ac6608a3c",
+      "location": "Sju möjliga uppdrag",
+      "url": "fy2/kapitel-5/grupparbete/",
+      "body": "Avstånd s.298–300; ljusstyrka 297–305; spektralanalys 306–308; HR-diagram 308–311; exoplaneter 312–318 (beboelig zon, metallicitet, doppler); stjärnors utveckling 319–333; universums utvidgning 334–349. Läraren bekräftar sidintervallen. Elever läser in själva; områdena är valfrågor, inte färdig ämnesgenomgång.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy2-astro-work",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Poster och tvärgruppsredovisning",
+      "keywords": [
+        "poster",
+        "och",
+        "tvärgruppsredovisning"
+      ],
+      "path": "fy2/kapitel-5/grupparbete/index.html",
+      "blob": "df407e3e197aa22be1cad86dfe93be9ac6608a3c",
+      "location": "Poster och tvärgrupper",
+      "url": "fy2/kapitel-5/grupparbete/",
+      "body": "Gruppen läser, väljer central idé och förklarande figur, kontrollerar symboler, axlar, enheter och källor. Kort poster med egen förklaring. Vid tvärgrupper stannar några och berättar medan övriga besöker; byt roller så alla förklarar och ställer frågor. Ingen gemensam PowerPoint. Inga elevredovisningar eller bedömningsfacit importeras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -12389,6 +14162,910 @@
             ],
             "status": "method-support"
           }
+        ]
+      }
+    ]
+  },
+  "fy2Backfill": {
+    "scope": "Samtliga 26 tidigare otäckta registrerade Fy2-adresser. Valda källförankrade metodkort, ej fullständig bildkarta eller originalgranskning. Två tidigare pilotlektioner kvarstår oförändrade.",
+    "lessons": [
+      {
+        "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+        "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+        "locations": [
+          {
+            "title": "Demo – när kulan lämnar banan",
+            "cardIds": [
+              "fy2-release"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Nisse på karusellen",
+            "cardIds": [
+              "fy2-nisse"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Plan väg, krön och svacka",
+            "cardIds": [
+              "fy2-road"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kloss på roterande skiva",
+            "cardIds": [
+              "fy2-friction"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta vidare i boken",
+            "cardIds": [
+              "fy2-circle-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/elektriska-falt/index.html",
+        "blob": "b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c",
+        "locations": [
+          {
+            "title": "Fältet bestämmer kraften",
+            "cardIds": [
+              "fy2-eforce"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från elektriskt arbete till fart",
+            "cardIds": [
+              "fy2-eenergy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur långt böjs elektronen av?",
+            "cardIds": [
+              "fy2-edeflect"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför blir banan böjd?",
+            "cardIds": [
+              "fy2-eproportion"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Pröva själv · boken och Socrative",
+            "cardIds": [
+              "fy2-efield-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/magnetism/index.html",
+        "blob": "624125d33b3539611ccfe02ed7767448a241129c",
+        "locations": [
+          {
+            "title": "Samma magnet · olika material",
+            "cardIds": [
+              "fy2-materials"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Domäner förklarar järnets respons",
+            "cardIds": [
+              "fy2-domains"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flöde och flödestäthet",
+            "cardIds": [
+              "fy2-flux"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna flödestätheten",
+            "cardIds": [
+              "fy2-fluxcalc"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "fy2-mag-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/strom-ger-magnetfalt/content.js",
+        "blob": "97c160bb690e697df7e6a3901845ecdc5cdbdec9",
+        "locations": [
+          {
+            "title": "Högerhandsregeln · modellera",
+            "cardIds": [
+              "fy2-wire-hand"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samla sambanden · beräkna B",
+            "cardIds": [
+              "fy2-wire-law"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkneexempel · tänk vid varje steg",
+            "cardIds": [
+              "fy2-wire-calc"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/spolar-och-solenoider/content.js",
+        "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
+        "locations": [
+          {
+            "title": "Fingrarna följer strömmen",
+            "cardIds": [
+              "fy2-coil-hand"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Permeabilitet och magnetfält",
+            "cardIds": [
+              "fy2-permeability"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Platt spole eller lång solenoid?",
+            "cardIds": [
+              "fy2-coil-model"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tillämpa och följ upp",
+            "cardIds": [
+              "fy2-coil-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+        "blob": "7a68b6a5bcb0011617848a7b9f2b436a36fdefed",
+        "locations": [
+          {
+            "title": "Tre riktningar",
+            "cardIds": [
+              "fy2-lorentz-hand"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur stor är kraften?",
+            "cardIds": [
+              "fy2-lorentz-size"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Härled banradien",
+            "cardIds": [
+              "fy2-radius"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kraft på en ledare",
+            "cardIds": [
+              "fy2-wireforce"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och utcheckning",
+            "cardIds": [
+              "fy2-particle-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+        "blob": "43242610abb7e0dcb03908e21c927d2f82c5e32e",
+        "locations": [
+          {
+            "title": "Två vinklar i två plan",
+            "cardIds": [
+              "fy2-earth"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fältets komponenter",
+            "cardIds": [
+              "fy2-earth-component"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre steg till avvikelsen",
+            "cardIds": [
+              "fy2-compass"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från komponent till hela fältet",
+            "cardIds": [
+              "fy2-earth-inverse"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta med boken och avsluta",
+            "cardIds": [
+              "fy2-earth-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/induktion/index.html",
+        "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+        "locations": [
+          {
+            "title": "Laddningsseparationen når jämvikt",
+            "cardIds": [
+              "fy2-motional"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Magnetiskt flöde genom en yta",
+            "cardIds": [
+              "fy2-faraday"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lenz lag och energin",
+            "cardIds": [
+              "fy2-lenz"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "På en böjd graf – tangenten",
+            "cardIds": [
+              "fy2-indgraph"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa vad du kan – nästa demo",
+            "cardIds": [
+              "fy2-indbook"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+        "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+        "locations": [
+          {
+            "title": "Spolens vinkel och flöde",
+            "cardIds": [
+              "fy2-generator"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sinuskurvans storheter",
+            "cardIds": [
+              "fy2-ac"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fysiken bakom effektivvärdet",
+            "cardIds": [
+              "fy2-rms"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "fy2-acbook"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+        "blob": "65a78b67b91b79940e98c64551ae2dd97af6b236",
+        "locations": [
+          {
+            "title": "Demopass – arbetssätt",
+            "cardIds": [
+              "fy2-demo-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ledare och folie",
+            "cardIds": [
+              "fy2-demo-force"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ring och ledande rör",
+            "cardIds": [
+              "fy2-demo-lenz"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/raknestuga/index.html",
+        "blob": "c2659763bdcc4f21f3bef13e7366b551edb8698d",
+        "locations": [
+          {
+            "title": "Arbetstid i boken",
+            "cardIds": [
+              "fy2-review-work"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+        "blob": "e069395c01a25efc781d9588a36113055f90d389",
+        "locations": [
+          {
+            "title": "Sammanhängande bokarbete",
+            "cardIds": [
+              "fy2-review-magnetic"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+        "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+        "locations": [
+          {
+            "title": "Vad visar att ljus har vågegenskaper?",
+            "cardIds": [
+              "fy2-em-wave"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ljusintensitet",
+            "cardIds": [
+              "fy2-em-intensity"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Våglängd, frekvens och hastighet",
+            "cardIds": [
+              "fy2-em-speed"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två ytterligare vågegenskaper",
+            "cardIds": [
+              "fy2-em-polarization"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative och bokarbete",
+            "cardIds": [
+              "fy2-em-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+        "blob": "78f54737f758be66180770662c4c24bc95040224",
+        "locations": [
+          {
+            "title": "Diffraktion och interferens",
+            "cardIds": [
+              "fy2-interference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Youngs dubbelspalt",
+            "cardIds": [
+              "fy2-grating-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från gitter till skärm",
+            "cardIds": [
+              "fy2-grating-screen"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mindmap, Socrative och bokarbete",
+            "cardIds": [
+              "fy2-grating-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/diffraktion/index.html",
+        "blob": "c843f1e88f339696ee711076a3a51205a7072c3c",
+        "locations": [
+          {
+            "title": "Visa härledningen av de mörka minima",
+            "cardIds": [
+              "fy2-diffraction-minima"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilka samband behöver vi?",
+            "cardIds": [
+              "fy2-hair"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Boken och nästa lektion",
+            "cardIds": [
+              "fy2-diffraction-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/cd-laboration/index.html",
+        "blob": "14a12303612adc1a20e771b876fdfc8211c3abf3",
+        "locations": [
+          {
+            "title": "Rikta och märk",
+            "cardIds": [
+              "fy2-cd-measure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur djupt är fördjupningen?",
+            "cardIds": [
+              "fy2-cd-depth"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur långt är spåret?",
+            "cardIds": [
+              "fy2-cd-length"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Redovisa laborationen",
+            "cardIds": [
+              "fy2-cd-report"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/brytningslagen/index.html",
+        "blob": "05f3113c5da9f38f9983170993a1100ce350d0d4",
+        "locations": [
+          {
+            "title": "Normal och vinklar",
+            "cardIds": [
+              "fy2-refraction"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa härledningen – varför gäller brytningslagen?",
+            "cardIds": [
+              "fy2-snell-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När ljuset inte lämnar glaset",
+            "cardIds": [
+              "fy2-total-reflection"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-refraction-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
+        "blob": "3bef026cb7479ac36830ace915fbf8f82815ec64",
+        "locations": [
+          {
+            "title": "Fyra läxor",
+            "cardIds": [
+              "fy2-optics-review"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/temperaturstralning/index.html",
+        "blob": "723596fd9e406a82f33e933bc2c7383088e1fadc",
+        "locations": [
+          {
+            "title": "Plancks energikvanta",
+            "cardIds": [
+              "fy2-blackbody"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Stefan–Boltzmanns lag",
+            "cardIds": [
+              "fy2-stefan"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Wiens förskjutningslag",
+            "cardIds": [
+              "fy2-wien"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-blackbody-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+        "blob": "cdd991470c7c5602126ee31f2c21d798f3dc5b1c",
+        "locations": [
+          {
+            "title": "Utträdesarbete",
+            "cardIds": [
+              "fy2-threshold"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Energins väg",
+            "cardIds": [
+              "fy2-photoenergy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bromsspänning och graf",
+            "cardIds": [
+              "fy2-stopping"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-photo-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+        "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
+        "locations": [
+          {
+            "title": "Energibalans",
+            "cardIds": [
+              "fy2-compton"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Energi blir massa",
+            "cardIds": [
+              "fy2-pair"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-compton-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/rontgen/index.html",
+        "blob": "899ed6279b670ca0d692613eed0dadd89c765f0e",
+        "locations": [
+          {
+            "title": "Två slags strålning",
+            "cardIds": [
+              "fy2-xray-spectrum"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kortaste våglängden",
+            "cardIds": [
+              "fy2-xray-limit"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-xray-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+        "blob": "f5d076fb83f37d0c28944d4857774aab20845dcc",
+        "locations": [
+          {
+            "title": "Bred och smal spalt",
+            "cardIds": [
+              "fy2-matter-wave"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Thomson och Rutherford",
+            "cardIds": [
+              "fy2-atom-history"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Partikeln har våglängd",
+            "cardIds": [
+              "fy2-debroglie"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-matterwave-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+        "blob": "1114077cede716d0ef580dd124264e7683e7a32f",
+        "locations": [
+          {
+            "title": "Diskreta nivåer",
+            "cardIds": [
+              "fy2-bohr"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Synlig övergång till",
+            "cardIds": [
+              "fy2-balmer"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fyra spektrumtyper",
+            "cardIds": [
+              "fy2-spectra"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-bohr-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+        "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
+        "locations": [
+          {
+            "title": "Från bana till orbital",
+            "cardIds": [
+              "fy2-orbital"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fyra beskrivningar",
+            "cardIds": [
+              "fy2-quantum-numbers"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två i samma orbital",
+            "cardIds": [
+              "fy2-pauli"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete och läxa",
+            "cardIds": [
+              "fy2-quantum-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "fy2/kapitel-5/grupparbete/index.html",
+        "blob": "df407e3e197aa22be1cad86dfe93be9ac6608a3c",
+        "locations": [
+          {
+            "title": "Sju möjliga uppdrag",
+            "cardIds": [
+              "fy2-astro-topics"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Poster och tvärgrupper",
+            "cardIds": [
+              "fy2-astro-work"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
         ]
       }
     ]

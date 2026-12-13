@@ -114,3 +114,12 @@ for(const ch of [8,9]){
   if(ch===8){const data=JSON.parse(raw.match(/<script[^>]*id="lesson-data"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.deepEqual(l.locations.map(m=>m.title),data.pages.map(page=>page.title),"Electric lesson page map stale "+l.path);}
  }
 }
+
+
+if(knowledge.fy2Backfill){
+ for(const l of knowledge.fy2Backfill.lessons){
+  const bytes=fs.readFileSync(l.path),raw=bytes.toString("utf8");assert.equal(crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),l.blob);
+  for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing Fy2 location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Fy2 card "+id);}
+ }
+ assert.ok(current.lessons.filter(l=>l.course==="Fy2").every(l=>knowledge.cards.some(c=>c.course==="Fy2"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))),"Missing registered Fy2 lesson");
+}

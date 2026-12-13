@@ -111,3 +111,13 @@ near(1.007276+1.008665-(2.014102-.00054858),.00238758);assert.equal((.00238758*9
 near(2400*.5**(18/6),300);near(10000*.5**2,2500);
 assert.ok(cat.lessons.filter(l=>l.course==="Fy1").every(l=>k.cards.some(c=>c.course==="Fy1"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
 console.log("PASS chapter 8–9 source maps and full registered Fy1 lesson coverage");
+
+
+assert.equal(k.fy2Backfill.lessons.length,26);
+for(const [q,id] of [["kloss roterande skiva","fy2-friction"],["avböjning elektriskt fält sex steg","fy2-edeflect"],["magnetkraftens tre riktningar","fy2-lorentz-hand"],["härled rörelseinduktion i en stav","fy2-motional"],["härled effektivvärdet för sinus","fy2-rms"],["härledning av gitterekvationen","fy2-grating-proof"],["härled mörka minima","fy2-diffraction-minima"],["härled brytningslagen Huygens","fy2-snell-proof"],["bromsspänningens graf","fy2-stopping"],["balmer nivåskillnad våglängd","fy2-balmer"],["fyra kvanttal underskal","fy2-quantum-numbers"]]){const hits=searchLibrary(cat,k,q,"Fy2",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.ok(cat.lessons.filter(l=>l.course==="Fy2").every(l=>k.cards.some(c=>c.course==="Fy2"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+near(4*Math.PI*1e-7*6/(2*Math.PI*.04),30e-6);near(.4*.2*3,.24);near(.25*3*.08,.06);near(.00096/.0024,.4);
+assert.equal((230*Math.sqrt(2)).toFixed(0),"325");near(1/50,.02);
+assert.equal((6.626e-34*2.998e8/(1.602e-19*33000)*1e9).toFixed(4),"0.0376");
+assert.equal((42*Math.cos(73*Math.PI/180)).toFixed(1),"12.3");
+console.log("PASS Fy2 selected method sources, full registered address coverage, search and numerical examples");
