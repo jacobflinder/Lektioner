@@ -201,3 +201,23 @@ Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska n
 - Kunskapscommit `bb7d0cbe5d2dee1160f7a6d8a733e8f895c15a35`, regression `aae286e01b5297f60562f3c84d37fbbb67f67743`, gemensam fellogg `adb4dafc5647a313acf45f17e33448eac82880a7` (JAFLA-FY2-001-001–002, JAFLA-FY2-002-001).
 - Fördjupningsrunda: Fy2 3/28, Fy1 59/59, Ma4 49/49; totalt 111/218 (50,9 %). Samtliga 218 adresser har tidigare kort; 1132 kort totalt, varav 98 i Fy2. Nästa: Fy2 kapitel 3, elektromagnetism, därefter kapitel 4–5. Fortsätt i PR #551. Kontrollera aktuell head, CI, fellogg och samordning innan skrivning.
 - Originalfilmer/PDF, aktuell bok, faktiskt renderade figurer och ljudmodell samt lärarattest återstår. Inga ordinarie webblektioner eller godkännanden ändrade, ingen elevlansering.
+
+
+### Fy2 – fördjupningsrunda mot samtliga registrerade webblektioner genomförd (2026-12-13)
+
+| Kapitel | Webblektioner i rundan | Befintliga kort | Fördjupade kort |
+| --- | ---: | ---: | ---: |
+| 1. Cirkulär centralrörelse | 2/2 | 6 | 5 |
+| 2. Stående vågor och klang | 1/1 | 2 | 2 |
+| 3. Elektromagnetism | 11/11 | 41 | 35 |
+| 4. Vågor och modern fysik | 13/13 | 47 | 36 |
+| 5. Grupparbete | 1/1 | 2 | 2 |
+| **Totalt** | **28/28** | **98** | **80** |
+
+- Återstående 25 registrerade adresser i kapitel 3–5: kompletteringar till 73 befintliga kort. Kapitel 1–2:s tidigare sju fördjupade kort bevarade. Totalt 18 övriga kort, främst bokhänvisningar, har inte ändrats. Inga nya parallella lektioner. Detta är en genomgång mot de registrerade webbkällorna, inte en attest av alla original-PDF:er, filmer, bokuppgifter eller renderade modeller.
+- Elektromagnetism: lärarens riktningsmetod, fullständiga exempel för elektriskt fält, magnetiskt flöde, solenoid, proton, ledare, kompass, induktion, generator och effektivvärde; jämförelsemodeller och återkopplingsordning.
+- Vågor och modern fysik: gitter-/diffraktionshärledningar, gemensam CD-mätning och modellvillkor, brytningslagen och gränsvinkeln, temperaturstrålning, fotoeffekt, bevarandelagar, röntgen, materievåg, Balmer, spektrum och kvanttal. Grupparbetet förblir egen inläsning, inte färdig redovisning.
+- Källbundna MathML-uttag från utvalda undervisningsblock: 219 fragment före deduplicering i kapitel 3–5, kompletterade med fullständiga textkedjor där säkert MathML-uttag inte har genomförts. Individuella kontrollsvar, Socrative-, numrerade bok-/bedömningsfacit och elevrapporter utelämnade. Självständigt platt-spole-exempel avgränsat till symboliskt stöd efter efterkontroll.
+- Kunskapscommit `4855a072fa4d803706da4d1e6992bc8d1ee5bbe9`; MathML `29404db91ceb6f0d919e0d84db35578e002c31a9`, `1bb4b4ef3fcdcec8e20e7fcd7a6d33a0e3b6d503`, `66e536826b7c80420a44eaffc88779d768549afa`; avgränsning och historiska anknytningar `f5367fe58357ff72591193e485b276fa19f0cdbf`. Regressioner `566c77aada784ba3438fde6b9ffd1d88e6d2a221` och `10dd0473fbb33f8ef56fe904d309343e7e68bcbc`; 25 felloggsposter `ea7054ead2106d91e2a4a0f2565155e2ac9cd07f`. Båda CI-jobben bekräftat gröna på `566c77aada784ba3438fde6b9ffd1d88e6d2a221`; den senare revisionens tester kontrolleras separat.
+- Öppna källgrindar: FY2-003-001 (elektronhandregel i induktion/räknestuga), FY2-004-001 (färgbeteckning vid interferens), FY2-004-002 (spårdjupets modellvillkor). Inga av dessa döljs eller betraktas som rättade elevlektioner. Original-, bok-, faktisk renderingskontroll och versionsbunden lärarattest kvarstår. Ingen elevlansering och ingen AI-anslutning ändrad.
+- Fördjupningsrunda: Fy1 59/59, Fy2 28/28, Ma4 49/49; totalt 136/218 (62,4 %). Adresstäckning alltjämt 218/218 och 1132 kort. Nästa kurs i arbetskön: Ma3c, därefter Ma5. Fortsätt i PR #551, läs aktuell head och samordna före skrivning. Ingen automatisk ämnesattest eller merge enbart på gröna tester.
