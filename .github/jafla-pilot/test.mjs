@@ -11,3 +11,37 @@ test("budget: beständig reservation, dagsgräns, refundering, lås och omstart"
 test("budget: osäker usage återbetalas inte, månadsgräns",()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),"jafla-cap-"));const b=createBudget({file:path.join(dir,"b.json"),monthlyMicros:50,dailyCalls:20,contextTokens:20,outputTokens:10,inputRateMicrosPerMillion:1000000,outputRateMicrosPerMillion:1000000});try{const t=b.reserve();b.settle(t,{input_tokens:999,output_tokens:1});assert.equal(b.snapshot().spent,30);assert.throws(()=>b.reserve(),e=>e.status===429);}finally{b.close();fs.rmSync(dir,{recursive:true,force:true});}});
 test("Responses-transport: fast endpoint, ingen lagring/verktyg, syntetisk transport",async()=>{const invoke=createProvider({key:"fake",model:"synthetic-test",outputTokens:120,instructions:"Lärarpilot",fetcher:async(url,options)=>{assert.equal(url,"https://api.openai.com/v1/responses");assert.equal(options.redirect,"error");const body=JSON.parse(options.body);assert.equal(body.store,false);assert.equal(body.max_output_tokens,120);assert.ok(!body.tools);assert.equal(body.input[0].role,"user");return {ok:true,json:async()=>({status:"completed",output:[{type:"message",role:"assistant",content:[{type:"output_text",text:"Syntetiskt svar"}]}],usage:{input_tokens:10,output_tokens:5}})};}});assert.equal((await invoke({course:"Ma5",question:"Test",sources:[]})).text,"Syntetiskt svar");});
 test("provider-fel returnerar inte nyckel eller rått fel",async()=>{const invoke=createProvider({key:"synthetic-secret",model:"synthetic-test",outputTokens:120,instructions:"Test",fetcher:async()=>{throw Error("synthetic-secret");}});await assert.rejects(invoke({course:"Ma5",question:"Test",sources:[]}),e=>e.status===502&&!e.message.includes("synthetic-secret"));});
+
+import {localCheck,validateCheck} from "./sympy.mjs";
+const mathCase=(course,kind,values)=>({course,kind,values,synthetic:true});
+test("SymPy tillåter endast fördefinierade kontrollfält och kurs",()=>{
+ for(const bad of [
+  mathCase("Ma5","__proto__",{}),mathCase("Ma4","choose",{n:"10",k:"3"}),
+  mathCase("Ma5","choose",{n:"10",k:"3",code:"print(1)"}),
+  {...mathCase("Ma5","choose",{n:"10",k:"3"}),synthetic:false},
+  {...mathCase("Ma5","choose",{n:"10",k:"3"}),python:"evil"}
+ ])assert.throws(()=>validateCheck(bad));
+});
+test("sju verkliga lokala SymPy-kontroller, utan AI",async()=>{
+ const cases=[
+  [mathCase("Ma3c","primitive",{f:"x^2",F:"x^3/3+C"}),"x**2"],
+  [mathCase("Ma3c","integral",{f:"6+2*t",a:"0",b:"3"}),"27"],
+  [mathCase("Ma4","complex",{a:"3",b:"4"}),"5"],
+  [mathCase("Ma5","ode",{a:"-2",y:"5*exp(2*x)",initial:"5"}),"0"],
+  [mathCase("Fy1","force",{push:"10",friction:"4",mass:"2"}),"3"],
+  [mathCase("Fy2","circle",{v:"6",r:"3"}),"12"],
+  [mathCase("Ma5","choose",{n:"10",k:"3"}),"120"]
+ ];
+ for(const [job,expected] of cases){
+  const r=await localCheck(job);assert.equal(r.primary,expected,job.kind);assert.equal(r.status,"local-check");assert.ok(r.rows.length&&r.rows.every(row=>typeof row.mathml==="string"));
+ }
+});
+test("SymPy avvisar kod och ogiltiga fysikvillkor, rapporterar aldrig verifiering vid fel",async()=>{
+ for(const job of [
+  mathCase("Ma5","choose",{n:"__import__('os')",k:"3"}),
+  mathCase("Fy1","force",{push:"10",friction:"4",mass:"0"}),
+  mathCase("Fy2","circle",{v:"6",r:"0"}),
+  mathCase("Ma3c","integral",{f:"1/t",a:"-1",b:"1"})
+ ])await assert.rejects(localCheck(job),e=>e.status===422);
+ await assert.rejects(localCheck(mathCase("Ma5","choose",{n:"10",k:"3"}),{timeout:1}),e=>e.status===502);
+});
