@@ -2,3 +2,5 @@
 #math-fields{display:grid;gap:8px}.math-row{border:1px solid #888;border-radius:8px;padding:12px;margin:10px 0;overflow:auto}.math-row p{margin:0 0 8px}math{font-size:1.2rem}
 
 #photo-canvas{display:block;max-width:100%;height:auto;border:1px solid #888;border-radius:8px}button.secondary{color:inherit;background:transparent;border:1px solid #888}
+
+.answer-block{margin:12px 0;overflow:auto}.answer-notice{font-size:.85rem;font-weight:600;opacity:.8}
