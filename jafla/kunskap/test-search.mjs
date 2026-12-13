@@ -233,3 +233,10 @@ for(const [a,b] of [[2,2],[-2,-2]]){near(a*a-b*b,0);near(2*a*b,8);}
 const quadraticMap=k.ma4Chapter4Backfill.lessons.find(l=>l.path.endsWith("/andragradsekvationer/index.html"));
 for(const slide of [5,6])assert.ok(quadraticMap.exclusions.some(e=>e.slide===slide&&e.reason.includes("ma4-komplex-andragradsekvationer-7")));
 console.log("PASS Ma4 quadratic roots: complete calculations and proof regression");
+
+
+// Regression of JAFLA-MA4-004-006: both guided factor/remainder cases.
+for(const needle of ["f(1)=1³−2·1²−5·1+6=0","f(2)=2³−2·2²−5·2+6=8−8−10+6=−4","x−2 är inte en faktor"])assert.ok(findCard("ma4-komplex-faktorsatsen-3").body.includes(needle),needle);
+near(1**3-2*1**2-5*1+6,0);
+near(2**3-2*2**2-5*2+6,-4);
+console.log("PASS Ma4 remainder and factor theorem: both source examples");
