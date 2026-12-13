@@ -50,3 +50,5 @@ JAFLA_BENCHMARK_PANEL=1 JAFLA_BENCHMARK_START_PAUSED=1 node .github/jafla-server
 - Livevärden: aktivt/valt tak, väntande jobb, konfigurerat modell-ID, OS-rapporterad total/ledig RAM, Jaflas process-RSS och processens drifttid. Inte mätning av AI-motorns minne, GPU, temperatur, minnestryck eller anslutning. Manuell uppdatering.
 - Driftlägesändring via autentiserad lokal POST med exakt Origin, CSRF-token, tillåtna värden och storleksgräns. Ingen tunnel. Inga riktiga elevuppgifter.
 - Kön är inte beständig vid krasch/omstart; aggregerad statistik är beständig. Ingen automatisk uppstart, GPU-/minnestryckstyrning, modellavlastning, verklig elevserver eller skarp drift ännu.
+
+Kör endast en benchmarkprocess i taget. Kögränserna gäller per process och är ännu inte gemensamma för flera processer. Syntetisk testpaus är inte ett produktionsläge med beständiga väntande elevfrågor. Inget automatiskt återställande av gamla frågor efter krasch. För framtida drift ska en ensam serverprocess med operatörskontroll vara den enda vägen till modellmotorn.
