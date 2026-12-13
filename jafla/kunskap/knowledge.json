@@ -3793,7 +3793,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "Kraft och förflyttning",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "När kraftkomposanten längs förflyttningen är konstant gäller W = Fₛ Δs. 1 Nm = 1 J. Om förflyttningen är noll blir arbetet noll. Vid bärkraft vinkelrät mot horisontell förflyttning är komposanten längs förflyttningen noll; vid lyft är kraft och förflyttning uppåtriktade.",
+      "body": "När kraftkomposanten längs förflyttningen är konstant gäller W = Fₛ Δs. 1 Nm = 1 J. Om förflyttningen är noll blir arbetet noll. Vid bärkraft vinkelrät mot horisontell förflyttning är komposanten längs förflyttningen noll; vid lyft är kraft och förflyttning uppåtriktade. Låt eleven först följa förflyttningens pil, därefter projicera kraften längs den. I väskfiguren: stilla ger ingen förflyttning, horisontell bärning ger vinkelrät kraft och lyft ger parallell kraft. Fråga efter vilken kraft arbetet gäller, inte bara om personen blir trött.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3812,7 +3812,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "En pulka dras med snett snöre",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "Rita kraftens komposant längs marken först. Genomarbetat källexempel: Fₛ = F cos α = 30 N · cos 30° ≈ 26 N. Därefter W = Fₛ Δs = 30 N · cos 30° · 5,0 m ≈ 130 Nm. Behåll det oavrundade uttrycket i sista beräkningen.",
+      "body": "Rita kraftens komposant längs marken först. Genomarbetat källexempel: Fₛ = F cos α = 30 N · cos 30° ≈ 26 N. Därefter W = Fₛ Δs = 30 N · cos 30° · 5,0 m ≈ 130 Nm. Behåll det oavrundade uttrycket i sista beräkningen. Beräkna komposanten innan arbetet: Fₛ=F cos α. Vid ändring av vinkeln med samma kraft och sträcka ändras just komposanten. Be eleven visa den närliggande kateten innan cosinus används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3831,7 +3831,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "När kraften förändras längs vägen",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "Arean under F–s-grafen ger arbetet. För fjädern används Hookes lag för slutkraften. Vid linjärt växande kraft från noll är medelkraften hälften av slutkraften och arbetet medelkraft gånger förlängning, alternativt triangelns area. Det numrerade bokexemplet återges inte med värden eller facit.",
+      "body": "Arean under F–s-grafen ger arbetet. För fjädern används Hookes lag för slutkraften. Vid linjärt växande kraft från noll är medelkraften hälften av slutkraften och arbetet medelkraft gånger förlängning, alternativt triangelns area. Det numrerade bokexemplet återges inte med värden eller facit. Vid fjäderns linjära graf: F_slut=kΔl, F_medel=(0+F_slut)/2, W=F_medel·Δl. Samma uttryck fås som (bas·höjd)/2. Jämför med rektangeln för konstant kraft lika med slutkraften. Ge inte bokexempel 5.3:s numeriska facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3850,7 +3850,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "Lyft väskan och välj nollnivå",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "Vid ett långsamt lyft är lyftkraften ungefär mg. Eₚ = mgh. W = mgΔh = mg(h₂ − h₁) = mgh₂ − mgh₁ = ΔEₚ. Under den valda nollnivån är h negativ. Flyttas nollnivån ändras båda lägesenergierna med samma belopp, så skillnaden och arbetet är desamma.",
+      "body": "Vid ett långsamt lyft är lyftkraften ungefär mg. Eₚ = mgh. W = mgΔh = mg(h₂ − h₁) = mgh₂ − mgh₁ = ΔEₚ. Under den valda nollnivån är h negativ. Flyttas nollnivån ändras båda lägesenergierna med samma belopp, så skillnaden och arbetet är desamma. Markera båda höjderna från samma nollnivå. Låt eleven flytta nollnivån i tanken och förklara varför Δh förblir densamma. Skilj lyftkraftens arbete från tyngdkraftens arbete.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3869,7 +3869,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "Fjädern kan göra arbete på vagnen",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "Arbetet vid kompressionen ökar fjäderns lagrade energi. Fjädern överför sedan energi till vagnen genom arbete. När vagnen bromsas kan rörelseenergi bland annat omvandlas till termisk energi. Rita energikedja och markera systemgränsen. I ett isolerat system är totala energin konstant även när den byter form.",
+      "body": "Arbetet vid kompressionen ökar fjäderns lagrade energi. Fjädern överför sedan energi till vagnen genom arbete. När vagnen bromsas kan rörelseenergi bland annat omvandlas till termisk energi. Rita energikedja och markera systemgränsen. I ett isolerat system är totala energin konstant även när den byter form. Följ originalets fjäder–vagn-demo före, under och efter rörelsen. Be eleven rita energikedjan och avgöra om fjädern och vagnen ingår i samma system. Jämför cykelpump och bilmotor som andra energiöverföringar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3888,7 +3888,7 @@
       "blob": "27b700e579a9fd3e4bf9ff407c9af44c331c9e47",
       "location": "Samma höjd på två sätt",
       "url": "fy1/kapitel-5/arbete-och-energi/",
-      "body": "Anta oförändrad fart och försumbar friktion. Två ramper till samma höjd ger samma ΔEₚ = mgΔh. Den längre rampen kräver mindre kraft under längre sträcka. Det som vinns i kraft förloras i väg. Med friktion kan en längre ramp kräva mer tillförd energi.",
+      "body": "Anta oförändrad fart och försumbar friktion. Två ramper till samma höjd ger samma ΔEₚ = mgΔh. Den längre rampen kräver mindre kraft under längre sträcka. Det som vinns i kraft förloras i väg. Med friktion kan en längre ramp kräva mer tillförd energi. Förutsäg kraftbehovet innan ramperna jämförs. Fråga varför mindre kraft inte automatiskt betyder mindre arbete. Det är höjdskillnaden, inte rampens längd, som bestämmer förändringen i lägesenergi.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3926,7 +3926,7 @@
       "blob": "98590b3baf562bd988cebc62e9ebc32c493f370c",
       "location": "Härled rörelseenergin",
       "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
-      "body": "Arbete överför energi. Utgå från vila med konstant resulterande kraft längs förflyttningen. W = FₛΔs, Fₛ = ma, Δs = v₀t + at²/2, v = v₀ + at. v₀ = 0 ger Δs = at²/2 och v = at. W = FₛΔs = ma · at²/2 = ma²t²/2 = m(at)²/2 = mv²/2. Från vila är Eₖ lika med nettokraftens arbete: Eₖ = mv²/2. Enhet J.",
+      "body": "Arbete överför energi. Utgå från vila med konstant resulterande kraft längs förflyttningen. W = FₛΔs, Fₛ = ma, Δs = v₀t + at²/2, v = v₀ + at. v₀ = 0 ger Δs = at²/2 och v = at. W = FₛΔs = ma · at²/2 = ma²t²/2 = m(at)²/2 = mv²/2. Från vila är Eₖ lika med nettokraftens arbete: Eₖ = mv²/2. Enhet J. Börja med källans figur där lådan startar från vila. Identifiera Δs och nettokraftens komposant. Låt eleven först sätta v₀=0 i båda rörelseformlerna, sedan ersätta Fₛ och Δs i W och till sist identifiera at=v. Enhetskontroll: kg·m²/s²=J.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3946,7 +3946,7 @@
       "blob": "98590b3baf562bd988cebc62e9ebc32c493f370c",
       "location": "Bilens rörelseenergi",
       "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
-      "body": "Källans genomarbetade originalexempel: omvandla först v = (90/3,6) m/s = 25 m/s. Sätt in massan i kg och farten i m/s: Eₖ = mv²/2 = (1 000 · 25²)/2 J = 312 500 J ≈ 0,31 MJ (två värdesiffror).",
+      "body": "Källans genomarbetade originalexempel: omvandla först v = (90/3,6) m/s = 25 m/s. Sätt in massan i kg och farten i m/s: Eₖ = mv²/2 = (1 000 · 25²)/2 J = 312 500 J ≈ 0,31 MJ (två värdesiffror). Förklara omvandlingen km/h → m/s innan kvadrering. Kontrollera att 1 MJ=10⁶ J, och vänta med avrundning till sista ledet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3965,7 +3965,7 @@
       "blob": "98590b3baf562bd988cebc62e9ebc32c493f370c",
       "location": "Dubbla farten",
       "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
-      "body": "Eₖ,₁ = mv₁²/2. Samma massa och v₂ = 2v₁ ger Eₖ,₂ = m(2v₁)²/2 = 2² · mv₁²/2 = 4Eₖ,₁. Jämför med energistaplarna i källans interaktiva modell.",
+      "body": "Rörelseenergin är proportionell mot fartens kvadrat vid samma massa: Eₖ=mv²/2. I källans självständiga aktivitet ska eleven förutsäga hur energistapeln ändras vid ändrad fart, sätta in sambandet för v₂ i energiformeln och jämföra med Eₖ,₁. Ge en ledtråd om att hela hastighetsfaktorn kvadreras, men lämna det numeriska förhållandet till elevens försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3984,7 +3984,7 @@
       "blob": "98590b3baf562bd988cebc62e9ebc32c493f370c",
       "location": "Hur ändras energin under fallet?",
       "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
-      "body": "Eₚ = mgh. Summan Eₚ + Eₖ bevaras när luftmotståndet försummas. Följ energistaplarna längs fallinjen och koppla till filmens observation. Vid luftmotstånd överförs en del av den mekaniska energin till omgivningen.",
+      "body": "Eₚ = mgh. Summan Eₚ + Eₖ bevaras när luftmotståndet försummas. Följ energistaplarna längs fallinjen och koppla till filmens observation. Vid luftmotstånd överförs en del av den mekaniska energin till omgivningen. I filmen är farten störst nära luftkudden. Be eleven förutsäga läget där energistaplarna är lika höga innan modellen visas; vid fall från vila och försumbar luftfriktion med nollnivå vid slutet sker det när halva höjdskillnaden har fallits.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4003,7 +4003,7 @@
       "blob": "98590b3baf562bd988cebc62e9ebc32c493f370c",
       "location": "Farten precis före luftkudden",
       "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
-      "body": "Källans originalexempel. Välj nollnivån vid luftkuddens ovansida och försumma luftmotstånd. Omvandla först h = 342 fot · 0,3048 m/fot = 104,2416 m. Läge 1: E₁ = mgh. Läge 2: E₂ = mv₂²/2. E₁ = E₂ ger mgh = mv₂²/2. Förkorta m, multiplicera båda led med 2: 2gh = v₂². v₂ = √(2gh) = √(2 · 9,8 · 104,2416) m/s ≈ 45 m/s. Luftmotstånd ger lägre fart.",
+      "body": "Källans originalexempel. Välj nollnivån vid luftkuddens ovansida och försumma luftmotstånd. Omvandla först h = 342 fot · 0,3048 m/fot = 104,2416 m. Läge 1: E₁ = mgh. Läge 2: E₂ = mv₂²/2. E₁ = E₂ ger mgh = mv₂²/2. Förkorta m, multiplicera båda led med 2: 2gh = v₂². v₂ = √(2gh) = √(2 · 9,8 · 104,2416) m/s ≈ 45 m/s. Luftmotstånd ger lägre fart. Källan använder g=9,8 m/s² här. Rita före- och efterlägen, skriv E₁=E₂ före insättning och välj den positiva roten eftersom farten söks. Om luftmotståndet inte försummas är mekaniska energin inte konstant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4041,7 +4041,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Två lyft till samma höjd",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Medeleffekt P = E/t för energiändringen E under tiden t. 1 W = 1 J/s. Två lyft till samma höjd med samma massa ökar lägesenergin lika mycket. Samma arbete på halva tiden ger dubbla medeleffekten.",
+      "body": "Medeleffekt P = E/t för energiändringen E under tiden t. 1 W = 1 J/s. Två lyft till samma höjd med samma massa ökar lägesenergin lika mycket. Samma arbete på halva tiden ger dubbla medeleffekten. Källans modell jämför lyften vid samma tidpunkt. Be eleven skilja på samma totala arbete och olika tid för att utföra det. W är enheten watt här, inte symbolen W för arbete.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4060,7 +4060,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Från watt till kilowattimme",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Multiplicera båda leden i P = E/t med tiden: E = Pt. W·s ger J; kW·h ger kWh. 1 kWh = 1000 W · 3600 s = 3 600 000 J = 3,6 MJ. En metrisk hästkraft är cirka 735,5 W, motsvarande ett lyft av 75 kg en meter på en sekund vid standardvärdet för g.",
+      "body": "Multiplicera båda leden i P = E/t med tiden: E = Pt. W·s ger J; kW·h ger kWh. 1 kWh = 1000 W · 3600 s = 3 600 000 J = 3,6 MJ. En metrisk hästkraft är cirka 735,5 W, motsvarande ett lyft av 75 kg en meter på en sekund vid standardvärdet för g. Skriv 1 h=3600 s och 1 kW=1000 W var för sig. Kontrollera att båda faktorerna används i omvandlingen; håll isär energienheten kWh och effektenheten kW.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4079,7 +4079,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Glödlampan som lyser hela veckan",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Bestäm först drifttiden i sekunder. Använd E = Pt för energi i joule. Omvandla till MJ och sedan kWh genom att dividera med 3,6 MJ/kWh. Multiplicera energin i kWh med priset per kWh. Den numrerade bokuppgiften 527:s värden och facit ingår inte.",
+      "body": "Bestäm först drifttiden i sekunder. Använd E = Pt för energi i joule. Omvandla till MJ och sedan kWh genom att dividera med 3,6 MJ/kWh. Multiplicera energin i kWh med priset per kWh. Den numrerade bokuppgiften 527:s värden och facit ingår inte. Förklara varför priset per kWh kräver att energin uttrycks i just kWh. Låt eleven redovisa tidsomvandlingen innan energi beräknas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4099,7 +4099,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Vilken del av energin är nyttig?",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Verkningsgrad η = E_nyttig/E_tillförd, eller η = P_nyttig/P_tillförd när samma tidsintervall jämförs. Vad som är nyttigt beror på syftet: ljus för en lampa som ska lysa, termisk energi för ett elelement som ska värma ett rum. Ange andel eller procent. Källans stapelmodell visar fördelningen mellan ljus och värme.",
+      "body": "Verkningsgrad η = E_nyttig/E_tillförd, eller η = P_nyttig/P_tillförd när samma tidsintervall jämförs. Vad som är nyttigt beror på syftet: ljus för en lampa som ska lysa, termisk energi för ett elelement som ska värma ett rum. Ange andel eller procent. Källans stapelmodell visar fördelningen mellan ljus och värme. I stapelmodellen är den tillförda effekten 10 W. När den nyttiga delen ändras måste värmedelen ändras så att summan bevaras. För ett elelement som helt värmer rummet är värme just den nyttiga energin.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4118,7 +4118,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Beräkna hissens verkningsgrad",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Välj lyftet som nyttig energiändring. Beräkna lyftarbetet Wₚ = mgh med massa i kg, g i m/s² och höjd i meter. Beräkna därefter P_nyttig = Wₚ/t och η = P_nyttig/P_tillförd. Källans numrerade uppgift 531 innehåller ett felaktigt enhetselement vid höjden i ett räkneled; värden och facit återges inte. Källans figur anger meter, inte joule, för höjden.",
+      "body": "Välj lyftet som nyttig energiändring. Beräkna lyftarbetet Wₚ = mgh med massa i kg, g i m/s² och höjd i meter. Beräkna därefter P_nyttig = Wₚ/t och η = P_nyttig/P_tillförd. Källans numrerade uppgift 531 innehåller ett felaktigt enhetselement vid höjden i ett räkneled; värden och facit återges inte. Källans figur anger meter, inte joule, för höjden. Kontrollera dimensionerna i varje steg: kg·m/s²·m=J, J/s=W, W/W=1. Källavvikelsen ska inte föras vidare som ämneskunskap.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4137,7 +4137,7 @@
       "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
       "location": "Mer effekt utan högre fart",
       "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
-      "body": "Anta samma effekt för att övervinna motstånden. Vid konstant fart är rörelseenergin konstant. I uppförsbacken måste motorn dessutom öka lägesenergin. Den extra nyttiga effekten är höjdenergiändringen delad med tiden.",
+      "body": "Anta samma effekt för att övervinna motstånden. Vid konstant fart är rörelseenergin konstant. I uppförsbacken måste motorn dessutom öka lägesenergin. Den extra nyttiga effekten är höjdenergiändringen delad med tiden. Be eleven rita en extra energipil för ökningen av lägesenergin. Samma fart betyder samma rörelseenergi, inte samma effektbehov.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4175,7 +4175,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "Massa, hastighet och tecken",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Välj positiv riktning. p = mv har samma riktning som hastigheten; enheten är kg·m/s. För motsatt rörelseriktning används motsatt tecken. Tecknet anger riktningen, inte en negativ massa.",
+      "body": "Välj positiv riktning. p = mv har samma riktning som hastigheten; enheten är kg·m/s. För motsatt rörelseriktning används motsatt tecken. Tecknet anger riktningen, inte en negativ massa. Källans undervisningsexempel: två vagnar har vardera 2,0 kg och fart 3,0 m/s men motsatta riktningar. Med höger som plus blir p_A=+6,0 kg·m/s och p_B=−6,0 kg·m/s. Förklara tecknen före summering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4194,7 +4194,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "Samma impuls på olika lång tid",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Impulsen från nettokraften har kraftens riktning. Vid konstant kraft är I = FΔt, enheten Ns. Vid varierande kraft ger arean under F–t-grafen impulsen, med tecken från kraftriktningen. Jämför hög och kort med låg och bred puls i modellen.",
+      "body": "Impulsen från nettokraften har kraftens riktning. Vid konstant kraft är I = FΔt, enheten Ns. Vid varierande kraft ger arean under F–t-grafen impulsen, med tecken från kraftriktningen. Jämför hög och kort med låg och bred puls i modellen. Modellens tidsreglage ändras från 0,10 s till 0,40 s. Förutsäg först hur hög och bred kraftpulsen behöver vara för samma area. Enhetskontroll Ns=kg·m/s.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4213,7 +4213,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "Impulsen ändrar rörelsemängden",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Vid konstant massa ger Newton II F = ma. Vid konstant acceleration: I = FΔt = maΔt = mΔv = Δp. Om en vagn går åt höger och bromsas är nettokraften och impulsen vänsterriktade; med höger som plus blir impulsen negativ.",
+      "body": "Vid konstant massa ger Newton II F = ma. Vid konstant acceleration: I = FΔt = maΔt = mΔv = Δp. Om en vagn går åt höger och bromsas är nettokraften och impulsen vänsterriktade; med höger som plus blir impulsen negativ. Skriv I=FΔt=maΔt, ersätt aΔt med Δv och därefter mΔv med Δp. Be eleven ange att F är nettokraften och att massan är konstant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4232,7 +4232,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "Från knuff till hastighet",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Välj positiv riktning och omvandla kraft och tid till N och s. Beräkna först I = FΔt. Använd därefter Δp = I och p = mv för att bestämma den sökta hastigheten. Vid kraftpar har kropparna lika stora och motriktade impulser enligt Newton III; håll isär vilket föremål impulsen gäller. Bokuppgifterna 536 och 538 återges inte med värden eller facit.",
+      "body": "Välj positiv riktning och omvandla kraft och tid till N och s. Beräkna först I = FΔt. Använd därefter Δp = I och p = mv för att bestämma den sökta hastigheten. Vid kraftpar har kropparna lika stora och motriktade impulser enligt Newton III; håll isär vilket föremål impulsen gäller. Bokuppgifterna 536 och 538 återges inte med värden eller facit. I hammarens bokexempel används Newton III före hammarens egen rörelsemängdsbalans. Om slutvärdet är noll gäller Δp=0−mv_före; låt eleven själv hantera tecknen och mikrosekunder/kilonewton utan bokvärden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4251,7 +4251,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "När bevaras summan?",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Välj båda vagnarna som system. De inre krafterna ger lika stora motriktade impulser som tar ut varandra för systemet. När yttre impuls är försumbar under stöten gäller p_före = p_efter. En enskild vagn kan ändå ändra rörelsemängd.",
+      "body": "Välj båda vagnarna som system. De inre krafterna ger lika stora motriktade impulser som tar ut varandra för systemet. När yttre impuls är försumbar under stöten gäller p_före = p_efter. En enskild vagn kan ändå ändra rörelsemängd. Rita systemgränsen runt båda vagnarna; fråga vilka impulser är inre och vilka som skulle kunna ändra totalsumman. Förklara varför en enskild vagn inte har konstant p.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4270,7 +4270,7 @@
       "blob": "0926790c5b113fe89e754a649597db742e9f08f2",
       "location": "Bestäm farten före stöten",
       "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
-      "body": "Skriv först rörelsemängden före och efter med vald riktning. Vid fastnande är rörelsemängden efter lika med den sammanlagda massan gånger gemensam hastighet. Sätt p_före = p_efter och lös ut den sökta farten. Om en vagn var stilla före stöten bidrar den inte till rörelsemängden före. Källans elevövning lämnas för eget försök.",
+      "body": "Skriv först rörelsemängden före och efter med vald riktning. Vid fastnande är rörelsemängden efter lika med den sammanlagda massan gånger gemensam hastighet. Sätt p_före = p_efter och lös ut den sökta farten. Om en vagn var stilla före stöten bidrar den inte till rörelsemängden före. Källans elevövning lämnas för eget försök. Låt eleven skriva en rad för varje kropp före och en rad för det gemensamma föremålet efter. Kontrollera rörelseriktningen innan en okänd hastighet löses ut.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4308,7 +4308,7 @@
       "blob": "f7519ecf0b52518f29edb6df658def2770674362",
       "location": "Välj systemet för stöten",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
-      "body": "Välj båda vagnarna som system, höger som plus, rita hastighetspilar före och efter. Vid försumbar yttre impuls under den korta stöten gäller p_före = p_efter. De inre krafternas motriktade impulser tar ut varandra för systemet.",
+      "body": "Välj båda vagnarna som system, höger som plus, rita hastighetspilar före och efter. Vid försumbar yttre impuls under den korta stöten gäller p_före = p_efter. De inre krafternas motriktade impulser tar ut varandra för systemet. Upprepa lärardemon med båda stötfångarna. Jämför förutsägelse med vad som faktiskt syns; kort stöttid och försumbar yttre impuls är modellens villkor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4327,7 +4327,7 @@
       "blob": "f7519ecf0b52518f29edb6df658def2770674362",
       "location": "Vad bevaras i varje stöt?",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
-      "body": "Vid försumbar yttre impuls bevaras rörelsemängden i båda modellerna. Vid elastisk stöt bevaras även den totala rörelseenergin. Vid fullständigt oelastisk stöt fastnar föremålen och får samma hastighet. En studs där rörelseenergin minskar är oelastisk; jämför rörelseenergin före och efter för att avgöra detta.",
+      "body": "Vid försumbar yttre impuls bevaras rörelsemängden i båda modellerna. Vid elastisk stöt bevaras även den totala rörelseenergin. Vid fullständigt oelastisk stöt fastnar föremålen och får samma hastighet. En studs där rörelseenergin minskar är oelastisk; jämför rörelseenergin före och efter för att avgöra detta. En synlig studs räcker inte för att avgöra elasticitet: jämför den totala rörelseenergin före och efter. Vid fastnande är sluthastigheten gemensam.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4346,7 +4346,7 @@
       "blob": "f7519ecf0b52518f29edb6df658def2770674362",
       "location": "Två vagnar möts och fastnar",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
-      "body": "Källans genomarbetade originalexempel med höger som plus: p_före = 1,0 kg · 5,0 m/s − 2,0 kg · 5,0 m/s = −5,0 kg·m/s. p_efter = p_före. Gemensam hastighet v = p_efter/m_tot = (−5,0)/(3,0) m/s ≈ −1,7 m/s. Vagnarna fortsätter åt vänster. Kontrollera riktningen i modellen.",
+      "body": "Källans genomarbetade originalexempel med höger som plus: p_före = 1,0 kg · 5,0 m/s − 2,0 kg · 5,0 m/s = −5,0 kg·m/s. p_efter = p_före. Gemensam hastighet v = p_efter/m_tot = (−5,0)/(3,0) m/s ≈ −1,7 m/s. Vagnarna fortsätter åt vänster. Kontrollera riktningen i modellen. Förutsäg tecknet från p_före innan divisionen med total massa. Jämför sedan med modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4365,7 +4365,7 @@
       "blob": "f7519ecf0b52518f29edb6df658def2770674362",
       "location": "Två obekanta efter en elastisk stöt",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
-      "body": "Skriv rörelsemängdens bevarande och rörelseenergins bevarande för båda vagnarna. Med B till höger om A måste v_B,e > v_A,e när de skiljs åt. I den elastiska modellen är separationsfarten lika med närmandefarten: v_B,e − v_A,e = v_A,f − v_B,f. Källan motiverar sambandet genom rörelsemängdens bevarande i energisambandet och faktorisering av skillnaden mellan två kvadrater; välj lösningen där vagnarna skiljs åt. Använd samma positiva riktning för båda kropparna.",
+      "body": "Skriv rörelsemängdens bevarande och rörelseenergins bevarande för båda vagnarna. Med B till höger om A måste v_B,e > v_A,e när de skiljs åt. I den elastiska modellen är separationsfarten lika med närmandefarten: v_B,e − v_A,e = v_A,f − v_B,f. Källan motiverar sambandet genom rörelsemängdens bevarande i energisambandet och faktorisering av skillnaden mellan två kvadrater; välj lösningen där vagnarna skiljs åt. Använd samma positiva riktning för båda kropparna. Skriv de två ekvationerna med v_A,f, v_B,f, v_A,e och v_B,e. Använd skillnaden mellan kvadrater när energisambandet omformas. Fråga vilket villkor som beskriver att vagnarna faktiskt skiljs åt; välj inte lösningen där de oförändrat fortsätter mot varandra. Den självständiga bokuppgiften om lika mynt lämnas olöst.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4384,7 +4384,7 @@
       "blob": "f7519ecf0b52518f29edb6df658def2770674362",
       "location": "Kontrollera modellen mot en simulering",
       "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
-      "body": "Jämför fullständigt oelastisk och elastisk stöt i Collision Carts med samma startvärden. Läs av riktningarna efter stöten och jämför systemets totala rörelsemängd respektive rörelseenergi före och efter. Vid fastnande kan rörelseenergi omvandlas till termisk energi, deformation och ljud; rörelsemängden bevaras i isolerat system.",
+      "body": "Jämför fullständigt oelastisk och elastisk stöt i Collision Carts med samma startvärden. Läs av riktningarna efter stöten och jämför systemets totala rörelsemängd respektive rörelseenergi före och efter. Vid fastnande kan rörelseenergi omvandlas till termisk energi, deformation och ljud; rörelsemängden bevaras i isolerat system. I Collision Carts används samma startvärden och 0 % respektive 100 % elasticitet. Be eleven kontrollera tecken och vad som bevaras, inte bara jämföra vagnarnas slutliga fart.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4422,7 +4422,7 @@
       "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
       "location": "Vrid dragkraften",
       "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
-      "body": "W = FₛΔs vid konstant komposant. Fₛ är kraften längs förflyttningen. Pröva 0°, 60° och 90° i källans modell och motivera komposanten innan återkopplingen visas.",
+      "body": "W = FₛΔs vid konstant komposant. Fₛ är kraften längs förflyttningen. Pröva 0°, 60° och 90° i källans modell och motivera komposanten innan återkopplingen visas. Markera den gröna förflyttningspilen. Välj först komposanten med figuren och förutsäg sedan hur arbetet ändras med dragvinkeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4441,7 +4441,7 @@
       "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
       "location": "Hitta arbetet i grafen",
       "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
-      "body": "Rita kraft i N mot förlängning i m. Markera området under grafen. Arean är arbetet i Nm = J. Visa areaberäkning med enheter i redovisningen; inga värden eller facit från bokuppgift 510.",
+      "body": "Rita kraft i N mot förlängning i m. Markera området under grafen. Arean är arbetet i Nm = J. Visa areaberäkning med enheter i redovisningen; inga värden eller facit från bokuppgift 510. Stöd elevens redovisning genom att kontrollera axlarnas enheter och om bas och höjd avser just det markerade området. Låt eleven trycka Markera arean efter eget försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4460,7 +4460,7 @@
       "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
       "location": "Vilken höjd behöver du?",
       "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
-      "body": "Markera h₁, h₂ och Δh i skissen. ΔEₚ = mgΔh, där Δh = h₂ − h₁. En annan nollnivå ändrar båda höjderna lika mycket men inte skillnaden.",
+      "body": "Markera h₁, h₂ och Δh i skissen. ΔEₚ = mgΔh, där Δh = h₂ − h₁. En annan nollnivå ändrar båda höjderna lika mycket men inte skillnaden. I hyllfiguren är h₁=0,50 m och h₂=1,50 m; Δh=1,50−0,50=1,00 m. Illustrera att en annan nollnivå inte påverkar Δh.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4479,7 +4479,7 @@
       "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
       "location": "Vad ska synas på fotot?",
       "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
-      "body": "Gör klart alla uppgifter 501–514 på s. 167. Fotografera hela lösningen på 510 a–b enligt lärarens anvisning, med graf, markerad area, uträkning, enheter och svar. Gör klart resten hemma. Socrative när läraren startar; inga frågor eller svar importeras. Jafla ger inte facit till inlämningen.",
+      "body": "Gör klart alla uppgifter 501–514 på s. 167. Fotografera hela lösningen på 510 a–b enligt lärarens anvisning, med graf, markerad area, uträkning, enheter och svar. Gör klart resten hemma. Socrative när läraren startar; inga frågor eller svar importeras. Jafla ger inte facit till inlämningen. Kamratkontroll: kan en annan elev följa areaberäkningen direkt från grafen? Be eleven lägga till saknad markering eller enhet, inte kopiera en lösning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4499,7 +4499,7 @@
       "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
       "location": "Två vägar till samma höjd",
       "url": "fy1/kapitel-5/extra-ovning-energi/",
-      "body": "Vid konstant fart och utan friktion: arbete mot tyngden = tyngd gånger höjdskillnad. Dela arbetet med rampens längd för dragkraften parallellt med rampen. Källans exempel: 120 N · 1,0 m = 120 J; 120 J/4 m = 30 N, 120 J/2 m = 60 N.",
+      "body": "Vid konstant fart och utan friktion: arbete mot tyngden = tyngd gånger höjdskillnad. Dela arbetet med rampens längd för dragkraften parallellt med rampen. Källans exempel: 120 N · 1,0 m = 120 J; 120 J/4 m = 30 N, 120 J/2 m = 60 N. Koppla den korta rampens större parallella dragkraft till kortare väg. Förklara att krafterna är i jämvikt längs rampen vid konstant fart.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4518,7 +4518,7 @@
       "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
       "location": "Dubbla fjäderns förlängning",
       "url": "fy1/kapitel-5/extra-ovning-energi/",
-      "body": "Med Hookes lag växer kraften linjärt. Triangelns area under F–s-grafen är arbetet. För k = 100 N/m: (0,10 m · 10 N)/2 = 0,50 J; (0,20 m · 20 N)/2 = 2,0 J. Både bas och höjd fördubblas; arbetet fyrdubblas.",
+      "body": "Med Hookes lag växer kraften linjärt. Triangelns area under F–s-grafen är arbetet. För k = 100 N/m: (0,10 m · 10 N)/2 = 0,50 J; (0,20 m · 20 N)/2 = 2,0 J. Både bas och höjd fördubblas; arbetet fyrdubblas. Förutsäg först hur både slutkraft och förlängning påverkas. Jämför två triangelareor med samma skala och låt eleven motivera varför det inte räcker att dubbla arbetet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4538,7 +4538,7 @@
       "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
       "location": "Var har pendeln störst fart?",
       "url": "fy1/kapitel-5/extra-ovning-energi/",
-      "body": "Välj nollnivån i botten och försumma friktion. Eₚ + Eₖ är konstant. Jämför vänster vändläge, botten, höger vändläge och två lägen med samma höjd. Använd källans modell och GeoGebra-demo.",
+      "body": "Välj nollnivån i botten och försumma friktion. Eₚ + Eₖ är konstant. Jämför vänster vändläge, botten, höger vändläge och två lägen med samma höjd. Använd källans modell och GeoGebra-demo. I vändläget är farten noll; i botten är lägesenergin noll med vald referens. Be eleven jämföra energistaplarna i två lägen på samma höjd på var sin sida.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4559,7 +4559,7 @@
       "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
       "location": "Från motor till lyft",
       "url": "fy1/kapitel-5/extra-ovning-energi/",
-      "body": "Räkna först nyttig energi som mgΔh, med höjdskillnad i meter. Därefter η = E_nyttig/E_tillförd och P_tillförd = E_tillförd/t. Källans mellanled visar fel enhet på höjdfaktorn; återges inte. Rita figur, givet och sökt före val av samband.",
+      "body": "Räkna först nyttig energi som mgΔh, med höjdskillnad i meter. Därefter η = E_nyttig/E_tillförd och P_tillförd = E_tillförd/t. Källans mellanled visar fel enhet på höjdfaktorn; återges inte. Rita figur, givet och sökt före val av samband. Skilj verkningsgradens kvot från effektens kvot: nyttig energi/tillförd energi respektive tillförd energi/tid. Höjden ska ha enhet meter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4601,7 +4601,7 @@
       "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
       "location": "Arbetet ligger under kraftgrafen",
       "url": "fy1/kapitel-5/extra-vagnens-energi/",
-      "body": "Modellen är en punktmassa. Arean under nettokraftens graf längs plansträckan är arbetet. Vid toppkraft 8 N och bas 4,0 m: W = (4,0 m · 8 N)/2 = 16 J. Vid halverad toppkraft och samma bas halveras arbetet.",
+      "body": "Modellen är en punktmassa. Arean under nettokraftens graf längs plansträckan är arbetet. Vid toppkraft 8 N och bas 4,0 m: W = (4,0 m · 8 N)/2 = 16 J. Vid halverad toppkraft och samma bas halveras arbetet. Grafens s mäts från A. Be eleven markera basen och toppkraften innan triangelarean används; det är nettokraftens arbete längs plansträckan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4622,7 +4622,7 @@
       "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
       "location": "Från arbete till fart vid B",
       "url": "fy1/kapitel-5/extra-vagnens-energi/",
-      "body": "Källans genomarbetade exempel: vagnen på 2,0 kg startar i vila. Eₖ = W = 16 J. Eₖ = mv²/2 ger v² = 2Eₖ/m och v = √(2 · 16/2,0) m/s = 4,0 m/s.",
+      "body": "Källans genomarbetade exempel: vagnen på 2,0 kg startar i vila. Eₖ = W = 16 J. Eₖ = mv²/2 ger v² = 2Eₖ/m och v = √(2 · 16/2,0) m/s = 4,0 m/s. Lös ut v² först och ta sedan positiva kvadratroten för farten. Fråga varför start från vila gör Eₖ i B lika med nettokraftens arbete.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4642,7 +4642,7 @@
       "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
       "location": "Hur högt når vagnen?",
       "url": "fy1/kapitel-5/extra-vagnens-energi/",
-      "body": "Välj nollnivå i B, försumma friktion och använd g = 9,82 m/s². I vändpunkten är farten noll. Sätt Eₖ i B = Eₚ i vändpunkten = mgh, lös ut h = Eₖ/(mg). För samma massa och g är höjden proportionell mot arbetet från vila, farten mot kvadratroten ur arbetet. Friktion överför mekanisk energi till termisk energi och sänker vändhöjden.",
+      "body": "Välj nollnivå i B, försumma friktion och använd g = 9,82 m/s². I vändpunkten är farten noll. Sätt Eₖ i B = Eₚ i vändpunkten = mgh, lös ut h = Eₖ/(mg). För samma massa och g är höjden proportionell mot arbetet från vila, farten mot kvadratroten ur arbetet. Friktion överför mekanisk energi till termisk energi och sänker vändhöjden. Låt eleven markera nollnivån vid B och vändpunktens fart innan Eₖ=Eₚ ställs upp. Ge inte den självständiga uppgiftens numeriska vändhöjd. Vid jämförelse av två arbeten: skriv de båda sambanden före kontroll i modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4679,7 +4679,7 @@
       "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
       "location": "Samma last, samma höjd",
       "url": "fy1/kapitel-5/extra-vinschens-effekt/",
-      "body": "Den nyttiga energin är lastens ökning av lägesenergi: E_nyttig = mgΔh. Använd kg, m/s², m. Samma massa och höjd ger samma nyttiga energi. Källans mellanled anger höjden med fel enhet; återges inte.",
+      "body": "Den nyttiga energin är lastens ökning av lägesenergi: E_nyttig = mgΔh. Använd kg, m/s², m. Samma massa och höjd ger samma nyttiga energi. Källans mellanled anger höjden med fel enhet; återges inte. Identifiera lastens massa och höjdskillnad i figuren, inte rampsträcka eller tillförd energi. Enhetskontroll kg·m/s²·m=J.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4701,7 +4701,7 @@
       "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
       "location": "Hur mycket effekt går till lyftet?",
       "url": "fy1/kapitel-5/extra-vinschens-effekt/",
-      "body": "Beräkningsordning: E_nyttig = mgΔh. η = P_nyttig/P_tillförd, alltså P_nyttig = ηP_tillförd. t = E_nyttig/P_nyttig. E_tillförd = P_tillförd·t = E_nyttig/η. Behåll oavrundad tid i sista ledet. Vid samma tillförda effekt och högre η får samma lyft högre nyttig effekt, kortare tid och mindre tillförd energi.",
+      "body": "Beräkningsordning: E_nyttig = mgΔh. η = P_nyttig/P_tillförd, alltså P_nyttig = ηP_tillförd. t = E_nyttig/P_nyttig. E_tillförd = P_tillförd·t = E_nyttig/η. Behåll oavrundad tid i sista ledet. Vid samma tillförda effekt och högre η får samma lyft högre nyttig effekt, kortare tid och mindre tillförd energi. Källans genomarbetade 50-procentsfall använder P_tillförd=120 W och E_nyttig=392,8 J. P_nyttig=0,50·120 W=60 W; t=392,8 J/60 W≈6,5 s. Jämför sedan modellens lastposition vid samma tid för två verkningsgrader; 75-procentsfallet är självständigt och dess numeriska svar lämnas utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4742,7 +4742,7 @@
       "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
       "location": "Mät före och efter landningen",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
-      "body": "Plan vagnbana, sensorvagn, mjuk påse och våg. Väg vagnen, kontrollera positiv riktning, starta mätningen och släpp påsen lodrätt kort ovanför rullande vagn. Välj ett försök där de fortsätter tillsammans. Läs av på de stabila delarna före och efter stöten, inte medan påsen fortfarande glider.",
+      "body": "Plan vagnbana, sensorvagn, mjuk påse och våg. Väg vagnen, kontrollera positiv riktning, starta mätningen och släpp påsen lodrätt kort ovanför rullande vagn. Välj ett försök där de fortsätter tillsammans. Läs av på de stabila delarna före och efter stöten, inte medan påsen fortfarande glider. Upprepa om påsen missar eller vagnen stannar. I grafskissen flyttas markören från före till efter stöten; välj en avläsning på varje stabil del. Använd därefter den egna grafen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4764,7 +4764,7 @@
       "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
       "location": "Räkna ut påsens massa",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
-      "body": "Påsen har ingen horisontell fart före landningen. Vid försumbar yttre impuls längs banan: p_före = m_vagn v₁, p_efter = (m_vagn + m_påse)v₂. Sätt lika: m_vagn v₁ = (m_vagn + m_påse)v₂; lös ut m_påse = m_vagn v₁/v₂ − m_vagn. Använd egna avläsningar före kontrollvägning.",
+      "body": "Påsen har ingen horisontell fart före landningen. Vid försumbar yttre impuls längs banan: p_före = m_vagn v₁, p_efter = (m_vagn + m_påse)v₂. Sätt lika: m_vagn v₁ = (m_vagn + m_påse)v₂; lös ut m_påse = m_vagn v₁/v₂ − m_vagn. Använd egna avläsningar före kontrollvägning. Källans historiska demonstrationsdata: m_vagn=0,272 kg, v₁=0,362 m/s, v₂=0,255 m/s. m_påse=(0,272·0,362/0,255−0,272) kg≈0,114 kg. Detta är inte elevgruppens mätdata.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4785,7 +4785,7 @@
       "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
       "location": "Kontrollväg och förklara skillnaden",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
-      "body": "Källan visar en stor skillnad mellan beräknad massa och kontrollvägning; den får inte döljas. En för hög avläst gemensam sluthastighet ger för liten beräknad massa. Prova bättre fäste och tätare mätpunkter så att gemensam fart framträder. Skillnaden är ett undersökningsresultat, inte bevis för en specifik felkälla.",
+      "body": "Källan visar en stor skillnad mellan beräknad massa och kontrollvägning; den får inte döljas. En för hög avläst gemensam sluthastighet ger för liten beräknad massa. Prova bättre fäste och tätare mätpunkter så att gemensam fart framträder. Skillnaden är ett undersökningsresultat, inte bevis för en specifik felkälla. Originalets kontrollvägning gav cirka 0,476 kg mot beräknade cirka 0,114 kg. Be eleven bedöma om en avläsningsförskjutning kan ge fel åt rätt håll; slutsatsen måste stödjas av egna data.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4804,7 +4804,7 @@
       "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
       "location": "Räkna och jämför två stötar",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
-      "body": "Använd samma startvärden i båda fallen och samma positiv riktning. Vid fastnande: p_före = p_efter = m_tot v. Vid elastisk stöt: rörelsemängdens bevarande tillsammans med att separationsfarten är lika med närmandefarten. Jämför egna beräknade och uppmätta hastigheter i tabell; kontrollera tecken och avrundning. Inga försöksfacit importeras.",
+      "body": "Använd samma startvärden i båda fallen och samma positiv riktning. Vid fastnande: p_före = p_efter = m_tot v. Vid elastisk stöt: rörelsemängdens bevarande tillsammans med att separationsfarten är lika med närmandefarten. Jämför egna beräknade och uppmätta hastigheter i tabell; kontrollera tecken och avrundning. Inga försöksfacit importeras. Kontrollera att båda fallen använder samma startvärden och att p-före beräknas med tecken. Använd två ekvationer vid elastisk stöt, jämför sedan tabell med simulering. Undanhåll försöksuppgiftens numeriska sluthastigheter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4823,7 +4823,7 @@
       "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
       "location": "Redovisa laborationen",
       "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
-      "body": "Redovisa försök A och B: v–t-graf, valda avläsningar, beräknad och vägd massa samt en konkret felkälla. Lägg till tabell för båda stötarna med beräknade och uppmätta hastigheter. Fortsätt med kvarvarande 533–558 på s. 185 och 193–194.",
+      "body": "Redovisa försök A och B: v–t-graf, valda avläsningar, beräknad och vägd massa samt en konkret felkälla. Lägg till tabell för båda stötarna med beräknade och uppmätta hastigheter. Fortsätt med kvarvarande 533–558 på s. 185 och 193–194. Be eleven skilja på beräknade och uppmätta hastigheter och ange mätpunkt före och efter stöten. En konkret felkälla måste kopplas till påverkan på resultatet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4843,7 +4843,7 @@
       "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
       "location": "Välj vägen till arbetet",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
-      "body": "Vid konstant sned dragkraft: W = FₛΔs, använd komposanten längs vägen. Vid varierande kraft längs vägen: arean under grafen för samma komposant mot sträckan. Markera bas, höjd och område; enheten Nm = J.",
+      "body": "Vid konstant sned dragkraft: W = FₛΔs, använd komposanten längs vägen. Vid varierande kraft längs vägen: arean under grafen för samma komposant mot sträckan. Markera bas, höjd och område; enheten Nm = J. Källans genomgång visar en triangel med bas 3,0 m och höjd 12 N: W=3,0·12/2 J=18 J. Be eleven markera området före beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4862,7 +4862,7 @@
       "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
       "location": "Vad händer precis före studsen?",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
-      "body": "Källans genomarbetade exempel: h = 2,0 m, golvet nollnivå, försumma luftmotstånd. Eₚ = Eₖ ger mgh = mv²/2, v = √(2gh) = √(2 · 9,82 · 2,0) m/s ≈ 6,3 m/s.",
+      "body": "Källans genomarbetade exempel: h = 2,0 m, golvet nollnivå, försumma luftmotstånd. Eₚ = Eₖ ger mgh = mv²/2, v = √(2gh) = √(2 · 9,82 · 2,0) m/s ≈ 6,3 m/s. Markera att farten är noll vid släppet och lägesenergin noll vid golvet. Lös ut v efter att massan förkortats bort.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4883,7 +4883,7 @@
       "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
       "location": "Flytta vändpunkten efter studsen",
       "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
-      "body": "I båda högsta lägena är farten noll. Med golvet som nollnivå är mekanisk energi då mgh. Jämför höjderna för att bestämma kvarvarande andel. Vid stöten överförs energi bland annat till termisk energi, deformation och ljud. Totala energin bevaras om omgivningen ingår i systemet.",
+      "body": "I båda högsta lägena är farten noll. Med golvet som nollnivå är mekanisk energi då mgh. Jämför höjderna för att bestämma kvarvarande andel. Vid stöten överförs energi bland annat till termisk energi, deformation och ljud. Totala energin bevaras om omgivningen ingår i systemet. Förutsäg med staplarna när vändhöjden ändras. Vid samma massa och nollnivå blir kvarvarande andel mgh_efter/(mgh_före)=h_efter/h_före. Låt eleven själv räkna andelen i modellens valda läge.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4923,7 +4923,7 @@
       "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
       "location": "Tiden ändrar energianvändningen",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
-      "body": "Vid konstant tillförd effekt E = Pt. Rektangelns area i P–t-grafen ger energin; watt gånger timmar ger Wh. W är effekt, Wh är energi. Om tiden fördubblas med samma effekt fördubblas energianvändningen.",
+      "body": "Vid konstant tillförd effekt E = Pt. Rektangelns area i P–t-grafen ger energin; watt gånger timmar ger Wh. W är effekt, Wh är energi. Om tiden fördubblas med samma effekt fördubblas energianvändningen. Källans undervisningsexempel: lamporna 8 W och 20 W lyser fyra timmar, E_A=8·4 Wh=32 Wh och E_B=20·4 Wh=80 Wh. Förklara rektanglarnas höjder och bredder innan ytorna jämförs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4944,7 +4944,7 @@
       "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
       "location": "Varför skiljer sig verkningsgraden?",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
-      "body": "För lampan som ska lysa är ljuseffekten nyttig. η = P_nyttig/P_tillförd. Vid samma nyttiga effekt har apparaten med lägre tillförd effekt högre verkningsgrad. Jämför delarna i källans stapelmodell.",
+      "body": "För lampan som ska lysa är ljuseffekten nyttig. η = P_nyttig/P_tillförd. Vid samma nyttiga effekt har apparaten med lägre tillförd effekt högre verkningsgrad. Jämför delarna i källans stapelmodell. Båda lamporna har nyttig ljuseffekt 4 W. η_A=4/8=0,50=50 %, η_B=4/20=0,20=20 %. Be eleven motivera varför lika ljuseffekt inte betyder lika tillförd effekt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -4966,7 +4966,7 @@
       "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
       "location": "Från wattimmar till kronor",
       "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
-      "body": "Omvandla Wh till kWh genom att dividera med 1000. Multiplicera med elpriset i kr/kWh. Välj storhet utifrån situationen: höjdskillnad för lägesenergi, nyttig effekt utifrån syftet, effekt och tid för energianvändning. Kontrollera att inte W och Wh förväxlas.",
+      "body": "Omvandla Wh till kWh genom att dividera med 1000. Multiplicera med elpriset i kr/kWh. Välj storhet utifrån situationen: höjdskillnad för lägesenergi, nyttig effekt utifrån syftet, effekt och tid för energianvändning. Kontrollera att inte W och Wh förväxlas. Kontrollera enheten i en elevlösning: 20 W·2 h=40 Wh, inte 40 W. Effekten förblir 20 W, energin ökar med 20 Wh per timme. Kostnadsövningens numeriska facit lämnas utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
