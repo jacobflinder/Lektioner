@@ -191,10 +191,10 @@ console.log("PASS Ma5 methods, exclusions, NOKflex rule, source maps and numeric
 
 /* Regression of documented extraction/coverage findings, not an original or visual review. */
 const findCard=id=>k.cards.find(c=>c.id===id);
-assert.match(findCard("ma4-komplex-komplexa-tal-och-i-3").body,/z=4±3i/);
+assert.match(findCard("ma4-komplex-komplexa-tal-och-i-3").body,/z=4±√\(\(−4\)²−25\)=4±√\(16−25\)=4±√\(−9\)=4±3i/);
 assert.match(findCard("ma4-komplex-komplexa-tal-och-i-4").body,/5−12i/);
 assert.match(findCard("ma4-komplex-hogre-grad-3").body,/kvar 4z−4/);
-assert.match(findCard("ma4-komplex-hogre-grad-6").body,/z=−1±2i/);
+assert.match(findCard("ma4-komplex-hogre-grad-6").body,/z=−1±√\(1−5\)=−1±√\(−4\)=−1±2i/);
 for(const x of [-3,-1,0,1,2,4]) {
  near((x*x+1)*(x*x+2*x+5),x**4+2*x**3+6*x*x+2*x+5);
  near((x*x+16)*(x-3),x**3-3*x*x+16*x-48);
