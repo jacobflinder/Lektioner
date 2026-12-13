@@ -156,11 +156,38 @@
       "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
       "blob": "bed66df43c2bba15229fe8cdd94b5bbea97e0552",
       "location": "Hastighet och acceleration; härledning av centripetalaccelerationen",
-      "body": "Vid likformig cirkelrörelse är farten konstant men hastighetens riktning ändras. Hastigheten är tangent till cirkeln, centripetalaccelerationen är riktad in mot centrum och vinkelrät mot hastigheten. Den inåtriktade resultanten kan utgöras av en eller flera krafter. Rita pilar i föremålets aktuella läge.",
+      "body": "Vid likformig cirkelrörelse är farten konstant men hastighetens riktning ändras. Hastigheten är tangent till cirkeln, centripetalaccelerationen är riktad in mot centrum och vinkelrät mot hastigheten. Den inåtriktade resultanten kan utgöras av en eller flera krafter. Rita pilar i föremålets aktuella läge. Förklara först förändringen av hastigheten: placera två lika långa tangentpilar från symmetriska banlägen A och B med gemensam startpunkt; Δv går från den första pilens spets till den andras och pekar inåt vid mittläget. Radierna är vinkelräta mot tangenterna, så de två likbenta trianglarna har samma toppvinkel och är likformiga. Δv/v=Δr/r, där Δr avser kordans längd. Dividera med Δt: Δv/Δt=(v/r)·(Δr/Δt). När Δt går mot noll går kordans längd per tid mot v, alltså a_c=(v/r)·v=v²/r. Härled först banhastigheten från ett varv: f=1/T (Hz), v=2πr/T=2πrf, ω=2π/T=2πf (rad/s), v=ωr. Sätt in i a_c=v²/r: a_c=(2πr)²/(T²r)=4π²r/T²=4π²rf²=ω²r. Newton II ger F_c=F_res=ma_c=mv²/r, även F_c=4π²mr/T²=4π²mrf²=mω²r. Centripetalkraft är resultanten, inte ytterligare en kraftpil. Vid cirkulär satellitbana ger gravitationen resultanten: GMm/r²=mv²/r, så v²=GM/r. I fyra undervisningsbilder: loopens botten N uppåt och mg nedåt; konisk pendel har snörkraft snett uppåt, dess vertikala komponent balanserar mg; bil på krön har större mg än N; plan kurva har vertikal jämvikt och statisk friktion inåt. Låt eleven markera centrum, rita verkliga krafter och därefter resultanten separat. För bokstöd och Socrative: hänvisa till lektionen, inte deras talfacit. Bokuppgifter 101, 103, 106, 108–112 och 114.",
       "kind": "knowledge",
       "url": "fy2/kapitel-1/cirkular-centralrorelse/",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>ω</mi><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow><mrow><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mrow><mi>Δ</mi><mi>v</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>r</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>·</mo><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mover accent=\"true\"><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>→</mo></mover><mo>=</mo><mi>m</mi><mover accent=\"true\"><mi>a</mi><mo>→</mo></mover><mo>=</mo><mi>m</mi><mfrac><mrow><mi mathvariant=\"normal\">d</mi><mover accent=\"true\"><mi>v</mi><mo>→</mo></mover></mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi></mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><mi>r</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><msup><mi>ω</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">G</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "complex",
@@ -1845,7 +1872,7 @@
       "blob": "bdc1711cd72c3676b2775a4a772f6f26d99c4f60",
       "location": "Förklara observationen",
       "url": "fy2/kapitel-2/grundton-overtoner-klang/",
-      "body": "En sträng med två fasta ändar har noder vid ändarna. Grundtonens frekvens är f₁; delton nummer n har frekvensen fₙ=n·f₁. Övertonerna är deltonerna ovanför grundtonen. Modellen visar svängningsmoder och deras sammanlagda våg.",
+      "body": "En sträng med två fasta ändar har noder vid ändarna. Grundtonens frekvens är f₁; delton nummer n har frekvensen fₙ=n·f₁. Övertonerna är deltonerna ovanför grundtonen. Modellen visar svängningsmoder och deras sammanlagda våg. I modellen visas strängarnas rörelse i slow motion, men ljudet har de angivna frekvenserna. Reglagen styr de relativa amplituderna. Lägg till deltoner en i taget och jämför den sammanlagda ljudvågen med de enskilda moderna. Den n:te deltonen har n gånger grundfrekvensen; en överton ska inte förväxlas med grundtonen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1870,7 +1897,7 @@
       "blob": "bdc1711cd72c3676b2775a4a772f6f26d99c4f60",
       "location": "Förklara observationen och modellens beskrivning",
       "url": "fy2/kapitel-2/grundton-overtoner-klang/",
-      "body": "Övertonernas relativa amplituder påverkar klangen. Jämför först med att ändra en övertons amplitud medan grundfrekvensen är oförändrad. Jämför sedan med att ändra grundfrekvensen men behålla amplitudförhållandena. Ljudstyrkan kan också ändras när fler deltoner läggs till. Grafen är en idealiserad summa av sinusformade deltoner med samma startfas, inte en uppmätt ljudsignal.",
+      "body": "Övertonernas relativa amplituder påverkar klangen. Jämför först med att ändra en övertons amplitud medan grundfrekvensen är oförändrad. Jämför sedan med att ändra grundfrekvensen men behålla amplitudförhållandena. Ljudstyrkan kan också ändras när fler deltoner läggs till. Grafen är en idealiserad summa av sinusformade deltoner med samma startfas, inte en uppmätt ljudsignal. Jämför samma grundfrekvens med olika övertonsamplituder och därefter olika grundfrekvenser med samma amplitudförhållanden. Be eleven beskriva vad som ändras i tonhöjd respektive klang före lyssning. Modellen är syntetisk: avmarkering bevarar inställd amplitud, total volym är en separat kontroll, och strängarnas slow motion är inte ljudets faktiska frekvens.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7795,9 +7822,19 @@
       "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Demo – när kulan lämnar banan",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
-      "body": "När sidkraften upphör fortsätter kulan momentant längs tangenten med samma hastighet. Modellen visas uppifrån. Välj in mot centrum som positiv riktning: F_c=ma_c=mv²/r. Dubbla v vid samma r ger fyra gånger resultanten.",
+      "body": "När sidkraften upphör fortsätter kulan momentant längs tangenten med samma hastighet. Modellen visas uppifrån. Välj in mot centrum som positiv riktning: F_c=ma_c=mv²/r. Dubbla v vid samma r ger fyra gånger resultanten. Låt eleven rita tangentens riktning före start. Modellen är sedd rakt uppifrån: kulan har redan fart på den böjda banan och fortsätter rakt fram med samma hastighet precis vid släppet; den startar inte från vila. Pröva ett annat startläge. I återblicken används T, f och ω: v=2πr/T=2πrf=ωr, a_c=v²/r=4π²r/T²=4π²rf²=ω²r. Härled F_c genom Newton II radiellt: F_c=ma_c, a_c=v²/r, F_c=m·v²/r.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>f</mi><mo>=</mo><mi>ω</mi><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mi>r</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>r</mi></mrow><msup><mi>T</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>r</mi><msup><mi>f</mi><mn>2</mn></msup><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><mo>·</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mi>r</mi></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-nisse",
@@ -7815,9 +7852,17 @@
       "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Nisse på karusellen",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
-      "body": "Rita tyngd och normalkraft i vertikalplanet; de balanserar i källans horisontella modeller. Sätet/stödet ger horisontell kraft. Karusell: a_c=v²/r; F_c=ma_c. I accelererande bil används F_res=ma framåt.",
+      "body": "Rita tyngd och normalkraft i vertikalplanet; de balanserar i källans horisontella modeller. Sätet/stödet ger horisontell kraft. Karusell: a_c=v²/r; F_c=ma_c. I accelererande bil används F_res=ma framåt. Källans två genomarbetade jämförelseexempel: m=80 kg, g=9,82 m/s². Båda har F_g=mg=80·9,82 N≈786 N och N=F_g. I bilen är a=2,0 m/s² framåt, F_res=ma=80·2,0 N=160 N framåt. På karusellen är v=5,0 m/s, r=6,0 m, a_c=v²/r=5,0²/6,0 m/s²≈4,17 m/s²; F_c=80·4,17 N≈3,3·10² N inåt. Rita kraftpilar före uträkningen; i ovanifrånvyn är hastighetspilen tangent, medan de vertikala krafterna inte ligger i banplanet.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">g</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>80</mn><mo>·</mo><mn>9,82</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>≈</mo><mn>786</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">g</mi></msub><mo>≈</mo><mn>786</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mi>m</mi><mi>a</mi><mo>=</mo><mn>80</mn><mo>·</mo><mn>2,0</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>=</mo><mn>160</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mn>5,0</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6,0</mn></mrow></mfrac><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi><mo>/</mo><msup><mi mathvariant=\"normal\">s</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>≈</mo><mn>4,17</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi><mo>/</mo><msup><mi mathvariant=\"normal\">s</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mn>80</mn><mo>·</mo><mn>4,17</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>≈</mo><mn>3,3</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>2</mn></mrow></msup><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-road",
@@ -7836,9 +7881,19 @@
       "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Plan väg, krön och svacka",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
-      "body": "På plan väg N=mg. Vid krön, nedåt positivt: F_c=mg−N=mv²/r; N=mg−mv²/r. I svacka, uppåt positivt: F_c=N−mg. Överst inuti en loop är både N och mg riktade nedåt, F_c=N+mg. Markera centrum och skilj kraftresultant från enskilda krafter.",
+      "body": "På plan väg N=mg. Vid krön, nedåt positivt: F_c=mg−N=mv²/r; N=mg−mv²/r. I svacka, uppåt positivt: F_c=N−mg. Överst inuti en loop är både N och mg riktade nedåt, F_c=N+mg. Markera centrum och skilj kraftresultant från enskilda krafter. I svackan: N−mg=mv²/r, så N=mg+mv²/r. Överst inuti loopen pekar banans normalkraft nedåt mot centrum, till skillnad från normalkraften på ett vägkrön. Källans genomarbetade broexempel: markera centrum nedåt och välj nedåt positivt. För m=1500 kg, v=25 m/s, r=500 m: F_c=1500·25²/500 N=1875 N. F_c=mg−N, N=mg−F_c=1500·9,82 N−1875 N=12 855 N≈12,9·10³ N. Kontrollera N<mg på krönet; resultanten är inte samma sak som normalkraften.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mi>N</mi><mo>+</mo><mi>m</mi><mi>g</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">res</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"result-ink\"><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub></mstyle><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"result-ink\"><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub></mstyle><mo>=</mo><mfrac><mrow><mn>1 500</mn><mo>·</mo><msup><mn>25</mn><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>500</mn></mrow></mfrac><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>=</mo><mn>1 875</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"result-ink\"><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub></mstyle><mo>=</mo><mstyle class=\"weight-ink\"><mi>m</mi><mi>g</mi></mstyle><mo>−</mo><mstyle class=\"normal-ink\"><mi>N</mi></mstyle></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"normal-ink\"><mi>N</mi></mstyle><mo>=</mo><mstyle class=\"weight-ink\"><mi>m</mi><mi>g</mi></mstyle><mo>−</mo><mstyle class=\"result-ink\"><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub></mstyle></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"normal-ink\"><mi>N</mi></mstyle><mo>=</mo><mn>1 500</mn><mo>·</mo><mn>9,82</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>−</mo><mn>1 875</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mstyle class=\"normal-ink\"><mi>N</mi></mstyle><mo>=</mo><mn>12 855</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi><mo>≈</mo><mn>12,9</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-friction",
@@ -7854,9 +7909,22 @@
       "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
       "location": "Kloss på roterande skiva",
       "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
-      "body": "Friktionen är enda horisontella kraften. F_fr=F_c=mv²/r. Sätt v=2πrf: F_fr=m(2πrf)²/r=4π²mrf². Vid glidgräns r_max=F_fr,max/(4π²mf²). Konstant f ger större friktionskrav längre ut.",
+      "body": "Friktionen är enda horisontella kraften. F_fr=F_c=mv²/r. Sätt v=2πrf: F_fr=m(2πrf)²/r=4π²mrf². Vid glidgräns r_max=F_fr,max/(4π²mf²). Konstant f ger större friktionskrav längre ut. Källans genomarbetade exempel: m=0,60 kg, r=0,20 m, f=0,50 Hz. F_fr=4π²·0,60·0,20·0,50² N≈1,18 N. Vid glidgränsen: F_fr,max=4π²mr_maxf²; r_max=1,5/(4π²·0,60·0,50²) m≈0,25 m. Skilj den statiska friktionskraft som krävs i startläget från dess största möjliga värde. Markera radien från rotationsaxeln; håll f konstant i jämförelsen.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>m</mi><mi>r</mi><msup><mi>f</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr</mi></msub><mo>=</mo><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi mathvariant=\"normal\">c</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">c</mi></msub><mo>=</mo><mi>m</mi><mfrac><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>f</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>m</mi><mi>r</mi><msup><mi>f</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mo>·</mo><mn>0,60</mn><mo>·</mo><mn>0,20</mn><mo>·</mo><msup><mn>0,50</mn><mrow><mn>2</mn></mrow></msup><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr</mi></msub><mo>≈</mo><mn>1,18</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">N</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr,max</mi></msub><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><msub><mi>r</mi><mi mathvariant=\"normal\">max</mi></msub><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mi mathvariant=\"normal\">max</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi mathvariant=\"normal\">fr,max</mi></msub></mrow><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mi>m</mi><msup><mi>f</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mi mathvariant=\"normal\">max</mi></msub><mo>=</mo><mfrac><mrow><mn>1,5</mn></mrow><mrow><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><mo>·</mo><mn>0,60</mn><mo>·</mo><msup><mn>0,50</mn><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mi mathvariant=\"normal\">max</mi></msub><mo>≈</mo><mn>0,25</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-circle-book",
@@ -32027,6 +32095,13 @@
             "status": "method-support"
           },
           {
+            "title": "Nisse i en accelererande bil",
+            "cardIds": [
+              "fy2-nisse"
+            ],
+            "status": "method-support"
+          },
+          {
             "title": "Plan väg, krön och svacka",
             "cardIds": [
               "fy2-road"
@@ -32041,6 +32116,13 @@
             "status": "method-support"
           },
           {
+            "title": "Bilen högst upp på bron",
+            "cardIds": [
+              "fy2-road"
+            ],
+            "status": "method-support"
+          },
+          {
             "title": "Arbeta vidare i boken",
             "cardIds": [
               "fy2-circle-book"
@@ -32049,7 +32131,8 @@
           }
         ],
         "excluded": [
-          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+          "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas",
+          "Socrative – snörkraft och tyngd: de numeriska lösningskedjorna importeras inte."
         ]
       },
       {
@@ -32907,7 +32990,132 @@
           "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
         ]
       }
-    ]
+    ],
+    "deepeningChapter12": {
+      "status": "Webbkällor genomgångna, original- och lärarattest kvar",
+      "lessons": [
+        {
+          "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
+          "blob": "bed66df43c2bba15229fe8cdd94b5bbea97e0552",
+          "locations": [
+            {
+              "title": "Cirkulär centralrörelse; karuselldemo; riktning",
+              "cardIds": [
+                "circle"
+              ]
+            },
+            {
+              "title": "Banhastighet, period och frekvens",
+              "cardIds": [
+                "circle"
+              ]
+            },
+            {
+              "title": "Accelerationen pekar mot centrum; likformighet och härledning",
+              "cardIds": [
+                "circle"
+              ]
+            },
+            {
+              "title": "Centripetalkraft är kraftresultanten; gravitation",
+              "cardIds": [
+                "circle"
+              ]
+            },
+            {
+              "title": "Fyra kraftbilder",
+              "cardIds": [
+                "circle"
+              ]
+            }
+          ],
+          "excluded": [
+            "Socrative inklusive piloten i loopens botten; numrerade bokfacit; individuell utcheckning"
+          ]
+        },
+        {
+          "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+          "blob": "dc755696a5e8b6fa12d823517799e7dfaf8f7fbd",
+          "locations": [
+            {
+              "title": "Demo – när kulan lämnar banan",
+              "cardIds": [
+                "fy2-release"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Nisse på karusellen",
+              "cardIds": [
+                "fy2-nisse"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Nisse i en accelererande bil",
+              "cardIds": [
+                "fy2-nisse"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Plan väg, krön och svacka",
+              "cardIds": [
+                "fy2-road"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Kloss på roterande skiva",
+              "cardIds": [
+                "fy2-friction"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Bilen högst upp på bron",
+              "cardIds": [
+                "fy2-road"
+              ],
+              "status": "method-support"
+            },
+            {
+              "title": "Arbeta vidare i boken",
+              "cardIds": [
+                "fy2-circle-book"
+              ],
+              "status": "method-support"
+            }
+          ],
+          "excluded": [
+            "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas",
+            "Socrative – snörkraft och tyngd: de numeriska lösningskedjorna importeras inte."
+          ]
+        },
+        {
+          "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+          "blob": "bdc1711cd72c3676b2775a4a772f6f26d99c4f60",
+          "locations": [
+            {
+              "title": "Grundton, övertoner och klang; modell",
+              "cardIds": [
+                "harmonics-fixed-string",
+                "harmonics-timbre"
+              ]
+            },
+            {
+              "title": "Förklara observationen",
+              "cardIds": [
+                "harmonics-fixed-string",
+                "harmonics-timbre"
+              ]
+            }
+          ],
+          "excluded": []
+        }
+      ],
+      "note": "Tre av 28 registrerade Fy2-adresser; sju av åtta kort fördjupade, ett bokkort oförändrat. Inga elevlektioner ändrade."
+    }
   },
   "ma3cChapter1Backfill": {
     "scope": "Samtliga 14 registrerade lektionsadresser. Valda metodavsnitt med exakta MathML-utdrag där sådana finns. Inte ny fullständig originalgranskning. Bokarbete enligt respektive källa.",
