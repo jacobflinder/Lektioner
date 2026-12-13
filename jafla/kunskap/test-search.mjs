@@ -712,3 +712,35 @@ near(Math.log(2)/10*2500,173.2867951399863,1e-8);
 near(-Math.log(20/80)/(Math.log(2)/4),8);
 near(Math.exp(-.063*10),.5325918010068972);
 console.log("PASS Fy1 59 mapped lesson addresses, 311 knowledge cards, teaching methods and exercise safeguards");
+
+
+// Fy2 chapters 1–2: source-linked deepening, complete derivations and protected assessment boundaries.
+const fy2Chapter12 = k.fy2Backfill.deepeningChapter12;
+assert.equal(fy2Chapter12.lessons.length,3);
+for (const [id,needle] of [
+ ["circle","Δv/Δt=(v/r)·(Δr/Δt)"],
+ ["circle","GMm/r²=mv²/r"],
+ ["fy2-release","den startar inte från vila"],
+ ["fy2-nisse","80·2,0 N=160 N"],
+ ["fy2-nisse","5,0²/6,0"],
+ ["fy2-road","12 855 N"],
+ ["fy2-friction","1,5/(4π²·0,60·0,50²)"],
+ ["harmonics-fixed-string","slow motion"],
+ ["harmonics-timbre","total volym är en separat kontroll"]
+]) {
+ const c=findCard(id);
+ assert.ok(c.body.includes(needle),id+" missing "+needle);
+ assert.deepEqual(grounding([c],k,[]),[]);
+}
+assert.ok(findCard("circle").workedMath.length>=20);
+assert.ok(!findCard("circle").workedMath.some(m=>m.includes("5 000")||m.includes("1 600")));
+assert.ok(!findCard("fy2-nisse").body.includes("1,15 N"));
+assert.ok(fy2Chapter12.lessons[0].excluded.some(s=>s.includes("Socrative")));
+near(80*9.82,785.6);
+near(80*2,160);
+near(5**2/6,25/6);
+near(1500*25**2/500,1875);
+near(1500*9.82-1875,12855);
+near(4*Math.PI**2*.6*.2*.5**2,1.184352528130723);
+near(1.5/(4*Math.PI**2*.6*.5**2),0.25330295910584444);
+console.log("PASS Fy2 chapters 1–2 derivations, numerical examples and assessment boundaries");
