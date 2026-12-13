@@ -20609,7 +20609,7 @@
       "location": "Ny koefficient – samma metod",
       "anchor": "rep-pq",
       "url": "ma4/kapitel-4/andragradsekvationer/#rep-pq",
-      "body": "Normalisera först till z²+pz+q=0. Kvadratkomplettera: (z+p/2)²=(p/2)²−q. z=−p/2±√((p/2)²−q). Om högerledet är noll sammanfaller rötterna. För z²+2iz+8=0: p=2i, q=8; (p/2)²−q=i²−8=−9; z=−i±3i, alltså 2i och −4i.",
+      "body": "Normalisera först till z²+pz+q=0. Kvadratkomplettera: (z+p/2)²=(p/2)²−q. z=−p/2±√((p/2)²−q). Om högerledet är noll sammanfaller rötterna. För z²+2iz+8=0: p=2i, q=8; (p/2)²−q=i²−8=−9; z=−i±3i, alltså 2i och −4i. Samma källexempel löses också med z=a+bi: (a+bi)²+2i(a+bi)+8=(a²−b²−2b+8)+(2ab+2a)i=0. Sätt realdelen och imaginärdelen lika med noll. 2a(b+1)=0 ger a=0 eller b=−1. Fall a=0: b²+2b−8=0 ⇒ b=−1±3 ⇒ b=2 eller −4. Fall b=−1: a²+9=0, omöjligt för reellt a. Rötterna 2i och −4i kontrolleras genom insättning. Om positiv imaginärdel krävs väljs 2i. Faktorformen (z−z₁)(z−z₂) ger z₁+z₂=−p och z₁z₂=q; här −2i respektive 8.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
