@@ -364,3 +364,32 @@ near(Math.tan(Math.PI/6),1/Math.sqrt(3));near(Math.tan(Math.PI/3),Math.sqrt(3));
 for(const n of [-2,-1,0,1,2]){near(Math.sin(2*(-22.5+180*n)*Math.PI/180),-Math.sqrt(2)/2);near(Math.sin(2*(112.5+180*n)*Math.PI/180),-Math.sqrt(2)/2);}
 for(const [suffix,slides] of [["enhetscirkeln",[3,4]],["enhetscirkeln-symmetrier",[3,5]]]){const m=k.ma4Chapter1Backfill.lessons.find(l=>l.path.endsWith("/"+suffix+"/index.html"));for(const s of slides)assert.ok(m.locations.some(l=>l.slide===s));}
 console.log("PASS Ma4 chapter 1: introductory trigonometry, unit circle and exact values");
+
+
+// Regressions JAFLA-MA4-001-004–006: trig equations, graphical methods and identities.
+for(const [id,needle] of [
+ ["ma4-trig-trigonometriska-ekvationer-sinus","v₂=180°−v₁"],
+ ["ma4-trig-trigonometriska-ekvationer-cosinus","v₂=−v₁"],
+ ["ma4-trig-trigonometriska-ekvationer-argument","x=2(180°−a+n·360°)"],
+ ["ma4-trig-trigonometriska-ekvationer-argument","3x=±a+20°+n·360°"],
+ ["ma4-trig-trigonometriska-ekvationer-och-digitala-verktyg-graf","skärningspunktens x-koordinat"],
+ ["ma4-trig-trigonometriska-ekvationer-och-digitala-verktyg-fonster","−2≤2sin x≤2"],
+ ["ma4-trig-trigonometriska-ettan-ettan","sin²v+cos²v=1²=1"],
+ ["ma4-trig-trigonometriska-ettan-identitet","tan x/(2−tan²x)=HL"],
+ ["ma4-trig-trigonometriska-ettan-identitet","1+4sin x cos x"],
+ ["ma4-trig-trigonometriska-ettan-forenkla","−1/[sin x(1+sin x)]=HL"],
+ ["ma4-trig-trigonometriska-ettan-forenkla","cos x/(1+sin x)=HL"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+for(const n of [-2,-1,0,1,2]){
+ const a=Math.asin(-0.6);near(Math.sin((2*(a+n*2*Math.PI))/2),-0.6);near(Math.sin((2*(Math.PI-a+n*2*Math.PI))/2),-0.6);
+ const b=Math.acos(0.4);for(const sign of [-1,1])near(Math.cos(3*((sign*b+20*Math.PI/180+n*2*Math.PI)/3)-20*Math.PI/180),0.4);
+}
+for(const x of [0.2,0.5,-0.5,2.4]){
+ const s=Math.sin(x),c=Math.cos(x),t=Math.tan(x);
+ near(s*c/(2*c*c-s*s),t/(2-t*t));
+ near(2*(s+c)**2-1,(s-c)**2+6*s*c);
+ near(c+s*s/c,1/c);
+ near((c-1/t)/c**3,-1/(s*(1+s)));
+ near(1/c-t,c/(1+s));
+}
+console.log("PASS Ma4 chapter 1: trig equations, digital graph and identities");
