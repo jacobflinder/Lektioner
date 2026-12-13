@@ -45,6 +45,10 @@ try{
  await file.setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:synthetic});
  await page.locator("#crop-section").waitFor({state:"visible"});
  test(await page.locator("#right").inputValue()==="160"&&await page.locator("#bottom").inputValue()==="120","dimensions from actual decoded image");
+ const box=await page.locator("#source").boundingBox();
+ await page.mouse.move(box.x+box.width/4,box.y+box.height/4);await page.mouse.down();
+ await page.mouse.move(box.x+box.width*3/4,box.y+box.height*3/4,{steps:5});await page.mouse.up();
+ test(await page.locator("#left").inputValue()==="40"&&await page.locator("#right").inputValue()==="120","direct pointer crop selection");
  await page.locator("#left").fill("20");await page.locator("#top").fill("10");await page.locator("#right").fill("140");await page.locator("#bottom").fill("100");
  await page.locator("#prepare").click();await page.locator("#result-section").waitFor({state:"visible"});
  await page.waitForFunction(()=>document.querySelector("#result").complete&&document.querySelector("#result").naturalWidth>0);
