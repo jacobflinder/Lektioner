@@ -423,3 +423,27 @@ for(const n of [-2,-1,0,1,2]){
  for(const x of [n*Math.PI,Math.acos(1/3)+n*2*Math.PI,-Math.acos(1/3)+n*2*Math.PI])near(3*Math.sin(2*x),2*Math.sin(x));
 }
 console.log("PASS Ma4 addition formulas, double angles and equations");
+
+
+// Regressions JAFLA-MA4-001-010–012: graph parameters, shifts and tangent.
+for(const [id,needle] of [
+ ["ma4-trig-sinus-och-cosinusfunktioner-amplitud","sinusvärden 0,1,0,−1,0"],
+ ["ma4-trig-sinus-och-cosinusfunktioner-period","P=450°−90°=360°"],
+ ["ma4-trig-sinus-och-cosinusfunktioner-period","kP=360°"],
+ ["ma4-trig-sinus-och-cosinusfunktioner-skiss","0,A,0,−A,0"],
+ ["ma4-trig-forskjutna-kurvor-faktor","3x−60°=3(x−20°)"],
+ ["ma4-trig-forskjutna-kurvor-graf","B=(3+(−1))/2=1"],
+ ["ma4-trig-forskjutna-kurvor-samma","(x−60°)+90°"],
+ ["ma4-trig-tangensfunktioner-asymptot","tan85°≈11,4"],
+ ["ma4-trig-tangensfunktioner-period","tan(x+180°)=−sin x/(−cos x)"],
+ ["ma4-trig-tangensfunktioner-forskjutning","x=(90°+n·180°)/k−v"],
+ ["ma4-trig-tangensfunktioner-ekvation","n=1,2,3,4"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+const sketchCard=findCard("ma4-trig-sinus-och-cosinusfunktioner-skiss");
+assert.ok(!sketchCard.workedMath&&!sketchCard.body.includes("480°")&&!sketchCard.body.includes("0,75"));
+for(const x of [-120,0,30,90,180]){
+ near(2*Math.sin((x+30)*Math.PI/180)+1,2*Math.cos((x-60)*Math.PI/180)+1);
+ near(2*Math.sin((3*x-60)*Math.PI/180)+1,2*Math.sin(3*(x-20)*Math.PI/180)+1);
+}
+for(const n of [1,2,3,4])near(Math.tan(Math.atan(-.8)+n*Math.PI),-.8);
+console.log("PASS Ma4 graph parameters and independent sketch protection");
