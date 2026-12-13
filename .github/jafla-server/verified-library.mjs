@@ -7,6 +7,8 @@ import { resolve } from "node:path";
 import { createPilotGate, testPilotGate } from "./pilot-gate.mjs";
 import { createLocalProvider } from "./local-provider.mjs";
 import { createSimulatedPipeline } from "./simulated-pipeline.mjs";
+import { createLocalQueue } from "./local-queue.mjs";
+import { createSyntheticImagePilot } from "./image-pilot.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
 
 // Receives ONLY the server-filtered approval set, never raw request data.
@@ -49,11 +51,21 @@ export function loadVerifiedPilot(config){return loadVerifiedContext(config).gat
 // approvals and pedagogy. Explicitly still a teacher-only synthetic pilot.
 // No HTTP listener, no operator auth from user input, no automatic public access.
 // Existing batch reservation is measured in local tokens, not economic quotas.
-export function createVerifiedLocalPilot({library,local,timeoutMs=125000}){
+export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null}){
   const {gate,pedagogy}=loadVerifiedContext(library);
   const provider=createLocalProvider(local);
-  const answer=createSimulatedPipeline({gate,pedagogy,provider,timeoutMs});
-  return Object.freeze({answer,status:gate.status});
+  const rawAnswer=createSimulatedPipeline({gate,pedagogy,provider,timeoutMs});
+  if(image===null)return Object.freeze({answer:rawAnswer,status:gate.status});
+  // Explicit synthetic image mode uses ONE serial queue for both inference stages
+  // and ordinary text. No automatic retry of uncertain work.
+  const queue=createLocalQueue({maxParallel:1,maxPending:30});
+  const enqueue=async work=>{const r=await queue.submit(work);return r.value??{ok:false,reason:r.reason??"queue-unavailable"}};
+  const answer=(body,auth)=>{
+    if(auth?.teacher!==true||auth?.syntheticOnly!==true)return Promise.resolve({ok:false,reason:"teacher-pilot-only"});
+    return enqueue(async()=>{const r=await rawAnswer(body,auth);return {...r,uncertain:!r.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(r.reason)}});
+  };
+  const images=createSyntheticImagePilot({...image,provider,answer,enqueue});
+  return Object.freeze({answer,images,status:gate.status,queueStatus:queue.status});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

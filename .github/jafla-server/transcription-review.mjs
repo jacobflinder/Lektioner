@@ -9,7 +9,7 @@ function validLines(lines){
  if(!Array.isArray(lines)||lines.length<1||lines.length>MAX_LINES)return false;
  let size=0;
  for(const l of lines){
-  if(!l||typeof l!=="object"||Object.keys(l).sort().join(",")!=="text,uncertain"||typeof l.text!=="string"||!l.text.trim()||l.text.length>MAX_LINE||typeof l.uncertain!=="boolean"||/[\u0000-\u001f\u007f]/u.test(l.text))return false;
+  if(!l||typeof l!=="object"||Object.keys(l).sort().join(",")!=="text,uncertain"||typeof l.text!=="string"||!l.text.trim()||l.text.length>MAX_LINE||typeof l.uncertain!=="boolean"||(l.text.includes("[?]")&&!l.uncertain)||/[\u0000-\u001f\u007f]/u.test(l.text))return false;
   size+=l.text.length;
  }
  return size<=MAX_TOTAL;

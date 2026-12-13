@@ -27,7 +27,9 @@ export function createPilotGate(config) {
     // auth must originate from a trusted server adapter; never pass client claims.
     if (auth?.teacher !== true || auth?.syntheticOnly !== true) return deny("teacher-pilot-only");
     if (locked) return deny("locked");
-    if (!body || typeof body !== "object" || Array.isArray(body) || !["course,question","course,lesson,question","course,lesson,question,slide"].includes(Object.keys(body).sort().join(",")) || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
+    if (!body || typeof body !== "object" || Array.isArray(body) || !["course,question","course,lesson,question","course,lesson,question,slide","course,lesson,question,transcription","course,lesson,question,slide,transcription"].includes(Object.keys(body).sort().join(",")) || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
+    const transcription=Object.hasOwn(body,"transcription")?body.transcription:null;
+    if(Object.hasOwn(body,"transcription")&&(auth?.imageConfirmed!==true||!Array.isArray(transcription)||transcription.length<1||transcription.length>80||transcription.some(s=>typeof s!=="string"||!s.trim()||s.length>500||/[\u0000-\u001f\u007f]/u.test(s))||transcription.join("\n").length>6080))return deny("invalid-confirmed-transcription");
     if (!cards.size) return deny("no-approved-sources");
     const lesson=Object.hasOwn(body,"lesson")?body.lesson:null;
     if(Object.hasOwn(body,"lesson") && (typeof lesson!=="string" || lesson.length>240 || !new RegExp("^"+folders[body.course]+"/kapitel-[0-9]+/(?:[a-z0-9_-]+/)+$").test(lesson))) return deny("invalid-lesson");
@@ -40,7 +42,7 @@ export function createPilotGate(config) {
     if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
     let selected;
-    try { selected = slide?exact:selectIds(question, course, lesson); } catch { return deny("source-search-failed"); }
+    try { selected = slide?exact:selectIds(transcription?question+"\n"+transcription.join("\n"):question, course, lesson); } catch { return deny("source-search-failed"); }
     if (!Array.isArray(selected)) return deny("source-search-failed");
     const evidence = [];
     let chars = 0;
@@ -61,7 +63,7 @@ export function createPilotGate(config) {
     }else{remaining -= reserveUnits; accepted++; pending++;}
     let closed = false;
     return {
-      ok:true, revision, course, question, ...(lesson?{lesson}:{}), ...(slide?{slide}:{}), evidence, reservationUnits:reserveUnits,
+      ok:true, revision, course, question, ...(lesson?{lesson}:{}), ...(slide?{slide}:{}), ...(transcription?{transcription:[...transcription]}:{}), evidence, reservationUnits:reserveUnits,
       finish(actualUnits) {
         if (closed) throw Error("Reservation already closed");
         closed = true;

@@ -33,3 +33,6 @@ Metadatafri bild är inte samma sak som anonym bild. IP-adress, handstil, fritex
 - Skolverket, Råd om AI, chattbottar och liknande verktyg: https://www.skolverket.se/kompetensutveckling/stod-i-arbetet/rad-om-ai-chattbottar-och-liknande-verktyg
 
 Lokala kommunala AI-regler, leverantörsvillkor och faktisk teknisk miljö har inte verifierats. Inget godkännande har begärts eller lämnats.
+
+## Uppdatering – syntetisk bildtransport
+Den interna bildpiloten har nu en lokal transport för nykodad PNG och separat bekräftad text. Den använder endast 127.0.0.1 och skickar inte originalfil, bildhash, internt gransknings-ID eller testfacit till modellen. En aktiv granskning i RAM, versionsgrind, utgångstid och explicit kassering; ingen sparad bild i pilotkoden. Inga påståenden om motorns egna loggar/cache, OS-isolering, verklig autentisering eller anonymisering. Ingen publik HTTP-uppladdning, inga riktiga elevdata och ingen elevlansering. Detta ersätter inte tidigare dataskyddsgrindar.

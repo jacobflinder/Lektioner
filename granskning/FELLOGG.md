@@ -150,6 +150,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Status: Delrättelse implementerad, CI återstår.
 - Åtgärd: exakt valfri källposition i lektionsadressen hämtar samtliga godkända kort där (max fyra, inga tysta storleksbortfall), utan att lita på klientstyrda godkännanden. Regression kontrollerar faktiskt HTTP-anrop, felaktig position, andra bilders kort, ogodkända kort och storleksgrind. Ingen fallback eller ny metod. 681 av 1132 kort i #551 saknar ankarlänk; fullständig metod- och källgranskning samt navigationsintegration återstår.
 
+### JAFLA-TECH-008 – Bildavläsning och rättningskedja var inte sammanbundna
+- Upptäckt: 2026-12-13; syntetisk serverpilot. Prioritet: P1.
+- Status: Intern integration och regression implementerade; CI och faktisk modelltest återstår.
+- Åtgärd: återanvänd sanering, lokal multimodal transport och versionsbunden granskning. Bekräftade rader skickas separat till befintlig källgrind, aldrig originalfoto eller internt ID. Osäkerhet, ogiltig output, övertrassering och uteblivet godkännande blockerar. En seriell kö i verifierat bildläge; inget publikt gränssnitt, inga riktiga elevdata. Testar syntetisk PNG och HTTP-mock; #553:s 15 bildfall och faktisk oMLX-modell återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
