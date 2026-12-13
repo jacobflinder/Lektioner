@@ -26043,7 +26043,7 @@
       "location": "Eget arbete",
       "anchor": "arbete",
       "url": "ma5/kapitel-3/implicit-derivering/#arbete",
-      "body": "Teams → Filer → Kursmaterial → Implicit derivering. 5011 gemensamt; 5012, 5013, 5014, 5017 i grupp. Uppgift 5013:s webbåterkoppling har en dokumenterad brist och ska inte användas som verifierat facit.",
+      "body": "Teams → Filer → Kursmaterial → Implicit derivering. 5011 gemensamt; 5012, 5013, 5014, 5017 i grupp. Uppgiftsfacit finns inte i Jaflas metodbank.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -39234,7 +39234,7 @@
             "title": "Exempel 4 – stöd till 5013",
             "anchor": "ellips",
             "slide": 10,
-            "reason": "SPÄRR: angiven punkt ligger inte på angiven ellips; derivata och tangent stämmer inte. Bokanknutet facit."
+            "reason": "Teams-uppgift 5013; facit utelämnat. MathML verifierat: punkten (√3,2) ligger på ellipsen och tangenten är korrekt."
           },
           {
             "title": "Film om förändringstakt",
@@ -39783,6 +39783,6 @@
         ]
       }
     ],
-    "note": "Nio tidigare otäckta adresser i analys och differentialekvationer. Teams- och bokfacit, Socrative och individuella avslutningar utelämnade. Ellipsexempel spärrat som källfel; ingen originalattest."
+    "note": "Nio tidigare otäckta adresser i analys och differentialekvationer. Teams- och bokfacit, Socrative och individuella avslutningar utelämnade. Ingen originalattest."
   }
 }
