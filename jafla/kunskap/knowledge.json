@@ -21300,7 +21300,7 @@
       "location": "Graden räknar rötter med multiplicitet",
       "anchor": "h-rakna",
       "url": "ma4/kapitel-4/hogre-grad/#h-rakna",
-      "body": "Ett polynom av grad n har n komplexa rötter räknade med multiplicitet. Motivering: algebrans fundamentalsats och upprepad faktorisering. Den reella grafen visar endast reella nollställen.",
+      "body": "Ett polynom av grad n har n komplexa rötter räknade med multiplicitet. Motivering: algebrans fundamentalsats och upprepad faktorisering. Den reella grafen visar endast reella nollställen. Källans grafexempel f(x)=(x−1)²(x+2): två olika reella nollställen 1 och −2, men tre rötter med multiplicitet (1,1,−2). Roten 1 är dubbel och grafen tangerar x-axeln där. Skilj antal olika rötter från antal med multiplicitet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21323,7 +21323,7 @@
       "location": "Rot → faktor → lägre grad → alla rötter",
       "anchor": "h-kand",
       "url": "ma4/kapitel-4/hogre-grad/#h-kand",
-      "body": "För p(z)=z³−z²+4z−4: p(1)=0 ⇒ faktorn z−1. Dividera med liggande stolen; kvoten z²+4. Nollprodukt ger z=1 eller z²=−4 ⇒ z=±2i. Kontrollera alla rötter. Liggande stolen: välj z² som första kvotterm, multiplicera z²(z−1)=z³−z²; subtrahera hela produkten, kvar 4z−4. Välj 4, multiplicera 4(z−1)=4z−4, subtrahera: rest 0. Kontroll: (z−1)(z²+4)=z³−z²+4z−4. Tre enkla rötter, lika många som graden.",
+      "body": "För p(z)=z³−z²+4z−4: p(1)=0 ⇒ faktorn z−1. Dividera med liggande stolen; kvoten z²+4. Nollprodukt ger z=1 eller z²=−4 ⇒ z=±2i. Kontrollera alla rötter. Liggande stolen: välj z² som första kvotterm, multiplicera z²(z−1)=z³−z²; subtrahera hela produkten, kvar 4z−4. Välj 4, multiplicera 4(z−1)=4z−4, subtrahera: rest 0. Kontroll: (z−1)(z²+4)=z³−z²+4z−4. Tre enkla rötter, lika många som graden. Ytterligare väglett exempel i webblektionens filmanknutna del (bild 4): x⁴+2x³−5x²−6x=0, given rot −1. Bryt först ut x: x(x³+2x²−5x−6)=0 ⇒ x₁=0. För tredjegradsfaktorn ger den kända roten −1 faktorn x+1. Liggande stolen: x³/x=x²; produkt x²(x+1)=x³+x²; subtrahera, kvar x²−5x−6. Välj x²/x=x; produkt x(x+1)=x²+x; subtrahera, kvar −6x−6. Välj −6x/x=−6; produkt −6(x+1)=−6x−6; subtrahera, rest 0. Kvot x²+x−6. Nollprodukt: x(x+1)(x²+x−6)=0. För den sista faktorn p=1, q=−6: x=−1/2±√((1/2)²+6)=−1/2±√(25/4)=−1/2±5/2, alltså 2 eller −3. Fyra olika rötter 0, −1, 2, −3; den positiva roten är 2. Noll är varken positivt eller negativt. Kontrollera antal mot graden. Eget försök i samma bild ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21396,7 +21396,7 @@
       "location": "Jobba i NOKflex",
       "anchor": "h-nok",
       "url": "ma4/kapitel-4/hogre-grad/#h-nok",
-      "body": "4.4 Polynomekvationer, 4447–4460. Välj minst tre av fem nivåer.",
+      "body": "4.4 Polynomekvationer, 4447–4460. Välj minst tre av fem nivåer. Metodordning: känd eller prövad rot → faktorsatsen → liggande stolen → nollprodukt och lös varje faktor (exempelvis pq-formeln) → kontrollera i ursprungsekvationen och räkna multiplicitet. Reella koefficienter och icke-reell rot a+bi (b≠0) ger också a−bi. Multiplicera de linjära faktorerna till en reell andragradsfaktor. Webbkällans startrepetition: förstagradsekvation – isolera obekanta talet, förläng vid behov med konjugatet; om z och z̄ ingår, ansätt z=a+bi och jämför real- och imaginärdel. Andragrad – normalisera, använd pq-formeln. Potensekvation – polär form, belopp och alla argument. GeoGebra CAS Faktorisera (Factor) kan användas som digital kontroll, inte som ersättning för lärarens handräkningsmetod.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21440,7 +21440,7 @@
       "location": "Vi inför den imaginära enheten i",
       "anchor": "i-define",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-define",
-      "body": "i²=−1. Vanlig algebra gäller. (−i)²=−1. z²=−9 ger z=±3i, kontroll: (±3i)²=9i²=−9.",
+      "body": "i²=−1. Vanlig algebra gäller. (−i)²=−1. z²=−9 ger z=±3i, kontroll: (±3i)²=9i²=−9. Före definitionen: x²=9 ⇒ x=±3; x²≥0 för varje reellt x, så x²=−9 har ingen reell lösning. Den nya regeln möjliggör en utvidgning av talområdet. (−i)²=(−1)²·i²=−1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21489,7 +21489,7 @@
       "location": "Räkna med komplexa tal – samma två tal",
       "anchor": "i-exempel",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-exempel",
-      "body": "u=1−3i, z=−3+2i. u+z=(1−3)+(−3+2)i=−2−i; u−z=1−3i+3−2i=4−5i; uz=−3+2i+9i−6i²=3+11i. Fördela alla termer och ersätt i² med −1. Kvadrering: z²=(−3+2i)(−3+2i)=(−3)²+2(−3)(2i)+(2i)²=9−12i+4i²=9−12i−4=5−12i. Mittentermen behövs; i²=−1 används vid multiplikation och kvadrering.",
+      "body": "u=1−3i, z=−3+2i. u+z=(1−3)+(−3+2)i=−2−i; u−z=1−3i+3−2i=4−5i; uz=−3+2i+9i−6i²=3+11i. Fördela alla termer och ersätt i² med −1. Kvadrering: z²=(−3+2i)(−3+2i)=(−3)²+2(−3)(2i)+(2i)²=9−12i+4i²=9−12i−4=5−12i. Mittentermen behövs; i²=−1 används vid multiplikation och kvadrering. Fullständig subtraktion: (1−3i)−(−3+2i)=1−3i+3−2i=(1+3)+(−3−2)i=4−5i. Multiplikation: 1(−3)+1(2i)+(−3i)(−3)+(−3i)(2i)=−3+2i+9i−6i²=−3+11i−6(−1)=−3+11i+6=3+11i. Pedagogiskt: be eleven förutsäga nästa rad, samla realdelar respektive i-termer och förklara varför i² används först vid multiplikation och kvadrering, inte addition eller subtraktion.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21534,7 +21534,7 @@
       "location": "Varför upprepas i-potenserna?",
       "anchor": "i-extra",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-extra",
-      "body": "i, −1, −i, 1 upprepas med perioden 4 eftersom i⁴=1.",
+      "body": "i, −1, −i, 1 upprepas med perioden 4 eftersom i⁴=1. Frivillig fördjupning: i¹=i, i²=−1, i³=i²·i=−i, i⁴=(i²)²=1. Källans visade kontroll: 2026=4·506+2, så i²⁰²⁶=(i⁴)⁵⁰⁶·i²=−1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21647,7 +21647,7 @@
       "location": "Två rotationer – samma längd",
       "anchor": "plot",
       "url": "ma4/kapitel-4/multiplicera-dividera-med-i/#plot",
-      "body": "Multiplikation med i roterar 90° moturs, division med i roterar 90° medurs. |iz|=|z/i|=|z|. För z≠0 adderas respektive subtraheras π/2 från argumentet, modulo 2π. Längden bevaras även för z=0.",
+      "body": "Multiplikation med i roterar 90° moturs, division med i roterar 90° medurs. |iz|=|z/i|=|z|. För z≠0 adderas respektive subtraheras π/2 från argumentet, modulo 2π. Längden bevaras även för z=0. Källans modellering med z=2+i: iz=i(2+i)=2i+i²=−1+2i; z/i=(−i)(2+i)=−2i−i²=1−2i. Punkterna (2,1), (−1,2), (1,−2) har alla absolutbelopp √5. Figuren går i ordningen ursprunglig vektor, moturs rotation, medurs rotation, gemensam cirkel med centrum i origo; låt eleven förutsäga nästa steg. Skilj från konjugering: z̄=a−bi ger spegling i realaxeln, inte generellt en rotation med ±90°. Kontrollera med både algebra och talplan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21692,7 +21692,7 @@
       "location": "Jobba i NOKflex",
       "anchor": "nok",
       "url": "ma4/kapitel-4/multiplicera-dividera-med-i/#nok",
-      "body": "4.2 Komplexa tal i polär form, 4232–4240. Välj minst tre av fem nivåer.",
+      "body": "4.2 Komplexa tal i polär form, 4232–4240. Välj minst tre av fem nivåer. Metodstöd: räkna först algebraiskt, kontrollera sedan med rotationen i talplanet och visa varför absolutbeloppet inte ändras. Ingen förhandsbestämning av nivåer; anpassa under arbetet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -37081,6 +37081,13 @@
             ]
           },
           {
+            "title": "Bryt ut en faktor och sänk graden",
+            "slide": 4,
+            "cardIds": [
+              "ma4-komplex-hogre-grad-3"
+            ]
+          },
+          {
             "title": "Konjugatpar ger en reell faktor",
             "slide": 5,
             "cardIds": [
@@ -37113,12 +37120,7 @@
           {
             "title": "Polynomekvationer av högre grad",
             "slide": 1,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
-          },
-          {
-            "title": "Bryt ut en faktor och sänk graden",
-            "slide": 4,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Metodöversikt och digital kontroll integrerade i kort 8; ingen separat metodkälla."
           },
           {
             "title": "Hitta alla fyra rötterna",
@@ -37129,6 +37131,23 @@
             "title": "Visa att du hittar alla rötter",
             "slide": 10,
             "reason": "Individuell utcheckning; inget facit."
+          }
+        ],
+        "supplementarySources": [
+          {
+            "path": "ma4/kapitel-4/hogre-grad/source-chairs.js",
+            "blob": "80d1ca7c99e55d16ae26323862803a75d517c9b2",
+            "locations": [
+              "originalQuartic",
+              "originalComplex",
+              "known",
+              "higher3"
+            ],
+            "cardIds": [
+              "ma4-komplex-hogre-grad-3",
+              "ma4-komplex-hogre-grad-6"
+            ],
+            "note": "Endast visade undervisningsexempel och divisionsuppställningar; cubicTry, quarticTry, exit och home-facit ej importerade. Bild 4:s självständiga försök utelämnat."
           }
         ]
       },
@@ -37176,7 +37195,7 @@
           {
             "title": "När de reella talen inte räcker",
             "slide": 1,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Startfrågan återges som begreppsmotivering i kort 2; ingen separat metodkälla."
           },
           {
             "title": "Din tur – med mindre stöd",
@@ -37290,7 +37309,7 @@
           {
             "title": "Multiplicera och dividera med i",
             "slide": 1,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Startens vägledda exempel integrerat i kort 2; ingen separat metodkälla."
           },
           {
             "title": "Nu bestämmer du både tal och riktning",
