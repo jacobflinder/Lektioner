@@ -20648,7 +20648,7 @@
       "blob": "d87d45589704209ce83eee85671dbb0796f64d2e",
       "location": "Potensekvation i polär form",
       "url": "ma4/kapitel-4/andragradsekvationer/",
-      "body": "För z²=8i: 8i=8(cos(π/2)+i sin(π/2)); r²=8 ⇒ r=2√2; 2v=π/2+2πk ⇒ v=π/4+πk. Rötterna är 2+2i och −2−2i. Detta är repetition, inte ny standardmetod för andragradsekvationer.",
+      "body": "Frivillig repetition från potensekvationer i 4.3, inte ny standardmetod för andragradsekvationer. För z²=8i: 8i=8(cos(π/2)+i sin(π/2)); r²=8 ⇒ r=2√2; 2v=π/2+2πk ⇒ v=π/4+πk, k∈ℤ. För k=0: v=π/4; z₀=2√2(cos(π/4)+i sin(π/4))=2√2(√2/2+i√2/2)=2+2i. För k=1: v=5π/4; z₁=2√2(cos(5π/4)+i sin(5π/4))=2√2(−√2/2−i√2/2)=−2−2i. Båda kvadreras: (2+2i)²=4+8i+4i²=8i; (−2−2i)²=4+8i+4i²=8i. k=2 återger k=0 efter ett helt varv. Bild 5–6 förbereder samma samband: r²=8, 2v=π/2+2πk; rötterna (2,2) och (−2,−2) är motstående punkter, målpunkten (0,8) är gemensam kvadrat. Figuren visar positioner, inte en rörelsebana.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20667,7 +20667,7 @@
       "location": "Jämför real- och imaginärdel",
       "anchor": "quadratic-optional-rect",
       "url": "ma4/kapitel-4/andragradsekvationer/#quadratic-optional-rect",
-      "body": "Sätt z=a+bi med a,b reella. Kvadrera: z²=(a²−b²)+2abi. Jämför realdel och imaginärdel var för sig; lös båda villkoren, beakta tecken och kontrollera rötterna. För z²=8i ger a²−b²=0 och ab=4, alltså b=a och a²=4. Frivillig metodjämförelse i denna bild.",
+      "body": "Frivillig metodjämförelse med huvudlektionens ansats z=a+bi, a,b∈ℝ. För z²=8i: (a+bi)²=(a²−b²)+2abi. Jämför real- och imaginärdel: a²−b²=0 och 2ab=8, alltså a²=b² och ab=4. Eftersom ab>0 måste tecknen vara lika, så b=a. Då a²=4 ⇒ a=±2 och b=a. Rötterna är z=2+2i respektive z=−2−2i. Kontrollera genom kvadrering enligt kortet om potensekvationen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20684,7 +20684,7 @@
       "blob": "d87d45589704209ce83eee85671dbb0796f64d2e",
       "location": "Motsatta eller konjugerade – eller båda?",
       "url": "ma4/kapitel-4/andragradsekvationer/",
-      "body": "Om ett polynom har reella koefficienter följer med varje icke-reell rot även dess konjugat. Komplexa koefficienter garanterar inte konjugatpar.",
+      "body": "Konjugatregeln: om ett polynom har reella koefficienter följer med varje icke-reell rot även dess konjugat; komplexa koefficienter garanterar inte detta. För z²=w≠0 är rötterna motsatta, eftersom (−z)²=z². För negativt reellt w är de också konjugerade: z²=−4 ⇒ z=±2i. För z²=8i ⇒ z=±(2+2i) är de motsatta men inte konjugerade. Varför inga fler? Låt z₀ vara en rot. z²=z₀² ⇔ (z−z₀)(z+z₀)=0 ⇔ z=z₀ eller z=−z₀, enligt nollproduktmetoden. När w≠0 är z₀≠0 och rötterna olika; när w=0 finns endast z=0, en dubbelrot.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36675,12 +36675,12 @@
           {
             "title": "Hur hittar vi rötterna till z² = w?",
             "slide": 5,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Förberedande stöd/figur till kort ma4-komplex-andragradsekvationer-7; centrala villkor och koordinater bevarade i kort 7. Visuell och interaktiv rendering ej verifierad."
           },
           {
             "title": "Två motsatta rötter – samma kvadrat",
             "slide": 6,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Förberedande stöd/figur till kort ma4-komplex-andragradsekvationer-7; centrala villkor och koordinater bevarade i kort 7. Visuell och interaktiv rendering ej verifierad."
           },
           {
             "title": "Välj metod – och motivera",
