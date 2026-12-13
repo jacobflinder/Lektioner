@@ -27,7 +27,7 @@ let busy=false;
 const server=http.createServer(async(req,res)=>{
  try{
   if(req.headers.host!==host+":"+port)return respond(res,403,{error:"Otillåten värd."});
-  if(req.method==="GET"&&["/","/pilot.js","/pilot.css"].includes(req.url)){
+  if(req.method==="GET"&&["/","/pilot.js","/photo.js","/pilot.css"].includes(req.url)){
    const asset=req.url==="/"?"index.html":req.url.slice(1);
    return respond(res,200,fs.readFileSync(path.join(dir,asset)),asset.endsWith(".html")?"text/html; charset=utf-8":asset.endsWith(".css")?"text/css; charset=utf-8":"text/javascript; charset=utf-8");
   }
