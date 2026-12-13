@@ -179,3 +179,12 @@ if(knowledge.ma4Chapter4Backfill){
 
 for(const key of ["ma5Chapter1Backfill","ma5Chapter2Backfill","ma5Chapter34Backfill"]){const b=knowledge[key];if(!b)continue;for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8");assert.equal(crypto.createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex"),l.blob);const slides=[...raw.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)].filter(m=>/\bclass="[^"]*\bslide\b/.test(m[1]));assert.equal(l.locations.length+l.exclusions.length,slides.length);for(const m of [...l.locations,...l.exclusions]){assert.ok(slides[m.slide-1][1].includes('id="'+m.anchor+'"'),"Stale slide "+l.path+"#"+m.anchor);}for(const m of l.locations)for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped card "+id);}}
 if(knowledge.ma5Chapter34Backfill){assert.ok(current.lessons.every(l=>knowledge.cards.some(c=>c.course===l.course&&c.path.startsWith(l.path.replace(/index\.html$/,"")))),"Missing registered lesson");assert.equal(new Set(knowledge.cards.map(c=>c.id)).size,knowledge.cards.length);console.log("PASS complete five-course address coverage, unique cards and Ma5 source maps");}
+
+for(const l of knowledge.ma4Chapter4Backfill?.lessons||[]){
+ for(const src of l.supplementarySources||[]){
+  const raw=fs.readFileSync(src.path,"utf8");
+  assert.equal(crypto.createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex"),src.blob,"Changed Ma4 supplementary solution source");
+  for(const loc of src.locations)assert.ok(raw.includes(loc),"Missing supplementary source location "+loc);
+  for(const id of src.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path),"Unmapped supplementary card "+id);
+ }
+}
