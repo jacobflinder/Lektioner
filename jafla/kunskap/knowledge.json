@@ -259,12 +259,39 @@
       "path": "ma5/kapitel-1/kombinationer/index.html",
       "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
       "anchor": "formel",
-      "location": "formel",
-      "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval.",
+      "location": "formel; fördjupning: poker, formel, taco, symmetri, fest, digital och arbete",
+      "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval. Källans ordning: räkna först P(n,k), dividera sedan med k! eftersom samma valda mängd förekommer i k! sorteringar. För 52 kort: 52·51·50·49·48/5!=52!/(5!·47!). Symmetri C(n,k)=C(n,n−k) eftersom varje urval entydigt bestämmer det bortvalda. Tacofallet: C(7,3)=7!/(3!·4!)=(7·6·5)/(3·2·1)=35. I festexemplet väljs 7 av 12, två bestämda får inte båda komma: dela först upp i ingen, den första, den andra: C(10,7)+C(10,6)+C(10,6)=120+210+210=540. Källans jämförelse: C(12,7)−C(10,5)=792−252=540. Multiplicera inom ett fall, addera åtskilda fall. Skriv upp för hand innan nCr/nPr används. NOKflex 1144–1155, alla angivna uppgifter på minst 3 av 5 nivåer. Vid fastnande: fråga om en omkastning skapar ett nytt utfall. Numrerad uppgift 1158:s uppställning och slutkontroll hålls utanför.",
       "kind": "knowledge",
       "url": "ma5/kapitel-1/kombinationer/#formel",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>52</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>52</mn><mo>·</mo><mn>51</mn><mo>·</mo><mn>50</mn><mo>·</mo><mn>49</mn><mo>·</mo><mn>48</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>P</mi><mrow><mo>(</mo><mn>52</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mn>5</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>52</mn><mo>!</mo></mrow><mrow><mn>5</mn><mo>!</mo><mo>·</mo><mn>47</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>·</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k!\" display=\"inline\"><mrow><mi>k</mi><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>52</mn><mn>5</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>52</mn><mn>47</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"C(n,k)=C(n,n−k)\" display=\"inline\"><mrow><mi>C</mi><mrow><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mrow><mo>(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mrow><mi>k</mi><mo>!</mo></mrow><mo>·</mo><mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow><mo>!</mo></mrow></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>7</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>7</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mrow><mo>(</mo><mn>7</mn><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>7</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mn>4</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>7</mn><mo>·</mo><mn>6</mn><mo>·</mo><mn>5</mn><mo>·</mo><mn>4</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mn>4</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>7</mn><mo>·</mo><mn>6</mn><mo>·</mo><mn>5</mn></mrow><mrow><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>7</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>35</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>3</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mn>7</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>8</mn></mrow><mrow><mn>3</mn><mo>·</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>120</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>!</mo></mrow><mrow><mn>7</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>120</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>1</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>1</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>2</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>120</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>210</mn><mo>=</mo><mn>540</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>12</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>5</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>792</mn><mo>−</mo><mn>252</mn><mo>=</mo><mn>540</mn></mrow></math>"
+      ]
     },
     {
       "id": "integral-startfraga",
@@ -22486,7 +22513,7 @@
       "location": "Från Ma1c till Ma5",
       "anchor": "kursen",
       "url": "ma5/kapitel-1/introduktion/#kursen",
-      "body": "Ett utfall är ett möjligt resultat, utfallsrummet alla möjliga resultat. Vid likformiga försök är P(händelse)=antal gynnsamma/antal möjliga utfall.",
+      "body": "Ett utfall är ett möjligt resultat, utfallsrummet alla möjliga resultat. Vid likformiga försök är P(händelse)=antal gynnsamma/antal möjliga utfall. Börja med att skilja själva resultatet från mängden av alla resultat. Räkna gynnsamma och möjliga i samma utfallsmodell; kvoten gäller bara lika sannolika utfall. Låt eleven motivera varför nämnaren inte bara är antalet gynnsamma.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22507,7 +22534,7 @@
       "location": "Äpplen: diskret eller kontinuerligt?",
       "anchor": "diskret",
       "url": "ma5/kapitel-1/introduktion/#diskret",
-      "body": "Antalet äpplen är heltal, medan vikt i modellen kan variera kontinuerligt. Diskret matematik räknar möjligheter.",
+      "body": "Antalet äpplen är heltal, medan vikt i modellen kan variera kontinuerligt. Diskret matematik räknar möjligheter. I styckprismodellen kan antalet inte ändras med ett godtyckligt litet positivt steg; i kiloprismodellen kan 0,5 och 1,25 kg förekomma. Fråga vad som mäts respektive räknas, inte om priset råkar vara ett heltal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22527,7 +22554,7 @@
       "location": "Hur många sätt?",
       "anchor": "platser",
       "url": "ma5/kapitel-1/introduktion/#platser",
-      "body": "För 20 elever och 54 platser behöver man välja 20 platser och sedan fördela eleverna på de valda platserna. Ordningen mellan personer spelar roll. Lektionen förbereder senare kombinatorik, inte en ny formel.",
+      "body": "För 20 elever och 54 platser behöver man välja 20 platser och sedan fördela eleverna på de valda platserna. Ordningen mellan personer spelar roll. Lektionen förbereder senare kombinatorik, inte en ny formel. Markera varje plats som egen position i 54-platsbilden. Två olika personer som byter plats ger en annan placering. Skilj urvalet av platser från fördelningen av personer, utan att föregripa den senare formeln. Sannolikhet för en bestämd placering förutsätter likformighet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22545,7 +22572,7 @@
       "location": "Lådprincipen",
       "anchor": "princip",
       "url": "ma5/kapitel-1/ladprincipen/#princip",
-      "body": "Om n+1 föremål placeras i n lådor måste minst en låda få minst två. Annars ryms högst n föremål.",
+      "body": "Om n+1 föremål placeras i n lådor måste minst en låda få minst två. Annars ryms högst n föremål. Låt eleven försöka placera tre föremål i två lådor; högst ett i vardera ger totalt högst två. Principen garanterar existens av en låda, inte vilken låda eller exakt dess innehåll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22567,7 +22594,7 @@
       "location": "Den generaliserade lådprincipen",
       "anchor": "generell",
       "url": "ma5/kapitel-1/ladprincipen/#generell",
-      "body": "Om n·k+1 föremål placeras i n lådor måste minst en innehålla k+1 eller fler. Om varje låda hade högst k skulle totalt högst nk rymmas.",
+      "body": "Om n·k+1 föremål placeras i n lådor måste minst en innehålla k+1 eller fler. Om varje låda hade högst k skulle totalt högst nk rymmas. Källans skrivsätt n·k+1: först n lådor med högst k i varje, totalt nk; ett ytterligare föremål tvingar fram minst k+1 i någon låda. Identifiera lådor och föremål före ekvationen; kontrollera att slutsatsen är minst, inte exakt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22596,7 +22623,7 @@
       "location": "Parkrutorna i Danmark",
       "anchor": "danmark",
       "url": "ma5/kapitel-1/ladprincipen/#danmark",
-      "body": "10 personer i 3 rutor: 10=3k+1 ⇒ k=3; minst en ruta får minst 4 personer.",
+      "body": "10 personer i 3 rutor: 10=3k+1 ⇒ k=3; minst en ruta får minst 4 personer. I källans modell är n=3, 10=3k+1, 3k=9, k=3. Därför k+1=4. Fördelningen (4,3,3) visar att en jämn fördelning är möjlig; lådprincipen ensam bestämmer inte någon sidlängd.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22624,7 +22651,7 @@
       "location": "Hur stor behöver rutan vara?",
       "anchor": "geometri",
       "url": "ma5/kapitel-1/ladprincipen/#geometri",
-      "body": "Fyra personer som punkter i hörnen på kvadrat med sida 2 m har inbördes avstånd minst 2 m. Vid fördelningen (4,3,3) räcker detta i modellen, som inte behandlar avstånd mellan rutor.",
+      "body": "Fyra personer som punkter i hörnen på kvadrat med sida 2 m har inbördes avstånd minst 2 m. Vid fördelningen (4,3,3) räcker detta i modellen, som inte behandlar avstånd mellan rutor. Rita en kvadrat med en punkt i varje hörn. Sidorna ger 2 m och diagonalen enligt Pythagoras 2√2 m. Detta visar att 2 m räcker i den beskrivna placeringen, inte en separat bevisad global minimalitet för alla möjliga punktkonfigurationer. Avstånd mellan rutor ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22667,7 +22694,7 @@
       "location": "Exempel 1 · Vilka mängder är väldefinierade?",
       "anchor": "exempel-1",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-1",
-      "body": "En mängd är en samling element. Medlemskap måste avgöras entydigt; exempelvis månader med 31 dagar, inte det odefinierade kriteriet rika personer.",
+      "body": "En mängd är en samling element. Medlemskap måste avgöras entydigt; exempelvis månader med 31 dagar, inte det odefinierade kriteriet rika personer. Testa ett enskilt objekt mot villkoret; månader med 31 dagar och rektanglar med omkrets 24 cm har entydiga kriterier. En mängd behöver inte vara ändlig för att vara väldefinierad.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22689,7 +22716,7 @@
       "location": "Exempel 1 · Skriv en regel för heltalen",
       "anchor": "mangdbyggaren",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#mangdbyggaren",
-      "body": "ℕ={0,1,2,…}. {x | x∈ℕ, x>12} beskriver heltal större än 12. | i mängdbyggaren läses sådant att; ∈ betyder tillhör.",
+      "body": "ℕ={0,1,2,…}. {x | x∈ℕ, x>12} beskriver heltal större än 12. | i mängdbyggaren läses sådant att; ∈ betyder tillhör. Läs från vänster: välj x ur ℕ sådant att x>12. Kontrollera gränsen genom att pröva 12 och 13; > skiljs från ≥. ℕ innehåller 0 i denna kurs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22717,7 +22744,7 @@
       "location": "Exempel 2 a · Från diagram till mängdbyggare",
       "anchor": "exempel-2a",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2a",
-      "body": "B={x | x∈ℕ, 1≤x≤6}, |B|=6. Kardinalitet räknar olika element, inte ordning.",
+      "body": "B={x | x∈ℕ, 1≤x≤6}, |B|=6. Kardinalitet räknar olika element, inte ordning. I diagrammet ligger ändpunkterna 1 och 6 med; använd 1≤x≤6. Skilj symbolen |B| för antal från klamrar för själva mängden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22743,7 +22770,7 @@
       "location": "Exempel 2 b · En mängd som fortsätter",
       "anchor": "exempel-2b",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2b",
-      "body": "A={5,10,15,…}={x | x=5(n+1), n∈ℕ}; n+1 börjar på 1 då n börjar på 0. Mängden har oändligt många element.",
+      "body": "A={5,10,15,…}={x | x=5(n+1), n∈ℕ}; n+1 börjar på 1 då n börjar på 0. Mängden har oändligt många element. För n=0 fås 5, n=1 ger 10; uttrycket 5n hade också gett 0 och beskriver därför inte just A. Kontrollera startindex innan du skriver mängdbyggaren.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22774,7 +22801,7 @@
       "location": "Exempel 3 · Skriv elementen i storleksordning",
       "anchor": "exempel-3",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-3",
-      "body": "x³=4x ⇒ x³−4x=0 ⇒ x(x+2)(x−2)=0. Nollprodukt ger mängden {−2,0,2}.",
+      "body": "x³=4x ⇒ x³−4x=0 ⇒ x(x+2)(x−2)=0. Nollprodukt ger mängden {−2,0,2}. För jämna heltal större än 100 är 102 första tillåtna, sedan öka med 2. Vid ekvationen: flytta allt till ena ledet före faktorisering; dividera inte bort x eftersom x=0 är en lösning. Lista rötter i storleksordning enligt källan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22808,7 +22835,7 @@
       "location": "Exempel 4 · Pascals triangel och delmängder",
       "anchor": "exempel-4",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-4",
-      "body": "Alla delmängder av en mängd med n element kan räknas efter storlek: C(n,0)+…+C(n,n)=2ⁿ. Varje element har två val, ingår eller ingår inte. Tomma mängden och hela mängden ingår.",
+      "body": "Alla delmängder av en mängd med n element kan räknas efter storlek: C(n,0)+…+C(n,n)=2ⁿ. Varje element har två val, ingår eller ingår inte. Tomma mängden och hela mängden ingår. Vänsterledet räknar alla delmängder genom åtskilda storlekar k=0,…,n; högerledet genom två val per element, ingår/ingår inte. Båda räknar samma objekt och varje objekt exakt en gång. Rad n i Pascal ger samma koefficienter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22840,7 +22867,7 @@
       "location": "Exempel 5 · Två frisyrer",
       "anchor": "exempel-5",
       "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-5",
-      "body": "Komplement: utanför mängden inom grundmängden. Snitt: båda. Union: minst en.",
+      "body": "Komplement: utanför mängden inom grundmängden. Snitt: båda. Union: minst en. I frisyrmodellen är grundmängden hela den schematiska hårytan. Hjässa och sidor är skilda regioner; tomt snitt och union hela grundmängden i just denna modell. Komplement beror alltid på grundmängden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22886,7 +22913,7 @@
       "location": "Så läser du två cirklar",
       "anchor": "begrepp",
       "url": "ma5/kapitel-1/mangdoperatorer/#begrepp",
-      "body": "A∩B: båda. A∪B: minst en. A∖B: A men inte B. Bᶜ: grundmängden minus B. För ändliga mängder |A∪B|=|A|+|B|−|A∩B|; snittet räknades två gånger.",
+      "body": "A∩B: båda. A∪B: minst en. A∖B: A men inte B. Bᶜ: grundmängden minus B. För ändliga mängder |A∪B|=|A|+|B|−|A∩B|; snittet räknades två gånger. Rita två cirklar i en ram. Skriv |A|=antal endast A+antal båda och motsvarande för B; vid addition räknas överlappningen dubbelt, dra av |A∩B| en gång. Skilj mängden A∩B från dess kardinalitet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22912,7 +22939,7 @@
       "location": "Exempel 2 b · Union",
       "anchor": "exempel-2b",
       "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2b",
-      "body": "Skriv varje element en gång. Två mängder med fyra element var och två gemensamma ger 4+4−2=6 i unionen.",
+      "body": "Skriv varje element en gång. Två mängder med fyra element var och två gemensamma ger 4+4−2=6 i unionen. Kontrollera listan mot de tre åtskilda regionerna (endast P, båda, endast L). Samma titel får aldrig skrivas två gånger.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22940,7 +22967,7 @@
       "location": "Exempel 2 c · Mängddifferens",
       "anchor": "exempel-2c",
       "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2c",
-      "body": "P∖L: utgå från P och stryk elementen i P∩L.",
+      "body": "P∖L: utgå från P och stryk elementen i P∩L. Differens är riktad: börja i vänstra mängden och uteslut det som även ligger i den högra. Be eleven visa vilken cirkeldel som återstår.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -22963,7 +22990,7 @@
       "location": "Exempel 2 d · Komplement",
       "anchor": "exempel-2d",
       "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2d",
-      "body": "Lᶜ=G∖L, där G är grundmängden. Komplement kan innehålla element utanför båda ritade mängderna; skilj det från P∖L.",
+      "body": "Lᶜ=G∖L, där G är grundmängden. Komplement kan innehålla element utanför båda ritade mängderna; skilj det från P∖L. Ramen är hela katalogen, inte bara P∪L. Därför går det inte att lista hela komplementet enbart med de två listorna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23008,7 +23035,7 @@
       "location": "Exempel 1 · Trianglar och rektanglar",
       "anchor": "exempel-1",
       "url": "ma5/kapitel-1/venndiagram/#exempel-1",
-      "body": "Disjunkta mängder har tomt snitt, A∩B=∅. Trianglar och rektanglar är disjunkta; kvadrater utgör en delmängd av rektanglar.",
+      "body": "Disjunkta mängder har tomt snitt, A∩B=∅. Trianglar och rektanglar är disjunkta; kvadrater utgör en delmängd av rektanglar. Disjunkt betyder inga gemensamma element; en delmängd ritas inuti en annan cirkel, inte som en delvis överlappande cirkel. Läs grundmängden som ramen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23035,7 +23062,7 @@
       "location": "Exempel 2 a · Placera serierna i diagrammet",
       "anchor": "exempel-2a",
       "url": "ma5/kapitel-1/venndiagram/#exempel-2a",
-      "body": "Placera varje element i exakt en region: börja med trippelsnittet, därefter parsnitt utan tredje mängden, sist de enskilda områdena.",
+      "body": "Placera varje element i exakt en region: börja med trippelsnittet, därefter parsnitt utan tredje mängden, sist de enskilda områdena. Börja med titlar i alla tre, därefter titlar i precis två, sist de som bara finns i en lista. En titel i trippelsnittet tillhör också vart och ett av parsnitten men skrivs bara i en region.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23064,7 +23091,7 @@
       "location": "Exempel 2 a · Räkna regionerna",
       "anchor": "rakna-regioner",
       "url": "ma5/kapitel-1/venndiagram/#rakna-regioner",
-      "body": "Regionerna överlappar inte. Räkna varje element en gång för unionens kardinalitet.",
+      "body": "Regionerna överlappar inte. Räkna varje element en gång för unionens kardinalitet. Källans tre listor ger sju fyllda åtskilda regioner med en titel vardera. Räkna regionerna före kontroll med PIE.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23088,7 +23115,7 @@
       "location": "Exempel 2 b · Beräkna unionen med PIE",
       "anchor": "exempel-2b",
       "url": "ma5/kapitel-1/venndiagram/#exempel-2b",
-      "body": "|P∪L∪V|=|P|+|L|+|V|−|P∩L|−|P∩V|−|L∩V|+|P∩L∩V|. Ett element i alla tre räknas först 3 gånger, dras sedan bort 3 gånger, och måste läggas till en gång.",
+      "body": "|P∪L∪V|=|P|+|L|+|V|−|P∩L|−|P∩V|−|L∩V|+|P∩L∩V|. Ett element i alla tre räknas först 3 gånger, dras sedan bort 3 gånger, och måste läggas till en gång. Källans tre listor har vardera fyra titlar, parsnitten vardera två och trippelsnittet en: 4+4+4−2−2−2+1=7. Ett element i precis två räknas 2−1=1; i alla tre 3−3+1=1. Räkna hela parsnitt inklusive mitten när formeln används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23137,7 +23164,7 @@
       "location": "Multiplikationsprincipen",
       "anchor": "multiplikation",
       "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#multiplikation",
-      "body": "Om första valet har m möjligheter och andra n för varje första val, finns m·n sätt att göra båda. Exempel 4 byxor, 3 tröjor, 2 dofter: 4·3·2=24.",
+      "body": "Om första valet har m möjligheter och andra n för varje första val, finns m·n sätt att göra båda. Exempel 4 byxor, 3 tröjor, 2 dofter: 4·3·2=24. För varje byxa finns tre tröjor och för varje sådant par två dofter. Rita träd eller gruppera 4 lika stora block med 3·2 utfall. Förutsätt samma antal fortsättningar i varje block.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23161,7 +23188,7 @@
       "location": "Additionsprincipen",
       "anchor": "addition",
       "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#addition",
-      "body": "Addera åtskilda alternativ. Vid överlapp dras snittet bort en gång. Exempel: 16 rätt tröja, 12 rätt doft, 8 båda. 16+12−8=20; vid 24 likformiga utfall P=20/24=5/6.",
+      "body": "Addera åtskilda alternativ. Vid överlapp dras snittet bort en gång. Exempel: 16 rätt tröja, 12 rätt doft, 8 båda. 16+12−8=20; vid 24 likformiga utfall P=20/24=5/6. Klädexemplet: 4·2·2=16 med rätt tröja, 4·3·1=12 med rätt doft, 4·2·1=8 båda. Union=16+12−8=20; 20/24=5/6. Börja med att avgöra om eller är inkluderande.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23189,7 +23216,7 @@
       "location": "Samma klädval – olika villkor",
       "anchor": "och-eller",
       "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#och-eller",
-      "body": "Båda villkoren kräver snitt, minst ett villkor kräver union. I klädmodellen är snittet 4·2·1=8, unionen 20.",
+      "body": "Båda villkoren kräver snitt, minst ett villkor kräver union. I klädmodellen är snittet 4·2·1=8, unionen 20. Jämför markeringarna i 24-rutorsmodellen: vid både behålls bara skärningen, vid minst en hela unionen. Samma nämnare eftersom samma utfallsrum används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23236,7 +23263,7 @@
       "location": "Permutationer och fakultet",
       "anchor": "fakultet",
       "url": "ma5/kapitel-1/permutationer/#fakultet",
-      "body": "Utan repetition med hänsyn till ordning: n olika element kan ordnas på n!=n(n−1)…2·1 sätt.",
+      "body": "Utan repetition med hänsyn till ordning: n olika element kan ordnas på n!=n(n−1)…2·1 sätt. I platsmodellen finns n val för första personen, n−1 för andra, till sist ett. Ordningen skiljer placeringarna även om samma personer deltar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23261,7 +23288,7 @@
       "location": "Permutationer av k bland n",
       "anchor": "val",
       "url": "ma5/kapitel-1/permutationer/#val",
-      "body": "P(n,k)=n!/(n−k)!, n=antal olika element att välja bland, k=antal valda element; 0≤k≤n. För 25 elever på 32 platser: P(32,25)=32!/7!.",
+      "body": "P(n,k)=n!/(n−k)!, n=antal olika element att välja bland, k=antal valda element; 0≤k≤n. För 25 elever på 32 platser: P(32,25)=32!/7!. Efter k val är sista faktorn n−k+1. Produkten blir n(n−1)…(n−k+1)=n!/(n−k)!; återstående faktorer förkortas bort. Låt eleven ange n och k innan beräkning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23291,7 +23318,7 @@
       "location": "Beräkna P(9,3)",
       "anchor": "mellanled",
       "url": "ma5/kapitel-1/permutationer/#mellanled",
-      "body": "P(9,3)=9!/(9−3)!=9!/6!=(9·8·7·6!)/6!=504.",
+      "body": "P(9,3)=9!/(9−3)!=9!/6!=(9·8·7·6!)/6!=504. Skriv ut 9! till 9·8·7·6!, förkorta 6! som en faktor, inte enskilda termer i en summa. Kontrollvärdet 504.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23317,7 +23344,7 @@
       "location": "Varför är 0!=1?",
       "anchor": "noll",
       "url": "ma5/kapitel-1/permutationer/#noll",
-      "body": "P(n,n)=n!/(n−n)!=n!/0! måste stämma med n! ordningar. 0!=1.",
+      "body": "P(n,n)=n!/(n−n)!=n!/0! måste stämma med n! ordningar. 0!=1. När alla n väljs ska P(n,n)=n!. Av n!/0!=n! följer 0!=1. Det betyder inte division med noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23346,7 +23373,7 @@
       "location": "Ord med olika och identiska bokstäver",
       "anchor": "abc",
       "url": "ma5/kapitel-1/permutationer/#abc",
-      "body": "ABC kan ordnas på 3!=6 sätt. ABB: märk först de två B, dividera sedan 3! med 2!, eftersom varje synligt ord räknas 2! gånger.",
+      "body": "ABC kan ordnas på 3!=6 sätt. ABB: märk först de två B, dividera sedan 3! med 2!, eftersom varje synligt ord räknas 2! gånger. Märk identiska brickor tillfälligt. ABC har 6 olika ord; ABB har 6/2!=3 synliga ord eftersom B₁ och B₂ kan bytas utan att ordet ändras. Visa bytet innan divisionen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23372,7 +23399,7 @@
       "location": "Fler kopior: AABBB",
       "anchor": "aabbb",
       "url": "ma5/kapitel-1/permutationer/#aabbb",
-      "body": "AABBB: 5!/(2!·3!)=(5·4·3!)/(2·3!)=10.",
+      "body": "AABBB: 5!/(2!·3!)=(5·4·3!)/(2·3!)=10. Alla fem märkta brickor ger 5! ordningar; varje synligt ord motsvarar 2!·3! märkta ordningar. Dividera produkten av kopior: 5!/(2!·3!)=10.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23418,7 +23445,7 @@
       "location": "Repetition från Ma1c",
       "anchor": "begrepp",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#begrepp",
-      "body": "Slumpförsök, utfall, utfallsrum, händelse (delmängd av utfallsrummet), sannolikhet 0–1. Likformigt: lika sannolika utfall. Beroende händelser kan påverka nästa händelses sannolikhet.",
+      "body": "Slumpförsök, utfall, utfallsrum, händelse (delmängd av utfallsrummet), sannolikhet 0–1. Likformigt: lika sannolika utfall. Beroende händelser kan påverka nästa händelses sannolikhet. Händelse är en delmängd av utfallsrummet. Vid dragning utan återläggning ändras ofta villkoren för nästa dragning. Kvoten antal gynnsamma/antal möjliga kräver likformig utfallsmodell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -23438,7 +23465,7 @@
       "location": "Två slantsinglingar",
       "anchor": "trad",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#trad",
-      "body": "Multiplicera grenarnas sannolikheter längs en väg och addera sannolikheterna för skilda vägar i händelsen. Två oberoende slantsinglingar: exakt en krona P=(1/2)(1/2)+(1/2)(1/2)=1/2.",
+      "body": "Multiplicera grenarnas sannolikheter längs en väg och addera sannolikheterna för skilda vägar i händelsen. Två oberoende slantsinglingar: exakt en krona P=(1/2)(1/2)+(1/2)(1/2)=1/2. Varje väg representerar en följd; två vägar med exakt en krona är K,V och V,K. Multiplicera längs varje väg och addera dessa åtskilda vägar. Vid beroende används grenens villkorade sannolikhet, inte automatiskt samma värde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23473,7 +23500,7 @@
       "location": "Sannolikheten – hela uppställningen",
       "anchor": "berakning",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#berakning",
-      "body": "6 sköna, 8 obekväma, 4 dras utan återläggning, exakt 2 sköna: P=[C(6,2)·C(8,2)]/C(14,4)=15·28/1001=420/1001≈0,42.",
+      "body": "6 sköna, 8 obekväma, 4 dras utan återläggning, exakt 2 sköna: P=[C(6,2)·C(8,2)]/C(14,4)=15·28/1001=420/1001≈0,42. Dela urvalet i två sköna av sex och två obekväma av åtta; valen kombineras med produkt. Alla fyra urval av fjorton i nämnaren, samma oordnade modell utan återläggning. C(6,2)=15, C(8,2)=28, C(14,4)=1001; 420/1001≈0,41958. Först uttrycket, sedan nCr.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23500,7 +23527,7 @@
       "location": "Jacobs fyrfältstabell",
       "anchor": "fyrfalt",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#fyrfalt",
-      "body": "n=antal olika typer/element att välja bland, k=antal valda. Med ordning och repetition n^k; med ordning utan repetition P(n,k)=n!/(n−k)!; utan ordning med repetition C(n+k−1,k); utan ordning utan repetition C(n,k)=n!/[k!(n−k)!]. Utan repetition k≤n; med repetition kan k>n.",
+      "body": "n=antal olika typer/element att välja bland, k=antal valda. Med ordning och repetition n^k; med ordning utan repetition P(n,k)=n!/(n−k)!; utan ordning med repetition C(n+k−1,k); utan ordning utan repetition C(n,k)=n!/[k!(n−k)!]. Utan repetition k≤n; med repetition kan k>n. Läs tabellen i två beslut: räknas omkastning som nytt utfall? Kan samma typ väljas flera gånger? Bestäm sedan n och k. Be eleven placera uppgiftsnummer i rätt fält, innan en formel används. Visa inte facit till en pågående bedömning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23536,7 +23563,7 @@
       "location": "Med repetition, utan hänsyn till ordning",
       "anchor": "glass",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#glass",
-      "body": "Fyra glasskulor bland sju smaker, ordningen saknar betydelse: n=7, k=4; C(n+k−1,k)=C(10,4)=210.",
+      "body": "Fyra glasskulor bland sju smaker, ordningen saknar betydelse: n=7, k=4; C(n+k−1,k)=C(10,4)=210. Glasskulorna representeras av antalet av varje smak; två chokladkulor tillåts. C(7+4−1,4)=C(10,4)=10·9·8·7/(4·3·2·1)=210. Förväxla inte antalet smaker med antalet kulor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23570,7 +23597,7 @@
       "location": "Tre personer och tre stolar",
       "anchor": "stolar",
       "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#stolar",
-      "body": "Tre personer på tre stolar: endast vilka som sitter C(3,3)=1. Olika belöningar på stolarna P(3,3)=6. Metodval beror på vilka placeringar som ska skiljas åt.",
+      "body": "Tre personer på tre stolar: endast vilka som sitter C(3,3)=1. Olika belöningar på stolarna P(3,3)=6. Metodval beror på vilka placeringar som ska skiljas åt. Första modellen C(3,3)=1; i modellen med olika belöningar P(3,3)=3!=6. Om bara grannrelationerna betyder något och hela modellen får rotera är det en separat likvärdighetsmodell; fråga vilken modell eleven menar innan formel väljs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23613,7 +23640,7 @@
       "location": "Binomialsatsen",
       "anchor": "sats",
       "url": "ma5/kapitel-1/binomialsatsen/#sats",
-      "body": "(a+b)^n=Σ från k=0 till n av C(n,k)a^(n−k)b^k. n är antalet parenteser, k antalet faktorer där b väljs. Koefficienten räknar vilka k av n faktorer som bidrar med b.",
+      "body": "(a+b)^n=Σ från k=0 till n av C(n,k)a^(n−k)b^k. n är antalet parenteser, k antalet faktorer där b väljs. Koefficienten räknar vilka k av n faktorer som bidrar med b. Betrakta produkten av n parenteser. Välj b i k och a i n−k; samma monom fås C(n,k) gånger. Första termen har k=0 och sista k=n. Det finns precis ett sätt att välja inget respektive alla. Termnummer är k+1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23644,7 +23671,7 @@
       "location": "Bygg Pascals triangel",
       "anchor": "pascal",
       "url": "ma5/kapitel-1/binomialsatsen/#pascal",
-      "body": "Starta rad n=0 med 1. Kanttal 1; inre tal summan av två grannar i raden ovanför. Rad n ger koefficienterna för k=0,…,n.",
+      "body": "Starta rad n=0 med 1. Kanttal 1; inre tal summan av två grannar i raden ovanför. Rad n ger koefficienterna för k=0,…,n. Rad 0: 1, rad 1: 1,1, rad 2: 1,2,1. Kanttal 1; addera två närmaste ovanför. Radnumret är exponenten, kolumnen börjar vid k=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23674,7 +23701,7 @@
       "location": "Pascals formel",
       "anchor": "formel",
       "url": "ma5/kapitel-1/binomialsatsen/#formel",
-      "body": "C(n,k)=C(n−1,k)+C(n−1,k−1), 1≤k≤n−1. Ett markerat element väljs inte (välj k av n−1) eller väljs (välj k−1 av n−1); fallen är åtskilda.",
+      "body": "C(n,k)=C(n−1,k)+C(n−1,k−1), 1≤k≤n−1. Ett markerat element väljs inte (välj k av n−1) eller väljs (välj k−1 av n−1); fallen är åtskilda. Fixera ett element. Om det inte väljs återstår k av n−1, om det väljs återstår k−1 av n−1. Fallen är åtskilda och uttömmande; därav summan. Kantsituationerna har koefficient 1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23702,7 +23729,7 @@
       "location": "De tre första termerna i (a−2b)12",
       "anchor": "tolv",
       "url": "ma5/kapitel-1/binomialsatsen/#tolv",
-      "body": "(a−2b)^12=(a+(−2b))^12. k=0,1,2 ger a^12, −24a^11b, 264a^10b². Hela −2b upphöjs.",
+      "body": "(a−2b)^12=(a+(−2b))^12. k=0,1,2 ger a^12, −24a^11b, 264a^10b². Hela −2b upphöjs. För k=1: C(12,1)a¹¹(−2b)=−24a¹¹b. För k=2: C(12,2)a¹⁰(−2b)²=66·4a¹⁰b²=264a¹⁰b². Hela −2b är bas; udda exponent ger minus, jämn plus.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23732,7 +23759,7 @@
       "location": "Bestäm tredje termen på två sätt",
       "anchor": "tvasatt",
       "url": "ma5/kapitel-1/binomialsatsen/#tvasatt",
-      "body": "I (2x+y)^5 är tredje termen k=2: C(5,2)(2x)^3y²=10·8x³y²=80x³y². Koefficienten 10 fås även från rad 5 i Pascals triangel.",
+      "body": "I (2x+y)^5 är tredje termen k=2: C(5,2)(2x)^3y²=10·8x³y²=80x³y². Koefficienten 10 fås även från rad 5 i Pascals triangel. Tredje term innebär k=2, alltså exponent 3 på 2x och 2 på y. Pascal rad 5, tredje position ger 10. Beräkna också (2x)³=8x³ innan multiplikationen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
