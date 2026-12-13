@@ -99,6 +99,23 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
 - Rättelse och verifiering: återstår; ingen elevlektion ändrad.
 
+### JAFLA-TECH-001 – Definitionsmängd vid symbolisk förenkling
+- Upptäckt: 2026-12-13; alla fem kurser, teknisk lärarpilot (särskilt Ma3c integraler).
+- Status: Åtgärdad i serverpilot (kontroll återstår); öppen i den tidigare lokala SymPy-piloten. Prioritet: P1 inför elevlansering.
+- Källfil: `jafla/rosttest/engine.py` (blob `0d3b63e5ece9c36693e08238c6fd33fcfbe62f27`), parse/read och compute/integral.
+- Belägg: AST-utvärderingen förenklar t/t till 1 före continuous_domain. Den ursprungliga definitionsluckan vid t=0 kan därmed försvinna.
+- Konsekvens: kontinuitetsvillkoret för den undervisade tillämpningen av fundamentalsatsen kan felaktigt framstå som kontrollerat. Symbolisk residualkontroll intygar inte heller fullständig definitionsmängd.
+- Åtgärd i PR #554: separat serveradapter begränsar integralgranskning till en syntaktiskt säker kontinuerlig delmängd (polynomoperationer, sin/cos/exp, icke-noll konstanta nämnare); t/t och andra ej verifierbara integrander avvisas före förenkling. Inga ordinarie lektioner eller metoder ändrade.
+- Kontroll: regression för t/t över [-1,1], singularitet, godtagna integrander och tydligt avgränsad residualkontroll. CI måste verifieras. Den lokala webbmotorens motsvarande begränsning behöver fortfarande åtgärdas och webbläsartestas.
+
+### JAFLA-TECH-002 – Beräkningspåstående och svarstext kan skilja sig
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot.
+- Status: Öppen (verifierat i testdesign; CI-körning återstår). Prioritet: P1 inför elevlansering.
+- Källfil: `.github/jafla-server/simulated-pipeline.mjs`, valfri calculation-kontroll, PR #554.
+- Belägg: syntetiskt test där en korrekt strukturerad acceleration (2 m/s²) åtföljs av felaktig svarstext (99 m/s²). Beräkningskontrollen avser endast det strukturerade påståendet.
+- Konsekvens: en lyckad SymPy-delkontroll får inte framställas som godkänt AI-svar, verifierad metod, enhet eller fysikmodell.
+- Åtgärd: separat kontrollstatus med uttrycklig omfattning; vid fel eller utebliven föreslagen kontroll lämnas inget beräkningsverifierat svar. Före elevlansering krävs starkare bindning till faktiskt problem och renderade räkneled, samt pedagogiska och ämnesmässiga modelltester. Inga lärarattester.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
