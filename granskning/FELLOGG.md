@@ -529,6 +529,38 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Skivornas orientering, kvadrerad radie, samtliga mellanled kring x- och y-axeln och ringens hål. Individuella facit och kontrollsvar inte importerade.
 - Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-FY1-002-001 – SI-systemet: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-2/si-systemet/si-systemet.js` (blob `ae8c32196339621285fcbfe338aa3129712a2faa`), Bild 1–8.
+- Belägg och åtgärd: Fem kort kompletterade med värdesiffror, prefixets dubbla betydelse, enhetskontroll, modellval och dimensionsfigurens fullständiga led. Inga nya bedömningsfacit eller elevlektioner ändrade.
+- Rättelse: `7b4520c42463167b00440b3e5d8b05210f153811`; regression `9c4a5b9503aafa4e9e87495ea3b9464ba81fe7cb`. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-002-002 – Densitet: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-2/densitet/densitet.js` (blob `2d0f39091d7882e073fbb4438ff24a726fd0c618`), Bild 1–9.
+- Belägg och åtgärd: Tre kort kompletterade med fullständig formelomformning, enhetsled, jämförelse mellan proportionell graf och startavgift, förutsägelse i modellen samt mät- och regressionsmetod. Inga nya bedömningsfacit eller elevlektioner ändrade.
+- Rättelse: `7b4520c42463167b00440b3e5d8b05210f153811`; regression `9c4a5b9503aafa4e9e87495ea3b9464ba81fe7cb`. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-002-003 – Mätnoggrannhet: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js` (blob `d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4`), Bild 1–7.
+- Belägg och åtgärd: Tre kort kompletterade med upplösning kontra noggrannhet, extremkombinationer, mittvärde/felmarginal och diagnostiska frågor. Uppgift 224, 225 och 230:s numeriska svar och individuella försök hålls utanför. Inga nya bedömningsfacit eller elevlektioner ändrade.
+- Rättelse: `7b4520c42463167b00440b3e5d8b05210f153811`; regression `9c4a5b9503aafa4e9e87495ea3b9464ba81fe7cb`. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-002-004 – Storheter och enheter: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js` (blob `e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada`), Bild 1–7.
+- Belägg och åtgärd: Tre kort kompletterade med reproducerbar mätmetod, fysikens problemlösningsordning, enhetsanalys som ledtråd och hänvisning till aktuella planeringen. Inga nya bedömningsfacit eller elevlektioner ändrade.
+- Rättelse: `7b4520c42463167b00440b3e5d8b05210f153811`; regression `9c4a5b9503aafa4e9e87495ea3b9464ba81fe7cb`. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
