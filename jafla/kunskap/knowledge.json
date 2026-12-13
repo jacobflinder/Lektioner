@@ -13256,6 +13256,1066 @@
       "body": "S.178. Nivå 1 3272–3274, nivå 2 3275 a–b, nivå 3 3276–3277. Samtliga uppgifter på minst två hela nivåer. Läxa 3274,3275; extra 3277.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-ratios",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sinus, cosinus och tangens",
+      "keywords": [
+        "sinus",
+        "cosinus",
+        "och",
+        "tangens"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "location": "Sinus, cosinus och tangens",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"b\"><mrow><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"a\"><mrow><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"c\"><mrow><mi>c</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"kb\"><mrow><mi>k</mi><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"ka\"><mrow><mi>k</mi><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"kc\"><mrow><mi>k</mi><mi>c</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\" aria-label=\"v\"><mrow><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>k</mi><mi>a</mi></mrow><mrow><mi>k</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>k</mi><mi>b</mi></mrow><mrow><mi>k</mi><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>k</mi><mi>a</mi></mrow><mrow><mi>k</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mfrac><mi>a</mi><mi>c</mi></mfrac><mfrac><mi>b</mi><mi>c</mi></mfrac></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mfrac><mi>a</mi><mi>c</mi></mfrac><mfrac><mi>b</mi><mi>c</mi></mfrac></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>·</mo><mfrac><mi>c</mi><mi>b</mi></mfrac><mo>=</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></mfrac><mo>=</mo><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-side",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bestäm hypotenusa med sinus",
+      "keywords": [
+        "bestäm",
+        "hypotenusa",
+        "med",
+        "sinus"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "location": "Bestäm hypotenusan",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mi>x</mi></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn><mo>=</mo><mfrac><mn>8,0</mn><mi>x</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn><mo>=</mo><mn>8,0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mn>8,0</mn><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>35°</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>13,9</mn><mtext> dm</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-arcus",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Arcusoperationerna och vinkelberäkning",
+      "keywords": [
+        "arcusoperationerna",
+        "och",
+        "vinkelberäkning"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "location": "Arcusoperationerna",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>arcsin</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mi>a</mi><mi>c</mi></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mi>b</mi><mi>c</mi></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"inline\"><msup><mi>sin</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>",
+        "<math display=\"inline\"><msup><mi>cos</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>",
+        "<math display=\"inline\"><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-subtriangles",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna vinkel med två deltrianglar",
+      "keywords": [
+        "beräkna",
+        "vinkel",
+        "med",
+        "två",
+        "deltrianglar"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "location": "Två vinklar ger den sökta vinkeln",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "Beräkna båda vinklarna från samma referenslinje med tangens och ta deras skillnad. ∠ACD=arctan(8/6)≈53,13°, ∠ACB=arctan(13/6)≈65,22°, ∠DCB≈12,1°.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACD</mi><mo>=</mo><mfrac><mn>8</mn><mn>6</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACD</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>8</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>53,13°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACB</mi><mo>=</mo><mfrac><mn>13</mn><mn>6</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACB</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>13</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>65,22°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>DCB</mi><mo>=</mo><mn>65,22°</mn><mo>−</mo><mn>53,13°</mn><mo>≈</mo><mn>12,1°</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-ratvinkliga-trianglar-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: rätvinkliga trianglar",
+      "keywords": [
+        "bokarbete",
+        "rätvinkliga",
+        "trianglar"
+      ],
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "location": "Nu räknar du i boken",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-exakta-trigonometriska-varden-45",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härled exakta värden för 45°",
+      "keywords": [
+        "härled",
+        "exakta",
+        "värden",
+        "för",
+        "45°"
+      ],
+      "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+      "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+      "location": "Sinus och cosinus för 45°",
+      "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
+      "body": "Kateter 1 och 1, hypotenusa d=√(1²+1²)=√2. sin 45°=cos 45°=1/√2=√2/2. tan 45°=1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><msqrt><mn>2</mn></msqrt></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>45°</mn><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>45°</mn><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>·</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><msqrt><mn>2</mn></msqrt><mo>·</mo><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mn>1</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>45°</mn><mo>=</mo><mfrac><mn>1</mn><mn>1</mn></mfrac><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-exakta-trigonometriska-varden-30-60",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härled exakta värden för 30° och 60°",
+      "keywords": [
+        "härled",
+        "exakta",
+        "värden",
+        "för",
+        "30°",
+        "och",
+        "60°"
+      ],
+      "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+      "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+      "location": "Värden för 30° och 60°",
+      "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
+      "body": "Halvera liksidig triangel med sida 2. Hypotenusa 2, kort katet 1, höjd h=√(2²−1²)=√3. sin 30°=cos 60°=1/2, cos 30°=sin 60°=√3/2. tan 30°=1/√3=√3/3, tan 60°=√3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>30°</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>30°</mn><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>60°</mn><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>60°</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>30°</mn><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>60°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>30°</mn><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>60°</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-exakta-trigonometriska-varden-table",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tabell över exakta trigonometriska värden",
+      "keywords": [
+        "tabell",
+        "över",
+        "exakta",
+        "trigonometriska",
+        "värden"
+      ],
+      "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+      "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+      "location": "Fyll i tabellen själv",
+      "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
+      "body": "För 0°,30°,45°,60°,90°: sin är 0,1/2,√2/2,√3/2,1. cos samma i omvänd ordning. tan är 0,1/√3,1,√3,odefinierad. tan v=sin v/cos v när cos v≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>v</mi></math>",
+        "<math><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math><mrow><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math><mn>0</mn></math>",
+        "<math><mn>1</mn></math>",
+        "<math><mn>0</mn></math>",
+        "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+        "<math><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></math>",
+        "<math><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></math>",
+        "<math><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></math>",
+        "<math><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></math>",
+        "<math><mn>1</mn></math>",
+        "<math><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></math>",
+        "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+        "<math><msqrt><mn>3</mn></msqrt></math>",
+        "<math><mn>1</mn></math>",
+        "<math><mn>0</mn></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>90°</mn><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-exakta-trigonometriska-varden-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: exakta trigonometriska värden",
+      "keywords": [
+        "bokarbete",
+        "exakta",
+        "trigonometriska",
+        "värden"
+      ],
+      "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+      "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+      "location": "Boken: exakta värden",
+      "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
+      "body": "S.221. Nivå 1 4113–4115, nivå 2 4116–4118, nivå 3 4119. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-enhetscirkeln-circle",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Cirkelns ekvation och enhetscirkeln",
+      "keywords": [
+        "cirkelns",
+        "ekvation",
+        "och",
+        "enhetscirkeln"
+      ],
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+      "location": "Pythagoras ger cirkelns ekvation",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "body": "Centrum (a,b), radie r: r²=(x−a)²+(y−b)². I origo och r=1 fås x²+y²=1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"inline\"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>r</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-enhetscirkeln-coordinate",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sinus och cosinus är koordinater",
+      "keywords": [
+        "sinus",
+        "och",
+        "cosinus",
+        "koordinater"
+      ],
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+      "location": "Sinus och cosinus är koordinater",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "body": "P=(cos v,sin v); tan v=y/x=sin v/cos v, x≠0. Identiteten cos²v+sin²v=1 från x²+y²=1. Positiv vinkel moturs, negativ medurs.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>=</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>y</mi><mn>1</mn></mfrac><mo>=</mo><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>x</mi><mn>1</mn></mfrac><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>=</mo><mo>(</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>,</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-enhetscirkeln-symmetry",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Enhetscirkelns symmetrier",
+      "keywords": [
+        "enhetscirkelns",
+        "symmetrier"
+      ],
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+      "location": "Vad händer på andra sidan y-axeln?",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "body": "Spegling i y-axeln: sin(180°−v)=sin v, cos(180°−v)=−cos v. Spegling i x-axeln: cos(−v)=cos v, sin(−v)=−sin v. Tecknen följer koordinaterna.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-enhetscirkeln-period",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hela varv och trigonometriska lösningsserier",
+      "keywords": [
+        "hela",
+        "varv",
+        "och",
+        "trigonometriska",
+        "lösningsserier"
+      ],
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+      "location": "Flera hela varv – samma lösningar",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "body": "Samma punkt efter n·360°, n heltal. sin v=0,4 ger v≈23,58°+n·360° eller 156,42°+n·360°. cos v=−0,2 ger v≈101,54°+n·360° eller 258,46°+n·360°. Kontrollera angivet intervall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>v</mi><mo>≈</mo><mn>23,58°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>≈</mo><mn>156,42°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>≈</mo><mn>101,54°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>≈</mo><mn>258,46°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>n</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-enhetscirkeln-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: enhetscirkeln",
+      "keywords": [
+        "bokarbete",
+        "enhetscirkeln"
+      ],
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+      "location": "Socrative 326 och bokarbete",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "body": "S.224–225. Nivå 1 4203–4208, nivå 2 4209–4213, nivå 3 4214–4215. Minst två hela nivåer inklusive deluppgifter under momentet. Socrative enligt källan; inga frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-trigonometriska-ekvationer-method",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Lös sinusekvation och cosinusekvation",
+      "keywords": [
+        "lös",
+        "sinusekvation",
+        "och",
+        "cosinusekvation"
+      ],
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "location": "Först en vinkel – sedan den andra",
+      "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
+      "body": "Sinus: arcsin ger första kandidat, spegla i y-axeln v₂=180°−v₁. Cosinus: arccos ger kandidat, spegla i x-axeln v₂=−v₁. Lägg till hela varv vid behov, kontrollera intervallet. Räkna i grader.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mi>arcsin</mi></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"inline\"><mi>arccos</mi></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>(</mo><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"inline\"><mrow><mn>0°</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mo>(</mo><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-trigonometriska-ekvationer-quadrants",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Trigonometriska symmetrier i fyra kvadranter",
+      "keywords": [
+        "trigonometriska",
+        "symmetrier",
+        "fyra",
+        "kvadranter"
+      ],
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "location": "Alla fyra kvadranterna hör ihop",
+      "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
+      "body": "sin(180°−v)=sin v, sin(180°+v)=−sin v, sin(360°−v)=−sin v. cos(180°−v)=−cos v, cos(180°+v)=−cos v, cos(360°−v)=cos v. Tecknen följer enhetscirkelns koordinater.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>+</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mo>(</mo><mn>360°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>+</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>360°</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-trigonometriska-ekvationer-interval",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hitta alla lösningar i vinkelintervall",
+      "keywords": [
+        "hitta",
+        "alla",
+        "lösningar",
+        "vinkelintervall"
+      ],
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "location": "Hitta alla vinklar i intervallet",
+      "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
+      "body": "sin v=0,5, 400°≤v≤900°. v₁=30°, v₂=150°. Lösningsserier 30°+360°n och 150°+360°n. n=1 ger 390° (uteslutet),510°; n=2 ger 750°,870°. n≤0 för lågt, n≥3 för högt. Svar 510°,750°,870°.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>v</mi><mo>=</mo><mn>0,5</mn></mrow></math>",
+        "<math><mrow><mn>400°</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mn>900°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mi>arcsin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mo>(</mo><mn>0,5</mn><mo>)</mo><mo>=</mo><mn>30°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mn>180°</mn><mo>−</mo><mn>30°</mn><mo>=</mo><mn>150°</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mn>30°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mn>150°</mn><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>v</mi><mo>=</mo><mn>510°</mn></mrow></math>",
+        "<math><mrow><mn>750°</mn></mrow></math>",
+        "<math><mrow><mn>870°</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-trigonometriska-ekvationer-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: trigonometriska ekvationer",
+      "keywords": [
+        "bokarbete",
+        "trigonometriska",
+        "ekvationer"
+      ],
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "location": "Bokuppgifter och mål",
+      "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
+      "body": "S.230. Nivå 1 4218–4223, nivå 2 4224–4227, nivå 3 4228. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-areasatsen-proof",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härledning av areasatsen",
+      "keywords": [
+        "härledning",
+        "areasatsen"
+      ],
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "location": "Areasatsen",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "body": "T=ch/2. h=b sin A=a sin B. Sätt in: T=cb sin A/2=ca sin B/2=ab sin C/2. Vinkeln ligger mellan sidorna. Vid trubbig A används supplementvinkeln: sin(180°−A)=sin A, samma höjd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>c</mi><mo>·</mo><mi>h</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>c</mi><mo>·</mo><mi>b</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>c</mi><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mi>c</mi><mi>a</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>C</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>h</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>b</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>c</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>180</mn><mo>°</mo><mo>−</mo><mi>A</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>=</mo><mi>b</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mo>(</mo><mn>180°</mn><mo>−</mo><mi>A</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>=</mo><mi>b</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>c</mi><mo>·</mo><mi>b</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mn>2</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-areasatsen-area",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna triangelyta med två sidor och mellanliggande vinkel",
+      "keywords": [
+        "beräkna",
+        "triangelyta",
+        "med",
+        "två",
+        "sidor",
+        "och",
+        "mellanliggande",
+        "vinkel"
+      ],
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "location": "Vi känner två sidor och vinkeln",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "body": "T=ab sin C/2. Likbent triangel med sidor 12 m och C=110°: T=12·12·sin 110°/2≈68 m². Gradläge, areaenhet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mo>·</mo><mn>12</mn><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>110°</mn></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>≈</mo><mn>68</mn><mspace width=\"0.18em\"/><msup><mtext>m</mtext><mn>2</mn></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-areasatsen-inverse",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bestäm mellanliggande vinkel från area",
+      "keywords": [
+        "bestäm",
+        "mellanliggande",
+        "vinkel",
+        "från",
+        "area"
+      ],
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "location": "Arean är känd – bestäm vinkeln",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "body": "T=ab sin C/2 ⇒ sin C=2T/(ab). Källans T=18 cm², sidor 6 och 10 cm ger sinus 0,6, vinklar 36,87° och 180°−36,87°≈143,13°. Båda ger samma area.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>18</mn><mo>=</mo><mfrac><mrow><mn>6</mn><mo>·</mo><mn>10</mn><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>18</mn></mrow><mrow><mn>6</mn><mo>·</mo><mn>10</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi><mo>=</mo><mn>0,6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><mi>arcsin</mi><mo>&#x2061;</mo><mo>(</mo><mn>0,6</mn><mo>)</mo><mo>≈</mo><mn>36,87°</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-areasatsen-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: areasatsen",
+      "keywords": [
+        "bokarbete",
+        "areasatsen"
+      ],
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "location": "Areasatsen – s. 233",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "body": "S.233. Nivå 1 4303–4307, nivå 2 4308–4311, nivå 3 4312–4313. Samtliga uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-sinussatsen-proof",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härled sinussatsen med triangelns höjd",
+      "keywords": [
+        "härled",
+        "sinussatsen",
+        "med",
+        "triangelns",
+        "höjd"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsen/index.html",
+      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "location": "Sinussatsen",
+      "url": "mato1c/kapitel-4/sinussatsen/",
+      "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi><mo>=</mo><mi>a</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow><mrow><mi>a</mi><mi>b</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mi>a</mi></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow><mi>b</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi><mo>=</mo><mi>b</mi><mspace width=\"0.16em\"/><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow><mi>b</mi></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow><mi>a</mi></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow><mi>b</mi></mfrac><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow><mi>c</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mi>a</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mi>b</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow></mfrac><mo>=</mo><mfrac><mi>c</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mi>a</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mi>c</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>C</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>C</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>h</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>b</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>c</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>180</mn><mo>°</mo><mo>−</mo><mi>A</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mo>(</mo><mn>180°</mn><mo>−</mo><mi>A</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>=</mo><mi>b</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>A</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mi>B</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-sinussatsen-side",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sinussats med vinkelsumma",
+      "keywords": [
+        "sinussats",
+        "med",
+        "vinkelsumma"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsen/index.html",
+      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "location": "Vi känner en motstående sida och vinkel",
+      "url": "mato1c/kapitel-4/sinussatsen/",
+      "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mn>20°</mn></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mn>30°</mn></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>c</mi><mo>=</mo><mn>4,0</mn><mspace width=\"0.18em\"/><mtext>m</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>180°</mn><mo>−</mo><mn>20°</mn><mo>−</mo><mn>30°</mn><mo>=</mo><mn>130°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mi>a</mi><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>20°</mn></mrow></mfrac><mo>=</mo><mfrac><mn>4,0</mn><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>130°</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>4,0</mn><mo>·</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>20°</mn></mrow><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width=\"0.16em\"/><mn>130°</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>≈</mo><mn>1,8</mn><mspace width=\"0.18em\"/><mtext>m</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-sinussatsen-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: sinussatsen",
+      "keywords": [
+        "bokarbete",
+        "sinussatsen"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsen/index.html",
+      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "location": "Sinussatsen – uppgifter s. 235",
+      "url": "mato1c/kapitel-4/sinussatsen/",
+      "body": "S.235. Båda hela nivåerna: 4315–4318 och 4319–4320. 4314 är genomgånget bokexempel. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-sinussatsens-tva-fall-height",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sinussatsens två fall: geometrisk höjd",
+      "keywords": [
+        "sinussatsens",
+        "två",
+        "fall",
+        "geometrisk",
+        "höjd"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "location": "Vrid den motstående sidan",
+      "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
+      "body": "För spetsig A och känd b: h=b sin A. Punkten B måste ligga på strålen framför A. Vrid sidan a=BC runt C. Endast icke-degenererade trianglar räknas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>=</mo><mi>AC</mi></mrow></math>",
+        "<math><mrow><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>=</mo><mi>BC</mi></mrow></math>",
+        "<math><mrow><mi>C</mi></mrow></math>",
+        "<math><mrow><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>A</mi><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>=</mo><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>A</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-sinussatsens-tva-fall-cases",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sex fall för antal trianglar",
+      "keywords": [
+        "sex",
+        "fall",
+        "för",
+        "antal",
+        "trianglar"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "location": "Hur många trianglar kan vi få?",
+      "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
+      "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&lt;</mo><mi>h</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>=</mo><mi>h</mi></mrow></math>",
+        "<math><mrow><mi>h</mi><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≥</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&gt;</mo><mi>b</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-sinussatsens-tva-fall-candidates",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Pröva båda vinkelkandidater mot vinkelsumman",
+      "keywords": [
+        "pröva",
+        "båda",
+        "vinkelkandidater",
+        "mot",
+        "vinkelsumman"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "location": "Bestäm vinkeln C",
+      "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
+      "body": "A=37°, c=15 m, a=10 m. sin C/15=sin 37°/10 ⇒sin C≈0,9027. C₁=arcsin(15 sin37°/10)≈64,52°, C₂=180°−C₁≈115,48°. B₁≈78,48°,B₂≈27,52°, båda positiva. Båda trianglar möjliga.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>A</mi><mo>=</mo><mn>37°</mn></mrow></math>",
+        "<math><mrow><mi>c</mi><mo>=</mo><mn>15</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math><mrow><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>A</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>B</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow><mrow><mn>15</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mn>37°</mn></mrow><mrow><mn>10</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><mfrac><mrow><mn>15</mn><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mn>37°</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>≈</mo><mn>0,9027</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mi mathvariant=\"normal\">arcsin</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mrow><mn>15</mn><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mn>37°</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>)</mo><mo>≈</mo><mn>64,52°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>=</mo><mn>180°</mn><mo>−</mo><msub><mi>C</mi><mn>1</mn></msub><mo>≈</mo><mn>115,48°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><mn>180°</mn><mo>−</mo><mn>37°</mn><mo>−</mo><msub><mi>C</mi><mn>1</mn></msub><mo>≈</mo><mn>78,48°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><mn>180°</mn><mo>−</mo><mn>37°</mn><mo>−</mo><msub><mi>C</mi><mn>2</mn></msub><mo>≈</mo><mn>27,52°</mn></mrow></math>",
+        "<math><mrow><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>C</mi></mrow></math>",
+        "<math><mrow><mn>64,5°</mn></mrow></math>",
+        "<math><mrow><mn>115,5°</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-sinussatsens-tva-fall-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: sinussatsens två fall",
+      "keywords": [
+        "bokarbete",
+        "sinussatsens",
+        "två",
+        "fall"
+      ],
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "location": "Arbeta med boken",
+      "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
+      "body": "S.238–239. Nivå 1 4322–4327, nivå 2 4328–4336, nivå 3 4337–4338. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-formula",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Cosinussatsen och Pythagoras specialfall",
+      "keywords": [
+        "cosinussatsen",
+        "och",
+        "pythagoras",
+        "specialfall"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Cosinussatsen i en triangel",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>c</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>b</mi><mi>c</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>c</mi></mrow></math>",
+        "<math><mrow><mi>B</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-acute-proof",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bevis för spetsig vinkel med Pythagoras",
+      "keywords": [
+        "bevis",
+        "för",
+        "spetsig",
+        "vinkel",
+        "med",
+        "pythagoras"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Bevis när C är spetsig",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "h²=a²−p² och h²=c²−(b−p)². Sätt lika: a²−p²=c²−b²+2bp−p² ⇒c²=a²+b²−2bp. p=a cos C ⇒c²=a²+b²−2ab cos C. Om p>b används samma kvadrat (p−b)²=(b−p)².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>−</mo><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>b</mi><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>b</mi><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>p</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>b</mi><mo>·</mo><mo>(</mo><mi>a</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math><mrow><mi>A</mi></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>=</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>c</mi><mo>=</mo><mi>h</mi></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>&gt;</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><msup><mrow><mo>(</mo><mi>p</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-obtuse-proof",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bevis för trubbig vinkel med Pythagoras",
+      "keywords": [
+        "bevis",
+        "för",
+        "trubbig",
+        "vinkel",
+        "med",
+        "pythagoras"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Bevis när C är trubbig",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "h²=a²−p² och h²=c²−(b+p)². Sätt lika och utveckla: c²=a²+b²+2bp. p=a cos(180°−C)=−a cos C ⇒c²=a²+b²−2ab cos C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>+</mo><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mi>p</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>p</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>b</mi><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>b</mi><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>C</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>C</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>p</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mo>(</mo><mn>180°</mn><mo>−</mo><mi>C</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>a</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>b</mi><mo>·</mo><mo>(</mo><mo>−</mo><mi>a</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-side",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Cosinussatsen: beräkna tredje sidan",
+      "keywords": [
+        "cosinussatsen",
+        "beräkna",
+        "tredje",
+        "sidan"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Hur lång är sidan c?",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "a=5 cm,b=7 cm,C=120°. c²=25+49−70 cos 120°=25+49+35=109. c=√109≈10,44 cm. Positiv rot eftersom längd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>a</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mi>C</mi><mo>=</mo><mn>120°</mn></mrow></math>",
+        "<math><mrow><mi>c</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mn>5</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>7</mn></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>·</mo><mn>7</mn><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mn>120°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><mn>25</mn><mo>+</mo><mn>49</mn><mo>+</mo><mn>35</mn><mo>=</mo><mn>109</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mo>=</mo><msqrt><mrow><mn>109</mn></mrow></msqrt><mo>≈</mo><mn>10,44</mn><mspace width=\"0.2em\"/><mtext>cm</mtext></mrow></math>",
+        "<math><mrow><mi>c</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-angle",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Cosinussatsen: beräkna vinkel från tre sidor",
+      "keywords": [
+        "cosinussatsen",
+        "beräkna",
+        "vinkel",
+        "från",
+        "tre",
+        "sidor"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Hur stor är vinkeln C?",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "c²=a²+b²−2ab cos C ⇒2ab cos C=a²+b²−c² ⇒cos C=(a²+b²−c²)/(2ab). För a=7,b=10,c=13: cos C=−20/140=−1/7 ⇒C=arccos(−1/7)≈98,2°.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>a</mi><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math><mrow><mi>c</mi><mo>=</mo><mn>13</mn></mrow></math>",
+        "<math><mrow><mi>C</mi></mrow></math>",
+        "<math><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>a</mi><mi>b</mi><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>b</mi></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>a</mi><mi>b</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><mfrac><mrow><msup><mrow><mn>7</mn></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mn>10</mn></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mn>13</mn></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mn>7</mn><mo>·</mo><mn>10</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#x2061;</mo><mspace width=\"0.15em\"/><mi>C</mi><mo>=</mo><mfrac><mrow><mn>−20</mn></mrow><mrow><mn>140</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>−1</mn></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mi mathvariant=\"normal\">arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mrow><mn>−1</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>)</mo><mo>≈</mo><mn>98,2°</mn></mrow></math>",
+        "<math><mrow><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-trig-cosinussatsen-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: cosinussatsen",
+      "keywords": [
+        "bokarbete",
+        "cosinussatsen"
+      ],
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "location": "Arbeta med boken",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "body": "S.242–243. Nivå 1 4341–4346, nivå 2 4347–4351, nivå 3 4352–4353. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-tillampningar-och-problemlosning-sine-method",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Två möjliga längder med sinussatsen",
+      "keywords": [
+        "två",
+        "möjliga",
+        "längder",
+        "med",
+        "sinussatsen"
+      ],
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "location": "Först bestämmer vi vinklarna",
+      "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
+      "body": "Utgå från känt motstående sida-vinkel-par. Beräkna annan vinkel med sinussatsen, ta supplementvinkeln, pröva båda genom vinkelsumman. Beräkna sökt sida med sinussatsen för varje giltig triangel. Behåll oavrundade vinklar. Bokuppgiftens tal/facit importeras inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-tillampningar-och-problemlosning-cosine-method",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Två möjliga längder med cosinussats och pq",
+      "keywords": [
+        "två",
+        "möjliga",
+        "längder",
+        "med",
+        "cosinussats",
+        "och"
+      ],
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "location": "Båda längderna i en ekvation",
+      "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
+      "body": "Med given mellanliggande vinkel och okänd sida x, ställ upp cosinussatsen för känd motstående sida. Samla termerna till x²+px+q=0. Använd pq-formeln, välj positiva längder och kontrollera att trianglarna är giltiga. Båda metoderna beskriver samma geometriska villkor. Bokuppgiftens tal/facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-tillampningar-och-problemlosning-choice",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Välj rätt triangelsats efter givna mått",
+      "keywords": [
+        "välj",
+        "rätt",
+        "triangelsats",
+        "efter",
+        "givna",
+        "mått"
+      ],
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "location": "Börja med de givna måtten",
+      "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
+      "body": "Två sidor och mellanliggande vinkel för area: areasatsen. Tre sidor och sökt vinkel: cosinussatsen. Känt motstående par och annat sid-/vinkelvärde: sinussatsen; kontrollera eventuella två kandidater.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-trig-tillampningar-och-problemlosning-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: tillämpningar och problemlösning",
+      "keywords": [
+        "bokarbete",
+        "tillämpningar",
+        "och",
+        "problemlösning"
+      ],
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+      "location": "Lös problem på minst två hela nivåer",
+      "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
+      "body": "S.246–247. Nivå 1 4357–4362, nivå 2 4363–4369, nivå 3 4370–4372. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -20143,6 +21203,365 @@
         ],
         "excluded": [
           "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      }
+    ]
+  },
+  "ma3cChapter4Backfill": {
+    "scope": "Samtliga nio registrerade trigonometrilektioner. Valda metodavsnitt och härledningar, inte fullständig originalgranskning.",
+    "lessons": [
+      {
+        "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+        "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+        "locations": [
+          {
+            "title": "Sinus, cosinus och tangens",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-ratios"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm hypotenusan",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-side"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arcusoperationerna",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-arcus"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två vinklar ger den sökta vinkeln",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-subtriangles"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Nu räknar du i boken",
+            "cardIds": [
+              "ma3c-trig-ratvinkliga-trianglar-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+        "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+        "locations": [
+          {
+            "title": "Sinus och cosinus för 45°",
+            "cardIds": [
+              "ma3c-trig-exakta-trigonometriska-varden-45"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Värden för 30° och 60°",
+            "cardIds": [
+              "ma3c-trig-exakta-trigonometriska-varden-30-60"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fyll i tabellen själv",
+            "cardIds": [
+              "ma3c-trig-exakta-trigonometriska-varden-table"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Boken: exakta värden",
+            "cardIds": [
+              "ma3c-trig-exakta-trigonometriska-varden-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+        "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+        "locations": [
+          {
+            "title": "Pythagoras ger cirkelns ekvation",
+            "cardIds": [
+              "ma3c-trig-enhetscirkeln-circle"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sinus och cosinus är koordinater",
+            "cardIds": [
+              "ma3c-trig-enhetscirkeln-coordinate"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer på andra sidan y-axeln?",
+            "cardIds": [
+              "ma3c-trig-enhetscirkeln-symmetry"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flera hela varv – samma lösningar",
+            "cardIds": [
+              "ma3c-trig-enhetscirkeln-period"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative 326 och bokarbete",
+            "cardIds": [
+              "ma3c-trig-enhetscirkeln-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+        "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+        "locations": [
+          {
+            "title": "Först en vinkel – sedan den andra",
+            "cardIds": [
+              "ma3c-trig-trigonometriska-ekvationer-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Alla fyra kvadranterna hör ihop",
+            "cardIds": [
+              "ma3c-trig-trigonometriska-ekvationer-quadrants"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hitta alla vinklar i intervallet",
+            "cardIds": [
+              "ma3c-trig-trigonometriska-ekvationer-interval"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokuppgifter och mål",
+            "cardIds": [
+              "ma3c-trig-trigonometriska-ekvationer-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/areasatsen/index.html",
+        "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+        "locations": [
+          {
+            "title": "Areasatsen",
+            "cardIds": [
+              "ma3c-trig-areasatsen-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vi känner två sidor och vinkeln",
+            "cardIds": [
+              "ma3c-trig-areasatsen-area"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arean är känd – bestäm vinkeln",
+            "cardIds": [
+              "ma3c-trig-areasatsen-inverse"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Areasatsen – s. 233",
+            "cardIds": [
+              "ma3c-trig-areasatsen-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsen/index.html",
+        "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+        "locations": [
+          {
+            "title": "Sinussatsen",
+            "cardIds": [
+              "ma3c-trig-sinussatsen-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vi känner en motstående sida och vinkel",
+            "cardIds": [
+              "ma3c-trig-sinussatsen-side"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sinussatsen – uppgifter s. 235",
+            "cardIds": [
+              "ma3c-trig-sinussatsen-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+        "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+        "locations": [
+          {
+            "title": "Vrid den motstående sidan",
+            "cardIds": [
+              "ma3c-trig-sinussatsens-tva-fall-height"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur många trianglar kan vi få?",
+            "cardIds": [
+              "ma3c-trig-sinussatsens-tva-fall-cases"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm vinkeln C",
+            "cardIds": [
+              "ma3c-trig-sinussatsens-tva-fall-candidates"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta med boken",
+            "cardIds": [
+              "ma3c-trig-sinussatsens-tva-fall-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+        "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+        "locations": [
+          {
+            "title": "Cosinussatsen i en triangel",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-formula"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bevis när C är spetsig",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-acute-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bevis när C är trubbig",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-obtuse-proof"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur lång är sidan c?",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-side"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur stor är vinkeln C?",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-angle"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta med boken",
+            "cardIds": [
+              "ma3c-trig-cosinussatsen-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+        "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+        "locations": [
+          {
+            "title": "Först bestämmer vi vinklarna",
+            "cardIds": [
+              "ma3c-trig-tillampningar-och-problemlosning-sine-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Båda längderna i en ekvation",
+            "cardIds": [
+              "ma3c-trig-tillampningar-och-problemlosning-cosine-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Börja med de givna måtten",
+            "cardIds": [
+              "ma3c-trig-tillampningar-och-problemlosning-choice"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lös problem på minst två hela nivåer",
+            "cardIds": [
+              "ma3c-trig-tillampningar-och-problemlosning-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
         ]
       }
     ]
