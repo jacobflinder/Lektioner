@@ -113,6 +113,29 @@ try{
  test(!JSON.stringify(last.body).includes("CONFLICTING_OTHER_LESSON")&&!JSON.stringify(last.body).includes("UNAPPROVED_TEST_MARKER"),"no other-lesson or unapproved method leakage");
  test(system.includes("returnera insufficient")&&system.includes("Källkort styr ämnesinnehållet")&&!system.includes(q.question)&&!system.includes(pq.body),"trusted instructions and source/elev text separated");
  
+ // Exact source-position selection supports a purely symbolic question without
+ // expanding to other lessons, other slides, or unapproved cards.
+ const elsewhere={...pq,id:"elsewhere",url:lesson+"#other",body:"OTHER_SLIDE_MARKER"};
+ const second={...pq,id:"second",body:"Samma syntetiska metod, visa p och q separat."};
+ const anchoredGate=createPilotGate({revision:"a".repeat(40),knowledge:[pq,second,elsewhere,hidden],verifiedIds:[pq.id,second.id,elsewhere.id],selectIds:()=>[],maxRequests:2,budgetUnits:4000,reserveUnits:2000,requireLesson:true});
+ const anchored=createSimulatedPipeline({gate:anchoredGate,pedagogy:"Syntetisk pedagogik",provider:run});
+ const symbolic={course:"Ma3c",lesson,question:"2x²−4x−6=0"};
+ const beforeAnchor=calls;
+ test((await anchored(symbolic,auth)).reason==="no-approved-matching-source","symbolic question without explicit position abstains if no lexical result");
+ test((await anchored({...symbolic,slide:"unknown"},auth)).reason==="no-approved-slide-context","unknown position blocked");
+ test((await anchored({...symbolic,slide:"../metod"},auth)).reason==="invalid-slide","invalid anchor blocked");
+ test(calls===beforeAnchor&&anchoredGate.status().remaining===4000,"no network or reservation for invalid positions");
+ const ar=await anchored({...symbolic,slide:"metod"},auth);
+ const ad=JSON.parse(last.body.messages[1].content);
+ test(ar.ok&&ad.slide==="metod"&&ad.question===symbolic.question,"symbol-only question reaches local model with explicit source position");
+ test(ad.evidence.length===2&&ad.evidence.every(c=>c.url===lesson+"#metod")&&ad.evidence.some(c=>c.id===second.id),"all approved exact-position cards reach payload");
+ test(!JSON.stringify(last.body).includes("OTHER_SLIDE_MARKER")&&!JSON.stringify(last.body).includes("UNAPPROVED_TEST_MARKER"),"no other-position or unapproved evidence");
+ const makeLimitGate=knowledge=>createPilotGate({revision:"a".repeat(40),knowledge,verifiedIds:knowledge.map(c=>c.id),selectIds:()=>[],maxRequests:1,budgetUnits:2000,reserveUnits:2000,requireLesson:true});
+ const tooMany=makeLimitGate(Array.from({length:5},(_,i)=>({...pq,id:"over-"+i})));
+ test(tooMany.begin({...symbolic,slide:"metod"},auth).reason==="no-approved-slide-context"&&tooMany.status().remaining===2000,"oversize anchor count fails closed");
+ const tooLong=makeLimitGate([{...pq,body:"x".repeat(25000)}]);
+ test(tooLong.begin({...symbolic,slide:"metod"},auth).reason==="slide-context-too-large"&&tooLong.status().remaining===2000,"no silent truncation of exact slide context");
+ 
  mode="benchmark";
  const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
  const exec=args=>new Promise((resolve,reject)=>{

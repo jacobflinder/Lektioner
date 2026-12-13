@@ -145,6 +145,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: createVerifiedLocalPilot återanvänder kontrollerad checkout, godkännandegate, verklig pedagogisk kravspecifikation, svarspipeline och lokal transport. Null approvals blockerar innan nätanrop. Syntetiska testkort förblir separata, ingen lärarattest. Fortfarande ingen elevserver, verklig autentisering, SymPy-svarskoppling eller modellkörning.
 - Kvarvarande sökbegränsning: ren symbolfråga utan matchande ord kan avvisas trots rätt lektion; verifierad metod-/lektionsbildskontext behöver införas, ingen gissad standardmetod.
 
+### JAFLA-TECH-007 – Symbolfråga utan sökord saknar kontext
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1.
+- Status: Delrättelse implementerad, CI återstår.
+- Åtgärd: exakt valfri källposition i lektionsadressen hämtar samtliga godkända kort där (max fyra, inga tysta storleksbortfall), utan att lita på klientstyrda godkännanden. Regression kontrollerar faktiskt HTTP-anrop, felaktig position, andra bilders kort, ogodkända kort och storleksgrind. Ingen fallback eller ny metod. 681 av 1132 kort i #551 saknar ankarlänk; fullständig metod- och källgranskning samt navigationsintegration återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

@@ -27,15 +27,20 @@ export function createPilotGate(config) {
     // auth must originate from a trusted server adapter; never pass client claims.
     if (auth?.teacher !== true || auth?.syntheticOnly !== true) return deny("teacher-pilot-only");
     if (locked) return deny("locked");
-    if (!body || typeof body !== "object" || Array.isArray(body) || !["course,question","course,lesson,question"].includes(Object.keys(body).sort().join(",")) || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
+    if (!body || typeof body !== "object" || Array.isArray(body) || !["course,question","course,lesson,question","course,lesson,question,slide"].includes(Object.keys(body).sort().join(",")) || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
     if (!cards.size) return deny("no-approved-sources");
     const lesson=Object.hasOwn(body,"lesson")?body.lesson:null;
     if(Object.hasOwn(body,"lesson") && (typeof lesson!=="string" || lesson.length>240 || !new RegExp("^"+folders[body.course]+"/kapitel-[0-9]+/(?:[a-z0-9_-]+/)+$").test(lesson))) return deny("invalid-lesson");
     if(requireLesson && !lesson) return deny("lesson-required");
+    const slide=Object.hasOwn(body,"slide")?body.slide:null;
+    if(Object.hasOwn(body,"slide")&&(!lesson||typeof slide!=="string"||! /^[A-Za-z0-9_-]{1,100}$/.test(slide)))return deny("invalid-slide");
+    // The client may identify a source position, never approve or inject a card.
+    const exact=slide?[...cards.entries()].filter(([,encoded])=>{const c=JSON.parse(encoded);return c.course===body.course&&c.url===lesson+"#"+slide}).map(([id])=>id):null;
+    if(exact&&(!exact.length||exact.length>4))return deny("no-approved-slide-context");
     if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
     let selected;
-    try { selected = selectIds(question, course, lesson); } catch { return deny("source-search-failed"); }
+    try { selected = slide?exact:selectIds(question, course, lesson); } catch { return deny("source-search-failed"); }
     if (!Array.isArray(selected)) return deny("source-search-failed");
     const evidence = [];
     let chars = 0;
@@ -46,6 +51,7 @@ export function createPilotGate(config) {
       evidence.push(card); chars += encoded.length;
       if (evidence.length === 4) break;
     }
+    if (exact&&evidence.length!==exact.length)return deny("slide-context-too-large");
     if (!evidence.length) return deny("no-approved-matching-source");
     // Reserve synchronously before handing the request to any provider adapter.
     let ticket;
@@ -55,7 +61,7 @@ export function createPilotGate(config) {
     }else{remaining -= reserveUnits; accepted++; pending++;}
     let closed = false;
     return {
-      ok:true, revision, course, question, ...(lesson?{lesson}:{}), evidence, reservationUnits:reserveUnits,
+      ok:true, revision, course, question, ...(lesson?{lesson}:{}), ...(slide?{slide}:{}), evidence, reservationUnits:reserveUnits,
       finish(actualUnits) {
         if (closed) throw Error("Reservation already closed");
         closed = true;
