@@ -31,7 +31,7 @@ export function createSimulatedPipeline({gate,pedagogy,provider,timeoutMs=1000})
     if(out.answer!==""||out.citations.length)return deny("invalid-abstention");
     return {ok:true,simulation:true,outcome:out.outcome,answer:responses[out.outcome],citations:[],chargedUnits:settlement.charged};
    }
-   if(!out.answer.trim()||out.answer.length>12000||!out.citations.length||/https?:\/\/|www\.|<\s*\/?\s*[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(out.answer))return deny("invalid-answer");
+   if(!out.answer.trim()||out.answer.length>12000||!out.citations.length||/https?:\/\/|www\.|<\s*\/?\s*[a-z][a-z0-9-]*(?:\s+[^<>]*?)?\s*\/?>/i.test(out.answer))return deny("invalid-answer");
    return {ok:true,simulation:true,outcome:"answer",answer:out.answer.trim(),citations:out.citations.map(id=>({id,title:map.get(id).title,url:map.get(id).url})),chargedUnits:settlement.charged};
   }catch{return deny("invalid-provider-output")}
  };
@@ -82,5 +82,36 @@ export async function testSimulatedPipeline(){
  check(second.reason==="budget-exhausted"&&concurrentCalls===1,"concurrent second request denied");
  release(valid);await first;
  check(p.gate.status().remaining===30&&p.gate.status().pending===0,"concurrent settlement");
+
+ // A mathematical inequality is ordinary text, not an HTML tag.
+ p=bad({...valid.output,answer:"Om x<y är x mindre än y."});
+ check((await p.run(req,auth)).ok,"mathematical inequality preserved");
+ // Cross-course coverage exercises the same filter with each legal course ID.
+ for(const [course,folder] of [["Fy1","fy1"],["Fy2","fy2"],["Ma3c","mato1c"],["Ma4","ma4"],["Ma5","ma5"]]){
+  const id="test-"+course;
+  const c=card(id,course,folder+"/kapitel-1/test/");
+  const sample=make(async input=>({output:{outcome:"answer",answer:"Syntetiskt testsvar",citations:[id]},usageUnits:1}),
+   {knowledge:[c],verifiedIds:[id],selectIds:()=>[id]});
+  const result=await sample.run({course,question:"Syntetisk fråga"},auth);
+  check(result.ok&&result.citations[0].url===c.url,"course fixture "+course);
+ }
+ // Provider sees a copy, not the source data used to create output citations.
+ p=make(async input=>{input.data.evidence[0].url="https://invalid.example";return valid});
+ res=await p.run(req,auth);
+ check(res.ok&&res.citations[0].url===knowledge[0].url,"provider mutation cannot change server citation");
+ p=bad({...valid.output,citations:["density","density"]});
+ check((await p.run(req,auth)).reason==="invalid-source-citation","duplicate citations rejected");
+ p=bad({...valid.output,extra:"unexpected"});
+ check((await p.run(req,auth)).reason==="invalid-provider-output","unexpected output field rejected");
+ p=make(async()=>({output:valid.output,usageUnits:-1}));
+ check((await p.run(req,auth)).reason==="usage-unverified"&&p.gate.status().remaining===60,"negative usage rejected");
+ p=make(async()=>({output:valid.output,usageUnits:1.5}));
+ check((await p.run(req,auth)).reason==="usage-unverified"&&p.gate.status().remaining===60,"fractional usage rejected");
+ // Late provider resolution must not reverse the timeout charge or deliver an answer.
+ let late;
+ p=make(()=>new Promise(resolve=>{late=resolve}),{},10);
+ res=await p.run(req,auth);
+ late(valid);await Promise.resolve();await Promise.resolve();
+ check(!res.ok&&p.gate.status().remaining===60&&p.gate.status().pending===0,"late result ignored");
  return n;
 }
