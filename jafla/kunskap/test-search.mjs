@@ -143,3 +143,9 @@ assert.equal(Math.sqrt(109).toFixed(2),"10.44");assert.equal((Math.acos(-1/7)*18
 assert.equal((Math.asin(15*Math.sin(37*Math.PI/180)/10)*180/Math.PI).toFixed(2),"64.52");
 assert.equal((12*12*Math.sin(110*Math.PI/180)/2).toFixed(0),"68");
 console.log("PASS Ma3c chapter 3–4 source maps, retrieval, sample arithmetic, complete address coverage");
+
+assert.equal(k.ma4Chapter1Backfill.lessons.length,15);
+for(const [q,id] of [["trigonometriska kvoter rätvinklig triangel","ma4-trig-trigonometri-och-trianglar-kvoter"],["härledning av cosinus vinkelskillnad","ma4-trig-additions-och-subtraktionsformler-harledning"],["trigonometrisk ekvation nollprodukt","ma4-trig-ekvationer-och-formler-nollprodukt"],["bestäm fas från startläget","ma4-trig-trigonometriska-modeller-fas"],["cosinusekvation i radianintervall","ma4-trig-radianer-och-trigonometriska-ekvationer-intervall"]]){const hits=searchLibrary(cat,k,q,"Ma4",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.match(k.cards.find(c=>c.id==="ma4-trig-trigonometri-och-trianglar-kvoter").body,/b motstående katet och a närliggande/);
+near(11*Math.cos(35*Math.PI/180),9.01067248717891);near(2*12/13*(-5/13),-120/169);near(360/1.5,240);near(Math.sqrt(64+36),10);near(2*Math.PI/(Math.PI/12),24);near(1.5*Math.sin(Math.PI/10*5)+2.5,4);
+console.log("PASS Ma4 chapter 1 method retrieval, notation, source maps and numerical examples");
