@@ -204,3 +204,17 @@ near((-3)**2-2**2,5);near(2*(-3)*2,-12);
 near((Math.sqrt(3)/2)**2+(2/4)**2,1);
 assert.ok(k.ma5Chapter34Backfill.lessons.find(l=>l.path.includes("/implicit-derivering/")).exclusions.some(e=>e.anchor==="ellips"&&e.reason.includes("MathML verifierat")));
 console.log("PASS documented Ma4 omissions and Ma5 MathML extraction regression");
+
+// Regression of source-reviewed Ma4 explanations, not teacher approval.
+for(const [id,needle] of [["ma4-komplex-de-moivre-3","0⁰ och negativa potenser av noll är inte definierade"],["ma4-komplex-ekvationen-zn-a-6","k=0,1,…,n−1"],["ma4-komplex-polar-multiplikation-division-2","Re(P)=c₁c₂−s₁s₂=cos(α+β)"],["ma4-komplex-polar-multiplikation-division-3","1+√3i"],["ma4-komplex-multiplicera-dividera-med-i-3","i(−i)=−i²=1"],["ma4-komplex-hogre-grad-5","p(−i)=−2i≠0"],["ma4-komplex-polynomdivision-3","kvottermer x², x, −8"]])assert.ok(findCard(id).body.includes(needle),id);
+assert.equal(findCard("ma4-komplex-hogre-grad-5").workedMath.length,2);
+for(const x of [-3,-1,0,1,2,4]){
+ near((x-1)*(x*x+x-8),x**3-9*x+8);
+ near((x+2)*(x*x+2*x-3),x**3+4*x*x+x-6);
+}
+near(87*3,261);near(167*7,1169);
+for(const [a,b] of [[.2,.7],[1.3,-.4],[-1.2,2.4]]){
+ near(Math.cos(a)*Math.cos(b)-Math.sin(a)*Math.sin(b),Math.cos(a+b));
+ near(Math.cos(a)*Math.sin(b)+Math.sin(a)*Math.cos(b),Math.sin(a+b));
+}
+console.log("PASS Ma4 source proof completeness and division arithmetic");
