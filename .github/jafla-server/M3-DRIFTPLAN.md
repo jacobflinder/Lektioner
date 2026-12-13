@@ -24,3 +24,6 @@ D. Elevpilot: säker 4G-åtkomst, skolans beslut, test av elevgränssnitt i verk
 
 ## Status vid beslut
 #551: 1132 kort, 218/218 adresser, inga nya lärarattester. #552: 100 testfall varav 15 bildspecifikationer. #553: 15 syntetiska PNG verifierade. #554: 311 utförda tekniska kontroller (223 offline + 88 browser) i CI 49129402888; verklig modell ej provad. Utkast, inte elevklar drift. Samordna parallella PR:er före merge. Ingen publicering i samband med denna plan.
+
+## Uppdatering efter Jacobs modelltest 2026-12-13
+Se [M3-testresultaten](M3-TESTRESULTAT-20261213.md). oMLX 0.8.5 och Qwen3.6-35B-A3B-4bit är installerade och fungerar enligt Jacob. Metodstyrning är prioriterad i nästa integrationsarbete. Reasoning Off utreds, inte låst som driftstandard. Ingen ändring av pedagogisk norm eller godkännandegrind. Elevnätet är kommunens låsta nät och Mac använder Pocket WiFi (4G); extern anslutning är inte löst eller tillåten ännu. Inga nya praktiska uppgifter för Jacob i utvecklingschatten just nu.
