@@ -11243,6 +11243,1397 @@
       "body": "S.64. Nivå 1 1434–1438, nivå 2 1439–1441, nivå 3 1442–1443. Alla uppgifter och deluppgifter på minst två hela nivåer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-andringskvoter-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Ändringskvot och enhet",
+      "keywords": [
+        "ändringskvot",
+        "och",
+        "enhet"
+      ],
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+      "location": "Folkmängd i genomsnitt",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "body": "Δy/Δx, samma ordning för differenserna. (392−320)/(2020−2008)=6 tusen invånare/år.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></mfrac></math>",
+        "<math><mrow><mi>Δ</mi><mi>y</mi></mrow><mo>=</mo><mn>392</mn><mo>−</mo><mn>320</mn><mo>=</mo><mn>72</mn></math>",
+        "<math><mrow><mi>Δ</mi><mi>x</mi></mrow><mo>=</mo><mn>2020</mn><mo>−</mo><mn>2008</mn><mo>=</mo><mn>12</mn></math>",
+        "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>72</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mn>6</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-andringskvoter-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sekantens lutning",
+      "keywords": [
+        "sekantens",
+        "lutning"
+      ],
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+      "location": "Sekantens lutning",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "body": "k=(f(b)−f(a))/(b−a).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>k</mi><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi><mo>,</mo><mn>9</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>Q</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi><mo>,</mo><mn>36</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>Q</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Q</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Δ</mi><mi>t</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>Δ</mi><mi>s</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>t</mi><mspace width=\"0.25em\"/><mo>(</mo><mi mathvariant=\"normal\">s</mi><mo>)</mo></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>s</mi><mspace width=\"0.25em\"/><mo>(</mo><mi mathvariant=\"normal\">m</mi><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>36</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>27</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>9</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>9</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-andringskvoter-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Ändringskvot med h",
+      "keywords": [
+        "ändringskvot",
+        "med"
+      ],
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+      "location": "Skriv sekantens lutning med h",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "body": "Punkterna (x,f(x)), (x+h,f(x+h)); kvot (f(x+h)−f(x))/h, h≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math><mo>(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></math>",
+        "<math><mi>h</mi></math>",
+        "<math><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>,</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>)</mo></math>",
+        "<math><mrow><mi>Δ</mi><mi>x</mi></mrow><mo>=</mo><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>x</mi><mo>=</mo><mi>h</mi></math>",
+        "<math><mrow><mi>Δ</mi><mi>y</mi></mrow><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+        "<math><mfrac><mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math><mi>h</mi><mo>≠</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-andringskvoter-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tolka ändringskvot",
+      "keywords": [
+        "tolka",
+        "ändringskvot"
+      ],
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+      "location": "Tecken och intervall",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "body": "Negativ kvot beskriver minskning. Jämför intervall och ange enheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>19</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>15</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>14</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math><mfrac><mrow><mn>15</mn><mo>−</mo><mn>19</mn></mrow><mrow><mn>11</mn><mo>−</mo><mn>9</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></math>",
+        "<math><mfrac><mrow><mn>14</mn><mo>−</mo><mn>15</mn></mrow><mrow><mn>13</mn><mo>−</mo><mn>11</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0,5</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">°C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-andringskvoter",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – andringskvoter",
+      "keywords": [
+        "bokarbete",
+        "andringskvoter"
+      ],
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "body": "Bokarbete Gör samtliga uppgifter på minst två hela nivåer på s. 79–80. Nivå 1 2104–2112 Nivå 2 2113–2115 Nivå 3 2116",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-begreppet-derivata-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivata som tangentens lutning",
+      "keywords": [
+        "derivata",
+        "som",
+        "tangentens",
+        "lutning"
+      ],
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+      "location": "Lutningen i en punkt",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "body": "Välj två avläsbara punkter på tangentlinjen, inte kurvan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>1</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-begreppet-derivata-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna derivata grafiskt",
+      "keywords": [
+        "beräkna",
+        "derivata",
+        "grafiskt"
+      ],
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+      "location": "Beräkna tangentens lutning",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "body": "f′(1)=(6−2)/(2−0)=2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>P</mi></mrow></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mi>k</mi></math>",
+        "<math><mi>k</mi><mo>=</mo><mfrac><mrow><mrow><mi>Δ</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mo>−</mo><mn>2</mn></mrow><mrow><mn>2</mn><mo>−</mo><mn>0</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-begreppet-derivata-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Funktionsvärde och derivata",
+      "keywords": [
+        "funktionsvärde",
+        "och",
+        "derivata"
+      ],
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+      "location": "Höjden och lutningen",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "body": "Höjden är funktionsvärdet, tecknet på tangentens lutning är derivatans tecken.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>A</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>B</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>C</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>B</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>A</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>B</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-begreppet-derivata-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Momentan och genomsnittlig ändring",
+      "keywords": [
+        "momentan",
+        "och",
+        "genomsnittlig",
+        "ändring"
+      ],
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+      "location": "Just nu eller i genomsnitt?",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "body": "Derivatan anger förändringshastighet vid en tidpunkt, ändringskvoten över ett intervall. Ange tid, riktning och enhet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>28</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>16</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">cm</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>3</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>",
+        "<math><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>3</mn></math>",
+        "<math><mfrac><mrow><mi>h</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>16</mn><mo>−</mo><mn>28</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>12</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mo>−</mo><mn>4</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">cm</mi></mrow><mrow><mi mathvariant=\"normal\">min</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-begreppet-derivata",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – begreppet derivata",
+      "keywords": [
+        "bokarbete",
+        "begreppet",
+        "derivata"
+      ],
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "body": "Bokarbete Gör samtliga uppgifter på de två nivåerna på s. 83–85. Nivå 1 2120–2127 Nivå 2 2128–2133",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-numerisk-derivering-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Framåt, bakåt och central differenskvot",
+      "keywords": [
+        "framåt",
+        "bakåt",
+        "och",
+        "central",
+        "differenskvot"
+      ],
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+      "location": "Tre sätt att välja två punkter",
+      "url": "mato1c/kapitel-2/numerisk-derivering/",
+      "body": "h>0. Framåt (f(a+h)−f(a))/h, bakåt (f(a)−f(a−h))/h, centralt (f(a+h)−f(a−h))/(2h).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi><mo>−</mo><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>a</mi><mo>+</mo><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math><mi>h</mi></math>",
+        "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></math>",
+        "<math><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>h</mi></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-numerisk-derivering-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Central differenskvot ur tabell",
+      "keywords": [
+        "central",
+        "differenskvot",
+        "tabell"
+      ],
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+      "location": "Central differenskvot ur en tabell",
+      "url": "mato1c/kapitel-2/numerisk-derivering/",
+      "body": "f′(3)≈(6,9−5,7)/(3,1−2,9)=6.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2,9</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3,1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5,7</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6,2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>6,9</mn></mrow></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,1</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>2,9</mn><mo>)</mo></mrow><mrow><mn>3,1</mn><mo>−</mo><mn>2,9</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>6,9</mn><mo>−</mo><mn>5,7</mn></mrow><mrow><mn>3,1</mn><mo>−</mo><mn>2,9</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,2</mn></mrow><mrow><mn>0,2</mn></mrow></mfrac><mo>=</mo><mn>6</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-numerisk-derivering-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Minska steget och kontrollera i GeoGebra",
+      "keywords": [
+        "minska",
+        "steget",
+        "och",
+        "kontrollera",
+        "geogebra"
+      ],
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+      "location": "Minska steget",
+      "url": "mato1c/kapitel-2/numerisk-derivering/",
+      "body": "För x² vid x=3 ger framåtkvoten 6,1 respektive 6,01 för h=0,1 och 0,01. GeoGebra ger 6. Central kvot ensam avgör inte deriverbarhet i en skarv.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo></math>",
+        "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,1</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,61</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,1</mn></mrow></mfrac><mo>=</mo><mn>6,1</mn></math>",
+        "<math><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3,01</mn><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>0,01</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>9,0601</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>0,01</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mn>6,01</mn></math>",
+        "<math><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>≈</mo><mn>6</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-numerisk-derivering",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – numerisk derivering",
+      "keywords": [
+        "bokarbete",
+        "numerisk",
+        "derivering"
+      ],
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-2/numerisk-derivering/",
+      "body": "Bokarbete Gör samtliga uppgifter på minst två hela nivåer på s. 89. Nivå 1 2137–2142 Nivå 2 2143–2146 Nivå 3 2147 Inför nästa lektion: inga nya uppgifter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-derivatans-definition-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivatans definition",
+      "keywords": [
+        "derivatans",
+        "definition"
+      ],
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+      "location": "Derivatans definition",
+      "url": "mato1c/kapitel-2/derivatans-definition/",
+      "body": "f′(a)=lim(h→0)(f(a+h)−f(a))/h. Förenkla för h≠0 före gränsövergången.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-derivatans-definition-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Exakt derivatavärde med definitionen",
+      "keywords": [
+        "exakt",
+        "derivatavärde",
+        "med",
+        "definitionen"
+      ],
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+      "location": "Beräkna derivatan med definitionen",
+      "url": "mato1c/kapitel-2/derivatans-definition/",
+      "body": "f(x)=x²+3x; f(3+h)=18+9h+h², f(3)=18. Behåll lim: f′(3)=lim(h→0)(9h+h²)/h=lim(h→0)(9+h)=9.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi></math>",
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><mn>9</mn><mo>+</mo><mn>6</mn><mi>h</mi><mo>+</mo><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>9</mn><mo>+</mo><mn>3</mn><mi>h</mi></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><mn>18</mn><mo>+</mo><mn>9</mn><mi>h</mi><mo>+</mo><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><msup><mrow><mn>3</mn></mrow><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>18</mn></math>",
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>18</mn><mo>+</mo><mn>9</mn><mi>h</mi><mo>+</mo><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>18</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>9</mn><mi>h</mi><mo>+</mo><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>9</mn><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>(</mo><mn>9</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>9</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-derivatans-definition-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Definitionen för linjär och konstant funktion",
+      "keywords": [
+        "definitionen",
+        "för",
+        "linjär",
+        "och",
+        "konstant",
+        "funktion"
+      ],
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+      "location": "En linjär funktion och en konstant",
+      "url": "mato1c/kapitel-2/derivatans-definition/",
+      "body": "g(x)=2x−4 ger kvoten 2h/h=2; p(x)=7 ger (7−7)/h=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn></math>",
+        "<math displaystyle=\"true\"><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>7</mn></math>",
+        "<math displaystyle=\"true\"><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mn>5</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><msup><mi>p</mi><mo>′</mo></msup><mo>(</mo><mn>5</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mi>g</mi><mo>(</mo><mn>5</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>(</mo><mn>5</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mn>4</mn><mo>=</mo><mn>6</mn><mo>+</mo><mn>2</mn><mi>h</mi></math>",
+        "<math displaystyle=\"true\"><mi>g</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>6</mn></math>",
+        "<math displaystyle=\"true\"><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>g</mi><mo>(</mo><mn>5</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>6</mn><mo>+</mo><mn>2</mn><mi>h</mi><mo>−</mo><mn>6</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mn>2</mn><mo>=</mo><mn>2</mn></math>",
+        "<math displaystyle=\"true\"><mi>p</mi><mo>(</mo><mn>5</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>7</mn><mo>,</mo><mi>p</mi><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>7</mn></math>",
+        "<math displaystyle=\"true\"><msup><mi>p</mi><mo>′</mo></msup><mo>(</mo><mn>5</mn><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>p</mi><mo>(</mo><mn>5</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>p</mi><mo>(</mo><mn>5</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>7</mn><mo>−</mo><mn>7</mn></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mn>0</mn><mo>=</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-derivatans-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – derivatans definition",
+      "keywords": [
+        "bokarbete",
+        "derivatans",
+        "definition"
+      ],
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-2/derivatans-definition/",
+      "body": "Bokarbete Gör samtliga uppgifter och deluppgifter på minst två hela nivåer på s. 93–94. Försök själv, jämför vid behov och kontrollera att du förstår varje steg. Nivå 1 2149–2152 Nivå 2 2153–2156 Nivå 3 2157–2160 Inför veckokoll: träna på att förklara hur sekanten blir tangent och att skriva hela beräkningen med gränsvärdet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-deriveringsregler-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Potensregeln och konstant faktor",
+      "keywords": [
+        "potensregeln",
+        "och",
+        "konstant",
+        "faktor"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Potens och konstant faktor",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "För positiva heltalsexponenter (kxⁿ)′=knxⁿ⁻¹. Konstantens derivata är 0. Derivera termvis.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></math>",
+        "<math displaystyle=\"true\"><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>→</mo><mn>2</mn><mi>x</mi></math>",
+        "<math displaystyle=\"true\"><msup><mrow><mi>x</mi></mrow><mn>3</mn></msup><mo>→</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></math>",
+        "<math displaystyle=\"true\"><msup><mi>x</mi><mi>n</mi></msup><mo>→</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><msup><mi>x</mi><mi>n</mi></msup></math>",
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-deriveringsregler-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härledning av derivatan av kx²",
+      "keywords": [
+        "härledning",
+        "derivatan",
+        "kx²"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Var",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "lim(h→0)[k(x+h)²−kx²]/h=lim(h→0)(2kxh+kh²)/h=lim(h→0)(2kx+kh)=2kx.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>k</mi><mi>x</mi></mrow></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mrow><mi>k</mi><mi>x</mi></mrow></mrow><mn>2</mn></msup></math>",
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>k</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mrow><mi>k</mi><mi>x</mi></mrow></mrow><mn>2</mn></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>k</mi><mo>(</mo><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mrow><mi>x</mi><mi>h</mi></mrow><mo>+</mo><msup><mrow><mi>h</mi></mrow><mn>2</mn></msup><mo>)</mo><mo>−</mo><msup><mrow><mrow><mi>k</mi><mi>x</mi></mrow></mrow><mn>2</mn></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mrow><mrow><mi>k</mi><mi>x</mi></mrow></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mrow><mi>k</mi><mi>x</mi><mi>h</mi></mrow><mo>+</mo><msup><mrow><mrow><mi>k</mi><mi>h</mi></mrow></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mrow><mi>k</mi><mi>x</mi></mrow></mrow><mn>2</mn></msup></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>h</mi><mo>(</mo><mn>2</mn><mrow><mi>k</mi><mi>x</mi></mrow><mo>+</mo><mrow><mi>k</mi><mi>h</mi></mrow><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>(</mo><mn>2</mn><mrow><mi>k</mi><mi>x</mi></mrow><mo>+</mo><mrow><mi>k</mi><mi>h</mi></mrow><mo>)</mo><mo>=</mo><mn>2</mn><mrow><mi>k</mi><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-deriveringsregler-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tangentens ekvation: punkt, lutning, ekvation",
+      "keywords": [
+        "tangentens",
+        "ekvation",
+        "punkt",
+        "lutning",
+        "ekvation"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Tangentens punkt och lutning",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "Beräkna f(a), därefter f′(a)=k, skriv y−f(a)=k(x−a).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><msup><mrow><mn>3</mn></mrow><mn>2</mn></msup><mo>−</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>2</mn></math>",
+        "<math displaystyle=\"true\"><mi>P</mi><mo>=</mo><mo>(</mo><mn>3,2</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></math>",
+        "<math displaystyle=\"true\"><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>3</mn></math>",
+        "<math displaystyle=\"true\"><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mi>k</mi><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mi>y</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>7</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-deriveringsregler-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Höjd, hastighet och vändpunkt",
+      "keywords": [
+        "höjd",
+        "hastighet",
+        "och",
+        "vändpunkt"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Höjd och hastighet",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "v(t)=s′(t). Negativ v nedåt. Vändpunkt: v(t)=0, sätt t i s(t).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mn>15</mn><mo>+</mo><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>t</mi><mo>=</mo><mn>1,5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>",
+        "<math displaystyle=\"true\"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mi>s</mi><mo>′</mo></msup><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>10</mn><mo>−</mo><mn>10</mn><mi>t</mi></math>",
+        "<math displaystyle=\"true\"><mi>v</mi><mo>(</mo><mn>1,5</mn><mo>)</mo><mo>=</mo><mn>10</mn><mo>−</mo><mn>10</mn><mo>·</mo><mn>1,5</mn><mo>=</mo><mo>−</mo><mn>5</mn></math>",
+        "<math displaystyle=\"true\"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><mn>10</mn><mo>−</mo><mn>10</mn><mi>t</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>t</mi><mo>=</mo><mn>1</mn></math>",
+        "<math displaystyle=\"true\"><mi>s</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>15</mn><mo>+</mo><mn>10</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>5</mn><mo>·</mo><msup><mrow><mn>1</mn></mrow><mn>2</mn></msup><mo>=</mo><mn>20</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1,5</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-deriveringsregler-5",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hastighet vid landning",
+      "keywords": [
+        "hastighet",
+        "vid",
+        "landning"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Hastigheten vid landning",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "Lös s(t)=0, välj tiden efter start, sätt in i v(t).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><mn>15</mn><mo>+</mo><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mrow><mi>t</mi></mrow><mn>2</mn></msup><mo>=</mo><mn>0</mn></math>",
+        "<math displaystyle=\"true\"><mn>0</mn><mo>=</mo><msup><mrow><mi>t</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>3</mn></math>",
+        "<math displaystyle=\"true\"><mi>t</mi><mo>=</mo><mn>1</mn><mo>±</mo><mo>√</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>)</mo></math>",
+        "<math displaystyle=\"true\"><mi>t</mi><mo>=</mo><mo>−</mo><mn>1</mn><mtext> eller </mtext><mi>t</mi><mo>=</mo><mn>3</mn></math>",
+        "<math displaystyle=\"true\"><mi>v</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>10</mn><mo>−</mo><mn>10</mn><mo>·</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>20</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mspace width=\"0.25em\"/><mi mathvariant=\"normal\">s</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>20</mn><mspace width=\"0.25em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-deriveringsregler",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – deriveringsregler",
+      "keywords": [
+        "bokarbete",
+        "deriveringsregler"
+      ],
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+      "location": "Bokarbete · s. 98",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "body": "Bokarbete · s. 98 Gör samtliga uppgifter och deluppgifter på minst två hela nivåer i den aktuella boken. Nivå 1 2204–2211 Nivå 2 2212–2213 Nivå 3 2214–2215 Inför nästa lektion: ha exempel redo där du kan förklara varför ett polynom deriveras term för term.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-mer-om-polynom-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivera flera polynomtermer",
+      "keywords": [
+        "derivera",
+        "flera",
+        "polynomtermer"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Samma regler, fler termer",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "Derivera varje term; konstant faktor följer med, konstant term ger noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>4</mn></mrow></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>7</mn><mi>x</mi><mo>−</mo><mn>9</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-mer-om-polynom-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Utveckla parenteser före derivering",
+      "keywords": [
+        "utveckla",
+        "parenteser",
+        "före",
+        "derivering"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Utveckla först",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "(2x−3)²=4x²−12x+9, derivatan 8x−12. Multiplicera parenteser före derivering.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>12</mn><mo>+</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-mer-om-polynom-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Horisontell tangent",
+      "keywords": [
+        "horisontell",
+        "tangent"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Horisontell tangent",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "Sätt f′(x)=0 och lös, beräkna sedan f(x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>15</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>8</mn><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>8</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>12</mn><mo>+</mo><mn>16</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mn>20</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-mer-om-polynom-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivatabeteckningar",
+      "keywords": [
+        "derivatabeteckningar"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Olika sätt att skriva derivatan",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "y′, y′(x), f′(x), dy/dx, Df, Df(x). Skilj funktion från värde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>y</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mi>f</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>24</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>19</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-mer-om-polynom-5",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bråk och konstanta faktorer",
+      "keywords": [
+        "bråk",
+        "och",
+        "konstanta",
+        "faktorer"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Bråk och konstanta faktorer",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "D(x/3+x²/6+1/2)=1/3+2x/6=(1+x)/3. (ax³−6x²)/3=(a/3)x³−2x² ger derivata ax²−4x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>a</mi><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>D</mi><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></mrow></mfrac><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-mer-om-polynom",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – mer om polynom",
+      "keywords": [
+        "bokarbete",
+        "mer",
+        "polynom"
+      ],
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "blob": "2160847f870d52c0695326368c528429340f1d11",
+      "location": "Bokarbete · s. 99–100",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "body": "Bokarbete · s. 99–100 Försök själv, jämför vid behov och kontrollera dina lösningar. Gör samtliga uppgifter och deluppgifter på minst två hela nivåer. Nivå 1 2219–2223 Nivå 2 2224–2228 Nivå 3 2229–2231 Gör klart dina valda hela nivåer före nästa lektion. Börja med 20 minuter lugnt eget arbete.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-potensfunktioner-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härledning av kvadratrotens derivata",
+      "keywords": [
+        "härledning",
+        "kvadratrotens",
+        "derivata"
+      ],
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+      "location": "Var",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "body": "x>0. Förläng (√(x+h)−√x)/h med konjugatuttrycket. Täljaren blir h; förkorta till 1/(√(x+h)+√x), låt h→0, få 1/(2√x)=½x⁻½.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>x</mi></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>h</mi><mrow><mo>(</mo><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>x</mi></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-potensfunktioner-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Potensregel för reella exponenter",
+      "keywords": [
+        "potensregel",
+        "för",
+        "reella",
+        "exponenter"
+      ],
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+      "location": "Från heltal till andra exponenter",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "body": "För x>0: (xᵃ)′=axᵃ⁻¹. Rotbeviset illustrerar regeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mi>a</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msqrt><mi>x</mi></msqrt><mo>=</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mn>2</mn><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-potensfunktioner-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bråk som negativa potenser",
+      "keywords": [
+        "bråk",
+        "som",
+        "negativa",
+        "potenser"
+      ],
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+      "location": "Bråk skrivs som negativa potenser",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "body": "3/x²=3x⁻² ⇒ derivata −6/x³, x≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>6</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-potensfunktioner-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivera rot i nämnaren",
+      "keywords": [
+        "derivera",
+        "rot",
+        "nämnaren"
+      ],
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+      "location": "Rot i nämnaren",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "body": "4/√x=4x⁻½ ⇒ derivata −2x⁻³⁄², x>0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mi>x</mi><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-potensfunktioner",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – potensfunktioner",
+      "keywords": [
+        "bokarbete",
+        "potensfunktioner"
+      ],
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+      "location": "Bokarbete · s. 104–106",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "body": "Bokarbete · s. 104–106 Försök själv, jämför vid behov och kontrollera dina lösningar. Gör samtliga uppgifter och deluppgifter på minst två hela nivåer. Nivå 1 2234–2239 Nivå 2 2240–2243 Nivå 3 2244–2246 Läxa: gör klart dina valda hela nivåer före nästa lektion. Avsätt sammanhängande tid för eget arbete.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-tangenter-och-derivata-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Enpunktsform och k-form",
+      "keywords": [
+        "enpunktsform",
+        "och",
+        "k-form"
+      ],
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+      "location": "Tangentens två former",
+      "url": "mato1c/kapitel-2/tangenter-och-derivata/",
+      "body": "y₁=f(x₁), k=f′(x₁). y−y₁=k(x−x₁), alternativt y=kx+m där punkten ger m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>−</mo><msub><mi>y</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-tangenter-och-derivata-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tangent till funktion med rot",
+      "keywords": [
+        "tangent",
+        "till",
+        "funktion",
+        "med",
+        "rot"
+      ],
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+      "location": "Enpunktsform och k-form",
+      "url": "mato1c/kapitel-2/tangenter-och-derivata/",
+      "body": "f(x)=2x+√x, f(1)=3, f′(1)=2,5. y−3=2,5(x−1) ⇒y=2,5x+0,5.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>6</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>8</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>+</mo><msqrt><mn>1</mn></msqrt><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msqrt><mn>1</mn></msqrt></mrow></mfrac><mo>=</mo><mn>2,5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>2,5</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>−</mo><mn>2,5</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mn>0,5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mi>m</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mo>=</mo><mn>2,5</mn><mo>·</mo><mn>1</mn><mo>+</mo><mi>m</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi><mo>=</mo><mn>3</mn><mo>−</mo><mn>2,5</mn><mo>=</mo><mn>0,5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2,5</mn><mi>x</mi><mo>+</mo><mn>0,5</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-tangenter-och-derivata-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hitta punkter med given tangentlutning",
+      "keywords": [
+        "hitta",
+        "punkter",
+        "med",
+        "given",
+        "tangentlutning"
+      ],
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+      "location": "När lutningen är given",
+      "url": "mato1c/kapitel-2/tangenter-och-derivata/",
+      "body": "Sätt derivatan lika med given lutning, lös alla x och beräkna f(x) för varje.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>10</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>10</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>11</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>=</mo><mn>11</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>9</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>1</mn><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>+</mo><mn>2</mn><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-tangenter-och-derivata",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – tangenter och derivata",
+      "keywords": [
+        "bokarbete",
+        "tangenter",
+        "och",
+        "derivata"
+      ],
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+      "location": "Bokarbete · s . 108–109",
+      "url": "mato1c/kapitel-2/tangenter-och-derivata/",
+      "body": "Bokarbete · s . 108–109 Gör samtliga uppgifter och deluppgifter på minst två hela nivåer. Nivå 1 2249–2256 Nivå 2 2257–2259 Nivå 3 2260–2262 Gör klart dina valda hela nivåer före nästa lektion. Om du behöver ytterligare repetition kan du använda Kunskapsmatrisen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivata med bas e",
+      "keywords": [
+        "derivata",
+        "med",
+        "bas"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Konstant gånger x i exponenten",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "(Ceᵏˣ)′=Ckeᵏˣ, C och k konstanta.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>C</mi><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>5</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mn>5</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mn>5</mn><mo>·</mo><mn>3</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>15</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>h</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Naturlig logaritm",
+      "keywords": [
+        "naturlig",
+        "logaritm"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Naturlig logaritm",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "y=eˣ ⇔ x=ln y, y>0. ln(eˣ)=x och e^(ln y)=y.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>y</mi></mrow></msup><mo>=</mo><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>1</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mn>4</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>≈</mo><mn>1,10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-3",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Logaritmlagar",
+      "keywords": [
+        "logaritmlagar"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Logaritmens räkneregler",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "För positiva a,b: ln(ab)=ln a+ln b, ln(a/b)=ln a−ln b, ln(aʳ)=r ln a. Kontrollera definitionsvillkoren.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mi>a</mi><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>+</mo><mi mathvariant=\"normal\">ln</mi><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>r</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>r</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>6</mn><mo>)</mo></mrow><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>)</mo></mrow><mo>=</mo><mn>3</mn><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>6</mn><mo>−</mo><mi mathvariant=\"normal\">ln</mi><mn>2</mn><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mi>x</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>≈</mo><mn>5,02</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-4",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Skriv a upphöjt till x med bas e",
+      "keywords": [
+        "skriv",
+        "upphöjt",
+        "till",
+        "med",
+        "bas"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "En annan bas",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "aˣ=(e^(ln a))ˣ=e^(x ln a), a>0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mo>=</mo><msup><mn>10</mn><mrow><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mn>10</mn><mrow><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mn>10</mn><mrow><mi>x</mi><mi mathvariant=\"normal\">lg</mi><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>e</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>2</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-5",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Härled exponentialfunktionens derivata med annan bas",
+      "keywords": [
+        "härled",
+        "exponentialfunktionens",
+        "derivata",
+        "med",
+        "annan",
+        "bas"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Derivera a x",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "Skriv aˣ=e^(x ln a), derivera med e-regeln och skriv tillbaka: (aˣ)′=(ln a)aˣ. (aᵏˣ)′=k ln(a)aᵏˣ.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup><mo>=</mo><mrow><mo>(</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>k</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mi>a</mi><mo>·</mo><msup><mi>a</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>500</mn><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>500</mn><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><mo>·</mo><msup><mn>1,02</mn><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mn>1,02</mn><mo>)</mo></mrow><mo>≈</mo><mn>0,0198026</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>g</mi><mo>′</mo></msup><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>·</mo><msup><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-exponentialfunktioner-och-logaritmer-6",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Lös exponentialekvation med annan bas",
+      "keywords": [
+        "lös",
+        "exponentialekvation",
+        "med",
+        "annan",
+        "bas"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Lösa ekvationer med en annan bas",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "4·3ˣ=20 ⇒3ˣ=5 ⇒ln(3ˣ)=ln 5 ⇒x ln 3=ln 5 ⇒x=ln 5/ln 3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mi>a</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mo>·</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>20</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><msup><mn>3</mn><mrow><mi>x</mi></mrow></msup><mo>)</mo></mrow><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mi mathvariant=\"normal\">ln</mi><mn>3</mn><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mn>5</mn></mrow><mrow><mi mathvariant=\"normal\">ln</mi><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>1,46</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-deriv-book-exponentialfunktioner-och-logaritmer",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – exponentialfunktioner och logaritmer",
+      "keywords": [
+        "bokarbete",
+        "exponentialfunktioner",
+        "och",
+        "logaritmer"
+      ],
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+      "location": "Bokarbete · s. 115–124",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "body": "Bokarbete · s. 115–124 Gör samtliga uppgifter och deluppgifter på minst två hela nivåer i varje delavsnitt. e x · s. 117–118 Nivå 1 2317–2326 Nivå 2 2327–2335 Nivå 3 2336–2338 ln · s. 120–121 Nivå 1 2343–2352 Nivå 2 2353–2357 Nivå 3 2358–2360 a x · s. 123–124 Nivå 1 2363–2370 Nivå 2 2371–2379 Nivå 3 2380–2381 Gör klart dina valda hela nivåer före nästa lektion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-tillampningar-1",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Exponentialmodell från två värden",
+      "keywords": [
+        "exponentialmodell",
+        "från",
+        "två",
+        "värden"
+      ],
+      "path": "mato1c/kapitel-2/tillampningar/index.html",
+      "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
+      "location": "1 · Skapa en funktion",
+      "url": "mato1c/kapitel-2/tillampningar/",
+      "body": "f(x)=Ceᵏˣ, C=f(0). Sätt in andra värdet med tidpunkten; lös ut e-potensen, logaritmera, lös k. Behåll exakt värde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-tillampningar-2",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Exponentiell tillväxt och förändringshastighet",
+      "keywords": [
+        "exponentiell",
+        "tillväxt",
+        "och",
+        "förändringshastighet"
+      ],
+      "path": "mato1c/kapitel-2/tillampningar/index.html",
+      "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
+      "location": "Hur snabbt växer arean?",
+      "url": "mato1c/kapitel-2/tillampningar/",
+      "body": "Sätt tillbaka k i funktionen. Derivera f′(x)=Ckeᵏˣ före insättning av tiden. Skilj värde i m² från tillväxt i m²/år.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-deriv-book-tillampningar",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete – tillampningar",
+      "keywords": [
+        "bokarbete",
+        "tillampningar"
+      ],
+      "path": "mato1c/kapitel-2/tillampningar/index.html",
+      "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
+      "location": "Bokarbete · s. 127–128",
+      "url": "mato1c/kapitel-2/tillampningar/",
+      "body": "Bokarbete · s. 127–128 Gör samtliga uppgifter och deluppgifter på minst två hela nivåer. Försök själv, jämför vid behov och kontrollera både beräkningar och enheter. Nivå 1 2384–2389 Nivå 2 2390–2395 Nivå 3 2396–2398 Genomgångna exempel finns på s. 125–126. Gör klart dina valda hela nivåer före nästa lektion. Börja med 20 minuter lugnt eget arbete.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -17343,6 +18734,474 @@
         ],
         "excluded": [
           "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      }
+    ]
+  },
+  "ma3cChapter2Backfill": {
+    "scope": "Samtliga tio registrerade kapitel 2-adresser; valda metodavsnitt och bokhänvisningar, inte fullständig originalgranskning.",
+    "lessons": [
+      {
+        "path": "mato1c/kapitel-2/andringskvoter/index.html",
+        "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+        "locations": [
+          {
+            "title": "Folkmängd i genomsnitt",
+            "cardIds": [
+              "ma3c-deriv-andringskvoter-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sekantens lutning",
+            "cardIds": [
+              "ma3c-deriv-andringskvoter-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Skriv sekantens lutning med h",
+            "cardIds": [
+              "ma3c-deriv-andringskvoter-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tecken och intervall",
+            "cardIds": [
+              "ma3c-deriv-andringskvoter-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-deriv-book-andringskvoter"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+        "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+        "locations": [
+          {
+            "title": "Lutningen i en punkt",
+            "cardIds": [
+              "ma3c-deriv-begreppet-derivata-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna tangentens lutning",
+            "cardIds": [
+              "ma3c-deriv-begreppet-derivata-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Höjden och lutningen",
+            "cardIds": [
+              "ma3c-deriv-begreppet-derivata-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Just nu eller i genomsnitt?",
+            "cardIds": [
+              "ma3c-deriv-begreppet-derivata-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-deriv-book-begreppet-derivata"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+        "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+        "locations": [
+          {
+            "title": "Tre sätt att välja två punkter",
+            "cardIds": [
+              "ma3c-deriv-numerisk-derivering-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Central differenskvot ur en tabell",
+            "cardIds": [
+              "ma3c-deriv-numerisk-derivering-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Minska steget",
+            "cardIds": [
+              "ma3c-deriv-numerisk-derivering-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-deriv-book-numerisk-derivering"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+        "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+        "locations": [
+          {
+            "title": "Derivatans definition",
+            "cardIds": [
+              "ma3c-deriv-derivatans-definition-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna derivatan med definitionen",
+            "cardIds": [
+              "ma3c-deriv-derivatans-definition-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "En linjär funktion och en konstant",
+            "cardIds": [
+              "ma3c-deriv-derivatans-definition-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-deriv-book-derivatans-definition"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+        "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+        "locations": [
+          {
+            "title": "Potens och konstant faktor",
+            "cardIds": [
+              "ma3c-deriv-deriveringsregler-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Var",
+            "cardIds": [
+              "ma3c-deriv-deriveringsregler-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tangentens punkt och lutning",
+            "cardIds": [
+              "ma3c-deriv-deriveringsregler-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Höjd och hastighet",
+            "cardIds": [
+              "ma3c-deriv-deriveringsregler-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hastigheten vid landning",
+            "cardIds": [
+              "ma3c-deriv-deriveringsregler-5"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s. 98",
+            "cardIds": [
+              "ma3c-deriv-book-deriveringsregler"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+        "blob": "2160847f870d52c0695326368c528429340f1d11",
+        "locations": [
+          {
+            "title": "Samma regler, fler termer",
+            "cardIds": [
+              "ma3c-deriv-mer-om-polynom-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Utveckla först",
+            "cardIds": [
+              "ma3c-deriv-mer-om-polynom-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Horisontell tangent",
+            "cardIds": [
+              "ma3c-deriv-mer-om-polynom-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Olika sätt att skriva derivatan",
+            "cardIds": [
+              "ma3c-deriv-mer-om-polynom-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bråk och konstanta faktorer",
+            "cardIds": [
+              "ma3c-deriv-mer-om-polynom-5"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s. 99–100",
+            "cardIds": [
+              "ma3c-deriv-book-mer-om-polynom"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+        "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+        "locations": [
+          {
+            "title": "Var",
+            "cardIds": [
+              "ma3c-deriv-potensfunktioner-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från heltal till andra exponenter",
+            "cardIds": [
+              "ma3c-deriv-potensfunktioner-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bråk skrivs som negativa potenser",
+            "cardIds": [
+              "ma3c-deriv-potensfunktioner-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Rot i nämnaren",
+            "cardIds": [
+              "ma3c-deriv-potensfunktioner-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s. 104–106",
+            "cardIds": [
+              "ma3c-deriv-book-potensfunktioner"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+        "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+        "locations": [
+          {
+            "title": "Tangentens två former",
+            "cardIds": [
+              "ma3c-deriv-tangenter-och-derivata-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Enpunktsform och k-form",
+            "cardIds": [
+              "ma3c-deriv-tangenter-och-derivata-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När lutningen är given",
+            "cardIds": [
+              "ma3c-deriv-tangenter-och-derivata-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s . 108–109",
+            "cardIds": [
+              "ma3c-deriv-book-tangenter-och-derivata"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+        "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+        "locations": [
+          {
+            "title": "Konstant gånger x i exponenten",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Naturlig logaritm",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Logaritmens räkneregler",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-3"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "En annan bas",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-4"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Derivera a x",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-5"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lösa ekvationer med en annan bas",
+            "cardIds": [
+              "ma3c-deriv-exponentialfunktioner-och-logaritmer-6"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s. 115–124",
+            "cardIds": [
+              "ma3c-deriv-book-exponentialfunktioner-och-logaritmer"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-2/tillampningar/index.html",
+        "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
+        "locations": [
+          {
+            "title": "1 · Skapa en funktion",
+            "cardIds": [
+              "ma3c-deriv-tillampningar-1"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur snabbt växer arean?",
+            "cardIds": [
+              "ma3c-deriv-tillampningar-2"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete · s. 127–128",
+            "cardIds": [
+              "ma3c-deriv-book-tillampningar"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Utcheckning",
+          "Socrative",
+          "bedömningsfrågor",
+          "numrerade bokexempel; modeller länkas"
         ]
       }
     ]
