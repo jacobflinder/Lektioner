@@ -12634,6 +12634,628 @@
       "body": "Bokarbete · s. 127–128 Gör samtliga uppgifter och deluppgifter på minst två hela nivåer. Försök själv, jämför vid behov och kontrollera både beräkningar och enheter. Nivå 1 2384–2389 Nivå 2 2390–2395 Nivå 3 2396–2398 Genomgångna exempel finns på s. 125–126. Gör klart dina valda hela nivåer före nästa lektion. Börja med 20 minuter lugnt eget arbete.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-vaxande-och-avtagande-sign",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Derivatans tecken och monotoni",
+      "keywords": [
+        "derivatans",
+        "tecken",
+        "och",
+        "monotoni"
+      ],
+      "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+      "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
+      "location": "Flytta tangenten",
+      "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
+      "body": "f′>0 på intervall ger växande, f′<0 avtagande. f′(a)=0 ger horisontell tangent, inte automatiskt extrempunkt. Funktionsvärdets tecken är grafens höjd, inte lutning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-vaxande-och-avtagande-table",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Teckentabell: växande och avtagande",
+      "keywords": [
+        "teckentabell",
+        "växande",
+        "och",
+        "avtagande"
+      ],
+      "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+      "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
+      "location": "Bestäm var funktionen växer och avtar",
+      "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
+      "body": "f(x)=6x−x² ⇒ f′(x)=6−2x. Lös 6−2x=0 ⇒x=3. f′(1)=4>0, f′(4)=−2<0. Linjär derivata med enda nollstället 3. Teckentabell +,0,−; växande för x≤3, avtagande för x≥3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-vaxande-och-avtagande-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: växande och avtagande",
+      "keywords": [
+        "bokarbete",
+        "växande",
+        "och",
+        "avtagande"
+      ],
+      "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+      "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
+      "location": "Arbeta vidare och visa ditt tänkande",
+      "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
+      "body": "Teori s.142, exempel s.143, uppgifter s.144. Källan listar nivå 1:3103,3105,3106; nivå 2:3107–3109; nivå 3:3110; extra 3111. Kurskravet är samtliga uppgifter på minst två hela nivåer. Den exakta nivåindelningen måste kontrolleras mot boken eftersom källan anger urval.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-extrempunkter-och-terrasspunkter-types",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Stationära punkter, extrempunkter och terrasspunkter",
+      "keywords": [
+        "stationära",
+        "punkter",
+        "extrempunkter",
+        "och",
+        "terrasspunkter"
+      ],
+      "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+      "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
+      "location": "Tecknet runt nollstället avgör",
+      "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
+      "body": "f′(a)=0 visar horisontell tangent. +,0,− ger lokalt max, −,0,+ min. Lika tecken före/efter ger ingen extrempunkt i de aktuella teckentabellerna; terrasspunkt kräver dessutom böjningsbyte. Punktens koordinater (a,f(a)).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-extrempunkter-och-terrasspunkter-example",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bestäm och klassificera extrempunkter med teckentabell",
+      "keywords": [
+        "bestäm",
+        "och",
+        "klassificera",
+        "extrempunkter",
+        "med",
+        "teckentabell"
+      ],
+      "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+      "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
+      "location": "Bestäm extrempunkterna",
+      "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
+      "body": "f=x³−3x+2. f′=3x²−3=3(x−1)(x+1); nollställen −1,1. Testvärden −2,0,2 ger 9,−3,9, alltså +,0,−,0,+. f(−1)=4, f(1)=0. Maxpunkt (−1,4), minpunkt (1,0).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-extrempunkter-och-terrasspunkter-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: extrem- och terrasspunkter",
+      "keywords": [
+        "bokarbete",
+        "extrem-",
+        "och",
+        "terrasspunkter"
+      ],
+      "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+      "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
+      "location": "Öva, förklara och kontrollera",
+      "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
+      "body": "Teori s.145–148, uppgifter s.148. Källans spår: 3113,3114,3115,3117,3119 respektive 3118–3120,3122–3123; 3116 och 3121 anges som mer träning. Kurskrav: alla uppgifter på minst två hela nivåer, inte bara spårurval. Exakt nivåfördelning behöver bokkontroll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatan-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Andraderivatan beskriver förändring av lutningen",
+      "keywords": [
+        "andraderivatan",
+        "beskriver",
+        "förändring",
+        "lutningen"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatan/index.html",
+      "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
+      "location": "Derivera lutningen",
+      "url": "mato1c/kapitel-3/andraderivatan/",
+      "body": "f″=(f′)′. Första derivatan beskriver lutningen, andra hur lutningen förändras. f=x² ⇒f′=2x ⇒f″=2; g=2x ⇒g′=2 ⇒g″=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatan-examples",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Två deriveringar med förstaderivatan som mellanled",
+      "keywords": [
+        "två",
+        "deriveringar",
+        "med",
+        "förstaderivatan",
+        "som",
+        "mellanled"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatan/index.html",
+      "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
+      "location": "Två deriveringar",
+      "url": "mato1c/kapitel-3/andraderivatan/",
+      "body": "f=x³−5x²+3x ⇒f′=3x²−10x+3 ⇒f″=6x−10. g=4e^(2x) ⇒g′=8e^(2x) ⇒g″=16e^(2x). Vid varje derivering följer faktorn 2 med.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatan-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: andraderivatan",
+      "keywords": [
+        "bokarbete",
+        "andraderivatan"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatan/index.html",
+      "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
+      "location": "Arbeta vidare i boken",
+      "url": "mato1c/kapitel-3/andraderivatan/",
+      "body": "S.149. Källans spår anger 3125–3127,3130–3131 eller 3130–3133, mer träning 3128–3129. Alla uppgifter på minst två hela nivåer enligt kurskravet; nivåfördelning behöver kontrolleras mot boken.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatans-roll-for-grafen-test",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Andraderivatatest vid stationär punkt",
+      "keywords": [
+        "andraderivatatest",
+        "vid",
+        "stationär",
+        "punkt"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+      "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+      "location": "Testa först att punkten är stationär",
+      "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
+      "body": "Kontrollera först f′(a)=0. f″(a)>0 ger lokalt minimum, f″(a)<0 lokalt maximum, f″(a)=0 ger inget besked. Undersök f′:s tecken om testet inte avgör. Beräkna y=f(a).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatans-roll-for-grafen-classify",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Klassificera båda extrempunkterna",
+      "keywords": [
+        "klassificera",
+        "båda",
+        "extrempunkterna"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+      "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+      "location": "Hitta och klassificera båda extrempunkterna",
+      "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
+      "body": "f=x³−3x+2 ⇒f′=3x²−3=0 ⇒x=±1. f″=6x; f″(−1)=−6<0, f″(1)=6>0. f(−1)=4 och f(1)=0 ger maxpunkt (−1,4) respektive minpunkt (1,0).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatans-roll-for-grafen-inflection",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Inflexion: visa krökningens teckenbyte",
+      "keywords": [
+        "inflexion",
+        "visa",
+        "krökningens",
+        "teckenbyte"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+      "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+      "location": "Visa teckenbytet, inte bara nollstället",
+      "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
+      "body": "För f=x³−3x+2: f″=6x=0 ⇒x=0. f″<0 för x<0 och >0 för x>0. Krökningen byter riktning, inflexionspunkt (0,2). f′(0)=−3, alltså inte terrasspunkt. Enbart f″=0 räcker inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-andraderivatans-roll-for-grafen-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: andraderivatans roll",
+      "keywords": [
+        "bokarbete",
+        "andraderivatans",
+        "roll"
+      ],
+      "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+      "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+      "location": "Bokarbete: visa varför svaret stämmer",
+      "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
+      "body": "S.152. Nivå 1 3136–3139, nivå 2 3140–3141, nivå 3 3142–3143. Alla uppgifter på minst två hela nivåer. Särskild läxa 3138 och 3141 a–b enligt källan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-graphs",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Funktionens graf och derivatornas grafer",
+      "keywords": [
+        "funktionens",
+        "graf",
+        "och",
+        "derivatornas",
+        "grafer"
+      ],
+      "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+      "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+      "location": "Tre grafer – samma samband",
+      "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
+      "body": "f beskriver höjd, f′ lutning, f″ lutningens förändring. Läs f′:s tecken för monotoni och extrempunkter, f″:s teckenbyte för inflexion. En inflexionspunkt med f′≠0 är inte terrasspunkt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-constant",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Samma derivata, olika funktioner",
+      "keywords": [
+        "samma",
+        "derivata",
+        "olika",
+        "funktioner"
+      ],
+      "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+      "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+      "location": "Samma derivata – olika funktioner",
+      "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
+      "body": "g′(x)=−1 motsvarar fallande linjer g(x)=−x+C. Konstanten C ändrar höjden, inte lutningen. Två funktioner som skiljer sig med konstant har samma derivata.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Skissa en funktion utifrån derivatan",
+      "keywords": [
+        "skissa",
+        "funktion",
+        "utifrån",
+        "derivatan"
+      ],
+      "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+      "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+      "location": "Från derivatan till en möjlig funktion",
+      "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
+      "body": "f′=2x−4 ⇒x=2 stationärt. Tecken −,0,+. Möjliga grafer f₁=(x−2)² och f₂=(x−2)²+3. Båda har f′=2x−4, f″=2 och minimum vid x=2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: funktionens och derivatornas grafer",
+      "keywords": [
+        "bokarbete",
+        "funktionens",
+        "och",
+        "derivatornas",
+        "grafer"
+      ],
+      "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+      "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+      "location": "Öva, förklara, kontrollera",
+      "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
+      "body": "S.154–155. Nivå 1 3146–3149; nivå 2 3150–3152; nivå 3 3153–3154. Samtliga uppgifter på minst två hela nivåer. Läxa 3149 och 3150; extra 3153.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-storsta-och-minsta-varde-endpoints",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Största och minsta värde på slutet intervall",
+      "keywords": [
+        "största",
+        "och",
+        "minsta",
+        "värde",
+        "slutet",
+        "intervall"
+      ],
+      "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+      "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
+      "location": "Var finns det största värdet?",
+      "url": "mato1c/kapitel-3/storsta-och-minsta-varde/",
+      "body": "För kontinuerlig funktion på slutet intervall: sök stationära kandidater inom intervallet och ta med ändpunkterna; i källans släta polynomexempel räcker detta. Jämför funktionsvärden, inte x. g=x² på [−1,2]: g′=2x=0 ⇒0. g(−1)=1,g(0)=0,g(2)=4; min 0, max 4.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-storsta-och-minsta-varde-method",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Jämför kandidater och skilj lokalt från globalt",
+      "keywords": [
+        "jämför",
+        "kandidater",
+        "och",
+        "skilj",
+        "lokalt",
+        "från",
+        "globalt"
+      ],
+      "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+      "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
+      "location": "Öva, förklara och kontrollera",
+      "url": "mato1c/kapitel-3/storsta-och-minsta-varde/",
+      "body": "Hitta nollställen till f′, behåll inom intervallet, lägg till båda ändpunkter, beräkna f vid varje kandidat. Lokalt max/min från andraderivatatest är inte automatiskt störst/minst på intervallet. Flera x kan ge samma extremvärde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-storsta-och-minsta-varde-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: största och minsta värde",
+      "keywords": [
+        "bokarbete",
+        "största",
+        "och",
+        "minsta",
+        "värde"
+      ],
+      "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+      "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
+      "location": "Öva, förklara och kontrollera",
+      "url": "mato1c/kapitel-3/storsta-och-minsta-varde/",
+      "body": "S.159–160. Nivå 1 3157–3163; nivå 2 3164–3166; nivå 3 3167–3168. Minst två hela nivåer. Läxa 3161 a,3164 a–b; extra 3168.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-extremvardesproblem-polynomfunktioner-model",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Extremvärdesproblem: tolka situation och domän",
+      "keywords": [
+        "extremvärdesproblem",
+        "tolka",
+        "situation",
+        "och",
+        "domän"
+      ],
+      "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+      "blob": "777735b372dd4039f09bdb169d92102b50436f15",
+      "location": "Ett extremvärde är inte ett färdigt svar",
+      "url": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/",
+      "body": "Definiera x, storhet och enhet. Bestäm tillåtna värden. Derivera kontinuerlig hjälpfunktion och hitta stationära kandidater. Motivera lokalt extremum med teckentest eller andraderivatatest enligt källan. Kontrollera ändpunkter och vid heltalsdomän relevanta heltal nära optimum. Svara vad som optimeras, vid vilket x och med rätt enhet. Numrerade bokexempels facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-extremvardesproblem-polynomfunktioner-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: extremvärdesproblem med polynom",
+      "keywords": [
+        "bokarbete",
+        "extremvärdesproblem",
+        "med",
+        "polynom"
+      ],
+      "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+      "blob": "777735b372dd4039f09bdb169d92102b50436f15",
+      "location": "Öva på att lösa verkliga extremvärdesproblem",
+      "url": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/",
+      "body": "S.163–164. Nivå 1 3202–3207, nivå 2 3208–3210, nivå 3 3211–3214. Samtliga uppgifter på minst två hela nivåer. Läxa 3205 och 3209; extra 3212.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-modellering-och-fler-extremvardesproblem-model-order",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Modellering av extremvärden: från figur till funktion",
+      "keywords": [
+        "modellering",
+        "extremvärden",
+        "från",
+        "figur",
+        "till",
+        "funktion"
+      ],
+      "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+      "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
+      "location": "Från figur till funktion och tillåtna värden",
+      "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
+      "body": "Figur → samband → funktion av en variabel → definitionsmängd → derivata → motiverat svar. Sätt alla fysiska mått positiva. I lådproblem är bottenmåtten ursprunglig längd/bredd minus 2x, höjden x. I symmetrisk rektangel under grafen är hela basen 2x. Kontrollera domän, ändpunkter/gränsvärden och eventuella heltal. Bokexemplens tal och facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-modellering-och-fler-extremvardesproblem-rational",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Extremvärde i bråkmodell",
+      "keywords": [
+        "extremvärde",
+        "bråkmodell"
+      ],
+      "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+      "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
+      "location": "Samma strategi – nu en bråkfunktion",
+      "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
+      "body": "Skriv bråktermen som negativ potens före derivering. Derivera termvis, lös f′=0, sålla med definitionsmängd och motivera teckentest eller andraderivatatest. Kontrollera gränser och enhet. Inga numrerade bokexempels värden eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-modellering-och-fler-extremvardesproblem-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: modellering och fler extremvärden",
+      "keywords": [
+        "bokarbete",
+        "modellering",
+        "och",
+        "fler",
+        "extremvärden"
+      ],
+      "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+      "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
+      "location": "Öva på att bygga och pröva modeller",
+      "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
+      "body": "Modellering s.168–170: nivå 1 3217–3221, nivå 2 3222–3228, nivå 3 3229–3232. Fler extremvärden s.172: nivå 1 3234–3238, nivå 2 3239–3241, nivå 3 3242–3244. Samtliga uppgifter på minst två hela nivåer enligt kurskravet. Läxa 3221,3236; extra 3241.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-blandade-problem-rate",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Mängd, förändring och förändringens förändring",
+      "keywords": [
+        "mängd",
+        "förändring",
+        "och",
+        "förändringens",
+        "förändring"
+      ],
+      "path": "mato1c/kapitel-3/blandade-problem/index.html",
+      "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
+      "location": "Växande betyder inte allt snabbare",
+      "url": "mato1c/kapitel-3/blandade-problem/",
+      "body": "V=120(1−e^(−0,2t)), t≥0. V′=24e^(−0,2t)>0, V″=−4,8e^(−0,2t)<0. V i liter, V′ i liter/min, V″ i liter/min². V′ avtar; största inflödet V′(0)=24. V närmar sig 120 underifrån men når aldrig värdet vid ändlig tid, alltså inget största vattenvärde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-blandade-problem-parameter",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bestäm parameter och klassificera stationär punkt",
+      "keywords": [
+        "bestäm",
+        "parameter",
+        "och",
+        "klassificera",
+        "stationär",
+        "punkt"
+      ],
+      "path": "mato1c/kapitel-3/blandade-problem/index.html",
+      "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
+      "location": "Ett nollställe är bara början",
+      "url": "mato1c/kapitel-3/blandade-problem/",
+      "body": "Översätt villkor till derivataekvation. För f=x³+ax, f′(2)=12+a=0 ⇒a=−12. f″(2)=12>0 ger lokalt minimum; f(2)=−16. Om endast g′ är given kan stationära x och punkttyp bestämmas men inte y-koordinaten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-blandade-problem-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: blandade problem",
+      "keywords": [
+        "bokarbete",
+        "blandade",
+        "problem"
+      ],
+      "path": "mato1c/kapitel-3/blandade-problem/index.html",
+      "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
+      "location": "Blandade problem – välj metod själv",
+      "url": "mato1c/kapitel-3/blandade-problem/",
+      "body": "S.174–176. Nivå 1 3247–3253, nivå 2 3254–3265, nivå 3 3266–3271. Alla uppgifter på minst två hela nivåer. Läxa 3248,3260; extra 3264.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-deriverbarhet-one-sided",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Deriverbarhet: jämför ensidiga differenskvoter",
+      "keywords": [
+        "deriverbarhet",
+        "jämför",
+        "ensidiga",
+        "differenskvoter"
+      ],
+      "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+      "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+      "location": "Derivatan måste bli densamma från båda håll",
+      "url": "mato1c/kapitel-3/deriverbarhet/",
+      "body": "För inre punkt a och h>0: vänster lim h→0+ [f(a)−f(a−h)]/h; höger lim h→0+ [f(a+h)−f(a)]/h. Samma ändliga gränsvärde ger derivata. Deriverbar innebär kontinuerlig, inte omvänt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-deriverbarhet-corner",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hörn och mjuk graf",
+      "keywords": [
+        "hörn",
+        "och",
+        "mjuk",
+        "graf"
+      ],
+      "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+      "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+      "location": "Samma punkt – men inte alltid samma lutning",
+      "url": "mato1c/kapitel-3/deriverbarhet/",
+      "body": "p(x)=(x−1)²+2: p(1)=2, p(1±h)=h²+2. Vänsterkvot −h→0, högerkvot h→0. q(x)=2|x−1|+2: q(1)=2, q(1±h)=2h+2. Vänster −2, höger +2, alltså kontinuerlig men inte deriverbar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-deriverbarhet-join",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Mjuk skarv: samma höjd och samma lutning",
+      "keywords": [
+        "mjuk",
+        "skarv",
+        "samma",
+        "höjd",
+        "och",
+        "samma",
+        "lutning"
+      ],
+      "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+      "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+      "location": "Samma höjd och samma lutning",
+      "url": "mato1c/kapitel-3/deriverbarhet/",
+      "body": "f=ax+b för x<1 och x²+1 för x≥1. Kontinuitet a+b=2. Samma lutning a=2·1=2. Insättning ger b=0. Båda närmar sig höjd 2 och har lutning 2. Vid hopp måste sekanten gå genom den faktiska funktionspunkten, inte grenens öppna ändpunkt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-extrema-deriverbarhet-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: deriverbarhet",
+      "keywords": [
+        "bokarbete",
+        "deriverbarhet"
+      ],
+      "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+      "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+      "location": "Öva på att se skillnaden och visa varför",
+      "url": "mato1c/kapitel-3/deriverbarhet/",
+      "body": "S.178. Nivå 1 3272–3274, nivå 2 3275 a–b, nivå 3 3276–3277. Samtliga uppgifter på minst två hela nivåer. Läxa 3274,3275; extra 3277.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -19202,6 +19824,325 @@
           "Socrative",
           "bedömningsfrågor",
           "numrerade bokexempel; modeller länkas"
+        ]
+      }
+    ]
+  },
+  "ma3cChapter3Backfill": {
+    "scope": "Tio tidigare otäckta adresser i kapitel 3, valda metodavsnitt. Integralavsnittet har tidigare källkarta. Tre nivåurval behöver bokkontroll. Ingen ny fullständig originalgranskning.",
+    "lessons": [
+      {
+        "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+        "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
+        "locations": [
+          {
+            "title": "Flytta tangenten",
+            "cardIds": [
+              "ma3c-extrema-vaxande-och-avtagande-sign"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm var funktionen växer och avtar",
+            "cardIds": [
+              "ma3c-extrema-vaxande-och-avtagande-table"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta vidare och visa ditt tänkande",
+            "cardIds": [
+              "ma3c-extrema-vaxande-och-avtagande-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+        "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
+        "locations": [
+          {
+            "title": "Tecknet runt nollstället avgör",
+            "cardIds": [
+              "ma3c-extrema-extrempunkter-och-terrasspunkter-types"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm extrempunkterna",
+            "cardIds": [
+              "ma3c-extrema-extrempunkter-och-terrasspunkter-example"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva, förklara och kontrollera",
+            "cardIds": [
+              "ma3c-extrema-extrempunkter-och-terrasspunkter-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/andraderivatan/index.html",
+        "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
+        "locations": [
+          {
+            "title": "Derivera lutningen",
+            "cardIds": [
+              "ma3c-extrema-andraderivatan-definition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två deriveringar",
+            "cardIds": [
+              "ma3c-extrema-andraderivatan-examples"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta vidare i boken",
+            "cardIds": [
+              "ma3c-extrema-andraderivatan-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+        "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+        "locations": [
+          {
+            "title": "Testa först att punkten är stationär",
+            "cardIds": [
+              "ma3c-extrema-andraderivatans-roll-for-grafen-test"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hitta och klassificera båda extrempunkterna",
+            "cardIds": [
+              "ma3c-extrema-andraderivatans-roll-for-grafen-classify"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa teckenbytet, inte bara nollstället",
+            "cardIds": [
+              "ma3c-extrema-andraderivatans-roll-for-grafen-inflection"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete: visa varför svaret stämmer",
+            "cardIds": [
+              "ma3c-extrema-andraderivatans-roll-for-grafen-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+        "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+        "locations": [
+          {
+            "title": "Tre grafer – samma samband",
+            "cardIds": [
+              "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-graphs"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma derivata – olika funktioner",
+            "cardIds": [
+              "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-constant"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från derivatan till en möjlig funktion",
+            "cardIds": [
+              "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva, förklara, kontrollera",
+            "cardIds": [
+              "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+        "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
+        "locations": [
+          {
+            "title": "Var finns det största värdet?",
+            "cardIds": [
+              "ma3c-extrema-storsta-och-minsta-varde-endpoints"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva, förklara och kontrollera",
+            "cardIds": [
+              "ma3c-extrema-storsta-och-minsta-varde-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva, förklara och kontrollera",
+            "cardIds": [
+              "ma3c-extrema-storsta-och-minsta-varde-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+        "blob": "777735b372dd4039f09bdb169d92102b50436f15",
+        "locations": [
+          {
+            "title": "Ett extremvärde är inte ett färdigt svar",
+            "cardIds": [
+              "ma3c-extrema-extremvardesproblem-polynomfunktioner-model"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva på att lösa verkliga extremvärdesproblem",
+            "cardIds": [
+              "ma3c-extrema-extremvardesproblem-polynomfunktioner-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+        "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
+        "locations": [
+          {
+            "title": "Från figur till funktion och tillåtna värden",
+            "cardIds": [
+              "ma3c-extrema-modellering-och-fler-extremvardesproblem-model-order"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma strategi – nu en bråkfunktion",
+            "cardIds": [
+              "ma3c-extrema-modellering-och-fler-extremvardesproblem-rational"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva på att bygga och pröva modeller",
+            "cardIds": [
+              "ma3c-extrema-modellering-och-fler-extremvardesproblem-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/blandade-problem/index.html",
+        "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
+        "locations": [
+          {
+            "title": "Växande betyder inte allt snabbare",
+            "cardIds": [
+              "ma3c-extrema-blandade-problem-rate"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ett nollställe är bara början",
+            "cardIds": [
+              "ma3c-extrema-blandade-problem-parameter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Blandade problem – välj metod själv",
+            "cardIds": [
+              "ma3c-extrema-blandade-problem-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+        "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+        "locations": [
+          {
+            "title": "Derivatan måste bli densamma från båda håll",
+            "cardIds": [
+              "ma3c-extrema-deriverbarhet-one-sided"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma punkt – men inte alltid samma lutning",
+            "cardIds": [
+              "ma3c-extrema-deriverbarhet-corner"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma höjd och samma lutning",
+            "cardIds": [
+              "ma3c-extrema-deriverbarhet-join"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öva på att se skillnaden och visa varför",
+            "cardIds": [
+              "ma3c-extrema-deriverbarhet-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
         ]
       }
     ]
