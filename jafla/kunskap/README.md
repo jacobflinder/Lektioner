@@ -138,3 +138,10 @@ Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska n
 - Förtydligat cirkel–graf-koppling, amplitud, period, avläsning, förskjutning, asymptoter, fullständiga ekvationsled och förutsägelser före reglageändring. Ett äldre skisskort hade självständigt facit inklusive tre MathML-fragment; ersatt med generell fempunktsmetod utan uppgiftens värden. Socrative och individuella facit inte importerade.
 - Kunskapsändring `eb8675d33205dd5f68eb6e067e50cf2d32aa8e03`, regression `b81d6551714b05f5f08f4965be44e7e2964ce6ff`, fellogg 001-010–012 `7186c01ea31c21843499a8f5a859f91832b8aef6`. Aktuell CI ska kontrolleras. Originalfilm/PDF, aktuell bok, rendering och lärarattest ej nyverifierade. Inga ordinarie elevlektioner ändrade.
 - Nästa: lektion 13 Summan av sinus och cosinus, 14 Radianer och trigonometriska ekvationer, 15 Trigonometriska modeller. Därefter kapitel 2–3. Fortsätt i PR #551.
+
+
+### Fortsatt Ma4-inlärning – kapitel 1, lektion 13–15 (2026-12-13)
+- Summan av sinus och cosinus (5 kort), Radianer och trigonometriska ekvationer (5), Trigonometriska modeller (6): ytterligare 16 kort fördjupade. Kapitel 1: samtliga 15/15 kartlagda webblektioner genomgångna i denna fördjupningsrunda och samtliga 72 kort fördjupade. Totalt 1132 kort och 218/218 adresser oförändrade.
+- Källans fasvillkor a>0, komplett koefficienthärledning, radianer och exakta lösningsfamiljer, modellernas enheter, extrema värden, intervall och startfas. Källkarta kompletterad. Inga självständiga facit, Socrative-frågor eller individuella kontrollsvar importerade.
+- Kunskapsändring `1e1b624efdd8fc9d3d89489b489112ea6639313c`, regression `187ee63985b3c77c6f5834e670189dd9122a47d0`, fellogg 001-013–015 `674f1d3fb4d63a000bec64db478b994278875d1f`. Aktuell CI ska kontrolleras. Originalfilm/PDF, aktuell bok, faktisk rendering och lärarattest ej nyverifierade. Inga ordinarie elevlektioner, lärarattester eller AI-anslutningar ändrade.
+- Nästa: Ma4 kapitel 2, samtliga 12 lektioner i kursordning, därefter kapitel 3. Fortsätt i PR #551; läs aktuell head, status och felloggen först. Kapitel 1 och 4:s fördjupningsrundor mot webbkällorna är genomförda, inte slutgodkända.
