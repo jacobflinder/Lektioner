@@ -149,3 +149,14 @@ for(const [q,id] of [["trigonometriska kvoter rätvinklig triangel","ma4-trig-tr
 assert.match(k.cards.find(c=>c.id==="ma4-trig-trigonometri-och-trianglar-kvoter").body,/b motstående katet och a närliggande/);
 near(11*Math.cos(35*Math.PI/180),9.01067248717891);near(2*12/13*(-5/13),-120/169);near(360/1.5,240);near(Math.sqrt(64+36),10);near(2*Math.PI/(Math.PI/12),24);near(1.5*Math.sin(Math.PI/10*5)+2.5,4);
 console.log("PASS Ma4 chapter 1 method retrieval, notation, source maps and numerical examples");
+
+assert.equal(k.ma4Chapter2Backfill.lessons.length,12);
+const ma4ch2=k.cards.filter(c=>c.id.startsWith("ma4-deriv-"));
+assert.equal(ma4ch2.length,106);
+for(const l of k.ma4Chapter2Backfill.lessons){assert.equal(l.exclusions.length,2);for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(ma4ch2.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+assert.ok(ma4ch2.every(c=>!["din-tur","mal"].includes(c.anchor)));
+for(const [q,id] of [["Kedjeregeln varför faktorerna multipliceras","ma4-deriv-kedjeregeln-bevis"],["Härled derivatan av tangens","ma4-deriv-kvotregeln-tangens"],["Fördjupning två gränsvärden i enhetscirkeln","ma4-deriv-derivatan-av-sinus-och-cosinus-enhetscirkel"],["Varför blir derivatan av ln x lika med 1/x","ma4-deriv-derivatan-av-exponential-och-logaritmfunktioner-harled-ln"],["Bestäm definitionsmängden och markera asymptoterna","ma4-deriv-skissa-grafer-med-derivata-och-asymptoter-asymptotlinjer"]]){
+ const hits=searchLibrary(cat,k,q,"Ma4",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(2*9*1.2,21.6);near(7.2/18,.4);near(4*Math.PI*9*(-.04),-1.44*Math.PI);near(20/(4*Math.PI*25),1/(5*Math.PI));near(30+12*16-2*64,94);near(24*2-6*4,24);near(18/(-3)**3,-2/3);
+console.log("PASS Ma4 chapter 2 method retrieval, source maps, exclusions and sample arithmetic");
