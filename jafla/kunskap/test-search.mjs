@@ -283,3 +283,12 @@ near(3*Math.sqrt(2)*Math.sin(3*Math.PI/4),3);
 near(2*Math.cos(Math.PI/3),1);near(2*Math.sin(Math.PI/3),Math.sqrt(3));
 near(6*Math.cos(Math.PI/6+Math.PI/3),0);near(6*Math.sin(Math.PI/6+Math.PI/3),6);
 console.log("PASS Ma4 complex division, polar conversion and Euler source completeness regressions");
+
+
+// Regression JAFLA-MA4-004-012: unit circle repetition, no individual exercise answers.
+for(const needle of ["cos 45°=sin 45°=√2/2","cos 30°=√3/2 och sin 30°=1/2","cos 60°=1/2 och sin 60°=√3/2"])assert.ok(findCard("unit-circle-exact-values").body.includes(needle),needle);
+assert.ok(findCard("unit-circle-coordinates").body.includes("270° ger (0;−1)"));
+assert.ok(findCard("unit-circle-radians").body.includes("v_rad=v_grader·π/180"));
+assert.ok(findCard("unit-circle-quadrants").body.includes("multiplicera båda koordinaterna med r"));
+near(Math.sqrt(3)/2,Math.cos(Math.PI/6));near(Math.sqrt(3)/2,Math.sin(Math.PI/3));near(Math.sqrt(2)/2,Math.cos(Math.PI/4));
+console.log("PASS Ma4 unit circle pilot: explicit exact values and derivation");
