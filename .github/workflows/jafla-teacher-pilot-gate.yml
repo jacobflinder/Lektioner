@@ -40,6 +40,8 @@ jobs:
         run: node .github/jafla-server/test-transcription-review.mjs
       - name: Test local model adapter and synthetic class benchmark
         run: node .github/jafla-server/test-local-provider.mjs
+      - name: Test synthetic usage statistics and authenticated local dashboard
+        run: node .github/jafla-server/test-usage-panel.mjs
   local-image-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
