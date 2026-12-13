@@ -40,7 +40,9 @@ export function createUsagePanel({store,password,runtime=null}){
  const server=http.createServer(async(req,res)=>{
   res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action "+(runtime?"\'self\'":"\'none\'"));
-  res.setHeader("Referrer-Policy","no-referrer");
+  // no-referrer can cause real HTML form POSTs to carry Origin: null.
+  // Keep the exact Origin and CSRF checks; permit same-origin referrer only in runtime mode.
+  res.setHeader("Referrer-Policy",runtime?"same-origin":"no-referrer");
   const deny=(status,body)=>{res.writeHead(status,{"Content-Type":"text/plain; charset=utf-8"});res.end(body)};
   if(req.headers.host!=="127.0.0.1:"+server.address()?.port||req.socket.remoteAddress!=="127.0.0.1")return deny(403,"Lokal åtkomst krävs");
   const token=Buffer.from(req.headers.authorization||"");
