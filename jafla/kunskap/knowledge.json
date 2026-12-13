@@ -16085,7 +16085,7 @@
       "location": "Asymptoter",
       "anchor": "start",
       "url": "ma4/kapitel-2/asymptoter/#start",
-      "body": "Lodrät asymptot x=a; vågrät y=m; sned y=kx+m. Undersök funktionens beteende nära ändligt x respektive långt åt höger eller vänster.",
+      "body": "Lodrät asymptot x=a; vågrät y=m; sned y=kx+m. Undersök funktionens beteende nära ändligt x respektive långt åt höger eller vänster. Linjen närmas så att avståndet går mot noll. Lodrät vid ändligt x om funktionsvärdet går mot ±∞ från minst en sida; vågrät/sned långt åt höger eller vänster.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16111,7 +16111,7 @@
       "location": "Läs åt rätt håll på grafen",
       "anchor": "grundgraf",
       "url": "ma4/kapitel-2/asymptoter/#grundgraf",
-      "body": "För y=1/x: lim x→0+ är +∞, lim x→0− är −∞. Vid x→±∞ går funktionen mot 0. Asymptoter x=0, y=0.",
+      "body": "För y=1/x: lim x→0+ är +∞, lim x→0− är −∞. Vid x→±∞ går funktionen mot 0. Asymptoter x=0, y=0. lim(x→0+)1/x=+∞, lim(x→0−)1/x=−∞; lim(x→±∞)1/x=0. Plus/minus vid x→0 anger från vilken sida.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16138,7 +16138,7 @@
       "location": "En vågrät asymptot från vänster",
       "anchor": "vanster",
       "url": "ma4/kapitel-2/asymptoter/#vanster",
-      "body": "För y=1+2e^x gäller e^x→0 då x→−∞, så y=1 är vågrät asymptot åt vänster. Åt höger växer grafen utan gräns.",
+      "body": "För y=1+2e^x gäller e^x→0 då x→−∞, så y=1 är vågrät asymptot åt vänster. Åt höger växer grafen utan gräns. lim(x→−∞)(1+2e^x)=1+2·0=1; åt höger växer e^x utan gräns. Ange att y=1 närmas åt vänster.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16164,7 +16164,7 @@
       "location": "Bestäm var nämnaren är noll",
       "anchor": "lodat",
       "url": "ma4/kapitel-2/asymptoter/#lodat",
-      "body": "För y=2/(x−1) är x=1 kandidat. Kontrollera ensidiga gränsvärden −∞ och +∞. När x→±∞ går kvoten mot noll; asymptoter x=1 och y=0.",
+      "body": "För y=2/(x−1) är x=1 kandidat. Kontrollera ensidiga gränsvärden −∞ och +∞. När x→±∞ går kvoten mot noll; asymptoter x=1 och y=0. x−1=0 ⇔ x=1. lim(x→1−)2/(x−1)=−∞, lim(x→1+)2/(x−1)=+∞. Ett nämnarnollställe är bara kandidat tills obegränsat beteende är kontrollerat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16195,7 +16195,7 @@
       "location": "Behåll linjen när resttermen går mot noll",
       "anchor": "sned",
       "url": "ma4/kapitel-2/asymptoter/#sned",
-      "body": "Om f(x)−(kx+m)→0 när x→∞ eller x→−∞ är y=kx+m asymptot i det hållet. För f=x+2/x går resttermen mot 0; y=x och x=0 är asymptoter.",
+      "body": "Om f(x)−(kx+m)→0 när x→∞ eller x→−∞ är y=kx+m asymptot i det hållet. För f=x+2/x går resttermen mot 0; y=x och x=0 är asymptoter. f(x)−x=2/x ⇒ lim(x→±∞)(f(x)−x)=0. Sned y=x; nära 0 är resttermen obegränsad, lodrät x=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16224,7 +16224,7 @@
       "location": "Jämför grafen med den sneda linjen",
       "anchor": "avstand",
       "url": "ma4/kapitel-2/asymptoter/#avstand",
-      "body": "För f=−x−1−3/(2x) är höjdskillnaden från y=−x−1 lika med −3/(2x). Absolutbeloppet 3/(2|x|) minskar när |x| växer.",
+      "body": "För f=−x−1−3/(2x) är höjdskillnaden från y=−x−1 lika med −3/(2x). Absolutbeloppet 3/(2|x|) minskar när |x| växer. f(0,5)−(−0,5−1)=−3/[2·0,5]=−3. Figuren visar vertikal höjdskillnad, inte vinkelrätt avstånd. För positiva x ligger grafen under linjen, för negativa över. |skillnad|=3/(2|x|)→0 när |x| ökar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16249,7 +16249,7 @@
       "location": "Hitta tangensgrafens lodräta asymptoter",
       "anchor": "tangens",
       "url": "ma4/kapitel-2/asymptoter/#tangens",
-      "body": "För 2tan x, radianer: undersök cos x=0 samtidigt som sin x≠0. Lodräta asymptoter x=π/2+nπ för heltal n.",
+      "body": "För 2tan x, radianer: undersök cos x=0 samtidigt som sin x≠0. Lodräta asymptoter x=π/2+nπ för heltal n. cos x=0 ⇔ x=π/2+nπ. Vid dessa vinklar är sin x=±1, så kvoten blir obegränsad. Närmast origo ligger x=−π/2 och x=π/2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16273,7 +16273,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/asymptoter/#bokarbete",
-      "body": "S. 125–129. Samtliga uppgifter och deluppgifter på två hela nivåer: 2418–2423, 2424–2429, 2430–2432.",
+      "body": "S. 125–129. Samtliga uppgifter och deluppgifter på två hela nivåer: 2418–2423, 2424–2429, 2430–2432. Ange linjens ekvation, typ och riktning; motivera med uttrycket och kontrollera grafen. Inga självständiga facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -16296,7 +16296,7 @@
       "location": "Fördjupning · bestäm höjden för en rationell funktion",
       "anchor": "kvot-med-samma-grad",
       "url": "ma4/kapitel-2/asymptoter/#kvot-med-samma-grad",
-      "body": "För f=3x²/(x²−4) dividera täljare och nämnare med x² för x≠0: 3/(1−4/x²)→3 när |x|→∞. Vågrät y=3; lodräta x=±2.",
+      "body": "För f=3x²/(x²−4) dividera täljare och nämnare med x² för x≠0: 3/(1−4/x²)→3 när |x|→∞. Vågrät y=3; lodräta x=±2. För stora |x|: (3x²/x²)/[(x²−4)/x²]=3/(1−4/x²). lim(x→±∞)4/x²=0 ⇒ lim f=3/1=3. Vid x=±2 går nämnaren mot noll medan täljaren är 12≠0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16887,7 +16887,7 @@
       "location": "Derivator och grafer",
       "anchor": "start",
       "url": "ma4/kapitel-2/derivator-och-grafer/#start",
-      "body": "Positiv f′ på intervall innebär växande, negativ f′ avtagande. f′(a)=0 ger horisontell tangent, inte automatiskt extrempunkt.",
+      "body": "Positiv f′ på intervall innebär växande, negativ f′ avtagande. f′(a)=0 ger horisontell tangent, inte automatiskt extrempunkt. f′(a)=0 betyder horisontell tangent, inte att f(a)=0. Klassificera med andraderivatan eller teckenbyte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16914,7 +16914,7 @@
       "location": "Följ tangenten och derivatagrafen",
       "anchor": "lutning",
       "url": "ma4/kapitel-2/derivator-och-grafer/#lutning",
-      "body": "Tangent vid x=a: y=f′(a)(x−a)+f(a). Derivatagrafens höjd är tangentens lutning på funktionsgrafen.",
+      "body": "Tangent vid x=a: y=f′(a)(x−a)+f(a). Derivatagrafens höjd är tangentens lutning på funktionsgrafen. Källans modell f(x)=x²−1, f′(x)=2x: reglaget a flyttar tangeringspunkten. Vid a=0 är tangenten y=−1; när a flyttas till −2 blir lutningen negativ. Skilj f(a) från f′(a).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16942,7 +16942,7 @@
       "location": "Hitta och klassificera kandidaterna",
       "anchor": "kandidater",
       "url": "ma4/kapitel-2/derivator-och-grafer/#kandidater",
-      "body": "För f=x³−12x: f′=3x²−12, f″=6x. Lös f′=0 ⇒ x=±2. f″(−2)<0 ger max (−2,16), f″(2)>0 ger min (2,−16).",
+      "body": "För f=x³−12x: f′=3x²−12, f″=6x. Lös f′=0 ⇒ x=±2. f″(−2)<0 ger max (−2,16), f″(2)>0 ger min (2,−16). f′=0 ⇔ 3x²=12 ⇔ x²=4 ⇔ x=±2. f″(−2)=−12<0, f(−2)=(−2)³−12(−2)=16. f″(2)=12>0, f(2)=8−24=−16. Beräkna y med f, inte f′.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16975,7 +16975,7 @@
       "location": "Bygg en teckentabell och skissa",
       "anchor": "teckentabell",
       "url": "ma4/kapitel-2/derivator-och-grafer/#teckentabell",
-      "body": "Dela in x-axeln vid derivatans nollställen och där derivatan saknas. För f′=3x²−12 blir tecknen +,−,+, med max vid −2 och min vid 2. Testvärden räcker när f′ är kontinuerlig och saknar fler nollställen i intervallet.",
+      "body": "Dela in x-axeln vid derivatans nollställen och där derivatan saknas. För f′=3x²−12 blir tecknen +,−,+, med max vid −2 och min vid 2. Testvärden räcker när f′ är kontinuerlig och saknar fler nollställen i intervallet. Testa x=−3,0,3: f′=15,−12,15. Tabellen blir växer, max, avtar, min, växer. Nollställen och uteslutna punkter avgränsar intervallen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17001,7 +17001,7 @@
       "location": "Skilj en terrasspunkt från en extrempunkt",
       "anchor": "terrass",
       "url": "ma4/kapitel-2/derivator-och-grafer/#terrass",
-      "body": "För f=x−sin x, −π<x<π, är f′=1−cos x. f′(0)=0 men f′ är positiv på båda sidor om 0. Grafen fortsätter växa; terrasspunkt (0,0).",
+      "body": "För f=x−sin x, −π<x<π, är f′=1−cos x. f′(0)=0 men f′ är positiv på båda sidor om 0. Grafen fortsätter växa; terrasspunkt (0,0). f′(0)=1−cos0=0 och f(0)=0. Cos x=1 bara vid 0 i −π<x<π, så teckenföljden är +,0,+. Horisontell tangent utan vändning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17031,7 +17031,7 @@
       "location": "Faktorisera derivatan för att se tecknet",
       "anchor": "exponential",
       "url": "ma4/kapitel-2/derivator-och-grafer/#exponential",
-      "body": "För f=xe^(−2x): produktregeln ger f′=e^(−2x)(1−2x). Den positiva exponentialfaktorn ändrar inte tecken. Plus till minus vid x=1/2 ger största värdet 1/(2e).",
+      "body": "För f=xe^(−2x): produktregeln ger f′=e^(−2x)(1−2x). Den positiva exponentialfaktorn ändrar inte tecken. Plus till minus vid x=1/2 ger största värdet 1/(2e). f′=1·e^(−2x)+x·(−2e^(−2x))=e^(−2x)(1−2x). f′=0 ⇔ 1−2x=0 ⇔ x=1/2. f(1/2)=(1/2)e^(−1)=1/(2e). Växer före och avtar efter, därför globalt maximum.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17061,7 +17061,7 @@
       "location": "Jämför även intervallets ändpunkter",
       "anchor": "slutet-intervall",
       "url": "ma4/kapitel-2/derivator-och-grafer/#slutet-intervall",
-      "body": "För en kontinuerlig funktion på ett slutet intervall: jämför ändpunkter och samtliga inre kandidater där f′=0 eller f′ saknas. För x²−4x+1 på [0,5] jämför f(0)=1, f(2)=−3, f(5)=6.",
+      "body": "För en kontinuerlig funktion på ett slutet intervall: jämför ändpunkter och samtliga inre kandidater där f′=0 eller f′ saknas. För x²−4x+1 på [0,5] jämför f(0)=1, f(2)=−3, f(5)=6. f′=2x−4=0 ⇔ x=2. Jämför f(0)=1, f(2)=4−8+1=−3, f(5)=25−20+1=6. Minsta −3 vid 2, största 6 vid 5.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17087,7 +17087,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/derivator-och-grafer/#bokarbete",
-      "body": "S. 104–108. Samtliga uppgifter och deluppgifter på två hela nivåer: 2303–2309, 2310–2317, 2318–2321.",
+      "body": "S. 104–108. Samtliga uppgifter och deluppgifter på två hela nivåer: 2303–2309, 2310–2317, 2318–2321. Läs vid behov 2301–2302. Vid skiss: definitionsmängd, derivata, nollställen och punkter där derivatan saknas, tecken/karaktär, y-värden, ändpunkter och kontroll. Inget självständigt facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -17111,7 +17111,7 @@
       "location": "Metodstöd · från derivata till skiss",
       "anchor": "metodstod",
       "url": "ma4/kapitel-2/derivator-och-grafer/#metodstod",
-      "body": "Andraderivatatestet: f′(a)=0 och f″(a)=lim(x→a) f′(x)/(x−a). Negativt gränsvärde ger f′ positiv till vänster och negativ till höger; positivt ger motsatt. Om f″=0 behövs teckenanalys. Beräkna y med f; jämför ändpunkter på slutet intervall.",
+      "body": "Andraderivatatestet: f′(a)=0 och f″(a)=lim(x→a) f′(x)/(x−a). Negativt gränsvärde ger f′ positiv till vänster och negativ till höger; positivt ger motsatt. Om f″=0 behövs teckenanalys. Beräkna y med f; jämför ändpunkter på slutet intervall. Eftersom f′(a)=0 blir f″(a)=lim(x→a)[f′(x)−f′(a)]/(x−a)=lim(x→a)f′(x)/(x−a). Om gränsvärdet är negativt är kvoten negativ nära a; x−a<0 ger f′>0 till vänster, x−a>0 ger f′<0 till höger. Vid positivt gränsvärde blir teckenbytet omvänt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17134,7 +17134,7 @@
       "location": "Derivator och tillämpningar",
       "anchor": "start",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#start",
-      "body": "f(t) är storhetens värde, f′(t) dess momentana förändringshastighet med enhet storhet/tid. Vid lägesfunktion s(t) är hastigheten s′(t) och farten |s′(t)|.",
+      "body": "f(t) är storhetens värde, f′(t) dess momentana förändringshastighet med enhet storhet/tid. Vid lägesfunktion s(t) är hastigheten s′(t) och farten |s′(t)|. Positiv riktning bestäms av modellen. Största nivå kräver jämförelse av f, snabbaste ökning av f′, största fart av |s′|.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17163,7 +17163,7 @@
       "location": "Läs av höjden vid en given tid",
       "anchor": "lage",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#lage",
-      "body": "För plattformens höjd s(t)=80−20cos(πt/4) cm: sätt in t=2 i s, s(2)=80 cm. Skilj höjd från hastighet.",
+      "body": "För plattformens höjd s(t)=80−20cos(πt/4) cm: sätt in t=2 i s, s(2)=80 cm. Skilj höjd från hastighet. t mäts i sekunder efter start; positiv riktning uppåt. s(2)=80−20cos(π/2)=80−20·0=80 cm över golvet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17190,7 +17190,7 @@
       "location": "Skilj på hastighet och fart",
       "anchor": "hastighet",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#hastighet",
-      "body": "För samma modell: kedjeregeln ger s′(t)=5πsin(πt/4). Vid t=6 är s′=−5π cm/s; nedåt med farten 5π cm/s.",
+      "body": "För samma modell: kedjeregeln ger s′(t)=5πsin(πt/4). Vid t=6 är s′=−5π cm/s; nedåt med farten 5π cm/s. s′=(−20)(−sin(πt/4))·π/4=5πsin(πt/4). s′(6)=5πsin(3π/2)=−5π cm/s. Riktning nedåt, fart 5π≈15,7 cm/s. Det är största möjliga fart i modellen eftersom |sin|≤1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17221,7 +17221,7 @@
       "location": "Hitta modellens största värde",
       "anchor": "storsta-volym",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#storsta-volym",
-      "body": "Q(t)=30+12t²−2t³, 0≤t≤5. Q′=6t(4−t); jämför Q(0)=30, Q(4)=94, Q(5)=80 liter. Största volym 94 liter efter 4 min.",
+      "body": "Q(t)=30+12t²−2t³, 0≤t≤5. Q′=6t(4−t); jämför Q(0)=30, Q(4)=94, Q(5)=80 liter. Största volym 94 liter efter 4 min. Q′=24t−6t²=6t(4−t). Q′=0 ⇔ t=0 eller 4; 0 är också ändpunkt. Jämför Q(0), Q(4)=30+192−128=94 och Q(5)=30+300−250=80.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17250,7 +17250,7 @@
       "location": "Hitta den snabbaste ökningen",
       "anchor": "snabbaste-okning",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#snabbaste-okning",
-      "body": "För snabbaste ökning maximeras Q′, inte Q. Q″=24−12t=0 ⇒ t=2; Q′(2)=24 liter/min, jämför med ändpunkterna 0 och −30.",
+      "body": "För snabbaste ökning maximeras Q′, inte Q. Q″=24−12t=0 ⇒ t=2; Q′(2)=24 liter/min, jämför med ändpunkterna 0 och −30. Q″=24−12t=0 ⇔ t=2. Q′(2)=48−24=24 l/min; Q′(0)=0, Q′(5)=120−150=−30. Skilj tidpunkten 2 min för snabbaste ökning från 4 min för största volym.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17279,7 +17279,7 @@
       "location": "Bestäm perioden och derivera vattennivån",
       "anchor": "period",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#period",
-      "body": "För H(t)=2+0,6sin((π/6)(t−2)) meter är T=2π/(π/6)=12 timmar och H′=(π/10)cos((π/6)(t−2)) m/h.",
+      "body": "För H(t)=2+0,6sin((π/6)(t−2)) meter är T=2π/(π/6)=12 timmar och H′=(π/10)cos((π/6)(t−2)) m/h. T=2π/k=2π/(π/6)=12 h. H′=0,6·π/6·cos((π/6)(t−2))=(π/10)cos((π/6)(t−2)), m/h.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17311,7 +17311,7 @@
       "location": "När stiger nivån som snabbast?",
       "anchor": "vattenmodell",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#vattenmodell",
-      "body": "Maximera H′=(π/10)cos((π/6)(t−2)): cosinus högsta värde 1. Lös (π/6)(t−2)=2πn; på [0,12] fås t=2 h, ökningstakt π/10 m/h.",
+      "body": "Maximera H′=(π/10)cos((π/6)(t−2)): cosinus högsta värde 1. Lös (π/6)(t−2)=2πn; på [0,12] fås t=2 h, ökningstakt π/10 m/h. cos u=1 ⇔ u=2πn. (π/6)(t−2)=2πn ⇒ t=2+12n, n heltal. I intervallet n=0. H′(2)=π/10≈0,314 m/h≈31 cm/h. Vid t=5 är nivån högst (2,6 m), men H′(5)=0. Jämför båda figurerna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17341,7 +17341,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/derivator-och-tillampningar/#bokarbete",
-      "body": "S. 109–112. Samtliga uppgifter och deluppgifter på två hela nivåer: 2324–2328, 2329–2332, 2333–2334.",
+      "body": "S. 109–112. Samtliga uppgifter och deluppgifter på två hela nivåer: 2324–2328, 2329–2332, 2333–2334. Skriv storhet och enhet. Generell optimeringsmetod från självständigt försök: uttryck målfunktionen med en variabel, bestäm tillåtna gränser, lös derivata=0 och jämför kandidater samt gränsbeteende. Inget uppgiftsfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18072,7 +18072,7 @@
       "location": "Olika typer av grafer och dominerande term",
       "anchor": "start",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#start",
-      "body": "Definitionsmängd är tillåtna x-värden, värdemängd de y-värden som faktiskt antas.",
+      "body": "Definitionsmängd är tillåtna x-värden, värdemängd de y-värden som faktiskt antas. Grafen består av (x,f(x)); definitionsmängd läses längs x-axeln och värdemängd längs y-axeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18098,7 +18098,7 @@
       "location": "Känn igen polynomets ändar",
       "anchor": "polynom",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#polynom",
-      "body": "Polynom är definierade för alla reella x. Högsta gradens term styr ändarna: jämn grad samma håll, udda grad motsatta håll; koefficientens tecken avgör riktning.",
+      "body": "Polynom är definierade för alla reella x. Högsta gradens term styr ändarna: jämn grad samma håll, udda grad motsatta håll; koefficientens tecken avgör riktning. Källans jämförelse y=x, −x², x³ och −x⁴: jämn grad med negativ ledande koefficient ger båda ändarna nedåt; udda grad ger motsatta håll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18129,7 +18129,7 @@
       "location": "Läs av definitionsmängd och värdemängd",
       "anchor": "graftyper",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#graftyper",
-      "body": "√x: x≥0, y≥0, kontinuerlig för x≥0 och deriverbar för x>0. ln x: x>0, y alla reella. Stegfunktionens fyllda punkt ingår, öppen punkt ingår inte; språng är inte kontinuerligt.",
+      "body": "√x: x≥0, y≥0, kontinuerlig för x≥0 och deriverbar för x>0. ln x: x>0, y alla reella. Stegfunktionens fyllda punkt ingår, öppen punkt ingår inte; språng är inte kontinuerligt. Stegfunktionen i källan är 0 för x<0 och 2 för x≥0: definitionsmängd alla reella tal, värdemängd {0,2}, f(0)=2. Öppen punkt ingår inte; fylld punkt ingår. Språng vid 0 innebär varken kontinuitet eller deriverbarhet där.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18161,7 +18161,7 @@
       "location": "Vad förändras när nämnaren kvadreras?",
       "anchor": "reciproka",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#reciproka",
-      "body": "1/x och 1/x² är definierade och deriverbara för x≠0. Värdemängden för 1/x är y≠0; för 1/x² är y>0.",
+      "body": "1/x och 1/x² är definierade och deriverbara för x≠0. Värdemängden för 1/x är y≠0; för 1/x² är y>0. På negativa x är 1/x negativ men 1/x² positiv. Kvadrering av nämnaren ändrar därför grafens vänstra gren; x=0 är uteslutet i båda fallen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18190,7 +18190,7 @@
       "location": "Jämför termernas absolutbelopp",
       "anchor": "dominerande-term",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#dominerande-term",
-      "body": "Jämför termernas absolutbelopp. I polynom dominerar lägsta icke-noll termgrad tillräckligt nära noll och högsta termgrad för stora |x|. Använd därefter termens tecken.",
+      "body": "Jämför termernas absolutbelopp. I polynom dominerar lägsta icke-noll termgrad tillräckligt nära noll och högsta termgrad för stora |x|. Använd därefter termens tecken. För stora negativa x är x³ negativ och för stora positiva x positiv. Nära noll dominerar −12x, så kurvan lutar nedåt där. Skilj storlek (absolutbelopp) från tecken.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18218,7 +18218,7 @@
       "location": "Vilken term dominerar här?",
       "anchor": "jamfor",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#jamfor",
-      "body": "För f=x³−12x styr den linjära termen nära noll (vid |x|=0,5: 6>0,125); vid |x|=5 dominerar kubiktermen (125>60).",
+      "body": "För f=x³−12x styr den linjära termen nära noll (vid |x|=0,5: 6>0,125); vid |x|=5 dominerar kubiktermen (125>60). Vid x=0,5: x³=0,125, −12x=−6 och f=−5,875. Vid |x|=5 är absolutbeloppen 125 och 60. Förutsäg innan reglage ändras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18251,7 +18251,7 @@
       "location": "Avgör extrempunktens karaktär med andraderivatan",
       "anchor": "extrempunkter",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#extrempunkter",
-      "body": "För f=x³−12x: f′=3x²−12=0 ger x=±2; f″=6x ger lokalt max vid −2 och lokalt min vid 2. Sätt in i f för y-värdena 16 respektive −16.",
+      "body": "För f=x³−12x: f′=3x²−12=0 ger x=±2; f″=6x ger lokalt max vid −2 och lokalt min vid 2. Sätt in i f för y-värdena 16 respektive −16. f′=0 ⇔ 3x²=12 ⇔ x²=4 ⇔ x=±2. f″(−2)=−12<0, f″(2)=12>0. f(−2)=16, f(2)=−16. Lokala extrempunkter; grafen växer på de yttre intervallen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18286,7 +18286,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#bokarbete",
-      "body": "S. 120–124. Samtliga uppgifter och deluppgifter på båda nivåerna: 2403–2409 och 2410–2414.",
+      "body": "S. 120–124. Samtliga uppgifter och deluppgifter på båda nivåerna: 2403–2409 och 2410–2414. Just detta avsnitt har två nivåer; gör båda helt. För rationell graf: jämför termer nära uteslutna punkter och långt från noll, skissa separata grenar utan facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18314,7 +18314,7 @@
       "location": "Fördjupning · när väger termerna lika tungt?",
       "anchor": "lika-belopp",
       "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/#lika-belopp",
-      "body": "Jämför |x³|=|−12x|. Vid x=0 båda noll; annars förkorta med |x| så x²=12 och x=±√12. Linjära termen dominerar för 0<|x|<√12, kubiktermen för |x|>√12.",
+      "body": "Jämför |x³|=|−12x|. Vid x=0 båda noll; annars förkorta med |x| så x²=12 och x=±√12. Linjära termen dominerar för 0<|x|<√12, kubiktermen för |x|>√12. |x³|=|−12x| ⇔ |x|³=12|x|. Kontrollera x=0 separat. För x≠0, dividera med |x| ⇒ x²=12 ⇒ x=±√12. Jämför intervallen med absolutbelopp.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18576,7 +18576,7 @@
       "location": "Skissa grafer med hjälp av derivata och asymptoter",
       "anchor": "start",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#start",
-      "body": "Metod: bestäm definitionsmängd, markera asymptoter, sök stationära punkter, avgör karaktär och beräkna y-värden, ta stödpunkter och skissa grenarna. Teckentabell när f″ inte avgör.",
+      "body": "Metod: bestäm definitionsmängd, markera asymptoter, sök stationära punkter, avgör karaktär och beräkna y-värden, ta stödpunkter och skissa grenarna. Teckentabell när f″ inte avgör. Ramen ritas före kurvan: definitionsmängd och asymptoter, stationära punkter inklusive möjliga terrasspunkter, karaktär och y-värden, tecken och stödpunkter, därefter separata grenar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18603,7 +18603,7 @@
       "location": "Bestäm definitionsmängden och markera asymptoterna",
       "anchor": "asymptotlinjer",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#asymptotlinjer",
-      "body": "För f=x+9/x gäller x≠0. Resttermen 9/x går mot 0 för |x|→∞; nära x=0 är den obegränsad. Asymptoter x=0 och y=x.",
+      "body": "För f=x+9/x gäller x≠0. Resttermen 9/x går mot 0 för |x|→∞; nära x=0 är den obegränsad. Asymptoter x=0 och y=x. lim(x→±∞)(f(x)−x)=lim 9/x=0. Vid x=0 är funktionen inte definierad och 9/x obegränsad. Rita linjerna före punkterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18636,7 +18636,7 @@
       "location": "Derivera två gånger före insättning",
       "anchor": "derivera",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#derivera",
-      "body": "Skriv f=x+9x^(−1); f′=1−9/x², f″=18/x³. Derivera före insättning.",
+      "body": "Skriv f=x+9x^(−1); f′=1−9/x², f″=18/x³. Derivera före insättning. f=x+9x^(−1) ⇒ f′=1+9(−1)x^(−2)=1−9/x² ⇒ f″=0+(−9)(−2)x^(−3)=18/x³.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18670,7 +18670,7 @@
       "location": "Hitta x-värdena och avgör punktens karaktär",
       "anchor": "karaktar",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#karaktar",
-      "body": "Lös 1−9/x²=0 ⇒ x=±3. f″(−3)=−2/3 ger lokalt max (−3,−6); f″(3)=2/3 ger lokalt min (3,6).",
+      "body": "Lös 1−9/x²=0 ⇒ x=±3. f″(−3)=−2/3 ger lokalt max (−3,−6); f″(3)=2/3 ger lokalt min (3,6). f′=0 ⇔ 9/x²=1 ⇔ x²=9 ⇔ x=±3. f″(−3)=18/(−3)³=−2/3, f(−3)=−3+9/(−3)=−6. f″(3)=18/3³=2/3, f(3)=3+9/3=6.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18709,7 +18709,7 @@
       "location": "Använd f′ för att se vart grenarna går",
       "anchor": "teckentabell",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#teckentabell",
-      "body": "För f′=1−9/x²: positiv utanför [−3,3], negativ mellan −3 och 0 samt 0 och 3. Dela vid den uteslutna punkten x=0; rita grenarna var för sig.",
+      "body": "För f′=1−9/x²: positiv utanför [−3,3], negativ mellan −3 och 0 samt 0 och 3. Dela vid den uteslutna punkten x=0; rita grenarna var för sig. Jämför 9/x² med 1. För x<−3 och x>3 är f′ positiv; för −3<x<0 och 0<x<3 är f′ negativ. Vid x=0 finns ingen punkt. Tabellens separata grenar får inte förbindas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18739,7 +18739,7 @@
       "location": "Sätt ut stödpunkter och skissa grenarna",
       "anchor": "skiss-i-steg",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#skiss-i-steg",
-      "body": "Sätt först ut asymptoter, sedan extrempunkter och stödpunkter, slutligen kurvan. För f=x+9/x används bland annat (−6,−7,5), (−1,−10), (1,10), (6,7,5). Lokalt max är inte största värdet.",
+      "body": "Sätt först ut asymptoter, sedan extrempunkter och stödpunkter, slutligen kurvan. För f=x+9/x används bland annat (−6,−7,5), (−1,−10), (1,10), (6,7,5). Lokalt max är inte största värdet. Reglerad skissordning: steg 1 asymptoter, steg 2 extrem- och stödpunkter, steg 3 kurva. f(−6)=−7,5, f(−1)=−10, f(1)=10, f(6)=7,5. Lokalt max (−3;−6), men inget största värde eftersom f kan växa obegränsat på höger gren.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18768,7 +18768,7 @@
       "location": "En skiss utan extrempunkter",
       "anchor": "utan-extrem",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#utan-extrem",
-      "body": "För h=1+3/(x+1), x≠−1: h′=−3/(x+1)²<0 på båda grenarna. Ingen stationär punkt; asymptoter x=−1, y=1. Stödpunkter (−2,−2) och (2,2).",
+      "body": "För h=1+3/(x+1), x≠−1: h′=−3/(x+1)²<0 på båda grenarna. Ingen stationär punkt; asymptoter x=−1, y=1. Stödpunkter (−2,−2) och (2,2). h′=−3/(x+1)² är strikt negativ för x≠−1. Ingen lösning till h′=0. Asymptoter x=−1 och y=1; h(−2)=−2, h(2)=2. Båda grenarna avtar var för sig.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18800,7 +18800,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/#bokarbete",
-      "body": "S. 130–133. Samtliga uppgifter och deluppgifter på två hela nivåer: 2435–2440, 2441–2445, 2446–2448.",
+      "body": "S. 130–133. Samtliga uppgifter och deluppgifter på två hela nivåer: 2435–2440, 2441–2445, 2446–2448. Visa beräkningar före digital kontroll. Kontrollera att skissens grenar följer tecknen och inte går genom uteslutna x-värden. Inget självständigt facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18819,7 +18819,7 @@
       "location": "Tillämpningar med kedjeregeln",
       "anchor": "start",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#start",
-      "body": "Om y=f(x(t)) gäller dy/dt=(dy/dx)(dx/dt)=f′(x(t))x′(t). Identifiera beroendet och ange enhet per tidsenhet.",
+      "body": "Om y=f(x(t)) gäller dy/dt=(dy/dx)(dx/dt)=f′(x(t))x′(t). Identifiera beroendet och ange enhet per tidsenhet. Rita beroendekedjan t→x→y; dy/dx mäter förändring per x-enhet, dx/dt per tidsenhet, produkten dy/dt per tidsenhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18848,7 +18848,7 @@
       "location": "Från sidans ändring till areans ändring",
       "anchor": "kvadrat",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#kvadrat",
-      "body": "A=x², dA/dx=2x. Vid x=9 cm och dx/dt=1,2 cm/min blir dA/dt=2·9·1,2=21,6 cm²/min.",
+      "body": "A=x², dA/dx=2x. Vid x=9 cm och dx/dt=1,2 cm/min blir dA/dt=2·9·1,2=21,6 cm²/min. dA/dt=(dA/dx)(dx/dt)=2x·dx/dt=2·9·1,2. Enhetskontroll (cm²/cm)·(cm/min)=cm²/min.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18877,7 +18877,7 @@
       "location": "Lös ut sidans förändringshastighet",
       "anchor": "los-ut",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#los-ut",
-      "body": "När dA/dx≠0 kan dx/dt=(dA/dt)/(dA/dx). Vid x=9 cm och dA/dt=7,2 cm²/min blir dx/dt=7,2/18=0,4 cm/min.",
+      "body": "När dA/dx≠0 kan dx/dt=(dA/dt)/(dA/dx). Vid x=9 cm och dA/dt=7,2 cm²/min blir dx/dt=7,2/18=0,4 cm/min. dA/dx=2·9=18 cm²/cm. dx/dt=7,2/18=0,4 cm/min. Kontroll: 18·0,4=7,2 cm²/min.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18908,7 +18908,7 @@
       "location": "Förändra radien och jämför areaändringen",
       "anchor": "cirkel",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#cirkel",
-      "body": "A=πr², dA/dt=2πr dr/dt. Vid konstant radiell hastighet dubblas areaändringen om radien dubblas; arean fyrdubblas.",
+      "body": "A=πr², dA/dt=2πr dr/dt. Vid konstant radiell hastighet dubblas areaändringen om radien dubblas; arean fyrdubblas. Färgfläckens radie ökar med 0,20 m/s. Vid r=1 blir dA/dt=2π·1·0,20≈1,257 m²/s. Förutsäg vid r=2 före reglageändring. Jämför areaändringens proportionalitet med själva areans kvadratberoende.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18938,7 +18938,7 @@
       "location": "Anpassa enheterna innan du sätter in",
       "anchor": "krympande-klot",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#krympande-klot",
-      "body": "V=4πr³/3, dV/dr=4πr². Vid r=3 dm och dr/dt=−4 mm/h=−0,04 dm/h blir dV/dt=−1,44π≈−4,52 dm³/h. Anpassa enheterna före insättning.",
+      "body": "V=4πr³/3, dV/dr=4πr². Vid r=3 dm och dr/dt=−4 mm/h=−0,04 dm/h blir dV/dt=−1,44π≈−4,52 dm³/h. Anpassa enheterna före insättning. Anpassa först mm till dm: dr/dt=−0,04 dm/h. dV/dt=4π·3²·(−0,04)=−1,44π≈−4,52 dm³/h. Minustecknet visar minskning just då.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18967,7 +18967,7 @@
       "location": "Lös ut radiehastigheten",
       "anchor": "radie-fran-volym",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#radie-fran-volym",
-      "body": "För sfär: dr/dt=(dV/dt)/(4πr²), r>0. Vid r=5 cm och dV/dt=20 cm³/s blir dr/dt=1/(5π)≈0,064 cm/s.",
+      "body": "För sfär: dr/dt=(dV/dt)/(4πr²), r>0. Vid r=5 cm och dV/dt=20 cm³/s blir dr/dt=1/(5π)≈0,064 cm/s. dV/dr=4πr². Lös dr/dt=(dV/dt)/(dV/dr)=20/(4π·5²)=1/(5π)≈0,064 cm/s.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18999,7 +18999,7 @@
       "location": "Identifiera vilken storhet som hålls fast",
       "anchor": "cylinder",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#cylinder",
-      "body": "Med fast radie r=3 cm och varierande vätskedjup h: V=πr²h, dV/dh=9π. Vid dV/dt=18 cm³/min blir dh/dt=2/π cm/min.",
+      "body": "Med fast radie r=3 cm och varierande vätskedjup h: V=πr²h, dV/dh=9π. Vid dV/dt=18 cm³/min blir dh/dt=2/π cm/min. V(h)=πr²h, r konstant. dV/dh=π·3²=9π. dh/dt=18/(9π)=2/π≈0,64 cm/min. Derivera inte den fasta radien.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19026,7 +19026,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#bokarbete",
-      "body": "S. 113–117. Samtliga uppgifter och deluppgifter på två hela nivåer: 2338–2342, 2343–2347, 2348–2351.",
+      "body": "S. 113–117. Samtliga uppgifter och deluppgifter på två hela nivåer: 2338–2342, 2343–2347, 2348–2351. Ange givet, sökt och samband först. Vid en kon kan likformighet ge r som funktion av h före derivering av volymen; inget facit till elevens försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19051,7 +19051,7 @@
       "location": "Fördjupning · ett ögonblick eller en hel minut?",
       "anchor": "ogonblick",
       "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/#ogonblick",
-      "body": "Kedjeregelns produkt beskriver ett ögonblick. För en krympande kvadrat med konstant negativ dx/dt blir dA/dt=2x dx/dt mindre negativ när x minskar; arean minskar långsammare.",
+      "body": "Kedjeregelns produkt beskriver ett ögonblick. För en krympande kvadrat med konstant negativ dx/dt blir dA/dt=2x dx/dt mindre negativ när x minskar; arean minskar långsammare. Om x minskar med konstant negativ dx/dt är faktorn 2x inte konstant. Produkten 2x·dx/dt ligger närmare noll när x blir mindre; arean minskar långsammare. Ett momentant värde gäller inte automatiskt en hel minut.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
