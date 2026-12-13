@@ -166,6 +166,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: återför båda genomgångskedjorna i befintligt kort 3, behåll första filmanknutna exemplet och källans ordning. Ta inte med elevens självständiga tredje försök eller slutkontroll. Dokumentera teckenvalet generellt.
 - Rättelse: befintligt kort och källkarta kompletterade i `ba892d5f04966763b642388574647d456ebe2ec5`; regressionstest i `49ddce0905719e20a2350fcc2cebc95619449017`. Två undervisningsfall kontrollerade mot både PDF-text och webb. Individuellt försök ej importerat. Full originalfilm-, renderingskontroll och lärarattest återstår.
 
+### JAFLA-MA4-004-007 – Konjugat och absolutbelopp: pilotkort saknar bevis och räkneled
+- Upptäckt: 2026-12-13; källa: efterkontroll av det äldre pilotkortet complex.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/konjugat-och-absolutbelopp/index.html` (blob `0af2571358cab4891655c2212b7cf377b2674a66`), bild 2–4; `math-solutions.js` i samma mapp (blob `39f7608f70e67d2c57e46feada89d0738af57e0a`), k-source-root-answer och k-modans.
+- Belägg: pilotkortet nämner att blandtermerna tar ut varandra men saknar hela beviskedjan, det genomarbetade pq-exemplet och absolutbeloppets räkneled. Villkoret att reella tal är sina egna konjugat samt nollfallet saknas.
+- Föreslagen åtgärd: komplettera befintligt kort med den visade metoden, de exakta mellanleden och versionskontroll för den separata lösningsfilen. Lämna slutkontrollen och självständiga försök utanför.
+- Rättelse och verifiering: återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
