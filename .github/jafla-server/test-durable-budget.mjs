@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import {mkdtempSync,rmSync,chmodSync,readFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {spawn} from "node:child_process";
+import {fileURLToPath} from "node:url";
+import {spawn,spawnSync} from "node:child_process";
 import {provisionBudget,openBudget} from "./durable-budget.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
@@ -130,5 +131,19 @@ try{
  test(b.status().dailyCharged===9,"pipeline accounting survives restart");b.close();
  test(!readFileSync(integration).includes(Buffer.from(req.question)),"no question stored in budget database");
  chmodSync(integration,0o644);throws(()=>openBudget(integration,{clock}),"insecure file permissions rejected");
+
+ const unavailableGate=gateFor({reserve(){throw Error("disk")},finish(){throw Error("disk")},status(){throw Error("disk")}});
+ test(unavailableGate.begin(req,auth).reason==="budget-unavailable","ledger failure prevents dispatch");
+ test(unavailableGate.status().accountingUnavailable&&unavailableGate.status().locked,"accounting outage visible and fail closed");
+ test(unavailableGate.begin(req,auth).reason==="locked","outage lock prevents future dispatch");
+ const ctl=fileURLToPath(new URL("./budgetctl.mjs",import.meta.url));
+ const ctlPath=path("cli");
+ const cli=(...args)=>spawnSync(process.execPath,[ctl,...args],{encoding:"utf8"});
+ test(cli("provision",ctlPath,"100","250","4","8","40","3","2").status===0,"operator CLI provisioning");
+ const shown=cli("show",ctlPath);
+ test(shown.status===0&&JSON.parse(shown.stdout).enabled===false&&JSON.parse(shown.stdout).minuteRequests===3,"operator CLI reads limits and starts disabled");
+ test(cli("enable",ctlPath).status===0&&cli("disable",ctlPath).status===0,"operator CLI enable and disable");
+ test(cli("limits",ctlPath,"80","250","4","8","40","2","1").status===0&&JSON.parse(cli("show",ctlPath).stdout).maxInFlight===1,"operator CLI limits");
+ test(cli("provision",ctlPath,"100","250","4","8","40","3","2").status!==0,"operator CLI cannot reinitialize");
  console.log("PASS",count,"durable budget assertions; no API calls");
 }finally{rmSync(dir,{recursive:true,force:true})}
