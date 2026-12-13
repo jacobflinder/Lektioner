@@ -82,3 +82,12 @@ if(knowledge.integralBackfill){
 }
 
 if(knowledge.fy1Chapter3Backfill){for(const l of knowledge.fy1Chapter3Backfill.lessons){const raw=fs.readFileSync(l.path,"utf8");for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing motion source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped motion card "+id);}}console.log("PASS motion source locations");}
+
+if(knowledge.fy1Chapter4Backfill){for(const l of knowledge.fy1Chapter4Backfill.lessons){const raw=fs.readFileSync(l.path,"utf8");for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing force source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped force card "+id);}}console.log("PASS force source locations");}
+
+if(knowledge.fy1Chapter4Backfill){
+ const expected=current.lessons.filter(l=>l.path.startsWith("fy1/kapitel-4/")).map(l=>l.path);
+ const actual=knowledge.fy1Chapter4Backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html"));
+ assert.deepEqual([...actual].sort(),[...expected].sort(),"Force chapter source map does not match registered lessons");
+ for(const l of knowledge.fy1Chapter4Backfill.lessons)for(const id of l.bookCards||[])assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped force book card "+id);
+}

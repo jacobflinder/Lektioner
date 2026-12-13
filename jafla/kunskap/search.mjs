@@ -7,6 +7,9 @@ export function searchLibrary(catalog,knowledge,query,course="alla",limit=12){
   const title=fold(r.title),tags=fold((r.keywords||[]).join(" ")),body=fold(r.kind==="knowledge"?r.body:"");
   let score=q.reduce((n,t)=>n+(title.includes(t)?5:0)+(tags.includes(t)?4:0)+(body.includes(t)?1:0),0);
   if(score&&r.kind==="knowledge")score+=3;
+  const phrase=fold(query);
+  if(score&&phrase&&title===phrase)score+=30;
+  else if(score&&q.length>1&&title.includes(q.join(" ")))score+=10;
   return {...r,score};
  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,"sv")).slice(0,limit);
 }
