@@ -152,11 +152,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### JAFLA-MA4-004-005 – Andragradsekvationer: ofullständiga räkneled och bevis
 - Upptäckt: 2026-12-13; källa: efterkontroll av Jaflas metodkort mot webblektionen.
-- Status: Öppen (verifierat). Prioritet: P1.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
 - Källfil: `ma4/kapitel-4/andragradsekvationer/index.html` (blob `d87d45589704209ce83eee85671dbb0796f64d2e`), bild 7, 8, 10.
 - Belägg: kort 7 saknar båda exakta omvandlingskedjorna, kvadreringskontrollen och argumentperioden; kort 8 saknar avslutande rotbestämning; kort 10 saknar källans bevis med nollproduktmetoden för antalet rötter samt nollfallet. Bild 5–6 innehåller förberedande stöd och figur till samma frivilliga exempel. Ingen bedömningsuppgift berörs.
 - Föreslagen åtgärd: komplettera befintliga kort och dokumentera bild 5–6 som stöd/figur till kort 7; bevara frivillig status och huvudmetoderna pq och ansats. Ingen ny standardmetod. Originalfilm och faktisk rendering återstår.
-- Rättelse och verifiering: återstår.
+- Rättelse: tre befintliga kort och källkartan kompletterade i `dfc05f2b765e8c85d87204ec2fca1ef51f3d154d`; regressionstest i `f17c5dc94df4e86db0113ecea41d65b4a0026127`. Källans räknesteg och nollproduktbevis kontrollerade; CI, original- och visuell granskning samt lärarattest återstår.
 
 ## Stängda fynd
 
