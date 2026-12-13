@@ -971,3 +971,23 @@ Inga av ovanstående fynd är stängda.
 - Belägg: Sista talfaktorn 9,82 sätts med enheten N i källans MathML-byggare, trots att g anges som m/s². Om N avser hela numeriska produkten efter insättning av SI-tal är resultatets enhet riktig, men grupperingen kan läsas som att g har enheten N. Detta är inte ett verifierat fysikaliskt räknefel.
 - Föreslagen åtgärd: Kontrollera original och renderad kedja; gör tydlig skillnad mellan varje faktors enhet och den sammanlagda enheten. Bevara metod och tal. Inga bokuppgiftsvärden eller facit kopierade till loggen eller kunskapskort. Ingen elevlektion ändrad.
 
+
+
+### JAFLA-FY2-001-001 – Cirkelrörelse: härledningar saknades i pilotkortet
+- Upptäckt: 2026-12-13; källjämförelse för Jaflas fördjupningsrunda.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy2/kapitel-1/cirkular-centralrorelse/index.html` (blob `bed66df43c2bba15229fe8cdd94b5bbea97e0552`), bilder 1–5.
+- Belägg: kortet circle beskrev riktningarna men inte sambanden ur ett varv, likformighetshärledningen av centripetalaccelerationen, Newton II radiellt, satellitkopplingen eller de fyra kraftbilderna. Detta hindrar metodtrogen förklaring.
+- Rättelse: befintligt kort och källkarta kompletterade med dessa led och källans exakta MathML, utan Socrative-, bokfacit eller individuell utcheckning. Commit `bb7d0cbe5d2dee1160f7a6d8a733e8f895c15a35`, regression `aae286e01b5297f60562f3c84d37fbbb67f67743`. Original- och renderingskontroll, CI och lärarattest återstår.
+
+### JAFLA-FY2-001-002 – Fortsatt cirkelrörelse: genomarbetade exempel ofullständiga
+- Upptäckt: 2026-12-13. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html` (blob `dc755696a5e8b6fa12d823517799e7dfaf8f7fbd`), bilder 1–2 och 4–8.
+- Belägg: korten utelämnade Nisses båda fullständiga kraftberäkningar, klossens båda beräkningskedjor och broexemplets normalkraft; källkartan saknade två av dessa undervisningsbilder.
+- Rättelse: fyra befintliga kort och källkartan kompletterade med figurriktningar, metodordning, fullständiga exempel och originalets MathML. Socrative inklusive snörkraftens numeriska facit och individuell kontroll utelämnade. Samma kunskaps- och testcommit som JAFLA-FY2-001-001. Original- och renderingskontroll, CI och lärarattest återstår.
+
+### JAFLA-FY2-002-001 – Grundton och klang: modellens villkor och elevaktivitet
+- Upptäckt: 2026-12-13. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Källfil: `fy2/kapitel-2/grundton-overtoner-klang/index.html` (blob `bdc1711cd72c3676b2775a4a772f6f26d99c4f60`).
+- Belägg: de två befintliga korten återgav huvudbegreppen men saknade bland annat skillnaden mellan strängarnas slow motion och ljudets frekvens samt kontrollernas betydelse.
+- Rättelse: båda korten kompletterade med modellvillkor, elevens förutsägelse och jämförelser. Samma kunskaps- och testcommit som JAFLA-FY2-001-001. Ingen ordinarie elevlektion ändrad; faktisk ljud-/renderingskontroll, original och lärarattest återstår.
