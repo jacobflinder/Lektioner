@@ -1,7 +1,7 @@
 # Jafla – lokal AI på M3 Max 48 GB
 2026-12-13 · syntetisk lärarpilot, inte elevtjänst.
 
-Mål: utvärdera gratis lokal inferens innan hyrd server eller betalt AI-API. Datorns 4G/WiFi påverkar eventuell fjärråtkomst, inte beräkning på datorn. Inga nätverkstunnlar eller publik server behövs för detta test. Skolans IT-policy gäller även lokal installation.
+Mål: utvärdera gratis lokal inferens innan hyrd server eller betalt AI-API. Datorns 4G/WiFi påverkar eventuell fjärråtkomst, inte beräkning på datorn. Inga nätverkstunnlar eller publik server behövs för detta test. Datorn är privatägd; privat syntetisk testning är skild från skolans godkännande av elevåtkomst och personuppgiftsbehandling.
 
 ## Arkitektur
 Jafla använder samma pedagogiska instruktion och servergrind som tidigare. Ny adapter local-provider.mjs anropar endast 127.0.0.1 på ett operatörsvalt portnummer, fast sökväg /v1/chat/completions, ingen omdirigering, inga verktyg eller molnreserv. Modellnamn och eventuell lokal API-nyckel anges av operatör, aldrig av eleven. Output måste vara strikt JSON, med verifierad användningsstatistik och förväntat avslut. Modellens egna påståenden är inte godkännanden. Faktiska token räknas som lokala resursenheter, inte kronor. Max 768 genererade tokens per fråga i benchmarken; detta är ett testval, inte pedagogiskt slutbeslut.
@@ -28,3 +28,6 @@ Rapport: tekniskt accepterade svar, fel, kötid, svarstid, p50/p95, total genere
 - SymPy-kontrollens koppling till elevens faktiska svar är fortfarande en blockerare; denna benchmark använder därför inte verifieraren.
 - Verklig server måste kräva beständig resursledger, timeout, autentisering, resursisolering och köbegränsning. Benchmarkens minnesledger är enbart för lokal testprocess. Administration, säker fjärråtkomst (4G/CGNAT), TLS, åtkomstkontroll, dataskydd och godkänd lärarpilot återstår.
 - Ingen publicering, API-avgift eller serverhyra för denna kodtestfas. Verklig hårdvarubelastning, energikostnad och licensvillkor för vald modell måste bedömas separat.
+
+## Uppdatering efter verkliga modelltester 2026-12-13
+Se [Jacobs rapporterade M3-testresultat](M3-TESTRESULTAT-20261213.md). oMLX 0.8.5 och mlx-community/Qwen3.6-35B-A3B-4bit fungerar på den privata M3 Max-datorn. Uppmätt svarstid 3,66 s i testet med uttrycklig metodstyrning och Reasoning Off, men frågeformuleringen ändrades också. Ingen isolerad effekt eller helklasskapacitet är fastställd. Prioritera källbunden metodstyrning och separat metodtrohetsgrind. Reasoning Off är en testkandidat; verifiera API-inställning och jämför kontrollerat innan ändring. Ingen pedagogisk kravlättnad och ingen elevåtkomst. Serveradapterns integration med verklig oMLX återstår. Inga nya installationsuppgifter till Jacob nu.
