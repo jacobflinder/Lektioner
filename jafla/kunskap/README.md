@@ -168,3 +168,28 @@ Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska n
 - Bevarat källans metoder, tecken, fullständiga exempel, enhetskontroller, sekant/tangent, jämförelse mellan mätmetoder, area och härledningen av sambandet utan tid. Ett äldre kort innehöll den enskilda grafskissens tabellfacit: ersatt med allmän vägledning. Inga numrerade bokfacit, Socrative-frågor eller individuella kontrollsvar importerade. Ordinarie elevlektioner och approvals oförändrade.
 - Kunskapsändring `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`, regression `b013b9a38675146971ca62f6ff8b71a3ade08515`, fellogg JAFLA-FY1-003-001–006 `3cf8ea76d8760500961afcb7aaccdb81c1e78d5c`. Senaste CI måste kontrolleras. Original-PDF/filmer, bok, faktisk rendering och ämnesattest ej nyverifierade.
 - Fördjupningsrunda mot webbkällor: Ma4 49/49, Fy1 10/59, övriga kurser ännu inte dokumenterade i denna runda; totalt 59/218 = 27,1 %. Adresstäckning alltjämt 218/218 och 1132 kort. Detta är inte elevlanseringsgrad. Nästa: Fy1 kapitel 4, kraft, i kursordning. Fortsätt i samma PR, läs aktuell head och felloggen före skrivning.
+
+
+### Fy1 – fördjupningsrunda mot samtliga registrerade webblektioner genomförd (2026-12-13)
+
+| Kapitel | Webblektioner i rundan | Befintliga kort | Fördjupade kort |
+| --- | ---: | ---: | ---: |
+| 2. Fysikens grunder | 4/4 | 17 | 14 |
+| 3. Rörelse | 6/6 | 28 | 23 |
+| 4. Kraft | 13/13 | 55 | 43 |
+| 5. Energi och rörelsemängd | 12/12 | 62 | 52 |
+| 6. Tryck och gaser | 4/4 | 20 | 16 |
+| 7. Värme | 5/5 | 24 | 20 |
+| 8. Ellära | 6/6 | 41 | 35 |
+| 9. Partikel- och kärnfysik | 9/9 | 64 | 55 |
+| **Totalt** | **59/59** | **311** | **258** |
+
+- Samtliga kartlagda lektioners huvudsakliga versionsbundna JS-/HTML-källor genomgångna; kapitel 9 även de tre kompletteringsfiler som har separata metodkort. 53 övriga kort behåller befintligt innehåll (främst bokhänvisningar). 221 kort fördjupade i kapitel 4–9 i denna omgång. Ingen ny parallell gren eller ändrad elevlektion.
+- Kapitel 4: kraftfigurer, systemgräns, riktningar, Newtons lagar, friktion, moment, fjäder och gravitation, laborationernas förutsägelse/mätning. Självständigt tvåbilsfacit efter släpp ersatt med ledtråd; motsvarande justeringar för simning och last på flak. Vagnens avrundade källvärde skiljs från oavrundad kontroll. Commit `fe6880151716ba5e485a76f274b54c19ee9ca0c7`.
+- Kapitel 5: kraftens projektion, arbete, energi, effekt, impuls, stötar, grafer, exempel, mätvärden och felkällor. Självständig fartkvot ersatt med metodledtråd. Tidigare dokumenterade enhetsavvikelser i källorna har inte förts vidare som fysikaliskt korrekta räkneled. Commit `e3202f55efce02f0809586b37bc20af4818bf75b`.
+- Kapitel 6–7: fullständig vätsketryckshärledning, hydraulik, lyftkraft, absoluta tryck, gaslagens villkor, värmeöverföring, fasövergångar, kalorimetri, lutningsmetod och rapportstöd. Commit `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`.
+- Kapitel 8: lärarens signerade Coulombkonvention skild från riktade fältkomponenter, laddningsbevarande, ström/spänning, resistorernas beräkningsordning, inre resistans, energikedjor, potentialvandring och nodkontroll. Commit `918babdb7462f3d5ed06050d8ab0560da376fb55`.
+- Kapitel 9: valenskvarkar, spektrum, fotoner, nuklidnotation, massdefekt med full SI-kedja i 9.4 (u → kg → J → eV → MeV), tärningar/PhET, aktivitet, härledning av dämpningslagen, stråldoser, fusion/fission och medicinska principer. Numrerade bokfacit, Socrative och individuella kontroller har inte importerats avsiktligt; generella metoder och egna genomarbetade undervisningsexempel bevaras. Commit `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`.
+- Regression för kapitel 4–9 och exakt katalogmatchning för alla 59 adresser: `da194cee0d3de001937fa294e76607d4e5ed1787`. Fellogg med 49 nya källbundna poster: `56f5f1ad1ec5400bf5a19b26832442c7303cddf2`. CI-resultat verifieras separat på aktuell head.
+- Samlat läge för denna fördjupningsrunda: Fy1 59/59, Ma4 49/49, totalt 108/218 = 49,5 %. Hela biblioteket fortfarande 1132 kort och 218/218 adresser. Detta är inte ett mått på färdig elevprodukt.
+- Kvarstående grindar: originalfilmer/PDF, aktuell lärobok och faktiska renderade/interaktiva tillstånd ej fullständigt nyverifierade. Äldre källavvikelser förblir öppna. Inga lärarattester, AI-anslutningar, elevtester eller elevlansering i denna omgång. Nästa kurs kan tas i samma gemensamma PR #551; läs senaste head och arbetsstatus innan skrivning.
