@@ -36,3 +36,5 @@ jobs:
         run: node .github/jafla-server/test-durable-budget.mjs
       - name: Test offline image sanitation
         run: python -B .github/jafla-server/test-image-sanitize.py
+      - name: Test separate transcription and correction
+        run: node .github/jafla-server/test-transcription-review.mjs
