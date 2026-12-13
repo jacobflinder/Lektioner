@@ -3,11 +3,14 @@
 // An optional trusted durable ledger handles accounting. Without one, this is
 // only an in-memory simulation, NOT a production cost limit.
 export function createPilotGate(config) {
-  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits, budgetLedger=null} = config;
+  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits, budgetLedger=null, requireLesson=false} = config;
   const positive = n => Number.isSafeInteger(n) && n > 0;
   if (!/^[0-9a-f]{40}$/.test(revision) || !Array.isArray(knowledge) || !Array.isArray(verifiedIds) || typeof selectIds !== "function" || ![maxRequests,budgetUnits,reserveUnits].every(positive) || reserveUnits > budgetUnits) throw Error("Invalid trusted pilot configuration");
   if (budgetLedger!==null && (typeof budgetLedger.reserve!=="function" || typeof budgetLedger.finish!=="function" || typeof budgetLedger.status!=="function")) throw Error("Invalid durable ledger");
   const courses = new Set(["Fy1","Fy2","Ma3c","Ma4","Ma5"]);
+  if(typeof requireLesson!=="boolean") throw Error("Invalid lesson policy");
+  const folders={Fy1:"fy1",Fy2:"fy2",Ma3c:"mato1c",Ma4:"ma4",Ma5:"ma5"};
+  const lessonOf=c=>c.url.split("#",1)[0];
   const allowedFields = ["id","course","title","body","url","blob","location","theoremMath","motivation","motivationMath","exercise","hint","workedMath","interpretation","optional","sourceFormulae"];
   const allowed = new Set(verifiedIds), cards = new Map(), seen = new Set();
   for (const c of knowledge) {
@@ -24,19 +27,22 @@ export function createPilotGate(config) {
     // auth must originate from a trusted server adapter; never pass client claims.
     if (auth?.teacher !== true || auth?.syntheticOnly !== true) return deny("teacher-pilot-only");
     if (locked) return deny("locked");
-    if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).sort().join(",") !== "course,question" || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
+    if (!body || typeof body !== "object" || Array.isArray(body) || !["course,question","course,lesson,question"].includes(Object.keys(body).sort().join(",")) || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
     if (!cards.size) return deny("no-approved-sources");
+    const lesson=Object.hasOwn(body,"lesson")?body.lesson:null;
+    if(Object.hasOwn(body,"lesson") && (typeof lesson!=="string" || lesson.length>240 || !new RegExp("^"+folders[body.course]+"/kapitel-[0-9]+/(?:[a-z0-9_-]+/)+$").test(lesson))) return deny("invalid-lesson");
+    if(requireLesson && !lesson) return deny("lesson-required");
     if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
     let selected;
-    try { selected = selectIds(question, course); } catch { return deny("source-search-failed"); }
+    try { selected = selectIds(question, course, lesson); } catch { return deny("source-search-failed"); }
     if (!Array.isArray(selected)) return deny("source-search-failed");
     const evidence = [];
     let chars = 0;
     for (const id of [...new Set(selected)].slice(0,30)) {
       if (!cards.has(id)) continue;
       const encoded = cards.get(id), card = JSON.parse(encoded);
-      if (card.course !== course || encoded.length > 24000 || chars + encoded.length > 48000) continue;
+      if (card.course !== course || (lesson && lessonOf(card)!==lesson) || encoded.length > 24000 || chars + encoded.length > 48000) continue;
       evidence.push(card); chars += encoded.length;
       if (evidence.length === 4) break;
     }
@@ -49,7 +55,7 @@ export function createPilotGate(config) {
     }else{remaining -= reserveUnits; accepted++; pending++;}
     let closed = false;
     return {
-      ok:true, revision, course, question, evidence, reservationUnits:reserveUnits,
+      ok:true, revision, course, question, ...(lesson?{lesson}:{}), evidence, reservationUnits:reserveUnits,
       finish(actualUnits) {
         if (closed) throw Error("Reservation already closed");
         closed = true;

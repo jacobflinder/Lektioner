@@ -29,9 +29,9 @@ export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, r
   const approvedKnowledge = {cards:data.cards.filter(c=>allowed.has(c.id))};
   // Search only approved cards; metadata/other lesson text cannot become evidence.
   const emptyCatalog = {lessons:[],planning:[]};
-  const selectIds = (question,course) => searchLibrary(emptyCatalog,approvedKnowledge,question,course,20).map(c=>c.id);
+  const selectIds = (question,course,lesson) => searchLibrary(emptyCatalog,{cards:approvedKnowledge.cards.filter(c=>c.course===course&&c.url.split("#",1)[0]===lesson)},question,course,20).map(c=>c.id);
   return createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:result.approvedCardIds,
-    selectIds,maxRequests,budgetUnits,reserveUnits,budgetLedger});
+    selectIds,maxRequests,budgetUnits,reserveUnits,budgetLedger,requireLesson:true});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

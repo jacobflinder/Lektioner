@@ -132,6 +132,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: same-origin referrer-policy endast i livepanel, oförändrade exakta Origin- och CSRF-grindar; browserregression verifierar verklig POST 303 och navigering tillbaka till vald period. Kodcommit 384a286c5707513458d94c48a2f3d52a5ebf83ee och testcommit d6b1b5526a84fd89f6620d4de731df84cbb67ddd. Verifiera i Chromium och WebKit på mobil/dator.
 - Ingen elevdata eller publicering.
 
+### JAFLA-TECH-005 – Lektionsavgränsning saknas i metodhämtningen
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1 inför elevpilot.
+- Status: Rättelse implementerad, CI och verklig modellkontroll återstår.
+- Belägg: pilot-gate.mjs tog enbart course och question, och verified-library.mjs rangordnade hela kursens godkända kort. En metod från en annan lektion kan därför följa med, även om kursen är rätt (jfr dokumenterad konflikt om elektronens handregel i Fy2).
+- Åtgärd: exakt lektionsadress krävs i versionsverifierat biblioteksläge; dubbel filtrering före rangordning och före reservation, ingen fallback, separat lektions- och elevdata i HTTP-anropet. Systeminstruktion kräver tillämplig källmetod och avstående vid otillräckligt eller motstridigt metodunderlag. Syntetiskt HTTP-test täcker faktisk transport, fel kurs/lektion/ankare och ogodkända kort. Ingen attestation eller elevåtkomst. Semantisk metodgranskning, stöd för godkända förkunskapsrelationer och originalgranskning kvarstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
