@@ -214,6 +214,34 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: fördjupa befintliga fyra pilotkort med visade samband, exakta värden och generella pedagogiska ledtrådar. Inga svar på de individuella träningsuppgifterna importeras. Repetitionsstöd, inte nytt obligatoriskt stoff.
 - Rättelse: fyra befintliga pilotkort kompletterade i `c85ef873e736f7818f021296817c5b8737810239`; regressionstest i `5f61c1b62fae74cea9afe16acf9c24d01dba621f`. Inga ordinarie elevlektioner ändrade. Källornas trianglar och exakta värden kontrollerade; fullständig original- och visuell kontroll samt lärarattest återstår.
 
+### JAFLA-MA4-004-013 – De Moivre: räkneled och geometriska förklaringar i Jaflas bibliotek
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/de-moivre/index.html` (blob `214b937e3a7775158f4312ad2e4d1c804c727048`), bild 2–4, 6, 8 samt den filmanknutna metodjämförelsen på bild 5.
+- Belägg: Befintliga kort har rätt huvudsamband men förkortar de exakta omvandlingskedjorna, saknar figurens exempel med belopp under 1 samt filmens jämförelse mellan två kvadreringar och de Moivre.
+- Åtgärd: fördjupa Jaflas kort med källans räkneled, skilj huvudmetod från uttryckligt källbelagd metodjämförelse, bevara fördjupningens status. Ingen individuell utcheckning.
+
+### JAFLA-MA4-004-014 – Potensekvationer: fullständiga argumentled och polära rötter
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/ekvationen-zn-a/index.html` (blob `df5b3eac377c04d47f3aed9b696a4aa00c5a797d`), bild 3–6 och den stegvisa femtegradstillämpningen på bild 7.
+- Belägg: Argumentkedjorna och de exakta trigonometriska insättningarna är förkortade. Den allmänna metoden behöver också stöd för svar som ska stanna i polär form. Kortens antal rötter är korrekt, men n=1 måste inte beskrivas som flera närliggande riktningar.
+- Åtgärd: bevara alla undervisningsled i befintliga kort; återge den stegvisa femtegradstillämpningen som stödd tillämpning, utan den separata självständiga andragradsuppgiften eller slutkontrollen.
+
+### JAFLA-MA4-004-015 – Polär multiplikation och division: skala och rotation
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/polar-multiplikation-division/index.html` (blob `4110061e551c363b076328722b1040a24e72a091`), bild 2–4 inklusive skriptet för figurens återkoppling.
+- Belägg: Figurkortet saknar den fulla numeriska jämförelsen av skalning/rotation och negativt argument. Huvudkortens beräkningar kan kompletteras med polär insättning och kontroll.
+- Åtgärd: fördjupa tre befintliga kort, bevara algebraiskt bevis och villkor. Ingen import av individuella kontrollfacit.
+
+### JAFLA-MA4-004-016 – Polynomdivision: liggande stolens stoppvillkor och kontroll
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/polynomdivision/index.html` (blob `b2c9ce0261e0486cf274264fd4b3e0c4fa482630`), bild 2–5, 7–8 och lärarens vägledningsprompter; `math-polish.js` (blob `da83cb420020510e5469e571956ab09b6d239b7a`).
+- Belägg: Huvudexemplet saknar uttryckligt yttre minus med parenteser, koefficientvis kontroll samt kontrasten mellan en för hög restgrad och tillåten konstant rest. Den pedagogiska responsen vid fel kvotterm, teckenfel och saknad gradkolumn saknas.
+- Åtgärd: fördjupa befintliga kort med lärarens faktiska uppställningsmetod och vägledning. Versionsbind den kompletterande lösningsfilen. Inga facit till självständiga övningar eller utcheckning.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
