@@ -744,3 +744,74 @@ near(1500*9.82-1875,12855);
 near(4*Math.PI**2*.6*.2*.5**2,1.184352528130723);
 near(1.5/(4*Math.PI**2*.6*.5**2),0.25330295910584444);
 console.log("PASS Fy2 chapters 1–2 derivations, numerical examples and assessment boundaries");
+
+
+// Fy2 complete deepening round: exact lesson coverage, physical reasoning, original teaching examples and assessment boundaries.
+const fy2DeepCards=k.cards.filter(c=>c.course==="Fy2");
+const fy2DeepMaps=[...k.fy2Backfill.deepeningChapter12.lessons,...k.fy2Backfill.deepeningChapter345.lessons];
+assert.equal(fy2DeepCards.length,98);
+assert.equal(fy2DeepMaps.length,28);
+const fy2DeepDirs=fy2DeepMaps.map(l=>l.path.slice(0,l.path.lastIndexOf("/")+1));
+assert.equal(new Set(fy2DeepDirs).size,28);
+assert.deepEqual(fy2DeepDirs.sort(),cat.lessons.filter(c=>c.course==="Fy2").map(l=>l.path.slice(0,l.path.lastIndexOf("/")+1)).sort());
+assert.equal(k.fy2Backfill.deepeningChapter345.lessons.reduce((n,l)=>n+l.changedCardIds.length,0),73);
+assert.deepEqual(grounding(fy2DeepCards,k,[]),[]);
+for(const [id,needle] of [
+ ["fy2-eenergy","Positiv rot för fart"],
+ ["fy2-edeflect","(6,25·10⁻⁹)²/2"],
+ ["fy2-eproportion","|q|UL²/(2m_edv₀²)"],
+ ["fy2-flux","symboltätheten"],
+ ["fy2-wire-law","B/B₀=(I/I₀)/(r/r₀)"],
+ ["fy2-coil-model","1,01·10⁻³ T"],
+ ["fy2-lorentz-hand","Vänd inte kraften igen"],
+ ["fy2-lorentz-size","9,6·10⁻¹⁵ N"],
+ ["fy2-radius","Stryk v endast vid v>0"],
+ ["fy2-compass","B_sp>B_h"],
+ ["fy2-motional","ΔA=LvΔt"],
+ ["fy2-faraday","−300·0,033/1,7"],
+ ["fy2-indgraph","−200·3π·10⁻³ cos(πt)"],
+ ["fy2-generator","Û=NBAω"],
+ ["fy2-ac","325 sin(100πt)"],
+ ["fy2-rms","2·medel(sin²)=1"],
+ ["fy2-demo-lenz","bromskraft uppåt"],
+ ["fy2-review-magnetic","huvudlektionens tumme motsatt v"],
+ ["fy2-em-intensity","80 W/50,3 m²"],
+ ["fy2-grating-screen","|kλ/d|≤1"],
+ ["fy2-diffraction-minima","Skilj från gittermaxvillkoret"],
+ ["fy2-hair","k=1 vid första minimum"],
+ ["fy2-cd-depth","FY2-004-002"],
+ ["fy2-cd-length","medelomkrets"],
+ ["fy2-total-reflection","i_g=arcsin(n₂/n₁)"],
+ ["fy2-stefan","(T₂/T₁)⁴"],
+ ["fy2-photoenergy","hf eller hc/λ"],
+ ["fy2-stopping","x-skärningen"],
+ ["fy2-compton","vektorsumman"],
+ ["fy2-pair","sammanlagd viloenergi"],
+ ["fy2-xray-limit","3,76·10⁻¹¹ m"],
+ ["fy2-debroglie","(h/(2p₁))/(h/p₁)"],
+ ["fy2-balmer","3,03·10⁻¹⁹ J"],
+ ["fy2-pauli","inte per skal"],
+ ["fy2-astro-work","egna ord"]
+])assert.ok(findCard(id).body.includes(needle),id+" missing "+needle);
+for(const [id,forbidden] of [
+ ["fy2-lorentz-size","1,28·10⁻¹⁴"],
+ ["fy2-wireforce","0,10 N nedåt"],
+ ["fy2-earth-inverse","36 μT"],
+ ["fy2-indgraph","+ 3 V"],
+ ["fy2-ac","84,9 V"],
+ ["fy2-cd-depth","198 nm"]
+])assert.ok(!findCard(id).body.includes(forbidden),id+" assessment or unverified model value");
+for(const issue of ["FY2-003-001","FY2-004-001","FY2-004-002"])assert.ok(k.fy2Backfill.deepeningChapter345.sourceIssues.includes(issue));
+near(Math.sqrt(2*1.602e-19*250/1.673e-27)/1e5,2.188095188,0.001);
+near(60/.03,2000);
+near((1.602e-19*2000/9.109e-31)*(6.25e-9)**2/2*1000,6.869526,0.002);
+near((4*Math.PI*1e-7*300*.8/.3)*1000,1.005309649,1e-8);
+near((4*Math.PI*1e-7*5*.8/(2*.04))*1e6,62.8318530718,1e-8);
+near(1.6e-19*3e5*.2*1e15,9.6);
+near(.4*.2*3,.24);
+near(-300*.033/1.7,-5.82352941176,1e-8);
+near(Math.sqrt(2)*230,325.269119346,1e-8);
+near(80/(4*Math.PI*4),1.591549431,1e-8);
+near((6.626e-34*2.998e8/(1.602e-19*33000))*1e9,.037577,1e-5);
+near((6.626e-34*2.998e8/(13.6*(1/4-1/9)*1.602e-19))*1e9,656.48,1);
+console.log("PASS Fy2 28 lesson addresses, 98 cards, physical reasoning and protected assessment boundaries");
