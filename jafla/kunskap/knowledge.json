@@ -20757,7 +20757,7 @@
       "location": "Längden upphöjs – vinkeln multipliceras",
       "anchor": "geometry",
       "url": "ma4/kapitel-4/de-moivre/#geometry",
-      "body": "Absolutbeloppet upphöjs och argumentet multipliceras med exponenten. Kontrollera längd och riktning separat.",
+      "body": "Absolutbeloppet upphöjs och argumentet multipliceras med exponenten. Kontrollera längd och riktning separat. I figurens undersökning är argumentet π/4. För exponenterna 2, 3 och 4 blir argumenten π/2, 3π/4 och π; r=1 ger samma längd 1 hela tiden. Vid r=√2 blir längderna 2, 2√2 och 4. Vid r=1/2 blir de 1/4, 1/8 och 1/16. Potensen kan alltså ha mindre belopp än ursprungstalet; för 0<r<1 minskar beloppet när positiva heltalsexponenter ökar. I figuren visar blå pil ursprungstalet, orange pil potensens riktning och cirkeln potensens belopp; förstoringen nära origo har annan skala.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20777,7 +20777,7 @@
       "location": "De Moivres formel",
       "anchor": "formula",
       "url": "ma4/kapitel-4/de-moivre/#formula",
-      "body": "z=r(cos v+i sin v). z²=r²(cos 2v+i sin 2v), z³=r³(cos 3v+i sin 3v) genom multiplikation av längder och addition av argument. Allmänt zⁿ=rⁿ(cos nv+i sin nv) för heltal n med definierade uttryck; z≠0 vid negativa exponenter. Argument för z=0 saknas. För z≠0 gäller formeln för alla heltal n: z⁰=1 och z⁻¹=(cos v−i sin v)/r (cosinus jämn, sinus udda). Inversen har argument −v; upprepad multiplikation av inversen ger negativa heltalspotenser. För z=0 gäller 0ⁿ=0 när n är positivt heltal; 0⁰ och negativa potenser av noll är inte definierade här.",
+      "body": "z=r(cos v+i sin v). z²=r²(cos 2v+i sin 2v), z³=r³(cos 3v+i sin 3v) genom multiplikation av längder och addition av argument. Allmänt zⁿ=rⁿ(cos nv+i sin nv) för heltal n med definierade uttryck; z≠0 vid negativa exponenter. Argument för z=0 saknas. För z≠0 gäller formeln för alla heltal n: z⁰=1 och z⁻¹=(cos v−i sin v)/r (cosinus jämn, sinus udda). Inversen har argument −v; upprepad multiplikation av inversen ger negativa heltalspotenser. För z=0 gäller 0ⁿ=0 när n är positivt heltal; 0⁰ och negativa potenser av noll är inte definierade här. Härledningen för positiva heltal: |z²|=r·r=r² och v₂=v+v=2v; |z³|=r²·r=r³ och v₃=2v+v=3v. Varje ytterligare faktor multiplicerar beloppet med r och adderar v till argumentet. Be eleven skilja på rⁿ och nv: beloppet upphöjs, argumentet multipliceras med exponenten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20800,7 +20800,7 @@
       "location": "Beräkna (−√3 + i)⁵ exakt",
       "anchor": "worked",
       "url": "ma4/kapitel-4/de-moivre/#worked",
-      "body": "(−√3+i)⁵: r=√(3+1)=2. Andra kvadranten, tan v=−1/√3; v=−30°+180°=150°. Upphöj beloppet och multiplicera argumentet: 2⁵=32, 5v=750°≡30°. Resultat 32(√3/2+i/2)=16√3+16i.",
+      "body": "(−√3+i)⁵: r=√(3+1)=2. Andra kvadranten, tan v=−1/√3; v=−30°+180°=150°. Upphöj beloppet och multiplicera argumentet: 2⁵=32, 5v=750°≡30°. Resultat 32(√3/2+i/2)=16√3+16i. Fullständig kedja: a=−√3, b=1, r=√((−√3)²+1²)=√(3+1)=√4=2. tan v=1/(−√3)=−1/√3; v=arctan(−1/√3)+n·180°=−30°+n·180°, n∈ℤ. Andra kvadranten ger n=1 och v=−30°+180°=150°. z=2(cos 150°+i sin 150°). z⁵=2⁵(cos(5·150°)+i sin(5·150°))=32(cos 750°+i sin 750°). 750°−2·360°=30°. z⁵=32(cos 30°+i sin 30°)=32(√3/2+i·1/2)=32·(√3/2)+32·(1/2)i=16√3+16i. Kontroll: första kvadranten och belopp 32. Filmens uttryckliga metodjämförelse, bild 5, använder samma tal med exponent 4: (−√3+i)²=3−2√3i+i²=2−2√3i; (2−2√3i)²=4−8√3i+12i²=−8−8√3i. Med de Moivre: 2⁴(cos 600°+i sin 600°)=16(cos 240°+i sin 240°)=16(−1/2−i√3/2)=−8−8√3i. Jämför metoderna först när eleven behöver just denna filmanknutna jämförelse; de Moivre är huvudmetoden för potenser här.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20820,7 +20820,7 @@
       "location": "Samma metod med vinkeln i radianer",
       "anchor": "radians",
       "url": "ma4/kapitel-4/de-moivre/#radians",
-      "body": "För [3(cos(5π/6)+i sin(5π/6))]⁴: 3⁴=81, 4v=10π/3≡4π/3; resultat −81/2−(81√3/2)i.",
+      "body": "För [3(cos(5π/6)+i sin(5π/6))]⁴: 3⁴=81, 4v=10π/3≡4π/3; resultat −81/2−(81√3/2)i. Fullständig radianberäkning: r=3, v=5π/6, r⁴=81; 4v=4·(5π/6)=20π/6=10π/3. 2π=6π/3, så 10π/3−6π/3=4π/3. Tredje kvadranten: cos(4π/3)=−1/2, sin(4π/3)=−√3/2. w=81(cos(4π/3)+i sin(4π/3))=81(−1/2−i√3/2)=−81/2−(81√3/2)i. Kontrollera belopp 81 och båda negativa koordinaterna. Håll grader och radianer åtskilda.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20862,7 +20862,7 @@
       "location": "Härled dubbelvinkelformlerna",
       "anchor": "optional",
       "url": "ma4/kapitel-4/de-moivre/#optional",
-      "body": "Kvadrera cos v+i sin v: cos²v−sin²v+2i sin v cos v. Jämför real- och imaginärdel med cos 2v+i sin 2v. cos 2v=cos²v−sin²v; sin 2v=2 sin v cos v.",
+      "body": "Kvadrera cos v+i sin v: cos²v−sin²v+2i sin v cos v. Jämför real- och imaginärdel med cos 2v+i sin 2v. cos 2v=cos²v−sin²v; sin 2v=2 sin v cos v. Frivillig fördjupning: (cos v+i sin v)²=cos²v+2i sin v cos v+i²sin²v=cos²v−sin²v+2i sin v cos v. Med de Moivre är samma kvadrat cos(2v)+i sin(2v). Jämför realdelar respektive imaginärdelar. i²=−1 ger minustecknet i cosinusformeln. Ett numeriskt test kan motbevisa en felaktig identitet men är inte ett generellt bevis för en riktig identitet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20885,7 +20885,7 @@
       "location": "Bestäm längden och riktningen var för sig",
       "anchor": "conditions",
       "url": "ma4/kapitel-4/ekvationen-zn-a/#conditions",
-      "body": "För zⁿ=a≠0, n positivt heltal: skriv båda talen på polär form. Om a=R(cos α+i sin α), så rⁿ=R och nv=α+2πk, k∈ℤ. För z³=8i fås r=2 och v=π/6+2πk/3.",
+      "body": "För zⁿ=a≠0, n positivt heltal: skriv båda talen på polär form. Om a=R(cos α+i sin α), så rⁿ=R och nv=α+2πk, k∈ℤ. För z³=8i fås r=2 och v=π/6+2πk/3. Utgå från z=r(cos v+i sin v), r≥0; z³=r³(cos 3v+i sin 3v). Högerledet 8i=8(cos(π/2)+i sin(π/2)). Jämför beloppen: r³=8 ⇒ r=∛8=2. Jämför argumenten: 3v=π/2+2πk, k∈ℤ. Lägg till hela varv innan divisionen: v=(π/2+2πk)/3=(π/2)/3+(2πk)/3=π/6+2πk/3. Båda termerna måste divideras med 3. Låt eleven kontrollera just det steget om periodtermen har blivit kvar oförändrad.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20906,7 +20906,7 @@
       "location": "Hitta de tre första riktningarna",
       "anchor": "angles",
       "url": "ma4/kapitel-4/ekvationen-zn-a/#angles",
-      "body": "För z³=8i: k=0,1,2 ger π/6, 5π/6, 3π/2. När k ökar med 3 adderas ett helt varv.",
+      "body": "För z³=8i: k=0,1,2 ger π/6, 5π/6, 3π/2. När k ökar med 3 adderas ett helt varv. Sätt in ett k i taget: k=0 ⇒ v=π/6+(2π·0)/3=π/6=30°. k=1 ⇒ v=π/6+2π/3=π/6+4π/6=5π/6=150°. k=2 ⇒ v=π/6+4π/3=π/6+8π/6=9π/6=3π/2=270°. k=3 ger π/6+2π, samma riktning som k=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20928,7 +20928,7 @@
       "location": "Rita nästa rot innan den visas",
       "anchor": "roots-plot",
       "url": "ma4/kapitel-4/ekvationen-zn-a/#roots-plot",
-      "body": "De n olika rötterna till zⁿ=a≠0 ligger på en cirkel med radien R^(1/n) och vinkelavstånd 2π/n. Efter n steg upprepas riktningen.",
+      "body": "De n olika rötterna till zⁿ=a≠0 ligger på en cirkel med radien R^(1/n) och vinkelavstånd 2π/n. Efter n steg upprepas riktningen. I kubexemplets figur har alla tre rötterna längd 2 och vinklarna 30°, 150° och 270°. Vinkelsteget är 2π/3=120°. Förutsäg nästa rot på samma cirkel innan återkoppling; samma axelskala visar att rötterna har samma belopp. För n=1 finns bara en rot, så jämförelsen av olika närliggande riktningar gäller n>1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20950,7 +20950,7 @@
       "location": "Skriv alla tre rötter exakt",
       "anchor": "rectangular",
       "url": "ma4/kapitel-4/ekvationen-zn-a/#rectangular",
-      "body": "För z³=8i: 2(cos(π/6)+i sin(π/6))=√3+i; 2(cos(5π/6)+i sin(5π/6))=−√3+i; 2(cos(3π/2)+i sin(3π/2))=−2i. Kontrollera beloppets kub och tredubbla argumentet. Motivering för exakt n rötter: för R>0 är r den positiva n:te roten ur R, v=(θ+2πk)/n. k=0,1,…,n−1 ger n olika riktningar eftersom vinkelskillnaden för olika sådana k är en icke-noll multipel av 2π/n mindre än ett helt varv i absolutbelopp. När k ökar med n tillkommer exakt 2π, alltså ingen ny rot. Källans specialfall a=0 ger bara roten z=0. I kubexemplet är 3v₁=π/2, 3v₂=π/2+2π, 3v₃=π/2+4π; alla har r³=8.",
+      "body": "För z³=8i: 2(cos(π/6)+i sin(π/6))=√3+i; 2(cos(5π/6)+i sin(5π/6))=−√3+i; 2(cos(3π/2)+i sin(3π/2))=−2i. Kontrollera beloppets kub och tredubbla argumentet. Motivering för exakt n rötter: för R>0 är r den positiva n:te roten ur R, v=(θ+2πk)/n. k=0,1,…,n−1 ger n olika riktningar eftersom vinkelskillnaden för olika sådana k är en icke-noll multipel av 2π/n mindre än ett helt varv i absolutbelopp. När k ökar med n tillkommer exakt 2π, alltså ingen ny rot. Källans specialfall a=0 ger bara roten z=0. I kubexemplet är 3v₁=π/2, 3v₂=π/2+2π, 3v₃=π/2+4π; alla har r³=8. Exakta omvandlingsled: z₁=2(cos(π/6)+i sin(π/6))=2(√3/2+i/2)=√3+i; z₂=2(cos(5π/6)+i sin(5π/6))=2(−√3/2+i/2)=−√3+i; z₃=2(cos(3π/2)+i sin(3π/2))=2(0−i)=−2i. Kontroll: 3v₁=π/2, 3v₂=5π/2=π/2+2π, 3v₃=9π/2=π/2+4π; r³=2³=8. Källans stegvisa femtegradstillämpning på bild 7: om z⁵=−243, skriv z⁵=r⁵(cos 5v+i sin 5v) och −243=243(cos π+i sin π). r⁵=243 ⇒ r=243^(1/5)=3; 5v=π+2πk ⇒ v=π/5+2πk/5. För k=0,1,2,3,4 blir argumenten π/5,3π/5,π,7π/5,9π/5. Skriv varje rot på polär form 3(cos v+i sin v) med respektive argument; i detta exempel efterfrågas polär form. k=5 ger 11π/5=π/5+2π och upprepar första riktningen. Alla ligger på cirkeln med radie 3, vinkelsteget är 2π/5. Kontrollen är r⁵=243 och 5v=π+2πk. Använd denna källbundna tillämpning efter eget försök; behandla inte polär form som otillräcklig när den efterfrågas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21927,7 +21927,7 @@
       "location": "Multiplicera längderna – addera vinklarna",
       "anchor": "product",
       "url": "ma4/kapitel-4/polar-multiplikation-division/#product",
-      "body": "Multiplicera absolutbeloppen r=r₁r₂ och addera argumenten v=v₁+v₂. För r₁=12, v₁=2π/3, r₂=6, v₂=π/3: r=72, v=π, resultat −72. Varför: sätt c₁=cos α, s₁=sin α, c₂=cos β, s₂=sin β. P=(c₁+is₁)(c₂+is₂). T₁=c₁(c₂+is₂)=c₁c₂+ic₁s₂. T₂=is₁(c₂+is₂)=is₁c₂+i²s₁s₂=is₁c₂−s₁s₂. P=T₁+T₂. Re(P)=c₁c₂−s₁s₂=cos(α+β), Im(P)=c₁s₂+s₁c₂=sin(α+β) enligt additionsformlerna. P=cos(α+β)+i sin(α+β); med beloppsfaktorn r₁r₂ fås regeln. Argumentregeln gäller nollskilda tal, modulo hela varv.",
+      "body": "Multiplicera absolutbeloppen r=r₁r₂ och addera argumenten v=v₁+v₂. För r₁=12, v₁=2π/3, r₂=6, v₂=π/3: r=72, v=π, resultat −72. Varför: sätt c₁=cos α, s₁=sin α, c₂=cos β, s₂=sin β. P=(c₁+is₁)(c₂+is₂). T₁=c₁(c₂+is₂)=c₁c₂+ic₁s₂. T₂=is₁(c₂+is₂)=is₁c₂+i²s₁s₂=is₁c₂−s₁s₂. P=T₁+T₂. Re(P)=c₁c₂−s₁s₂=cos(α+β), Im(P)=c₁s₂+s₁c₂=sin(α+β) enligt additionsformlerna. P=cos(α+β)+i sin(α+β); med beloppsfaktorn r₁r₂ fås regeln. Argumentregeln gäller nollskilda tal, modulo hela varv. Huvudexemplet i hela led: |z₁z₂|=12·6=72; v=2π/3+π/3=π. z₁z₂=72(cos π+i sin π)=72(−1+i·0)=−72. Kontroll: negativa realaxeln och belopp 72. Den algebraiska motiveringen är fördjupning efter genomgången.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21949,7 +21949,7 @@
       "location": "Dividera längderna – subtrahera vinklarna",
       "anchor": "quotient",
       "url": "ma4/kapitel-4/polar-multiplikation-division/#quotient",
-      "body": "Dividera absolutbeloppen r=r₁/r₂ och subtrahera argumenten v=v₁−v₂; z₂≠0. Med 12, 2π/3 respektive 6, π/3 fås r=2, v=π/3, kvot 2(cos(π/3)+i sin(π/3)). Fortsätt till rektangulär form: 2(cos(π/3)+i sin(π/3))=2(1/2+i√3/2)=1+√3i. Kontroll: 2·6=12, π/3+π/3=2π/3. Motivering: w=z₁/z₂ innebär wz₂=z₁; |w|r₂=r₁ ⇒ |w|=r₁/r₂. Om z₁≠0 gäller arg(w)+v₂≡v₁ (mod 2π) ⇒ arg(w)≡v₁−v₂ (mod 2π). Vid z₁=0 är kvoten noll utan argument.",
+      "body": "Dividera absolutbeloppen r=r₁/r₂ och subtrahera argumenten v=v₁−v₂; z₂≠0. Med 12, 2π/3 respektive 6, π/3 fås r=2, v=π/3, kvot 2(cos(π/3)+i sin(π/3)). Fortsätt till rektangulär form: 2(cos(π/3)+i sin(π/3))=2(1/2+i√3/2)=1+√3i. Kontroll: 2·6=12, π/3+π/3=2π/3. Motivering: w=z₁/z₂ innebär wz₂=z₁; |w|r₂=r₁ ⇒ |w|=r₁/r₂. Om z₁≠0 gäller arg(w)+v₂≡v₁ (mod 2π) ⇒ arg(w)≡v₁−v₂ (mod 2π). Vid z₁=0 är kvoten noll utan argument. För samma tal är r₂=6>0. |z₁/z₂|=12/6=2 och v=2π/3−π/3=π/3. z₁/z₂=2(cos(π/3)+i sin(π/3))=2(1/2+i√3/2)=2·(1/2)+2·(√3/2)i=1+√3i. Multiplikationskontrollen återger både ursprungligt belopp och argument.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21970,7 +21970,7 @@
       "location": "Först skala – sedan rotera",
       "anchor": "plot",
       "url": "ma4/kapitel-4/polar-multiplikation-division/#plot",
-      "body": "Först skala vektorn enligt beloppsregeln, sedan rotera enligt argumentregeln. Samma skala på axlarna; förstorad detalj har annan skala.",
+      "body": "Först skala vektorn enligt beloppsregeln, sedan rotera enligt argumentregeln. Samma skala på axlarna; förstorad detalj har annan skala. Figurens exempel: z₁=2(cos(π/6)+i sin(π/6)), z₂=3(cos(π/3)+i sin(π/3)). Multiplikation skalar först z₁ från längd 2 till 6 med oförändrat argument π/6, roterar sedan +π/3 moturs till π/2. z₁z₂=6(cos(π/2)+i sin(π/2))=6i. Division skalar först från 2 till 2/3 med oförändrat argument π/6, roterar sedan −π/3 medurs till −π/6 (samma riktning som 11π/6). z₁/z₂=(2/3)(cos(−π/6)+i sin(−π/6))=(2/3)(√3/2−i/2)=√3/3−(1/3)i. Blå pil z₁, turkos z₂, streckad lila skalad z₁, orange resultat; huvudfiguren behåller samma skala och förstoringen vid division har annan skala. Låt eleven förutsäga först längden och sedan rotationsriktningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22013,7 +22013,7 @@
       "blob": "b2c9ce0261e0486cf274264fd4b3e0c4fa482630",
       "location": "Genomföra, förklara och kontrollera",
       "url": "ma4/kapitel-4/polynomdivision/",
-      "body": "Välj kvotterm som eliminerar högsta termen, multiplicera med hela divisorn, subtrahera hela produkten i rätt gradkolumn och upprepa.",
+      "body": "Välj kvotterm som eliminerar högsta termen, multiplicera med hela divisorn, subtrahera hela produkten i rätt gradkolumn och upprepa. Lärarens fyra frågor: VÄLJ – vilken kvotterm eliminerar högsta termen? MULTIPLICERA – multiplicera med hela divisorn. SUBTRAHERA – skriv hela produkten inom parentes efter ett yttre minus; behåll samma gradkolumner. UPPREPA – fortsätt från högsta återstående grad tills resten är noll eller har lägre grad än divisorn. Vid fel kvotterm: be eleven multiplicera sitt förslag med divisorns högsta term och jämföra. Vid teckenfel: skilj multiplikation från subtraktion och be eleven visa hela produkten inom parentes. Låt eleven skriva ett nytt eget steg efter återkopplingen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22050,7 +22050,7 @@
       "location": "Liggande stolen – ett klick i taget",
       "anchor": "rep-liggande",
       "url": "ma4/kapitel-4/polynomdivision/#rep-liggande",
-      "body": "(2x³+3x²−5x+6)÷(x+2). Första kvotterm 2x²; subtrahera 2x³+4x², kvar −x²−5x+6. Nästa −x; subtrahera −x²−2x, kvar −3x+6. Nästa −3; subtrahera −3x−6, kvar 12. Kvot 2x²−x−3, rest 12. Använd liggande stolen.",
+      "body": "(2x³+3x²−5x+6)÷(x+2). Första kvotterm 2x²; subtrahera 2x³+4x², kvar −x²−5x+6. Nästa −x; subtrahera −x²−2x, kvar −3x+6. Nästa −3; subtrahera −3x−6, kvar 12. Kvot 2x²−x−3, rest 12. Använd liggande stolen. Sammanhängande liggande stol: välj 2x³/x=2x². Multiplicera 2x²(x+2)=2x³+4x²; subtrahera (2x³+3x²−5x+6)−(2x³+4x²)=−x²−5x+6. Välj −x²/x=−x. Multiplicera −x(x+2)=−x²−2x; subtrahera (−x²−5x+6)−(−x²−2x)=−3x+6. Välj −3x/x=−3. Multiplicera −3(x+2)=−3x−6; subtrahera (−3x+6)−(−3x−6)=12. Eftersom grad 12 är 0 och grad(x+2)=1 är divisionen färdig. Kvot 2x²−x−3, rest 12. Varje subtraktion avser hela produkten, inte bara den ledande termen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22067,7 +22067,7 @@
       "blob": "b2c9ce0261e0486cf274264fd4b3e0c4fa482630",
       "location": "Återskapa täljaren",
       "url": "ma4/kapitel-4/polynomdivision/",
-      "body": "(x+2)(2x²−x−3)+12=2x³+3x²−5x+6. Identiteten gäller alla x. Bråkformen har villkoret x≠−2.",
+      "body": "(x+2)(2x²−x−3)+12=2x³+3x²−5x+6. Identiteten gäller alla x. Bråkformen har villkoret x≠−2. Multiplicera tillbaka i samma gradkolumner: x(2x²−x−3)=2x³−x²−3x; 2(2x²−x−3)=4x²−2x−6; addera resten 12. x²-kolumn: −1+4=3; x-kolumn: −3−2=−5; konstant: −6+12=6. Alltså (x+2)(2x²−x−3)+12=2x³+3x²−5x+6. Som divisionsuttryck: (2x³+3x²−5x+6)/(x+2)=2x²−x−3+12/(x+2), x≠−2. Kontrast vid stoppvillkoret: om 3x+1 återstår vid division med x+2 är graden ännu 1. Välj 3, multiplicera 3(x+2)=3x+6; (3x+1)−3(x+2)=3x+1−3x−6=−5. Nu är restens grad 0, lägre än divisorns grad 1. Konstant rest eller rest 0 är tillåten här. Om kontrollen inte stämmer, jämför koefficienterna grad för grad.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -22088,7 +22088,7 @@
       "blob": "b2c9ce0261e0486cf274264fd4b3e0c4fa482630",
       "location": "Din tur – utan färdig uppställning",
       "url": "ma4/kapitel-4/polynomdivision/",
-      "body": "Skriv en nollkoefficient för en saknad grad: x³−4x+3=x³+0x²−4x+3. Behåll gradkolumnerna vid subtraktion.",
+      "body": "Skriv en nollkoefficient för en saknad grad: x³−4x+3=x³+0x²−4x+3. Behåll gradkolumnerna vid subtraktion. Nolltermen ändrar inte polynomet, men håller kvar andragradskolumnen. Om eleven placerar −4x i fel kolumn, be eleven skriva 0x² och förklara varför uttrycket inte förändras. Därefter fortsätter eleven liggande stolen själv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36801,7 +36801,7 @@
           {
             "title": "Samma fjärdepotens – två räknesätt",
             "slide": 5,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Filmens uttryckliga metodjämförelse med två kvadreringar bevarad i kort ma4-komplex-de-moivre-4. Eleven får först försöka själv; individuell utcheckning ej importerad."
           },
           {
             "title": "Visa vad du kan",
@@ -36864,7 +36864,7 @@
           {
             "title": "Kan du hitta alla rötter utan stöd?",
             "slide": 7,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Stegvis femtegradstillämpning med polär lösning bevarad i kort ma4-komplex-ekvationen-zn-a-6. Separat självständig andragradsuppgift och dess kontrollfacit ej importerade."
           },
           {
             "title": "Förutsäg hur rötterna fördelas",
@@ -37553,6 +37553,21 @@
             "title": "Kan du förklara metoden?",
             "slide": 10,
             "reason": "Individuell utcheckning; inget facit."
+          }
+        ],
+        "supplementarySources": [
+          {
+            "path": "ma4/kapitel-4/polynomdivision/math-polish.js",
+            "blob": "da83cb420020510e5469e571956ab09b6d239b7a",
+            "locations": [
+              "a5",
+              "zero-help"
+            ],
+            "cardIds": [
+              "ma4-komplex-polynomdivision-5",
+              "ma4-komplex-polynomdivision-7"
+            ],
+            "note": "Endast kontrollens gradkolumner och nollkoefficientstöd. Individuella facit ej importerade."
           }
         ]
       }
