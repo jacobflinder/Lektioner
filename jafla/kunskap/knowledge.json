@@ -19029,6 +19029,1568 @@
         "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
         "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>"
       ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Area under x-axeln",
+      "keywords": [
+        "area",
+        "under",
+        "axeln"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Area under x-axeln",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#start",
+      "body": "Bestämd integral är A_över−A_under, medan geometrisk area är A_över+A_under. Dela vid nollställen där grafen byter tecken. Detta specialfall ingår uttryckligen i Ma4-källlektionen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msub><mi>A</mi><mtext>över</mtext></msub><mo>−</mo><msub><mi>A</mi><mtext>under</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msub><mi>A</mi><mtext>över</mtext></msub><mo>+</mo><msub><mi>A</mi><mtext>under</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-helt-under",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Byt tecken på integralen för att få arean",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "byt",
+        "tecken",
+        "integralen",
+        "för",
+        "att",
+        "arean"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Byt tecken på integralen för att få arean",
+      "anchor": "helt-under",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#helt-under",
+      "body": "Om f≤0 på [a,b] är A=−∫_a^b f(x)dx. För f=−2x på [1,3] ger [−x²]_1^3=−9−(−1)=−8, så A=8.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>−</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mo>−</mo><mn>9</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>8</mn><mo>)</mo><mo>=</mo><mn>8</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-symmetri",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Lika stora delareor kan ge integralen noll",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "lika",
+        "stora",
+        "delareor",
+        "kan",
+        "integralen",
+        "noll"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Lika stora delareor kan ge integralen noll",
+      "anchor": "symmetri",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#symmetri",
+      "body": "En udda funktion på ett symmetriskt intervall ger integral noll. För x³−x på [−1,1] blir delintegralerna 1/4 och −1/4; total area 1/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>1</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mo>(</mo><mfrac><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>0</mn></mrow></msubsup><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>−</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-flytta-gransen",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Flytta den övre integrationsgränsen",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "flytta",
+        "den",
+        "övre",
+        "integrationsgränsen"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Flytta den övre integrationsgränsen",
+      "anchor": "flytta-gransen",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#flytta-gransen",
+      "body": "I(b)=∫_0^b(2−x)dx=2b−b²/2. För b≥0 växer integralen fram till nollstället b=2 och minskar därefter, medan total area fortsätter växa.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>I</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>b</mi></mrow></msubsup><mo>(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>b</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn id=\"aktuellt-b\">1</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mn id=\"integralvarde\">1,5</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-balans",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bestäm gränsen som ger integral noll",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "bestäm",
+        "gränsen",
+        "som",
+        "ger",
+        "integral",
+        "noll"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Bestäm gränsen som ger integral noll",
+      "anchor": "balans",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#balans",
+      "body": "För f=2−x och b>2 är vänster triangelarea 2. Den högra är (b−2)²/2. Likhet ger b−2=2, alltså b=4. Integralens hakparentes ger noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>b</mi></mrow></msubsup><mo>(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>A</mi><mtext>över</mtext></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>A</mi><mtext>under</mtext></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>·</mo><mo>(</mo><mi>b</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>b</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>8</mn><mo>−</mo><mn>8</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-cosinus",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Dela vid nollstället på en cosinuskurva",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "dela",
+        "vid",
+        "nollstället",
+        "cosinuskurva"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Dela vid nollstället på en cosinuskurva",
+      "anchor": "cosinus",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#cosinus",
+      "body": "För 2cos x på [0,2π/3] i radianer: dela vid π/2. Delintegraler 2 och √3−2. Integral √3, total area 4−√3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">cos</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mn>2</mn><mi mathvariant=\"normal\">cos</mi><mi>x</mi><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>2</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mo>=</mo><mn>2</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup><mn>2</mn><mi mathvariant=\"normal\">cos</mi><mi>x</mi><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>2</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>·</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>2</mn><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>I</mi><mo>=</mo><mn>2</mn><mo>+</mo><mo>(</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mo>−</mo><mo>(</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-medelvarde",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Medelvärde över ett intervall",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "medelvärde",
+        "över",
+        "ett",
+        "intervall"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Medelvärde över ett intervall",
+      "anchor": "medelvarde",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#medelvarde",
+      "body": "Medelvärdet av f på [a,b], a<b, är m=(∫_a^b f(x)dx)/(b−a). Det är den konstanta höjd som ger samma integral. Endast allmän formel; källans uppgiftsanknutna exempel hålls utanför.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-area-under-x-axeln-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Area under x-axeln",
+      "keywords": [
+        "area",
+        "under",
+        "axeln",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/area-under-x-axeln/#bokarbete",
+      "body": "S. 153–156. Samtliga uppgifter och deluppgifter på två hela nivåer: 3137–3141, 3142–3144, 3145–3146.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Arean mellan två kurvor",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Arean mellan två kurvor",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#start",
+      "body": "Om f≥g på [a,b] är A=∫_a^b(f−g)dx, även när graferna ligger under x-axeln. Om funktionerna byter plats delas intervallet och övre minus undre används i varje del.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>−</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-skillnaden",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Ställ upp övre minus undre",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "ställ",
+        "upp",
+        "övre",
+        "minus",
+        "undre"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Ställ upp övre minus undre",
+      "anchor": "skillnaden",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#skillnaden",
+      "body": "För f=x²+1 och g=−x på [0,2]: integrand (x²+1)−(−x)=x²+x+1. Hakparentes [x³/3+x²/2+x]_0^2=20/3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>x</mi><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-forskjutning",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Flytta båda graferna lika mycket",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "flytta",
+        "båda",
+        "graferna",
+        "lika",
+        "mycket"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Flytta båda graferna lika mycket",
+      "anchor": "forskjutning",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#forskjutning",
+      "body": "Gemensam vertikal förskjutning C ändrar inte mellanhöjden: (f+C)−(g+C)=f−g. För f=3, g=x på [0,2] är arean 4 även efter förskjutningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>(</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi><mo>=</mo><mn>3</mn><mo>+</mo><mo>(</mo><mn id=\"ovre-c\">0</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi><mo>=</mo><mi>x</mi><mo>+</mo><mo>(</mo><mn id=\"undre-c\">0</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mo>(</mo><mn>3</mn><mo>+</mo><mi>C</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>x</mi><mo>+</mo><mi>C</mi><mo>)</mo><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>3</mn><mi>x</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>6</mn><mo>−</mo><mn>2</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-demo",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Undersök höjden mellan två kurvor i Desmos",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "undersök",
+        "höjden",
+        "desmos"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Undersök höjden mellan två kurvor i Desmos",
+      "anchor": "demo",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#demo",
+      "body": "I Desmos jämförs funktionernas y-värden vid samma x. Mellanhöjden är skillnaden mellan dem; länka till källans modell.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-byte",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Dela där kurvorna byter plats",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "dela",
+        "där",
+        "kurvorna",
+        "byter",
+        "plats"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Dela där kurvorna byter plats",
+      "anchor": "byte",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#byte",
+      "body": "För f=x² och g=2x på [0,4], skärningar x=0,2. Integrera 2x−x² på [0,2] och x²−2x på [2,4]; delareor 4/3 och 20/3 ger 8.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>·</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mtext> eller </mtext><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mo>(</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>16</mn><mo>)</mo><mo>−</mo><mo>(</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>8</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-tre",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "När en tredje kurva blir gräns",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "när",
+        "tredje",
+        "kurva",
+        "blir",
+        "gräns"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "När en tredje kurva blir gräns",
+      "anchor": "tre",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#tre",
+      "body": "För f=2x, g=x/2 och h=4−x är g nedre gräns. Skärning f=h ger x=4/3; h=g ger x=8/3. Integrera f−g från 0 till 4/3 och h−g från 4/3 till 8/3; båda delareor 4/3, totalt 8/3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>4</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>−</mo><mi>x</mi><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><mn>0</mn><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>−</mo><mi>x</mi><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup><mo>(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>4</mn><mi>x</mi><mo>−</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>16</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mn>4</mn><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-par",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Två areor med samma gränser",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "areor",
+        "med",
+        "samma",
+        "gränser"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Två areor med samma gränser",
+      "anchor": "par",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#par",
+      "body": "För att jämföra area under g och area mellan f och g på samma intervall använder du ∫g respektive ∫(f−g) där de ligger rätt. Motivera först med figuren och jämför i par. Aktivitetens numeriska facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-arean-mellan-tva-kurvor-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Arean mellan två kurvor",
+      "keywords": [
+        "arean",
+        "mellan",
+        "två",
+        "kurvor",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#bokarbete",
+      "body": "S. 157–161. Samtliga uppgifter och deluppgifter på två hela nivåer: 3149–3155, 3156–3160, 3161–3164.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-integralberakningar-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Integralberäkningar",
+      "keywords": [
+        "integralberäkningar"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Integralberäkningar",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/integralberakningar/#start",
+      "body": "I ∫_a^b f(x) dx är a undre gräns, b övre, f integrand och x integrationsvariabel. För f≥0 på intervallet ger integralen områdets area.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-rektanglar",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Uppskatta arean med mittpunktsrektanglar",
+      "keywords": [
+        "integralberäkningar",
+        "uppskatta",
+        "arean",
+        "med",
+        "mittpunktsrektanglar"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Uppskatta arean med mittpunktsrektanglar",
+      "anchor": "rektanglar",
+      "url": "ma4/kapitel-3/integralberakningar/#rektanglar",
+      "body": "Dela [0,2] i n lika delar, Δx=2/n. Välj funktionsvärdet vid varje mittpunkt som rektangelhöjd och summera höjd·bredd. För f=1+x² närmar sig mittpunktssumman 14/3 underifrån.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn id=\"namnare\">2</mn></mrow></mfrac><mo>=</mo><mn id=\"delbredd\">1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mn id=\"rektangelsumma\">4,5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>14</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>4,667</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-huvudsatsen",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Sätt in övre gränsen och dra ifrån den undre",
+      "keywords": [
+        "integralberäkningar",
+        "sätt",
+        "övre",
+        "gränsen",
+        "och",
+        "dra",
+        "ifrån",
+        "den",
+        "undre"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Sätt in övre gränsen och dra ifrån den undre",
+      "anchor": "huvudsatsen",
+      "url": "ma4/kapitel-3/integralberakningar/#huvudsatsen",
+      "body": "För kontinuerlig f och F′=f: ∫_a^b f(x) dx=[F(x)]_a^b=F(b)−F(a). Exempel ∫_1^3 (2x+1)dx=[x²+x]_1^3=12−2=10. Motivering: A(x)=∫_a^x f(t)dt; differenskvoten av A är medelvärdet av f på det korta intervallet och går mot f(x) genom kontinuitet. A′=f, A=F+C, A(a)=0 ger C=−F(a).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mo>=</mo><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>(</mo><msup><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mo>)</mo><mo>−</mo><mo>(</mo><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>12</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>x</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>&#x2062;</mo><mi>d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>&#x2062;</mo><mi>d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≈</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>h</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>A</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>=</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mo>=</mo><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-avlasning",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Läs av den primitiva funktionen",
+      "keywords": [
+        "integralberäkningar",
+        "läs",
+        "den",
+        "primitiva",
+        "funktionen"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Läs av den primitiva funktionen",
+      "anchor": "avlasning",
+      "url": "ma4/kapitel-3/integralberakningar/#avlasning",
+      "body": "Om grafen visar den primitiva funktionen F läser du av F(b)−F(a), inte arean under F. För F=x²+x på [1,3] ger 12−2=10.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-grafisk-metod",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Jämför två grafiska uppskattningar",
+      "keywords": [
+        "integralberäkningar",
+        "jämför",
+        "två",
+        "grafiska",
+        "uppskattningar"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Jämför två grafiska uppskattningar",
+      "anchor": "grafisk-metod",
+      "url": "ma4/kapitel-3/integralberakningar/#grafisk-metod",
+      "body": "För f=1+x² på [0,2]: en trapets med ändhöjderna 1 och 5 ger 6, en mittpunktsrektangel med höjd 2 ger 4. Det exakta värdet 14/3 ligger däremellan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>R</mi><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-logaritm",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Använd logaritmen när integranden innehåller 1/x",
+      "keywords": [
+        "integralberäkningar",
+        "använd",
+        "logaritmen",
+        "när",
+        "integranden",
+        "innehåller"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Använd logaritmen när integranden innehåller 1/x",
+      "anchor": "logaritm",
+      "url": "ma4/kapitel-3/integralberakningar/#logaritm",
+      "body": "På positivt intervall är 4ln x primitiv till 4/x. ∫_1^4 4/x dx=[4ln x]_1^4=4ln 4−4ln 1=4ln 4.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mfrac><mrow><mn>4</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mfrac><mrow><mn>4</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mo>(</mo><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>)</mo><mo>−</mo><mo>(</mo><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>4</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>4</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-digital-kontroll",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Beräkna och kontrollera med grafverktyg",
+      "keywords": [
+        "integralberäkningar",
+        "beräkna",
+        "och",
+        "kontrollera",
+        "med",
+        "grafverktyg"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Beräkna och kontrollera med grafverktyg",
+      "anchor": "digital-kontroll",
+      "url": "ma4/kapitel-3/integralberakningar/#digital-kontroll",
+      "body": "Använd Desmos int eller GeoGebra Integral med uttryck och korrekta gränser. För ∫_0^2 e^(−x²)dx fås ≈0,882 numeriskt; kontrollera skuggat område.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>≈</mo><mn>0,882</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integralberakningar-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Integralberäkningar",
+      "keywords": [
+        "integralberäkningar",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/integralberakningar/#bokarbete",
+      "body": "S. 148–152. Samtliga uppgifter och deluppgifter på två hela nivåer: 3118–3125, 3126–3130, 3131–3134.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Integraler och storheter",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Integraler och storheter",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#start",
+      "body": "Förändring ∫_a^b F′(x)dx=[F(x)]_a^b=F(b)−F(a). Slutvärde = startvärde + förändring. Integralens enhet är integrandens enhet gånger integrationsvariabelns enhet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mo>=</mo><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>+</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-tank",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Följ påfyllt vatten och total volym",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "följ",
+        "påfyllt",
+        "vatten",
+        "total",
+        "volym"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Följ påfyllt vatten och total volym",
+      "anchor": "tank",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#tank",
+      "body": "Med startvolym 7 liter och r(t)=2+t liter/s: V(T)=7+∫_0^T r(t)dt. För T=4 är påfyllningen [2t+t²/2]_0^4=16 liter och slutvolym 23 liter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mn>7</mn><mo>+</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>T</mi></mrow></msubsup><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn id=\"sluttal\">1</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><mn id=\"pafyllt\">2,5</mn><mspace width=\".25em\"/><mtext>liter</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mo>(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><mrow><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>7</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>23</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-hastighet",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Hastighet gånger tid ger meter",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "hastighet",
+        "gånger",
+        "tid",
+        "ger",
+        "meter"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Hastighet gånger tid ger meter",
+      "anchor": "hastighet",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#hastighet",
+      "body": "Integralen av hastighet ger förflyttning. När v≥0 är sträckan densamma. För v=1+t på [1,4]: [t+t²/2]_1^4=10,5 m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><mi>s</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>s</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mo>(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mi>t</mi><mo>+</mo><mfrac><mrow><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>4</mn><mo>+</mo><mn>8</mn><mo>)</mo><mo>−</mo><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mn>10,5</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-riktning",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Förflyttning och väg kan ge olika svar",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "förflyttning",
+        "väg",
+        "kan",
+        "olika",
+        "svar"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Förflyttning och väg kan ge olika svar",
+      "anchor": "riktning",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#riktning",
+      "body": "Nettoförflyttning ∫v dt; väg L=∫|v|dt. För v=2−t från 0 till 4 är delbidragen +2 m och −2 m, netto 0 m, väg 4 m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mo>|</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>|</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>−</mo><mi>s</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-effekt",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Integrera effekten för att få energin",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "integrera",
+        "effekten",
+        "för",
+        "att",
+        "energin"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Integrera effekten för att få energin",
+      "anchor": "effekt",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#effekt",
+      "body": "E(b)−E(a)=∫_a^b P(t)dt. W·s=J. För P=20+10t under 0–3 s blir [20t+5t²]_0^3=105 J.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>E</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>E</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>10</mn><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>20</mn><mo>+</mo><mn>10</mn><mi>t</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>20</mn><mi>t</mi><mo>+</mo><mn>5</mn><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>60</mn><mo>+</mo><mn>45</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>105</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-arbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Kraft längs vägen ger arbete",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "kraft",
+        "längs",
+        "vägen",
+        "ger",
+        "arbete"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Kraft längs vägen ger arbete",
+      "anchor": "arbete",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#arbete",
+      "body": "För kraft längs rörelsen är W=∫_a^b F(s)ds, N·m=J. För F=4+s² från s=0 till 3 blir [4s+s³/3]_0^3=21 J.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>W</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>F</mi><mo>(</mo><mi>s</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>s</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>4</mn><mo>+</mo><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>4</mn><mo>+</mo><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>s</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>4</mn><mi>s</mi><mo>+</mo><mfrac><mrow><msup><mrow><mi>s</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mn>12</mn><mo>+</mo><mn>9</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>21</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-bestam-tid",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bestäm tiden när startvärdet är känt",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "bestäm",
+        "tiden",
+        "när",
+        "startvärdet",
+        "känt"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Bestäm tiden när startvärdet är känt",
+      "anchor": "bestam-tid",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#bestam-tid",
+      "body": "Med V(0)=10 liter och r(t)=2e^(t/2) liter/min: V(t)=10+∫_0^t r(u)du=10+4(e^(t/2)−1). V(t)=30 ger e^(t/2)=6, t=2ln6≈3,58 min. Skilj räkningsvariabel u från övre gränsen t.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>10</mn><mo>+</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mi>r</mi><mo>(</mo><mi>u</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>u</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mn>2</mn><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>u</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mi>t</mi></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>10</mn><mo>+</mo><mo>(</mo><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>10</mn><mo>+</mo><mn>4</mn><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>(</mo><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>20</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>6</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mn>6</mn><mo>)</mo><mo>≈</mo><mn>3,58</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-integraler-och-storheter-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Integraler och storheter",
+      "keywords": [
+        "integraler",
+        "och",
+        "storheter",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/integraler-och-storheter/#bokarbete",
+      "body": "S. 162–166. Samtliga uppgifter och deluppgifter på två hela nivåer: 3203–3208, 3209–3213, 3214–3217.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Primitiva funktioner",
+      "keywords": [
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Primitiva funktioner",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#start",
+      "body": "F är primitiv till f när F′(x)=f(x). Kontrollera förslaget genom att derivera F.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-konstanten",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Vad ändras när C ändras?",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "vad",
+        "ändras",
+        "när"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Vad ändras när C ändras?",
+      "anchor": "konstanten",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#konstanten",
+      "body": "På ett intervall skiljer sig primitiva funktioner med en konstant. För f=4x är F=2x²+C; C förskjuter grafens höjd men förändrar inte lutningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mo>(</mo><mn id=\"konstant-insatt\">0</mn><mo>)</mo><mo>=</mo><mn id=\"punkt-varde\">2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-potenser",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Öka exponenten och dividera",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "öka",
+        "exponenten",
+        "och",
+        "dividera"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Öka exponenten och dividera",
+      "anchor": "potenser",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#potenser",
+      "body": "Öka exponenten och dividera med den nya exponenten: F=x^(n+1)/(n+1)+C, n≠−1, där uttrycken är definierade. Derivera för kontroll. För f=6x²−4x+3 blir F=2x³−2x²+3x+C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>4</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-trigonometri",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Vänd på kedjeregeln för sinus och cosinus",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "vänd",
+        "kedjeregeln",
+        "för",
+        "sinus",
+        "och",
+        "cosinus"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Vänd på kedjeregeln för sinus och cosinus",
+      "anchor": "trigonometri",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#trigonometri",
+      "body": "För k≠0: primitiv till sin(kx) är −cos(kx)/k+C och till cos(kx) är sin(kx)/k+C, radianer. Kontrollera med kedjeregeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mfrac><mrow><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo></mrow><mrow><mi>k</mi></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>k</mi><mi>x</mi><mo>)</mo></mrow><mrow><mi>k</mi></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mn>3</mn><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>·</mo><mo>(</mo><mo>−</mo><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-exponential-och-logaritm",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Exponentialtermer och 1/x",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "exponentialtermer",
+        "och"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Exponentialtermer och 1/x",
+      "anchor": "exponential-och-logaritm",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#exponential-och-logaritm",
+      "body": "För e^(kx), k≠0, är F=e^(kx)/k+C; för a^x, a>0 och a≠1, är F=a^x/ln a+C. För 1/x på ett intervall på ena sidan om noll är F=ln|x|+C. Vid x>0 kan ln x användas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><msup><mrow><mi>e</mi></mrow><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow><mrow><mi>k</mi></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>a</mi></mrow><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><msup><mrow><mi>a</mi></mrow><mrow><mi>x</mi></mrow></msup></mrow><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mn>2</mn><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>4</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-dubbla-vinkeln",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Skriv om en kvadrerad sinus",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "skriv",
+        "kvadrerad",
+        "sinus"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Skriv om en kvadrerad sinus",
+      "anchor": "dubbla-vinkeln",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#dubbla-vinkeln",
+      "body": "Skriv sin²u=(1−cos(2u))/2. För 6sin²(2x)=3−3cos(4x) blir F=3x−3sin(4x)/4+C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mrow><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>2</mn><mi>u</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><msup><mrow><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mfrac><mrow><mn>1</mn><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>3</mn><mo>−</mo><mn>3</mn><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>−</mo><mfrac><mrow><mn>3</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mn>3</mn><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>4</mn><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-villkor",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Använd funktionsvärdet för att bestämma C",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "använd",
+        "funktionsvärdet",
+        "för",
+        "att",
+        "bestämma"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Använd funktionsvärdet för att bestämma C",
+      "anchor": "villkor",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#villkor",
+      "body": "Skriv alla primitiva funktioner först och sätt sedan in startvillkoret. För f=3e^(2x)+2x och F(0)=4: F=3e^(2x)/2+x²+C; C=5/2. Kontrollera både derivatan och villkoret.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mo>·</mo><mn>0</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msup><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mo>=</mo><mn>4</mn><mo>⇔</mo><mi>C</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>e</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-primitiva-funktioner-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Primitiva funktioner",
+      "keywords": [
+        "primitiva",
+        "funktioner",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/primitiva-funktioner/#bokarbete",
+      "body": "S. 144–147. Samtliga uppgifter och deluppgifter på två hela nivåer: 3104–3110, 3111–3113, 3114–3115.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Rotationsvolymer",
+      "keywords": [
+        "rotationsvolymer"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Rotationsvolymer",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/rotationsvolymer/#start",
+      "body": "Skivmetoden: V=∫_a^b A(x)dx; A=πr². Tvärsnitt vinkelrätt mot rotationsaxeln; radie mäts från axeln till profilen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-skiva",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Flytta skivan längs rotationsaxeln",
+      "keywords": [
+        "rotationsvolymer",
+        "flytta",
+        "skivan",
+        "längs",
+        "rotationsaxeln"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Flytta skivan längs rotationsaxeln",
+      "anchor": "skiva",
+      "url": "ma4/kapitel-3/rotationsvolymer/#skiva",
+      "body": "En tunn skiva har approximativ volym A(x₀)Δx. För f=3−x kring x-axeln är A=π(3−x)². När radien halveras blir arean en fjärdedel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mi>f</mi><mo>(</mo><mn id=\"plats\">1</mn><mo>)</mo><mo>=</mo><mn id=\"radie\">2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mn id=\"areaplats\">1</mn><mo>)</mo><mo>=</mo><mn id=\"skivarea\">4</mn><mi>π</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-kon",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Beräkna konens volym med skivmetoden",
+      "keywords": [
+        "rotationsvolymer",
+        "beräkna",
+        "konens",
+        "volym",
+        "med",
+        "skivmetoden"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Beräkna konens volym med skivmetoden",
+      "anchor": "kon",
+      "url": "ma4/kapitel-3/rotationsvolymer/#kon",
+      "body": "För f=3−x kring x-axeln på [0,3]: V=π∫_0^3(3−x)²dx=π[9x−3x²+x³/3]_0^3=9π.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><msup><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>9</mn><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mrow><mo>[</mo><mn>9</mn><mi>x</mi><mo>−</mo><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>π</mi><mo>(</mo><mo>(</mo><mn>27</mn><mo>−</mo><mn>27</mn><mo>+</mo><mn>9</mn><mo>)</mo><mo>−</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>9</mn><mi>π</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-kring-x",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Rotera ett parabelområde kring x-axeln",
+      "keywords": [
+        "rotationsvolymer",
+        "rotera",
+        "ett",
+        "parabelområde",
+        "kring",
+        "axeln"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Rotera ett parabelområde kring x-axeln",
+      "anchor": "kring-x",
+      "url": "ma4/kapitel-3/rotationsvolymer/#kring-x",
+      "body": "För y=3−x²/3 i första kvadranten kring x-axeln: gränser 0,3 och radie y. Kvadrera till 9−2x²+x⁴/9; V=π[9x−2x³/3+x⁵/45]_0^3=72π/5.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><msup><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>9</mn><mo>−</mo><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mn>9</mn></mrow></mfrac><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mrow><mo>[</mo><mn>9</mn><mi>x</mi><mo>−</mo><mfrac><mrow><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></msup></mrow><mrow><mn>45</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>π</mi><mo>(</mo><mo>(</mo><mn>27</mn><mo>−</mo><mn>18</mn><mo>+</mo><mfrac><mrow><mn>27</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mn>0</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>72</mn><mi>π</mi></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-kring-y",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Rotera samma område kring y-axeln",
+      "keywords": [
+        "rotationsvolymer",
+        "rotera",
+        "samma",
+        "område",
+        "kring",
+        "axeln"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Rotera samma område kring y-axeln",
+      "anchor": "kring-y",
+      "url": "ma4/kapitel-3/rotationsvolymer/#kring-y",
+      "body": "För samma område kring y-axeln: x²=9−3y, x=√(9−3y). Radie x; integrera med dy från 0 till 3: V=π[9y−3y²/2]_0^3=27π/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>9</mn><mo>−</mo><mn>3</mn><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><msqrt><mn>9</mn><mo>−</mo><mn>3</mn><mi>y</mi></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><msup><mrow><mo>(</mo><msqrt><mn>9</mn><mo>−</mo><mn>3</mn><mi>y</mi></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mo>(</mo><mn>9</mn><mo>−</mo><mn>3</mn><mi>y</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mrow><mo>[</mo><mn>9</mn><mi>y</mi><mo>−</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>π</mi><mo>(</mo><mn>27</mn><mo>−</mo><mfrac><mrow><mn>27</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>27</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-ring",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Ta bort hålet ur tvärsnittsarean",
+      "keywords": [
+        "rotationsvolymer",
+        "bort",
+        "hålet",
+        "tvärsnittsarean"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Ta bort hålet ur tvärsnittsarean",
+      "anchor": "ring",
+      "url": "ma4/kapitel-3/rotationsvolymer/#ring",
+      "body": "Vid ringformigt tvärsnitt: A=π(R²−r²). Med ytterradie 3, innerradie 1 och längd 2 blir A=8π, V=16π.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><mo>(</mo><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mi>r</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><mo>(</mo><msup><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>8</mn><mi>π</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mn>8</mn><mi>π</mi><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>8</mn><mi>π</mi><mi>x</mi><mo>]</mo></mrow><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mn>16</mn><mi>π</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-jamfor",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Välj radie och tjocklek före beräkningen",
+      "keywords": [
+        "rotationsvolymer",
+        "välj",
+        "radie",
+        "och",
+        "tjocklek",
+        "före",
+        "beräkningen"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Välj radie och tjocklek före beräkningen",
+      "anchor": "jamfor",
+      "url": "ma4/kapitel-3/rotationsvolymer/#jamfor",
+      "body": "Kring x-axeln används radien y och tjocklek Δx; kring y-axeln används radien x och tjocklek Δy. Lös ut radien som funktion av integrationsvariabeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>π</mi><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-rotationsvolymer-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Rotationsvolymer",
+      "keywords": [
+        "rotationsvolymer",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/rotationsvolymer/#bokarbete",
+      "body": "S. 176–181. Samtliga uppgifter och deluppgifter på två hela nivåer: 3231–3236, 3237–3242, 3243–3248.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-start",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Sannolikhetsfördelning",
+      "keywords": [
+        "sannolikhetsfördelning"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Sannolikhetsfördelning",
+      "anchor": "start",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#start",
+      "body": "För kontinuerlig slumpvariabel har tätheten f≥0 och total integral 1. P(a≤X≤b)=∫_a^b f(x)dx. Sannolikhet för en enskild punkt är noll. Diskret variabel har enskilda utfall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>a</mi><mo>≤</mo><mi>X</mi><mo>≤</mo><mi>b</mi><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-tathet",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Kontrollera att den totala arean är 1",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "kontrollera",
+        "att",
+        "den",
+        "totala",
+        "arean"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Kontrollera att den totala arean är 1",
+      "anchor": "tathet",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#tathet",
+      "body": "För f=(4−x)/8 på [0,4], noll annars, är hela triangelns area 1. ∫_1^3 f dx=[x/2−x²/16]_1^3=1/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow><mrow><mn>8</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup><mfrac><mrow><mn>4</mn><mo>−</mo><mi>x</mi></mrow><mrow><mn>8</mn></mrow></mfrac><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>16</mn></mrow></mfrac><mo>]</mo></mrow><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>)</mo><mo>−</mo><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-normal",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Använd normalfördelningens täthetsfunktion",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "använd",
+        "normalfördelningens",
+        "täthetsfunktion"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Använd normalfördelningens täthetsfunktion",
+      "anchor": "normal",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#normal",
+      "body": "Normalfördelningens täthet f(x)=e^(−((x−μ)/σ)²/2)/(σ√(2π)), σ>0. μ medelvärde, σ standardavvikelse. Symmetri kring μ och större σ ger bredare kurva. För μ=50, σ=5 är sannolikheten 50–55 cirka 0,3413.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>σ</mi><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>50</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn id=\"ovre-gransvarde\">55</mn><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>50</mn></mrow><mrow><mn id=\"ovre-integralvarde\">55</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>≈</mo><mn id=\"sannolikhet\">0,3413</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-symmetri",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Använd symmetrin kring medelvärdet",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "använd",
+        "symmetrin",
+        "kring",
+        "medelvärdet"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Använd symmetrin kring medelvärdet",
+      "anchor": "symmetri",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#symmetri",
+      "body": "Symmetri kring μ ger lika sannolikhet på båda sidor om medelvärdet. För μ=50, σ=5 är P(45≤X≤55)≈0,6827. Använd numerisk integral i grafverktyg.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>50</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>45</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>55</mn><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>45</mn></mrow><mrow><mn>55</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>≈</mo><mn>0,6827</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-intervall",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Sätt in gränserna för ett osymmetriskt intervall",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "sätt",
+        "gränserna",
+        "för",
+        "ett",
+        "osymmetriskt",
+        "intervall"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Sätt in gränserna för ett osymmetriskt intervall",
+      "anchor": "intervall",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#intervall",
+      "body": "För osymmetriskt intervall anges faktiska gränser. Vid μ=40, σ=5 är P(37≤X≤47)=∫_37^47 f(x)dx≈0,6450.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>40</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>37</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>47</mn><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>37</mn></mrow><mrow><mn>47</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>≈</mo><mn>0,6450</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-svans",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Beräkna en svans med komplement",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "beräkna",
+        "svans",
+        "med",
+        "komplement"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Beräkna en svans med komplement",
+      "anchor": "svans",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#svans",
+      "body": "F(x)=P(X≤x)=∫_(−∞)^x f(t)dt. Höger svans P(X>x)=1−F(x). För μ=50, σ=5 fås P(X>60)=0,5−0,47725=0,02275.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mi>x</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>σ</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>60</mn><mo>)</mo><mo>=</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>60</mn></mrow><mrow><mo>∞</mo></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>60</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>50</mn></mrow><mrow><mn>60</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0,5</mn><mo>−</mo><mn>0,47725</mn><mo>=</mo><mn>0,02275</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-exponentiell",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Använd en exponentiell täthet",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "använd",
+        "exponentiell",
+        "täthet"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Använd en exponentiell täthet",
+      "anchor": "exponentiell",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#exponentiell",
+      "body": "För f(x)=(1/5)e^(−x/5) på x≥0: primitiv −e^(−x/5). P(5≤X≤10)=e^(−1)−e^(−2)≈0,2325. P(X>10)=e^(−2)≈0,1353 genom komplement.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>5</mn></mrow><mrow><mn>10</mn></mrow></msubsup><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></msup><mo>]</mo></mrow><mrow><mn>5</mn></mrow><mrow><mn>10</mn></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>0,2325</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>X</mi><mo>&gt;</mo><mn>10</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msubsup><mo largeop=\"true\">∫</mo><mrow><mn>0</mn></mrow><mrow><mn>10</mn></mrow></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".25em\"/><mi mathvariant=\"normal\">d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>0,1353</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma4-integral-sannolikhetsfordelning-bokarbete",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Bokarbete: Sannolikhetsfördelning",
+      "keywords": [
+        "sannolikhetsfördelning",
+        "arbeta",
+        "boken"
+      ],
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+      "location": "Arbeta i boken",
+      "anchor": "bokarbete",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/#bokarbete",
+      "body": "S. 168–173. Samtliga uppgifter och deluppgifter på två hela nivåer: 3220–3224, 3225–3228, 3229.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -27811,6 +29373,515 @@
           },
           {
             "title": "Stäm av målen med dina lösningar",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      }
+    ]
+  },
+  "ma4Chapter3Backfill": {
+    "scope": "Sju publicerade Ma4-adresser; källbundna metodsammandrag, exakta MathML-utdrag från undervisningsbilder. Inte originalattest. Individuella övningar och målkontroller hålls utanför. Uppgiftsanknutet medelvärdesexempel och parfacit importeras inte.",
+    "lessons": [
+      {
+        "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+        "blob": "e7ffd56d066d98a7de8c033a172449ac1ada3ceb",
+        "locations": [
+          {
+            "title": "Area under x-axeln",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Byt tecken på integralen för att få arean",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-helt-under"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lika stora delareor kan ge integralen noll",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-symmetri"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flytta den övre integrationsgränsen",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-flytta-gransen"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm gränsen som ger integral noll",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-balans"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Dela vid nollstället på en cosinuskurva",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-cosinus"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Medelvärde över ett intervall",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-medelvarde"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-area-under-x-axeln-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · beräkna integral och area",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Förklara två olika svar för samma graf",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+        "blob": "7d61728931d4fd3529dacdfe33f7bf754372c5bb",
+        "locations": [
+          {
+            "title": "Arean mellan två kurvor",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ställ upp övre minus undre",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-skillnaden"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flytta båda graferna lika mycket",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-forskjutning"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Undersök höjden mellan två kurvor i Desmos",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-demo"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Dela där kurvorna byter plats",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-byte"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När en tredje kurva blir gräns",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-tre"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två areor med samma gränser",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-par"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-arean-mellan-tva-kurvor-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · bestäm arean mellan parablerna",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Förklara varför ditt integraluttryck fungerar",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/integralberakningar/index.html",
+        "blob": "f2d1dea163ad7e30f7bd9b71dea8845e246349be",
+        "locations": [
+          {
+            "title": "Integralberäkningar",
+            "cardIds": [
+              "ma4-integral-integralberakningar-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Uppskatta arean med mittpunktsrektanglar",
+            "cardIds": [
+              "ma4-integral-integralberakningar-rektanglar"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sätt in övre gränsen och dra ifrån den undre",
+            "cardIds": [
+              "ma4-integral-integralberakningar-huvudsatsen"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs av den primitiva funktionen",
+            "cardIds": [
+              "ma4-integral-integralberakningar-avlasning"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Jämför två grafiska uppskattningar",
+            "cardIds": [
+              "ma4-integral-integralberakningar-grafisk-metod"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd logaritmen när integranden innehåller 1/x",
+            "cardIds": [
+              "ma4-integral-integralberakningar-logaritm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna och kontrollera med grafverktyg",
+            "cardIds": [
+              "ma4-integral-integralberakningar-digital-kontroll"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-integralberakningar-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · håll reda på det undre värdets tecken",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Förklara din integralberäkning",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+        "blob": "419ebc6e9dad02b0dcbf26294f6d67cf841f7461",
+        "locations": [
+          {
+            "title": "Integraler och storheter",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Följ påfyllt vatten och total volym",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-tank"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hastighet gånger tid ger meter",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-hastighet"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förflyttning och väg kan ge olika svar",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-riktning"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Integrera effekten för att få energin",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-effekt"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kraft längs vägen ger arbete",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-arbete"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm tiden när startvärdet är känt",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-bestam-tid"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-integraler-och-storheter-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · tolka en förändring",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Förklara vad din integral mäter",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+        "blob": "1016118e701f99df2b2ebf0571b0a13d0627f7da",
+        "locations": [
+          {
+            "title": "Primitiva funktioner",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad ändras när C ändras?",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-konstanten"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Öka exponenten och dividera",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-potenser"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vänd på kedjeregeln för sinus och cosinus",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-trigonometri"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Exponentialtermer och 1/x",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-exponential-och-logaritm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Skriv om en kvadrerad sinus",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-dubbla-vinkeln"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd funktionsvärdet för att bestämma C",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-villkor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-primitiva-funktioner-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · hitta en funktion som uppfyller två villkor",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Kontrollera din primitiva funktion",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+        "blob": "85a64a11e05adcfc5f8046d165f5c64e37e5b20c",
+        "locations": [
+          {
+            "title": "Rotationsvolymer",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flytta skivan längs rotationsaxeln",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-skiva"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna konens volym med skivmetoden",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-kon"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Rotera ett parabelområde kring x-axeln",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-kring-x"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Rotera samma område kring y-axeln",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-kring-y"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ta bort hålet ur tvärsnittsarean",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-ring"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj radie och tjocklek före beräkningen",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-jamfor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-rotationsvolymer-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · bestäm exakt volym",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Motivera din volymintegral",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          }
+        ]
+      },
+      {
+        "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+        "blob": "1e3f20ec8fce30891a06d53c1eb4722c952d8cde",
+        "locations": [
+          {
+            "title": "Sannolikhetsfördelning",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-start"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kontrollera att den totala arean är 1",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-tathet"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd normalfördelningens täthetsfunktion",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-normal"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd symmetrin kring medelvärdet",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-symmetri"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sätt in gränserna för ett osymmetriskt intervall",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-intervall"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna en svans med komplement",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-svans"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd en exponentiell täthet",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-exponentiell"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta i boken",
+            "cardIds": [
+              "ma4-integral-sannolikhetsfordelning-bokarbete"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Din tur · bestäm höjd och sannolikhet",
+            "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
+          },
+          {
+            "title": "Förklara hur grafen ger din sannolikhet",
             "reason": "Individuell övning eller målåterkoppling; ingen lösning importerad."
           }
         ]
