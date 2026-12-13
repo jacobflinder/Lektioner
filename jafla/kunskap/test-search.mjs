@@ -6,3 +6,7 @@ for(const r of [...cat.lessons,...cat.planning,...k.cards]){assert.match(r.url,/
 for(const r of cat.planning)assert.ok(!("body" in r)&&!("answers" in r)&&!("tasks" in r));
 for(const r of cat.lessons)assert.ok(!/prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift/.test(r.path),"assessment link "+r.path);
 console.log("PASS retrieval, course boundaries, exact dated exam, no assessment body, local URLs, no hit, explicit approval gate");
+
+assert.equal(k.coverage.sections.length,12);assert.ok(k.coverage.sections.every(s=>s.cardIds.length));for(const c of k.cards){for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.match(m,/^<math\b[\s\S]*<\/math>$/);}
+const fish=k.cards.find(c=>c.id==="integral-start");assert.equal(fish.workedMath.length,4);assert.match(fish.workedMath[3],/117/);assert.equal(grounding([fish],k,[fish.id])[0].workedMath.length,4);
+console.log("PASS all 12 pilot slide locations and preserved worked MathML in approved grounding");

@@ -61,3 +61,7 @@ for(const r of current.lessons){assert.ok(fs.existsSync(r.path),"Missing lesson 
 const knowledge=JSON.parse(fs.readFileSync("jafla/kunskap/knowledge.json","utf8"));
 for(const c of knowledge.cards){const bytes=fs.readFileSync(c.path);const sha=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");assert.equal(sha,c.blob,"Reviewed content changed: re-review "+c.id);if(c.anchor)assert.ok(fs.readFileSync(c.path,"utf8").includes('id="'+c.anchor+'"'),"Missing source anchor "+c.id);}
 console.log("PASS catalog "+current.lessons.length+" lessons, "+current.planning.length+" planning headings, "+knowledge.cards.length+" source-pinned cards");
+
+// Verify exact MathML fragments and explicit slide coverage against unchanged public source.
+for(const c of knowledge.cards){const raw=fs.readFileSync(c.path,"utf8");for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.ok(raw.includes(m),"Non-exact math source "+c.id);}
+assert.equal(knowledge.coverage.sections.length,12);for(const section of knowledge.coverage.sections)assert.ok(section.cardIds.length,"Missing pilot slide "+section.title);
