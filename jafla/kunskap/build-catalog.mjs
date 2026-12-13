@@ -169,3 +169,10 @@ if(knowledge.ma4Chapter3Backfill){
  }
  console.log("PASS Ma4 chapter 3 source locations and address coverage");
 }
+
+if(knowledge.ma4Chapter4Backfill){
+ const b=knowledge.ma4Chapter4Backfill;
+ for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8"),plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," ");assert.equal(crypto.createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex"),l.blob);for(const m of [...l.locations,...l.exclusions])assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing Ma4 complex source location "+m.title);for(const m of l.locations)for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped card "+id);assert.equal(l.locations.length+l.exclusions.length,[...raw.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)].filter(m=>/\bclass="[^"]*\bslide\b/.test(m[1])).length);}
+ assert.ok(current.lessons.filter(l=>l.course==="Ma4").every(l=>knowledge.cards.some(c=>c.course==="Ma4"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))),"Missing registered Ma4 lesson");
+ console.log("PASS Ma4 chapter 4 source locations and complete Ma4 address coverage");
+}
