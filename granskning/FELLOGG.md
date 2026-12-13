@@ -289,6 +289,28 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: fem kort fördjupade med halvvarv, speglingar, Pythagoras i två grundtrianglar, exakta värden kontrollerade i strukturell MathML inklusive tan 30°=1/√3, perioddelning och båda lösningsfamiljerna. Bild 3 och 5 kartlagda. Självständigt försök och individuell kontroll utelämnade.
 - Rättelse: `efb2ab1a4bad1e0f96f2d8f25a057e66e6a0cee1`; regression `df2df67ca18b62a9af4211d197868025265cc52d`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-MA4-001-004 – Trigonometriska ekvationer: grundfall och sammansatt vinkel
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/trigonometriska-ekvationer/index.html` (blob `e0a7d4062446e9c58c712488d58a9fdc4adee42b`), bild 1–8.
+- Belägg och åtgärd: fem kort fördjupade med geometrisk motivering och fulla grundexempel, sammansatt sinusvinkel x/2, fulla algebraiska led för cosinusargument samt generell intervallkontroll. Bild 5 kartlagd; bild 7:s självständiga facit ej importerat.
+- Rättelse: `3679513a651543f8f62c1c2ff8211a84fe5d77b7`; regression `4120d392c58976433529595935733225106eb467`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-005 – Digitala verktyg: grafisk avläsning och värdemängd
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html` (blob `31c85f4dbb1839e8f4d90004cd367d6976fef7f4`), bild 1–6, 8.
+- Belägg och åtgärd: fyra kort fördjupade med skärningspunktens x-koordinat, gradtecken, ritfönstrets pedagogiska jämförelse, strikta olikheter och motivering av utebliven lösning via värdemängd. Bild 3 och 6 kartlagda. Självständigt försök och individuell kontroll ej importerade.
+- Rättelse: `3679513a651543f8f62c1c2ff8211a84fe5d77b7`; regression `4120d392c58976433529595935733225106eb467`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-006 – Trigonometriska ettan: identiteter och frivilligt algebrastöd
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/trigonometriska-ettan/index.html` (blob `34d85c2d6b688f745a4796e9ca91cb073f982c5f`), bild 1–6, 8, 10–11.
+- Belägg och åtgärd: fem kort fördjupade med Pythagoras i alla kvadranter, teckenval, sammanhängande VL=HL-led och V.S.V., villkor för division/förkortning samt källans uttryckliga båda-led-fall och frivilliga algebraexempel. Bild 4, 6, 10 och 11 kartlagda. Ingen konkurrerande standardmetod införd; bild 7:s självständiga facit utelämnat.
+- Rättelse: `3679513a651543f8f62c1c2ff8211a84fe5d77b7`; regression `4120d392c58976433529595935733225106eb467`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
