@@ -174,6 +174,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: komplettera befintligt kort med den visade metoden, de exakta mellanleden och versionskontroll för den separata lösningsfilen. Lämna slutkontrollen och självständiga försök utanför.
 - Rättelse: kortet kompletterat i `b872d7e7c46b0b0d10f0b779f5f2c1ab59d841d0`; kompletterande källblob kontrolleras av byggaren (`0545a1c971d0c0e443ffcf4aa4d923617e926690`); regressionstest `6edd97482305f1f9df86ff5bb1b7c7d3772fcec1`. Källans bevis och två genomgångsfall kontrollerade, inte hela originalet. Renderingskontroll och lärarattest återstår.
 
+### JAFLA-MA4-004-008 – Komplexa tal som vektorer: längd och geometrisk tolkning saknas
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning från webblektionen.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/komplexa-tal-som-vektorer/index.html` (blob `8b2fa02b0b2c9f6500a164c5c7a53c0993dca212`), bild 1–5.
+- Belägg: Jaflas kort 3 saknar skillnaden mellan punkt och positionsvektor, flyttning av vektorer, fullständiga differensled och källans två längdberäkningar. Kort 4 saknar det visade cirkelexemplet. Kort 5 saknar den uttryckliga tolkningen av bandets olikhetstecken.
+- Åtgärd: fördjupa Jaflas befintliga kunskapskort. Inga ändringar av ordinarie lektioner. Individuella kontroller, egna försök och facit till dessa ska inte importeras.
+- Rättelse och verifiering: återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
