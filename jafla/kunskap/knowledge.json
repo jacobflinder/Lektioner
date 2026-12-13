@@ -9932,7 +9932,7 @@
       "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
       "location": "Vad är ett polynom?",
       "url": "mato1c/kapitel-1/introduktion/",
-      "body": "Polynom är summa av termer axⁿ, a reell och n icke-negativt heltal. Efter förenkling bestämmer högsta exponent med koefficient skild från noll graden. Negativ exponent utesluter polynom. Sätt in hela argumentet med parenteser när funktionsvärde beräknas.",
+      "body": "Polynom är summa av termer axⁿ, a reell och n icke-negativt heltal. Efter förenkling bestämmer högsta exponent med koefficient skild från noll graden. Negativ exponent utesluter polynom. Sätt in hela argumentet med parenteser när funktionsvärde beräknas. Jämför grafen för y=5 (grad 0), y=2x+1 (grad 1), y=3x² (grad 2) och y=5x³+2x²+5 (grad 3). Konstanttermen ger skärningen med y-axeln. Linjen genom (0,1) och (1,3) har k=(3−1)/(1−0)=2. För p(x)=2x³−5x+7: ett negativt argument måste stå inom parentes i både potens och produkt. Be eleven först identifiera exponenterna, sedan förenkla och motivera graden; skilj grad från koefficient och antal termer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -9962,7 +9962,7 @@
       "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
       "location": "Repetition av algebra och aritmetik",
       "url": "mato1c/kapitel-1/introduktion/",
-      "body": "Distributiva lagen, konjugat- och kvadreringsregler samt potenslagar. Multiplicera parenteser, behåll parentes runt uttryck som subtraheras och samla termer av samma grad. Källans exempel (x+5)(x−5)−(x−2)²=x²−25−(x²−4x+4)=4x−29.",
+      "body": "Distributiva lagen, konjugat- och kvadreringsregler samt potenslagar. Multiplicera parenteser, behåll parentes runt uttryck som subtraheras och samla termer av samma grad. Källans exempel (x+5)(x−5)−(x−2)²=x²−25−(x²−4x+4)=4x−29. Mellanledet efter minustecknet är x²−25−x²+4x−4; samtliga tecken i den subtraherade parentesen ändras. Kontrollera först vilken regel som gäller för respektive produkt, därefter tecken och likartade termer. Vid en elevlösning med fel tecken: fråga vilken term som ska byta tecken när parentesen tas bort. Hänvisa till repetitionssliden för själva uppgiften.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10006,7 +10006,7 @@
       "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
       "location": "Faktorisera med pq-formeln",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
-      "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3).",
+      "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3). För den visade metoden: p=−1, q=−6; x=0,5±√6,25=0,5±2,5; x₁=−2, x₂=3. Skriv sedan (x−(−2))(x−3)=(x+2)(x−3). I grafen är rötterna x-koordinaterna där y=0 och symmetrilinjen ligger mitt emellan. Kontrollera faktorerna genom multiplikation: x²−3x+2x−6=x²−x−6. En faktorform är en produkt, inte en ekvation förrän den sätts lika med noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10040,7 +10040,7 @@
       "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
       "location": "Se en faktor direkt",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
-      "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten.",
+      "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten. Källans tre metodexempel: 6x²−16x=2x·3x−2x·8=2x(3x−8); x²−121=x²−11²=(x+11)(x−11); x²−12x+36=x²−2·x·6+6²=(x−6)². Kontrollfråga: finns gemensam faktor, differens av kvadrater eller perfekt kvadrat? Om ingen passar, överväg pq-metoden enligt föregående kort.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10070,7 +10070,7 @@
       "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
       "location": "Behåll faktorn framför parenteserna",
       "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
-      "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3).",
+      "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3). Skriv 2(x²−2x−3)=0, dividera med 2 när rötterna söks; p=−2,q=−3. x=1±√4=1±2. Insättning i faktorform ger 2(x−(−1))(x−3)=2(x+1)(x−3). Två parenteser ensamma skulle ha ledande koefficient 1, inte 2. Be eleven jämföra högsta gradens koefficient före och efter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10114,7 +10114,7 @@
       "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
       "location": "Kvadratrotsmetoden",
       "url": "mato1c/kapitel-1/ekvationer/",
-      "body": "Samla allt i vänster led, förenkla och isolera x². Vid x²=a>0: x=±√a. Exempel 5x²−48=2x² ⇒3x²−48=0 ⇒3x²=48 ⇒x²=16 ⇒x=±4.",
+      "body": "Samla allt i vänster led, förenkla och isolera x². Vid x²=a>0: x=±√a. Exempel 5x²−48=2x² ⇒3x²−48=0 ⇒3x²=48 ⇒x²=16 ⇒x=±4. Polynomekvationen skrivs p(x)=0. Efter förenkling kan andragradstermer ta ut varandra; multiplicera alla fyra produkter i vardera parentesprodukten innan graden bestäms. När x²=a och a>0 måste båda tecknen följa med. Kontrollera genom kvadrering av vardera kandidaten, inte genom att skriva √a som ett negativt tal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10147,7 +10147,7 @@
       "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
       "location": "Gör koefficienten framför",
       "url": "mato1c/kapitel-1/ekvationer/",
-      "body": "Multiplicera parenteser och samla termer innan graden bestäms. Dividera båda led med ledande koefficient så x²+px+q=0; använd pq-formeln. Exempel 16x²−24x+9=0 ⇒x²−3x/2+9/16=0 ⇒x=3/4±√(9/16−9/16)=3/4, dubbelrot.",
+      "body": "Multiplicera parenteser och samla termer innan graden bestäms. Dividera båda led med ledande koefficient så x²+px+q=0; använd pq-formeln. Exempel 16x²−24x+9=0 ⇒x²−3x/2+9/16=0 ⇒x=3/4±√(9/16−9/16)=3/4, dubbelrot. Källans normalisering ger x²−(3/2)x+9/16=0, p=−3/2, q=9/16. Sätt in p och q med parenteser: x=3/4±√((3/4)²−9/16)=3/4±√0=3/4. Båda grenarna ger samma rot. Om eleven inte har dividerat konstanttermen, återgå till division av varje term med 16.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10179,7 +10179,7 @@
       "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
       "location": "Byt variabel och kontrollera",
       "url": "mato1c/kapitel-1/ekvationer/",
-      "body": "t=√x innebär t≥0, x=t². Lös i t och kontrollera att kandidaten uppfyller t=√x, sedan ursprungsekvationen. x+2√x−8=0 ⇒t²+2t−8=0 ⇒t=−1±3. t=2 ger x=4; t=−4 utesluts, eftersom √16=4≠−4. Kontroll 4+4−8=0.",
+      "body": "t=√x innebär t≥0, x=t². Lös i t och kontrollera att kandidaten uppfyller t=√x, sedan ursprungsekvationen. x+2√x−8=0 ⇒t²+2t−8=0 ⇒t=−1±3. t=2 ger x=4; t=−4 utesluts, eftersom √16=4≠−4. Kontroll 4+4−8=0. Källans √x-substitution kräver t≥0. Med t=√x gäller x=t²; lös t²+2t−8=0: t=−1±√(1+8)=−1±3, t₁=2, t₂=−4. t₁ ger x=4 och √4=2; t₂ skulle ge x=16 men √16=4≠−4. Kontroll i originalet 4+2·2−8=0. Kontrollera substitutionens villkor innan en kandidat anges som rot.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10218,7 +10218,7 @@
       "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
       "location": "Substitution i en fjärdegradsekvation",
       "url": "mato1c/kapitel-1/ekvationer/",
-      "body": "En produkt är noll precis när minst en faktor är noll. När x⁴=(x²)², sätt t=x²≥0. Lös andragradsekvationen i t, byt tillbaka och ta båda rötter när t>0. Exempel x⁴−20x²+64=0 ⇒ t²−20t+64=0 ⇒t=10±6, t=16,4 ⇒x=±4,±2.",
+      "body": "En produkt är noll precis när minst en faktor är noll. När x⁴=(x²)², sätt t=x²≥0. Lös andragradsekvationen i t, byt tillbaka och ta båda rötter när t>0. Exempel x⁴−20x²+64=0 ⇒ t²−20t+64=0 ⇒t=10±6, t=16,4 ⇒x=±4,±2. Sätt t=x²≥0. I källan x⁴−20x²+64=0 blir t²−20t+64=0 och t=10±√(100−64)=10±6. t=16 ger x=±4, t=4 ger x=±2. Kontrollera att t-värdena är icke-negativa och att båda tecken fås för varje positivt t. Vid produktform sätts varje faktor lika med noll separat; en konstant faktor skild från noll ger ingen rot.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10274,7 +10274,7 @@
       "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
       "location": "Behåll minustecknet i faktorformen",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
-      "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1).",
+      "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1). Källans p(z)=20+15z−5z²=−5(−4−3z+z²)=−5(z²−3z−4). Vid p(z)=0 blir z=3/2±√(9/4+16/4)=3/2±5/2, alltså z₁=4,z₂=−1. Faktorformen är −5(z−4)(z−(−1))=−5(z−4)(z+1). Kontrollera alla tecken vid utbrytningen. Även källans positiva koefficientfall: h(x)=5(x²−9x+20), x=9/2±√(81/4−80/4)=9/2±1/2, h(x)=5(x−5)(x−4).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10307,7 +10307,7 @@
       "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
       "location": "Bryt ut en hel parentes",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
-      "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot.",
+      "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot. Källans x²(x+2)−36(x+2)=0 ⇒ (x+2)(x²−36)=0. Sätt x+2=0 eller x²−36=0: x=−2 respektive x=±6. Dividera inte bort en faktor som kan bli noll. Vid 3x²−147=3(x²−49)=3(x²−7²)=3(x+7)(x−7) ger den konstanta faktorn 3 ingen rot.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10335,7 +10335,7 @@
       "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
       "location": "Faktorisera grupper av termer",
       "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
-      "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5.",
+      "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5. Källans (x³−5x²)−(3x−15)=0 blir x²(x−5)−3(x−5)=0, därefter (x−5)(x²−3)=0. Använd konjugatregeln med √3: (x−5)(x+√3)(x−√3)=0. Rötterna är −√3, √3, 5. Behåll minustecknet mellan grupperna; kontrollera genom att multiplicera tillbaka före nollproduktmetoden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10386,7 +10386,7 @@
       "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
       "location": "Avståndet från noll",
       "url": "mato1c/kapitel-1/absolutbelopp/",
-      "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar.",
+      "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar. |a|=a om a≥0, annars −a. Minustecken utanför beloppsstrecken påverkas inte: −|−6|=−6. Avstånd mellan x och 5 är |x−5|=|5−x|. På tallinjen ska eleven först markera de två punkterna och därefter räkna avståndet; skilj avstånd från riktad differens. √(x²)=|x|, eftersom kvadratroten är icke-negativ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10419,7 +10419,7 @@
       "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
       "location": "Dela upp i två teckenfall",
       "url": "mato1c/kapitel-1/absolutbelopp/",
-      "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut.",
+      "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut. Börja med nollstället till uttrycket innanför strecken. För |x+4|: x+4≥0 ⇔ x≥−4, då x+4; x+4<0 ⇔ x<−4, då −(x+4)=−x−4. Noll hör till första fallet. Låt eleven testa ett värde på respektive sida och vid gränsen; minustecknet måste omfatta hela uttrycket.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10458,7 +10458,7 @@
       "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
       "location": "Lös en ekvation på tallinjen och algebraiskt",
       "url": "mato1c/kapitel-1/absolutbelopp/",
-      "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna.",
+      "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna. Källans |x−4|=5: om x≥4, x−4=5 ⇒ x=9; om x<4, −(x−4)=5 ⇒ −x+4=5 ⇒ −x=1 ⇒ x=−1. Båda ligger i rätt fall och ger belopp 5. När x står i båda leden, |3x|=x+8: x≥0 ger 3x=x+8 ⇒ 2x=8 ⇒ x=4; x<0 ger −3x=x+8 ⇒ −4x=8 ⇒ x=−2. Kontrollera fall och originalekvation separat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10496,7 +10496,7 @@
       "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
       "location": "Vilka punkter ligger tillräckligt nära?",
       "url": "mato1c/kapitel-1/absolutbelopp/",
-      "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera.",
+      "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera. Källans |x−2|<6: gränserna 2−6=−4 och 2+6=8; lösningen är −4<x<8. Vid ≤ ingår gränspunkterna. På tallinjen: öppna ändpunkter för <, slutna för ≤. Be eleven förklara varför ett värde mitt i intervallet ligger tillräckligt nära 2, i stället för att gissa tecken.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10546,7 +10546,7 @@
       "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
       "location": "Ett tillåtet",
       "url": "mato1c/kapitel-1/funktioner/",
-      "body": "Exakt ett funktionsvärde för varje tillåtet x. D_f alla tillåtna x, V_f alla faktiskt uppnådda y. Vertikaltest: högst en träff för varje lodrät linje. Diskret modell har enskilda tillåtna värden; sammanhängande definitionsintervall utesluter inte hopp.",
+      "body": "Exakt ett funktionsvärde för varje tillåtet x. D_f alla tillåtna x, V_f alla faktiskt uppnådda y. Vertikaltest: högst en träff för varje lodrät linje. Diskret modell har enskilda tillåtna värden; sammanhängande definitionsintervall utesluter inte hopp. Vertikaltest: varje lodrät linje får träffa grafen högst en gång. D_f avser tillåtna x, V_f faktiskt möjliga y. Styckpris ger diskreta heltalsvärden, kilopris kan ge mellanliggande värden; modellen, inte bara formeln, avgör D_f. Ett sammanhängande x-intervall innebär inte automatiskt kontinuitet, t.ex. en avgift med hopp. I källans diagram f(x)=x²−1 har V_f:y≥−1 och g(x)=x+1 har alla reella y. Läs skärningarna som lika funktionsvärden, inte lika x- och y-koordinater.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -10564,7 +10564,7 @@
       "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
       "location": "Sätt in hela uttrycket",
       "url": "mato1c/kapitel-1/funktioner/",
-      "body": "Ersätt varje x med hela argumentet inom parentes. f(x)=2x−1 ⇒f(a+h)=2(a+h)−1=2a+2h−1. Vid funktionsdifferens: sätt hela subtraherade funktionsvärdet inom parentes innan förenkling.",
+      "body": "Ersätt varje x med hela argumentet inom parentes. f(x)=2x−1 ⇒f(a+h)=2(a+h)−1=2a+2h−1. Vid funktionsdifferens: sätt hela subtraherade funktionsvärdet inom parentes innan förenkling. För f(x)=4x−1, g(x)=x²+2x: f(2)−g(2)=(4·2−1)−(2²+2·2)=7−8=−1; g(b)−f(b)=(b²+2b)−(4b−1)=b²+2b−4b+1=b²−2b+1. För f(x)=2x−1, g(x)=x²−5: f(a+h)=2(a+h)−1=2a+2h−1; g(a+3)=(a+3)²−5=a²+2·a·3+3²−5=a²+6a+4. Förklara varje parentes innan utveckling. I en tabell och graf läses samma regel; skärningen med x-axeln ger f(x)=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10596,7 +10596,7 @@
       "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
       "location": "Definitionsmängd och värdemängd för en rot",
       "url": "mato1c/kapitel-1/funktioner/",
-      "body": "Rotens radikand ska vara ≥0 och roten är ≥0. r(x)=√(x+5): x+5≥0 ⇒x≥−5, D_r=[−5,∞). Minsta värde r(−5)=0; varje icke-negativt y nås, V_r=[0,∞).",
+      "body": "Rotens radikand ska vara ≥0 och roten är ≥0. r(x)=√(x+5): x+5≥0 ⇒x≥−5, D_r=[−5,∞). Minsta värde r(−5)=0; varje icke-negativt y nås, V_r=[0,∞). För r(x)=√(x+5) krävs x+5≥0 ⇒ x≥−5. r(−5)=√0=0. Då x+5 kan anta alla icke-negativa värden kan r(x) också anta alla icke-negativa värden. D_r: x≥−5, V_r: y≥0. Skilj argumentets tillåtlighet från rotens möjliga utvärden. Kontrollera särskilt gränspunkten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -35057,7 +35057,103 @@
           "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
         ]
       }
-    ]
+    ],
+    "deepening": {
+      "scope": "Fördjupningsrunda mot versionsbundna webblektioner; inte original- eller lärarattest.",
+      "lessons": [
+        {
+          "path": "mato1c/kapitel-1/introduktion/index.html",
+          "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+          "changedCardIds": [
+            "ma3c-algebra-polynomial-definition",
+            "ma3c-algebra-algebra-rules"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+          "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+          "changedCardIds": [
+            "ma3c-algebra-factor-pq",
+            "ma3c-algebra-factor-rules",
+            "ma3c-algebra-factor-coefficient"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/ekvationer/index.html",
+          "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+          "changedCardIds": [
+            "ma3c-algebra-square-root",
+            "ma3c-algebra-equation-pq",
+            "ma3c-algebra-substitution-root",
+            "ma3c-algebra-substitution-fourth"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+          "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+          "changedCardIds": [
+            "ma3c-algebra-factor-negative",
+            "ma3c-algebra-factor-parenthesis",
+            "ma3c-algebra-factor-groups"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+          "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+          "changedCardIds": [
+            "ma3c-algebra-absolute-definition",
+            "ma3c-algebra-absolute-cases",
+            "ma3c-algebra-absolute-equation",
+            "ma3c-algebra-absolute-inequality"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/funktioner/index.html",
+          "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+          "changedCardIds": [
+            "ma3c-algebra-function-def",
+            "ma3c-algebra-function-argument",
+            "ma3c-algebra-function-root"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        }
+      ]
+    }
   },
   "ma3cChapter2Backfill": {
     "scope": "Samtliga tio registrerade kapitel 2-adresser; valda metodavsnitt och bokhänvisningar, inte fullständig originalgranskning.",
