@@ -687,6 +687,12 @@ for(const [id,needle] of [
  ["fy1-nuclear-fusion-energy","9.4:s uttryckligen fullständiga SI-metod"],
  ["fy1-nuclear-therapy","H=w_R·D"]
 ])assert.ok(findCard(id).body.toLowerCase().includes(needle.toLowerCase()),id+" missing "+needle);
+for(const id of ["fy1-thermal-buoyancy-demo","fy1-thermal-buoyancy-derivation","fy1-thermal-buoyancy-equilibrium"]){
+ const body=findCard(id).body;
+ assert.ok(body.includes("F_lyft")&&!body.includes("F_y"),id+" must preserve the lesson notation");
+}
+assert.ok(findCard("fy1-thermal-buoyancy-derivation").body.includes("V_undan"));
+assert.ok(findCard("fy1-thermal-buoyancy-demo").body.includes("vilket föremål varje kraft verkar på"));
 const fy1TwoCars=findCard("fy1-force-two-cars");
 assert.ok(!fy1TwoCars.workedMath&&!fy1TwoCars.exercise&&!fy1TwoCars.body.includes("0,98"));
 assert.ok(!findCard("fy1-energy-kinetic-square").body.includes("fyra gånger"));
