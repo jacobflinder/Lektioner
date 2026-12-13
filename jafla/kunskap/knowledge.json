@@ -5810,6 +5810,810 @@
       "body": "Gör om en tidigare tilldelad uppgift ur 601–648 på s. 203, 212–213, 218–219 och 223 samt en ur 701–729 på s. 236 och 245–246. Välj typen du har svårast med, rätta raden där du fastnade och gör klart kvarvarande uppgifter. Datum för avstämning hämtas från aktuell planering, inte från äldre lektionsuppgift.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-charge",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Laddning bevaras vid elektronöverföring",
+      "keywords": [
+        "laddning",
+        "bevaras",
+        "vid",
+        "elektronöverföring"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Elektroner flyttas – laddning bevaras",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "Elektroner kan flyttas mellan föremål; protoner flyttas inte mellan föremålen i modellen. Elektronunderskott ger positiv nettoladdning, överskott negativ. Det ena förlorar vad det andra får, total laddning bevaras. Lika tecken repellerar, olika attraherar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-electroscope",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Elektroskopets utslag",
+      "keywords": [
+        "elektroskopets",
+        "utslag"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Vad händer i elektroskopet?",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "När elektroner tillförs genom kontakt får stång och visare samma laddningstecken och repellerar, så visaren slår ut. Ett utslag ensamt visar inte om nettoladdningen är positiv eller negativ. Förutsäg, observera, rita tecken och förklara.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-coulomb-law",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Coulombs lag med Jacobs teckenkonvention",
+      "keywords": [
+        "coulombs",
+        "lag",
+        "med",
+        "jacobs",
+        "teckenkonvention"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Coulombs lag förklarar förändringen",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "F = kQ₁Q₂/r², k = 8,99·10⁹ N·m²/C². Använd laddning i C och avstånd i m. Positivt F betecknar repulsion, negativt F attraktion; det är inte en x-komponent. Rita separata lika stora, motriktade kraftpilar. Dubbelt avstånd ger en fjärdedel av kraftens storlek, tredubbelt en niondel, halvt avstånd fyra gånger. Dubbelt belopp av en laddning vid samma avstånd ger dubbla kraftstorleken.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-electron-number",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Neutralisera positivt klot: elektronantal",
+      "keywords": [
+        "neutralisera",
+        "positivt",
+        "klot",
+        "elektronantal"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Exempel 1 · Hur många elektroner?",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "Källans genomarbetade exempel: Q = +2,5 nC = +2,5·10⁻⁹ C. Elektroner tillförs eftersom klotet har underskott. e = 1,602·10⁻¹⁹ C. Q − Ne = 0 ger Ne = Q, N = Q/e = (2,5·10⁻⁹)/(1,602·10⁻¹⁹) ≈ 1,56·10¹⁰ ≈ 1,6·10¹⁰ elektroner. Kontrollera slutladdningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-coulomb-proton",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Genomarbetad Coulombberäkning: proton och elektron",
+      "keywords": [
+        "genomarbetad",
+        "coulombberäkning",
+        "proton",
+        "och",
+        "elektron"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Exempel 2 · Kraften mellan proton och elektron",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "Klassisk punktladdningsmodell. Olika tecken ger attraktion. r = 0,051 nm = 5,1·10⁻¹¹ m. Q₁ = +1,602·10⁻¹⁹ C, Q₂ = −1,602·10⁻¹⁹ C. Q₁Q₂ ≈ −2,566·10⁻³⁸ C², r² = 2,601·10⁻²¹ m², kQ₁Q₂ ≈ −2,307·10⁻²⁸ N·m². F = kQ₁Q₂/r² ≈ −8,87·10⁻⁸ N ≈ −8,9·10⁻⁸ N. Minustecknet är attraktion enligt lektionens konvention, inte vänster/höger. Kraftens storlek på varje partikel är 8,9·10⁻⁸ N.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-coulomb-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: Coulombs lag",
+      "keywords": [
+        "bokarbete",
+        "coulombs",
+        "lag"
+      ],
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+      "location": "Socrative → tillsammans → boken",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "body": "Gör alla uppgifter 801–811. Lässtöd enligt kurskällan s. 259–269. Det som inte hinns blir läxa. Visa figur, samband, enheter och fysikalisk tolkning. Inför 8.2 läs s. 270–280, särskilt gröna rutorna noggrant. Socrative enligt lektionen; inga frågor, kod eller facit ingår.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-current-voltage",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Ström, spänning och Ohms lag",
+      "keywords": [
+        "ström",
+        "spänning",
+        "och",
+        "ohms",
+        "lag"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Laddning cirkulerar. Energi överförs.",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "I = Q/t, 1 A = 1 C/s. U = E/Q, 1 V = 1 J/C. Ström genom en komponent; spänning mellan två punkter. Laddning cirkulerar och bevaras, energi överförs. U = RI, lös ut I = U/R. Källans exempel 6,0 V/30 Ω = 0,20 A; halva U vid samma R ger 0,10 A. Konstant resistans förutsätter exempelvis oförändrad temperatur.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-current-charge-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Från ström till laddning, energi och elektronantal",
+      "keywords": [
+        "från",
+        "ström",
+        "till",
+        "laddning",
+        "energi",
+        "och",
+        "elektronantal"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Från ström till laddning, energi och elektroner",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "Q = It, E = UQ, N = Q/e där Q i elektronantalet är passerad laddnings storlek. Vid U = 6,0 V, I = 0,20 A, t = 10 s: Q = 0,20·10 C = 2,0 C; E = 6,0·2,0 J = 12 J; N = 2,0/(1,602·10⁻¹⁹) ≈ 1,25·10¹⁹ ≈ 1,2·10¹⁹. Dubbel tid vid samma U och R ger dubbla Q, E, N men oförändrat I.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-kirchhoff-node",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kirchhoffs första lag och laddningsbalans",
+      "keywords": [
+        "kirchhoffs",
+        "första",
+        "lag",
+        "och",
+        "laddningsbalans"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Laddning försvinner inte vid en förgrening",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "I stationär knutpunkt ansamlas ingen nettoladdning: summa inkommande strömmar = summa utgående. Rita riktningar och ställ upp balansen innan den okända strömmen löses ut. Källans exempel 0,50 A = 0,20 A + I ger I = 0,30 A ut ur knutpunkten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-wire-resistance",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Resistans från resistivitet och trådens tvärsnittsarea",
+      "keywords": [
+        "resistans",
+        "från",
+        "resistivitet",
+        "och",
+        "trådens",
+        "tvärsnittsarea"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Vad gör en tråd till ett större motstånd?",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "R = ρl/A, A = π(d/2)². Det är cirkulära tvärsnittsarean, inte mantelytan. Samma material och temperatur: dubbel längd ger dubbla R; dubbel diameter ger fyrdubbel A och en fjärdedel av R.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-wire-example",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Genomarbetat exempel: koppartrådens resistans",
+      "keywords": [
+        "genomarbetat",
+        "exempel",
+        "koppartrådens",
+        "resistans"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Exempel · En tråds resistans",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "r = d/2 = 0,50 mm/2 = 0,25 mm. A = πr² = π(0,25 mm)² ≈ 0,19635 mm². R = ρl/A = (0,018 Ω·mm²/m · 10 m)/(0,19635 mm²) ≈ (0,180/0,19635) Ω ≈ 0,917 Ω ≈ 0,92 Ω. Kontrollera att mm² och m förkortas så att Ω återstår.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-circuit-support",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Stöd: Ah, strömriktning, material och mätning",
+      "keywords": [
+        "stöd",
+        "strömriktning",
+        "material",
+        "och",
+        "mätning"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Stöd · Inför labben",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "1 Ah = 3600 C, Q = It. I metall går elektronerna motsatt konventionell ström; i yttre kretsen räknas ström från plus till minus. Ledare har rörliga laddningsbärare, isolatorer få lättrörliga; halvledares ledningsförmåga kan påverkas och supraledare har noll resistans under rätt villkor. En glödlampas R ökar när glödtråden värms. A i serie, V parallellt. Separat PhET-labb enligt befintlig instruktion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-circuits-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: elektriska kretsar",
+      "keywords": [
+        "bokarbete",
+        "elektriska",
+        "kretsar"
+      ],
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+      "location": "Nu övar du själv",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "body": "Gör alla 812–828 på s. 279–280. Börja 814, 819, 822, 824; fortsätt enligt källan. Det som inte hinns blir läxa. Inför labben läs s. 270–278, särskilt gröna rutorna. Inga numrerade uppgiftsfacit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-series",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Seriekoppling: samma ström",
+      "keywords": [
+        "seriekoppling",
+        "samma",
+        "ström"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Serie: samma ström genom båda",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "En enda strömväg: I samma genom alla resistorer. R_ers = R₁ + R₂. Källans exempel R_ers = 100 Ω + 200 Ω = 300 Ω, I = 12 V/300 Ω = 0,040 A. U₁ = 100 Ω·0,040 A = 4,0 V, U₂ = 200 Ω·0,040 A = 8,0 V; kontroll U₁+U₂=12 V.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-parallel",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Parallellkoppling: samma spänning och grenströmmar",
+      "keywords": [
+        "parallellkoppling",
+        "samma",
+        "spänning",
+        "och",
+        "grenströmmar"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Parallellt: samma spänning över båda",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Samma två anslutningsnoder ger U₁ = U₂ = U. Källans exempel I₁ = 12 V/100 Ω = 0,120 A, I₂ = 12 V/200 Ω = 0,060 A. I = I₁+I₂ = 0,180 A. Laddning bevaras vid förgreningen; lägre grenresistans ger större grenström.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-parallel-derive",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härled ersättningsresistans i parallell",
+      "keywords": [
+        "härled",
+        "ersättningsresistans",
+        "parallell"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Varför blir ersättningsresistansen mindre?",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Ersättningsresistansen ger samma batteriström vid samma spänning. R_ers = U/I = 12 V/0,180 A ≈ 66,7 Ω. I=I₁+I₂ och Ohms lag ger U/R_ers = U/R₁ + U/R₂. Dividera med gemensamt U ≠ 0: 1/R_ers = 1/R₁ + 1/R₂. Med källans värden 1/R_ers = 1/(100 Ω)+1/(200 Ω) = 3/(200 Ω); R_ers = 200 Ω/3 ≈ 66,7 Ω. Fler strömvägar ger mindre ersättningsresistans.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-meter",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Mät ström genom och spänning över",
+      "keywords": [
+        "mät",
+        "ström",
+        "genom",
+        "och",
+        "spänning",
+        "över"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Mät ström genom – spänning över",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Amperemeter i serie, låg inre resistans. Voltmeter parallellt mellan komponentens båda anslutningar, hög inre resistans. Lägg inte amperemeter över en verklig spänningskälla eller resistor; nästan kortslutande gren kan ge hög ström och skada.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-battery-series-parallel",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Likadana celler i serie och parallell",
+      "keywords": [
+        "likadana",
+        "celler",
+        "serie",
+        "och",
+        "parallell"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Batterier: samma ord, en annan fråga",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Två lika celler 1,5 V: likriktad serie 3,0 V; parallell med samma polaritet 1,5 V men kan ge större tillgänglig kapacitet. Vid lika inre resistanser och symmetriska anslutningar delas 0,10 A till 0,050 A per cell. Samma polspänning ensam avgör inte individuella källströmmar. Koppla inte olika celler praktiskt utan lämpligt skydd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-mixed-circuit",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Blandade kretsar: förenkla en del i taget",
+      "keywords": [
+        "blandade",
+        "kretsar",
+        "förenkla",
+        "del",
+        "taget"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Stöd: förenkla en del i taget",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Frivilligt stöd. 60 Ω i serie med 120 Ω parallellt med 240 Ω, 14 V. Börja mellan samma noder: 1/R_p = 1/120 + 1/240 = 3/240 i Ω⁻¹; R_p = 80 Ω. R_ers = 60+80 = 140 Ω; I = 14/140 = 0,10 A. U₆₀ = 0,10·60 = 6,0 V, U_p = 14−6 = 8,0 V. I₁₂₀ = 8/120 ≈ 0,0667 A, I₂₄₀ = 8/240 ≈ 0,0333 A. Kontrollera summan 0,10 A och spänningarna 14 V.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-series-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: serie- och parallellkoppling",
+      "keywords": [
+        "bokarbete",
+        "serie-",
+        "och",
+        "parallellkoppling"
+      ],
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+      "location": "Nu använder du sambanden själv",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "body": "Läs s. 281–293. Gör alla 829–838. Börja 834–835, fortsätt 833 och 829, sedan 830–832 och 836–838. Det som inte hinns blir läxa. Inför effekt läs s. 294–299, särskilt gröna rutorna. Socrative enligt källan utan frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-power-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Elektrisk effekt och energi: doppvärmardemo",
+      "keywords": [
+        "elektrisk",
+        "effekt",
+        "och",
+        "energi",
+        "doppvärmardemo"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Effekt är energi per sekund",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "P = E/t, E = Pt. 500 W betyder 500 J/s. I källans demonstration under 10 s: 500 J/s·10 s = 5 000 J; 1 000 J/s·10 s = 10 000 J. Staplarna visar energi, inte temperatur. Läraren sköter verklig demonstration och säkerhet; elever ska inte själva koppla nätspänning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-power-derive",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härledning av P = UI, RI² och U²/R",
+      "keywords": [
+        "härledning",
+        "ri²",
+        "och",
+        "u²/r"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Från laddning till effekt",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "P = E/t. Sätt in E = UQ: P = UQ/t. I = Q/t ger P = UI. Med Ohms lag U = RI fås P = RI·I = RI². Med I = U/R fås P = U(U/R) = U²/R. U och I ska höra till samma komponent. 1 W = 1 J/s = 1 V·A. Vid konstant R ger dubbel I fyrdubbel effekt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-power-load",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Effekt och ström vid parallella resistiva belastningar",
+      "keywords": [
+        "effekt",
+        "och",
+        "ström",
+        "vid",
+        "parallella",
+        "resistiva",
+        "belastningar"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Ryms båda apparaterna inom 10 A?",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "Beräkna I = P/U vid angiven spänning för resistiv belastning. Exempel: 500 W/230 V ≈ 2,17 A. Vid parallellt anslutna resistiva apparater summeras effekter och grenströmmar. Källans exempel 1500+1200=2700 W; I_tot = 2700 W/230 V ≈ 11,7 A, högre än 10 A märkström. Verklig säkringsutlösning beror på ström och tid. Säkringen skyddar ledningar mot överström och uppvärmning; inga elevförsök med nätspänning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-internal-resistance",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Batteriets inre resistans och polspänning",
+      "keywords": [
+        "batteriets",
+        "inre",
+        "resistans",
+        "och",
+        "polspänning"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Även batteriet har resistans",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "Modell vid urladdning: ideal ems ℰ i serie med inre r och yttre R. ℰ = U+rI; U = ℰ−rI. Sätt in U=RI: ℰ=RI+rI=(R+r)I, alltså I=ℰ/(R+r); beräkna därefter U=RI. Större I vid konstant ℰ och r ger större internt spänningsfall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-internal-heat",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Inre effektförlust vid ökad belastning",
+      "keywords": [
+        "inre",
+        "effektförlust",
+        "vid",
+        "ökad",
+        "belastning"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Vad händer när belastningen ökar?",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "Källans jämförelse: ℰ=6,0 V, r=1,0 Ω. Vid R=5,0 Ω: I=6/6=1,0 A, U=5,0 V. Vid R=2,0 Ω: I=6/3=2,0 A, U=4,0 V. P_inre = rI² blir 1,0 W respektive 4,0 W. Kontrollera rI+U=6,0 V i båda fall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-electric-power-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: elektrisk effekt",
+      "keywords": [
+        "bokarbete",
+        "elektrisk",
+        "effekt"
+      ],
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+      "location": "Träna · visa vad du kan",
+      "url": "fy1/kapitel-8/effekt/",
+      "body": "Gör alla 839–850 på s. 298–299. Lässtöd s. 294–297, särskilt gröna rutorna. Gör klart resten hemma. Socrative enligt källan; ingen uppgiftsbank, individuella kontroller eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-definition",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Elektriskt fält och positiv testladdning",
+      "keywords": [
+        "elektriskt",
+        "fält",
+        "och",
+        "positiv",
+        "testladdning"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Fältet beskriver platsen",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Fältets riktning är kraftens riktning på liten positiv testladdning. Fältlinjer går ut från plus och in mot minus; tätare linjer i konsekvent bild betyder större fältstyrka. Linjerna är en modell. Två laddningars krafter är lika stora och motriktade enligt Newton III.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-force",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Riktad elektrisk kraft: Fₓ = qEₓ",
+      "keywords": [
+        "riktad",
+        "elektrisk",
+        "kraft",
+        "qeₓ"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Fältstyrka och kraft: tecknet visar riktningen",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Välj höger som positiv x-riktning. Fₓ=qEₓ. Positiv q ger kraft med fältet, negativ q mot fältet. Testladdningen ändrar inte det pålagda fältet i idealmodellen. Exempel q=−3,0·10⁻⁹ C, Eₓ=+2,0·10³ N/C: Fₓ=−6,0·10⁻⁶ N = −6,0 µN åt vänster. Detta tecken är en komponent, till skillnad från attraktions-/repulsionskonventionen i Coulomblektionen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-superposition",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Superposition: addera fält med tecken",
+      "keywords": [
+        "superposition",
+        "addera",
+        "fält",
+        "med",
+        "tecken"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Flera laddningar: addera fältens pilar",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "P mitt emellan +Q till vänster och −2Q till höger på samma r. Rita varje fältpil. E₁ₓ=+kQ/r², E₂ₓ=+2kQ/r²; E_tot,x=+3kQ/r². Vänd högra laddningens tecken: E₂ₓ=−2kQ/r², E_tot,x=−kQ/r². Addera riktade fält, inte bara storlekar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-plates",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Homogent fält mellan plattor",
+      "keywords": [
+        "homogent",
+        "fält",
+        "mellan",
+        "plattor"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Mellan plattor: ett nästan jämnt fält",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Bort från kanterna nästan homogent, från positiv till negativ platta. Positiv laddning längs fältet: W=qU och W=Fd, så F/q=W/(qd)=U/d för storleken. När fältet pekar vänster och höger är plus: Eₓ=−U/d med positiva U och d. 1 N/C=1 V/m. d=2,0 cm=0,020 m, U=100 V ger Eₓ=−5,0 kV/m. Dubbel d vid samma U halverar fältstorleken.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-electron-acceleration",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Elektronens kraft och acceleration i homogent fält",
+      "keywords": [
+        "elektronens",
+        "kraft",
+        "och",
+        "acceleration",
+        "homogent",
+        "fält"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Från elektriskt fält till acceleration",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Höger plus. q=−1,602·10⁻¹⁹ C, Eₓ=−5,0·10³ N/C. Fₓ=qEₓ=(−1,602)(−5,0)·10⁻¹⁶ N=+8,01·10⁻¹⁶ N. aₓ=Fₓ/mₑ=8,01·10⁻¹⁶/(9,11·10⁻³¹) m/s²≈+8,8·10¹⁴ m/s². Homogent fält ger konstant kraft och acceleration under fri färd. Modellen är icke-relativistisk och försummar tyngd, kollisioner och kanter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-electron-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Elektriskt arbete ger elektronens rörelseenergi",
+      "keywords": [
+        "elektriskt",
+        "arbete",
+        "ger",
+        "elektronens",
+        "rörelseenergi"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Spänningen ger elektronen rörelseenergi",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Källans teckenmetod: elektron från vila, höger plus, fält åt vänster, U=100 V positiv storlek. Eₓ=−U/d, Fₓ=qEₓ=−qU/d. W=Fd=−qU=−(−1,602·10⁻¹⁹ C)·100 V=1,602·10⁻¹⁷ J. mₑv²/2=−qU, v²=−2qU/mₑ, v=√(−2qU/mₑ)≈5,9·10⁶ m/s. Fyrdubbel U ger dubbla farten. Ingen beloppsmetod i stället för teckenmetoden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-faraday",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Faradays bur och elektrostatisk jämvikt",
+      "keywords": [
+        "faradays",
+        "bur",
+        "och",
+        "elektrostatisk",
+        "jämvikt"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Laddningarna flyttar sig tills jämvikt nås",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Fria elektroner omfördelas tills E=0 i ledarmaterialet. Överskottsladdning på slutet ledande skal utan laddning i hålrummet finns på utsidan. Tomt slutet hålrum har också nollfält i elektrostatisk jämvikt. Yttre statiskt fält skärmas genom omfördelningen. Öppet skal, tidsvarierande fält eller laddningar i hålrummet kräver annan analys.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-field-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: elektriska fält",
+      "keywords": [
+        "bokarbete",
+        "elektriska",
+        "fält"
+      ],
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+      "location": "Nu använder du modellen själv",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "body": "Gör alla 851–860 på s. 307–308. Lässtöd s. 300–307. Gör klart resten hemma. Inför potential läs s. 309–314, särskilt gröna rutorna. Individuella kontroller och svar utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-difference",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Potential i en punkt och riktad potentialskillnad",
+      "keywords": [
+        "potential",
+        "punkt",
+        "och",
+        "riktad",
+        "potentialskillnad"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Mätordningen bestämmer tecknet",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Potential anges relativt vald nollnivå; spänning är skillnad mellan två punkter. U_AB=V_A−V_B. Röd mätledning i A, svart i B. 12−8=+4 V; bytt ordning ger −4 V. Nivåanalogin höjd och höjdskillnad är en modell, inte faktiska volt på möbler.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-field",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fält mot lägre potential och potentiell energi",
+      "keywords": [
+        "fält",
+        "mot",
+        "lägre",
+        "potential",
+        "och",
+        "potentiell",
+        "energi"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Fältet pekar mot lägre potential",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Fältet går från högre till lägre potential. Positiv laddning får kraft längs fältet, elektron mot fältet. Eₚ=qV. Negativ laddnings potentiella energi kan minska när den går mot högre potential. Flyttad nollnivå ändrar båda energinivåerna men inte mätbar skillnad.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-reference",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Byt referens utan att ändra fysiken",
+      "keywords": [
+        "byt",
+        "referens",
+        "utan",
+        "att",
+        "ändra",
+        "fysiken"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Ny nollnivå – samma fysik",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Förskjut båda potentialerna lika: (+100)−0=100 V och 0−(−100)=100 V. Samma geometri och skillnad ger samma fält och kraft. Negativ potential betyder lägre än vald nollnivå. Att välja referens är inte en fysisk kabel; att förbinda punkter kan ändra kopplingen eller kortsluta. Jord-symboler för samma nod representerar gemensam förbindelse.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-walk",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Potentialvandring i en hel slinga",
+      "keywords": [
+        "potentialvandring",
+        "hel",
+        "slinga"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Varje steg får ett motiverat tecken",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Källans exempel 12 V-batteri, 2 Ω och 4 Ω i serie. R_tot=6 Ω; I=12/6=2 A. V_A=0 V. Från minus till plus över batteriet: V_B=V_A+12=12 V. Genom 2 Ω med strömmen: V_C=V_B−R₁I=12−4=8 V. Genom 4 Ω: V_D=V_C−R₂I=8−8=0 V. Ideal ledning D till A ger inget fall. Kontroll Kirchhoffs spänningslag +12−4−8=0. Om vandringen vänds byts tecknen. Markör är avläsningspunkt, inte elektron.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-two-battery",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fördjupning: två batterier med olika polaritet",
+      "keywords": [
+        "fördjupning",
+        "två",
+        "batterier",
+        "med",
+        "olika",
+        "polaritet"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Två batterier: låt polariteten styra",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Källans frivilliga idealmodell: källor 10 V och 6 V, total R=2 Ω. Motverkande polaritet ger +10−6−2I=0, I=(10−6)/2=2 A. Om 6 V-källan vänds ger I=(10+6)/2=8 A. Tecken följer vald vandringsriktning. Detta är en ideal beräkningsmodell, inte instruktion för praktisk batterikoppling.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-node",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fördjupning: två källgrenar, gemensam nod",
+      "keywords": [
+        "fördjupning",
+        "två",
+        "källgrenar",
+        "gemensam",
+        "nod"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Fördjupning: två grenar matar samma resistor",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Övre nod V, undre 0 V. I₁=(10−V)/2 Ω, I₂=(8−V)/4 Ω, I=V/4 Ω. I₁+I₂=I. Multiplicera ekvationen med 4 Ω: 2(10−V)+(8−V)=V, 28−3V=V, 28=4V, V=7 V. I₁=1,5 A, I₂=0,25 A, I=1,75 A. Kontrollera summan. Negativ grenström betyder motsatt vald riktning. Frivilligt stöd enligt källan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-electric-potential-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: potential",
+      "keywords": [
+        "bokarbete",
+        "potential"
+      ],
+      "path": "fy1/kapitel-8/potential/index.html",
+      "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+      "location": "Bokens uppgifter · visa vad du kan",
+      "url": "fy1/kapitel-8/potential/",
+      "body": "Gör alla 861–870 på s. 313–314. Stöd s. 309–312 inklusive gröna rutor. Gör klart resten hemma. Socrative enligt lektionen; inga frågor, koder eller individuella svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -8918,6 +9722,614 @@
           "Socrative och externa uppgiftsbanker",
           "numrerade bokuppgiftslösningar; endast metod och hänvisning",
           "elevinlämningar"
+        ]
+      }
+    ]
+  },
+  "fy1Chapter8Backfill": {
+    "sourceCommit": "ced1e0bbd7525daf7b9556cdb30e5c3965f79d5f",
+    "scope": "Samtliga sex registrerade lektionsadresser. Metodkort från publicerat lesson-data, inte ny originalgranskning. Socrative, individuella kontroller och numrerade uppgiftsfacit utelämnas; blandade bok-/exitbilder endast bokhänvisning.",
+    "lessons": [
+      {
+        "path": "fy1/kapitel-8/coulombs-lag/index.html",
+        "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
+        "locations": [
+          {
+            "title": "Elektroner flyttas – laddning bevaras",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-charge"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer i elektroskopet?",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-electroscope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Längre avstånd – hur ändras kraften?",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-coulomb-law"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Coulombs lag förklarar förändringen",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-coulomb-law"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förbered exemplen – välj modell först",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-electron-number",
+              "fy1-electric-coulomb-proton"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Exempel 1 · Hur många elektroner?",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-electron-number"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Exempel 2 · Kraften mellan proton och elektron",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-coulomb-proton"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative → tillsammans → boken",
+            "page": 8,
+            "cardIds": [
+              "fy1-electric-coulomb-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa vad du har förstått",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-coulomb-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+        "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
+        "locations": [
+          {
+            "title": "Förbrukas strömmen i resistorn?",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-current-voltage"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Laddning cirkulerar. Energi överförs.",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-current-voltage"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från ström till laddning, energi och elektroner",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-current-charge-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Laddning försvinner inte vid en förgrening",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-kirchhoff-node"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad gör en tråd till ett större motstånd?",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-wire-resistance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Exempel · En tråds resistans",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-wire-example"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Nu övar du själv",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-circuits-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa vad du kan – utan bok",
+            "page": 8,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Stöd · Inför labben",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-circuit-support"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-8/serie-parallell/index.html",
+        "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
+        "locations": [
+          {
+            "title": "En extra resistor – större eller mindre ström?",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-series",
+              "fy1-electric-parallel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma batteri. Samma resistorer. Två kopplingar.",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-series",
+              "fy1-electric-parallel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Serie: samma ström genom båda",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-series"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Parallellt: samma spänning över båda",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-parallel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför blir ersättningsresistansen mindre?",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-parallel-derive"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mät ström genom – spänning över",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-meter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Batterier: samma ord, en annan fråga",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-battery-series-parallel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative: pröva din förklaring",
+            "page": 8,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Nu använder du sambanden själv",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-series-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Visa vad du kan – på egen hand",
+            "page": 10,
+            "cardIds": [
+              "fy1-electric-series-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Stöd: förenkla en del i taget",
+            "page": 11,
+            "cardIds": [
+              "fy1-electric-mixed-circuit"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-8/effekt/index.html",
+        "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
+        "locations": [
+          {
+            "title": "Vad betyder 500 watt?",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-power-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Doppvärmaren · tänk före",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-power-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Effekt är energi per sekund",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-power-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från laddning till effekt",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-power-derive"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Stor ström ger stor värmeeffekt",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-power-load",
+              "fy1-electric-power-derive"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ryms båda apparaterna inom 10 A?",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-power-load"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Även batteriet har resistans",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-internal-resistance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer när belastningen ökar?",
+            "page": 8,
+            "cardIds": [
+              "fy1-electric-internal-heat"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur bestämmer vi strömmen?",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-internal-resistance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Din tur · återkoppling och Socrative",
+            "page": 10,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Träna · visa vad du kan",
+            "page": 11,
+            "cardIds": [
+              "fy1-electric-electric-power-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-8/elektriska-falt/index.html",
+        "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
+        "locations": [
+          {
+            "title": "Hur kan en kraft verka utan kontakt?",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-field-definition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fältet beskriver platsen",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-field-definition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma fält – olika testladdningar",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-field-force"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fältstyrka och kraft: tecknet visar riktningen",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-field-force"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flera laddningar: addera fältens pilar",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-field-superposition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mellan plattor: ett nästan jämnt fält",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-field-plates"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ett starkt fält behöver inte ge ökande kraft",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-field-electron-acceleration"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från elektriskt fält till acceleration",
+            "page": 8,
+            "cardIds": [
+              "fy1-electric-field-electron-acceleration"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Spänningen ger elektronen rörelseenergi",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-field-electron-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Faradays bur: varför skyddas insidan?",
+            "page": 10,
+            "cardIds": [
+              "fy1-electric-faraday"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Laddningarna flyttar sig tills jämvikt nås",
+            "page": 11,
+            "cardIds": [
+              "fy1-electric-faraday"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre snabba frågor före boken",
+            "page": 12,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Kontrollera och förbättra ditt svar",
+            "page": 13,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Nu använder du modellen själv",
+            "page": 14,
+            "cardIds": [
+              "fy1-electric-field-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-8/potential/index.html",
+        "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
+        "locations": [
+          {
+            "title": "Potential: var är vi – vad skiljer två punkter?",
+            "page": 1,
+            "cardIds": [
+              "fy1-electric-potential-difference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från kateder till bänk: nivå eller skillnad?",
+            "page": 2,
+            "cardIds": [
+              "fy1-electric-potential-difference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mätordningen bestämmer tecknet",
+            "page": 3,
+            "cardIds": [
+              "fy1-electric-potential-difference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fältet pekar mot lägre potential",
+            "page": 4,
+            "cardIds": [
+              "fy1-electric-potential-field"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Din tur: riktning och nollnivå",
+            "page": 5,
+            "cardIds": [
+              "fy1-electric-potential-reference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ny nollnivå – samma fysik",
+            "page": 6,
+            "cardIds": [
+              "fy1-electric-potential-reference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Potentialvandring: följ en hel slinga",
+            "page": 7,
+            "cardIds": [
+              "fy1-electric-potential-walk"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varje steg får ett motiverat tecken",
+            "page": 8,
+            "cardIds": [
+              "fy1-electric-potential-walk"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Din tur: byt referens till C",
+            "page": 9,
+            "cardIds": [
+              "fy1-electric-potential-reference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Negativ potential är lägre än vald nollnivå",
+            "page": 10,
+            "cardIds": [
+              "fy1-electric-potential-reference"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två batterier: låt polariteten styra",
+            "page": 11,
+            "cardIds": [
+              "fy1-electric-potential-two-battery"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative · elfält och potential",
+            "page": 12,
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Bokens uppgifter · visa vad du kan",
+            "page": 13,
+            "cardIds": [
+              "fy1-electric-potential-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fördjupning: två grenar matar samma resistor",
+            "page": 14,
+            "cardIds": [
+              "fy1-electric-potential-node"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar"
         ]
       }
     ]
