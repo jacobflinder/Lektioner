@@ -188,3 +188,19 @@ for(const c of ma5new.filter(c=>c.title.startsWith("NOKflex:")))assert.match(c.b
 for(const [q,id] of [["Jacobs fyrfältstabell","ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt"],["Härledning av geometrisk summa","ma5-diskret-talfoljder-geometriska-summa"],["Induktionsprincipen","ma5-diskret-bevis-induktion-princip"],["Kontraposition","ma5-diskret-bevis-indirekta-kontraposition"],["Partiell integration produktregeln","ma5-analys-partiell-integration-regel"],["Karakteristisk ekvation med pq-formeln","ma5-analys-homogena-andra-ordningen-karakteristisk"],["Inhomogen andra ordningen","ma5-analys-inhomogena-andra-ordningen-metod"]]){const hits=searchLibrary(cat,k,q,"Ma5",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
 near(9*8*7,504);near(420/1001,.4195804195804196);near(100*101/2,5050);near(8*(2**6-1),504);near(6*8**3+5*8**2+4,3396);near(3*16**2+1,769);near((Math.sqrt(3)/2)**2+(2/4)**2,1);near(25-20-5,0);near(1+4-5,0);
 console.log("PASS Ma5 methods, exclusions, NOKflex rule, source maps and numerical examples");
+
+/* Regression of documented extraction/coverage findings, not an original or visual review. */
+const findCard=id=>k.cards.find(c=>c.id===id);
+assert.match(findCard("ma4-komplex-komplexa-tal-och-i-3").body,/z=4±3i/);
+assert.match(findCard("ma4-komplex-komplexa-tal-och-i-4").body,/5−12i/);
+assert.match(findCard("ma4-komplex-hogre-grad-3").body,/kvar 4z−4/);
+assert.match(findCard("ma4-komplex-hogre-grad-6").body,/z=−1±2i/);
+for(const x of [-3,-1,0,1,2,4]) {
+ near((x*x+1)*(x*x+2*x+5),x**4+2*x**3+6*x*x+2*x+5);
+ near((x*x+16)*(x-3),x**3-3*x*x+16*x-48);
+}
+near(4*4-3*3-8*4+25,0);near(2*4*3-8*3,0);
+near((-3)**2-2**2,5);near(2*(-3)*2,-12);
+near((Math.sqrt(3)/2)**2+(2/4)**2,1);
+assert.ok(k.ma5Chapter34Backfill.lessons.find(l=>l.path.includes("/implicit-derivering/")).exclusions.some(e=>e.anchor==="ellips"&&e.reason.includes("MathML verifierat")));
+console.log("PASS documented Ma4 omissions and Ma5 MathML extraction regression");
