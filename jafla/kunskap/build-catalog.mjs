@@ -93,3 +93,5 @@ if(knowledge.fy1Chapter4Backfill){
 }
 
 if(knowledge.fy1Chapter5Backfill){for(const l of knowledge.fy1Chapter5Backfill.lessons){assert.ok(current.lessons.some(p=>p.path===l.path.replace(/[^/]+\.js$/,"index.html")),"Unregistered energy lesson "+l.path);const raw=fs.readFileSync(l.path,"utf8");for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing energy source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped energy card "+id);}for(const id of l.bookCards||[])assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped energy book card "+id);}}
+
+if(knowledge.fy1Chapter5Backfill){assert.deepEqual(knowledge.fy1Chapter5Backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),current.lessons.filter(l=>l.path.startsWith("fy1/kapitel-5/")).map(l=>l.path).sort());for(const issue of knowledge.fy1Chapter5Backfill.sourceIssues)assert.ok(knowledge.fy1Chapter5Backfill.lessons.some(l=>l.path===issue.path&&l.blob===issue.blob),"Unmapped source issue");}
