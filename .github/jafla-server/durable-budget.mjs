@@ -9,12 +9,13 @@ import { randomUUID } from "node:crypto";
 const MAX=1_000_000_000_000;
 const amount=n=>Number.isSafeInteger(n)&&n>=0&&n<=MAX;
 const positive=n=>amount(n)&&n>0;
-const limits=["dailyUnits","monthlyUnits","dailyRequests","monthlyRequests","reserveUnits"];
+const limits=["dailyUnits","monthlyUnits","dailyRequests","monthlyRequests","reserveUnits","minuteRequests","maxInFlight"];
 const dateFormat=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"});
 const period=clock=>{
- const day=dateFormat.format(new Date(clock()));
+ const now=clock();if(!Number.isSafeInteger(now)||now<0)throw Error("Invalid server clock");
+ const day=dateFormat.format(new Date(now));
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error("Invalid server date");
- return {day,month:day.slice(0,7)};
+ return {day,month:day.slice(0,7),now};
 };
 const validLimits=c=>c&&limits.every(k=>positive(c[k]))&&c.reserveUnits<=c.dailyUnits&&c.reserveUnits<=c.monthlyUnits;
 function checkPath(path){
@@ -36,18 +37,19 @@ export function provisionBudget(path,config){
  const db=connect(path);
  try{
   db.exec(`BEGIN IMMEDIATE;
-  CREATE TABLE policy(id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL CHECK(version=1),
+  CREATE TABLE policy(id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL CHECK(version=2),
    dailyUnits INTEGER NOT NULL, monthlyUnits INTEGER NOT NULL, dailyRequests INTEGER NOT NULL,
-   monthlyRequests INTEGER NOT NULL, reserveUnits INTEGER NOT NULL, enabled INTEGER NOT NULL CHECK(enabled IN(0,1)),
+   monthlyRequests INTEGER NOT NULL, reserveUnits INTEGER NOT NULL, minuteRequests INTEGER NOT NULL, maxInFlight INTEGER NOT NULL, enabled INTEGER NOT NULL CHECK(enabled IN(0,1)),
    locked INTEGER NOT NULL CHECK(locked IN(0,1)), lastDay TEXT NOT NULL);
-  CREATE TABLE reservations(id TEXT PRIMARY KEY, day TEXT NOT NULL, month TEXT NOT NULL,
+  CREATE TABLE reservations(id TEXT PRIMARY KEY, day TEXT NOT NULL, month TEXT NOT NULL, reservedAt INTEGER NOT NULL,
    reserved INTEGER NOT NULL CHECK(reserved>0), charged INTEGER NOT NULL CHECK(charged>=0),
    state TEXT NOT NULL CHECK(state IN('pending','settled','unknown','overrun')));
   CREATE INDEX reservation_day ON reservations(day);
   CREATE INDEX reservation_month ON reservations(month);
   CREATE INDEX reservation_state ON reservations(state);
+  CREATE INDEX reservation_time ON reservations(reservedAt);
   `);
-  db.prepare("INSERT INTO policy VALUES(1,1,?,?,?,?,?,0,0,'')").run(...limits.map(k=>config[k]));
+  db.prepare("INSERT INTO policy VALUES(1,2,?,?,?,?,?,?,?,0,0,'')").run(...limits.map(k=>config[k]));
   db.exec("COMMIT");
  }catch(e){try{db.exec("ROLLBACK")}catch{}throw e}finally{db.close()}
 }
@@ -60,7 +62,7 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
  };
  const policy=()=>{
   const p=db.prepare("SELECT * FROM policy WHERE id=1").get();
-  if(!p||p.version!==1||!validLimits(p))throw Error("Missing or invalid budget policy");
+  if(!p||p.version!==2||!validLimits(p))throw Error("Missing or invalid budget policy");
   return p;
  };
  try{policy()}catch(e){db.close();throw e}
@@ -80,7 +82,8 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
   const month=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE month=? OR state IN ('pending','unknown')").get(p.month);
   const pending=db.prepare("SELECT COUNT(*) n FROM reservations WHERE state='pending'").get().n;
   const unknown=db.prepare("SELECT COUNT(*) n FROM reservations WHERE state='unknown'").get().n;
-  return {day,month,pending,unknown,remaining:Math.max(0,Math.min(p.dailyUnits-day.units,p.monthlyUnits-month.units))};
+  const recent=db.prepare("SELECT COUNT(*) n FROM reservations WHERE reservedAt>?").get(p.now-60000).n;
+  return {day,month,pending,unknown,recent,remaining:Math.max(0,Math.min(p.dailyUnits-day.units,p.monthlyUnits-month.units))};
  }
  function reserve(units){
   return transact(()=>{
@@ -90,8 +93,10 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
    if(units!==p.reserveUnits)return {ok:false,reason:"invalid-reservation"};
    const t=totals(p);
    if(t.remaining<units||t.day.requests>=p.dailyRequests||t.month.requests>=p.monthlyRequests)return {ok:false,reason:"budget-exhausted"};
+   if(t.pending+t.unknown>=p.maxInFlight)return {ok:false,reason:"concurrency-limit"};
+   if(t.recent>=p.minuteRequests)return {ok:false,reason:"rate-limited"};
    const id=randomUUID();
-   db.prepare("INSERT INTO reservations VALUES(?,?,?,?,?,'pending')").run(id,p.day,p.month,units,units);
+   db.prepare("INSERT INTO reservations VALUES(?,?,?,?,?,?,'pending')").run(id,p.day,p.month,p.now,units,units);
    return {ok:true,id,units};
   });
  }
@@ -116,7 +121,7 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
    const p=current(),t=totals(p);
    return {enabled:!!p.enabled,locked:!!p.locked,day:p.day,month:p.month,remaining:t.remaining,
     dailyCharged:t.day.units,monthlyCharged:t.month.units,accepted:t.day.requests,pending:t.pending,unknown:t.unknown,available:p.enabled&&!p.locked?t.remaining:0,
-    dailyUnits:p.dailyUnits,monthlyUnits:p.monthlyUnits,dailyRequests:p.dailyRequests,monthlyRequests:p.monthlyRequests,reserveUnits:p.reserveUnits};
+    dailyUnits:p.dailyUnits,monthlyUnits:p.monthlyUnits,dailyRequests:p.dailyRequests,monthlyRequests:p.monthlyRequests,reserveUnits:p.reserveUnits,minuteRequests:p.minuteRequests,maxInFlight:p.maxInFlight,recentRequests:t.recent};
   });
  }
  // Trusted local operator only. Lock after overrun or clock rollback is not reset here.
@@ -131,7 +136,7 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
   if(!validLimits(config))throw Error("Invalid budget limits");
   return transact(()=>{
    const p=current();if(p.enabled||p.locked)throw Error("Disable and reconcile before changing limits");
-   db.prepare("UPDATE policy SET dailyUnits=?,monthlyUnits=?,dailyRequests=?,monthlyRequests=?,reserveUnits=? WHERE id=1").run(...limits.map(k=>config[k]));
+   db.prepare("UPDATE policy SET dailyUnits=?,monthlyUnits=?,dailyRequests=?,monthlyRequests=?,reserveUnits=?,minuteRequests=?,maxInFlight=? WHERE id=1").run(...limits.map(k=>config[k]));
   });
  }
  return {reserve,finish,status,setEnabled,setLimits,close:()=>db.close()};
