@@ -267,6 +267,28 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: Jafla saknade bild 4:s vägledda exempel (utbrytning av x, faktorsats, liggande stol, pq-formel), grafens konkreta multiplicitet och metodöversikt. Tre befintliga kort kompletterade. Källkarta uppdaterad; skriptet versionsbundet. Bild 4:s självständiga försök, bild 7 och 10 samt läxfacit utelämnade. GeoGebra endast digital kontroll.
 - Rättelse: `fee1d83de1f1bdfe1e0d4ab56c9cbd378e6d2116`; regression `661d0afc078ccf18187f47011db9c43f9d5ec2ba`. Webbens uttryckliga filmanknytning är inte ny kontroll av originalfilmen; tidigare noterad PDF/film-metodskillnad kvarstår som verifieringsgrind. Ingen ordinarie elevlektion ändrad, ingen lärarattest.
 
+
+### JAFLA-MA4-001-001 – Trigonometri och trianglar: kvotval och oavrundade mellanled
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning av Ma4 kapitel 1.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/trigonometri-och-trianglar/index.html` (blob `5dfab7e7632d68c301508a937310e50f555e810e`), bild 1–7.
+- Belägg och åtgärd: fyra befintliga kort fördjupade med sidornas roller relativt vinkeln, kvotval, rimlighetskontroll, arcusfunktioner och oavrundad vinkel. Metoden från bild 5–6 återges generellt utan facit till elevens försök. Hela boknivåerna uttryckliggjorda.
+- Rättelse: `efb2ab1a4bad1e0f96f2d8f25a057e66e6a0cee1`; regression `df2df67ca18b62a9af4211d197868025265cc52d`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-002 – Enhetscirkeln: härledning, riktning och hela perioder
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/enhetscirkeln/index.html` (blob `e1865070254b64ef6a07485f0dc6b39335c52272`), bild 1–5, 7–8.
+- Belägg och åtgärd: fyra kort fördjupade med radie 1, trigonometriska kvoter, positiva/negativa vridningar, figuren för hela varv, halvvarvets koordinater och den fullständiga olikhetskedjan. Boknivåkravet förtydligat. Bild 3–4 kartlagda till befintliga kort; självständigt försök och individuell kontroll ej importerade.
+- Rättelse: `efb2ab1a4bad1e0f96f2d8f25a057e66e6a0cee1`; regression `df2df67ca18b62a9af4211d197868025265cc52d`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-003 – Symmetrier och exakta värden: härledning och vinkelfamiljer
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/enhetscirkeln-symmetrier/index.html` (blob `464811e506c4e4aadb178c545bea9724f78d3441`), bild 1–6, 8–9.
+- Belägg och åtgärd: fem kort fördjupade med halvvarv, speglingar, Pythagoras i två grundtrianglar, exakta värden kontrollerade i strukturell MathML inklusive tan 30°=1/√3, perioddelning och båda lösningsfamiljerna. Bild 3 och 5 kartlagda. Självständigt försök och individuell kontroll utelämnade.
+- Rättelse: `efb2ab1a4bad1e0f96f2d8f25a057e66e6a0cee1`; regression `df2df67ca18b62a9af4211d197868025265cc52d`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
