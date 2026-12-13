@@ -56,3 +56,18 @@ near(.8*.3/.5,.48);near(2/50,.04);near(2/100,.02);
 console.log("PASS force methods and coverage",JSON.stringify(report));
 
 assert.ok(searchLibrary(cat,k,"Newtons första lag","Fy1",12).some(h=>h.id==="fy1-force-inertia"));assert.equal(searchLibrary(cat,k,"Newtons andra lag","Fy1",12)[0].id,"newton2");
+
+assert.equal(k.fy1Chapter4Backfill.lessons.length,13);
+const forcePaths=cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-4/"));
+assert.equal(forcePaths.length,13);
+for(const l of forcePaths)assert.ok(k.cards.some(c=>c.path.startsWith(l.path.replace(/index\.html$/,""))),"Missing force lesson "+l.path);
+for(const [q,id] of [["kraftdiagram mätprotokoll dynamometer","fy1-force-lab-force-protocol"],["vagn och vikt gemensam acceleration","fy1-force-cart-acceleration"],["PhET två sätt bestämma accelerationen","fy1-force-phet-force-compare"],["massa och tyngd på jorden och månen","fy1-force-review-mass-weight"],["två kälkar kraftlagen systembyte","fy1-force-review-sleds"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+for(const l of k.fy1Chapter4Backfill.lessons)for(const id of l.bookCards||[])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+const lab=k.fy1Chapter4Backfill.lessons.find(l=>l.path.includes("/olika-krafter/"));
+assert.deepEqual(lab.locations.find(m=>m.title==="Kontrollera modellen med ett flygplan").cardIds,[]);
+near(.05*9.82,.491);near(.491/.3,1.6366666666666667);near(.25*1.6,.4);near((.439-.119)/(1.30-1.10),1.6);
+near((20-6-4)/(3+2),2);
+near((15-5)/(6-2),2.5);near(100/40,2.5);
+console.log("PASS all 13 force lesson paths, remaining lesson retrieval, lab source maps, book references and numeric checks");
