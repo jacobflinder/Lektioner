@@ -1714,6 +1714,131 @@
       "body": "Boken s. 198–199: nivå 1: 3370–3373, nivå 2: 3374–3376, nivå 3: 3377–3380. Samtliga uppgifter och deluppgifter på minst två hela nivåer. Tre centrala färdigheter: fundamentalsatsen, tolka tecknet, dela geometrisk area vid nollställen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "unit-circle-coordinates",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Enhetscirkelns koordinater",
+      "keywords": [
+        "enhetscirkel",
+        "sinus",
+        "cosinus",
+        "kvadrant"
+      ],
+      "path": "ma4/kapitel-4/enhetscirkeln/index.html",
+      "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
+      "location": "Förstå från början – steg 1",
+      "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
+      "body": "Radien är 1. För en punkt på enhetscirkeln gäller x=cos v och y=sin v. Punkten skrivs (cos v; sin v). Vid 90° är x=0 och y=1. Använd cirkelns axlar och projektioner för att förklara tecknen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "foundation-panel"
+    },
+    {
+      "id": "unit-circle-radians",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Radianer från båglängd",
+      "keywords": [
+        "radianer",
+        "grader",
+        "båglängd",
+        "pi"
+      ],
+      "path": "ma4/kapitel-4/enhetscirkeln/index.html",
+      "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
+      "location": "Förstå från början – steg 2",
+      "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
+      "body": "Vinkelns radianmått är v=s/r, där s är båglängden. När r=1 är v=s numeriskt. Helt varv: s=2π·1=2π, alltså 360°=2π rad. Halvt varv: 2π/2=π, alltså 180°=π rad. Omräkning: gradtalet multiplicerat med π/180.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "foundation-panel"
+    },
+    {
+      "id": "unit-circle-exact-values",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Härled exakta trigonometriska värden",
+      "keywords": [
+        "45°",
+        "30°",
+        "60°",
+        "pythagoras",
+        "liksidig triangel"
+      ],
+      "path": "ma4/kapitel-4/enhetscirkeln/understand.js",
+      "blob": "ea30529633177eb8040b17a47ca3e2062909ebc0",
+      "location": "triangelns stegvisa återkoppling",
+      "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
+      "body": "Vid 45° är kateterna lika: x=y=a. Hypotenusan är 1. Pythagoras: a²+a²=1², 2a²=1, a²=1/2, a=√2/2. Vid 30° halveras en liksidig triangel med sidan 2. Halv bas=1, hypotenusa=2, höjd=√(2²−1²)=√3. Skala hypotenusan till 1: kateterna 1/2 och √3/2. Vid 60° är den lodräta kateten längst. Cosinus är x-koordinaten, sinus y-koordinaten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "unit-circle-quadrants",
+      "kind": "knowledge",
+      "course": "Ma4",
+      "title": "Kvadranter, referensvinkel och spegling",
+      "keywords": [
+        "kvadrant",
+        "referensvinkel",
+        "spegling",
+        "tecken"
+      ],
+      "path": "ma4/kapitel-4/enhetscirkeln/index.html",
+      "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
+      "location": "Förstå från början – steg 4 och Utforska",
+      "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
+      "body": "Spegling i y-axeln: x byter tecken och y är oförändrad. 30°: (√3/2; 1/2). 150°=180°−30°=5π/6 rad: (−√3/2; 1/2). Kvadrant II: (−,+), III: (−,−), IV: (+,−). Bestäm referensvinkelns belopp först, sedan tecknen utifrån kvadranten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "foundation-panel"
+    },
+    {
+      "id": "harmonics-fixed-string",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Grundton och deltoner på en sträng",
+      "keywords": [
+        "grundton",
+        "överton",
+        "delton",
+        "stående våg",
+        "noder"
+      ],
+      "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+      "blob": "bdc1711cd72c3676b2775a4a772f6f26d99c4f60",
+      "location": "Förklara observationen",
+      "url": "fy2/kapitel-2/grundton-overtoner-klang/",
+      "body": "En sträng med två fasta ändar har noder vid ändarna. Grundtonens frekvens är f₁; delton nummer n har frekvensen fₙ=n·f₁. Övertonerna är deltonerna ovanför grundtonen. Modellen visar svängningsmoder och deras sammanlagda våg.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>f</mi><mn>1</mn></msub></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>n</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "harmonics-timbre",
+      "kind": "knowledge",
+      "course": "Fy2",
+      "title": "Tonhöjd, klang och relativa amplituder",
+      "keywords": [
+        "klang",
+        "tonhöjd",
+        "frekvens",
+        "amplitud",
+        "ljudstyrka"
+      ],
+      "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+      "blob": "bdc1711cd72c3676b2775a4a772f6f26d99c4f60",
+      "location": "Förklara observationen och modellens beskrivning",
+      "url": "fy2/kapitel-2/grundton-overtoner-klang/",
+      "body": "Övertonernas relativa amplituder påverkar klangen. Jämför först med att ändra en övertons amplitud medan grundfrekvensen är oförändrad. Jämför sedan med att ändra grundfrekvensen men behålla amplitudförhållandena. Ljudstyrkan kan också ändras när fler deltoner läggs till. Grafen är en idealiserad summa av sinusformade deltoner med samma startfas, inte en uppmätt ljudsignal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {

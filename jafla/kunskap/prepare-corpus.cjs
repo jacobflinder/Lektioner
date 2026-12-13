@@ -37,23 +37,28 @@ const review=async()=>{
   page.on("pageerror",e=>errors.push(String(e).slice(0,200)));
   try{
    await page.goto(origin+"/"+lesson.path,{waitUntil:"load",timeout:18000});
-   await page.locator("section.slide,main .slide,#slides .slide").first().waitFor({state:"attached",timeout:5000});
-   const extracted=await page.evaluate(()=>{
+   const layout=lesson.path==="ma4/kapitel-4/enhetscirkeln/index.html"?"unit-circle":lesson.path==="fy2/kapitel-2/grundton-overtoner-klang/index.html"?"harmonics":"slides";
+   const selector=layout==="unit-circle"?".u-step":layout==="harmonics"?"body > details":"section.slide,main .slide,#slides .slide";
+   await page.locator(selector).first().waitFor({state:"attached",timeout:5000});
+   const extracted=await page.evaluate((layout)=>{
     const clean=s=>String(s||"").replace(/\s+/g," ").trim();
     const assessment=/\b(?:prov(?:et|frågor?|uppgift(?:er)?|facit)?|veckokoll(?:et)?|terminskoll|parprov|andra chansen|tredje chansen|socrative|bedömnings(?:uppgift|stöd|matris)|diagnos|utcheckning|slutkontroll|kontrollera vad du kan|stäm av målen|målcheck|exit ticket|individuell kontroll|självtest|kunskapskoll|lärarstöd|lärarnotering|lärarversion|facit till (?:boken|provet)|nationella prov)\b/i;
     const hiddenAssessmentId=/^(?:exit|utcheckning|avslutning|mal|mål|socrative|quiz|test|kontroll|slutkontroll)(?:$|[-_])/i;
-    const teacherSelector=".teacher-note,.teacher-notes,.teacher-only,.teacher-panel,.teacher,.lararnotering,.lararstod,[data-teacher-only],[data-teacher-note],#teacher-notes,.source-note,.quiz,.feedback-box,.socrative,.self-test,.sjalvtest,[data-quiz],[data-socrative],[data-assessment],.assessment,.test-questions,script,style,template,iframe,object,embed,canvas,form,input,button,select,textarea,nav,a[href*='lararstod'],a[href*='socrative'],[contenteditable]";
+    const teacherSelector=".teacher-note,.teacher-notes,.teacher-only,.teacher-panel,.teacher,.lararnotering,.lararstod,[data-teacher-only],[data-teacher-note],#teacher-notes,.source-note,.quiz,.feedback-box,.socrative,.self-test,.sjalvtest,[data-quiz],[data-socrative],[data-assessment],.assessment,.test-questions,script,style,template,iframe,object,embed,form,input,button,select,textarea,nav,a[href*='lararstod'],a[href*='socrative'],[contenteditable]";
     const mathTags=new Set("math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup munder mover munderover mspace mfenced mtable mtr mtd mpadded mphantom menclose mstyle semantics".split(" "));
     const safeMath=(node)=>{function rec(n){if(n.nodeType===3)return n.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");if(n.nodeType!==1||!mathTags.has(n.localName))return "";const attrs=["display","mathvariant","stretchy","width","height","depth","open","close","separators","accent","accentunder","displaystyle","scriptlevel","notation"].filter(a=>n.hasAttribute(a)).map(a=>" "+a+'="'+n.getAttribute(a).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"').join("");return "<"+n.localName+attrs+">"+Array.from(n.childNodes).map(rec).join("")+"</"+n.localName+">"}return rec(node)};
-    const slides=Array.from(document.querySelectorAll("section.slide,main .slide,#slides .slide")).filter(s=>!s.parentElement.closest(".slide"));
+    const slides=layout==="unit-circle"?Array.from(document.querySelectorAll("#foundation-panel .u-step,#study-panel .study-block")):layout==="harmonics"?Array.from(document.querySelectorAll("body > main,body > details")):Array.from(document.querySelectorAll("section.slide,main .slide,#slides .slide")).filter(s=>!s.parentElement.closest(".slide"));
     return slides.map((slide,i)=>{
-     const title=clean(slide.getAttribute("data-title")||slide.querySelector("h1,h2,.page-title")?.textContent||slide.getAttribute("aria-label")||"Bild "+(i+1));
+     const title=clean(slide.getAttribute("data-title")||slide.querySelector("h1,h2,h3,.page-title,summary")?.textContent||slide.getAttribute("aria-label")||"Bild "+(i+1));
      const id=slide.id||null;
+     // Unit-circle workshop: only instructional steps and explanatory panel, not the practice/quick-check bank.
+     if(layout==="unit-circle"&&["4","5"].includes(slide.getAttribute("data-u-step")))return {number:i+1,id,title,status:"excluded-practice-transfer"};
      const key=title+" "+(id||"")+" "+clean(slide.querySelector(".eyebrow,.page-head .eyebrow")?.textContent);
      // No teacher attributes or raw JSON/script data ever exported.
      if(assessment.test(key)||hiddenAssessmentId.test(id||""))return {number:i+1,id,title,status:"excluded-assessment-or-activity"};
      const clone=slide.cloneNode(true);
      clone.querySelectorAll(teacherSelector).forEach(n=>n.remove());
+     if(layout==="unit-circle")clone.querySelectorAll("#u-radian-challenge,#u-final,.u-options,.u-feedback,.feedback,.hint-panel").forEach(n=>n.remove());
      // Conservative block-level screening, including mixed bookwork/exit pages.
      for(const n of Array.from(clone.querySelectorAll("section,article,aside,details,div,ol,ul,p,table,h1,h2,h3,h4")).reverse()){
       const heading=clean(n.matches("h1,h2,h3,h4")?n.textContent:n.querySelector(":scope > h1,:scope > h2,:scope > h3,:scope > h4,:scope > summary,:scope > strong")?.textContent);
@@ -67,7 +72,7 @@ const review=async()=>{
       if(n.nodeType===3){const t=clean(n.textContent);if(t)blocks.push({type:"text",text:t});return;}
       if(n.nodeType!==1)return;
       if(n.localName==="math"){const value=safeMath(n);if(value)blocks.push({type:"mathml",value});return;}
-      if(["svg","img","video"].includes(n.localName)){
+      if(["svg","img","video","canvas"].includes(n.localName)){
        const label=clean(n.getAttribute("aria-label")||n.getAttribute("alt")||n.querySelector("title")?.textContent||"");
        figures.push({type:n.localName,label,source:clean(n.getAttribute("src")||"")||null});return;
       }
@@ -82,7 +87,7 @@ const review=async()=>{
      if(!size)return {number:i+1,id,title,status:"empty"};
      return {number:i+1,id,title,status:"candidate",blocks,figures};
     });
-   });
+   },layout);
    const candidates=extracted.filter(s=>s.status==="candidate");
    const fingerprints=[...sources].sort().map(p=>({path:p,sha256:hash(fs.readFileSync(p))}));
    const status=candidates.length?(errors.length||missing.size?"partial-render":"candidate"):"no-candidate";
@@ -100,6 +105,7 @@ const review=async()=>{
  fs.writeFileSync(out+"/candidates.json",JSON.stringify({schema:1,course,sourceRevision:process.env.GITHUB_SHA||null,review:"unreviewed; never send to model; subject, rights and confidentiality checks pending",records},null,2));
  console.log("JAFLA_CORPUS_SUMMARY "+JSON.stringify({course,...counts}));
  console.log("JAFLA_GAPS "+JSON.stringify(summary.filter(r=>r.status!=="candidate").map(r=>[r.path,r.status,r.candidates,r.reason||""])));
- assert.ok(counts.withCandidate>0,"No lessons extracted");
+ assert.equal(counts.withCandidate,counts.lessons,"At least one registered lesson has no extracted candidate");
+ assert.equal(counts.partialOrFailed,0,"Incomplete lesson rendering requires review");
 };
 review().catch(e=>{console.error(e);process.exit(1)});

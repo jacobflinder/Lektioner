@@ -19,3 +19,6 @@ for(const [q,id] of [["potensregeln baklänges","primitive-power"],["beräkna ko
 const condition=k.cards.find(c=>c.id==="condition-worked");assert.ok(condition.sourceFormulae.some(f=>f.value==="35=36/2+12+C"));assert.ok(grounding([condition],k,[condition.id])[0].sourceFormulae.length>5);
 assert.ok(k.cards.find(c=>c.id==="integral-proof").motivationMath.length>=10);
 console.log("PASS integral learning cards, proof, source formula preservation and approval gate");
+
+for(const [q,course,id] of [["enhetscirkelns koordinater","Ma4","unit-circle-coordinates"],["radianer från båglängd","Ma4","unit-circle-radians"],["härled exakta trigonometriska värden","Ma4","unit-circle-exact-values"],["grundton och deltoner på en sträng","Fy2","harmonics-fixed-string"],["tonhöjd klang relativa amplituder","Fy2","harmonics-timbre"]]){const hits=searchLibrary(cat,k,q,course,30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+console.log("PASS unit-circle and harmonics source cards");
