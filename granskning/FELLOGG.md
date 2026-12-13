@@ -138,6 +138,13 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg: pilot-gate.mjs tog enbart course och question, och verified-library.mjs rangordnade hela kursens godkända kort. En metod från en annan lektion kan därför följa med, även om kursen är rätt (jfr dokumenterad konflikt om elektronens handregel i Fy2).
 - Åtgärd: exakt lektionsadress krävs i versionsverifierat biblioteksläge; dubbel filtrering före rangordning och före reservation, ingen fallback, separat lektions- och elevdata i HTTP-anropet. Systeminstruktion kräver tillämplig källmetod och avstående vid otillräckligt eller motstridigt metodunderlag. Syntetiskt HTTP-test täcker faktisk transport, fel kurs/lektion/ankare och ogodkända kort. Ingen attestation eller elevåtkomst. Semantisk metodgranskning, stöd för godkända förkunskapsrelationer och originalgranskning kvarstår.
 
+### JAFLA-TECH-006 – Verifierat bibliotek och lokal modelltransport var inte sammanbundna
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1.
+- Status: Intern brygga implementerad, CI och riktig modellprovning återstår.
+- Belägg: verified-library.mjs skapade godkännandegate medan local-benchmark.mjs använde separat syntetiskt bibliotek. Inget gemensamt anrop med den faktiska versionsverifierade kravspecifikationen och biblioteket.
+- Åtgärd: createVerifiedLocalPilot återanvänder kontrollerad checkout, godkännandegate, verklig pedagogisk kravspecifikation, svarspipeline och lokal transport. Null approvals blockerar innan nätanrop. Syntetiska testkort förblir separata, ingen lärarattest. Fortfarande ingen elevserver, verklig autentisering, SymPy-svarskoppling eller modellkörning.
+- Kvarvarande sökbegränsning: ren symbolfråga utan matchande ord kan avvisas trots rätt lektion; verifierad metod-/lektionsbildskontext behöver införas, ingen gissad standardmetod.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

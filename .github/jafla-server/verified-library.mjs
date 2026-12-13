@@ -5,9 +5,17 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { createPilotGate, testPilotGate } from "./pilot-gate.mjs";
+import { createLocalProvider } from "./local-provider.mjs";
+import { createSimulatedPipeline } from "./simulated-pipeline.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
 
-export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null}) {
+// Receives ONLY the server-filtered approval set, never raw request data.
+export function selectApprovedLessonIds(approvedKnowledge,question,course,lesson) {
+  const scoped=approvedKnowledge.cards.filter(c=>c.course===course&&c.url.split("#",1)[0]===lesson);
+  return searchLibrary({lessons:[],planning:[]},{cards:scoped},question,course,20).map(c=>c.id);
+}
+
+function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null}) {
   if (!/^[0-9a-f]{40}$/.test(expectedRevision)) throw Error("Expected an exact trusted revision");
   const root = realpathSync(fileURLToPath(new URL("../../", import.meta.url)));
   const git = (...args) => execFileSync("git", args, {cwd:root,encoding:"utf8",timeout:30000,maxBuffer:8*1024*1024}).trim();
@@ -24,24 +32,42 @@ export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, r
   const result = JSON.parse(raw);
   if (result.status !== "PASS" || !Array.isArray(result.approvedCardIds)) throw Error("Publication verification failed");
   const data = JSON.parse(readFileSync(resolve(root,"jafla/kunskap/knowledge.json"),"utf8"));
+  const pedagogy=readFileSync(resolve(root,"jafla/pedagogik/kravspecifikation.md"),"utf8");
   assertCheckout();
   const allowed = new Set(result.approvedCardIds);
   const approvedKnowledge = {cards:data.cards.filter(c=>allowed.has(c.id))};
   // Search only approved cards; metadata/other lesson text cannot become evidence.
-  const emptyCatalog = {lessons:[],planning:[]};
-  const selectIds = (question,course,lesson) => searchLibrary(emptyCatalog,{cards:approvedKnowledge.cards.filter(c=>c.course===course&&c.url.split("#",1)[0]===lesson)},question,course,20).map(c=>c.id);
-  return createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:result.approvedCardIds,
+  const selectIds = (question,course,lesson) => selectApprovedLessonIds(approvedKnowledge,question,course,lesson);
+  const gate=createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:result.approvedCardIds,
     selectIds,maxRequests,budgetUnits,reserveUnits,budgetLedger,requireLesson:true});
+  return {gate,pedagogy};
+}
+
+export function loadVerifiedPilot(config){return loadVerifiedContext(config).gate;}
+
+// Same gated answer chain as the benchmark, but with actual version-verified
+// approvals and pedagogy. Explicitly still a teacher-only synthetic pilot.
+// No HTTP listener, no operator auth from user input, no automatic public access.
+// Existing batch reservation is measured in local tokens, not economic quotas.
+export function createVerifiedLocalPilot({library,local,timeoutMs=125000}){
+  const {gate,pedagogy}=loadVerifiedContext(library);
+  const provider=createLocalProvider(local);
+  const answer=createSimulatedPipeline({gate,pedagogy,provider,timeoutMs});
+  return Object.freeze({answer,status:gate.status});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   console.log(JSON.stringify({policyTests:testPilotGate()}));
   const revision = process.argv[2];
-  const gate = loadVerifiedPilot({expectedRevision:revision,maxRequests:2,budgetUnits:100,reserveUnits:40});
+  const library={expectedRevision:revision,maxRequests:2,budgetUnits:100,reserveUnits:40};
+  const gate = loadVerifiedPilot(library);
   const status = gate.status();
   if (status.approvedCards === 0) {
     const attempt=gate.begin({course:"Fy1",question:"Vad är densitet?"},{teacher:true,syntheticOnly:true});
     if (attempt.ok || attempt.reason !== "no-approved-sources" || gate.status().remaining !== 100) throw Error("Empty approval gate regression");
+    const pilot=createVerifiedLocalPilot({library,local:{port:1,model:"synthetic-no-call",timeoutMs:100}});
+    const answer=await pilot.answer({course:"Fy1",lesson:"fy1/kapitel-2/densitet/",question:"Vad är densitet?"},{teacher:true,syntheticOnly:true});
+    if(answer.ok||answer.reason!=="no-approved-sources"||pilot.status().remaining!==100)throw Error("Verified local bridge empty-approval regression");
   }
   console.log(JSON.stringify({status:"PASS",revision,approvedCards:status.approvedCards,networkCalls:0}));
 }
