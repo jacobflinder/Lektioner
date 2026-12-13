@@ -1182,3 +1182,73 @@ Dessa poster avser kunskapskortens fördjupningsbehov, inte påstådda nya fel i
 - Källfil: `ma5/kapitel-4/homogena-andra-ordningen/index.html` (blob `6501a333d51eceff92268dbc52395ee6b2a4e318`), bildankare `ex2`. Kort: `ma5-analys-homogena-andra-ordningen-ex2`.
 - Belägg och åtgärd: Källan anger y=u·e^(2x) och u=Cx+D utan utskriven mellanliggande derivering. Kortet kompletterar just den algebraiska kedjan. Utvecklad produktregel ger VL=e^(2x)u″, därefter u″=0 och u=Cx+D. Källans metod bevarad, algebraisk motivering härledd; regression kontrollerar VL=0.
 - Rättelse: gemensamma kunskapsrevisioner ovan; original-PDF/filmer, faktisk rendering och aktuell CI ej slutverifierade.
+
+
+## JAFLA-MA3C – källbunden fördjupningsrunda 2026-12-13
+
+- Sparad i PR #551; ny CI-verifiering och original-/lärarattest kvarstår. 49/49 adresser, 180 kompletterade av 229 befintliga kort. Metodkedjor, härledningar, modell-/grafförklaringar och felsökningsstöd förtydligade. Ordinarie webblektioner oförändrade.
+- Revisioner: `78979aa`, `c793be3`, `93137bf`, `74939c9`, `8d69330`, `6303597`; regression `660fdca`; utvalt exakt käll-MathML `576bb5f`.
+- Källkarta, inte original-/renderingsattest:
+
+| Lektion | Källblob | Ändrade kort |
+| --- | --- | ---: |
+| `mato1c/kapitel-1/introduktion/index.html` | `18909edc8239e098ee49828e54b0a224beea1a27` | 2 |
+| `mato1c/kapitel-1/polynom-och-rakneregler/index.html` | `1f29021a91cf2b1b90156455f26ee79d91d7aee5` | 3 |
+| `mato1c/kapitel-1/ekvationer/index.html` | `a32c053a4a893e6b4801842b7324ad218450e25a` | 4 |
+| `mato1c/kapitel-1/ekvationer-och-faktorisering/index.html` | `f22c771b5c2bf8235c462a6cabc3893b8b941b97` | 3 |
+| `mato1c/kapitel-1/absolutbelopp/index.html` | `0590f67137a6f7cad0f8a5b069e67da705715cc7` | 4 |
+| `mato1c/kapitel-1/funktioner/index.html` | `743bf40fa1276414bb96b7e26d5375ce30079a69` | 3 |
+| `mato1c/kapitel-1/polynomfunktioner/index.html` | `4311e1bee0644e0e6a88d6a8534032acad704746` | 4 |
+| `mato1c/kapitel-1/rationella-uttryck/index.html` | `a1f8b6395488b88b6e0674b012c35bfea715a62e` | 3 |
+| `mato1c/kapitel-1/forkorta-rationella-uttryck/index.html` | `9fd63932a6afbe1d83403dd0daeb43e0bd0de37a` | 4 |
+| `mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html` | `daae8823d114774188f6d8b4ad9c0f5f8cb12ec3` | 4 |
+| `mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html` | `fea3a68783de8daf89a3c64be87a28dc3bfe9db0` | 4 |
+| `mato1c/kapitel-1/tangent-och-sekant/index.html` | `d333732c06b63c8269d5da8971493b1e14b0d866` | 3 |
+| `mato1c/kapitel-1/gransvarde/index.html` | `eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730` | 3 |
+| `mato1c/kapitel-1/kontinuerliga-funktioner/index.html` | `db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512` | 2 |
+| `mato1c/kapitel-2/andringskvoter/index.html` | `8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12` | 4 |
+| `mato1c/kapitel-2/begreppet-derivata/index.html` | `9668b42e39266d43679f5ccd9631118a1ec1ed81` | 4 |
+| `mato1c/kapitel-2/numerisk-derivering/index.html` | `56f77743612a38700e9753db12efc6deeff106ad` | 3 |
+| `mato1c/kapitel-2/derivatans-definition/index.html` | `a85e082dcf4766e9d27284a379eef9216ee39028` | 3 |
+| `mato1c/kapitel-2/deriveringsregler/index.html` | `2ab7c88a7b2ba492b619a07a8dfb23383f2039a1` | 5 |
+| `mato1c/kapitel-2/mer-om-polynom/index.html` | `2160847f870d52c0695326368c528429340f1d11` | 5 |
+| `mato1c/kapitel-2/potensfunktioner/index.html` | `c40c3ebecb9e95b171508a07c4ae83c48a10e7fb` | 4 |
+| `mato1c/kapitel-2/tangenter-och-derivata/index.html` | `bdab6ebb483064e01a5244bbe6d7ccee7b1439ac` | 3 |
+| `mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html` | `138d978c4a40502629c11dde6d0f8c6b80054575` | 6 |
+| `mato1c/kapitel-2/tillampningar/index.html` | `9386604e54f0a5b40cd303819559881ea819d6ca` | 2 |
+| `mato1c/kapitel-3/vaxande-och-avtagande/index.html` | `804ea726ad7af15054854d25dde8c06a1f302e88` | 2 |
+| `mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html` | `300c4fc10848d6796d476b94400fcf79440879d9` | 2 |
+| `mato1c/kapitel-3/andraderivatan/index.html` | `30a7f53f84121288701d4726080d3ba5e89a4b32` | 2 |
+| `mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html` | `f1a72b199b4f1606199413e2295b190166ca11e1` | 3 |
+| `mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html` | `b5460fc75acfb84cf92fee9969eb40ffe7abd873` | 3 |
+| `mato1c/kapitel-3/storsta-och-minsta-varde/index.html` | `f2b7cad64c1d46e0eba4bfa5b347695a74737028` | 1 |
+| `mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html` | `777735b372dd4039f09bdb169d92102b50436f15` | 1 |
+| `mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html` | `4862ff70161f45f532a61912de9623a51373e9eb` | 2 |
+| `mato1c/kapitel-3/blandade-problem/index.html` | `6327ede712a2210e5aa0ffe2b13b181f14a2f1d9` | 2 |
+| `mato1c/kapitel-3/deriverbarhet/index.html` | `c9e181c13dd9b140424df05da94a31e07a3ea8d7` | 3 |
+| `mato1c/kapitel-3/primitiva-funktioner/index.html` | `0d57019445abc4612fe641717d7ce26ff578beca` | 8 |
+| `mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html` | `9508c73fc145ba7978377fa4c210c7dfa5731327` | 4 |
+| `mato1c/kapitel-3/integraler-och-area/index.html` | `2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7` | 8 |
+| `mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html` | `e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13` | 4 |
+| `mato1c/kapitel-3/mer-om-integraler/index.html` | `de81a3ab2b84813db941f97f2bac9932df29c188` | 8 |
+| `mato1c/kapitel-3/tillampningar-av-integraler/index.html` | `725f83b495f4340011ee8b60bc0aae127926c572` | 12 |
+| `mato1c/kapitel-4/ratvinkliga-trianglar/index.html` | `443f29c650a6c7303571038af454e20ef7e4c02c` | 4 |
+| `mato1c/kapitel-4/exakta-trigonometriska-varden/index.html` | `b33acc01801815770804eac5243e6bd6d3f72755` | 3 |
+| `mato1c/kapitel-4/enhetscirkeln/index.html` | `a370a67fcf693f401acdbcb5fbca489fc7194496` | 4 |
+| `mato1c/kapitel-4/trigonometriska-ekvationer/index.html` | `6428c6338a8f2c75ba9bbdfad602ede54a333253` | 3 |
+| `mato1c/kapitel-4/areasatsen/index.html` | `a6b215b2ac23237a866f3cc001bd74a30495ac5b` | 3 |
+| `mato1c/kapitel-4/sinussatsen/index.html` | `6a5591aca1b2cbce4e677509faedb8e404069e14` | 2 |
+| `mato1c/kapitel-4/sinussatsens-tva-fall/index.html` | `5e9417713adcfdbc7fbfebef11515f4facb16739` | 3 |
+| `mato1c/kapitel-4/cosinussatsen/index.html` | `5a8d657313143854b1e4b71ea2dc3db2d5ecc207` | 5 |
+| `mato1c/kapitel-4/tillampningar-och-problemlosning/index.html` | `648a6e5590a2eebfe5c06083c1c453fadc9e6d39` | 3 |
+
+### JAFLA-MA3C-003-001 – Självständiga lösningar i tidigare kunskapskort
+- Status: åtgärdad för identifierade kort; full CI återstår. P1.
+- Metodstöd utan talfacit i `primitive-practice`, `integral-practice-chain`, `integral-two-curves-practice`, `signed-integral-extra`, `integral-vatten`; borttagna lösningsfält i `integral-bokarbete`. `ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative` och `ma3c-extrema-blandade-problem-parameter` ersatta med symbolisk vägledning. Regression kontrollerar identifierade gränser.
+
+### JAFLA-MA3C-003-002 – Bokens fullständiga nivåer
+- Status: öppen bokkontroll. P1.
+- Växande/avtagande, extrem-/terrasspunkter och andraderivatan: webbkällans uppgiftsurval/spår ger inte säkert samtliga uppgifter på hela nivåerna. Kravet på minst två hela nivåer bevarat; inga gissade nummer. Aktuell bok krävs för slutkontroll.
+
+### JAFLA-MA3C-TEKNIK-001 – Återstående formel- och originalgranskning
+- Status: öppen verifieringsgrind. 84 exakta käll-MathML-fragment före deduplicering i nio kort i kapitel 1–2. Andra nya mellanled huvudsakligen i textform. Originalfilmer/PDF, bok, mobil läsbarhet och interaktiva tillstånd inte fullständigt omgranskade. Ingen automatisk attest, merge eller elevlansering.
