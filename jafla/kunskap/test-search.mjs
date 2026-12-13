@@ -332,7 +332,7 @@ for(const [id,needle] of [
  ["ma4-komplex-multiplicera-dividera-med-i-2","(2,1), (−1,2), (1,−2)"],
  ["ma4-komplex-hogre-grad-2","tre rötter med multiplicitet (1,1,−2)"],
  ["ma4-komplex-hogre-grad-3","x(x+1)(x²+x−6)=0"],
- ["ma4-komplex-hogre-grad-3","x=−1/2±√(25/4)=−1/2±5/2"],
+ ["ma4-komplex-hogre-grad-3","x=−1/2±√((1/2)²+6)=−1/2±√(25/4)=−1/2±5/2"],
  ["ma4-komplex-hogre-grad-8","digital kontroll, inte som ersättning"]
 ])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
 near(2*2+1,5);near((-1)**2+2**2,5);near(1+(-2)**2,5);
