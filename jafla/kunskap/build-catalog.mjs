@@ -188,3 +188,14 @@ for(const l of knowledge.ma4Chapter4Backfill?.lessons||[]){
   for(const id of src.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path),"Unmapped supplementary card "+id);
  }
 }
+
+
+// Version-bind supplementary sources used by earlier pilot cards.
+for(const c of knowledge.cards){
+ for(const src of c.supplementarySources||[]){
+  assert.equal(src.path.slice(0,src.path.lastIndexOf("/")+1),c.path.slice(0,c.path.lastIndexOf("/")+1),"Supplementary source outside lesson "+c.id);
+  const bytes=fs.readFileSync(src.path),raw=bytes.toString("utf8");
+  assert.equal(crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),src.blob,"Changed supplementary pilot source "+c.id);
+  for(const loc of src.locations)assert.ok(raw.includes(loc),"Missing supplementary pilot source location "+loc);
+ }
+}
