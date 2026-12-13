@@ -32,9 +32,10 @@ export function renderUsage(r,runtime=null,csrf=""){
  '<h2>Ämnesområden i testfallen</h2>'+table(["Kurs","Lektion","Ämne","Frågor"],r.topics.map(x=>[x.course,x.lesson,x.topic,x.received]))+
  '<h2>Drift</h2>'+renderRuntime(runtime,csrf,r.period)+'<footer>Endast lokal, lösenordsskyddad lärarvy. Ingen extern telemetri. Statistikens perioder omfattar hela kalenderdagar; läsåret börjar 1 augusti i denna testversion. Ej slutrapporterade försök kan bero på pågående test eller avbrott.</footer></main></body></html>';
 }
-export function createUsagePanel({store,password,runtime=null}){
+export function createUsagePanel({store,password,runtime=null,pilotRoute=null}){
  if(!store||typeof store.report!=="function"||typeof password!=="string"||password.length<24||password.length>256||/[\r\n]/.test(password))throw Error("Strong local panel password required");
  if(runtime!==null&&(typeof runtime.snapshot!=="function"||typeof runtime.setMode!=="function"))throw Error("Invalid runtime controls");
+ if(pilotRoute!==null&&typeof pilotRoute!=="function")throw Error("Invalid pilot route");
  const csrf=randomBytes(32).toString("hex");
  const expected=Buffer.from("Basic "+Buffer.from("jacob:"+password).toString("base64"));
  const server=http.createServer(async(req,res)=>{
@@ -47,6 +48,10 @@ export function createUsagePanel({store,password,runtime=null}){
   if(req.headers.host!=="127.0.0.1:"+server.address()?.port||req.socket.remoteAddress!=="127.0.0.1")return deny(403,"Lokal åtkomst krävs");
   const token=Buffer.from(req.headers.authorization||"");
   if(token.length!==expected.length||!timingSafeEqual(token,expected)){res.setHeader("WWW-Authenticate",'Basic realm="Jafla local teacher panel", charset="UTF-8"');return deny(401,"Lärarinloggning krävs")}
+  if(pilotRoute&&(req.url==="/pilot"||req.url==="/pilot.js"||req.url?.startsWith("/api/"))){
+   try{await pilotRoute(req,res,{csrf,origin:"http://127.0.0.1:"+server.address().port})}catch{if(!res.headersSent)deny(503,"Lokal testfunktion otillgänglig");else res.destroy()}
+   return;
+  }
   if(req.method==="POST"&&req.url==="/mode"&&runtime){
    if(req.headers.origin!=="http://127.0.0.1:"+server.address().port||req.headers["content-type"]!=="application/x-www-form-urlencoded")return deny(403,"Otillåtet kontrollanrop");
    const length=Number(req.headers["content-length"]);
@@ -61,7 +66,7 @@ export function createUsagePanel({store,password,runtime=null}){
   }
   if(req.method!=="GET")return deny(405,"Endast läsning");
   if(!/^\/(?:\?period=(today|week|month|schoolyear))?$/.test(req.url))return deny(404,"Okänd sida");
-  try{const p=req.url.split("=")[1]||"today";const html=renderUsage(store.report(p),runtime?.snapshot()??null,csrf);res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});res.end(html)}catch{return deny(503,"Statistik ej tillgänglig")}
+  try{const p=req.url.split("=")[1]||"today";const html=renderUsage(store.report(p),runtime?.snapshot()??null,csrf).replace("</nav>",pilotRoute?'<a href="/pilot">Lokal lärarpilot</a></nav>':"</nav>");res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});res.end(html)}catch{return deny(503,"Statistik ej tillgänglig")}
  });
  server.requestTimeout=10000;
  server.headersTimeout=5000;

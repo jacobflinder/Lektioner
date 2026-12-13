@@ -37,25 +37,28 @@ export function openUsage(path,{clock=()=>Date.now()}={}){
  const upsert=db.prepare(`INSERT INTO aggregate VALUES(?,?,?,?,?,?,?,?,?,?)
  ON CONFLICT(day,dimension,category) DO UPDATE SET
  received=received+excluded.received,finished=finished+excluded.finished,accepted=accepted+excluded.accepted,rejected=rejected+excluded.rejected,images=images+excluded.images,latencyMs=latencyMs+excluded.latencyMs,queueMs=queueMs+excluded.queueMs`);
- const write=(when,course,values)=>{
+ const write=(when,course,values,category=course)=>{
   db.exec("BEGIN IMMEDIATE");
   try{
-   for(const [dim,key] of [["hour",String(when.hour).padStart(2,"0")],["course",course],["topic",course]])upsert.run(when.day,dim,key,...values);
+   for(const [dim,key] of [["hour",String(when.hour).padStart(2,"0")],["course",course],["topic",category]])upsert.run(when.day,dim,key,...values);
    db.exec("COMMIT");
   }catch(e){try{db.exec("ROLLBACK")}catch{}throw e}
  };
  function begin(meta){
   // The trusted synthetic runner passes these fields only, never raw request data.
-  if(!meta||Object.keys(meta).sort().join(",")!=="course,image,syntheticOnly"||meta.syntheticOnly!==true||!courses.includes(meta.course)||typeof meta.image!=="boolean")throw Error("Invalid synthetic metadata");
+  if(!meta||!["course,image,syntheticOnly","course,image,lesson,syntheticOnly,topic"].includes(Object.keys(meta).sort().join(","))||meta.syntheticOnly!==true||!courses.includes(meta.course)||typeof meta.image!=="boolean")throw Error("Invalid synthetic metadata");
   const {course,image}=meta,when=stamp(clock());
-  write(when,course,[1,0,0,0,Number(image),0,0]);
+  const mapped=Object.hasOwn(meta,"lesson");
+  if(mapped&&(typeof meta.lesson!=="string"||!meta.lesson||meta.lesson.length>240||typeof meta.topic!=="string"||!meta.topic||meta.topic.length>100||/[\u0000-\u001f\u007f]/u.test(meta.lesson+meta.topic)))throw Error("Invalid trusted aggregate category");
+  const category=mapped?JSON.stringify([course,meta.lesson,meta.topic]):course;
+  write(when,course,[1,0,0,0,Number(image),0,0],category);
   let closed=false;
   return result=>{
    if(closed)throw Error("Usage attempt already closed");
    const time=n=>Number.isSafeInteger(n)&&n>=0&&n<=3600000;
    if(!result||Object.keys(result).sort().join(",")!=="accepted,latencyMs,queueMs"||typeof result.accepted!=="boolean"||!time(result.latencyMs)||!time(result.queueMs))throw Error("Invalid aggregate result");
    // Attribute the terminal result to the original arrival bucket, even after midnight.
-   write(when,course,[0,1,Number(result.accepted),Number(!result.accepted),0,result.latencyMs,result.queueMs]);closed=true;
+   write(when,course,[0,1,Number(result.accepted),Number(!result.accepted),0,result.latencyMs,result.queueMs],category);closed=true;
   };
  }
  function report(period="today"){
@@ -75,7 +78,7 @@ export function openUsage(path,{clock=()=>Date.now()}={}){
   return {mode:"synthetic",period,start,end:day,total:summarize(total),
    courses:courses.map(course=>({course,...summarize(get("course",course))})),
    hours:Array.from({length:24},(_,h)=>({hour:h,...summarize(get("hour",String(h).padStart(2,"0")))})),
-   topics:courses.map(course=>({course,lesson:"Syntetisk testlektion",topic:syntheticTopics[course],...summarize(get("topic",course))}))};
+   topics:[...courses.map(course=>({course,lesson:"Syntetisk testlektion",topic:syntheticTopics[course],...summarize(get("topic",course))})),...rows.filter(r=>r.dimension==="topic"&&!courses.includes(r.category)).map(r=>{const [course,lesson,topic]=JSON.parse(r.category);return {course,lesson,topic,...summarize(r)}})]};
  }
  return {begin,report,close:()=>db.close()};
 }

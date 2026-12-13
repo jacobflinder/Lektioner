@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import http from "node:http";
+import {execFileSync} from "node:child_process";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {DatabaseSync} from "node:sqlite";
+import {createTeacherService,acquireRunMarker} from "./teacher-service.mjs";
+import {openUsage,provisionUsage} from "./usage-store.mjs";
+const revision=process.argv[2],directory=mkdtempSync(join(tmpdir(),"jafla-service-")),db=join(directory,"usage.sqlite");
+const password="synthetic-local-password-long-enough";
+let calls=[],mode="normal",n=0;
+const test=(v,m)=>{assert.ok(v,m);n++};
+const engine=http.createServer(async(req,res)=>{
+ let raw="";for await(const c of req)raw+=c;
+ const b=JSON.parse(raw);calls.push({path:req.url,b,authorization:req.headers.authorization});
+ if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
+ const image=Array.isArray(b.messages[1].content);
+ const data=image?null:JSON.parse(b.messages[1].content);
+ const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:{outcome:"answer",answer:"",citations:[data.evidence[0].id],calculation:{kind:"force",values:{push:"12",friction:"4",mass:"4"},expected:mode==="wrong"?"99":"2"}};
+ res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify(content)}}]}));
+});
+await new Promise(r=>engine.listen(0,"127.0.0.1",r));
+let service,store;
+try{
+ const marker=acquireRunMarker(directory);assert.throws(()=>acquireRunMarker(directory));n++;marker.release();acquireRunMarker(directory).release();
+ provisionUsage(db);store=openUsage(db);
+ service=createTeacherService({library:{expectedRevision:revision,maxRequests:100,budgetUnits:819200,reserveUnits:8192},local:{port:engine.address().port,model:"synthetic-local",apiKey:"local-test-key",maxTokens:2048,omlxContextTokens:8192,omlxReasoning:"off"},store,password,allowSyntheticImages:true});
+ await new Promise(r=>service.server.listen(0,"127.0.0.1",r));
+ const origin="http://127.0.0.1:"+service.server.address().port,authorization="Basic "+Buffer.from("jacob:"+password).toString("base64"),headers={Authorization:authorization};
+ test((await fetch(origin+"/pilot")).status===401,"unauthenticated UI");
+ test((await fetch(origin+"/api/status")).status===401,"unauthenticated status");
+ const page=await (await fetch(origin+"/pilot",{headers})).text(),csrf=page.match(/name="csrf" content="([a-f0-9]{64})"/)?.[1];
+ test(!!csrf&&page.includes("Endast påhittade testdata"),"actual pilot UI");
+ const post=async(path,b,patch={})=>{const r=await fetch(origin+path,{method:"POST",headers:{...headers,Origin:origin,"X-Jafla-CSRF":csrf,"Content-Type":"application/json",...patch},body:JSON.stringify(b)});return {status:r.status,data:await r.json()}};
+ test((await post("/api/fixture",{},{Origin:"https://bad.invalid"})).status===403&&calls.length===0,"origin guard");
+ test((await post("/api/fixture",{},{ "X-Jafla-CSRF":"wrong"})).status===403&&calls.length===0,"CSRF guard");
+ test((await post("/api/fixture",{teacher:true})).status===400&&calls.length===0,"no client authorization fields");
+ const catalog=await (await fetch(origin+"/api/lessons",{headers})).json(),lesson=catalog.find(c=>c.course==="Fy1").url;
+ const question={course:"Fy1",lesson,question:"PRIVATE_SYNTHETIC_QUESTION"};
+ test((await post("/api/answer",{...question,transcription:["x=2"]})).status===400,"no direct confirmation bypass");
+ test((await post("/api/answer",{...question,lesson:"fy2/kapitel-1/test/"})).status===400,"catalogue context checked");
+ if(service.status().approvedCards===0){
+  const r=await post("/api/answer",question);test(r.data.reason==="no-approved-sources"&&calls.length===0,"actual verified gate denies before model");
+ }
+ let r=await post("/api/fixture",{});
+ test(r.data.ok&&r.data.outcome==="calculation-check"&&r.data.mathCheck.rows[1].text==="2"&&r.data.syntheticFixture,"end-to-end real SymPy + model mock");
+ test(calls.length===2&&calls.every(c=>c.authorization==="Bearer local-test-key"),"authenticated tokenization and generation");
+ mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer,"wrong calculation withheld");
+ mode="normal";
+ const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]).toString("base64");
+ r=await post("/api/image/read",{...question,imageBase64:png});
+ test(r.data.ok&&r.data.needsClarification,"image route via actual sanitizer and HTTP mock");
+ const read=r.data;let before=calls.length;
+ test(!(await post("/api/image/correct",{reviewId:read.id,revision:read.version})).data.ok&&calls.length===before,"cannot correct before confirmation");
+ test(!(await post("/api/image/confirm",{reviewId:read.id,revision:read.version,confirmed:true,correctedLines:read.lines})).data.ok,"unresolved symbol denied");
+ r=await post("/api/image/confirm",{reviewId:read.id,revision:read.version,confirmed:true,correctedLines:[{text:"m=4 kg",uncertain:false},{text:"a=2",uncertain:false}]});
+ test(r.data.ok,"explicit confirmation");
+ if(service.status().approvedCards===0){const corrected=await post("/api/image/correct",{reviewId:read.id,revision:r.data.version});test(corrected.data.reason==="no-approved-sources"&&calls.length===before,"no approval bypass through image")}
+ else await post("/api/image/discard",{});
+ const panel=await (await fetch(origin,{headers})).text();
+ test(panel.includes("Lokal lärarpilot")&&panel.includes("Fast syntetiskt kontrollproblem"),"live panel linked with measured aggregate");
+ const report=store.report();test(report.total.images===1&&report.topics.some(x=>x.lesson===lesson&&x.topic==="Okänt"),"actual lesson metadata, unknown topic not fabricated");
+ const sql=new DatabaseSync(db);const rows=JSON.stringify(sql.prepare("SELECT * FROM aggregate").all());sql.close();
+ test(!rows.includes("PRIVATE_SYNTHETIC_QUESTION")&&!rows.includes("local-test-key")&&!rows.includes("m=4 kg"),"no content or secret in persistent usage");
+ const p=await (await fetch(origin,{headers})).text(),token=p.match(/name="csrf" value="([a-f0-9]{64})"/)?.[1];
+ await fetch(origin+"/mode",{method:"POST",redirect:"manual",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf:token,period:"today",mode:"pause"})});
+ test(service.status().queue.mode==="pause","panel controls actual shared queue");
+ const waiting=post("/api/fixture",{});await new Promise(r=>setTimeout(r,40));test(service.status().queue.queued===1,"real queued request paused");
+ await fetch(origin+"/mode",{method:"POST",redirect:"manual",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf:token,period:"today",mode:"normal"})});
+ test((await waiting).data.ok&&service.status().queue.queued===0,"resume releases actual request");
+ console.log("PASS",n,"authenticated synthetic teacher service assertions; actual SymPy and image sanitation; model mock only");
+}finally{service?.halt();service?.server.closeAllConnections();if(service)await new Promise(r=>service.server.close(r));engine.closeAllConnections();await new Promise(r=>engine.close(r));store?.close();rmSync(directory,{recursive:true,force:true})}

@@ -61,7 +61,7 @@ export function createSyntheticImagePilot({provider,answer,enqueue,python="pytho
    if(!initial.ok){next.discard();return initial}
    review=next;context={course,lesson,question,...(slide?{slide}:{})};
    timer=setTimeout(clear,reviewTtlMs);timer.unref?.();
-   return {...initial,metrics:received.metrics};
+   return {...initial,metrics:received.metrics,queueMs:received.queueMs??null};
   }finally{busy=false}
  }
  function confirm(body,auth){

@@ -51,7 +51,7 @@ export function loadVerifiedPilot(config){return loadVerifiedContext(config).gat
 // approvals and pedagogy. Explicitly still a teacher-only synthetic pilot.
 // No HTTP listener, no operator auth from user input, no automatic public access.
 // Existing batch reservation is measured in local tokens, not economic quotas.
-export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false}){
+export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false,sharedQueue=null}){
   if(typeof reportTechnicalMetadata!=="boolean")throw Error("Invalid synthetic report option");
   const {gate,pedagogy}=loadVerifiedContext(library);
   const provider=createLocalProvider(local);
@@ -67,16 +67,16 @@ export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=n
     const result=await run(body,auth);
     return {...result,technical:{providerInvoked,sourceIds,metrics}};
   }:standardAnswer;
-  if(image===null)return Object.freeze({answer:rawAnswer,status:gate.status});
+  if(image===null&&sharedQueue===null)return Object.freeze({answer:rawAnswer,status:gate.status});
   // Explicit synthetic image mode uses ONE serial queue for both inference stages
   // and ordinary text. No automatic retry of uncertain work.
-  const queue=createLocalQueue({maxParallel:1,maxPending:30});
-  const enqueue=async work=>{const r=await queue.submit(work);return r.value??{ok:false,reason:r.reason??"queue-unavailable"}};
+  const queue=sharedQueue??createLocalQueue({maxParallel:1,maxPending:30});
+  const enqueue=async work=>{const r=await queue.submit(work);return {...(r.value??{ok:false,reason:r.reason??"queue-unavailable"}),queueMs:r.queueMs??null}};
   const answer=(body,auth)=>{
     if(auth?.teacher!==true||auth?.syntheticOnly!==true)return Promise.resolve({ok:false,reason:"teacher-pilot-only"});
     return enqueue(async()=>{const r=await rawAnswer(body,auth);return {...r,uncertain:!r.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(r.reason)}});
   };
-  const images=createSyntheticImagePilot({...image,provider,answer,enqueue});
+  const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue});
   return Object.freeze({answer,images,status:gate.status,queueStatus:queue.status});
 }
 

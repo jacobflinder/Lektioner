@@ -36,3 +36,6 @@ Lokala kommunala AI-regler, leverantörsvillkor och faktisk teknisk miljö har i
 
 ## Uppdatering – syntetisk bildtransport
 Den interna bildpiloten har nu en lokal transport för nykodad PNG och separat bekräftad text. Den använder endast 127.0.0.1 och skickar inte originalfil, bildhash, internt gransknings-ID eller testfacit till modellen. En aktiv granskning i RAM, versionsgrind, utgångstid och explicit kassering; ingen sparad bild i pilotkoden. Inga påståenden om motorns egna loggar/cache, OS-isolering, verklig autentisering eller anonymisering. Ingen publik HTTP-uppladdning, inga riktiga elevdata och ingen elevlansering. Detta ersätter inte tidigare dataskyddsgrindar.
+
+## Sammanhängande syntetisk lärarserver
+Lokal HTTP Basic endast 127.0.0.1, exakt Host och Origin, CSRF för ändringar; inte godkänd fjärr-/elevautentisering. Ingen CORS, inget publikt API eller tunnel. Statistik sparar enbart aggregat för kända kataloglektioner, okänt ämne när underlag saknas, teststeg, tider och antal. Bild och text i RAM under anrop/granskning; webbläsaren visar testresultat utan persistent historik. Detta är inte bevis om OS-swap, oMLX-cache/loggar, webbläsarminne eller GDPR. Privat markör innehåller ingen begäran; ingen återspelning av kön. Endast syntetiska testdata tills skolans beslut och dataskyddskontroller genomförts.
