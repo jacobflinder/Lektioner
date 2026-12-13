@@ -583,3 +583,51 @@ assert.ok(Math.abs(footballMin-0.0740877)<1e-7);
 assert.equal(((footballMax+footballMin)/2).toFixed(3),"0.078");
 assert.equal(((footballMax-footballMin)/2).toFixed(3),"0.004");
 console.log("PASS Fy1 chapter 2 teaching chains, numerical checks and withheld assessment answers");
+
+
+// Fy1 chapter 3 deepening: source-bound diagnostic support and independent sketch protection.
+for(const [id,needle] of [
+ ["fy1-motion-displacement","heldragna delsträckor"],
+ ["fy1-motion-vectors","slå på Sum"],
+ ["fy1-motion-relative","samma referenssystem"],
+ ["fy1-motion-speed-time","m/(m/s)=s"],
+ ["fy1-motion-sound","d/v+d/v=2d/v"],
+ ["fy1-motion-st-graph","Höjd i grafen är läge"],
+ ["fy1-motion-tangent","på tangenten"],
+ ["fy1-motion-cart-film","testklipp"],
+ ["fy1-motion-cart-precision","0,9–1,1 s"],
+ ["fy1-motion-cart-capstone","samma körning"],
+ ["fy1-motion-freefall-principle","vilken observation"],
+ ["fy1-motion-acceleration","medelaccelerationen över intervallet"],
+ ["fy1-motion-fall-estimate","sammanlagda fallsträckan"],
+ ["fy1-motion-constant-speed-law","Δv=a·t=2·3 m/s=6 m/s"],
+ ["fy1-motion-constant-position-law","triangelns höjd är v−v₀=at"],
+ ["fy1-motion-constant-fall","v=v₀−gt"],
+ ["fy1-motion-no-time-example","(m/s)²/m=m/s²"],
+ ["fy1-motion-no-time-proof","gemensam nämnare 2a"],
+ ["fy1-motion-vt-slope","−0,81 m/s²"],
+ ["fy1-motion-vt-area","0,79 m"],
+ ["fy1-motion-three-methods","höjden v₁−v₀=at"],
+ ["fy1-motion-at-area","Skillnaden mellan Δv och v är starthastigheten"]
+]){
+ const c=k.cards.find(c=>c.id===id);
+ assert.ok(c?.body.includes(needle),id+" "+needle);
+ assert.deepEqual(grounding([c],k,[]),[]);
+}
+const fy1SketchDeep=k.cards.find(c=>c.id==="fy1-motion-st-sketch");
+assert.ok(!fy1SketchDeep.workedMath&&!fy1SketchDeep.exercise&&!fy1SketchDeep.body.includes("(3;5)")&&!fy1SketchDeep.body.includes("(7;3)"));
+assert.equal(k.fy1Chapter3Backfill.lessons.length,6);
+assert.equal(k.cards.filter(c=>c.course==="Fy1"&&c.path?.includes("kapitel-3/")).length,28);
+near(Math.hypot(3,4),5);near(10/(103.4/3.6),.3481624758,1e-8);
+near((17.5-10)/(7-2.5),5/3);
+near((0.6-1.4)/4,-.2);
+near((15-3)/4,3);
+near((340/3.6)**2/(2*1000),4.4598765432,1e-8);
+near(((-1.2)-1.2)/3,-.8);
+near(5*2-4*3/2,4);
+for(const [v0,a,t] of [[3,3,4],[4,2,3],[0,-9.82,2]]){
+ const v=v0+a*t,s=v0*t+a*t*t/2;
+ near(2*a*s,v*v-v0*v0);
+ near(s,(v0+v)*t/2);
+}
+console.log("PASS Fy1 chapter 3 motion guidance, numerical checks and independent sketch protection");
