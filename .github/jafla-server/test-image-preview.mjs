@@ -27,7 +27,7 @@ try{
  const page=await context.newPage(),errors=[],network=[];
  page.on("pageerror",e=>errors.push(String(e)));
  page.on("request",r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
- await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
+ await context.route("**/*",route=>{const url=route.request().url();return (url.startsWith(origin+"/")||url.startsWith("blob:"+origin+"/"))?route.continue():route.abort()});
  await page.addInitScript(()=>{
   window.testBlobs=[];window.testRevoked=[];
   const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
@@ -43,7 +43,7 @@ try{
  const synthetic=Buffer.concat([png.subarray(0,33),chunk("tEXt",Buffer.from("Author\0SYNTHETIC_PRIVATE_METADATA")),png.subarray(33)]);
  const file=page.locator("#file");
  await file.setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:synthetic});
- await page.locator("#crop-section").waitFor({state:"visible"});
+ try{await page.locator("#crop-section").waitFor({state:"visible",timeout:8000})}catch(e){throw Error("Crop did not open: "+await page.locator("#status").innerText()+"; source chunks: "+chunkTypes(synthetic).join(",")+"; page errors: "+errors.join("; "))}
  test(await page.locator("#right").inputValue()==="160"&&await page.locator("#bottom").inputValue()==="120","dimensions from actual decoded image");
  const box=await page.locator("#source").boundingBox();
  await page.mouse.move(box.x+box.width/4,box.y+box.height/4);await page.mouse.down();
