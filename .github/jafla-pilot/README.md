@@ -1,6 +1,6 @@
 # Jafla – lokal privat lärarpilot (etapp 1)
 
-Kör från repo-roten med Node 22:
+Kör från repo-roten med Node 22. För SymPy-delen krävs även Python 3 med SymPy 1.14.0 installerat i den Python-miljö som `python3` använder (exempelvis en aktiverad virtuell miljö). Frågesimuleringen fungerar även utan SymPy.
 
 `node .github/jafla-pilot/server.mjs`
 
@@ -12,7 +12,7 @@ Kör från repo-roten med Node 22:
 - Använder befintlig kursbunden sökning, men skickar aldrig ej lärargodkända kort till en modell. Live spärras vid tom attestlista. Vid faktisk aktivering krävs ren verifierad Git-revision och befintlig check-publication för versionsbundna kort; byggaren och övriga QA måste även köras före aktivering.
 - Förberedd Responses API-transport (fast endpoint, store:false, utdataformat text, timeout, inga verktyg eller automatiska omkörningar). Faktiskt API-anrop är inte testat. Modell och pris väljs inte här.
 - Beständig budgetreservation i mikro-USD före anrop, dagsgräns, konservativ kostnad beräknad på hela konfigurerade modellkontexten och högsta utdata. Oklar användning lämnar full reservation. Endast en serverprocess; låsfil måste kontrolleras manuellt efter en krasch. Detta är inte en garanti mot externa API-kostnader: modellens faktiska kontextgräns, aktuella priser och separat leverantörsbudget måste verifieras. Inga personuppgifter eller frågor lagras i budgetfilen.
-- Ingen elevlansering, inga godkännanden skapade, inga befintliga lektioner ändrade. Renderingen är ännu vanlig text, inte färdig matematisk MathML. Fotografi, faktisk SymPy-integration i AI-dialog, flerstegsdialog, riktig AI-säkerhet och offentlig drift återstår.
+- Ingen elevlansering, inga godkännanden skapade, inga befintliga lektioner ändrade. Modellsvaren visas ännu som vanlig text; oberoende SymPy-resultat visas däremot med kontrollerad MathML. Fotografi, SymPy-koppling i AI-dialog, flerstegsdialog, riktig AI-säkerhet och offentlig drift återstår.
 
 ## Live är avsiktligt spärrat
 
@@ -27,4 +27,14 @@ Månad och dag räknas UTC. Budgeten reserveras konservativt, inkluderar inte ev
 
 API-referens: https://developers.openai.com/api/reference/resources/responses/methods/create. store:false innebär inte i sig noll datalagring hos leverantören.
 
-Nästa etapp: kör browser-test, lägg till tillåten strukturerad MathML och verifierad SymPy-kontroll, skapa syntetiska bilder och separata avläsnings-/bekräftelsesteg. Följ jafla/pedagogik/SVARSGRANSKNING.md. Ingen verklig AI-teststatus förrän verkliga svar är granskade.
+Nästa etapp: strukturerad MathML för AI-svar, syntetiska bilder och separata avläsnings-/bekräftelsesteg. Kör aktuella browser- och serverkontroller före färdigstatus. Följ jafla/pedagogik/SVARSGRANSKNING.md. Ingen verklig AI-teststatus förrän verkliga svar är granskade.
+
+## Etapp 2: oberoende SymPy-kontroll
+
+Den lokala lärarvyn använder samma engine.py som den tidigare SymPy-prototypen. Sju avgränsade beräkningstyper: primitiv funktion, bestämd integral, komplext tal, verifiering av homogen differentialekvation av första ordningen, motriktade krafter, centripetalacceleration och kombinationer utan repetition. Kurs och exakt fältschema kontrolleras på servern. Python körs i en separat process utan shell, med tidsgräns och begränsat svar. Det är ingen fullständig sandlåda; använd endast lokalt. SymPy-resultat renderas med begränsad MathML eller textfallback. Ingen AI har själv valt en operation eller använt resultatet än. Felaktiga uttryck, ogiltiga villkor och avbrutna kontroller rapporteras som fel, inte verifierade svar.
+
+GitHub QA omfattar 7 räkneexempel, avvisade uttryck, no-key HTTP-test och browserkontroller i Chromium/WebKit vid 390, 1024 och 1280 px. Faktisk status framgår av körningen på aktuell revision; testdefinition är inte ett godkänt resultat.
+
+## När läraren behöver medverka
+
+Inget konto eller nyckel krävs för mock- och SymPy-testerna. Innan en extern modell aktiveras behöver skolans ansvariga bedöma godkänd tjänst, avtal, ansvarig organisation, datahantering, åtkomst, eventuell personuppgiftsbehandling och finansiering. Läraren behöver välja och versionsbundet godkänna lämpliga syntetiska pilotkällor och besluta om budget. Separat beslut krävs före elevanvändning. Den här koden är inte en offentlig driftlösning och ingen hemlighet får skickas till utvecklarchatten.
