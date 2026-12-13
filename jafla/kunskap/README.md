@@ -90,3 +90,10 @@ Den numeriska efterkontrollen av första importen prövade 266 uttryck som kunde
 4. Därefter fortsätt övriga kurser och lärartestbanken #552 enligt gemensam prioritering, utan dubblerade arbeten.
 
 Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska namnges, inte döljas med en färdigmarkering.
+
+
+### Fortsatt kunskapsinhämtning, 2026-12-13
+- Lärarens förtydligande: arbetet gäller Jaflas kunskapsbibliotek, inte en ny omfattande granskning/omarbetning av ordinarie elevlektioner. Fel i lektioner registreras separat; kunskapsluckor i Jafla kompletteras direkt med källbunden undervisning. Integration av biblioteket i GitHub är inte elevlansering och inte lärarattest. Ingen omträning av AI-modellen genomförs.
+- Komplexa tal som vektorer: tre befintliga kort fördjupade i `0f340851753bc1897c64638ddc244302fdfc253c` (JAFLA-MA4-004-008).
+- Senaste omgången: 14 befintliga kort kompletterade i Multiplikation och division, Polär form, Eulers formel (`ebb561a701df72c3200706f290d3dcd2a6452c41`), inklusive fulla bevis/beräkningar, villkor, frivilliga exempel och serieresonemang. Källornas kompletterande JS-filer versionsbundna. Fyra äldre enhetscirkelkort kompletterade med exakta trigonometriska värden och pedagogisk vägledning (`c85ef873e736f7818f021296817c5b8737810239`). Fynd 009–012 åtgärdade i kunskapsbiblioteket, regressioner sparade. Totalt 18 fördjupade kort i senaste omgången; fortfarande 308 Ma4-kort och 1132 i hela utkastet. Inga ordinarie elevlektioner eller godkännanden ändrade.
+- Nästa: fortsätt med de ännu inte genomgångna delarna av kapitel 4, särskilt kvarvarande polär multiplikation/division, de Moivre, potensekvationer och polynomdivision där äldre rättelser inte innebär full täckning. Därefter kapitel 1–3. Granska undervisningsinnehåll och pedagogiska ledtrådar, inte individuella kontrollfacit. Dokumentera exakt omfattning och saknade källor. Kontrollera aktuell CI innan integrering. Behåll samma PR #551; skapa inte parallell gren.
