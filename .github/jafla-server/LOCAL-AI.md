@@ -82,3 +82,5 @@ export JAFLA_BENCHMARK_MAX_TOKENS=2048
 node .github/jafla-server/teacher-service.mjs serve-synthetic "$(git rev-parse HEAD)" "$STATE"
 ```
 Öppna http://127.0.0.1:8787/pilot (jacob). CI verifierar autentisering, CSRF, verklig revisionsgrind, fast syntetisk kontroll med SymPy, bildsanering/bekräftelse och verklig köpaus/resume med HTTP-mock, inte M3-modellkvalitet. Vid avbrott med aktiv/osäker arbetslast: ingen automatisk omstart; kontrollera att modellen är stilla och att ingen annan pilotprocess kör innan eventuell manuell borttagning av markör. Modellminne frigörs inte automatiskt genom paus. Inga nya källattester eller elevåtkomst.
+
+Testvyn visar separata läsbara testsvar och tekniska detaljer, inga HTML-tolkade modellsvar. Den markerar avsaknad av godkända kort, kontextbrist och ofullständig bildgranskning. CI testar även den nya sammanhållna vyn i Chromium och WebKit vid 390 respektive 1280 px, inklusive autentisering, verklig källgrind, SymPy-kontroll, bekräftelse av bild och synlig statistik (modellmock). Ingen elev-UX eller mobil nätverksåtkomst har godkänts.

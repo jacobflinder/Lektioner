@@ -56,9 +56,9 @@ export function createSyntheticImagePilot({provider,answer,enqueue,python="pytho
      return {ok:true,lines:r.lines,metrics:r.metrics};
     }catch{locked=true;return {...fail("image-provider-failed"),uncertain:true}}
    });
-   if(!received?.ok){next.discard();return fail(received?.reason??"image-read-unavailable")}
+   if(!received?.ok){next.discard();return {...fail(received?.reason??"image-read-unavailable"),queueMs:received?.queueMs??null}}
    const initial=next.acceptTranscription(received.lines);
-   if(!initial.ok){next.discard();return initial}
+   if(!initial.ok){next.discard();return {...initial,queueMs:received.queueMs??null}}
    review=next;context={course,lesson,question,...(slide?{slide}:{})};
    timer=setTimeout(clear,reviewTtlMs);timer.unref?.();
    return {...initial,metrics:received.metrics,queueMs:received.queueMs??null};
