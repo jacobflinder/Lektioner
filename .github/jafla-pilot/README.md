@@ -10,9 +10,9 @@ Kör från repo-roten med Node 22. För SymPy-delen krävs även Python 3 med Sy
 
 - Server med strikt lokalt gränssnitt, tillåtna JSON-fält, storleksgräns, same-origin och en samtidig fråga. Ingen godtycklig filserver, ingen extern åtkomst, inga elevuppgifter.
 - Använder befintlig kursbunden sökning, men skickar aldrig ej lärargodkända kort till en modell. Live spärras vid tom attestlista. Vid faktisk aktivering krävs ren verifierad Git-revision och befintlig check-publication för versionsbundna kort; byggaren och övriga QA måste även köras före aktivering.
-- Förberedd Responses API-transport (fast endpoint, store:false, utdataformat text, timeout, inga verktyg eller automatiska omkörningar). Faktiskt API-anrop är inte testat. Modell och pris väljs inte här.
-- Beständig budgetreservation i mikro-USD före anrop, dagsgräns, konservativ kostnad beräknad på hela konfigurerade modellkontexten och högsta utdata. Oklar användning lämnar full reservation. Endast en serverprocess; låsfil måste kontrolleras manuellt efter en krasch. Detta är inte en garanti mot externa API-kostnader: modellens faktiska kontextgräns, aktuella priser och separat leverantörsbudget måste verifieras. Inga personuppgifter eller frågor lagras i budgetfilen.
-- Ingen elevlansering, inga godkännanden skapade, inga befintliga lektioner ändrade. Modellsvaren visas ännu som vanlig text; oberoende SymPy-resultat visas däremot med kontrollerad MathML. Fotografi, SymPy-koppling i AI-dialog, flerstegsdialog, riktig AI-säkerhet och offentlig drift återstår.
+- Förberedd Responses API-transport (fast endpoint, store:false, strukturerade text-/MathML-block, timeout, inga verktyg eller automatiska omkörningar). Faktiskt API-anrop är inte testat. Modell och pris väljs inte här.
+- Beständig budgetreservation i mikro-USD före anrop, dagsgräns, konservativ kostnad beräknad på hela konfigurerade modellkontexten och högsta utdata. Oklar användning lämnar full reservation; rapporterad användning över den konfigurerade gränsen låser budgeten beständigt till manuell granskning. Endast en serverprocess; låsfil måste kontrolleras manuellt efter en krasch. Detta är inte en garanti mot externa API-kostnader: modellens faktiska kontextgräns, aktuella priser och separat leverantörsbudget måste verifieras. Inga personuppgifter eller frågor lagras i budgetfilen.
+- Ingen elevlansering, inga godkännanden skapade, inga befintliga lektioner ändrade. Modellsvarens strukturerade text- och MathML-block är förberedda, liksom oberoende SymPy-resultat. Verklig AI-bildtolkning, SymPy-koppling i AI-dialog, flerstegsdialog, riktig AI-säkerhet och offentlig drift återstår.
 
 ## Live är avsiktligt spärrat
 
@@ -27,7 +27,7 @@ Månad och dag räknas UTC. Budgeten reserveras konservativt, inkluderar inte ev
 
 API-referens: https://developers.openai.com/api/reference/resources/responses/methods/create. store:false innebär inte i sig noll datalagring hos leverantören.
 
-Nästa etapp: strukturerad MathML för AI-svar, syntetiska bilder och separata avläsnings-/bekräftelsesteg. Kör aktuella browser- och serverkontroller före färdigstatus. Följ jafla/pedagogik/SVARSGRANSKNING.md. Ingen verklig AI-teststatus förrän verkliga svar är granskade.
+Nästa etapp: faktisk modellpilot, oberoende svarstest, godkänd visiontransport och verktygsintegrerad dialog. Kör aktuella browser- och serverkontroller före färdigstatus. Följ jafla/pedagogik/SVARSGRANSKNING.md. Ingen verklig AI-teststatus förrän verkliga svar är granskade.
 
 ## Etapp 2: oberoende SymPy-kontroll
 
@@ -38,3 +38,10 @@ GitHub QA omfattar 7 räkneexempel, avvisade uttryck, no-key HTTP-test och brows
 ## När läraren behöver medverka
 
 Inget konto eller nyckel krävs för mock- och SymPy-testerna. Innan en extern modell aktiveras behöver skolans ansvariga bedöma godkänd tjänst, avtal, ansvarig organisation, datahantering, åtkomst, eventuell personuppgiftsbehandling och finansiering. Läraren behöver välja och versionsbundet godkänna lämpliga syntetiska pilotkällor och besluta om budget. Separat beslut krävs före elevanvändning. Den här koden är inte en offentlig driftlösning och ingen hemlighet får skickas till utvecklarchatten.
+
+## Etapp 3: lokal bildförberedelse och strukturerade AI-svar
+
+- Egen syntetisk JPEG, PNG eller WebP förhandsvisas lokalt. Canvas omkodar pixeldata utan kopierade EXIF-fält, med en längsta sida på högst 1800 px. Kontrollera själv läsbarheten. Ingen bild lämnar webbläsaren. Det finns ingen automatisk bildtolkning än. Text måste skrivas av och bekräftas manuellt, och osäkra symboler markerade med frågetecken eller oläslighetsmarkeringar spärrar vidare användning. Endast en separat bekräftad text kan kopieras till frågefältet, och skickas inte automatiskt.
+- Godkända kort lämnas som begränsat underlag med body, plats och hela relevanta MathML-kedjor när de ryms. OmittedEvidence anger fält som inte fick plats. Ingen formelsträng kapas mitt i. Högst fem källor, 32 000 byte totalt. Det är en konservativ pilotgräns, inte bevis på att tillräckligt underlag alltid hämtas.
+- Responses API-transporten använder strict JSON-schema för separata text- och matematikblock och sourceIds. Servern avvisar obekanta käll-ID:n och felaktig struktur; webbläsaren tillåter endast en begränsad uppsättning MathML-taggar/attribut, med textfallback. Hänvisningar är modellens val av servergodkända ID:n, inte en oberoende verifiering av att källan faktiskt stödjer svaret. Modellsvar visas uttryckligen som ej lärargranskade.
+- API-referens för schema: https://developers.openai.com/api/docs/guides/structured-outputs. Verkliga modell- och bildtester återstår. UI:s bildförberedelse och simulerad transport är inte bevis på avläsningskvalitet eller modellens pedagogik.
