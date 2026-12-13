@@ -22050,6 +22050,1306 @@
       "body": "4.4 Polynomekvationer → Polynomdivision → Övningslista, 4421–4430. Välj minst tre av fem nivåer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-introduktion-kursen",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Utfall och sannolikhet",
+      "keywords": [
+        "utfall",
+        "och",
+        "sannolikhet",
+        "introduktion"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+      "location": "Från Ma1c till Ma5",
+      "anchor": "kursen",
+      "url": "ma5/kapitel-1/introduktion/#kursen",
+      "body": "Ett utfall är ett möjligt resultat, utfallsrummet alla möjliga resultat. Vid likformiga försök är P(händelse)=antal gynnsamma/antal möjliga utfall.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-introduktion-diskret",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Diskreta och kontinuerliga värden",
+      "keywords": [
+        "diskreta",
+        "och",
+        "kontinuerliga",
+        "värden",
+        "introduktion"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+      "location": "Äpplen: diskret eller kontinuerligt?",
+      "anchor": "diskret",
+      "url": "ma5/kapitel-1/introduktion/#diskret",
+      "body": "Antalet äpplen är heltal, medan vikt i modellen kan variera kontinuerligt. Diskret matematik räknar möjligheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-introduktion-platser",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fördelning på platser",
+      "keywords": [
+        "fördelning",
+        "på",
+        "platser",
+        "introduktion"
+      ],
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+      "location": "Hur många sätt?",
+      "anchor": "platser",
+      "url": "ma5/kapitel-1/introduktion/#platser",
+      "body": "För 20 elever och 54 platser behöver man välja 20 platser och sedan fördela eleverna på de valda platserna. Ordningen mellan personer spelar roll. Lektionen förbereder senare kombinatorik, inte en ny formel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-ladprincipen-princip",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Lådprincipen",
+      "keywords": [
+        "lådprincipen",
+        "ladprincipen"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "location": "Lådprincipen",
+      "anchor": "princip",
+      "url": "ma5/kapitel-1/ladprincipen/#princip",
+      "body": "Om n+1 föremål placeras i n lådor måste minst en låda få minst två. Annars ryms högst n föremål.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n + 1\" display=\"inline\"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-ladprincipen-generell",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Generaliserade lådprincipen",
+      "keywords": [
+        "generaliserade",
+        "lådprincipen",
+        "ladprincipen"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "location": "Den generaliserade lådprincipen",
+      "anchor": "generell",
+      "url": "ma5/kapitel-1/ladprincipen/#generell",
+      "body": "Om n·k+1 föremål placeras i n lådor måste minst en innehålla k+1 eller fler. Om varje låda hade högst k skulle totalt högst nk rymmas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n·k + 1\" display=\"inline\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k + 1\" display=\"inline\"><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-ladprincipen-danmark",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tillämpning: parkens rutor",
+      "keywords": [
+        "tillämpning:",
+        "parkens",
+        "rutor",
+        "ladprincipen"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "location": "Parkrutorna i Danmark",
+      "anchor": "danmark",
+      "url": "ma5/kapitel-1/ladprincipen/#danmark",
+      "body": "10 personer i 3 rutor: 10=3k+1 ⇒ k=3; minst en ruta får minst 4 personer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"10=n·k+1\" display=\"inline\"><mrow><mn>10</mn><mo>=</mo><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>10</mn><mo>=</mo><mi>n</mi><mo>·</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>10</mn><mo>=</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mi>k</mi><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-ladprincipen-geometri",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Idealiserad kvadratmodell",
+      "keywords": [
+        "idealiserad",
+        "kvadratmodell",
+        "ladprincipen"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "location": "Hur stor behöver rutan vara?",
+      "anchor": "geometri",
+      "url": "ma5/kapitel-1/ladprincipen/#geometri",
+      "body": "Fyra personer som punkter i hörnen på kvadrat med sida 2 m har inbördes avstånd minst 2 m. Vid fördelningen (4,3,3) räcker detta i modellen, som inte behandlar avstånd mellan rutor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><mn>2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>",
+        "<math display=\"inline\"><mrow><mn>2</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">m</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-ladprincipen-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Lådprincipen",
+      "keywords": [
+        "nokflex:",
+        "lådprincipen",
+        "ladprincipen"
+      ],
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "location": "Räkna i NOKflex",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-1/ladprincipen/#arbete",
+      "body": "1101–1113. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Väldefinierad mängd",
+      "keywords": [
+        "väldefinierad",
+        "mängd",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 1 · Vilka mängder är väldefinierade?",
+      "anchor": "exempel-1",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-1",
+      "body": "En mängd är en samling element. Medlemskap måste avgöras entydigt; exempelvis månader med 31 dagar, inte det odefinierade kriteriet rika personer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-mangdbyggaren",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Mängdbyggaren och naturliga tal",
+      "keywords": [
+        "mängdbyggaren",
+        "och",
+        "naturliga",
+        "tal",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 1 · Skriv en regel för heltalen",
+      "anchor": "mangdbyggaren",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#mangdbyggaren",
+      "body": "ℕ={0,1,2,…}. {x | x∈ℕ, x>12} beskriver heltal större än 12. | i mängdbyggaren läses sådant att; ∈ betyder tillhör.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mo>{</mo><mi>x</mi><mo>|</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mo>∈</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi><mo>=</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mi>x</mi><mo>&gt;</mo><mn>12</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&gt;</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-2a",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kardinalitet",
+      "keywords": [
+        "kardinalitet",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 2 a · Från diagram till mängdbyggare",
+      "anchor": "exempel-2a",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2a",
+      "body": "B={x | x∈ℕ, 1≤x≤6}, |B|=6. Kardinalitet räknar olika element, inte ordning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>6</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-2b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Oändlig mängd",
+      "keywords": [
+        "oändlig",
+        "mängd",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 2 b · En mängd som fortsätter",
+      "anchor": "exempel-2b",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-2b",
+      "body": "A={5,10,15,…}={x | x=5(n+1), n∈ℕ}; n+1 börjar på 1 då n börjar på 0. Mängden har oändligt många element.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mn>5</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>20</mn><mo>,</mo><mn>25</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>|</mo><mi>x</mi><mo>=</mo><mn>5</mn><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mo>(</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Mängden av ekvationslösningar",
+      "keywords": [
+        "mängden",
+        "av",
+        "ekvationslösningar",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 3 · Skriv elementen i storleksordning",
+      "anchor": "exempel-3",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-3",
+      "body": "x³=4x ⇒ x³−4x=0 ⇒ x(x+2)(x−2)=0. Nollprodukt ger mängden {−2,0,2}.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>{</mo><mn>102</mn><mo>,</mo><mn>104</mn><mo>,</mo><mn>106</mn><mo>,</mo><mn>108</mn><mo>}</mo></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-4",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Delmängder och binomialkoefficienter",
+      "keywords": [
+        "delmängder",
+        "och",
+        "binomialkoefficienter",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 4 · Pascals triangel och delmängder",
+      "anchor": "exempel-4",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-4",
+      "body": "Alla delmängder av en mängd med n element kan räknas efter storlek: C(n,0)+…+C(n,n)=2ⁿ. Varje element har två val, ingår eller ingår inte. Tomma mängden och hela mängden ingår.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mo>∅</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mo>…</mo><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>n</mi></mfrac><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></math>",
+        "<math><mrow><mo>∅</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-exempel-5",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Snitt, union och komplement",
+      "keywords": [
+        "snitt,",
+        "union",
+        "och",
+        "komplement",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Exempel 5 · Två frisyrer",
+      "anchor": "exempel-5",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#exempel-5",
+      "body": "Komplement: utanför mängden inom grundmängden. Snitt: båda. Union: minst en.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>A</mi><mi>c</mi></msup><mo>=</mo><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mi>U</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangder-grundbegrepp-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Mängder",
+      "keywords": [
+        "nokflex:",
+        "mängder",
+        "mangder",
+        "grundbegrepp"
+      ],
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/#eget-arbete",
+      "body": "1201–1213. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-mangdoperatorer-begrepp",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Mängdoperatorer och PIE",
+      "keywords": [
+        "mängdoperatorer",
+        "och",
+        "pie",
+        "mangdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+      "location": "Så läser du två cirklar",
+      "anchor": "begrepp",
+      "url": "ma5/kapitel-1/mangdoperatorer/#begrepp",
+      "body": "A∩B: båda. A∪B: minst en. A∖B: A men inte B. Bᶜ: grundmängden minus B. För ändliga mängder |A∪B|=|A|+|B|−|A∩B|; snittet räknades två gånger.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><mi>A</mi><mo>∖</mo><mi>B</mi></mrow></math>",
+        "<math><mrow><msup><mi>B</mi><mi>c</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>B</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>|</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangdoperatorer-exempel-2b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Unionens kardinalitet",
+      "keywords": [
+        "unionens",
+        "kardinalitet",
+        "mangdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+      "location": "Exempel 2 b · Union",
+      "anchor": "exempel-2b",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2b",
+      "body": "Skriv varje element en gång. Två mängder med fyra element var och två gemensamma ger 4+4−2=6 i unionen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>∪</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Russian Doll</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Vänner</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Dogs</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>The Crown</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>La Casa de Papel</mtext><mo>}</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangdoperatorer-exempel-2c",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Mängddifferens",
+      "keywords": [
+        "mängddifferens",
+        "mangdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+      "location": "Exempel 2 c · Mängddifferens",
+      "anchor": "exempel-2c",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2c",
+      "body": "P∖L: utgå från P och stryk elementen i P∩L.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math display=\"inline\"><mrow><mi>P</mi><mo>∖</mo><mi>L</mi><mo>=</mo><mo>{</mo><mtext>Dogs</mtext><mo>,</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mtext>Breaking Bad</mtext><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangdoperatorer-exempel-2d",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Komplement",
+      "keywords": [
+        "komplement",
+        "mangdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+      "location": "Exempel 2 d · Komplement",
+      "anchor": "exempel-2d",
+      "url": "ma5/kapitel-1/mangdoperatorer/#exempel-2d",
+      "body": "Lᶜ=G∖L, där G är grundmängden. Komplement kan innehålla element utanför båda ritade mängderna; skilj det från P∖L.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>L</mi><mi>c</mi></msup></mrow></math>",
+        "<math><mrow><msup><mi>L</mi><mi>c</mi></msup><mo>=</mo><mi>G</mi><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>∖</mo><mi>L</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-mangdoperatorer-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Mängdoperatorer",
+      "keywords": [
+        "nokflex:",
+        "mängdoperatorer",
+        "mangdoperatorer"
+      ],
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-1/mangdoperatorer/#eget-arbete",
+      "body": "1214–1222. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-venndiagram-exempel-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Disjunkta mängder och delmängder",
+      "keywords": [
+        "disjunkta",
+        "mängder",
+        "och",
+        "delmängder",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+      "location": "Exempel 1 · Trianglar och rektanglar",
+      "anchor": "exempel-1",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-1",
+      "body": "Disjunkta mängder har tomt snitt, A∩B=∅. Trianglar och rektanglar är disjunkta; kvadrater utgör en delmängd av rektanglar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"G = månghörningar\" display=\"inline\"><mrow><mi>G</mi><mo>=</mo><mtext>månghörningar</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"A = trianglar\" display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mtext>trianglar</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"B = rektanglar\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mtext>rektanglar</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo>∅</mo></mrow></math>",
+        "<math><mrow><mo>∅</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-venndiagram-exempel-2a",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tre mängder i venndiagram",
+      "keywords": [
+        "tre",
+        "mängder",
+        "i",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+      "location": "Exempel 2 a · Placera serierna i diagrammet",
+      "anchor": "exempel-2a",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-2a",
+      "body": "Placera varje element i exakt en region: börja med trippelsnittet, därefter parsnitt utan tredje mängden, sist de enskilda områdena.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>P</mi><mo>∩</mo><mi>L</mi><mo>∩</mo><mi>V</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>P</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>)</mo><mo>∖</mo><mi>V</mi></mrow></math>",
+        "<math><mrow><mo>(</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>)</mo><mo>∖</mo><mi>L</mi></mrow></math>",
+        "<math><mrow><mi>V</mi><mo>∖</mo><mo>(</mo><mi>L</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>L</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>∖</mo><mo>(</mo><mi>V</mi><mo>∪</mo><mi>L</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-venndiagram-rakna-regioner",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Räkna union regionvis",
+      "keywords": [
+        "räkna",
+        "union",
+        "regionvis",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+      "location": "Exempel 2 a · Räkna regionerna",
+      "anchor": "rakna-regioner",
+      "url": "ma5/kapitel-1/venndiagram/#rakna-regioner",
+      "body": "Regionerna överlappar inte. Räkna varje element en gång för unionens kardinalitet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>|</mo><mo>=</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-venndiagram-exempel-2b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "PIE för tre mängder",
+      "keywords": [
+        "pie",
+        "för",
+        "tre",
+        "mängder",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+      "location": "Exempel 2 b · Beräkna unionen med PIE",
+      "anchor": "exempel-2b",
+      "url": "ma5/kapitel-1/venndiagram/#exempel-2b",
+      "body": "|P∪L∪V|=|P|+|L|+|V|−|P∩L|−|P∩V|−|L∩V|+|P∩L∩V|. Ett element i alla tre räknas först 3 gånger, dras sedan bort 3 gånger, och måste läggas till en gång.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>|</mo><mi>P</mi><mo>∪</mo><mi>L</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>P</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>P</mi><mo>∩</mo><mi>L</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>|</mo><mi>L</mi><mo>∪</mo><mi>V</mi><mo>∪</mo><mi>P</mi><mo>|</mo><mo>=</mo><mo>|</mo><mi>L</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>P</mi><mo>|</mo><mo>−</mo><mo>|</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>|</mo><mi>L</mi><mo>∩</mo><mi>V</mi><mo>∩</mo><mi>P</mi><mo>|</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>12</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-venndiagram-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Venndiagram",
+      "keywords": [
+        "nokflex:",
+        "venndiagram"
+      ],
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-1/venndiagram/#eget-arbete",
+      "body": "1223–1230. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-multiplikations-och-additionsprincipen-multiplikation",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Multiplikationsprincipen",
+      "keywords": [
+        "multiplikationsprincipen",
+        "multiplikations",
+        "och",
+        "additionsprincipen"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+      "location": "Multiplikationsprincipen",
+      "anchor": "multiplikation",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#multiplikation",
+      "body": "Om första valet har m möjligheter och andra n för varje första val, finns m·n sätt att göra båda. Exempel 4 byxor, 3 tröjor, 2 dofter: 4·3·2=24.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"m·n\" display=\"inline\"><mrow><mi>m</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>12</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>24</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>n</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-multiplikations-och-additionsprincipen-addition",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Additionsprincipen",
+      "keywords": [
+        "additionsprincipen",
+        "multiplikations",
+        "och"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+      "location": "Additionsprincipen",
+      "anchor": "addition",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#addition",
+      "body": "Addera åtskilda alternativ. Vid överlapp dras snittet bort en gång. Exempel: 16 rätt tröja, 12 rätt doft, 8 båda. 16+12−8=20; vid 24 likformiga utfall P=20/24=5/6.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>16</mn><mo>+</mo><mn>12</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>P</mi><mo>(</mo><mtext>lyckad dejt</mtext><mo>)</mo></mrow><mo>=</mo><mfrac><mn>20</mn><mn>24</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-multiplikations-och-additionsprincipen-och-eller",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Och respektive eller",
+      "keywords": [
+        "och",
+        "respektive",
+        "eller",
+        "multiplikations",
+        "additionsprincipen"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+      "location": "Samma klädval – olika villkor",
+      "anchor": "och-eller",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#och-eller",
+      "body": "Båda villkoren kräver snitt, minst ett villkor kräver union. I klädmodellen är snittet 4·2·1=8, unionen 20.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"B = byxa\" display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mtext>byxa</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"T = tröja\" display=\"inline\"><mrow><mi>T</mi><mo>=</mo><mtext>tröja</mtext></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"D = doft\" display=\"inline\"><mrow><mi>D</mi><mo>=</mo><mtext>doft</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>P</mi><mo>(</mo><mtext>lyckad dejt</mtext><mo>)</mo></mrow><mo>=</mo><mfrac><mn>8</mn><mn>24</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-multiplikations-och-additionsprincipen-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Multiplikations- och additionsprincipen",
+      "keywords": [
+        "nokflex:",
+        "multiplikations-",
+        "och",
+        "additionsprincipen",
+        "multiplikations"
+      ],
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+      "location": "Räkna i NOKflex",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/#arbete",
+      "body": "1114–1128. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-permutationer-fakultet",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fakultet och permutationer",
+      "keywords": [
+        "fakultet",
+        "och",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Permutationer och fakultet",
+      "anchor": "fakultet",
+      "url": "ma5/kapitel-1/permutationer/#fakultet",
+      "body": "Utan repetition med hänsyn till ordning: n olika element kan ordnas på n!=n(n−1)…2·1 sätt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n! = n·(n−1)·…·2·1\" display=\"inline\"><mrow><mi>n</mi><mo>!</mo><mo>=</mo><mi>n</mi><mo>·</mo><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mo>…</mo><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>33</mn><mo>·</mo><mn>32</mn><mo>·</mo><mn>31</mn><mo>·</mo><mo>…</mo><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>33</mn><mo>!</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-val",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Permutationer av k bland n",
+      "keywords": [
+        "permutationer",
+        "av",
+        "k",
+        "bland",
+        "n"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Permutationer av k bland n",
+      "anchor": "val",
+      "url": "ma5/kapitel-1/permutationer/#val",
+      "body": "P(n,k)=n!/(n−k)!, n=antal olika element att välja bland, k=antal valda element; 0≤k≤n. För 25 elever på 32 platser: P(32,25)=32!/7!.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>32</mn><mo>,</mo><mn>25</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>32</mn><mo>!</mo></mrow><mrow><mrow><mo>(</mo><mn>32</mn><mo>−</mo><mn>25</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>32</mn><mo>!</mo></mrow><mrow><mn>7</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>32</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>28</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>32</mn><mo>,</mo><mn>28</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>32</mn><mo>!</mo></mrow><mrow><mrow><mo>(</mo><mn>32</mn><mo>−</mo><mn>28</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>32</mn><mo>!</mo></mrow><mrow><mn>4</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><mi>n</mi><mo>·</mo><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mo>⋯</mo><mo>·</mo><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-mellanled",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fakultetskvot",
+      "keywords": [
+        "fakultetskvot",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Beräkna P(9,3)",
+      "anchor": "mellanled",
+      "url": "ma5/kapitel-1/permutationer/#mellanled",
+      "body": "P(9,3)=9!/(9−3)!=9!/6!=(9·8·7·6!)/6!=504.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"6!\" display=\"inline\"><mrow><mn>6</mn><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mtext>P(9,3)</mtext><mo>=</mo><mfrac><mrow><mtext>9!</mtext></mrow><mrow><mtext>(9−3)!</mtext></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mtext>9!</mtext></mrow><mrow><mtext>6!</mtext></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mtext>9·8·7·6!</mtext></mrow><mrow><mtext>6!</mtext></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>9</mn><mo>·</mo><mn>8</mn><mo>·</mo><mn>7</mn><mo>=</mo><mn>504</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-noll",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Definitionen 0!",
+      "keywords": [
+        "definitionen",
+        "0!",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Varför är 0!=1?",
+      "anchor": "noll",
+      "url": "ma5/kapitel-1/permutationer/#noll",
+      "body": "P(n,n)=n!/(n−n)!=n!/0! måste stämma med n! ordningar. 0!=1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"0! = 1\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"P(33,33)\" display=\"inline\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>33</mn><mo>,</mo><mn>33</mn><mo>)</mo></mrow></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"0!\" display=\"inline\"><mrow><mn>0</mn><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>33</mn><mo>,</mo><mn>33</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>33</mn><mo>!</mo></mrow><mrow><mrow><mo>(</mo><mn>33</mn><mo>−</mo><mn>33</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>33</mn><mo>!</mo></mrow><mrow><mn>0</mn><mo>!</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mrow><mo>(</mo><mn>33</mn><mo>,</mo><mn>33</mn><mo>)</mo></mrow><mo>=</mo><mn>33</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-abc",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Permutationer med identiska element",
+      "keywords": [
+        "permutationer",
+        "med",
+        "identiska",
+        "element"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Ord med olika och identiska bokstäver",
+      "anchor": "abc",
+      "url": "ma5/kapitel-1/permutationer/#abc",
+      "body": "ABC kan ordnas på 3!=6 sätt. ABB: märk först de två B, dividera sedan 3! med 2!, eftersom varje synligt ord räknas 2! gånger.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>3</mn><mo>!</mo><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>3</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"2!\" display=\"inline\"><mrow><mn>2</mn><mo>!</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-aabbb",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Flera grupper identiska element",
+      "keywords": [
+        "flera",
+        "grupper",
+        "identiska",
+        "element",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Fler kopior: AABBB",
+      "anchor": "aabbb",
+      "url": "ma5/kapitel-1/permutationer/#aabbb",
+      "body": "AABBB: 5!/(2!·3!)=(5·4·3!)/(2·3!)=10.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>5</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mtext>5!</mtext></mrow><mrow><mtext>2!·3!</mtext></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mtext>5·4·3!</mtext></mrow><mrow><mtext>2·3!</mtext></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mtext>20</mtext></mrow><mrow><mtext>2</mtext></mrow></mfrac><mo>=</mo><mn>10</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-permutationer-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Permutationer",
+      "keywords": [
+        "nokflex:",
+        "permutationer"
+      ],
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "location": "Räkna i NOKflex",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-1/permutationer/#arbete",
+      "body": "1129–1143. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-begrepp",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Sannolikhetsbegrepp",
+      "keywords": [
+        "sannolikhetsbegrepp",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Repetition från Ma1c",
+      "anchor": "begrepp",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#begrepp",
+      "body": "Slumpförsök, utfall, utfallsrum, händelse (delmängd av utfallsrummet), sannolikhet 0–1. Likformigt: lika sannolika utfall. Beroende händelser kan påverka nästa händelses sannolikhet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-trad",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Träddiagram",
+      "keywords": [
+        "träddiagram",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Två slantsinglingar",
+      "anchor": "trad",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#trad",
+      "body": "Multiplicera grenarnas sannolikheter längs en väg och addera sannolikheterna för skilda vägar i händelsen. Två oberoende slantsinglingar: exakt en krona P=(1/2)(1/2)+(1/2)(1/2)=1/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"inline\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>K</mi><mi>V</mi><mtext> eller </mtext><mi>V</mi><mi>K</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>·</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-berakning",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Sannolikhet genom kombinationer",
+      "keywords": [
+        "sannolikhet",
+        "genom",
+        "kombinationer",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Sannolikheten – hela uppställningen",
+      "anchor": "berakning",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#berakning",
+      "body": "6 sköna, 8 obekväma, 4 dras utan återläggning, exakt 2 sköna: P=[C(6,2)·C(8,2)]/C(14,4)=15·28/1001=420/1001≈0,42.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>6</mn><mn>2</mn></mfrac><mo>)</mo><mo>·</mo><mo>(</mo><mfrac linethickness=\"0\"><mn>8</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>14</mn><mn>4</mn></mfrac><mo>)</mo></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mfrac><mrow><mn>6</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>4</mn><mo>!</mo></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>8</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>6</mn><mo>!</mo></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>14</mn><mo>!</mo></mrow><mrow><mn>4</mn><mo>!</mo><mo>·</mo><mn>10</mn><mo>!</mo></mrow></mfrac></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>15</mn><mo>·</mo><mn>28</mn></mrow><mrow><mn>1001</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>420</mn></mrow><mrow><mn>1001</mn></mrow></mfrac><mo>≈</mo><mn>0,42</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Jacobs fyrfältstabell",
+      "keywords": [
+        "jacobs",
+        "fyrfältstabell",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Jacobs fyrfältstabell",
+      "anchor": "fyrfalt",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#fyrfalt",
+      "body": "n=antal olika typer/element att välja bland, k=antal valda. Med ordning och repetition n^k; med ordning utan repetition P(n,k)=n!/(n−k)!; utan ordning med repetition C(n+k−1,k); utan ordning utan repetition C(n,k)=n!/[k!(n−k)!]. Utan repetition k≤n; med repetition kan k>n.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n =\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k =\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo></mrow></math>",
+        "<math><msup><mi>n</mi><mi>k</mi></msup></math>",
+        "<math display=\"inline\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow></math>",
+        "<math display=\"inline\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math>",
+        "<math><mrow><mi>k</mi><mo>≤</mo><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-glass",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kombinationer med repetition",
+      "keywords": [
+        "kombinationer",
+        "med",
+        "repetition",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Med repetition, utan hänsyn till ordning",
+      "anchor": "glass",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#glass",
+      "body": "Fyra glasskulor bland sju smaker, ordningen saknar betydelse: n=7, k=4; C(n+k−1,k)=C(10,4)=210.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n = 7\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k = 4\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo><mo>=</mo><mo>(</mo><mfrac linethickness=\"0\"><mrow><mn>7</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>1</mn></mrow><mn>4</mn></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>4</mn></mfrac><mo>)</mo><mo>=</mo><mn>210</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-stolar",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Avgör vad som räknas som olika",
+      "keywords": [
+        "avgör",
+        "vad",
+        "som",
+        "räknas",
+        "olika",
+        "kombinatorik",
+        "och",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Tre personer och tre stolar",
+      "anchor": "stolar",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#stolar",
+      "body": "Tre personer på tre stolar: endast vilka som sitter C(3,3)=1. Olika belöningar på stolarna P(3,3)=6. Metodval beror på vilka placeringar som ska skiljas åt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>3</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mn>0</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mo>!</mo></mrow><mrow><mo>(</mo><mn>3</mn><mo>−</mo><mn>3</mn><mo>)</mo><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>!</mo></mrow><mrow><mn>0</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>3</mn><mo>!</mo></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-kombinatorik-och-sannolikhetslara-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Kombinatorik och sannolikhetslära",
+      "keywords": [
+        "nokflex:",
+        "kombinatorik",
+        "och",
+        "sannolikhetslära",
+        "sannolikhetslara"
+      ],
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "location": "Räkna klart i NOKflex",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/#arbete",
+      "body": "1156–1165 sannolikhetsrepetition, 1166–1174 kombinatorik och sannolikhetslära; Tema Poker. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-sats",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Binomialsatsen",
+      "keywords": [
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "Binomialsatsen",
+      "anchor": "sats",
+      "url": "ma5/kapitel-1/binomialsatsen/#sats",
+      "body": "(a+b)^n=Σ från k=0 till n av C(n,k)a^(n−k)b^k. n är antalet parenteser, k antalet faktorer där b väljs. Koefficienten räknar vilka k av n faktorer som bidrar med b.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\" data-del19-notation=\"\" aria-label=\"(a+b)ⁿ\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>",
+        "<math display=\"inline\" data-del19-notation=\"\" aria-label=\"bᵏ\"><mrow><msup><mi>b</mi><mi>k</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>0</mn></mfrac><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi></mrow></msup><mo>+</mo><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mn>1</mn></mfrac><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>+</mo><mo>…</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><msup><mi>b</mi><mrow><mi>k</mi></mrow></msup><mo>+</mo><mo>…</mo><mo>+</mo><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>n</mi></mfrac><mo>)</mo><msup><mi>b</mi><mrow><mi>n</mi></mrow></msup></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k=0\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k=1\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k=2\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k=n\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mn>0</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mn>0</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>n</mi></mrow></msup><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></mfrac><mo>)</mo></mrow><msup><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>+</mo><mo>…</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-pascal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Pascals triangel",
+      "keywords": [
+        "pascals",
+        "triangel",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "Bygg Pascals triangel",
+      "anchor": "pascal",
+      "url": "ma5/kapitel-1/binomialsatsen/#pascal",
+      "body": "Starta rad n=0 med 1. Kanttal 1; inre tal summan av två grannar i raden ovanför. Rad n ger koefficienterna för k=0,…,n.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"n=0\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=2\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=0\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=2\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=3\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"(a+b)ⁿ\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"k=0,1,…,n\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>n</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-formel",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Pascals formel och bevis",
+      "keywords": [
+        "pascals",
+        "formel",
+        "och",
+        "bevis",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "Pascals formel",
+      "anchor": "formel",
+      "url": "ma5/kapitel-1/binomialsatsen/#formel",
+      "body": "C(n,k)=C(n−1,k)+C(n−1,k−1), 1≤k≤n−1. Ett markerat element väljs inte (välj k av n−1) eller väljs (välj k−1 av n−1); fallen är åtskilda.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo><mo>=</mo><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo><mo>+</mo><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"1 ≤ k ≤ n−1\" display=\"inline\"><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"5 över 2\" display=\"inline\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>4</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>4</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-tolv",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Negativ term i binomialsatsen",
+      "keywords": [
+        "negativ",
+        "term",
+        "i",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "De tre första termerna i (a−2b)12",
+      "anchor": "tolv",
+      "url": "ma5/kapitel-1/binomialsatsen/#tolv",
+      "body": "(a−2b)^12=(a+(−2b))^12. k=0,1,2 ger a^12, −24a^11b, 264a^10b². Hela −2b upphöjs.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del19-notation=\"\" aria-label=\"(a−2b)¹²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mn>12</mn></msup></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"(a+(−2b))¹²\" display=\"inline\"><mrow><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>)</mo></mrow><mn>12</mn></msup></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"−2b\" display=\"inline\"><mrow><mo>−</mo><mn>2</mn><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>12</mn><mn>0</mn></mfrac><mo>)</mo></mrow><msup><mi>a</mi><mrow><mn>12</mn></mrow></msup><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mrow><mn>0</mn></mrow></msup><mo>=</mo><mn>1</mn><mo>·</mo><msup><mi>a</mi><mrow><mn>12</mn></mrow></msup><mo>=</mo><msup><mi>a</mi><mrow><mn>12</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>12</mn><mn>1</mn></mfrac><mo>)</mo></mrow><msup><mi>a</mi><mrow><mn>11</mn></mrow></msup><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mrow><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>12</mn><msup><mi>a</mi><mrow><mn>11</mn></mrow></msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>24</mn><msup><mi>a</mi><mrow><mn>11</mn></mrow></msup><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>12</mn><mn>2</mn></mfrac><mo>)</mo></mrow><msup><mi>a</mi><mrow><mn>10</mn></mrow></msup><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mi>b</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>66</mn><msup><mi>a</mi><mrow><mn>10</mn></mrow></msup><mo>·</mo><mn>4</mn><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>264</mn><msup><mi>a</mi><mrow><mn>10</mn></mrow></msup><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-tvasatt",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tredje termen",
+      "keywords": [
+        "tredje",
+        "termen",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "Bestäm tredje termen på två sätt",
+      "anchor": "tvasatt",
+      "url": "ma5/kapitel-1/binomialsatsen/#tvasatt",
+      "body": "I (2x+y)^5 är tredje termen k=2: C(5,2)(2x)^3y²=10·8x³y²=80x³y². Koefficienten 10 fås även från rad 5 i Pascals triangel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\"><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>5</mn></msup><mo>=</mo></mrow></math>",
+        "<math display=\"inline\" style=\"font-size:clamp(16px,4.35vw,1em);max-width:100%\"><mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mo>·</mo><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>·</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>80</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=4\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math data-del19-notation=\"\" aria-label=\"n=5\" display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>10</mn><mo>·</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo>·</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>80</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-komb-binomialsatsen-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Binomialsatsen",
+      "keywords": [
+        "nokflex:",
+        "binomialsatsen"
+      ],
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+      "location": "Räkna i NOKflex",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-1/binomialsatsen/#arbete",
+      "body": "1183–1194. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -32194,5 +33494,663 @@
       }
     ],
     "note": "13 previously uncovered addresses; existing cards for enhetscirkeln and konjugat-och-absolutbelopp retained. Legacy source equations summarized, not represented as exact MathML. No individual exit answers. Original-source and rendering verification pending."
+  },
+  "ma5Chapter1Backfill": {
+    "status": "source-reviewed pilot; teacher approval pending",
+    "lessons": [
+      {
+        "path": "ma5/kapitel-1/introduktion/index.html",
+        "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+        "locations": [
+          {
+            "title": "Från Ma1c till Ma5",
+            "anchor": "kursen",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-introduktion-kursen"
+            ]
+          },
+          {
+            "title": "Äpplen: diskret eller kontinuerligt?",
+            "anchor": "diskret",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-introduktion-diskret"
+            ]
+          },
+          {
+            "title": "Hur många sätt?",
+            "anchor": "platser",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-introduktion-platser"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Välkommen till Ma5",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Arbeta med sannolikhetslära från Ma1c",
+            "anchor": "arbete",
+            "slide": 5,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera målen",
+            "anchor": "avslut",
+            "slide": 6,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/ladprincipen/index.html",
+        "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+        "locations": [
+          {
+            "title": "Lådprincipen",
+            "anchor": "princip",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-ladprincipen-princip"
+            ]
+          },
+          {
+            "title": "Den generaliserade lådprincipen",
+            "anchor": "generell",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-ladprincipen-generell"
+            ]
+          },
+          {
+            "title": "Parkrutorna i Danmark",
+            "anchor": "danmark",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-ladprincipen-danmark"
+            ]
+          },
+          {
+            "title": "Hur stor behöver rutan vara?",
+            "anchor": "geometri",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-ladprincipen-geometri"
+            ]
+          },
+          {
+            "title": "Räkna i NOKflex",
+            "anchor": "arbete",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-ladprincipen-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Startfråga: pokerhänder",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Gemensam avslutning",
+            "anchor": "avslut",
+            "slide": 7,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+        "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+        "locations": [
+          {
+            "title": "Exempel 1 · Vilka mängder är väldefinierade?",
+            "anchor": "exempel-1",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-1"
+            ]
+          },
+          {
+            "title": "Exempel 1 · Skriv en regel för heltalen",
+            "anchor": "mangdbyggaren",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-mangdbyggaren"
+            ]
+          },
+          {
+            "title": "Exempel 2 a · Från diagram till mängdbyggare",
+            "anchor": "exempel-2a",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-2a"
+            ]
+          },
+          {
+            "title": "Exempel 2 b · En mängd som fortsätter",
+            "anchor": "exempel-2b",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-2b"
+            ]
+          },
+          {
+            "title": "Exempel 3 · Skriv elementen i storleksordning",
+            "anchor": "exempel-3",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-3"
+            ]
+          },
+          {
+            "title": "Exempel 4 · Pascals triangel och delmängder",
+            "anchor": "exempel-4",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-4"
+            ]
+          },
+          {
+            "title": "Exempel 5 · Två frisyrer",
+            "anchor": "exempel-5",
+            "slide": 8,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-exempel-5"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 9,
+            "cardIds": [
+              "ma5-komb-mangder-grundbegrepp-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Mängder – grundbegrepp",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 10,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+        "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+        "locations": [
+          {
+            "title": "Så läser du två cirklar",
+            "anchor": "begrepp",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-mangdoperatorer-begrepp"
+            ]
+          },
+          {
+            "title": "Exempel 2 b · Union",
+            "anchor": "exempel-2b",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-mangdoperatorer-exempel-2b"
+            ]
+          },
+          {
+            "title": "Exempel 2 c · Mängddifferens",
+            "anchor": "exempel-2c",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-mangdoperatorer-exempel-2c"
+            ]
+          },
+          {
+            "title": "Exempel 2 d · Komplement",
+            "anchor": "exempel-2d",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-mangdoperatorer-exempel-2d"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-komb-mangdoperatorer-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Mängdoperatorer",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 1 · Vad gillar Jakob och Jonas?",
+            "anchor": "exempel-1",
+            "slide": 3,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 2 a · Kardinalitet och snitt",
+            "anchor": "exempel-2a",
+            "slide": 4,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/venndiagram/index.html",
+        "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+        "locations": [
+          {
+            "title": "Exempel 1 · Trianglar och rektanglar",
+            "anchor": "exempel-1",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-venndiagram-exempel-1"
+            ]
+          },
+          {
+            "title": "Exempel 2 a · Placera serierna i diagrammet",
+            "anchor": "exempel-2a",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-venndiagram-exempel-2a"
+            ]
+          },
+          {
+            "title": "Exempel 2 a · Räkna regionerna",
+            "anchor": "rakna-regioner",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-venndiagram-rakna-regioner"
+            ]
+          },
+          {
+            "title": "Exempel 2 b · Beräkna unionen med PIE",
+            "anchor": "exempel-2b",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-venndiagram-exempel-2b"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-komb-venndiagram-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Venndiagram",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Tolka två eller tre mängder",
+            "anchor": "tolka-tva",
+            "slide": 3,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Tre mängder · Vad visar mitten?",
+            "anchor": "tolka-tre",
+            "slide": 4,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+        "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+        "locations": [
+          {
+            "title": "Multiplikationsprincipen",
+            "anchor": "multiplikation",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-multiplikations-och-additionsprincipen-multiplikation"
+            ]
+          },
+          {
+            "title": "Additionsprincipen",
+            "anchor": "addition",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-multiplikations-och-additionsprincipen-addition"
+            ]
+          },
+          {
+            "title": "Samma klädval – olika villkor",
+            "anchor": "och-eller",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-multiplikations-och-additionsprincipen-och-eller"
+            ]
+          },
+          {
+            "title": "Räkna i NOKflex",
+            "anchor": "arbete",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-multiplikations-och-additionsprincipen-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Startfråga",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Välj böcker (1122)",
+            "anchor": "bocker",
+            "slide": 5,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Gemensamma stödexempel",
+            "anchor": "stod",
+            "slide": 6,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Extra stöd: binära tal (1132)",
+            "anchor": "binar",
+            "slide": 8,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera målen",
+            "anchor": "avslut",
+            "slide": 9,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/permutationer/index.html",
+        "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+        "locations": [
+          {
+            "title": "Permutationer och fakultet",
+            "anchor": "fakultet",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-permutationer-fakultet"
+            ]
+          },
+          {
+            "title": "Permutationer av k bland n",
+            "anchor": "val",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-permutationer-val"
+            ]
+          },
+          {
+            "title": "Beräkna P(9,3)",
+            "anchor": "mellanled",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-permutationer-mellanled"
+            ]
+          },
+          {
+            "title": "Varför är 0!=1?",
+            "anchor": "noll",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-permutationer-noll"
+            ]
+          },
+          {
+            "title": "Ord med olika och identiska bokstäver",
+            "anchor": "abc",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-permutationer-abc"
+            ]
+          },
+          {
+            "title": "Fler kopior: AABBB",
+            "anchor": "aabbb",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-permutationer-aabbb"
+            ]
+          },
+          {
+            "title": "Räkna i NOKflex",
+            "anchor": "arbete",
+            "slide": 9,
+            "cardIds": [
+              "ma5-komb-permutationer-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "När ordningen spelar roll",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Gemensamma stödexempel",
+            "anchor": "tavlan",
+            "slide": 8,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera målen",
+            "anchor": "avslut",
+            "slide": 10,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+        "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+        "locations": [
+          {
+            "title": "Repetition från Ma1c",
+            "anchor": "begrepp",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-begrepp"
+            ]
+          },
+          {
+            "title": "Två slantsinglingar",
+            "anchor": "trad",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-trad"
+            ]
+          },
+          {
+            "title": "Sannolikheten – hela uppställningen",
+            "anchor": "berakning",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-berakning"
+            ]
+          },
+          {
+            "title": "Jacobs fyrfältstabell",
+            "anchor": "fyrfalt",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt"
+            ]
+          },
+          {
+            "title": "Med repetition, utan hänsyn till ordning",
+            "anchor": "glass",
+            "slide": 7,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-glass"
+            ]
+          },
+          {
+            "title": "Tre personer och tre stolar",
+            "anchor": "stolar",
+            "slide": 8,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-stolar"
+            ]
+          },
+          {
+            "title": "Räkna klart i NOKflex",
+            "anchor": "arbete",
+            "slide": 10,
+            "cardIds": [
+              "ma5-komb-kombinatorik-och-sannolikhetslara-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Startfråga: vilken metod?",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Två sköna strumpor",
+            "anchor": "strumpor",
+            "slide": 4,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Tema Poker",
+            "anchor": "poker",
+            "slide": 9,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera målen",
+            "anchor": "avslut",
+            "slide": 11,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-1/binomialsatsen/index.html",
+        "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+        "locations": [
+          {
+            "title": "Binomialsatsen",
+            "anchor": "sats",
+            "slide": 2,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-sats"
+            ]
+          },
+          {
+            "title": "Bygg Pascals triangel",
+            "anchor": "pascal",
+            "slide": 3,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-pascal"
+            ]
+          },
+          {
+            "title": "Pascals formel",
+            "anchor": "formel",
+            "slide": 4,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-formel"
+            ]
+          },
+          {
+            "title": "De tre första termerna i (a−2b)12",
+            "anchor": "tolv",
+            "slide": 5,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-tolv"
+            ]
+          },
+          {
+            "title": "Bestäm tredje termen på två sätt",
+            "anchor": "tvasatt",
+            "slide": 6,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-tvasatt"
+            ]
+          },
+          {
+            "title": "Räkna i NOKflex",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-komb-binomialsatsen-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Startfråga: från kvadreringsregeln",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Repetition: lotteriet från Kunskapsmatrisen",
+            "anchor": "lotteri",
+            "slide": 7,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera målen",
+            "anchor": "avslut",
+            "slide": 9,
+            "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+          }
+        ]
+      }
+    ],
+    "note": "Nio tidigare otäckta lektionsadresser. Kombinationer fanns tidigare. Numrerade bokexempel, Kunskapsmatrisens uppgiftsfacit och individuella avslutningar uteslutna. Ma5-kravet alla uppgifter på minst tre av fem nivåer bevarat. Ingen originalattest."
   }
 }
