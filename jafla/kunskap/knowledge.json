@@ -13077,7 +13077,7 @@
       "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
       "location": "Flytta tangenten",
       "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
-      "body": "f′>0 på intervall ger växande, f′<0 avtagande. f′(a)=0 ger horisontell tangent, inte automatiskt extrempunkt. Funktionsvärdets tecken är grafens höjd, inte lutning.",
+      "body": "f′>0 på intervall ger växande, f′<0 avtagande. f′(a)=0 ger horisontell tangent, inte automatiskt extrempunkt. Funktionsvärdets tecken är grafens höjd, inte lutning. I den gemensamma grafen f(x)=0,5x³−1,5x+0,5 är f′(x)=1,5x²−1,5. Vid x=0 är höjden 0,5 men lutningen −1,5. Nollställena till derivatan är −1 och 1; teckenföljden är +,0,−,0,+. Låt eleven skilja på grafens höjd och tangentens riktning. Motexempel: x³ har derivatan 3x², horisontell tangent vid 0 men växer på båda sidor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13096,7 +13096,7 @@
       "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
       "location": "Bestäm var funktionen växer och avtar",
       "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
-      "body": "f(x)=6x−x² ⇒ f′(x)=6−2x. Lös 6−2x=0 ⇒x=3. f′(1)=4>0, f′(4)=−2<0. Linjär derivata med enda nollstället 3. Teckentabell +,0,−; växande för x≤3, avtagande för x≥3.",
+      "body": "f(x)=6x−x² ⇒ f′(x)=6−2x. Lös 6−2x=0 ⇒x=3. f′(1)=4>0, f′(4)=−2<0. Linjär derivata med enda nollstället 3. Teckentabell +,0,−; växande för x≤3, avtagande för x≥3. Arbetsgång: derivera, lös f′(x)=0, markera nollstället på en tallinje, pröva ett x-värde i varje intervall och sätt ut tecknen. Förklara att en linjär derivata med enda nollstället 3 inte kan byta tecken någon annanstans. Läs sedan av funktionens växande och avtagande intervall.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13135,7 +13135,7 @@
       "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
       "location": "Tecknet runt nollstället avgör",
       "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
-      "body": "f′(a)=0 visar horisontell tangent. +,0,− ger lokalt max, −,0,+ min. Lika tecken före/efter ger ingen extrempunkt i de aktuella teckentabellerna; terrasspunkt kräver dessutom böjningsbyte. Punktens koordinater (a,f(a)).",
+      "body": "f′(a)=0 visar horisontell tangent. +,0,− ger lokalt max, −,0,+ min. Lika tecken före/efter ger ingen extrempunkt i de aktuella teckentabellerna; terrasspunkt kräver dessutom böjningsbyte. Punktens koordinater (a,f(a)). Jämför x², −x² och x³ runt origo. Derivatorna 2x, −2x och 3x² har respektive teckenväxling − till +, + till − och + till +. I x³ ändras dessutom krökningen. Stationärt x-värde är inte samma sak som punktens y-värde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13156,7 +13156,7 @@
       "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
       "location": "Bestäm extrempunkterna",
       "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
-      "body": "f=x³−3x+2. f′=3x²−3=3(x−1)(x+1); nollställen −1,1. Testvärden −2,0,2 ger 9,−3,9, alltså +,0,−,0,+. f(−1)=4, f(1)=0. Maxpunkt (−1,4), minpunkt (1,0).",
+      "body": "f=x³−3x+2. f′=3x²−3=3(x−1)(x+1); nollställen −1,1. Testvärden −2,0,2 ger 9,−3,9, alltså +,0,−,0,+. f(−1)=4, f(1)=0. Maxpunkt (−1,4), minpunkt (1,0). Sätt 3(x−1)(x+1)=0 och lös varje faktor. Beräkna f(−1)=(−1)³−3(−1)+2=−1+3+2=4 och f(1)=1−3+2=0. Teckentabellen motiverar typerna; funktionsvärdena ger höjderna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13194,7 +13194,7 @@
       "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
       "location": "Derivera lutningen",
       "url": "mato1c/kapitel-3/andraderivatan/",
-      "body": "f″=(f′)′. Första derivatan beskriver lutningen, andra hur lutningen förändras. f=x² ⇒f′=2x ⇒f″=2; g=2x ⇒g′=2 ⇒g″=0.",
+      "body": "f″=(f′)′. Första derivatan beskriver lutningen, andra hur lutningen förändras. f=x² ⇒f′=2x ⇒f″=2; g=2x ⇒g′=2 ⇒g″=0. Jämför tangenternas lutningar vid samma x. För parabeln ändras lutningen när x ändras; för linjen är lutningen konstant. Positiv andraderivata betyder att f′ växer, inte nödvändigtvis att f växer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13215,7 +13215,7 @@
       "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
       "location": "Två deriveringar",
       "url": "mato1c/kapitel-3/andraderivatan/",
-      "body": "f=x³−5x²+3x ⇒f′=3x²−10x+3 ⇒f″=6x−10. g=4e^(2x) ⇒g′=8e^(2x) ⇒g″=16e^(2x). Vid varje derivering följer faktorn 2 med.",
+      "body": "f=x³−5x²+3x ⇒f′=3x²−10x+3 ⇒f″=6x−10. g=4e^(2x) ⇒g′=8e^(2x) ⇒g″=16e^(2x). Vid varje derivering följer faktorn 2 med. Derivera först hela ursprungsfunktionen, därefter hela derivatan: (3x²)′=6x, (−10x)′=−10, (3)′=0. För exponentialfunktionen blir 4·2e^(2x)=8e^(2x), därefter 8·2e^(2x)=16e^(2x).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13251,7 +13251,7 @@
       "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
       "location": "Testa först att punkten är stationär",
       "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
-      "body": "Kontrollera först f′(a)=0. f″(a)>0 ger lokalt minimum, f″(a)<0 lokalt maximum, f″(a)=0 ger inget besked. Undersök f′:s tecken om testet inte avgör. Beräkna y=f(a).",
+      "body": "Kontrollera först f′(a)=0. f″(a)>0 ger lokalt minimum, f″(a)<0 lokalt maximum, f″(a)=0 ger inget besked. Undersök f′:s tecken om testet inte avgör. Beräkna y=f(a). Jämför x³ och x⁴ vid origo: båda har f′(0)=f″(0)=0. För x³ är f′=3x² positiv på båda sidor och krökningen byter tecken; för x⁴ är f′=4x³ negativ till vänster och positiv till höger. Därför kan ett nollvärde på andraderivatan inte klassificera punkten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13269,7 +13269,7 @@
       "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
       "location": "Hitta och klassificera båda extrempunkterna",
       "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
-      "body": "f=x³−3x+2 ⇒f′=3x²−3=0 ⇒x=±1. f″=6x; f″(−1)=−6<0, f″(1)=6>0. f(−1)=4 och f(1)=0 ger maxpunkt (−1,4) respektive minpunkt (1,0).",
+      "body": "f=x³−3x+2 ⇒f′=3x²−3=0 ⇒x=±1. f″=6x; f″(−1)=−6<0, f″(1)=6>0. f(−1)=4 och f(1)=0 ger maxpunkt (−1,4) respektive minpunkt (1,0). Skriv 3x²−3=0 ⇒3x²=3 ⇒x²=1 ⇒x=±1. Beräkna sedan f″ vid båda kandidaterna och slutligen f(−1)=−1+3+2=4, f(1)=1−3+2=0. Håll klassificering och koordinater åtskilda.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13288,7 +13288,7 @@
       "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
       "location": "Visa teckenbytet, inte bara nollstället",
       "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
-      "body": "För f=x³−3x+2: f″=6x=0 ⇒x=0. f″<0 för x<0 och >0 för x>0. Krökningen byter riktning, inflexionspunkt (0,2). f′(0)=−3, alltså inte terrasspunkt. Enbart f″=0 räcker inte.",
+      "body": "För f=x³−3x+2: f″=6x=0 ⇒x=0. f″<0 för x<0 och >0 för x>0. Krökningen byter riktning, inflexionspunkt (0,2). f′(0)=−3, alltså inte terrasspunkt. Enbart f″=0 räcker inte. Visa teckenbytet med f″(−1)=−6 och f″(1)=6. Jämför med x⁴: f″=12x² är noll i origo men positiv på båda sidor, alltså inget krökningsbyte där.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13326,7 +13326,7 @@
       "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
       "location": "Tre grafer – samma samband",
       "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
-      "body": "f beskriver höjd, f′ lutning, f″ lutningens förändring. Läs f′:s tecken för monotoni och extrempunkter, f″:s teckenbyte för inflexion. En inflexionspunkt med f′≠0 är inte terrasspunkt.",
+      "body": "f beskriver höjd, f′ lutning, f″ lutningens förändring. Läs f′:s tecken för monotoni och extrempunkter, f″:s teckenbyte för inflexion. En inflexionspunkt med f′≠0 är inte terrasspunkt. Följ de synkroniserade graferna vid x=2,4,6. f′ har teckenföljden −,0,+,0,− vid nollställena 2 och 6. f″ byter från + till − vid 4, där f′(4)=1. Följ samma lodräta x-position i alla tre grafer, och skilj stationära punkter från inflexionspunkter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13345,7 +13345,7 @@
       "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
       "location": "Samma derivata – olika funktioner",
       "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
-      "body": "g′(x)=−1 motsvarar fallande linjer g(x)=−x+C. Konstanten C ändrar höjden, inte lutningen. Två funktioner som skiljer sig med konstant har samma derivata.",
+      "body": "g′(x)=−1 motsvarar fallande linjer g(x)=−x+C. Konstanten C ändrar höjden, inte lutningen. Två funktioner som skiljer sig med konstant har samma derivata. Gemensamt exempel: g₁(x)=−x och g₂(x)=−x+2. Derivera båda till −1. Samtliga sådana linjer skrivs g(x)=−x+C; deras höjd kan inte bestämmas av derivatan ensam.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13364,7 +13364,7 @@
       "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
       "location": "Från derivatan till en möjlig funktion",
       "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
-      "body": "f′=2x−4 ⇒x=2 stationärt. Tecken −,0,+. Möjliga grafer f₁=(x−2)² och f₂=(x−2)²+3. Båda har f′=2x−4, f″=2 och minimum vid x=2.",
+      "body": "Vid en given derivatagraf: hitta derivatans nollställen, undersök tecknet i intervallen och skissa en funktion med motsvarande lutning. En vertikal förskjutning ändrar inte derivatan. Kontrollera din egen skiss genom att derivera; självständiga Din tur-uppgiftens facit lämnas utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13427,7 +13427,7 @@
       "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
       "location": "Öva, förklara och kontrollera",
       "url": "mato1c/kapitel-3/storsta-och-minsta-varde/",
-      "body": "Hitta nollställen till f′, behåll inom intervallet, lägg till båda ändpunkter, beräkna f vid varje kandidat. Lokalt max/min från andraderivatatest är inte automatiskt störst/minst på intervallet. Flera x kan ge samma extremvärde.",
+      "body": "Hitta nollställen till f′, behåll inom intervallet, lägg till båda ändpunkter, beräkna f vid varje kandidat. Lokalt max/min från andraderivatatest är inte automatiskt störst/minst på intervallet. Flera x kan ge samma extremvärde. Rita upp det givna intervallet, stryk otillåtna stationära kandidater och beräkna varje återstående kandidats funktionsvärde i ursprungsfunktionen. Om intervallets ändpunkter ändras måste kandidatlistan prövas på nytt. Använd inte andraderivatatestet som ersättning för global jämförelse.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13467,7 +13467,7 @@
       "blob": "777735b372dd4039f09bdb169d92102b50436f15",
       "location": "Ett extremvärde är inte ett färdigt svar",
       "url": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/",
-      "body": "Definiera x, storhet och enhet. Bestäm tillåtna värden. Derivera kontinuerlig hjälpfunktion och hitta stationära kandidater. Motivera lokalt extremum med teckentest eller andraderivatatest enligt källan. Kontrollera ändpunkter och vid heltalsdomän relevanta heltal nära optimum. Svara vad som optimeras, vid vilket x och med rätt enhet. Numrerade bokexempels facit utelämnas.",
+      "body": "Definiera x, storhet och enhet. Bestäm tillåtna värden. Derivera kontinuerlig hjälpfunktion och hitta stationära kandidater. Motivera lokalt extremum med teckentest eller andraderivatatest enligt källan. Kontrollera ändpunkter och vid heltalsdomän relevanta heltal nära optimum. Svara vad som optimeras, vid vilket x och med rätt enhet. Numrerade bokexempels facit utelämnas. Vid diskreta storheter: använd kontinuerlig hjälpfunktion för att lokalisera optimum och kontrollera därefter närmaste tillåtna heltal när det behövs. Kontrollera även domänens gräns och modellens beteende utanför kandidaterna. Skilj produktionsmängd, intäkt och vinst; om modellen anger tusental måste svaret tolkas i den enheten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13507,7 +13507,7 @@
       "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
       "location": "Från figur till funktion och tillåtna värden",
       "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
-      "body": "Figur → samband → funktion av en variabel → definitionsmängd → derivata → motiverat svar. Sätt alla fysiska mått positiva. I lådproblem är bottenmåtten ursprunglig längd/bredd minus 2x, höjden x. I symmetrisk rektangel under grafen är hela basen 2x. Kontrollera domän, ändpunkter/gränsvärden och eventuella heltal. Bokexemplens tal och facit utelämnas.",
+      "body": "Figur → samband → funktion av en variabel → definitionsmängd → derivata → motiverat svar. Sätt alla fysiska mått positiva. I lådproblem är bottenmåtten ursprunglig längd/bredd minus 2x, höjden x. I symmetrisk rektangel under grafen är hela basen 2x. Kontrollera domän, ändpunkter/gränsvärden och eventuella heltal. Bokexemplens tal och facit utelämnas. För ett rektangulärt ark med längd L och bredd B där hörnkvadrater med sidan x klipps bort: V(x)=x(L−2x)(B−2x), med 0<x<min(L,B)/2. Förklara varje faktor innan utveckling och derivering; volymen går mot noll vid de degenererade gränserna. En symmetrisk rektangel under en graf har area 2x gånger grafens höjd, inte x gånger höjden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13524,7 +13524,7 @@
       "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
       "location": "Samma strategi – nu en bråkfunktion",
       "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
-      "body": "Skriv bråktermen som negativ potens före derivering. Derivera termvis, lös f′=0, sålla med definitionsmängd och motivera teckentest eller andraderivatatest. Kontrollera gränser och enhet. Inga numrerade bokexempels värden eller facit.",
+      "body": "Skriv bråktermen som negativ potens före derivering. Derivera termvis, lös f′=0, sålla med definitionsmängd och motivera teckentest eller andraderivatatest. Kontrollera gränser och enhet. Inga numrerade bokexempels värden eller facit. Om en term är k/x skriv kx⁻¹ och derivera till −kx⁻²; behåll tecknet på k. Ta aldrig med x=0 när uttrycket är odefinierat där. Koppla stationära kandidater till tillåtna mått och pröva modellens gränser.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13564,7 +13564,7 @@
       "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
       "location": "Växande betyder inte allt snabbare",
       "url": "mato1c/kapitel-3/blandade-problem/",
-      "body": "V=120(1−e^(−0,2t)), t≥0. V′=24e^(−0,2t)>0, V″=−4,8e^(−0,2t)<0. V i liter, V′ i liter/min, V″ i liter/min². V′ avtar; största inflödet V′(0)=24. V närmar sig 120 underifrån men når aldrig värdet vid ändlig tid, alltså inget största vattenvärde.",
+      "body": "V=120(1−e^(−0,2t)), t≥0. V′=24e^(−0,2t)>0, V″=−4,8e^(−0,2t)<0. V i liter, V′ i liter/min, V″ i liter/min². V′ avtar; största inflödet V′(0)=24. V närmar sig 120 underifrån men når aldrig värdet vid ändlig tid, alltså inget största vattenvärde. Vid t=5 är V(5)=120(1−e⁻¹)≈75,9 L, V′(5)=24e⁻¹≈8,83 L/min, V″(5)=−4,8e⁻¹≈−1,77 L/min². Mängden ökar, inflödet minskar. När t→∞ går e^(−0,2t) mot 0, så V närmar sig 120. Fråga vilken storhet som faktiskt efterfrågas innan beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13585,7 +13585,7 @@
       "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
       "location": "Ett nollställe är bara början",
       "url": "mato1c/kapitel-3/blandade-problem/",
-      "body": "Översätt villkor till derivataekvation. För f=x³+ax, f′(2)=12+a=0 ⇒a=−12. f″(2)=12>0 ger lokalt minimum; f(2)=−16. Om endast g′ är given kan stationära x och punkttyp bestämmas men inte y-koordinaten.",
+      "body": "Översätt villkoret om stationär punkt vid x=a till f′(a)=0. Lös parametern ur ekvationen, kontrollera punktens typ med undervisningens teckentest eller andraderivatatest och beräkna därefter funktionsvärdet om ursprungsfunktionen är given. Om endast g′ är given kan stationärt x och punkttyp bestämmas men inte y-koordinaten. Självständiga uppgifters talfacit lämnas utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13622,7 +13622,7 @@
       "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
       "location": "Derivatan måste bli densamma från båda håll",
       "url": "mato1c/kapitel-3/deriverbarhet/",
-      "body": "För inre punkt a och h>0: vänster lim h→0+ [f(a)−f(a−h)]/h; höger lim h→0+ [f(a+h)−f(a)]/h. Samma ändliga gränsvärde ger derivata. Deriverbar innebär kontinuerlig, inte omvänt.",
+      "body": "För inre punkt a och h>0: vänster lim h→0+ [f(a)−f(a−h)]/h; höger lim h→0+ [f(a+h)−f(a)]/h. Samma ändliga gränsvärde ger derivata. Deriverbar innebär kontinuerlig, inte omvänt. Använd samma positiva h på båda sidor. Vid hopp är det den faktiska funktionspunkten som ingår i kvoten; ett icke-noll hopp dividerat med h kan inte ge ett ändligt gränsvärde när h→0+. Kontinuitet är därför nödvändig men hörn visar att den inte räcker.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13641,7 +13641,7 @@
       "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
       "location": "Samma punkt – men inte alltid samma lutning",
       "url": "mato1c/kapitel-3/deriverbarhet/",
-      "body": "p(x)=(x−1)²+2: p(1)=2, p(1±h)=h²+2. Vänsterkvot −h→0, högerkvot h→0. q(x)=2|x−1|+2: q(1)=2, q(1±h)=2h+2. Vänster −2, höger +2, alltså kontinuerlig men inte deriverbar.",
+      "body": "p(x)=(x−1)²+2: p(1)=2, p(1±h)=h²+2. Vänsterkvot −h→0, högerkvot h→0. q(x)=2|x−1|+2: q(1)=2, q(1±h)=2h+2. Vänster −2, höger +2, alltså kontinuerlig men inte deriverbar. För parabeln blir vänsterkvoten [2−(h²+2)]/h=−h och högerkvoten [(h²+2)−2]/h=h, båda mot 0. För absolutbeloppsgrafen blir motsvarande kvoter [2−(2h+2)]/h=−2 och [(2h+2)−2]/h=2. Lika höjd från båda sidor räcker inte när lutningarna skiljer sig.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13663,7 +13663,7 @@
       "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
       "location": "Samma höjd och samma lutning",
       "url": "mato1c/kapitel-3/deriverbarhet/",
-      "body": "f=ax+b för x<1 och x²+1 för x≥1. Kontinuitet a+b=2. Samma lutning a=2·1=2. Insättning ger b=0. Båda närmar sig höjd 2 och har lutning 2. Vid hopp måste sekanten gå genom den faktiska funktionspunkten, inte grenens öppna ändpunkt.",
+      "body": "f=ax+b för x<1 och x²+1 för x≥1. Kontinuitet a+b=2. Samma lutning a=2·1=2. Insättning ger b=0. Båda närmar sig höjd 2 och har lutning 2. Vid hopp måste sekanten gå genom den faktiska funktionspunkten, inte grenens öppna ändpunkt. I lektionsgenomgången ställs först kontinuitetsvillkoret a+b=1²+1 och därefter lutningsvillkoret a=2·1. Lös villkoren i den ordningen, kontrollera gemensam höjd och vänster- respektive högerderivata. Reglaget visualiserar skillnaden mellan att mötas och att mötas mjukt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36246,7 +36246,153 @@
           "Numrerade bokexempels värden/facit, individuella slutkontroller, elevinlämningar; modeller länkas"
         ]
       }
-    ]
+    ],
+    "deepening": {
+      "scope": "Fördjupning mot befintliga webblektioner; ej originalkällattest.",
+      "lessons": [
+        {
+          "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+          "blob": "804ea726ad7af15054854d25dde8c06a1f302e88",
+          "changedCardIds": [
+            "ma3c-extrema-vaxande-och-avtagande-sign",
+            "ma3c-extrema-vaxande-och-avtagande-table"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+          "blob": "300c4fc10848d6796d476b94400fcf79440879d9",
+          "changedCardIds": [
+            "ma3c-extrema-extrempunkter-och-terrasspunkter-types",
+            "ma3c-extrema-extrempunkter-och-terrasspunkter-example"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/andraderivatan/index.html",
+          "blob": "30a7f53f84121288701d4726080d3ba5e89a4b32",
+          "changedCardIds": [
+            "ma3c-extrema-andraderivatan-definition",
+            "ma3c-extrema-andraderivatan-examples"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+          "blob": "f1a72b199b4f1606199413e2295b190166ca11e1",
+          "changedCardIds": [
+            "ma3c-extrema-andraderivatans-roll-for-grafen-test",
+            "ma3c-extrema-andraderivatans-roll-for-grafen-classify",
+            "ma3c-extrema-andraderivatans-roll-for-grafen-inflection"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+          "blob": "b5460fc75acfb84cf92fee9969eb40ffe7abd873",
+          "changedCardIds": [
+            "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-graphs",
+            "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-constant",
+            "ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+          "blob": "f2b7cad64c1d46e0eba4bfa5b347695a74737028",
+          "changedCardIds": [
+            "ma3c-extrema-storsta-och-minsta-varde-method"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+          "blob": "777735b372dd4039f09bdb169d92102b50436f15",
+          "changedCardIds": [
+            "ma3c-extrema-extremvardesproblem-polynomfunktioner-model"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+          "blob": "4862ff70161f45f532a61912de9623a51373e9eb",
+          "changedCardIds": [
+            "ma3c-extrema-modellering-och-fler-extremvardesproblem-model-order",
+            "ma3c-extrema-modellering-och-fler-extremvardesproblem-rational"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/blandade-problem/index.html",
+          "blob": "6327ede712a2210e5aa0ffe2b13b181f14a2f1d9",
+          "changedCardIds": [
+            "ma3c-extrema-blandade-problem-rate",
+            "ma3c-extrema-blandade-problem-parameter"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+          "blob": "c9e181c13dd9b140424df05da94a31e07a3ea8d7",
+          "changedCardIds": [
+            "ma3c-extrema-deriverbarhet-one-sided",
+            "ma3c-extrema-deriverbarhet-corner",
+            "ma3c-extrema-deriverbarhet-join"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        }
+      ]
+    }
   },
   "ma3cChapter4Backfill": {
     "scope": "Samtliga nio registrerade trigonometrilektioner. Valda metodavsnitt och härledningar, inte fullständig originalgranskning.",
