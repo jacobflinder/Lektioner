@@ -343,3 +343,24 @@ assert.ok(higherMap.locations.some(m=>m.slide===4&&m.cardIds.includes("ma4-kompl
 assert.ok(higherMap.supplementarySources.some(m=>m.locations.includes("originalQuartic")));
 for(const slide of [7,10])assert.ok(higherMap.exclusions.some(m=>m.slide===slide));
 console.log("PASS Ma4 remaining chapter 4 source-chain and secrecy regressions");
+
+
+// Regressions JAFLA-MA4-001-001–003: source-bound introductory trigonometry.
+for(const [id,needle] of [
+ ["ma4-trig-trigonometri-och-trianglar-kvoter","Vilken katet som är motstående respektive närliggande"],
+ ["ma4-trig-trigonometri-och-trianglar-arcus","c·cos v=a ⇒ c=a/cos v"],
+ ["ma4-trig-trigonometri-och-trianglar-arcus","oavrundade v"],
+ ["ma4-trig-enhetscirkeln-koordinater","cos v=x/1=x"],
+ ["ma4-trig-enhetscirkeln-period","40°, 400° och −320°"],
+ ["ma4-trig-enhetscirkeln-intervall","1040°≤n·360°≤1460°"],
+ ["ma4-trig-enhetscirkeln-symmetrier-symmetri","cos(180°+v)=−cos v"],
+ ["ma4-trig-enhetscirkeln-symmetrier-exakta","h²=2²−1²=3 ⇒ h=√3"],
+ ["ma4-trig-enhetscirkeln-symmetrier-exakta","tan = 0, 1/√3, 1, √3, odefinierad"],
+ ["ma4-trig-enhetscirkeln-symmetrier-ekvation","x=(225°+n·360°)/2"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+near(11*Math.cos(35*Math.PI/180),9.01067248717891);
+near(Math.sin(Math.PI/6),0.5);near(Math.cos(Math.PI/6),Math.sqrt(3)/2);
+near(Math.tan(Math.PI/6),1/Math.sqrt(3));near(Math.tan(Math.PI/3),Math.sqrt(3));
+for(const n of [-2,-1,0,1,2]){near(Math.sin(2*(-22.5+180*n)*Math.PI/180),-Math.sqrt(2)/2);near(Math.sin(2*(112.5+180*n)*Math.PI/180),-Math.sqrt(2)/2);}
+for(const [suffix,slides] of [["enhetscirkeln",[3,4]],["enhetscirkeln-symmetrier",[3,5]]]){const m=k.ma4Chapter1Backfill.lessons.find(l=>l.path.endsWith("/"+suffix+"/index.html"));for(const s of slides)assert.ok(m.locations.some(l=>l.slide===s));}
+console.log("PASS Ma4 chapter 1: introductory trigonometry, unit circle and exact values");
