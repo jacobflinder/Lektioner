@@ -836,3 +836,46 @@ assert.ok(!fy2MathText("fy2-ac").includes("84,9V"));
 assert.ok(findCard("fy2-compton").body.includes("solförmörkelsen 1919"));
 assert.ok(findCard("fy2-orbital").body.includes("Solvayfotot 1927"));
 console.log("PASS Fy2 exact source MathML and independent exercise protection");
+
+
+// Ma3c complete web-source deepening, without approval or assessment leakage.
+const ma3cDeepMaps=["ma3cChapter1Backfill","ma3cChapter2Backfill","ma3cChapter3Backfill","integralBackfill","ma3cChapter4Backfill"].flatMap(key=>k[key].deepening.lessons);
+const ma3cDeepCards=k.cards.filter(c=>c.course==="Ma3c");
+assert.equal(ma3cDeepCards.length,229);
+assert.equal(ma3cDeepMaps.length,49);
+assert.equal(new Set(ma3cDeepMaps.map(l=>l.path)).size,49);
+assert.deepEqual(ma3cDeepMaps.map(l=>l.path).sort(),cat.lessons.filter(l=>l.course==="Ma3c").map(l=>l.path).sort());
+assert.equal(ma3cDeepMaps.reduce((n,l)=>n+l.changedCardIds.length,0),180);
+for(const l of ma3cDeepMaps){
+ assert.ok(l.changedCardIds.length>0,l.path);
+ for(const id of l.changedCardIds)assert.ok(ma3cDeepCards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),id);
+}
+assert.deepEqual(grounding(ma3cDeepCards,k,[]),[]);
+for(const id of ["primitive-practice","integral-practice-chain","integral-two-curves-practice","signed-integral-extra","integral-vatten","integral-bokarbete"]){
+ const c=findCard(id);
+ for(const prop of ["workedMath","sourceFormulae","exercise","interpretation","hint"])assert.ok(!c[prop],id+" independent exercise or bookwork "+prop);
+}
+assert.ok(!findCard("ma3c-extrema-funktionens-graf-och-derivatornas-grafer-from-derivative").body.includes("(x−2)²"));
+assert.ok(!findCard("ma3c-extrema-blandade-problem-parameter").body.includes("a=−12"));
+for(const [id,needle] of [
+ ["primitive-power","((n+1)/(n+1))"],
+ ["condition-definition","C=b−G(a)"],
+ ["integral-proof","[A(x+h)−A(x)]/h"],
+ ["integral-area","(8−8+8)"],
+ ["signed-integral-geometry","5/2"],
+ ["integral-start","90+27=117"],
+ ["ma3c-extrema-deriverbarhet-corner","[2−(2h+2)]/h"],
+ ["ma3c-trig-ratvinkliga-trianglar-ratios","(a/c)·(c/b)"],
+ ["ma3c-trig-cosinussatsen-obtuse-proof","(b+p)²"],
+ ["ma3c-trig-tillampningar-och-problemlosning-cosine-method","x²−2b cos A·x+b²−a²=0"]
+])assert.ok(findCard(id).body.includes(needle),id+" missing "+needle);
+near(2*2**2-2**3+4*2,8);
+near(4-8/3,4/3);
+near(16*1.5-4*1.5**2,15);
+near(90+6*3+3**2,117);
+near(120*(1-Math.exp(-1)),75.85446705942692);
+near(24*Math.exp(-1),8.829106588114616);
+near(3*2**2-3,9);
+near(12*Math.cos(Math.PI/6),6*Math.sqrt(3));
+near(6*10*Math.sin(Math.asin(.6))/2,18);
+console.log("PASS Ma3c 49 mapped web lessons, 229 cards, 180 deepened cards, method chains, independent exercise safeguards and numerical checks");
