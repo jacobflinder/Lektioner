@@ -54,3 +54,5 @@ near(106/130,0.8153846153846154);near(.1*9.82/.4,2.455);near(.3*2.455,.7365);nea
 assert.equal((2*Math.cos(40*Math.PI/180)/(1.5*9.82-2*Math.sin(40*Math.PI/180))).toFixed(2),"0.11");
 near(.8*.3/.5,.48);near(2/50,.04);near(2/100,.02);
 console.log("PASS force methods and coverage",JSON.stringify(report));
+
+assert.ok(searchLibrary(cat,k,"Newtons första lag","Fy1",12).some(h=>h.id==="fy1-force-inertia"));assert.equal(searchLibrary(cat,k,"Newtons andra lag","Fy1",12)[0].id,"newton2");
