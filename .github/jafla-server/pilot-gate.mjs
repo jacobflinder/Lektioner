@@ -1,11 +1,12 @@
-// Offline, text-only teacher-pilot request policy. No HTTP, storage or provider calls.
+// Offline, text-only teacher-pilot request policy. No HTTP or provider calls.
 // Trusted configuration/authorization must be supplied by a server, never the browser.
-// Units are integers configured server-side; this is a process-lifetime test ledger,
-// NOT a persistent or distributed production cost limit.
+// An optional trusted durable ledger handles accounting. Without one, this is
+// only an in-memory simulation, NOT a production cost limit.
 export function createPilotGate(config) {
-  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits} = config;
+  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits, budgetLedger=null} = config;
   const positive = n => Number.isSafeInteger(n) && n > 0;
   if (!/^[0-9a-f]{40}$/.test(revision) || !Array.isArray(knowledge) || !Array.isArray(verifiedIds) || typeof selectIds !== "function" || ![maxRequests,budgetUnits,reserveUnits].every(positive) || reserveUnits > budgetUnits) throw Error("Invalid trusted pilot configuration");
+  if (budgetLedger!==null && (typeof budgetLedger.reserve!=="function" || typeof budgetLedger.finish!=="function" || typeof budgetLedger.status!=="function")) throw Error("Invalid durable ledger");
   const courses = new Set(["Fy1","Fy2","Ma3c","Ma4","Ma5"]);
   const allowedFields = ["id","course","title","body","url","blob","location","theoremMath","motivation","motivationMath","exercise","hint","workedMath","interpretation","optional","sourceFormulae"];
   const allowed = new Set(verifiedIds), cards = new Map(), seen = new Set();
@@ -25,7 +26,7 @@ export function createPilotGate(config) {
     if (locked) return deny("locked");
     if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).sort().join(",") !== "course,question" || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
     if (!cards.size) return deny("no-approved-sources");
-    if (accepted >= maxRequests || remaining < reserveUnits) return deny("budget-exhausted");
+    if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
     let selected;
     try { selected = selectIds(question, course); } catch { return deny("source-search-failed"); }
@@ -41,13 +42,21 @@ export function createPilotGate(config) {
     }
     if (!evidence.length) return deny("no-approved-matching-source");
     // Reserve synchronously before handing the request to any provider adapter.
-    remaining -= reserveUnits; accepted++; pending++;
+    let ticket;
+    if(budgetLedger){
+      try{ticket=budgetLedger.reserve(reserveUnits)}catch{return deny("budget-unavailable")}
+      if(!ticket.ok)return deny(ticket.reason);
+    }else{remaining -= reserveUnits; accepted++; pending++;}
     let closed = false;
     return {
       ok:true, revision, course, question, evidence, reservationUnits:reserveUnits,
       finish(actualUnits) {
         if (closed) throw Error("Reservation already closed");
-        closed = true; pending--;
+        closed = true;
+        if(budgetLedger){
+          try{return budgetLedger.finish(ticket.id,actualUnits)}catch{locked=true;return {charged:reserveUnits,locked:true,accountingUnavailable:true}}
+        }
+        pending--;
         if (!Number.isSafeInteger(actualUnits) || actualUnits < 0) return {charged:reserveUnits,locked};
         if (actualUnits > reserveUnits) { locked = true; remaining = 0; return {charged:actualUnits,locked}; }
         if (!locked) remaining += reserveUnits - actualUnits;
@@ -55,7 +64,7 @@ export function createPilotGate(config) {
       }
     };
   }
-  return {begin, status:()=>({revision,approvedCards:cards.size,remaining,accepted,pending,locked})};
+  return {begin, status:()=>({revision,approvedCards:cards.size,...(budgetLedger?budgetLedger.status():{remaining,accepted,pending,locked}),durableBudget:!!budgetLedger})};
 }
 
 function selfTest(){
