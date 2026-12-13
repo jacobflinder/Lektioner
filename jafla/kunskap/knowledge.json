@@ -14668,7 +14668,7 @@
       "blob": "e0a7d4062446e9c58c712488d58a9fdc4adee42b",
       "location": "Sinus · två punkter på samma höjd",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
-      "body": "För sin x=k, −1≤k≤1, sätt v=arcsin k. x=v+360°n eller x=180°−v+360°n. Vid k=±1 sammanfaller familjerna. n heltal.",
+      "body": "För sin x=k, −1≤k≤1, sätt v=arcsin k. x=v+360°n eller x=180°−v+360°n. Vid k=±1 sammanfaller familjerna. n heltal. Sinus är y-koordinaten, så |k|>1 saknar lösning. Källans exempel sin x=0,6: v₁=arcsin 0,6≈36,9°, v₂=180°−v₁≈143,1°. Punkterna har samma höjd; x≈36,9°+n·360° eller x≈143,1°+n·360°. Använd gradläge och avrunda först i svaret.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14691,7 +14691,7 @@
       "blob": "e0a7d4062446e9c58c712488d58a9fdc4adee42b",
       "location": "Cosinus · två punkter på samma lodräta linje",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
-      "body": "cos x=k ger x=±arccos k+360°n när −1≤k≤1. n heltal.",
+      "body": "cos x=k ger x=±arccos k+360°n när −1≤k≤1. n heltal. Cosinus är x-koordinaten, så |k|>1 saknar lösning. Källans exempel cos x=−0,4: v₁=arccos(−0,4)≈113,6°; v₂=−v₁≈−113,6°. Spegling i x-axeln ger samma x-koordinat. Lägg till n·360° i båda familjerna; vid k=±1 sammanfaller familjerna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14714,7 +14714,7 @@
       "blob": "e0a7d4062446e9c58c712488d58a9fdc4adee42b",
       "location": "Tangens · hitta nästa lösning",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
-      "body": "tan x=k ger x=arctan k+180°n. Tangens är inte definierad där cos x=0.",
+      "body": "tan x=k ger x=arctan k+180°n. Tangens är inte definierad där cos x=0. Källans exempel tan x=−1,2: v₁=arctan(−1,2)≈−50,2° ⇒ x≈−50,2°+n·180°, n∈ℤ. Motsatta punkter på cirkeln ger samma kvot eftersom båda koordinaterna byter tecken. För en intervalluppgift: lös först allmänt för argumentet, frilägg x med periodtermen kvar, välj heltal och kontrollera de närmaste lösningarna utanför båda gränserna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14737,7 +14737,7 @@
       "blob": "e0a7d4062446e9c58c712488d58a9fdc4adee42b",
       "location": "Lös cosinus när vinkeln är 3x − 20°",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
-      "body": "cos(3x−20°)=0,4. Sätt a=arccos(0,4). 3x−20°=±a+360°n ⇒ x=(±a+20°+360°n)/3. Svar cirka 28,8°+120°n eller −15,5°+120°n. Dividera också periodtermen.",
+      "body": "cos(3x−20°)=0,4. Sätt a=arccos(0,4). 3x−20°=±a+360°n ⇒ x=(±a+20°+360°n)/3. Svar cirka 28,8°+120°n eller −15,5°+120°n. Dividera också periodtermen. Källans första exempel med sammansatt vinkel: sin(x/2)=−0,6. Sätt a=arcsin(−0,6). x/2=a+n·360° eller x/2=180°−a+n·360°. Multiplicera hela högerleden med 2: x=2(a+n·360°)≈−73,7°+n·720° eller x=2(180°−a+n·360°)≈433,7°+n·720°. I cosinusexemplet: 3x−20°=±a+n·360° ⇒ 3x=±a+20°+n·360° ⇒ x=(±a+20°+n·360°)/3. Avrunda först i slutet. Perioden ändras tillsammans med hela argumentet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14763,7 +14763,7 @@
       "blob": "e0a7d4062446e9c58c712488d58a9fdc4adee42b",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
-      "body": "S. 16–19. Nivå 1: 1129–1138; nivå 2: 1139–1142; nivå 3: 1143–1145.",
+      "body": "S. 16–19. Nivå 1: 1129–1138; nivå 2: 1139–1142; nivå 3: 1143–1145. Läs bokexemplen 1125–1128. Välj två hela nivåer inklusive alla uppgifter och deluppgifter. Kontrollera arcussteget, cirkelns punkter och periodtermen; lös för hela sammansatta vinkeln innan x friläggs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14782,7 +14782,7 @@
       "blob": "31c85f4dbb1839e8f4d90004cd367d6976fef7f4",
       "location": "Ställ in grader och rita båda leden",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/",
-      "body": "3sin(2x)=1 på 0°≤x≤180°. I GeoGebra ritas f(x)=3*sin((2*x)°) och g(x)=1. Läs av skärningspunkternas x-koordinater: cirka 9,7° och 80,3°.",
+      "body": "3sin(2x)=1 på 0°≤x≤180°. I GeoGebra ritas f(x)=3*sin((2*x)°) och g(x)=1. Läs av skärningspunkternas x-koordinater: cirka 9,7° och 80,3°. Rita vänsterled f(x) och högerled g(x) i samma koordinatsystem. En lösning är skärningspunktens x-koordinat, inte y-koordinaten. I GeoGebra används gradtecken inuti sinusfunktionen; på räknaren välj DEG. Visa hela intervallet, använd Skärning och avrunda de avlästa x-värdena till en decimal. Källans heldragna kurva är vänsterledet, den streckade högerledet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14805,7 +14805,7 @@
       "blob": "31c85f4dbb1839e8f4d90004cd367d6976fef7f4",
       "location": "Välj ett ritfönster som täcker intervallet",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/",
-      "body": "Visa hela det givna intervallet. Ekvationen 2cos(2x)+sin x=1 har fyra lösningar på 0°–360°, men endast två i fönstret 0°–180°.",
+      "body": "Visa hela det givna intervallet. Ekvationen 2cos(2x)+sin x=1 har fyra lösningar på 0°–360°, men endast två i fönstret 0°–180°. Källans interaktiva jämförelse visar först 0–180° och därefter 0–360°; två lösningar ligger i den andra halvan. Förutsäg innan fönstret utökas. Om ingen skärning finns, kontrollera även om högerledet ligger utanför vänsterledets värdemängd. Källans modellering: 2sin x=3 saknar lösning eftersom −2≤2sin x≤2; ett större ritfönster ändrar inte detta.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14826,7 +14826,7 @@
       "blob": "31c85f4dbb1839e8f4d90004cd367d6976fef7f4",
       "location": "Läs av var grafen ligger ovanför linjen",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/",
-      "body": "2sin x>1 på 0°–360° ger 30°<x<150°. Strikt olikhet innebär att skärningspunkterna inte ingår.",
+      "body": "2sin x>1 på 0°–360° ger 30°<x<150°. Strikt olikhet innebär att skärningspunkterna inte ingår. Läs av hela det område där vänsterledets heldragna graf ligger ovanför högerledets streckade linje. Eftersom > är strikt ligger öppna ändpunkter vid skärningarna; de ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14849,7 +14849,7 @@
       "blob": "31c85f4dbb1839e8f4d90004cd367d6976fef7f4",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/",
-      "body": "S. 44–45. Nivå 1: 1319–1323; nivå 2: 1324–1326; nivå 3: 1327–1330.",
+      "body": "S. 44–45. Nivå 1: 1319–1323; nivå 2: 1324–1326; nivå 3: 1327–1330. Titta vid behov på bokexemplen 1317–1318. Välj två hela nivåer inklusive alla uppgifter och deluppgifter. Kontrollera grader och hela det angivna intervallet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14867,7 +14867,7 @@
       "blob": "34d85c2d6b688f745a4796e9ca91cb073f982c5f",
       "location": "Trigonometriska ettan",
       "url": "ma4/kapitel-1/trigonometriska-ettan/",
-      "body": "Enhetscirkelns koordinater är cos v och sin v. Pythagoras ger sin²v+cos²v=1.",
+      "body": "Enhetscirkelns koordinater är cos v och sin v. Pythagoras ger sin²v+cos²v=1. Radien är 1, så Pythagoras ger sin²v+cos²v=1²=1. I andra kvadranter används avstånden till axlarna; kvadraterna är oförändrade även när koordinaten är negativ. Skriv om till sin²v=1−cos²v eller cos²v=1−sin²v när en kvadrat ska ersättas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14887,7 +14887,7 @@
       "blob": "34d85c2d6b688f745a4796e9ca91cb073f982c5f",
       "location": "Bestäm ett värde och välj tecken",
       "url": "ma4/kapitel-1/trigonometriska-ettan/",
-      "body": "sin v=5/13 ⇒ cos²v=1−25/169=144/169 ⇒ cos v=±12/13. I andra kvadranten väljs −12/13.",
+      "body": "sin v=5/13 ⇒ cos²v=1−25/169=144/169 ⇒ cos v=±12/13. I andra kvadranten väljs −12/13. Fullständigt: (5/13)²+cos²v=1 ⇒ cos²v=1−25/169=144/169 ⇒ cos v=±√(144/169)=±12/13. Välj tecken med x-koordinaten i andra kvadranten. Om kvadrant inte bestämmer tecknet kan båda rötterna behövas. sin²v betyder (sin v)².",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14915,7 +14915,7 @@
       "blob": "34d85c2d6b688f745a4796e9ca91cb073f982c5f",
       "location": "Visa en identitet från vänsterledet",
       "url": "ma4/kapitel-1/trigonometriska-ettan/",
-      "body": "VL=3/cos²v=3(sin²v+cos²v)/cos²v=3tan²v+3=HL. V.S.V. Villkor: cos v≠0.",
+      "body": "VL=3/cos²v=3(sin²v+cos²v)/cos²v=3tan²v+3=HL. V.S.V. Villkor: cos v≠0. En identitet gäller för alla x där uttrycken är definierade. VL betyder vänsterled, HL högerled. Källans huvudmetod: skriv om VL tills HL erhålls. För cos x≠0: VL=3/cos²x=(3sin²x+3cos²x)/cos²x=3sin²x/cos²x+3cos²x/cos²x=3tan²x+3=3+3tan²x=HL, V.S.V. Division med 3 ger 1/cos²x=1+tan²x. Andra visade identiteten: VL=(sin x·cos x)/(2cos²x−sin²x). Villkor cos x≠0 och 2cos²x−sin²x≠0. Dela täljare och nämnare med cos²x: VL=[sin x·cos x/cos²x]/[(2cos²x−sin²x)/cos²x]=[(sin x/cos x)]/[2cos²x/cos²x−sin²x/cos²x]=tan x/(2−tan²x)=HL. V.S.V. Källan visar även separat fallet då båda leden skrivs på samma form: VL=2(sin x+cos x)²−1=2(sin²x+2sin x cos x+cos²x)−1=2(1+2sin x cos x)−1=1+4sin x cos x. HL=(sin x−cos x)²+6sin x cos x=sin²x−2sin x cos x+cos²x+6sin x cos x=1+4sin x cos x. VL=HL, V.S.V. Båda led är definierade för alla vinklar i detta exempel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14945,7 +14945,7 @@
       "blob": "34d85c2d6b688f745a4796e9ca91cb073f982c5f",
       "location": "Förenkla med trigonometriska ettan",
       "url": "ma4/kapitel-1/trigonometriska-ettan/",
-      "body": "cos²v/(1−sin v)=(1−sin²v)/(1−sin v)=(1−sin v)(1+sin v)/(1−sin v)=1+sin v. Villkor sin v≠1.",
+      "body": "cos²v/(1−sin v)=(1−sin²v)/(1−sin v)=(1−sin v)(1+sin v)/(1−sin v)=1+sin v. Villkor sin v≠1. Förkortningen bevarar ursprungsuttryckets villkor sin x≠1. Frivilligt stöd från bild 10: cos x+sin²x/cos x=cos²x/cos x+sin²x/cos x=(cos²x+sin²x)/cos x=1/cos x, cos x≠0. Källan visar också att man kan byta ut kvadraten först: cos x+(1−cos²x)/cos x=cos x+1/cos x−cos x=1/cos x. Frivilligt stöd från bild 11: vid sin x≠0 och cos x≠0, VL=(cos x−1/tan x)/cos³x=(cos x−cos x/sin x)/cos³x=(1−1/sin x)/cos²x=(sin x−1)/[sin x(1−sin²x)]=−(1−sin x)/[sin x(1−sin x)(1+sin x)]=−1/[sin x(1+sin x)]=HL. Andra frivilliga identiteten med cos x≠0: VL=1/cos x−tan x=(1−sin x)/cos x=[(1−sin x)(1+sin x)]/[cos x(1+sin x)]=(1−sin²x)/[cos x(1+sin x)]=cos²x/[cos x(1+sin x)]=cos x/(1+sin x)=HL. Förläng och förkorta endast med faktorer som inte är noll på ursprunglig definitionsmängd.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14971,7 +14971,7 @@
       "blob": "34d85c2d6b688f745a4796e9ca91cb073f982c5f",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/trigonometriska-ettan/",
-      "body": "S. 25–28. Nivå 1: 1206–1216; nivå 2: 1217–1222; nivå 3: 1223–1224.",
+      "body": "S. 25–28. Nivå 1: 1206–1216; nivå 2: 1217–1222; nivå 3: 1223–1224. Titta vid behov på bokexemplen 1201–1205. Välj två hela nivåer med alla uppgifter och deluppgifter. Vid svårigheter finns lektionens frivilliga stöd Gemensam nämnare samt Förkorta och faktorisera; ingen bokuppgift löses av Jafla.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -34788,6 +34788,13 @@
               "ma4-trig-trigonometriska-ekvationer-book"
             ],
             "status": "method-support"
+          },
+          {
+            "title": "Lös sinus när vinkeln är x/2",
+            "slide": 5,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ekvationer-argument"
+            ]
           }
         ]
       },
@@ -34822,6 +34829,20 @@
               "ma4-trig-trigonometriska-ekvationer-och-digitala-verktyg-book"
             ],
             "status": "method-support"
+          },
+          {
+            "title": "Läs av båda skärningarna",
+            "slide": 3,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ekvationer-och-digitala-verktyg-graf"
+            ]
+          },
+          {
+            "title": "Avgör när en lösning saknas",
+            "slide": 6,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ekvationer-och-digitala-verktyg-fonster"
+            ]
           }
         ]
       },
@@ -34863,6 +34884,34 @@
               "ma4-trig-trigonometriska-ettan-book"
             ],
             "status": "method-support"
+          },
+          {
+            "title": "Dela både täljare och nämnare",
+            "slide": 4,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ettan-identitet"
+            ]
+          },
+          {
+            "title": "Skriv båda leden på samma form",
+            "slide": 6,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ettan-identitet"
+            ]
+          },
+          {
+            "title": "Frivilligt stöd · gemensam nämnare",
+            "slide": 10,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ettan-forenkla"
+            ]
+          },
+          {
+            "title": "Frivilligt stöd · förkorta och faktorisera",
+            "slide": 11,
+            "cardIds": [
+              "ma4-trig-trigonometriska-ettan-forenkla"
+            ]
           }
         ]
       },
