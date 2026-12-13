@@ -240,3 +240,11 @@ for(const needle of ["f(1)=1³−2·1²−5·1+6=0","f(2)=2³−2·2²−5·2+6=
 near(1**3-2*1**2-5*1+6,0);
 near(2**3-2*2**2-5*2+6,-4);
 console.log("PASS Ma4 remainder and factor theorem: both source examples");
+
+
+// Regression of JAFLA-MA4-004-007: pilot proof and source-bound pq example.
+const conjugatePilot=findCard("complex");
+for(const needle of ["3±√(9−25)=3±√(−16)=3±4i","a²−abi+abi−b²i²=a²−b²i²","|z|²=(√(a²+b²))²=a²+b²","även z=0"])assert.ok(conjugatePilot.body.includes(needle),needle);
+assert.ok(conjugatePilot.supplementarySources.some(s=>s.locations.includes("k-source-root-answer")));
+near(3*3-4*4-6*3+25,0);near(2*3*4-6*4,0);near(3*3+4*4,25);
+console.log("PASS Ma4 conjugate pilot proof and pq example");
