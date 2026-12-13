@@ -25709,6 +25709,1599 @@
         "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
         "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>"
       ]
+    },
+    {
+      "id": "ma5-analys-repetition-definition",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Derivatans definition",
+      "keywords": [
+        "derivatans",
+        "definition",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Derivatans definition",
+      "anchor": "definition",
+      "url": "ma5/kapitel-3/repetition/#definition",
+      "body": "f′(a)=lim h→0 (f(a+h)−f(a))/h = lim x→a (f(x)−f(a))/(x−a), om gränsvärdet finns och är ändligt. Sekantens lutning närmar sig tangentens lutning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><munder><mi mathvariant=\"normal\">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-sekant",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Sekant till tangent",
+      "keywords": [
+        "sekant",
+        "till",
+        "tangent",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Exempel 1 – från sekant till tangent",
+      "anchor": "sekant",
+      "url": "ma5/kapitel-3/repetition/#sekant",
+      "body": "f(x)=x² vid a=1: ((1+h)²−1)/h=(2h+h²)/h=2+h, h≠0. När h→0 från båda håll fås f′(1)=2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>f</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>h</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>h</mi><mo>+</mo><msup><mi>h</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>+</mo><mi>h</mi></mrow></math>",
+        "<math><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-regler",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Grundfunktionernas derivator",
+      "keywords": [
+        "grundfunktionernas",
+        "derivator",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Derivator av grundfunktioner",
+      "anchor": "regler",
+      "url": "ma5/kapitel-3/repetition/#regler",
+      "body": "D(x^k)=kx^(k−1), D(1/x)=−1/x², D(e^(kx))=ke^(kx), D(a^x)=a^x ln a, D(ln x)=1/x, D(sin x)=cos x, D(cos x)=−sin x, D(tan x)=1+tan²x=1/cos²x. Vinklar i radianer. x≠0 för 1/x; x>0 för ln och allmän reell exponent, a>0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>x</mi><mrow><mi>k</mi></mrow></msup></mrow></math>",
+        "<math><mrow><mi>k</mi><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><mi>ln</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mo>−</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>tan</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math>",
+        "<math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mi>x</mi></msup></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-kombinera",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Produkt och kvot",
+      "keywords": [
+        "produkt",
+        "och",
+        "kvot",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Summa, konstant faktor, produkt och kvot",
+      "anchor": "kombinera",
+      "url": "ma5/kapitel-3/repetition/#kombinera",
+      "body": "D(kf)=kf′, D(f+g)=f′+g′, D(fg)=fg′+f′g, D(f/g)=(f′g−fg′)/g², g≠0. D(x² sin x)=x² cos x+2x sin x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>k</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>·</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mfrac><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math>",
+        "<math><mrow><mfrac><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"g(x) ≠ 0\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-andra",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Andraderivata och stationär punkt",
+      "keywords": [
+        "andraderivata",
+        "och",
+        "stationär",
+        "punkt",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Första och andra derivatan",
+      "anchor": "andra",
+      "url": "ma5/kapitel-3/repetition/#andra",
+      "body": "y″ är derivatan av y′. För f′(a)=0 ger f″(a)>0 lokal minpunkt, f″(a)<0 lokal maxpunkt. f=x³−3x ⇒ f′=3x²−3=0 vid x=±1; f″=6x, max vid −1 och min vid 1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>D</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>d</mi><mrow><mn>2</mn></mrow></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi>D</mi><mrow><mn>2</mn></mrow></msup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>″</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-kedja",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kedjeregeln",
+      "keywords": [
+        "kedjeregeln",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Kedjeregeln",
+      "anchor": "kedja",
+      "url": "ma5/kapitel-3/repetition/#kedja",
+      "body": "y=f(u), u=g(x). dy/dx=(dy/du)(du/dx). För y=e^(x²), u=x², dy/du=e^u, du/dx=2x ⇒ y′=e^(x²)·2x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mo>·</mo><mn>2</mn><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-repetition-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Repetition av derivator",
+      "keywords": [
+        "nokflex:",
+        "repetition",
+        "av",
+        "derivator"
+      ],
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-3/repetition/#arbete",
+      "body": "3101–3129. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-implicit-derivering-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Implicit derivering",
+      "keywords": [
+        "implicit",
+        "derivering"
+      ],
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+      "location": "Derivera ekvationen direkt",
+      "anchor": "metod",
+      "url": "ma5/kapitel-3/implicit-derivering/#metod",
+      "body": "Behandla y som y(x) lokalt. Derivera båda leden med avseende på x. dy/dx=y′, dx/dx=1. Använd kedje-, produkt- och kvotregler när uttrycken kräver dem; lös ut y′.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>y</mi><mo>′</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-implicit-derivering-termer",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Inre derivata vid implicit derivering",
+      "keywords": [
+        "inre",
+        "derivata",
+        "vid",
+        "implicit",
+        "derivering"
+      ],
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+      "location": "Hitta den inre derivatan",
+      "anchor": "termer",
+      "url": "ma5/kapitel-3/implicit-derivering/#termer",
+      "body": "D(y²)=2y·y′, D(x²)=2x, D(e^(−y))=e^(−y)(−y′).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-implicit-derivering-origo",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bestäm implicit derivata i en punkt",
+      "keywords": [
+        "bestäm",
+        "implicit",
+        "derivata",
+        "i",
+        "en",
+        "punkt",
+        "derivering"
+      ],
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+      "location": "Exempel 1 – bestäm lutningen i origo",
+      "anchor": "origo",
+      "url": "ma5/kapitel-3/implicit-derivering/#origo",
+      "body": "y²+x²+x+1=e^(−y). Derivera: 2y·y′+2x+1=e^(−y)(−y′). Sätt först därefter in x=y=0: 1=−y′(0), alltså y′(0)=−1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>y</mi><mo>·</mo><mi>y</mi><mo>′</mo><mo>+</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>(</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>=</mo><mo>−</mo><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-implicit-derivering-hastighet",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Förändringshastigheter",
+      "keywords": [
+        "förändringshastigheter",
+        "implicit",
+        "derivering"
+      ],
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+      "location": "När storheterna beror på tiden",
+      "anchor": "hastighet",
+      "url": "ma5/kapitel-3/implicit-derivering/#hastighet",
+      "body": "När r=r(t), D_t(r²)=2r·dr/dt. Konstanta faktorer står kvar, två varierande faktorer kräver produktregeln. Enheter anpassas innan insättning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mi>r</mi><mo>(</mo><mi>t</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mo>=</mo><mn>2</mn><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>·</mo><mfrac><mrow><mi>d</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-implicit-derivering-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Teams: Implicit derivering",
+      "keywords": [
+        "teams:",
+        "implicit",
+        "derivering"
+      ],
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-3/implicit-derivering/#arbete",
+      "body": "Teams → Filer → Kursmaterial → Implicit derivering. 5011 gemensamt; 5012, 5013, 5014, 5017 i grupp. Uppgift 5013:s webbåterkoppling har en dokumenterad brist och ska inte användas som verifierat facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-partiell-integration-regel",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Härledning av partiell integration",
+      "keywords": [
+        "härledning",
+        "av",
+        "partiell",
+        "integration"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Produktregeln baklänges",
+      "anchor": "regel",
+      "url": "ma5/kapitel-3/partiell-integration/#regel",
+      "body": "F′=f. (Fg)′=fg+Fg′ ⇒ fg=(Fg)′−Fg′. Integrera: ∫fg dx=Fg−∫Fg′ dx. Vid obestämd integral skriv +C i slutsvaret.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>F</mi><mo>′</mo><mo>=</mo><mi>f</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"Fg\" display=\"inline\"><mrow><mi>F</mi><mi>g</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"fg\" display=\"inline\"><mrow><mi>f</mi><mi>g</mi></mrow></math>",
+        "<math display=\"block\" data-del21-compact=\"\"><mrow><mo>(</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>′</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"g′\" display=\"inline\"><mrow><mi>g</mi><mo>′</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"+ C\" display=\"inline\"><mrow><mo>+</mo><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-partiell-integration-val",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Välj vilken faktor som deriveras",
+      "keywords": [
+        "välj",
+        "vilken",
+        "faktor",
+        "som",
+        "deriveras",
+        "partiell",
+        "integration"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Välj g så att den nya integralen blir enklare",
+      "anchor": "val",
+      "url": "ma5/kapitel-3/partiell-integration/#val",
+      "body": "LIATE-tumregel för g: logaritm, invers trigonometrisk, algebraisk, trigonometrisk, exponentialfunktion. Välj så att ∫Fg′ blir enklare.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"arctan x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">arctan</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"arcsin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">arcsin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"x sin x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-partiell-integration-sinus",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Partiell integration av x sin x",
+      "keywords": [
+        "partiell",
+        "integration",
+        "av",
+        "x",
+        "sin"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Exempel 1 – jämför två val",
+      "anchor": "sinus",
+      "url": "ma5/kapitel-3/partiell-integration/#sinus",
+      "body": "Välj f=sin x, g=x, F=−cos x, g′=1. ∫x sin x dx=−x cos x−∫(−cos x)dx=−x cos x+sin x+C. Att i stället derivera sin x ökar polynomgraden, vilket källan jämför.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del21-notation=\"\" aria-label=\"x sin x\" display=\"inline\"><mrow><mi>x</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"g(x) = sin x\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant=\"normal\">sin</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mo>∫</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"g(x) = x\" display=\"inline\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mi>x</mi><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mi>x</mi><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mo>(</mo><mo>−</mo><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mi>x</mi><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mi>x</mi><mi>cos</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-partiell-integration-logaritm",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Partiell integration av x² ln x",
+      "keywords": [
+        "partiell",
+        "integration",
+        "av",
+        "x²",
+        "ln",
+        "x"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Exempel 2 – logaritmen deriveras bort",
+      "anchor": "logaritm",
+      "url": "ma5/kapitel-3/partiell-integration/#logaritm",
+      "body": "x>0. f=x², F=x³/3, g=ln x, g′=1/x. ∫x²ln x dx=(x³/3)ln x−(1/3)∫x²dx=(x³/3)(ln x−1/3)+C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">ln</mi><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>g</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"ln x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mo>∫</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>∫</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>(</mo><mi>ln</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-partiell-integration-varianter",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bestämd integral och återkommande integral",
+      "keywords": [
+        "bestämd",
+        "integral",
+        "och",
+        "återkommande",
+        "partiell",
+        "integration"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Gränser och återkommande integraler",
+      "anchor": "varianter",
+      "url": "ma5/kapitel-3/partiell-integration/#varianter",
+      "body": "För A′: ∫_a^b A′(x)dx=[A(x)]_a^b=A(b)−A(a). Om två partiella integrationer ger I=B−I, samla till 2I=B, så I=B/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>A</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>]</mo></mrow><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>A</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>I</mi><mo>=</mo><mi>B</mi><mo>−</mo><mi>I</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>I</mi><mo>=</mo><mi>B</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-partiell-integration-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Teams: Partiell integration",
+      "keywords": [
+        "teams:",
+        "partiell",
+        "integration"
+      ],
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-3/partiell-integration/#arbete",
+      "body": "Teams → Filer → Kursmaterial → Partiell integration. Arbeta med uppgifterna i mappen; 3327 b gemensam genomgång. 5064 a och b finns som stödexempel i lektionen; inga bokfacit importerade.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-substitution-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Integrering med substitution",
+      "keywords": [
+        "integrering",
+        "med",
+        "substitution"
+      ],
+      "path": "ma5/kapitel-3/substitution/index.html",
+      "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+      "location": "Kedjeregeln baklänges",
+      "anchor": "metod",
+      "url": "ma5/kapitel-3/substitution/#metod",
+      "body": "Kedjeregeln baklänges: D_xF(u(x))=f(u(x))u′(x), F′=f. Välj u, skriv du=u′(x)dx, ersätt hela faktorn u′dx och integrera i u. Återgå till x vid obestämd integral.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>f</mi><mo>=</mo><mi>F</mi><mo>′</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"u′(x)dx\" display=\"inline\"><mrow><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mspace width=\".15em\"/><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-substitution-exponent",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Substitution av exponentialfunktion",
+      "keywords": [
+        "substitution",
+        "av",
+        "exponentialfunktion"
+      ],
+      "path": "ma5/kapitel-3/substitution/index.html",
+      "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+      "location": "Exempel 1 – en exponentialfunktion",
+      "anchor": "exponent",
+      "url": "ma5/kapitel-3/substitution/#exponent",
+      "body": "∫2xe^(x²)dx. u=x², du/dx=2x, du=2xdx ⇒ ∫e^u du=e^u+C=e^(x²)+C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"2x dx\" display=\"inline\"><mrow><mn>2</mn><mi>x</mi><mspace width=\".15em\"/><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"du\" display=\"inline\"><mrow><mspace width=\".15em\"/><mi>d</mi><mi>u</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∫</mo><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>·</mo><mn>2</mn><mi>x</mi><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mi>d</mi><mi>u</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>u</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mi>e</mi><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-substitution-granser",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Byt integrationsgränser",
+      "keywords": [
+        "byt",
+        "integrationsgränser",
+        "substitution"
+      ],
+      "path": "ma5/kapitel-3/substitution/index.html",
+      "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+      "location": "Byt även gränserna",
+      "anchor": "granser",
+      "url": "ma5/kapitel-3/substitution/#granser",
+      "body": "∫_a^b f(u(x))u′(x)dx=∫_(u(a))^(u(b)) f(u)du. Alternativt återgå till x i primitiv funktion och sätt in de ursprungliga x-gränserna. Blanda inte variabler och gränser.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>·</mo><mi>u</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>u</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>u</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></msubsup><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo><mi>d</mi><mi>u</mi></mrow></math>",
+        "<math><mrow><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>0</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-substitution-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Teams: Integrering med substitution",
+      "keywords": [
+        "teams:",
+        "integrering",
+        "med",
+        "substitution"
+      ],
+      "path": "ma5/kapitel-3/substitution/index.html",
+      "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-3/substitution/#arbete",
+      "body": "Teams → Filer → Kursmaterial → Integrering med substitution. Lös 5074–5079. Inför parvis veckokoll: välj redan arbetade uppgifter, lös, jämför och ge återkoppling.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-begrepp",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Differentialekvationens begrepp",
+      "keywords": [
+        "differentialekvationens",
+        "begrepp",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Begrepp",
+      "anchor": "begrepp",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#begrepp",
+      "body": "Differentialekvation har obekant funktion och dess derivator. Högsta derivatan avgör ordning. Allmän lösning beskriver alla lösningar, kurvskara deras grafer, partikulärlösning en enskild lösning. Begynnelsevillkor bestämmer konstanter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del21-notation=\"\" aria-label=\"y(0)=a\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>a</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-ex1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "En integrering",
+      "keywords": [
+        "en",
+        "integrering",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Exempel 1 – allmän lösning",
+      "anchor": "ex1",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#ex1",
+      "body": "y′=x+1 ⇒ y=x²/2+x+C. C godtycklig; derivering tar bort konstanten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-kurvskara",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Begynnelsevillkor väljer lösning",
+      "keywords": [
+        "begynnelsevillkor",
+        "väljer",
+        "lösning",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Kurvskara och begynnelsevillkor",
+      "anchor": "kurvskara",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#kurvskara",
+      "body": "y=x²/2+x+C; y(0)=2 ⇒ C=2. Samma derivata för hela kurvskaran.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>=</mo><mfrac><mrow><msup><mn>0</mn><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mn>0</mn><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"C = −2\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"C = 2\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-ex2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Två integreringar",
+      "keywords": [
+        "två",
+        "integreringar",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Exempel 2 – två integreringar",
+      "anchor": "ex2",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#ex2",
+      "body": "y″=3x ⇒ y′=3x²/2+C ⇒ y=x³/2+Cx+D. Två lämpliga oberoende villkor behövs för att bestämma C,D.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mn>3</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mn>3</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mn>3</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-ex3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Från hastighet till läge",
+      "keywords": [
+        "från",
+        "hastighet",
+        "till",
+        "läge",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Exempel 3 – från hastighet till läge",
+      "anchor": "ex3",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#ex3",
+      "body": "v=s′(t)=2,4cos(4,0t). s(t)=2,4sin(4,0t)/4,0+C=0,6sin(4,0t)+C. s(0)=0 ⇒ C=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>v</mi><mo>=</mo><mn>2,4</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>4,0</mn><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"s(t)\" display=\"inline\"><mrow><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"s(0)=0\" display=\"inline\"><mrow><mi>s</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>s</mi><mo>′</mo><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2,4</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>4,0</mn><mi>t</mi><mo>)</mo></mrow><mrow><mn>4,0</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0,6</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>4,0</mn><mi>t</mi><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>=</mo><mn>0,6</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>4,0</mn><mo>·</mo><mn>0</mn><mo>)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>=</mo><mn>0,6</mn><mo>·</mo><mn>0</mn><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0,6</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>4,0</mn><mi>t</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-primitiva-funktioner-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Differentialekvationer och primitiva funktioner",
+      "keywords": [
+        "nokflex:",
+        "differentialekvationer",
+        "och",
+        "primitiva",
+        "funktioner"
+      ],
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-4/primitiva-funktioner/#eget-arbete",
+      "body": "4129–4139. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-verifiering-derivator",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Exponential- och trigonometriska derivator",
+      "keywords": [
+        "exponential-",
+        "och",
+        "trigonometriska",
+        "derivator",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Varför exponential- och trigonometriska funktioner?",
+      "anchor": "derivator",
+      "url": "ma5/kapitel-4/verifiering/#derivator",
+      "body": "D(e^(kx))=ke^(kx), D²(e^(kx))=k²e^(kx). Sinuscykeln sin→cos→−sin→−cos→sin. D(cos 2x)=−2sin 2x, D²(cos 2x)=−4cos 2x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo><mo>′</mo><mo>=</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>)</mo><mo>″</mo><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"sin x\" display=\"inline\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".12em\"/><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mi>x</mi><mo>→</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mi>x</mi><mo>→</mo><mo>−</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mi>x</mi></mrow></math>",
+        "<math display=\"block\" class=\"diff-continuation\"><mrow><mo>→</mo><mo>−</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mi>x</mi><mo>→</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>)</mo><mo>′</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>)</mo><mo>″</mo><mo>=</mo><mo>−</mo><mn>4</mn><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-verifiering-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Verifiera VL=HL",
+      "keywords": [
+        "verifiera",
+        "vl=hl",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Metod – VL och HL",
+      "anchor": "metod",
+      "url": "ma5/kapitel-4/verifiering/#metod",
+      "body": "Skriv föreslagen funktion. Beräkna behövliga derivator. Sätt in i VL och förenkla till HL för alla aktuella x. Avsluta verifieringen med □. Skilj verifiering från att hitta lösning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del21-notation=\"\" aria-label=\"VL = HL\" display=\"inline\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-verifiering-ex1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Verifiera exponentiallösning",
+      "keywords": [
+        "verifiera",
+        "exponentiallösning",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Exempel 1 – exponentialfunktion",
+      "anchor": "ex1",
+      "url": "ma5/kapitel-4/verifiering/#ex1",
+      "body": "y=2e^(3x)+4e^(−2x), y′=6e^(3x)−8e^(−2x). VL=y′+2y=6e^(3x)−8e^(−2x)+4e^(3x)+8e^(−2x)=10e^(3x)=HL. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>10</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi>y</mi><mo>′</mo><mo>+</mo><mn>2</mn><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\" class=\"diff-continuation\"><mrow><mo>+</mo><mn>2</mn><mo>(</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>4</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-verifiering-ex2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Verifiera trigonometrisk lösning",
+      "keywords": [
+        "verifiera",
+        "trigonometrisk",
+        "lösning",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Exempel 2 – trigonometriska funktioner",
+      "anchor": "ex2",
+      "url": "ma5/kapitel-4/verifiering/#ex2",
+      "body": "y=Acos 2x+Bsin 2x. y′=−2A sin 2x+2B cos 2x, y″=−4A cos 2x−4B sin 2x. VL=y″+4y=0=HL för alla A,B. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>+</mo><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>A</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>B</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mo>−</mo><mn>4</mn><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi>y</mi><mo>″</mo><mo>+</mo><mn>4</mn><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mn>4</mn><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\" class=\"diff-continuation\"><mrow><mo>+</mo><mn>4</mn><mo>(</mo><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>+</mo><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mn>4</mn><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\" class=\"diff-continuation\"><mrow><mo>+</mo><mn>4</mn><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>B</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>0</mn><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-verifiering-ex3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bestäm konstant genom insättning",
+      "keywords": [
+        "bestäm",
+        "konstant",
+        "genom",
+        "insättning",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Exempel 3 – bestäm konstanten",
+      "anchor": "ex3",
+      "url": "ma5/kapitel-4/verifiering/#ex3",
+      "body": "y=4e^(3x), y′+ky=24e^(3x). y′=12e^(3x); e^(3x)(12+4k)=24e^(3x). Dividera med nollskild exponentialfunktion: 12+4k=24 ⇒ k=3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mi>k</mi><mi>y</mi><mo>=</mo><mn>24</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mn>3</mn><mo>·</mo><mn>4</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>12</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>12</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>k</mi><mo>·</mo><mn>4</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>24</mn><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>(</mo><mn>12</mn><mo>+</mo><mn>4</mn><mi>k</mi><mo>)</mo><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><mo>·</mo><mn>24</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>12</mn><mo>+</mo><mn>4</mn><mi>k</mi><mo>=</mo><mn>24</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mi>k</mi><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"k = 3\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-verifiering-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Verifiering",
+      "keywords": [
+        "nokflex:",
+        "verifiering"
+      ],
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-4/verifiering/#eget-arbete",
+      "body": "4140–4154. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Inhomogen linjär differentialekvation",
+      "keywords": [
+        "inhomogen",
+        "linjär",
+        "differentialekvation",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Metod – två lösningar som adderas",
+      "anchor": "metod",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#metod",
+      "body": "y′+ay=f(x). Bestäm yₕ till y′+ay=0 och en partikulärlösning yₚ till ursprunglig ekvation. y=yₕ+yₚ. Linjäritet motiverar: summan har rätt högerled, skillnaden mellan två lösningar är homogen. I exemplet börjar läraren med yₕ.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mi>h</mi></msub><mo>+</mo><msub><mi>y</mi><mi>p</mi></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-ansattning",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Ansättning av partikulärlösning",
+      "keywords": [
+        "ansättning",
+        "av",
+        "partikulärlösning",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Ansättning av partikulärlösning",
+      "anchor": "ansattning",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ansattning",
+      "body": "Konstant högerled → konstant. Linjärt → ax+b, kvadratiskt → ax²+bx+c. Sinus → a sin(2x)+b cos(2x) vid frekvens 2. Exponential e^(4x) → a e^(4x). Koefficienter obekanta; pröva alltid genom insättning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>3</mn></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi></mrow></math>",
+        "<math><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></math>",
+        "<math><mrow><mn>4</mn><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi><mo>+</mo><mi>b</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math><mrow><mn>3</mn><msup><mi>e</mi><mrow><mn>4</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><msup><mi>e</mi><mrow><mn>4</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-ex1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Motsvarande homogen ekvation",
+      "keywords": [
+        "motsvarande",
+        "homogen",
+        "ekvation",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Exempel 1 – homogen lösning (del 1)",
+      "anchor": "ex1",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1",
+      "body": "y′+5y=3+15x ⇒ homogen y′+5y=0 ⇒ yₕ=Ce^(−5x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>15</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-ex1b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Ansätt och jämför koefficienter",
+      "keywords": [
+        "ansätt",
+        "och",
+        "jämför",
+        "koefficienter",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Exempel 1 – ansättning (del 2)",
+      "anchor": "ex1b",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1b",
+      "body": "yₚ=ax+b, yₚ′=a. Insätt: a+5(ax+b)=3+15x ⇒ a+5b=3, 5a=15.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>15</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>′</mo><mo>=</mo><mi>a</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>′</mo><mo>+</mo><mn>5</mn><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>15</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>+</mo><mn>5</mn><mo>(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>3</mn><mo>+</mo><mn>15</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>+</mo><mn>5</mn><mi>a</mi><mi>x</mi><mo>+</mo><mn>5</mn><mi>b</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>15</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>+</mo><mn>5</mn><mi>b</mi><mo>=</mo><mn>3</mn><mspace width=\".2em\"/><mspace width=\".2em\"/><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mi>a</mi><mo>=</mo><mn>15</mn><mspace width=\".2em\"/><mspace width=\".2em\"/><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-ex1c",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bestäm koefficienter",
+      "keywords": [
+        "bestäm",
+        "koefficienter",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Exempel 1 – lös ekvationssystemet (del 3)",
+      "anchor": "ex1c",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1c",
+      "body": "5a=15 ⇒ a=3. a+5b=3 ⇒ b=0. yₚ=3x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>a</mi><mo>+</mo><mn>5</mn><mi>b</mi><mo>=</mo><mn>3</mn><mspace width=\".2em\"/><mspace width=\".2em\"/><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mi>a</mi><mo>=</mo><mn>15</mn><mspace width=\".2em\"/><mspace width=\".2em\"/><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mn>15</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mi>b</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>5</mn><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>0</mn><mo>=</mo><mn>3</mn><mi>x</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"a = 3\" display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-ex1d",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Allmän lösning",
+      "keywords": [
+        "allmän",
+        "lösning",
+        "inhomogena",
+        "forsta",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Exempel 1 – allmän lösning (del 4)",
+      "anchor": "ex1d",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1d",
+      "body": "y=yₕ+yₚ=Ce^(−5x)+3x. Ingen begynnelse given, C godtycklig. Kontroll: y′+5y=3+15x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mn>3</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mi>h</mi></msub><mo>+</mo><msub><mi>y</mi><mi>p</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mn>3</mn><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-forsta-ordningen-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Inhomogena första ordningen",
+      "keywords": [
+        "nokflex:",
+        "inhomogena",
+        "första",
+        "ordningen",
+        "forsta"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#eget-arbete",
+      "body": "4219–4234. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-karakteristisk",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Karakteristisk ekvation med pq-formeln",
+      "keywords": [
+        "karakteristisk",
+        "ekvation",
+        "med",
+        "pq-formeln",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Karakteristisk ekvation",
+      "anchor": "karakteristisk",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#karakteristisk",
+      "body": "y″+ay′+by=0. Pröva y=e^(rx); y′=re^(rx), y″=r²e^(rx). Insätt: e^(rx)(r²+ar+b)=0. Exponentialfaktorn nollskild ⇒ r²+ar+b=0. Lös r=−a/2±√((a/2)²−b).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>′</mo><mo>+</mo><mi>b</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup><mo>+</mo><mi>a</mi><mi>r</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup><mo>+</mo><mi>b</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>e</mi><mrow><mi>r</mi><mi>x</mi></mrow></msup><mo>(</mo><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>r</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>r</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup><mo>−</mo><mi>b</mi></mrow></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-ex1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Två olika reella rötter",
+      "keywords": [
+        "två",
+        "olika",
+        "reella",
+        "rötter",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Exempel 1 – två olika reella rötter",
+      "anchor": "ex1",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex1",
+      "body": "y″−6y′+8y=0 ⇒ r²−6r+8=0 ⇒ r=3±√(9−8)=3±1 ⇒ r₁=4,r₂=2. Allmän lösning y=Ce^(4x)+De^(2x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>1</mn></msub><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>2</mn></msub><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>−</mo><mn>6</mn><mi>y</mi><mo>′</mo><mo>+</mo><mn>8</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>r</mi><mo>+</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>3</mn><mo>±</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>8</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>3</mn><mo>±</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mn>4</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>4</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-ex2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Dubbelrot",
+      "keywords": [
+        "dubbelrot",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Exempel 2 – dubbelrot",
+      "anchor": "ex2",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex2",
+      "body": "y″−4y′+4y=0 ⇒ r²−4r+4=0 ⇒ r=2±0=2. y=e^(2x)(Cx+D). Två oberoende lösningsdelar; källan använder y=u·e^(2x), u=Cx+D.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del21-notation=\"\" aria-label=\"r₀\" display=\"inline\"><mrow><msub><mi>r</mi><mn>0</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>0</mn></msub><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>−</mo><mn>4</mn><mi>y</mi><mo>′</mo><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>r</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>u</mi><mo>·</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-ex3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Komplexa rötter och Euler",
+      "keywords": [
+        "komplexa",
+        "rötter",
+        "och",
+        "euler",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Exempel 3 – två icke-reella rötter",
+      "anchor": "ex3",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex3",
+      "body": "y″−4y′+20y=0 ⇒ r²−4r+20=0 ⇒ r=2±√(−16)=2±4i. e^((2±4i)x)=e^(2x)(cos 4x±i sin 4x). Reell lösning y=e^(2x)(C cos 4x+D sin 4x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>r</mi><mo>=</mo><mi>α</mi><mo>±</mo><mi>β</mi><mi>i</mi></mrow></math>",
+        "<math><mrow><msup><mi>e</mi><mrow><mi>i</mi><mo>θ</mo></mrow></msup><mo>=</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mo>θ</mo><mo>+</mo><mi>i</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mo>θ</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>α</mi><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mi>β</mi><mi>x</mi><mo>+</mo><mi>D</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mi>β</mi><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>−</mo><mn>4</mn><mi>y</mi><mo>′</mo><mo>+</mo><mn>20</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>r</mi><mo>+</mo><mn>20</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>20</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><mo>−</mo><mn>16</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><mn>4</mn><mi>i</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>)</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo>)</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>e</mi><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>)</mo><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>+</mo><mi>i</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>e</mi><mrow><mo>(</mo><mn>2</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo>)</mo><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>(</mo><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>−</mo><mi>i</mi><mspace width=\".2em\"/><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>+</mo><mi>D</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mn>4</mn><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-rotfall",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tre rotfall",
+      "keywords": [
+        "tre",
+        "rotfall",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Tre rotfall – sammanfattning",
+      "anchor": "rotfall",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#rotfall",
+      "body": "Olika reella r₁,r₂: y=Ce^(r₁x)+De^(r₂x). Dubbelrot r₀: y=e^(r₀x)(Cx+D). Icke-reella α±βi, β≠0: y=e^(αx)(Ccos βx+Dsin βx). C,D reella och godtyckliga.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>′</mo><mo>+</mo><mi>b</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>r</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>≠</mo><msub><mi>r</mi><mn>2</mn></msub></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>1</mn></msub><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>2</mn></msub><mi>x</mi></mrow></msup></mrow></math>",
+        "<math><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>r</mi><mn>0</mn></msub><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>r</mi><mo>=</mo><mi>α</mi><mo>±</mo><mi>β</mi><mi>i</mi><mo>,</mo><mspace width=\".2em\"/><mi>β</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>α</mi><mi>x</mi></mrow></msup><mo>(</mo><mi>C</mi><mi mathvariant=\"normal\">cos</mi><mspace width=\".2em\"/><mi>β</mi><mi>x</mi><mo>+</mo><mi>D</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><mi>β</mi><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-ex4",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Begynnelsevillkor från maxvärde",
+      "keywords": [
+        "begynnelsevillkor",
+        "från",
+        "maxvärde",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Exempel 4 – maxvärde (del 1)",
+      "anchor": "ex4",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex4",
+      "body": "y″+y′−2y=0 ⇒ r²+r−2=0 ⇒ r=−1/2±3/2=1 eller −2. y=Ce^x+De^(−2x), y′=Ce^x−2De^(−2x). Maxvärde −3 vid x=0 ger C+D=−3, C−2D=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mi>y</mi><mo>′</mo><mo>−</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"y = −3\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>r</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mi>C</mi><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mn>3</mn><mo>=</mo><mi>C</mi><mo>+</mo><mi>D</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>=</mo><mi>C</mi><mo>−</mo><mn>2</mn><mi>D</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"x = 0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-ex4b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kontrollera maxvärdet",
+      "keywords": [
+        "kontrollera",
+        "maxvärdet",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Exempel 4 – bestäm och kontrollera (del 2)",
+      "anchor": "ex4b",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex4b",
+      "body": "C=2D ⇒ 3D=−3 ⇒ D=−1, C=−2. y=−2e^x−e^(−2x), y′=−2e^x+2e^(−2x), y″=−2e^x−4e^(−2x). y″(0)=−6<0; andraderivatan negativ överallt, därför max −3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>C</mi><mo>+</mo><mi>D</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>−</mo><mn>2</mn><mi>D</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"x=0\" display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>2</mn><mi>D</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>D</mi><mo>+</mo><mi>D</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mi>D</mi><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>D</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mo>−</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>6</mn><mo>&lt;</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-homogena-andra-ordningen-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Homogena andra ordningen",
+      "keywords": [
+        "nokflex:",
+        "homogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/#eget-arbete",
+      "body": "4401–4431. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Inhomogen andra ordningen",
+      "keywords": [
+        "inhomogen",
+        "andra",
+        "ordningen",
+        "inhomogena"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Metoden",
+      "anchor": "metod",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#metod",
+      "body": "y″+ay′+by=f(x). Finn yₚ till inhomogena ekvationen; yₕ till y″+ay′+by=0; addera y=yₕ+yₚ. I källexemplet börjar vi med yₚ.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>′</mo><mo>+</mo><mi>b</mi><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"yₚ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>p</mi></msub></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"yₕ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>h</mi></msub></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>″</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>′</mo><mo>+</mo><mi>b</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mi>h</mi></msub><mo>+</mo><msub><mi>y</mi><mi>p</mi></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-ex1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Konstant partikulärlösning",
+      "keywords": [
+        "konstant",
+        "partikulärlösning",
+        "inhomogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Exempel 1 – partikulärlösning (del 1)",
+      "anchor": "ex1",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1",
+      "body": "y″−4y′−5y=10. Ansätt yₚ=k, yₚ′=yₚ″=0. Insätt: −5k=10 ⇒ k=−2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>−</mo><mn>4</mn><mi>y</mi><mo>′</mo><mo>−</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>′</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>″</mo><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>−</mo><mn>4</mn><mo>·</mo><mn>0</mn><mo>−</mo><mn>5</mn><mi>k</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mn>5</mn><mi>k</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-ex1b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Homogen lösning med pq-formeln",
+      "keywords": [
+        "homogen",
+        "lösning",
+        "med",
+        "pq-formeln",
+        "inhomogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Exempel 1 – homogen lösning (del 2)",
+      "anchor": "ex1b",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1b",
+      "body": "r²−4r−5=0 ⇒ r=2±√(4+5)=2±3 ⇒ r₁=5,r₂=−1. yₕ=Ce^(5x)+De^(−x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>−</mo><mn>4</mn><mi>y</mi><mo>′</mo><mo>−</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>r</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>±</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-ex1c",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Addera lösningarna",
+      "keywords": [
+        "addera",
+        "lösningarna",
+        "inhomogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Exempel 1 – allmän lösning (del 3)",
+      "anchor": "ex1c",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1c",
+      "body": "y=yₕ+yₚ=Ce^(5x)+De^(−x)−2. C,D godtyckliga när begynnelsevillkor saknas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"−2\" display=\"inline\"><mrow><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mi>h</mi></msub><mo>+</mo><msub><mi>y</mi><mi>p</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"yₕ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>h</mi></msub></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"yₚ\" display=\"inline\"><mrow><msub><mi>y</mi><mi>p</mi></msub></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"D = 1\" display=\"inline\"><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-verifiera",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Verifiera andra ordningens inhomogena lösning",
+      "keywords": [
+        "verifiera",
+        "andra",
+        "ordningens",
+        "inhomogena",
+        "lösning",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Kontrollera lösningen",
+      "anchor": "verifiera",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#verifiera",
+      "body": "y′=5Ce^(5x)−De^(−x), y″=25Ce^(5x)+De^(−x). VL=y″−4y′−5y=(25−20−5)Ce^(5x)+(1+4−5)De^(−x)+10=10=HL. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mn>5</mn><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>−</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>″</mo><mo>=</mo><mn>25</mn><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi>y</mi><mo>″</mo><mo>−</mo><mn>4</mn><mi>y</mi><mo>′</mo><mo>−</mo><mn>5</mn><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>25</mn><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>−</mo><mn>4</mn><mo>(</mo><mn>5</mn><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>−</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mn>5</mn><mo>(</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>−</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>(</mo><mn>25</mn><mo>−</mo><mn>20</mn><mo>−</mo><mn>5</mn><mo>)</mo><mi>C</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>−</mo><mn>5</mn><mo>)</mo><mi>D</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>+</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>10</mn><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-analys-inhomogena-andra-ordningen-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Inhomogena andra ordningen",
+      "keywords": [
+        "nokflex:",
+        "inhomogena",
+        "andra",
+        "ordningen"
+      ],
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#eget-arbete",
+      "body": "4432–4442. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -37487,5 +39080,709 @@
       }
     ],
     "note": "13 previously uncovered addresses; source slides mapped, selected method summaries and MathML. No individual exit answers or bokuppgiftsfacit; no original film verification."
+  },
+  "ma5Chapter34Backfill": {
+    "status": "source-reviewed pilot; teacher approval pending",
+    "lessons": [
+      {
+        "path": "ma5/kapitel-3/repetition/index.html",
+        "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+        "locations": [
+          {
+            "title": "Derivatans definition",
+            "anchor": "definition",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-repetition-definition"
+            ]
+          },
+          {
+            "title": "Exempel 1 – från sekant till tangent",
+            "anchor": "sekant",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-repetition-sekant"
+            ]
+          },
+          {
+            "title": "Derivator av grundfunktioner",
+            "anchor": "regler",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-repetition-regler"
+            ]
+          },
+          {
+            "title": "Summa, konstant faktor, produkt och kvot",
+            "anchor": "kombinera",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-repetition-kombinera"
+            ]
+          },
+          {
+            "title": "Första och andra derivatan",
+            "anchor": "andra",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-repetition-andra"
+            ]
+          },
+          {
+            "title": "Kedjeregeln",
+            "anchor": "kedja",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-repetition-kedja"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-repetition-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Repetition av derivator",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-3/implicit-derivering/index.html",
+        "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+        "locations": [
+          {
+            "title": "Derivera ekvationen direkt",
+            "anchor": "metod",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-implicit-derivering-metod"
+            ]
+          },
+          {
+            "title": "Hitta den inre derivatan",
+            "anchor": "termer",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-implicit-derivering-termer"
+            ]
+          },
+          {
+            "title": "Exempel 1 – bestäm lutningen i origo",
+            "anchor": "origo",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-implicit-derivering-origo"
+            ]
+          },
+          {
+            "title": "När storheterna beror på tiden",
+            "anchor": "hastighet",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-implicit-derivering-hastighet"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-implicit-derivering-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Implicit derivering",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 2 – vätskan från en kran",
+            "anchor": "kran",
+            "slide": 6,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 8,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – stöd till 5012",
+            "anchor": "bil",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 4 – stöd till 5013",
+            "anchor": "ellips",
+            "slide": 10,
+            "reason": "SPÄRR: angiven punkt ligger inte på angiven ellips; derivata och tangent stämmer inte. Bokanknutet facit."
+          },
+          {
+            "title": "Film om förändringstakt",
+            "anchor": "fordjupning",
+            "slide": 11,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-3/partiell-integration/index.html",
+        "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+        "locations": [
+          {
+            "title": "Produktregeln baklänges",
+            "anchor": "regel",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-partiell-integration-regel"
+            ]
+          },
+          {
+            "title": "Välj g så att den nya integralen blir enklare",
+            "anchor": "val",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-partiell-integration-val"
+            ]
+          },
+          {
+            "title": "Exempel 1 – jämför två val",
+            "anchor": "sinus",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-partiell-integration-sinus"
+            ]
+          },
+          {
+            "title": "Exempel 2 – logaritmen deriveras bort",
+            "anchor": "logaritm",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-partiell-integration-logaritm"
+            ]
+          },
+          {
+            "title": "Gränser och återkommande integraler",
+            "anchor": "varianter",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-partiell-integration-varianter"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-partiell-integration-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Partiell integration",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – cosinus med en inre faktor",
+            "anchor": "cosinus",
+            "slide": 6,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 4 – en exponentialfunktion (5064 a)",
+            "anchor": "exp-a",
+            "slide": 10,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 5 – en exponentialfunktion (5064 b)",
+            "anchor": "exp-b",
+            "slide": 11,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-3/substitution/index.html",
+        "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+        "locations": [
+          {
+            "title": "Kedjeregeln baklänges",
+            "anchor": "metod",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-substitution-metod"
+            ]
+          },
+          {
+            "title": "Exempel 1 – en exponentialfunktion",
+            "anchor": "exponent",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-substitution-exponent"
+            ]
+          },
+          {
+            "title": "Byt även gränserna",
+            "anchor": "granser",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-substitution-granser"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-substitution-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Integrering med substitution",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 2 – en potens (5074)",
+            "anchor": "potens",
+            "slide": 4,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – en bestämd integral (5075 c)",
+            "anchor": "bestamd",
+            "slide": 6,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Samma integral med x-gränser",
+            "anchor": "atergang",
+            "slide": 7,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+        "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+        "locations": [
+          {
+            "title": "Begrepp",
+            "anchor": "begrepp",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-begrepp"
+            ]
+          },
+          {
+            "title": "Exempel 1 – allmän lösning",
+            "anchor": "ex1",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-ex1"
+            ]
+          },
+          {
+            "title": "Kurvskara och begynnelsevillkor",
+            "anchor": "kurvskara",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-kurvskara"
+            ]
+          },
+          {
+            "title": "Exempel 2 – två integreringar",
+            "anchor": "ex2",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-ex2"
+            ]
+          },
+          {
+            "title": "Exempel 3 – från hastighet till läge",
+            "anchor": "ex3",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-ex3"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-primitiva-funktioner-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Differentialekvationer och primitiva funktioner",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Vilken ordning?",
+            "anchor": "ordning",
+            "slide": 3,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-4/verifiering/index.html",
+        "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+        "locations": [
+          {
+            "title": "Varför exponential- och trigonometriska funktioner?",
+            "anchor": "derivator",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-verifiering-derivator"
+            ]
+          },
+          {
+            "title": "Metod – VL och HL",
+            "anchor": "metod",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-verifiering-metod"
+            ]
+          },
+          {
+            "title": "Exempel 1 – exponentialfunktion",
+            "anchor": "ex1",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-verifiering-ex1"
+            ]
+          },
+          {
+            "title": "Exempel 2 – trigonometriska funktioner",
+            "anchor": "ex2",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-verifiering-ex2"
+            ]
+          },
+          {
+            "title": "Exempel 3 – bestäm konstanten",
+            "anchor": "ex3",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-verifiering-ex3"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-verifiering-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Verifiering av en lösning",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Pröva själv",
+            "anchor": "traning",
+            "slide": 7,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+        "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+        "locations": [
+          {
+            "title": "Metod – två lösningar som adderas",
+            "anchor": "metod",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-metod"
+            ]
+          },
+          {
+            "title": "Ansättning av partikulärlösning",
+            "anchor": "ansattning",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-ansattning"
+            ]
+          },
+          {
+            "title": "Exempel 1 – homogen lösning (del 1)",
+            "anchor": "ex1",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-ex1"
+            ]
+          },
+          {
+            "title": "Exempel 1 – ansättning (del 2)",
+            "anchor": "ex1b",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-ex1b"
+            ]
+          },
+          {
+            "title": "Exempel 1 – lös ekvationssystemet (del 3)",
+            "anchor": "ex1c",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-ex1c"
+            ]
+          },
+          {
+            "title": "Exempel 1 – allmän lösning (del 4)",
+            "anchor": "ex1d",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-ex1d"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-inhomogena-forsta-ordningen-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Inhomogena differentialekvationer – första ordningen",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+        "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+        "locations": [
+          {
+            "title": "Karakteristisk ekvation",
+            "anchor": "karakteristisk",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-karakteristisk"
+            ]
+          },
+          {
+            "title": "Exempel 1 – två olika reella rötter",
+            "anchor": "ex1",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-ex1"
+            ]
+          },
+          {
+            "title": "Exempel 2 – dubbelrot",
+            "anchor": "ex2",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-ex2"
+            ]
+          },
+          {
+            "title": "Exempel 3 – två icke-reella rötter",
+            "anchor": "ex3",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-ex3"
+            ]
+          },
+          {
+            "title": "Tre rotfall – sammanfattning",
+            "anchor": "rotfall",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-rotfall"
+            ]
+          },
+          {
+            "title": "Exempel 4 – maxvärde (del 1)",
+            "anchor": "ex4",
+            "slide": 7,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-ex4"
+            ]
+          },
+          {
+            "title": "Exempel 4 – bestäm och kontrollera (del 2)",
+            "anchor": "ex4b",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-ex4b"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 9,
+            "cardIds": [
+              "ma5-analys-homogena-andra-ordningen-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Andra ordningens differentialekvation",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 10,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+        "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+        "locations": [
+          {
+            "title": "Metoden",
+            "anchor": "metod",
+            "slide": 2,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-metod"
+            ]
+          },
+          {
+            "title": "Exempel 1 – partikulärlösning (del 1)",
+            "anchor": "ex1",
+            "slide": 3,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-ex1"
+            ]
+          },
+          {
+            "title": "Exempel 1 – homogen lösning (del 2)",
+            "anchor": "ex1b",
+            "slide": 4,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-ex1b"
+            ]
+          },
+          {
+            "title": "Exempel 1 – allmän lösning (del 3)",
+            "anchor": "ex1c",
+            "slide": 5,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-ex1c"
+            ]
+          },
+          {
+            "title": "Kontrollera lösningen",
+            "anchor": "verifiera",
+            "slide": 6,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-verifiera"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-analys-inhomogena-andra-ordningen-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Inhomogena differentialekvationer – andra ordningen",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Socrative och genomgång",
+            "anchor": "socrative",
+            "slide": 7,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      }
+    ],
+    "note": "Nio tidigare otäckta adresser i analys och differentialekvationer. Teams- och bokfacit, Socrative och individuella avslutningar utelämnade. Ellipsexempel spärrat som källfel; ingen originalattest."
   }
 }
