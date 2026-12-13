@@ -5861,7 +5861,7 @@
       "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
       "location": "Elektroner flyttas – laddning bevaras",
       "url": "fy1/kapitel-8/coulombs-lag/",
-      "body": "Elektroner kan flyttas mellan föremål; protoner flyttas inte mellan föremålen i modellen. Elektronunderskott ger positiv nettoladdning, överskott negativ. Det ena förlorar vad det andra får, total laddning bevaras. Lika tecken repellerar, olika attraherar.",
+      "body": "Elektroner kan flyttas mellan föremål; protoner flyttas inte mellan föremålen i modellen. Elektronunderskott ger positiv nettoladdning, överskott negativ. Det ena förlorar vad det andra får, total laddning bevaras. Lika tecken repellerar, olika attraherar. Starta med två neutrala föremål A och B. Rita bokföringen av samma laddningsstorlek före och efter överföringen. Symbolerna i figuren är schematiska, inte en räkning av alla verkliga partiklar. Motivera tecknet från vad som förloras respektive tillförs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5878,7 +5878,7 @@
       "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
       "location": "Vad händer i elektroskopet?",
       "url": "fy1/kapitel-8/coulombs-lag/",
-      "body": "När elektroner tillförs genom kontakt får stång och visare samma laddningstecken och repellerar, så visaren slår ut. Ett utslag ensamt visar inte om nettoladdningen är positiv eller negativ. Förutsäg, observera, rita tecken och förklara.",
+      "body": "När elektroner tillförs genom kontakt får stång och visare samma laddningstecken och repellerar, så visaren slår ut. Ett utslag ensamt visar inte om nettoladdningen är positiv eller negativ. Förutsäg, observera, rita tecken och förklara. Förutsäg visarens rörelse före den verkliga demonstrationen och markera sedan laddningstecken på stång och visare. Den schematiska bilden ersätter inte observationen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5898,7 +5898,7 @@
       "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
       "location": "Coulombs lag förklarar förändringen",
       "url": "fy1/kapitel-8/coulombs-lag/",
-      "body": "F = kQ₁Q₂/r², k = 8,99·10⁹ N·m²/C². Använd laddning i C och avstånd i m. Positivt F betecknar repulsion, negativt F attraktion; det är inte en x-komponent. Rita separata lika stora, motriktade kraftpilar. Dubbelt avstånd ger en fjärdedel av kraftens storlek, tredubbelt en niondel, halvt avstånd fyra gånger. Dubbelt belopp av en laddning vid samma avstånd ger dubbla kraftstorleken.",
+      "body": "F = kQ₁Q₂/r², k = 8,99·10⁹ N·m²/C². Använd laddning i C och avstånd i m. Positivt F betecknar repulsion, negativt F attraktion; det är inte en x-komponent. Rita separata lika stora, motriktade kraftpilar. Dubbelt avstånd ger en fjärdedel av kraftens storlek, tredubbelt en niondel, halvt avstånd fyra gånger. Dubbelt belopp av en laddning vid samma avstånd ger dubbla kraftstorleken. Ändra enbart r i modellen och håll båda laddningarna konstanta. Jämför r, 2r och 3r med proportionaliteten F ∼ 1/r². Pilarna visar riktning; deras längd i avståndsfiguren representerar inte kraftstorleken.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5917,7 +5917,7 @@
       "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
       "location": "Exempel 1 · Hur många elektroner?",
       "url": "fy1/kapitel-8/coulombs-lag/",
-      "body": "Källans genomarbetade exempel: Q = +2,5 nC = +2,5·10⁻⁹ C. Elektroner tillförs eftersom klotet har underskott. e = 1,602·10⁻¹⁹ C. Q − Ne = 0 ger Ne = Q, N = Q/e = (2,5·10⁻⁹)/(1,602·10⁻¹⁹) ≈ 1,56·10¹⁰ ≈ 1,6·10¹⁰ elektroner. Kontrollera slutladdningen.",
+      "body": "Källans genomarbetade exempel: Q = +2,5 nC = +2,5·10⁻⁹ C. Elektroner tillförs eftersom klotet har underskott. e = 1,602·10⁻¹⁹ C. Q − Ne = 0 ger Ne = Q, N = Q/e = (2,5·10⁻⁹)/(1,602·10⁻¹⁹) ≈ 1,56·10¹⁰ ≈ 1,6·10¹⁰ elektroner. Kontrollera slutladdningen. I divisionen av tiopotenser: N = (2,5/1,602)·10¹⁰. Kontrollera Q−Ne≈0 C. Figurens tre minustecken illustrerar tillförseln, inte det verkliga elektronantalet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5937,7 +5937,7 @@
       "blob": "38af13e5b0f2b41bc76cc9042c65c704a080a94e",
       "location": "Exempel 2 · Kraften mellan proton och elektron",
       "url": "fy1/kapitel-8/coulombs-lag/",
-      "body": "Klassisk punktladdningsmodell. Olika tecken ger attraktion. r = 0,051 nm = 5,1·10⁻¹¹ m. Q₁ = +1,602·10⁻¹⁹ C, Q₂ = −1,602·10⁻¹⁹ C. Q₁Q₂ ≈ −2,566·10⁻³⁸ C², r² = 2,601·10⁻²¹ m², kQ₁Q₂ ≈ −2,307·10⁻²⁸ N·m². F = kQ₁Q₂/r² ≈ −8,87·10⁻⁸ N ≈ −8,9·10⁻⁸ N. Minustecknet är attraktion enligt lektionens konvention, inte vänster/höger. Kraftens storlek på varje partikel är 8,9·10⁻⁸ N.",
+      "body": "Klassisk punktladdningsmodell. Olika tecken ger attraktion. r = 0,051 nm = 5,1·10⁻¹¹ m. Q₁ = +1,602·10⁻¹⁹ C, Q₂ = −1,602·10⁻¹⁹ C. Q₁Q₂ ≈ −2,566·10⁻³⁸ C², r² = 2,601·10⁻²¹ m², kQ₁Q₂ ≈ −2,307·10⁻²⁸ N·m². F = kQ₁Q₂/r² ≈ −8,87·10⁻⁸ N ≈ −8,9·10⁻⁸ N. Minustecknet är attraktion enligt lektionens konvention, inte vänster/höger. Kraftens storlek på varje partikel är 8,9·10⁻⁸ N. Omvandlingsled: 0,051 nm = 0,051·10⁻⁹ m = 5,1·10⁻¹¹ m. Slutkvoten är −(2,307/2,601)·10⁻⁷ N. Rita en kraftpil på vardera partikeln innan beräkningen. Modellen är inte en bild av elektronens kvantmekaniska tillstånd.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5975,7 +5975,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Laddning cirkulerar. Energi överförs.",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "I = Q/t, 1 A = 1 C/s. U = E/Q, 1 V = 1 J/C. Ström genom en komponent; spänning mellan två punkter. Laddning cirkulerar och bevaras, energi överförs. U = RI, lös ut I = U/R. Källans exempel 6,0 V/30 Ω = 0,20 A; halva U vid samma R ger 0,10 A. Konstant resistans förutsätter exempelvis oförändrad temperatur.",
+      "body": "I = Q/t, 1 A = 1 C/s. U = E/Q, 1 V = 1 J/C. Ström genom en komponent; spänning mellan två punkter. Laddning cirkulerar och bevaras, energi överförs. U = RI, lös ut I = U/R. Källans exempel 6,0 V/30 Ω = 0,20 A; halva U vid samma R ger 0,10 A. Konstant resistans förutsätter exempelvis oförändrad temperatur. Förutsäg först strömmen före och efter en resistor i en oförgrenad sluten krets. Samma stationära ström passerar båda tvärsnitten; det är energi som överförs, inte laddning som förbrukas. Skilj på ström genom och spänning mellan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5997,7 +5997,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Från ström till laddning, energi och elektroner",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "Q = It, E = UQ, N = Q/e där Q i elektronantalet är passerad laddnings storlek. Vid U = 6,0 V, I = 0,20 A, t = 10 s: Q = 0,20·10 C = 2,0 C; E = 6,0·2,0 J = 12 J; N = 2,0/(1,602·10⁻¹⁹) ≈ 1,25·10¹⁹ ≈ 1,2·10¹⁹. Dubbel tid vid samma U och R ger dubbla Q, E, N men oförändrat I.",
+      "body": "Q = It, E = UQ, N = Q/e där Q i elektronantalet är passerad laddnings storlek. Vid U = 6,0 V, I = 0,20 A, t = 10 s: Q = 0,20·10 C = 2,0 C; E = 6,0·2,0 J = 12 J; N = 2,0/(1,602·10⁻¹⁹) ≈ 1,25·10¹⁹ ≈ 1,2·10¹⁹. Dubbel tid vid samma U och R ger dubbla Q, E, N men oförändrat I. Q avser laddningen som passerat ett valt tvärsnitt under tiden. E, Q och N är ackumulerade mängder, I en stationär genomströmningshastighet. Följ sambanden i ordning och behåll C, J och s i mellanleden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6017,7 +6017,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Laddning försvinner inte vid en förgrening",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "I stationär knutpunkt ansamlas ingen nettoladdning: summa inkommande strömmar = summa utgående. Rita riktningar och ställ upp balansen innan den okända strömmen löses ut. Källans exempel 0,50 A = 0,20 A + I ger I = 0,30 A ut ur knutpunkten.",
+      "body": "I stationär knutpunkt ansamlas ingen nettoladdning: summa inkommande strömmar = summa utgående. Rita riktningar och ställ upp balansen innan den okända strömmen löses ut. Källans exempel 0,50 A = 0,20 A + I ger I = 0,30 A ut ur knutpunkten. Rita en pil för varje gren före insättning. I = 0,50 A − 0,20 A = 0,30 A utåt. Kontrollera både storlek och riktning genom laddningsbalansen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6038,7 +6038,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Vad gör en tråd till ett större motstånd?",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "R = ρl/A, A = π(d/2)². Det är cirkulära tvärsnittsarean, inte mantelytan. Samma material och temperatur: dubbel längd ger dubbla R; dubbel diameter ger fyrdubbel A och en fjärdedel av R.",
+      "body": "R = ρl/A, A = π(d/2)². Det är cirkulära tvärsnittsarean, inte mantelytan. Samma material och temperatur: dubbel längd ger dubbla R; dubbel diameter ger fyrdubbel A och en fjärdedel av R. För dubbel diameter: A_ny=π(2d/2)²=4A, R_ny=R/4. Jämför först endast längden, därefter endast diametern. Förutsäg före demonstrationen och skilj observation från modell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6057,7 +6057,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Exempel · En tråds resistans",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "r = d/2 = 0,50 mm/2 = 0,25 mm. A = πr² = π(0,25 mm)² ≈ 0,19635 mm². R = ρl/A = (0,018 Ω·mm²/m · 10 m)/(0,19635 mm²) ≈ (0,180/0,19635) Ω ≈ 0,917 Ω ≈ 0,92 Ω. Kontrollera att mm² och m förkortas så att Ω återstår.",
+      "body": "r = d/2 = 0,50 mm/2 = 0,25 mm. A = πr² = π(0,25 mm)² ≈ 0,19635 mm². R = ρl/A = (0,018 Ω·mm²/m · 10 m)/(0,19635 mm²) ≈ (0,180/0,19635) Ω ≈ 0,917 Ω ≈ 0,92 Ω. Kontrollera att mm² och m förkortas så att Ω återstår. Längd och tvärsnitt visas i olika skalor. Enhetskontrollen är (Ω·mm²/m)·m/mm²=Ω. Behåll 0,19635 mm² vid divisionen. Den långa, tunna koppartråden får märkbar resistans trots god ledningsförmåga.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6077,7 +6077,7 @@
       "blob": "e0ee119a012341c56e28f287029c9445b63a3ce7",
       "location": "Stöd · Inför labben",
       "url": "fy1/kapitel-8/elektriska-kretsar/",
-      "body": "1 Ah = 3600 C, Q = It. I metall går elektronerna motsatt konventionell ström; i yttre kretsen räknas ström från plus till minus. Ledare har rörliga laddningsbärare, isolatorer få lättrörliga; halvledares ledningsförmåga kan påverkas och supraledare har noll resistans under rätt villkor. En glödlampas R ökar när glödtråden värms. A i serie, V parallellt. Separat PhET-labb enligt befintlig instruktion.",
+      "body": "1 Ah = 3600 C, Q = It. I metall går elektronerna motsatt konventionell ström; i yttre kretsen räknas ström från plus till minus. Ledare har rörliga laddningsbärare, isolatorer få lättrörliga; halvledares ledningsförmåga kan påverkas och supraledare har noll resistans under rätt villkor. En glödlampas R ökar när glödtråden värms. A i serie, V parallellt. Separat PhET-labb enligt befintlig instruktion. Referenssidans exempel: Q=0,30 A·2,0 h=0,60 Ah=2160 C. Skilj laboratoriets separata instruktion från det frivilliga begreppsstödet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6113,7 +6113,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Serie: samma ström genom båda",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "En enda strömväg: I samma genom alla resistorer. R_ers = R₁ + R₂. Källans exempel R_ers = 100 Ω + 200 Ω = 300 Ω, I = 12 V/300 Ω = 0,040 A. U₁ = 100 Ω·0,040 A = 4,0 V, U₂ = 200 Ω·0,040 A = 8,0 V; kontroll U₁+U₂=12 V.",
+      "body": "En enda strömväg: I samma genom alla resistorer. R_ers = R₁ + R₂. Källans exempel R_ers = 100 Ω + 200 Ω = 300 Ω, I = 12 V/300 Ω = 0,040 A. U₁ = 100 Ω·0,040 A = 4,0 V, U₂ = 200 Ω·0,040 A = 8,0 V; kontroll U₁+U₂=12 V. Utgångsläget med en ensam resistor ger 12 V/100 Ω=0,120 A. Jämför efter omkoppling. Vid samma ström ger den dubbelt så stora resistansen dubbelt så stort spänningsfall. Följ strömvägen och kontrollera spänningssumman.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6133,7 +6133,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Parallellt: samma spänning över båda",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "Samma två anslutningsnoder ger U₁ = U₂ = U. Källans exempel I₁ = 12 V/100 Ω = 0,120 A, I₂ = 12 V/200 Ω = 0,060 A. I = I₁+I₂ = 0,180 A. Laddning bevaras vid förgreningen; lägre grenresistans ger större grenström.",
+      "body": "Samma två anslutningsnoder ger U₁ = U₂ = U. Källans exempel I₁ = 12 V/100 Ω = 0,120 A, I₂ = 12 V/200 Ω = 0,060 A. I = I₁+I₂ = 0,180 A. Laddning bevaras vid förgreningen; lägre grenresistans ger större grenström. Markera först de två gemensamma noderna. Beräkna varje grenström från samma spänning, därefter batteriströmmen. Totalströmmen är summan, inte ett mindre värde som delas mellan grenarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6151,7 +6151,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Varför blir ersättningsresistansen mindre?",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "Ersättningsresistansen ger samma batteriström vid samma spänning. R_ers = U/I = 12 V/0,180 A ≈ 66,7 Ω. I=I₁+I₂ och Ohms lag ger U/R_ers = U/R₁ + U/R₂. Dividera med gemensamt U ≠ 0: 1/R_ers = 1/R₁ + 1/R₂. Med källans värden 1/R_ers = 1/(100 Ω)+1/(200 Ω) = 3/(200 Ω); R_ers = 200 Ω/3 ≈ 66,7 Ω. Fler strömvägar ger mindre ersättningsresistans.",
+      "body": "Ersättningsresistansen ger samma batteriström vid samma spänning. R_ers = U/I = 12 V/0,180 A ≈ 66,7 Ω. I=I₁+I₂ och Ohms lag ger U/R_ers = U/R₁ + U/R₂. Dividera med gemensamt U ≠ 0: 1/R_ers = 1/R₁ + 1/R₂. Med källans värden 1/R_ers = 1/(100 Ω)+1/(200 Ω) = 3/(200 Ω); R_ers = 200 Ω/3 ≈ 66,7 Ω. Fler strömvägar ger mindre ersättningsresistans. Motivera först med den extra strömvägen, inte en memorerad formel. Den gemensamma spänningen får förkortas bort när den är skild från noll. Kontrollera att 66,7 Ω är mindre än den minsta grenresistansen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6172,7 +6172,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Mät ström genom – spänning över",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "Amperemeter i serie, låg inre resistans. Voltmeter parallellt mellan komponentens båda anslutningar, hög inre resistans. Lägg inte amperemeter över en verklig spänningskälla eller resistor; nästan kortslutande gren kan ge hög ström och skada.",
+      "body": "Amperemeter i serie, låg inre resistans. Voltmeter parallellt mellan komponentens båda anslutningar, hög inre resistans. Lägg inte amperemeter över en verklig spänningskälla eller resistor; nästan kortslutande gren kan ge hög ström och skada. Låt eleven rita instrumenten i kretsen före återkoppling: A i själva strömvägen och V mellan resistorns två ändar. Motivera placeringen med vad instrumentet mäter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6192,7 +6192,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Batterier: samma ord, en annan fråga",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "Två lika celler 1,5 V: likriktad serie 3,0 V; parallell med samma polaritet 1,5 V men kan ge större tillgänglig kapacitet. Vid lika inre resistanser och symmetriska anslutningar delas 0,10 A till 0,050 A per cell. Samma polspänning ensam avgör inte individuella källströmmar. Koppla inte olika celler praktiskt utan lämpligt skydd.",
+      "body": "Två lika celler 1,5 V: likriktad serie 3,0 V; parallell med samma polaritet 1,5 V men kan ge större tillgänglig kapacitet. Vid lika inre resistanser och symmetriska anslutningar delas 0,10 A till 0,050 A per cell. Samma polspänning ensam avgör inte individuella källströmmar. Koppla inte olika celler praktiskt utan lämpligt skydd. Rita polariteterna innan modellen används. Likadelning av strömmen gäller den symmetriska modellen, inte alla batterier med samma polspänning. Håll beräkningsmodellen skild från verklig batterikoppling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6212,7 +6212,7 @@
       "blob": "9811e56b30f95750d30bbb4bc50f1443687a3f7b",
       "location": "Stöd: förenkla en del i taget",
       "url": "fy1/kapitel-8/serie-parallell/",
-      "body": "Frivilligt stöd. 60 Ω i serie med 120 Ω parallellt med 240 Ω, 14 V. Börja mellan samma noder: 1/R_p = 1/120 + 1/240 = 3/240 i Ω⁻¹; R_p = 80 Ω. R_ers = 60+80 = 140 Ω; I = 14/140 = 0,10 A. U₆₀ = 0,10·60 = 6,0 V, U_p = 14−6 = 8,0 V. I₁₂₀ = 8/120 ≈ 0,0667 A, I₂₄₀ = 8/240 ≈ 0,0333 A. Kontrollera summan 0,10 A och spänningarna 14 V.",
+      "body": "Frivilligt stöd. 60 Ω i serie med 120 Ω parallellt med 240 Ω, 14 V. Börja mellan samma noder: 1/R_p = 1/120 + 1/240 = 3/240 i Ω⁻¹; R_p = 80 Ω. R_ers = 60+80 = 140 Ω; I = 14/140 = 0,10 A. U₆₀ = 0,10·60 = 6,0 V, U_p = 14−6 = 8,0 V. I₁₂₀ = 8/120 ≈ 0,0667 A, I₂₄₀ = 8/240 ≈ 0,0333 A. Kontrollera summan 0,10 A och spänningarna 14 V. Gemensam nämnare: 1/R_p=2/(240 Ω)+1/(240 Ω)=3/(240 Ω). Identifiera först samma två noder och förklara sedan varför ersättningsresistansen ligger i serie med 60 Ω. Kontrollera med oavrundade grenströmmar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6251,7 +6251,7 @@
       "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
       "location": "Effekt är energi per sekund",
       "url": "fy1/kapitel-8/effekt/",
-      "body": "P = E/t, E = Pt. 500 W betyder 500 J/s. I källans demonstration under 10 s: 500 J/s·10 s = 5 000 J; 1 000 J/s·10 s = 10 000 J. Staplarna visar energi, inte temperatur. Läraren sköter verklig demonstration och säkerhet; elever ska inte själva koppla nätspänning.",
+      "body": "P = E/t, E = Pt. 500 W betyder 500 J/s. I källans demonstration under 10 s: 500 J/s·10 s = 5 000 J; 1 000 J/s·10 s = 10 000 J. Staplarna visar energi, inte temperatur. Läraren sköter verklig demonstration och säkerhet; elever ska inte själva koppla nätspänning. Utgå från märkningen och förutsäg innan lärarens verkliga demonstration. Ändra därefter en storhet i taget i modellen: tid eller effekt. En principbild och modellvärden är inte samma sak som observation av doppvärmaren.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6270,7 +6270,7 @@
       "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
       "location": "Från laddning till effekt",
       "url": "fy1/kapitel-8/effekt/",
-      "body": "P = E/t. Sätt in E = UQ: P = UQ/t. I = Q/t ger P = UI. Med Ohms lag U = RI fås P = RI·I = RI². Med I = U/R fås P = U(U/R) = U²/R. U och I ska höra till samma komponent. 1 W = 1 J/s = 1 V·A. Vid konstant R ger dubbel I fyrdubbel effekt.",
+      "body": "P = E/t. Sätt in E = UQ: P = UQ/t. I = Q/t ger P = UI. Med Ohms lag U = RI fås P = RI·I = RI². Med I = U/R fås P = U(U/R) = U²/R. U och I ska höra till samma komponent. 1 W = 1 J/s = 1 V·A. Vid konstant R ger dubbel I fyrdubbel effekt. Vid konstant R: P_ny=R(2I)²=4RI²=4P. Motivera vilket uttryck som passar givna storheter. U måste mätas över just den komponent som genomflyts av I.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6292,7 +6292,7 @@
       "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
       "location": "Ryms båda apparaterna inom 10 A?",
       "url": "fy1/kapitel-8/effekt/",
-      "body": "Beräkna I = P/U vid angiven spänning för resistiv belastning. Exempel: 500 W/230 V ≈ 2,17 A. Vid parallellt anslutna resistiva apparater summeras effekter och grenströmmar. Källans exempel 1500+1200=2700 W; I_tot = 2700 W/230 V ≈ 11,7 A, högre än 10 A märkström. Verklig säkringsutlösning beror på ström och tid. Säkringen skyddar ledningar mot överström och uppvärmning; inga elevförsök med nätspänning.",
+      "body": "Beräkna I = P/U vid angiven spänning för resistiv belastning. Exempel: 500 W/230 V ≈ 2,17 A. Vid parallellt anslutna resistiva apparater summeras effekter och grenströmmar. Källans exempel 1500+1200=2700 W; I_tot = 2700 W/230 V ≈ 11,7 A, högre än 10 A märkström. Verklig säkringsutlösning beror på ström och tid. Säkringen skyddar ledningar mot överström och uppvärmning; inga elevförsök med nätspänning. Källans mellanled: I₁=1500 W/230 V≈6,52 A och I₂=1200 W/230 V≈5,22 A. Summera med oavrundade värden eller beräkna total effekt först. Skilj beräkningen från praktiskt arbete med nätspänning, som eleverna inte ska utföra.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6312,7 +6312,7 @@
       "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
       "location": "Även batteriet har resistans",
       "url": "fy1/kapitel-8/effekt/",
-      "body": "Modell vid urladdning: ideal ems ℰ i serie med inre r och yttre R. ℰ = U+rI; U = ℰ−rI. Sätt in U=RI: ℰ=RI+rI=(R+r)I, alltså I=ℰ/(R+r); beräkna därefter U=RI. Större I vid konstant ℰ och r ger större internt spänningsfall.",
+      "body": "Modell vid urladdning: ideal ems ℰ i serie med inre r och yttre R. ℰ = U+rI; U = ℰ−rI. Sätt in U=RI: ℰ=RI+rI=(R+r)I, alltså I=ℰ/(R+r); beräkna därefter U=RI. Större I vid konstant ℰ och r ger större internt spänningsfall. Rita r och R i serie, med voltmeter över den yttre kretsen. Samma ström går genom båda resistanserna. Föreslå sambanden och lös ut I symboliskt före insättning. Använd därefter U=RI och kontrollera med U=ℰ−rI.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6332,7 +6332,7 @@
       "blob": "54177e81f21d1d59571cbabb92001fd0f4058e09",
       "location": "Vad händer när belastningen ökar?",
       "url": "fy1/kapitel-8/effekt/",
-      "body": "Källans jämförelse: ℰ=6,0 V, r=1,0 Ω. Vid R=5,0 Ω: I=6/6=1,0 A, U=5,0 V. Vid R=2,0 Ω: I=6/3=2,0 A, U=4,0 V. P_inre = rI² blir 1,0 W respektive 4,0 W. Kontrollera rI+U=6,0 V i båda fall.",
+      "body": "Källans jämförelse: ℰ=6,0 V, r=1,0 Ω. Vid R=5,0 Ω: I=6/6=1,0 A, U=5,0 V. Vid R=2,0 Ω: I=6/3=2,0 A, U=4,0 V. P_inre = rI² blir 1,0 W respektive 4,0 W. Kontrollera rI+U=6,0 V i båda fall. Ökad belastning betyder här mindre yttre R. Följ hur samma ems fördelas på det interna spänningsfallet och polspänningen. Jämför värmeeffekten i r, inte bara den totala energin.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6370,7 +6370,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Fältet beskriver platsen",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Fältets riktning är kraftens riktning på liten positiv testladdning. Fältlinjer går ut från plus och in mot minus; tätare linjer i konsekvent bild betyder större fältstyrka. Linjerna är en modell. Två laddningars krafter är lika stora och motriktade enligt Newton III.",
+      "body": "Fältets riktning är kraftens riktning på liten positiv testladdning. Fältlinjer går ut från plus och in mot minus; tätare linjer i konsekvent bild betyder större fältstyrka. Linjerna är en modell. Två laddningars krafter är lika stora och motriktade enligt Newton III. Fältet beskriver platsen, inte den provladdning som råkar placeras där. Fältlinjernas täthet är en kvalitativ representation inom en konsekvent fältbild; linjerna är inte fysiska trådar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6389,7 +6389,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Fältstyrka och kraft: tecknet visar riktningen",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Välj höger som positiv x-riktning. Fₓ=qEₓ. Positiv q ger kraft med fältet, negativ q mot fältet. Testladdningen ändrar inte det pålagda fältet i idealmodellen. Exempel q=−3,0·10⁻⁹ C, Eₓ=+2,0·10³ N/C: Fₓ=−6,0·10⁻⁶ N = −6,0 µN åt vänster. Detta tecken är en komponent, till skillnad från attraktions-/repulsionskonventionen i Coulomblektionen.",
+      "body": "Välj höger som positiv x-riktning. Fₓ=qEₓ. Positiv q ger kraft med fältet, negativ q mot fältet. Testladdningen ändrar inte det pålagda fältet i idealmodellen. Exempel q=−3,0·10⁻⁹ C, Eₓ=+2,0·10³ N/C: Fₓ=−6,0·10⁻⁶ N = −6,0 µN åt vänster. Detta tecken är en komponent, till skillnad från attraktions-/repulsionskonventionen i Coulomblektionen. Skriv om nC till C och kN/C till N/C före multiplikation. Motivera minustecknet med vald x-riktning. Skilj detta riktade samband från Coulomblektionens attraktions- och repulsionskonvention.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6409,7 +6409,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Flera laddningar: addera fältens pilar",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "P mitt emellan +Q till vänster och −2Q till höger på samma r. Rita varje fältpil. E₁ₓ=+kQ/r², E₂ₓ=+2kQ/r²; E_tot,x=+3kQ/r². Vänd högra laddningens tecken: E₂ₓ=−2kQ/r², E_tot,x=−kQ/r². Addera riktade fält, inte bara storlekar.",
+      "body": "P mitt emellan +Q till vänster och −2Q till höger på samma r. Rita varje fältpil. E₁ₓ=+kQ/r², E₂ₓ=+2kQ/r²; E_tot,x=+3kQ/r². Vänd högra laddningens tecken: E₂ₓ=−2kQ/r², E_tot,x=−kQ/r². Addera riktade fält, inte bara storlekar. Den symboliska ursprungsfrågan har Q och 2Q. Modellens 1,0 nC är ett illustrativt värde. Rita de båda fältpilarna separat före addition och förutsäg vad som ändras om en källaddnings tecken byts.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6428,7 +6428,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Mellan plattor: ett nästan jämnt fält",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Bort från kanterna nästan homogent, från positiv till negativ platta. Positiv laddning längs fältet: W=qU och W=Fd, så F/q=W/(qd)=U/d för storleken. När fältet pekar vänster och höger är plus: Eₓ=−U/d med positiva U och d. 1 N/C=1 V/m. d=2,0 cm=0,020 m, U=100 V ger Eₓ=−5,0 kV/m. Dubbel d vid samma U halverar fältstorleken.",
+      "body": "Bort från kanterna nästan homogent, från positiv till negativ platta. Positiv laddning längs fältet: W=qU och W=Fd, så F/q=W/(qd)=U/d för storleken. När fältet pekar vänster och höger är plus: Eₓ=−U/d med positiva U och d. 1 N/C=1 V/m. d=2,0 cm=0,020 m, U=100 V ger Eₓ=−5,0 kV/m. Dubbel d vid samma U halverar fältstorleken. Ur W=qU=Fd följer F/q=U/d för storleken. Sätt tecknet på Eₓ först efter att plattornas polaritet och vald positiv riktning markerats. Homogenitetsantagandet gäller bort från kanterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6449,7 +6449,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Från elektriskt fält till acceleration",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Höger plus. q=−1,602·10⁻¹⁹ C, Eₓ=−5,0·10³ N/C. Fₓ=qEₓ=(−1,602)(−5,0)·10⁻¹⁶ N=+8,01·10⁻¹⁶ N. aₓ=Fₓ/mₑ=8,01·10⁻¹⁶/(9,11·10⁻³¹) m/s²≈+8,8·10¹⁴ m/s². Homogent fält ger konstant kraft och acceleration under fri färd. Modellen är icke-relativistisk och försummar tyngd, kollisioner och kanter.",
+      "body": "Höger plus. q=−1,602·10⁻¹⁹ C, Eₓ=−5,0·10³ N/C. Fₓ=qEₓ=(−1,602)(−5,0)·10⁻¹⁶ N=+8,01·10⁻¹⁶ N. aₓ=Fₓ/mₑ=8,01·10⁻¹⁶/(9,11·10⁻³¹) m/s²≈+8,8·10¹⁴ m/s². Homogent fält ger konstant kraft och acceleration under fri färd. Modellen är icke-relativistisk och försummar tyngd, kollisioner och kanter. Skilj fält, kraft och acceleration i tre rader. Den lilla elektronmassan förklarar storleksordningen. Under fri färd i homogent fält ökar hastigheten i lika stora tidssteg; modellen gäller inte efter kollision med plattan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6469,7 +6469,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Spänningen ger elektronen rörelseenergi",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Källans teckenmetod: elektron från vila, höger plus, fält åt vänster, U=100 V positiv storlek. Eₓ=−U/d, Fₓ=qEₓ=−qU/d. W=Fd=−qU=−(−1,602·10⁻¹⁹ C)·100 V=1,602·10⁻¹⁷ J. mₑv²/2=−qU, v²=−2qU/mₑ, v=√(−2qU/mₑ)≈5,9·10⁶ m/s. Fyrdubbel U ger dubbla farten. Ingen beloppsmetod i stället för teckenmetoden.",
+      "body": "Källans teckenmetod: elektron från vila, höger plus, fält åt vänster, U=100 V positiv storlek. Eₓ=−U/d, Fₓ=qEₓ=−qU/d. W=Fd=−qU=−(−1,602·10⁻¹⁹ C)·100 V=1,602·10⁻¹⁷ J. mₑv²/2=−qU, v²=−2qU/mₑ, v=√(−2qU/mₑ)≈5,9·10⁶ m/s. Fyrdubbel U ger dubbla farten. Ingen beloppsmetod i stället för teckenmetoden. Insättning: v=√((2·1,602·10⁻¹⁷ J)/(9,11·10⁻³¹ kg))≈5,9·10⁶ m/s. Välj den positiva roten för farten. Det är ungefär 2 % av ljushastigheten, i linje med modellens icke-relativistiska antagande.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6489,7 +6489,7 @@
       "blob": "6b5f8b6db8c6502d2d17e302b15972567356df31",
       "location": "Laddningarna flyttar sig tills jämvikt nås",
       "url": "fy1/kapitel-8/elektriska-falt/",
-      "body": "Fria elektroner omfördelas tills E=0 i ledarmaterialet. Överskottsladdning på slutet ledande skal utan laddning i hålrummet finns på utsidan. Tomt slutet hålrum har också nollfält i elektrostatisk jämvikt. Yttre statiskt fält skärmas genom omfördelningen. Öppet skal, tidsvarierande fält eller laddningar i hålrummet kräver annan analys.",
+      "body": "Fria elektroner omfördelas tills E=0 i ledarmaterialet. Överskottsladdning på slutet ledande skal utan laddning i hålrummet finns på utsidan. Tomt slutet hålrum har också nollfält i elektrostatisk jämvikt. Yttre statiskt fält skärmas genom omfördelningen. Öppet skal, tidsvarierande fält eller laddningar i hålrummet kräver annan analys. Motivera jämvikten: om E vore skilt från noll i ledarmaterialet skulle fria laddningar fortsätta röra sig. Skärmningen gäller ett slutet skal och ett tomt hålrum i elektrostatisk jämvikt. Starka elektriska fält kan ge överslag i luft.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6527,7 +6527,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Mätordningen bestämmer tecknet",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Potential anges relativt vald nollnivå; spänning är skillnad mellan två punkter. U_AB=V_A−V_B. Röd mätledning i A, svart i B. 12−8=+4 V; bytt ordning ger −4 V. Nivåanalogin höjd och höjdskillnad är en modell, inte faktiska volt på möbler.",
+      "body": "Potential anges relativt vald nollnivå; spänning är skillnad mellan två punkter. U_AB=V_A−V_B. Röd mätledning i A, svart i B. 12−8=+4 V; bytt ordning ger −4 V. Nivåanalogin höjd och höjdskillnad är en modell, inte faktiska volt på möbler. Kateder–bänk–golv illustrerar nivå kontra nivåskillnad. Möblerna har inte faktiska potentialer i volt. Punkter som jämförs behöver inte vara elektriskt förbundna. Röd prob anger den första punkten i U_AB.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6549,7 +6549,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Fältet pekar mot lägre potential",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Fältet går från högre till lägre potential. Positiv laddning får kraft längs fältet, elektron mot fältet. Eₚ=qV. Negativ laddnings potentiella energi kan minska när den går mot högre potential. Flyttad nollnivå ändrar båda energinivåerna men inte mätbar skillnad.",
+      "body": "Fältet går från högre till lägre potential. Positiv laddning får kraft längs fältet, elektron mot fältet. Eₚ=qV. Negativ laddnings potentiella energi kan minska när den går mot högre potential. Flyttad nollnivå ändrar båda energinivåerna men inte mätbar skillnad. I potentiallektionens figur ligger +100 V till vänster och 0 V till höger; E pekar därför åt höger. Läs alltid polariteten i den aktuella figuren i stället för att återanvända en riktning från en tidigare lektion.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6570,7 +6570,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Ny nollnivå – samma fysik",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Förskjut båda potentialerna lika: (+100)−0=100 V och 0−(−100)=100 V. Samma geometri och skillnad ger samma fält och kraft. Negativ potential betyder lägre än vald nollnivå. Att välja referens är inte en fysisk kabel; att förbinda punkter kan ändra kopplingen eller kortsluta. Jord-symboler för samma nod representerar gemensam förbindelse.",
+      "body": "Förskjut båda potentialerna lika: (+100)−0=100 V och 0−(−100)=100 V. Samma geometri och skillnad ger samma fält och kraft. Negativ potential betyder lägre än vald nollnivå. Att välja referens är inte en fysisk kabel; att förbinda punkter kan ändra kopplingen eller kortsluta. Jord-symboler för samma nod representerar gemensam förbindelse. 0 V betyder inte att laddningen är noll. Skilj det matematiska referensvalet från att dra en fysisk ledning. Jämför potentialskillnaden före och efter en gemensam förskjutning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6588,7 +6588,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Varje steg får ett motiverat tecken",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Källans exempel 12 V-batteri, 2 Ω och 4 Ω i serie. R_tot=6 Ω; I=12/6=2 A. V_A=0 V. Från minus till plus över batteriet: V_B=V_A+12=12 V. Genom 2 Ω med strömmen: V_C=V_B−R₁I=12−4=8 V. Genom 4 Ω: V_D=V_C−R₂I=8−8=0 V. Ideal ledning D till A ger inget fall. Kontroll Kirchhoffs spänningslag +12−4−8=0. Om vandringen vänds byts tecknen. Markör är avläsningspunkt, inte elektron.",
+      "body": "Källans exempel 12 V-batteri, 2 Ω och 4 Ω i serie. R_tot=6 Ω; I=12/6=2 A. V_A=0 V. Från minus till plus över batteriet: V_B=V_A+12=12 V. Genom 2 Ω med strömmen: V_C=V_B−R₁I=12−4=8 V. Genom 4 Ω: V_D=V_C−R₂I=8−8=0 V. Ideal ledning D till A ger inget fall. Kontroll Kirchhoffs spänningslag +12−4−8=0. Om vandringen vänds byts tecknen. Markör är avläsningspunkt, inte elektron. Sätt ut referenspunkten och vandringsriktningen innan varje potential beräknas. Motivera tecknet över batteriet och varje resistor. Kontrollera att återkomsten ger samma potential; vid omvänd vandring byts varje förändrings tecken.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6609,7 +6609,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Två batterier: låt polariteten styra",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Källans frivilliga idealmodell: källor 10 V och 6 V, total R=2 Ω. Motverkande polaritet ger +10−6−2I=0, I=(10−6)/2=2 A. Om 6 V-källan vänds ger I=(10+6)/2=8 A. Tecken följer vald vandringsriktning. Detta är en ideal beräkningsmodell, inte instruktion för praktisk batterikoppling.",
+      "body": "Källans frivilliga idealmodell: källor 10 V och 6 V, total R=2 Ω. Motverkande polaritet ger +10−6−2I=0, I=(10−6)/2=2 A. Om 6 V-källan vänds ger I=(10+6)/2=8 A. Tecken följer vald vandringsriktning. Detta är en ideal beräkningsmodell, inte instruktion för praktisk batterikoppling. I det motverkande idealfallet går strömmen in i 6 V-källans pluspol, vilket motsvarar laddning i modellen. Det är inte en instruktion att ladda verkliga batterier.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6629,7 +6629,7 @@
       "blob": "5a0fa33c7a976f0000dc9741f1b83a52d40615df",
       "location": "Fördjupning: två grenar matar samma resistor",
       "url": "fy1/kapitel-8/potential/",
-      "body": "Övre nod V, undre 0 V. I₁=(10−V)/2 Ω, I₂=(8−V)/4 Ω, I=V/4 Ω. I₁+I₂=I. Multiplicera ekvationen med 4 Ω: 2(10−V)+(8−V)=V, 28−3V=V, 28=4V, V=7 V. I₁=1,5 A, I₂=0,25 A, I=1,75 A. Kontrollera summan. Negativ grenström betyder motsatt vald riktning. Frivilligt stöd enligt källan.",
+      "body": "Övre nod V, undre 0 V. I₁=(10−V)/2 Ω, I₂=(8−V)/4 Ω, I=V/4 Ω. I₁+I₂=I. Multiplicera ekvationen med 4 Ω: 2(10−V)+(8−V)=V, 28−3V=V, 28=4V, V=7 V. I₁=1,5 A, I₂=0,25 A, I=1,75 A. Kontrollera summan. Negativ grenström betyder motsatt vald riktning. Frivilligt stöd enligt källan. Rita de valda grenströmmarna innan Ohms lag används. Alla tre uttrycken gäller samma nodpotential V. Kontrollera 1,5 A + 0,25 A = 1,75 A. Förklara ett eventuellt negativt tecken som motsatt vald pil.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
