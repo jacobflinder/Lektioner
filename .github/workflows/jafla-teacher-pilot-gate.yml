@@ -108,3 +108,5 @@ jobs:
           python -B .jafla-fixture-generator/.github/qa/jafla-generate-image-fixtures.py .jafla-fixture-bank/jafla/pedagogik/larartestbank.json "$RUNNER_TEMP/jafla-image-fixtures" --font "$FONT" --symbols "$FONT"
       - name: Exercise all 15 synthetic images through local HTTP mock
         run: node .github/jafla-server/test-local-image-benchmark.mjs "$RUNNER_TEMP/jafla-image-fixtures" .jafla-fixture-bank/jafla/pedagogik/larartestbank.json
+      - name: Preflight all 100 teacher cases and verify blocked source state
+        run: node .github/jafla-server/test-local-teacher-benchmark.mjs .jafla-fixture-bank/jafla/pedagogik/larartestbank.json "$RUNNER_TEMP/jafla-image-fixtures" "$(git rev-parse HEAD)"
