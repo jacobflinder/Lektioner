@@ -15381,7 +15381,7 @@
       "blob": "53d658b231931ae43c639c5add9b91f862e56e51",
       "location": "A ändrar kurvans höjd",
       "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
-      "body": "Amplituden i A sin x eller A cos x är |A|. Negativt A speglar grafen i x-axeln.",
+      "body": "Amplituden i A sin x eller A cos x är |A|. Negativt A speglar grafen i x-axeln. Cirkelpunkten P=(cos x;sin x) följs när x i grader blir grafens vågräta koordinat. Sinusgrafen använder punktens lodräta koordinat och cosinusgrafen den vågräta. Pröva 0°,90°,180°,270°,360° i båda figurerna: sinusvärden 0,1,0,−1,0; cosinusvärden 1,0,−1,0,1. Amplituden är avståndet från mittlinjen till toppen, dvs. halva skillnaden mellan största och minsta värde. I källans jämförelse y=2sin x och y=−2sin x: (2−(−2))/2=2. Negativt A ändrar inte amplituden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15404,7 +15404,7 @@
       "blob": "53d658b231931ae43c639c5add9b91f862e56e51",
       "location": "k ändrar perioden",
       "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
-      "body": "För k>0 och A≠0 är perioden P=360°/k. k=1,5 ger P=240°.",
+      "body": "För k>0 och A≠0 är perioden P=360°/k. k=1,5 ger P=240°. Period är minsta positiva förflyttning i x-led som får hela grafen att sammanfalla med sig själv. Källans två sinusmaximum vid 90° och 450° ger P=450°−90°=360°. Ett enskilt funktionsvärde kan återkomma tidigare utan att grafen upprepas. Argumentet ska öka med 360°, alltså kP=360° ⇒ P=360°/k. För y=cos(1,5x): 1,5P=360° ⇒ P=240°. Låt eleven förutsäga förändringarna i reglagen: jämför A=3 med A=0,5 vid samma k, sedan k=2 med k=0,5 vid samma A. Större k ger kortare period, medan ändring av A endast påverkar höjden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15428,7 +15428,7 @@
       "blob": "53d658b231931ae43c639c5add9b91f862e56e51",
       "location": "Bestäm funktionsuttrycket från grafen",
       "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
-      "body": "För y=A cos(kx): avläs y(0)=−2 eftersom cos0=1. Perioden 240° ger k=360/240=1,5. y=−2cos(1,5x).",
+      "body": "För y=A cos(kx): avläs y(0)=−2 eftersom cos0=1. Perioden 240° ger k=360/240=1,5. y=−2cos(1,5x). Källans kurva är av typen y=A cos kx. Läs av minsta värdet −2 vid x=0, eftersom cos0°=1 blir A=−2. Avstånd mellan två intilliggande dalar är 240°. k=360°/240°=1,5. Sätt in båda parametrarna och kontrollera mot grafen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15454,14 +15454,9 @@
       "blob": "53d658b231931ae43c639c5add9b91f862e56e51",
       "location": "Din tur · skissa fem punkter",
       "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
-      "body": "y=1,5sin(0,75x). P=480°, kvartsperiod 120°. Punkterna (0,0), (120,1,5), (240,0), (360,−1,5), (480,0), med vinklar i grader.",
+      "body": "Metodstöd utan facit till Din tur: för y=A sin(kx), k>0 och A≠0, bestäm amplituden |A| och perioden P=360°/k. Dela perioden i fyra lika delar. Utgå från x=0 och markera funktionsvärden 0,A,0,−A,0 vid x=0,P/4,P/2,3P/4,P. Rita en mjuk sinuskurva. Kontrollera skissen mot period, mittlinje y=0 och amplitud. Vinklar anges i grader.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "workedMath": [
-        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>1,5</mn><mi mathvariant=\"normal\">sin</mi><mo>&#x2061;</mo><mspace width=\"0.12em\"/><mo>(</mo><mn>0,75</mn><mi>x</mi><mo>)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mrow><mn>360°</mn></mrow></mrow><mrow><mrow><mn>0,75</mn></mrow></mrow></mfrac><mo>=</mo><mn>480°</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mfrac><mrow><mrow><mi>P</mi></mrow></mrow><mrow><mrow><mn>4</mn></mrow></mrow></mfrac><mo>=</mo><mn>120°</mn></mrow></math>"
-      ]
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
       "id": "ma4-trig-sinus-och-cosinusfunktioner-book",
@@ -15478,7 +15473,7 @@
       "blob": "53d658b231931ae43c639c5add9b91f862e56e51",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
-      "body": "S. 38–43, aktivitet s. 38. Nivå 1: 1303–1310; nivå 2: 1311–1313; nivå 3: 1314–1316.",
+      "body": "S. 38–43, aktivitet s. 38. Nivå 1: 1303–1310; nivå 2: 1311–1313; nivå 3: 1314–1316. Gör aktiviteten på s. 38 med grafverktyget. Titta vid behov på exemplen 1301–1302. Välj två hela nivåer med alla uppgifter och deluppgifter. Metodstöd: P=360°/k, amplitud |A|; markera en punkt varje fjärdedels period vid skiss. Inga bokfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15497,7 +15492,7 @@
       "blob": "d4a35ff61d66e8d04c979b38f7f9442f0cb644ba",
       "location": "Bryt ut k innan du läser av förskjutningen",
       "url": "ma4/kapitel-1/forskjutna-kurvor/",
-      "body": "y=A sin(k(x+v))+B eller cosinusvarianten: amplitud |A|, period 360°/k för k>0, mittlinje y=B och sidoförskjutning −v. 2sin(3x−60°)+1=2sin(3(x−20°))+1, period 120°, 20° åt höger och 1 upp.",
+      "body": "y=A sin(k(x+v))+B eller cosinusvarianten: amplitud |A|, period 360°/k för k>0, mittlinje y=B och sidoförskjutning −v. 2sin(3x−60°)+1=2sin(3(x−20°))+1, period 120°, 20° åt höger och 1 upp. Mittlinje y=B: vid funktionsvärde noll för sinus eller cosinus återstår B. Max=B+|A|, min=B−|A|. Källans exempel y=cos x−2: max=1−2=−1, min=−1−2=−3. B ändrar varken amplitud eller period. För y=sin(x+60°) ligger motsvarande uppåtgående mittlinjepassage där argumentet är noll: x+60°=0° ⇒ x=−60°. Positivt v flyttar åt vänster; negativt v åt höger. Vid 2sin(3x−60°)+1: bryt först ut 3, 3x−60°=3(x−20°). Skissa grundkurvan med amplitud 2, period 120°, flytta sedan 20° åt höger och en enhet upp. Reglage: förutsäg B från 0 till 2, jämför sedan v=30° och −30° och följ mittlinjepassagen. GeoGebra kallar höjdförskjutningen d i stället för B.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15523,7 +15518,7 @@
       "blob": "d4a35ff61d66e8d04c979b38f7f9442f0cb644ba",
       "location": "Bestäm uttrycket från grafen",
       "url": "ma4/kapitel-1/forskjutna-kurvor/",
-      "body": "Max 3 och min −1 ger B=1 och A=2. P=240° ⇒ k=1,5. Uppåtgående passage av mittlinjen vid x=30° ger v=−30°. y=2sin(1,5(x−30°))+1.",
+      "body": "Max 3 och min −1 ger B=1 och A=2. P=240° ⇒ k=1,5. Uppåtgående passage av mittlinjen vid x=30° ger v=−30°. y=2sin(1,5(x−30°))+1. Källans uttryck förutsätter positivt A: B=(3+(−1))/2=1; A=(3−(−1))/2=2. Period 240° ger k=360°/240°=1,5. Den uppåtgående mittlinjepassagen vid x=30° motsvarar k(x+v)=0, alltså v=−30°. Kontrollera mittlinje, topp, dal och period mot grafen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15551,7 +15546,7 @@
       "blob": "d4a35ff61d66e8d04c979b38f7f9442f0cb644ba",
       "location": "Beskriv samma kurva med sinus och cosinus",
       "url": "ma4/kapitel-1/forskjutna-kurvor/",
-      "body": "sin(z+90°)=cos z. Därför är 2sin(x+30°)+1=2cos(x−60°)+1.",
+      "body": "sin(z+90°)=cos z. Därför är 2sin(x+30°)+1=2cos(x−60°)+1. Fullständig omskrivning: 2sin(x+30°)+1=2sin((x−60°)+90°)+1=2cos(x−60°)+1. Jämför toppens x-värde för båda uttrycken.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15576,7 +15571,7 @@
       "blob": "d4a35ff61d66e8d04c979b38f7f9442f0cb644ba",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/forskjutna-kurvor/",
-      "body": "S. 47–50. Nivå 1: 1334–1340; nivå 2: 1341–1351; nivå 3: 1352–1354.",
+      "body": "S. 47–50. Nivå 1: 1334–1340; nivå 2: 1341–1351; nivå 3: 1352–1354. Läs vid behov exemplen 1331–1333. Välj två hela nivåer med alla uppgifter och deluppgifter. För en skiss: faktorisera argumentet, bestäm P, mittlinje och amplitud; börja vid en känd topp för cosinuskurvan och sätt ut följande punkter med P/4 mellan dem. Inga självständiga facit eller Socrative-frågor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15593,7 +15588,7 @@
       "blob": "4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83",
       "location": "Tangensgrenen närmar sig en asymptot",
       "url": "ma4/kapitel-1/tangensfunktioner/",
-      "body": "tan x=sin x/cos x. Vid x=90°+180°n är cos x=0 och grafen har lodräta asymptoter. Nära 90° går tangens mot +∞ från vänster och −∞ från höger.",
+      "body": "tan x=sin x/cos x. Vid x=90°+180°n är cos x=0 och grafen har lodräta asymptoter. Nära 90° går tangens mot +∞ från vänster och −∞ från höger. Tangens är lutningen för linjen genom origo och cirkelpunkten: tan x=sin x/cos x. Vid 90° är sin90°=1 och cos90°=0, så kvoten är odefinierad. Källans exempel tan85°≈11,4 och tan89°≈57,3: liten positiv nämnare ger stort positivt värde. Strax över 90° är nämnaren liten och negativ, så tangens är stor och negativ. Grenarna fortsätter utanför ritfönstret; den lodräta asymptoten är x=90°+n·180°, n∈ℤ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15618,7 +15613,7 @@
       "blob": "4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83",
       "location": "Skilj branthet från period",
       "url": "ma4/kapitel-1/tangensfunktioner/",
-      "body": "En positiv faktor framför tangens ändrar brantheten. tan(kx), k>0, har perioden P=180°/k.",
+      "body": "En positiv faktor framför tangens ändrar brantheten. tan(kx), k>0, har perioden P=180°/k. Halvvarvet byter tecken på båda koordinaterna: tan(x+180°)=−sin x/(−cos x)=sin x/cos x=tan x där kvoten är definierad. För y=2tan x dubbleras y-värdena, men P=180°. För y=tan2x blir P=180°/2=90°. Skilj branthet från period; en ändring av vinkelfaktorn ger också ändrad branthet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15641,7 +15636,7 @@
       "blob": "4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83",
       "location": "Flytta grafen och asymptoterna",
       "url": "ma4/kapitel-1/tangensfunktioner/",
-      "body": "För tan(k(x+v))+B flyttas grafen −v i sidled. B ändrar höjdläget men inte asymptoternas x-koordinater.",
+      "body": "För tan(k(x+v))+B flyttas grafen −v i sidled. B ändrar höjdläget men inte asymptoternas x-koordinater. I källans modell y=tan(k(x+v))+B fås asymptoter när k(x+v)=90°+n·180°, alltså x=(90°+n·180°)/k−v. Med k=1 och v=30° flyttas den tidigare asymptoten vid 90° till 60°. Ändring av B flyttar bara grafen vertikalt. Förutsäg innan reglagen ändras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15661,7 +15656,7 @@
       "blob": "4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83",
       "location": "Lös för argumentet och sedan för x",
       "url": "ma4/kapitel-1/tangensfunktioner/",
-      "body": "tan2x=−0,8 ⇒ 2x=arctan(−0,8)+180°n ⇒ x≈−19,3°+90°n. På 0°≤x≤360° fås cirka 70,7°,160,7°,250,7°,340,7°.",
+      "body": "tan2x=−0,8 ⇒ 2x=arctan(−0,8)+180°n ⇒ x≈−19,3°+90°n. På 0°≤x≤360° fås cirka 70,7°,160,7°,250,7°,340,7°. Först hela argumentet: 2x=arctan(−0,8)+n·180°. Dela båda termerna: x=arctan(−0,8)/2+n·90°≈−19,3°+n·90°. Välj heltalen n=1,2,3,4 för intervallet 0°≤x≤360°. Kontrollera alla lösningar mot grafen och närmaste heltal utanför intervallet. Avrunda sist.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15685,7 +15680,7 @@
       "blob": "4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/tangensfunktioner/",
-      "body": "S. 54–56. Nivå 1: 1370–1378; nivå 2: 1379–1382; nivå 3: 1383–1384.",
+      "body": "S. 54–56. Nivå 1: 1370–1378; nivå 2: 1379–1382; nivå 3: 1383–1384. Läs vid behov exempel 1369. Välj två hela nivåer med alla uppgifter och deluppgifter. Jämför algebraiska lösningar med skärningspunkterna i grafen och behåll villkoret att cosinusnämnaren inte är noll. Inga Socrative-frågor eller självständiga facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -35132,6 +35127,38 @@
               "ma4-trig-sinus-och-cosinusfunktioner-book"
             ],
             "status": "method-support"
+          },
+          {
+            "slide": 1,
+            "title": "Sinus- och cosinusfunktioner",
+            "cardIds": [
+              "ma4-trig-sinus-och-cosinusfunktioner-amplitud"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "Följ en vinkel från cirkel till graf",
+            "cardIds": [
+              "ma4-trig-sinus-och-cosinusfunktioner-amplitud"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 3,
+            "title": "Läs av en hel period",
+            "cardIds": [
+              "ma4-trig-sinus-och-cosinusfunktioner-period"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 6,
+            "title": "Undersök hur A och k ändrar kurvan",
+            "cardIds": [
+              "ma4-trig-sinus-och-cosinusfunktioner-period"
+            ],
+            "status": "method-support"
           }
         ]
       },
@@ -35164,6 +35191,30 @@
             "title": "Arbeta i boken",
             "cardIds": [
               "ma4-trig-forskjutna-kurvor-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "B flyttar hela kurvan i y-led",
+            "cardIds": [
+              "ma4-trig-forskjutna-kurvor-faktor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 3,
+            "title": "v flyttar kurvan i x-led",
+            "cardIds": [
+              "ma4-trig-forskjutna-kurvor-faktor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 5,
+            "title": "Undersök de fyra parametrarna",
+            "cardIds": [
+              "ma4-trig-forskjutna-kurvor-faktor"
             ],
             "status": "method-support"
           }
@@ -35205,6 +35256,22 @@
             "title": "Arbeta i boken",
             "cardIds": [
               "ma4-trig-tangensfunktioner-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 1,
+            "title": "Tangensfunktioner",
+            "cardIds": [
+              "ma4-trig-tangensfunktioner-asymptot"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "Läs av tangensens period",
+            "cardIds": [
+              "ma4-trig-tangensfunktioner-period"
             ],
             "status": "method-support"
           }
