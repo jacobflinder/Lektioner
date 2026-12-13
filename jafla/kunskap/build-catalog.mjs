@@ -80,3 +80,5 @@ if(knowledge.integralBackfill){
  }
  console.log("PASS integral backfill source formulas and slide map");
 }
+
+if(knowledge.fy1Chapter3Backfill){for(const l of knowledge.fy1Chapter3Backfill.lessons){const raw=fs.readFileSync(l.path,"utf8");for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing motion source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped motion card "+id);}}console.log("PASS motion source locations");}
