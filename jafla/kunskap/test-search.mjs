@@ -97,3 +97,17 @@ for(const [q,id] of [["härledning av vätsketryck","fy1-thermal-hydrostatic"],[
 near(80*400/2,16000);near(7856/9.82,800);near(84/(.5*.04),4200);near((100970-100951)/(9.82*.91),2.126183388912513);
 assert.equal((2090/498).toFixed(2),"4.20");assert.equal((313.15/293.15).toFixed(2),"1.07");
 console.log("PASS pressure and heat: all nine lessons, source maps, retrieval, exclusions and independent calculations");
+
+
+for(const [ch,count] of [[8,6],[9,9]]){
+ const b=k["fy1Chapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of [...b.lessons,...(b.supplements||[])])for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["coulombs lag med Jacobs teckenkonvention","fy1-electric-coulomb-law"],["potentialvandring i en hel slinga","fy1-electric-potential-walk"],["batteriets inre resistans och polspänning","fy1-electric-internal-resistance"],["deuterium massdefekt med full SI-kedja","fy1-nuclear-deuterium"],["lös ut tiden ur aktivitetsformeln","fy1-nuclear-decay-time"],["UV vattenrening skilj elenergi från bestrålning","fy1-nuclear-uv-method"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(1.007276+1.008665-(2.014102-.00054858),.00238758);assert.equal((.00238758*931.49).toFixed(2),"2.22");
+near(2400*.5**(18/6),300);near(10000*.5**2,2500);
+assert.ok(cat.lessons.filter(l=>l.course==="Fy1").every(l=>k.cards.some(c=>c.course==="Fy1"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+console.log("PASS chapter 8–9 source maps and full registered Fy1 lesson coverage");
