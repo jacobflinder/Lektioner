@@ -72,6 +72,33 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: Verifiera om originalets 790 nm avser våglängden i material eller vakuum och om idealiseringen ska behållas. Jafla anger endast modellen och villkoret; ingen faktisk konstruktionsdimension.
 - Rättelse och verifiering: återstår; inga elevlektioner ändrade.
 
+### MA3C-003-001 – Växande och avtagande: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Arbeta vidare och visa ditt tänkande.
+- Källfil: `mato1c/kapitel-3/vaxande-och-avtagande/index.html` (blob `804ea726ad7af15054854d25dde8c06a1f302e88`).
+- Belägg och konsekvens: Nivå 1 listar 3103, 3105, 3106; 3111 extra. Sammanfattningen säger urval på minst två nivåer. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
+### MA3C-003-002 – Extrempunkter och terrasspunkter: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Öva, förklara och kontrollera.
+- Källfil: `mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html` (blob `300c4fc10848d6796d476b94400fcf79440879d9`).
+- Belägg och konsekvens: Spåren listar vissa uppgifter, medan 3116 och 3121 anges som extra träning. Det framgår inte att samtliga uppgifter på två hela nivåer ingår. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
+### MA3C-003-003 – Andraderivatan: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Arbeta vidare i boken.
+- Källfil: `mato1c/kapitel-3/andraderivatan/index.html` (blob `30a7f53f84121288701d4726080d3ba5e89a4b32`).
+- Belägg och konsekvens: Spåren anger delurval; 3128–3129 ligger separat som mer träning. Fullständig nivåindelning framgår inte. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
