@@ -6614,6 +6614,1136 @@
       "body": "Gör alla 861–870 på s. 313–314. Stöd s. 309–312 inklusive gröna rutor. Gör klart resten hemma. Socrative enligt lektionen; inga frågor, koder eller individuella svar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-quarks",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Tre valenskvarkar och laddning",
+      "keywords": [
+        "valenskvarkar",
+        "laddning"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Tre kvarkar ger laddningen",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "u har laddning +2e/3; d −e/3. Proton uud: (+2/3+2/3−1/3)e=+e. Neutron udd: (+2/3−1/3−1/3)e=0. Elektron är en lepton, inte en kvark. Valenskvarkmodellen är inte fullständig beskrivning av nukleonens massa.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-matter",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Materiepartiklar och antipartiklar",
+      "keywords": [
+        "materiepartiklar",
+        "antipartiklar"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Materiepartiklar – och antimateria",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "Sex kvarkar och sex leptoner i tre familjer. Hadroner är sammansatta: baryoner har tre valenskvarkar, mesoner kvark och antikvark. Proton är baryon. Elektron och positron har motsatt laddning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-forces",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Växelverkningar och förmedlare",
+      "keywords": [
+        "växelverkningar",
+        "förmedlare"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Vad håller ihop partiklarna?",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "Elektromagnetisk: foton. Stark: gluoner, håller ihop kvarkar. Svag: W⁺, W⁻ och Z⁰, bl.a. betasönderfall. Gravitonen är hypotetisk; gravitation ingår inte i standardmodellen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-higgs",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Higgs, vilomassa och annihilation",
+      "keywords": [
+        "higgs",
+        "vilomassa",
+        "annihilation"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Massa, energi, Higgs och antimateria",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "Higgsfältets växelverkan med vissa elementarpartiklar förklarar vilomassa. Protonens massa kommer huvudsakligen från energin i den starka växelverkan. Partikel och antipartikel kan annihilera till t.ex. fotoner. E=mc²; frigjord energi=(m_före−m_efter)c².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-mass-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Energi från masskillnad i u",
+      "keywords": [
+        "energi",
+        "från",
+        "masskillnad"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Två energiberäkningar",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "1 u·c²≈931,49 MeV. Räkna först masskillnad, multiplicera sedan med omvandlingsfaktorn. Eget exempel 0,0240 u·931,49 MeV/u≈22,4 MeV. Vid annihilation av två partiklar med vardera 1,20 MeV viloenergi blir summan 2,40 MeV om hela viloenergin omvandlas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-standard-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: standardmodellen",
+      "keywords": [
+        "bokarbete",
+        "standardmodellen"
+      ],
+      "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+      "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+      "location": "Grupparbete: alla gör samma uppgifter (1/2)",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "body": "Alla 901–914 på s. 332; teoristöd s. 325–331. Alla grupper gör samma uppgifter i ordning. Eget svar; resterande hemma.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-wave-photon",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Våg- och fotonbeskrivning",
+      "keywords": [
+        "våg-",
+        "fotonbeskrivning"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "Ljus kan beskrivas som våg och foton",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "Ljus beskrivs som elektromagnetisk våg och fotoner. Foton saknar vilomassa. Spektrum från radio via mikro, IR, synligt, UV och röntgen till gamma: våglängden minskar, frekvens och fotonenergi ökar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-frequency",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Sambandet mellan frekvens och våglängd",
+      "keywords": [
+        "sambandet",
+        "mellan",
+        "frekvens",
+        "våglängd"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "Frekvens och våglängd hör ihop",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "I vakuum c=fλ, c≈3,00·10⁸ m/s. Lös ut f=c/λ. Vid halverad våglängd fördubblas frekvensen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-photon-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fotonenergi med Plancks konstant",
+      "keywords": [
+        "fotonenergi",
+        "plancks",
+        "konstant"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "Varje foton bär energi",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "E=hf=hc/λ; h≈6,626·10⁻³⁴ Js. Kortare våglängd ger större energi per foton.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-ev",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Joule och elektronvolt",
+      "keywords": [
+        "joule",
+        "elektronvolt"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "Joule och elektronvolt",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "1 eV=1,602·10⁻¹⁹ J. Multiplicera eV-värdet med faktorn för joule; dividera joulevärdet med faktorn för eV. Vid fotonberäkning: omvandla λ till m, beräkna f=c/λ, E=hf i J, omvandla till eV. Visa enheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-ionizing",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Joniserande strålning och UV",
+      "keywords": [
+        "joniserande",
+        "strålning"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "När blir strålning joniserande?",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "Jonisation avlägsnar elektron från atom eller molekyl. Röntgen och gamma är joniserande; UV omfattar både joniserande och icke-joniserande områden. Även icke-joniserande strålning kan ge skador.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-em-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: elektromagnetisk strålning",
+      "keywords": [
+        "bokarbete",
+        "elektromagnetisk",
+        "strålning"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+      "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+      "location": "Arbeta med uppgifter från boken",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "Alla 915–923 på s. 335. Teori s. 333–335. Gör återstående uppgifter hemma.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-nuclide",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Nuklidnotation och antal partiklar",
+      "keywords": [
+        "nuklidnotation",
+        "antal",
+        "partiklar"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Vad säger beteckningen för en nuklid?",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Skriv A uppe till vänster och Z nere till vänster om ämnessymbolen. Z=protonantal, A=protoner+neutroner, N=A−Z. Neutral atom har Z elektroner. Isotoper av samma grundämne har samma Z men olika N och A.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-nucleus",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Varför kärnan kan hållas samman",
+      "keywords": [
+        "varför",
+        "kärnan",
+        "hållas",
+        "samman"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Varför hålls atomkärnan ihop?",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Stark kärnkraft binder nukleoner på mycket korta avstånd. Protonerna repellerar elektriskt; neutroner bidrar till bindningen utan extra elektrisk repulsion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-isotope-tracing",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Isotoper i näringskedjor",
+      "keywords": [
+        "isotoper",
+        "näringskedjor"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Isotoper kan avslöja näringskedjor",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Isotopsammansättning kan användas som spårämne. Andelen kväve-15 kan ofta öka uppåt i näringskedjan. Tolka isotopförhållanden i sitt sammanhang.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-levels",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kärnans energinivåer och gammaövergång",
+      "keywords": [
+        "kärnans",
+        "energinivåer",
+        "gammaövergång"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Så läser vi kärnans energinivåer",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Grundtillståndets energi sätts till 0; högre nivåer är exciterade. Vid övergång till lägre nivå avges gammafoton med Eγ=ΔW=W_före−W_efter. A och Z ändras inte. Ett metastabilt tillstånd kan vara långlivat, t.ex. Tc-99m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gamma-calc",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Räkneordning: energiskillnad till våglängd",
+      "keywords": [
+        "räkneordning",
+        "energiskillnad",
+        "till",
+        "våglängd"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Räkna: energiskillnad och våglängd",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Eget exempel: 150→50 keV ger ΔW=100 keV=1,00·10⁵ eV=1,602·10⁻¹⁴ J. Eγ=hf=hc/λ. Lös ut λ=hc/Eγ. hc≈1,99·10⁻²⁵ Jm, λ≈1,24·10⁻¹¹ m=12,4 pm. Gammaspektrum visar fotonenergi på x-axeln och registrerade händelser på y-axeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-isotope-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: isotoper och nuklider",
+      "keywords": [
+        "bokarbete",
+        "isotoper",
+        "nuklider"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+      "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+      "location": "Arbeta med uppgifter från boken",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Alla 924–929 på s. 339. Teoristöd s. 336–338.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-stability",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kärnstabilitet och sönderfall",
+      "keywords": [
+        "kärnstabilitet",
+        "sönderfall"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Varför är vissa kärnor instabila?",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Moderkärna kan sönderfalla till dotterkärna, partiklar och frigjord energi. Nuklidkartan visar proton- och neutronantal. Neutroner kan bidra till bindning utan att öka elektrisk repulsion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-alpha",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Alfasönderfall: balansera A och Z",
+      "keywords": [
+        "alfasönderfall",
+        "balansera"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Alfasönderfall: kärnan blir mindre",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Alfapartikel är helium-4-kärna med två protoner och två neutroner, inga elektroner. Dotterkärnans A=A_före−4 och Z=Z_före−2. Kontrollera summan av masstal och laddning på båda sidor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-beta",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Beta-minus och beta-plus",
+      "keywords": [
+        "beta-minus",
+        "beta-plus"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Beta: en neutron eller proton byter identitet",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "β⁻: neutron→proton+elektron+elektronantineutrino. A oförändrat, Z ökar med 1. β⁺: proton→neutron+positron+elektronneutrino. A oförändrat, Z minskar med 1. Betaelektronen kommer inte från elektronskalet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-capture",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Gamma och elektroninfångning",
+      "keywords": [
+        "gamma",
+        "elektroninfångning"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Gamma och elektroninfångning",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Gammaövergång förändrar kärnans energi utan ändring i A eller Z. Vid elektroninfångning fångas en elektron in och proton omvandlas till neutron med neutrino; A oförändrat och Z minskar med 1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-balance",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Balansera en kärnreaktion",
+      "keywords": [
+        "balansera",
+        "kärnreaktion"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Lös reaktionsformler med två kontroller",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Skriv nuklider med A och Z, fyll i okänd partikel med masstals- och laddningsbalans, identifiera ämnet från Z och kontrollera båda summorna. Vid flera sönderfall: bestäm först antal alfa från ändring i A; beräkna sedan återstående ändring i Z och antal β⁻.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-mass-defect",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Massdefekt och bindningsenergi",
+      "keywords": [
+        "massdefekt",
+        "bindningsenergi"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Vad menas med massdefekt?",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Δm=m_före−m_efter. Vid bildning av bunden kärna är massan lägre än summan av fria nukleonmassor. E=Δmc² frigörs; motsvarande energi måste tillföras för separation. Bindningsenergi per nukleon=E_bind/A.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-deuterium",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Deuterium: massdefekt med full SI-kedja",
+      "keywords": [
+        "deuterium",
+        "massdefekt",
+        "full",
+        "si-kedja"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Räkna hela vägen: deuterium",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Jacobs huvudmetod: fria protonens och neutronens massor (1,007276+1,008665) u=2,015941 u. Kärnmassa från neutral deuteriumatom minus elektron: (2,014102−0,00054858) u=2,01355342 u. Δm=0,00238758 u. Omvandla med 1 u=1,66054·10⁻²⁷ kg, sätt in E=Δmc², omvandla J till eV genom division med 1,60218·10⁻¹⁹ J/eV och sedan MeV: cirka 2,22 MeV. Först därefter 931,49 MeV/u som kontroll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-atomic-mass",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Neutrala atommassor vid sönderfallsenergi",
+      "keywords": [
+        "neutrala",
+        "atommassor",
+        "sönderfallsenergi"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "När tabellen anger atommassa",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Bokför elektronerna före och efter. Vid β⁻ och elektroninfångning används skillnaden mellan neutrala moder- och dotteratommassor. Vid β⁺ dras dessutom två elektronmassor från skillnaden, Δm=m_moderatom−m_dotteratom−2m_e.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-reaction-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: kärnreaktioner",
+      "keywords": [
+        "bokarbete",
+        "kärnreaktioner"
+      ],
+      "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+      "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+      "location": "Bokarbete: uppgifter 930–939",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "body": "Alla 930–939 på s. 349. Teori s. 340–348. Kontrollera A, Z och beräkningsenheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-dice",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Tärningar, slump och halveringstid",
+      "keywords": [
+        "tärningar",
+        "slump",
+        "halveringstid"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Låt 20 tärningar vara 20 atomkärnor",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "20 tärningar motsvarar moderkärnor. Ta bort 2, 4, 6 vid varje kast. Varje kvarvarande tärning har samma sannolikhet 1/2 att försvinna vid nästa kast. Förväntad halvering betyder inte exakt halvering av litet stickprov. PhET och kurvor visar samma statistiska princip.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-half-life",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Antal moderkärnor och halveringsformeln",
+      "keywords": [
+        "antal",
+        "moderkärnor",
+        "halveringsformeln"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Ett samband från halvering till halvering",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "T½ är tiden för hälften av ett stort antal moderkärnor att sönderfalla. N=N₀(1/2)^(t/T½). Först antal halveringstider t/T½, sedan potens. Aktiviteten halveras på samma tid. Eget exempel 2400·(1/2)^(18/6)=300.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-activity",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Aktivitet och enheten becquerel",
+      "keywords": [
+        "aktivitet",
+        "enheten",
+        "becquerel"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Aktivitet: hur många sönderfall per sekund?",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "A är antal sönderfall per sekund. 1 Bq=1 s⁻¹ (ett sönderfall per sekund i medeltal). Skilj kvarvarande antal moderkärnor N från aktivitet A och totalt antal sönderfall N₀−N(t).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-decay-constant",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Sönderfallskonstant och exponentialform",
+      "keywords": [
+        "sönderfallskonstant",
+        "exponentialform"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Sönderfallskonstanten och talet e",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "λ=ln 2/T½. N=N₀e^(−λt). Större T½ ger mindre λ. Samma tidsenhet i λ och t. För Bq krävs λ i s⁻¹. Efter logaritmer kan man motivera (1/2)^(t/T½)=e^(−ln 2·t/T½).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-activity-calc",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Från sönderfallskonstant till aktivitet",
+      "keywords": [
+        "från",
+        "sönderfallskonstant",
+        "till",
+        "aktivitet"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Från N till aktivitet: räkna hela vägen",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "Beräkningsordning λ, A₀=λN₀, antal halveringstider, N, A=λN. A=A₀e^(−λt) följer genom insättning av N. Övning N₀=10000, T½=10 s: λ≈0,0693 s⁻¹, A₀≈693 Bq; efter 20 s N=2500, A≈173 Bq. Totalt sönderfall ΔN=N₀−N(t). Massan fås från N gånger massan per kärna.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-decay-time",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Lös ut tiden ur aktivitetsformeln",
+      "keywords": [
+        "tiden",
+        "aktivitetsformeln"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "När söker vi tiden i stället?",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "A=A₀e^(−λt) ⇒ A/A₀=e^(−λt) ⇒ ln(A/A₀)=−λt ⇒ t=−ln(A/A₀)/λ. Bestäm λ i sökt tidsenhet, kontrollera positiv tid och rimlighet genom antal halveringar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-carbon",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kol-14-datering",
+      "keywords": [
+        "kol-14-datering"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Kol-14: varför kan ett fynd dateras?",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "Kol-14 bildas i atmosfären. Levande organismer tar upp kol; vid död upphör upptaget och C-14 sönderfaller vidare. T½≈5730 år. Halveringsmodellen används på återstående andel; verklig datering kalibreras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-potassium",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kalium–argon-datering och förgrening",
+      "keywords": [
+        "kalium",
+        "argon-datering",
+        "förgrening"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Kalium–argon: datera berg",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "I slutet mineral utan ursprungligt argon används K-40 och bildat Ar-40. K-40:s halveringstid är 1,277 miljarder år i lektionen; andelen sönderfall till Ar-40 är 0,109. Bestäm totalt sönderfall från bildat Ar-40/0,109; addera kvarvarande K-40 för startantal och använd halveringslagen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-activity-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: aktivitet och halveringstid",
+      "keywords": [
+        "bokarbete",
+        "aktivitet",
+        "halveringstid"
+      ],
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+      "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+      "location": "Bokarbete: alla 940–950",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "body": "Alla 940–950 på s. 356. Teori s. 350–355. Börja med λ i rätt tidsenhet, välj N eller A, visa mellanled. Socrative enligt källan; inga frågor eller svar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-charged-radiation",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Jonisation och laddade partiklar",
+      "keywords": [
+        "jonisation",
+        "laddade",
+        "partiklar"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Laddade partiklar joniserar",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gamma-interaction",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fotoners växelverkan med materia",
+      "keywords": [
+        "fotoners",
+        "växelverkan",
+        "materia"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Tre sätt som gammafotoner växelverkar",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-neutrons",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Neutroners växelverkan",
+      "keywords": [
+        "neutroners",
+        "växelverkan"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Neutroner och fyra möjliga förlopp",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gm",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "GM-röret: jonisation och mätning",
+      "keywords": [
+        "gm-röret",
+        "jonisation",
+        "mätning"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Varför registrerar GM-röret en puls?",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gm-current",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Ström som laddning per tid",
+      "keywords": [
+        "ström",
+        "laddning"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Varför registrerar GM-röret en puls?",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-attenuation",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Exponentiell dämpning av gamma",
+      "keywords": [
+        "exponentiell",
+        "dämpning",
+        "gamma"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Hur dämpas gamma i en skärm?",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-matter-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: strålning möter materia",
+      "keywords": [
+        "bokarbete",
+        "strålning",
+        "möter",
+        "materia"
+      ],
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "location": "Grupparbete: bokens alla uppgifter",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "body": "Alla 951–961 inklusive 961 a–c, s. 363. Teori s. 357–362.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-biological",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Biologisk verkan och doshastighet",
+      "keywords": [
+        "biologisk",
+        "verkan",
+        "doshastighet"
+      ],
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "location": "Vad händer med cellerna?",
+      "url": "fy1/kapitel-9/straldoser/",
+      "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gray",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Absorberad dos",
+      "keywords": [
+        "absorberad"
+      ],
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "location": "Absorberad dos – energi per kilogram",
+      "url": "fy1/kapitel-9/straldoser/",
+      "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-sievert",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Ekvivalent dos och strålslag",
+      "keywords": [
+        "ekvivalent",
+        "strålslag"
+      ],
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "location": "Ekvivalent dos – vilken sorts strålning?",
+      "url": "fy1/kapitel-9/straldoser/",
+      "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-effective",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Effektiv dos och organvikter",
+      "keywords": [
+        "effektiv",
+        "organvikter"
+      ],
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "location": "Effektiv dos – var i kroppen?",
+      "url": "fy1/kapitel-9/straldoser/",
+      "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-dose-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: stråldoser",
+      "keywords": [
+        "bokarbete",
+        "stråldoser"
+      ],
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "location": "Bokarbete – alla uppgifter",
+      "url": "fy1/kapitel-9/straldoser/",
+      "body": "Alla 962–973 på s. 368–369. Teoristöd s. 364–367. Använd tabellvärden för strålnings- och organvikter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-fission",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fission och kedjereaktion",
+      "keywords": [
+        "fission",
+        "kedjereaktion"
+      ],
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "location": "Fission – en kärna kan klyvas",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-reactor",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kontrollerad fission i kärnkraftverk",
+      "keywords": [
+        "kontrollerad",
+        "fission",
+        "kärnkraftverk"
+      ],
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "location": "Kontrollerad kedjereaktion i ett kärnkraftverk",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-fusion",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fusion och solens energi",
+      "keywords": [
+        "fusion",
+        "solens",
+        "energi"
+      ],
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "location": "Varifrån kommer solens energi?",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-fusion-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Beräkna energi från fusionsreaktion",
+      "keywords": [
+        "beräkna",
+        "energi",
+        "från",
+        "fusionsreaktion"
+      ],
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "location": "Beräkna energin vid fusion",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-fusion-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: fusion och fission",
+      "keywords": [
+        "bokarbete",
+        "fusion",
+        "fission"
+      ],
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "location": "Grupparbete – uppgifter 974–987",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "body": "Alla 974–987 på s. 375. Teoristöd s. 370–374, nuklidbalans vid behov. Individuella hänvisningar enligt publicerad lektion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-xray",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Röntgen och projektionsbild",
+      "keywords": [
+        "röntgen",
+        "projektionsbild"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "Röntgen – från elektroner till en 2D-bild",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-ct",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Datortomografi från många projektioner",
+      "keywords": [
+        "datortomografi",
+        "från",
+        "många",
+        "projektioner"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "CT – många röntgenbilder blir snitt",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-mr",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Magnetresonans och radiovågor",
+      "keywords": [
+        "magnetresonans",
+        "radiovågor"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "MR – magnetfält och radiovågor",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-pet",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "PET och gammafotoner",
+      "keywords": [
+        "gammafotoner"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "PET – positroner och två gammafotoner",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gamma-camera",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Gammakamera och spårämne",
+      "keywords": [
+        "gammakamera",
+        "spårämne"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "Gammakamera – gamma från kroppen",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-therapy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Strålbehandling och dosfördelning",
+      "keywords": [
+        "strålbehandling",
+        "dosfördelning"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "Strålbehandling – vart tar energin vägen?",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-medical-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: medicinska metoder",
+      "keywords": [
+        "bokarbete",
+        "medicinska",
+        "metoder"
+      ],
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "location": "Grupparbete – uppgifter 988–998",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "body": "Alla 988–998 på s. 381. Teoristöd s. 376–380. Jämför princip, vad som registreras, joniserande/icke-joniserande och syfte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-wave-history",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Historiska vägen från våg till foton",
+      "keywords": [
+        "historiska",
+        "vägen",
+        "från",
+        "till",
+        "foton"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+      "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
+      "location": "Varför behövde fysikerna både våg och foton?",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "Newton och Huygens representerar olika tidiga beskrivningar; Youngs interferens stöder vågmodellen, Maxwell beskriver elektromagnetiska vågor. Planck och Einstein introducerar kvantiserad energi respektive fotoner för fotoelektriska effekten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-uv-method",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "UV-vattenrening: skilj elenergi från bestrålning",
+      "keywords": [
+        "uv-vattenrening",
+        "skilj",
+        "elenergi",
+        "från",
+        "bestrålning"
+      ],
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+      "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
+      "location": "Vattenrening: energi, yta och antal fotoner",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "body": "Elenergi E_el=Pt, kostnad=elpris·E_el; kW·h ger kWh. Jämför samma renade vattenvolym. För rund organism S=πr² med r=d/2 i meter; träffad UV-energi E_UV=H·S där H i J/m². Fotonenergi E_foton=hc/λ, antal N=E_UV/E_foton. Blanda inte ihop elenergi och träffad UV-energi.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gamma-fingerprint",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Gammaspektrum som nuklidfingeravtryck",
+      "keywords": [
+        "gammaspektrum",
+        "nuklidfingeravtryck"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/innehallskomplettering.js",
+      "blob": "f4081cb5edaf3495ca5a98f1707d202f8bdac1e4",
+      "location": "bestämda gammaenergier",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Jämför mönster av toppenergier med kända energier för nuklididentifiering, inte enbart den totala registrerade strålningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-nuclear-gamma-derivation",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härledning: gammaenergi och våglängd",
+      "keywords": [
+        "härledning",
+        "gammaenergi",
+        "våglängd"
+      ],
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/lektionsstandard.js",
+      "blob": "7c1489b4465373d4b47c9fb1532d966ab8c368c3",
+      "location": "Visa härledningen: varför blir våglängden kortare när energiskillnaden ökar?",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "body": "Eγ=ΔW=hf. Från c=fλ följer f=c/λ, alltså ΔW=hc/λ och λ=hc/ΔW. När ΔW fördubblas halveras λ. Kärnans rekyl försummas i modellen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -10330,6 +11460,935 @@
           "individuella målkontroller och svar; blandade bok/exit-bilder endast bokhänvisning",
           "Socrative och externa uppgiftsbanker",
           "numrerade bokuppgiftslösningar"
+        ]
+      }
+    ]
+  },
+  "fy1Chapter9Backfill": {
+    "scope": "Metodkort från publicerade huvudkällor och utvalda kompletteringsskript. Ingen fullständig originalgranskning eller lärargodkännande.",
+    "lessons": [
+      {
+        "path": "fy1/kapitel-9/standardmodellen/standardmodellen.js",
+        "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
+        "locations": [
+          {
+            "title": "Vad finns egentligen i en proton?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-quarks"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från atommodellen till en partikelmodell",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-matter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre kvarkar ger laddningen",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-quarks"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Materiepartiklar – och antimateria",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-matter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad håller ihop partiklarna?",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-forces"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Massa, energi, Higgs och antimateria",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-higgs"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två energiberäkningar",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-mass-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Grupparbete: alla gör samma uppgifter (1/2)",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-standard-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Grupparbete: samma uppgifter för alla (2/2)",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-standard-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: förklara och räkna själv",
+            "page": 10,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js",
+        "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
+        "locations": [
+          {
+            "title": "Kan strålning vara både nyttig och skadlig?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-wave-photon"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ljus kan beskrivas som våg och foton",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-wave-photon"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från radiovågor till gammastrålning",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-wave-photon"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Frekvens och våglängd hör ihop",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-frequency"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varje foton bär energi",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-photon-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Joule och elektronvolt",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-ev"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Genomarbetat exempel: 650 nm",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-ev"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När blir strålning joniserande?",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-ionizing"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta med uppgifter från boken",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-em-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: visa vad du kan",
+            "page": 10,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js",
+        "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
+        "locations": [
+          {
+            "title": "Vad förändras när en isotop byts?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-nuclide"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad säger beteckningen för en nuklid?",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-nuclide"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre isotoper av samma grundämne",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-nuclide"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför hålls atomkärnan ihop?",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-nucleus"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Isotoper kan avslöja näringskedjor",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-isotope-tracing"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Så läser vi kärnans energinivåer",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-levels"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Pröva gammaövergångarna",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-levels"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna: energiskillnad och våglängd",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-gamma-calc"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tolka övergångar och gammaspektrum",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-gamma-calc"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbeta med uppgifter från boken",
+            "page": 10,
+            "cardIds": [
+              "fy1-nuclear-isotope-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: visa vad du kan",
+            "page": 11,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/karnreaktioner/karnreaktioner.js",
+        "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
+        "locations": [
+          {
+            "title": "Varför förändras en atomkärna?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-stability"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför är vissa kärnor instabila?",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-stability"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Alfasönderfall: kärnan blir mindre",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-alpha"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beta: en neutron eller proton byter identitet",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-beta"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Gamma och elektroninfångning",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-capture"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fler sätt att förändra en kärna",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-balance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lös reaktionsformler med två kontroller",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-balance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad menas med massdefekt?",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-mass-defect"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna hela vägen: deuterium",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-deuterium"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När tabellen anger atommassa",
+            "page": 10,
+            "cardIds": [
+              "fy1-nuclear-atomic-mass"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bindningsenergi, fission och fusion",
+            "page": 11,
+            "cardIds": [
+              "fy1-nuclear-mass-defect"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från uran-238 till bly-206",
+            "page": 12,
+            "cardIds": [
+              "fy1-nuclear-balance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete: uppgifter 930–939",
+            "page": 13,
+            "cardIds": [
+              "fy1-nuclear-reaction-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: visa vad du kan",
+            "page": 14,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js",
+        "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
+        "locations": [
+          {
+            "title": "Vilken tärning sönderfaller först?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-dice"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Låt 20 tärningar vara 20 atomkärnor",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-dice"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "En kärna eller många? Se det i PhET",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-dice"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Antalet moderkärnor minskar",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-half-life"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Aktivitet: hur många sönderfall per sekund?",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-activity"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ett samband från halvering till halvering",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-half-life"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sönderfallskonstanten och talet e",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-decay-constant"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från N till aktivitet: räkna hela vägen",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-activity-calc"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När söker vi tiden i stället?",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-decay-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kol-14: varför kan ett fynd dateras?",
+            "page": 10,
+            "cardIds": [
+              "fy1-nuclear-carbon"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kalium–argon: datera berg",
+            "page": 11,
+            "cardIds": [
+              "fy1-nuclear-potassium"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative: läs av vad kurvan säger",
+            "page": 12,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          },
+          {
+            "title": "Bokarbete: alla 940–950",
+            "page": 13,
+            "cardIds": [
+              "fy1-nuclear-activity-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: visa vad du kan",
+            "page": 14,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+        "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+        "locations": [
+          {
+            "title": "Varför knastrar GM-röret?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-gm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre mål för lektionen",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-gm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Laddade partiklar joniserar",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-charged-radiation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre sätt som gammafotoner växelverkar",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-gamma-interaction"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Neutroner och fyra möjliga förlopp",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-neutrons"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "GM-rör: verkligt försök + digital modell",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-gm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför registrerar GM-röret en puls?",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-gm"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur dämpas gamma i en skärm?",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-attenuation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Grupparbete: bokens alla uppgifter",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-matter-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut: vilka mål har du arbetat med?",
+            "page": 10,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/straldoser/straldoser.js",
+        "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+        "locations": [
+          {
+            "title": "Var får vi mest strålning?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-biological"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre mål för lektionen",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-biological"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Se filmen – världens mest radioaktiva platser",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-biological"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer med cellerna?",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-biological"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Absorberad dos – energi per kilogram",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-gray"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ekvivalent dos – vilken sorts strålning?",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-sievert"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Effektiv dos – var i kroppen?",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-effective"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Erik och hans syster – räkna med absorberad dos",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-gray"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete – alla uppgifter",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-dose-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut – tre mål och dagens uppgifter",
+            "page": 10,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+        "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+        "locations": [
+          {
+            "title": "Klyvning eller sammanslagning?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-fission"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre mål för lektionen",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-fusion-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fission – en kärna kan klyvas",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-fission"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Digital demo – när växer en kedjereaktion?",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-fission"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kontrollerad kedjereaktion i ett kärnkraftverk",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-reactor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varifrån kommer solens energi?",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-fusion"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Digital demo – kan deuteriumkärnorna mötas?",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-fusion"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna energin vid fusion",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-fusion-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Grupparbete – uppgifter 974–987",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-fusion-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut – tre mål och läxan",
+            "page": 10,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+        "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+        "locations": [
+          {
+            "title": "Hur kan vi se inuti kroppen?",
+            "page": 1,
+            "cardIds": [
+              "fy1-nuclear-xray"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre mål för lektionen",
+            "page": 2,
+            "cardIds": [
+              "fy1-nuclear-medical-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Röntgen – från elektroner till en 2D-bild",
+            "page": 3,
+            "cardIds": [
+              "fy1-nuclear-xray"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "CT – många röntgenbilder blir snitt",
+            "page": 4,
+            "cardIds": [
+              "fy1-nuclear-ct"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "MR – magnetfält och radiovågor",
+            "page": 5,
+            "cardIds": [
+              "fy1-nuclear-mr"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "PET – positroner och två gammafotoner",
+            "page": 6,
+            "cardIds": [
+              "fy1-nuclear-pet"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Gammakamera – gamma från kroppen",
+            "page": 7,
+            "cardIds": [
+              "fy1-nuclear-gamma-camera"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Strålbehandling – vart tar energin vägen?",
+            "page": 8,
+            "cardIds": [
+              "fy1-nuclear-therapy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Interaktiv bilddemo – pröva alla fem metoderna",
+            "page": 9,
+            "cardIds": [
+              "fy1-nuclear-xray"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Grupparbete – uppgifter 988–998",
+            "page": 10,
+            "cardIds": [
+              "fy1-nuclear-medical-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Avslut – tre mål och självkontroll",
+            "page": 11,
+            "cardIds": [],
+            "status": "activity-or-check-excluded"
+          }
+        ],
+        "excluded": [
+          "individuella målkontroller, Socrative, quizfacit och numrerade bokuppgiftslösningar; endast bokhänvisningar",
+          "modellernas interaktivitet länkas till lektionssidan"
+        ]
+      }
+    ],
+    "supplements": [
+      {
+        "path": "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+        "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
+        "locations": [
+          {
+            "title": "Varför behövde fysikerna både våg och foton?",
+            "cardIds": [
+              "fy1-nuclear-wave-history"
+            ],
+            "status": "method-support"
+          }
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/elektromagnetisk-stralning/innehallskomplettering.js",
+        "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
+        "locations": [
+          {
+            "title": "Vattenrening: energi, yta och antal fotoner",
+            "cardIds": [
+              "fy1-nuclear-uv-method"
+            ],
+            "status": "method-support"
+          }
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/isotoper-och-nuklider/innehallskomplettering.js",
+        "blob": "f4081cb5edaf3495ca5a98f1707d202f8bdac1e4",
+        "locations": [
+          {
+            "title": "bestämda gammaenergier",
+            "cardIds": [
+              "fy1-nuclear-gamma-fingerprint"
+            ],
+            "status": "method-support"
+          }
+        ]
+      },
+      {
+        "path": "fy1/kapitel-9/isotoper-och-nuklider/lektionsstandard.js",
+        "blob": "7c1489b4465373d4b47c9fb1532d966ab8c368c3",
+        "locations": [
+          {
+            "title": "Visa härledningen: varför blir våglängden kortare när energiskillnaden ökar?",
+            "cardIds": [
+              "fy1-nuclear-gamma-derivation"
+            ],
+            "status": "method-support"
+          }
         ]
       }
     ]
