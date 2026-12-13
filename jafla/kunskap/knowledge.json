@@ -16322,7 +16322,7 @@
       "location": "Derivatan av exponential- och logaritmfunktioner",
       "anchor": "start",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#start",
-      "body": "D(e^x)=e^x; D(a^u)=a^u ln a·u′ för a>0. D(ln x)=1/x och D(ln u)=u′/u för u>0.",
+      "body": "D(e^x)=e^x; D(a^u)=a^u ln a·u′ för a>0. D(ln x)=1/x och D(ln u)=u′/u för u>0. a är positiv konstant, u deriverbar inre funktion. För ln u krävs hela u>0; D(ln u)=(1/u)u′.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16350,7 +16350,7 @@
       "location": "Spegla mellan eˣ och ln x",
       "anchor": "invers",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#invers",
-      "body": "e^x och ln x är inverser: y=e^x ⇔ x=ln y. Grafpunkterna speglas i y=x. e^x är alltid positiv, därför har ln x definitionsmängd x>0.",
+      "body": "e^x och ln x är inverser: y=e^x ⇔ x=ln y. Grafpunkterna speglas i y=x. e^x är alltid positiv, därför har ln x definitionsmängd x>0. Källans P=(ln 2;2) på exponentialgrafen speglas till Q=(2;ln 2) på logaritmgrafen. Koordinaterna byter plats.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16377,7 +16377,7 @@
       "location": "Varför blir derivatan av ln x lika med 1/x?",
       "anchor": "harled-ln",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#harled-ln",
-      "body": "För x>0 skriv x=e^(ln x). Derivera båda led: 1=e^(ln x)D(ln x)=xD(ln x); dividera med x för D(ln x)=1/x.",
+      "body": "För x>0 skriv x=e^(ln x). Derivera båda led: 1=e^(ln x)D(ln x)=xD(ln x); dividera med x för D(ln x)=1/x. Utgå från x=e^(ln x) för x>0. 1=e^(ln x)·D(ln x)=x·D(ln x) ⇒ D(ln x)=1/x. Divisionen är tillåten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16407,7 +16407,7 @@
       "location": "Derivera en avtagande exponentialfunktion",
       "anchor": "exponential",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#exponential",
-      "body": "För y=5·(1/2)^(2x): u=2x, u′=2; y′=10ln(1/2)(1/2)^(2x). Negativ för alla x.",
+      "body": "För y=5·(1/2)^(2x): u=2x, u′=2; y′=10ln(1/2)(1/2)^(2x). Negativ för alla x. För C>0 är C·a^x växande när a>1, avtagande när 0<a<1. I exemplet: y′=5·(1/2)^u·ln(1/2)·u′=10ln(1/2)(1/2)^(2x). Negativ logaritmfaktor ger avtagande funktion.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16440,7 +16440,7 @@
       "location": "Skilj mellan term, faktor och argument",
       "anchor": "tre-logaritmer",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#tre-logaritmer",
-      "body": "Skilj konstantterm, konstantfaktor och konstant i argumentet. D(6+ln x)=1/x; D(6ln x)=6/x; D(ln(6x))=(1/(6x))·6=1/x, x>0.",
+      "body": "Skilj konstantterm, konstantfaktor och konstant i argumentet. D(6+ln x)=1/x; D(6ln x)=6/x; D(ln(6x))=(1/(6x))·6=1/x, x>0. A′=0+1/x=1/x; B′=6·1/x=6/x; C′=(1/(6x))·6=1/x. Samma derivata för A och C, inte samma funktion i allmänhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16473,7 +16473,7 @@
       "location": "Derivera logaritmen av en potens på två sätt",
       "anchor": "potens",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#potens",
-      "body": "För ln(x⁵), x>0, visar källan två likvärdiga vägar: logaritmlagen 5ln x ger 5/x; kedjeregeln (1/x⁵)·5x⁴ ger 5/x.",
+      "body": "För ln(x⁵), x>0, visar källan två likvärdiga vägar: logaritmlagen 5ln x ger 5/x; kedjeregeln (1/x⁵)·5x⁴ ger 5/x. Logaritmlagen ln(x^r)=r ln x gäller här x>0. y=5ln x ⇒ y′=5·1/x=5/x. Kedjeregeln: u=x⁵, u′=5x⁴, y′=(1/x⁵)·5x⁴=5/x. Båda vägarna är uttryckligen visade i källan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16506,7 +16506,7 @@
       "location": "Sätt villkor på den inre logaritmen",
       "anchor": "inre-logaritm",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#inre-logaritm",
-      "body": "För y=ln(ln(2x)) krävs ln(2x)>0, alltså x>1/2. u=ln(2x), u′=1/x. y′=1/[x ln(2x)].",
+      "body": "För y=ln(ln(2x)) krävs ln(2x)>0, alltså x>1/2. u=ln(2x), u′=1/x. y′=1/[x ln(2x)]. ln(2x)>0 ⇔ 2x>1 ⇔ x>1/2; detta säkerställer även 2x>0. u′=(1/(2x))·2=1/x. y′=(1/ln(2x))·(1/x).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16538,7 +16538,7 @@
       "location": "Använd kvotregeln med ln x",
       "anchor": "kvot",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#kvot",
-      "body": "För y=3ln x/(x+1), x>0: täljare f=3ln x, f′=3/x; nämnare g=x+1, g′=1. Kvotregeln ger [(3/x)(x+1)−3ln x]/(x+1)².",
+      "body": "För y=3ln x/(x+1), x>0: täljare f=3ln x, f′=3/x; nämnare g=x+1, g′=1. Kvotregeln ger [(3/x)(x+1)−3ln x]/(x+1)². Insättning: y′=[(3/x)(x+1)−3ln x·1]/(x+1)²=[3(x+1)/x−3ln x]/(x+1)². x>0 gör även nämnaren positiv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16569,7 +16569,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#bokarbete",
-      "body": "S. 100–103. Samtliga uppgifter och deluppgifter på två hela nivåer: 2224–2231, 2232–2238, 2239–2241.",
+      "body": "S. 100–103. Samtliga uppgifter och deluppgifter på två hela nivåer: 2224–2231, 2232–2238, 2239–2241. Läs vid behov 2222–2223. Metodstöd från självständigt tangentförsök utan facit: låt tangeringspunktens x-värde vara a, skriv P=(a,ln a), beräkna lutningen från given punkt och P och sätt lika med f′(a)=1/a. Lös a>0 och bestäm linjen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -16593,7 +16593,7 @@
       "location": "Fördjupning · varför dyker ln a upp?",
       "anchor": "basbyte",
       "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/#basbyte",
-      "body": "För a>0 skriv a^x=e^(x ln a), där a är konstant. D(x ln a)=ln a. Därmed D(a^x)=e^(x ln a)ln a=a^x ln a.",
+      "body": "För a>0 skriv a^x=e^(x ln a), där a är konstant. D(x ln a)=ln a. Därmed D(a^x)=e^(x ln a)ln a=a^x ln a. D(a^x)=D(e^(x ln a))=e^(x ln a)·D(x ln a)=e^(x ln a)·ln a=a^x ln a.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16618,7 +16618,7 @@
       "location": "Derivatan av sinus och cosinus",
       "anchor": "start",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#start",
-      "body": "För x i radianer gäller D(sin x)=cos x och D(cos x)=−sin x.",
+      "body": "För x i radianer gäller D(sin x)=cos x och D(cos x)=−sin x. D betyder derivera; primtecken används också. Radianvillkoret gäller både x och h i härledningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16645,7 +16645,7 @@
       "location": "Följ tangentens lutning",
       "anchor": "lutning",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#lutning",
-      "body": "Tangentens lutning på sinusgrafen vid x är höjden cos x på cosinusgrafen vid samma x. Vid sinuskurvans topp eller dal är lutningen noll.",
+      "body": "Tangentens lutning på sinusgrafen vid x är höjden cos x på cosinusgrafen vid samma x. Vid sinuskurvans topp eller dal är lutningen noll. P ligger på sinusgrafen, Q på cosinusgrafen vid samma x. Förutsäg lutningen vid topp/dal före reglageval; cos(π/2)=cos(3π/2)=0. I GeoGebra flyttas A och punkt D visar lutningen som y-värde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16672,7 +16672,7 @@
       "location": "Derivera flera gånger",
       "anchor": "cykel",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#cykel",
-      "body": "Deriveringscykeln i radianer: sin x → cos x → −sin x → −cos x → sin x. Konstantfaktor och minustecken följer med.",
+      "body": "Deriveringscykeln i radianer: sin x → cos x → −sin x → −cos x → sin x. Konstantfaktor och minustecken följer med. Källans exempel D(cos x)=−sin x, D(−sin x)=−cos x. Andraderivatan av cosinus är alltså −cosinus.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16702,7 +16702,7 @@
       "location": "Utgå från derivatans definition",
       "anchor": "skillnadskvot",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#skillnadskvot",
-      "body": "Härled sinusregeln med derivatans definition och additionsformeln. Dela upp (sin(x+h)−sin x)/h till sin x·(cos h−1)/h + cos x·sin h/h.",
+      "body": "Härled sinusregeln med derivatans definition och additionsformeln. Dela upp (sin(x+h)−sin x)/h till sin x·(cos h−1)/h + cos x·sin h/h. f′(x)=lim(h→0)[sin(x+h)−sin x]/h. För h≠0: [sin x cos h+cos x sin h−sin x]/h=[sin x cos h−sin x]/h+[cos x sin h]/h=sin x·(cos h−1)/h+cos x·sin h/h. Sin x och cos x är konstanta när h varierar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16734,7 +16734,7 @@
       "location": "Läs av de två gränsvärdena",
       "anchor": "gransvarden",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#gransvarden",
-      "body": "När h→0 i radianer gäller (cos h−1)/h→0 och sin h/h→1. Sinusderivatan blir cos x. Med cosinus additionsformel får man på motsvarande sätt cos x·(cos h−1)/h−sin x·sin h/h→−sin x.",
+      "body": "När h→0 i radianer gäller (cos h−1)/h→0 och sin h/h→1. Sinusderivatan blir cos x. Med cosinus additionsformel får man på motsvarande sätt cos x·(cos h−1)/h−sin x·sin h/h→−sin x. Sätt in gränsvärdena: f′(x)=sin x·0+cos x·1=cos x. Cosinus: [cos(x+h)−cos x]/h=[cos x cos h−sin x sin h−cos x]/h=cos x·(cos h−1)/h−sin x·sin h/h ⇒ f′=cos x·0−sin x·1=−sin x. Tabellen visar att cosinuskvoten byter tecken medan sinuskvoten är jämn.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16776,7 +16776,7 @@
       "location": "Derivera först och sätt in vinkeln sedan",
       "anchor": "derivera",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#derivera",
-      "body": "Derivera först termvis och sätt sedan in vinkeln: f(x)=4sin x−3cos x ger f′(x)=4cos x+3sin x, f′(π)=−4.",
+      "body": "Derivera först termvis och sätt sedan in vinkeln: f(x)=4sin x−3cos x ger f′(x)=4cos x+3sin x, f′(π)=−4. f′=4·cos x−3·(−sin x)=4cos x+3sin x. f′(π)=4·(−1)+3·0=−4.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16809,7 +16809,7 @@
       "location": "Hitta en vinkel som ger en bestämd lutning",
       "anchor": "given-lutning",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#given-lutning",
-      "body": "För f(x)=2cos x och önskad lutning −1: f′=−2sin x, så sin x=1/2. Båda lösningsfamiljerna x=π/6+2πn och x=5π/6+2πn, n heltal.",
+      "body": "För f(x)=2cos x och önskad lutning −1: f′=−2sin x, så sin x=1/2. Båda lösningsfamiljerna x=π/6+2πn och x=5π/6+2πn, n heltal. Lös f′(x)=k: −2sin x=−1 ⇒ sin x=1/2. Enhetscirkeln ger båda familjerna i radianer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16839,7 +16839,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#bokarbete",
-      "body": "S. 86–89. Samtliga uppgifter och deluppgifter på två hela nivåer: 2121–2132, 2133–2136, 2137–2140.",
+      "body": "S. 86–89. Samtliga uppgifter och deluppgifter på två hela nivåer: 2121–2132, 2133–2136, 2137–2140. Läs vid behov exempel 2119–2120. Använd radianer och skilj derivatans värde från funktionsvärdet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -16863,7 +16863,7 @@
       "location": "Fördjupning · två gränsvärden i enhetscirkeln",
       "anchor": "enhetscirkel",
       "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/#enhetscirkel",
-      "body": "Geometrisk motivering: för 0<h<π/2 ger inre triangel, sektor och yttre triangel sin h/2<h/2<tan h/2. Därav cos h<sin h/h<1; kvoten är jämn. Skriv (cos h−1)/h=−(sin h/h)·sin h/(1+cos h). Gränsvärdena blir 1 respektive 0.",
+      "body": "Geometrisk motivering: för 0<h<π/2 ger inre triangel, sektor och yttre triangel sin h/2<h/2<tan h/2. Därav cos h<sin h/h<1; kvoten är jämn. Skriv (cos h−1)/h=−(sin h/h)·sin h/(1+cos h). Gränsvärdena blir 1 respektive 0. Sektorns area är h/2 eftersom radien är 1 och h anges i radianer. För 0<h<π/2: sin h<h<tan h ⇒ cos h<sin h/h<1. Instängning och jämnhet ger gränsvärdet 1 från båda håll. För cosinuskvoten multipliceras med (1+cos h)/(1+cos h); cos²h−1=−sin²h. Andra faktorn sin h/(1+cos h) går mot 0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17359,7 +17359,7 @@
       "location": "Deriveringsregler I – repetition",
       "anchor": "start",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#start",
-      "body": "Tangentens lutning k är f′(a), inte höjden f(a). Punkten är (a,f(a)).",
+      "body": "Tangentens lutning k är f′(a), inte höjden f(a). Punkten är (a,f(a)). Skilj höjd och lutning: f(2)=3, f′(2)=2 betyder P=(2;3), k=2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17386,7 +17386,7 @@
       "location": "Från sekant till tangent",
       "anchor": "sekant",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#sekant",
-      "body": "Sekanten genom P vid x=2 och Q vid x=2+h har lutning (f(2+h)−f(2))/h, h≠0. När h går mot noll närmar den sig tangenten.",
+      "body": "Sekanten genom P vid x=2 och Q vid x=2+h har lutning (f(2+h)−f(2))/h, h≠0. När h går mot noll närmar den sig tangenten. Källans f(x)=x²−2x+3. Q närmar sig P från båda håll med h≠0; förutsäg först och jämför sekant med tangent. Lutningen går mot 2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17412,7 +17412,7 @@
       "location": "Räkna med derivatans definition",
       "anchor": "definition",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#definition",
-      "body": "För f(x)=x²−2x+3 är f(2)=3. Utveckla täljaren till 2h+h², bryt ut h och förkorta före gränsvärdet: 2+h→2. Sätt inte h=0 i ursprungskvoten.",
+      "body": "För f(x)=x²−2x+3 är f(2)=3. Utveckla täljaren till 2h+h², bryt ut h och förkorta före gränsvärdet: 2+h→2. Sätt inte h=0 i ursprungskvoten. f′(2)=lim(h→0)[f(2+h)−f(2)]/h. Täljaren=(2+h)²−2(2+h)+3−3=4+4h+h²−4−2h+3−3=2h+h². För h≠0 blir kvoten h(2+h)/h=2+h, så f′(2)=lim(h→0)(2+h)=2. Kontrollera digitalt med f′(2).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17443,7 +17443,7 @@
       "location": "Derivera varje term",
       "anchor": "regler",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#regler",
-      "body": "Potensregeln D(x^a)=ax^(a−1) där potensen är deriverbar. D(e^x)=e^x, D(e^(kx))=ke^(kx), D(a^x)=a^x ln a för a>0. Konstantfaktor följer med; derivera termvis, konstantterm ger noll. Exempel 3x⁴−5x²+8 ger 12x³−10x.",
+      "body": "Potensregeln D(x^a)=ax^(a−1) där potensen är deriverbar. D(e^x)=e^x, D(e^(kx))=ke^(kx), D(a^x)=a^x ln a för a>0. Konstantfaktor följer med; derivera termvis, konstantterm ger noll. Exempel 3x⁴−5x²+8 ger 12x³−10x. Källans uttryckliga led: f′(x)=3·4x³−5·2x+0=12x³−10x. D(kf)=kf′ och D(f+g)=f′+g′.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17482,7 +17482,7 @@
       "location": "Skilj potens från exponentialfunktion",
       "anchor": "exponential",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#exponential",
-      "body": "Skilj variabel bas från variabel exponent. D(e^(−2x)+3^x)=−2e^(−2x)+3^x ln 3.",
+      "body": "Skilj variabel bas från variabel exponent. D(e^(−2x)+3^x)=−2e^(−2x)+3^x ln 3. För e^(−2x) kommer −2 från exponentens faktor; för 3^x kommer ln 3 från den fasta basen. Be eleven skilja variabel bas från variabel exponent.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17507,7 +17507,7 @@
       "location": "Derivera en gång till",
       "anchor": "andraderivata",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#andraderivata",
-      "body": "Derivera f′ för att få f″. För √x+1/x, x>0: skriv x^(1/2)+x^(−1); f′=½x^(−1/2)−x^(−2), f″=−¼x^(−3/2)+2x^(−3).",
+      "body": "Derivera f′ för att få f″. För √x+1/x, x>0: skriv x^(1/2)+x^(−1); f′=½x^(−1/2)−x^(−2), f″=−¼x^(−3/2)+2x^(−3). y′ och y″ skrivs också dy/dx och d²y/dx². Fullständigt f″=(1/2)(−1/2)x^(−3/2)+2x^(−3)=−(1/4)x^(−3/2)+2x^(−3).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17537,7 +17537,7 @@
       "location": "Bestäm ekvationen för en parallell tangent",
       "anchor": "parallell",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#parallell",
-      "body": "Parallella linjer har samma lutning. För f(x)=2e^(−x)+3 och k=−2 lös f′(x)=−2; e^(−x)=1 ger x=0, f(0)=5. Sätt in i y=kx+m: y=−2x+5.",
+      "body": "Parallella linjer har samma lutning. För f(x)=2e^(−x)+3 och k=−2 lös f′(x)=−2; e^(−x)=1 ger x=0, f(0)=5. Sätt in i y=kx+m: y=−2x+5. f′(x)=−2e^(−x)=−2 ⇒ e^(−x)=1 ⇒ x=0. f(0)=2e⁰+3=5. Sätt 5=−2·0+m ⇒ m=5. Kontrollera att tangenten går genom (0;5) och har samma lutning som given linje, inte samma m.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17569,7 +17569,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/deriveringsregler-repetition/#bokarbete",
-      "body": "S. 82–85. Samtliga uppgifter och deluppgifter på två hela nivåer: nivå 1 2103–2110; nivå 2 2111–2114; nivå 3 2115–2118.",
+      "body": "S. 82–85. Samtliga uppgifter och deluppgifter på två hela nivåer: nivå 1 2103–2110; nivå 2 2111–2114; nivå 3 2115–2118. Läs vid behov 2101–2102. Källans numeriska kontroll: [f(2,1)−f(1,9)]/(2,1−1,9)=(3,21−2,81)/0,2=2. För andra funktioner ger central sekant ett närmevärde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -17586,7 +17586,7 @@
       "location": "Kedjeregeln",
       "anchor": "start",
       "url": "ma4/kapitel-2/kedjeregeln/#start",
-      "body": "Sätt u=g(x), y=f(u). Derivera yttre funktionen, behåll inre uttrycket, multiplicera med inre derivatan. y′=f′(g(x))g′(x); dy/dx=(dy/du)(du/dx).",
+      "body": "Sätt u=g(x), y=f(u). Derivera yttre funktionen, behåll inre uttrycket, multiplicera med inre derivatan. y′=f′(g(x))g′(x); dy/dx=(dy/du)(du/dx). Be eleven peka ut inre och yttre funktion före derivering; behåll argumentet och visa alla faktorer före förenkling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17613,7 +17613,7 @@
       "location": "Sätt in den inre funktionen först",
       "anchor": "sammansatt",
       "url": "ma4/kapitel-2/kedjeregeln/#sammansatt",
-      "body": "Ordningen spelar roll: för f(x)=3x och g(x)=x²+2 är f(g(x))=3x²+6, medan g(f(x))=9x²+2.",
+      "body": "Ordningen spelar roll: för f(x)=3x och g(x)=x²+2 är f(g(x))=3x²+6, medan g(f(x))=9x²+2. f(g(x))=3(x²+2)=3x²+6, medan g(f(x))=(3x)²+2=9x²+2. Ordningen ändrar alltså resultatet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17640,7 +17640,7 @@
       "location": "Behåll parentesen när du deriverar",
       "anchor": "potens",
       "url": "ma4/kapitel-2/kedjeregeln/#potens",
-      "body": "För y=(x²+4)^5: u=x²+4, u′=2x, y=u^5, dy/du=5u⁴; y′=5(x²+4)^4·2x=10x(x²+4)^4.",
+      "body": "För y=(x²+4)^5: u=x²+4, u′=2x, y=u^5, dy/du=5u⁴; y′=5(x²+4)^4·2x=10x(x²+4)^4. Visa faktorerna i ordning: dy/du=5u⁴, du/dx=2x. dy/dx=5(x²+4)⁴·2x. Förkorta inte bort den inre parentesen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17668,7 +17668,7 @@
       "location": "Behåll argumentet i cosinus",
       "anchor": "cosinus",
       "url": "ma4/kapitel-2/kedjeregeln/#cosinus",
-      "body": "För y=−4cos(3x−1), radianer: u=3x−1, u′=3. D(−4cos u)=4sin u; y′=12sin(3x−1).",
+      "body": "För y=−4cos(3x−1), radianer: u=3x−1, u′=3. D(−4cos u)=4sin u; y′=12sin(3x−1). y′=−4·(−sin(3x−1))·3=12sin(3x−1). Två minustecken ger positiv koefficient; argumentet lämnas kvar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17696,7 +17696,7 @@
       "location": "Derivera exponentialfunktionen",
       "anchor": "exponential",
       "url": "ma4/kapitel-2/kedjeregeln/#exponential",
-      "body": "För y=3e^(2−5x), u=2−5x, u′=−5: y′=3e^(2−5x)·(−5)=−15e^(2−5x).",
+      "body": "För y=3e^(2−5x), u=2−5x, u′=−5: y′=3e^(2−5x)·(−5)=−15e^(2−5x). Yttre derivata med avseende på u är 3e^u. Multiplicera med −5; ändra inte exponenten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17725,7 +17725,7 @@
       "location": "Skriv roten som en potens",
       "anchor": "rot",
       "url": "ma4/kapitel-2/kedjeregeln/#rot",
-      "body": "Skriv roten som halvpotens. För √(6x+13), där 6x+13>0, blir f′=½(6x+13)^(−1/2)·6=3/√(6x+13), f′(2)=3/5.",
+      "body": "Skriv roten som halvpotens. För √(6x+13), där 6x+13>0, blir f′=½(6x+13)^(−1/2)·6=3/√(6x+13), f′(2)=3/5. f=(6x+13)^(1/2), f′=(1/2)(6x+13)^(−1/2)·6=3/√(6x+13). f′(2)=3/√(6·2+13)=3/√25=3/5. Derivatan gäller där rotargumentet är positivt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17756,7 +17756,7 @@
       "location": "Följ tre led i samma funktion",
       "anchor": "tre-led",
       "url": "ma4/kapitel-2/kedjeregeln/#tre-led",
-      "body": "För y=(sin(3x))⁴: z=3x, u=sin z; dy/dx=(dy/du)(du/dz)(dz/dx). y′=4u³·cos z·3=12(sin(3x))³cos(3x).",
+      "body": "För y=(sin(3x))⁴: z=3x, u=sin z; dy/dx=(dy/du)(du/dz)(dz/dx). y′=4u³·cos z·3=12(sin(3x))³cos(3x). Följ x → z=3x → u=sin z → y=u⁴. dy/du=4u³, du/dz=cos z, dz/dx=3. Sätt tillbaka båda inre uttrycken före förenkling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17783,7 +17783,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/kedjeregeln/#bokarbete",
-      "body": "S. 90–93. Samtliga uppgifter och deluppgifter på två hela nivåer: 2144–2152, 2153–2157, 2158–2161.",
+      "body": "S. 90–93. Samtliga uppgifter och deluppgifter på två hela nivåer: 2144–2152, 2153–2157, 2158–2161. Läs vid behov 2141–2143. Vid tangent: beräkna först f′, sedan f′(a) och f(a), sätt in i y=kx+m; inget facit till självständigt försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -17804,7 +17804,7 @@
       "location": "Fördjupning · varför faktorerna multipliceras",
       "anchor": "bevis",
       "url": "ma4/kapitel-2/kedjeregeln/#bevis",
-      "body": "Sätt k=g(x+h)−g(x). När k≠0 dela differenskvoten i [f(u+k)−f(u)]/k gånger k/h. När k=0 definieras första faktorn som f′(u), andra faktorn och ursprungskvoten är noll. När h→0 går k→0 genom kontinuitet, faktorerna går mot f′(g(x)) respektive g′(x).",
+      "body": "Sätt k=g(x+h)−g(x). När k≠0 dela differenskvoten i [f(u+k)−f(u)]/k gånger k/h. När k=0 definieras första faktorn som f′(u), andra faktorn och ursprungskvoten är noll. När h→0 går k→0 genom kontinuitet, faktorerna går mot f′(g(x)) respektive g′(x). För h≠0 och k≠0: [f(u+k)−f(u)]/h=[f(u+k)−f(u)]/k·k/h. Den första faktorn förlängs till f′(u) när k=0, så identiteten gäller också då. Eftersom g är deriverbar är g kontinuerlig; när h→0 är k→0. Produktens gränsvärde blir f′(g(x))g′(x).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17827,7 +17827,7 @@
       "location": "Kvotregeln",
       "anchor": "start",
       "url": "ma4/kapitel-2/kvotregeln/#start",
-      "body": "För deriverbara f,g, g(x)≠0: D(f/g)=(f′g−fg′)/g². Minus före andra produkten, hela nämnaren i kvadrat.",
+      "body": "För deriverbara f,g, g(x)≠0: D(f/g)=(f′g−fg′)/g². Minus före andra produkten, hela nämnaren i kvadrat. Skriv D(f/g)=[D(f)·g−f·D(g)]/g². Den subtraherade termen innehåller nämnarens derivata.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17853,7 +17853,7 @@
       "location": "Märk täljaren och nämnaren",
       "anchor": "delar",
       "url": "ma4/kapitel-2/kvotregeln/#delar",
-      "body": "Märk täljare t och nämnare n; derivera var för sig. För 2x/(x²+9) är t=2x, t′=2, n=x²+9, n′=2x. Nämnaren är positiv för alla reella x.",
+      "body": "Märk täljare t och nämnare n; derivera var för sig. För 2x/(x²+9) är t=2x, t′=2, n=x²+9, n′=2x. Nämnaren är positiv för alla reella x. Märk t(x), t′(x), n(x), n′(x) innan insättning; x²+9>0 för alla reella x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17880,7 +17880,7 @@
       "location": "Sätt in de två termerna",
       "anchor": "tva-termer",
       "url": "ma4/kapitel-2/kvotregeln/#tva-termer",
-      "body": "För h=2x/(x²+9) blir h′=[2(x²+9)−(2x)(2x)]/(x²+9)²=(18−2x²)/(x²+9)².",
+      "body": "För h=2x/(x²+9) blir h′=[2(x²+9)−(2x)(2x)]/(x²+9)²=(18−2x²)/(x²+9)². Fullt förenklingsled: [2(x²+9)−(2x)(2x)]/(x²+9)²=(2x²+18−4x²)/(x²+9)²=(18−2x²)/(x²+9)².",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17908,7 +17908,7 @@
       "location": "Skriv kvoten som en produkt",
       "anchor": "produkt",
       "url": "ma4/kapitel-2/kvotregeln/#produkt",
-      "body": "För cos x/(x+2), x≠−2, kan källans kontroll göras med produkt och kedjeregel genom cos x·(x+2)^−1. Båda vägar ger −sin x/(x+2)−cos x/(x+2)².",
+      "body": "För cos x/(x+2), x≠−2, kan källans kontroll göras med produkt och kedjeregel genom cos x·(x+2)^−1. Båda vägar ger −sin x/(x+2)−cos x/(x+2)². D((x+2)^(−1))=−(x+2)^(−2). Produktkontroll: −sin x·(x+2)^(−1)−cos x·(x+2)^(−2). Kvotregel: [(−sin x)(x+2)−cos x·1]/(x+2)²=−sin x/(x+2)−cos x/(x+2)². Villkor x≠−2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17937,7 +17937,7 @@
       "location": "Härled derivatan av tangens",
       "anchor": "tangens",
       "url": "ma4/kapitel-2/kvotregeln/#tangens",
-      "body": "tan x=sin x/cos x för cos x≠0, radianer. Kvotregeln ger (cos²x+sin²x)/cos²x=1/cos²x=1+tan²x med trigonometriska ettan.",
+      "body": "tan x=sin x/cos x för cos x≠0, radianer. Kvotregeln ger (cos²x+sin²x)/cos²x=1/cos²x=1+tan²x med trigonometriska ettan. y′=[cos x·cos x−sin x·(−sin x)]/cos²x=(cos²x+sin²x)/cos²x=1/cos²x. Dela också upp summan: cos²x/cos²x+sin²x/cos²x=1+tan²x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17967,7 +17967,7 @@
       "location": "Derivera tangens med en innervinkel",
       "anchor": "kedja",
       "url": "ma4/kapitel-2/kvotregeln/#kedja",
-      "body": "För tan 3x, radianer, cos 3x≠0: derivera både sinus och cosinus i kvoten med inre faktor 3. Täljaren blir 3(cos²(3x)+sin²(3x)); y′=3/cos²(3x).",
+      "body": "För tan 3x, radianer, cos 3x≠0: derivera både sinus och cosinus i kvoten med inre faktor 3. Täljaren blir 3(cos²(3x)+sin²(3x)); y′=3/cos²(3x). y′=[3cos3x·cos3x−sin3x·(−3sin3x)]/cos²3x=[3cos²3x+3sin²3x]/cos²3x=3(cos²3x+sin²3x)/cos²3x=3/cos²3x. Källans kontroll med kedjeregeln: (1/cos²3x)·3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -17995,7 +17995,7 @@
       "location": "Välj en enklare omskrivning",
       "anchor": "forenkla",
       "url": "ma4/kapitel-2/kvotregeln/#forenkla",
-      "body": "För (3x²+4x−7)/x, x≠0: dela upp före derivering till 3x+4−7x^(−1); y′=3+7/x². Ursprungligt villkor kvarstår.",
+      "body": "För (3x²+4x−7)/x, x≠0: dela upp före derivering till 3x+4−7x^(−1); y′=3+7/x². Ursprungligt villkor kvarstår. y=3x²/x+4x/x−7/x=3x+4−7x^(−1) ⇒ y′=3+7x^(−2)=3+7/x². Ursprungligt x≠0 behålls.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18023,7 +18023,7 @@
       "location": "Slutför dina två nivåer",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/kvotregeln/#bokarbete",
-      "body": "S. 96–99. Slutför samtliga uppgifter och deluppgifter på samma två nivåer som produktpasset. Nivå 1 2202–2209, kvotdel 2202c–d, 2204c–d, 2205, 2207; nivå 2 2210–2216, kvotdel 2211, 2213, 2215c–d, 2216; nivå 3 2217–2221, kvotdel 2218, 2219.",
+      "body": "S. 96–99. Slutför samtliga uppgifter och deluppgifter på samma två nivåer som produktpasset. Nivå 1 2202–2209, kvotdel 2202c–d, 2204c–d, 2205, 2207; nivå 2 2210–2216, kvotdel 2211, 2213, 2215c–d, 2216; nivå 3 2217–2221, kvotdel 2218, 2219. Vid tangent: h(a) ger höjd, h′(a) lutning; sätt in i y=kx+m och kontrollera punkten. Inget självständigt facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18042,7 +18042,7 @@
       "location": "Fördjupning · härled kvotregeln",
       "anchor": "bevis",
       "url": "ma4/kapitel-2/kvotregeln/#bevis",
-      "body": "Skriv f/g=f·g^(−1) där g≠0. Kedjeregeln ger D(g^(−1))=−g^(−2)g′. Produktregeln ger f′g^(−1)−fg^(−2)g′. Samla på gemensam nämnare g².",
+      "body": "Skriv f/g=f·g^(−1) där g≠0. Kedjeregeln ger D(g^(−1))=−g^(−2)g′. Produktregeln ger f′g^(−1)−fg^(−2)g′. Samla på gemensam nämnare g². h′=f′g^(−1)−fg^(−2)g′=f′g/g²−fg′/g²=(f′g−fg′)/g². Skriv båda termerna med gemensam nämnare före sammanslagning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18338,7 +18338,7 @@
       "location": "Produktregeln",
       "anchor": "start",
       "url": "ma4/kapitel-2/produktregeln/#start",
-      "body": "För y=f(x)g(x) med deriverbara faktorer gäller y′=f′g+fg′. Derivera första och behåll andra, behåll första och derivera andra, addera.",
+      "body": "För y=f(x)g(x) med deriverbara faktorer gäller y′=f′g+fg′. Derivera första och behåll andra, behåll första och derivera andra, addera. D(f·g)=D(f)·g+f·D(g). Märk faktorerna; skriv två termer innan förenkling, inte produkten av derivatorna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18363,7 +18363,7 @@
       "location": "Se de två termerna i en rektangel",
       "anchor": "rektangel",
       "url": "ma4/kapitel-2/produktregeln/#rektangel",
-      "body": "Rektangelmodellen: två remsor motsvarar f′g och fg′. Hörnets bidrag per x-steg är (df/h)dg; när h→0 går df/h mot f′ och dg mot noll.",
+      "body": "Rektangelmodellen: två remsor motsvarar f′g och fg′. Hörnets bidrag per x-steg är (df/h)dg; när h→0 går df/h mot f′ och dg mot noll. Vid ökande sidor i figuren har övre remsan area df·g, högra remsan f·dg och hörnet df·dg. Dividera med h; hörntermen (df/h)dg går mot noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18385,7 +18385,7 @@
       "location": "Märk faktorerna och derivera i ordning",
       "anchor": "polynom",
       "url": "ma4/kapitel-2/produktregeln/#polynom",
-      "body": "För y=x³cos x: f=x³, f′=3x², g=cos x, g′=−sin x. y′=3x²cos x−x³sin x.",
+      "body": "För y=x³cos x: f=x³, f′=3x², g=cos x, g′=−sin x. y′=3x²cos x−x³sin x. y′=3x²·cos x+x³·(−sin x)=3x²cos x−x³sin x. Skriv båda termerna före teckenförenkling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18414,7 +18414,7 @@
       "location": "Derivera en sammansatt faktor",
       "anchor": "kedja",
       "url": "ma4/kapitel-2/produktregeln/#kedja",
-      "body": "För y=x²sin(2x+1): derivera båda faktorerna var för sig, inklusive innerderivatan 2 i sinusfaktorn; y′=2xsin(2x+1)+2x²cos(2x+1).",
+      "body": "För y=x²sin(2x+1): derivera båda faktorerna var för sig, inklusive innerderivatan 2 i sinusfaktorn; y′=2xsin(2x+1)+2x²cos(2x+1). f′=2x, g′=2cos(2x+1). y′=2x·sin(2x+1)+x²·(2cos(2x+1)).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18446,7 +18446,7 @@
       "location": "Bryt ut den gemensamma faktorn",
       "anchor": "exponential",
       "url": "ma4/kapitel-2/produktregeln/#exponential",
-      "body": "För y=e^(−x)(x²+1): y′=−e^(−x)(x²+1)+e^(−x)2x=e^(−x)(2x−x²−1).",
+      "body": "För y=e^(−x)(x²+1): y′=−e^(−x)(x²+1)+e^(−x)2x=e^(−x)(2x−x²−1). Be eleven identifiera e^(−x) som gemensam faktor; minustecknet kommer från inre derivatan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18472,7 +18472,7 @@
       "location": "Jämför med att multiplicera ut",
       "anchor": "kontroll",
       "url": "ma4/kapitel-2/produktregeln/#kontroll",
-      "body": "För två polynom kan produktregeln kontrolleras genom att multiplicera ut. (x−1)(2x+3)=2x²+x−3; båda vägar ger y′=4x+1.",
+      "body": "För två polynom kan produktregeln kontrolleras genom att multiplicera ut. (x−1)(2x+3)=2x²+x−3; båda vägar ger y′=4x+1. Produktregeln: y′=1·(2x+3)+(x−1)·2=4x+1. Källans kontroll med utveckling: y=2x²+x−3 ⇒ y′=4x+1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18501,7 +18501,7 @@
       "location": "Läs av värden för de två termerna",
       "anchor": "varden",
       "url": "ma4/kapitel-2/produktregeln/#varden",
-      "body": "För h=fg används h′(2)=f′(2)g(2)+f(2)g′(2). Med värdena 1, −2, 3 och 4 blir det 1·(−2)+3·4=10.",
+      "body": "För h=fg används h′(2)=f′(2)g(2)+f(2)g′(2). Med värdena 1, −2, 3 och 4 blir det 1·(−2)+3·4=10. Tabellen: f(2)=3, g(2)=−2, f′(2)=1, g′(2)=4. Sätt in först efter att de två termerna är skrivna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -18526,7 +18526,7 @@
       "location": "Börja med produktuppgifterna i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-2/produktregeln/#bokarbete",
-      "body": "S. 96–99. Välj två hela nivåer för produkt och kvot tillsammans. Nivå 1 2202–2209, börja 2202a–b, 2203, 2204a–b, 2206, 2208–2209; nivå 2 2210–2216, börja 2210, 2212, 2214, 2215a–b; nivå 3 2217–2221, börja 2217, 2220, 2221. Återstående deluppgifter efter kvotregeln.",
+      "body": "S. 96–99. Välj två hela nivåer för produkt och kvot tillsammans. Nivå 1 2202–2209, börja 2202a–b, 2203, 2204a–b, 2206, 2208–2209; nivå 2 2210–2216, börja 2210, 2212, 2214, 2215a–b; nivå 3 2217–2221, börja 2217, 2220, 2221. Återstående deluppgifter efter kvotregeln. Samma två nivåer ska slutföras efter kvotregeln; produktpasset är inte hela nivåkravet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -18545,7 +18545,7 @@
       "location": "Fördjupning · härled produktregeln",
       "anchor": "bevis",
       "url": "ma4/kapitel-2/produktregeln/#bevis",
-      "body": "Utgå från differenskvoten för fg. Subtrahera och addera f(x)g(x+h) i täljaren, gruppera till differenskvoten för f gånger g(x+h) plus f(x) gånger differenskvoten för g. Deriverbarhet ger kontinuitet och gränsvärdet f′g+fg′.",
+      "body": "Utgå från differenskvoten för fg. Subtrahera och addera f(x)g(x+h) i täljaren, gruppera till differenskvoten för f gånger g(x+h) plus f(x) gånger differenskvoten för g. Deriverbarhet ger kontinuitet och gränsvärdet f′g+fg′. För h≠0 är kvoten [f(x+h)g(x+h)−f(x)g(x)]/h=[f(x+h)g(x+h)−f(x)g(x+h)]/h+[f(x)g(x+h)−f(x)g(x)]/h=[f(x+h)−f(x)]/h·g(x+h)+f(x)·[g(x+h)−g(x)]/h. Ta gränsvärdet; g(x+h)→g(x) genom kontinuitet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
