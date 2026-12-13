@@ -13814,7 +13814,7 @@
       "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
       "location": "Arean är känd – bestäm vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
-      "body": "T=ab sin C/2 ⇒ sin C=2T/(ab). Källans T=18 cm², sidor 6 och 10 cm ger sinus 0,6, vinklar 36,87° och 180°−36,87°≈143,13°. Båda ger samma area.",
+      "body": "Areasatsen för de sidor b,c som möts vid A: T=bc sin A/2 ⇒ sin A=2T/(bc). Källans T=18 cm², sidor 6 och 10 cm ger sin A=0,6, A₁≈36,87°, A₂=180°−A₁≈143,13°. Båda ger samma area.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
