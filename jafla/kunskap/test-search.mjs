@@ -879,3 +879,62 @@ near(3*2**2-3,9);
 near(12*Math.cos(Math.PI/6),6*Math.sqrt(3));
 near(6*10*Math.sin(Math.asin(.6))/2,18);
 console.log("PASS Ma3c 49 mapped web lessons, 229 cards, 180 deepened cards, method chains, independent exercise safeguards and numerical checks");
+
+
+// Ma5: complete web-source deepening, original verification and approval still pending.
+const ma5DeepMaps=["ma5Chapter1Backfill","ma5Chapter2Backfill","ma5Chapter34Backfill"].flatMap(key=>k[key].deepening.lessons);
+const ma5DeepCards=k.cards.filter(c=>c.course==="Ma5");
+assert.equal(ma5DeepCards.length,186);
+assert.equal(ma5DeepMaps.length,33);
+assert.equal(new Set(ma5DeepMaps.map(l=>l.path)).size,33);
+assert.deepEqual(ma5DeepMaps.map(l=>l.path).sort(),cat.lessons.filter(l=>l.course==="Ma5").map(l=>l.path).sort());
+assert.equal(ma5DeepMaps.reduce((n,l)=>n+l.changedCardIds.length,0),157);
+for(const l of ma5DeepMaps){
+ assert.ok(l.changedCardIds.length>0,l.path);
+ for(const id of [...l.changedCardIds,...l.preservedCardIds])assert.ok(ma5DeepCards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),id);
+ assert.equal(new Set([...l.changedCardIds,...l.preservedCardIds]).size,l.changedCardIds.length+l.preservedCardIds.length);
+}
+assert.deepEqual(grounding(ma5DeepCards,k,[]),[]);
+for(const [id,needle] of [
+ ["choose","C(n,k)=C(n,n−k)"],
+ ["ma5-komb-ladprincipen-geometri","inte en separat bevisad global minimalitet"],
+ ["ma5-komb-venndiagram-exempel-2b","3−3+1=1"],
+ ["ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt","räknas omkastning som nytt utfall"],
+ ["ma5-komb-binomialsatsen-tolv","66·4"],
+ ["ma5-diskret-talfoljder-geometriska-summa","Dividera endast för k≠1"],
+ ["ma5-diskret-talfoljder-tillampningar-ekvation","151685,09"],
+ ["ma5-diskret-kongruens-och-modulorakning-exempel-5","a−c=kn+ln"],
+ ["ma5-diskret-bevis-induktion-princip","Anta endast P(p), inte P(p+1)"],
+ ["ma5-diskret-bevis-induktion-summa","[p/3+1]"],
+ ["ma5-analys-implicit-derivering-origo","Sätt inte in punkten före deriveringen"],
+ ["ma5-analys-partiell-integration-val","g, alltså den faktor som deriveras"],
+ ["ma5-analys-substitution-granser","u(a),u(b)"],
+ ["ode","ln(25/37)/(−0,013)"],
+ ["ma5-analys-homogena-andra-ordningen-ex2","e^(2x)u″"],
+ ["ma5-analys-inhomogena-andra-ordningen-metod","börjar med yₚ"]
+])assert.ok(findCard(id).body.includes(needle),id+" missing "+needle);
+assert.ok(!findCard("choose").body.includes("540"));
+assert.ok(!findCard("choose").workedMath.join("").includes("<mn>540</mn>"));
+assert.ok(!findCard("choose").workedMath.join("").includes("<mn>860728</mn>"));
+assert.ok(!findCard("ma5-analys-implicit-derivering-hastighet").body.includes("4,0 mm"));
+assert.ok(findCard("ode").workedMath.length>=25);
+assert.equal(ma5DeepCards.reduce((n,c)=>n+(c.workedMath||[]).length,0),1261);
+for(const [q,id] of [["Jacobs fyrfältstabell ordning repetition","ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt"],["induktionsbevis summa p+1","ma5-diskret-bevis-induktion-summa"],["dubbelrot allmän lösning","ma5-analys-homogena-andra-ordningen-ex2"],["implicit derivering origo","ma5-analys-implicit-derivering-origo"]]){
+ const hits=searchLibrary(cat,k,q,"Ma5",30);
+ assert.ok(hits.some(h=>h.id===id),id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(7*6*5/6,35);
+near(66*4,264);
+near(4+4+4-2-2-2+1,7);
+near(2000*(1.03**10-1)/.03,22927.75862294148,1e-6);
+near(2500000*1.035**25*.035/(1.035**25-1),151685.08852760983,1e-6);
+near(Math.log(25/37)/(-.013),30.156880740,0.01);
+for(const p of [1,2,3,7,10]){
+ near(p*(p+1)*(p+2)/3+(p+1)*(p+2),(p+1)*(p+2)*(p+3)/3);
+ assert.equal((2**(2*p)-1)%3,0);
+}
+for(const x of [-1,0,1,2]){
+ const C=3,D=2,u=C*x+D,v=Math.exp(2*x);
+ near((4*C+4*u)*v-4*(C+2*u)*v+4*u*v,0,1e-8);
+}
+console.log("PASS Ma5 33 mapped web lessons, 186 cards, 157 deepened, source math count, teaching methods and protected assessment boundaries");
