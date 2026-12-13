@@ -1,0 +1,41 @@
+name: Jafla knowledge QA
+on:
+  pull_request:
+    paths:
+      - 'jafla/kunskap/**'
+      - '.github/workflows/jafla-knowledge.yml'
+      - 'jafla/pedagogik/**'
+      - '.github/qa/jafla-knowledge.cjs'
+  workflow_dispatch:
+jobs:
+  source-and-retrieval:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node jafla/kunskap/build-catalog.mjs
+      - run: node jafla/kunskap/test-search.mjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 1280]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node .github/qa/jafla-knowledge.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-${{ matrix.engine }}-${{ matrix.width }}
+          path: jafla-knowledge-qa/
