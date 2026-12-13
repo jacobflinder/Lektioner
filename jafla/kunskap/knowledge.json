@@ -21277,7 +21277,7 @@
       "location": "Rot → faktor → lägre grad → alla rötter",
       "anchor": "h-kand",
       "url": "ma4/kapitel-4/hogre-grad/#h-kand",
-      "body": "För p(z)=z³−z²+4z−4: p(1)=0 ⇒ faktorn z−1. Dividera med liggande stolen; kvoten z²+4. Nollprodukt ger z=1 eller z²=−4 ⇒ z=±2i. Kontrollera alla rötter.",
+      "body": "För p(z)=z³−z²+4z−4: p(1)=0 ⇒ faktorn z−1. Dividera med liggande stolen; kvoten z²+4. Nollprodukt ger z=1 eller z²=−4 ⇒ z=±2i. Kontrollera alla rötter. Liggande stolen: välj z² som första kvotterm, multiplicera z²(z−1)=z³−z²; subtrahera hela produkten, kvar 4z−4. Välj 4, multiplicera 4(z−1)=4z−4, subtrahera: rest 0. Kontroll: (z−1)(z²+4)=z³−z²+4z−4. Tre enkla rötter, lika många som graden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21314,14 +21314,17 @@
         "med",
         "andragradsdivisor",
         "hogre",
-        "grad"
+        "grad",
+        "fjärdegrad",
+        "pq-formeln",
+        "polynomdivision"
       ],
       "path": "ma4/kapitel-4/hogre-grad/index.html",
       "blob": "41916214f1d685c292cceedac75de9c91dad20fc",
       "location": "Dividera med en reell andragradsfaktor",
       "anchor": "h-kvot",
       "url": "ma4/kapitel-4/hogre-grad/#h-kvot",
-      "body": "x³−3x²+16x−48=0, känd rot 4i. Reella koefficienter ger även −4i. (x−4i)(x+4i)=x²+16. Liggande stolen ger kvoten x−3 och rest 0; den reella roten är 3.",
+      "body": "x³−3x²+16x−48=0, känd rot 4i. Reella koefficienter ger även −4i. (x−4i)(x+4i)=x²+16. Liggande stolen ger kvoten x−3 och rest 0; den reella roten är 3. Första divisionen: x³/(x²)=x; multiplicera x(x²+16)=x³+16x, subtrahera, kvar −3x²−48. Välj −3, multiplicera −3(x²+16)=−3x²−48, subtrahera: rest 0. Kontroll (x²+16)(x−3)=x³−3x²+16x−48. Andra källexemplet p(z)=z⁴+2z³+6z²+2z+5 med faktorn z²+1: välj z², produkt z⁴+z², restled 2z³+5z²+2z+5; välj 2z, produkt 2z³+2z, restled 5z²+5; välj 5, produkt 5z²+5, rest 0. Kvot z²+2z+5. Kontroll: (z²+1)(z²+2z+5)=z⁴+2z³+6z²+2z+5. Lös z²+1=0 ⇒ z=±i. Lös z²+2z+5=0 med p=2, q=5: z=−1±√(1−5)=−1±√(−4)=−1±2i. Fyra olika enkla, icke-reella rötter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21402,14 +21405,17 @@
         "komplexa",
         "tal",
         "och",
-        "i"
+        "i",
+        "pq-formeln",
+        "ekvationer",
+        "kvadratrot"
       ],
       "path": "ma4/kapitel-4/komplexa-tal-och-i/index.html",
       "blob": "88eae70a5ad042e2275d1ff219be60b19e83f6a3",
       "location": "Vad menar vi med a + bi?",
       "anchor": "i-standard",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-standard",
-      "body": "z=a+bi, a,b∈ℝ. Re(z)=a och Im(z)=b (inte bi). För z=2−3i är Re=2 och Im=−3. Reella tal är komplexa med b=0.",
+      "body": "z=a+bi, a,b∈ℝ. Re(z)=a och Im(z)=b (inte bi). För z=2−3i är Re=2 och Im=−3. Reella tal är komplexa med b=0. Lös ekvationer: z²+14=5 ⇒ z²=5−14=−9 ⇒ z=±√(−9)=±3i. Kontroll: (3i)²=(−3i)²=9i²=−9. För z²+pz+q=0 används pq-formeln z=−p/2±√((p/2)²−q). Exempel z²−8z+25=0: p=−8, q=25. z=4±√((−4)²−25)=4±√(16−25)=4±√(−9)=4±3i. Kontroll: (4±3i)²=7±24i och −8(4±3i)=−32∓24i; summan med 25 är 0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21424,14 +21430,16 @@
         "komplexa",
         "tal",
         "och",
-        "i"
+        "i",
+        "kvadrering",
+        "distributiva lagen"
       ],
       "path": "ma4/kapitel-4/komplexa-tal-och-i/index.html",
       "blob": "88eae70a5ad042e2275d1ff219be60b19e83f6a3",
       "location": "Räkna med komplexa tal – samma två tal",
       "anchor": "i-exempel",
       "url": "ma4/kapitel-4/komplexa-tal-och-i/#i-exempel",
-      "body": "u=1−3i, z=−3+2i. u+z=(1−3)+(−3+2)i=−2−i; u−z=1−3i+3−2i=4−5i; uz=−3+2i+9i−6i²=3+11i. Fördela alla termer och ersätt i² med −1.",
+      "body": "u=1−3i, z=−3+2i. u+z=(1−3)+(−3+2)i=−2−i; u−z=1−3i+3−2i=4−5i; uz=−3+2i+9i−6i²=3+11i. Fördela alla termer och ersätt i² med −1. Kvadrering: z²=(−3+2i)(−3+2i)=(−3)²+2(−3)(2i)+(2i)²=9−12i+4i²=9−12i−4=5−12i. Mittentermen behövs; i²=−1 används vid multiplikation och kvadrering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -37104,6 +37112,20 @@
             "title": "Visa vad du kan",
             "slide": 8,
             "reason": "Individuell utcheckning; inget facit."
+          }
+        ],
+        "supplementarySources": [
+          {
+            "path": "ma4/kapitel-4/komplexa-tal-och-i/math-solutions.js",
+            "blob": "6c36b0447edafbe636714106eee06dff609c13d7",
+            "locations": [
+              "i-source-simple",
+              "i-source-quadratic"
+            ],
+            "cardIds": [
+              "ma4-komplex-komplexa-tal-och-i-3"
+            ],
+            "note": "Endast genomgångens två lösningar; självtest och utcheckning ej importerade."
           }
         ]
       },
