@@ -355,6 +355,28 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: fem kort fördjupade med lutning och division med noll, asymptotens ensidiga beteende, halvvarvsperiod, skillnad mellan vertikal skalning och vinkelfaktor samt fullständig intervallmetod. Bild 1–2 kartlagda. Självständigt försök och Socrative ej importerade.
 - Rättelse: `eb8675d33205dd5f68eb6e067e50cf2d32aa8e03`; regression `b81d6551714b05f5f08f4965be44e7e2964ce6ff`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-MA4-001-013 – Summan av sinus och cosinus: härledning och fasvillkor
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html` (blob `296e6be223dd81a651435a01f6a78808c97b2ee7`), bild 1–7, 9.
+- Belägg och åtgärd: fem kort fördjupade med koefficientjämförelse, fullständig amplitud- och fashärledning, källans villkor a>0, oavrundad fas i grafverktyg, extremvärden och generell ekvationsmetod. Bild 1 och 5 kartlagda. Självständigt facit, Socrative och individuell kontroll ej importerade.
+- Rättelse: `1e1b624efdd8fc9d3d89489b489112ea6639313c`; regression `187ee63985b3c77c6f5834e670189dd9122a47d0`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-014 – Radianer: båglängd, exakta värden och lösningsfamiljer
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html` (blob `d93612ecabcaecb7791879d52ce115d26362eb5f`), bild 1–8, 9.
+- Belägg och åtgärd: fem kort fördjupade med radianmotivering, båglängd och reglage, omvandling, exakta värden, RAD-läge, två sinusfamiljer och halvöppet intervall. Bild 1, 4 och 6 kartlagda. Självständigt facit ej importerat.
+- Rättelse: `1e1b624efdd8fc9d3d89489b489112ea6639313c`; regression `187ee63985b3c77c6f5834e670189dd9122a47d0`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-015 – Trigonometriska modeller: enheter, intervall och startfas
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/trigonometriska-modeller/index.html` (blob `0a16c7a28fcd115a024e5f84572141e05b6e79ef`), bild 1–9, 10.
+- Belägg och åtgärd: sex kort fördjupade med modellens parametrar och enheter, temperaturens båda lösningsfamiljer, hela olikhetskedjan för mittlinjen, hjulets amplitud och vinkelhastighet samt startfas. Bild 1, 2 och 4 kartlagda. Självständigt facit ej importerat.
+- Rättelse: `1e1b624efdd8fc9d3d89489b489112ea6639313c`; regression `187ee63985b3c77c6f5834e670189dd9122a47d0`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
