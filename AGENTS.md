@@ -1,5 +1,16 @@
 # Publishing lesson changes
 
+## Jafla – obligatorisk kunskapssynk vid lektionsproduktion (lärarbeslut 2026-12-13)
+
+Gäller Fy1, Fy2, Ma3c/mato1c, Ma4 och Ma5. Se [Jaflas pedagogiska krav](jafla/pedagogik/kravspecifikation.md) och [publiceringsflödet](jafla/kunskap/PUBLICERING.md). Kunskapsbiblioteket är ett härlett, versionsbundet stöd för samma undervisning, inte en parallell lärobok.
+
+- Vid **ny ordinarie lektion**: registrera den i det befintliga lektionsregistret och elevnavigationen. Skapa samtidigt Jaflas källförankrade ämneskort och en täckningskarta över alla betydelsebärande idéer, definitioner, satser, bevis/härledningar, metoder, figurer, fullständiga exempel och återkopplingar. Använd elevgodkänt innehåll, exakta källplatser och källversioner. Bevara metod och MathML. Kopiera inte lärobok, prov, Veckokoll, bedömningsfacit eller lärarstöd.
+- Vid **ändrad lektion**: granska berörda kort mot den nya källan; ersätt eller ta bort föråldrat material. En rent teknisk ändring får dokumenteras som sådan efter faktisk kontroll. Vid ändring av delade resurser ska påverkan på lektionsinnehållet uttryckligen bedömas. Ofullständig original-/metodgranskning får aldrig döljas med en ny hash.
+- Vid **ändrad planering, ny eller borttagen lektion**: generera katalogen i samma ändringspaket med `node jafla/kunskap/build-catalog.mjs --write`. Ändra källregistret/planeringen, aldrig katalogens datum manuellt. Ta bort kort, godkännanden och länkar för material som dragits tillbaka.
+- Uppdatera versionsbundna granskningsposter enligt publiceringsflödet. Innehållsgodkännande för AI kräver ett uttryckligt lärarbeslut bundet till kortets version och lektionskällans fingeravtryck; publicering av webblektionen, gröna tester och metadata är inte godkännande. Stale kort/godkännanden får inte användas. Vid källkonflikt gäller befintlig metodgrind.
+- Kör **Jafla publication sync** för samma PR före merge och kontrollera efter publicering. Inga separata efterhandsuppdateringar eller betalda AI-anrop behövs för indexeringen. Om kunskapsuppdateringen inte är verifierad: rapportera blockeraren, inte en slutförd sampublicering. Befintliga äldre lektioner utan kort fylls på i separat dokumenterad kursvis genomgång; tekniska metadata får inte förväxlas med ämnesgranskning.
+
+
 ## Första versionen ska vara undervisningsklar (alla kurser, lärarbeslut 2026-12-11)
 
 Den här standarden gäller varje ny och omarbetad lektion i samtliga kurser. Använd den från källkartan till förhandsgranskningen före publicering. [Cirkulär centralrörelse](fy2/kapitel-1/cirkular-centralrorelse/index.html) och [fortsättningslektionen](fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html) visar principerna i praktik. Följ respektive kurs arbetssätt och notation.

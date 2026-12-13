@@ -8,3 +8,6 @@
 - AI-server återstår. Detta är en lärare-pilot utan kostnad och utan elevlansering. Nästa: godkänd källmatris, testfrågor, säkert backend, SymPy-koppling, kamera och riktiga modelltester.
 
 - Integralpilot: alla tolv lektionsbilder har en uttrycklig kortkoppling. Matematiska fragment för valda genomarbetade undervisningsexempel och motiveringar är byteexakta MathML-utdrag från den publicerade lektionen, inte egna omräkningar eller provfacit. Lösningskedjor är stängda före aktivt klick i testvyn. Den faktiska interaktiva figuren finns kvar i källlektionen. Källa och placering ingår i varje kort. Hela övriga kursernas ämnesinnehåll återstår att källgranska och godkänna.
+
+## Sampublicering från 2026-12-13
+Se [PUBLICERING.md](PUBLICERING.md). Jafla publication sync körs vid kurs-, planerings- och registerändringar. Genererad katalog, ämneskort, versionsbunden granskning och eventuella återkallade godkännanden ska följa samma PR. Äldre ämnesinnehåll backfylls separat. Ingen AI-anslutning eller automatisk innehållsgodkännande.

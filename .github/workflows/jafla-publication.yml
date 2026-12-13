@@ -1,0 +1,59 @@
+name: Jafla publication sync
+on:
+  pull_request:
+    paths:
+      - 'fy1/**'
+      - 'fy2/**'
+      - 'mato1c/**'
+      - 'ma4/**'
+      - 'ma5/**'
+      - 'gemensamt/**'
+      - 'granskning/fokuslage-register.md'
+      - 'jafla/kunskap/**'
+      - 'jafla/pedagogik/**'
+      - 'AGENTS.md'
+      - '.github/workflows/jafla-publication.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fy1/**'
+      - 'fy2/**'
+      - 'mato1c/**'
+      - 'ma4/**'
+      - 'ma5/**'
+      - 'gemensamt/**'
+      - 'granskning/fokuslage-register.md'
+      - 'jafla/kunskap/**'
+      - 'jafla/pedagogik/**'
+      - 'AGENTS.md'
+      - '.github/workflows/jafla-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate catalogue and verify source versions
+        run: |
+          node jafla/kunskap/build-catalog.mjs --write
+          git diff --exit-code -- jafla/kunskap/catalog.json
+      - name: Search and update-policy tests
+        run: |
+          node jafla/kunskap/test-search.mjs
+          node jafla/kunskap/test-publication.mjs
+      - name: Check publication delta and approval versions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BASE:jafla/kunskap/catalog.json" 2>/dev/null; then
+            node jafla/kunskap/check-publication.mjs "$BASE"
+          else
+            node jafla/kunskap/check-publication.mjs
+          fi
