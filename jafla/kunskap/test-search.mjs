@@ -43,7 +43,10 @@ const approvalData=JSON.parse(fs.readFileSync("jafla/kunskap/approvals.json","ut
 const report=coverageReport(cat,k,approvalData);
 assert.equal(report.total.total,cat.lessons.length);
 assert.equal(report.total.cards,k.cards.length);
-assert.equal(report.total.approvedCards,0);
+assert.equal(report.total.approvedCards,k.cards.filter(c=>approvalData.cards.some(a=>a.id===c.id)).length);
+assert.equal(coverageReport(cat,k,{cards:[]}).total.approvedCards,0);
+const firstCard=k.cards[0];assert.equal(coverageReport(cat,k,{cards:[{id:firstCard.id}]}).total.approvedCards,1);
+assert.equal(coverageReport(cat,{cards:[firstCard,{...firstCard,id:"duplicate-fixture"}]}).total.covered,1);
 assert.ok(report.rows.find(x=>x.course==="Fy1").covered>=18);
 for(const [q,id] of [["sned dragkraft pulka","fy1-force-friction-oblique"],["kraftmoment momentarm","fy1-force-torque"],["spännkraft två bilar","fy1-force-two-cars"],["fjädrar serie parallell","fy1-force-spring-combinations"],["gravitationslagen tyngdacceleration härled","fy1-force-gravity-g"]]){assert.ok(searchLibrary(cat,k,q,"Fy1",30).some(h=>h.id===id),"Missing "+id);}
 for(const l of k.fy1Chapter4Backfill.lessons)for(const m of l.locations){if(m.status==="excluded-activity")continue;assert.ok(m.cardIds.length);for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
