@@ -294,8 +294,8 @@
       "path": "ma5/kapitel-1/kombinationer/index.html",
       "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
       "anchor": "formel",
-      "location": "formel; fördjupning: poker, formel, taco, symmetri, fest, digital och arbete",
-      "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval. Källans ordning: räkna först P(n,k), dividera sedan med k! eftersom samma valda mängd förekommer i k! sorteringar. För 52 kort: 52·51·50·49·48/5!=52!/(5!·47!). Symmetri C(n,k)=C(n,n−k) eftersom varje urval entydigt bestämmer det bortvalda. Tacofallet: C(7,3)=7!/(3!·4!)=(7·6·5)/(3·2·1)=35. I festexemplet väljs 7 av 12, två bestämda får inte båda komma: dela först upp i ingen, den första, den andra: C(10,7)+C(10,6)+C(10,6)=120+210+210=540. Källans jämförelse: C(12,7)−C(10,5)=792−252=540. Multiplicera inom ett fall, addera åtskilda fall. Skriv upp för hand innan nCr/nPr används. NOKflex 1144–1155, alla angivna uppgifter på minst 3 av 5 nivåer. Vid fastnande: fråga om en omkastning skapar ett nytt utfall. Numrerad uppgift 1158:s uppställning och slutkontroll hålls utanför.",
+      "location": "formel; fördjupning: poker, formel, taco, symmetri, fest (enbart metod), digital och arbete",
+      "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval. Källans ordning: räkna först P(n,k), dividera sedan med k! eftersom samma valda mängd förekommer i k! sorteringar. För 52 kort: 52·51·50·49·48/5!=52!/(5!·47!). Symmetri C(n,k)=C(n,n−k) eftersom varje urval entydigt bestämmer det bortvalda. Tacofallet: C(7,3)=7!/(3!·4!)=(7·6·5)/(3·2·1)=35. Om två bestämda personer inte får ingå tillsammans, dela först upp i åtskilda fall: ingen, endast den första, endast den andra. Källan jämför med komplementmetoden: räkna alla urval och dra bort urval som innehåller båda. Eftersom festexemplet hänvisas till NOKflex 1159 sparas endast metoden, inte det numeriska facit. Multiplicera inom ett fall, addera åtskilda fall. Skriv upp för hand innan nCr/nPr används. NOKflex 1144–1155, alla angivna uppgifter på minst 3 av 5 nivåer. Vid fastnande: fråga om en omkastning skapar ett nytt utfall. Numrerad uppgift 1158:s uppställning och slutkontroll hålls utanför.",
       "kind": "knowledge",
       "url": "ma5/kapitel-1/kombinationer/#formel",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -320,12 +320,7 @@
         "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow></mrow></math>",
         "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>3</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>!</mo></mrow><mrow><mn>3</mn><mo>!</mo><mo>·</mo><mn>7</mn><mo>!</mo></mrow></mfrac></mrow></math>",
         "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>8</mn></mrow><mrow><mn>3</mn><mo>·</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>120</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>!</mo></mrow><mrow><mn>7</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>120</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>1</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>1</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>2</mn><mn>1</mn></mfrac><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>6</mn></mfrac><mo>)</mo></mrow></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mn>120</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>210</mn><mo>=</mo><mn>540</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>12</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>5</mn></mfrac><mo>)</mo></mrow></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mn>792</mn><mo>−</mo><mn>252</mn><mo>=</mo><mn>540</mn></mrow></math>"
+        "<math display=\"block\"><mrow><mrow><mo>(</mo><mfrac linethickness=\"0\"><mn>10</mn><mn>7</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>!</mo></mrow><mrow><mn>7</mn><mo>!</mo><mo>·</mo><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>120</mn></mrow></math>"
       ]
     },
     {
@@ -40865,7 +40860,827 @@
         ]
       }
     ],
-    "note": "Nio tidigare otäckta lektionsadresser. Kombinationer fanns tidigare. Numrerade bokexempel, Kunskapsmatrisens uppgiftsfacit och individuella avslutningar uteslutna. Ma5-kravet alla uppgifter på minst tre av fem nivåer bevarat. Ingen originalattest."
+    "note": "Nio tidigare otäckta lektionsadresser. Kombinationer fanns tidigare. Numrerade bokexempel, Kunskapsmatrisens uppgiftsfacit och individuella avslutningar uteslutna. Ma5-kravet alla uppgifter på minst tre av fem nivåer bevarat. Ingen originalattest.",
+    "deepening": {
+      "status": "web-source deepening; original, rendering and teacher approval pending",
+      "lessons": [
+        {
+          "path": "ma5/kapitel-1/kombinationer/index.html",
+          "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
+          "locations": [
+            {
+              "anchor": "poker",
+              "cardIds": [
+                "choose"
+              ]
+            },
+            {
+              "anchor": "formel",
+              "cardIds": [
+                "choose"
+              ]
+            },
+            {
+              "anchor": "taco",
+              "cardIds": [
+                "choose"
+              ]
+            },
+            {
+              "anchor": "symmetri",
+              "cardIds": [
+                "choose"
+              ]
+            },
+            {
+              "anchor": "fest",
+              "cardIds": [
+                "choose"
+              ],
+              "status": "method only"
+            },
+            {
+              "anchor": "digital",
+              "cardIds": [
+                "choose"
+              ]
+            },
+            {
+              "anchor": "arbete",
+              "cardIds": [
+                "choose"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "choose"
+          ],
+          "preservedCardIds": [],
+          "excluded": [
+            {
+              "anchor": "falltabell",
+              "reason": "NOKflex 1158; no facit"
+            },
+            {
+              "anchor": "avslut",
+              "reason": "individual control"
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/introduktion/index.html",
+          "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+          "locations": [
+            {
+              "title": "Från Ma1c till Ma5",
+              "anchor": "kursen",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-introduktion-kursen"
+              ]
+            },
+            {
+              "title": "Äpplen: diskret eller kontinuerligt?",
+              "anchor": "diskret",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-introduktion-diskret"
+              ]
+            },
+            {
+              "title": "Hur många sätt?",
+              "anchor": "platser",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-introduktion-platser"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-introduktion-kursen",
+            "ma5-komb-introduktion-diskret",
+            "ma5-komb-introduktion-platser"
+          ],
+          "preservedCardIds": [],
+          "excluded": [
+            {
+              "title": "Välkommen till Ma5",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Arbeta med sannolikhetslära från Ma1c",
+              "anchor": "arbete",
+              "slide": 5,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera målen",
+              "anchor": "avslut",
+              "slide": 6,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/ladprincipen/index.html",
+          "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+          "locations": [
+            {
+              "title": "Lådprincipen",
+              "anchor": "princip",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-ladprincipen-princip"
+              ]
+            },
+            {
+              "title": "Den generaliserade lådprincipen",
+              "anchor": "generell",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-ladprincipen-generell"
+              ]
+            },
+            {
+              "title": "Parkrutorna i Danmark",
+              "anchor": "danmark",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-ladprincipen-danmark"
+              ]
+            },
+            {
+              "title": "Hur stor behöver rutan vara?",
+              "anchor": "geometri",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-ladprincipen-geometri"
+              ]
+            },
+            {
+              "title": "Räkna i NOKflex",
+              "anchor": "arbete",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-ladprincipen-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-ladprincipen-princip",
+            "ma5-komb-ladprincipen-generell",
+            "ma5-komb-ladprincipen-danmark",
+            "ma5-komb-ladprincipen-geometri"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-ladprincipen-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Startfråga: pokerhänder",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Gemensam avslutning",
+              "anchor": "avslut",
+              "slide": 7,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+          "blob": "6993131cb5c8f3c0cd1f35f3ee85d4661e72d5b2",
+          "locations": [
+            {
+              "title": "Exempel 1 · Vilka mängder är väldefinierade?",
+              "anchor": "exempel-1",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-1"
+              ]
+            },
+            {
+              "title": "Exempel 1 · Skriv en regel för heltalen",
+              "anchor": "mangdbyggaren",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-mangdbyggaren"
+              ]
+            },
+            {
+              "title": "Exempel 2 a · Från diagram till mängdbyggare",
+              "anchor": "exempel-2a",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-2a"
+              ]
+            },
+            {
+              "title": "Exempel 2 b · En mängd som fortsätter",
+              "anchor": "exempel-2b",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-2b"
+              ]
+            },
+            {
+              "title": "Exempel 3 · Skriv elementen i storleksordning",
+              "anchor": "exempel-3",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-3"
+              ]
+            },
+            {
+              "title": "Exempel 4 · Pascals triangel och delmängder",
+              "anchor": "exempel-4",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-4"
+              ]
+            },
+            {
+              "title": "Exempel 5 · Två frisyrer",
+              "anchor": "exempel-5",
+              "slide": 8,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-exempel-5"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 9,
+              "cardIds": [
+                "ma5-komb-mangder-grundbegrepp-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-mangder-grundbegrepp-exempel-1",
+            "ma5-komb-mangder-grundbegrepp-mangdbyggaren",
+            "ma5-komb-mangder-grundbegrepp-exempel-2a",
+            "ma5-komb-mangder-grundbegrepp-exempel-2b",
+            "ma5-komb-mangder-grundbegrepp-exempel-3",
+            "ma5-komb-mangder-grundbegrepp-exempel-4",
+            "ma5-komb-mangder-grundbegrepp-exempel-5"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-mangder-grundbegrepp-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Mängder – grundbegrepp",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 10,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+          "blob": "a753ce6f634808c188ffc4b14ab4e231eec0ceca",
+          "locations": [
+            {
+              "title": "Så läser du två cirklar",
+              "anchor": "begrepp",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-mangdoperatorer-begrepp"
+              ]
+            },
+            {
+              "title": "Exempel 2 b · Union",
+              "anchor": "exempel-2b",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-mangdoperatorer-exempel-2b"
+              ]
+            },
+            {
+              "title": "Exempel 2 c · Mängddifferens",
+              "anchor": "exempel-2c",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-mangdoperatorer-exempel-2c"
+              ]
+            },
+            {
+              "title": "Exempel 2 d · Komplement",
+              "anchor": "exempel-2d",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-mangdoperatorer-exempel-2d"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-komb-mangdoperatorer-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-mangdoperatorer-begrepp",
+            "ma5-komb-mangdoperatorer-exempel-2b",
+            "ma5-komb-mangdoperatorer-exempel-2c",
+            "ma5-komb-mangdoperatorer-exempel-2d"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-mangdoperatorer-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Mängdoperatorer",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 1 · Vad gillar Jakob och Jonas?",
+              "anchor": "exempel-1",
+              "slide": 3,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 2 a · Kardinalitet och snitt",
+              "anchor": "exempel-2a",
+              "slide": 4,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/venndiagram/index.html",
+          "blob": "0e6ae8d2bbe7f8322f87802d6c34608881bd2682",
+          "locations": [
+            {
+              "title": "Exempel 1 · Trianglar och rektanglar",
+              "anchor": "exempel-1",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-venndiagram-exempel-1"
+              ]
+            },
+            {
+              "title": "Exempel 2 a · Placera serierna i diagrammet",
+              "anchor": "exempel-2a",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-venndiagram-exempel-2a"
+              ]
+            },
+            {
+              "title": "Exempel 2 a · Räkna regionerna",
+              "anchor": "rakna-regioner",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-venndiagram-rakna-regioner"
+              ]
+            },
+            {
+              "title": "Exempel 2 b · Beräkna unionen med PIE",
+              "anchor": "exempel-2b",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-venndiagram-exempel-2b"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-komb-venndiagram-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-venndiagram-exempel-1",
+            "ma5-komb-venndiagram-exempel-2a",
+            "ma5-komb-venndiagram-rakna-regioner",
+            "ma5-komb-venndiagram-exempel-2b"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-venndiagram-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Venndiagram",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Tolka två eller tre mängder",
+              "anchor": "tolka-tva",
+              "slide": 3,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Tre mängder · Vad visar mitten?",
+              "anchor": "tolka-tre",
+              "slide": 4,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+          "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+          "locations": [
+            {
+              "title": "Multiplikationsprincipen",
+              "anchor": "multiplikation",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-multiplikations-och-additionsprincipen-multiplikation"
+              ]
+            },
+            {
+              "title": "Additionsprincipen",
+              "anchor": "addition",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-multiplikations-och-additionsprincipen-addition"
+              ]
+            },
+            {
+              "title": "Samma klädval – olika villkor",
+              "anchor": "och-eller",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-multiplikations-och-additionsprincipen-och-eller"
+              ]
+            },
+            {
+              "title": "Räkna i NOKflex",
+              "anchor": "arbete",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-multiplikations-och-additionsprincipen-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-multiplikations-och-additionsprincipen-multiplikation",
+            "ma5-komb-multiplikations-och-additionsprincipen-addition",
+            "ma5-komb-multiplikations-och-additionsprincipen-och-eller"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-multiplikations-och-additionsprincipen-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Startfråga",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Välj böcker (1122)",
+              "anchor": "bocker",
+              "slide": 5,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Gemensamma stödexempel",
+              "anchor": "stod",
+              "slide": 6,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Extra stöd: binära tal (1132)",
+              "anchor": "binar",
+              "slide": 8,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera målen",
+              "anchor": "avslut",
+              "slide": 9,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/permutationer/index.html",
+          "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+          "locations": [
+            {
+              "title": "Permutationer och fakultet",
+              "anchor": "fakultet",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-permutationer-fakultet"
+              ]
+            },
+            {
+              "title": "Permutationer av k bland n",
+              "anchor": "val",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-permutationer-val"
+              ]
+            },
+            {
+              "title": "Beräkna P(9,3)",
+              "anchor": "mellanled",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-permutationer-mellanled"
+              ]
+            },
+            {
+              "title": "Varför är 0!=1?",
+              "anchor": "noll",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-permutationer-noll"
+              ]
+            },
+            {
+              "title": "Ord med olika och identiska bokstäver",
+              "anchor": "abc",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-permutationer-abc"
+              ]
+            },
+            {
+              "title": "Fler kopior: AABBB",
+              "anchor": "aabbb",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-permutationer-aabbb"
+              ]
+            },
+            {
+              "title": "Räkna i NOKflex",
+              "anchor": "arbete",
+              "slide": 9,
+              "cardIds": [
+                "ma5-komb-permutationer-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-permutationer-fakultet",
+            "ma5-komb-permutationer-val",
+            "ma5-komb-permutationer-mellanled",
+            "ma5-komb-permutationer-noll",
+            "ma5-komb-permutationer-abc",
+            "ma5-komb-permutationer-aabbb"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-permutationer-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "När ordningen spelar roll",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Gemensamma stödexempel",
+              "anchor": "tavlan",
+              "slide": 8,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera målen",
+              "anchor": "avslut",
+              "slide": 10,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+          "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+          "locations": [
+            {
+              "title": "Repetition från Ma1c",
+              "anchor": "begrepp",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-begrepp"
+              ]
+            },
+            {
+              "title": "Två slantsinglingar",
+              "anchor": "trad",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-trad"
+              ]
+            },
+            {
+              "title": "Sannolikheten – hela uppställningen",
+              "anchor": "berakning",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-berakning"
+              ]
+            },
+            {
+              "title": "Jacobs fyrfältstabell",
+              "anchor": "fyrfalt",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt"
+              ]
+            },
+            {
+              "title": "Med repetition, utan hänsyn till ordning",
+              "anchor": "glass",
+              "slide": 7,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-glass"
+              ]
+            },
+            {
+              "title": "Tre personer och tre stolar",
+              "anchor": "stolar",
+              "slide": 8,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-stolar"
+              ]
+            },
+            {
+              "title": "Räkna klart i NOKflex",
+              "anchor": "arbete",
+              "slide": 10,
+              "cardIds": [
+                "ma5-komb-kombinatorik-och-sannolikhetslara-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-kombinatorik-och-sannolikhetslara-begrepp",
+            "ma5-komb-kombinatorik-och-sannolikhetslara-trad",
+            "ma5-komb-kombinatorik-och-sannolikhetslara-berakning",
+            "ma5-komb-kombinatorik-och-sannolikhetslara-fyrfalt",
+            "ma5-komb-kombinatorik-och-sannolikhetslara-glass",
+            "ma5-komb-kombinatorik-och-sannolikhetslara-stolar"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-kombinatorik-och-sannolikhetslara-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Startfråga: vilken metod?",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Två sköna strumpor",
+              "anchor": "strumpor",
+              "slide": 4,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Tema Poker",
+              "anchor": "poker",
+              "slide": 9,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera målen",
+              "anchor": "avslut",
+              "slide": 11,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-1/binomialsatsen/index.html",
+          "blob": "891da9b32954da553186c9180087bb8bddb9163b",
+          "locations": [
+            {
+              "title": "Binomialsatsen",
+              "anchor": "sats",
+              "slide": 2,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-sats"
+              ]
+            },
+            {
+              "title": "Bygg Pascals triangel",
+              "anchor": "pascal",
+              "slide": 3,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-pascal"
+              ]
+            },
+            {
+              "title": "Pascals formel",
+              "anchor": "formel",
+              "slide": 4,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-formel"
+              ]
+            },
+            {
+              "title": "De tre första termerna i (a−2b)12",
+              "anchor": "tolv",
+              "slide": 5,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-tolv"
+              ]
+            },
+            {
+              "title": "Bestäm tredje termen på två sätt",
+              "anchor": "tvasatt",
+              "slide": 6,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-tvasatt"
+              ]
+            },
+            {
+              "title": "Räkna i NOKflex",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-komb-binomialsatsen-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-komb-binomialsatsen-sats",
+            "ma5-komb-binomialsatsen-pascal",
+            "ma5-komb-binomialsatsen-formel",
+            "ma5-komb-binomialsatsen-tolv",
+            "ma5-komb-binomialsatsen-tvasatt"
+          ],
+          "preservedCardIds": [
+            "ma5-komb-binomialsatsen-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Startfråga: från kvadreringsregeln",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Repetition: lotteriet från Kunskapsmatrisen",
+              "anchor": "lotteri",
+              "slide": 7,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera målen",
+              "anchor": "avslut",
+              "slide": 9,
+              "reason": "Start/återkallning, bok- eller bedömningsanknutet exempel, elevaktivitet eller avslutning; inget facit importerat."
+            }
+          ]
+        }
+      ],
+      "sourceIssues": [
+        {
+          "id": "JAFLA-MA5-001-001",
+          "path": "ma5/kapitel-1/ladprincipen/index.html",
+          "anchor": "geometri",
+          "note": "Källans hörnplacering visar att 2 m räcker; den visar inte i sig att 2 m är globalt minsta sidlängd. Kortet skiljer tillräcklighet från optimalitet."
+        },
+        {
+          "id": "JAFLA-MA5-001-002",
+          "path": "ma5/kapitel-1/kombinationer/index.html",
+          "anchor": "fest",
+          "note": "Källan kopplar festexemplet till NOKflex 1159. Endast generell falluppdelning och komplementmetod bevaras; inget numeriskt facit."
+        }
+      ],
+      "note": "Numrerade bok-/Teamsfacit, Socrative, Kunskapsmatris och individuella kontroller utanför. Befintliga bokhänvisningar bevarade. Ingen lärarattest. Källkartorna omfattar valda undervisningsavsnitt, inte fullständig originalgranskning."
+    }
   },
   "ma5Chapter2Backfill": {
     "status": "source-reviewed pilot; teacher approval pending",
@@ -41841,7 +42656,1114 @@
         ]
       }
     ],
-    "note": "13 previously uncovered addresses; source slides mapped, selected method summaries and MathML. No individual exit answers or bokuppgiftsfacit; no original film verification."
+    "note": "13 previously uncovered addresses; source slides mapped, selected method summaries and MathML. No individual exit answers or bokuppgiftsfacit; no original film verification.",
+    "deepening": {
+      "status": "web-source deepening; original, rendering and teacher approval pending",
+      "lessons": [
+        {
+          "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+          "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+          "locations": [
+            {
+              "title": "Från spel till talföljd",
+              "anchor": "mal",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-mal"
+              ]
+            },
+            {
+              "title": "Exempel 1 – kvadrattal",
+              "anchor": "kvadrattal",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-kvadrattal"
+              ]
+            },
+            {
+              "title": "Fibonacci",
+              "anchor": "fibonacci",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-fibonacci"
+              ]
+            },
+            {
+              "title": "Exempel 2 – vilket tal kommer sedan?",
+              "anchor": "olika-regler",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-olika-regler"
+              ]
+            },
+            {
+              "title": "Exempel 3 – sluten och rekursiv formel (del 2)",
+              "anchor": "formler",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-formler"
+              ]
+            },
+            {
+              "title": "Exempel 4 – hur många korvar låg på grillen? (del 2)",
+              "anchor": "summa",
+              "slide": 9,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-summa"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 10,
+              "cardIds": [
+                "ma5-diskret-talfoljder-inledning-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talfoljder-inledning-mal",
+            "ma5-diskret-talfoljder-inledning-kvadrattal",
+            "ma5-diskret-talfoljder-inledning-fibonacci",
+            "ma5-diskret-talfoljder-inledning-olika-regler",
+            "ma5-diskret-talfoljder-inledning-formler",
+            "ma5-diskret-talfoljder-inledning-summa"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talfoljder-inledning-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Tornen i Hanoi",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – tandpetarmönstret (del 1)",
+              "anchor": "tandpetare",
+              "slide": 6,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 4 – två korvbeställningar (del 1)",
+              "anchor": "korvar",
+              "slide": 8,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 11,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+          "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+          "locations": [
+            {
+              "title": "Konstant differens",
+              "anchor": "formel",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talfoljder-aritmetiska-formel"
+              ]
+            },
+            {
+              "title": "Summan av en aritmetisk talföljd",
+              "anchor": "summa",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talfoljder-aritmetiska-summa"
+              ]
+            },
+            {
+              "title": "Exempel 1 – Gauss summa",
+              "anchor": "gauss",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-talfoljder-aritmetiska-gauss"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-talfoljder-aritmetiska-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talfoljder-aritmetiska-formel",
+            "ma5-diskret-talfoljder-aritmetiska-summa",
+            "ma5-diskret-talfoljder-aritmetiska-gauss"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talfoljder-aritmetiska-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Aritmetiska talföljder",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 2 – det 20:e talet",
+              "anchor": "ex2235b",
+              "slide": 5,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – summan av de 20 första talen",
+              "anchor": "ex2235c",
+              "slide": 6,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 8,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+          "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+          "locations": [
+            {
+              "title": "Konstant kvot",
+              "anchor": "formel",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-formel"
+              ]
+            },
+            {
+              "title": "Exempel 1 – bestäm ett element",
+              "anchor": "element",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-element"
+              ]
+            },
+            {
+              "title": "Exempel 2 – bestäm kvoten",
+              "anchor": "kvot",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-kvot"
+              ]
+            },
+            {
+              "title": "Geometrisk summa",
+              "anchor": "summa",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-summa"
+              ]
+            },
+            {
+              "title": "Exempel 5 – oändligt många matematiker",
+              "anchor": "grans",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-grans"
+              ]
+            },
+            {
+              "title": "Exempel 6 – summan börjar inte alltid vid ett",
+              "anchor": "sigma",
+              "slide": 9,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-sigma"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 10,
+              "cardIds": [
+                "ma5-diskret-talfoljder-geometriska-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talfoljder-geometriska-formel",
+            "ma5-diskret-talfoljder-geometriska-element",
+            "ma5-diskret-talfoljder-geometriska-kvot",
+            "ma5-diskret-talfoljder-geometriska-summa",
+            "ma5-diskret-talfoljder-geometriska-grans",
+            "ma5-diskret-talfoljder-geometriska-sigma"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talfoljder-geometriska-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Geometriska talföljder",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – nio termer, 3,15,75,…",
+              "anchor": "summa-a",
+              "slide": 6,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 4 – nio termer, 24,12,6,…",
+              "anchor": "summa-b",
+              "slide": 7,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 11,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+          "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+          "locations": [
+            {
+              "title": "Explicit och rekursiv formel",
+              "anchor": "definition",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-definition"
+              ]
+            },
+            {
+              "title": "Exempel 1 – från ett element till nästa",
+              "anchor": "plus-tre",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-plus-tre"
+              ]
+            },
+            {
+              "title": "Exempel 2 – fakultet",
+              "anchor": "fakultet",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-fakultet"
+              ]
+            },
+            {
+              "title": "Exempel 3 – beräkna a4",
+              "anchor": "kvadrat",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-kvadrat"
+              ]
+            },
+            {
+              "title": "Exempel 4 – triangeltalen",
+              "anchor": "triangeltal",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-triangeltal"
+              ]
+            },
+            {
+              "title": "Exempel 5 – Fibonaccis kaninmodell",
+              "anchor": "kaniner",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-kaniner"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-talfoljder-rekursionsformler-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talfoljder-rekursionsformler-definition",
+            "ma5-diskret-talfoljder-rekursionsformler-plus-tre",
+            "ma5-diskret-talfoljder-rekursionsformler-fakultet",
+            "ma5-diskret-talfoljder-rekursionsformler-kvadrat",
+            "ma5-diskret-talfoljder-rekursionsformler-triangeltal",
+            "ma5-diskret-talfoljder-rekursionsformler-kaniner"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talfoljder-rekursionsformler-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Vad är en rekursionsformel?",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+          "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+          "locations": [
+            {
+              "title": "Exempel 1 – sparande",
+              "anchor": "sparande",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-sparande"
+              ]
+            },
+            {
+              "title": "Exempel 2 – en modell för halverade doser",
+              "anchor": "medicin",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-medicin"
+              ]
+            },
+            {
+              "title": "Exempel 3 – annuitetslån (del 1)",
+              "anchor": "lan",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-lan"
+              ]
+            },
+            {
+              "title": "Exempel 3 – betalningarnas slutvärde (del 2)",
+              "anchor": "betalningar",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-betalningar"
+              ]
+            },
+            {
+              "title": "Exempel 3 – lös ekvationen (del 3)",
+              "anchor": "ekvation",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-ekvation"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-talfoljder-tillampningar-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talfoljder-tillampningar-sparande",
+            "ma5-diskret-talfoljder-tillampningar-medicin",
+            "ma5-diskret-talfoljder-tillampningar-lan",
+            "ma5-diskret-talfoljder-tillampningar-betalningar",
+            "ma5-diskret-talfoljder-tillampningar-ekvation"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talfoljder-tillampningar-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Tillämpningar av talföljder",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 8,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+          "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+          "locations": [
+            {
+              "title": "Delare, faktorer och multipler",
+              "anchor": "delbarhet",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-delbarhet"
+              ]
+            },
+            {
+              "title": "Primtal och primtalsfaktorisering",
+              "anchor": "primtal",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-primtal"
+              ]
+            },
+            {
+              "title": "Sex delbarhetsregler",
+              "anchor": "delbarhetsregler",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-delbarhetsregler"
+              ]
+            },
+            {
+              "title": "Hur långt måste vi testa?",
+              "anchor": "kvadratrot",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-kvadratrot"
+              ]
+            },
+            {
+              "title": "Exempel 1 · Primtalsfaktorisera 15 732",
+              "anchor": "exempel-1",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-exempel-1"
+              ]
+            },
+            {
+              "title": "Exempel 2 · Är 107 ett primtal?",
+              "anchor": "exempel-2",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-exempel-2"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-delbarhet-och-primtal-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-delbarhet-och-primtal-delbarhet",
+            "ma5-diskret-delbarhet-och-primtal-primtal",
+            "ma5-diskret-delbarhet-och-primtal-delbarhetsregler",
+            "ma5-diskret-delbarhet-och-primtal-kvadratrot",
+            "ma5-diskret-delbarhet-och-primtal-exempel-1",
+            "ma5-diskret-delbarhet-och-primtal-exempel-2"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-delbarhet-och-primtal-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Delbarhet och primtal",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+          "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+          "locations": [
+            {
+              "title": "Största delaren och minsta multipeln",
+              "anchor": "begrepp",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-begrepp"
+              ]
+            },
+            {
+              "title": "Exempel 1 · Största gemensamma delare",
+              "anchor": "exempel-1",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-1"
+              ]
+            },
+            {
+              "title": "När SGD är 1",
+              "anchor": "relativt-prima",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-relativt-prima"
+              ]
+            },
+            {
+              "title": "Exempel 2 · Minsta gemensamma multipel",
+              "anchor": "exempel-2",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-2"
+              ]
+            },
+            {
+              "title": "Exempel 3 · Käpphästträning",
+              "anchor": "exempel-3",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-3"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-begrepp",
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-1",
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-relativt-prima",
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-2",
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-3"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Gemensamma och icke gemensamma faktorer",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 · Kontrollera mötet vid 2031",
+              "anchor": "prova-varvtider",
+              "slide": 7,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+          "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+          "locations": [
+            {
+              "title": "Kongruenta heltal och restklasser",
+              "anchor": "definition",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-definition"
+              ]
+            },
+            {
+              "title": "Fyra räknelagar",
+              "anchor": "raknelagar",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-raknelagar"
+              ]
+            },
+            {
+              "title": "Exempel 2 · Byt till enklare tal",
+              "anchor": "exempel-2",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-exempel-2"
+              ]
+            },
+            {
+              "title": "Exempel 3 · Förklara siffersumman",
+              "anchor": "exempel-3",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-exempel-3"
+              ]
+            },
+            {
+              "title": "Exempel 4 · Använd −1 som representant",
+              "anchor": "exempel-4",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-exempel-4"
+              ]
+            },
+            {
+              "title": "Exempel 5 · Visa att kongruens är transitiv",
+              "anchor": "exempel-5",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-exempel-5"
+              ]
+            },
+            {
+              "title": "Exempel 6 · Veckodagen efter 114 dagar",
+              "anchor": "exempel-6",
+              "slide": 9,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-exempel-6"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 11,
+              "cardIds": [
+                "ma5-diskret-kongruens-och-modulorakning-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-kongruens-och-modulorakning-definition",
+            "ma5-diskret-kongruens-och-modulorakning-raknelagar",
+            "ma5-diskret-kongruens-och-modulorakning-exempel-2",
+            "ma5-diskret-kongruens-och-modulorakning-exempel-3",
+            "ma5-diskret-kongruens-och-modulorakning-exempel-4",
+            "ma5-diskret-kongruens-och-modulorakning-exempel-5",
+            "ma5-diskret-kongruens-och-modulorakning-exempel-6"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-kongruens-och-modulorakning-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Kongruens och moduloräkning",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 1 · Läs symbolerna",
+              "anchor": "exempel-1",
+              "slide": 4,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 7 · Klockan om 1 000 timmar",
+              "anchor": "exempel-7",
+              "slide": 10,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 12,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+          "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+          "locations": [
+            {
+              "title": "Exempel 1 · Skriv 6 157 i utvecklad form",
+              "anchor": "exempel-1",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-exempel-1"
+              ]
+            },
+            {
+              "title": "Vilka siffror hör till basen?",
+              "anchor": "baser",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-baser"
+              ]
+            },
+            {
+              "title": "Exempel 3 · Byt till bas tio",
+              "anchor": "exempel-3",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-exempel-3"
+              ]
+            },
+            {
+              "title": "Exempel 4 a · Skriv 769 med bas åtta",
+              "anchor": "exempel-4a",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-exempel-4a"
+              ]
+            },
+            {
+              "title": "Exempel 4 b · Skriv 769 med bas sexton",
+              "anchor": "exempel-4b",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-exempel-4b"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-talsystem-med-olika-baser-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-talsystem-med-olika-baser-exempel-1",
+            "ma5-diskret-talsystem-med-olika-baser-baser",
+            "ma5-diskret-talsystem-med-olika-baser-exempel-3",
+            "ma5-diskret-talsystem-med-olika-baser-exempel-4a",
+            "ma5-diskret-talsystem-med-olika-baser-exempel-4b"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-talsystem-med-olika-baser-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Talsystem med olika baser",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 2 · Skriv tal från tre baser i utvecklad form",
+              "anchor": "exempel-2",
+              "slide": 4,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/bevis/direkta/index.html",
+          "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+          "locations": [
+            {
+              "title": "Vad gör ett bevis direkt?",
+              "anchor": "metod",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-metod"
+              ]
+            },
+            {
+              "title": "Jämna och udda heltal",
+              "anchor": "heltal",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-heltal"
+              ]
+            },
+            {
+              "title": "Exempel 1 – summan av ett jämnt och ett udda tal",
+              "anchor": "summan",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-summan"
+              ]
+            },
+            {
+              "title": "Exempel 2 – produkten av två udda heltal",
+              "anchor": "produkten",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-produkten"
+              ]
+            },
+            {
+              "title": "Från algebra till slutsats",
+              "anchor": "slutsats",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-slutsats"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-bevis-direkta-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-bevis-direkta-metod",
+            "ma5-diskret-bevis-direkta-heltal",
+            "ma5-diskret-bevis-direkta-summan",
+            "ma5-diskret-bevis-direkta-produkten",
+            "ma5-diskret-bevis-direkta-slutsats"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-bevis-direkta-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Direkta bevis",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 8,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+          "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+          "locations": [
+            {
+              "title": "Kontraposition",
+              "anchor": "kontraposition",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-kontraposition"
+              ]
+            },
+            {
+              "title": "Exempel 1 – produkten av två positiva tal",
+              "anchor": "faktorer",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-faktorer"
+              ]
+            },
+            {
+              "title": "Exempel 2 – när 3n+2 är udda",
+              "anchor": "udda",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-udda"
+              ]
+            },
+            {
+              "title": "Motsägelsebevis",
+              "anchor": "motsagelse",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-motsagelse"
+              ]
+            },
+            {
+              "title": "Exempel 3 – roten ur två är irrationell",
+              "anchor": "roten",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-roten"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-bevis-indirekta-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-bevis-indirekta-kontraposition",
+            "ma5-diskret-bevis-indirekta-faktorer",
+            "ma5-diskret-bevis-indirekta-udda",
+            "ma5-diskret-bevis-indirekta-motsagelse",
+            "ma5-diskret-bevis-indirekta-roten"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-bevis-indirekta-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Indirekta bevis",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Fyra hörn",
+              "anchor": "fyra-horn",
+              "slide": 2,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/bevis/induktion/index.html",
+          "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+          "locations": [
+            {
+              "title": "Induktionsprincipen",
+              "anchor": "princip",
+              "slide": 2,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-princip"
+              ]
+            },
+            {
+              "title": "Exempel 1 – rekursion",
+              "anchor": "rekursion-1",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-rekursion-1"
+              ]
+            },
+            {
+              "title": "Samma summa på två sätt",
+              "anchor": "notation",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-notation"
+              ]
+            },
+            {
+              "title": "Exempel 2 – summa",
+              "anchor": "summa",
+              "slide": 5,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-summa"
+              ]
+            },
+            {
+              "title": "Exempel 3 – delbarhet",
+              "anchor": "delbarhet",
+              "slide": 6,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-delbarhet"
+              ]
+            },
+            {
+              "title": "Hitta vad du kan återanvända",
+              "anchor": "metodval",
+              "slide": 7,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-metodval"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-bevis-induktion-princip",
+            "ma5-diskret-bevis-induktion-rekursion-1",
+            "ma5-diskret-bevis-induktion-notation",
+            "ma5-diskret-bevis-induktion-summa",
+            "ma5-diskret-bevis-induktion-delbarhet",
+            "ma5-diskret-bevis-induktion-metodval"
+          ],
+          "preservedCardIds": [
+            "ma5-diskret-bevis-induktion-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Induktionsbevis",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+          "blob": "a1cd656a05a6ea714fc2de60d3c12f6ab37d3f25",
+          "locations": [
+            {
+              "title": "Exempel 2 – rekursion med fördubbling minus ett",
+              "anchor": "rekursion-2",
+              "slide": 3,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-exempel-rekursion-2"
+              ]
+            },
+            {
+              "title": "Exempel 3 – rekursion med fördubbling plus ett",
+              "anchor": "rekursion-3",
+              "slide": 4,
+              "cardIds": [
+                "ma5-diskret-bevis-induktion-exempel-rekursion-3"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-diskret-bevis-induktion-exempel-rekursion-2",
+            "ma5-diskret-bevis-induktion-exempel-rekursion-3"
+          ],
+          "preservedCardIds": [],
+          "excluded": [
+            {
+              "title": "Fler exempel med lösningar",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 1 – rekursion med addition",
+              "anchor": "rekursion-1",
+              "slide": 2,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 4 – summa",
+              "anchor": "summa",
+              "slide": 5,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 5 – delbarhet",
+              "anchor": "delbarhet",
+              "slide": 6,
+              "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        }
+      ],
+      "sourceIssues": [],
+      "note": "Numrerade bok-/Teamsfacit, Socrative, Kunskapsmatris och individuella kontroller utanför. Befintliga bokhänvisningar bevarade. Ingen lärarattest. Källkartorna omfattar valda undervisningsavsnitt, inte fullständig originalgranskning."
+    }
   },
   "ma5Chapter34Backfill": {
     "status": "source-reviewed pilot; teacher approval pending",
@@ -42545,6 +44467,865 @@
         ]
       }
     ],
-    "note": "Nio tidigare otäckta adresser i analys och differentialekvationer. Teams- och bokfacit, Socrative och individuella avslutningar utelämnade. Ingen originalattest."
+    "note": "Nio tidigare otäckta adresser i analys och differentialekvationer. Teams- och bokfacit, Socrative och individuella avslutningar utelämnade. Ingen originalattest.",
+    "deepening": {
+      "status": "web-source deepening; original, rendering and teacher approval pending",
+      "lessons": [
+        {
+          "path": "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+          "blob": "0e5d489cb33088a612327cd078846f7360d7c693",
+          "locations": [
+            {
+              "anchor": "sats",
+              "cardIds": [
+                "ode"
+              ]
+            },
+            {
+              "anchor": "kurvskara",
+              "cardIds": [
+                "ode"
+              ]
+            },
+            {
+              "anchor": "ex1",
+              "cardIds": [
+                "ode"
+              ]
+            },
+            {
+              "anchor": "ex1b",
+              "cardIds": [
+                "ode"
+              ]
+            },
+            {
+              "anchor": "eget-arbete",
+              "cardIds": [
+                "ode"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ode"
+          ],
+          "preservedCardIds": [],
+          "excluded": [
+            {
+              "anchor": "traning",
+              "reason": "independent exercise"
+            },
+            {
+              "anchor": "avslutning",
+              "reason": "individual control"
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-3/repetition/index.html",
+          "blob": "5b65acafb6b831503eb38634360c47f7d3d26ae0",
+          "locations": [
+            {
+              "title": "Derivatans definition",
+              "anchor": "definition",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-repetition-definition"
+              ]
+            },
+            {
+              "title": "Exempel 1 – från sekant till tangent",
+              "anchor": "sekant",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-repetition-sekant"
+              ]
+            },
+            {
+              "title": "Derivator av grundfunktioner",
+              "anchor": "regler",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-repetition-regler"
+              ]
+            },
+            {
+              "title": "Summa, konstant faktor, produkt och kvot",
+              "anchor": "kombinera",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-repetition-kombinera"
+              ]
+            },
+            {
+              "title": "Första och andra derivatan",
+              "anchor": "andra",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-repetition-andra"
+              ]
+            },
+            {
+              "title": "Kedjeregeln",
+              "anchor": "kedja",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-repetition-kedja"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-repetition-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-repetition-definition",
+            "ma5-analys-repetition-sekant",
+            "ma5-analys-repetition-regler",
+            "ma5-analys-repetition-kombinera",
+            "ma5-analys-repetition-andra",
+            "ma5-analys-repetition-kedja"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-repetition-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Repetition av derivator",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-3/implicit-derivering/index.html",
+          "blob": "703f0b64d6ed3c2aaed3596582990a0df476b974",
+          "locations": [
+            {
+              "title": "Derivera ekvationen direkt",
+              "anchor": "metod",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-implicit-derivering-metod"
+              ]
+            },
+            {
+              "title": "Hitta den inre derivatan",
+              "anchor": "termer",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-implicit-derivering-termer"
+              ]
+            },
+            {
+              "title": "Exempel 1 – bestäm lutningen i origo",
+              "anchor": "origo",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-implicit-derivering-origo"
+              ]
+            },
+            {
+              "title": "När storheterna beror på tiden",
+              "anchor": "hastighet",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-implicit-derivering-hastighet"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-implicit-derivering-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-implicit-derivering-metod",
+            "ma5-analys-implicit-derivering-termer",
+            "ma5-analys-implicit-derivering-origo",
+            "ma5-analys-implicit-derivering-hastighet"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-implicit-derivering-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Implicit derivering",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 2 – vätskan från en kran",
+              "anchor": "kran",
+              "slide": 6,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 8,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – stöd till 5012",
+              "anchor": "bil",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 4 – stöd till 5013",
+              "anchor": "ellips",
+              "slide": 10,
+              "reason": "Teams-uppgift 5013; facit utelämnat. MathML verifierat: punkten (√3,2) ligger på ellipsen och tangenten är korrekt."
+            },
+            {
+              "title": "Film om förändringstakt",
+              "anchor": "fordjupning",
+              "slide": 11,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-3/partiell-integration/index.html",
+          "blob": "1a51d5383000afab9bfc0197d3242995c03c5f97",
+          "locations": [
+            {
+              "title": "Produktregeln baklänges",
+              "anchor": "regel",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-partiell-integration-regel"
+              ]
+            },
+            {
+              "title": "Välj g så att den nya integralen blir enklare",
+              "anchor": "val",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-partiell-integration-val"
+              ]
+            },
+            {
+              "title": "Exempel 1 – jämför två val",
+              "anchor": "sinus",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-partiell-integration-sinus"
+              ]
+            },
+            {
+              "title": "Exempel 2 – logaritmen deriveras bort",
+              "anchor": "logaritm",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-partiell-integration-logaritm"
+              ]
+            },
+            {
+              "title": "Gränser och återkommande integraler",
+              "anchor": "varianter",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-partiell-integration-varianter"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-partiell-integration-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-partiell-integration-regel",
+            "ma5-analys-partiell-integration-val",
+            "ma5-analys-partiell-integration-sinus",
+            "ma5-analys-partiell-integration-logaritm",
+            "ma5-analys-partiell-integration-varianter"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-partiell-integration-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Partiell integration",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – cosinus med en inre faktor",
+              "anchor": "cosinus",
+              "slide": 6,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 4 – en exponentialfunktion (5064 a)",
+              "anchor": "exp-a",
+              "slide": 10,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 5 – en exponentialfunktion (5064 b)",
+              "anchor": "exp-b",
+              "slide": 11,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-3/substitution/index.html",
+          "blob": "8a08126b4a2e6e37f366f1b977eed156c58566d4",
+          "locations": [
+            {
+              "title": "Kedjeregeln baklänges",
+              "anchor": "metod",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-substitution-metod"
+              ]
+            },
+            {
+              "title": "Exempel 1 – en exponentialfunktion",
+              "anchor": "exponent",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-substitution-exponent"
+              ]
+            },
+            {
+              "title": "Byt även gränserna",
+              "anchor": "granser",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-substitution-granser"
+              ]
+            },
+            {
+              "title": "Eget arbete",
+              "anchor": "arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-substitution-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-substitution-metod",
+            "ma5-analys-substitution-exponent",
+            "ma5-analys-substitution-granser"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-substitution-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Integrering med substitution",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 2 – en potens (5074)",
+              "anchor": "potens",
+              "slide": 4,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Exempel 3 – en bestämd integral (5075 c)",
+              "anchor": "bestamd",
+              "slide": 6,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Samma integral med x-gränser",
+              "anchor": "atergang",
+              "slide": 7,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Avslutning",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+          "blob": "7761e24f77ba3eb0a51464bebe1173b3d60a4942",
+          "locations": [
+            {
+              "title": "Begrepp",
+              "anchor": "begrepp",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-begrepp"
+              ]
+            },
+            {
+              "title": "Exempel 1 – allmän lösning",
+              "anchor": "ex1",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-ex1"
+              ]
+            },
+            {
+              "title": "Kurvskara och begynnelsevillkor",
+              "anchor": "kurvskara",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-kurvskara"
+              ]
+            },
+            {
+              "title": "Exempel 2 – två integreringar",
+              "anchor": "ex2",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-ex2"
+              ]
+            },
+            {
+              "title": "Exempel 3 – från hastighet till läge",
+              "anchor": "ex3",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-ex3"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-primitiva-funktioner-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-primitiva-funktioner-begrepp",
+            "ma5-analys-primitiva-funktioner-ex1",
+            "ma5-analys-primitiva-funktioner-kurvskara",
+            "ma5-analys-primitiva-funktioner-ex2",
+            "ma5-analys-primitiva-funktioner-ex3"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-primitiva-funktioner-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Differentialekvationer och primitiva funktioner",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Vilken ordning?",
+              "anchor": "ordning",
+              "slide": 3,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-4/verifiering/index.html",
+          "blob": "a11672a3a3c0b0680176ed36175930b15965508c",
+          "locations": [
+            {
+              "title": "Varför exponential- och trigonometriska funktioner?",
+              "anchor": "derivator",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-verifiering-derivator"
+              ]
+            },
+            {
+              "title": "Metod – VL och HL",
+              "anchor": "metod",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-verifiering-metod"
+              ]
+            },
+            {
+              "title": "Exempel 1 – exponentialfunktion",
+              "anchor": "ex1",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-verifiering-ex1"
+              ]
+            },
+            {
+              "title": "Exempel 2 – trigonometriska funktioner",
+              "anchor": "ex2",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-verifiering-ex2"
+              ]
+            },
+            {
+              "title": "Exempel 3 – bestäm konstanten",
+              "anchor": "ex3",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-verifiering-ex3"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-verifiering-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-verifiering-derivator",
+            "ma5-analys-verifiering-metod",
+            "ma5-analys-verifiering-ex1",
+            "ma5-analys-verifiering-ex2",
+            "ma5-analys-verifiering-ex3"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-verifiering-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Verifiering av en lösning",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Pröva själv",
+              "anchor": "traning",
+              "slide": 7,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+          "blob": "379597ea87a35e767763a21ef8212cdfe1bf7ec0",
+          "locations": [
+            {
+              "title": "Metod – två lösningar som adderas",
+              "anchor": "metod",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-metod"
+              ]
+            },
+            {
+              "title": "Ansättning av partikulärlösning",
+              "anchor": "ansattning",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-ansattning"
+              ]
+            },
+            {
+              "title": "Exempel 1 – homogen lösning (del 1)",
+              "anchor": "ex1",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-ex1"
+              ]
+            },
+            {
+              "title": "Exempel 1 – ansättning (del 2)",
+              "anchor": "ex1b",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-ex1b"
+              ]
+            },
+            {
+              "title": "Exempel 1 – lös ekvationssystemet (del 3)",
+              "anchor": "ex1c",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-ex1c"
+              ]
+            },
+            {
+              "title": "Exempel 1 – allmän lösning (del 4)",
+              "anchor": "ex1d",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-ex1d"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-inhomogena-forsta-ordningen-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-inhomogena-forsta-ordningen-metod",
+            "ma5-analys-inhomogena-forsta-ordningen-ansattning",
+            "ma5-analys-inhomogena-forsta-ordningen-ex1",
+            "ma5-analys-inhomogena-forsta-ordningen-ex1b",
+            "ma5-analys-inhomogena-forsta-ordningen-ex1c",
+            "ma5-analys-inhomogena-forsta-ordningen-ex1d"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-inhomogena-forsta-ordningen-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Inhomogena differentialekvationer – första ordningen",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+          "blob": "6501a333d51eceff92268dbc52395ee6b2a4e318",
+          "locations": [
+            {
+              "title": "Karakteristisk ekvation",
+              "anchor": "karakteristisk",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-karakteristisk"
+              ]
+            },
+            {
+              "title": "Exempel 1 – två olika reella rötter",
+              "anchor": "ex1",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-ex1"
+              ]
+            },
+            {
+              "title": "Exempel 2 – dubbelrot",
+              "anchor": "ex2",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-ex2"
+              ]
+            },
+            {
+              "title": "Exempel 3 – två icke-reella rötter",
+              "anchor": "ex3",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-ex3"
+              ]
+            },
+            {
+              "title": "Tre rotfall – sammanfattning",
+              "anchor": "rotfall",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-rotfall"
+              ]
+            },
+            {
+              "title": "Exempel 4 – maxvärde (del 1)",
+              "anchor": "ex4",
+              "slide": 7,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-ex4"
+              ]
+            },
+            {
+              "title": "Exempel 4 – bestäm och kontrollera (del 2)",
+              "anchor": "ex4b",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-ex4b"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 9,
+              "cardIds": [
+                "ma5-analys-homogena-andra-ordningen-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-homogena-andra-ordningen-karakteristisk",
+            "ma5-analys-homogena-andra-ordningen-ex1",
+            "ma5-analys-homogena-andra-ordningen-ex2",
+            "ma5-analys-homogena-andra-ordningen-ex3",
+            "ma5-analys-homogena-andra-ordningen-rotfall",
+            "ma5-analys-homogena-andra-ordningen-ex4",
+            "ma5-analys-homogena-andra-ordningen-ex4b"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-homogena-andra-ordningen-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Andra ordningens differentialekvation",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 10,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        },
+        {
+          "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+          "blob": "e6d62685c3ce7a425d3fc1fd18609fb8d6d120fc",
+          "locations": [
+            {
+              "title": "Metoden",
+              "anchor": "metod",
+              "slide": 2,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-metod"
+              ]
+            },
+            {
+              "title": "Exempel 1 – partikulärlösning (del 1)",
+              "anchor": "ex1",
+              "slide": 3,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-ex1"
+              ]
+            },
+            {
+              "title": "Exempel 1 – homogen lösning (del 2)",
+              "anchor": "ex1b",
+              "slide": 4,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-ex1b"
+              ]
+            },
+            {
+              "title": "Exempel 1 – allmän lösning (del 3)",
+              "anchor": "ex1c",
+              "slide": 5,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-ex1c"
+              ]
+            },
+            {
+              "title": "Kontrollera lösningen",
+              "anchor": "verifiera",
+              "slide": 6,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-verifiera"
+              ]
+            },
+            {
+              "title": "Eget arbete i NOKflex",
+              "anchor": "eget-arbete",
+              "slide": 8,
+              "cardIds": [
+                "ma5-analys-inhomogena-andra-ordningen-eget-arbete"
+              ]
+            }
+          ],
+          "changedCardIds": [
+            "ma5-analys-inhomogena-andra-ordningen-metod",
+            "ma5-analys-inhomogena-andra-ordningen-ex1",
+            "ma5-analys-inhomogena-andra-ordningen-ex1b",
+            "ma5-analys-inhomogena-andra-ordningen-ex1c",
+            "ma5-analys-inhomogena-andra-ordningen-verifiera"
+          ],
+          "preservedCardIds": [
+            "ma5-analys-inhomogena-andra-ordningen-eget-arbete"
+          ],
+          "excluded": [
+            {
+              "title": "Inhomogena differentialekvationer – andra ordningen",
+              "anchor": "start",
+              "slide": 1,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Socrative och genomgång",
+              "anchor": "socrative",
+              "slide": 7,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            },
+            {
+              "title": "Kontrollera vad du kan",
+              "anchor": "avslutning",
+              "slide": 9,
+              "reason": "Start/återkallning, bok-/Teams-uppgiftsfacit, Socrative, elevaktivitet, eller individuell avslutning; inget facit importerat."
+            }
+          ]
+        }
+      ],
+      "sourceIssues": [
+        {
+          "id": "JAFLA-MA5-004-001",
+          "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+          "anchor": "ansattning",
+          "note": "Ansättningstabellen har inget uttryckligt förfarande för överlapp med homogen lösning. Kortet anger att ansättningen måste verifieras; ej undervisade specialfall är inte införda."
+        },
+        {
+          "id": "JAFLA-MA5-004-002",
+          "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+          "anchor": "ex2",
+          "note": "Källan anger y=u·e^(2x) och u=Cx+D utan utskriven mellanliggande derivering. Kortet kompletterar just den algebraiska kedjan."
+        }
+      ],
+      "note": "Numrerade bok-/Teamsfacit, Socrative, Kunskapsmatris och individuella kontroller utanför. Befintliga bokhänvisningar bevarade. Ingen lärarattest. Källkartorna omfattar valda undervisningsavsnitt, inte fullständig originalgranskning."
+    }
   }
 }
