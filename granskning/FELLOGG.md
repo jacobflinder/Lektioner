@@ -110,11 +110,13 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### JAFLA-TECH-002 – Beräkningspåstående och svarstext kan skilja sig
 - Upptäckt: 2026-12-13; alla fem kurser, serverpilot.
-- Status: Öppen (bekräftat med syntetiskt regressionstest i CI 49122945067). Prioritet: P1 inför elevlansering.
+- Status: Delrättelse implementerad för uttryckligt bundna syntetiska kontrollproblem; CI och generell bindning av fri elevfråga återstår. Prioritet: P1 inför elevlansering.
 - Källfil: `.github/jafla-server/simulated-pipeline.mjs`, valfri calculation-kontroll, PR #554.
 - Belägg: syntetiskt test där en korrekt strukturerad acceleration (2 m/s²) åtföljs av felaktig svarstext (99 m/s²). Beräkningskontrollen avser endast det strukturerade påståendet.
 - Konsekvens: en lyckad SymPy-delkontroll får inte framställas som godkänt AI-svar, verifierad metod, enhet eller fysikmodell.
 - Åtgärd: separat kontrollstatus med uttrycklig omfattning; vid fel eller utebliven föreslagen kontroll lämnas inget beräkningsverifierat svar. Före elevlansering krävs starkare bindning till faktiskt problem och renderade räkneled, samt pedagogiska och ämnesmässiga modelltester. Inga lärarattester.
+
+- Delrättelse 2026-12-13: obundna påståenden och fria modellsvar vid en bunden kontroll avvisas. Den nya calculationBindings-grinden jämför exakt oberoende tillhandahållen fråga, kurs, lektionsposition och indata; endast motorberäknade kontrollrader kan visas med match-status i ett separat calculation-check-utfall. Regression för 99 m/s² trots korrekt lösryckt påstående, annan massa, ändrad fråga/position, saknad claim samt sju explicit bundna syntetiska operationer. Ingen verifiering av fri AI-text, full lösningskedja, fysikmodell, villkor eller metod. Fortsatt blockerare för elevlansering; generell bindning/återkoppling och faktisk modelltest återstår.
 
 ### JAFLA-TECH-003 – Test av lärarpanelens Host-kontroll
 - Upptäckt: 2026-12-13; alla fem kurser, lokal syntetisk lärarpanel, PR #554.

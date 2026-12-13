@@ -7,6 +7,16 @@ const script=fileURLToPath(new URL("./sympy-check.py",import.meta.url));
 const fields={primitive:["f","F"],integral:["f","a","b"],complex:["a","b"],ode:["a","y","initial"],force:["push","friction","mass"],circle:["v","r"],choose:["n","k"]};
 const kinds={Fy1:["force"],Fy2:["circle"],Ma3c:["primitive","integral"],Ma4:["complex"],Ma5:["ode","choose"]};
 const unavailable=reason=>({status:"unavailable",reason});
+const labels={
+ primitive:["F′(x)","F′(x) − f(x)"],
+ integral:["F(t)","F(b)","F(a)","F(b) − F(a)"],
+ complex:["z","Konjugat","Absolutbelopp"],
+ ode:["y′(x)","y′ + ay","y(0)","Avvikelse från begynnelsevillkoret"],
+ force:["F_res (N)","a (m/s²)"],
+ circle:["a_c (m/s²)"],
+ choose:["Antal kombinationer"]
+};
+const validRows=(kind,rows)=>Array.isArray(rows)&&rows.length===labels[kind]?.length&&rows.every((r,i)=>r&&typeof r==="object"&&Object.keys(r).sort().join(",")==="label,text"&&r.label===labels[kind][i]&&typeof r.text==="string"&&r.text.length>=1&&r.text.length<=2000);
 export function validClaim(course,claim){
  if(!claim||typeof claim!=="object"||Array.isArray(claim)||Object.keys(claim).sort().join(",")!=="expected,kind,values")return false;
  if(typeof claim.kind!=="string"||!Object.hasOwn(kinds,course)||!kinds[course].includes(claim.kind))return false;
@@ -35,8 +45,8 @@ export function checkCalculation(course,claim,{python="python3",timeoutMs=5000}=
     try{
      const r=JSON.parse(stdout);
      if(r.status==="unavailable")return finish(unavailable("invalid-or-unsupported-calculation"));
-     if(!["match","mismatch"].includes(r.status)||r.course!==course||r.kind!==claim.kind||typeof r.primary!=="string"||typeof r.scope!=="string"||typeof r.sympy!=="string"||!Array.isArray(r.residuals)||!r.residuals.every(s=>typeof s==="string"))return finish(unavailable("invalid-engine-response"));
-     finish({status:r.status,kind:r.kind,primary:r.primary,residuals:r.residuals,scope:r.scope,sympy:r.sympy});
+     if(!["match","mismatch"].includes(r.status)||r.course!==course||r.kind!==claim.kind||typeof r.primary!=="string"||typeof r.scope!=="string"||typeof r.sympy!=="string"||!Array.isArray(r.residuals)||!r.residuals.every(s=>typeof s==="string")||!validRows(claim.kind,r.rows))return finish(unavailable("invalid-engine-response"));
+     finish({status:r.status,kind:r.kind,primary:r.primary,residuals:r.residuals,scope:r.scope,sympy:r.sympy,rows:r.rows});
     }catch{finish(unavailable("invalid-engine-response"))}
    });
    child.stdin.end(data);

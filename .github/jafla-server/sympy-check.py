@@ -97,7 +97,8 @@ def check(payload):
         scope = "Exakt skalär jämförelse för givna indata; enheter, modellvillkor, definitionsmängd, metod och AI-text inte verifierade."
     return {"status": "match" if match else "mismatch", "kind": kind,
             "course": course, "primary": result["primary"], "residuals": residuals,
-            "scope": scope, "sympy": result["sympy"]}
+            "scope": scope, "sympy": result["sympy"],
+            "rows": [{"label": row["label"], "text": row["text"]} for row in result["rows"]]}
 
 def main():
     try:
