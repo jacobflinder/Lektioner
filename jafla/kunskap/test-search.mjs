@@ -292,3 +292,32 @@ assert.ok(findCard("unit-circle-radians").body.includes("v_rad=v_grader·π/180"
 assert.ok(findCard("unit-circle-quadrants").body.includes("multiplicera båda koordinaterna med r"));
 near(Math.sqrt(3)/2,Math.cos(Math.PI/6));near(Math.sqrt(3)/2,Math.sin(Math.PI/3));near(Math.sqrt(2)/2,Math.cos(Math.PI/4));
 console.log("PASS Ma4 unit circle pilot: explicit exact values and derivation");
+
+
+// Regressions JAFLA-MA4-004-013–016: source-bound methods and explanatory guidance.
+for(const [id,needle] of [
+ ["ma4-komplex-de-moivre-2","1/4, 1/8 och 1/16"],
+ ["ma4-komplex-de-moivre-4","750°−2·360°=30°"],
+ ["ma4-komplex-de-moivre-4","4−8√3i+12i²=−8−8√3i"],
+ ["ma4-komplex-de-moivre-6","10π/3−6π/3=4π/3"],
+ ["ma4-komplex-de-moivre-8","i²=−1 ger minustecknet"],
+ ["ma4-komplex-ekvationen-zn-a-3","v=(π/2+2πk)/3=(π/2)/3+(2πk)/3"],
+ ["ma4-komplex-ekvationen-zn-a-4","π/6+8π/6=9π/6=3π/2"],
+ ["ma4-komplex-ekvationen-zn-a-6","2(−√3/2+i/2)=−√3+i"],
+ ["ma4-komplex-ekvationen-zn-a-6","k=5 ger 11π/5=π/5+2π"],
+ ["ma4-komplex-polar-multiplikation-division-4","√3/3−(1/3)i"],
+ ["ma4-komplex-polar-multiplikation-division-4","−π/6 (samma riktning som 11π/6)"],
+ ["ma4-komplex-polynomdivision-2","hela produkten inom parentes efter ett yttre minus"],
+ ["ma4-komplex-polynomdivision-4","(−3x+6)−(−3x−6)=12"],
+ ["ma4-komplex-polynomdivision-5","(3x+1)−3(x+2)=3x+1−3x−6=−5"],
+ ["ma4-komplex-polynomdivision-7","skriva 0x²"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+near(2**5*Math.cos(750*Math.PI/180),16*Math.sqrt(3));
+near(2**5*Math.sin(750*Math.PI/180),16);
+near(2**4*Math.cos(600*Math.PI/180),-8);
+near(2**4*Math.sin(600*Math.PI/180),-8*Math.sqrt(3));
+for(let j=0;j<5;j++){const v=Math.PI/5+2*Math.PI*j/5;near(3**5*Math.cos(5*v),-243);near(3**5*Math.sin(5*v),0);}
+near((2/3)*Math.cos(-Math.PI/6),Math.sqrt(3)/3);
+near((2/3)*Math.sin(-Math.PI/6),-1/3);
+for(const x of [-3,-2,0,1,3]){near((x+2)*(2*x*x-x-3)+12,2*x**3+3*x*x-5*x+6);near((3*x+1)-3*(x+2),-5);}
+console.log("PASS Ma4 powers, roots, polar operations and long division explanations");
