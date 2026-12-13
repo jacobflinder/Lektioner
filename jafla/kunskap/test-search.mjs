@@ -258,3 +258,28 @@ assert.ok(findCard("ma4-komplex-komplexa-tal-som-vektorer-5").body.includes("en 
 near((3+1)**2+(1+4)**2,41);
 near((3-1)**2+(1-4)**2,13);
 console.log("PASS Ma4 vector knowledge: full guided lengths and geometry");
+
+
+// Regressions JAFLA-MA4-004-009–011: preserve actual worked steps and conditions.
+for(const [id,needle] of [
+ ["ma4-komplex-multiplikation-division-komplexa-2","a²+b²>0"],
+ ["ma4-komplex-multiplikation-division-komplexa-3","(−30+20i)/10=−3+2i"],
+ ["ma4-komplex-multiplikation-division-komplexa-6","(−i)/(−i²)=(−i)/1=−i"],
+ ["ma4-komplex-polar-form-4","v=−45°+180°=135°"],
+ ["ma4-komplex-polar-form-4","=−3+3i"],
+ ["ma4-komplex-polar-form-8","samma positiva absolutbelopp"],
+ ["ma4-komplex-eulers-formel-6","motiverar skrivsättet men bevisar inte"],
+ ["ma4-komplex-eulers-formel-6","r>0 och n∈ℤ"],
+ ["ma4-komplex-eulers-formel-8","v=arctan(√3)+nπ=π/3+nπ"],
+ ["ma4-komplex-eulers-formel-8","=2/2+i(2√3/2)=1+i√3"],
+ ["ma4-komplex-eulers-formel-9","e² cos 3−i e² sin 3"],
+ ["ma4-komplex-eulers-formel-10","−1+i·0=−1"],
+ ["ma4-komplex-eulers-formel-13","−iv³/3!+v⁴/4!+iv⁵/5!"],
+ ["ma4-komplex-eulers-formel-13","serierna konvergerar och att termerna får grupperas"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+near((-9-21)/10,-3);near((-7+27)/10,2);
+near(3*Math.sqrt(2)*Math.cos(3*Math.PI/4),-3);
+near(3*Math.sqrt(2)*Math.sin(3*Math.PI/4),3);
+near(2*Math.cos(Math.PI/3),1);near(2*Math.sin(Math.PI/3),Math.sqrt(3));
+near(6*Math.cos(Math.PI/6+Math.PI/3),0);near(6*Math.sin(Math.PI/6+Math.PI/3),6);
+console.log("PASS Ma4 complex division, polar conversion and Euler source completeness regressions");
