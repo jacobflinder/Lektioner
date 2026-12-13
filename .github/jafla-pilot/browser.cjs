@@ -24,6 +24,14 @@ const {chromium,webkit}=require("playwright");const assert=require("node:assert/
   await page.locator("#photo-transcript").fill("2x + 3 = 7\n2x = 4");assert.equal(await page.locator("#photo-confirm").isChecked(),false);await page.locator("#photo-confirm").check();await page.locator("#photo-use").click();assert.match(await page.locator("#question").inputValue(),/Manuellt avläst/);assert.match(await page.locator("#question").inputValue(),/2x = 4/);
   assert.deepEqual(network,[],"Preparing photo or copying text must not make any network request");
   await page.locator("#photo-clear").click();assert.equal(await page.locator("#photo-canvas").isVisible(),false);assert.equal(await page.locator("#photo-transcript").inputValue(),"");
+
+  const safeMath=await page.evaluate(()=>{
+   const good=document.createElement("div"),bad=document.createElement("div");
+   renderMath({mathml:"<mfrac><mn>1</mn><mn>2</mn></mfrac>",text:"1/2"},good);
+   renderMath({mathml:'<mtext><script>alert(1)</script></mtext>',text:"Säker textfallback"},bad);
+   return {fraction:!!good.querySelector("math mfrac"),badScript:!!bad.querySelector("script"),fallback:bad.textContent};
+  });
+  assert.deepEqual(safeMath,{fraction:true,badScript:false,fallback:"Säker textfallback"});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.deepEqual(errors,[]);console.log("PASS private mock UI, sources, protected question, genuine local SymPy MathML, invalid mass, local photo preparation without network, no horizontal overflow",process.env.ENGINE,width);
  }finally{if(browser)await browser.close();child.kill();}
