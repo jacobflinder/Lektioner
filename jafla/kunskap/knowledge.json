@@ -13604,7 +13604,7 @@
       "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
+      "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek. Hypotenusan ligger mittemot den räta vinkeln, medan kateternas roller ändras om den spetsiga referensvinkeln ändras. Likformighet: 3/5=6/10=0,6. Dessutom sin v/cos v=(a/c)/(b/c)=(a/c)·(c/b)=a/b=tan v. Välj kvot efter de kända och sökta sidorna, inte efter figurens orientering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13643,7 +13643,7 @@
       "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
+      "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge. Gemensamma exempel: tan 36°=x/9,0 ⇒x=9,0·tan 36°≈6,54 cm. cos 52°=x/14 ⇒x=14·cos 52°≈8,62 cm. När x står i nämnaren måste ekvationen först multipliceras med x. Kontrollera att kateterna är kortare än hypotenusan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13668,7 +13668,7 @@
       "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
+      "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG. Exempel: cos v=12/20=0,6 ⇒v=arccos(0,6)≈53,1°. Arcusoperationen ger vinkeln, inte en reciprok trigonometrisk kvot; kontrollera DEG och att vinkeln är spetsig i den rätvinkliga triangeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13696,7 +13696,7 @@
       "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
       "location": "Två vinklar ger den sökta vinkeln",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "Beräkna båda vinklarna från samma referenslinje med tangens och ta deras skillnad. ∠ACD=arctan(8/6)≈53,13°, ∠ACB=arctan(13/6)≈65,22°, ∠DCB≈12,1°.",
+      "body": "Beräkna båda vinklarna från samma referenslinje med tangens och ta deras skillnad. ∠ACD=arctan(8/6)≈53,13°, ∠ACB=arctan(13/6)≈65,22°, ∠DCB≈12,1°. Markera C som gemensam referenspunkt. Skriv tan ∠ACD=8/6 och tan ∠ACB=13/6 före arcus. Subtrahera de två vinklarna och behåll oavrundade värden fram till slutsvaret.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13741,7 +13741,7 @@
       "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
       "location": "Sinus och cosinus för 45°",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
-      "body": "Kateter 1 och 1, hypotenusa d=√(1²+1²)=√2. sin 45°=cos 45°=1/√2=√2/2. tan 45°=1.",
+      "body": "Kateter 1 och 1, hypotenusa d=√(1²+1²)=√2. sin 45°=cos 45°=1/√2=√2/2. tan 45°=1. Pythagoras: d²=1²+1²=2 ⇒d=√2. Förläng 1/√2 med √2/√2: √2/(√2·√2)=√2/2. De två kateterna byter roll men är lika långa.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13771,7 +13771,7 @@
       "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
       "location": "Värden för 30° och 60°",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
-      "body": "Halvera liksidig triangel med sida 2. Hypotenusa 2, kort katet 1, höjd h=√(2²−1²)=√3. sin 30°=cos 60°=1/2, cos 30°=sin 60°=√3/2. tan 30°=1/√3=√3/3, tan 60°=√3.",
+      "body": "Halvera liksidig triangel med sida 2. Hypotenusa 2, kort katet 1, höjd h=√(2²−1²)=√3. sin 30°=cos 60°=1/2, cos 30°=sin 60°=√3/2. tan 30°=1/√3=√3/3, tan 60°=√3. Höjden halverar basen och toppvinkeln: 2²=1²+h² ⇒h²=3 ⇒h=√3. tan 30°=(1/2)/(√3/2)=1/√3 och tan 60°=(√3/2)/(1/2)=√3. Förläng 1/√3 med √3/√3 vid behov.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13799,7 +13799,7 @@
       "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
       "location": "Fyll i tabellen själv",
       "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
-      "body": "För 0°,30°,45°,60°,90°: sin är 0,1/2,√2/2,√3/2,1. cos samma i omvänd ordning. tan är 0,1/√3,1,√3,odefinierad. tan v=sin v/cos v när cos v≠0.",
+      "body": "För 0°,30°,45°,60°,90°: sin är 0,1/2,√2/2,√3/2,1. cos samma i omvänd ordning. tan är 0,1/√3,1,√3,odefinierad. tan v=sin v/cos v när cos v≠0. Sinusvärdena kan återskapas med täljarna 0,1,√2,√3,2 delade med 2; cosinus i omvänd ordning. Vid 90° är cosinus noll och tangens är därför odefinierad. Gemensam tillämpning: hypotenusa 12 cm och v=30° ger sin 30°=a/12 ⇒a=6 cm, cos 30°=b/12 ⇒b=6√3 cm. Behåll exakta rotvärden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13858,7 +13858,7 @@
       "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
       "location": "Pythagoras ger cirkelns ekvation",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
-      "body": "Centrum (a,b), radie r: r²=(x−a)²+(y−b)². I origo och r=1 fås x²+y²=1.",
+      "body": "Centrum (a,b), radie r: r²=(x−a)²+(y−b)². I origo och r=1 fås x²+y²=1. Härled från den rätvinkliga triangeln mellan centrum och en punkt på cirkeln; katetlängdernas kvadrater är (x−a)² och (y−b)². Kontroll av en punkt: 0,6²+0,8²=0,36+0,64=1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13883,7 +13883,7 @@
       "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
       "location": "Sinus och cosinus är koordinater",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
-      "body": "P=(cos v,sin v); tan v=y/x=sin v/cos v, x≠0. Identiteten cos²v+sin²v=1 från x²+y²=1. Positiv vinkel moturs, negativ medurs.",
+      "body": "P=(cos v,sin v); tan v=y/x=sin v/cos v, x≠0. Identiteten cos²v+sin²v=1 från x²+y²=1. Positiv vinkel moturs, negativ medurs. Med P=(−0,8;0,6) fås cos v=−0,8, sin v=0,6 och tan v=0,6/(−0,8)=−0,75. Markera x- och y-projektionerna; cosinus är negativ till vänster och sinus negativ under x-axeln. Identiteten gäller i alla kvadranter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13910,7 +13910,7 @@
       "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
       "location": "Vad händer på andra sidan y-axeln?",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
-      "body": "Spegling i y-axeln: sin(180°−v)=sin v, cos(180°−v)=−cos v. Spegling i x-axeln: cos(−v)=cos v, sin(−v)=−sin v. Tecknen följer koordinaterna.",
+      "body": "Spegling i y-axeln: sin(180°−v)=sin v, cos(180°−v)=−cos v. Spegling i x-axeln: cos(−v)=cos v, sin(−v)=−sin v. Tecknen följer koordinaterna. Spegling i y-axeln ändrar (x,y) till (−x,y); spegling i x-axeln ändrar till (x,−y). −35° och 325° ger samma punkt eftersom −35°+360°=325°.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13934,7 +13934,7 @@
       "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
       "location": "Flera hela varv – samma lösningar",
       "url": "mato1c/kapitel-4/enhetscirkeln/",
-      "body": "Samma punkt efter n·360°, n heltal. sin v=0,4 ger v≈23,58°+n·360° eller 156,42°+n·360°. cos v=−0,2 ger v≈101,54°+n·360° eller 258,46°+n·360°. Kontrollera angivet intervall.",
+      "body": "Samma punkt efter n·360°, n heltal. sin v=0,4 ger v≈23,58°+n·360° eller 156,42°+n·360°. cos v=−0,2 ger v≈101,54°+n·360° eller 258,46°+n·360°. Kontrollera angivet intervall. Skriv först vinklarna i ett varv: arcsin(0,4)≈23,58°, 180°−23,58°=156,42°. För cosinus: arccos(−0,2)≈101,54°, −101,54°+360°=258,46°. Lägg därefter n·360° till var och en. Vinklarna 40°,400°,−320° har exempelvis samma koordinater.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -13977,7 +13977,7 @@
       "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
       "location": "Först en vinkel – sedan den andra",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
-      "body": "Sinus: arcsin ger första kandidat, spegla i y-axeln v₂=180°−v₁. Cosinus: arccos ger kandidat, spegla i x-axeln v₂=−v₁. Lägg till hela varv vid behov, kontrollera intervallet. Räkna i grader.",
+      "body": "Sinus: arcsin ger första kandidat, spegla i y-axeln v₂=180°−v₁. Cosinus: arccos ger kandidat, spegla i x-axeln v₂=−v₁. Lägg till hela varv vid behov, kontrollera intervallet. Räkna i grader. Gemensamt sinusexempel: sin v=0,35 ⇒v₁=arcsin(0,35)≈20,49°, v₂=180°−v₁≈159,51°. Cosinusexempel: cos v=−0,6 ⇒v≈±126,87°; i ett positivt varv v₁≈126,87°, v₂≈−126,87°+360°=233,13°. Rita cirkeln så att samma höjd respektive samma x-koordinat syns.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14005,7 +14005,7 @@
       "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
       "location": "Alla fyra kvadranterna hör ihop",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
-      "body": "sin(180°−v)=sin v, sin(180°+v)=−sin v, sin(360°−v)=−sin v. cos(180°−v)=−cos v, cos(180°+v)=−cos v, cos(360°−v)=cos v. Tecknen följer enhetscirkelns koordinater.",
+      "body": "sin(180°−v)=sin v, sin(180°+v)=−sin v, sin(360°−v)=−sin v. cos(180°−v)=−cos v, cos(180°+v)=−cos v, cos(360°−v)=cos v. Tecknen följer enhetscirkelns koordinater. Exakt: sin 150°=sin(180°−30°)=sin 30°=1/2; cos 300°=cos(360°−60°)=cos 60°=1/2; sin 300°=−sin 60°=−√3/2. Använd redan härledda exakta värden, inte decimalapproximation.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14032,7 +14032,7 @@
       "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
       "location": "Hitta alla vinklar i intervallet",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
-      "body": "sin v=0,5, 400°≤v≤900°. v₁=30°, v₂=150°. Lösningsserier 30°+360°n och 150°+360°n. n=1 ger 390° (uteslutet),510°; n=2 ger 750°,870°. n≤0 för lågt, n≥3 för högt. Svar 510°,750°,870°.",
+      "body": "sin v=0,5, 400°≤v≤900°. v₁=30°, v₂=150°. Lösningsserier 30°+360°n och 150°+360°n. n=1 ger 390° (uteslutet),510°; n=2 ger 750°,870°. n≤0 för lågt, n≥3 för högt. Svar 510°,750°,870°. Pröva båda serierna systematiskt. Vid n=3 är den minsta kandidaten 1110°, alltså över övre gränsen; vid n=0 ligger båda under undre gränsen. Negativa varv används vid behov om intervallet innehåller negativa vinklar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14080,7 +14080,7 @@
       "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
       "location": "Areasatsen",
       "url": "mato1c/kapitel-4/areasatsen/",
-      "body": "T=ch/2. h=b sin A=a sin B. Sätt in: T=cb sin A/2=ca sin B/2=ab sin C/2. Vinkeln ligger mellan sidorna. Vid trubbig A används supplementvinkeln: sin(180°−A)=sin A, samma höjd.",
+      "body": "T=ch/2. h=b sin A=a sin B. Sätt in: T=cb sin A/2=ca sin B/2=ab sin C/2. Vinkeln ligger mellan sidorna. Vid trubbig A används supplementvinkeln: sin(180°−A)=sin A, samma höjd. sin A=h/b ⇒h=b sin A; sin B=h/a ⇒h=a sin B. Sätt in i T=ch/2. Vid trubbig A ligger höjdfoten på basens förlängning och h=b sin(180°−A)=b sin A. Detta motiverar samma formel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14121,7 +14121,7 @@
       "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
       "location": "Vi känner två sidor och vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
-      "body": "T=ab sin C/2. Likbent triangel med sidor 12 m och C=110°: T=12·12·sin 110°/2≈68 m². Gradläge, areaenhet.",
+      "body": "T=ab sin C/2. Likbent triangel med sidor 12 m och C=110°: T=12·12·sin 110°/2≈68 m². Gradläge, areaenhet. För trubbig mellanliggande vinkel är sinus fortfarande positiv. Gemensam beräkning: T=5,0·11,0·sin 120°/2≈23,8 cm². Kontrollera att vinkeln ligger mellan just de givna sidorna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14146,7 +14146,7 @@
       "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
       "location": "Arean är känd – bestäm vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
-      "body": "Areasatsen för de sidor b,c som möts vid A: T=bc sin A/2 ⇒ sin A=2T/(bc). Källans T=18 cm², sidor 6 och 10 cm ger sin A=0,6, A₁≈36,87°, A₂=180°−A₁≈143,13°. Båda ger samma area.",
+      "body": "Areasatsen för de sidor b,c som möts vid A: T=bc sin A/2 ⇒ sin A=2T/(bc). Källans T=18 cm², sidor 6 och 10 cm ger sin A=0,6, A₁≈36,87°, A₂=180°−A₁≈143,13°. Båda ger samma area. Skriv 18=6·10·sin A/2 ⇒sin A=(2·18)/(6·10)=0,6. Beräkna arcsin och supplementvinkeln. De har samma höjd, därmed samma area men olika tredje sidlängd. Jämför i lektionens PhET-modell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14189,7 +14189,7 @@
       "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
       "location": "Sinussatsen",
       "url": "mato1c/kapitel-4/sinussatsen/",
-      "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel.",
+      "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel. h=b sin A=a sin B ⇒(b sin A)/(ab)=(a sin B)/(ab) ⇒sin A/a=sin B/b. En höjd från A ger c sin B=b sin C ⇒sin B/b=sin C/c. Vid yttre höjdfot används supplementvinkeln med oförändrat sinusvärde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14228,7 +14228,7 @@
       "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
       "location": "Vi känner en motstående sida och vinkel",
       "url": "mato1c/kapitel-4/sinussatsen/",
-      "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
+      "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m. Vinkelsumman används före satsen om den kända sidans motstående vinkel saknas. Gemensam andra genomgång: a/sin A=b/sin B ⇒5,0/sin 42°=b/sin 73° ⇒b sin 42°=5,0 sin 73° ⇒b=5,0 sin 73°/sin 42°≈7,1 cm.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14274,7 +14274,7 @@
       "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
       "location": "Vrid den motstående sidan",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
-      "body": "För spetsig A och känd b: h=b sin A. Punkten B måste ligga på strålen framför A. Vrid sidan a=BC runt C. Endast icke-degenererade trianglar räknas.",
+      "body": "För spetsig A och känd b: h=b sin A. Punkten B måste ligga på strålen framför A. Vrid sidan a=BC runt C. Endast icke-degenererade trianglar räknas. Visa med lektionens rörliga figur: cirkeln med centrum C och radie a skär strålen från A. Höjden h är kortaste avståndet till baslinjen vid spetsig A. Endast skärningar framför A ger en verklig triangel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14306,7 +14306,7 @@
       "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
       "location": "Hur många trianglar kan vi få?",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
-      "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall.",
+      "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall. a=h ger en rät vinkel i B; h<a<b ger två skärningar framför A. Vid a=b sammanfaller en skärning med A och räknas inte. Vid trubbig A ligger höjdfoten bakom A; endast a>b når en punkt framför A. Förutsäg innan reglaget flyttas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14335,7 +14335,7 @@
       "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
       "location": "Bestäm vinkeln C",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
-      "body": "A=37°, c=15 m, a=10 m. sin C/15=sin 37°/10 ⇒sin C≈0,9027. C₁=arcsin(15 sin37°/10)≈64,52°, C₂=180°−C₁≈115,48°. B₁≈78,48°,B₂≈27,52°, båda positiva. Båda trianglar möjliga.",
+      "body": "A=37°, c=15 m, a=10 m. sin C/15=sin 37°/10 ⇒sin C≈0,9027. C₁=arcsin(15 sin37°/10)≈64,52°, C₂=180°−C₁≈115,48°. B₁≈78,48°,B₂≈27,52°, båda positiva. Båda trianglar möjliga. Skriv sin C=15 sin 37°/10 innan arcus. Använd oavrundade C-värden i B=180°−37°−C. En kandidat med B≤0 faller bort; i det gemensamma exemplet är båda positiva.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14389,7 +14389,7 @@
       "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
       "location": "Cosinussatsen i en triangel",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b².",
+      "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b². För spetsig C är cos C positiv och termen −2ab cos C negativ; för trubbig C är cos C negativ och termen positiv. För rät C blir termen noll. Satsen använder två sidor och mellanliggande vinkel eller tre kända sidor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14420,7 +14420,7 @@
       "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
       "location": "Bevis när C är spetsig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "h²=a²−p² och h²=c²−(b−p)². Sätt lika: a²−p²=c²−b²+2bp−p² ⇒c²=a²+b²−2bp. p=a cos C ⇒c²=a²+b²−2ab cos C. Om p>b används samma kvadrat (p−b)²=(b−p)².",
+      "body": "h²=a²−p² och h²=c²−(b−p)². Sätt lika: a²−p²=c²−b²+2bp−p² ⇒c²=a²+b²−2bp. p=a cos C ⇒c²=a²+b²−2ab cos C. Om p>b används samma kvadrat (p−b)²=(b−p)². Utveckla (b−p)²=b²−2bp+p². Därmed a²−p²=c²−b²+2bp−p² ⇒a²=c²−b²+2bp ⇒c²=a²+b²−2bp. Sätt p=a cos C och förenkla. Om höjdfoten ligger förbi A används samma kvadrat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14464,7 +14464,7 @@
       "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
       "location": "Bevis när C är trubbig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "h²=a²−p² och h²=c²−(b+p)². Sätt lika och utveckla: c²=a²+b²+2bp. p=a cos(180°−C)=−a cos C ⇒c²=a²+b²−2ab cos C.",
+      "body": "h²=a²−p² och h²=c²−(b+p)². Sätt lika och utveckla: c²=a²+b²+2bp. p=a cos(180°−C)=−a cos C ⇒c²=a²+b²−2ab cos C. Utveckla (b+p)²=b²+2bp+p². Sätt a²−p²=c²−b²−2bp−p² ⇒a²=c²−b²−2bp ⇒c²=a²+b²+2bp. Eftersom p=a cos(180°−C)=−a cos C fås c²=a²+b²+2b(−a cos C)=a²+b²−2ab cos C.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14501,7 +14501,7 @@
       "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
       "location": "Hur lång är sidan c?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "a=5 cm,b=7 cm,C=120°. c²=25+49−70 cos 120°=25+49+35=109. c=√109≈10,44 cm. Positiv rot eftersom längd.",
+      "body": "a=5 cm,b=7 cm,C=120°. c²=25+49−70 cos 120°=25+49+35=109. c=√109≈10,44 cm. Positiv rot eftersom längd. cos 120°=−1/2, därför blir −2·5·7·cos 120°=+35. c²=109 ⇒c=√109; kontrollera att tredje sidan är kortare än summan av de två andra.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14533,7 +14533,7 @@
       "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
       "location": "Hur stor är vinkeln C?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
-      "body": "c²=a²+b²−2ab cos C ⇒2ab cos C=a²+b²−c² ⇒cos C=(a²+b²−c²)/(2ab). För a=7,b=10,c=13: cos C=−20/140=−1/7 ⇒C=arccos(−1/7)≈98,2°.",
+      "body": "c²=a²+b²−2ab cos C ⇒2ab cos C=a²+b²−c² ⇒cos C=(a²+b²−c²)/(2ab). För a=7,b=10,c=13: cos C=−20/140=−1/7 ⇒C=arccos(−1/7)≈98,2°. Sätt in först efter att cos C lösts ut: (7²+10²−13²)/(2·7·10)=(49+100−169)/140=−20/140. C=arccos(−1/7)≈98,2°. C är trubbig och ligger mot längsta sidan, vilket är rimligt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14584,7 +14584,7 @@
       "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
       "location": "Först bestämmer vi vinklarna",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
-      "body": "Utgå från känt motstående sida-vinkel-par. Beräkna annan vinkel med sinussatsen, ta supplementvinkeln, pröva båda genom vinkelsumman. Beräkna sökt sida med sinussatsen för varje giltig triangel. Behåll oavrundade vinklar. Bokuppgiftens tal/facit importeras inte.",
+      "body": "Utgå från känt motstående sida-vinkel-par. Beräkna annan vinkel med sinussatsen, ta supplementvinkeln, pröva båda genom vinkelsumman. Beräkna sökt sida med sinussatsen för varje giltig triangel. Behåll oavrundade vinklar. Bokuppgiftens tal/facit importeras inte. Symboliskt: med känt a och A samt b, beräkna sin B=b sin A/a. B₁=arcsin(b sin A/a), B₂=180°−B₁. Beräkna Cᵢ=180°−A−Bᵢ och behåll endast positiva Cᵢ. Därefter cᵢ=a sin Cᵢ/sin A. Samma metod som genomgången; bokuppgiftens talfacit hålls utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14605,7 +14605,7 @@
       "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
       "location": "Båda längderna i en ekvation",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
-      "body": "Med given mellanliggande vinkel och okänd sida x, ställ upp cosinussatsen för känd motstående sida. Samla termerna till x²+px+q=0. Använd pq-formeln, välj positiva längder och kontrollera att trianglarna är giltiga. Båda metoderna beskriver samma geometriska villkor. Bokuppgiftens tal/facit utelämnas.",
+      "body": "Med given mellanliggande vinkel och okänd sida x, ställ upp cosinussatsen för känd motstående sida. Samla termerna till x²+px+q=0. Använd pq-formeln, välj positiva längder och kontrollera att trianglarna är giltiga. Båda metoderna beskriver samma geometriska villkor. Bokuppgiftens tal/facit utelämnas. Symboliskt: a²=x²+b²−2xb cos A ⇒x²−2b cos A·x+b²−a²=0. Identifiera p=−2b cos A, q=b²−a² och använd x=−p/2±√((p/2)²−q). Behåll positiva giltiga längder. De två metoderna beskriver samma geometriska villkor; ingen ny standardmetod introduceras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14626,7 +14626,7 @@
       "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
       "location": "Börja med de givna måtten",
       "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
-      "body": "Två sidor och mellanliggande vinkel för area: areasatsen. Tre sidor och sökt vinkel: cosinussatsen. Känt motstående par och annat sid-/vinkelvärde: sinussatsen; kontrollera eventuella två kandidater.",
+      "body": "Två sidor och mellanliggande vinkel för area: areasatsen. Tre sidor och sökt vinkel: cosinussatsen. Känt motstående par och annat sid-/vinkelvärde: sinussatsen; kontrollera eventuella två kandidater. Utgå från vad som är känt: rätvinkliga deltrianglar ger de vanliga kvoterna; två sidor och mellanliggande vinkel ger area eller tredje sida beroende på vad som söks. Tre sidor och största vinkel: välj vinkeln mittemot den längsta sidan. Känt motstående par: sinussats och eventuell supplementvinkel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36777,7 +36777,150 @@
           "Numrerade bokexempels facit, Socrative, individuella målkontroller; modeller länkas"
         ]
       }
-    ]
+    ],
+    "deepening": {
+      "scope": "Fördjupning mot befintliga webblektioner; boktal och utcheckningar ej importerade.",
+      "lessons": [
+        {
+          "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+          "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+          "changedCardIds": [
+            "ma3c-trig-ratvinkliga-trianglar-ratios",
+            "ma3c-trig-ratvinkliga-trianglar-side",
+            "ma3c-trig-ratvinkliga-trianglar-arcus",
+            "ma3c-trig-ratvinkliga-trianglar-subtriangles"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+          "blob": "b33acc01801815770804eac5243e6bd6d3f72755",
+          "changedCardIds": [
+            "ma3c-trig-exakta-trigonometriska-varden-45",
+            "ma3c-trig-exakta-trigonometriska-varden-30-60",
+            "ma3c-trig-exakta-trigonometriska-varden-table"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+          "blob": "a370a67fcf693f401acdbcb5fbca489fc7194496",
+          "changedCardIds": [
+            "ma3c-trig-enhetscirkeln-circle",
+            "ma3c-trig-enhetscirkeln-coordinate",
+            "ma3c-trig-enhetscirkeln-symmetry",
+            "ma3c-trig-enhetscirkeln-period"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+          "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+          "changedCardIds": [
+            "ma3c-trig-trigonometriska-ekvationer-method",
+            "ma3c-trig-trigonometriska-ekvationer-quadrants",
+            "ma3c-trig-trigonometriska-ekvationer-interval"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/areasatsen/index.html",
+          "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+          "changedCardIds": [
+            "ma3c-trig-areasatsen-proof",
+            "ma3c-trig-areasatsen-area",
+            "ma3c-trig-areasatsen-inverse"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/sinussatsen/index.html",
+          "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+          "changedCardIds": [
+            "ma3c-trig-sinussatsen-proof",
+            "ma3c-trig-sinussatsen-side"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+          "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+          "changedCardIds": [
+            "ma3c-trig-sinussatsens-tva-fall-height",
+            "ma3c-trig-sinussatsens-tva-fall-cases",
+            "ma3c-trig-sinussatsens-tva-fall-candidates"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+          "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+          "changedCardIds": [
+            "ma3c-trig-cosinussatsen-formula",
+            "ma3c-trig-cosinussatsen-acute-proof",
+            "ma3c-trig-cosinussatsen-obtuse-proof",
+            "ma3c-trig-cosinussatsen-side",
+            "ma3c-trig-cosinussatsen-angle"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+          "blob": "648a6e5590a2eebfe5c06083c1c453fadc9e6d39",
+          "changedCardIds": [
+            "ma3c-trig-tillampningar-och-problemlosning-sine-method",
+            "ma3c-trig-tillampningar-och-problemlosning-cosine-method",
+            "ma3c-trig-tillampningar-och-problemlosning-choice"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        }
+      ]
+    }
   },
   "ma4Chapter1Backfill": {
     "scope": "Utvalda källförankrade metoder, härledningar, exempel och bokhänvisningar i 15 publicerade lektioner. Ingen fullständig originalgranskning. Individuella kontroller, Socrative-frågor och bokfacit ingår inte.",
