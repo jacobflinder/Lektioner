@@ -44,13 +44,14 @@ const gate=createPilotGate({revision:"a".repeat(40),knowledge:cards,verifiedIds:
 const auth={teacher:true,syntheticOnly:true};
 const started=performance.now(),results=new Array(questions);
 const usage=process.env.JAFLA_SYNTHETIC_USAGE_DB?openUsage(process.env.JAFLA_SYNTHETIC_USAGE_DB):null;
+let tickets=[];
 let next=0,stop=false;
 async function worker(){
  while(!stop){
   const i=next++;
   if(i>=questions)return;
   const c=makeCase(i),t=performance.now();
-  const finishUsage=usage?.begin({course:c.course,image:false,syntheticOnly:true});
+  const finishUsage=tickets[i];
   let metrics=null;
   const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await provider(input,meta);metrics=r.metrics;return r},timeoutMs:125000});
   const response=await run({course:c.course,question:c.question},auth);
@@ -60,7 +61,11 @@ async function worker(){
   if(!response.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(response.reason))stop=true;
  }
 }
-try{await Promise.all(Array.from({length:concurrency},worker))}finally{usage?.close()}
+try{
+ if(usage)tickets=Array.from({length:questions},(_,i)=>usage.begin({course:makeCase(i).course,image:false,syntheticOnly:true}));
+ const workers=await Promise.allSettled(Array.from({length:concurrency},async()=>{try{await worker()}catch(e){stop=true;throw e}}));
+ if(workers.some(x=>x.status==="rejected"))throw Error("Local benchmark worker failed; inspect synthetic usage database");
+}finally{usage?.close()}
 const elapsedMs=Math.round(performance.now()-started),completed=results.filter(Boolean);
 const latencies=completed.map(x=>x.latencyMs).sort((a,b)=>a-b);
 const percentile=p=>latencies.length?latencies[Math.min(latencies.length-1,Math.ceil(latencies.length*p)-1)]:null;
