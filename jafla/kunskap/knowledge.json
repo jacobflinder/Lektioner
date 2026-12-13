@@ -99,12 +99,26 @@
       "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
       "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
       "anchor": "repetition",
-      "location": "Två kurvor; Ställ upp integralen",
-      "body": "På ett intervall där den ena kurvan ligger över den andra beräknas arean som integralen av den övre funktionen minus integralen av den undre. Skriv upp rätt intervall och använd fundamentalsatsen med fullständiga mellanled. Behåll undervisningens uppställning.",
+      "location": "Två kurvor; Ställ upp integralen; Fullständig lösning",
+      "body": "När f ligger över g på ett intervall: arean under f minus arean under g, alltså integralen av f−g. I lektionen är f(x)=6x−3x²+4, g(x)=2x, gränserna 0 och 2. Skillnaden är 4x−3x²+4. Bestäm en primitiv funktion och använd hela kedjan med F(2)−F(0).",
       "kind": "knowledge",
       "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/#repetition",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>2</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>·</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>·</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>·</mo><msup><mn>0</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0</mn><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>·</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></mtd></mtr></mtable></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>8</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>8</mn><mtext> a.e.</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>F</mi><mo>′</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></math>"
+      ],
+      "exercise": "Bestäm arean mellan f(x)=6x−3x²+4 och g(x)=2x på [0,2].",
+      "hint": "Skriv övre minus undre funktion, förenkla och bestäm en primitiv funktion.",
+      "interpretation": "8 areaenheter."
     },
     {
       "id": "newton2",
@@ -452,6 +466,1254 @@
         "<math display=\"block\"><mrow><mn>20</mn><mo>+</mo><mn>10,5</mn><mo>=</mo><mn>30,5</mn><mtext> liter</mtext></mrow></math>"
       ],
       "interpretation": "30,5 liter."
+    },
+    {
+      "id": "primitive-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner och integrationskonstanten",
+      "keywords": [
+        "primitiv funktion",
+        "F′",
+        "konstant",
+        "familj"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "goal",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#goal",
+      "body": "F är en primitiv funktion till f när F′(x)=f(x). Alla primitiva funktioner på intervallet skiljer sig med en konstant. Exempel: f(x)=6x−4 ger F(x)=3x²−4x+C, där C är godtycklig. Kontrollera genom att derivera tillbaka.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "goal",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "F′(x)=f(x)"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=3x²−4x"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=6x−4"
+        },
+        {
+          "type": "formula",
+          "value": "f(x)=6x−4"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=3x²−4x+C"
+        },
+        {
+          "type": "formula-inline",
+          "value": "3x²−4x+100"
+        },
+        {
+          "type": "formula-inline",
+          "value": "3x²−4x−8"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=3x²−4x+C"
+        }
+      ]
+    },
+    {
+      "id": "primitive-graph",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Konstanten C och grafens lutning",
+      "keywords": [
+        "graf",
+        "lodrät förskjutning",
+        "konstant"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "graph",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#graph",
+      "body": "F(x)=x²−2x+C. Att ändra C flyttar grafen lodrätt utan att ändra formen eller tangentlutningarna. F′(x)=2x−2 för hela familjen. Förutsäg grafens förändring innan reglaget används.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "graph",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "F(x)=x²−2x+C"
+        },
+        {
+          "type": "formula-inline",
+          "value": "C=0"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=2x−2"
+        }
+      ]
+    },
+    {
+      "id": "primitive-power",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Potensregeln baklänges",
+      "keywords": [
+        "potensregeln",
+        "exponent",
+        "primitiva funktioner"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "power",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#power",
+      "body": "Öka exponenten med ett och dividera med den nya exponenten, term för term. För n≠−1 på ett intervall där potensen är definierad och deriverbar: f(x)=xⁿ, F(x)=xⁿ⁺¹/(n+1)+C. Exempel f(x)=12x³−6x ger F(x)=3x⁴−3x²+C och F′(x)=12x³−6x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "power",
+      "exercise": "Bestäm alla primitiva funktioner till f(x)=12x³−6x.",
+      "hint": "Öka exponenten och dela med den nya exponenten för varje term.",
+      "motivation": "Derivera det föreslagna uttrycket med potensregeln. Faktorn n+1 förkortas bort och konstantens derivata är noll.",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "(x⁴)′=4x³"
+        },
+        {
+          "type": "formula",
+          "value": "4x³→x⁴+C"
+        },
+        {
+          "type": "formula",
+          "value": "f(x)=xⁿ, n≠−1"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=(1/(n+1))x^{n+1}+C"
+        },
+        {
+          "type": "formula",
+          "value": "f(x)=12x³−6x"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=3x⁴−3x²+C"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=12x³−6x"
+        }
+      ],
+      "motivationMath": [
+        "<math display=\"block\"><mrow><mo stretchy=\"false\">(</mo><mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy=\"false\">)</mo><mo>′</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>·</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mi>x</mi><mi>n</mi></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "primitive-fraction",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Negativa och brutna exponenter",
+      "keywords": [
+        "rot",
+        "bråk",
+        "negativ exponent"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "fractional",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#fractional",
+      "body": "Skriv om rötter och bråk som potenser. För x>0: 3/√x=3x⁻¹ᐟ². Höj exponenten till 1/2 och dividera med 1/2: F(x)=6√x+C. Kontroll: F′(x)=3/√x. Regeln omfattar inte n=−1 eftersom den nya exponenten då är noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "fractional",
+      "optional": true,
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "1/√x=x^{−1/2}"
+        },
+        {
+          "type": "formula-inline",
+          "value": "x>0"
+        },
+        {
+          "type": "formula-inline",
+          "value": "3/√x"
+        },
+        {
+          "type": "formula",
+          "value": "3/√x=3x^{−1/2}"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=6√x+C"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=3/√x"
+        }
+      ]
+    },
+    {
+      "id": "primitive-exp",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Primitiv funktion till en exponentialfunktion",
+      "keywords": [
+        "exponentialfunktion",
+        "e-funktion",
+        "kedjeregel"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "exponential",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#exponential",
+      "body": "För k≠0 ger f(x)=e^(kx) familjen F(x)=(1/k)e^(kx)+C. Kedjeregeln ger tillbaka faktorn k vid derivering. Exempel: 7e^(−x) ger −7e^(−x)+C. Derivera: minus gånger minus ger plus.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "exponential",
+      "exercise": "Bestäm alla primitiva funktioner till 7e^(−x).",
+      "hint": "Dividera med koefficienten −1 i exponenten.",
+      "motivation": "Derivera (1/k)e^(kx)+C med kedjeregeln och kontrollera att faktorn k förkortas bort.",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "(e^{3x})′=3e^{3x}"
+        },
+        {
+          "type": "formula",
+          "value": "6e^{3x}→2e^{3x}+C"
+        },
+        {
+          "type": "formula",
+          "value": "f(x)=e^{kx}"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=(1/k)e^{kx}+C"
+        },
+        {
+          "type": "formula",
+          "value": "f(x)=7e^{−x}"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=−7e^{−x}+C"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=7e^{−x}"
+        }
+      ],
+      "motivationMath": [
+        "<math display=\"block\"><mrow><mrow><mo stretchy=\"false\">(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo stretchy=\"false\">)</mo></mrow><mo>′</mo><mo>=</mo><mi>k</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>F</mi><mo>′</mo><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><mo>·</mo><mi>k</mi><mo>·</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>+</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "primitive-combined",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner term för term",
+      "keywords": [
+        "summor",
+        "blandat uttryck",
+        "konstantterm"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "combined",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#combined",
+      "body": "För f(x)=6x²−8x+5+4e^(−2x) behandlas termerna var för sig: 6x²→2x³, −8x→−4x², 5→5x, 4e^(−2x)→−2e^(−2x). Samla: F(x)=2x³−4x²+5x−2e^(−2x)+C. Derivera hela uttrycket och kontrollera att f återkommer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "combined",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "f(x)=6x²−8x+5+4e^{−2x}"
+        },
+        {
+          "type": "formula",
+          "value": "6x²→2x³"
+        },
+        {
+          "type": "formula",
+          "value": "−8x→−4x²"
+        },
+        {
+          "type": "formula",
+          "value": "5→5x"
+        },
+        {
+          "type": "formula",
+          "value": "4e^{−2x}→−2e^{−2x}"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=2x³−4x²+5x−2e^{−2x}+C"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=6x²−8x+5+4e^{−2x}"
+        }
+      ]
+    },
+    {
+      "id": "primitive-practice",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Öva primitiv funktion och derivatakontroll",
+      "keywords": [
+        "träning",
+        "derivera tillbaka"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "practice",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#practice",
+      "body": "Bestäm F, motivera C och derivera tillbaka. För f(x)=10x⁴−9x²+2e^(−x) är F(x)=2x⁵−3x³−2e^(−x)+C. Kontroll: F′(x)=10x⁴−9x²+2e^(−x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "practice",
+      "exercise": "Bestäm alla primitiva funktioner till 10x⁴−9x²+2e^(−x).",
+      "hint": "Behandla de tre termerna var för sig.",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "f(x)=10x⁴−9x²+2e^{−x}"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=2x⁵−3x³−2e^{−x}+C"
+        },
+        {
+          "type": "formula",
+          "value": "F′(x)=10x⁴−9x²+2e^{−x}"
+        }
+      ]
+    },
+    {
+      "id": "primitive-parameter",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Vilken variabel integreras?",
+      "keywords": [
+        "parameter",
+        "variabel",
+        "konstant"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "parameter",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#parameter",
+      "body": "För h(a,x)=2ax+3: om x varierar och a hålls fast, F(x)=ax²+3x+C. Om a varierar och x hålls fast, G(a)=xa²+3a+C. Derivera med avseende på rätt variabel. I en allmän funktion av två variabler kan den tillagda konstanten bero på den andra variabeln.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "parameter",
+      "optional": true,
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "h(a,x)=2ax+3"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=ax²+3x+C"
+        },
+        {
+          "type": "formula",
+          "value": "G(a)=xa²+3a+C"
+        }
+      ]
+    },
+    {
+      "id": "primitive-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: primitiva funktioner",
+      "keywords": [
+        "bokarbete",
+        "3304",
+        "3317"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+      "location": "book",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/#book",
+      "body": "Boken s. 179–180 teori; uppgifter s. 181. Nivå 1: 3304–3311, nivå 2: 3312–3314, nivå 3: 3315–3317. Samtliga uppgifter och deluppgifter på minst två hela nivåer, minst 20 min sammanhängande arbete och fortsätt tills nivåerna är klara.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "book"
+    },
+    {
+      "id": "condition-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Primitiv funktion med villkor",
+      "keywords": [
+        "villkor",
+        "funktionsvärde",
+        "bestäm C"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+      "location": "goal",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#goal",
+      "body": "Derivatan bestämmer grafens lutningar. Ett känt funktionsvärde F(a)=b bestämmer den lodräta placeringen och därmed C. Bestäm först alla primitiva funktioner, sätt sedan in villkoret i hela F, lös C och kontrollera både derivatan och villkoret.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "goal"
+    },
+    {
+      "id": "condition-worked",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna konstanten med ett funktionsvärde",
+      "keywords": [
+        "villkor",
+        "F(6)",
+        "bestäm konstanten"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+      "location": "worked",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#worked",
+      "body": "f(x)=x+2, F(6)=35. Först F(x)=x²/2+2x+C. Sätt in hela villkoret: 35=6²/2+2·6+C; 35=36/2+12+C; 35=18+12+C; 35=30+C; C=35−30=5. Svar F(x)=x²/2+2x+5. Kontroll: F′(x)=x+2 och F(6)=18+12+5=35.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "worked",
+      "exercise": "Bestäm F om f(x)=x+2 och F(6)=35.",
+      "hint": "Skriv familjen med +C innan du sätter in 6.",
+      "motivation": "Skriv F(x)=G(x)+C. Villkoret F(a)=b ger G(a)+C=b, alltså C=b−G(a).",
+      "motivationMath": [
+        "<math display=\"block\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi><mo>=</mo><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></math>"
+      ],
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "f(x)=x+2"
+        },
+        {
+          "type": "formula",
+          "value": "F(6)=35"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=x²/2+2x+C"
+        },
+        {
+          "type": "formula",
+          "value": "35=6²/2+2·6+C"
+        },
+        {
+          "type": "formula",
+          "value": "35=36/2+12+C"
+        },
+        {
+          "type": "formula",
+          "value": "35=18+12+C"
+        },
+        {
+          "type": "formula",
+          "value": "35=30+C"
+        },
+        {
+          "type": "formula",
+          "value": "C=35−30=5"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=x²/2+2x+5"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F′(x)=x+2"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F(6)=18+12+5=35"
+        }
+      ]
+    },
+    {
+      "id": "condition-graph",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Flytta grafen till villkorspunkten",
+      "keywords": [
+        "graf",
+        "villkorspunkt"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+      "location": "lab-one",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#lab-one",
+      "body": "Valbart grafstöd: F(x)=x²+2x+C ska gå genom (1,6). 6=1²+2·1+C=3+C, alltså C=3. Derivatan 2x+2 är densamma oavsett C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "lab-one",
+      "optional": true,
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "F(x)=x²+2x+C"
+        },
+        {
+          "type": "formula-inline",
+          "value": "P=(1, 6)"
+        },
+        {
+          "type": "formula",
+          "value": "6=1²+2·1+C=3+C"
+        },
+        {
+          "type": "formula",
+          "value": "C=3"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F′(x)=2x+2"
+        }
+      ]
+    },
+    {
+      "id": "condition-parameter",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Ändra villkorets funktionsvärde",
+      "keywords": [
+        "graf",
+        "villkor",
+        "parameter"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+      "location": "lab-two",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#lab-two",
+      "body": "Valbart grafstöd med f(x)=2x+2 och F(1)=b. Då b=1²+2·1+C=3+C och C=b−3. När b ökar två enheter ökar C två enheter, medan derivatan är oförändrad.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "lab-two",
+      "optional": true,
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "f(x)=2x+2"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F(1)=b"
+        },
+        {
+          "type": "formula",
+          "value": "b=1²+2·1+C=3+C"
+        },
+        {
+          "type": "formula",
+          "value": "C=b−3"
+        }
+      ]
+    },
+    {
+      "id": "condition-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: primitiva funktioner med villkor",
+      "keywords": [
+        "bokarbete",
+        "3319",
+        "3333"
+      ],
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+      "location": "book",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#book",
+      "body": "Boken s. 182–183; nivå 1: 3319–3325, nivå 2: 3326–3328, nivå 3: 3329–3333. Ordinarie Socrative före bokarbete. Gör alla uppgifter och deluppgifter på minst två hela nivåer och arbeta enskilt i minst 20 minuter. Kontrollera både derivata och villkor.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "book"
+    },
+    {
+      "id": "integral-notation",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Integralens notation och gränser",
+      "keywords": [
+        "integraltecken",
+        "integrationsgränser",
+        "dx"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "notation",
+      "url": "mato1c/kapitel-3/integraler-och-area/#notation",
+      "body": "Integralens stora S betecknar en summa av smala rektanglar. a och b är integrationsgränserna, f(x) är grafens höjd och dx anger summering längs x-axeln. När grafen ligger över x-axeln ger integralen arean. Exempel: grafen x+2 mellan x=0 och x=3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "notation",
+      "sourceFormulae": [
+        {
+          "type": "formula-inline",
+          "value": "f(x)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "Δx"
+        },
+        {
+          "type": "integral",
+          "value": "a|b|f(x)|x"
+        },
+        {
+          "type": "formula-inline",
+          "value": "f(x)=x+2"
+        },
+        {
+          "type": "integral",
+          "value": "0|3|x+2|x"
+        }
+      ]
+    },
+    {
+      "id": "integral-proof",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bevis för fundamentalsatsen i det första areafallet",
+      "keywords": [
+        "bevis",
+        "areafunktion",
+        "differenskvot",
+        "kontinuitet"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "ftc",
+      "url": "mato1c/kapitel-3/integraler-och-area/#ftc",
+      "body": "Förutsätt f kontinuerlig och icke-negativ på [a,b]. Låt A(x) vara arean från a till x. A(a)=0. Mellan x och x+h ligger differenskvoten mellan minsta och största funktionshöjden. Detta gäller också negativt h; kontinuiteten gör att båda höjderna går mot f(x). Därför A′=f. Eftersom F′=f blir A′−F′=0 och A−F=C på intervallet. Sätt x=a: C=−F(a). Då A(x)=F(x)−F(a). Sätt x=b. Integralen blir F(b)−F(a). Bevisets areatolkning förutsätter f≥0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "ftc",
+      "motivation": "Bevara ordningen: areafunktion, differenskvot mellan två rektangelhöjder, kontinuitet, jämförelse med F, startvillkor, övre gränsen.",
+      "sourceFormulae": [
+        {
+          "type": "formula-inline",
+          "value": "F′(x)=f(x)"
+        },
+        {
+          "type": "fundamental-theorem",
+          "value": "a|b|f(x)|x|F(x)|F(b)−F(a)"
+        },
+        {
+          "type": "formula",
+          "value": "(F(b)+C)−(F(a)+C)"
+        },
+        {
+          "type": "formula",
+          "value": "=F(b)−F(a)"
+        }
+      ],
+      "motivationMath": [
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>x</mi></msubsup><mrow><mi>f</mi><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mi>d</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>m</mi><mi>h</mi></msub><mo>≤</mo><mfrac><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mi>h</mi></mfrac><mo>≤</mo><msub><mi>M</mi><mi>h</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mo>′</mo><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mi>h</mi></mfrac><mo>=</mo><mrow><mi>f</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mo>′</mo><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mo>′</mo><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mo>−</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>f</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mrow><mi>A</mi><mrow><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mrow><mo stretchy=\"false\">[</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo stretchy=\"false\">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>−</mo><mrow><mi>F</mi><mrow><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "integral-basic-chain",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna integral med båda gränserna i samma led",
+      "keywords": [
+        "grundexempel",
+        "hakparentes",
+        "integralberäkning"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "bridge",
+      "url": "mato1c/kapitel-3/integraler-och-area/#bridge",
+      "body": "Beräkna ∫₀³(x+2) dx. F(x)=x²/2+2x. Integralen = [x²/2+2x]₀³ = F(3)−F(0) = (3²/2+2·3)−(0²/2+2·0) = (9/2+6)−(0+0) = 9/2+6−0 = 4,5+6 = 10,5. Kontrollera geometriskt efter beräkningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "bridge",
+      "exercise": "Beräkna integralen av x+2 från 0 till 3.",
+      "hint": "Bestäm F och sätt in båda gränserna i samma differens.",
+      "sourceFormulae": [
+        {
+          "type": "integral",
+          "value": "0|3|x+2|x"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F(x)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F′(x)=x+2"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=x²/2+2x"
+        },
+        {
+          "type": "formula-inline",
+          "value": "C"
+        },
+        {
+          "type": "fundamental-theorem",
+          "value": "0|3|x+2|x|x²/2+2x|F(3)−F(0)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "=(3²/2+2·3)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "−(0²/2+2·0)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "=(9/2+6)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "−(0+0)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F(3)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F(0)"
+        },
+        {
+          "type": "formula",
+          "value": "=9/2+6−0"
+        },
+        {
+          "type": "formula",
+          "value": "=4,5+6"
+        },
+        {
+          "type": "formula",
+          "value": "=10,5"
+        }
+      ]
+    },
+    {
+      "id": "integral-geometric-check",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Geometrisk kontroll med rektangel och triangel",
+      "keywords": [
+        "rektangel",
+        "triangel",
+        "area"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "geometric",
+      "url": "mato1c/kapitel-3/integraler-och-area/#geometric",
+      "body": "Samma område: f(x)=x+2 mellan 0 och 3. Rektangel: A₁=3·2=6. Triangel: A₂=(3·3)/2=4,5. Totalt A=6+4,5=10,5 areaenheter. Detta kontrollerar den algebraiska beräkningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "geometric",
+      "sourceFormulae": [
+        {
+          "type": "formula",
+          "value": "f(x)=x+2"
+        },
+        {
+          "type": "formula",
+          "value": "A₁=3·2=6"
+        },
+        {
+          "type": "formula",
+          "value": "A₂=(3·3)/2=4,5"
+        },
+        {
+          "type": "formula",
+          "value": "A=6+4,5=10,5"
+        }
+      ]
+    },
+    {
+      "id": "integral-practice-chain",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "En ny bestämd integral",
+      "keywords": [
+        "öva",
+        "integralberäkning"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "practice",
+      "url": "mato1c/kapitel-3/integraler-och-area/#practice",
+      "body": "Beräkna ∫₁³(2x+1) dx. F(x)=x²+x. Integralen = [x²+x]₁³ = F(3)−F(1) = (3²+3)−(1²+1) = (9+3)−(1+1) = 12−2 = 10.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "practice",
+      "exercise": "Beräkna integralen av 2x+1 mellan 1 och 3.",
+      "hint": "Använd fundamentalsatsen, inte geometrin som huvudmetod.",
+      "sourceFormulae": [
+        {
+          "type": "integral",
+          "value": "1|3|2x+1|x"
+        },
+        {
+          "type": "formula",
+          "value": "F(x)=x²+x"
+        },
+        {
+          "type": "formula-inline",
+          "value": "F′(x)=2x+1"
+        },
+        {
+          "type": "fundamental-theorem",
+          "value": "1|3|2x+1|x|x²+x|F(3)−F(1)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "=(3²+3)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "−(1²+1)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "=(9+3)"
+        },
+        {
+          "type": "formula-inline",
+          "value": "−(1+1)"
+        },
+        {
+          "type": "formula",
+          "value": "=12−2"
+        },
+        {
+          "type": "formula",
+          "value": "=10"
+        }
+      ]
+    },
+    {
+      "id": "integral-rectangles-approx",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Vänster-, höger- och mittpunktsrektanglar",
+      "keywords": [
+        "rektangelsumma",
+        "närmevärde"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "rect-lab",
+      "url": "mato1c/kapitel-3/integraler-och-area/#rect-lab",
+      "body": "Valbart grafstöd: f(x)=x+2 mellan 0 och 3. Exakt area 10,5. Vänsterrektanglar underskattar den växande grafens area, högerrektanglar överskattar. Ändra antal rektanglar och undersök närmevärdet. Rektangelsumman är inte automatiskt exakt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "rect-lab",
+      "optional": true
+    },
+    {
+      "id": "integral-moving-bound",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Flytta övre integrationsgränsen",
+      "keywords": [
+        "övre gräns",
+        "graf"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "linear-lab",
+      "url": "mato1c/kapitel-3/integraler-och-area/#linear-lab",
+      "body": "Valbart grafstöd: flytta den övre gränsen från 3 till 4 för samma positiva graf. Undersök hur integralen och geometriska arean växer. Förutsäg innan reglaget ändras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "linear-lab",
+      "optional": true
+    },
+    {
+      "id": "integral-velocity-model",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Area i en hastighet–tid-graf",
+      "keywords": [
+        "hastighetsgraf",
+        "sträcka",
+        "enhet"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "velocity",
+      "url": "mato1c/kapitel-3/integraler-och-area/#velocity",
+      "body": "Valbart grafstöd: v=4 m/s under första delen och 2 m/s därefter, total tid 6 s. De två positiva rektangelareorna ger sträckan. Om den högre hastigheten gäller längre blir sträckan större. (m/s)·s=m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "velocity",
+      "optional": true
+    },
+    {
+      "id": "integral-basic-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: integral och area",
+      "keywords": [
+        "bokarbete",
+        "3336",
+        "3347"
+      ],
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+      "location": "work",
+      "url": "mato1c/kapitel-3/integraler-och-area/#work",
+      "body": "Boken s. 184–188. Nivå 1: 3336–3342, nivå 2: 3343–3346, nivå 3: 3347. Socrative före bokarbete, enskilt först, sedan par och helklass. Samtliga uppgifter på minst två hela nivåer; minst 20 min sammanhängande arbete, fortsätt tills nivåerna är klara.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "work"
+    },
+    {
+      "id": "integral-constant-cancel",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Varför konstanten försvinner i bestämd integral",
+      "keywords": [
+        "konstant",
+        "differens",
+        "C"
+      ],
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+      "location": "Fundamentalsatsen",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
+      "body": "Samma C finns i båda funktionsvärdena: (F(b)+C)−(F(a)+C)=F(b)−F(a). Därför räcker det att välja en primitiv funktion. Använd först f i integralen, sedan F för beräkningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math id=\"fundamental-step-notation\" display=\"inline\" aria-label=\"F(x) med undre integrationsgräns a och övre integrationsgräns b\"><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mi data-bound=\"a\">a</mi><mi data-bound=\"b\">b</mi></msubsup></math>",
+        "<math display=\"block\"><mrow><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi><mo stretchy=\"false\">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "integral-area-recap",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Repetition: integralberäkning med synliga mellanled",
+      "keywords": [
+        "integralberäkning",
+        "primitiv funktion"
+      ],
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+      "location": "Beräkna samma integral",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
+      "body": "Integralen av x+2 från 0 till 3 beräknas med primitiv funktion och hela differensen. Kontrollera sedan geometriskt med rektangel och triangel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><msup><mn>3</mn><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mfrac><msup><mn>0</mn><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mo>·</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>+</mo><mn>6</mn><mo>−</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>4,5</mn><mo>+</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>10,5</mn><mtext> a.e.</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><mo>+</mo><mn>4,5</mn><mo>=</mo><mn>10,5</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "integral-two-curves-practice",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Egen övning: area mellan två kurvor",
+      "keywords": [
+        "två kurvor",
+        "area",
+        "övning"
+      ],
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+      "location": "Pröva själv",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
+      "body": "f(x)=−x²+4x+1 och g(x)=x+1 mellan 0 och 3. Övre minus undre ger −x²+3x. Använd fundamentalsatsen med båda gränserna i samma differens.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "exercise": "Beräkna arean mellan dessa kurvor från 0 till 3.",
+      "hint": "Skillnaden är −x²+3x; hitta en primitiv funktion.",
+      "interpretation": "9/2 areaenheter.",
+      "workedMath": [
+        "<math><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mfrac><msup><mn>3</mn><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mn>3</mn><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>9</mn><mo>+</mo><mfrac><mn>27</mn><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mtext> a.e.</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "integral-two-curves-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: integralberäkning med primitiv funktion",
+      "keywords": [
+        "bokarbete",
+        "3350",
+        "3367"
+      ],
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+      "location": "Bokarbete och kontroll",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
+      "body": "Boken s. 192–193: nivå 1: 3350–3356, nivå 2: 3357–3363, nivå 3: 3364–3367. Gör alla uppgifter och deluppgifter på minst två hela nivåer. Arbeta färdigt med uppgifterna och se sedan genomgången 3.4 Integraler – Tillämpningar och problemlösning i NOKflex enligt planeringen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "signed-integral-method",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Samma fundamentalsats för tecknade integraler",
+      "keywords": [
+        "tecken",
+        "negativ integral",
+        "fundamentalsats"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Fundamentalsatsen",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "Om f är kontinuerlig och F′=f används samma fundamentalsats oavsett integralvärdets tecken. Bestäm F, skriv hakparentesen med gränser och beräkna F(b)−F(a).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"inline\" aria-label=\"F av x med övre gräns b och undre gräns a\"><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-negative",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Negativ integral och positiv geometrisk area",
+      "keywords": [
+        "negativ",
+        "under x-axeln",
+        "geometrisk area"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Negativ integral",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "f(x)=x−1 ligger under x-axeln på [0,1]. Integralvärdet är −0,5. Geometrisk area är 0,5 areaenheter, vilket kan kontrolleras med triangeln eller genom att integrera 0−f(x).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\" aria-label=\"F(x) är x kvadrat genom två minus x\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><msup><mn>1</mn><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mfrac><msup><mn>0</mn><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-both",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Integral över två områden med olika tecken",
+      "keywords": [
+        "tecknad area",
+        "nollställe",
+        "trianglar"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "En integral över båda",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "För f(x)=x−1 på [0,3] ger området under x-axeln −0,5 och området över +2. Integralen är 1,5, inte 2,5. Använd samma primitiva funktion och fundamentalsats för hela intervallet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"inline\" aria-label=\"F(x) är x kvadrat genom två minus x\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><msup><mn>3</mn><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>−</mo><mn>3</mn><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-geometry",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Dela geometrisk area vid nollstället",
+      "keywords": [
+        "dela",
+        "nollställe",
+        "geometrisk area"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Geometrisk area",
+      "url": "mato1c/kapitel-3/mer-om-integraler/#repetition",
+      "body": "För f(x)=x−1 från 0 till 3 delas arean vid x=1. Under axeln integreras 0−f=1−x från 0 till 1, ovanför integreras f=x−1 från 1 till 3. Summera positiva delareor: 1/2+2=5/2=2,5 areaenheter. Integralvärdet är däremot 1,5. Rektangelhöjden är övre minus undre funktion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "anchor": "repetition",
+      "workedMath": [
+        "<math display=\"inline\" aria-label=\"G(x) är x minus x kvadrat genom två\"><mrow><mi>G</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mi>x</mi><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>",
+        "<math display=\"inline\" aria-label=\"F(x) är x kvadrat genom två minus x\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>1</mn><mn>3</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>−</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>−</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mn>2,5</mn><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>h</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-between",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Ställ upp arean med övre minus undre",
+      "keywords": [
+        "två grafer",
+        "skärningspunkter"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Mellan två kurvor",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "f(x)=4+2x−x² och g(x)=4 möts vid 0 och 2. På intervallet ligger f över g. Höjden f−g=2x−x². Integrera denna höjd från 0 till 2. Reglaget visar skillnaden vid ett valt x.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-between-chain",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Beräkna arean mellan två kurvor exakt",
+      "keywords": [
+        "area",
+        "primitiv funktion"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Räkna area mellan kurvor",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "Integrera 2x−x² från 0 till 2. F(x)=x²−x³/3. Använd hela kedjan med F(2)−F(0), sätt in båda gränserna och förenkla. Arean är 4/3 areaenheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"inline\" aria-label=\"F(x) är x kvadrat minus x kubik genom tre\"><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>2</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mfrac><msup><mn>2</mn><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><msup><mn>0</mn><mn>2</mn></msup><mo>−</mo><mfrac><msup><mn>0</mn><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>4</mn><mo>−</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-zero",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Integralvärde noll men positiv area",
+      "keywords": [
+        "integral noll",
+        "symmetri"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Extra: integral noll",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "Valbart exempel: h(x)=2x−4 från 0 till 4. Nollstället är 2. Två lika stora trianglar ger integralvärde 0. Varje triangel har area 4, så sammanlagd area är 8 areaenheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "optional": true,
+      "workedMath": [
+        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>4</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>16</mn><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-extra",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Hitta skärningspunkterna före areaberäkning",
+      "keywords": [
+        "skärningspunkter",
+        "area"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Extra: pröva själv",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "Valbart exempel: f(x)=3+x−x², g(x)=3. Lös x−x²=0: x=0 och x=1. Övre minus undre ger x−x², integrera på [0,1] med hela kedjan. Arean är 1/6 areaenheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "optional": true,
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "signed-integral-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: mer om integraler",
+      "keywords": [
+        "bokarbete",
+        "3370",
+        "3380"
+      ],
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+      "location": "Sammanfattning och bokarbete",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "body": "Boken s. 198–199: nivå 1: 3370–3373, nivå 2: 3374–3376, nivå 3: 3377–3380. Samtliga uppgifter och deluppgifter på minst två hela nivåer. Tre centrala färdigheter: fundamentalsatsen, tolka tecknet, dela geometrisk area vid nollställen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -528,6 +1790,439 @@
         "title": "Sammanfattning och bokarbete",
         "cardIds": [
           "integral-bokarbete"
+        ]
+      }
+    ]
+  },
+  "integralBackfill": {
+    "sourceCommit": "dfd34af4c564013e673b3cc4d04c61e4e72b8bef",
+    "scope": "Fem integralgenomgångar, ämneskort och källkarta; inte ny originalgranskning. Socrative och individuella utcheckningar ej importerade. Äldre dynamiska formeldata sparas i källordning; ännu inte elevrendering.",
+    "lessons": [
+      {
+        "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+        "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+        "sections": [
+          {
+            "slide": "start",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "primitive-definition"
+            ]
+          },
+          {
+            "slide": "goal",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-definition"
+            ]
+          },
+          {
+            "slide": "graph",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-graph"
+            ]
+          },
+          {
+            "slide": "power",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-power"
+            ]
+          },
+          {
+            "slide": "fractional",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-fraction"
+            ]
+          },
+          {
+            "slide": "exponential",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-exp"
+            ]
+          },
+          {
+            "slide": "combined",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-combined"
+            ]
+          },
+          {
+            "slide": "trap",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "primitive-exp"
+            ]
+          },
+          {
+            "slide": "practice",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-practice"
+            ]
+          },
+          {
+            "slide": "book",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-book"
+            ]
+          },
+          {
+            "slide": "parameter",
+            "status": "pilotkort",
+            "cardIds": [
+              "primitive-parameter"
+            ]
+          },
+          {
+            "slide": "exit",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "primitive-combined"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+        "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+        "sections": [
+          {
+            "slide": "goal",
+            "status": "pilotkort",
+            "cardIds": [
+              "condition-definition"
+            ]
+          },
+          {
+            "slide": "mindmap",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "condition-definition"
+            ]
+          },
+          {
+            "slide": "worked",
+            "status": "pilotkort",
+            "cardIds": [
+              "condition-worked"
+            ]
+          },
+          {
+            "slide": "socrative",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": []
+          },
+          {
+            "slide": "book",
+            "status": "pilotkort",
+            "cardIds": [
+              "condition-book"
+            ]
+          },
+          {
+            "slide": "socrative-followup",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "condition-definition"
+            ]
+          },
+          {
+            "slide": "practice",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "condition-worked"
+            ]
+          },
+          {
+            "slide": "exponential",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "primitive-exp"
+            ]
+          },
+          {
+            "slide": "lab-one",
+            "status": "pilotkort",
+            "cardIds": [
+              "condition-graph"
+            ]
+          },
+          {
+            "slide": "lab-two",
+            "status": "pilotkort",
+            "cardIds": [
+              "condition-parameter"
+            ]
+          },
+          {
+            "slide": "exit",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "condition-worked"
+            ]
+          },
+          {
+            "slide": "exit-answer",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "condition-worked"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+        "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+        "sections": [
+          {
+            "slide": "start",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "primitive-definition"
+            ]
+          },
+          {
+            "slide": "recap",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "condition-worked"
+            ]
+          },
+          {
+            "slide": "notation",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-notation"
+            ]
+          },
+          {
+            "slide": "ftc",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-proof"
+            ]
+          },
+          {
+            "slide": "bridge",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-basic-chain"
+            ]
+          },
+          {
+            "slide": "geometric",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-geometric-check"
+            ]
+          },
+          {
+            "slide": "practice",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-practice-chain"
+            ]
+          },
+          {
+            "slide": "rect-lab",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-rectangles-approx"
+            ]
+          },
+          {
+            "slide": "linear-lab",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-moving-bound"
+            ]
+          },
+          {
+            "slide": "velocity",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-velocity-model"
+            ]
+          },
+          {
+            "slide": "work",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-basic-book"
+            ]
+          },
+          {
+            "slide": "exit",
+            "status": "aktivitet/utcheckning – länka, importera inte uppgiften eller svaren",
+            "cardIds": [
+              "integral-basic-chain"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+        "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+        "sections": [
+          {
+            "slide": "Start och mål",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-constant-cancel"
+            ]
+          },
+          {
+            "slide": "Fundamentalsatsen",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-constant-cancel"
+            ]
+          },
+          {
+            "slide": "Enkel area",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-area-recap"
+            ]
+          },
+          {
+            "slide": "Beräkna samma integral",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-area-recap"
+            ]
+          },
+          {
+            "slide": "Två kurvor",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-area"
+            ]
+          },
+          {
+            "slide": "Ställ upp integralen",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-area"
+            ]
+          },
+          {
+            "slide": "Fullständig lösning",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-area"
+            ]
+          },
+          {
+            "slide": "Pröva själv",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-two-curves-practice"
+            ]
+          },
+          {
+            "slide": "Bokarbete och kontroll",
+            "status": "pilotkort",
+            "cardIds": [
+              "integral-two-curves-book"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+        "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+        "sections": [
+          {
+            "slide": "Start och mål",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "signed-integral-method"
+            ]
+          },
+          {
+            "slide": "Fundamentalsatsen",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-method"
+            ]
+          },
+          {
+            "slide": "Repetera beräkningen",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "integral-practice-chain"
+            ]
+          },
+          {
+            "slide": "När grafen går under",
+            "status": "metodstöd från motsvarande kort; inget separat exempel importerat",
+            "cardIds": [
+              "signed-integral-negative"
+            ]
+          },
+          {
+            "slide": "Negativ integral",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-negative"
+            ]
+          },
+          {
+            "slide": "En integral över båda",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-both"
+            ]
+          },
+          {
+            "slide": "Geometrisk area",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-geometry"
+            ]
+          },
+          {
+            "slide": "Mellan två kurvor",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-between"
+            ]
+          },
+          {
+            "slide": "Räkna area mellan kurvor",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-between-chain"
+            ]
+          },
+          {
+            "slide": "Extra: integral noll",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-zero"
+            ]
+          },
+          {
+            "slide": "Extra: pröva själv",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-extra"
+            ]
+          },
+          {
+            "slide": "Sammanfattning och bokarbete",
+            "status": "pilotkort",
+            "cardIds": [
+              "signed-integral-book"
+            ]
+          }
         ]
       }
     ]

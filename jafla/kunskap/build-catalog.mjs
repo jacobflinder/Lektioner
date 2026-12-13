@@ -65,3 +65,18 @@ console.log("PASS catalog "+current.lessons.length+" lessons, "+current.planning
 // Verify exact MathML fragments and explicit slide coverage against unchanged public source.
 for(const c of knowledge.cards){const raw=fs.readFileSync(c.path,"utf8");for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.ok(raw.includes(m),"Non-exact math source "+c.id);}
 assert.equal(knowledge.coverage.sections.length,12);for(const section of knowledge.coverage.sections)assert.ok(section.cardIds.length,"Missing pilot slide "+section.title);
+
+if(knowledge.integralBackfill){
+ const ids=new Set(knowledge.cards.map(c=>c.id));assert.equal(ids.size,knowledge.cards.length,"Duplicate card id");
+ for(const lesson of knowledge.integralBackfill.lessons){
+  const raw=fs.readFileSync(lesson.path,"utf8");
+  const actual=[...raw.matchAll(/<section\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/section>/g)].filter(m=>/\bclass="[^"]*\bslide\b/.test(m[1])).map(m=>m[1].match(/\bdata-title="([^"]+)"/)?.[1]||m[1].match(/\bid="([^"]+)"/)?.[1]);
+  assert.deepEqual(lesson.sections.map(s=>s.slide),actual,"Slide map stale "+lesson.path);
+  for(const s of lesson.sections)for(const id of s.cardIds)assert.ok(ids.has(id),"Unknown card "+id);
+ }
+ for(const c of knowledge.cards)for(const form of c.sourceFormulae||[]){
+  assert.match(form.type,/^(formula(?:-inline)?|integral|fundamental-theorem|bracket)$/);
+  assert.ok(fs.readFileSync(c.path,"utf8").includes('data-'+form.type+'="'+form.value+'"'),"Non-exact dynamic formula "+c.id);
+ }
+ console.log("PASS integral backfill source formulas and slide map");
+}
