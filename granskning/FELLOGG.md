@@ -377,6 +377,158 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: sex kort fördjupade med modellens parametrar och enheter, temperaturens båda lösningsfamiljer, hela olikhetskedjan för mittlinjen, hjulets amplitud och vinkelhastighet samt startfas. Bild 1, 2 och 4 kartlagda. Självständigt facit ej importerat.
 - Rättelse: `1e1b624efdd8fc9d3d89489b489112ea6639313c`; regression `187ee63985b3c77c6f5834e670189dd9122a47d0`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-MA4-002-001 – Derivatarepetition: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/deriveringsregler-repetition/index.html` (blob `199df8b546de496833ad2adeb96927cc71c645e4`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Hela differenskvoten, termvisa mellanled, andra derivatan, parallell tangent och numerisk kontroll. Förklarar höjd kontra lutning. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-002 – Sinus- och cosinusderivator: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html` (blob `334be224227d9b40d3ebbf68742c3d7d3b9070d6`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Fullständig additionsformelbaserad härledning, radianvillkor, geometriska gränsvärden, deriveringscykel och båda lutningsfamiljerna. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-003 – Kedjeregel: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/kedjeregeln/index.html` (blob `6d4e9a1b11dd097917fcf991ba79dfa6f75372ec`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Funktionsordning, inre/yttre faktorer, tre led, rotens villkor, h- och k-villkor i beviset. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-004 – Produktregel: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/produktregeln/index.html` (blob `10adb983e72c2e58840224d48c1460ffbd1f92bd`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Rektangelmodellens båda remsor och hörn, båda produkttermerna och fullständigt gränsvärdesbevis. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-005 – Kvotregel: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/kvotregeln/index.html` (blob `389f55635ed1ccb63cbd0678a4a4c491ed209ba3`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Täljare/nämnare, tecken och villkor, fullständigt kvotbevis och tangenshärledning; bibehållen produkt/kvot-uppdelning i bokarbetet. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-006 – Exponential- och logaritmderivator: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html` (blob `1da7ddc23486fb3a3b69671e08c19a76dcfdb153`), bild 1–8, 10, 12.
+- Belägg och åtgärd: 10 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Inversfigur, ln-härledning, logaritmlagar, basbyte, kedja och kvot; endast generell vägledning till självständigt tangentförsök. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `98457a4820eece3981be379645b931be0f25c7d3`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-007 – Derivator och grafer: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/derivator-och-grafer/index.html` (blob `57c89aafd56b63bf80176a71f00131fbfd5b86e2`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Fulla kandidat- och teckenled, terrasspunkt, globalt kontra lokalt extremvärde, ändpunkter och andraderivatatestets motivering. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-008 – Derivator och tillämpningar: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/derivator-och-tillampningar/index.html` (blob `a08d1408bdfbd7658f5114dcec9ed5166b1b3bde`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Hastighet/fart, riktning, största värde kontra snabbaste ökning, fulla kandidatjämförelser och periodmodell. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-009 – Tillämpningar med kedjeregeln: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html` (blob `fef000a5e9caadeaac79b9e40af1291ca9d176a2`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Beroendekedja, enhetsomvandlingar, lös ut derivatan, konstant radie och momentant värde. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-010 – Graftyper och dominerande term: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html` (blob `cf2a0dc3322767a0bcc3834f9b5cfb363d9056b5`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Stegfunktionens ändpunkter, värdemängder, ändbeteende, absolutbelopp och separat nollfall. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-011 – Asymptoter: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/asymptoter/index.html` (blob `2f17bd556ffac89d6782464abdf4bab0164465d2`), bild 1–7, 9, 11.
+- Belägg och åtgärd: 9 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Ensidiga gränsvärden, nämnarnollställe som kandidat, vågrät/sned asymptot och vertikal höjdskillnad i figuren. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-002-012 – Grafskissning: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html` (blob `4e5233e475749ea6eca408ffcae81fbb371eebd8`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Ramen före kurvan, fullständiga derivatled, teckentabell, stödpunkter och separata grenar. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `2b9a98711b04689c951fcc30c612e7549d8f6215`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-001 – Primitiva funktioner: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/primitiva-funktioner/index.html` (blob `1016118e701f99df2b2ebf0571b0a13d0627f7da`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Konstantens grafiska betydelse, potensregelns kontroll, inre faktor, dubbla vinkeln, logaritmvillkor och startvärde. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-002 – Integralberäkningar: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/integralberakningar/index.html` (blob `f2d1dea163ad7e30f7bd9b71dea8845e246349be`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Mittpunkter, huvudsatsen före algebraisk användning, fullständiga hakparenteser och motivering, grafisk och numerisk kontroll. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-003 – Area under x-axeln: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/area-under-x-axeln/index.html` (blob `e7ffd56d066d98a7de8c033a172449ac1ada3ceb`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Tecknad integral kontra geometrisk area, delintegraler, symmetri, triangelbalans och radianexempel. Endast generell medelvärdesmetod, inte uppgift 3144:s facit. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-004 – Area mellan två kurvor: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/arean-mellan-tva-kurvor/index.html` (blob `7d61728931d4fd3529dacdfe33f7bf754372c5bb`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Övre minus undre, förskjutningsinvarians, skärningsled och fullständiga tvådelade integraler. Paraktivitetens numeriska svar fortsatt uteslutet. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-005 – Integraler och storheter: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/integraler-och-storheter/index.html` (blob `419ebc6e9dad02b0dcbf26294f6d67cf841f7461`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Startvärde, tecknad förändring, väg/förflyttning, energienheter och fullständig ekvation för tid. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-006 – Sannolikhetsfördelning: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/sannolikhetsfordelning/index.html` (blob `1e3f20ec8fce30891a06d53c1eb4722c952d8cde`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Täthetsvillkor, triangelarea, normalfördelning, numeriska gränser, symmetri och exponentiell svans med fulla led. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-MA4-003-007 – Rotationsvolymer: fördjupning av metodkort
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-3/rotationsvolymer/index.html` (blob `85a64a11e05adcfc5f8046d165f5c64e37e5b20c`), bild 1–7, 9.
+- Belägg och åtgärd: 8 kort kompletterade där de tidigare sammandragen saknade hela undervisningskedjor eller didaktisk vägledning. Skivornas orientering, kvadrerad radie, samtliga mellanled kring x- och y-axeln och ringens hål. Individuella facit och kontrollsvar inte importerade.
+- Rättelse: `9bf9c3f2b9f435865e7f82a03752b9b114199cf6`; regression `900c6c2926d3c9ec319a3635145a2c153a6a3390`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
