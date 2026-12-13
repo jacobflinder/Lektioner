@@ -1839,6 +1839,337 @@
       "body": "Övertonernas relativa amplituder påverkar klangen. Jämför först med att ändra en övertons amplitud medan grundfrekvensen är oförändrad. Jämför sedan med att ändra grundfrekvensen men behålla amplitudförhållandena. Ljudstyrkan kan också ändras när fler deltoner läggs till. Grafen är en idealiserad summa av sinusformade deltoner med samma startfas, inte en uppmätt ljudsignal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-si-base",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "SI-systemets sju grundenheter",
+      "keywords": [
+        "SI",
+        "storhet",
+        "grundenhet",
+        "härledd enhet"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 1, Bild 2, Bild 6",
+      "url": "fy1/kapitel-2/si-systemet/#bild-1",
+      "body": "SI ger gemensamma mått för mätningar. Längd meter (m), massa kilogram (kg), tid sekund (s), elektrisk ström ampere (A), temperatur kelvin (K), substansmängd mol (mol), ljusstyrka candela (cd). En fysikalisk storhet är något vi kan mäta. Exempel ℓ=3 m: ℓ är storheten längd, 3 mätetalet och m enheten. Area i m², volym i m³ och hastighet v=s/t i m/s är härledda enheter. Skilj s som storhet för sträcka från s som enhet sekund. Kelvin är SI-grundenhet även när temperatur mäts i °C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-si-prefix",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Prefix och grundpotensform",
+      "keywords": [
+        "prefix",
+        "tiopotens",
+        "nano",
+        "mega",
+        "milli",
+        "mikro"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 1, Bild 3, Bild 7",
+      "url": "fy1/kapitel-2/si-systemet/#bild-1",
+      "body": "Prefixet motsvarar en tiopotens framför enheten. P peta 10¹⁵, T tera 10¹², G giga 10⁹, M mega 10⁶, k kilo 10³, h hekto 10², da deka 10¹, inget prefix 10⁰, d deci 10⁻¹, c centi 10⁻², m milli 10⁻³, µ mikro 10⁻⁶, n nano 10⁻⁹, p piko 10⁻¹², f femto 10⁻¹⁵, a atto 10⁻¹⁸. Skilj M från m. Ett positivt mätetal på grundpotensform skrivs a·10ⁿ med 1≤a<10. Flyttar man decimaltecknet så att första faktorn blir större måste tiopotensen kompensera. 0,0052 g = 5,2·10⁻³ g = 5,2 mg; 1 500 m = 1,5·10³ m = 1,5 km.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-si-light",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Sträcka med prefix i hastighet och tid",
+      "keywords": [
+        "ljus",
+        "hastighet",
+        "sträcka",
+        "millisekund",
+        "megameter"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 4",
+      "url": "fy1/kapitel-2/si-systemet/#bild-4",
+      "body": "Vid konstant hastighet: s=v·t. I lektionens exempel t=0,10 ms=0,10·10⁻³ s och v=300 Mm/s=300·10⁶ m/s. Sätt in: s=v·t=300·10⁶·0,10·10⁻³ m=300·0,10·10⁶·10⁻³ m=30·10⁶⁻³ m=30·10³ m=30 000 m=30 km. Sekunderna förkortas bort.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "exercise": "Hur långt hinner ljuset med hastigheten 300 Mm/s på 0,10 ms?",
+      "hint": "Byt först båda prefixen mot tiopotenser, skriv sambandet och låt enheterna följa med."
+    },
+    {
+      "id": "fy1-si-models",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Välj fysikalisk modell efter fart och storlek",
+      "keywords": [
+        "klassisk fysik",
+        "kvantfysik",
+        "relativitetsteori"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 5",
+      "url": "fy1/kapitel-2/si-systemet/#bild-5",
+      "body": "Klassisk fysik beskriver exempelvis en rullande boll. Vid farter nära ljushastigheten behövs relativitetsteori; på atomär och subatomär skala kvantfysik. Mycket små objekt nära ljusfarten kräver relativistisk kvantfysik. Lektionen kopplar Aristoteles, Galilei och Newton till rörelsens beskrivning och Einstein till speciella relativitetsteorin 1905.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-si-dimensions",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Längd-, area- och volymomvandling",
+      "keywords": [
+        "enhetsomvandling",
+        "area",
+        "volym",
+        "liter",
+        "kubikdecimeter"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 8",
+      "url": "fy1/kapitel-2/si-systemet/#bild-8",
+      "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-si-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: SI-systemet",
+      "keywords": [
+        "bokarbete",
+        "201",
+        "207"
+      ],
+      "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+      "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+      "location": "Bild 10",
+      "url": "fy1/kapitel-2/si-systemet/#bild-10",
+      "body": "Läs s. 18–23. Alla uppgifter 201–207 på s. 23, börja med 201–202 om enhetsomvandlingar och gå vidare till 203–207. Gör klart resten hemma enligt aktuell planering. Sammanfattning: mätetal och enhet, prefix som tiopotens, omvandlingsfaktor i rätt antal dimensioner och s=v·t.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-density-definition",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Densitet: massa per volym",
+      "keywords": [
+        "densitet",
+        "massa",
+        "volym",
+        "rho",
+        "aluminium"
+      ],
+      "path": "fy1/kapitel-2/densitet/densitet.js",
+      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "location": "Bild 1, Bild 4, Bild 6",
+      "url": "fy1/kapitel-2/densitet/#bild-1",
+      "body": "Densiteten ρ=m/V. Stort V för volym, litet v för hastighet. Vid samma volym har det material som har större massa högre densitet. Aluminium ungefär 2,7 g/cm³, vatten ungefär 1,0 g/cm³ (beror bland annat på temperatur och salthalt). Multiplicera definitionens båda led med V: ρ·V=m, alltså m=ρ·V. Dela med ρ: V=m/ρ. Välj form utifrån sökt storhet och enheter som passar ihop.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-density-convert",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Densitetens enhetsomvandlingar",
+      "keywords": [
+        "densitet",
+        "g/cm³",
+        "kg/m³",
+        "enheter",
+        "liter"
+      ],
+      "path": "fy1/kapitel-2/densitet/densitet.js",
+      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "location": "Bild 2, Bild 3, Bild 4, Bild 5",
+      "url": "fy1/kapitel-2/densitet/#bild-2",
+      "body": "1 dm³=1 l=1 000 cm³ och 1 cm³=1 ml=0,001 l. Aluminium: 2,7 g/cm³=2 700 g/dm³=2,7 kg/dm³=2 700 kg/m³. Vatten: 1,0 g/cm³=1,0 kg/dm³=1 000 kg/m³. Om samma material fyller 1 000 cm³ i stället för 1 cm³ är både massa och volym 1 000 gånger större. Repetition: 1 m/s=60 m/min=3 600 m/h=3,6 km/h; multiplicera med 3,6 från m/s till km/h, dividera åt andra hållet. 90 km/h=25 m/s. 48 ns=48·10⁻⁹ s=4,8·10·10⁻⁹ s=4,8·10⁻⁸ s. 2,3456 avrundat till tre värdesiffror blir 2,35.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-density-slope",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Densitet som grafens lutning",
+      "keywords": [
+        "densitet",
+        "proportionalitet",
+        "lutning",
+        "massa volym"
+      ],
+      "path": "fy1/kapitel-2/densitet/densitet.js",
+      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "location": "Bild 7, Bild 8, Bild 9",
+      "url": "fy1/kapitel-2/densitet/#bild-7",
+      "body": "För samma material gäller m=ρ·V. Sätt V på x-axeln och m på y-axeln: y=k·x, där k är densiteten. Grafen går genom origo, eftersom noll volym ger noll massa. För aluminium ger ytterligare 10 cm³ ytterligare 27 g, så ρ=Δm/ΔV=27 g/(10 cm³)=2,7 g/cm³. Aluminiumlinjen är brantare än vattenlinjen. Dubblas volymen dubblas massan, densiteten är oförändrad. I den verkliga mätningen: nollställ vågen, mät och väg metallvikter, upprepa avläsningar, beräkna volymen utifrån formen och rita m mot V. Jämför m/V eller uppskatta lutningen av en anpassad linje genom origo. Mätpunkter behöver inte ligga exakt på linjen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-density-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: densitet",
+      "keywords": [
+        "bokarbete",
+        "214",
+        "223"
+      ],
+      "path": "fy1/kapitel-2/densitet/densitet.js",
+      "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+      "location": "Bild 10",
+      "url": "fy1/kapitel-2/densitet/#bild-10",
+      "body": "Läs s. 26–28. Alla uppgifter 214–223 på s. 28. Börja med 214–219, fortsätt med 220–223, gör klart resten hemma. Nästa område är mätnoggrannhet och värdesiffror.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-precision-interval",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Mätnoggrannhet och avrundningsintervall",
+      "keywords": [
+        "mätnoggrannhet",
+        "avrundning",
+        "värdesiffror",
+        "skalsteg"
+      ],
+      "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "location": "Bild 1, Bild 2, Bild 3, Bild 4, Bild 5",
+      "url": "fy1/kapitel-2/matnoggrannhet/#bild-1",
+      "body": "Instrumentets upplösning begränsar avläsningen. Vid avrundning till närmaste heltal med vanlig avrundningsregel ingår nedre halvtalsgränsen men inte övre. Ett avrundat värde motsvarar därför ett intervall. Vid multiplikation/division av mätvärden används normalt lika många värdesiffror som mätvärdet med minst antal värdesiffror. Räkna med oavrundade värden och avrunda först slutsvaret. Ledande nollor räknas inte, nollor mellan värdesiffror räknas, avslutande nollor efter decimaltecknet anger redovisad precision. Grundpotensform gör antalet värdesiffror tydligt när avslutande nollor i heltal är tvetydiga. Inga svar på de numrerade bokuppgifterna importeras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-precision-football",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Största och minsta densitet för en fotboll",
+      "keywords": [
+        "densitetsintervall",
+        "felmarginal",
+        "klot",
+        "fotboll",
+        "mätvärde"
+      ],
+      "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "location": "Bild 6",
+      "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
+      "body": "Modell: fotbollen är ett klot, omkrets O=2πr och volym V=4πr³/3. O ligger 68,5–69,5 cm och m ligger 420–445 g. Största densitet: r_min=O_min/(2π)=68,5/(2π) cm≈10,9021 cm; V_min=4π(68,5/(2π))³/3 cm³≈5 427,76 cm³; ρ_max=m_max/V_min≈445/5 427,76 g/cm³≈0,0819859 g/cm³. Minsta densitet: r_max=69,5/(2π) cm≈11,0613 cm; V_max=4π(69,5/(2π))³/3 cm³≈5 668,96 cm³; ρ_min=m_min/V_max≈420/5 668,96 g/cm³≈0,0740877 g/cm³. ρ_medel=(ρ_max+ρ_min)/2≈0,0780368 g/cm³. Δρ=ρ_medel−ρ_min≈0,0039491 g/cm³. Slutsvar ρ≈(0,078±0,004) g/cm³. Mittvärde och felmarginal anges till samma decimalposition. Behåll oavrundade uttryck i räknaren.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "hint": "Börja med vilken kombination av massa och volym som ger den största respektive minsta densiteten."
+    },
+    {
+      "id": "fy1-precision-midpoint",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Mittvärde och felmarginal",
+      "keywords": [
+        "mittvärde",
+        "felmarginal",
+        "intervall"
+      ],
+      "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "location": "Bild 6, Bild 7",
+      "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
+      "body": "När nedre och övre gränsen är kända beräknas mittvärdet som deras summa delad med två. Felmarginalen är avståndet från mittvärdet till någon av gränserna. Redovisa mittvärde ± felmarginal i samma enhet och samma decimalposition. Kontrollera båda gränserna genom att subtrahera respektive addera felmarginalen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-precision-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: mätnoggrannhet",
+      "keywords": [
+        "bokarbete",
+        "224",
+        "237"
+      ],
+      "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+      "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+      "location": "Bild 8",
+      "url": "fy1/kapitel-2/matnoggrannhet/#bild-8",
+      "body": "Läs s. 29–35. Alla uppgifter 224–237 på s. 34–35. Räkna vidare där du är; stryk 224, 225 eller 230 när du löst respektive uppgift under genomgången. Gör klart resten hemma. Inga bokfacit lagras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-measurement-tools",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Välj instrument och redovisa mätning",
+      "keywords": [
+        "mätning",
+        "linjal",
+        "våg",
+        "termometer",
+        "tidtagarur"
+      ],
+      "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
+      "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+      "location": "Bild 1, Bild 2, Bild 3, Bild 4",
+      "url": "fy1/kapitel-2/storheter-och-enheter/#bild-1",
+      "body": "Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa mätningen och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-solve-method",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Konsten att lösa fysikuppgifter",
+      "keywords": [
+        "planera",
+        "genomföra",
+        "analysera",
+        "presentera",
+        "givet",
+        "sökt",
+        "enhetsanalys"
+      ],
+      "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
+      "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+      "location": "Bild 5, Bild 6",
+      "url": "fy1/kapitel-2/storheter-och-enheter/#bild-5",
+      "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-measurement-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: storheter och enheter",
+      "keywords": [
+        "bokarbete",
+        "238",
+        "246"
+      ],
+      "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
+      "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+      "location": "Bild 7",
+      "url": "fy1/kapitel-2/storheter-och-enheter/#bild-7",
+      "body": "Läs s. 36–40. Alla uppgifter 238–246 på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma. Repetera vid behov SI-enheter, densitet och mätnoggrannhet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -2348,6 +2679,171 @@
               "signed-integral-book"
             ]
           }
+        ]
+      }
+    ]
+  },
+  "fy1Chapter2Backfill": {
+    "sourceCommit": "efe0bc13ebcd574a2b9351a7a78cc3be1eb31181",
+    "scope": "Metodkort från fyra webblektioner i kapitel 2; ämnesgenomgång mot renderade elevbilder och JS-källor; inte komplett originalgranskning. Figurer och laborationers dynamiska tillstånd länkas. Bokuppgiftsfacit och individuella avstämningar ej importerade.",
+    "lessons": [
+      {
+        "path": "fy1/kapitel-2/si-systemet/si-systemet.js",
+        "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
+        "cards": [
+          {
+            "id": "fy1-si-base",
+            "slides": [
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "id": "fy1-si-prefix",
+            "slides": [
+              1,
+              3,
+              7
+            ]
+          },
+          {
+            "id": "fy1-si-light",
+            "slides": [
+              4
+            ]
+          },
+          {
+            "id": "fy1-si-models",
+            "slides": [
+              5
+            ]
+          },
+          {
+            "id": "fy1-si-dimensions",
+            "slides": [
+              8
+            ]
+          },
+          {
+            "id": "fy1-si-book",
+            "slides": [
+              10
+            ]
+          }
+        ],
+        "excluded": [
+          9,
+          11
+        ]
+      },
+      {
+        "path": "fy1/kapitel-2/densitet/densitet.js",
+        "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
+        "cards": [
+          {
+            "id": "fy1-density-definition",
+            "slides": [
+              1,
+              4,
+              6
+            ]
+          },
+          {
+            "id": "fy1-density-convert",
+            "slides": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "id": "fy1-density-slope",
+            "slides": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "id": "fy1-density-book",
+            "slides": [
+              10
+            ]
+          }
+        ],
+        "excluded": [
+          11
+        ]
+      },
+      {
+        "path": "fy1/kapitel-2/matnoggrannhet/matnoggrannhet.js",
+        "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
+        "cards": [
+          {
+            "id": "fy1-precision-interval",
+            "slides": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "id": "fy1-precision-football",
+            "slides": [
+              6
+            ]
+          },
+          {
+            "id": "fy1-precision-midpoint",
+            "slides": [
+              6,
+              7
+            ]
+          },
+          {
+            "id": "fy1-precision-book",
+            "slides": [
+              8
+            ]
+          }
+        ],
+        "excluded": [
+          9
+        ]
+      },
+      {
+        "path": "fy1/kapitel-2/storheter-och-enheter/storheter-och-enheter.js",
+        "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
+        "cards": [
+          {
+            "id": "fy1-measurement-tools",
+            "slides": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "fy1-solve-method",
+            "slides": [
+              5,
+              6
+            ]
+          },
+          {
+            "id": "fy1-measurement-book",
+            "slides": [
+              7
+            ]
+          }
+        ],
+        "excluded": [
+          8
         ]
       }
     ]

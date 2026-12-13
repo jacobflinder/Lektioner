@@ -22,3 +22,6 @@ console.log("PASS integral learning cards, proof, source formula preservation an
 
 for(const [q,course,id] of [["enhetscirkelns koordinater","Ma4","unit-circle-coordinates"],["radianer från båglängd","Ma4","unit-circle-radians"],["härled exakta trigonometriska värden","Ma4","unit-circle-exact-values"],["grundton och deltoner på en sträng","Fy2","harmonics-fixed-string"],["tonhöjd klang relativa amplituder","Fy2","harmonics-timbre"]]){const hits=searchLibrary(cat,k,q,course,30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
 console.log("PASS unit-circle and harmonics source cards");
+
+for(const [q,id] of [["densitet som grafens lutning","fy1-density-slope"],["största minsta densitet fotboll","fy1-precision-football"],["konsten att lösa fysikuppgifter","fy1-solve-method"],["SI-systemets sju grundenheter","fy1-si-base"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.equal(k.fy1Chapter2Backfill.lessons.length,4);console.log("PASS Fy1 chapter 2 source-linked method cards");
