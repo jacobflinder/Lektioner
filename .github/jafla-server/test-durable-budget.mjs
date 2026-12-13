@@ -8,7 +8,7 @@ import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
 
 const dir=mkdtempSync(join(tmpdir(),"jafla-budget-"));
-const config={dailyUnits:100,monthlyUnits:250,dailyRequests:4,monthlyRequests:8,reserveUnits:40};
+const config={dailyUnits:100,monthlyUnits:250,dailyRequests:4,monthlyRequests:8,reserveUnits:40,minuteRequests:10,maxInFlight:8};
 let time=Date.parse("2026-12-13T10:00:00Z");
 const clock=()=>time;
 let count=0;
@@ -85,6 +85,35 @@ try{
  const cap=fresh("requests",{...config,dailyRequests:1});
  b=openBudget(cap,{clock});b.setEnabled(true);let x=b.reserve(40);b.finish(x.id,0);
  test(b.reserve(40).reason==="budget-exhausted","request count cap even zero usage");b.close();
+
+ const burst=fresh("burst",{...config,dailyUnits:1000,monthlyUnits:2000,dailyRequests:100,monthlyRequests:200,minuteRequests:3});
+ b=openBudget(burst,{clock});b.setEnabled(true);
+ for(let i=0;i<3;i++){const y=b.reserve(40);assert.ok(y.ok);b.finish(y.id,0)}
+ test(b.status().recentRequests===3&&b.reserve(40).reason==="rate-limited","rolling minute cap even zero usage");
+ b.close();b=openBudget(burst,{clock});
+ test(b.reserve(40).reason==="rate-limited","minute cap survives restart");
+ time+=59000;
+ test(b.reserve(40).reason==="rate-limited","still limited before 60 seconds");
+ time+=1001;
+ test(b.reserve(40).ok,"minute cap releases after 60 seconds");
+ b.close();
+ const concurrency=fresh("concurrency",{...config,dailyUnits:1000,monthlyUnits:2000,dailyRequests:100,monthlyRequests:200,maxInFlight:1});
+ b=openBudget(concurrency,{clock});b.setEnabled(true);
+ const inFlight=b.reserve(40);
+ test(inFlight.ok&&b.reserve(40).reason==="concurrency-limit","global concurrent cap");
+ b.finish(inFlight.id,0);
+ const next=b.reserve(40);test(next.ok,"settlement frees concurrent slot");
+ b.finish(next.id,undefined);
+ test(b.reserve(40).reason==="concurrency-limit","unknown provider call continues occupying slot");
+ b.close();
+ const raceBurst=fresh("race-burst",{...config,dailyUnits:1000,monthlyUnits:2000,dailyRequests:100,monthlyRequests:200,minuteRequests:3,maxInFlight:8});
+ b=openBudget(raceBurst,{clock});b.setEnabled(true);b.close();
+ const br=await Promise.all(Array.from({length:8},()=>child(raceBurst)));
+ test(br.filter(y=>y.ok).length===3&&br.filter(y=>y.reason==="rate-limited").length===5,"8 processes share minute limit");
+ const raceConcurrent=fresh("race-concurrent",{...config,dailyUnits:1000,monthlyUnits:2000,dailyRequests:100,monthlyRequests:200,minuteRequests:10,maxInFlight:2});
+ b=openBudget(raceConcurrent,{clock});b.setEnabled(true);b.close();
+ const cr=await Promise.all(Array.from({length:8},()=>child(raceConcurrent)));
+ test(cr.filter(y=>y.ok).length===2&&cr.filter(y=>y.reason==="concurrency-limit").length===6,"8 processes share concurrency limit");
  const integration=fresh("integration");
  b=openBudget(integration,{clock});const gate=gateFor(b);
  test(gate.begin(req,auth).reason==="disabled","request gate obeys durable disable");
