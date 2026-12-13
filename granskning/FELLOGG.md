@@ -1153,3 +1153,32 @@ Dessa poster avser kunskapskortens fördjupningsbehov, inte påstådda nya fel i
 - Belägg: Jafla knowledge QA och publication sync på `10dd0473fbb33f8ef56fe904d309343e7e68bcbc` stoppade i build-catalog.mjs med "Non-exact math source fy2-coil-model". MathML finns i ett JSON-kodat HTML-fält i källan; råsträngsjämförelsen accepterade inte det exakt avkodade fragmentet.
 - Rättelse: `8e6e3034fa7c175422ecdcdd18bca37cbb61349d` kontrollerar fortfarande pinnad blob och exakt MathML, men tolkar de fyra uttryckligen angivna Fy2-källornas JSON-array med JSON.parse utan eval. Exakt match i den avkodade lektionsbilden krävs; ett avsiktligt ändrat fragment måste underkännas. Ingen allmän normalisering eller avstängd källkontroll.
 - Kontroll: samtliga 54 workedMath-fragment i de fyra berörda källorna jämförda direkt; noll avvikelser. Sex specifika talfacitsgränser kontrollerade och godkända. Full CI på aktuell revision återstår. Inga elevlektioner eller attester ändrade.
+
+
+## Jafla – Ma5 fördjupning 2026-12-13
+
+33 registrerade webblektioner, 186 befintliga kort, 157 fördjupade. Källkartor i knowledge.json: ma5Chapter1Backfill.deepening, ma5Chapter2Backfill.deepening, ma5Chapter34Backfill.deepening. Kunskapsrevisioner `4ad275116afbf49a00f5e0230d9593019a013d2d`, `706c29be76767279821312865f877dbf1fd3c1cb`, `ed3356d1f8d78ac9bec64e43d5fd42a24533802f`, `b76ce96ff4fe0f9139825ae5c9520a224c1826cb`. Regression `4718ff3c4e9219165e5312ae8d9bde122cbad068`. Inga elevlektioner, attester eller AI-anslutningar ändrade.
+
+### JAFLA-MA5-001-001 – Tillräcklig placering är inte optimalitetsbevis
+- Upptäckt: 2026-12-13. Status: Öppet källvillkor; kunskapskort avgränsat. Prioritet: P1.
+- Källfil: `ma5/kapitel-1/ladprincipen/index.html` (blob `79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0`), bildankare `geometri`. Kort: `ma5-komb-ladprincipen-geometri`.
+- Belägg och åtgärd: Källans hörnplacering visar att 2 m räcker; den visar inte i sig att 2 m är globalt minsta sidlängd. Kortet skiljer tillräcklighet från optimalitet. Läraren behöver verifiera om frågan avser minsta möjliga sidlängd eller en tillräcklig placering. Ingen konkurrerande geometrisk metod introducerad.
+- Rättelse: gemensamma kunskapsrevisioner ovan; original-PDF/filmer, faktisk rendering och aktuell CI ej slutverifierade.
+
+### JAFLA-MA5-001-002 – NOKflex-kopplat festexempel
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort; CI återstår. Prioritet: P1.
+- Källfil: `ma5/kapitel-1/kombinationer/index.html` (blob `e25fa894f0ed2f909fe3b228d66907538db6a089`), bildankare `fest`. Kort: `choose`.
+- Belägg och åtgärd: Källan kopplar festexemplet till NOKflex 1159. Endast generell falluppdelning och komplementmetod bevaras; inget numeriskt facit. Kopplingen till 1159 föranleder konservativ spärr av både textfacit och MathML-facit. Allmän metod bevarad; kontrollera att kortet inte innehåller 540 eller 860728.
+- Rättelse: gemensamma kunskapsrevisioner ovan; original-PDF/filmer, faktisk rendering och aktuell CI ej slutverifierade.
+
+### JAFLA-MA5-004-001 – Ansättningstabellens giltighetsvillkor
+- Upptäckt: 2026-12-13. Status: Öppet metodvillkor; kunskapskort avgränsat. Prioritet: P1.
+- Källfil: `ma5/kapitel-4/inhomogena-forsta-ordningen/index.html` (blob `379597ea87a35e767763a21ef8212cdfe1bf7ec0`), bildankare `ansattning`. Kort: `ma5-analys-inhomogena-forsta-ordningen-ansattning`.
+- Belägg och åtgärd: Ansättningstabellen har inget uttryckligt förfarande för överlapp med homogen lösning. Kortet anger att ansättningen måste verifieras; ej undervisade specialfall är inte införda. Ingen ny resonansmetod har införts. Vid misslyckad ansättning ska Jafla inte ge sken av att tabellen alltid fungerar. Originallektion och kursomfattning behöver kontrolleras av läraren.
+- Rättelse: gemensamma kunskapsrevisioner ovan; original-PDF/filmer, faktisk rendering och aktuell CI ej slutverifierade.
+
+### JAFLA-MA5-004-002 – Dubbelrotens utelämnade mellanled
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort; originalgranskning återstår. Prioritet: P2.
+- Källfil: `ma5/kapitel-4/homogena-andra-ordningen/index.html` (blob `6501a333d51eceff92268dbc52395ee6b2a4e318`), bildankare `ex2`. Kort: `ma5-analys-homogena-andra-ordningen-ex2`.
+- Belägg och åtgärd: Källan anger y=u·e^(2x) och u=Cx+D utan utskriven mellanliggande derivering. Kortet kompletterar just den algebraiska kedjan. Utvecklad produktregel ger VL=e^(2x)u″, därefter u″=0 och u=Cx+D. Källans metod bevarad, algebraisk motivering härledd; regression kontrollerar VL=0.
+- Rättelse: gemensamma kunskapsrevisioner ovan; original-PDF/filmer, faktisk rendering och aktuell CI ej slutverifierade.
