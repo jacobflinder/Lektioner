@@ -71,3 +71,43 @@ near(.05*9.82,.491);near(.491/.3,1.6366666666666667);near(.25*1.6,.4);near((.439
 near((20-6-4)/(3+2),2);
 near((15-5)/(6-2),2.5);near(100/40,2.5);
 console.log("PASS all 13 force lesson paths, remaining lesson retrieval, lab source maps, book references and numeric checks");
+
+assert.equal(k.fy1Chapter5Backfill.lessons.length,12);
+for(const l of k.fy1Chapter5Backfill.lessons){assert.ok(cat.lessons.some(p=>p.path===l.path.replace(/[^/]+\.js$/,"index.html")));for(const m of l.locations)for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));for(const id of l.bookCards||[])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+for(const [q,id] of [["arbete när dragkraften är sned","fy1-energy-work-oblique"],["härledning av rörelseenergin från arbete","fy1-energy-kinetic-derivation"],["omvandling mellan joule och kilowattimme","fy1-energy-power-kwh"],["från newtons andra lag till impulslagen","fy1-energy-impulse-derivation"],["elastisk stöt två samband och relativfart","fy1-energy-collision-elastic"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.equal(k.fy1Chapter5Backfill.sourceIssues.length,3);assert.match(k.fy1Chapter5Backfill.sourceIssues[0].description,/quantity\(15,joule\)/);
+assert.ok(k.cards.find(c=>c.id==="fy1-energy-power-lift-method").body.includes("höjd i meter"));
+for(const l of k.fy1Chapter5Backfill.lessons)for(const m of l.locations.filter(m=>m.title.startsWith("502.")||m.title.startsWith("504.")||m.title==="Pröva resonemanget i par"))assert.equal(m.cardIds.length,0);
+near(30*Math.cos(Math.PI/6)*5,129.9038105676658);near(1000*(90/3.6)**2/2,312500);near(342*.3048,104.2416);assert.equal(Math.round(Math.sqrt(2*9.8*104.2416)),45);near(1000*3600,3600000);near((1*5-2*5)/(1+2),-5/3);
+console.log("PASS energy and momentum: source maps, retrieval, exclusions, source issue, numeric examples");
+
+assert.deepEqual(k.fy1Chapter5Backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-5/")).map(l=>l.path).sort());
+for(const [q,id] of [["bokarbete redovisning s 167","fy1-energy-book-photo"],["fjäderarbete dubblerad förlängning","fy1-energy-extra-spring"],["vagnens energi nettokraftens arbete från graf","fy1-energy-cart-work-energy"],["vinsch nyttig effekt lyfttid tillförd energi","fy1-energy-winch-power-time"],["laboration bestäm påsens massa bevarad rörelsemängd","fy1-energy-lab-bag-mass"],["boll före studsen energiprincipen","fy1-energy-repeat-bounce-fall"],["repetition energi Wh kWh kronor","fy1-energy-repeat-cost"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+near(120/4,30);near(.1*10/2,.5);near(.2*20/2,2);near(Math.sqrt(2*16/2),4);near(16/(2*9.82),.8146639511201629);near((.272*.362/.255)-.272,.11413333333333331);near(Math.sqrt(2*9.82*2),6.267375846396959);near(20*9.82*2,392.8);near(392.8/.75,523.7333333333333);
+console.log("PASS chapter 5 all 12 source paths, 7 new lesson retrieval checks, independent arithmetic");
+
+for(const ch of [6,7]){
+ const b=k["fy1Chapter"+ch+"Backfill"];
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of b.lessons)for(const id of [...l.locations.flatMap(m=>m.cardIds),...l.bookCards])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["härledning av vätsketryck","fy1-thermal-hydrostatic"],["härled lyftkraft från tryckskillnaden","fy1-thermal-buoyancy-derivation"],["gaslagen under vatten totaltryck volym lyftkraft","fy1-thermal-gas-pressure-volume"],["densitet från tryckgrafens lutning","fy1-thermal-pressure-slope"],["specifik värmekapacitet och temperaturändring","fy1-thermal-heat-capacity"],["energibalans varm vätska kall is sluttemperatur","fy1-thermal-phase-balance"],["härled specifik värmekapacitet från lutningen","fy1-thermal-calorimetry-derive"],["labbrapport beräkna c egna värden","fy1-thermal-report-calc"],["repetition värmekurva konstant effekt","fy1-thermal-repeat-heating-curve"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(80*400/2,16000);near(7856/9.82,800);near(84/(.5*.04),4200);near((100970-100951)/(9.82*.91),2.126183388912513);
+assert.equal((2090/498).toFixed(2),"4.20");assert.equal((313.15/293.15).toFixed(2),"1.07");
+console.log("PASS pressure and heat: all nine lessons, source maps, retrieval, exclusions and independent calculations");
+
+
+for(const [ch,count] of [[8,6],[9,9]]){
+ const b=k["fy1Chapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of [...b.lessons,...(b.supplements||[])])for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["coulombs lag med Jacobs teckenkonvention","fy1-electric-coulomb-law"],["potentialvandring i en hel slinga","fy1-electric-potential-walk"],["batteriets inre resistans och polspänning","fy1-electric-internal-resistance"],["deuterium massdefekt med full SI-kedja","fy1-nuclear-deuterium"],["lös ut tiden ur aktivitetsformeln","fy1-nuclear-decay-time"],["UV vattenrening skilj elenergi från bestrålning","fy1-nuclear-uv-method"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(1.007276+1.008665-(2.014102-.00054858),.00238758);assert.equal((.00238758*931.49).toFixed(2),"2.22");
+near(2400*.5**(18/6),300);near(10000*.5**2,2500);
+assert.ok(cat.lessons.filter(l=>l.course==="Fy1").every(l=>k.cards.some(c=>c.course==="Fy1"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+console.log("PASS chapter 8–9 source maps and full registered Fy1 lesson coverage");

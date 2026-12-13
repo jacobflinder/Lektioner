@@ -1,5 +1,9 @@
 # Publishing lesson changes
 
+## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
+
+Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.
+
 ## Jafla – obligatorisk kunskapssynk vid lektionsproduktion (lärarbeslut 2026-12-13)
 
 Gäller Fy1, Fy2, Ma3c/mato1c, Ma4 och Ma5. Se [Jaflas pedagogiska krav](jafla/pedagogik/kravspecifikation.md) och [publiceringsflödet](jafla/kunskap/PUBLICERING.md). Kunskapsbiblioteket är ett härlett, versionsbundet stöd för samma undervisning, inte en parallell lärobok.
