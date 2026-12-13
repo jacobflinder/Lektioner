@@ -246,6 +246,27 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: fördjupa befintliga kort med lärarens faktiska uppställningsmetod och vägledning. Versionsbind den kompletterande lösningsfilen. Inga facit till självständiga övningar eller utcheckning.
 - Rättelse: Jaflas kunskapskort fördjupade i `e82ca0017ebe99349974a0c1a7b3d90d5dff7400`; regressionstest i `8548b90e4233330c77877581df0dae145ff4d50d`. Källans webbinnehåll och relevanta skript lästa; originalfilmer och verklig rendering ej verifierade. Inga ordinarie elevlektioner eller lärarattester ändrade.
 
+### JAFLA-MA4-004-017 – Imaginära enheten: fullständiga led och periodmotivering
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/komplexa-tal-och-i/index.html` (blob `88eae70a5ad042e2275d1ff219be60b19e83f6a3`), bild 1–4, 7.
+- Belägg och åtgärd: motiveringen till utvidgat talområde, fullständiga distributiva led, förutsägelsefråga och den frivilliga periodkontrollen saknades i korten. Tre befintliga kort fördjupade; tidigare ekvationsmetoder bevarade. Inga självständiga försök eller individuella utcheckningar importerade.
+- Rättelse: `fee1d83de1f1bdfe1e0d4ab56c9cbd378e6d2116`; regression `661d0afc078ccf18187f47011db9c43f9d5ec2ba`. Webbkällans uttryck lästa, originalfilm och rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-004-018 – Rotation med i: konkret figur och skillnad mot konjugering
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/multiplicera-dividera-med-i/index.html` (blob `95541625f55d2db66887fd501f784ef81e0116b6`), bild 1–3, 5 och figurens inbäddade skript.
+- Belägg och åtgärd: två befintliga kort kompletterade med figurens starttal, stegordning, riktning, gemensam längd och skillnaden mellan konjugering och rotation. Pedagogiskt stöd bevarat, inga individuella svar importerade.
+- Rättelse: `fee1d83de1f1bdfe1e0d4ab56c9cbd378e6d2116`; regression `661d0afc078ccf18187f47011db9c43f9d5ec2ba`. Faktisk rendering och originalfilm ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-004-019 – Högre grad: utbrytning, väglett fjärdegradsexempel och multiplicitet
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/hogre-grad/index.html` (blob `41916214f1d685c292cceedac75de9c91dad20fc`), bild 1–6, 8–9; `source-chairs.js` (blob `80d1ca7c99e55d16ae26323862803a75d517c9b2`), originalQuartic, originalComplex, known, higher3.
+- Belägg och åtgärd: Jafla saknade bild 4:s vägledda exempel (utbrytning av x, faktorsats, liggande stol, pq-formel), grafens konkreta multiplicitet och metodöversikt. Tre befintliga kort kompletterade. Källkarta uppdaterad; skriptet versionsbundet. Bild 4:s självständiga försök, bild 7 och 10 samt läxfacit utelämnade. GeoGebra endast digital kontroll.
+- Rättelse: `fee1d83de1f1bdfe1e0d4ab56c9cbd378e6d2116`; regression `661d0afc078ccf18187f47011db9c43f9d5ec2ba`. Webbens uttryckliga filmanknytning är inte ny kontroll av originalfilmen; tidigare noterad PDF/film-metodskillnad kvarstår som verifieringsgrind. Ingen ordinarie elevlektion ändrad, ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
