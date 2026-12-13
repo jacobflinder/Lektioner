@@ -321,3 +321,25 @@ near((2/3)*Math.cos(-Math.PI/6),Math.sqrt(3)/3);
 near((2/3)*Math.sin(-Math.PI/6),-1/3);
 for(const x of [-3,-2,0,1,3]){near((x+2)*(2*x*x-x-3)+12,2*x**3+3*x*x-5*x+6);near((3*x+1)-3*(x+2),-5);}
 console.log("PASS Ma4 powers, roots, polar operations and long division explanations");
+
+
+// Regressions JAFLA-MA4-004-017–019: remaining chapter 4 teaching-chain coverage.
+for(const [id,needle] of [
+ ["ma4-komplex-komplexa-tal-och-i-2","x²≥0 för varje reellt x"],
+ ["ma4-komplex-komplexa-tal-och-i-4","−3+11i−6(−1)=−3+11i+6=3+11i"],
+ ["ma4-komplex-komplexa-tal-och-i-7","i²⁰²⁶=(i⁴)⁵⁰⁶·i²=−1"],
+ ["ma4-komplex-multiplicera-dividera-med-i-2","spegling i realaxeln"],
+ ["ma4-komplex-multiplicera-dividera-med-i-2","(2,1), (−1,2), (1,−2)"],
+ ["ma4-komplex-hogre-grad-2","tre rötter med multiplicitet (1,1,−2)"],
+ ["ma4-komplex-hogre-grad-3","x(x+1)(x²+x−6)=0"],
+ ["ma4-komplex-hogre-grad-3","x=−1/2±√(25/4)=−1/2±5/2"],
+ ["ma4-komplex-hogre-grad-8","digital kontroll, inte som ersättning"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+near(2*2+1,5);near((-1)**2+2**2,5);near(1+(-2)**2,5);
+for(const x of [-4,-3,-1,0,1,2,4])near(x*(x+1)*(x*x+x-6),x**4+2*x**3-5*x*x-6*x);
+for(const x of [0,-1,2,-3])near(x**4+2*x**3-5*x*x-6*x,0);
+const higherMap=k.ma4Chapter4Backfill.lessons.find(l=>l.path.endsWith("/hogre-grad/index.html"));
+assert.ok(higherMap.locations.some(m=>m.slide===4&&m.cardIds.includes("ma4-komplex-hogre-grad-3")));
+assert.ok(higherMap.supplementarySources.some(m=>m.locations.includes("originalQuartic")));
+for(const slide of [7,10])assert.ok(higherMap.exclusions.some(m=>m.slide===slide));
+console.log("PASS Ma4 remaining chapter 4 source-chain and secrecy regressions");
