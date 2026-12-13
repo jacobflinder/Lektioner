@@ -3,6 +3,7 @@
 Not a proof, a physics-model validation, or a verification of free-text AI output.
 Run only in an isolated, resource-limited subprocess. No arbitrary Python or shell.
 """
+import ast
 import json
 import sys
 from pathlib import Path
@@ -21,6 +22,37 @@ COURSE_KINDS = {
     "Ma5": {"ode", "choose"},
 }
 
+def continuous_syntax(value):
+    """Conservative subset for the pilot; no lost holes from simplification.
+    Admit polynomial operations, sin/cos/exp, and finite constant denominators.
+    Other expressions are unavailable, not necessarily mathematically invalid.
+    """
+    raw = value.strip().replace("−", "-").replace("×", "*").replace("·", "*").replace("^", "**").replace(",", ".")
+    tree = ast.parse(raw, mode="eval")
+    def safe(n):
+        if isinstance(n, ast.Constant):
+            return type(n.value) in (int, float)
+        if isinstance(n, ast.Name):
+            return n.id in {"t", "pi", "E"}
+        if isinstance(n, ast.UnaryOp):
+            return isinstance(n.op, (ast.UAdd, ast.USub)) and safe(n.operand)
+        if isinstance(n, ast.BinOp):
+            if isinstance(n.op, (ast.Add, ast.Sub, ast.Mult)):
+                return safe(n.left) and safe(n.right)
+            if isinstance(n.op, ast.Div):
+                # No variable-dependent denominators, even if they cancel.
+                if not safe(n.left) or not safe(n.right) or any(isinstance(v, ast.Name) and v.id == "t" for v in ast.walk(n.right)):
+                    return False
+                d = engine.parse(ast.unparse(n.right))
+                return d.is_real is True and d.is_finite is True and d.is_zero is False
+            if isinstance(n.op, ast.Pow):
+                return safe(n.left) and isinstance(n.right, ast.Constant) and type(n.right.value) is int and 0 <= n.right.value <= 12
+            return False
+        if isinstance(n, ast.Call):
+            return isinstance(n.func, ast.Name) and n.func.id in {"sin", "cos", "exp"} and len(n.args) == 1 and not n.keywords and safe(n.args[0])
+        return False
+    return safe(tree.body)
+
 def check(payload):
     if not isinstance(payload, dict) or set(payload) != {"course", "kind", "values", "expected"}:
         raise ValueError("Invalid request")
@@ -36,6 +68,8 @@ def check(payload):
     # Identity tasks check the zero residuals rather than a model-supplied verdict.
     if kind in {"primitive", "ode"} and expected != "0":
         raise ValueError("Residual target must be zero")
+    if kind == "integral" and not continuous_syntax(values["f"]):
+        raise ValueError("Continuity not established from original syntax")
     result = engine.compute({"kind": kind, "values": values})
     if kind == "primitive":
         residuals = [result["rows"][1]["text"]]
