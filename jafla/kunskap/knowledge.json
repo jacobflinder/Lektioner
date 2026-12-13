@@ -6663,7 +6663,7 @@
       "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
       "location": "Tre kvarkar ger laddningen",
       "url": "fy1/kapitel-9/standardmodellen/",
-      "body": "u har laddning +2e/3; d −e/3. Proton uud: (+2/3+2/3−1/3)e=+e. Neutron udd: (+2/3−1/3−1/3)e=0. Elektron är en lepton, inte en kvark. Valenskvarkmodellen är inte fullständig beskrivning av nukleonens massa.",
+      "body": "u har laddning +2e/3; d −e/3. Proton uud: (+2/3+2/3−1/3)e=+e. Neutron udd: (+2/3−1/3−1/3)e=0. Elektron är en lepton, inte en kvark. Valenskvarkmodellen är inte fullständig beskrivning av nukleonens massa. Låt eleven summera laddningarna i originalets ordning innan proton/neutron väljs i modellen. Sätt ut elementarladdningen e som gemensam faktor. Figurens färger skiljer symbolerna och visar inte färgladdning; den visar valenskvarkar, inte alla växelverkande partiklar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6680,7 +6680,7 @@
       "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
       "location": "Materiepartiklar – och antimateria",
       "url": "fy1/kapitel-9/standardmodellen/",
-      "body": "Sex kvarkar och sex leptoner i tre familjer. Hadroner är sammansatta: baryoner har tre valenskvarkar, mesoner kvark och antikvark. Proton är baryon. Elektron och positron har motsatt laddning.",
+      "body": "Sex kvarkar och sex leptoner i tre familjer. Hadroner är sammansatta: baryoner har tre valenskvarkar, mesoner kvark och antikvark. Proton är baryon. Elektron och positron har motsatt laddning. Skilj elementära kvarkar och leptoner från sammansatta hadroner. Symbolstöd: p, n, e⁻, e⁺, νₑ och elektronantineutrino, Λ⁰, Σ⁰. De övriga kvarksymbolerna s, c, b och t finns i bokens tabell. Eleven ska kunna läsa symbolerna, inte memorera hela tabellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6697,7 +6697,7 @@
       "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
       "location": "Vad håller ihop partiklarna?",
       "url": "fy1/kapitel-9/standardmodellen/",
-      "body": "Elektromagnetisk: foton. Stark: gluoner, håller ihop kvarkar. Svag: W⁺, W⁻ och Z⁰, bl.a. betasönderfall. Gravitonen är hypotetisk; gravitation ingår inte i standardmodellen.",
+      "body": "Elektromagnetisk: foton. Stark: gluoner, håller ihop kvarkar. Svag: W⁺, W⁻ och Z⁰, bl.a. betasönderfall. Gravitonen är hypotetisk; gravitation ingår inte i standardmodellen. Knyt fotonen till elektromagnetisk växelverkan mellan laddade partiklar och W/Z till svaga sönderfall. Skilj den starka växelverkan mellan kvarkar från den starka kärnkraften mellan nukleoner. Gravitation har ingen verifierad förmedlarpartikel i standardmodellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6715,7 +6715,7 @@
       "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
       "location": "Massa, energi, Higgs och antimateria",
       "url": "fy1/kapitel-9/standardmodellen/",
-      "body": "Higgsfältets växelverkan med vissa elementarpartiklar förklarar vilomassa. Protonens massa kommer huvudsakligen från energin i den starka växelverkan. Partikel och antipartikel kan annihilera till t.ex. fotoner. E=mc²; frigjord energi=(m_före−m_efter)c².",
+      "body": "Higgsfältets växelverkan med vissa elementarpartiklar förklarar vilomassa. Protonens massa kommer huvudsakligen från energin i den starka växelverkan. Partikel och antipartikel kan annihilera till t.ex. fotoner. E=mc²; frigjord energi=(m_före−m_efter)c². Higgsbosonen H⁰ upptäcktes 2012 vid CERN. Håll isär Higgsfältets bidrag till vissa elementarpartiklars vilomassa och den energi som huvudsakligen ger protonens massa. Vid annihilation omvandlas viloenergi till andra energiformer; energin försvinner inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6733,7 +6733,7 @@
       "blob": "2d5e512ce6b9d68bc366a72aa4995a1357b52d02",
       "location": "Två energiberäkningar",
       "url": "fy1/kapitel-9/standardmodellen/",
-      "body": "1 u·c²≈931,49 MeV. Räkna först masskillnad, multiplicera sedan med omvandlingsfaktorn. Eget exempel 0,0240 u·931,49 MeV/u≈22,4 MeV. Vid annihilation av två partiklar med vardera 1,20 MeV viloenergi blir summan 2,40 MeV om hela viloenergin omvandlas.",
+      "body": "1 u·c²≈931,49 MeV. Räkna först masskillnad, multiplicera sedan med omvandlingsfaktorn. Eget exempel 0,0240 u·931,49 MeV/u≈22,4 MeV. Vid annihilation av två partiklar med vardera 1,20 MeV viloenergi blir summan 2,40 MeV om hela viloenergin omvandlas. Använd ΔE=Δmc² efter att masskillnaden bestämts. I standardmodellens exempel betecknar u atommassenheten, inte uppkvarken. ΔE=0,0240·931,49 MeV≈22,4 MeV. Det andra genomarbetade exemplet summerar 1,20+1,20=2,40 MeV. Skilj denna u-omvandling från den fullständiga SI-kedja som lärs i 9.4.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6767,7 +6767,7 @@
       "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
       "location": "Ljus kan beskrivas som våg och foton",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "Ljus beskrivs som elektromagnetisk våg och fotoner. Foton saknar vilomassa. Spektrum från radio via mikro, IR, synligt, UV och röntgen till gamma: våglängden minskar, frekvens och fotonenergi ökar.",
+      "body": "Ljus beskrivs som elektromagnetisk våg och fotoner. Foton saknar vilomassa. Spektrum från radio via mikro, IR, synligt, UV och röntgen till gamma: våglängden minskar, frekvens och fotonenergi ökar. Pennans ändvy och sidovy är en liknelse för olika beskrivningar, inte att ljuset bokstavligen byter form. Våglängd är avstånd mellan vågtoppar i meter; frekvens antal svängningar per sekund i Hz. Spektrumbilden visar ordningsföljd, inte skalenliga intervall.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6786,7 +6786,7 @@
       "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
       "location": "Frekvens och våglängd hör ihop",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "I vakuum c=fλ, c≈3,00·10⁸ m/s. Lös ut f=c/λ. Vid halverad våglängd fördubblas frekvensen.",
+      "body": "I vakuum c=fλ, c≈3,00·10⁸ m/s. Lös ut f=c/λ. Vid halverad våglängd fördubblas frekvensen. Motivera c=fλ med antal vågor per sekund gånger sträckan per våg. Kontrollera (s⁻¹)·m=m/s. Förutsäg förändringen i frekvens innan formeln används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6804,7 +6804,7 @@
       "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
       "location": "Varje foton bär energi",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "E=hf=hc/λ; h≈6,626·10⁻³⁴ Js. Kortare våglängd ger större energi per foton.",
+      "body": "E=hf=hc/λ; h≈6,626·10⁻³⁴ Js. Kortare våglängd ger större energi per foton. Enhetskedja J·s gånger s⁻¹ ger J. Skilj energi per foton från strålningens totala energi: amplituden i den schematiska vågbilden bestämmer inte fotonenergin. Vid samma c ger större f och mindre λ större E.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6821,7 +6821,7 @@
       "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
       "location": "Joule och elektronvolt",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "1 eV=1,602·10⁻¹⁹ J. Multiplicera eV-värdet med faktorn för joule; dividera joulevärdet med faktorn för eV. Vid fotonberäkning: omvandla λ till m, beräkna f=c/λ, E=hf i J, omvandla till eV. Visa enheter.",
+      "body": "1 eV=1,602·10⁻¹⁹ J. Multiplicera eV-värdet med faktorn för joule; dividera joulevärdet med faktorn för eV. Vid fotonberäkning: omvandla λ till m, beräkna f=c/λ, E=hf i J, omvandla till eV. Visa enheter. En elektronvolt motsvarar energiändringens storlek för en elementarladdning genom 1 V. Vid J→eV divideras med 1,602·10⁻¹⁹ J/eV så att J förkortas bort. Först λ i meter, därefter f, E i J och slutligen eV; inte bokuppgiftens talfacit. Vid beräkning av fotonantal: E_tot=Pt och N=E_tot/E_foton; skilj mW från W.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6838,7 +6838,7 @@
       "blob": "d67c1972a3974054acb3f4f463a2c3fda86ef9b6",
       "location": "När blir strålning joniserande?",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "Jonisation avlägsnar elektron från atom eller molekyl. Röntgen och gamma är joniserande; UV omfattar både joniserande och icke-joniserande områden. Även icke-joniserande strålning kan ge skador.",
+      "body": "Jonisation avlägsnar elektron från atom eller molekyl. Röntgen och gamma är joniserande; UV omfattar både joniserande och icke-joniserande områden. Även icke-joniserande strålning kan ge skador. UV kan skada hud och DNA även utan jonisation. Desinfektion med UV bygger på att mikroorganismers arvsmassa påverkas så att de inte kan föröka sig. Fotonenergi och växelverkan med materialet behöver båda beaktas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6874,7 +6874,7 @@
       "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
       "location": "Vad säger beteckningen för en nuklid?",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Skriv A uppe till vänster och Z nere till vänster om ämnessymbolen. Z=protonantal, A=protoner+neutroner, N=A−Z. Neutral atom har Z elektroner. Isotoper av samma grundämne har samma Z men olika N och A.",
+      "body": "Skriv A uppe till vänster och Z nere till vänster om ämnessymbolen. Z=protonantal, A=protoner+neutroner, N=A−Z. Neutral atom har Z elektroner. Isotoper av samma grundämne har samma Z men olika N och A. Nukleoner är protoner och neutroner; en nuklid avser en kärna med bestämda antal. I jämförelsemodellen ändras antalet neutroner men inte atomnumret. Elektroner räknas för hela den neutrala atomen, inte i kärnan. Samma Z ger i stort sett samma kemiska egenskaper men olika massa.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6893,7 +6893,7 @@
       "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
       "location": "Varför hålls atomkärnan ihop?",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Stark kärnkraft binder nukleoner på mycket korta avstånd. Protonerna repellerar elektriskt; neutroner bidrar till bindningen utan extra elektrisk repulsion.",
+      "body": "Stark kärnkraft binder nukleoner på mycket korta avstånd. Protonerna repellerar elektriskt; neutroner bidrar till bindningen utan extra elektrisk repulsion. Förklara först den elektriska repulsionen mellan protoner, därefter den mycket kortverkande starka kärnkraften. Förhållandet mellan protoner och neutroner påverkar om en isotop är stabil eller radioaktiv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6910,7 +6910,7 @@
       "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
       "location": "Isotoper kan avslöja näringskedjor",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Isotopsammansättning kan användas som spårämne. Andelen kväve-15 kan ofta öka uppåt i näringskedjan. Tolka isotopförhållanden i sitt sammanhang.",
+      "body": "Isotopsammansättning kan användas som spårämne. Andelen kväve-15 kan ofta öka uppåt i näringskedjan. Tolka isotopförhållanden i sitt sammanhang. Det är isotopernas relativa förekomst som jämförs, inte förändring av atomnummer. Tolka växter–växtätare–rovdjur som ett exempel på isotopanalys inom ekologi och arkeologi, inte som en absolut regel för varje individ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6928,7 +6928,7 @@
       "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
       "location": "Så läser vi kärnans energinivåer",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Grundtillståndets energi sätts till 0; högre nivåer är exciterade. Vid övergång till lägre nivå avges gammafoton med Eγ=ΔW=W_före−W_efter. A och Z ändras inte. Ett metastabilt tillstånd kan vara långlivat, t.ex. Tc-99m.",
+      "body": "Grundtillståndets energi sätts till 0; högre nivåer är exciterade. Vid övergång till lägre nivå avges gammafoton med Eγ=ΔW=W_före−W_efter. A och Z ändras inte. Ett metastabilt tillstånd kan vara långlivat, t.ex. Tc-99m. Läs varje vågrät linje som ett möjligt energitillstånd. En nedåtpil visar en övergång; beräkna skillnaden mellan start- och slutnivå, inte bara den övre nivåns värde. Övningsdiagrammet med 0, 50 och 150 keV är en modell, inte en namngiven nuklids faktiska spektrum.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6947,7 +6947,7 @@
       "blob": "0d63cc870a2870cdac501a507bc4579de92c9646",
       "location": "Räkna: energiskillnad och våglängd",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Eget exempel: 150→50 keV ger ΔW=100 keV=1,00·10⁵ eV=1,602·10⁻¹⁴ J. Eγ=hf=hc/λ. Lös ut λ=hc/Eγ. hc≈1,99·10⁻²⁵ Jm, λ≈1,24·10⁻¹¹ m=12,4 pm. Gammaspektrum visar fotonenergi på x-axeln och registrerade händelser på y-axeln.",
+      "body": "Eget exempel: 150→50 keV ger ΔW=100 keV=1,00·10⁵ eV=1,602·10⁻¹⁴ J. Eγ=hf=hc/λ. Lös ut λ=hc/Eγ. hc≈1,99·10⁻²⁵ Jm, λ≈1,24·10⁻¹¹ m=12,4 pm. Gammaspektrum visar fotonenergi på x-axeln och registrerade händelser på y-axeln. Visa mellanled hc=(6,626·10⁻³⁴)(3,00·10⁸) J·m≈1,99·10⁻²⁵ J·m; λ≈(1,99·10⁻²⁵)/(1,602·10⁻¹⁴) m≈1,24·10⁻¹¹ m. Kontrollera att två successiva nivåskillnader summeras till den direkta övergångens energiskillnad. Förutsäg våglängdens förändring från energin innan återkoppling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6982,7 +6982,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Varför är vissa kärnor instabila?",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Moderkärna kan sönderfalla till dotterkärna, partiklar och frigjord energi. Nuklidkartan visar proton- och neutronantal. Neutroner kan bidra till bindning utan att öka elektrisk repulsion.",
+      "body": "Moderkärna kan sönderfalla till dotterkärna, partiklar och frigjord energi. Nuklidkartan visar proton- och neutronantal. Neutroner kan bidra till bindning utan att öka elektrisk repulsion. Kärnkartan jämför proton- och neutronantal; tyngre stabila kärnor behöver ofta neutronöverskott. En dotterkärna kan också vara instabil. Skilj stabilitetsresonemang från den statistiska halveringstiden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -6999,7 +6999,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Alfasönderfall: kärnan blir mindre",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Alfapartikel är helium-4-kärna med två protoner och två neutroner, inga elektroner. Dotterkärnans A=A_före−4 och Z=Z_före−2. Kontrollera summan av masstal och laddning på båda sidor.",
+      "body": "Alfapartikel är helium-4-kärna med två protoner och två neutroner, inga elektroner. Dotterkärnans A=A_före−4 och Z=Z_före−2. Kontrollera summan av masstal och laddning på båda sidor. Skriv α som ⁴₂He, inte neutral heliumatom. Källans gemensamma exempel Am-241→Np-237+α: 241=237+4 och 95=93+2. Skriv båda kontrollerna innan ämnessymbolen fastställs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7016,7 +7016,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Beta: en neutron eller proton byter identitet",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "β⁻: neutron→proton+elektron+elektronantineutrino. A oförändrat, Z ökar med 1. β⁺: proton→neutron+positron+elektronneutrino. A oförändrat, Z minskar med 1. Betaelektronen kommer inte från elektronskalet.",
+      "body": "β⁻: neutron→proton+elektron+elektronantineutrino. A oförändrat, Z ökar med 1. β⁺: proton→neutron+positron+elektronneutrino. A oförändrat, Z minskar med 1. Betaelektronen kommer inte från elektronskalet. Använd källans ordning n→p+e⁻+elektronantineutrino och därefter p→n+e⁺+elektronneutrino i kärna när energivillkoren är uppfyllda. Elektronen/positronen gör att laddningssumman bevaras; neutrino eller antineutrino kan föra bort en varierande andel energi.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7033,7 +7033,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Gamma och elektroninfångning",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Gammaövergång förändrar kärnans energi utan ändring i A eller Z. Vid elektroninfångning fångas en elektron in och proton omvandlas till neutron med neutrino; A oförändrat och Z minskar med 1.",
+      "body": "Gammaövergång förändrar kärnans energi utan ändring i A eller Z. Vid elektroninfångning fångas en elektron in och proton omvandlas till neutron med neutrino; A oförändrat och Z minskar med 1. Markera exciterad kärna med stjärna. En alfaövergång kan följas av gammaövergång utan ytterligare förändring av A eller Z. Vid elektroninfångning skriv p+e⁻→n+νₑ. Jämför vad som kommer in respektive lämnar kärnan med β⁺.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7050,7 +7050,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Lös reaktionsformler med två kontroller",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Skriv nuklider med A och Z, fyll i okänd partikel med masstals- och laddningsbalans, identifiera ämnet från Z och kontrollera båda summorna. Vid flera sönderfall: bestäm först antal alfa från ändring i A; beräkna sedan återstående ändring i Z och antal β⁻.",
+      "body": "Skriv nuklider med A och Z, fyll i okänd partikel med masstals- och laddningsbalans, identifiera ämnet från Z och kontrollera båda summorna. Vid flera sönderfall: bestäm först antal alfa från ändring i A; beräkna sedan återstående ändring i Z och antal β⁻. Protonemission minskar A och Z med ett; neutronemission minskar A med ett men lämnar Z oförändrat. I den gemensamma metoden skriv en ekvation för A och en för Z och kontrollera sedan partikelsymbolen. Vid kedja gör A-balansen före Z-balansen; ge metodstöd utan att återge bokuppgift 937:s resultat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7067,7 +7067,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Vad menas med massdefekt?",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Δm=m_före−m_efter. Vid bildning av bunden kärna är massan lägre än summan av fria nukleonmassor. E=Δmc² frigörs; motsvarande energi måste tillföras för separation. Bindningsenergi per nukleon=E_bind/A.",
+      "body": "Δm=m_före−m_efter. Vid bildning av bunden kärna är massan lägre än summan av fria nukleonmassor. E=Δmc² frigörs; motsvarande energi måste tillföras för separation. Bindningsenergi per nukleon=E_bind/A. Skilj summa av fria nukleonmassor från massan hos den bundna kärnan. Förklara energiöverföringen före uträkningen; samma energi måste tillföras för separation. Jämför bindningsenergi per nukleon i en schematisk kurva, inte massdefekt med försvunna nukleoner.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7086,7 +7086,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "Räkna hela vägen: deuterium",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Jacobs huvudmetod: fria protonens och neutronens massor (1,007276+1,008665) u=2,015941 u. Kärnmassa från neutral deuteriumatom minus elektron: (2,014102−0,00054858) u=2,01355342 u. Δm=0,00238758 u. Omvandla med 1 u=1,66054·10⁻²⁷ kg, sätt in E=Δmc², omvandla J till eV genom division med 1,60218·10⁻¹⁹ J/eV och sedan MeV: cirka 2,22 MeV. Först därefter 931,49 MeV/u som kontroll.",
+      "body": "Jacobs huvudmetod: fria protonens och neutronens massor (1,007276+1,008665) u=2,015941 u. Kärnmassa från neutral deuteriumatom minus elektron: (2,014102−0,00054858) u=2,01355342 u. Δm=0,00238758 u. Omvandla med 1 u=1,66054·10⁻²⁷ kg, sätt in E=Δmc², omvandla J till eV genom division med 1,60218·10⁻¹⁹ J/eV och sedan MeV: cirka 2,22 MeV. Först därefter 931,49 MeV/u som kontroll. Bevara SI-mellanleden: Δm=0,00238758·1,66054·10⁻²⁷ kg≈3,965·10⁻³⁰ kg; E≈3,965·10⁻³⁰·(2,998·10⁸)² J≈3,56·10⁻¹³ J; E≈(3,56·10⁻¹³)/(1,60218·10⁻¹⁹) eV≈2,22·10⁶ eV=2,22 MeV. Först efter denna kedja får u→MeV användas som kontroll. Jämför med 13,6 eV för väteatomens elektron.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7104,7 +7104,7 @@
       "blob": "6c1ed9f8d8ad3550a8fa08645f878ba8007faa89",
       "location": "När tabellen anger atommassa",
       "url": "fy1/kapitel-9/karnreaktioner/",
-      "body": "Bokför elektronerna före och efter. Vid β⁻ och elektroninfångning används skillnaden mellan neutrala moder- och dotteratommassor. Vid β⁺ dras dessutom två elektronmassor från skillnaden, Δm=m_moderatom−m_dotteratom−2m_e.",
+      "body": "Bokför elektronerna före och efter. Vid β⁻ och elektroninfångning används skillnaden mellan neutrala moder- och dotteratommassor. Vid β⁺ dras dessutom två elektronmassor från skillnaden, Δm=m_moderatom−m_dotteratom−2m_e. Vid β⁺ finns en elektron färre i dotteratomens neutrala tabellvärde och dessutom bildas en positron. Därav korrigeringen 2mₑ. Genomarbetade konstruerade övningsvärden: (20,0000−19,9980−2·0,00054858) u=0,00090284 u; E≈0,00090284·931,49 MeV≈0,841 MeV. Inte en namngiven nuklid eller ett bokfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7139,7 +7139,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Låt 20 tärningar vara 20 atomkärnor",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "20 tärningar motsvarar moderkärnor. Ta bort 2, 4, 6 vid varje kast. Varje kvarvarande tärning har samma sannolikhet 1/2 att försvinna vid nästa kast. Förväntad halvering betyder inte exakt halvering av litet stickprov. PhET och kurvor visar samma statistiska princip.",
+      "body": "20 tärningar motsvarar moderkärnor. Ta bort 2, 4, 6 vid varje kast. Varje kvarvarande tärning har samma sannolikhet 1/2 att försvinna vid nästa kast. Förväntad halvering betyder inte exakt halvering av litet stickprov. PhET och kurvor visar samma statistiska princip. Fyll tabell med omgång, observerat antal och förväntat 20·0,5ⁿ. Kasta endast kvarvarande tärningar. Digital modell är reserv för samma regel, inte ett verkligt mätvärde. Jämför en och många kärnor i PhET; en kärna har ingen förutsägbar klocka.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7157,7 +7157,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Ett samband från halvering till halvering",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "T½ är tiden för hälften av ett stort antal moderkärnor att sönderfalla. N=N₀(1/2)^(t/T½). Först antal halveringstider t/T½, sedan potens. Aktiviteten halveras på samma tid. Eget exempel 2400·(1/2)^(18/6)=300.",
+      "body": "T½ är tiden för hälften av ett stort antal moderkärnor att sönderfalla. N=N₀(1/2)^(t/T½). Först antal halveringstider t/T½, sedan potens. Aktiviteten halveras på samma tid. Eget exempel 2400·(1/2)^(18/6)=300. Knyt till y=C·aˣ: 50 % av det återstående antalet försvinner per halveringstid. För exemplet 18 min/6 min=3 och N=2400·(1/2)³=2400/8=300. Kurvan och det förväntade värdet är statistiska, inte exakta för varje litet prov.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7175,7 +7175,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Aktivitet: hur många sönderfall per sekund?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "A är antal sönderfall per sekund. 1 Bq=1 s⁻¹ (ett sönderfall per sekund i medeltal). Skilj kvarvarande antal moderkärnor N från aktivitet A och totalt antal sönderfall N₀−N(t).",
+      "body": "A är antal sönderfall per sekund. 1 Bq=1 s⁻¹ (ett sönderfall per sekund i medeltal). Skilj kvarvarande antal moderkärnor N från aktivitet A och totalt antal sönderfall N₀−N(t). Enhetshistorik i den korrigerade webbkällan: 1 Ci=3,7·10¹⁰ Bq. A∝N för samma isotop. Skilj även sönderfall i källan från pulser som en detektor faktiskt registrerar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7192,7 +7192,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Sönderfallskonstanten och talet e",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "λ=ln 2/T½. N=N₀e^(−λt). Större T½ ger mindre λ. Samma tidsenhet i λ och t. För Bq krävs λ i s⁻¹. Efter logaritmer kan man motivera (1/2)^(t/T½)=e^(−ln 2·t/T½).",
+      "body": "λ=ln 2/T½. N=N₀e^(−λt). Större T½ ger mindre λ. Samma tidsenhet i λ och t. För Bq krävs λ i s⁻¹. Efter logaritmer kan man motivera (1/2)^(t/T½)=e^(−ln 2·t/T½). ln 2≈0,693 och e≈2,718. T½=10 s ger λ≈0,0693 s⁻¹. Introducera e-formen som samma kurva, inte ett nytt fenomen. I tidsberäkning kan timmar eller år användas om λ har motsvarande invers tidsenhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7211,7 +7211,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Från N till aktivitet: räkna hela vägen",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "Beräkningsordning λ, A₀=λN₀, antal halveringstider, N, A=λN. A=A₀e^(−λt) följer genom insättning av N. Övning N₀=10000, T½=10 s: λ≈0,0693 s⁻¹, A₀≈693 Bq; efter 20 s N=2500, A≈173 Bq. Totalt sönderfall ΔN=N₀−N(t). Massan fås från N gånger massan per kärna.",
+      "body": "Beräkningsordning λ, A₀=λN₀, antal halveringstider, N, A=λN. A=A₀e^(−λt) följer genom insättning av N. Övning N₀=10000, T½=10 s: λ≈0,0693 s⁻¹, A₀≈693 Bq; efter 20 s N=2500, A≈173 Bq. Totalt sönderfall ΔN=N₀−N(t). Massan fås från N gånger massan per kärna. Visa samtliga led i ordning: λ=0,693/10 s≈0,0693 s⁻¹; A₀=0,0693·10000 Bq≈693 Bq; 20/10=2; N=10000·(1/2)²=2500; A≈0,0693·2500 Bq≈173 Bq. Kontroll: A≈693e^(−0,0693·20) Bq≈173 Bq. Två halveringar ger en fjärdedel. Vid känt A lös N=A/λ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7228,7 +7228,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "När söker vi tiden i stället?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "A=A₀e^(−λt) ⇒ A/A₀=e^(−λt) ⇒ ln(A/A₀)=−λt ⇒ t=−ln(A/A₀)/λ. Bestäm λ i sökt tidsenhet, kontrollera positiv tid och rimlighet genom antal halveringar.",
+      "body": "A=A₀e^(−λt) ⇒ A/A₀=e^(−λt) ⇒ ln(A/A₀)=−λt ⇒ t=−ln(A/A₀)/λ. Bestäm λ i sökt tidsenhet, kontrollera positiv tid och rimlighet genom antal halveringar. Källans genomarbetade exempel: 80 kBq till 20 kBq, T½=4 h. λ=0,693/4 h≈0,1733 h⁻¹; t=−ln(20/80)/(0,1733 h⁻¹)≈1,3863/0,1733 h≈8,0 h. Kontroll med två halveringstider. Använd inte tim⁻¹ för att direkt räkna Bq.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7244,7 +7244,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Kol-14: varför kan ett fynd dateras?",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "Kol-14 bildas i atmosfären. Levande organismer tar upp kol; vid död upphör upptaget och C-14 sönderfaller vidare. T½≈5730 år. Halveringsmodellen används på återstående andel; verklig datering kalibreras.",
+      "body": "Kol-14 bildas i atmosfären. Levande organismer tar upp kol; vid död upphör upptaget och C-14 sönderfaller vidare. T½≈5730 år. Halveringsmodellen används på återstående andel; verklig datering kalibreras. Följ flödet från atmosfärens kol till levande organism och därefter död organism. Datering förutsätter att kolupptaget upphör och att den ursprungliga andelen kan uppskattas. Vanligt stenmaterial eller en levande människa följer inte samma dateringsmodell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7262,7 +7262,7 @@
       "blob": "6d383e848dec0bea24d61e5efc3ce387d9666a3e",
       "location": "Kalium–argon: datera berg",
       "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
-      "body": "I slutet mineral utan ursprungligt argon används K-40 och bildat Ar-40. K-40:s halveringstid är 1,277 miljarder år i lektionen; andelen sönderfall till Ar-40 är 0,109. Bestäm totalt sönderfall från bildat Ar-40/0,109; addera kvarvarande K-40 för startantal och använd halveringslagen.",
+      "body": "I slutet mineral utan ursprungligt argon används K-40 och bildat Ar-40. K-40:s halveringstid är 1,277 miljarder år i lektionen; andelen sönderfall till Ar-40 är 0,109. Bestäm totalt sönderfall från bildat Ar-40/0,109; addera kvarvarande K-40 för startantal och använd halveringslagen. Sätt N_Ar=0,109(N_K,0−N_K) och lös först N_K,0=N_K+N_Ar/0,109. Först därefter kan kvarvarande andel användas i halveringslagen. Förgreningsandel är inte andel kvarvarande moderkärnor. Motivera villkoret om ett slutet mineral utan ursprungligt argon.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7298,7 +7298,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Laddade partiklar joniserar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron.",
+      "body": "Jonisation avlägsnar elektron. Alfa och protoner överför energi tätt längs banan och har ofta kort räckvidd. Beta har annan spridning och räckvidd; positron kan annihilera med elektron. Jämför energiöverföring per sträcka med hur långt partikeln når. En positron och en elektron har motsatt laddning; en alfapartikel har större laddning och kan jonisera tätt längs sin bana. Förklara med växelverkan, inte bara med strålslagets namn.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7316,7 +7316,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Tre sätt som gammafotoner växelverkar",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material.",
+      "body": "Fotoabsorption: foton absorberas och elektron frigörs. Comptonspridning: foton ändrar riktning och överför del av sin energi till elektron. Parbildning: foton kan ge elektron och positron i närvaro av kärna. Process beror på energi och material. Följ vad som händer med den ursprungliga fotonen: helt absorberad, spridd med ändrad energi/riktning eller omvandlad till ett partikelpar vid tillräcklig energi. Processerna skiljer sig från varandra; använd figurens före- och efterläge.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7333,7 +7333,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Neutroner och fyra möjliga förlopp",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption.",
+      "body": "Neutroner har ingen elektrisk laddning. Elastisk spridning överför rörelseenergi; inelastisk kan excitera kärnan; infångning kan bilda annan nuklid; fission kan klyva tung kärna. Moderation är inte samma sak som absorption. Jämför elastisk energiöverföring med excitation vid inelastisk spridning, infångning till en tyngre isotop och kärnklyvning. Väterika material kan bromsa neutroner genom kollisioner med kärnor av jämförbar massa. Bromsning är inte detsamma som infångning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7351,7 +7351,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat.",
+      "body": "Strålning joniserar gasen. Elektroner accelereras i fältet och skapar elektronlavin, vilket ger puls. Röret skiljer inte automatiskt strålslagen; dödtid och bakgrund påverkar resultat. Jämför samma mättid, avstånd och placering, mät bakgrund. Endast läraren hanterar preparat. Verklig demonstration börjar med bakgrund; jämför observationer med den idealiserade digitala modellen utan att kalla modellen mätdata. Ett klick är en registrerad händelse från en lavin, inte en enda joniserad elektron. Pulsfrekvens är inte direkt källaktivitet i Bq; håll mätvillkor lika och beakta bakgrund.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7368,7 +7368,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Varför registrerar GM-röret en puls?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA.",
+      "body": "I=Q/t=Ne/t. Eget exempel: 2,0·10¹⁰ elektroner per sekund ×1,602·10⁻¹⁹ C ger cirka 3,2·10⁻⁹ A=3,2 nA. Fullt enhetsled I=(2,0·10¹⁰·1,602·10⁻¹⁹ C)/(1 s)≈3,2·10⁻⁹ A=3,2 nA. Förutsäg först hur ändrat antal elektroner per sekund påverkar strömmen; behåll samma elementarladdning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7386,7 +7386,7 @@
       "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
       "location": "Hur dämpas gamma i en skärm?",
       "url": "fy1/kapitel-9/stralning-moter-materia/",
-      "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning.",
+      "body": "I=I₀e^(−μx) för primärstrålning i homogen modell. Dividera med I₀ för återstående andel. μ och x måste ha motsvarande inversa respektive vanliga längdenheter. Modellen omfattar inte all spridd strålning. Härledning i webbkällan: lika tjocka skikt d släpper vardera igenom andelen q, 0<q<1. I(nd)=I₀qⁿ; kontinuerlig modell I=I₀q^(x/d)=I₀e^((ln q/d)x). Definiera μ=−ln q/d>0 och få I=I₀e^(−μx). Exponenten är dimensionslös. Skilj andelen I/I₀ från procent och från den dämpade andelen 1−I/I₀. En ändlig tjocklek ger inte exakt noll i modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7423,7 +7423,7 @@
       "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
       "location": "Vad händer med cellerna?",
       "url": "fy1/kapitel-9/straldoser/",
-      "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos.",
+      "body": "Joniserande strålning kan skada celler, bland annat DNA. Skada kan repareras eller få följder. Skilj aktivitet, absorberad energi, dos och doshastighet. Vid konstant doshastighet multipliceras med tiden. Riskbedömning är statistisk, inte individuell diagnos. Skilj historiska mätningar i lektionsfilmen från aktuella strålningsnivåer. Förklara reparation, celldöd eller kvarstående DNA-fel utan att säga att all cellskada blir cancer. Yttre och inre exponering skiljer sig; även tid och var energin avges spelar roll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7439,7 +7439,7 @@
       "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
       "location": "Absorberad dos – energi per kilogram",
       "url": "fy1/kapitel-9/straldoser/",
-      "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera.",
+      "body": "D=E/m, där E är absorberad energi, m bestrålad massa. 1 Gy=1 J/kg. Vid sökt energi lös ut E=Dm. Omvandla mGy till Gy före beräkningen. Stor massa innebär inte automatiskt mindre dos: absorberad energi kan variera. Multiplicera båda led i D=E/m med m före insättning. Enhetskontroll Gy·kg=J. För en given absorberad energi ger större bestrålad massa mindre D; utan samma energi kan slutsatsen inte dras. Ge metodstöd i stället för facit till bokuppgift 962.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7456,7 +7456,7 @@
       "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
       "location": "Ekvivalent dos – vilken sorts strålning?",
       "url": "fy1/kapitel-9/straldoser/",
-      "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq.",
+      "body": "H=D·Q i lektionens notation. Q är dimensionslös strålningsviktfaktor, 1 för gamma och beta, 20 för alfa; för neutroner beror faktorn på energi. Enhet Sv. Skilj Gy från Sv och Bq. För samma absorberade dos kan olika strålslag ge olika ekvivalent dos. Använd Q enligt 9.7 och lärobokens tabell för neutroner. Kvalitetsfaktorn har ingen enhet, och den biologiskt viktade storheten H uttrycks i Sv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7473,7 +7473,7 @@
       "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
       "location": "Effektiv dos – var i kroppen?",
       "url": "fy1/kapitel-9/straldoser/",
-      "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser.",
+      "body": "ε=ΣHᵢwᵢ, summera vävnadernas ekvivalenta dos multiplicerad med respektive organvikt. Använd tabellvärden från boken. Effektiv dos uttrycks i Sv och används som strålskyddsstorhet. Förenklad riskmodell gäller grupper, inte individuella medicinska riskprognoser. Håll absorberad dos konstant när strålslag respektive organ jämförs. Källans viktexempel är bröst och röd benmärg 0,12, lever 0,04 och hud 0,01. Effektiv dos summerar organbidragen, inte doserna oviktade. Riskmodellen är förenklad och statistisk, inte en klinisk bedömning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7507,7 +7507,7 @@
       "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
       "location": "Fission – en kärna kan klyvas",
       "url": "fy1/kapitel-9/fusion-och-fission/",
-      "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva.",
+      "body": "En tung kärna kan klyvas till lättare kärnor och frigöra neutroner och energi. Neutroner kan leda till ytterligare klyvningar. Energin har samband med skillnaden i bindningsenergi. Reaktionsprodukter kan vara radioaktiva. Skilj den enskilda kärnreaktionen från en följd av reaktioner. Klyvningsfragmenten och antalet neutroner kan variera. Den schematiska kedjan är en principfigur, inte uppmätta reaktordata. Förklara energin med större bindningsenergi per nukleon hos produkterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7525,7 +7525,7 @@
       "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
       "location": "Kontrollerad kedjereaktion i ett kärnkraftverk",
       "url": "fy1/kapitel-9/fusion-och-fission/",
-      "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert.",
+      "body": "Moderator bromsar neutroner i många termiska reaktorer. Styrstavar absorberar neutroner och reglerar kedjan. Reaktionsenergin blir värme, som kan driva ånga och turbin. Radioaktiva restprodukter avger eftervärme även efter att fission stoppats och måste hanteras säkert. Håll isär moderatorns, styrstavarnas och kylningens roller. Energiomvandlingskedja i undervisningen: kärnenergi → värme → ånga → turbin → el. Kylning och hantering av radioaktivt material behövs även efter att kedjereaktionen stoppats.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7543,7 +7543,7 @@
       "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
       "location": "Varifrån kommer solens energi?",
       "url": "fy1/kapitel-9/fusion-och-fission/",
-      "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel.",
+      "body": "Lätta kärnor förenas. Positiva kärnor repellerar elektriskt; tillräckligt nära kan stark kärnkraft binda dem. Hög temperatur möjliggör fler nära möten. Solens energi frigörs fortlöpande; gravitation balanseras av tryck i plasman, inte en momentan explosion. Skilj solens proton-protonkedja från lektionens D+D-exempel. Utgå från positiv laddning och repulsion före diskussion om hög temperatur och den starka kärnkraftens korta räckvidd. Modellen visar en möjlig händelse, inte en exakt reaktionssannolikhet. Håll isär den schematiska D+D-reaktionen och solens verkliga reaktionskedja.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7562,7 +7562,7 @@
       "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
       "location": "Beräkna energin vid fusion",
       "url": "fy1/kapitel-9/fusion-och-fission/",
-      "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats.",
+      "body": "Balansera reaktionens A och Z. Metoden Δm=m_före−m_efter, därefter E=Δmc². När neutrala atommassor används ska elektronantalet balanseras; i lektionens reaktion är det lika på båda sidor. Här används 1 u·c²≈931,5 MeV efter att massorna summerats och differensen beräknats. Räkneordningen i 9.8 är att först balansera nuklidnotation, sedan summera neutrala atommassor före respektive efter och förklara elektronbalansen. Beräkna masskillnaden utan för tidig avrundning, multiplicera därefter med 931,5 MeV/u. Skilj från 9.4:s uttryckligen fullständiga SI-metod.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7597,7 +7597,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "Röntgen – från elektroner till en 2D-bild",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning.",
+      "body": "Elektroner accelereras mot metall; bromsning och elektronövergångar kan ge röntgenfotoner. Olika vävnader dämpar olika mycket. Detektorn bygger tvådimensionell projektionsbild från genomsläppt strålning. Skilj bromsstrålning och fotoner från elektronövergångar i anodmaterialet. Detektorn registrerar den strålning som passerar kroppen, inte de fotoner som absorberats inuti benet. Kontrasten är en skillnad i dämpning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7616,7 +7616,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "CT – många röntgenbilder blir snitt",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning.",
+      "body": "CT använder röntgenprojektioner från flera vinklar. Datorn rekonstruerar snittbilder. Både CT och vanlig röntgen använder joniserande strålning. En vanlig röntgenprojektion kan visa överlagrade strukturer; många projektioner gör att CT kan rekonstruera snitt och volym. Båda använder joniserande röntgenstrålning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7633,7 +7633,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "MR – magnetfält och radiovågor",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll.",
+      "body": "Starkt magnetfält påverkar vätekärnors magnetiska moment. Radiovågor exciterar systemet; uppmätta signaler används för bild. MR använder inte joniserande strålning, men starkt magnetfält kräver säkerhetskontroll. Knyt bildkontrast till signaler från vätekärnor i starkt magnetfält och radiovågspulser. MR har ofta god mjukvävnadskontrast. Icke-joniserande innebär inte att säkerhetskontroll kan utelämnas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7649,7 +7649,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "PET – positroner och två gammafotoner",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion.",
+      "body": "Radioaktivt spårämne avger positroner. Annihilation med elektron kan ge två gammafotoner åt nästan motsatta håll. Samtidig detektion används för att rekonstruera spårämnets fördelning och därmed funktion. Knyt samman spårämne, β⁺-sönderfall, positronannihilation och nära samtidig detektion i två riktningar. Det är spårämnets fördelning som rekonstrueras. Skilj funktion från enbart anatomi och använd tidigare halveringstidsmetod utan facit till medicinuppgifterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7666,7 +7666,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "Gammakamera – gamma från kroppen",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar.",
+      "body": "Spårämne i kroppen avger gammafotoner. Kollimator väljer riktningar och detektorn registrerar fotoner för bild av spårämnets fördelning. Skilj från PET:s samtidiga registrering av fotonpar. En kollimator begränsar riktningarna för fotoner som når detektorn. Gammakameran registrerar normalt enskilda gammafotoner, medan PET utnyttjar nära samtidiga fotonpar. Förutsäg vilken signal detektorn använder innan modellen visas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7683,7 +7683,7 @@
       "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
       "location": "Strålbehandling – vart tar energin vägen?",
       "url": "fy1/kapitel-9/medicinska-metoder/",
-      "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering.",
+      "body": "Bilddiagnostik och behandling har olika syften. Vid behandling eftersträvas hög dos i tumör och låg dos i frisk vävnad. Gammafält kan mötas i målvolymen; elektroner har relativt kort räckvidd; protoner kan lämna mycket energi nära slutet av räckvidden (Braggtopp). D=E/m. Undervisningsmodell, inte behandlingsplanering. Jämför schematisk dos som funktion av djup, inte bara stråltypens namn. Återknyt till 9.7: D=E/m, Gy=J/kg; i behandlingsbilden H=w_R·D där w_R motsvarar strålningsviktfaktorn. Skilj diagnostik från behandling och den idealiserade jämförelsen från klinisk dosberäkning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7721,7 +7721,7 @@
       "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
       "location": "Varför behövde fysikerna både våg och foton?",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "Newton och Huygens representerar olika tidiga beskrivningar; Youngs interferens stöder vågmodellen, Maxwell beskriver elektromagnetiska vågor. Planck och Einstein introducerar kvantiserad energi respektive fotoner för fotoelektriska effekten.",
+      "body": "Newton och Huygens representerar olika tidiga beskrivningar; Youngs interferens stöder vågmodellen, Maxwell beskriver elektromagnetiska vågor. Planck och Einstein introducerar kvantiserad energi respektive fotoner för fotoelektriska effekten. Följ ordningen Newton/Huygens → Young/Maxwell → Planck/Einstein. Interferens motiverar vågbeskrivningen och fotoelektrisk effekt fotonbeskrivningen. Den historiska sekvensen är återställd i elevvyn.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7741,7 +7741,7 @@
       "blob": "52910675751b2c3ccf44bb17945de89fd24e4a6f",
       "location": "Vattenrening: energi, yta och antal fotoner",
       "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
-      "body": "Elenergi E_el=Pt, kostnad=elpris·E_el; kW·h ger kWh. Jämför samma renade vattenvolym. För rund organism S=πr² med r=d/2 i meter; träffad UV-energi E_UV=H·S där H i J/m². Fotonenergi E_foton=hc/λ, antal N=E_UV/E_foton. Blanda inte ihop elenergi och träffad UV-energi.",
+      "body": "Elenergi E_el=Pt, kostnad=elpris·E_el; kW·h ger kWh. Jämför samma renade vattenvolym. För rund organism S=πr² med r=d/2 i meter; träffad UV-energi E_UV=H·S där H i J/m². Fotonenergi E_foton=hc/λ, antal N=E_UV/E_foton. Blanda inte ihop elenergi och träffad UV-energi. Källans egna övningsdata (inte bokens): 50 W i 2 h ger E_el=0,050·2=0,10 kWh och kostnad 0,10·2=0,20 kr. Vid d=4 μm blir r=2,0·10⁻⁶ m och S≈1,26·10⁻¹¹ m². H=100 J/m² ger E_UV≈1,26·10⁻⁹ J. För λ=250 nm blir E_foton≈7,95·10⁻¹⁹ J, därefter N≈1,26·10⁻⁹/7,95·10⁻¹⁹≈1,58·10⁹. Bevara ordningen elenergi, area, träffad energi, fotonantal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7758,7 +7758,7 @@
       "blob": "f4081cb5edaf3495ca5a98f1707d202f8bdac1e4",
       "location": "bestämda gammaenergier",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Jämför mönster av toppenergier med kända energier för nuklididentifiering, inte enbart den totala registrerade strålningen.",
+      "body": "Jämför mönster av toppenergier med kända energier för nuklididentifiering, inte enbart den totala registrerade strålningen. Läs topparnas energier på x-axeln och jämför ett mönster av toppar med referensenergier. Registrerad mängd ensam identifierar inte nukliden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -7776,7 +7776,7 @@
       "blob": "7c1489b4465373d4b47c9fb1532d966ab8c368c3",
       "location": "Visa härledningen: varför blir våglängden kortare när energiskillnaden ökar?",
       "url": "fy1/kapitel-9/isotoper-och-nuklider/",
-      "body": "Eγ=ΔW=hf. Från c=fλ följer f=c/λ, alltså ΔW=hc/λ och λ=hc/ΔW. När ΔW fördubblas halveras λ. Kärnans rekyl försummas i modellen.",
+      "body": "Eγ=ΔW=hf. Från c=fλ följer f=c/λ, alltså ΔW=hc/λ och λ=hc/ΔW. När ΔW fördubblas halveras λ. Kärnans rekyl försummas i modellen. Motiveringen utgår från energins bevarande: i den förenklade modellen får fotonen kärnans energiskillnad. Sätt sedan in f=c/λ i Eγ=hf och lös ut λ symboliskt innan tal används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
