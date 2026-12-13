@@ -2,6 +2,7 @@
 // Explicit CLI only: synthetic text workloads, no student data, no actual
 // course approvals. Never run this against a cloud forwarding runtime.
 import {readFileSync} from "node:fs";
+import {openUsage} from "./usage-store.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
@@ -42,21 +43,24 @@ const reserveUnits=32000;
 const gate=createPilotGate({revision:"a".repeat(40),knowledge:cards,verifiedIds:cards.map(c=>c.id),selectIds:(_q,course)=>cards.filter(c=>c.course===course).map(c=>c.id),maxRequests:questions,budgetUnits:questions*reserveUnits,reserveUnits});
 const auth={teacher:true,syntheticOnly:true};
 const started=performance.now(),results=new Array(questions);
+const usage=process.env.JAFLA_SYNTHETIC_USAGE_DB?openUsage(process.env.JAFLA_SYNTHETIC_USAGE_DB):null;
 let next=0,stop=false;
 async function worker(){
  while(!stop){
   const i=next++;
   if(i>=questions)return;
   const c=makeCase(i),t=performance.now();
+  const finishUsage=usage?.begin({course:c.course,image:false,syntheticOnly:true});
   let metrics=null;
   const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await provider(input,meta);metrics=r.metrics;return r},timeoutMs:125000});
   const response=await run({course:c.course,question:c.question},auth);
   results[i]={id:c.id,course:c.course,question:c.question,expectedForTeacher:c.expected,queueMs:Math.round(t-started),latencyMs:Math.round(performance.now()-t),completedAtMs:Math.round(performance.now()-started),metrics,response};
+  finishUsage?.({accepted:response.ok,latencyMs:results[i].latencyMs,queueMs:results[i].queueMs});
   // Unknown local compute after timeout is not assumed to be cancelled.
   if(!response.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(response.reason))stop=true;
  }
 }
-await Promise.all(Array.from({length:concurrency},worker));
+try{await Promise.all(Array.from({length:concurrency},worker))}finally{usage?.close()}
 const elapsedMs=Math.round(performance.now()-started),completed=results.filter(Boolean);
 const latencies=completed.map(x=>x.latencyMs).sort((a,b)=>a-b);
 const percentile=p=>latencies.length?latencies[Math.min(latencies.length-1,Math.ceil(latencies.length*p)-1)]:null;
