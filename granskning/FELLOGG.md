@@ -124,6 +124,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: skicka explicit avvikande Host med node:http i regressionen (commit e5249e107c398b43fa05a327770fd81bb729a13b); behåll serverns strikta loopback-/Host-grind. Bekräftat 403 med avvikande Host i CI 49131942184, offline-policy PASS 36 statistik-/panelkontroller. Panelen är inte avsedd för extern åtkomst.
 - Ingen elevdata eller publicering.
 
+### JAFLA-TECH-004 – Driftformulär i riktiga webbläsare
+- Upptäckt: 2026-12-13; alla fem kurser, lokal syntetisk livepanel, PR #554.
+- Status: Åtgärdad (ändring sparad, slutkontroll återstår). Prioritet: P1 inför drift.
+- Källfil: `.github/jafla-server/usage-panel.mjs`, commit ea70455c91a2c0c895f31da6dc28620ffdb4ed0c, samt `test-panel-browser.mjs`; CI 49133776736.
+- Belägg: lokal HTTP-regression passerade, men Chromium i 390 och 1280 px underkände återgång från verklig POST till vald period med startat modelljobb. Misstänkt orsak är Referrer-Policy no-referrer (kan ge Origin: null vid formulär-POST) eller otillräcklig väntan på navigation i testet.
+- Åtgärd: same-origin referrer-policy endast i livepanel, oförändrade exakta Origin- och CSRF-grindar; browserregression verifierar verklig POST 303 och navigering tillbaka till vald period. Kodcommit 384a286c5707513458d94c48a2f3d52a5ebf83ee och testcommit d6b1b5526a84fd89f6620d4de731df84cbb67ddd. Verifiera i Chromium och WebKit på mobil/dator.
+- Ingen elevdata eller publicering.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
