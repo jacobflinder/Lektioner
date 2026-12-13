@@ -99,6 +99,32 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
 - Rättelse och verifiering: återstår; ingen elevlektion ändrad.
 
+
+### JAFLA-MA5-003-001 – Felaktig textutvinning av rottecken
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av implicit derivering.
+- Status: Åtgärdad (källkontroll utförd, renderingskontroll återstår). Prioritet: P1.
+- Lektion/bild: Implicit derivering, Exempel 4 – stöd till 5013.
+- Källfil: `ma5/kapitel-3/implicit-derivering/index.html` (blob `703f0b64d6ed3c2aaed3596582990a0df476b974`).
+- Belägg och konsekvens: Vid borttagning av HTML-taggar försvann den strukturella betydelsen av MathML-elementet msqrt. Därför uppstod ett felaktigt preliminärt fynd om att punkten inte låg på ellipsen. Kontroll av den faktiska MathML-strukturen och SVG-etiketten visar att originalpåståendet och tangentberäkningen är korrekta. Felet fanns i extraktionen, inte i webblektionens matematik. Inget uppgiftsfacit återges här.
+- Åtgärd: Korrigerad källkarta i knowledge.json/ma5Chapter34Backfill; uppgiftsfacit fortsatt utelämnat. Före framtida ämnesfynd måste faktisk MathML-struktur, inklusive rötter, bråk, exponenter och index, kontrolleras; avplattad text är inte belägg.
+- Rättelse och verifiering: källstrukturen verifierad på ovanstående blob; faktisk renderingskontroll återstår. Ingen ordinarie lektion ändrad.
+
+### JAFLA-MA4-004-001 – Komplexa tal och i: ofullständig metodsammanfattning
+- Upptäckt: 2026-12-13; källa: efterkontroll av Jaflas kapitel 4.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Lektion/bild: Komplexa tal och i, bild 3–4.
+- Källfil: `ma4/kapitel-4/komplexa-tal-och-i/index.html` (blob `88eae70a5ad042e2275d1ff219be60b19e83f6a3`).
+- Belägg och konsekvens: Jaflas kort i-standard återger rektangulär form men saknar pq-formeln och källans ekvationsexempel. Kortet i-exempel saknar den avslutande kvadreringen med i²=−1. Adressen är täckt men centrala räkneled saknas.
+- Föreslagen åtgärd: Komplettera de befintliga metodkorten med källans ekvationer, pq-metod och kvadreringskedja; bevara ordning och notation. Ingen konkurrerande metod. Ingen ny elevlektion.
+
+### JAFLA-MA4-004-002 – Högre grad: ofullständiga divisioner och rötter
+- Upptäckt: 2026-12-13; källa: efterkontroll av Jaflas kapitel 4.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Lektion/bild: Polynomekvationer av högre grad, bild 3 och 6.
+- Källfil: `ma4/kapitel-4/hogre-grad/index.html` (blob `41916214f1d685c292cceedac75de9c91dad20fc`).
+- Belägg och konsekvens: Metodkorten återger kvoter och vissa rötter men utelämnar viktiga multiplikations- och subtraktionsled i liggande stolen. Hela det andra, fjärdegradsexemplet på bild 6 saknas trots att bilden är markerad som täckt.
+- Föreslagen åtgärd: Komplettera källbundna kort med de visade divisionsstegen, faktorform, pq-formel och kontroll av antal rötter. Den grafiska uppställningen måste granskas separat.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
