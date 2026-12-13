@@ -30,9 +30,13 @@ try{
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no page overflow");
  await page.getByRole("link",{name:"Senaste 7 dagarna"}).click();
  check(page.url()===origin+"/?period=week"&&await page.getByRole("link",{name:"Senaste 7 dagarna"}).getAttribute("aria-current")==="page","period navigation");
- await page.getByRole("button",{name:"Normal",exact:true}).click();
+ const [resumeResponse]=await Promise.all([page.waitForResponse(r=>r.url()===origin+"/mode"&&r.request().method()==="POST"),page.getByRole("button",{name:"Normal",exact:true}).click()]);
+ check(resumeResponse.status()===303,"browser mode POST status "+resumeResponse.status());
+ await page.waitForURL(origin+"/?period=week");
  check(page.url()===origin+"/?period=week"&&queue.status().active===1&&queue.status().queued===0,"browser form resumes actual job and preserves period");
- await page.getByRole("button",{name:"Pausa Jafla"}).click();
+ const [pauseResponse]=await Promise.all([page.waitForResponse(r=>r.url()===origin+"/mode"&&r.request().method()==="POST"),page.getByRole("button",{name:"Pausa Jafla"}).click()]);
+ check(pauseResponse.status()===303,"browser pause POST status "+pauseResponse.status());
+ await page.waitForURL(origin+"/?period=week");
  check(queue.status().mode==="pause"&&queue.status().active===1,"browser pause drains running job");
  ticket({accepted:true,latencyMs:900,queueMs:500});release({ok:true});await job;
  await page.getByRole("link",{name:"Uppdatera",exact:true}).click();
