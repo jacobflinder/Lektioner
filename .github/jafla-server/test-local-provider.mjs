@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import http from "node:http";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {openUsage,provisionUsage} from "./usage-store.mjs";
 import {spawn} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {createLocalProvider} from "./local-provider.mjs";
@@ -32,6 +36,8 @@ await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const port=server.address().port,config={port,model:"synthetic-local",maxTokens:200,timeoutMs:1000};
 const input={simulation:true,tools:[],instructions:"Syntetisk pedagogik",data:{course:"Fy1",question:"Kraft?",evidence:[]},outputContract:"jafla-response-v1"};
 const meta={reservationUnits:2000};
+const usageDir=mkdtempSync(join(tmpdir(),"jafla-bench-usage-")),usagePath=join(usageDir,"usage.sqlite");
+provisionUsage(usagePath);
 let n=0;const test=(v,m)=>{assert.ok(v,m);n++};
 async function rejects(fn){await assert.rejects(fn);n++}
 try{
@@ -67,7 +73,7 @@ try{
  mode="benchmark";
  const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
  const exec=args=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:""}});
+  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath}});
   let stdout="",stderr="";
   child.stdout.on("data",b=>stdout+=b);child.stderr.on("data",b=>stderr+=b);
   child.on("error",reject);child.on("close",code=>resolve({code,stdout,stderr}));
@@ -80,5 +86,11 @@ try{
  test(new Set(report.results.map(x=>x.course)).size===5&&report.results.every(x=>x.metrics.totalTokens===120),"all courses and per-request token measurements");
  test(report.generatedTokens===900&&Number.isFinite(report.p95Ms)&&report.concurrency===4,"aggregate and latency measurement");
  test(report.warning.includes("Not pedagogically graded"),"no false grading claim");
+ const store=openUsage(usagePath);
+ try{
+  const usage=store.report();
+  test(usage.total.received===30&&usage.total.finished===30&&usage.total.accepted===30&&usage.total.images===0,"benchmark records actual 30 arrivals and results");
+  test(usage.courses.every(c=>c.received===6)&&usage.total.meanLatencyMs!==null,"all five course counters and measured latency");
+ }finally{store.close()}
  console.log("PASS",n,"local adapter assertions; mock HTTP only, no real model");
-}finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
+}finally{server.closeAllConnections();await new Promise(r=>server.close(r));rmSync(usageDir,{recursive:true,force:true})}
