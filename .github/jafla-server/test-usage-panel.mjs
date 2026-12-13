@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import http from "node:http";
 import {mkdtempSync,rmSync,chmodSync,symlinkSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -59,7 +60,8 @@ try{
  check(res.headers.get("cache-control")==="no-store"&&res.headers.get("content-security-policy").includes("default-src 'none'"),"no cache and external resources");
  check((await fetch(url+"/?period=bogus",{headers})).status===404,"invalid period denied");
  check((await fetch(url,{method:"POST",headers})).status===405,"read only");
- check((await fetch(url,{headers:{...headers,Host:"example.invalid"}})).status===403,"Host rebinding denied");
+ const forged=await new Promise((resolve,reject)=>{const req=http.request({hostname:"127.0.0.1",port,path:"/",headers:{...headers,Host:"example.invalid"}},res=>{res.resume();res.on("end",()=>resolve(res.statusCode))});req.on("error",reject);req.end()});
+ check(forged===403,"Host rebinding denied with actual forged Host header");
  const unsafe=store.report();unsafe.topics[0].topic="<script>bad</script>";check(!renderUsage(unsafe).includes("<script>bad</script>"),"escaped report values");
  console.log("PASS",n,"synthetic usage store and local dashboard assertions");
 }finally{if(server){server.closeAllConnections();await new Promise(r=>server.close(r))}store?.close();rmSync(dir,{recursive:true,force:true})}
