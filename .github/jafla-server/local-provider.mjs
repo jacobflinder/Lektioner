@@ -1,0 +1,57 @@
+// Local model transport for synthetic teacher tests only. Never expose a model
+// endpoint directly to the LAN, browser or tunnel. No external fallback.
+import http from "node:http";
+const positive=(v,max)=>Number.isSafeInteger(v)&&v>0&&v<=max;
+export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000}={}){
+ if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
+ const request=(body,signal)=>new Promise((resolve,reject)=>{
+  let completed=false,timer,req;
+  const finish=(err,value)=>{if(completed)return;completed=true;clearTimeout(timer);signal?.removeEventListener("abort",cancel);err?reject(Error(err)):resolve(value)};
+  const cancel=()=>{req?.destroy();finish("local-model-aborted")};
+  if(signal?.aborted)return cancel();
+  const raw=Buffer.from(JSON.stringify(body));
+  if(raw.length>maxPromptBytes+4096)return finish("local-request-too-large");
+  req=http.request({hostname:"127.0.0.1",port,path:"/v1/chat/completions",method:"POST",agent:false,headers:{"Content-Type":"application/json","Content-Length":raw.length,...(apiKey?{Authorization:"Bearer "+apiKey}:{})}},res=>{
+   if(res.statusCode!==200){res.destroy();return finish("local-model-http-error")}
+   const chunks=[];let bytes=0;
+   res.on("data",c=>{bytes+=c.length;if(bytes>256000){res.destroy();finish("local-response-too-large")}else chunks.push(c)});
+   res.on("error",()=>finish("local-response-error"));
+   res.on("aborted",()=>finish("local-response-aborted"));
+   res.on("end",()=>{try{finish(null,JSON.parse(Buffer.concat(chunks).toString("utf8")))}catch{finish("local-invalid-json")}});
+  });
+  req.on("error",()=>finish("local-model-unavailable"));
+  timer=setTimeout(()=>{req.destroy();finish("local-model-timeout")},timeoutMs);
+  signal?.addEventListener("abort",cancel,{once:true});
+  req.end(raw);
+ });
+ return async function localProvider(input,{signal,reservationUnits}={}){
+  if(!input||input.simulation!==true||!Array.isArray(input.tools)||input.tools.length!==0||typeof input.instructions!=="string"||!input.data||!positive(reservationUnits,100000))throw Error("Invalid synthetic pilot input");
+  const user=JSON.stringify(input.data);
+  const contract=input.outputContract==="jafla-response-with-optional-calculation-v2"
+   ?"Return a JSON object with outcome, answer, citations and optionally calculation. calculation must be {kind,values,expected}. Do not add any other fields."
+   :"Return a JSON object with exactly outcome, answer, citations.";
+  const system=input.instructions+"\n"+contract;
+  if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
+  const started=performance.now();
+  const r=await request({model,messages:[{role:"system",content:system},{role:"user",content:user}],stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"}},signal);
+  const usage=r?.usage;
+  // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
+  // of the gate. The reservation must be provisioned for the local workload.
+  const units=usage?.total_tokens;
+  if(!Number.isSafeInteger(units)||units<1||!Number.isSafeInteger(usage.prompt_tokens)||usage.prompt_tokens<1||!Number.isSafeInteger(usage.completion_tokens)||usage.completion_tokens<0||units!==usage.prompt_tokens+usage.completion_tokens)throw Error("local-usage-unavailable");
+  const metrics={elapsedMs:Math.round(performance.now()-started),promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units};
+  // Keep reported usage even if output is malformed, truncated or tool-like.
+  const invalid=()=>({output:null,usageUnits:units,metrics});
+  if(usage.completion_tokens>maxTokens)return {output:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
+  if(!Array.isArray(r.choices)||r.choices.length!==1)return invalid();
+  const choice=r.choices[0],m=choice?.message;
+  if(choice.finish_reason!=="stop"||m?.role!=="assistant"||typeof m.content!=="string"||m.content.length>20000||(m.tool_calls&&(!Array.isArray(m.tool_calls)||m.tool_calls.length))||m.function_call)return invalid();
+  let parsed;try{parsed=JSON.parse(m.content)}catch{return invalid()}
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return invalid();
+  const keys=Object.keys(parsed).sort().join(",");
+  const canCheck=input.outputContract==="jafla-response-with-optional-calculation-v2";
+  if(keys!=="answer,citations,outcome"&&!(canCheck&&keys==="answer,calculation,citations,outcome"))return invalid();
+  const {outcome,answer,citations,calculation}=parsed;
+  return {output:{outcome,answer,citations},...(calculation!==undefined?{calculation}:{}),usageUnits:units,metrics};
+ };
+}
