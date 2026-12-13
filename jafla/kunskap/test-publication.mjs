@@ -13,3 +13,6 @@ assert.ok(reviewErrors({...base,reviews:{...reviewed,lessons:{...reviewed.lesson
 assert.ok(reviewErrors({...base,reviews:{...reviewed,shared:{[shared]:{...reviewed.shared[shared],kind:"content",affectedLessons:[a]}}}}).some(x=>x.includes("Berörd lektion")));
 assert.ok(reviewErrors({...base,after:[b],cards,reviews:reviewed}).some(x=>x.includes("Kort utan tillåten")));
 console.log("PASS publication fixtures: new/changed/deleted lesson, navigation, shared resource, secret path, stale source");
+
+const nested="mato1c/kapitel-3/gammal/ny/index.html";assert.deepEqual(changedScope([nested],[a],[a]).unregistered,[nested]);
+assert.ok(reviewErrors({...base,digests:{...base.digests,[a]:"a-plus-new-shared-dependency"},reviews:reviewed}).some(x=>x.includes("Inaktuell")));

@@ -11,7 +11,8 @@ function digestLesson(lesson){
  const folder=lesson.slice(0,-"index.html".length);
  const matched=files.filter(p=>p.startsWith(folder)&&publicAsset.test(p)&&!forbiddenPath.test(p)&&(owner(p,current)===lesson||(!owner(p,current)&&!current.includes(lesson)))&&fs.existsSync(p)).sort();
  if(!matched.includes(lesson))matched.push(lesson);
- return hash(JSON.stringify(matched.sort().map(p=>[p,digestFile(p)])));
+ const dependencies=Object.entries(reviews.shared).filter(([,r])=>r.kind==="content"&&r.affectedLessons?.includes(lesson)).map(([p])=>p);
+ return hash(JSON.stringify([...new Set([...matched,...dependencies])].sort().map(p=>[p,digestFile(p)])));
 }
 if(process.argv[2]==="--inspect"){
  const p=process.argv[3];

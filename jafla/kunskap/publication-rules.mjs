@@ -8,6 +8,7 @@ export function changedScope(files,before,after){
  const changed=new Set(),unregistered=new Set(),shared=new Set();
  for(const file of files){
   if(forbiddenPath.test(file)||!publicAsset.test(file))continue;
+  if(lessonPattern.test(file)&&!all.includes(file)){unregistered.add(file);continue;}
   const lesson=owner(file,all);
   if(lesson){changed.add(lesson);continue}
   if(lessonPattern.test(file)){unregistered.add(file);continue}
