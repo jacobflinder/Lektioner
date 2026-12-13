@@ -34,7 +34,8 @@ try{
  await page.goto(origin+"/pilot");
  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Lärargodkända kurskort"));
  check(await page.getByRole("heading",{name:"Jafla – lokal lärarpilot"}).isVisible(),"pilot renders");
- check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no initial overflow");
+ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,wide:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,id:e.id,width:e.getBoundingClientRect().width}))}));
+ check(overflow.scroll<=overflow.width,"no initial overflow "+JSON.stringify(overflow));
  check((await page.locator("#lesson option").count())>0,"real lesson catalogue loaded");
  await page.locator("#course").selectOption("Ma5");
  check((await page.locator("#lesson option").count())>0&&(await page.locator("#lesson").inputValue()).startsWith("ma5/"),"course filters lessons");
