@@ -118,10 +118,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### JAFLA-TECH-003 – Test av lärarpanelens Host-kontroll
 - Upptäckt: 2026-12-13; alla fem kurser, lokal syntetisk lärarpanel, PR #554.
-- Status: Åtgärdad (teständring sparad, CI-verifiering återstår). Prioritet: P1 inför extern åtkomst.
+- Status: Verifierad lokal regression, extern åtkomst inte godkänd. Prioritet: P1 inför extern åtkomst.
 - Källfil: `.github/jafla-server/test-usage-panel.mjs`, första versionens commit 8a83033b52a3029e4c67affb21de500f8cde6732; CI 49131861432.
 - Belägg: första CI-körningen underkände Host-rebinding-testet med fetch; kontrollera att testklienten verkligen skickar avvikande Host, inte normaliserar värdet. Ingen slutsats om verklig sårbarhet utan denna kontroll.
-- Åtgärd: skicka explicit avvikande Host med node:http i regressionen (commit e5249e107c398b43fa05a327770fd81bb729a13b); behåll serverns strikta loopback-/Host-grind. Bekräfta 403 i CI. Panelen är inte avsedd för extern åtkomst.
+- Åtgärd: skicka explicit avvikande Host med node:http i regressionen (commit e5249e107c398b43fa05a327770fd81bb729a13b); behåll serverns strikta loopback-/Host-grind. Bekräftat 403 med avvikande Host i CI 49131942184, offline-policy PASS 36 statistik-/panelkontroller. Panelen är inte avsedd för extern åtkomst.
 - Ingen elevdata eller publicering.
 
 ## Stängda fynd
