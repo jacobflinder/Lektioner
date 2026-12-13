@@ -171,17 +171,31 @@
         "konjugat",
         "absolutbelopp",
         "realaxeln",
-        "pythagoras"
+        "pythagoras",
+        "pq-formeln",
+        "bevis",
+        "imaginärdel"
       ],
       "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
       "blob": "0af2571358cab4891655c2212b7cf377b2674a66",
       "anchor": "k-conjugate",
       "location": "k-conjugate; k-modulus; k-product",
-      "body": "För z = a + bi är konjugatet z̄ = a − bi. Realdelen ändras inte; imaginärdelen byter tecken. Spegling i realaxeln. Absolutbeloppet är avståndet till origo, |z| = √(a² + b²), från Pythagoras. Produkten z z̄ = |z|² är reell; de blandade termerna tar ut varandra.",
+      "body": "För z=a+bi med a,b∈ℝ gäller z̄=a−bi: punkten (a;b) speglas till (a;−b). Realdelen är oförändrad och imaginärdelen byter tecken; b=0 ger ett reellt tal som är sitt eget konjugat. Genomgångens pq-exempel: z²−6z+25=0, p=−6, q=25. z=−p/2±√((p/2)²−q)=3±√((−3)²−25)=3±√(9−25)=3±√(−16)=3±4i. Alltså z₁=3+4i och z₂=3−4i; Re(z₁)=Re(z₂)=3, Im(z₁)=4, Im(z₂)=−4, z₂=z̄₁. Absolutbeloppet är det icke-negativa reella avståndet till origo: |z|=√(a²+b²) enligt Pythagoras. För z=−3+4i: |z|=√((−3)²+4²)=√(9+16)=√25=5; z̄=−3−4i och |z̄|=√((−3)²+(−4)²)=√(9+16)=5. Spegling bevarar avståndet. Bevis: z z̄=(a+bi)(a−bi)=a·a+a(−bi)+(bi)a+(bi)(−bi)=a²−abi+abi−b²i²=a²−b²i²=a²−b²(−1)=a²+b². Eftersom |z|²=(√(a²+b²))²=a²+b² får vi z z̄=|z|². Produkten är ett icke-negativt reellt tal; även z=0 ger 0 på båda sidorna.",
       "kind": "knowledge",
       "url": "ma4/kapitel-4/konjugat-och-absolutbelopp/#k-conjugate",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "supplementarySources": [
+        {
+          "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/math-solutions.js",
+          "blob": "39f7608f70e67d2c57e46feada89d0738af57e0a",
+          "locations": [
+            "k-source-root-answer",
+            "k-modans"
+          ],
+          "note": "Endast genomgångens exempel; självtest och utcheckning ej importerade."
+        }
+      ]
     },
     {
       "id": "ode",
