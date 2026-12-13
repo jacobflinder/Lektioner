@@ -991,3 +991,158 @@ Inga av ovanstående fynd är stängda.
 - Källfil: `fy2/kapitel-2/grundton-overtoner-klang/index.html` (blob `bdc1711cd72c3676b2775a4a772f6f26d99c4f60`).
 - Belägg: de två befintliga korten återgav huvudbegreppen men saknade bland annat skillnaden mellan strängarnas slow motion och ljudets frekvens samt kontrollernas betydelse.
 - Rättelse: båda korten kompletterade med modellvillkor, elevens förutsägelse och jämförelser. Samma kunskaps- och testcommit som JAFLA-FY2-001-001. Ingen ordinarie elevlektion ändrad; faktisk ljud-/renderingskontroll, original och lärarattest återstår.
+
+
+## Fy2 – återstående fördjupningsfynd i Jaflas webbkällbaserade runda (2026-12-13)
+
+Dessa poster avser kunskapskortens fördjupningsbehov, inte påstådda nya fel i ordinarie elevlektioner. Befintliga P1/P2-källfynd förblir öppna. Inga lärarattester. Samtliga rättelser nedan: kunskapscommit `4855a072fa4d803706da4d1e6992bc8d1ee5bbe9`, MathML-kompletteringar `29404db91ceb6f0d919e0d84db35578e002c31a9`, `1bb4b4ef3fcdcec8e20e7fcd7a6d33a0e3b6d503`, `66e536826b7c80420a44eaffc88779d768549afa`, spoluppgift och historiska anknytningar `f5367fe58357ff72591193e485b276fa19f0cdbf`; regressioner `566c77aada784ba3438fde6b9ffd1d88e6d2a221` och `10dd0473fbb33f8ef56fe904d309343e7e68bcbc`. Status per post: åtgärdad i kunskapskort, slutlig original-/renderingskontroll och lärarattest återstår.
+
+### JAFLA-FY2-003-001 – Fältets riktning och genomarbetade kedjor
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-3/elektriska-falt/index.html` (blob `b5a224282f85f5b76a0174b8e3b8838f7ac0aa7c`). Kort: `fy2-eforce`, `fy2-eenergy`, `fy2-edeflect`, `fy2-eproportion`.
+- Belägg och åtgärd: Det tidigare kortet sammanfattade avböjningen men saknade flera talinsättningar och den samlade beroendekedjan. Fält-, kraft-, energi-, tids- och vinkelsteg kompletterade med enhets- och modellkontroll.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-002 – Materialrespons och flödesmodell
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-3/magnetism/index.html` (blob `624125d33b3539611ccfe02ed7767448a241129c`). Kort: `fy2-materials`, `fy2-domains`, `fy2-flux`, `fy2-fluxcalc`.
+- Belägg och åtgärd: Korten saknade modellens skillnad mellan varierad area och symboltäthet samt hela flödestäthetens insättning. Kvalitativ domänmodell och exakta beräkningsled kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-003 – Ledarfält och modellvillkor
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/strom-ger-magnetfalt/content.js` (blob `97c160bb690e697df7e6a3901845ecdc5cdbdec9`). Kort: `fy2-wire-hand`, `fy2-wire-law`, `fy2-wire-calc`.
+- Belägg och åtgärd: Tangentens riktning i tvärsnitt, sammanlagda kompassfält, jämförelsefaktorer och enhetskontroll för B förtydligade. Självständigt följdexempel ges inte som talfacit.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-004 – Val av spolmodell och självständigt exempel
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/spolar-och-solenoider/content.js` (blob `00e397768b148c9c3ac21dc390e8551febef1b27`). Kort: `fy2-coil-hand`, `fy2-permeability`, `fy2-coil-model`.
+- Belägg och åtgärd: Fullt genomarbetat solenoidexempel och val av geometri kompletterade. Vid efterkontroll konstaterades att det plana spolens startvärdesexempel är märkt LÖS SJÄLV OCH PRÖVA; dess talfacit och två numeriska MathML-led togs därför bort. Endast symboliskt samband och ledtråd bevaras.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-005 – Magnetkraftens riktning och banradie
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/laddade-partiklar/index.html` (blob `7a68b6a5bcb0011617848a7b9f2b436a36fdefed`). Kort: `fy2-lorentz-hand`, `fy2-lorentz-size`, `fy2-radius`, `fy2-wireforce`.
+- Belägg och åtgärd: Källans genomarbetade proton- och ledarexempel, radiehärledning och modellvillkor kompletterade. Huvudlektionens konventionella strömriktning för elektronen bevaras. Självständiga elektron- och ledarfacit utelämnade. Se även öppna FY2-003-001.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-006 – Komponenttrianglar och kraftens arbete
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/jordens-magnetfalt/index.html` (blob `43242610abb7e0dcb03908e21c927d2f82c5e32e`). Kort: `fy2-earth`, `fy2-earth-component`, `fy2-compass`, `fy2-earth-inverse`.
+- Belägg och åtgärd: Fullständig kompasskedja och rimlighetskontroll kompletterade; koppling till jordfältets ursprung och P=F·v=0. Endast symboliska led från det självständiga inversa exemplet.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-007 – Två induktionshärledningar, polaritet och graflutning
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/induktion/index.html` (blob `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`). Kort: `fy2-motional`, `fy2-faraday`, `fy2-lenz`, `fy2-indgraph`.
+- Belägg och åtgärd: Laddningsseparation, flödes-/areahärledning, genomarbetad stav och medelspänning, samt tangentmodell kompletterade. Självständiga intervallgrafens talfacit utelämnade. Källkonflikten i FY2-003-001 kvarstår.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-008 – Generator och effektivvärde
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-3/avslutning-elektromagnetism/index.html` (blob `dfe635873240e5af31eb8d0be8ed7a43f41f5404`). Kort: `fy2-generator`, `fy2-ac`, `fy2-rms`, `fy2-acbook`.
+- Belägg och åtgärd: Generatorns fas och toppvärde, kvadratmedelvärdets fullständiga härledning, nätspänningens genomarbetade exempel och transformatorns villkor kompletterade. Ingen självständig slutkontroll importerad.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-009 – Demomodeller och faktisk observation
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-3/demonstrationer-elektromagnetism/index.html` (blob `65a78b67b91b79940e98c64551ae2dd97af6b236`). Kort: `fy2-demo-method`, `fy2-demo-force`, `fy2-demo-lenz`.
+- Belägg och åtgärd: Skilj hypotes, observation, idealiserad voltmeterkurva, vändning av koppling och bromskraft. Ingen påhittad mätserie.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-010 – Räknestöd utan nytt facit
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-3/raknestuga/index.html` (blob `c2659763bdcc4f21f3bef13e7366b551edb8698d`). Kort: `fy2-review-work`.
+- Belägg och åtgärd: Förtydligat stöd för energimodell och fält-/flödesmetod, eleven prövar själv igen efter hjälp.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-003-011 – Räknestöd och metodkonflikt
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html` (blob `e069395c01a25efc781d9588a36113055f90d389`). Kort: `fy2-review-magnetic`.
+- Belägg och åtgärd: Huvudlektionens handregel och två skilda komponentplan förtydligade. Öppet metodfynd FY2-003-001 bevarat.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-001 – Vågmodell och intensitetskedja
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/elektromagnetiska-vagor/index.html` (blob `3486b991f4e18b7369624f917856fa7a40a1b7bf`). Kort: `fy2-em-wave`, `fy2-em-intensity`, `fy2-em-speed`, `fy2-em-polarization`.
+- Belägg och åtgärd: Maxwell/Huygens, sfärisk area, intensitet, prefix och polarisation förtydligade. Bokuppgifter 401–402:s facit ej importerat.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-002 – Gittergeometri och möjliga ordningar
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-4/interferens-spalt-gitter/index.html` (blob `78f54737f758be66180770662c4c24bc95040224`). Kort: `fy2-interference`, `fy2-grating-proof`, `fy2-grating-screen`.
+- Belägg och åtgärd: Källans vägskillnadshärledning, omvandling spalter/mm till d och skärmläge kompletterade. Färgbeteckningens öppna fynd FY2-004-001 kvarstår; dess talfacit utelämnat.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-003 – Mörka minima och hårstråets mätgeometri
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/diffraktion/index.html` (blob `c843f1e88f339696ee711076a3a51205a7072c3c`). Kort: `fy2-diffraction-minima`, `fy2-hair`.
+- Belägg och åtgärd: Parning av punkter i spaltens delar och full symbolisk mätkedja kompletterade. Egna mätvärden och slutkontroll inte importerade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-004 – Klassmätning, spårdjupsmodell och spårlängd
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/cd-laboration/index.html` (blob `14a12303612adc1a20e771b876fdfc8211c3abf3`). Kort: `fy2-cd-measure`, `fy2-cd-depth`, `fy2-cd-length`, `fy2-cd-report`.
+- Belägg och åtgärd: Mätgeometri och symboliska kedjor för spåravstånd och spårlängd kompletterade. Öppet modellvillkor FY2-004-002 kvarstår; spårdjupets numeriska led och individuella mät-/rapportfacit utelämnade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-005 – Brytningslagens härledningar
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-4/brytningslagen/index.html` (blob `05f3113c5da9f38f9983170993a1100ce350d0d4`). Kort: `fy2-refraction`, `fy2-snell-proof`, `fy2-total-reflection`.
+- Belägg och åtgärd: Brytningsindex, våglängd, Huygenshärledning och gränsvinkel med villkor kompletterade; motsvarande MathML bevarat.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-006 – Rätt optisk modell i räknestugan
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/raknestuga-v7-v8/index.html` (blob `3bef026cb7479ac36830ace915fbf8f82815ec64`). Kort: `fy2-optics-review`.
+- Belägg och åtgärd: Skilj ljust maximum, mörkt minimum och bruten stråle före metodval. Ingen Kunskapsmatris- eller Veckokollslösning importerad.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-007 – Emittans och toppvåglängd
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/temperaturstralning/index.html` (blob `723596fd9e406a82f33e933bc2c7383088e1fadc`). Kort: `fy2-blackbody`, `fy2-stefan`, `fy2-wien`.
+- Belägg och åtgärd: Skilj den normaliserade modellen från absolut emittans; exakta fysiksamband och jämförelsekedjor kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-008 – Tröskel, energibalans och bromsgraf
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/fotoelektrisk-effekt/index.html` (blob `cdd991470c7c5602126ee31f2c21d798f3dc5b1c`). Kort: `fy2-threshold`, `fy2-photoenergy`, `fy2-stopping`.
+- Belägg och åtgärd: Emissionsvillkor före beräkning, SI-enheter, lutningens betydelse beroende på y-axel och källans exakta MathML kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-009 – Bevarandelagar och historisk anknytning
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/compton-parbildning-annihilation/index.html` (blob `ce9255316e78608740101b9c4d102e67cd98090e`). Kort: `fy2-compton`, `fy2-pair`.
+- Belägg och åtgärd: Energi- och rörelsemängdsvektorer, viloenergi och rekyl, annihilation samt observationen vid solförmörkelsen 1919 kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-010 – Röntgenrörets energikedja
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1/P2 – metod- eller innehållslucka.
+- Källfil: `fy2/kapitel-4/rontgen/index.html` (blob `899ed6279b670ca0d692613eed0dadd89c765f0e`). Kort: `fy2-xray-spectrum`, `fy2-xray-limit`.
+- Belägg och åtgärd: Historisk koppling till fotoelektrisk effekt, skillnad mellan två spektrumtyper och fullständig 33 kV-beräkning kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-011 – Materievåg och modellutveckling
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/partiklars-vagegenskaper/index.html` (blob `f5d076fb83f37d0c28944d4857774aab20845dcc`). Kort: `fy2-matter-wave`, `fy2-atom-history`, `fy2-debroglie`.
+- Belägg och åtgärd: Enskild träff kontra mönster, Rutherford/Bohr och de Broglies kvotkedja kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-012 – Nivåskillnad, Balmer och spektrum
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/atomens-elektronstruktur/index.html` (blob `1114077cede716d0ef580dd124264e7683e7a32f`). Kort: `fy2-bohr`, `fy2-balmer`, `fy2-spectra`.
+- Belägg och åtgärd: Full SI-kedja för genomarbetad Balmerövergång, absorption/emission och siktlinjefigur kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-004-013 – Orbital, kvanttal och Pauli
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-4/kvanttal-pauliprincipen/index.html` (blob `4439b4bdbd30d8dee31fdbec0054670554081836`). Kort: `fy2-orbital`, `fy2-quantum-numbers`, `fy2-pauli`.
+- Belägg och åtgärd: Skilj Bohrbana från orbital; motivering till högst två per orbital samt Schrödinger-/Solvayanknytningar kompletterade.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
+
+### JAFLA-FY2-005-001 – Egen inläsning och posterarbete
+- Upptäckt: 2026-12-13. Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P2 – didaktisk fördjupning.
+- Källfil: `fy2/kapitel-5/grupparbete/index.html` (blob `df407e3e197aa22be1cad86dfe93be9ac6608a3c`). Kort: `fy2-astro-topics`, `fy2-astro-work`.
+- Belägg och åtgärd: Förtydligat stöd för val av figur, symboler, källor och tvärgrupper, utan färdig redovisning åt eleverna.
+- Rättelse: gemensamma commitreferenser ovan; inga ordinarie elevlektioner ändrade. Original och faktisk rendering ej fullständigt nyverifierade.
