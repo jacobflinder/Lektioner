@@ -74,10 +74,10 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
   return {...p,...t};
  }
  // Pending commitments from earlier periods continue to consume current limits
- // until settled. Unknown outcomes keep the original reservation charge.
+ // until settled. Unknown outcomes carry forward until operator reconciliation (not automated).
  function totals(p){
-  const day=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE day=? OR state='pending'").get(p.day);
-  const month=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE month=? OR state='pending'").get(p.month);
+  const day=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE day=? OR state IN ('pending','unknown')").get(p.day);
+  const month=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE month=? OR state IN ('pending','unknown')").get(p.month);
   const pending=db.prepare("SELECT COUNT(*) n FROM reservations WHERE state='pending'").get().n;
   return {day,month,pending,remaining:Math.max(0,Math.min(p.dailyUnits-day.units,p.monthlyUnits-month.units))};
  }
