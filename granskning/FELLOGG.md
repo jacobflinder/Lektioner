@@ -168,11 +168,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### JAFLA-MA4-004-007 – Konjugat och absolutbelopp: pilotkort saknar bevis och räkneled
 - Upptäckt: 2026-12-13; källa: efterkontroll av det äldre pilotkortet complex.
-- Status: Öppen (verifierat). Prioritet: P1.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
 - Källfiler: `ma4/kapitel-4/konjugat-och-absolutbelopp/index.html` (blob `0af2571358cab4891655c2212b7cf377b2674a66`), bild 2–4; `math-solutions.js` i samma mapp (blob `39f7608f70e67d2c57e46feada89d0738af57e0a`), k-source-root-answer och k-modans.
 - Belägg: pilotkortet nämner att blandtermerna tar ut varandra men saknar hela beviskedjan, det genomarbetade pq-exemplet och absolutbeloppets räkneled. Villkoret att reella tal är sina egna konjugat samt nollfallet saknas.
 - Föreslagen åtgärd: komplettera befintligt kort med den visade metoden, de exakta mellanleden och versionskontroll för den separata lösningsfilen. Lämna slutkontrollen och självständiga försök utanför.
-- Rättelse och verifiering: återstår.
+- Rättelse: kortet kompletterat i `b872d7e7c46b0b0d10f0b779f5f2c1ab59d841d0`; kompletterande källblob kontrolleras av byggaren (`0545a1c971d0c0e443ffcf4aa4d923617e926690`); regressionstest `6edd97482305f1f9df86ff5bb1b7c7d3772fcec1`. Källans bevis och två genomgångsfall kontrollerade, inte hela originalet. Renderingskontroll och lärarattest återstår.
 
 ## Stängda fynd
 
