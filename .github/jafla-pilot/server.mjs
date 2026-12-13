@@ -1,5 +1,6 @@
 import fs from "node:fs";import path from "node:path";import http from "node:http";import crypto from "node:crypto";import {execFileSync} from "node:child_process";import {fileURLToPath} from "node:url";
 import {answer,PilotError,createBudget,createProvider} from "./core.mjs";
+import {localCheck} from "./sympy.mjs";
 const dir=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(dir,"../..");
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
 const git=(...args)=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024}).trim();
@@ -30,8 +31,8 @@ const server=http.createServer(async(req,res)=>{
    const asset=req.url==="/"?"index.html":req.url.slice(1);
    return respond(res,200,fs.readFileSync(path.join(dir,asset)),asset.endsWith(".html")?"text/html; charset=utf-8":asset.endsWith(".css")?"text/css; charset=utf-8":"text/javascript; charset=utf-8");
   }
-  if(req.method==="GET"&&req.url==="/api/status")return respond(res,200,{mode,approvedCards:approvedIds.length,authenticationRequired:!!secret,images:false});
-  if(req.method!=="POST"||req.url!=="/api/ask")return respond(res,404,{error:"Sidan finns inte."});
+  if(req.method==="GET"&&req.url==="/api/status")return respond(res,200,{mode,approvedCards:approvedIds.length,authenticationRequired:!!secret,images:false,localMath:true});
+  if(req.method!=="POST"||!["/api/ask","/api/check"].includes(req.url))return respond(res,404,{error:"Sidan finns inte."});
   if(req.headers.origin!==origin||!auth(req))return respond(res,403,{error:"Privat lärarpilot: åtkomst nekad."});
   if(!/^application\/json(?:;|$)/i.test(req.headers["content-type"]||""))return respond(res,415,{error:"Endast JSON-text."});
   if(busy)return respond(res,429,{error:"Ett lärartest pågår redan."});
@@ -39,7 +40,7 @@ const server=http.createServer(async(req,res)=>{
   try{
    let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>8192)throw new PilotError(413,"För stor fråga.");chunks.push(chunk);}
    let raw;try{raw=JSON.parse(Buffer.concat(chunks).toString("utf8"));}catch{throw new PilotError(400,"Ogiltig JSON.");}
-   const result=await answer({raw,catalog,knowledge,approvedIds,mode,invoke,reserve:budget?.reserve,settle:budget?.settle});
+   const result=req.url==="/api/check"?await localCheck(raw):await answer({raw,catalog,knowledge,approvedIds,mode,invoke,reserve:budget?.reserve,settle:budget?.settle});
    return respond(res,200,result);
   }finally{busy=false;}
  }catch(e){if(!res.headersSent&&!res.destroyed)respond(res,e instanceof PilotError?e.status:500,{error:e instanceof PilotError?e.message:"Tekniskt fel. Ingen automatisk omkörning."});}
