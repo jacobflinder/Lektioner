@@ -100,3 +100,17 @@ for(const ch of [6,7]){const backfill=knowledge["fy1Chapter"+ch+"Backfill"];if(!
  assert.deepEqual(backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),current.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
  for(const l of backfill.lessons){const raw=fs.readFileSync(l.path,"utf8");for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing thermal source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped thermal card "+id);}for(const id of l.bookCards||[])assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped thermal book card "+id);}
 }
+
+
+for(const ch of [8,9]){
+ const b=knowledge["fy1Chapter"+ch+"Backfill"];if(!b)continue;
+ const lessonPath=p=>p.replace(/[^/]+\.js$/,"index.html");
+ assert.deepEqual(b.lessons.map(l=>lessonPath(l.path)).sort(),current.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of [...b.lessons,...(b.supplements||[])]){
+  const raw=fs.readFileSync(l.path,"utf8");
+  const bytes=fs.readFileSync(l.path);
+  assert.equal(crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),l.blob);
+  for(const m of l.locations){assert.ok(raw.includes(m.title),"Missing source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped card "+id);}
+  if(ch===8){const data=JSON.parse(raw.match(/<script[^>]*id="lesson-data"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.deepEqual(l.locations.map(m=>m.title),data.pages.map(page=>page.title),"Electric lesson page map stale "+l.path);}
+ }
+}
