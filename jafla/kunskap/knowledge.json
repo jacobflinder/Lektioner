@@ -23350,6 +23350,2365 @@
       "body": "1183–1194. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-mal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Tornen i Hanoi",
+      "keywords": [
+        "tornen",
+        "i",
+        "hanoi",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Från spel till talföljd",
+      "anchor": "mal",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#mal",
+      "body": "Minsta antal drag: N=2^n−1. Flytta n−1 översta till hjälppinnen, största till målpinnen, sedan n−1 översta till målpinnen. 1,3,7,15,31.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>31</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-kvadrattal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Talföljd och element",
+      "keywords": [
+        "talföljd",
+        "och",
+        "element",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Exempel 1 – kvadrattal",
+      "anchor": "kvadrattal",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#kvadrattal",
+      "body": "Ordnad ändlig eller oändlig följd av tal enligt regel. aₙ är n:te elementet. Kvadrattalen aₙ=n², här n=1,…,10; a₇=49.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"1, 4, 9, 16, 25, …, 100\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>25</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>=</mo><mn>1,2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>7</mn></msub><mo>=</mo><msup><mn>7</mn><mn>2</mn></msup><mo>=</mo><mn>49</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-fibonacci",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fibonacci",
+      "keywords": [
+        "fibonacci",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Fibonacci",
+      "anchor": "fibonacci",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#fibonacci",
+      "body": "a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3. Följden börjar 1,1,2,3,5,8,13.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=\".2em\"/><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>6</mn></msub><mo>=</mo><mn>5</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>7</mn></msub><mo>=</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>13</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-olika-regler",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Flera möjliga regler",
+      "keywords": [
+        "flera",
+        "möjliga",
+        "regler",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Exempel 2 – vilket tal kommer sedan?",
+      "anchor": "olika-regler",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#olika-regler",
+      "body": "Inledningen 2,3,5 kan följas av 7 (primtal), 8 (differenser 1,2,3) eller 9 (aₙ=2^(n−1)+1). Några inledande tal bestämmer inte i allmänhet en entydig regel.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"2, 3, 5, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mo>…</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msup><mn>2</mn><mn>0</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msup><mn>2</mn><mn>1</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>9</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-formler",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Sluten och rekursiv form",
+      "keywords": [
+        "sluten",
+        "och",
+        "rekursiv",
+        "form",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Exempel 3 – sluten och rekursiv formel (del 2)",
+      "anchor": "formler",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#formler",
+      "body": "Tandpetarmodellen: a₁=3, aₙ=aₙ₋₁+3 för n≥2. Konstant differens d=3, aₙ=3+(n−1)·3=3n.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mi>d</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>3</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>n</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-summa",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Gauss parningsidé",
+      "keywords": [
+        "gauss",
+        "parningsidé",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Exempel 4 – hur många korvar låg på grillen? (del 2)",
+      "anchor": "summa",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#summa",
+      "body": "Skriv summan 1+…+8 även i omvänd ordning. Åtta kolumner med parsumma 9, dubbla summan 8·9. s=8·9/2=36.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mo>·</mo><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>36</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-inledning-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Talföljder – inledning",
+      "keywords": [
+        "nokflex:",
+        "talföljder",
+        "–",
+        "inledning",
+        "talfoljder/inledning"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talfoljder/inledning/#eget-arbete",
+      "body": "2201–2215. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-aritmetiska-formel",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Aritmetisk talföljd",
+      "keywords": [
+        "aritmetisk",
+        "talföljd",
+        "talfoljder/aritmetiska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+      "location": "Konstant differens",
+      "anchor": "formel",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/#formel",
+      "body": "d=aₙ₊₁−aₙ konstant. aₙ=a₁+(n−1)d; n−1 övergångar från första termen. För 2,5,8,…: a₁=2, d=3, a₁₀=2+9·3=29.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>d</mi><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mi>d</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"a₁\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>1</mn></mrow></msub></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2, 5, 8, 11, …\" display=\"inline\"><mrow><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>11</mn><mo>,</mo><mo>…</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width=\".2em\"/><mi>d</mi><mo>=</mo><mn>3</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mo>(</mo><mn>10</mn><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>27</mn><mo>=</mo><mn>29</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-aritmetiska-summa",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Härledning av aritmetisk summa",
+      "keywords": [
+        "härledning",
+        "av",
+        "aritmetisk",
+        "summa",
+        "talfoljder/aritmetiska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+      "location": "Summan av en aritmetisk talföljd",
+      "anchor": "summa",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/#summa",
+      "body": "Skriv sₙ=a₁+…+aₙ och sₙ=aₙ+…+a₁. Alla n kolumner har samma parsumma a₁+aₙ eftersom differenserna tar ut varandra. 2sₙ=n(a₁+aₙ) ⇒ sₙ=n(a₁+aₙ)/2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>·</mo><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>50</mn><mo>·</mo><mn>101</mn><mo>=</mo><mn>5050</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>·</mo><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-aritmetiska-gauss",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Gauss summa",
+      "keywords": [
+        "gauss",
+        "summa",
+        "talfoljder/aritmetiska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+      "location": "Exempel 1 – Gauss summa",
+      "anchor": "gauss",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/#gauss",
+      "body": "a₁=1, d=1, aₙ=n. s₁₀₀=100(1+100)/2=5050.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"1+2+…+100\" display=\"inline\"><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>…</mo><mo>+</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=\".2em\"/><mi>d</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width=\".2em\"/><msub><mi>a</mi><mrow><mn>100</mn></mrow></msub><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>100</mn></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>100</mn></mrow></munderover><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>100</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mo>·</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>100</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>100</mn></mrow></msub><mo>=</mo><mn>50</mn><mo>·</mo><mn>101</mn><mo>=</mo><mn>5050</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-aritmetiska-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Aritmetiska talföljder",
+      "keywords": [
+        "nokflex:",
+        "aritmetiska",
+        "talföljder",
+        "talfoljder/aritmetiska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/#eget-arbete",
+      "body": "2235–2246. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-formel",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Geometrisk talföljd",
+      "keywords": [
+        "geometrisk",
+        "talföljd",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Konstant kvot",
+      "anchor": "formel",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#formel",
+      "body": "Konstant kvot k, för nollskilda element k=aₙ₊₁/aₙ. aₙ=a₁·k^(n−1). n−1 multiplikationer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>·</mo><msup><mi>k</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>1</mn></msub></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-element",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Beräkna element",
+      "keywords": [
+        "beräkna",
+        "element",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Exempel 1 – bestäm ett element",
+      "anchor": "element",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#element",
+      "body": "a₁=8, k=3 ⇒ a₅=8·3^(5−1)=648.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>·</mo><msup><mi>k</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>=</mo><mn>8</mn><mo>·</mo><msup><mn>3</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>=</mo><mn>8</mn><mo>·</mo><msup><mn>3</mn><mn>4</mn></msup><mo>=</mo><mn>648</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-kvot",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bestäm kvoten",
+      "keywords": [
+        "bestäm",
+        "kvoten",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Exempel 2 – bestäm kvoten",
+      "anchor": "kvot",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#kvot",
+      "body": "a₁=5, a₇=320 ⇒ 320=5k⁶ ⇒ k⁶=64 ⇒ k=±2. Jämn exponent ger båda reella teckenfallen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>7</mn></msub><mo>=</mo><mn>320</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>·</mo><msup><mi>k</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>7</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>·</mo><msup><mi>k</mi><mn>6</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>320</mn><mo>=</mo><mn>5</mn><mo>·</mo><msup><mi>k</mi><mn>6</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>k</mi><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mo>±</mo><msup><mn>64</mn><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></msup><mo>=</mo><mo>±</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-summa",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Härledning av geometrisk summa",
+      "keywords": [
+        "härledning",
+        "av",
+        "geometrisk",
+        "summa",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Geometrisk summa",
+      "anchor": "summa",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#summa",
+      "body": "sₙ=a₁+a₁k+…+a₁k^(n−1). Multiplicera hela raden med k och subtrahera sₙ: (k−1)sₙ=a₁kⁿ−a₁. Därmed sₙ=a₁(kⁿ−1)/(k−1), k≠1; likvärdigt a₁(1−kⁿ)/(1−k). För k=1 är sₙ=na₁.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>k</mi><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mi>i</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><msup><mi>k</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>≠</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>·</mo><msub><mi>a</mi><mn>1</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>k</mi><mi>n</mi></msup><mo>)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>k</mi></mrow></mfrac></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"0 &lt; k &lt; 1\" display=\"inline\"><mrow><mn>0</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>k</mi><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mi>k</mi><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mi>n</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><msub><mi>s</mi><mi>n</mi></msub><mo>−</mo><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mi>k</mi><mi>n</mi></msup><mo>−</mo><msub><mi>a</mi><mn>1</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><msup><mi>k</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><msup><mi>k</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"k ≠ 1\" display=\"inline\"><mrow><mi>k</mi><mo>≠</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-grans",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Oändlig geometrisk summa",
+      "keywords": [
+        "oändlig",
+        "geometrisk",
+        "summa",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Exempel 5 – oändligt många matematiker",
+      "anchor": "grans",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#grans",
+      "body": "För a₁=1 och k=1/2 gäller sₙ=((1/2)^n−1)/(1/2−1). Då (1/2)^n→0 när n→∞, går sₙ→2. Ingen ändlig delsumma är 2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=\".2em\"/><mi>k</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>·</mo><mo>(</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></munder><msup><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></munder><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>0</mn><mo>−</mo><mn>1</mn></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-sigma",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Summatecken och antal termer",
+      "keywords": [
+        "summatecken",
+        "och",
+        "antal",
+        "termer",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Exempel 6 – summan börjar inte alltid vid ett",
+      "anchor": "sigma",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#sigma",
+      "body": "Från index p till q finns q−p+1 termer. Σ från n=3 till 8 av 2^n har 6 termer, a₁=2³=8, k=2, summa 8(2⁶−1)/(2−1)=504.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><mrow><mn>8</mn></mrow></munderover><msup><mn>2</mn><mi>n</mi></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><msup><mn>2</mn><mn>4</mn></msup><mo>+</mo><msup><mn>2</mn><mn>5</mn></msup><mo>+</mo><msup><mn>2</mn><mn>6</mn></msup><mo>+</mo><msup><mn>2</mn><mn>7</mn></msup><mo>+</mo><msup><mn>2</mn><mn>8</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><msup><mn>2</mn><mn>4</mn></msup></mrow><mrow><msup><mn>2</mn><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><mrow><mn>8</mn></mrow></munderover><msup><mn>2</mn><mi>n</mi></msup><mo>=</mo><mfrac><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>(</mo><msup><mn>2</mn><mn>6</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mn>8</mn><mo>(</mo><mn>64</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>504</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-geometriska-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Geometriska talföljder",
+      "keywords": [
+        "nokflex:",
+        "geometriska",
+        "talföljder",
+        "talfoljder/geometriska"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/#eget-arbete",
+      "body": "2247–2261, titta särskilt på 2251 inom intervallet. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-definition",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Explicit och rekursiv formel",
+      "keywords": [
+        "explicit",
+        "och",
+        "rekursiv",
+        "formel",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Explicit och rekursiv formel",
+      "anchor": "definition",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#definition",
+      "body": "Explicit formel använder index direkt, exempel aₙ=n². Rekursiv formel behöver startvärde och tidigare element; a₁=1, aₙ₊₁=aₙ+2 ger 1,3,5,7.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>7</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-plus-tre",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Från rekursion till sluten form",
+      "keywords": [
+        "från",
+        "rekursion",
+        "till",
+        "sluten",
+        "form",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Exempel 1 – från ett element till nästa",
+      "anchor": "plus-tre",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#plus-tre",
+      "body": "a₁=4, aₙ₊₁=aₙ+3 ger 4,7,10,13,16. Sluten form aₙ=4+(n−1)·3=3n+1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>3</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>2</mn></msub></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>5</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><msub><mi>a</mi><mn>3</mn></msub><mo>+</mo><mn>3</mn><mo>=</mo><mn>10</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>=</mo><msub><mi>a</mi><mn>4</mn></msub><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>4</mn><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-fakultet",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fakultet som rekursion",
+      "keywords": [
+        "fakultet",
+        "som",
+        "rekursion",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Exempel 2 – fakultet",
+      "anchor": "fakultet",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#fakultet",
+      "body": "n!=n·(n−1)!. a₁=1, aₙ=n aₙ₋₁ för n≥2, ger 1,2,6,24,…; även 0!=1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>5</mn><mo>!</mo><mo>=</mo><mn>5</mn><mo>·</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>6</mn><mo>!</mo><mo>=</mo><mn>6</mn><mo>·</mo><mn>5</mn><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>!</mo><mo>=</mo><mi>n</mi><mo>·</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>!</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mo>·</mo><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>3</mn><mo>·</mo><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><mn>4</mn><mo>·</mo><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>4</mn><mo>·</mo><mn>6</mn><mo>=</mo><mn>24</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><mn>3</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><mn>4</mn><mo>!</mo></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-kvadrat",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Icke-linjär rekursion",
+      "keywords": [
+        "icke-linjär",
+        "rekursion",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Exempel 3 – beräkna a4",
+      "anchor": "kvadrat",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#kvadrat",
+      "body": "a₁=1, aₙ₊₁=(aₙ)²+1 ger a₂=2, a₃=5, a₄=26. Beräkna i ordning; kvadrattalens formel beskriver en annan följd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"a₄\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mn>4</mn></mrow></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msup><mrow><mo>(</mo><msub><mi>a</mi><mi>n</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mn>4</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><msub><mi>a</mi><mn>2</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><msub><mi>a</mi><mn>3</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>5</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>26</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-triangeltal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Triangeltal",
+      "keywords": [
+        "triangeltal",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Exempel 4 – triangeltalen",
+      "anchor": "triangeltal",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#triangeltal",
+      "body": "a₁=1; aₙ₊₁=aₙ+n+1 för n≥1, eller aₙ=aₙ₋₁+n för n≥2. Ny rad bidrar med n+1 prickar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"1, 3, 6, 10, 15, 21, …\" display=\"inline\"><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>21</mn><mo>,</mo><mo>…</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>3</mn></msub><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><msub><mi>a</mi><mn>3</mn></msub><mo>+</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>n</mi><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-kaniner",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fibonaccis kaninmodell",
+      "keywords": [
+        "fibonaccis",
+        "kaninmodell",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Exempel 5 – Fibonaccis kaninmodell",
+      "anchor": "kaniner",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#kaniner",
+      "body": "Idealiserad modell utan dödsfall: första nya par två månader efter födsel, sedan ett nytt par varje månad. a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"1 gammalt + 1 nytt = 2 par\" display=\"inline\"><mrow><mn>1</mn><mspace width=\".2em\"/><mtext>gammalt</mtext><mo>+</mo><mn>1</mn><mspace width=\".2em\"/><mtext>nytt</mtext><mo>=</mo><mn>2</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2 gamla + 1 nytt = 3 par\" display=\"inline\"><mrow><mn>2</mn><mspace width=\".2em\"/><mtext>gamla</mtext><mo>+</mo><mn>1</mn><mspace width=\".2em\"/><mtext>nytt</mtext><mo>=</mo><mn>3</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3 gamla + 2 nya = 5 par\" display=\"inline\"><mrow><mn>3</mn><mspace width=\".2em\"/><mtext>gamla</mtext><mo>+</mo><mn>2</mn><mspace width=\".2em\"/><mtext>nya</mtext><mo>=</mo><mn>5</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"5 gamla + 3 nya = 8 par\" display=\"inline\"><mrow><mn>5</mn><mspace width=\".2em\"/><mtext>gamla</mtext><mo>+</mo><mn>3</mn><mspace width=\".2em\"/><mtext>nya</mtext><mo>=</mo><mn>8</mn><mspace width=\".2em\"/><mtext>par</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n\" display=\"inline\"><mrow><mi>n</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n−1\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"n−2\" display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>≥</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-rekursionsformler-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Rekursionsformler",
+      "keywords": [
+        "nokflex:",
+        "rekursionsformler",
+        "talfoljder/rekursionsformler"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#eget-arbete",
+      "body": "2216–2234. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-sparande",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Sparmodell och tidslinje",
+      "keywords": [
+        "sparmodell",
+        "och",
+        "tidslinje",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Exempel 1 – sparande",
+      "anchor": "sparande",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#sparande",
+      "body": "2000 kr i början av varje år i tio år, 3 % ränta. Precis efter tionde insättningen har sista betalningen 0 och första 9 ränteperioder. s₁₀=2000(1,03^10−1)/(1,03−1)≈22928 kr.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3 %\" display=\"inline\"><mrow><mn>3</mn><mo>%</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"2 000 kr\" display=\"inline\"><mrow><mn>2 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math><mrow><mn>2000</mn></mrow></math>",
+        "<math><mrow><mn>2000</mn><mo>·</mo><mn>1,03</mn></mrow></math>",
+        "<math><mrow><mn>2000</mn><mo>·</mo><msup><mn>1,03</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><mn>2000</mn><mo>·</mo><msup><mn>1,03</mn><mn>9</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>2000</mn><mo>,</mo><mspace width=\".2em\"/><mi>k</mi><mo>=</mo><mn>1,03</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>(</mo><msup><mi>k</mi><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2000</mn><mo>(</mo><msup><mn>1,03</mn><mrow><mn>10</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>1,03</mn><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>10</mn></mrow></msub><mo>≈</mo><mn>22</mn><mspace width=\".2em\"/><mn>928</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-medicin",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Halveringsmodell",
+      "keywords": [
+        "halveringsmodell",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Exempel 2 – en modell för halverade doser",
+      "anchor": "medicin",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#medicin",
+      "body": "Matematisk modell, inte verklig doseringsrekommendation. En mängd som halveras varje steg ger geometrisk summa med k=0,5. För n termer: sₙ=a₁(1−0,5^n)/(1−0,5).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-lan",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Annuitetslån: gemensam värdetidpunkt",
+      "keywords": [
+        "annuitetslån:",
+        "gemensam",
+        "värdetidpunkt",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Exempel 3 – annuitetslån (del 1)",
+      "anchor": "lan",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#lan",
+      "body": "Modell: lån 2500000 kr, fast ränta 3,5 %, 25 årliga betalningar vid årets slut, inga avgifter. Jämför värden i slutet av år 25; obetalt lån 2500000·1,035^25.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"2 500 000 kr\" display=\"inline\"><mrow><mn>2 500 000</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3,5 %\" display=\"inline\"><mrow><mn>3,5</mn><mo>%</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mspace width=\".2em\"/><mn>500</mn><mspace width=\".2em\"/><mn>000</mn><mo>·</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-betalningar",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Betalningarnas slutvärde",
+      "keywords": [
+        "betalningarnas",
+        "slutvärde",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Exempel 3 – betalningarnas slutvärde (del 2)",
+      "anchor": "betalningar",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#betalningar",
+      "body": "För lika betalning x vid slutet av varje år blir slutvärdet x+x·1,035+…+x·1,035^24=x(1,035^25−1)/(1,035−1).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>x</mi><mo>+</mo><mi>x</mi><mo>·</mo><mn>1,035</mn><mo>+</mo><mi>x</mi><mo>·</mo><msup><mn>1,035</mn><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>…</mo><mo>+</mo><mi>x</mi><mo>·</mo><msup><mn>1,035</mn><mrow><mn>24</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi><mo>,</mo><mspace width=\".2em\"/><mi>k</mi><mo>=</mo><mn>1,035</mn><mo>,</mo><mspace width=\".2em\"/><mi>n</mi><mo>=</mo><mn>25</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>s</mi><mrow><mn>25</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>x</mi><mo>(</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>1,035</mn><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-ekvation",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Lös annuitetsekvationen",
+      "keywords": [
+        "lös",
+        "annuitetsekvationen",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Exempel 3 – lös ekvationen (del 3)",
+      "anchor": "ekvation",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#ekvation",
+      "body": "Likställ lånets och betalningarnas slutvärden: x(1,035^25−1)/(1,035−1)=2500000·1,035^25. Multiplicera med 0,035 och lös ut x≈151685 kr/år i modellen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>x</mi><mo>(</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>1,035</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mspace width=\".2em\"/><mn>500</mn><mspace width=\".2em\"/><mn>000</mn><mo>·</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mn>1,035</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0,035</mn></mrow></math>",
+        "<math><mrow><mn>2 500 000</mn><mo>·</mo><mn>0,035</mn><mo>=</mo><mn>87 500</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>(</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>87 500</mn><mo>·</mo><msup><mn>1,035</mn><mn>25</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width=\".2em\"/><mn>500</mn><mspace width=\".2em\"/><mn>000</mn><mo>·</mo><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup><mo>·</mo><mo>(</mo><mn>1,035</mn><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><msup><mn>1,035</mn><mrow><mn>25</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>151</mn><mspace width=\".2em\"/><mn>685</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"151 685 kr\" display=\"inline\"><mrow><mn>151 685</mn><mspace width=\".2em\"/><mtext>kr</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talfoljder-tillampningar-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Tillämpningar av talföljder",
+      "keywords": [
+        "nokflex:",
+        "tillämpningar",
+        "av",
+        "talföljder",
+        "talfoljder/tillampningar"
+      ],
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/#eget-arbete",
+      "body": "2262–2276. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-delbarhet",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Delbarhet och talmängder",
+      "keywords": [
+        "delbarhet",
+        "och",
+        "talmängder",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Delare, faktorer och multipler",
+      "anchor": "delbarhet",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhet",
+      "body": "a∣b betyder att b/a är heltal, a≠0. 7∣14, 7∤13. ℤ är heltalen; ℤ⁺ positiva heltal; ℕ={0,1,2,…} i kursen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∣</mo><mn>14</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∤</mo><mn>13</mn></mrow></math>",
+        "<math><mrow><mi>ℤ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{…, −2, −1, 0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mo>…</mo><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℤ</mi><mo>⁺</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{1, 2, 3, …}\" display=\"inline\"><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>",
+        "<math><mrow><mi>ℕ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"{0, 1, 2, …}\" display=\"inline\"><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-primtal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Primtal och aritmetikens fundamentalsats",
+      "keywords": [
+        "primtal",
+        "och",
+        "aritmetikens",
+        "fundamentalsats",
+        "delbarhet"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Primtal och primtalsfaktorisering",
+      "anchor": "primtal",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#primtal",
+      "body": "Primtal är heltal >1 med exakt två positiva delare, 1 och talet självt. Varje heltal >1 har entydig primtalsfaktorisering bortsett från ordning. 1 är inte primtal eftersom godtyckligt många ettor då skulle kunna införas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>12</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>12</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-delbarhetsregler",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Delbarhetsregler",
+      "keywords": [
+        "delbarhetsregler",
+        "delbarhet",
+        "och",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Sex delbarhetsregler",
+      "anchor": "delbarhetsregler",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhetsregler",
+      "body": "2: jämnt. 3: siffersumman delbar med 3. 4: två sista siffror delbara med 4. 5: slut 0 eller 5. 6: delbart med 2 och 3. 9: siffersumman delbar med 9.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>24</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>124</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mn>10</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mn>100</mn><mi>q</mi><mo>+</mo><mi>r</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-kvadratrot",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Varför räcker primtal till kvadratroten?",
+      "keywords": [
+        "varför",
+        "räcker",
+        "primtal",
+        "till",
+        "kvadratroten?",
+        "delbarhet",
+        "och"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Hur långt måste vi testa?",
+      "anchor": "kvadratrot",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#kvadratrot",
+      "body": "Sammansatt N=a·b med 1<a≤b ⇒ a²≤N ⇒ a≤√N. En primfaktor till a ligger också inom gränsen. Testa endast primtalen till och med √N.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>≤</mo><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>N</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3\" display=\"inline\"><mrow><mn>3</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"×\" display=\"inline\"><mrow><mo>×</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"5\" display=\"inline\"><mrow><mn>5</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"=\" display=\"inline\"><mrow><mo>=</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"15\" display=\"inline\"><mrow><mn>15</mn></mrow></math>",
+        "<math><msqrt><mi>N</mi></msqrt></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mi>a</mi><mo>·</mo><mi>b</mi><mo>≥</mo><mi>a</mi><mo>·</mo><mi>a</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math>",
+        "<math display=\"block\"><mrow><mi>p</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><msqrt><mi>N</mi></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-exempel-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Primtalsfaktorisera",
+      "keywords": [
+        "primtalsfaktorisera",
+        "delbarhet",
+        "och",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Exempel 1 · Primtalsfaktorisera 15 732",
+      "anchor": "exempel-1",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-1",
+      "body": "15732=4·3933=4·9·437=2·2·3·3·19·23. Utnyttja delbarhetsreglerna; testa primfaktorer i ordning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>4</mn><mo>∣</mo><mn>32</mn></mrow></math>",
+        "<math><mrow><mn>1</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>18</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>3 933</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>437</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>437</mn><mo>=</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>4</mn><mo>·</mo><mn>9</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15 732</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>19</mn><mo>·</mo><mn>23</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-exempel-2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Primtalstest",
+      "keywords": [
+        "primtalstest",
+        "delbarhet",
+        "och",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Exempel 2 · Är 107 ett primtal?",
+      "anchor": "exempel-2",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-2",
+      "body": "√107 mellan 10 och 11. Testa 2,3,5,7. Inget delar 107 (udda, siffersumma 8, slutar 7, mellan 105 och 112). Alltså primtal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math><mrow><msup><mn>11</mn><mn>2</mn></msup><mo>=</mo><mn>121</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"1 + 0 + 7 = 8\" display=\"inline\"><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mn>5</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>∤</mo><mn>107</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>·</mo><mn>15</mn><mo>=</mo><mn>105</mn></mrow></math>",
+        "<math><mrow><mn>7</mn><mo>·</mo><mn>16</mn><mo>=</mo><mn>112</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-delbarhet-och-primtal-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Delbarhet och primtal",
+      "keywords": [
+        "nokflex:",
+        "delbarhet",
+        "och",
+        "primtal"
+      ],
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/#eget-arbete",
+      "body": "2101–2114. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-begrepp",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "SGD, SGF och MGM",
+      "keywords": [
+        "sgd,",
+        "sgf",
+        "och",
+        "mgm",
+        "gemensamma",
+        "icke",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "Största delaren och minsta multipeln",
+      "anchor": "begrepp",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#begrepp",
+      "body": "SGD/SGF är största positiva gemensamma delaren. MGM är minsta positiva gemensamma multipeln. Primfaktorisera och matcha faktorer en och en.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Största gemensamma delare",
+      "keywords": [
+        "största",
+        "gemensamma",
+        "delare",
+        "och",
+        "icke",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "Exempel 1 · Största gemensamma delare",
+      "anchor": "exempel-1",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-1",
+      "body": "48=2·2·2·2·3, 60=2·2·3·5. De matchade primfaktorerna är 2,2,3. SGD(48,60)=12.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>24</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>8</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>48</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>30</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>10</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>SGF</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>SGD</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-relativt-prima",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Relativt prima",
+      "keywords": [
+        "relativt",
+        "prima",
+        "gemensamma",
+        "och",
+        "icke",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "När SGD är 1",
+      "anchor": "relativt-prima",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#relativt-prima",
+      "body": "SGD(a,b)=1 betyder inga gemensamma primfaktorer. 15=3·5, 14=2·7 är relativt prima men inte primtal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>SGF</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>SGD</mi><mo>(</mo><mn>15</mn><mo>,</mo><mn>14</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Minsta gemensamma multipel",
+      "keywords": [
+        "minsta",
+        "gemensamma",
+        "multipel",
+        "och",
+        "icke",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "Exempel 2 · Minsta gemensamma multipel",
+      "anchor": "exempel-2",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-2",
+      "body": "Använd varje matchat par en gång och alla omatchade faktorer. För 48 och 60 blir MGM=2·2·2·2·3·5=240.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>96</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>48</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>48</mn><mo>,</mo><mn>60</mn><mo>)</mo><mo>=</mo><mn>240</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Återkommande perioder",
+      "keywords": [
+        "återkommande",
+        "perioder",
+        "gemensamma",
+        "och",
+        "icke",
+        "faktorer"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "Exempel 3 · Käpphästträning",
+      "anchor": "exempel-3",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-3",
+      "body": "För varvtider 90,80,60 s krävs en gemensam multipel. Första positiva mötestid är MGM(90,80,60)=720 s. Kontroll: 8,9,12 varv.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"90 s\" display=\"inline\"><mrow><mn>90</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"80 s\" display=\"inline\"><mrow><mn>80</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"60 s\" display=\"inline\"><mrow><mn>60</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mn>90</mn><mo>=</mo><mn>9</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>80</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>60</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>=</mo><mn>720</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>MGM</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>90</mn><mo>)</mo><mo>=</mo><mn>720</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"720 s = 12 minuter\" display=\"inline\"><mrow><mn>720</mn><mspace width=\".2em\"/><mi mathvariant=\"normal\">s</mi><mo>=</mo><mn>12</mn><mspace width=\".2em\"/><mtext>minuter</mtext></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Gemensamma faktorer",
+      "keywords": [
+        "nokflex:",
+        "gemensamma",
+        "faktorer",
+        "och",
+        "icke"
+      ],
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#eget-arbete",
+      "body": "2115–2127. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-definition",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kongruens och restklass",
+      "keywords": [
+        "kongruens",
+        "och",
+        "restklass",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Kongruenta heltal och restklasser",
+      "anchor": "definition",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#definition",
+      "body": "För heltal n≥2: a≡b (mod n) ⇔ n∣(a−b). a mod n är minsta icke-negativa rest 0≤r<n; negativa kongruenta representanter får användas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo><mo>⇔</mo><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>32</mn><mo>≡</mo><mn>2</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>10</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>n</mi></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-raknelagar",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fyra kongruenslagar",
+      "keywords": [
+        "fyra",
+        "kongruenslagar",
+        "kongruens",
+        "och",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Fyra räknelagar",
+      "anchor": "raknelagar",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#raknelagar",
+      "body": "Om a≡b och c≡d modulo n: a+c≡b+d; ac≡bd; ka≡kb för heltal k; a^m≡b^m för positivt heltal m.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>c</mi><mo>≡</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>+</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>·</mo><mi>c</mi><mo>≡</mo><mi>b</mi><mo>·</mo><mi>d</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>·</mo><mi>a</mi><mo>≡</mo><mi>k</mi><mo>·</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>m</mi></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>≡</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mn>6</mn><mo>≡</mo><mn>11</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>6</mn><mo>≡</mo><mn>10</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>5</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>6</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>11</mn><mn>45</mn></msup><mo>≡</mo><msup><mn>1</mn><mn>45</mn></msup><mo>=</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mo>−</mo><mi>d</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>=</mo><mi>c</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>b</mi><mo>(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mi>c</mi><mi>k</mi><mi>n</mi><mo>+</mo><mi>b</mi><mi>l</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>c</mi><mi>k</mi><mo>+</mo><mi>b</mi><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>t</mi><mi>a</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>=</mo><mi>t</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>t</mi><mi>k</mi><mi>n</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>t</mi><mi>k</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>a</mi><mi>m</mi></msup><mo>≡</mo><msup><mi>b</mi><mi>m</mi></msup><mo>(</mo><mtext>mod</mtext><mi>n</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-exempel-2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Byt till enklare representanter",
+      "keywords": [
+        "byt",
+        "till",
+        "enklare",
+        "representanter",
+        "kongruens",
+        "och",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Exempel 2 · Byt till enklare tal",
+      "anchor": "exempel-2",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-2",
+      "body": "14+36+80≡0+1+3=4 mod 7; 62·17≡(−1)(−1)=1 mod 3; 13³≡2³=8 mod 11.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>14</mn><mo>=</mo><mn>2</mn><mo>·</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><mn>36</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>80</mn><mo>=</mo><mn>11</mn><mo>·</mo><mn>7</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>14</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>80</mn><mo>≡</mo><mn>4</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>62</mn><mo>·</mo><mn>17</mn><mo>≡</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>4</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>62</mn><mo>=</mo><mn>63</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>17</mn><mo>=</mo><mn>18</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>·</mo><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>11</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><mn>13</mn><mo>=</mo><mn>11</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>13</mn><mn>3</mn></msup><mo>≡</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>11</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-exempel-3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Siffersummans delbarhet",
+      "keywords": [
+        "siffersummans",
+        "delbarhet",
+        "kongruens",
+        "och",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Exempel 3 · Förklara siffersumman",
+      "anchor": "exempel-3",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-3",
+      "body": "10≡100≡1000≡1 (mod 3). 8523=8·1000+5·100+2·10+3≡8+5+2+3=18≡0 mod 3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>1 000</mn><mo>≡</mo><mn>100</mn><mo>≡</mo><mn>10</mn><mo>≡</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>=</mo><mn>8</mn><mo>·</mo><mn>1 000</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>100</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>10</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>+</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>8 523</mn><mo>≡</mo><mn>18</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>3</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-exempel-4",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Negativ representant och potens",
+      "keywords": [
+        "negativ",
+        "representant",
+        "och",
+        "potens",
+        "kongruens",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Exempel 4 · Använd −1 som representant",
+      "anchor": "exempel-4",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-4",
+      "body": "47≡−1 mod 8. För positivt jämnt heltal n: 47^n−1≡(−1)^n−1=0 mod 8.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mn>47</mn><mo>=</mo><mn>5</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>6</mn><mo>·</mo><mn>8</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−1\" display=\"inline\"><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>47</mn><mo>≡</mo><mn>7</mn><mo>≡</mo><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>47</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>8</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-exempel-5",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kongruens är transitiv",
+      "keywords": [
+        "kongruens",
+        "är",
+        "transitiv",
+        "och",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Exempel 5 · Visa att kongruens är transitiv",
+      "anchor": "exempel-5",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-5",
+      "body": "a−b=kn, b−c=ln för heltal k,l. a−c=(a−b)+(b−c)=n(k+l). Alltså a≡c (mod n).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>b</mi></mrow></math>",
+        "<math><mrow><mi>c</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>≡</mo><mn>0</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>l</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>b</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>c</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>b</mi><mo>−</mo><mi>l</mi><mo>·</mo><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>k</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>l</mi><mo>·</mo><mi>n</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>l</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>+</mo><mi>l</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>∣</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≡</mo><mi>c</mi><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mi>n</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-exempel-6",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Cykler och modulo",
+      "keywords": [
+        "cykler",
+        "och",
+        "modulo",
+        "kongruens",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Exempel 6 · Veckodagen efter 114 dagar",
+      "anchor": "exempel-6",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-6",
+      "body": "114=7·16+2. 16 hela veckor ger samma veckodag; två dagar framåt från måndag ger onsdag.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mn>114</mn><mo>=</mo><mn>7</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>114</mn><mo>(</mo><mtext>mod</mtext><mspace width=\"0.22em\"></mspace><mn>7</mn><mo>)</mo><mo>=</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-kongruens-och-modulorakning-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Kongruens och moduloräkning",
+      "keywords": [
+        "nokflex:",
+        "kongruens",
+        "och",
+        "moduloräkning",
+        "modulorakning"
+      ],
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/#eget-arbete",
+      "body": "2128–2150. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-exempel-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Positionsvärden",
+      "keywords": [
+        "positionsvärden",
+        "talsystem",
+        "med",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Exempel 1 · Skriv 6 157 i utvecklad form",
+      "anchor": "exempel-1",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-1",
+      "body": "6157 i bas 10=6·10³+1·10²+5·10¹+7·10⁰. Varje siffra multipliceras med sitt platsvärde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mn>10</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>1</mn></msup><mo>=</mo><mn>10</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>3</mn></msup><mo>=</mo><mn>1 000</mn></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>3</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>10</mn><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>6 157</mn><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mo>+</mo><mn>1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>10</mn><mn>1</mn></msup><mo>+</mo><mn>7</mn><mo>·</mo><msup><mn>10</mn><mn>0</mn></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-baser",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Siffror i olika baser",
+      "keywords": [
+        "siffror",
+        "i",
+        "olika",
+        "baser",
+        "talsystem",
+        "med"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Vilka siffror hör till basen?",
+      "anchor": "baser",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#baser",
+      "body": "Bas 2: 0,1. Bas 8: 0–7. Bas 10: 0–9. Bas 16: 0–9,A–F med värden 10–15. Högersta platsen har värdet 1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mn>2</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>2</mn><mn>1</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><msub><mn>10</mn><mtext>två</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mi>b</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-exempel-3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Byt till bas tio",
+      "keywords": [
+        "byt",
+        "till",
+        "bas",
+        "tio",
+        "talsystem",
+        "med",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Exempel 3 · Byt till bas tio",
+      "anchor": "exempel-3",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-3",
+      "body": "6504 i bas 8=6·8³+5·8²+0·8+4=3396 i bas 10. 4C3 i bas 16=4·16²+12·16+3=1219 i bas 10.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>6504</mn><mtext>åtta</mtext></msub><mo>=</mo><mn>6</mn><mo>·</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>5</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3 072</mn><mo>+</mo><mn>320</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>4</mn><mo>=</mo><msub><mn>3396</mn><mtext>tio</mtext></msub></mrow></math>",
+        "<math><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>4C3</mn><mtext>sexton</mtext></msub><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>12</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>1 024</mn><mo>+</mo><mn>192</mn><mo>+</mo><mn>3</mn><mo>=</mo><msub><mn>1219</mn><mtext>tio</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-exempel-4a",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Från bas tio till bas åtta",
+      "keywords": [
+        "från",
+        "bas",
+        "tio",
+        "till",
+        "åtta",
+        "talsystem",
+        "med",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Exempel 4 a · Skriv 769 med bas åtta",
+      "anchor": "exempel-4a",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4a",
+      "body": "769: största användbara 8³=512, kvar 257. Fyra 64, kvar 1; noll 8; ett ental. 769 i bas 10=1401 i bas 8. Behåll nollan som platshållare.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>1</mn></msup><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>3</mn></msup><mo>=</mo><mn>512</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>8</mn><mn>4</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>3</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>0</mn></msup></mrow></math>",
+        "<math><mrow><mn>769</mn><mo>−</mo><mn>512</mn><mo>=</mo><mn>257</mn></mrow></math>",
+        "<math><mrow><mn>257</mn><mo>−</mo><mn>4</mn><mo>·</mo><mn>64</mn><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>3</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>8</mn><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>769</mn><mtext>tio</mtext></msub><mo>=</mo><mn>1</mn><mo>·</mo><msup><mn>8</mn><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>·</mo><msup><mn>8</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msub><mn>1401</mn><mtext>åtta</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-exempel-4b",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Från bas tio till bas sexton",
+      "keywords": [
+        "från",
+        "bas",
+        "tio",
+        "till",
+        "sexton",
+        "talsystem",
+        "med",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Exempel 4 b · Skriv 769 med bas sexton",
+      "anchor": "exempel-4b",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4b",
+      "body": "769: 3·256=768, kvar 1. Noll sextontal, ett ental. 769 i bas 10=301 i bas 16.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>1</mn></msup><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>2</mn></msup><mo>=</mo><mn>256</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>16</mn><mn>3</mn></msup><mo>=</mo><mn>4 096</mn><mo>&gt;</mo><mn>769</mn></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>0</mn></msup></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>768</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>1 024</mn></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>2</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>1</mn></msup></mrow></math>",
+        "<math><mrow><msup><mn>16</mn><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mn>769</mn><mtext>tio</mtext></msub><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>16</mn><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>·</mo><mn>16</mn><mo>+</mo><mn>1</mn><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msub><mn>301</mn><mtext>sexton</mtext></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-talsystem-med-olika-baser-eget-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Talsystem med olika baser",
+      "keywords": [
+        "nokflex:",
+        "talsystem",
+        "med",
+        "olika",
+        "baser"
+      ],
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+      "location": "Eget arbete i NOKflex",
+      "anchor": "eget-arbete",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/#eget-arbete",
+      "body": "2153–2166. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-metod",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Direkt bevis",
+      "keywords": [
+        "direkt",
+        "bevis",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Vad gör ett bevis direkt?",
+      "anchor": "metod",
+      "url": "ma5/kapitel-2/bevis/direkta/#metod",
+      "body": "Utgå från förutsättning P och härled slutsats Q i logiska steg: P⇒Q. Ett exempel bevisar inte ett allmänt påstående.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-heltal",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Godtyckliga jämna och udda heltal",
+      "keywords": [
+        "godtyckliga",
+        "jämna",
+        "och",
+        "udda",
+        "heltal",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Jämna och udda heltal",
+      "anchor": "heltal",
+      "url": "ma5/kapitel-2/bevis/direkta/#heltal",
+      "body": "Jämnt 2k, udda 2n+1, k,n∈ℤ. Använd olika heltalsparametrar för oberoende tal.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>2</mn><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"ℤ\" display=\"inline\"><mrow><mi>ℤ</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−6\" display=\"inline\"><mrow><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"−3\" display=\"inline\"><mrow><mo>−</mo><mn>3</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>−</mo><mn>3</mn><mo>=</mo><mn>2</mn><mo>·</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-summan",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Direkt bevis: jämnt plus udda",
+      "keywords": [
+        "direkt",
+        "bevis:",
+        "jämnt",
+        "plus",
+        "udda",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Exempel 1 – summan av ett jämnt och ett udda tal",
+      "anchor": "summan",
+      "url": "ma5/kapitel-2/bevis/direkta/#summan",
+      "body": "2k+(2n+1)=2(k+n)+1. Sätt m=k+n∈ℤ. Summan har formen 2m+1 och är alltså udda. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>2</mn><mi>k</mi></mrow></math>",
+        "<math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mo>+</mo><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo>)</mo><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-produkten",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Direkt bevis: udda gånger udda",
+      "keywords": [
+        "direkt",
+        "bevis:",
+        "udda",
+        "gånger",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Exempel 2 – produkten av två udda heltal",
+      "anchor": "produkten",
+      "url": "ma5/kapitel-2/bevis/direkta/#produkten",
+      "body": "(2k+1)(2m+1)=4km+2k+2m+1=2(2km+k+m)+1. Sätt n=2km+k+m∈ℤ. Produkten är udda. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>,</mo><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>4</mn><mi>k</mi><mi>m</mi><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><mn>2</mn><mi>k</mi><mi>m</mi><mo>+</mo><mi>k</mi><mo>+</mo><mi>m</mi><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi><mi>m</mi><mo>+</mo><mi>k</mi><mo>+</mo><mi>m</mi></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>m</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-slutsats",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Avsluta beviset",
+      "keywords": [
+        "avsluta",
+        "beviset",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Från algebra till slutsats",
+      "anchor": "slutsats",
+      "url": "ma5/kapitel-2/bevis/direkta/#slutsats",
+      "body": "Förklara varför parametern är heltal, koppla formen till slutsatsen och avsluta med □ eller vilket skulle visas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-direkta-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Direkta bevis",
+      "keywords": [
+        "nokflex:",
+        "direkta",
+        "bevis",
+        "bevis/direkta"
+      ],
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-2/bevis/direkta/#arbete",
+      "body": "2301–2311. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-kontraposition",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kontraposition",
+      "keywords": [
+        "kontraposition",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Kontraposition",
+      "anchor": "kontraposition",
+      "url": "ma5/kapitel-2/bevis/indirekta/#kontraposition",
+      "body": "P⇒Q är logiskt likvärdigt med ¬Q⇒¬P. Anta att slutsatsen är falsk och härled att förutsättningen är falsk. ¬ betyder icke.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>",
+        "<math><mrow><mo>¬</mo><mi>Q</mi><mo>⇒</mo><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"¬P\" display=\"inline\"><mrow><mo>¬</mo><mi>P</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-faktorer",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kontraposition med olikheter",
+      "keywords": [
+        "kontraposition",
+        "med",
+        "olikheter",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Exempel 1 – produkten av två positiva tal",
+      "anchor": "faktorer",
+      "url": "ma5/kapitel-2/bevis/indirekta/#faktorer",
+      "body": "För positiva reella x,y: visa xy>100 ⇒ minst en faktor >10. Kontraposition: 0<x≤10 och 0<y≤10 ⇒ xy≤10x≤100. Alltså ursprunglig implikation.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>P</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mi>y</mi><mo>&gt;</mo><mn>100</mn></mrow></math>",
+        "<math><mrow><mi>Q</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"¬Q\" display=\"inline\"><mrow><mo>¬</mo><mi>Q</mi></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>10</mn></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>≤</mo><mn>10</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"¬P\" display=\"inline\"><mrow><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mi>y</mi><mo>≤</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mi>y</mi><mo>≤</mo><mn>10</mn><mi>x</mi><mo>≤</mo><mn>10</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>100</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>¬</mo><mi>Q</mi><mo>⇒</mo><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-udda",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Kontraposition med paritet",
+      "keywords": [
+        "kontraposition",
+        "med",
+        "paritet",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Exempel 2 – när 3n+2 är udda",
+      "anchor": "udda",
+      "url": "ma5/kapitel-2/bevis/indirekta/#udda",
+      "body": "För n∈ℤ: 3n+2 udda ⇒ n udda. Anta n=2k, k∈ℤ. 3n+2=6k+2=2(3k+1) är jämnt. Kontrapositionen visad.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P\" display=\"inline\"><mrow><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"Q\" display=\"inline\"><mrow><mi>Q</mi></mrow></math>",
+        "<math><mrow><mo>¬</mo><mi>Q</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math><mrow><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn><mo>(</mo><mn>2</mn><mi>k</mi><mo>)</mo><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><mn>3</mn><mi>k</mi><mo>)</mo><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>q</mi></mrow></math>",
+        "<math><mrow><mi>q</mi><mo>=</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3n + 2\" display=\"inline\"><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mo>¬</mo><mi>Q</mi><mo>⇒</mo><mo>¬</mo><mi>P</mi></mrow></math>",
+        "<math><mrow><mi>P</mi><mo>⇒</mo><mi>Q</mi></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-motsagelse",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Motsägelsebevis",
+      "keywords": [
+        "motsägelsebevis",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Motsägelsebevis",
+      "anchor": "motsagelse",
+      "url": "ma5/kapitel-2/bevis/indirekta/#motsagelse",
+      "body": "Anta negationen av det som ska visas; härled motsägelse. Rationella tal kan skrivas i förkortat bråk a/b, a,b∈ℤ, b≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-roten",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Bevis att √2 är irrationellt",
+      "keywords": [
+        "bevis",
+        "att",
+        "√2",
+        "är",
+        "irrationellt",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Exempel 3 – roten ur två är irrationell",
+      "anchor": "roten",
+      "url": "ma5/kapitel-2/bevis/indirekta/#roten",
+      "body": "Anta √2=a/b i förkortad form. Kvadrera ⇒ a²=2b². a² jämnt ⇒ a jämnt, a=2m. Då 2b²=4m² ⇒ b²=2m², b jämnt. Båda delbara med 2 strider mot förkortat bråk. Antagandet är falskt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>m</mi></mrow></math>",
+        "<math><mrow><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>(</mo><mn>2</mn><mi>m</mi><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><msup><mi>m</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>2</mn><msup><mi>m</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>b</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>b</mi><mo>=</mo><mn>2</mn><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>m</mi></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>",
+        "<math><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-indirekta-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Indirekta bevis",
+      "keywords": [
+        "nokflex:",
+        "indirekta",
+        "bevis",
+        "bevis/indirekta"
+      ],
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-2/bevis/indirekta/#arbete",
+      "body": "2312–2324. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-princip",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Induktionsprincipen",
+      "keywords": [
+        "induktionsprincipen",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Induktionsprincipen",
+      "anchor": "princip",
+      "url": "ma5/kapitel-2/bevis/induktion/#princip",
+      "body": "1. Basfall vid första tillåtna n=n₀. 2. Anta P(p) för godtyckligt heltal p≥n₀. 3. Använd antagandet och visa P(p+1). 4. Slutsats: P(n) för alla heltal n≥n₀.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>P</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(0)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(p)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(p + 1)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"p ≥ 0\" display=\"inline\"><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(0)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(1)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(2)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"P(3)\" display=\"inline\"><mrow><mi>P</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-rekursion-1",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Induktion: sluten formel",
+      "keywords": [
+        "induktion:",
+        "sluten",
+        "formel",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Exempel 1 – rekursion",
+      "anchor": "rekursion-1",
+      "url": "ma5/kapitel-2/bevis/induktion/#rekursion-1",
+      "body": "a₀=3, aₙ₊₁=aₙ+5. Bas n=0: 3+5·0=3. Anta aₚ=3+5p för p≥0. aₚ₊₁=aₚ+5=3+5p+5=3+5(p+1). Därmed aₙ=3+5n för n≥0. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>·</mo><mn>0</mn><mo>=</mo><mn>3</mn><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>p</mi></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>p</mi><mo>+</mo><mn>5</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>5</mn><mi>n</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-notation",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Dela upp summan",
+      "keywords": [
+        "dela",
+        "upp",
+        "summan",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Samma summa på två sätt",
+      "anchor": "notation",
+      "url": "ma5/kapitel-2/bevis/induktion/#notation",
+      "body": "Σ från k=1 till p+1 av k(k+1)=Σ från k=1 till p av k(k+1)+(p+1)(p+2). Använd antagandet enbart på den gamla summan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"Σ\" display=\"inline\"><mrow><mo>Σ</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"k(k + 1)\" display=\"inline\"><mrow><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>·</mo><mn>4</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"p + 1\" display=\"inline\"><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"p(p + 1)\" display=\"inline\"><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"k = p + 1\" display=\"inline\"><mrow><mi>k</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-summa",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Induktion: summa",
+      "keywords": [
+        "induktion:",
+        "summa",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Exempel 2 – summa",
+      "anchor": "summa",
+      "url": "ma5/kapitel-2/bevis/induktion/#summa",
+      "body": "Visa Σ k(k+1) från k=1 till n = n(n+1)(n+2)/3. Bas n=1: 2=2. Anta för p≥1. Nästa summa=p(p+1)(p+2)/3+(p+1)(p+2)=(p+1)(p+2)(p+3)/3. Slutsats för n≥1. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>1</mn><mo>·</mo><mn>2</mn><mo>·</mo><mn>3</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mi>p</mi><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-delbarhet",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Induktion: delbarhet",
+      "keywords": [
+        "induktion:",
+        "delbarhet",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Exempel 3 – delbarhet",
+      "anchor": "delbarhet",
+      "url": "ma5/kapitel-2/bevis/induktion/#delbarhet",
+      "body": "Visa 3∣(2^(2n)−1), n≥1. Bas 2²−1=3. Anta 2^(2p)−1=3k, k∈ℤ. Nästa: 2^(2(p+1))−1=4·2^(2p)−1=3·2^(2p)+(2^(2p)−1)=3(2^(2p)+k). Heltalsfaktor ⇒ delbart med 3. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>∣</mo><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>·</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn><mi>k</mi></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"3k\" display=\"inline\"><mrow><mn>3</mn><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3</mn><mo>·</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mn>3</mn><mi>k</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>3</mn><mo>(</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mi>k</mi><mo>)</mo></mrow></math>",
+        "<math><mrow><mi>q</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>p</mi></mrow></msup><mo>+</mo><mi>k</mi></mrow></math>",
+        "<math><mrow><mn>3</mn><mi>q</mi></mrow></math>",
+        "<math><mrow><mn>3</mn><mo>∣</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-metodval",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Använd induktionsantagandet",
+      "keywords": [
+        "använd",
+        "induktionsantagandet",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Hitta vad du kan återanvända",
+      "anchor": "metodval",
+      "url": "ma5/kapitel-2/bevis/induktion/#metodval",
+      "body": "Rekursion: ersätt aₚ. Summa: dela gammal summa och ny term. Delbarhet: skriv om uttrycket så att den del som antas delbar blir synlig.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math data-del20-notation=\"\" aria-label=\"aₚ₊₁\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"aₚ\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>",
+        "<math data-del20-notation=\"\" aria-label=\"aₚ\" display=\"inline\"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-arbete",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "NOKflex: Induktionsbevis",
+      "keywords": [
+        "nokflex:",
+        "induktionsbevis",
+        "bevis/induktion"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+      "location": "Eget arbete",
+      "anchor": "arbete",
+      "url": "ma5/kapitel-2/bevis/induktion/#arbete",
+      "body": "2401–2413. Gör alla angivna uppgifter på minst 3 av 5 nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-exempel-rekursion-2",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fler induktionsbevis: fördubbling minus ett",
+      "keywords": [
+        "fler",
+        "induktionsbevis:",
+        "fördubbling",
+        "minus",
+        "ett",
+        "bevis/induktion/exempel"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+      "blob": "a1cd656a05a6ea714fc2de60d3c12f6ab37d3f25",
+      "location": "Exempel 2 – rekursion med fördubbling minus ett",
+      "anchor": "rekursion-2",
+      "url": "ma5/kapitel-2/bevis/induktion/exempel/#rekursion-2",
+      "body": "a₀=2, aₙ₊₁=2aₙ−1. Bas 2⁰+1=2. Anta aₚ=2^p+1 för p≥0. aₚ₊₁=2(2^p+1)−1=2^(p+1)+1. Slutsats aₙ=2^n+1 för n≥0. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mrow><mn>0</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><msup><mn>2</mn><mrow><mi>p</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>2</mn><mrow><mi>p</mi></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>1</mn><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma5-diskret-bevis-induktion-exempel-rekursion-3",
+      "kind": "knowledge",
+      "course": "Ma5",
+      "title": "Fler induktionsbevis: fördubbling plus ett",
+      "keywords": [
+        "fler",
+        "induktionsbevis:",
+        "fördubbling",
+        "plus",
+        "ett",
+        "bevis/induktion/exempel"
+      ],
+      "path": "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+      "blob": "a1cd656a05a6ea714fc2de60d3c12f6ab37d3f25",
+      "location": "Exempel 3 – rekursion med fördubbling plus ett",
+      "anchor": "rekursion-3",
+      "url": "ma5/kapitel-2/bevis/induktion/exempel/#rekursion-3",
+      "body": "a₀=1, aₙ₊₁=2aₙ+1. Bas 2^(0+1)−1=1. Anta aₚ=2^(p+1)−1. aₚ₊₁=2(2^(p+1)−1)+1=2^(p+2)−1. Slutsats aₙ=2^(n+1)−1 för n≥0. □",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mn>2</mn><mrow><mn>0</mn><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>=</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>p</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>(</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>a</mi><mrow><mi>n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>"
+      ]
     }
   ],
   "coverage": {
@@ -34152,5 +36511,981 @@
       }
     ],
     "note": "Nio tidigare otäckta lektionsadresser. Kombinationer fanns tidigare. Numrerade bokexempel, Kunskapsmatrisens uppgiftsfacit och individuella avslutningar uteslutna. Ma5-kravet alla uppgifter på minst tre av fem nivåer bevarat. Ingen originalattest."
+  },
+  "ma5Chapter2Backfill": {
+    "status": "source-reviewed pilot; teacher approval pending",
+    "lessons": [
+      {
+        "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+        "blob": "b06ea39b2fed9a36479f05de505328510c66318a",
+        "locations": [
+          {
+            "title": "Från spel till talföljd",
+            "anchor": "mal",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-mal"
+            ]
+          },
+          {
+            "title": "Exempel 1 – kvadrattal",
+            "anchor": "kvadrattal",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-kvadrattal"
+            ]
+          },
+          {
+            "title": "Fibonacci",
+            "anchor": "fibonacci",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-fibonacci"
+            ]
+          },
+          {
+            "title": "Exempel 2 – vilket tal kommer sedan?",
+            "anchor": "olika-regler",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-olika-regler"
+            ]
+          },
+          {
+            "title": "Exempel 3 – sluten och rekursiv formel (del 2)",
+            "anchor": "formler",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-formler"
+            ]
+          },
+          {
+            "title": "Exempel 4 – hur många korvar låg på grillen? (del 2)",
+            "anchor": "summa",
+            "slide": 9,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-summa"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 10,
+            "cardIds": [
+              "ma5-diskret-talfoljder-inledning-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Tornen i Hanoi",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – tandpetarmönstret (del 1)",
+            "anchor": "tandpetare",
+            "slide": 6,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 4 – två korvbeställningar (del 1)",
+            "anchor": "korvar",
+            "slide": 8,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 11,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+        "blob": "03de5c0106879c3526ff40525db33bc3b7e621c8",
+        "locations": [
+          {
+            "title": "Konstant differens",
+            "anchor": "formel",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talfoljder-aritmetiska-formel"
+            ]
+          },
+          {
+            "title": "Summan av en aritmetisk talföljd",
+            "anchor": "summa",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talfoljder-aritmetiska-summa"
+            ]
+          },
+          {
+            "title": "Exempel 1 – Gauss summa",
+            "anchor": "gauss",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-talfoljder-aritmetiska-gauss"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-talfoljder-aritmetiska-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Aritmetiska talföljder",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 2 – det 20:e talet",
+            "anchor": "ex2235b",
+            "slide": 5,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – summan av de 20 första talen",
+            "anchor": "ex2235c",
+            "slide": 6,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 8,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+        "blob": "a794887c055eecd7625fd9e225d85e97f6453fe9",
+        "locations": [
+          {
+            "title": "Konstant kvot",
+            "anchor": "formel",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-formel"
+            ]
+          },
+          {
+            "title": "Exempel 1 – bestäm ett element",
+            "anchor": "element",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-element"
+            ]
+          },
+          {
+            "title": "Exempel 2 – bestäm kvoten",
+            "anchor": "kvot",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-kvot"
+            ]
+          },
+          {
+            "title": "Geometrisk summa",
+            "anchor": "summa",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-summa"
+            ]
+          },
+          {
+            "title": "Exempel 5 – oändligt många matematiker",
+            "anchor": "grans",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-grans"
+            ]
+          },
+          {
+            "title": "Exempel 6 – summan börjar inte alltid vid ett",
+            "anchor": "sigma",
+            "slide": 9,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-sigma"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 10,
+            "cardIds": [
+              "ma5-diskret-talfoljder-geometriska-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Geometriska talföljder",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 – nio termer, 3,15,75,…",
+            "anchor": "summa-a",
+            "slide": 6,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 4 – nio termer, 24,12,6,…",
+            "anchor": "summa-b",
+            "slide": 7,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 11,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+        "blob": "4a1031b1617ed668f56516ae1c41dba8c6e0e0c5",
+        "locations": [
+          {
+            "title": "Explicit och rekursiv formel",
+            "anchor": "definition",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-definition"
+            ]
+          },
+          {
+            "title": "Exempel 1 – från ett element till nästa",
+            "anchor": "plus-tre",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-plus-tre"
+            ]
+          },
+          {
+            "title": "Exempel 2 – fakultet",
+            "anchor": "fakultet",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-fakultet"
+            ]
+          },
+          {
+            "title": "Exempel 3 – beräkna a4",
+            "anchor": "kvadrat",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-kvadrat"
+            ]
+          },
+          {
+            "title": "Exempel 4 – triangeltalen",
+            "anchor": "triangeltal",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-triangeltal"
+            ]
+          },
+          {
+            "title": "Exempel 5 – Fibonaccis kaninmodell",
+            "anchor": "kaniner",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-kaniner"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-talfoljder-rekursionsformler-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Vad är en rekursionsformel?",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+        "blob": "8276b9b624347b19a15166969cbbf44bb2fbabc2",
+        "locations": [
+          {
+            "title": "Exempel 1 – sparande",
+            "anchor": "sparande",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-sparande"
+            ]
+          },
+          {
+            "title": "Exempel 2 – en modell för halverade doser",
+            "anchor": "medicin",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-medicin"
+            ]
+          },
+          {
+            "title": "Exempel 3 – annuitetslån (del 1)",
+            "anchor": "lan",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-lan"
+            ]
+          },
+          {
+            "title": "Exempel 3 – betalningarnas slutvärde (del 2)",
+            "anchor": "betalningar",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-betalningar"
+            ]
+          },
+          {
+            "title": "Exempel 3 – lös ekvationen (del 3)",
+            "anchor": "ekvation",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-ekvation"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-talfoljder-tillampningar-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Tillämpningar av talföljder",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 8,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+        "blob": "970881372a4f3fd138759527466652d65e2a97aa",
+        "locations": [
+          {
+            "title": "Delare, faktorer och multipler",
+            "anchor": "delbarhet",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-delbarhet"
+            ]
+          },
+          {
+            "title": "Primtal och primtalsfaktorisering",
+            "anchor": "primtal",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-primtal"
+            ]
+          },
+          {
+            "title": "Sex delbarhetsregler",
+            "anchor": "delbarhetsregler",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-delbarhetsregler"
+            ]
+          },
+          {
+            "title": "Hur långt måste vi testa?",
+            "anchor": "kvadratrot",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-kvadratrot"
+            ]
+          },
+          {
+            "title": "Exempel 1 · Primtalsfaktorisera 15 732",
+            "anchor": "exempel-1",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-exempel-1"
+            ]
+          },
+          {
+            "title": "Exempel 2 · Är 107 ett primtal?",
+            "anchor": "exempel-2",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-exempel-2"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-delbarhet-och-primtal-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Delbarhet och primtal",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+        "blob": "17b25d65cdefe234ab3d2f1e847dcd57b2428b82",
+        "locations": [
+          {
+            "title": "Största delaren och minsta multipeln",
+            "anchor": "begrepp",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-begrepp"
+            ]
+          },
+          {
+            "title": "Exempel 1 · Största gemensamma delare",
+            "anchor": "exempel-1",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-1"
+            ]
+          },
+          {
+            "title": "När SGD är 1",
+            "anchor": "relativt-prima",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-relativt-prima"
+            ]
+          },
+          {
+            "title": "Exempel 2 · Minsta gemensamma multipel",
+            "anchor": "exempel-2",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-2"
+            ]
+          },
+          {
+            "title": "Exempel 3 · Käpphästträning",
+            "anchor": "exempel-3",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-exempel-3"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-gemensamma-och-icke-gemensamma-faktorer-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Gemensamma och icke gemensamma faktorer",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 3 · Kontrollera mötet vid 2031",
+            "anchor": "prova-varvtider",
+            "slide": 7,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+        "blob": "a2aee74419d64a9237ecf72fd8788c5e777a4b27",
+        "locations": [
+          {
+            "title": "Kongruenta heltal och restklasser",
+            "anchor": "definition",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-definition"
+            ]
+          },
+          {
+            "title": "Fyra räknelagar",
+            "anchor": "raknelagar",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-raknelagar"
+            ]
+          },
+          {
+            "title": "Exempel 2 · Byt till enklare tal",
+            "anchor": "exempel-2",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-exempel-2"
+            ]
+          },
+          {
+            "title": "Exempel 3 · Förklara siffersumman",
+            "anchor": "exempel-3",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-exempel-3"
+            ]
+          },
+          {
+            "title": "Exempel 4 · Använd −1 som representant",
+            "anchor": "exempel-4",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-exempel-4"
+            ]
+          },
+          {
+            "title": "Exempel 5 · Visa att kongruens är transitiv",
+            "anchor": "exempel-5",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-exempel-5"
+            ]
+          },
+          {
+            "title": "Exempel 6 · Veckodagen efter 114 dagar",
+            "anchor": "exempel-6",
+            "slide": 9,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-exempel-6"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 11,
+            "cardIds": [
+              "ma5-diskret-kongruens-och-modulorakning-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Kongruens och moduloräkning",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 1 · Läs symbolerna",
+            "anchor": "exempel-1",
+            "slide": 4,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 7 · Klockan om 1 000 timmar",
+            "anchor": "exempel-7",
+            "slide": 10,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 12,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+        "blob": "0d90bbbb5d9327f87657a68b0f9d1c84193cd556",
+        "locations": [
+          {
+            "title": "Exempel 1 · Skriv 6 157 i utvecklad form",
+            "anchor": "exempel-1",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-exempel-1"
+            ]
+          },
+          {
+            "title": "Vilka siffror hör till basen?",
+            "anchor": "baser",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-baser"
+            ]
+          },
+          {
+            "title": "Exempel 3 · Byt till bas tio",
+            "anchor": "exempel-3",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-exempel-3"
+            ]
+          },
+          {
+            "title": "Exempel 4 a · Skriv 769 med bas åtta",
+            "anchor": "exempel-4a",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-exempel-4a"
+            ]
+          },
+          {
+            "title": "Exempel 4 b · Skriv 769 med bas sexton",
+            "anchor": "exempel-4b",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-exempel-4b"
+            ]
+          },
+          {
+            "title": "Eget arbete i NOKflex",
+            "anchor": "eget-arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-talsystem-med-olika-baser-eget-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Talsystem med olika baser",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 2 · Skriv tal från tre baser i utvecklad form",
+            "anchor": "exempel-2",
+            "slide": 4,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Kontrollera vad du kan",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/bevis/direkta/index.html",
+        "blob": "181ab7cd2c41566c96604783138f0ebfa1ef856e",
+        "locations": [
+          {
+            "title": "Vad gör ett bevis direkt?",
+            "anchor": "metod",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-metod"
+            ]
+          },
+          {
+            "title": "Jämna och udda heltal",
+            "anchor": "heltal",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-heltal"
+            ]
+          },
+          {
+            "title": "Exempel 1 – summan av ett jämnt och ett udda tal",
+            "anchor": "summan",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-summan"
+            ]
+          },
+          {
+            "title": "Exempel 2 – produkten av två udda heltal",
+            "anchor": "produkten",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-produkten"
+            ]
+          },
+          {
+            "title": "Från algebra till slutsats",
+            "anchor": "slutsats",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-slutsats"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-bevis-direkta-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Direkta bevis",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 8,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+        "blob": "c9fa30311ad7cc8d7b7f6c871343a292009f9c07",
+        "locations": [
+          {
+            "title": "Kontraposition",
+            "anchor": "kontraposition",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-kontraposition"
+            ]
+          },
+          {
+            "title": "Exempel 1 – produkten av två positiva tal",
+            "anchor": "faktorer",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-faktorer"
+            ]
+          },
+          {
+            "title": "Exempel 2 – när 3n+2 är udda",
+            "anchor": "udda",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-udda"
+            ]
+          },
+          {
+            "title": "Motsägelsebevis",
+            "anchor": "motsagelse",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-motsagelse"
+            ]
+          },
+          {
+            "title": "Exempel 3 – roten ur två är irrationell",
+            "anchor": "roten",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-roten"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-bevis-indirekta-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Indirekta bevis",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Fyra hörn",
+            "anchor": "fyra-horn",
+            "slide": 2,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/bevis/induktion/index.html",
+        "blob": "6b93c17a9e6635471aedad4546b0a8e76992be96",
+        "locations": [
+          {
+            "title": "Induktionsprincipen",
+            "anchor": "princip",
+            "slide": 2,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-princip"
+            ]
+          },
+          {
+            "title": "Exempel 1 – rekursion",
+            "anchor": "rekursion-1",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-rekursion-1"
+            ]
+          },
+          {
+            "title": "Samma summa på två sätt",
+            "anchor": "notation",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-notation"
+            ]
+          },
+          {
+            "title": "Exempel 2 – summa",
+            "anchor": "summa",
+            "slide": 5,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-summa"
+            ]
+          },
+          {
+            "title": "Exempel 3 – delbarhet",
+            "anchor": "delbarhet",
+            "slide": 6,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-delbarhet"
+            ]
+          },
+          {
+            "title": "Hitta vad du kan återanvända",
+            "anchor": "metodval",
+            "slide": 7,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-metodval"
+            ]
+          },
+          {
+            "title": "Eget arbete",
+            "anchor": "arbete",
+            "slide": 8,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-arbete"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Induktionsbevis",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Avslutning",
+            "anchor": "avslutning",
+            "slide": 9,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      },
+      {
+        "path": "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+        "blob": "a1cd656a05a6ea714fc2de60d3c12f6ab37d3f25",
+        "locations": [
+          {
+            "title": "Exempel 2 – rekursion med fördubbling minus ett",
+            "anchor": "rekursion-2",
+            "slide": 3,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-exempel-rekursion-2"
+            ]
+          },
+          {
+            "title": "Exempel 3 – rekursion med fördubbling plus ett",
+            "anchor": "rekursion-3",
+            "slide": 4,
+            "cardIds": [
+              "ma5-diskret-bevis-induktion-exempel-rekursion-3"
+            ]
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Fler exempel med lösningar",
+            "anchor": "start",
+            "slide": 1,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 1 – rekursion med addition",
+            "anchor": "rekursion-1",
+            "slide": 2,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 4 – summa",
+            "anchor": "summa",
+            "slide": 5,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          },
+          {
+            "title": "Exempel 5 – delbarhet",
+            "anchor": "delbarhet",
+            "slide": 6,
+            "reason": "Start/återkallning, bokanknutet exempel, elevaktivitet, dubblerad metod eller individuell avslutning; inget facit importerat."
+          }
+        ]
+      }
+    ],
+    "note": "13 previously uncovered addresses; source slides mapped, selected method summaries and MathML. No individual exit answers or bokuppgiftsfacit; no original film verification."
   }
 }
