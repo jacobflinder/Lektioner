@@ -42,11 +42,11 @@ const review=async()=>{
    await page.locator(selector).first().waitFor({state:"attached",timeout:5000});
    const extracted=await page.evaluate((layout)=>{
     const clean=s=>String(s||"").replace(/\s+/g," ").trim();
-    const assessment=/\b(?:prov(?:et|frågor?|uppgift(?:er)?|facit)?|veckokoll(?:et)?|terminskoll|parprov|andra chansen|tredje chansen|socrative|bedömnings(?:uppgift|stöd|matris)|diagnos|utcheckning|slutkontroll|kontrollera vad du kan|stäm av målen|målcheck|exit ticket|individuell kontroll|självtest|kunskapskoll|lärarstöd|lärarnotering|lärarversion|facit till (?:boken|provet)|nationella prov)\b/i;
+    const assessment=/\b(?:prov(?:et|frågor?|uppgift(?:er)?|facit)?|veckokoll(?:et)?|terminskoll|parprov|andra chansen|tredje chansen|socrative|bedömnings(?:uppgift|stöd|matris)|diagnos|utcheckning|slutkontroll|kontrollera vad du kan|stäm av (?:lektions)?målen|individuell avstämning|slutfråga|avslutande kontroll|målcheck|exit(?: ticket)?|individuell kontroll|självtest|kunskapskoll|lärarstöd|lärarnotering|lärarversion|facit till (?:boken|provet)|nationella prov)\b/i;
     const hiddenAssessmentId=/^(?:exit|utcheckning|avslutning|mal|mål|socrative|quiz|test|kontroll|slutkontroll)(?:$|[-_])/i;
     const teacherSelector=".teacher-note,.teacher-notes,.teacher-only,.teacher-panel,.teacher,.lararnotering,.lararstod,[data-teacher-only],[data-teacher-note],#teacher-notes,.source-note,.quiz,.feedback-box,.socrative,.self-test,.sjalvtest,[data-quiz],[data-socrative],[data-assessment],.assessment,.test-questions,script,style,template,iframe,object,embed,form,input,button,select,textarea,nav,a[href*='lararstod'],a[href*='socrative'],[contenteditable]";
-    const mathTags=new Set("math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup munder mover munderover mspace mfenced mtable mtr mtd mpadded mphantom menclose mstyle semantics".split(" "));
-    const safeMath=(node)=>{function rec(n){if(n.nodeType===3)return n.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");if(n.nodeType!==1||!mathTags.has(n.localName))return "";const attrs=["display","mathvariant","stretchy","width","height","depth","open","close","separators","accent","accentunder","displaystyle","scriptlevel","notation"].filter(a=>n.hasAttribute(a)).map(a=>" "+a+'="'+n.getAttribute(a).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"').join("");return "<"+n.localName+attrs+">"+Array.from(n.childNodes).map(rec).join("")+"</"+n.localName+">"}return rec(node)};
+    const mathTags=new Set("math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup munder mover munderover mspace mfenced mtable mtr mtd mpadded mphantom menclose mstyle semantics annotation mmultiscripts mprescripts none".split(" "));
+    const safeMath=(node)=>{function rec(n){if(n.nodeType===3)return n.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");if(n.nodeType!==1)return "";if(!mathTags.has(n.localName))throw Error("unsupported math element: "+n.localName);const attrs=["display","mathvariant","stretchy","width","height","depth","open","close","separators","accent","accentunder","displaystyle","scriptlevel","notation","linethickness","fence","separator","form","lspace","rspace","minsize","maxsize","largeop","movablelimits","encoding","rowalign","columnalign","rowspan","columnspan","columnspacing","rowspacing","bevelled"].filter(a=>n.hasAttribute(a)).map(a=>" "+a+'="'+n.getAttribute(a).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"').join("");return "<"+n.localName+attrs+">"+Array.from(n.childNodes).map(rec).join("")+"</"+n.localName+">"}return rec(node)};
     const slides=layout==="unit-circle"?Array.from(document.querySelectorAll("#foundation-panel .u-step,#study-panel .study-block")):layout==="harmonics"?Array.from(document.querySelectorAll("body > main,body > details")):Array.from(document.querySelectorAll("section.slide,main .slide,#slides .slide")).filter(s=>!s.parentElement.closest(".slide"));
     return slides.map((slide,i)=>{
      const title=clean(slide.getAttribute("data-title")||slide.querySelector("h1,h2,h3,.page-title,summary")?.textContent||slide.getAttribute("aria-label")||"Bild "+(i+1));
@@ -56,6 +56,10 @@ const review=async()=>{
      const key=title+" "+(id||"")+" "+clean(slide.querySelector(".eyebrow,.page-head .eyebrow")?.textContent);
      // No teacher attributes or raw JSON/script data ever exported.
      if(assessment.test(key)||hiddenAssessmentId.test(id||""))return {number:i+1,id,title,status:"excluded-assessment-or-activity"};
+     const originalText=clean(slide.textContent);
+     // A numbered exercise in a worked-example label or an explicitly reproduced
+     // exercise/table may be textbook-derived. Keep its locator only until reviewed.
+     if(/(?:genomarbetat exempel|räkneexempel)\s*[·:–-]\s*uppgift\s+\d{2,5}|\b(?:ta fram|lös|räkna)\s+uppgift\s+\d{2,5}|\btal i uppgift\s+\d{2,5}/i.test(key+" "+originalText))return {number:i+1,id,title,status:"excluded-textbook-exercise"};
      const clone=slide.cloneNode(true);
      clone.querySelectorAll(teacherSelector).forEach(n=>n.remove());
      if(layout==="unit-circle")clone.querySelectorAll("#u-radian-challenge,#u-final,.u-options,.u-feedback,.feedback,.hint-panel").forEach(n=>n.remove());
@@ -67,11 +71,29 @@ const review=async()=>{
      }
      // If any assessment wording remains, quarantine whole slide rather than risk copying mixed material.
      if(assessment.test(clean(clone.textContent)))return {number:i+1,id,title,status:"excluded-mixed-content"};
-     const blocks=[],figures=[];
+     const blocks=[],figures=[],mathIssues=[];
      function visit(n){
       if(n.nodeType===3){const t=clean(n.textContent);if(t)blocks.push({type:"text",text:t});return;}
       if(n.nodeType!==1)return;
-      if(n.localName==="math"){const value=safeMath(n);if(value)blocks.push({type:"mathml",value});return;}
+      if(n.localName==="math"){
+       try{
+        const arity={mfrac:2,msup:2,msub:2,msubsup:3,mroot:2,mover:2,munder:2,munderover:3};
+        for(const m of n.querySelectorAll("*")){
+         if(arity[m.localName]!==undefined&&m.children.length!==arity[m.localName])throw Error("invalid "+m.localName);
+         if(m.localName==="mmultiscripts"){const children=Array.from(m.children),i=children.findIndex(x=>x.localName==="mprescripts");if(!children.length||(i<0?(children.length-1)%2:(i-1)%2||(children.length-i-1)%2))throw Error("invalid mmultiscripts");}
+        }
+        if(!clean(n.textContent))throw Error("empty math");
+        const value=safeMath(n);
+        const parsed=new DOMParser().parseFromString(value,"application/xml");
+        if(parsed.querySelector("parsererror")||parsed.documentElement.textContent!==n.textContent)throw Error("math content changed in sanitation");
+        // Preserve the difference between a fraction and a binomial coefficient.
+        const originalFractions=Array.from(n.querySelectorAll("mfrac")).map(x=>x.getAttribute("linethickness"));
+        const copiedFractions=Array.from(parsed.querySelectorAll("mfrac")).map(x=>x.getAttribute("linethickness"));
+        if(JSON.stringify(originalFractions)!==JSON.stringify(copiedFractions))throw Error("fraction semantics changed");
+        blocks.push({type:"mathml",value});
+       }catch(e){mathIssues.push(String(e.message));}
+       return;
+      }
       if(["svg","img","video","canvas"].includes(n.localName)){
        const label=clean(n.getAttribute("aria-label")||n.getAttribute("alt")||n.querySelector("title")?.textContent||"");
        figures.push({type:n.localName,label,source:clean(n.getAttribute("src")||"")||null});return;
@@ -83,6 +105,7 @@ const review=async()=>{
       for(const child of n.childNodes)visit(child);
      }
      visit(clone);
+     if(mathIssues.length)return {number:i+1,id,title,status:"quarantined-math",issues:[...new Set(mathIssues)]};
      const size=blocks.reduce((a,b)=>a+(b.text||b.value||"").length,0);
      if(!size)return {number:i+1,id,title,status:"empty"};
      return {number:i+1,id,title,status:"candidate",blocks,figures};
@@ -92,18 +115,19 @@ const review=async()=>{
    const fingerprints=[...sources].sort().map(p=>({path:p,sha256:hash(fs.readFileSync(p))}));
    const status=candidates.length?(errors.length||missing.size?"partial-render":"candidate"):"no-candidate";
    records.push({course,lesson:lesson.path,url:lesson.url,title:lesson.title,status,sourceFingerprints:fingerprints,slides:extracted});
-   summary.push({path:lesson.path,status,slides:extracted.length,candidates:candidates.length,excluded:extracted.length-candidates.length,math:candidates.reduce((n,s)=>n+s.blocks.filter(b=>b.type==="mathml"||b.type==="source-formula").length,0),figures:candidates.reduce((n,s)=>n+s.figures.length,0),pageErrors:errors.length,missingResources:missing.size});
+   summary.push({path:lesson.path,status,slides:extracted.length,candidates:candidates.length,excluded:extracted.length-candidates.length,math:candidates.reduce((n,s)=>n+s.blocks.filter(b=>b.type==="mathml"||b.type==="source-formula").length,0),figures:candidates.reduce((n,s)=>n+s.figures.length,0),pageErrors:errors.length,missingResources:missing.size,quarantinedMath:extracted.filter(s=>s.status==="quarantined-math").length,excludedTextbook:extracted.filter(s=>s.status==="excluded-textbook-exercise").length,excludedAssessment:extracted.filter(s=>s.status.startsWith("excluded-assessment")||s.status==="excluded-mixed-content"||s.status==="excluded-practice-transfer").length});
   }catch(e){summary.push({path:lesson.path,status:"render-failed",slides:0,candidates:0,excluded:0,math:0,figures:0,pageErrors:errors.length,missingResources:missing.size,reason:String(e.message).split("\n")[0].slice(0,200)});}
   finally{await page.close();}
  }
  }finally{await browser.close();server.close();}
- const counts={lessons:summary.length,withCandidate:summary.filter(r=>r.candidates>0).length,slides:summary.reduce((n,r)=>n+r.slides,0),candidateSlides:summary.reduce((n,r)=>n+r.candidates,0),excludedSlides:summary.reduce((n,r)=>n+r.excluded,0),math:summary.reduce((n,r)=>n+r.math,0),figures:summary.reduce((n,r)=>n+r.figures,0),partialOrFailed:summary.filter(r=>r.status!=="candidate").length};
+ const counts={lessons:summary.length,withCandidate:summary.filter(r=>r.candidates>0).length,slides:summary.reduce((n,r)=>n+r.slides,0),candidateSlides:summary.reduce((n,r)=>n+r.candidates,0),excludedSlides:summary.reduce((n,r)=>n+r.excluded,0),math:summary.reduce((n,r)=>n+r.math,0),figures:summary.reduce((n,r)=>n+r.figures,0),partialOrFailed:summary.filter(r=>r.status!=="candidate").length,quarantinedMath:summary.reduce((n,r)=>n+(r.quarantinedMath||0),0),excludedTextbook:summary.reduce((n,r)=>n+(r.excludedTextbook||0),0),excludedAssessment:summary.reduce((n,r)=>n+(r.excludedAssessment||0),0)};
  assert.equal(summary.length,lessonPaths.length);
  const out="jafla-corpus-review";fs.mkdirSync(out,{recursive:true});
  // Review artifact ONLY, not published Pages material or an approved AI corpus.
  fs.writeFileSync(out+"/summary.json",JSON.stringify({course,counts,lessons:summary},null,2));
  fs.writeFileSync(out+"/candidates.json",JSON.stringify({schema:1,course,sourceRevision:process.env.GITHUB_SHA||null,review:"unreviewed; never send to model; subject, rights and confidentiality checks pending",records},null,2));
  console.log("JAFLA_CORPUS_SUMMARY "+JSON.stringify({course,...counts}));
+ console.log("JAFLA_MATH_REVIEW "+JSON.stringify(records.flatMap(r=>r.slides.filter(s=>s.status==="quarantined-math").map(s=>({path:r.lesson,slide:s.number,title:s.title,issues:s.issues})))));
  console.log("JAFLA_GAPS "+JSON.stringify(summary.filter(r=>r.status!=="candidate").map(r=>[r.path,r.status,r.candidates,r.reason||""])));
  assert.equal(counts.withCandidate,counts.lessons,"At least one registered lesson has no extracted candidate");
  assert.equal(counts.partialOrFailed,0,"Incomplete lesson rendering requires review");
