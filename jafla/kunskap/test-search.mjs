@@ -25,3 +25,15 @@ console.log("PASS unit-circle and harmonics source cards");
 
 for(const [q,id] of [["densitet som grafens lutning","fy1-density-slope"],["största minsta densitet fotboll","fy1-precision-football"],["konsten att lösa fysikuppgifter","fy1-solve-method"],["SI-systemets sju grundenheter","fy1-si-base"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
 assert.equal(k.fy1Chapter2Backfill.lessons.length,4);console.log("PASS Fy1 chapter 2 source-linked method cards");
+
+for(const [q,id] of [["sträcka och förflyttning","fy1-motion-displacement"],["sekant tangent s-t-graf","fy1-motion-tangent"],["vagnlaborationen mätintervall","fy1-motion-cart-precision"],["härledning sambandet 2as","fy1-motion-no-time-proof"],["area a-t-graf hastighetsändring","fy1-motion-at-area"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+assert.equal(k.fy1Chapter3Backfill.lessons.length,6);
+for(const l of k.fy1Chapter3Backfill.lessons)for(const m of l.locations){assert.ok(m.cardIds.length);for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol, a+" != "+b);
+near(Math.hypot(3,4),5);near((1.4-.4)/2,.5);near((.6-1.4)/4,-.2);near((15-3)/4,3);
+near((340/3.6)**2/(2*1000),4.459876543209877);near(-9.82*2,-19.64);near(-9.82*2**2/2,-19.64);
+near((3+15)/2*4,36);near(3*4+(15-3)*4/2,36);near(3*4+3*4**2/2,36);near((15**2-3**2)/(2*3),36);
+near(5*2-4*3/2,4);near(3*2+3*2**2/2,12);
+console.log("PASS Fy1 chapter 3 source maps, retrieval and independent numeric examples");
