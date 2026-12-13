@@ -8291,7 +8291,12 @@
       "url": "fy2/kapitel-3/spolar-och-solenoider/",
       "body": "Platt cirkulär luftspole: B≈μ₀NI/(2r) i centrum. Lång luftsolenoid: B≈μ₀NI/L långt från ändarna. N antal varv, I ström, r radie, L spolens längd. Välj formel efter geometrin. B proportionell mot I och N, omvänt mot respektive längd. Solenoidexemplet N=300, I=0,80 A, L=0,30 m: B≈4π·10⁻⁷·300·0,80/0,30 T≈1,01·10⁻³ T. Platt spole i centrum N=5, I=0,80 A, r=4,0 cm=0,040 m: B≈4π·10⁻⁷·5·0,80/(2·0,040) T≈6,28·10⁻⁵ T≈63 μT. Markera r respektive L och välj formel före insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mtext> T·m/A</mtext><mo>·</mo><mn>5</mn><mo>·</mo><mn>0,80</mn><mtext> A</mtext></mrow><mrow><mn>2</mn><mo>·</mo><mn>0,040</mn><mtext> m</mtext></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mn>6,3</mn><mo>·</mo><msup><mn>10</mn><mn>−5</mn></msup><mtext> T</mtext><mo>≈</mo><mn>63</mn><mtext> μT</mtext></math>"
+      ]
     },
     {
       "id": "fy2-coil-book",
@@ -8346,7 +8351,13 @@
       "url": "fy2/kapitel-3/laddade-partiklar/",
       "body": "F=|q|vB sin θ, θ mellan v och B; för vinkelrät rörelse F=|q|vB. Parallell eller antiparallell rörelse ger noll kraft. Positivt laddningsbelopp i storleksformeln, tecken används för riktningen. Genomarbetat protonexempel v=3,0·10⁵ m/s åt höger och B=0,20 T in i bilden: F=(1,60·10⁻¹⁹ C)(3,0·10⁵ m/s)(0,20 T)=9,6·10⁻¹⁵ N uppåt. q betecknar positiv laddningsstorlek i källans storleksformel. Inget talfacit till efterföljande självständigt elektronexempel.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mi mathvariant='normal'>sin</mi><mi>θ</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mo>(</mo><mn>1,60</mn><mo>·</mo><msup><mn>10</mn><mn>−19</mn></msup><mspace width=\"0.25em\"/><mtext>C</mtext><mo>)</mo><mo>(</mo><mn>3,0</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext><mo>)</mo><mo>(</mo><mn>0,20</mn><mspace width=\"0.25em\"/><mtext>T</mtext><mo>)</mo></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mi>F</mi><mo>≈</mo><mn>9,6</mn><mo>·</mo><msup><mn>10</mn><mn>−15</mn></msup><mspace width=\"0.25em\"/><mtext>N</mtext></math>"
+      ]
     },
     {
       "id": "fy2-radius",
@@ -8365,7 +8376,17 @@
       "url": "fy2/kapitel-3/laddade-partiklar/",
       "body": "Vinkelrätt v mot homogent B, endast magnetkraft, icke-relativistiskt. F_c=mv²/r=|q|vB. Dividera med v>0: mv/r=|q|B. Lös r=mv/(|q|B). Frivilligt: ω=v/r=|q|B/m; T=2π/ω=2πm/(|q|B). P=F⃗·v⃗=0, så magnetkraften ändrar riktning men inte fart. Likställ F_c=mv²/r och F=|q|vB eftersom magnetkraften är hela resultanten. Stryk v endast vid v>0. Frivillig periodkoppling T=2πr/v=2πm/(|q|B).",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>F</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mi>r</mi></mfrac><mo>=</mo><mi>q</mi><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>ω</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>ω</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>B</mi></mrow><mi>m</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>ω</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-wireforce",
@@ -8383,7 +8404,14 @@
       "url": "fy2/kapitel-3/laddade-partiklar/",
       "body": "F=BIL sin θ, L är raka ledarlängden inom homogent fält. Vid 90° F=BIL; vid 0°/180° F=0. Tumme I, pekfinger B, långfinger F. Om båda I och B vänds är kraften oförändrad. Källans exempel 0,25 T·3,0 A·0,080 m=0,060 N. Gemensamt exempel: L=8,0 cm=0,080 m, F=BIL=0,25·3,0·0,080 N=0,060 N. I åt höger och B in ger F uppåt. Rita endast ledarlängden inom fältet. Rörliga laddningsbärare ger tillsammans ledarens kraft. Vid foliedemon beror riktningen på verklig uppställning. Inget talfacit till självständigt följdexempel.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi><mi mathvariant='normal'>sin</mi><mi>θ</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>L</mi><mo>=</mo><mn>8,0</mn><mspace width=\"0.25em\"/><mtext>cm</mtext><mo>=</mo><mn>0,080</mn><mspace width=\"0.25em\"/><mtext>m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mn>0,25</mn><mo>·</mo><mn>3,0</mn><mo>·</mo><mn>0,080</mn><mspace width=\"0.25em\"/><mtext>N</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>=</mo><mn>0,060</mn><mspace width=\"0.25em\"/><mtext>N</mtext></math>"
+      ]
     },
     {
       "id": "fy2-particle-book",
@@ -8437,7 +8465,11 @@
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "B_h=B cos i, B_v=B sin i med tecken enligt valt koordinatsystem. B=42 μT, i=73° är källans övningsvärden, inte lokal mätning. B_h≈12,3 μT. Rita rätvinklig komponenttriangel med B som hypotenusa och i från horisontalplanet. Vid fast B och ökande i från 0° till 90° minskar B_h och ökar nedåtriktad B_v. Exemplet B_h=42·cos 73° μT≈12,3 μT; behåll oavrundat värde.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant='normal'>cos</mi><mi>i</mi></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><msub><mi>B</mi><mtext>v</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant='normal'>sin</mi><mi>i</mi></math>"
+      ]
     },
     {
       "id": "fy2-compass",
@@ -8454,7 +8486,20 @@
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "Vertikal cirkulär spole i nord–syd-planet; spolfält horisontellt och vinkelrätt mot B_h. Först B_h=B cos i; sedan r=d/2 och B_sp=μ₀NI/(2r); slutligen α=arctan(B_sp/B_h). Källans N=3, I=1,5 A, d=12 cm ger B_sp≈47,1 μT och med B_h≈12,3 μT α≈75,4°. Vänd strömmen: nålen vrids åt andra sidan. Full kedja: r=0,12/2 m=0,060 m; B_sp=(4π·10⁻⁷·3·1,5)/(2·0,060) T≈47,1 μT. α=arctan(47,1/12,3)≈75,4°. B_sp>B_h ger α>45°. Rita horisontella triangeln med B_sp motstående och B_h närliggande; nålen följer resultanten.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>B</mi><mtext>sp</mtext></msub></mrow><mrow><msub><mi>B</mi><mi>h</mi></msub></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>sp</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant=\"normal\">cos</mi><mi>i</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mn>42</mn><mspace width=\"0.25em\"/><mtext>μT</mtext><mo>·</mo><mi mathvariant=\"normal\">cos</mi><mo>(</mo><mn>73</mn><mo>°</mo><mo>)</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>h</mtext></msub><mo>≈</mo><mn>12,3</mn><mspace width=\"0.25em\"/><mtext>μT</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>r</mi><mo>=</mo><mfrac><mrow><mn>0,12</mn><mspace width=\"0.25em\"/><mtext>m</mtext></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0,060</mn><mspace width=\"0.25em\"/><mtext>m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>sp</mtext></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mo>·</mo><mn>3</mn><mo>·</mo><mn>1,5</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>0,060</mn></mrow></mfrac><mspace width=\"0.25em\"/><mtext>T</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>sp</mtext></msub><mo>≈</mo><mn>47,1</mn><mspace width=\"0.25em\"/><mtext>μT</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>α</mi><mo>=</mo><mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><msub><mi>B</mi><mtext>sp</mtext></msub><msub><mi>B</mi><mtext>h</mtext></msub></mfrac><mo>)</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>α</mi><mo>≈</mo><mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><mn>47,1</mn><mn>12,3</mn></mfrac><mo>)</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>α</mi><mo>≈</mo><mn>75,4</mn><mo>°</mo></math>"
+      ]
     },
     {
       "id": "fy2-earth-inverse",
@@ -8473,7 +8518,13 @@
       "url": "fy2/kapitel-3/jordens-magnetfalt/",
       "body": "För vinkelräta horisontella fält: B_h=B_sp/tan α, därefter B=B_h/cos i. Kontrollera att B≥B_h. Skilj α ovanifrån från i i vertikalplanet. Multiplicera tan α=B_sp/B_h med B_h och dividera med tan α. Därefter lös B_h=B cos i för B. Kontrollera de två olika trianglarna. Inget talfacit till självständigt mätningsexempel.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi mathvariant=\"normal\">tan</mi><mi>α</mi><mo>=</mo><mfrac><msub><mi>B</mi><mtext>sp</mtext></msub><msub><mi>B</mi><mtext>h</mtext></msub></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mfrac><msub><mi>B</mi><mtext>sp</mtext></msub><mrow><mi mathvariant=\"normal\">tan</mi><mi>α</mi></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>B</mi><mtext>h</mtext></msub><mo>=</mo><mi>B</mi><mi mathvariant=\"normal\">cos</mi><mi>i</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>=</mo><mfrac><msub><mi>B</mi><mtext>h</mtext></msub><mrow><mi mathvariant=\"normal\">cos</mi><mi>i</mi></mrow></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-earth-book",
@@ -8509,7 +8560,21 @@
       "url": "fy2/kapitel-3/induktion/",
       "body": "Stav, v och B parvis vinkelräta. Magnetkraft på elektron separerar laddningar tills elektrisk kraft balanserar. |q|vB=|q|U/L ⇒ vB=U/L ⇒ U=BLv (belopp). Stav åt höger och B inåt: övre änden positiv. Vänd v: polaritet vänds. Spänning kan finnas utan sluten krets. Genomarbetad stav: L=20 cm=0,20 m; U=0,40·0,20·3,0 T·m²/s=0,24 V. T·m²/s=Wb/s=V. Elektroner nedåt, övre änden positiv. Vid stopp visas ny jämvikt. Andra härledningen i källan: ΔΦ=BΔA, ΔA=LvΔt, U=|ΔΦ|/Δt=BLvΔt/Δt=BLv för ett varv; polaritet enligt orientering och Lenz. Huvudlektionens elektronhandregel används.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>F</mi><mtext>m</mtext></msub><mo>=</mo><mo>|</mo><mi>q</mi><mo>|</mo><mi>v</mi><mi>B</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>F</mi><mtext>e</mtext></msub><mo>=</mo><mo>|</mo><mi>q</mi><mo>|</mo><mi>E</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi></mrow><mi>L</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mo>|</mo><mi>q</mi><mo>|</mo><mi>v</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi></mrow><mi>L</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>v</mi><mi>B</mi><mo>=</mo><mfrac><mi>U</mi><mi>L</mi></mfrac><mo>⇒</mo><mi>U</mi><mo>=</mo><mi>B</mi><mi>L</mi><mi>v</mi></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mi>L</mi><mo>=</mo><mn>20</mn><mspace width=\"0.25em\"/><mtext>cm</mtext><mo>=</mo><mn>0,20</mn><mspace width=\"0.25em\"/><mtext>m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>U</mi><mo>=</mo><mi>B</mi><mi>L</mi><mi>v</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>U</mi><mo>=</mo><mo>(</mo><mn>0,40</mn><mo>·</mo><mn>0,20</mn><mo>·</mo><mn>3,0</mn><mo>)</mo><mspace width=\"0.25em\"/><mfrac><mrow><mtext>T</mtext><mo>·</mo><msup><mi>m</mi><mn>2</mn></msup></mrow><mi>s</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>U</mi><mo>=</mo><mn>0,24</mn><mspace width=\"0.25em\"/><mtext>V</mtext></math>",
+        "<math display=\"block\"><mrow><mi>Δ</mi><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>Δ</mi><mi>A</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>Δ</mi><mi>A</mi><mo>=</mo><mi>L</mi><mi>v</mi><mi>Δ</mi><mi>t</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mi>Δ</mi><mi>Φ</mi><mo>|</mo></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>B</mi><mi>L</mi><mi>v</mi><mi>Δ</mi><mi>t</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>U</mi><mo>=</mo><mi>B</mi><mi>L</mi><mi>v</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-faraday",
@@ -8528,7 +8593,16 @@
       "url": "fy2/kapitel-3/induktion/",
       "body": "Φ=BA cos θ relativt vald normal. U_med=−NΔΦ/Δt, momentant u=−N dΦ/dt. Flödets ändringstakt avgör spänningen, inte dess storlek. Konstant flöde ger noll. Omvandla mWb till Wb. Tecken relativt vald positiv omloppsriktning. Genomarbetat exempel: ΔΦ=(45−12)·10⁻³ Wb=0,033 Wb; U_med=−300·0,033/1,7 V≈−5,8 V. Belopp 5,8 V, tecken relativt vald omloppsriktning. Φ kan ändras via B, A eller normalens vinkel. I PhET jämför magnet stilla, långsam/snabb rörelse längs samma väg och omvänd rörelse. Skarpa fältkanter är idealiserade.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi><mi>cos</mi><mi>θ</mi></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><msub><mi>U</mi><mtext>medel</mtext></msub><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mo>Δ</mo><mi>Φ</mi></mrow><mrow><mo>Δ</mo><mi>t</mi></mrow></mfrac></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mi>U</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mo>Δ</mo><mi>Φ</mi><mo>=</mo><mo>(</mo><mn>45</mn><mo>−</mo><mn>12</mn><mo>)</mo><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mspace width=\"0.25em\"/><mtext>Wb</mtext></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mo>=</mo><mn>0,033</mn><mspace width=\"0.25em\"/><mtext>Wb</mtext></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><msub><mi>U</mi><mtext>medel</mtext></msub><mo>=</mo><mo>−</mo><mn>300</mn><mo>·</mo><mfrac><mrow><mn>0,033</mn><mspace width=\"0.25em\"/><mtext>Wb</mtext></mrow><mrow><mn>1,7</mn><mspace width=\"0.25em\"/><mtext>s</mtext></mrow></mfrac></math>",
+        "<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'><mo>≈</mo><mo>−</mo><mn>5,8</mn><mspace width=\"0.25em\"/><mtext>V</mtext></math>"
+      ]
     },
     {
       "id": "fy2-lenz",
@@ -34422,7 +34496,16 @@
           "fy2-generator": 3,
           "fy2-ac": 9,
           "fy2-rms": 16,
-          "fy2-acbook": 1
+          "fy2-acbook": 1,
+          "fy2-coil-model": 3,
+          "fy2-lorentz-size": 5,
+          "fy2-radius": 8,
+          "fy2-wireforce": 6,
+          "fy2-earth-component": 2,
+          "fy2-compass": 12,
+          "fy2-earth-inverse": 4,
+          "fy2-motional": 12,
+          "fy2-faraday": 8
         }
       }
     }
