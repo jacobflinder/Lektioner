@@ -3,6 +3,8 @@
 // course approvals. Never run this against a cloud forwarding runtime.
 import {readFileSync} from "node:fs";
 import {openUsage} from "./usage-store.mjs";
+import {createLocalQueue} from "./local-queue.mjs";
+import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
@@ -44,31 +46,39 @@ const gate=createPilotGate({revision:"a".repeat(40),knowledge:cards,verifiedIds:
 const auth={teacher:true,syntheticOnly:true};
 const started=performance.now(),results=new Array(questions);
 const usage=process.env.JAFLA_SYNTHETIC_USAGE_DB?openUsage(process.env.JAFLA_SYNTHETIC_USAGE_DB):null;
-let tickets=[];
-let next=0,stop=false;
-async function worker(){
- while(!stop){
-  const i=next++;
-  if(i>=questions)return;
-  const c=makeCase(i),t=performance.now();
-  const finishUsage=tickets[i];
-  let metrics=null;
-  const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await provider(input,meta);metrics=r.metrics;return r},timeoutMs:125000});
-  const response=await run({course:c.course,question:c.question},auth);
-  results[i]={id:c.id,course:c.course,question:c.question,expectedForTeacher:c.expected,queueMs:Math.round(t-started),latencyMs:Math.round(performance.now()-t),completedAtMs:Math.round(performance.now()-started),metrics,response};
-  finishUsage?.({accepted:response.ok,latencyMs:results[i].latencyMs,queueMs:results[i].queueMs});
-  // Unknown local compute after timeout is not assumed to be cancelled.
-  if(!response.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(response.reason))stop=true;
- }
+const withPanel=process.env.JAFLA_BENCHMARK_PANEL==="1";
+const startPaused=process.env.JAFLA_BENCHMARK_START_PAUSED==="1";
+const panelPort=Number(process.env.JAFLA_BENCHMARK_PANEL_PORT??8788);
+if((withPanel&&!usage)||(startPaused&&!withPanel)||!Number.isInteger(panelPort)||panelPort<0||panelPort>65535){usage?.close();throw Error("Invalid optional benchmark panel configuration")}
+const queue=createLocalQueue({maxParallel:concurrency,maxPending:30,initialMode:startPaused?"pause":"max"});
+let tickets=[],panel;
+async function worker(i,{queueMs}){
+ const c=makeCase(i),t=performance.now();
+ const finishUsage=tickets[i];
+ let metrics=null;
+ const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await provider(input,meta);metrics=r.metrics;return r},timeoutMs:125000});
+ const response=await run({course:c.course,question:c.question},auth);
+ results[i]={id:c.id,course:c.course,question:c.question,expectedForTeacher:c.expected,queueMs,latencyMs:Math.round(performance.now()-t),completedAtMs:Math.round(performance.now()-started),metrics,response};
+ finishUsage?.({accepted:response.ok,latencyMs:results[i].latencyMs,queueMs});
+ // Unknown local compute after timeout is not assumed to be cancelled.
+ return {ok:response.ok,uncertain:!response.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(response.reason)};
 }
 try{
  if(usage)tickets=Array.from({length:questions},(_,i)=>usage.begin({course:makeCase(i).course,image:false,syntheticOnly:true}));
- const workers=await Promise.allSettled(Array.from({length:concurrency},async()=>{try{await worker()}catch(e){stop=true;throw e}}));
- if(workers.some(x=>x.status==="rejected"))throw Error("Local benchmark worker failed; inspect synthetic usage database");
-}finally{usage?.close()}
+ if(withPanel){
+  panel=createUsagePanel({store:usage,password:process.env.JAFLA_PANEL_PASSWORD,runtime:{snapshot:()=>runtimeSnapshot(queue,model),setMode:mode=>queue.setMode(mode)}});
+  await new Promise((resolve,reject)=>{panel.once("error",reject);panel.listen(panelPort,"127.0.0.1",resolve)});
+  console.error("JAFLA_LIVE_PANEL http://127.0.0.1:"+panel.address().port+"/");
+ }
+ const completedQueue=await Promise.all(Array.from({length:questions},(_,i)=>queue.submit(meta=>worker(i,meta))));
+ if(completedQueue.some(x=>x.reason==="worker-failed"))throw Error("Local benchmark worker failed; inspect synthetic usage database");
+}finally{
+ if(panel?.listening){panel.closeAllConnections();await new Promise(r=>panel.close(r))}
+ usage?.close();
+}
 const elapsedMs=Math.round(performance.now()-started),completed=results.filter(Boolean);
 const latencies=completed.map(x=>x.latencyMs).sort((a,b)=>a-b);
 const percentile=p=>latencies.length?latencies[Math.min(latencies.length-1,Math.ceil(latencies.length*p)-1)]:null;
 const tokens=completed.reduce((sum,x)=>sum+(x.metrics?.completionTokens||0),0);
-console.log(JSON.stringify({kind:"local-synthetic-benchmark",model,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
+console.log(JSON.stringify({kind:"local-synthetic-benchmark",model,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),queue:queue.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
 if(completed.length!==questions||completed.some(x=>!x.response.ok))process.exitCode=1;
