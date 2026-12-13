@@ -311,6 +311,28 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: fem kort fördjupade med Pythagoras i alla kvadranter, teckenval, sammanhängande VL=HL-led och V.S.V., villkor för division/förkortning samt källans uttryckliga båda-led-fall och frivilliga algebraexempel. Bild 4, 6, 10 och 11 kartlagda. Ingen konkurrerande standardmetod införd; bild 7:s självständiga facit utelämnat.
 - Rättelse: `3679513a651543f8f62c1c2ff8211a84fe5d77b7`; regression `4120d392c58976433529595935733225106eb467`. Originalfilm/PDF och rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-MA4-001-007 – Additionsformler: härledningar, kordans beteckningar och exakta led
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/additions-och-subtraktionsformler/index.html` (blob `ddbd7d7083797cc0ca579461e627ec3220960666`), bild 1–7, 10.
+- Belägg och åtgärd: fem kort fördjupade med alla fyra formler, skillnaden mellan vinkelsumma och summa av funktionsvärden, härledningarna i källans ordning, fullständiga teckenled och exakta insättningar. P och Q i äldre kort hade omvända namn relativt figuren; korrigerat utan metodbyte. Bild 2, 4 och 6 kartlagda. Självständigt försök, Socrative och individuell kontroll ej importerade.
+- Rättelse: `98b33ec37e7551abbc691257b2bf7b3ed7c59ccb`, punktbeteckningar `7e67e036e22b9ac906cbb9f8bc9ad912a6824375`, regression `a78e5dfdf26f25c4f2cb7ae31640ac1b0138e598`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-008 – Dubbla vinkeln: härledning, formval och kvadranter
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html` (blob `30126764a8b7fc85b3601d09a9033c2ee5d8e7d0`), bild 1–8, undervisningsrepetition i bild 10, bild 11.
+- Belägg och åtgärd: fem kort fördjupade med de tre cosinusformerna och härledningarna, fullständigt exempel för sinus, cosinus och tangens, kvadrantjämförelse, båda möjliga rötter och källans öppna identitetsrepetition. Bild 2, 4 och 6 kartlagda. Socrative-frågor och självständiga facit ej importerade.
+- Rättelse: `98b33ec37e7551abbc691257b2bf7b3ed7c59ccb`; regression `a78e5dfdf26f25c4f2cb7ae31640ac1b0138e598`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-009 – Ekvationer och formler: samtliga lösningsfamiljer och substitutionskontroll
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/ekvationer-och-formler/index.html` (blob `bb3244944ca370067cabc4224962505444160b15`), bild 1–7, 9.
+- Belägg och åtgärd: fem kort fördjupade med divisionens nollfall, nollproduktens båda faktorer, fullständigt igenkänningsexempel för cosinus av dubbla vinkeln, pq-formelns mellanled samt kontroll mot sinus värdemängd. Bild 3 och 4 kartlagda. Självständigt försök och individuell kontroll ej importerade.
+- Rättelse: `98b33ec37e7551abbc691257b2bf7b3ed7c59ccb`; regression `a78e5dfdf26f25c4f2cb7ae31640ac1b0138e598`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
