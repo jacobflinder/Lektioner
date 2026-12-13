@@ -21153,7 +21153,7 @@
       "location": "Bestäm resten och pröva faktorer",
       "anchor": "f-rest",
       "url": "ma4/kapitel-4/faktorsatsen/#f-rest",
-      "body": "Bestäm insättningsvärdet från x−a. För P(x)=x⁴−2x³+3x²−4 vid division med x−1: P(1)=1−2+3−4=−2. En kandidat är faktor precis när restvärdet är 0.",
+      "body": "Bestäm insättningsvärdet från x−a. För P(x)=x⁴−2x³+3x²−4 vid division med x−1: P(1)=1−2+3−4=−2. En kandidat är faktor precis när restvärdet är 0. Jämför sedan källans två genomgångsfall för f(x)=x³−2x²−5x+6. Division med x−1: x−1=0 ⇒ a=1; f(1)=1³−2·1²−5·1+6=0. Rest 0, så x−1 är en faktor. Division med x−2: x−2=0 ⇒ a=2; f(2)=2³−2·2²−5·2+6=8−8−10+6=−4. Rest −4, så x−2 är inte en faktor. Sätt alltid divisorn lika med noll för att hitta rätt insättningsvärde; ett plus i divisorn kan ge ett negativt insättningsvärde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36947,7 +36947,8 @@
             "slide": 3,
             "cardIds": [
               "ma4-komplex-faktorsatsen-3"
-            ]
+            ],
+            "note": "Första exemplet samt två genomgångsfall återgivna, de senare även belagda i 261119 4.4 Polynomekvationer Faktorsatsen.pdf s.3. Självständigt tredje försök utelämnat. Ingen lärarattest."
           },
           {
             "title": "Grafisk kontroll av faktorsatsen",
