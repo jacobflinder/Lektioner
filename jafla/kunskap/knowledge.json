@@ -1889,7 +1889,7 @@
       "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
       "location": "Bild 1, Bild 2, Bild 6",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
-      "body": "SI ger gemensamma mått för mätningar. Längd meter (m), massa kilogram (kg), tid sekund (s), elektrisk ström ampere (A), temperatur kelvin (K), substansmängd mol (mol), ljusstyrka candela (cd). En fysikalisk storhet är något vi kan mäta. Exempel ℓ=3 m: ℓ är storheten längd, 3 mätetalet och m enheten. Area i m², volym i m³ och hastighet v=s/t i m/s är härledda enheter. Skilj s som storhet för sträcka från s som enhet sekund. Kelvin är SI-grundenhet även när temperatur mäts i °C.",
+      "body": "SI ger gemensamma mått för mätningar. Längd meter (m), massa kilogram (kg), tid sekund (s), elektrisk ström ampere (A), temperatur kelvin (K), substansmängd mol (mol), ljusstyrka candela (cd). En fysikalisk storhet är något vi kan mäta. Exempel ℓ=3 m: ℓ är storheten längd, 3 mätetalet och m enheten. Area i m², volym i m³ och hastighet v=s/t i m/s är härledda enheter. Skilj s som storhet för sträcka från s som enhet sekund. Kelvin är SI-grundenhet även när temperatur mäts i °C. SI infördes 1960. Bild 6 visar värdesiffror genom undervisningsexempel: 0,0052 har två, 0,00520 har tre och 0,00502 har tre; börja räkna vid första siffran skild från noll, räkna nollor mellan värdesiffror och avslutande nollor efter decimaltecknet. Den sista nollan i ett redovisat mätvärde kan visa finare avläsning, men garanterar inte större noggrannhet. Be eleven först identifiera storhet, mätetal och enhet och därefter markera vilka siffror som bär information.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -1910,7 +1910,7 @@
       "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
       "location": "Bild 1, Bild 3, Bild 7",
       "url": "fy1/kapitel-2/si-systemet/#bild-1",
-      "body": "Prefixet motsvarar en tiopotens framför enheten. P peta 10¹⁵, T tera 10¹², G giga 10⁹, M mega 10⁶, k kilo 10³, h hekto 10², da deka 10¹, inget prefix 10⁰, d deci 10⁻¹, c centi 10⁻², m milli 10⁻³, µ mikro 10⁻⁶, n nano 10⁻⁹, p piko 10⁻¹², f femto 10⁻¹⁵, a atto 10⁻¹⁸. Skilj M från m. Ett positivt mätetal på grundpotensform skrivs a·10ⁿ med 1≤a<10. Flyttar man decimaltecknet så att första faktorn blir större måste tiopotensen kompensera. 0,0052 g = 5,2·10⁻³ g = 5,2 mg; 1 500 m = 1,5·10³ m = 1,5 km.",
+      "body": "Prefixet motsvarar en tiopotens framför enheten. P peta 10¹⁵, T tera 10¹², G giga 10⁹, M mega 10⁶, k kilo 10³, h hekto 10², da deka 10¹, inget prefix 10⁰, d deci 10⁻¹, c centi 10⁻², m milli 10⁻³, µ mikro 10⁻⁶, n nano 10⁻⁹, p piko 10⁻¹², f femto 10⁻¹⁵, a atto 10⁻¹⁸. Skilj M från m. Ett positivt mätetal på grundpotensform skrivs a·10ⁿ med 1≤a<10. Flyttar man decimaltecknet så att första faktorn blir större måste tiopotensen kompensera. 0,0052 g = 5,2·10⁻³ g = 5,2 mg; 1 500 m = 1,5·10³ m = 1,5 km. 10³=1 000, 10⁻³=1/1 000. I ms står m för milli men i m/s för meter; Mm/s läses megameter per sekund (M är prefix, m är enhet). När decimaltecknet flyttas tre steg åt höger ökar faktorn tusenfalt och kompenseras med 10⁻³; tre steg åt vänster kompenseras med 10³. Låt eleven förklara vad prefixet betyder innan talet räknas om. Behåll enheten i varje led.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -1930,7 +1930,7 @@
       "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
       "location": "Bild 4",
       "url": "fy1/kapitel-2/si-systemet/#bild-4",
-      "body": "Vid konstant hastighet: s=v·t. I lektionens exempel t=0,10 ms=0,10·10⁻³ s och v=300 Mm/s=300·10⁶ m/s. Sätt in: s=v·t=300·10⁶·0,10·10⁻³ m=300·0,10·10⁶·10⁻³ m=30·10⁶⁻³ m=30·10³ m=30 000 m=30 km. Sekunderna förkortas bort.",
+      "body": "Vid konstant hastighet: s=v·t. I lektionens exempel t=0,10 ms=0,10·10⁻³ s och v=300 Mm/s=300·10⁶ m/s. Sätt in: s=v·t=300·10⁶·0,10·10⁻³ m=300·0,10·10⁶·10⁻³ m=30·10⁶⁻³ m=30·10³ m=30 000 m=30 km. Sekunderna förkortas bort. Sändare–mottagare-figuren visar ljuspulsens färdriktning och avståndet s som är sökt. Efter omvandling, skriv gärna ut enhetskontrollen separat: (m/s)·s=m. Ledtrådstrappa: identifiera vad som söks, läs prefixen, välj sambandet, förkorta enheterna, tolka storleksordningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "Hur långt hinner ljuset med hastigheten 300 Mm/s på 0,10 ms?",
@@ -1950,7 +1950,7 @@
       "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
       "location": "Bild 5",
       "url": "fy1/kapitel-2/si-systemet/#bild-5",
-      "body": "Klassisk fysik beskriver exempelvis en rullande boll. Vid farter nära ljushastigheten behövs relativitetsteori; på atomär och subatomär skala kvantfysik. Mycket små objekt nära ljusfarten kräver relativistisk kvantfysik. Lektionen kopplar Aristoteles, Galilei och Newton till rörelsens beskrivning och Einstein till speciella relativitetsteorin 1905.",
+      "body": "Klassisk fysik beskriver exempelvis en rullande boll. Vid farter nära ljushastigheten behövs relativitetsteori; på atomär och subatomär skala kvantfysik. Mycket små objekt nära ljusfarten kräver relativistisk kvantfysik. Lektionen kopplar Aristoteles, Galilei och Newton till rörelsens beskrivning och Einstein till speciella relativitetsteorin 1905. Modellvalet är en tvådimensionell tabell: större föremål/låg fart → klassisk fysik; mycket små föremål/låg fart → kvantfysik; större föremål/nära ljusfarten → relativitetsteori; mycket små föremål/nära ljusfarten → relativistisk kvantfysik. Be eleven motivera med både storlek och fart; bollfiguren visar storleken via diametern och rörelsen via förflyttning mellan två tidpunkter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -1970,7 +1970,7 @@
       "blob": "ae8c32196339621285fcbfe338aa3129712a2faa",
       "location": "Bild 8",
       "url": "fy1/kapitel-2/si-systemet/#bild-8",
-      "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där.",
+      "body": "Omvandlingsfaktorn för längd används i två riktningar för area och tre för volym. 1 dm=10 cm, 1 dm²=100 cm² och 1 dm³=1 000 cm³=1 liter. Utgå från sträckan, kvadraten och kuben. Den interaktiva modellen finns i lektionen; dess olika lägen behöver öppnas där. Låt eleven förutsäga faktorn före modellens kontrollknapp: 1 dm²=10 cm·10 cm=100 cm²; 1 dm³=10 cm·10 cm·10 cm=1 000 cm³. Om eleven multiplicerar med 10 även för area, be eleven peka på båda sidriktningarna i kvadraten. För volym, peka på kubens tre riktningar. Modellens rutnät delar varje kant i tio delar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2008,7 +2008,7 @@
       "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
       "location": "Bild 1, Bild 4, Bild 6",
       "url": "fy1/kapitel-2/densitet/#bild-1",
-      "body": "Densiteten ρ=m/V. Stort V för volym, litet v för hastighet. Vid samma volym har det material som har större massa högre densitet. Aluminium ungefär 2,7 g/cm³, vatten ungefär 1,0 g/cm³ (beror bland annat på temperatur och salthalt). Multiplicera definitionens båda led med V: ρ·V=m, alltså m=ρ·V. Dela med ρ: V=m/ρ. Välj form utifrån sökt storhet och enheter som passar ihop.",
+      "body": "Densiteten ρ=m/V. Stort V för volym, litet v för hastighet. Vid samma volym har det material som har större massa högre densitet. Aluminium ungefär 2,7 g/cm³, vatten ungefär 1,0 g/cm³ (beror bland annat på temperatur och salthalt). Multiplicera definitionens båda led med V: ρ·V=m, alltså m=ρ·V. Dela med ρ: V=m/ρ. Välj form utifrån sökt storhet och enheter som passar ihop. I figurens lika stora kuber är volymen densamma; det är massan som skiljer materialen. Fullständiga algebraiska omformningar: ρ·V=(m/V)·V=m, m=ρ·V; m/ρ=(ρ·V)/ρ=V, V=m/ρ. Vid massa i gram och densitet i g/cm³ ger g/(g/cm³)=cm³. Be eleven utgå från vad som söks, inte gissa en formelvariant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2028,7 +2028,7 @@
       "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
       "location": "Bild 2, Bild 3, Bild 4, Bild 5",
       "url": "fy1/kapitel-2/densitet/#bild-2",
-      "body": "1 dm³=1 l=1 000 cm³ och 1 cm³=1 ml=0,001 l. Aluminium: 2,7 g/cm³=2 700 g/dm³=2,7 kg/dm³=2 700 kg/m³. Vatten: 1,0 g/cm³=1,0 kg/dm³=1 000 kg/m³. Om samma material fyller 1 000 cm³ i stället för 1 cm³ är både massa och volym 1 000 gånger större. Repetition: 1 m/s=60 m/min=3 600 m/h=3,6 km/h; multiplicera med 3,6 från m/s till km/h, dividera åt andra hållet. 90 km/h=25 m/s. 48 ns=48·10⁻⁹ s=4,8·10·10⁻⁹ s=4,8·10⁻⁸ s. 2,3456 avrundat till tre värdesiffror blir 2,35.",
+      "body": "1 dm³=1 l=1 000 cm³ och 1 cm³=1 ml=0,001 l. Aluminium: 2,7 g/cm³=2 700 g/dm³=2,7 kg/dm³=2 700 kg/m³. Vatten: 1,0 g/cm³=1,0 kg/dm³=1 000 kg/m³. Om samma material fyller 1 000 cm³ i stället för 1 cm³ är både massa och volym 1 000 gånger större. Repetition: 1 m/s=60 m/min=3 600 m/h=3,6 km/h; multiplicera med 3,6 från m/s till km/h, dividera åt andra hållet. 90 km/h=25 m/s. 48 ns=48·10⁻⁹ s=4,8·10·10⁻⁹ s=4,8·10⁻⁸ s. 2,3456 avrundat till tre värdesiffror blir 2,35. Repetitionens 100-meterslopp på ungefär 10 s ger ungefär 10 m/s=36 km/h. Vid 2,3456 till tre värdesiffror är nästa siffra 5 och avrundning sker uppåt. 0,3·10³=3·10² visar varför exponenten minskar med ett när faktorn ökar tio gånger. För densitet: byt volymen först (1 dm³=1 000 cm³), därefter massenheten (2 700 g=2,7 kg); gå sedan från dm³ till m³. Använd vattnets densitet som kontroll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2047,7 +2047,7 @@
       "blob": "2d0f39091d7882e073fbb4438ff24a726fd0c618",
       "location": "Bild 7, Bild 8, Bild 9",
       "url": "fy1/kapitel-2/densitet/#bild-7",
-      "body": "För samma material gäller m=ρ·V. Sätt V på x-axeln och m på y-axeln: y=k·x, där k är densiteten. Grafen går genom origo, eftersom noll volym ger noll massa. För aluminium ger ytterligare 10 cm³ ytterligare 27 g, så ρ=Δm/ΔV=27 g/(10 cm³)=2,7 g/cm³. Aluminiumlinjen är brantare än vattenlinjen. Dubblas volymen dubblas massan, densiteten är oförändrad. I den verkliga mätningen: nollställ vågen, mät och väg metallvikter, upprepa avläsningar, beräkna volymen utifrån formen och rita m mot V. Jämför m/V eller uppskatta lutningen av en anpassad linje genom origo. Mätpunkter behöver inte ligga exakt på linjen.",
+      "body": "För samma material gäller m=ρ·V. Sätt V på x-axeln och m på y-axeln: y=k·x, där k är densiteten. Grafen går genom origo, eftersom noll volym ger noll massa. För aluminium ger ytterligare 10 cm³ ytterligare 27 g, så ρ=Δm/ΔV=27 g/(10 cm³)=2,7 g/cm³. Aluminiumlinjen är brantare än vattenlinjen. Dubblas volymen dubblas massan, densiteten är oförändrad. I den verkliga mätningen: nollställ vågen, mät och väg metallvikter, upprepa avläsningar, beräkna volymen utifrån formen och rita m mot V. Jämför m/V eller uppskatta lutningen av en anpassad linje genom origo. Mätpunkter behöver inte ligga exakt på linjen. Proportionalitet jämförs med priset på potatis (12,90 kr/kg, ingen startavgift) och en taxi med startavgift. Be eleven förklara varför origo är rimligt för massa mot volym. I modellaktiviteten: förutsäg först massans ändring för aluminium, jämför i par, pröva volymreglaget och byt till vatten vid samma volym. Ändringen på y-axeln delad med ändringen på x-axeln är lutningen. Vid labben: lägg linjalens nollmarkering vid kanten, mät flera vikter av samma material om möjligt, anteckna volym i cm³, massa i g och densitet i g/cm³. Desmos-demon visar anpassning av linje till verkliga mätpunkter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2084,7 +2084,7 @@
       "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4, Bild 5",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-1",
-      "body": "Instrumentets upplösning begränsar avläsningen. Vid avrundning till närmaste heltal med vanlig avrundningsregel ingår nedre halvtalsgränsen men inte övre. Ett avrundat värde motsvarar därför ett intervall. Vid multiplikation/division av mätvärden används normalt lika många värdesiffror som mätvärdet med minst antal värdesiffror. Räkna med oavrundade värden och avrunda först slutsvaret. Ledande nollor räknas inte, nollor mellan värdesiffror räknas, avslutande nollor efter decimaltecknet anger redovisad precision. Grundpotensform gör antalet värdesiffror tydligt när avslutande nollor i heltal är tvetydiga. Inga svar på de numrerade bokuppgifterna importeras.",
+      "body": "Instrumentets upplösning begränsar avläsningen. Vid avrundning till närmaste heltal med vanlig avrundningsregel ingår nedre halvtalsgränsen men inte övre. Ett avrundat värde motsvarar därför ett intervall. Vid multiplikation/division av mätvärden används normalt lika många värdesiffror som mätvärdet med minst antal värdesiffror. Räkna med oavrundade värden och avrunda först slutsvaret. Ledande nollor räknas inte, nollor mellan värdesiffror räknas, avslutande nollor efter decimaltecknet anger redovisad precision. Grundpotensform gör antalet värdesiffror tydligt när avslutande nollor i heltal är tvetydiga. Inga svar på de numrerade bokuppgifterna importeras. Linjalmodellen jämför skalsteg en centimeter och en millimeter; samma objekt kan avläsas mer finfördelat med den senare skalan men finare skalsteg garanterar inte bättre noggrannhet. För ett positivt mätvärde avrundat till närmaste heltal är nedre ändpunkten fylld (ingår), övre öppen (ingår inte), enligt vanlig avrundningsregel. Undervisningens separata exempel 9,3 cm jämfört med 9,30 cm visar två respektive tre värdesiffror. Vid osäkerhet om ett heltals avslutande nollor, efterfråga hur värdet uppmättes och redovisades; lämna inte ut tabellen med uppgift 225:s svar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2104,7 +2104,7 @@
       "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
       "location": "Bild 6",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
-      "body": "Modell: fotbollen är ett klot, omkrets O=2πr och volym V=4πr³/3. O ligger 68,5–69,5 cm och m ligger 420–445 g. Största densitet: r_min=O_min/(2π)=68,5/(2π) cm≈10,9021 cm; V_min=4π(68,5/(2π))³/3 cm³≈5 427,76 cm³; ρ_max=m_max/V_min≈445/5 427,76 g/cm³≈0,0819859 g/cm³. Minsta densitet: r_max=69,5/(2π) cm≈11,0613 cm; V_max=4π(69,5/(2π))³/3 cm³≈5 668,96 cm³; ρ_min=m_min/V_max≈420/5 668,96 g/cm³≈0,0740877 g/cm³. ρ_medel=(ρ_max+ρ_min)/2≈0,0780368 g/cm³. Δρ=ρ_medel−ρ_min≈0,0039491 g/cm³. Slutsvar ρ≈(0,078±0,004) g/cm³. Mittvärde och felmarginal anges till samma decimalposition. Behåll oavrundade uttryck i räknaren.",
+      "body": "Modell: fotbollen är ett klot, omkrets O=2πr och volym V=4πr³/3. O ligger 68,5–69,5 cm och m ligger 420–445 g. Största densitet: r_min=O_min/(2π)=68,5/(2π) cm≈10,9021 cm; V_min=4π(68,5/(2π))³/3 cm³≈5 427,76 cm³; ρ_max=m_max/V_min≈445/5 427,76 g/cm³≈0,0819859 g/cm³. Minsta densitet: r_max=69,5/(2π) cm≈11,0613 cm; V_max=4π(69,5/(2π))³/3 cm³≈5 668,96 cm³; ρ_min=m_min/V_max≈420/5 668,96 g/cm³≈0,0740877 g/cm³. ρ_medel=(ρ_max+ρ_min)/2≈0,0780368 g/cm³. Δρ=ρ_medel−ρ_min≈0,0039491 g/cm³. Slutsvar ρ≈(0,078±0,004) g/cm³. Mittvärde och felmarginal anges till samma decimalposition. Behåll oavrundade uttryck i räknaren. Eftersom ρ=m/V ökar densiteten med större massa vid fast volym och minskar med större volym vid fast massa. För respektive gräns: lös O=2πr till r=O/(2π), sätt radien i V=4πr³/3 och använd därefter densitetsdefinitionen. Mittvärdets insättning: (0,0819859+0,0740877)/2≈0,0780368 g/cm³; Δρ≈(0,0780368−0,0740877) g/cm³≈0,0039491 g/cm³. Kontrollera intervallet genom mittvärde minus respektive plus felmarginal, ungefär 0,074–0,082 g/cm³. Låt eleven först välja de två extremkombinationerna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "hint": "Börja med vilken kombination av massa och volym som ger den största respektive minsta densiteten."
@@ -2123,7 +2123,7 @@
       "blob": "d32f9da7c3940e6e17eaaac0a21a1c9357d1e0d4",
       "location": "Bild 6, Bild 7",
       "url": "fy1/kapitel-2/matnoggrannhet/#bild-6",
-      "body": "När nedre och övre gränsen är kända beräknas mittvärdet som deras summa delad med två. Felmarginalen är avståndet från mittvärdet till någon av gränserna. Redovisa mittvärde ± felmarginal i samma enhet och samma decimalposition. Kontrollera båda gränserna genom att subtrahera respektive addera felmarginalen.",
+      "body": "När nedre och övre gränsen är kända beräknas mittvärdet som deras summa delad med två. Felmarginalen är avståndet från mittvärdet till någon av gränserna. Redovisa mittvärde ± felmarginal i samma enhet och samma decimalposition. Kontrollera båda gränserna genom att subtrahera respektive addera felmarginalen. Fråga först vilken av de två beräkningarna eleven har gjort: mittvärde=(övre+nedre)/2 och felmarginal=övre−mittvärde (eller mittvärde−nedre). Låt eleven kontrollera genom att återbilda båda gränserna. Ge inte de numeriska svaren på det självständiga försöket på bild 7 eller uppgift 230.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2161,7 +2161,7 @@
       "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
       "location": "Bild 1, Bild 2, Bild 3, Bild 4",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-1",
-      "body": "Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa mätningen och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K.",
+      "body": "Välj instrument efter storhet, mätområde och skalsteg. Längd: linjal, lägg föremålets kant vid nollmarkeringen. Tid: tidtagarur, bestäm start- och stopphändelser. Massa: nollställ vågen. Temperatur: vänta tills avläsningen stabiliseras. Anteckna vad som mäts, instrument, storhet, mätetal och enhet. Upprepa mätningen och jämför. Exempel på redovisning i lektionen: s=8,5 cm, t=600 s, m=200 g, T=7 °C. Termometern kan visa °C trots att SI-grundenheten är K. I minilabben: välj ett mätområde och skalsteg som passar objektet, bestäm i förväg vilka händelser som avgränsar tiden (t.ex. passage av två markeringar), använd stoppur eller telefonens stoppur, och förbered Phyphox inför kursens mätningar. Anteckna hur mätningen gjordes på samma sätt vid upprepning; vid avvikelse, resonera om möjlig orsak. Be eleven skilja på det som mäts, hur det mäts och resultatet. Instrumentväljaren ger skälet till varje verktygsval, inte bara rätt/fel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2183,7 +2183,7 @@
       "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
       "location": "Bild 5, Bild 6",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-5",
-      "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka.",
+      "body": "Planera: rita vid behov en figur, skriv givet och sökt, välj samband och uppskattningar. Genomför: skriv sambandet före insättning, låt enheterna följa med. Analysera: kontrollera enhet, storleksordning, noggrannhet och rimliga värdesiffror. Presentera: redovisa mellanled som någon annan kan följa och ett svar som besvarar frågan. Vid konstant hastighet ger s=v·t sträcka eftersom (m/s)·s=m. Division av hastighet med tid ger däremot m/s², inte en sträcka. I genomförandet kan det också vara en mätning. Vid elevens uppladdade uträkning: lokalisera först vilket av planera, genomföra, analysera eller presentera som behöver stöd. Fråga efter givet, sökt och samband om uppställningen saknas. Om eleven delar v med t, be eleven skriva enbart enheterna: (m/s)/s=m/(s·s)=m/s². Kontrastera med (m/s)·s=m. Be eleven därefter själv rätta sin uppställning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2201,7 +2201,7 @@
       "blob": "e4a7ce6d107c1b5b98375a6c319cd6e5397b0ada",
       "location": "Bild 7",
       "url": "fy1/kapitel-2/storheter-och-enheter/#bild-7",
-      "body": "Läs s. 36–40. Alla uppgifter 238–246 på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma. Repetera vid behov SI-enheter, densitet och mätnoggrannhet.",
+      "body": "Läs s. 36–40. Alla uppgifter 238–246 på s. 40. Använd arbetsgången planera, genomföra, analysera och presentera. Gör klart resten hemma. Repetera vid behov SI-enheter, densitet och mätnoggrannhet. Webbkällan hänvisar även till redan gjorda uppgifter vid repetition och nästa områdes hastighetsgenomgång; aktuella uppgiftsnummer för nästa lektion ska hämtas ur planeringen, inte gissas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
