@@ -59,3 +59,6 @@ Den numeriska efterkontrollen av första importen prövade 266 uttryck som kunde
 
 ## Ma4 kapitel 2 – 2026-12-13
 106 nya metodkort, 435 exakta MathML-fragment, samtliga 12 registrerade lektionsadresser. Kartan anger valda undervisningsavsnitt och 24 utelämnade individuella övnings-/målbilder. Deriveringsregler, gränsvärden i radianer, kedje-, produkt- och kvotregel, logaritmderivata, extremvärden, tillämpningar, asymptoter och grafskissning. Bokreferenser återger publicerade uppgiftsnummer och nivåkrav; bokens uppgifter har inte återverifierats. Ingen ny original- eller fullständig renderingsgranskning. Inga lärargodkännanden eller AI-anrop. Ordinarie webblektioner oförändrade.
+
+## Ma4 kapitel 3 – 2026-12-13
+56 nya kort, 245 exakta MathML-fragment, samtliga sju registrerade adresser. Integralkalkylens huvudsats och motivering, primitiva funktioner, tecknad integral/area (explicit Ma4-stoff), förändring och enheter, skivmetoden, sannolikhetstäthet. 14 individuella övnings-/målbilder utelämnade. Uppgiftsanknutet medelvärdesexempel: bara allmän formel; paraktivitet: metod men inget facit. Bokreferenser från publicerade lektioner. Ingen ny original-/fullständig renderingsgranskning, lärarattest eller AI-anslutning.
