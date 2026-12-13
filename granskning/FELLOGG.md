@@ -610,6 +610,349 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
 
+### JAFLA-FY1-004-001 – newtons-forsta-lag
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/newtons-forsta-lag/newtons-forsta-lag.js` (blob `59b41d6121385bd80f9fb89f684a925052be4d2b`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-diagram`, `fy1-force-inertia`, `fy1-force-components`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-002 – newtons-andra-lag
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js` (blob `ea5ee47871142cd74cf82bffdff52b95b1d4ed80`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 4 av 5 kort ändrade: `newton2`, `fy1-force-newton2-model`, `fy1-force-newton2-vector`, `fy1-force-system-cart`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-003 – newtons-tredje-lag
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/newtons-tredje-lag/newtons-tredje-lag.js` (blob `1a8b67c53234f44dfc90517578b22a1a8889d690`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 2 av 3 kort ändrade: `fy1-force-action-reaction`, `fy1-force-sensors`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-004 – tyngdkraft-och-normalkraft
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/tyngdkraft-och-normalkraft/tyngdkraft-och-normalkraft.js` (blob `c759fee32b7d4b1f86f13aacef3af10acc0ad076`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-weight-normal`, `fy1-force-two-cars`, `fy1-force-elevator`. Självständigt numeriskt facit efter släpp ersatt med ekvationsstöd.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-005 – friktion
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/friktion/friktion.js` (blob `1d0d53a769eed1c8923fd72ac6c05476069faffb`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-friction`, `fy1-force-friction-horizontal`, `fy1-force-friction-oblique`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-006 – lutande-plan
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/lutande-plan/lutande-plan.js` (blob `5d2ca9a380ead7ef7c35031c0433b88d7467f1b6`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 2 av 3 kort ändrade: `fy1-force-incline-components`, `fy1-force-incline-methods`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-007 – kraftmoment-och-tyngdpunkt
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/kraftmoment-och-tyngdpunkt/kraftmoment-och-tyngdpunkt.js` (blob `4bcf8cfb6520768164f84d330d0c65235d26b214`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-torque`, `fy1-force-torque-balance`, `fy1-force-centre-of-gravity`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-008 – hookes-lag-och-gravitationslagen
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/hookes-lag-och-gravitationslagen/hookes-lag-och-gravitationslagen.js` (blob `8d6e43f7534c24f9e575fd078063da194c21d711`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 4 av 5 kort ändrade: `fy1-force-hooke`, `fy1-force-spring-combinations`, `fy1-force-gravitation`, `fy1-force-gravity-g`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-009 – olika-krafter
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/olika-krafter/olika-krafter.js` (blob `167e5eee4b39edb6cea326145ebddf21d60875a3`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 5 av 6 kort ändrade: `fy1-force-lab-force-protocol`, `fy1-force-lab-force-contact`, `fy1-force-lab-force-free`, `fy1-force-lab-force-slope-filter`, `fy1-force-lab-force-supports`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-010 – vagn-och-vikt
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js` (blob `600a48b1f01ebedf4d12216e85648afb647d4238`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 5 av 5 kort ändrade: `fy1-force-cart-setup`, `fy1-force-cart-acceleration`, `fy1-force-cart-tension`, `fy1-force-cart-measurement`, `fy1-force-cart-report`. Källans avrundade mellanled och oavrundad kontroll hålls isär.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-011 – phet-newtons-andra-lag
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js` (blob `104159ab205cb4ad5283e064662cddbd73e83d10`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-phet-force-setup`, `fy1-force-phet-force-compare`, `fy1-force-phet-force-friction`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-012 – extra-ovning-newtons-lagar
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js` (blob `cafdc8cc6d618816f4f5503c94d316f1351a7a08`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-review-mass-weight`, `fy1-force-review-motion-graphs`, `fy1-force-review-force-law`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-004-013 – extra-ovning-kraftkapitlet
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js` (blob `e027d2e825e536499f97b0263c10bc80b27bd679`); befintlig källkarta i knowledge.json/fy1Chapter4Backfill. 3 av 4 kort ändrade: `fy1-force-review-force-system`, `fy1-force-review-sleds`, `fy1-force-review-equilibrium`.
+- Rättelse: `fe6880151716ba5e485a76f274b54c19ee9ca0c7`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-001 – arbete-och-energi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/arbete-och-energi/arbete-och-energi.js` (blob `27b700e579a9fd3e4bf9ff407c9af44c331c9e47`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 6 av 7 kort ändrade: `fy1-energy-work-definition`, `fy1-energy-work-oblique`, `fy1-energy-work-graph`, `fy1-energy-work-potential`, `fy1-energy-work-energy-transfer`, `fy1-energy-work-golden-rule`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-002 – lage-och-rorelseenergi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/lage-och-rorelseenergi/lage-och-rorelseenergi.js` (blob `98590b3baf562bd988cebc62e9ebc32c493f370c`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 5 av 6 kort ändrade: `fy1-energy-kinetic-derivation`, `fy1-energy-kinetic-car`, `fy1-energy-kinetic-square`, `fy1-energy-mechanical-fall`, `fy1-energy-mechanical-fall-example`. Självständiga fartkvotens svar ersatt med ledtråd.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-003 – effekt-och-verkningsgrad
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js` (blob `f3b1d49fb23aab2df1e6c557112f9475d5188657`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 6 av 7 kort ändrade: `fy1-energy-power-definition`, `fy1-energy-power-kwh`, `fy1-energy-power-cost`, `fy1-energy-power-efficiency`, `fy1-energy-power-lift-method`, `fy1-energy-power-uphill`. Tidigare noterade enhetsavvikelser i energikällorna kvarstår för originalgranskning.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-004 – rorelsemangd-och-impuls
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/rorelsemangd-och-impuls/rorelsemangd-och-impuls.js` (blob `0926790c5b113fe89e754a649597db742e9f08f2`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 6 av 7 kort ändrade: `fy1-energy-momentum-definition`, `fy1-energy-impulse-graph`, `fy1-energy-impulse-derivation`, `fy1-energy-impulse-method`, `fy1-energy-momentum-conservation`, `fy1-energy-momentum-stick-method`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-005 – elastiska-och-oelastiska-stotar
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/elastiska-och-oelastiska-stotar/elastiska-och-oelastiska-stotar.js` (blob `f7519ecf0b52518f29edb6df658def2770674362`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 5 av 6 kort ändrade: `fy1-energy-collision-system`, `fy1-energy-collision-types`, `fy1-energy-collision-sticking`, `fy1-energy-collision-elastic`, `fy1-energy-collision-model`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-006 – bokarbete-arbete-och-energi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js` (blob `33f689dd314953f4f8e00b4fa30dac1a8df1edb7`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 4 av 4 kort ändrade: `fy1-energy-book-vector`, `fy1-energy-book-area`, `fy1-energy-book-height`, `fy1-energy-book-photo`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-007 – extra-ovning-energi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js` (blob `1403aac5f045dae5d094b3c369d3887cec548519`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 4 av 5 kort ändrade: `fy1-energy-extra-ramp`, `fy1-energy-extra-spring`, `fy1-energy-extra-pendulum`, `fy1-energy-extra-motor`. Tidigare noterade enhetsavvikelser i energikällorna kvarstår för originalgranskning.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-008 – extra-vagnens-energi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js` (blob `96d878e2b50d4638424a9eb1a2242e6cfced230f`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 3 av 4 kort ändrade: `fy1-energy-cart-work-energy`, `fy1-energy-cart-work-speed`, `fy1-energy-cart-turn`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-009 – extra-vinschens-effekt
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js` (blob `1e7076e4f8097363c2345c5a137976b7394d78ac`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 2 av 3 kort ändrade: `fy1-energy-winch-energy`, `fy1-energy-winch-power-time`. Tidigare noterade enhetsavvikelser i energikällorna kvarstår för originalgranskning.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-010 – laboration-impuls-och-rorelsemangd
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js` (blob `fcdfff04d000cd495b7f0ef98885512715fd8033`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 5 av 5 kort ändrade: `fy1-energy-lab-bag-measure`, `fy1-energy-lab-bag-mass`, `fy1-energy-lab-bag-error`, `fy1-energy-lab-collision-method`, `fy1-energy-lab-momentum-report`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-011 – repetition-arbete-och-energi
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js` (blob `c80f91f9062f88aad9cbd7df43962f66dc8bfaaa`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 3 av 4 kort ändrade: `fy1-energy-repeat-work`, `fy1-energy-repeat-bounce-fall`, `fy1-energy-repeat-bounce-energy`.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-005-012 – repetition-effekt-och-verkningsgrad
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js` (blob `64223fcbe4fbacb66d169b53b411b0b4b4b85ac0`); befintlig källkarta i knowledge.json/fy1Chapter5Backfill. 3 av 4 kort ändrade: `fy1-energy-repeat-power-time`, `fy1-energy-repeat-efficiency`, `fy1-energy-repeat-cost`. Tidigare noterade enhetsavvikelser i energikällorna kvarstår för originalgranskning.
+- Rättelse: `e3202f55efce02f0809586b37bc20af4818bf75b`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-006-001 – tryck
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-6/tryck/tryck.js` (blob `963deeba04cba070a55d59cbb9f8b4be59c17986`); befintlig källkarta i knowledge.json/fy1Chapter6Backfill. 4 av 5 kort ändrade: `fy1-thermal-pressure`, `fy1-thermal-hydrostatic`, `fy1-thermal-hydraulics`, `fy1-thermal-barometer`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-006-002 – arkimedes-princip
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js` (blob `13cb4eb32020c8c25c2b5078d12a7a44bc8169f1`); befintlig källkarta i knowledge.json/fy1Chapter6Backfill. 4 av 5 kort ändrade: `fy1-thermal-buoyancy-demo`, `fy1-thermal-buoyancy-derivation`, `fy1-thermal-buoyancy-equilibrium`, `fy1-thermal-buoyancy-hull`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-006-003 – ideala-gaslagen
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js` (blob `aaa07a25da35db0715d9d1c7fe5149e51116f966`); befintlig källkarta i knowledge.json/fy1Chapter6Backfill. 5 av 6 kort ändrade: `fy1-thermal-gas-model`, `fy1-thermal-gas-boyle`, `fy1-thermal-gas-kelvin`, `fy1-thermal-gas-pressure-volume`, `fy1-thermal-gas-constraints`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-006-004 – extra-tryck-och-gaser
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js` (blob `3934721c757ff0ca8b2f95d0e9e9932a51be118b`); befintlig källkarta i knowledge.json/fy1Chapter6Backfill. 3 av 4 kort ändrade: `fy1-thermal-pressure-lab`, `fy1-thermal-pressure-slope`, `fy1-thermal-pressure-gas-link`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-007-001 – varme-och-temperatur
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js` (blob `b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75`); befintlig källkarta i knowledge.json/fy1Chapter7Backfill. 4 av 5 kort ändrade: `fy1-thermal-heat-transfer`, `fy1-thermal-heat-calorie`, `fy1-thermal-heat-capacity`, `fy1-thermal-heat-volume-mass`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-007-002 – smalta-och-stelna
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js` (blob `c2efd4fb99ce71a8af7b42a98376029b4e85d4bc`); befintlig källkarta i knowledge.json/fy1Chapter7Backfill. 4 av 5 kort ändrade: `fy1-thermal-phase-curve`, `fy1-thermal-phase-energy`, `fy1-thermal-phase-balance`, `fy1-thermal-phase-three-steps`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-007-003 – laboration-specifik-varmekapacitet
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js` (blob `377055789c8265c6b26c9a5af8b481a83ae8f8d0`); befintlig källkarta i knowledge.json/fy1Chapter7Backfill. 4 av 4 kort ändrade: `fy1-thermal-calorimetry-setup`, `fy1-thermal-calorimetry-derive`, `fy1-thermal-calorimetry-errors`, `fy1-thermal-calorimetry-report`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-007-004 – uppgifter-och-labbrapport
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js` (blob `023ff4425add9c1172d8dfdd0727c64262a2cfea`); befintlig källkarta i knowledge.json/fy1Chapter7Backfill. 4 av 5 kort ändrade: `fy1-thermal-report-slope`, `fy1-thermal-report-calc`, `fy1-thermal-report-discussion`, `fy1-thermal-heat-coast`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-007-005 – repetition-tryck-och-varme
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js` (blob `a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1`); befintlig källkarta i knowledge.json/fy1Chapter7Backfill. 4 av 5 kort ändrade: `fy1-thermal-repeat-pressure`, `fy1-thermal-repeat-gas-buoyancy`, `fy1-thermal-repeat-heating-curve`, `fy1-thermal-repeat-condensation`.
+- Rättelse: `fafa5fe9df3b2b2f653ab7af10937f00d57f52db`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-001 – coulombs-lag
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/coulombs-lag/index.html` (blob `38af13e5b0f2b41bc76cc9042c65c704a080a94e`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 5 av 6 kort ändrade: `fy1-electric-charge`, `fy1-electric-electroscope`, `fy1-electric-coulomb-law`, `fy1-electric-electron-number`, `fy1-electric-coulomb-proton`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-002 – elektriska-kretsar
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/elektriska-kretsar/index.html` (blob `e0ee119a012341c56e28f287029c9445b63a3ce7`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 6 av 7 kort ändrade: `fy1-electric-current-voltage`, `fy1-electric-current-charge-energy`, `fy1-electric-kirchhoff-node`, `fy1-electric-wire-resistance`, `fy1-electric-wire-example`, `fy1-electric-circuit-support`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-003 – serie-parallell
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/serie-parallell/index.html` (blob `9811e56b30f95750d30bbb4bc50f1443687a3f7b`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 6 av 7 kort ändrade: `fy1-electric-series`, `fy1-electric-parallel`, `fy1-electric-parallel-derive`, `fy1-electric-meter`, `fy1-electric-battery-series-parallel`, `fy1-electric-mixed-circuit`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-004 – effekt
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/effekt/index.html` (blob `54177e81f21d1d59571cbabb92001fd0f4058e09`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 5 av 6 kort ändrade: `fy1-electric-power-energy`, `fy1-electric-power-derive`, `fy1-electric-power-load`, `fy1-electric-internal-resistance`, `fy1-electric-internal-heat`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-005 – elektriska-falt
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/elektriska-falt/index.html` (blob `6b5f8b6db8c6502d2d17e302b15972567356df31`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 7 av 8 kort ändrade: `fy1-electric-field-definition`, `fy1-electric-field-force`, `fy1-electric-field-superposition`, `fy1-electric-field-plates`, `fy1-electric-field-electron-acceleration`, `fy1-electric-field-electron-energy`, `fy1-electric-faraday`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-008-006 – potential
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-8/potential/index.html` (blob `5a0fa33c7a976f0000dc9741f1b83a52d40615df`); befintlig källkarta i knowledge.json/fy1Chapter8Backfill. 6 av 7 kort ändrade: `fy1-electric-potential-difference`, `fy1-electric-potential-field`, `fy1-electric-potential-reference`, `fy1-electric-potential-walk`, `fy1-electric-potential-two-battery`, `fy1-electric-potential-node`.
+- Rättelse: `918babdb7462f3d5ed06050d8ab0560da376fb55`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-001 – standardmodellen
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/standardmodellen/standardmodellen.js` (blob `2d5e512ce6b9d68bc366a72aa4995a1357b52d02`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 5 av 6 kort ändrade: `fy1-nuclear-quarks`, `fy1-nuclear-matter`, `fy1-nuclear-forces`, `fy1-nuclear-higgs`, `fy1-nuclear-mass-energy`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-002 – elektromagnetisk-stralning
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/elektromagnetisk-stralning/elektromagnetisk-stralning.js` (blob `d67c1972a3974054acb3f4f463a2c3fda86ef9b6`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 7 av 8 kort ändrade: `fy1-nuclear-wave-photon`, `fy1-nuclear-frequency`, `fy1-nuclear-photon-energy`, `fy1-nuclear-ev`, `fy1-nuclear-ionizing`, `fy1-nuclear-wave-history`, `fy1-nuclear-uv-method`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-003 – isotoper-och-nuklider
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/isotoper-och-nuklider/isotoper-och-nuklider.js` (blob `0d63cc870a2870cdac501a507bc4579de92c9646`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 7 av 8 kort ändrade: `fy1-nuclear-nuclide`, `fy1-nuclear-nucleus`, `fy1-nuclear-isotope-tracing`, `fy1-nuclear-levels`, `fy1-nuclear-gamma-calc`, `fy1-nuclear-gamma-fingerprint`, `fy1-nuclear-gamma-derivation`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-004 – karnreaktioner
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/karnreaktioner/karnreaktioner.js` (blob `6c1ed9f8d8ad3550a8fa08645f878ba8007faa89`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 8 av 9 kort ändrade: `fy1-nuclear-stability`, `fy1-nuclear-alpha`, `fy1-nuclear-beta`, `fy1-nuclear-capture`, `fy1-nuclear-balance`, `fy1-nuclear-mass-defect`, `fy1-nuclear-deuterium`, `fy1-nuclear-atomic-mass`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-005 – aktivitet-och-halveringstid
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js` (blob `6d383e848dec0bea24d61e5efc3ce387d9666a3e`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 8 av 9 kort ändrade: `fy1-nuclear-dice`, `fy1-nuclear-half-life`, `fy1-nuclear-activity`, `fy1-nuclear-decay-constant`, `fy1-nuclear-activity-calc`, `fy1-nuclear-decay-time`, `fy1-nuclear-carbon`, `fy1-nuclear-potassium`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-006 – stralning-moter-materia
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js` (blob `0db43ff6236c40664d49befd9a1a4c96834733d6`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 6 av 7 kort ändrade: `fy1-nuclear-charged-radiation`, `fy1-nuclear-gamma-interaction`, `fy1-nuclear-neutrons`, `fy1-nuclear-gm`, `fy1-nuclear-gm-current`, `fy1-nuclear-attenuation`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-007 – straldoser
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/straldoser/straldoser.js` (blob `6c98d8d80a35f52ba922116aa53957c4da4d3ee9`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 4 av 5 kort ändrade: `fy1-nuclear-biological`, `fy1-nuclear-gray`, `fy1-nuclear-sievert`, `fy1-nuclear-effective`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-008 – fusion-och-fission
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/fusion-och-fission/lektion.js` (blob `dbdf19b8ad433487f2ca092d1f417ee2750a0f9f`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 4 av 5 kort ändrade: `fy1-nuclear-fission`, `fy1-nuclear-reactor`, `fy1-nuclear-fusion`, `fy1-nuclear-fusion-energy`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
+### JAFLA-FY1-009-009 – medicinska-metoder
+- Upptäckt: 2026-12-13; befintlig webblektion och Jaflas kunskapskort.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-9/medicinska-metoder/lektion.js` (blob `485fd830ba78fb2a29957cb93946eda8c9b214b5`); befintlig källkarta i knowledge.json/fy1Chapter9Backfill. 6 av 7 kort ändrade: `fy1-nuclear-xray`, `fy1-nuclear-ct`, `fy1-nuclear-mr`, `fy1-nuclear-pet`, `fy1-nuclear-gamma-camera`, `fy1-nuclear-therapy`.
+- Rättelse: `2dc7ed7c1fa444b254066b3df32eaf2d904656f1`; regressionssvit `da194cee0d3de001937fa294e76607d4e5ed1787`. Inga ordinarie elevlektioner eller attester ändrade. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade.
+
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
