@@ -248,3 +248,13 @@ for(const needle of ["3±√(9−25)=3±√(−16)=3±4i","a²−abi+abi−b²i�
 assert.ok(conjugatePilot.supplementarySources.some(s=>s.locations.includes("k-source-root-answer")));
 near(3*3-4*4-6*3+25,0);near(2*3*4-6*4,0);near(3*3+4*4,25);
 console.log("PASS Ma4 conjugate pilot proof and pq example");
+
+
+// Regression of JAFLA-MA4-004-008: geometry and full guided vector calculations.
+const vectorCard=findCard("ma4-komplex-komplexa-tal-som-vektorer-3");
+for(const needle of ["(3−1)+(1−4)i=2−3i","√(16+25)=√41","√(4+9)=√13","från spetsen på z till spetsen på u"])assert.ok(vectorCard.body.includes(needle),needle);
+assert.ok(findCard("ma4-komplex-komplexa-tal-som-vektorer-4").body.includes("|z|=3"));
+assert.ok(findCard("ma4-komplex-komplexa-tal-som-vektorer-5").body.includes("en strikt olikhet utesluter den"));
+near((3+1)**2+(1+4)**2,41);
+near((3-1)**2+(1-4)**2,13);
+console.log("PASS Ma4 vector knowledge: full guided lengths and geometry");
