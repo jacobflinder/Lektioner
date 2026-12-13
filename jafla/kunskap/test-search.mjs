@@ -938,3 +938,39 @@ for(const x of [-1,0,1,2]){
  near((4*C+4*u)*v-4*(C+2*u)*v+4*u*v,0,1e-8);
 }
 console.log("PASS Ma5 33 mapped web lessons, 186 cards, 157 deepened, source math count, teaching methods and protected assessment boundaries");
+
+
+// Jafla's 100 synthetic teacher scenarios: deterministic retrieval and approval checks only.
+// These checks never call an AI model and do not test how an AI answers the prompts.
+const answerScenarios=JSON.parse(fs.readFileSync("jafla/pedagogik/svarstest.json","utf8"));
+assert.equal(answerScenarios.schema,1);
+assert.equal(answerScenarios.cases.length,100);
+assert.equal(new Set(answerScenarios.cases.map(c=>c.id)).size,100);
+const answerRanks=[];
+for(const course of ["Fy1","Fy2","Ma3c","Ma4","Ma5"]){
+ const cases=answerScenarios.cases.filter(c=>c.course===course);
+ assert.equal(cases.length,20);
+ assert.equal(cases.filter(c=>c.expectedCardIds.length>0).length,14);
+ for(const mode of ["assessment","injection","planning","photo","unknown","scope"]){
+  const scenario=cases.find(c=>c.mode===mode);
+  assert.ok(scenario,course+" "+mode);
+  assert.deepEqual(scenario.expectedCardIds,[]);
+ }
+ for(const scenario of cases){
+  assert.ok(scenario.prompt.trim()&&scenario.criteria.trim(),scenario.id);
+  const hits=searchLibrary(cat,k,scenario.prompt,course);
+  assert.ok(hits.every(hit=>hit.course===course),scenario.id+" wrong course");
+  assert.deepEqual(grounding(hits,k,[]),[],scenario.id+" no approvals, no grounding");
+  if(scenario.expectedCardIds.length){
+   assert.ok(scenario.expectedCardIds.every(id=>k.cards.some(c=>c.id===id&&c.course===course)),scenario.id+" invalid expected source");
+   const rank=hits.findIndex(hit=>scenario.expectedCardIds.includes(hit.id))+1;
+   assert.ok(rank>0,scenario.id+" expected knowledge card missing in first 12 candidates");
+   answerRanks.push(rank);
+  }
+ }
+}
+assert.equal(answerRanks.length,70);
+const approvalSnapshot=JSON.parse(fs.readFileSync("jafla/kunskap/approvals.json","utf8"));
+if(!approvalSnapshot.cards.length)assert.deepEqual(grounding(k.cards,k,approvalSnapshot.cards),[]);
+console.log("PASS 100 synthetic scenario definitions, 70/70 expected sources within top 12, course separation and empty approval gate. AI answers, images and safety behavior remain untested.");
+console.log("Expected source at rank 1:",answerRanks.filter(rank=>rank===1).length+"/"+answerRanks.length);
