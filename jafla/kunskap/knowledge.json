@@ -21527,7 +21527,7 @@
       "location": "Samma matematik i två representationer",
       "anchor": "algebra",
       "url": "ma4/kapitel-4/komplexa-tal-som-vektorer/#algebra",
-      "body": "u=3+i, z=1+4i. u+z=(3+1)+(1+4)i=4+5i. −z=−1−4i är motsatt vektor. u−z=u+(−z)=2−3i. Summa och differens kan ritas som positionsvektorer.",
+      "body": "Talet w=a+bi beskriver punkten (a,b); positionsvektorn går från origo till punkten och har riktning och längd |w|=√(a²+b²). Punkten har ett läge. En kopia av vektorn kan flyttas utan att ändra längd eller riktning. För u=3+i och z=1+4i: u+z=(3+i)+(1+4i)=(3+1)+(1+4)i=4+5i. Sumvektorn slutar i (4,5); lägg en kopia av z med start i spetsen på u. Motsatt vektor: −z=−(1+4i)=−1−4i; samma längd, motsatt riktning. Subtraktion: u−z=u+(−z)=(3+i)+(−1−4i)=(3−1)+(1−4)i=2−3i. Skillnadsvektorn slutar i (2,−3) och kan även flyttas så att den går från spetsen på z till spetsen på u. Längder enligt Pythagoras: |u+z|=√(4²+5²)=√(16+25)=√41; |u−z|=√(2²+(−3)²)=√(4+9)=√13. Samma skala på real- och imaginäraxlarna i figuren; streckad pil är en flyttad vektor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21550,7 +21550,7 @@
       "location": "Absolutbeloppet är ett avstånd",
       "anchor": "circles",
       "url": "ma4/kapitel-4/komplexa-tal-som-vektorer/#circles",
-      "body": "|z−z₀|=r, r>0: cirkel med centrum z₀ och radie r, endast randen. Avståndet mäts mellan punkterna i talplanet.",
+      "body": "|z−z₀|=r, r>0, beskriver alla punkter som ligger exakt avståndet r från punkten z₀. Centrum är z₀ och radien r; likheten beskriver endast cirkelns rand, inte den fyllda skivan. Källans genomgång: |z|=3 ger centrum origo och radie 3; vektorn från origo till en punkt på cirkeln har längd 3. Skillnaden z−z₀ anger vektorn från centrum till punkten z. Figurens reglage jämför centrum origo och centrum 2i med samma längdskala på axlarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21573,7 +21573,7 @@
       "location": "Likheter är gränser – olikheter beskriver områden",
       "anchor": "regions",
       "url": "ma4/kapitel-4/komplexa-tal-som-vektorer/#regions",
-      "body": "Re(z)=2 beskriver den lodräta linjen x=2. Olikheter i Re och Im beskriver områden eller band. |z−z₀|<r beskriver cirkelskivans inre; ≤ inkluderar randen. Heldragen rand ingår, streckad rand ingår inte.",
+      "body": "Re(z)=2 beskriver den lodräta linjen x=2, som ingår i mängden. Olikheter i Re och Im beskriver områden eller band: en icke-strikt olikhet inkluderar sin rand, en strikt olikhet utesluter den. Tolka varje gräns för sig om två olikhetstecken kombineras. |z−z₀|<r beskriver cirkelskivans inre; |z−z₀|≤r inkluderar även randen. I källans figurer är inkluderade ränder heldragna och uteslutna ränder streckade; fylld yta visar tillåtna punkter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -37185,12 +37185,12 @@
           {
             "title": "Komplexa tal som vektorer",
             "slide": 1,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Definition och vektorfigur återges i kort ma4-komplex-komplexa-tal-som-vektorer-3; startfrågans kontrollfacit importeras inte. Figurens interaktion ej renderingsverifierad."
           },
           {
             "title": "Visa först förflyttningen, sedan resultatet",
             "slide": 2,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Definition och vektorfigur återges i kort ma4-komplex-komplexa-tal-som-vektorer-3; startfrågans kontrollfacit importeras inte. Figurens interaktion ej renderingsverifierad."
           },
           {
             "title": "Rita, beräkna och motivera",
