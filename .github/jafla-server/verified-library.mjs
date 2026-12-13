@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { createPilotGate, testPilotGate } from "./pilot-gate.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
 
-export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, reserveUnits}) {
+export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null}) {
   if (!/^[0-9a-f]{40}$/.test(expectedRevision)) throw Error("Expected an exact trusted revision");
   const root = realpathSync(fileURLToPath(new URL("../../", import.meta.url)));
   const git = (...args) => execFileSync("git", args, {cwd:root,encoding:"utf8",timeout:30000,maxBuffer:8*1024*1024}).trim();
@@ -31,7 +31,7 @@ export function loadVerifiedPilot({expectedRevision, maxRequests, budgetUnits, r
   const emptyCatalog = {lessons:[],planning:[]};
   const selectIds = (question,course) => searchLibrary(emptyCatalog,approvedKnowledge,question,course,20).map(c=>c.id);
   return createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:result.approvedCardIds,
-    selectIds,maxRequests,budgetUnits,reserveUnits});
+    selectIds,maxRequests,budgetUnits,reserveUnits,budgetLedger});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
