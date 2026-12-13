@@ -25,6 +25,9 @@ test((await checkCalculation("Fy1",{...examples[0][1],values:{push:"12",friction
 test((await checkCalculation("Fy2",{...examples[1][1],values:{v:"6",r:"0"}})).status==="unavailable","zero radius");
 test((await checkCalculation("Ma3c",{kind:"integral",values:{f:"1/t",a:"-1",b:"1"},expected:"0"})).status==="unavailable","singularity");
 test((await checkCalculation("Ma5",{kind:"choose",values:{n:"2",k:"3"},expected:"0"})).status==="unavailable","invalid combinatorics");
+test((await checkCalculation("Ma3c",{kind:"integral",values:{f:"t/t",a:"-1",b:"1"},expected:"2"})).status==="unavailable","hole hidden by cancellation");
+test((await checkCalculation("Ma3c",{kind:"integral",values:{f:"sin(t)",a:"0",b:"pi"},expected:"2"})).status==="match","continuous sine integral");
+test((await checkCalculation("Ma3c",{kind:"integral",values:{f:"t/2",a:"0",b:"4"},expected:"4"})).status==="match","constant denominator");
 test((await checkCalculation("Ma4",{...examples[4][1],expected:"__import__('os')"})).status==="unavailable","no arbitrary code");
 test(!validClaim("Fy2",examples[0][1]),"wrong course");
 test(!validClaim("Fy1",{...examples[0][1],extra:"x"}),"extra fields");
