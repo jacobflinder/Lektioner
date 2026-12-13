@@ -178,5 +178,5 @@ assert.equal(k.ma4Chapter4Backfill.lessons.length,13);
 const ma4ch4=k.cards.filter(c=>c.id.startsWith("ma4-komplex-"));assert.equal(ma4ch4.length,69);
 for(const l of k.ma4Chapter4Backfill.lessons){assert.ok(l.exclusions.some(m=>m.reason.includes("Individuell utcheckning")));for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(ma4ch4.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
 for(const [q,id] of [["pq-formeln med komplexa koefficienter","ma4-komplex-andragradsekvationer-3"],["De Moivres formel","ma4-komplex-de-moivre-3"],["Division med nämnarens konjugat","ma4-komplex-multiplikation-division-komplexa-2"],["Liggande stolen arbetsgång","ma4-komplex-polynomdivision-2"],["Härledning av rotationsregler","ma4-komplex-multiplicera-dividera-med-i-3"]]){const hits=searchLibrary(cat,k,q,"Ma4",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
-near(32*Math.cos(Math.PI/6),16*Math.sqrt(3));near(32*Math.sin(Math.PI/6),16);near((-9+21)/10,1.2);near((2*8+3*4-5*2+6),(2+2)*(2*4-2-3)+12);
+near(32*Math.cos(Math.PI/6),16*Math.sqrt(3));near(32*Math.sin(Math.PI/6),16);near((-9/10)*1-(-7/10)*(-3),-3);near((-9/10)*(-3)+(-7/10)*1,2);near((2*8+3*4-5*2+6),(2+2)*(2*4-2-3)+12);
 console.log("PASS Ma4 chapter 4 method retrieval and source mapping");
