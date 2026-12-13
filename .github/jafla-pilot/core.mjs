@@ -50,7 +50,7 @@ export async function answer({raw,catalog,knowledge,approvedIds=[],mode="mock",i
  const sources=eligibleSources(catalog,knowledge,course,question,approvedIds);
  if(!sources.length)return {mode,status:"no-approved-source",text:"Jag saknar ett godkänt källavsnitt för den här frågan. Fråga din lärare eller använd lektionen.",sources:[]};
  const ticket=reserve();
- const response=await invoke({course,question,sources});
+ let response;try{response=await invoke({course,question,sources});}catch(e){settle(ticket,undefined);throw e;}
  settle(ticket,response.usage);
  if(typeof response.text!=="string"||!response.text.trim())throw new PilotError(502,"AI:n gav inget fullständigt svar. Ingen automatisk omkörning.");
  return {mode,status:"unreviewed",text:response.text,sections:response.sections||[],sources:sources.filter(s=>!response.sourceIds||response.sourceIds.includes(s.id)).map(({id,title,source})=>({id,title,source})),usage:response.usage};
@@ -68,12 +68,12 @@ export function createBudget({file,monthlyMicros,dailyCalls,contextTokens,output
  const persist=state=>{const tmp=file+".tmp";const fd=fs.openSync(tmp,"w",0o600);try{fs.writeFileSync(fd,JSON.stringify(state));fs.fsyncSync(fd);}finally{fs.closeSync(fd);}fs.renameSync(tmp,file);};
  let state;
  try{
-  state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):{month:"",day:"",spent:0,calls:0};
-  if(typeof state.month!=="string"||typeof state.day!=="string"||!Number.isSafeInteger(state.spent)||state.spent<0||!Number.isSafeInteger(state.calls)||state.calls<0)throw Error("Skadad budgetfil – stopp.");
+  state=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):{month:"",day:"",spent:0,calls:0,blocked:false};
+  if(typeof state.month!=="string"||typeof state.day!=="string"||!Number.isSafeInteger(state.spent)||state.spent<0||!Number.isSafeInteger(state.calls)||state.calls<0||(state.blocked!==undefined&&typeof state.blocked!=="boolean"))throw Error("Skadad budgetfil – stopp.");
  }catch(e){close();throw e;}
  const tickets=new Set();
  function reserve(){
-  if(closed)throw new PilotError(503,"Budgeten är stängd.");
+  if(closed||state.blocked)throw new PilotError(503,"Budgeten är stängd eller spärrad efter avvikande tokenrapport. Manuell granskning krävs.");
   const day=now().toISOString().slice(0,10),month=day.slice(0,7);
   if(day<state.day||month<state.month)throw new PilotError(503,"Systemklockan har gått bakåt.");
   const current={...state};
@@ -85,7 +85,8 @@ export function createBudget({file,monthlyMicros,dailyCalls,contextTokens,output
  }
  function settle(ticket,usage){
   if(!tickets.delete(ticket)||closed)return;
-  if(!usage||!Number.isSafeInteger(usage.input_tokens)||usage.input_tokens<0||usage.input_tokens>contextTokens||!Number.isSafeInteger(usage.output_tokens)||usage.output_tokens<0||usage.output_tokens>outputTokens)return;
+  if(!usage||!Number.isSafeInteger(usage.input_tokens)||usage.input_tokens<0||!Number.isSafeInteger(usage.output_tokens)||usage.output_tokens<0)return;
+  if(usage.input_tokens>contextTokens||usage.output_tokens>outputTokens){const next={...state,blocked:true};persist(next);state=next;throw new PilotError(503,"Tokenrapporten överskred konfigurationen. Live spärrat tills budgeten har granskats.");}
   if(ticket.month!==state.month)return;
   const actual=cost(usage.input_tokens,inputRateMicrosPerMillion)+cost(usage.output_tokens,outputRateMicrosPerMillion);
   const next={...state,spent:state.spent-ticket.worst+actual};persist(next);state=next;
