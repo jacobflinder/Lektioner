@@ -133,3 +133,10 @@ for(const ch of [1,2,3,4]){
 }
 
 if(knowledge.ma3cChapter4Backfill){assert.ok(current.lessons.filter(l=>l.course==="Ma3c").every(l=>knowledge.cards.some(c=>c.course==="Ma3c"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))),"Missing registered Ma3c lesson");}
+
+if(knowledge.ma4Chapter1Backfill){
+ const b=knowledge.ma4Chapter1Backfill;
+ assert.deepEqual(b.lessons.map(l=>l.path).sort(),current.lessons.filter(l=>l.path.startsWith("ma4/kapitel-1/")).map(l=>l.path).sort());
+ for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8");const plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," ");for(const m of l.locations){assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing Ma4 source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Ma4 card "+id);}}
+ console.log("PASS Ma4 chapter 1 source locations and address coverage");
+}
