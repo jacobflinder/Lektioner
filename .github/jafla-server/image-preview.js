@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id);
  const ids=["left","top","right","bottom"], edges=ids.map($);
  const cap=12*1024*1024,outputCap=4*1024*1024;
- let source=null,sourceURL=null,resultURL=null,generation=0,prepared=false,busy=false;
+ let source=null,sourceURL=null,resultURL=null,generation=0,prepared=false,busy=false,drag=null;
  const sig=[137,80,78,71,13,10,26,10];
  const fail=msg=>{throw Error(msg)};
  function dimensions(w,h){
@@ -58,7 +58,7 @@
   $("result-section").hidden=true;$("confirm").checked=false;$("done").disabled=true;$("ready").textContent="";
  }
  function clearSource(){
-  generation++;busy=false;clearResult();
+  generation++;busy=false;drag=null;clearResult();
   if(sourceURL)URL.revokeObjectURL(sourceURL);sourceURL=null;
   if(source)source.removeAttribute("src");source=null;
   $("source").width=1;$("source").height=1;$("crop-section").hidden=true;
@@ -105,6 +105,30 @@
   }catch(e){if(ticket===generation){clearSource();$("file").value="";$("status").textContent=e instanceof Error?e.message:"Bilden kunde inte läsas.";}}
  });
  edges.forEach(e=>e.addEventListener("input",()=>{generation++;busy=false;clearResult();draw()}));
+ // Pointer selection is an alternative to the exact numeric edge controls.
+ const preview=$("source");
+ function point(e){
+  const b=preview.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(source.naturalWidth,Math.round((e.clientX-b.left)*source.naturalWidth/b.width))),
+          y:Math.max(0,Math.min(source.naturalHeight,Math.round((e.clientY-b.top)*source.naturalHeight/b.height)))};
+ }
+ function applyDrag(e){
+  if(!drag||drag.id!==e.pointerId||!source)return;
+  const p=point(e),a=drag.start;
+  const x=Math.min(p.x,a.x),y=Math.min(p.y,a.y),r=Math.max(p.x,a.x),b=Math.max(p.y,a.y);
+  if(r<=x||b<=y)return;
+  [x,y,r,b].forEach((v,i)=>{edges[i].value=String(v)});
+  draw();
+ }
+ preview.addEventListener("pointerdown",e=>{
+  if(!source||e.button!==0||drag)return;
+  generation++;busy=false;clearResult();
+  drag={id:e.pointerId,start:point(e)};preview.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ preview.addEventListener("pointermove",applyDrag);
+ preview.addEventListener("pointerup",e=>{applyDrag(e);if(drag?.id===e.pointerId)drag=null});
+ preview.addEventListener("pointercancel",()=>{drag=null});
+ preview.addEventListener("lostpointercapture",()=>{drag=null});
  $("reset").addEventListener("click",()=>{generation++;busy=false;resetEdges()});
  $("clear").addEventListener("click",()=>{clearSource();$("file").value="";$("status").textContent="Ingen bild vald."});
  $("prepare").addEventListener("click",async()=>{
