@@ -83,7 +83,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  }else{
   const [,p,model,directory,bankPath]=args,maxTokens=Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),reasoning=process.env.JAFLA_OMLX_REASONING??"auto";
   try{
-   const provider=createLocalProvider({port:Number(p),model,maxTokens,omlxReasoning:reasoning,apiKey:process.env.JAFLA_LOCAL_API_KEY??""});
+   const provider=createLocalProvider({port:Number(p),model,maxTokens,omlxReasoning:reasoning,omlxContextTokens:process.env.JAFLA_OMLX_CONTEXT_TOKENS===undefined?null:Number(process.env.JAFLA_OMLX_CONTEXT_TOKENS),apiKey:process.env.JAFLA_LOCAL_API_KEY??""});
    const report=await runSyntheticImageBenchmark({directory,bankPath,provider,modelLabel:model,maxTokens,reasoning});
    console.log(JSON.stringify(report,null,2));
    if(report.technicalAccepted!==15)process.exitCode=1;

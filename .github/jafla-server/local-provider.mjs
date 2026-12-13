@@ -3,17 +3,18 @@
 import http from "node:http";
 import {createHash} from "node:crypto";
 const positive=(v,max)=>Number.isSafeInteger(v)&&v>0&&v<=max;
-export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto"}={}){
- if(!["auto","off"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
+export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null}={}){
+ if(!["auto","off","on"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
  if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
- const request=(body,signal,requestLimit=maxPromptBytes+4096)=>new Promise((resolve,reject)=>{
+ if(omlxContextTokens!==null&&(!positive(omlxContextTokens,32768)||maxTokens>=omlxContextTokens))throw Error("Invalid operator oMLX context reservation");
+ const request=(body,signal,requestLimit=maxPromptBytes+4096,path="/v1/chat/completions")=>new Promise((resolve,reject)=>{
   let completed=false,timer,req;
   const finish=(err,value)=>{if(completed)return;completed=true;clearTimeout(timer);signal?.removeEventListener("abort",cancel);err?reject(Error(err)):resolve(value)};
   const cancel=()=>{req?.destroy();finish("local-model-aborted")};
   if(signal?.aborted)return cancel();
   const raw=Buffer.from(JSON.stringify(body));
   if(raw.length>requestLimit)return finish("local-request-too-large");
-  req=http.request({hostname:"127.0.0.1",port,path:"/v1/chat/completions",method:"POST",agent:false,headers:{"Content-Type":"application/json","Content-Length":raw.length,...(apiKey?{Authorization:"Bearer "+apiKey}:{})}},res=>{
+  req=http.request({hostname:"127.0.0.1",port,path,method:"POST",agent:false,headers:{"Content-Type":"application/json","Content-Length":raw.length,...(apiKey?{Authorization:"Bearer "+apiKey}:{})}},res=>{
    if(res.statusCode!==200){res.destroy();return finish("local-model-http-error")}
    const chunks=[];let bytes=0;
    res.on("data",c=>{bytes+=c.length;if(bytes>256000){res.destroy();finish("local-response-too-large")}else chunks.push(c)});
@@ -29,10 +30,22 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
  async function complete(messages,{signal,reservationUnits},requestLimit){
   if(!positive(reservationUnits,100000))throw Error("Invalid local reservation");
   const started=performance.now();
+  const thinking=omlxReasoning==="auto"?{}:{chat_template_kwargs:{enable_thinking:omlxReasoning==="on"}};
+  let preflight=null;
+  const isImage=messages.some(m=>Array.isArray(m.content));
+  // v0.8.5 tokenizer rejects media parts. Do not equate base64 bytes or
+  // the text-only token count with the full vision prompt.
+  if(omlxContextTokens!==null&&!isImage){
+   const counted=await request({model,messages,...thinking,return_token_strs:false},signal,requestLimit,"/v1/tokenize");
+   if(!positive(counted?.count,1000000)||!positive(counted?.max_model_len,1000000)||!Array.isArray(counted.tokens)||counted.tokens.length!==counted.count||!counted.tokens.every(t=>Number.isSafeInteger(t)&&t>=0))throw Error("local-tokenization-unverified");
+   const limit=Math.min(omlxContextTokens,counted.max_model_len,reservationUnits);
+   preflight={promptTokens:counted.count,contextLimit:limit,outputReserved:maxTokens};
+   if(counted.count+maxTokens>limit)return {parsed:null,usageUnits:0,blockedReason:"local-context-insufficient",metrics:{elapsedMs:Math.round(performance.now()-started),omlxReasoningRequested:omlxReasoning,contextPreflight:preflight,finishReason:null,promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")}};
+  }
   // oMLX v0.8.5 ChatCompletionRequest normalizes enable_thinking into the template.
   // Auto deliberately leaves the parameter absent. Do not send reasoning_effort=none.
   // Model/profile forced settings may override a request, so this is requested mode only.
-  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"},...(omlxReasoning==="off"?{chat_template_kwargs:{enable_thinking:false}}:{})},signal,requestLimit);
+  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"},...thinking},signal,requestLimit);
   const usage=r?.usage;
   // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
   // of the gate. The reservation must be provisioned for the local workload.
@@ -43,9 +56,11 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const reasoningTokens=Number.isSafeInteger(reportedReasoning)&&reportedReasoning>=0&&reportedReasoning<=usage.completion_tokens?reportedReasoning:null;
   const finishReason=["stop","length","tool_calls","content_filter","function_call"].includes(firstChoice?.finish_reason)?firstChoice.finish_reason:null;
   const metrics={elapsedMs:Math.round(performance.now()-started),promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
+   contextPreflight:preflight,contextLimitConfigured:omlxContextTokens,contextCheck:isImage?"media-not-precounted":preflight?"text-precounted":"not-configured",
    promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")};
   // Keep reported usage even if output is malformed, truncated or tool-like.
   const invalid=()=>({parsed:null,usageUnits:units,metrics});
+  if(omlxContextTokens!==null&&(units>omlxContextTokens||(preflight&&(usage.prompt_tokens!==preflight.promptTokens||units>preflight.contextLimit))))return {parsed:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
   if(usage.completion_tokens>maxTokens)return {parsed:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
   if(omlxReasoning==="off"&&((metrics.reasoningTokens??0)>0||metrics.reasoningContentPresent===true))return invalid();
   if(!Array.isArray(r.choices)||r.choices.length!==1)return invalid();
@@ -64,7 +79,8 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const system=input.instructions+"\n"+contract;
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
   if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2"].includes(input.outputContract))throw Error("Invalid text output contract");
-  const {parsed,usageUnits,metrics}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits});
+  const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits});
+  if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
   const invalid=()=>({output:null,usageUnits,metrics});
   if(!parsed)return invalid();
   const keys=Object.keys(parsed).sort().join(",");

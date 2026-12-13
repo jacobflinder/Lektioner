@@ -40,6 +40,8 @@ jobs:
         run: node .github/jafla-server/test-transcription-review.mjs
       - name: Test local image inference transport and confirmation
         run: node .github/jafla-server/test-image-pilot.mjs
+      - name: Test local context reservation before generation
+        run: node .github/jafla-server/test-context-reservation.mjs
       - name: Test local model adapter and synthetic class benchmark
         run: node .github/jafla-server/test-local-provider.mjs
       - name: Test synthetic usage statistics and authenticated local dashboard

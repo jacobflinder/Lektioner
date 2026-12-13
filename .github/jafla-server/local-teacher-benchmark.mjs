@@ -108,7 +108,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
    const fixtureDirectory=fixtureArg&&fixtureArg!=="-"?fixtureArg:null;
    const contextById=contextPath?readJson(contextPath,64*1024).data:{};
-   const local={port:Number(p),model,maxTokens,omlxReasoning:reasoning,apiKey:process.env.JAFLA_LOCAL_API_KEY??""};
+   const local={port:Number(p),model,maxTokens,omlxReasoning:reasoning,omlxContextTokens:process.env.JAFLA_OMLX_CONTEXT_TOKENS===undefined?null:Number(process.env.JAFLA_OMLX_CONTEXT_TOKENS),apiKey:process.env.JAFLA_LOCAL_API_KEY??""};
    const reserveUnits=32000;
    const pilot=createVerifiedLocalPilot({library:{expectedRevision,maxRequests:85,budgetUnits:85*reserveUnits,reserveUnits},local,reportTechnicalMetadata:true});
    const imageProvider=fixtureDirectory!==null?createLocalProvider(local):null;

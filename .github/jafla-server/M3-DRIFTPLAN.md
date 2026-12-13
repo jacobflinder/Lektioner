@@ -27,3 +27,6 @@ D. Elevpilot: säker 4G-åtkomst, skolans beslut, test av elevgränssnitt i verk
 
 ## Uppdatering efter Jacobs modelltest 2026-12-13
 Se [M3-testresultaten](M3-TESTRESULTAT-20261213.md). oMLX 0.8.5 och Qwen3.6-35B-A3B-4bit är installerade och fungerar enligt Jacob. Metodstyrning är prioriterad i nästa integrationsarbete. Reasoning Off utreds, inte låst som driftstandard. Ingen ändring av pedagogisk norm eller godkännandegrind. Elevnätet är kommunens låsta nät och Mac använder Pocket WiFi (4G); extern anslutning är inte löst eller tillåten ännu. Inga nya praktiska uppgifter för Jacob i utvecklingschatten just nu.
+
+## Överlämning från installationschatten
+Se https://github.com/jacobflinder/Lektioner/pull/554#issuecomment-7679982157 för faktisk Mac-konfiguration, uppmätta manuella svarstider och metodobservationer. Off först vid kontrollerad jämförelse, inte antagen vinnare. Kontexttak 8192 gäller också systeminstruktion, kort och generering. Lokal textförhandskontroll i adapter; bilders exakta kontextförhandskontroll och faktisk Mac-verifiering kvarstår. Ingen elevtrafik/merge. Rapportera endast faktiskt provad revision, mockresultat separat och exakt kommando när sammanhängande testversion finns.

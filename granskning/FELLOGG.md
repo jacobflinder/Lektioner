@@ -157,6 +157,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Status: Intern integration och regression implementerade; CI och faktisk modelltest återstår.
 - Åtgärd: återanvänd sanering, lokal multimodal transport och versionsbunden granskning. Bekräftade rader skickas separat till befintlig källgrind, aldrig originalfoto eller internt ID. Osäkerhet, ogiltig output, övertrassering och uteblivet godkännande blockerar. En seriell kö i verifierat bildläge; inget publikt gränssnitt, inga riktiga elevdata. Testar syntetisk PNG och HTTP-mock; #553:s 15 bildfall och faktisk oMLX-modell återstår.
 
+### JAFLA-TECH-009 – Kontextreservation kontrollerades inte före textgenerering
+- Upptäckt: 2026-12-13 efter installationsöverlämning; prioritet P1.
+- Status: Delrättelse kodimplementerad, CI och riktig oMLX-körning återstår.
+- Åtgärd: operatörsvalt oMLX-kontexttak, verklig tokenizerförhandskontroll för text inklusive utdatareservation, ingen tyst förkortning, efterkontroll av rapporterad användning. Off/On kan provas med samma kontext. Versionens tokenizer avvisar bilddelar; exakt multimodal förhandskontroll saknas. Ingen elevgodkänd drift.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
