@@ -10,3 +10,12 @@ console.log("PASS retrieval, course boundaries, exact dated exam, no assessment 
 assert.equal(k.coverage.sections.length,12);assert.ok(k.coverage.sections.every(s=>s.cardIds.length));for(const c of k.cards){for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.match(m,/^<math\b[\s\S]*<\/math>$/);}
 const fish=k.cards.find(c=>c.id==="integral-start");assert.equal(fish.workedMath.length,4);assert.match(fish.workedMath[3],/117/);assert.equal(grounding([fish],k,[fish.id])[0].workedMath.length,4);
 console.log("PASS all 12 pilot slide locations and preserved worked MathML in approved grounding");
+
+assert.equal(k.integralBackfill.lessons.length,5);
+for(const [q,id] of [["potensregeln baklänges","primitive-power"],["beräkna konstanten med ett funktionsvärde","condition-worked"],["bevis för fundamentalsatsen i det första areafallet","integral-proof"],["negativ integral och positiv geometrisk area","signed-integral-negative"]]){
+ const hits=searchLibrary(cat,k,q,"Ma3c",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);
+ assert.deepEqual(grounding(hits,k,[]),[]);
+}
+const condition=k.cards.find(c=>c.id==="condition-worked");assert.ok(condition.sourceFormulae.some(f=>f.value==="35=36/2+12+C"));assert.ok(grounding([condition],k,[condition.id])[0].sourceFormulae.length>5);
+assert.ok(k.cards.find(c=>c.id==="integral-proof").motivationMath.length>=10);
+console.log("PASS integral learning cards, proof, source formula preservation and approval gate");
