@@ -14,7 +14,17 @@ const {chromium,webkit}=require("playwright");const assert=require("node:assert/
   await page.locator("#operation").selectOption("force");await page.locator("#math-synthetic").check();await page.locator("#math-submit").click();await page.getByText("Oberoende symbolisk/numerisk kontroll",{exact:false}).waitFor();
   assert.ok(await page.locator("#math-results math").count()>=2);assert.match(await page.locator("#math-results").textContent(),/3/);
   await page.locator("#math-mass").fill("0");await page.locator("#math-submit").click();await page.getByText("massan positiv",{exact:false}).waitFor();assert.equal(await page.locator("#math-results math").count(),0);
+
+  // Synthetic canvas-generated PNG. Reading and preparation must be entirely local.
+  const network=[];page.on("request",r=>network.push(r.url()));
+  const png=await page.evaluate(()=>{const c=document.createElement("canvas");c.width=600;c.height=400;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,600,400);x.fillStyle="#000";x.font="36px sans-serif";x.fillText("2x + 3 = 7",40,70);x.fillText("2x = 4",40,130);return c.toDataURL("image/png").split(",")[1];});
+  await page.locator("#photo-synthetic").check();await page.locator("#photo-file").setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:Buffer.from(png,"base64")});
+  await page.getByText("Lokal förhandsvisning, 600 × 400 px.",{exact:false}).waitFor();assert.equal(await page.locator("#photo-canvas").isVisible(),true);
+  await page.locator("#photo-transcript").fill("2x ? 3 = 7");await page.locator("#photo-confirm").check();assert.equal(await page.locator("#photo-use").isEnabled(),false);
+  await page.locator("#photo-transcript").fill("2x + 3 = 7\n2x = 4");assert.equal(await page.locator("#photo-confirm").isChecked(),false);await page.locator("#photo-confirm").check();await page.locator("#photo-use").click();assert.match(await page.locator("#question").inputValue(),/Manuellt avläst/);assert.match(await page.locator("#question").inputValue(),/2x = 4/);
+  assert.deepEqual(network,[],"Preparing photo or copying text must not make any network request");
+  await page.locator("#photo-clear").click();assert.equal(await page.locator("#photo-canvas").isVisible(),false);assert.equal(await page.locator("#photo-transcript").inputValue(),"");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-  assert.deepEqual(errors,[]);console.log("PASS private mock UI, sources, protected question, genuine local SymPy MathML, invalid mass, no horizontal overflow",process.env.ENGINE,width);
+  assert.deepEqual(errors,[]);console.log("PASS private mock UI, sources, protected question, genuine local SymPy MathML, invalid mass, local photo preparation without network, no horizontal overflow",process.env.ENGINE,width);
  }finally{if(browser)await browser.close();child.kill();}
 })().catch(e=>{console.error(e);process.exit(1)});
