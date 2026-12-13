@@ -121,3 +121,9 @@ assert.equal((230*Math.sqrt(2)).toFixed(0),"325");near(1/50,.02);
 assert.equal((6.626e-34*2.998e8/(1.602e-19*33000)*1e9).toFixed(4),"0.0376");
 assert.equal((42*Math.cos(73*Math.PI/180)).toFixed(1),"12.3");
 console.log("PASS Fy2 selected method sources, full registered address coverage, search and numerical examples");
+
+for(const [ch,count] of [[1,14],[2,10]]){const b=k["ma3cChapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);assert.deepEqual(b.lessons.map(l=>l.path).sort(),cat.lessons.filter(l=>l.path.startsWith("mato1c/kapitel-"+ch+"/")).map(l=>l.path).sort());for(const l of b.lessons)for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+for(const [q,id] of [["faktorisera med pq formeln","ma3c-algebra-factor-pq"],["central differenskvot ur tabell","ma3c-deriv-numerisk-derivering-2"],["härledning av kvadratrotens derivata","ma3c-deriv-potensfunktioner-1"],["tangent till funktion med rot","ma3c-deriv-tangenter-och-derivata-2"]]){const hits=searchLibrary(cat,k,q,"Ma3c",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.match(k.cards.find(c=>c.id==="ma3c-algebra-factor2-book").body,/alla tre nivåerna/);
+near((392-320)/(2020-2008),6);near((6.9-5.7)/(.2),6);near((3.01**2-9)/.01,6.01);near(800*Math.log(1.03)*1.03**2,25.08714959495259,0.01);
+console.log("PASS Ma3c chapter 1–2 retrieval, source maps, book scope and sample arithmetic");
