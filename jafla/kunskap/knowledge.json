@@ -20970,7 +20970,7 @@
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Vad minns du om polär form?",
       "url": "ma4/kapitel-4/eulers-formel/",
-      "body": "z=r(cos v+i sin v), r är avståndet från origo, v vinkeln från positiva realaxeln. Re(z)=r cos v, Im(z)=r sin v.",
+      "body": "z=r(cos v+i sin v), r=|z| är avståndet från origo och v är argumentet från positiva realaxeln. Re(z)=r cos v, Im(z)=r sin v. Enhetscirkelns horisontella projektion är cos v, den vertikala sin v, radien har längd 1. När r>0 ändras beloppet om r ändras men inte riktningen när v hålls oförändrat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20984,14 +20984,17 @@
       "title": "Eulers formel",
       "keywords": [
         "eulers",
-        "formel"
+        "formel",
+        "exponentiallag",
+        "multiplikation",
+        "potens"
       ],
       "path": "ma4/kapitel-4/eulers-formel/index.html",
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Samma tal i två former",
       "anchor": "rep-euler-formel",
       "url": "ma4/kapitel-4/eulers-formel/#rep-euler-formel",
-      "body": "e^(iv)=cos v+i sin v. Alltså z=r(cos v+i sin v)=re^(iv). Exponentialform är samma komplexa tal i ett annat skrivsätt.",
+      "body": "Eulers formel är en matematisk sats: e^(iv)=cos v+i sin v för reellt v i radianer. Alltså z=r(cos v+i sin v)=re^(iv). Exponentialform är samma komplexa tal i ett annat skrivsätt. För z≠0 är r=|z|>0, argumenten kan skilja med heltalsmultipler av 2π; z=0 saknar bestämt argument. Enhetscirkeln illustrerar sambandet men är inte ensam ett bevis. Motivering till exponentnotationen (vid behov): z₁=2(cos(π/6)+i sin(π/6)), z₂=3(cos(π/3)+i sin(π/3)); belopp 2·3=6, argument π/6+π/3=π/6+2π/6=π/2, produkt 6i. Denna likhet med exponentiallagarnas mönster motiverar skrivsättet men bevisar inte Eulers formel. Frivillig tillämpning efter bokarbetet: z₁z₂=(2e^(iπ/6))(3e^(iπ/3))=2·3·e^(iπ/6)·e^(iπ/3)=6e^(i(π/6+π/3))=6e^(iπ/2)=6(cos(π/2)+i sin(π/2))=6(0+i·1)=6i. För r>0 och n∈ℤ gäller (re^(iv))ⁿ=rⁿe^(inv).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -21010,13 +21013,16 @@
         "till",
         "exponentialform",
         "eulers",
-        "formel"
+        "formel",
+        "tangens",
+        "arctan",
+        "omvandling"
       ],
       "path": "ma4/kapitel-4/eulers-formel/index.html",
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Byt mellan rektangulär form och exponentialform",
       "url": "ma4/kapitel-4/eulers-formel/",
-      "body": "z=3+3i: r²=3²+3²=18 ⇒ r=3√2. Bryt ut beloppet: z=3√2(√2/2+i√2/2); v=π/4, alltså 3√2e^(iπ/4).",
+      "body": "Tre genomgångar på bild 8. Bryt ut absolutbeloppet: z=3+3i, r²=3²+3²=9+9=18, r=√18=3√2. z=3√2(3/(3√2)+3i/(3√2))=3√2(1/√2+i/√2)=3√2(√2/2+i√2/2). cos v=√2/2, sin v=√2/2, v=π/4 i första kvadranten. z=3√2(cos(π/4)+i sin(π/4))=3√2e^(iπ/4). Använd tangens: z=1+√3i, r=√(1²+(√3)²)=√(1+3)=2; tan v=√3/1=√3; v=arctan(√3)+nπ=π/3+nπ. Första kvadranten ger n=0, v=π/3. z=2(cos(π/3)+i sin(π/3))=2e^(iπ/3). Byt tillbaka: z=2e^(iπ/3)=2(cos(π/3)+i sin(π/3)). cos(π/3)=1/2, sin(π/3)=√3/2. z=2(1/2+i√3/2)=2·(1/2)+2·i·(√3/2)=2/2+i(2√3/2)=1+i√3. Kontroll: |z|=√(1²+(√3)²)=√(1+3)=√4=2; båda koordinater positiva, första kvadranten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -21036,13 +21042,16 @@
         "negativa",
         "argument",
         "eulers",
-        "formel"
+        "formel",
+        "komplex exponent",
+        "realdel",
+        "imaginärdel"
       ],
       "path": "ma4/kapitel-4/eulers-formel/index.html",
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Negativa argument",
       "url": "ma4/kapitel-4/eulers-formel/",
-      "body": "Negativ v betyder medurs. För z=3e^(−iπ/2): cos(−π/2)=0, sin(−π/2)=−1, alltså z=−3i.",
+      "body": "Negativ v betyder medurs från positiva realaxeln. För z=3e^(−iπ/2): argument −π/2 innebär 90° medurs, negativa imaginära axeln. z=3(cos(−π/2)+i sin(−π/2))=3(0+i(−1))=3(0−i)=−3i. Beloppet 3 ensamt skiljer inte mellan −3 och −3i; riktningen avgör. Frivillig fördjupning från bild 12: z=e^(2−3i)=e²·e^(−3i)=e²(cos(−3)+i sin(−3))=e²(cos 3−i sin 3)=e² cos 3−i e² sin 3. Re(z)=e² cos 3, Im(z)=−e² sin 3. Belopp e², ett argument −3 radianer, båda koordinater negativa. Använd exponentiallagen och cosinus jämnhet/sinus uddahet. Detta är extra, inte ett krav i huvudgenomgången.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -21064,7 +21073,7 @@
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Var hamnar vi efter en halv rotation?",
       "url": "ma4/kapitel-4/eulers-formel/",
-      "body": "e^(iπ)=cos π+i sin π=−1 ⇒ e^(iπ)+1=0.",
+      "body": "Eulers identitet: cos π=−1 och sin π=0. e^(iπ)=cos π+i sin π=−1+i·0=−1. Addera 1 i båda leden: e^(iπ)+1=0. En halv rotation på enhetscirkeln ger punkten (−1,0).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -21100,14 +21109,17 @@
         "fördjupning:",
         "serier",
         "eulers",
-        "formel"
+        "formel",
+        "potensserie",
+        "konvergens",
+        "härledning"
       ],
       "path": "ma4/kapitel-4/eulers-formel/index.html",
       "blob": "bc6f65c0885547734faca79765211d372435008f",
       "location": "Se hur två serier gömmer sig i en",
       "anchor": "euler-option-series",
       "url": "ma4/kapitel-4/eulers-formel/#euler-option-series",
-      "body": "Sätt iv i exponentialserien. Potenser av i upprepas i, −1, −i, 1. De jämna potenserna ger cosinusserien, de udda i gånger sinusserien. Detta är frivillig fördjupning.",
+      "body": "Frivillig matematisk fördjupning, inte förkunskapskrav. Utgångspunkt: eˣ=1+x+x²/2!+x³/3!+x⁴/4!+x⁵/5!+…; cos v=1−v²/2!+v⁴/4!−…; sin v=v−v³/3!+v⁵/5!−…. Sätt x=iv: e^(iv)=1+iv+(iv)²/2!+(iv)³/3!+(iv)⁴/4!+(iv)⁵/5!+…. Potenser: i⁰=1, i¹=i, i²=−1, i³=−i, i⁴=1, i⁵=i. Då e^(iv)=1+iv−v²/2!−iv³/3!+v⁴/4!+iv⁵/5!+…. Samla jämna och udda potenser: e^(iv)=(1−v²/2!+v⁴/4!−…)+i(v−v³/3!+v⁵/5!−…)=cos v+i sin v. De jämna potenserna blir reella, de udda imaginära. Härledningen förutsätter att serierna konvergerar och att termerna får grupperas; de resultaten bevisas inte i lektionen. Enhetscirkeln illustrerar men bevisar inte ensam satsen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21682,7 +21694,7 @@
       "location": "Förläng utan att ändra värdet",
       "anchor": "d-why",
       "url": "ma4/kapitel-4/multiplikation-division-komplexa/#d-why",
-      "body": "u=a+bi, ū=a−bi. uū=(a+bi)(a−bi)=a²−b²i²=a²+b²=|u|². Om u≠0 får z/u=zū/(a²+b²); förläng både täljare och nämnare.",
+      "body": "För u=a+bi med a,b reella är ū=a−bi. Multiplicera alla fyra delprodukter: uū=(a+bi)(a−bi)=a·a+a(−bi)+(bi)a+(bi)(−bi)=a²−abi+abi−b²i²=a²−b²i²=a²−b²(−1)=a²+b²=|u|². För u≠0 är även ū≠0 och a²+b²>0. Förläng hela kvoten med ett uttryck lika med 1: z/u·ū/ū=zū/(uū)=zū/(a²+b²). Både täljare och nämnare måste multipliceras; nämnaren blir reell och positiv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21702,7 +21714,7 @@
       "location": "Beräkna z/u – ett beslut i taget",
       "anchor": "d-princip",
       "url": "ma4/kapitel-4/multiplikation-division-komplexa/#d-princip",
-      "body": "(−3+2i)/(1−3i)=[(−3+2i)(1+3i)]/[(1−3i)(1+3i)]. Nämnare 1−9i²=10. Täljare −3−9i+2i+6i²=−9−7i. Kvoten −9/10−7i/10. Kontrollera genom att multiplicera tillbaka.",
+      "body": "För z=−3+2i och u=1−3i: välj ū=1+3i. Förläng (−3+2i)/(1−3i)=[(−3+2i)(1+3i)]/[(1−3i)(1+3i)]. Nämnare: (1−3i)(1+3i)=1+3i−3i−9i²=1−9i²=1−9(−1)=1+9=10. Täljaren: de fyra produkterna är (−3)·1=−3, (−3)(3i)=−9i, (2i)·1=2i och (2i)(3i)=6i². Alltså −3−9i+2i+6i²=−3−7i+6i²=−3−7i+6(−1)=−3−7i−6=−9−7i. Kvoten är (−9−7i)/10=−9/10−(7/10)i. Kontroll: (1−3i)(−9−7i)/10=(−9−7i+27i+21i²)/10=(−9+20i+21(−1))/10=(−30+20i)/10=−3+2i. Vi får tillbaka täljaren.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21745,7 +21757,7 @@
       "location": "Division när nämnaren är rent imaginär",
       "anchor": "d-extra",
       "url": "ma4/kapitel-4/multiplikation-division-komplexa/#d-extra",
-      "body": "Förläng (3+i)/(2i) med −i/−i: (1−3i)/2. Division kräver nämnare skild från noll.",
+      "body": "Frivillig fördjupning: (3+i)/(2i). Nämnaren 2i är skild från noll; dess konjugat är −2i. Förläng med −i/−i: (3+i)/(2i)=[(3+i)(−i)]/[(2i)(−i)]. Täljare: (3+i)(−i)=−3i−i²=−3i−(−1)=1−3i. Nämnare: (2i)(−i)=−2i²=−2(−1)=2. Kvoten är (1−3i)/2=1/2−(3/2)i. Varför 1/i=−i? 1/i=(1·(−i))/(i·(−i))=(−i)/(−i²)=(−i)/1=−i. Förlängning med i ger också samma resultat efter teckenförenkling.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21766,7 +21778,7 @@
       "location": "Byt från (a; b) till (r; v)",
       "anchor": "representation",
       "url": "ma4/kapitel-4/polar-form/#representation",
-      "body": "a=r cos v, b=r sin v, r=√(a²+b²). z=r(cos v+i sin v). Vinkel moturs från positiva realaxeln; här väljs 0°≤v<360° när r>0. För z=0 saknas argument.",
+      "body": "Punkten (a;b) och beloppet r tillsammans med argumentet v är två representationer av samma komplexa tal. a=r cos v, b=r sin v, r=|z|=√(a²+b²), z=r(cos v+i sin v). Vinkel moturs från positiva realaxeln; här väljs 0°≤v<360° när r>0. För z=0 är r=0 och argumentet inte definierat. Figuren har samma längdskala på båda axlarna; kontrollera tecken i rätt kvadrant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21788,7 +21800,7 @@
       "location": "Från längd och riktning till koordinater",
       "anchor": "from-polar",
       "url": "ma4/kapitel-4/polar-form/#from-polar",
-      "body": "Multiplicera beloppet med cosinus respektive sinus: 5(cos 45°+i sin 45°) ger a≈3,54 och b≈3,54. Kontrollera kvadranten.",
+      "body": "Från polär till rektangulär form: använd a=r cos v och b=r sin v. Källans genomgång: r=5, v=45°, z=5(cos 45°+i sin 45°). Realdelen a=5 cos 45°≈3,54 och imaginärdelen b=5 sin 45°≈3,54. Alltså z≈3,54+3,54i. Båda koordinater är positiva i första kvadranten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21810,7 +21822,7 @@
       "location": "Bestäm absolutbelopp och argument",
       "anchor": "procedure",
       "url": "ma4/kapitel-4/polar-form/#procedure",
-      "body": "För a≠0: tan v=b/a, v=arctan(b/a)+n·180°, n∈ℤ. Välj n så att riktningen stämmer med ritad punkt. För z=−3+3i: r=3√2, v=135°. På imaginära axeln avläses vinkeln direkt.",
+      "body": "För z=a+bi med a≠0: tan v=b/a, v=arctan(b/a)+n·180°, n∈ℤ. Välj n så att riktningen stämmer med ritad punkt; i lektionen används 0°≤v<360°. På imaginära axeln avläses vinkeln direkt. Källans genomgång: z=−3+3i, a=−3, b=3, andra kvadranten. r=√(a²+b²)=√((−3)²+3²)=√(9+9)=√18=√(9·2)=3√2. tan v=3/(−3)=−1; v=arctan(−1)+n·180°=−45°+n·180°. Räknarens −45° ligger i fel kvadrant; välj n=1, v=−45°+180°=135°. Kontrollera cos 135°<0 och sin 135°>0. z=3√2(cos 135°+i sin 135°)=3√2(−√2/2+i√2/2)=−(3·2)/2+((3·2)/2)i=−3+3i. Återomvandlingen ger ursprungstalet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21831,7 +21843,7 @@
       "location": "Varför räcker inte bara arctan?",
       "anchor": "traps",
       "url": "ma4/kapitel-4/polar-form/#traps",
-      "body": "Samma b/a kan ge motsatta riktningar. a=0, b>0 ger 90°; a=0, b<0 ger 270°. z=0 har inget definierat argument.",
+      "body": "Samma kvot b/a kan ge motsatta riktningar, eftersom tangens upprepas efter 180°. Avgör därför argumentet med båda koordinaternas tecken, inte enbart arctan. För a=0 kan b/a inte beräknas: b>0 ger 90°, b<0 ger 270° i lektionens intervall 0°≤v<360°. För z=0 är absolutbeloppet 0 och argumentet inte definierat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21873,7 +21885,7 @@
       "location": "Samma tal – flera argument",
       "anchor": "optional",
       "url": "ma4/kapitel-4/polar-form/#optional",
-      "body": "135°, 495° och −225° beskriver samma riktning, eftersom de skiljer hela varv.",
+      "body": "Frivillig fördjupning: 135°, 495° och −225° beskriver samma riktning: 495°=135°+360°, −225°=135°−360°. Med samma positiva absolutbelopp beskriver de därför samma komplexa tal. Argument kan skilja med heltalsmultipler av 360°.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -36914,27 +36926,51 @@
           {
             "title": "Se sambandet i enhetscirkeln",
             "slide": 4,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Ämnesinnehållet bevarat i kort ma4-komplex-eulers-formel-2; källans valbara status bevarad där tillämpligt. Ingen individuell kontroll importerad. Figur/interaktion ej renderingsverifierad."
           },
           {
             "title": "Två tal – en multiplikation",
             "slide": 5,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Ämnesinnehållet bevarat i kort ma4-komplex-eulers-formel-6; källans valbara status bevarad där tillämpligt. Ingen individuell kontroll importerad. Figur/interaktion ej renderingsverifierad."
           },
           {
             "title": "Nu blir multiplikationen enkel",
             "slide": 7,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Ämnesinnehållet bevarat i kort ma4-komplex-eulers-formel-6; källans valbara status bevarad där tillämpligt. Ingen individuell kontroll importerad. Figur/interaktion ej renderingsverifierad."
           },
           {
             "title": "Fördjupning: mer än en imaginär exponent",
             "slide": 12,
-            "reason": "Aktivitet, start/repetition, figur eller eget försök; inte självständig metodkälla i denna omgång."
+            "reason": "Ämnesinnehållet bevarat i kort ma4-komplex-eulers-formel-9; källans valbara status bevarad där tillämpligt. Ingen individuell kontroll importerad. Figur/interaktion ej renderingsverifierad."
           },
           {
             "title": "Visa att du når dagens mål",
             "slide": 14,
             "reason": "Individuell utcheckning; inget facit."
+          }
+        ],
+        "supplementarySources": [
+          {
+            "path": "ma4/kapitel-4/eulers-formel/math-polish.js",
+            "blob": "65c33eff74d952ec786707a2842290e1ed289ea1",
+            "locations": [
+              "need1",
+              "multiply",
+              "data-conversion-step",
+              "negative",
+              "final2",
+              "transfer",
+              "seriesRows"
+            ],
+            "cardIds": [
+              "ma4-komplex-eulers-formel-2",
+              "ma4-komplex-eulers-formel-6",
+              "ma4-komplex-eulers-formel-8",
+              "ma4-komplex-eulers-formel-9",
+              "ma4-komplex-eulers-formel-10",
+              "ma4-komplex-eulers-formel-13"
+            ],
+            "note": "Kompletterande räkneled och serier; individuell utcheckning i samma fil har inte importerats."
           }
         ]
       },
@@ -37296,6 +37332,21 @@
             "title": "Visa vad du kan",
             "slide": 7,
             "reason": "Individuell utcheckning; inget facit."
+          }
+        ],
+        "supplementarySources": [
+          {
+            "path": "ma4/kapitel-4/multiplikation-division-komplexa/math-solutions.js",
+            "blob": "b78ba086ee999e0f61b4e41a00358d22225eba72",
+            "locations": [
+              "d-idea",
+              "d-extraans"
+            ],
+            "cardIds": [
+              "ma4-komplex-multiplikation-division-komplexa-2",
+              "ma4-komplex-multiplikation-division-komplexa-6"
+            ],
+            "note": "Endast genomgångens metodstöd och frivilliga extraexempel. Eget försök och individuell utcheckning ej importerade."
           }
         ]
       },
