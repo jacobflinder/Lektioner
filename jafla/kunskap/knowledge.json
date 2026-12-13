@@ -135,7 +135,7 @@
       "path": "fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js",
       "blob": "ea5ee47871142cd74cf82bffdff52b95b1d4ed80",
       "location": "law, solveA; crateModel",
-      "body": "F_res = ma. Bestäm först resultanten av de krafter som verkar på föremålet. Vid motriktade horisontella krafter med höger vald som positiv riktning: F_res = F_tryck − F_fr. Därefter a = F_res/m. Accelerationen har resultantens riktning. Enhet m/s². En positiv massa krävs.",
+      "body": "F_res = ma. Bestäm först resultanten av de krafter som verkar på föremålet. Vid motriktade horisontella krafter med höger vald som positiv riktning: F_res = F_tryck − F_fr. Därefter a = F_res/m. Accelerationen har resultantens riktning. Enhet m/s². En positiv massa krävs. Vid cirkelrörelse med konstant fart ändras hastighetens riktning och accelerationen kan vara skild från noll. 1 N=1 kg·m/s². Enhetskontroll för a: N/kg=m/s². Låt eleven först välja föremål, rita krafter, bestämma resultant och omvandla massan till kilogram.",
       "url": "fy1/kapitel-4/newtons-andra-lag/",
       "kind": "knowledge",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -2761,7 +2761,7 @@
       "blob": "59b41d6121385bd80f9fb89f684a925052be4d2b",
       "location": "Dra en kloss med dynamometern; Rita krafterna på klossen",
       "url": "fy1/kapitel-4/newtons-forsta-lag/",
-      "body": "En kraft är en vektor med storlek och riktning, mätt i newton. Välj föremålet först och rita endast krafter på det. Tyngdkraft Fg=mg från masscentrum nedåt, normalkraft FN vinkelrätt mot stödytan, friktion mot glidning eller tendens till glidning. Vid horisontellt drag på plant bord utan vertikal acceleration balanserar FN och Fg. Dynamometerförsöket jämför läder och plexiglas vid samma massa, och samma yta med/utan extra massa. Läs av dragkraften precis vid rörelsestart; skilj observation från förutsägelse.",
+      "body": "En kraft är en vektor med storlek och riktning, mätt i newton. Välj föremålet först och rita endast krafter på det. Tyngdkraft Fg=mg från masscentrum nedåt, normalkraft FN vinkelrätt mot stödytan, friktion mot glidning eller tendens till glidning. Vid horisontellt drag på plant bord utan vertikal acceleration balanserar FN och Fg. Dynamometerförsöket jämför läder och plexiglas vid samma massa, och samma yta med/utan extra massa. Läs av dragkraften precis vid rörelsestart; skilj observation från förutsägelse. Demon använder en vikt på 500 g. Rangordna först de fyra fallen; ändra endast en faktor åt gången. Originalets observation: läder nedåt och ökad massa kräver större drag vid rörelsestart. Vid glidning används Ffr=μFN; μ=0,12 betyder 12 procent av normalkraften. Rita pilar även när klossen rör sig åt höger och bromsar: den resulterande kraften pekar då åt vänster.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2780,7 +2780,7 @@
       "blob": "59b41d6121385bd80f9fb89f684a925052be4d2b",
       "location": "Behövs en kraft för att fortsätta?; Från tankeförsök till tröghetslagen; En person flyter stilla",
       "url": "fy1/kapitel-4/newtons-forsta-lag/",
-      "body": "Kraftresultanten är vektorsumman av alla krafter på valt föremål. När Fres=0 förblir föremålet i vila eller rör sig med konstant hastighet (fart och riktning). Ingen nettokraft behövs för att upprätthålla konstant rörelse. Luftkuddepuck och maglev minskar kontakt med underlaget. För att bromsa behövs en resultant mot hastigheten. En kropp som flyter stilla och endast påverkas av tyngd och lyftkraft har lika stora motriktade krafter på samma kropp. Inga givna värden eller facit från bokuppgift 402 lagras.",
+      "body": "Kraftresultanten är vektorsumman av alla krafter på valt föremål. När Fres=0 förblir föremålet i vila eller rör sig med konstant hastighet (fart och riktning). Ingen nettokraft behövs för att upprätthålla konstant rörelse. Luftkuddepuck och maglev minskar kontakt med underlaget. För att bromsa behövs en resultant mot hastigheten. En kropp som flyter stilla och endast påverkas av tyngd och lyftkraft har lika stora motriktade krafter på samma kropp. Inga givna värden eller facit från bokuppgift 402 lagras. Koppla Aristoteles vardagsrörelse, Galileis lutande plan och Newtons lagar i Principia till tankeförsöket. Fråga vad som behövs för fortsatt rörelse, inte vad som behövs för en ny acceleration. Krafter kan ändra fart, riktning, rotation eller form. Vid mycket höga hastigheter behövs relativitetsteori.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2801,7 +2801,7 @@
       "blob": "59b41d6121385bd80f9fb89f684a925052be4d2b",
       "location": "Lägg ihop krafter; Dela upp en sned kraft",
       "url": "fy1/kapitel-4/newtons-forsta-lag/",
-      "body": "Rita i skala, flytta en kopia av pilen utan att vrida den, använd spets mot svans eller parallellogrammens diagonal. Samriktade krafter adderas; motriktade subtraheras med vald positiv riktning. Vinkelräta krafter: Fres²=F₁²+F₂², Fres=√(F₁²+F₂²). För kraft F med vinkel α från positiv x-axel i första kvadranten: cos α=Fx/F och sin α=Fy/F, alltså Fx=F cos α och Fy=F sin α. Välj katet utifrån figuren. Hantera tecken enligt riktning. Inga bokvärden eller facit till 401 och 403 importeras.",
+      "body": "Rita i skala, flytta en kopia av pilen utan att vrida den, använd spets mot svans eller parallellogrammens diagonal. Samriktade krafter adderas; motriktade subtraheras med vald positiv riktning. Vinkelräta krafter: Fres²=F₁²+F₂², Fres=√(F₁²+F₂²). För kraft F med vinkel α från positiv x-axel i första kvadranten: cos α=Fx/F och sin α=Fy/F, alltså Fx=F cos α och Fy=F sin α. Välj katet utifrån figuren. Hantera tecken enligt riktning. Inga bokvärden eller facit till 401 och 403 importeras. Tangens är motstående/närliggande. För stöd vid felaktigt val av trigonometrisk funktion: be eleven markera hypotenusan och kateten i förhållande till den faktiskt markerade vinkeln, innan formeln skrivs. Rita först resultantens riktning och kontrollera att den ligger mellan de samverkande pilarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2839,7 +2839,7 @@
       "blob": "ea5ee47871142cd74cf82bffdff52b95b1d4ed80",
       "location": "Samma dragkraft, olika rörelse; Undersök en låda i PhET; Kraftlagen; Räkna med värden från demon",
       "url": "fy1/kapitel-4/newtons-andra-lag/",
-      "body": "Fres=ma, så a=Fres/m. Accelerationen har resultantens riktning och kan ändra fart, riktning eller båda. 1 N=1 kg·m/s². Samma massa och dubbelt så stor resultant ger dubbelt så stor acceleration. I PhET välj Acceleration, visa krafter, totalsumma, värden och massa, dölj först accelerationen och förutsäg. Vilofriktion anpassar sig till gränsen; i demon minskar friktionen när lådan börjar glida. Höger positivt: Fres=Ftryck−Ffr. Källans sista fall: m=50+80=130 kg, Fres=350−244=106 N. a=106 N/130 kg≈0,82 m/s² åt höger. Vid konstant fart i en rondell ändras hastighetens riktning; resultant och acceleration pekar in mot centrum.",
+      "body": "Fres=ma, så a=Fres/m. Accelerationen har resultantens riktning och kan ändra fart, riktning eller båda. 1 N=1 kg·m/s². Samma massa och dubbelt så stor resultant ger dubbelt så stor acceleration. I PhET välj Acceleration, visa krafter, totalsumma, värden och massa, dölj först accelerationen och förutsäg. Vilofriktion anpassar sig till gränsen; i demon minskar friktionen när lådan börjar glida. Höger positivt: Fres=Ftryck−Ffr. Källans sista fall: m=50+80=130 kg, Fres=350−244=106 N. a=106 N/130 kg≈0,82 m/s² åt höger. Vid konstant fart i en rondell ändras hastighetens riktning; resultant och acceleration pekar in mot centrum. Börja med 50 N tryck och öka tills precis före rörelsestart, sedan tills lådan glider. Pausa mellan försöken; jämför kraftvärden före och efter rörelsestart och avslöja accelerationen sist. Låsningsfria bromsar hjälper hjulen att fortsätta rulla och bilen att gå att styra under hård bromsning. För den sista lådan måste både ny friktion och total massa användas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2858,7 +2858,7 @@
       "blob": "ea5ee47871142cd74cf82bffdff52b95b1d4ed80",
       "location": "Krafter längs samma linje; Vinkelräta krafter med olika storlek; Vinkelräta krafter med samma storlek",
       "url": "fy1/kapitel-4/newtons-andra-lag/",
-      "body": "Välj positiv riktning och rita kraftfigur. För samriktade krafter adderas beloppen, för motriktade subtraheras de. För vinkelräta krafter ritas parallellogram och diagonalen, Fres²=F₁²+F₂², Fres=√(F₁²+F₂²). Därefter a=Fres/m. Skriv massan i kg. Accelerationen pekar längs diagonalen. Spara oavrundat rotuttryck i nästa led och avrunda slutsvaret. Uppgift 413 A–D hänvisas till källan; dess tal och facit lagras inte.",
+      "body": "Välj positiv riktning och rita kraftfigur. För samriktade krafter adderas beloppen, för motriktade subtraheras de. För vinkelräta krafter ritas parallellogram och diagonalen, Fres²=F₁²+F₂², Fres=√(F₁²+F₂²). Därefter a=Fres/m. Skriv massan i kg. Accelerationen pekar längs diagonalen. Spara oavrundat rotuttryck i nästa led och avrunda slutsvaret. Uppgift 413 A–D hänvisas till källan; dess tal och facit lagras inte. I parallellogrammet går diagonalen från kulan. Vid lika stora vinkelräta krafter ligger diagonalen mitt emellan dem. Om eleven blandar ihop resultant och acceleration, kontrollera först vektorsumman, därefter kraftlagen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2878,7 +2878,7 @@
       "blob": "ea5ee47871142cd74cf82bffdff52b95b1d4ed80",
       "location": "Välj system innan du räknar",
       "url": "fy1/kapitel-4/newtons-andra-lag/",
-      "body": "Idealmodell med försumbar friktion och lätt tråd som håller ihop rörelsen. Vagnen m₁=0,300 kg, hängande vikt m₂=0,100 kg. Hela systemet: trådens krafter är interna och den hängande tyngden driver rörelsen. Fres=m₂g=0,100·9,82=0,982 N. m=m₁+m₂=0,400 kg. a=Fres/m=0,982/0,400=2,455 m/s²≈2,46 m/s². Byt system till vagnen ensam: höjdled balanserad, horisontell resultant är snörkraften Fs=m₁a=0,300·2,455 N≈0,737 N. Använd samma oavrundade acceleration. Båda kropparna har samma accelerationsbelopp, inte samma accelerationsriktning i rummet.",
+      "body": "Idealmodell med försumbar friktion och lätt tråd som håller ihop rörelsen. Vagnen m₁=0,300 kg, hängande vikt m₂=0,100 kg. Hela systemet: trådens krafter är interna och den hängande tyngden driver rörelsen. Fres=m₂g=0,100·9,82=0,982 N. m=m₁+m₂=0,400 kg. a=Fres/m=0,982/0,400=2,455 m/s²≈2,46 m/s². Byt system till vagnen ensam: höjdled balanserad, horisontell resultant är snörkraften Fs=m₁a=0,300·2,455 N≈0,737 N. Använd samma oavrundade acceleration. Båda kropparna har samma accelerationsbelopp, inte samma accelerationsriktning i rummet. För hela systemet räkna längs trådens rörelse, inte som två horisontella krafter i rummet. Efter systembyte blir trådens kraft extern för vagnen. Fråga vilken massa hör till respektive ekvation, före insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2915,7 +2915,7 @@
       "blob": "1a8b67c53234f44dfc90517578b22a1a8889d690",
       "location": "Vem åker mot dörren?; En kraft på var och en; Vems kraft är det?; Vad händer när du tar stöd?",
       "url": "fy1/kapitel-4/newtons-tredje-lag/",
-      "body": "När A påverkar B verkar B samtidigt med en lika stor, motriktad kraft på A längs samma linje. Krafterna verkar på olika kroppar, därför tar de inte ut varandra i kraftfiguren för en av kropparna. Rita en figur per kropp och ange från vem och på vem. Tyngdkraft och normalkraft på samma bok är inte ett kraftpar. Motkraften till bordets normalkraft på boken är bokens kontaktkraft på bordet. Simmaren påverkar vattnet bakåt; vattnet påverkar simmaren framåt. Källans rymdmodell: Kim 60 kg, Robin 120 kg, kraftbelopp 60 N på vardera. Med a=Fres/m blir accelerationsbeloppen 1,0 respektive 0,50 m/s² i motsatta riktningar, om inga andra krafter längs rörelsen påverkar.",
+      "body": "När A påverkar B verkar B samtidigt med en lika stor, motriktad kraft på A längs samma linje. Krafterna verkar på olika kroppar, därför tar de inte ut varandra i kraftfiguren för en av kropparna. Rita en figur per kropp och ange från vem och på vem. Tyngdkraft och normalkraft på samma bok är inte ett kraftpar. Motkraften till bordets normalkraft på boken är bokens kontaktkraft på bordet. Vid ett självständigt exempel om simning: be eleven ange från vem och på vem respektive kraft verkar, och skilja kraften på personen från kraften på omgivningen. Källans rymdmodell: Kim 60 kg, Robin 120 kg, kraftbelopp 60 N på vardera. Med a=Fres/m blir accelerationsbeloppen 1,0 respektive 0,50 m/s² i motsatta riktningar, om inga andra krafter längs rörelsen påverkar. Källans notation Fₖ→ᵣ betyder kraften från Kim på Robin; Fᵣ→ₖ den motsatta. Låt eleven ändra Robins massa och först förutsäga vad som händer med kraftparet respektive accelerationen. I hand–bord-exemplet verkar handens kraft på bordet och bordets kraft på handen. Formulera alltid från vem och på vem. Undvik att avslöja lagquizets svar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2934,7 +2934,7 @@
       "blob": "1a8b67c53234f44dfc90517578b22a1a8889d690",
       "location": "Mät båda krafterna samtidigt",
       "url": "fy1/kapitel-4/newtons-tredje-lag/",
-      "body": "Koppla två kraftsensorer med lätt fjäder enligt lärardemon. Nollställ, håll i samma linje och välj gemensam positiv rumsriktning. Visa båda kraft–tid-kurvorna och jämför vid samma tidpunkt. När ena visar positiv kraft visar andra ungefär motsvarande negativ kraft inom mätosäkerheten. Källans schematiska exempel vid t=3 s: +3 N och −3 N. Om positiv riktning vänds byter båda tecken. Använd verkliga mätdata vid mätningen, inte modellvärden som påstådda observationer.",
+      "body": "Koppla två kraftsensorer med lätt fjäder enligt lärardemon. Nollställ, håll i samma linje och välj gemensam positiv rumsriktning. Visa båda kraft–tid-kurvorna och jämför vid samma tidpunkt. När ena visar positiv kraft visar andra ungefär motsvarande negativ kraft inom mätosäkerheten. Källans schematiska exempel vid t=3 s: +3 N och −3 N. Om positiv riktning vänds byter båda tecken. Använd verkliga mätdata vid mätningen, inte modellvärden som påstådda observationer. Dra först försiktigt, sedan hårdare och släpp tillbaka. Jämför kurvornas belopp, tecken och tidpunkter för ändring. Rita en förutsägelse före mätning. Om mätvärdena avviker, kontrollera nollställning och gemensam rumsriktning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2972,7 +2972,7 @@
       "blob": "c759fee32b7d4b1f86f13aacef3af10acc0ad076",
       "location": "Hitta felet i kraftfiguren; Massa och tyngdkraft; Välj föremålet först",
       "url": "fy1/kapitel-4/tyngdkraft-och-normalkraft/",
-      "body": "Fg=mg, nära jordytan g≈9,82 N/kg=9,82 m/s², på månen ungefär 1,6 N/kg. Tyngdkraften riktas nedåt från masscentrum, massa mäts i kg. Vid fritt fall utan luftmotstånd a=Fg/m=mg/m=g för båda massorna. Normalkraft är vinkelrät mot stödytan vid kontakten. Vila på horisontellt bord och enbart tyngd/stöd ger FN=Fg. Byte från kopp till bord kräver en ny kraftfigur. Koppens tyngdkraft och normalkraft verkar på samma föremål; gravitationsparet är kopp–jord och kontaktparet kopp–bord. Uppgift 441 a–b: endast allmän metod, inte boklösning.",
+      "body": "Fg=mg, nära jordytan g≈9,82 N/kg=9,82 m/s², på månen ungefär 1,6 N/kg. Tyngdkraften riktas nedåt från masscentrum, massa mäts i kg. Vid fritt fall utan luftmotstånd a=Fg/m=mg/m=g för båda massorna. Normalkraft är vinkelrät mot stödytan vid kontakten. Vila på horisontellt bord och enbart tyngd/stöd ger FN=Fg. Byte från kopp till bord kräver en ny kraftfigur. Koppens tyngdkraft och normalkraft verkar på samma föremål; gravitationsparet är kopp–jord och kontaktparet kopp–bord. Uppgift 441 a–b: endast allmän metod, inte boklösning. Vid systembyte från kopp till bord ska koppens krafter inte återanvändas oförändrade: rita bara krafter som verkar på bordet. Be eleven beskriva varje kraft som en relation mellan två kroppar. Större tyngdkraft i fritt fall betyder inte större acceleration eftersom också massan är större.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2992,7 +2992,7 @@
       "blob": "c759fee32b7d4b1f86f13aacef3af10acc0ad076",
       "location": "Två bilar när den ena hålls fast; När bilarna släpps",
       "url": "fy1/kapitel-4/tyngdkraft-och-normalkraft/",
-      "body": "Originalexemplet: bilarna har massan 0,200 kg vardera. Först hålls bilen på bordet fast. Hängande bil, uppåt plus: Fres=Fs−mg=0, alltså Fs=mg=0,200·9,82 N≈2,0 N. När de släpps: välj höger på bordet och nedåt för hängande bil; idealmodell med samma accelerationsbelopp och samma spännkraft längs tråden. För bilen på bordet Fs=ma. För hängande bil mg−Fs=ma. Sätt in ma=Fs: mg−Fs=Fs, mg=2Fs, Fs=mg/2=0,200·9,82/2 N≈0,98 N. Spännkraften blir hälften av den tidigare.",
+      "body": "Originalexemplet: bilarna har massan 0,200 kg vardera. Först hålls bilen på bordet fast. Hängande bil, uppåt plus: Fres=Fs−mg=0, alltså Fs=mg=0,200·9,82 N≈2,0 N. När de släpps är nästa del Elevernas tur: välj höger på bordet och nedåt för hängande bil; idealmodell med samma accelerationsbelopp och samma spännkraft längs tråden. För bilen på bordet Fs=ma. För hängande bil mg−Fs=ma. Be eleven sätta in uttrycket för ma från första ekvationen i den andra och lösa ut snörkraften själv. Jämför med det tidigare vilofallet utan att lämna ut den självständiga delens numeriska facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3012,7 +3012,7 @@
       "blob": "c759fee32b7d4b1f86f13aacef3af10acc0ad076",
       "location": "Hur mycket visar vågen?",
       "url": "fy1/kapitel-4/tyngdkraft-och-normalkraft/",
-      "body": "Vågen mäter kontaktkraften från personen, lika stor som normalkraften på personen enligt tredje lagen. Välj uppåt positivt: FN−mg=ma. Hiss som åker uppåt och bromsar har acceleration nedåt, a<0; därför FN−mg<0 och FN<mg. Avläsningen minskar trots oförändrad massa och tyngdkraft. Avgör accelerationens riktning från hastighetsändringen, inte från hastigheten ensam.",
+      "body": "Vågen mäter kontaktkraften från personen, lika stor som normalkraften på personen enligt tredje lagen. Välj uppåt positivt: FN−mg=ma. Hiss som åker uppåt och bromsar har acceleration nedåt, a<0; därför FN−mg<0 och FN<mg. Avläsningen minskar trots oförändrad massa och tyngdkraft. Avgör accelerationens riktning från hastighetsändringen, inte från hastigheten ensam. Skilj vågens avläsning från personens tyngdkraft. Be eleven rita hastighet och acceleration som två olika pilar och sedan skriva FN−mg=ma med uppåt som plus.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3049,7 +3049,7 @@
       "blob": "1d0d53a769eed1c8923fd72ac6c05476069faffb",
       "location": "Vilken kraft bromsar pulkan?; Friktion före och under glidning; Vilken kraft får lasten att följa med?",
       "url": "fy1/kapitel-4/friktion/",
-      "body": "Friktion motverkar relativ glidning eller tendensen till glidning mellan ytor. Vilofriktion anpassar sig upp till ett maxvärde, glidfriktion modelleras som Ffr=μFN. μ är enhetslöst och beror bland annat på material och ytförhållanden. Källans ungefärliga exempel: is/is 0,03, skida/snö 0,05, trä/trä 0,3, gummi/betong 0,8. Vilofriktionens max är ofta större än glidfriktionen. Last på accelererande flak: utan friktion skulle flaket glida framåt under lasten; friktionen på lasten verkar framåt. Vid gränsen är ma lika stor som maximala vilofriktionen.",
+      "body": "Friktion motverkar relativ glidning eller tendensen till glidning mellan ytor. Vilofriktion anpassar sig upp till ett maxvärde, glidfriktion modelleras som Ffr=μFN. μ är enhetslöst och beror bland annat på material och ytförhållanden. Källans ungefärliga exempel: is/is 0,03, skida/snö 0,05, trä/trä 0,3, gummi/betong 0,8. Vilofriktionens max är ofta större än glidfriktionen. Vid självständiga uppgifter om last på accelererande flak: tänk bort friktionen, jämför den relativa rörelsen och använd kraftlagen för lasten. Jämför den kraft som behövs med maximal vilofriktion. Tabellvärden kan bero på temperatur och fukt. För att avgöra friktionens riktning, tänk bort friktionen och fråga hur kontaktytorna då skulle röra sig relativt varandra; inte enbart åt vilket håll föremålet rör sig i rummet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3068,7 +3068,7 @@
       "blob": "1d0d53a769eed1c8923fd72ac6c05476069faffb",
       "location": "Horisontellt drag med jämn fart",
       "url": "fy1/kapitel-4/friktion/",
-      "body": "Kälke m=6,0 kg, horisontell dragkraft 12 N, plant underlag och konstant hastighet. Höjdled: FN=mg=6,0·9,82 N≈59 N. Horisontellt Fres=0 så Ffr=12 N. Ffr=μFN ger μ=Ffr/FN=12/(6,0·9,82)≈0,20. Friktionstalet har ingen enhet. Det är konstant hastighet och frånvaro av andra horisontella krafter som gör dragkraften lika stor som friktionen.",
+      "body": "Kälke m=6,0 kg, horisontell dragkraft 12 N, plant underlag och konstant hastighet. Höjdled: FN=mg=6,0·9,82 N≈59 N. Horisontellt Fres=0 så Ffr=12 N. Ffr=μFN ger μ=Ffr/FN=12/(6,0·9,82)≈0,20. Friktionstalet har ingen enhet. Det är konstant hastighet och frånvaro av andra horisontella krafter som gör dragkraften lika stor som friktionen. Fråga först varför a=0, sedan vilka krafter som balanserar i respektive led. Sätt inte dragkraft lika med friktion om rörelsen accelererar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3088,7 +3088,7 @@
       "blob": "1d0d53a769eed1c8923fd72ac6c05476069faffb",
       "location": "Pulkan dras snett uppåt; Räkna först i y-led, sedan i x-led",
       "url": "fy1/kapitel-4/friktion/",
-      "body": "Originalexemplet: m=1,5 kg, Fd=2,0 N, α=40° över snön; konstant hastighet, plan mark. Rita fyra krafter och välj x framåt, y uppåt. Fd,y=Fd sin α, Fd,x=Fd cos α. ax=ay=0. I y-led: Fres,y=FN+Fd,y−Fg=0; FN=Fg−Fd,y=mg−Fd sin α. Ffr=μ(mg−Fd sin α). I x-led: Fres,x=Fd,x−Ffr=0; Ffr=Fd cos α. Sätt lika: Fd cos α=μ(mg−Fd sin α). Lös μ före insättning: μ=Fd cos α/(mg−Fd sin α)=(2,0 cos 40°)/(1,5·9,82−2,0 sin 40°)≈0,11. Täljare och nämnare har enheten N. Avrunda sist. Förutsätter kontakt med marken och positiv normalkraft.",
+      "body": "Originalexemplet: m=1,5 kg, Fd=2,0 N, α=40° över snön; konstant hastighet, plan mark. Rita fyra krafter och välj x framåt, y uppåt. Fd,y=Fd sin α, Fd,x=Fd cos α. ax=ay=0. I y-led: Fres,y=FN+Fd,y−Fg=0; FN=Fg−Fd,y=mg−Fd sin α. Ffr=μ(mg−Fd sin α). I x-led: Fres,x=Fd,x−Ffr=0; Ffr=Fd cos α. Sätt lika: Fd cos α=μ(mg−Fd sin α). Lös μ före insättning: μ=Fd cos α/(mg−Fd sin α)=(2,0 cos 40°)/(1,5·9,82−2,0 sin 40°)≈0,11. Täljare och nämnare har enheten N. Avrunda sist. Förutsätter kontakt med marken och positiv normalkraft. Förutsäg med figuren hur en ändrad dragvinkel vid samma kraft förändrar uppåtkomposanten och normalkraften. Lägg märke till att FN inte automatiskt är mg. Ge först ledtråden att rita fyra krafter, därefter y-led, därefter x-led och lös μ sist.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3126,7 +3126,7 @@
       "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
       "location": "Vilken del av tyngden drar utför?; Dela upp tyngdkraften; Jämför krafterna längs planet",
       "url": "fy1/kapitel-4/lutande-plan/",
-      "body": "Rita tyngdkraften lodrätt nedåt. Välj x längs planet och y vinkelrätt. Tyngdkraftens komponenter är Fx=mg sin α utför och Fy=mg cos α in mot planet. Vid endast normalkraft och tyngd i normalled och ingen acceleration där: FN=mg cos α. Källans modell Fg=10 N, α=30° ger Fx=10 sin 30°=5 N och Fy=10 cos 30°≈8,7 N. För kloss som redan glider nedåt verkar friktionen uppför. Med utför plus: Fres=mg sin α−Ffr. Positiv resultant ökar farten utför, noll ger konstant hastighet, negativ bromsar. Vilofriktion kan hålla en stillastående kloss kvar.",
+      "body": "Rita tyngdkraften lodrätt nedåt. Välj x längs planet och y vinkelrätt. Tyngdkraftens komponenter är Fx=mg sin α utför och Fy=mg cos α in mot planet. Vid endast normalkraft och tyngd i normalled och ingen acceleration där: FN=mg cos α. Källans modell Fg=10 N, α=30° ger Fx=10 sin 30°=5 N och Fy=10 cos 30°≈8,7 N. För kloss som redan glider nedåt verkar friktionen uppför. Med utför plus: Fres=mg sin α−Ffr. Positiv resultant ökar farten utför, noll ger konstant hastighet, negativ bromsar. Vilofriktion kan hålla en stillastående kloss kvar. Följ streckade komposantlinjer i figuren när vinkeln ökas: den tangentiella komposanten växer medan den normala minskar. Välj glidriktning innan friktionsriktningen sätts. Jämför resultanten när friktionen är mindre än, lika med eller större än mg sin α.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3146,7 +3146,7 @@
       "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
       "location": "En planka som höjs en halv meter; Klossen glider med konstant fart; Skjut en låda uppför rampen",
       "url": "fy1/kapitel-4/lutande-plan/",
-      "body": "Metoder i genomgångens exempel 4.32–4.33, utan återgivning av bokexemplens värden/facit. För rampens längd L och höjd h: sin α=h/L. Vid stillastående kloss: Newtons första lag ger vilofriktionens belopp Ffr=mg sin α uppför planet, så länge maximal vilofriktion räcker. Vid konstant fart nedför och bara tyngd, normalkraft och friktion: Ffr=mg sin α, FN=mg cos α, Ffr=μFN, alltså μ=Ffr/FN=(mg sin α)/(mg cos α)=tan α. Vid skjutkraft parallellt uppför och konstant fart pekar både glidfriktion och tyngdens tangentiella komposant utför. Fskjut=mg sin α+μmg cos α. För annan acceleration skriv resultant med tecken och använd Fres=ma.",
+      "body": "Metoder i genomgångens exempel 4.32–4.33, utan återgivning av bokexemplens värden/facit. För rampens längd L och höjd h: sin α=h/L. Vid stillastående kloss: Newtons första lag ger vilofriktionens belopp Ffr=mg sin α uppför planet, så länge maximal vilofriktion räcker. Vid konstant fart nedför och bara tyngd, normalkraft och friktion: Ffr=mg sin α, FN=mg cos α, Ffr=μFN, alltså μ=Ffr/FN=(mg sin α)/(mg cos α)=tan α. Vid skjutkraft parallellt uppför och konstant fart pekar både glidfriktion och tyngdens tangentiella komposant utför. Fskjut=mg sin α+μmg cos α. För annan acceleration skriv resultant med tecken och använd Fres=ma. Identifiera h som motstående katet och L som hypotenusa. Vid stillastående krävs inte att vilofriktionen är maximal. För μ-formeln, sätt först in uttrycken för Ffr och FN och visa att mg förkortas bort. Vid rörelse uppför, rita båda motriktade krafterna längs rampen innan summan skrivs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3183,7 +3183,7 @@
       "blob": "4bcf8cfb6520768164f84d330d0c65235d26b214",
       "location": "Rita momentarmen; Två sätt att räkna samma moment; Vilken kraft behövs på hylsnyckeln?",
       "url": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/",
-      "body": "Momentarmen l är kortaste vinkelräta avståndet från momentpunkten O till kraftens riktningslinje. M=F·l, enhet Nm; ange medurs/moturs. Med avstånd r till dragpunkten och vinkel α mellan stång och kraft blir l=r sin α, M=F(r sin α). Alternativt vinkelrät kraftkomposant F sin α gånger r: M=(F sin α)r. Samma resultat. Om kraftlinjen går genom O är momentet noll. Vid givet moment: F=M/l. Snedare drag minskar momentarmen, större kraft behövs för samma moment. Uppgift 476 hänvisas till källan utan dess givna tal/facit.",
+      "body": "Momentarmen l är kortaste vinkelräta avståndet från momentpunkten O till kraftens riktningslinje. M=F·l, enhet Nm; ange medurs/moturs. Med avstånd r till dragpunkten och vinkel α mellan stång och kraft blir l=r sin α, M=F(r sin α). Alternativt vinkelrät kraftkomposant F sin α gånger r: M=(F sin α)r. Samma resultat. Om kraftlinjen går genom O är momentet noll. Vid givet moment: F=M/l. Snedare drag minskar momentarmen, större kraft behövs för samma moment. Uppgift 476 hänvisas till källan utan dess givna tal/facit. Modellaktiviteten jämför 0,30 m och 0,60 m vid 90°, sedan 30° och 0°. Låt eleven markera kraftens riktningslinje och kortaste avståndet innan modellen visar svaret. Vid samma kraft och vinkel är momentet proportionellt mot avståndet; kraft parallellt med stången genom O ger noll moment.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3203,7 +3203,7 @@
       "blob": "4bcf8cfb6520768164f84d330d0c65235d26b214",
       "location": "Hur kan vi väga en påse utan våg?; Balansera stången och väg påsen",
       "url": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/",
-      "body": "I jämvikt ΣF=0 och ΣM=0. Välj momentpunkt vid stödet så att stödets momentarm är noll. Lärardemon: påsen vid 0,50 m och motvikten 0,80 kg vid 0,30 m. Tyngderna vrider åt motsatta håll: mg·0,50 m=0,80 kg·g·0,30 m. Förkorta g: m=(0,80 kg·0,30 m)/(0,50 m)=0,48 kg. Förutsäg först, jämför och kontrollväg. Modellen avser den balanserade uppställningen i lektionen.",
+      "body": "I jämvikt ΣF=0 och ΣM=0. Välj momentpunkt vid stödet så att stödets momentarm är noll. Lärardemon: påsen vid 0,50 m och motvikten 0,80 kg vid 0,30 m. Tyngderna vrider åt motsatta håll: mg·0,50 m=0,80 kg·g·0,30 m. Förkorta g: m=(0,80 kg·0,30 m)/(0,50 m)=0,48 kg. Förutsäg först, jämför och kontrollväg. Modellen avser den balanserade uppställningen i lektionen. Ange varför stödkraften inte bidrar till momentekvationen kring stödet, men fortfarande behövs i kraftjämvikten. Jämför med kontrollvägning; använd egna mätvärden vid verklig demo.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3222,7 +3222,7 @@
       "blob": "4bcf8cfb6520768164f84d330d0c65235d26b214",
       "location": "Var ligger tyngdpunkten?",
       "url": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/",
-      "body": "Tyngdkraftens pil utgår från tyngdpunkten. När tyngdpunktens lodlinje hamnar utanför stödytan uppstår ett vridande moment kring stödjande kanten och föremålet tippar i den idealiserade figuren. I gränsläget går lodlinjen genom kanten. Häng en ojämn kartongbit i två olika punkter och markera lodlinjerna; deras skärningspunkt anger tyngdpunkten.",
+      "body": "Tyngdkraftens pil utgår från tyngdpunkten. När tyngdpunktens lodlinje hamnar utanför stödytan uppstår ett vridande moment kring stödjande kanten och föremålet tippar i den idealiserade figuren. I gränsläget går lodlinjen genom kanten. Häng en ojämn kartongbit i två olika punkter och markera lodlinjerna; deras skärningspunkt anger tyngdpunkten. Markera stödjande kanten som vridpunkt och dra en lodlinje från tyngdpunkten. Vid kartongexperimentet används samma kartongbit och två olika upphängningspunkter. Låt eleven förutsäga innan tippmodellen visas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3259,7 +3259,7 @@
       "blob": "8d6e43f7534c24f9e575fd078063da194c21d711",
       "location": "Vilket samband är proportionellt?; Mät en fjäder; Läs fjäderkonstanten i grafen",
       "url": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/",
-      "body": "I fjäderns linjära elastiska område gäller kraftens belopp F=kΔl, Δl=l−l₀ i meter och k i N/m. I vila balanserar fjäderkraften viktens tyngdkraft. Mät obelastad längd och förlängning med en respektive två lika vikter, rita F=mg mot Δl. Lutningen är k. Dubbelt F ger ungefär dubbelt Δl inom området; kontrollera att fjädern återgår. Vid F=2 N: Δl=F/k; k=50 N/m ger 2/50 m=0,040 m=4 cm, k=100 N/m ger 2/100 m=0,020 m=2 cm. Större k ger brantare graf. Två personer som drar i varsin ände av en stillastående dynamometer med 200 N vardera ger avläsning 200 N.",
+      "body": "I fjäderns linjära elastiska område gäller kraftens belopp F=kΔl, Δl=l−l₀ i meter och k i N/m. I vila balanserar fjäderkraften viktens tyngdkraft. Mät obelastad längd och förlängning med en respektive två lika vikter, rita F=mg mot Δl. Lutningen är k. Dubbelt F ger ungefär dubbelt Δl inom området; kontrollera att fjädern återgår. Vid F=2 N: Δl=F/k; k=50 N/m ger 2/50 m=0,040 m=4 cm, k=100 N/m ger 2/100 m=0,020 m=2 cm. Större k ger brantare graf. Två personer som drar i varsin ände av en stillastående dynamometer med 200 N vardera ger avläsning 200 N. Beräkna förlängningen som l−l₀, inte totallängden. Låt eleven förutsäga vilken graf som blir brantast vid samma kraft. Dynamometerns fjäderförlängning kalibreras till kraft. Kontrollera efter avlastning att försöket ligger i elastiska området.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3278,7 +3278,7 @@
       "blob": "8d6e43f7534c24f9e575fd078063da194c21d711",
       "location": "Vad händer när fjädrar kopplas ihop?",
       "url": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/",
-      "body": "Två lika ideala fjädrar med konstant k. Serie: samma kraft F genom båda, förlängningarna adderas. Δl=F/k+F/k=2F/k. Då k_tot=F/Δl=k/2. Parallellt: samma Δl för båda och krafterna adderas. F=kΔl+kΔl=2kΔl, alltså k_tot=2k. Vid samma totala kraft blir parallellkopplingen styvast. Bevara ordningen från kraft och förlängning till total fjäderkonstant.",
+      "body": "Två lika ideala fjädrar med konstant k. Serie: samma kraft F genom båda, förlängningarna adderas. Δl=F/k+F/k=2F/k. Då k_tot=F/Δl=k/2. Parallellt: samma Δl för båda och krafterna adderas. F=kΔl+kΔl=2kΔl, alltså k_tot=2k. Vid samma totala kraft blir parallellkopplingen styvast. Bevara ordningen från kraft och förlängning till total fjäderkonstant. Rita först kopplingarna: i serie adderas förlängningarna; parallellt adderas krafterna vid gemensam förlängning. Fråga eleven vad som är gemensamt innan total fjäderkonstant beräknas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3298,7 +3298,7 @@
       "blob": "8d6e43f7534c24f9e575fd078063da194c21d711",
       "location": "Avståndet mellan kropparnas centrum",
       "url": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/",
-      "body": "Två kroppar attraherar varandra. Kraftens belopp F=Gm₁m₂/r², G≈6,67·10⁻¹¹ N·m²/kg². r är centrumavståndet i modellen, inte avstånd från markytan. Gäller punktmassor eller sfäriskt symmetriska kroppar utanför dem. Samma massor och dubbelt avstånd ger F/4; tredubbelt avstånd F/9. Krafterna är lika stora och motriktade längs linjen mellan kropparna.",
+      "body": "Två kroppar attraherar varandra. Kraftens belopp F=Gm₁m₂/r², G≈6,67·10⁻¹¹ N·m²/kg². r är centrumavståndet i modellen, inte avstånd från markytan. Gäller punktmassor eller sfäriskt symmetriska kroppar utanför dem. Samma massor och dubbelt avstånd ger F/4; tredubbelt avstånd F/9. Krafterna är lika stora och motriktade längs linjen mellan kropparna. Förutsäg förändringen när modellen växlar från 1 m till 2 m och 3 m med samma massor. Rita kraftparet på de två kropparna. Kontrollera avstånd mellan centrum innan kvadrering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3318,7 +3318,7 @@
       "blob": "8d6e43f7534c24f9e575fd078063da194c21d711",
       "location": "Knyt gravitationslagen till g",
       "url": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/",
-      "body": "Sätt två uttryck för samma kraft lika: Fg=mg och F=GmM/r², där M är jordens massa. mg=GmM/r²; dividera båda led med m: g=GM/r². Vid ytan r≈R. Dubbelt centrumavstånd ger g/4. Fältet pekar mot centrum, är nära marken i litet område ungefär homogent. Cavendishs mätning av små gravitationskrafter gav ett sätt att bestämma jordens massa. Förutsätter den sfäriska modellen utanför kroppen.",
+      "body": "Sätt två uttryck för samma kraft lika: Fg=mg och F=GmM/r², där M är jordens massa. mg=GmM/r²; dividera båda led med m: g=GM/r². Vid ytan r≈R. Dubbelt centrumavstånd ger g/4. Fältet pekar mot centrum, är nära marken i litet område ungefär homogent. Cavendishs mätning av små gravitationskrafter gav ett sätt att bestämma jordens massa. Förutsätter den sfäriska modellen utanför kroppen. Figurens två punkter jämför centrumavstånd, inte höjd över ytan. Be eleven identifiera den gemensamma kraften och massfaktorn innan likheten förenklas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3355,7 +3355,7 @@
       "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
       "location": "Ordna stationer och protokoll",
       "url": "fy1/kapitel-4/olika-krafter/",
-      "body": "Nollställ dynamometern och kontrollera mätområdet. Välj ett föremål, rita angreppspunkt, riktning och namn för varje kraft; lika stora krafter ritas lika långa i samma figur. Skilj uppmätta och beräknade värden och ange enheter. Byt roller mellan mätning, ritning och kontroll.",
+      "body": "Nollställ dynamometern och kontrollera mätområdet. Välj ett föremål, rita angreppspunkt, riktning och namn för varje kraft; lika stora krafter ritas lika långa i samma figur. Skilj uppmätta och beräknade värden och ange enheter. Byt roller mellan mätning, ritning och kontroll. Förbered stationernas utrustning och välj ansvar för mätning, ritning och kontroll. Markera uppmätt respektive beräknad kraft i protokollet; byt roller efter en station.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3374,7 +3374,7 @@
       "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
       "location": "Station 1–3 · vikt och kloss",
       "url": "fy1/kapitel-4/olika-krafter/",
-      "body": "Rita tyngdkraft lodrätt nedåt, stödets normalkraft vid kontakten och eventuell fjäderkraft uppåt. I vila är summan noll: Fₙ + F_fjäder − F_g = 0 så länge klossen har kontakt med bordet. Vid horisontellt drag på en stillastående kloss balanserar den statiska friktionen draget i motsatt riktning. Läs av draget med dynamometer.",
+      "body": "Rita tyngdkraft lodrätt nedåt, stödets normalkraft vid kontakten och eventuell fjäderkraft uppåt. I vila är summan noll: Fₙ + F_fjäder − F_g = 0 så länge klossen har kontakt med bordet. Vid horisontellt drag på en stillastående kloss balanserar den statiska friktionen draget i motsatt riktning. Läs av draget med dynamometer. I stationsmodellen delar bord och fjäder på stödet. FN=Fg−Ffjäder så länge kontakt och vila gäller; när draget når tyngdkraften återstår ingen normalkraft. Horisontellt drag balanseras av vilofriktion bara så länge klossen står stilla.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3393,7 +3393,7 @@
       "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
       "location": "Station 4–6 · boll, puck och raket",
       "url": "fy1/kapitel-4/olika-krafter/",
-      "body": "Välj föremålet. För en hängande boll verkar snörkraft uppåt och tyngdkraft nedåt. För luftkuddepucken balanserar stödet tyngdkraften och horisontella krafter kan försummas efter knuffen. För den idealiserade raketen långt från himlakroppar med avstängd motor försummas yttre påverkan. Samtliga illustrerar noll resultant men olika kraftdiagram.",
+      "body": "Välj föremålet. För en hängande boll verkar snörkraft uppåt och tyngdkraft nedåt. För luftkuddepucken balanserar stödet tyngdkraften och horisontella krafter kan försummas efter knuffen. För den idealiserade raketen långt från himlakroppar med avstängd motor försummas yttre påverkan. Samtliga illustrerar noll resultant men olika kraftdiagram. Fråga om noll resultant betyder att inga krafter verkar. Jämför en upphängd boll, puck efter knuffen och idealiserad raket med motorn av; olika kraftdiagram kan ge samma resultant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3412,7 +3412,7 @@
       "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
       "location": "Station 7–8 · lutning och fall",
       "url": "fy1/kapitel-4/olika-krafter/",
-      "body": "Håll vagnen stilla och dra med dynamometern parallellt med planet. Dela upp tyngdkraften i mg sin α längs planet och mg cos α vinkelrätt mot planet. Vid liten friktion balanserar draget den parallella komponenten. Väg filtret och studera först den del av fallet där hastigheten är ungefär konstant; använd då kraftjämvikt. Använd egna mätningar.",
+      "body": "Håll vagnen stilla och dra med dynamometern parallellt med planet. Dela upp tyngdkraften i mg sin α längs planet och mg cos α vinkelrätt mot planet. Vid liten friktion balanserar draget den parallella komponenten. Väg filtret och studera först den del av fallet där hastigheten är ungefär konstant; använd då kraftjämvikt. Använd egna mätningar. För filtret vid ungefär konstant hastighet: kraftjämvikt innebär att luftmotståndets belopp är lika med mg. Bedöm när detta gäller från observationen, inte direkt från släppet. För vagnen måste dynamometern dras parallellt med planet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3432,7 +3432,7 @@
       "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
       "location": "Station 9–10 · två stöd",
       "url": "fy1/kapitel-4/olika-krafter/",
-      "body": "Välj kulan respektive plankan som system. Rita spännkrafterna längs snörena och addera med parallellogram eller polygontåg. Deras summa balanserar tyngdkraften i vila. Rita plankans normalkrafter vid stöden; deras summa balanserar tyngden. Lika stora stödreaktioner gäller här vid jämn planka och symmetrisk uppställning, inte generellt.",
+      "body": "Välj kulan respektive plankan som system. Rita spännkrafterna längs snörena och addera med parallellogram eller polygontåg. Deras summa balanserar tyngdkraften i vila. Rita plankans normalkrafter vid stöden; deras summa balanserar tyngden. Lika stora stödreaktioner gäller här vid jämn planka och symmetrisk uppställning, inte generellt. För snören med olika vinklar behöver beloppen inte vara lika. På plankan måste både kraft- och momentjämvikt gälla. Rita stödreaktionerna vid kontakterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3469,7 +3469,7 @@
       "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
       "location": "Rita figur, ange givet och sökt",
       "url": "fy1/kapitel-4/vagn-och-vikt/",
-      "body": "Vågrät bana, sensorvagn 250 g, hängande vikt 50 g, lätt tråd och trissa. Tråden löper i höjd med fästet; använd stopp så att vagnen fångas upp och vikten inte träffar golvet. Modellen försummar friktion samt trådens och trissans massa. Omvandla massor till kg, markera framåt för vagnen och nedåt för vikten, ange a och Fₛ som sökta.",
+      "body": "Vågrät bana, sensorvagn 250 g, hängande vikt 50 g, lätt tråd och trissa. Tråden löper i höjd med fästet; använd stopp så att vagnen fångas upp och vikten inte träffar golvet. Modellen försummar friktion samt trådens och trissans massa. Omvandla massor till kg, markera framåt för vagnen och nedåt för vikten, ange a och Fₛ som sökta. Försökets figur skiljer m_va från m_vi; använd dessa beteckningar i givet och sökt. Kontrollera trådens höjd och stoppet före mätning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3488,7 +3488,7 @@
       "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
       "location": "A · Bestäm accelerationen",
       "url": "fy1/kapitel-4/vagn-och-vikt/",
-      "body": "Välj vagn och vikt som ett system. Snörkrafterna är interna och accelerationerna har samma belopp. Vagnens tyngdkraft och normalkraft balanseras. Newton II längs rörelsen: F_res = ma; m_vi g = (m_va + m_vi)a; a = m_vi g/(m_va + m_vi). Källans genomarbetade exempel: a = (0,050 kg · 9,82 m/s²)/(0,250 kg + 0,050 kg) = 0,491 N/0,300 kg ≈ 1,6 m/s².",
+      "body": "Välj vagn och vikt som ett system. Snörkrafterna är interna och accelerationerna har samma belopp. Vagnens tyngdkraft och normalkraft balanseras. Newton II längs rörelsen: F_res = ma; m_vi g = (m_va + m_vi)a; a = m_vi g/(m_va + m_vi). Källans genomarbetade exempel: a = (0,050 kg · 9,82 m/s²)/(0,250 kg + 0,050 kg) = 0,491 N/0,300 kg ≈ 1,6 m/s². För att felsöka: fråga vilka krafter ligger innanför systemgränsen och vilken yttre kraft driver rörelsen. Skriv först m_vi g=(m_va+m_vi)a och lös ut a innan insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3506,7 +3506,7 @@
       "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
       "location": "B · Byt system till bara vagnen",
       "url": "fy1/kapitel-4/vagn-och-vikt/",
-      "body": "Välj bara vagnen och rita om krafterna. I den friktionsfria modellen är F_res = Fₛ och därför Fₛ = m_va a. Med accelerationen från A: Fₛ ≈ 0,250 kg · 1,6 m/s² = 0,40 N. Den är mindre än viktens tyngdkraft 0,491 N; skillnaden accelererar själva vikten nedåt. Detta är källans genomarbetade exempel, inte en separat målkontroll.",
+      "body": "Välj bara vagnen och rita om krafterna. I den friktionsfria modellen är F_res = Fₛ och därför Fₛ = m_va a. Med accelerationen från A: Fₛ ≈ 0,250 kg · 1,6 m/s² = 0,40 N. Den är mindre än viktens tyngdkraft 0,491 N; skillnaden accelererar själva vikten nedåt. Detta är källans genomarbetade exempel, inte en separat målkontroll. Källans redovisade 0,40 N använder den avrundade accelerationen 1,6 m/s². Med oavrundad acceleration 0,491/0,300 m/s² blir spännkraften cirka 0,409 N; använd oavrundat mellanvärde vid egen räkning och motivera avrundningen. Be eleven jämföra spännkraft med hängande tyngd före beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3526,7 +3526,7 @@
       "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
       "location": "C · Mät med sensorvagnen",
       "url": "fy1/kapitel-4/vagn-och-vikt/",
-      "body": "Anslut Smart Cart i PASCO SPARKvue, välj hastighet mot tid, släpp utan knuff, stoppa insamlingen efter passagen. Välj den tidiga ungefär räta delen efter att vagnen börjat röra sig och före stoppet. Beräkna a = Δv/Δt från två punkter eller läs koefficienten för t vid linjär anpassning. Originalets tangentverktyg visade 1,617 m/s² vid t = 1,270 s. Källans övningsdata för det tidiga intervallet: (0,439 − 0,119) m/s / (1,30 − 1,10) s = 1,60 m/s². Mätningen startade före rörelsen, så v/t från en enda punkt är olämpligt.",
+      "body": "Anslut Smart Cart i PASCO SPARKvue, välj hastighet mot tid, släpp utan knuff, stoppa insamlingen efter passagen. Välj den tidiga ungefär räta delen efter att vagnen börjat röra sig och före stoppet. Beräkna a = Δv/Δt från två punkter eller läs koefficienten för t vid linjär anpassning. Originalets tangentverktyg visade 1,617 m/s² vid t = 1,270 s. Källans övningsdata för det tidiga intervallet: (0,439 − 0,119) m/s / (1,30 − 1,10) s = 1,60 m/s². Mätningen startade före rörelsen, så v/t från en enda punkt är olämpligt. Linjär anpassning kan visas som v=kt+m eller v=mt+b beroende på programmet; använd koefficienten för t. Skilj de angivna övningsvärdena från originalets uppmätta tangentvärde och från gruppens nya mätvärden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3544,7 +3544,7 @@
       "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
       "location": "Redovisa försöket",
       "url": "fy1/kapitel-4/vagn-och-vikt/",
-      "body": "Redovisa A–C: figur, båda kraftberäkningarna, v–t-graf, mätintervall, uppmätt acceleration och förklaring till skillnader. Beakta friktion, trissans rotation och val av intervall. Bokstöd 412–414, 412 och 425, 416–417 enligt målen. Vid tid över: tidigare tilldelade bokuppgifter samt Kraftlagen och Kraft och rörelse i Kunskapsmatrisen.",
+      "body": "Redovisa A–C: figur, båda kraftberäkningarna, v–t-graf, mätintervall, uppmätt acceleration och förklaring till skillnader. Beakta friktion, trissans rotation och val av intervall. Bokstöd 412–414, 412 och 425, 416–417 enligt målen. Vid tid över: tidigare tilldelade bokuppgifter samt Kraftlagen och Kraft och rörelse i Kunskapsmatrisen. Be eleven redovisa vilket intervall som valdes och varför det var lämpligt; jämför modell med mätning före förklaring av avvikelse.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3563,7 +3563,7 @@
       "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
       "location": "Ställ in PhET",
       "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
-      "body": "Öppna Kraft och rörelse – Grunder, fliken Acceleration. Slå på Krafter, Summan av krafter, Värden, Massor, Fart och Acceleration. Ta bort startlådan; välj flickan 40 kg. Ställ påskjutande kraft till 150 N och låg men synlig friktion så att hon börjar glida. Behåll inställningarna. Starta från vila för varje målhastighet 5, 10, 15, 20, 25, 30, 35 och 40 m/s. Upprepa minst en mätning; vid 40 m/s antecknas första gången mätaren når gränsen.",
+      "body": "Öppna Kraft och rörelse – Grunder, fliken Acceleration. Slå på Krafter, Summan av krafter, Värden, Massor, Fart och Acceleration. Ta bort startlådan; välj flickan 40 kg. Ställ påskjutande kraft till 150 N och låg men synlig friktion så att hon börjar glida. Behåll inställningarna. Starta från vila för varje målhastighet 5, 10, 15, 20, 25, 30, 35 och 40 m/s. Upprepa minst en mätning; vid 40 m/s antecknas första gången mätaren når gränsen. Pausa vid inställning. Efter varje återställning kontrollera att bara flickan är på banan, kraften fortfarande 150 N och friktionen oförändrad. Fördela start och tidtagning mellan två elever.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3582,7 +3582,7 @@
       "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
       "location": "2–3 · Två vägar till acceleration",
       "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
-      "body": "Sätt tid på x-axeln och hastighet på y-axeln, anpassa en linje till punkterna i delen med ungefär konstant acceleration. Välj två punkter på linjen: a = Δv/Δt. Använd sedan nettokraften under glidningen: a = (150 N − F_fr)/(40 kg). Jämför värden med enhet och rimlighet utifrån tidmätningen; accelerationsmätaren är en tredje kontroll. Exempel på linjelutning finns i källan; använd egna mätvärden i slutsatsen.",
+      "body": "Sätt tid på x-axeln och hastighet på y-axeln, anpassa en linje till punkterna i delen med ungefär konstant acceleration. Välj två punkter på linjen: a = Δv/Δt. Använd sedan nettokraften under glidningen: a = (150 N − F_fr)/(40 kg). Jämför värden med enhet och rimlighet utifrån tidmätningen; accelerationsmätaren är en tredje kontroll. Exempel på linjelutning finns i källan; använd egna mätvärden i slutsatsen. Källans exempeldata illustrerar lutning: (15,0−5,0)/(6,0−2,0)=2,5 m/s² och nettokraft 100 N ger 100/40=2,5 m/s². Be eleven använda två punkter på den anpassade linjen och därefter jämföra med egna uppmätta nettokraften.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3601,7 +3601,7 @@
       "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
       "location": "4 c · Få grafen att plana ut",
       "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
-      "body": "Behåll massa och påskjutande kraft. Jämför körningar med olika friktion före fartgränsen. Förklara ändrad lutning via nettokraft och acceleration. I glidning blir accelerationen noll när friktionen balanserar dragkraften; en fartgräns i simuleringen är en separat effekt och får inte förväxlas med kraftjämvikt. Pröva själv i källans modell.",
+      "body": "Behåll massa och påskjutande kraft. Jämför körningar med olika friktion före fartgränsen. Förklara ändrad lutning via nettokraft och acceleration. I glidning blir accelerationen noll när friktionen balanserar dragkraften; en fartgräns i simuleringen är en separat effekt och får inte förväxlas med kraftjämvikt. Pröva själv i källans modell. Be eleven förutsäga vilken linje blir brantare före körning. Vid horisontell v–t-graf under fartgränsen, kontrollera om nettokraften är noll. Vid fartgränsen 40 m/s kan grafen plana ut av simuleringens begränsning i stället. Ge inte färdiga inställningar till labbuppgift 4c.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3638,7 +3638,7 @@
       "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
       "location": "Massa och tyngd på jorden och månen",
       "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
-      "body": "Fg = mg. g kan anges i m/s² eller N/kg. Använd 9,82 N/kg på jorden och ungefär 1,6 N/kg på månen. Samma föremål har samma massa, men tyngdkraften beror på lokalt g. Rita tyngdkraftspilarna i samma skala.",
+      "body": "Fg = mg. g kan anges i m/s² eller N/kg. Använd 9,82 N/kg på jorden och ungefär 1,6 N/kg på månen. Samma föremål har samma massa, men tyngdkraften beror på lokalt g. Rita tyngdkraftspilarna i samma skala. Undervisningsexemplet med samma kropp 2,0 kg ger på jorden Fg=2,0·9,82 N≈20 N och på månen Fg=2,0·1,6 N=3,2 N. Rita pilarna i samma skala och förklara varför massan inte ändras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3657,7 +3657,7 @@
       "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
       "location": "En hastighet, två rörelsefall",
       "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
-      "body": "Vid konstant acceleration gäller v = v₀ + at och s = v₀t + at²/2. Arean under v–t-grafen ger förflyttning: rektangel från starthastigheten och triangel från förändringen i hastighet. Vid a = 0 återstår rektangeln. Källans interaktiva graf visar de båda fallen; pröva själv innan arean visas.",
+      "body": "Vid konstant acceleration gäller v = v₀ + at och s = v₀t + at²/2. Arean under v–t-grafen ger förflyttning: rektangel från starthastigheten och triangel från förändringen i hastighet. Vid a = 0 återstår rektangeln. Källans interaktiva graf visar de båda fallen; pröva själv innan arean visas. Repetitionsexemplet har v₀=4 m/s och t=8 s. Vid a=0: v=4 m/s, s=4·8=32 m. Vid a=3 m/s²: v=4+3·8=28 m/s, s=4·8+3·8²/2=32+96=128 m. Koppla rektangeln och triangeln till formlernas termer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3676,7 +3676,7 @@
       "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
       "location": "Välj mellan tröghetslagen och kraftlagen",
       "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
-      "body": "Läs först av rörelsen. Vid konstant hastighet är kraftresultanten noll. Om en vagn fortfarande rör sig framåt men saktar ner, är accelerationen och resultanten bakåtriktade. Följ figur → givet → sökt → formel → svar, med riktning och enheter.",
+      "body": "Läs först av rörelsen. Vid konstant hastighet är kraftresultanten noll. Om en vagn fortfarande rör sig framåt men saktar ner, är accelerationen och resultanten bakåtriktade. Följ figur → givet → sökt → formel → svar, med riktning och enheter. Låt eleven jämföra två egna lösningar, hitta ett steg där motiveringarna skiljer sig och skriva om det steget. Välj därefter ny träning i Kunskapsmatrisen som tränar samma svårighet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3717,7 +3717,7 @@
       "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
       "location": "Börja med figuren",
       "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
-      "body": "Följ figur → givet → sökt → formel → svar. Markera systemgräns och rita enbart krafter på valt system. Avgör vilka krafter som är interna respektive externa vid systembyte. Ange riktning och enhet i slutsatsen.",
+      "body": "Följ figur → givet → sökt → formel → svar. Markera systemgräns och rita enbart krafter på valt system. Avgör vilka krafter som är interna respektive externa vid systembyte. Ange riktning och enhet i slutsatsen. Fråga vilka pilar korsar systemgränsen. Vid systembyte ska figuren ritas om, inte bara massan bytas i formeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3736,7 +3736,7 @@
       "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
       "location": "Två kälkar, ett system",
       "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
-      "body": "Källans genomarbetade övningsexempel: välj båda kälkarna, summera yttre krafter längs rörelsen: 20 − 6 − 4 = 10 N. Båda massorna accelereras: m_tot = 3,0 + 2,0 = 5,0 kg. Newton II: a = F_res/m_tot = 10 N/5,0 kg = 2,0 m/s² åt höger. Byt därefter till bakre kälken för snörkraften: Fₛ − F_fr = ma. Behåll accelerationen från hela systemet; använd den bakre kälkens massa och friktion. Övningens övriga reglagelägen och elevsvar ingår inte.",
+      "body": "Källans genomarbetade övningsexempel: välj båda kälkarna, summera yttre krafter längs rörelsen: 20 − 6 − 4 = 10 N. Båda massorna accelereras: m_tot = 3,0 + 2,0 = 5,0 kg. Newton II: a = F_res/m_tot = 10 N/5,0 kg = 2,0 m/s² åt höger. Byt därefter till bakre kälken för snörkraften: Fₛ − F_fr = ma. Behåll accelerationen från hela systemet; använd den bakre kälkens massa och friktion. Övningens övriga reglagelägen och elevsvar ingår inte. Dragkraften verkar på främre kälken, inte den bakre. Ge endast den generella metoden för snörkraftens nästa självständiga del och låt eleven sätta in sina värden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3754,7 +3754,7 @@
       "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
       "location": "Kraftjämvikt och momentjämvikt",
       "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
-      "body": "Rita krafterna på stången och ange vald momentpunkt. Markera medurs och moturs. En kropp i jämvikt kräver både att summan av krafterna är noll och att summan av momenten är noll. Stödkrafter måste därför också ingå i kraftdiagrammet.",
+      "body": "Rita krafterna på stången och ange vald momentpunkt. Markera medurs och moturs. En kropp i jämvikt kräver både att summan av krafterna är noll och att summan av momenten är noll. Stödkrafter måste därför också ingå i kraftdiagrammet. Momentbalans i figuren kräver motsatta vridriktningar. Stödets kraft behövs för att balansera de övriga krafterna även om dess momentarm kring stödet är noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
