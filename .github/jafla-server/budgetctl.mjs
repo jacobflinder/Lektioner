@@ -2,11 +2,11 @@
 // Trusted local operator CLI only. Never expose this as an HTTP route.
 import {provisionBudget,openBudget} from "./durable-budget.mjs";
 const [command,path,...args]=process.argv.slice(2);
-const usage="budgetctl.mjs <provision|show|enable|disable|limits> /absolute/private/budget.sqlite [dailyUnits monthlyUnits dailyRequests monthlyRequests reserveUnits]";
+const usage="budgetctl.mjs <provision|show|enable|disable|limits> /absolute/private/budget.sqlite [dailyUnits monthlyUnits dailyRequests monthlyRequests reserveUnits minuteRequests maxInFlight]";
 function parseLimits(){
- if(args.length!==5||args.some(a=>!/^\d{1,13}$/.test(a)))throw Error(usage);
- const [dailyUnits,monthlyUnits,dailyRequests,monthlyRequests,reserveUnits]=args.map(Number);
- return {dailyUnits,monthlyUnits,dailyRequests,monthlyRequests,reserveUnits};
+ if(args.length!==7||args.some(a=>!/^\d{1,13}$/.test(a)))throw Error(usage);
+ const [dailyUnits,monthlyUnits,dailyRequests,monthlyRequests,reserveUnits,minuteRequests,maxInFlight]=args.map(Number);
+ return {dailyUnits,monthlyUnits,dailyRequests,monthlyRequests,reserveUnits,minuteRequests,maxInFlight};
 }
 try{
  if(!path)throw Error(usage);
