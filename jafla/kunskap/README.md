@@ -239,3 +239,20 @@ Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska n
 - Kunskapsrevisioner: kapitel 1 `78979aa8e3c9fda9d1332c65eb360e000a8263d1`, `c793be36501527a4b2777e2db12396a60bdb7d2a`; kapitel 2 `93137bf28b3ca9ef5b29f670bbc98161fcb1f292`; kapitel 3 `74939c9edb169579704007b94835cbd4051e73e2`, `8d69330101a1e949b1e3d26747ae14023717a566`; kapitel 4 `630359794bae25b91d4c698ea359ad83be2ba47b`; regression `660fdcaac669d08f84dd31fe662065337a9e0ec0`; MathML `576bb5f9e01ea7f4d92e4048a6bb17e9e631fa49`. CI-status kontrolleras på aktuell head, inte antas grön.
 - Fördjupningsrunda: Fy1 59/59, Fy2 28/28, Ma4 49/49, Ma3c 49/49; **185/218 (84,9 %)**. Adresstäckning alltjämt 218/218 och 1132 kort. Återstår i denna runda Ma5:s 33 webblektioner.
 - Kvarstående grindar: original-PDF/filmer/transkriptioner och aktuell lärobok ej fullständigt nygranskade, ingen full manuell MathML-/mobil-/interaktionsgranskning och ingen versionsbunden lärarattest. Den källbundna kunskapsrundan är inte ett slutgodkännande av lektionerna eller en färdig elevprodukt. Ingen merge, AI-anslutning eller elevlansering i denna omgång. Fortsätt i samma PR efter kontroll av head, fellogg och CI.
+
+
+### Ma5 – fördjupningsrunda mot samtliga registrerade webblektioner genomförd (2026-12-13)
+
+| Kapitel | Webblektioner | Befintliga kort | Fördjupade kort |
+| --- | ---: | ---: | ---: |
+| 1. Kombinatorik och mängder | 10/10 | 51 | 43 |
+| 2. Talteori, talföljder och bevis | 13/13 | 79 | 67 |
+| 3–4. Analys och differentialekvationer | 10/10 | 56 | 47 |
+| **Totalt** | **33/33** | **186** | **157** |
+
+- Samma PR #551, inga andra kurskort eller elevlektioner avsiktligt ändrade. 29 kort bevarade, framför allt bokhänvisningar. Källkartor: ma5Chapter1Backfill.deepening, ma5Chapter2Backfill.deepening, ma5Chapter34Backfill.deepening; alla 33 källfilers blob och kortankare kontrollerade, 1266 exakta workedMath-fragment före konservativ borttagning av fem NOKflex-kopplade festfragment; 1261 kvar. Källkontroll av text och mathml är inte en fullständig original- eller renderingsgranskning.
+- Kapitel 1: lådprincip, ordning/repetition, Jacobs fyrfältstabell, multiplikation och addition, kombinationsformel, komplementmetod, PIE, binomialformeln och Pascal.
+- Kapitel 2: rekursion, geometriska och aritmetiska summor, tillämpningarnas tidslinjer, primfaktorer, SGD/MGM, kongruens, basbyten, direkta och indirekta bevis samt induktionsbevis med p och p+1.
+- Kapitel 3–4: derivata, implicit derivering, partiell integration enligt f,F,g,g′, substitution, VL=HL-verifiering, begynnelsevillkor, pq-formeln, de tre rotfallen och y=yₕ+yₚ. Dubbelrotens algebraiska mellanled utvecklat i källans metod. Numrerade bok-/Teamsfacit, Socrative och individuella kontroller inte avsiktligt importerade. NOKflex 3 av 5 nivåer bevarat.
+- Kunskapsrevisioner 4ad275116afbf49a00f5e0230d9593019a013d2d, 706c29be76767279821312865f877dbf1fd3c1cb, ed3356d1f8d78ac9bec64e43d5fd42a24533802f, b76ce96ff4fe0f9139825ae5c9520a224c1826cb. Regression 4718ff3c4e9219165e5312ae8d9bde122cbad068. Fellogg 2d83e36584b980aca8af62b67647362eac516956: fyra källfynd, varav två öppna villkor (lådprincipens geometri och ansättningstabellen).
+- Samordnad status i aktuell kunskapsfil: Ma3c har 49/49 registrerade fördjupningskartor; Ma5 33/33. Tillsammans med tidigare rapporterade Fy1 59/59, Fy2 28/28 och Ma4 49/49 motsvarar detta 218/218 webblektioner i fördjupningsrundan. Det är inte en färdig eller godkänd elevprodukt. Originalfilmer/PDF, lärobok, faktiska figurer, lärarattest, AI-svarstester och aktuell CI kvarstår. Ingen automatisk attest, merge eller elevlansering.
