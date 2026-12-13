@@ -79,7 +79,8 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
   const day=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE day=? OR state IN ('pending','unknown')").get(p.day);
   const month=db.prepare("SELECT COALESCE(SUM(charged),0) units,COUNT(*) requests FROM reservations WHERE month=? OR state IN ('pending','unknown')").get(p.month);
   const pending=db.prepare("SELECT COUNT(*) n FROM reservations WHERE state='pending'").get().n;
-  return {day,month,pending,remaining:Math.max(0,Math.min(p.dailyUnits-day.units,p.monthlyUnits-month.units))};
+  const unknown=db.prepare("SELECT COUNT(*) n FROM reservations WHERE state='unknown'").get().n;
+  return {day,month,pending,unknown,remaining:Math.max(0,Math.min(p.dailyUnits-day.units,p.monthlyUnits-month.units))};
  }
  function reserve(units){
   return transact(()=>{
@@ -114,7 +115,7 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
   return transact(()=>{
    const p=current(),t=totals(p);
    return {enabled:!!p.enabled,locked:!!p.locked,day:p.day,month:p.month,remaining:t.remaining,
-    dailyCharged:t.day.units,monthlyCharged:t.month.units,accepted:t.day.requests,pending:t.pending,
+    dailyCharged:t.day.units,monthlyCharged:t.month.units,accepted:t.day.requests,pending:t.pending,unknown:t.unknown,available:p.enabled&&!p.locked?t.remaining:0,
     dailyUnits:p.dailyUnits,monthlyUnits:p.monthlyUnits,dailyRequests:p.dailyRequests,monthlyRequests:p.monthlyRequests,reserveUnits:p.reserveUnits};
   });
  }
@@ -126,5 +127,12 @@ export function openBudget(path,{clock=()=>Date.now()}={}){
    db.prepare("UPDATE policy SET enabled=? WHERE id=1").run(enabled?1:0);
   });
  }
- return {reserve,finish,status,setEnabled,close:()=>db.close()};
+ function setLimits(config){
+  if(!validLimits(config))throw Error("Invalid budget limits");
+  return transact(()=>{
+   const p=current();if(p.enabled||p.locked)throw Error("Disable and reconcile before changing limits");
+   db.prepare("UPDATE policy SET dailyUnits=?,monthlyUnits=?,dailyRequests=?,monthlyRequests=?,reserveUnits=? WHERE id=1").run(...limits.map(k=>config[k]));
+  });
+ }
+ return {reserve,finish,status,setEnabled,setLimits,close:()=>db.close()};
 }
