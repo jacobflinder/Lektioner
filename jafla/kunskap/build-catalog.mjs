@@ -63,7 +63,47 @@ for(const c of knowledge.cards){const bytes=fs.readFileSync(c.path);const sha=cr
 console.log("PASS catalog "+current.lessons.length+" lessons, "+current.planning.length+" planning headings, "+knowledge.cards.length+" source-pinned cards");
 
 // Verify exact MathML fragments and explicit slide coverage against unchanged public source.
-for(const c of knowledge.cards){const raw=fs.readFileSync(c.path,"utf8");for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.ok(raw.includes(m),"Non-exact math source "+c.id);}
+// Some Fy2 lessons serialize HTML slides as a JSON array in JS. Verify the exact
+// decoded fragment against the pinned source page, never flattened text or eval.
+const jsonSlideSources=new Set([
+ "fy2/kapitel-3/spolar-och-solenoider/content.js",
+ "fy2/kapitel-3/laddade-partiklar/index.html",
+ "fy2/kapitel-3/jordens-magnetfalt/index.html",
+ "fy2/kapitel-3/induktion/index.html"
+]);
+const decodedSlideCache=new Map();
+function readJsonSlides(path,raw){
+ if(!jsonSlideSources.has(path))return [];
+ if(decodedSlideCache.has(path))return decodedSlideCache.get(path);
+ const marker="const pages=";
+ const start=raw.indexOf(marker)+marker.length;
+ assert.ok(start>=marker.length&&raw[start]==="[","Missing JSON slide source "+path);
+ let depth=0,quoted=false,escaped=false,end=-1;
+ for(let i=start;i<raw.length;i++){
+  const c=raw[i];
+  if(quoted){
+   if(escaped)escaped=false;
+   else if(c==="\\")escaped=true;
+   else if(c==='"')quoted=false;
+  }else if(c==='"')quoted=true;
+  else if(c==="[")depth++;
+  else if(c==="]"&&--depth===0){end=i+1;break;}
+ }
+ assert.ok(end>start,"Unterminated JSON slide array "+path);
+ const pages=JSON.parse(raw.slice(start,end));
+ assert.ok(Array.isArray(pages)&&pages.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==="string")),"Unexpected JSON slide format "+path);
+ const html=pages.map(p=>p[1]);decodedSlideCache.set(path,html);return html;
+}
+function exactSourceMath(path,raw,m){
+ if(raw.includes(m))return true;
+ return readJsonSlides(path,raw).some(html=>html.includes(m));
+}
+for(const c of knowledge.cards){const raw=fs.readFileSync(c.path,"utf8");for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.ok(exactSourceMath(c.path,raw,m),"Non-exact math source "+c.id);}
+// Negative regression: a modified fragment must not pass even for decoded pages.
+for(const c of knowledge.cards.filter(c=>jsonSlideSources.has(c.path)&&c.workedMath?.length)){
+ const raw=fs.readFileSync(c.path,"utf8"),m=c.workedMath[0];
+ assert.ok(!exactSourceMath(c.path,raw,m.replace("</math>","<mi>JAFLA_INVALID_TEST</mi></math>")),"Non-exact decoded math accepted "+c.id);
+}
 assert.equal(knowledge.coverage.sections.length,12);for(const section of knowledge.coverage.sections)assert.ok(section.cardIds.length,"Missing pilot slide "+section.title);
 
 if(knowledge.integralBackfill){
