@@ -631,3 +631,78 @@ for(const [v0,a,t] of [[3,3,4],[4,2,3],[0,-9.82,2]]){
  near(s,(v0+v)*t/2);
 }
 console.log("PASS Fy1 chapter 3 motion guidance, numerical checks and independent sketch protection");
+
+
+// Fy1 chapters 4–9 deepening: exact mapped addresses, pedagogical methods and exercise boundaries.
+const fy1DeepCards=k.cards.filter(c=>c.course==="Fy1");
+assert.equal(fy1DeepCards.length,311);
+const fy1DeepPaths=new Set();
+for(const [chapter,lessonCount,cardCount] of [[2,4,17],[3,6,28],[4,13,55],[5,12,62],[6,4,20],[7,5,24],[8,6,41],[9,9,64]]){
+ const mapped=k["fy1Chapter"+chapter+"Backfill"].lessons;
+ assert.equal(mapped.length,lessonCount);
+ assert.equal(fy1DeepCards.filter(c=>c.path?.startsWith("fy1/kapitel-"+chapter+"/")).length,cardCount);
+ for(const l of mapped){
+  const dir=l.path.slice(0,l.path.lastIndexOf("/")+1);
+  assert.ok(!fy1DeepPaths.has(dir),dir);
+  fy1DeepPaths.add(dir);
+  assert.ok(fy1DeepCards.some(c=>c.path?.startsWith(dir)),dir);
+ }
+}
+assert.equal(fy1DeepPaths.size,59);
+assert.deepEqual([...fy1DeepPaths].sort(),cat.lessons.filter(c=>c.course==="Fy1").map(l=>l.path.slice(0,l.path.lastIndexOf("/")+1)).sort());
+assert.deepEqual(grounding(fy1DeepCards,k,[]),[]);
+for(const [id,needle] of [
+ ["fy1-force-diagram","Rangordna först de fyra fallen"],
+ ["newton2","N/kg=m/s²"],
+ ["fy1-force-action-reaction","Formulera alltid från vem och på vem"],
+ ["fy1-force-friction","relativt varandra"],
+ ["fy1-force-two-cars","lösa ut snörkraften själv"],
+ ["fy1-force-torque","kortaste avståndet"],
+ ["fy1-energy-work-graph","F_medel=(0+F_slut)/2"],
+ ["fy1-energy-kinetic-square","lämna det numeriska förhållandet"],
+ ["fy1-energy-lab-bag-mass","inte elevgruppens mätdata"],
+ ["fy1-thermal-hydrostatic","V med Ah"],
+ ["fy1-thermal-barometer","fler punkter"],
+ ["fy1-thermal-heat-capacity","ΔT=E/(cm)"],
+ ["fy1-thermal-report-slope","0,040 K/s"],
+ ["fy1-electric-coulomb-law","inte en x-komponent"],
+ ["fy1-electric-electron-number","(2,5/1,602)·10¹⁰"],
+ ["fy1-electric-wire-example","Ω·mm²/m"],
+ ["fy1-electric-mixed-circuit","3/(240 Ω)"],
+ ["fy1-electric-power-load","oavrundade"],
+ ["fy1-electric-internal-resistance","U=ℰ−rI"],
+ ["fy1-electric-field-force","attraktions- och repulsionskonvention"],
+ ["fy1-electric-field-electron-energy","5,9·10⁶ m/s"],
+ ["fy1-electric-potential-walk","omvänd vandring"],
+ ["fy1-nuclear-quarks","visar inte färgladdning"],
+ ["fy1-nuclear-uv-method","1,58·10⁹"],
+ ["fy1-nuclear-gamma-calc","1,24·10⁻¹¹ m"],
+ ["fy1-nuclear-deuterium","3,965·10⁻³⁰ kg"],
+ ["fy1-nuclear-atomic-mass","0,00090284 u"],
+ ["fy1-nuclear-activity-calc","693e^(−0,0693·20)"],
+ ["fy1-nuclear-decay-time","0,1733 h⁻¹"],
+ ["fy1-nuclear-potassium","N_K,0=N_K+N_Ar/0,109"],
+ ["fy1-nuclear-attenuation","μ=−ln q/d"],
+ ["fy1-nuclear-gray","Gy·kg=J"],
+ ["fy1-nuclear-fusion-energy","9.4:s uttryckligen fullständiga SI-metod"],
+ ["fy1-nuclear-therapy","H=w_R·D"]
+])assert.ok(findCard(id).body.toLowerCase().includes(needle.toLowerCase()),id+" missing "+needle);
+const fy1TwoCars=findCard("fy1-force-two-cars");
+assert.ok(!fy1TwoCars.workedMath&&!fy1TwoCars.exercise&&!fy1TwoCars.body.includes("0,98"));
+assert.ok(!findCard("fy1-energy-kinetic-square").body.includes("fyra gånger"));
+assert.ok(!findCard("fy1-energy-kinetic-square").workedMath);
+near(30*Math.cos(Math.PI/6)*5,129.9038105676658);
+near(19/(9.82*.91),2.126632790786,1e-3);
+near(80*400/2,16000);
+near(8.36/(4.18*2),1);
+near(1/(1/120+1/240),80);
+near(1500/230+1200/230,2700/230);
+near(6/(1+5)*5,5);
+near(6/(1+2)*2,4);
+near((10-7)/2+(8-7)/4,7/4);
+near(0.00238758*931.49,2.2239969342,1e-6);
+near(10000*.5**2,2500);
+near(Math.log(2)/10*2500,173.2867951399863,1e-8);
+near(-Math.log(20/80)/(Math.log(2)/4),8);
+near(Math.exp(-.063*10),.5325918010068972);
+console.log("PASS Fy1 59 mapped lesson addresses, 311 knowledge cards, teaching methods and exercise safeguards");
