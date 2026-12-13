@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
+import {spawn} from "node:child_process";
+import {fileURLToPath} from "node:url";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
@@ -15,6 +17,7 @@ const server=http.createServer(async(req,res)=>{
  if(mode==="huge"){res.end("x".repeat(260000));return}
  if(mode==="bad-json"){res.end("{");return}
  const r=envelope();
+ if(mode==="benchmark"){const data=JSON.parse(last.body.messages[1].content);r.choices[0].message.content=JSON.stringify({...good,citations:[data.evidence[0].id]});}
  if(mode==="no-usage")delete r.usage;
  if(mode==="bad-usage")r.usage.total_tokens=1;
  if(mode==="truncated")r.choices[0].finish_reason="length";
@@ -60,5 +63,22 @@ try{
  r=await pipeline(req,auth);
  test(r.ok&&r.chargedUnits===120&&gate.status().remaining===3880,"pipeline integrates local workload accounting");
  mode="overrun";r=await pipeline(req,auth);test(!r.ok&&r.reason==="budget-locked","overrun blocked by gate");
+
+ mode="benchmark";
+ const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
+ const exec=args=>new Promise((resolve,reject)=>{
+  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:""}});
+  let stdout="",stderr="";
+  child.stdout.on("data",b=>stdout+=b);child.stderr.on("data",b=>stderr+=b);
+  child.on("error",reject);child.on("close",code=>resolve({code,stdout,stderr}));
+ });
+ const noRun=await exec([]);
+ test(noRun.code===2,"benchmark requires explicit opt-in");
+ const batch=await exec(["--run-local-synthetic",String(port),config.model,"30","4"]);
+ const report=JSON.parse(batch.stdout);
+ test(batch.code===0&&report.completed===30&&report.acceptedByTechnicalGate===30&&report.unstarted===0,"30-question synthetic benchmark through mock loopback");
+ test(new Set(report.results.map(x=>x.course)).size===5&&report.results.every(x=>x.metrics.totalTokens===120),"all courses and per-request token measurements");
+ test(report.generatedTokens===900&&Number.isFinite(report.p95Ms)&&report.concurrency===4,"aggregate and latency measurement");
+ test(report.warning.includes("Not pedagogically graded"),"no false grading claim");
  console.log("PASS",n,"local adapter assertions; mock HTTP only, no real model");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
