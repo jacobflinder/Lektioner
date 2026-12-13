@@ -1,0 +1,33 @@
+name: Jafla local teacher pilot QA
+on:
+  pull_request:
+    paths:
+      - '.github/jafla-pilot/**'
+      - '.github/workflows/jafla-pilot.yml'
+      - 'jafla/kunskap/**'
+      - 'jafla/pedagogik/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  no-api:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test .github/jafla-pilot/test.mjs
+      - name: Local HTTP smoke test without keys
+        run: |
+          JAFLA_MODE=mock node .github/jafla-pilot/server.mjs > /tmp/jafla.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8787/api/status > /tmp/jafla-status.json && break; sleep 1; done
+          node -e 'const s=require("/tmp/jafla-status.json"); if(s.mode!=="mock"||s.images!==false||s.approvedCards!==0)process.exit(1)'
+          curl -fsS http://127.0.0.1:8787/ | grep 'Testa Jafla'
+          curl -fsS -H 'Origin: http://127.0.0.1:8787' -H 'Content-Type: application/json' --data '{"course":"Ma5","question":"kombinationer","synthetic":true}' http://127.0.0.1:8787/api/ask > /tmp/jafla-answer.json
+          node -e 'const s=require("/tmp/jafla-answer.json"); if(s.status!=="simulated"||s.sources.length!==0||!s.candidates.length)process.exit(1)'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Origin: https://example.com' -H 'Content-Type: application/json' --data '{}' http://127.0.0.1:8787/api/ask)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/jafla/kunskap/knowledge.json)" = 404
+          if JAFLA_MODE=live node .github/jafla-pilot/server.mjs; then echo 'Live should be blocked'; exit 1; fi
