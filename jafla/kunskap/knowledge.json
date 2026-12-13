@@ -14989,7 +14989,7 @@
       "blob": "ddbd7d7083797cc0ca579461e627ec3220960666",
       "location": "Additions- och subtraktionsformler",
       "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
-      "body": "sin(u±v)=sin u cos v±cos u sin v. cos(u±v)=cos u cos v∓sin u sin v.",
+      "body": "sin(u±v)=sin u cos v±cos u sin v. cos(u±v)=cos u cos v∓sin u sin v. Skriv de fyra formlerna separat: sin(u+v)=sin u cos v+cos u sin v; sin(u−v)=sin u cos v−cos u sin v; cos(u+v)=cos u cos v−sin u sin v; cos(u−v)=cos u cos v+sin u sin v. Sinus blandar funktionerna och behåller tecknet; cosinus har lika funktioner i varje produkt och byter tecken. Sinus av en summa är inte summan av sinusvärdena: sin(90°+30°)=sin120°=sin60°=√3/2 medan sin90°+sin30°=1+1/2=3/2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15008,7 +15008,7 @@
       "blob": "ddbd7d7083797cc0ca579461e627ec3220960666",
       "location": "Härled cosinus av en vinkelskillnad",
       "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
-      "body": "Med P=(cos u,sin u), Q=(cos v,sin v) blir PQ²=(cos u−cos v)²+(sin u−sin v)²=2−2cos u cos v−2sin u sin v. Cosinussatsen ger PQ²=2−2cos(u−v). Likställ, förenkla och få cos(u−v)=cos u cos v+sin u sin v.",
+      "body": "Med P=(cos u,sin u), Q=(cos v,sin v) blir PQ²=(cos u−cos v)²+(sin u−sin v)²=2−2cos u cos v−2sin u sin v. Cosinussatsen ger PQ²=2−2cos(u−v). Likställ, förenkla och få cos(u−v)=cos u cos v+sin u sin v. Källans figur betecknar P=(cos v;sin v) och Q=(cos u;sin u). Båda radierna är 1. En gemensam vridning (figurens 25°) ändrar inte kordans längd. Fullständigt: PQ²=cos²u+cos²v−2cos u cos v+sin²u+sin²v−2sin u sin v=1+1−2cos u cos v−2sin u sin v. Med cosinussatsen PQ²=1²+1²−2·1·1·cos(u−v)=2−2cos(u−v). Likställ, stryk 2 och bryt ut −2: −2(cos u cos v+sin u sin v)=−2cos(u−v). Dividera båda leden med −2. Härled därefter cos(u+v)=cos(u−(−v))=cos u cos(−v)+sin u sin(−v)=cos u cos v−sin u sin v. Sinus av en skillnad: sin(u−v)=cos(90°−(u−v))=cos(90°−u+v)=cos(90°−u)cos v−sin(90°−u)sin v=sin u cos v−cos u sin v. Sinus av en summa: sin(u+v)=sin(u−(−v))=sin u cos(−v)−cos u sin(−v)=sin u cos v+cos u sin v. Källans kompletterande exempel: cos(90°−v)=cos90° cos v+sin90° sin v=0·cos v+1·sin v=sin v; i cirkeln motsvarar detta spegling i y=x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15052,7 +15052,7 @@
       "blob": "ddbd7d7083797cc0ca579461e627ec3220960666",
       "location": "Utveckla och samla lika termer",
       "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
-      "body": "cos(30°+x)−cos(30°−x)=cos30° cos x−sin30° sin x−(cos30° cos x+sin30° sin x)=−2sin30° sin x=−sin x.",
+      "body": "cos(30°+x)−cos(30°−x)=cos30° cos x−sin30° sin x−(cos30° cos x+sin30° sin x)=−2sin30° sin x=−sin x. Visa parenteserna före teckenbytet: (cos30° cos x−sin30° sin x)−(cos30° cos x+sin30° sin x)=cos30° cos x−sin30° sin x−cos30° cos x−sin30° sin x=−2sin30° sin x=−2·(1/2)·sin x=−sin x. Be eleven identifiera vilka termer som tar ut varandra.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15081,7 +15081,7 @@
       "blob": "ddbd7d7083797cc0ca579461e627ec3220960666",
       "location": "Dela upp vinkeln och räkna exakt",
       "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
-      "body": "sin165°=sin(135°+30°)=sin135° cos30°+cos135° sin30°=(√6−√2)/4.",
+      "body": "sin165°=sin(135°+30°)=sin135° cos30°+cos135° sin30°=(√6−√2)/4. Källans repetition: sinus vid 0°,30°,45°,60°,90° fås som √(0/4), √(1/4), √(2/4), √(3/4), √(4/4); cosinus omvänd ordning. Spegling i y-axeln behåller sinus och byter tecken på cosinus, exempel sin135°=sin45°=√2/2 och cos135°=−cos45°=−√2/2. Välj delvinklar vars båda värden är kända. Fullständig insättning: sin165°=sin(135°+30°)=(√2/2)(√3/2)+(−√2/2)(1/2)=√6/4−√2/4=(√6−√2)/4.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15106,7 +15106,7 @@
       "blob": "ddbd7d7083797cc0ca579461e627ec3220960666",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
-      "body": "S. 29–32. Nivå 1: 1227–1233; nivå 2: 1234–1238; nivå 3: 1239–1243.",
+      "body": "S. 29–32. Nivå 1: 1227–1233; nivå 2: 1234–1238; nivå 3: 1239–1243. Läs vid behov bokexemplen 1225–1226. Välj två hela nivåer och gör samtliga uppgifter och deluppgifter på båda. Följ tecknen när parenteser tas bort. Socrative-innehåll och självständiga facit ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15126,7 +15126,7 @@
       "blob": "30126764a8b7fc85b3601d09a9033c2ee5d8e7d0",
       "location": "Sätt samma vinkel i sinusformeln",
       "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
-      "body": "sin2v=sin(v+v)=sin v cos v+cos v sin v=2sin v cos v.",
+      "body": "sin2v=sin(v+v)=sin v cos v+cos v sin v=2sin v cos v. Dubblerad vinkel är inte dubblerat funktionsvärde: sin(2·30°)=sin60°=√3/2 medan 2sin30°=2·1/2=1. Sätt båda vinklarna till v i additionsformeln innan produkterna samlas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15153,7 +15153,7 @@
       "blob": "30126764a8b7fc85b3601d09a9033c2ee5d8e7d0",
       "location": "Skriv cosinus med en enda funktion",
       "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
-      "body": "cos2v=cos²v−sin²v. Trigonometriska ettan ger cos2v=1−2sin²v=2cos²v−1.",
+      "body": "cos2v=cos²v−sin²v. Trigonometriska ettan ger cos2v=1−2sin²v=2cos²v−1. Fullständig härledning: cos2v=cos(v+v)=cos v cos v−sin v sin v=cos²v−sin²v. Om bara sinus är känd: cos²v−sin²v=(1−sin²v)−sin²v=1−2sin²v. Om bara cosinus är känd: cos²v−sin²v=cos²v−(1−cos²v)=cos²v−1+cos²v=2cos²v−1. Källans modellerade exempel sin v=7/25, cos v=24/25: sin2v=2·7/25·24/25=336/625; cos2v=2(24/25)²−1=1152/625−625/625=527/625; tan2v=(336/625)/(527/625)=336/527. Tangens kräver cos2v≠0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15183,7 +15183,7 @@
       "blob": "30126764a8b7fc85b3601d09a9033c2ee5d8e7d0",
       "location": "Använd kvadranten innan du dubblar",
       "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
-      "body": "cos v=−5/13 och v i andra kvadranten ⇒ sin v=+12/13. sin2v=2·(12/13)·(−5/13)=−120/169.",
+      "body": "cos v=−5/13 och v i andra kvadranten ⇒ sin v=+12/13. sin2v=2·(12/13)·(−5/13)=−120/169. Bestäm först sin²v=1−(−5/13)²=1−25/169=144/169 ⇒ sin v=±√(144/169)=±12/13. Andra kvadranten ger positiv y-koordinat. I tredje kvadranten är samma cosinus negativ men sinus har motsatt tecken, så även sin2v byter tecken. Källans figur låter eleven jämföra kvadranterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15210,7 +15210,7 @@
       "blob": "30126764a8b7fc85b3601d09a9033c2ee5d8e7d0",
       "location": "Arbeta baklänges från den dubbla vinkeln",
       "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
-      "body": "cos2x=−3/7 ⇒ 2cos²x−1=−3/7 ⇒ cos²x=2/7 ⇒ cos x=±√(2/7).",
+      "body": "cos2x=−3/7 ⇒ 2cos²x−1=−3/7 ⇒ cos²x=2/7 ⇒ cos x=±√(2/7). Skriv −3/7=2cos²x−1 ⇒ −3/7+7/7=2cos²x ⇒ 4/7=2cos²x ⇒ cos²x=2/7 ⇒ cos x=±√(2/7). Båda tecknen är möjliga eftersom inget kvadrantvillkor finns. Skilj identitet från ekvation: identiteten gäller där uttrycken är definierade, ekvationen endast för lösningarna. Källans identitetsrepetition utanför Socrative: cos(x+90°)=cos x cos90°−sin x sin90°=cos x·0−sin x·1=−sin x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15236,7 +15236,7 @@
       "blob": "30126764a8b7fc85b3601d09a9033c2ee5d8e7d0",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
-      "body": "S. 33–34. Nivå 1: 1245–1253; nivå 2: 1254–1258; nivå 3: 1259–1262.",
+      "body": "S. 33–34. Nivå 1: 1245–1253; nivå 2: 1254–1258; nivå 3: 1259–1262. Läs vid behov exempel 1244. Gör alla uppgifter och deluppgifter på två hela valda nivåer. Välj form utifrån givna värden och kontrollera kvadrant före insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15254,7 +15254,7 @@
       "blob": "bb3244944ca370067cabc4224962505444160b15",
       "location": "Kontrollera nämnaren före division",
       "url": "ma4/kapitel-1/ekvationer-och-formler/",
-      "body": "sin x=−2cos x. Om cos x=0 är sin x=±1, vilket inte löser ekvationen. Dividera därför med cos x: tan x=−2 ⇒ x≈−63,4°+180°n.",
+      "body": "sin x=−2cos x. Om cos x=0 är sin x=±1, vilket inte löser ekvationen. Dividera därför med cos x: tan x=−2 ⇒ x≈−63,4°+180°n. Kontrollera alltid om uttrycket som ska divideras bort kan vara noll och samtidigt lösa ursprungsekvationen. Här blir VL=±1 och HL=0 när cos x=0, så inga sådana lösningar. Fullständigt: sin x/cos x=−2cos x/cos x ⇒ tan x=−2 ⇒ x=arctan(−2)+n·180°≈−63,4°+n·180°, n∈ℤ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15280,7 +15280,7 @@
       "blob": "bb3244944ca370067cabc4224962505444160b15",
       "location": "Skriv om och bryt ut",
       "url": "ma4/kapitel-1/ekvationer-och-formler/",
-      "body": "3sin2x=2sin x ⇒ 6sin x cos x−2sin x=0 ⇒ sin x(6cos x−2)=0. Lös båda faktorerna: x=180°n eller x≈±70,5°+360°n.",
+      "body": "3sin2x=2sin x ⇒ 6sin x cos x−2sin x=0 ⇒ sin x(6cos x−2)=0. Lös båda faktorerna: x=180°n eller x≈±70,5°+360°n. Nollprodukt AB=0 ⇔ A=0 eller B=0. Dividera inte bort en faktor som kan vara noll. Källans första exempel 2sin x(sin x−0,4)=0: 2sin x=0 ⇒ sin x=0 ⇒ x=0°+n·360° eller 180°+n·360°, förenat x=n·180°. Andra faktorn sin x−0,4=0 ⇒ sin x=0,4 ⇒ x=arcsin 0,4+n·360°≈23,6°+n·360° eller x=180°−arcsin 0,4+n·360°≈156,4°+n·360°. Alla tre familjer ingår. I 3sin2x=2sin x ger andra faktorn 6cos x−2=0 ⇒ cos x=1/3 ⇒ x=±arccos(1/3)+n·360°≈±70,5°+n·360°. Källans separata igenkänningsexempel 3cos²x−3sin²x=3/2 ⇒ 3(cos²x−sin²x)=3/2 ⇒ 3cos2x=3/2 ⇒ cos2x=1/2 ⇒ 2x=±60°+n·360° ⇒ x=±30°+n·180°.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15309,7 +15309,7 @@
       "blob": "bb3244944ca370067cabc4224962505444160b15",
       "location": "Byt ut cosinus och sätt t = sin x",
       "url": "ma4/kapitel-1/ekvationer-och-formler/",
-      "body": "cos²x=sin x+1/4 ⇒ 1−sin²x=sin x+1/4 ⇒ sin²x+sin x−3/4=0. Sätt t=sin x. pq-formeln ger t=−1/2±1, alltså 1/2 och −3/2.",
+      "body": "cos²x=sin x+1/4 ⇒ 1−sin²x=sin x+1/4 ⇒ sin²x+sin x−3/4=0. Sätt t=sin x. pq-formeln ger t=−1/2±1, alltså 1/2 och −3/2. Sätt t=sin x först efter att ekvationen skrivits med enbart sinus. t²+t−3/4=0, p=1, q=−3/4. pq-formeln: t=−1/2±√(1/4+3/4)=−1/2±√1=−1/2±1. t₁=1/2, t₂=−3/2. Återgå sedan till ursprungsvariabeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15338,7 +15338,7 @@
       "blob": "bb3244944ca370067cabc4224962505444160b15",
       "location": "Kontrollera rötterna innan du löser för x",
       "url": "ma4/kapitel-1/ekvationer-och-formler/",
-      "body": "t=−3/2 är omöjligt som sinusvärde. sin x=1/2 ger x=30°+360°n eller 150°+360°n.",
+      "body": "t=−3/2 är omöjligt som sinusvärde. sin x=1/2 ger x=30°+360°n eller 150°+360°n. Kontrollera varje t mot −1≤sin x≤1 innan vinkelberäkning. Välj de två punkterna med samma höjd på enhetscirkeln för den tillåtna roten. n∈ℤ; förkasta inte en tillåten rot utan skäl.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15363,7 +15363,7 @@
       "blob": "bb3244944ca370067cabc4224962505444160b15",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/ekvationer-och-formler/",
-      "body": "S. 35–37. Nivå 1: 1268–1273; nivå 2: 1274–1278; nivå 3: 1279.",
+      "body": "S. 35–37. Nivå 1: 1268–1273; nivå 2: 1274–1278; nivå 3: 1279. Läs exempel 1263–1267 för olika omskrivningar. Välj två hela nivåer och gör alla uppgifter och deluppgifter på dem. Välj formel utifrån uttrycket; lös varje faktor för sig och kontrollera substitutionsrötter. Inga bokfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -34953,6 +34953,27 @@
               "ma4-trig-additions-och-subtraktionsformler-book"
             ],
             "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "Jämför vinkelsumma och summa av sinusvärden",
+            "cardIds": [
+              "ma4-trig-additions-och-subtraktionsformler-formler"
+            ]
+          },
+          {
+            "slide": 4,
+            "title": "Ta fram exakta värden",
+            "cardIds": [
+              "ma4-trig-additions-och-subtraktionsformler-exakt"
+            ]
+          },
+          {
+            "slide": 6,
+            "title": "Använd en komplementvinkel",
+            "cardIds": [
+              "ma4-trig-additions-och-subtraktionsformler-harledning"
+            ]
           }
         ]
       },
@@ -34994,6 +35015,27 @@
               "ma4-trig-formler-for-dubbla-vinkeln-book"
             ],
             "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "Jämför dubblerad vinkel med dubblerat sinusvärde",
+            "cardIds": [
+              "ma4-trig-formler-for-dubbla-vinkeln-sin2"
+            ]
+          },
+          {
+            "slide": 4,
+            "title": "Sätt samma vinkel i cosinusformeln",
+            "cardIds": [
+              "ma4-trig-formler-for-dubbla-vinkeln-cos2"
+            ]
+          },
+          {
+            "slide": 6,
+            "title": "Räkna med de värden du har",
+            "cardIds": [
+              "ma4-trig-formler-for-dubbla-vinkeln-cos2"
+            ]
           }
         ]
       },
@@ -35035,6 +35077,20 @@
               "ma4-trig-ekvationer-och-formler-book"
             ],
             "status": "method-support"
+          },
+          {
+            "slide": 3,
+            "title": "Lös en faktor i taget",
+            "cardIds": [
+              "ma4-trig-ekvationer-och-formler-nollprodukt"
+            ]
+          },
+          {
+            "slide": 4,
+            "title": "Känn igen cosinus för dubbla vinkeln",
+            "cardIds": [
+              "ma4-trig-ekvationer-och-formler-nollprodukt"
+            ]
           }
         ]
       },
