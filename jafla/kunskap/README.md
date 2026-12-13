@@ -71,3 +71,22 @@ Den numeriska efterkontrollen av första importen prövade 266 uttryck som kunde
 
 ## Samlad adressinventering
 1132 kort, minst ett kort vid samtliga 218 registrerade lektionsadresser (Fy1 59/59, Fy2 28/28, Ma3c 49/49, Ma4 49/49, Ma5 33/33). Adresstäckning är inte fullständig innehålls-, original- eller visuell granskning. Alla nya kort förblir i lärargranskning och får inte räknas som godkända för AI-grounding. Inga lärarattester, AI-anrop eller publiceringsgodkännanden har skapats.
+
+
+## Gemensam arbetsöverlämning – Ma4, 2026-12-13
+
+**Enda fortsättningsgrenen för Ma4 och den kumulativa femkursimporten: PR #551.** #550 är stängd som ersatt, inte slutgodkänd; dess commit-historik är i sin helhet inkluderad i #551 (GitHub compare: behind_by=0). Grenen har inte raderats. Skapa inte en ny Ma4-import eller separat konkurrerande kunskapsgren. Läs denna status och granskning/FELLOGG.md före fortsatt arbete, hämta aktuell head och blobbar före skrivning. Uppdatera status efter varje granskad lektion eller samlad åtgärd.
+
+### Status
+- Adresstäckning Ma4: 49/49; 308 kort (kapitel 1: 72, kapitel 2: 106, kapitel 3: 56, kapitel 4: 74 inklusive fem tidigare pilotkort). Fem kurser: 218/218 adresser, 1132 kort. Detta är inte ämnesgodkännande.
+- Tidigare rättelser JAFLA-MA4-004-001–004 finns kvar.
+- I denna omgång: fem befintliga kort kompletterade i tre lektioner: Andragradsekvationer (kort 7, 8, 10; källa bild 5–8, 10), Faktorsatsen (kort 3; webb och PDF 261119 s.3), Konjugat och absolutbelopp (kort complex; webb bild 2–4 och math-solutions.js). Fynd JAFLA-MA4-004-005–007, status åtgärdad, slutlig kontroll återstår. Inga ordinarie elevlektioner, inga elevuppgifter, inga godkännanden ändrade. Regressioner för varje fynd; CI för senaste revision måste verifieras.
+- Tillgängliga tidigare lektions-PDF:er lokaliserade i ChatGPT-biblioteket: 261106 4.3 Potenser och komplexa tal de Moivres formel; 261109 4.3 Potenser och komplexa tal Ekvationen z^n = a Na24; 261119 4.4 Polynomekvationer Faktorsatsen; 261120 4.4 Polynomekvationer Polynomekvationer av högre grad. Texten läst; vissa matematikuttryck försvinner i PDF-textutvinning. Endast faktorsatsens två genomgångsfall har i denna omgång uttryckligen dubbelverifierats och kompletterats. Ingen ny film- eller fullständig visuell kontroll. PDF:en för högre grad nämner gruppering/faktorjämförelse, medan webbens filmanknutna lösningar använder liggande stolen: byt inte huvudmetod utan verifiering av lärarens film och beslut.
+
+### Arbetskö – slutför före nya ämnesområden
+1. Ma4 kapitel 4: fortsätt fördjupad innehållskontroll av resterande kort, i synnerhet äldre pilotkort för enhetscirkeln och kort med textmatematik. Kontrollera alla bevis, villkor, kompletta räkneled, figurer och betydelsebärande undervisningsexempel mot faktiska lektionskällor och tillgängliga original; kontrollera JS-baserade lösningar med versionsbundna beroenden. Förteckna varje granskat källavsnitt och varje medveten sekretessavgränsning. Stäng inte felloggsfynd före faktisk relevant verifiering.
+2. Ma4 kapitel 1–3: motsvarande innehållskontroll, inte enbart automatisk adress-/MathML-kontroll. Dokumentera saknade original, verkliga metodkonflikter, renderings- och interaktionstester.
+3. Verifiera båda GitHub Actions på slutrevisionen, original- och visuell kontroll, sekretess och lärarens separata innehålls-/publiceringsgrindar. Behåll PR #551 som utkast tills de relevanta kraven är uppfyllda. Inga automatiska AI-attester eller publicering på eget initiativ. Ta inte en grön teknisk kontroll som ämnesattest.
+4. Därefter fortsätt övriga kurser och lärartestbanken #552 enligt gemensam prioritering, utan dubblerade arbeten.
+
+Nästa chatt kan återuppta samma PR direkt. En blockerad granskningsgrind ska namnges, inte döljas med en färdigmarkering.
