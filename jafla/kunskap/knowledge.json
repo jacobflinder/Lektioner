@@ -14366,7 +14366,7 @@
       "blob": "5dfab7e7632d68c301508a937310e50f555e810e",
       "location": "Tre kvoter i en rätvinklig triangel",
       "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
-      "body": "Med lektionens beteckningar är c hypotenusan, b motstående katet och a närliggande katet till v. sin v=b/c, cos v=a/c, tan v=b/a.",
+      "body": "Med lektionens beteckningar är c hypotenusan, b motstående katet och a närliggande katet till v. sin v=b/c, cos v=a/c, tan v=b/a. Hypotenusan ligger mitt emot den räta vinkeln. Vilken katet som är motstående respektive närliggande beror på vilken spetsig vinkel man utgår från. Pedagogisk ledtråd: markera vinkeln och de två relevanta sidorna innan kvoten väljs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14389,7 +14389,7 @@
       "blob": "5dfab7e7632d68c301508a937310e50f555e810e",
       "location": "Beräkna en katet",
       "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
-      "body": "cos 35°=x/11 ⇒ x=11 cos 35°≈9,0 cm. Lös ut den sökta sidan före numerisk beräkning.",
+      "body": "cos 35°=x/11 ⇒ x=11 cos 35°≈9,0 cm. Lös ut den sökta sidan före numerisk beräkning. Valmotivering: känd hypotenusa och sökt närliggande katet ⇒ cosinus. Kontrollera rimligheten: en katet ska vara kortare än hypotenusan. Skriv ekvationen före beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14413,7 +14413,7 @@
       "blob": "5dfab7e7632d68c301508a937310e50f555e810e",
       "location": "Beräkna en vinkel med arcus",
       "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
-      "body": "sin v=5/12 ⇒ v=arcsin(5/12)≈24,6°. Den andra spetsiga vinkeln är 90°−v≈65,4°. Använd gradläge.",
+      "body": "sin v=5/12 ⇒ v=arcsin(5/12)≈24,6°. Den andra spetsiga vinkeln är 90°−v≈65,4°. Använd gradläge. Arcus ger vinkeln när sidkvoten är känd. Räknaren kan visa arcsin, arccos, arctan som sin⁻¹, cos⁻¹, tan⁻¹. Välj kvot efter givna sidor och ställ in DEG. De spetsiga vinklarna ska tillsammans bli 90°. Vid två givna kateter används tan v=b/a ⇒ v=arctan(b/a); om hypotenusan därefter söks via cosinus, skriv cos v=a/c ⇒ c·cos v=a ⇒ c=a/cos v. Behåll räknarens oavrundade v tills hypotenusan beräknats. Pythagoras är rimlighetskontroll, inte en ersättning för den efterfrågade trigonometriska metoden. Om närliggande katet och hypotenusa är givna används v=arccos(a/c).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14435,7 +14435,7 @@
       "blob": "5dfab7e7632d68c301508a937310e50f555e810e",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
-      "body": "S. 10–11. Nivå 1: 1102–1105. Nivå 2: 1106–1107. Gör båda nivåerna. Exempel 1101 är genomgånget i boken.",
+      "body": "S. 10–11. Nivå 1: 1102–1105. Nivå 2: 1106–1107. Gör båda nivåerna. Exempel 1101 är genomgånget i boken. Gör alla uppgifter och deluppgifter på båda nivåerna; läs först bokexempel 1101 och förklara kvotvalen, utan att Jafla återger facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14455,7 +14455,7 @@
       "blob": "e1865070254b64ef6a07485f0dc6b39335c52272",
       "location": "Från triangelns sidor till koordinater",
       "url": "ma4/kapitel-1/enhetscirkeln/",
-      "body": "På enhetscirkeln är P=(cos v,sin v). Tangens är y/x när x≠0. Positiva vinklar mäts moturs.",
+      "body": "På enhetscirkeln är P=(cos v,sin v). Tangens är y/x när x≠0. Positiva vinklar mäts moturs. Enhetscirkeln har centrum i origo och radie 1. I första kvadranten ger triangeln med hypotenusa 1 cos v=x/1=x och sin v=y/1=y. På hela cirkeln används koordinaterna. tan v=y/x=sin v/cos v när x≠0. Vridning startar vid (1;0) på positiva x-axeln; negativa vinklar mäts medurs. Källans illustration: 40° slutar i första kvadranten, −40° i fjärde. Läs tecken från axlarna: ovanför x-axeln är y positiv, till vänster om y-axeln är x negativ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14479,7 +14479,7 @@
       "blob": "e1865070254b64ef6a07485f0dc6b39335c52272",
       "location": "Vad händer med tangens efter ett halvvarv?",
       "url": "ma4/kapitel-1/enhetscirkeln/",
-      "body": "Sinus och cosinus har perioden 360°. Tangens har perioden 180° eftersom tan(v+180°)=−y/(−x)=y/x där kvoten är definierad.",
+      "body": "Sinus och cosinus har perioden 360°. Tangens har perioden 180° eftersom tan(v+180°)=−y/(−x)=y/x där kvoten är definierad. Hela varv: sin(v+n·360°)=sin v och cos(v+n·360°)=cos v, n∈ℤ. Negativt n betyder hela varv medurs. Källans figur visar samma slutpunkt vid 40°, 400° och −320°. Vid ett halvvarv blir P=(x;y) till (−x;−y); tan(v+n·180°)=tan v för n∈ℤ och cos v≠0. Motivera tecknet på tan med tecknen för y och x; en positiv och en negativ koordinat ger negativ kvot.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14503,7 +14503,7 @@
       "blob": "e1865070254b64ef6a07485f0dc6b39335c52272",
       "location": "Samma punkt i ett givet intervall",
       "url": "ma4/kapitel-1/enhetscirkeln/",
-      "body": "v=40°+n·360°, n heltal. 1080°≤v≤1500° ger 1040/360≤n≤1460/360. n=3 eller 4, alltså 1120° och 1480°.",
+      "body": "v=40°+n·360°, n heltal. 1080°≤v≤1500° ger 1040/360≤n≤1460/360. n=3 eller 4, alltså 1120° och 1480°. Hela olikhetskedjan: 1080°≤40°+n·360°≤1500° ⇒ 1040°≤n·360°≤1460° ⇒ 1040/360≤n≤1460/360. Pröva endast heltal i intervallet: 40°+3·360°=1120°, 40°+4·360°=1480°. Kontrollera gränserna innan du anger lösningar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14528,7 +14528,7 @@
       "blob": "e1865070254b64ef6a07485f0dc6b39335c52272",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/enhetscirkeln/",
-      "body": "S. 12–15. Nivå 1: 1110–1118; nivå 2: 1119–1122; nivå 3: 1123–1124. Bokexempel 1108–1109.",
+      "body": "S. 12–15. Nivå 1: 1110–1118; nivå 2: 1119–1122; nivå 3: 1123–1124. Bokexempel 1108–1109. Välj två hela nivåer och gör alla uppgifter och deluppgifter på båda. Läs de två bokexemplen först; förklara koordinater och hela varv, utan bokfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -14547,7 +14547,7 @@
       "blob": "464811e506c4e4aadb178c545bea9724f78d3441",
       "location": "Spegla punkten i x-axeln",
       "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
-      "body": "cos(−v)=cos v, sin(−v)=−sin v. Vid spegling i y-axeln är sin(180°−v)=sin v och cos(180°−v)=−cos v.",
+      "body": "cos(−v)=cos v, sin(−v)=−sin v. Vid spegling i y-axeln är sin(180°−v)=sin v och cos(180°−v)=−cos v. Utgå från P=(a;b). Spegling i y-axeln: Q=(−a;b), vinkel 180°−v, samma höjd. Spegling i x-axeln: S=(a;−b), vinkel −v, samma x-koordinat. Ett halvvarv ger R=(−a;−b), vinkel 180°+v: sin(180°+v)=−sin v och cos(180°+v)=−cos v. Visa först vilken koordinat som ändras, därefter trigonometriskt samband.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14567,7 +14567,7 @@
       "blob": "464811e506c4e4aadb178c545bea9724f78d3441",
       "location": "Byt plats på koordinaterna",
       "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
-      "body": "sin(90°−v)=cos v och cos(90°−v)=sin v. Koordinaterna byter plats.",
+      "body": "sin(90°−v)=cos v och cos(90°−v)=sin v. Koordinaterna byter plats. För den spetsiga vinkeln i källans figur: P=(a;b) speglas i y=x till T=(b;a). Vinkeln 90°−v läses från positiva y-axeln tillbaka v; koordinatbytet motiverar sambanden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14589,7 +14589,7 @@
       "blob": "464811e506c4e4aadb178c545bea9724f78d3441",
       "location": "Från sidkvoter till exakta trigonometriska värden",
       "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
-      "body": "För vinklarna 0°, 30°, 45°, 60°, 90° är sinusvärdena √(0/4), √(1/4), √(2/4), √(3/4), √(4/4). Cosinusvärdena följer omvänd ordning. Tangens fås som kvoten sinus/cosinus där den är definierad.",
+      "body": "För vinklarna 0°, 30°, 45°, 60°, 90° är sinusvärdena √(0/4), √(1/4), √(2/4), √(3/4), √(4/4). Cosinusvärdena följer omvänd ordning. Tangens fås som kvoten sinus/cosinus där den är definierad. Härledningens geometri: kvadrat med sida 1 delad längs diagonalen ger d²=1²+1²=2 ⇒ d=√2; liksidig triangel med sida 2 delad längs höjden ger h²=2²−1²=3 ⇒ h=√3. Sidkvoterna för 30°,45°,60° ger den exakta tabellen. För 0°,30°,45°,60°,90° i ordning: sin = 0, 1/2, √2/2, √3/2, 1; cos = 1, √3/2, √2/2, 1/2, 0; tan = 0, 1/√3, 1, √3, odefinierad. Vid 45° är kateterna lika långa. För andra kvadranter: välj referensvinkel och symmetri, kontrollera koordinatens tecken innan exakt värde anges. Inga facit till självständiga försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14625,7 +14625,7 @@
       "blob": "464811e506c4e4aadb178c545bea9724f78d3441",
       "location": "Lös en ekvation med exakt vinkel",
       "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
-      "body": "sin(2x)=−√2/2 ger 2x=−45°+360°n eller 225°+360°n. Dividera hela leden med 2: x=−22,5°+180°n eller 112,5°+180°n, n heltal.",
+      "body": "sin(2x)=−√2/2 ger 2x=−45°+360°n eller 225°+360°n. Dividera hela leden med 2: x=−22,5°+180°n eller 112,5°+180°n, n heltal. Källans metod: referensvinkeln 45°, den första vinkeln −45°, den andra 180°−(−45°)=225°. För respektive familj divideras hela högerledet inklusive periodtermen med 2: x=(−45°+n·360°)/2 respektive x=(225°+n·360°)/2. Kontrollera att båda familjerna och den nya perioden 180° finns med.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -14651,7 +14651,7 @@
       "blob": "464811e506c4e4aadb178c545bea9724f78d3441",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
-      "body": "S. 20–24. Nivå 1: 1148–1154; nivå 2: 1155–1158; nivå 3: 1159–1162.",
+      "body": "S. 20–24. Nivå 1: 1148–1154; nivå 2: 1155–1158; nivå 3: 1159–1162. Läs bokexemplen 1146–1147. Välj två hela nivåer och gör alla uppgifter och deluppgifter på båda valda nivåer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -34678,6 +34678,20 @@
               "ma4-trig-enhetscirkeln-book"
             ],
             "status": "method-support"
+          },
+          {
+            "title": "Vrid från den positiva x-axeln",
+            "slide": 3,
+            "cardIds": [
+              "ma4-trig-enhetscirkeln-koordinater"
+            ]
+          },
+          {
+            "title": "Ett helt varv ger samma punkt",
+            "slide": 4,
+            "cardIds": [
+              "ma4-trig-enhetscirkeln-period"
+            ]
           }
         ]
       },
@@ -34719,6 +34733,20 @@
               "ma4-trig-enhetscirkeln-symmetrier-book"
             ],
             "status": "method-support"
+          },
+          {
+            "title": "Vrid punkten ett halvvarv",
+            "slide": 3,
+            "cardIds": [
+              "ma4-trig-enhetscirkeln-symmetrier-symmetri"
+            ]
+          },
+          {
+            "title": "Två trianglar ger exakta längder",
+            "slide": 5,
+            "cardIds": [
+              "ma4-trig-enhetscirkeln-symmetrier-exakta"
+            ]
           }
         ]
       },
