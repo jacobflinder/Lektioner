@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "sourceCommit": "de20a615cc5d943f630f95b66f863d57b9eda4a5",
+  "scope": "Selected source-reviewed pilot cards, teacher approval pending; full corpus not yet approved.",
+  "cards": [
+    {
+      "id": "integral-fundamental",
+      "course": "Ma3c",
+      "title": "Integralkalkylens fundamentalsats",
+      "keywords": [
+        "integral",
+        "primitiv funktion",
+        "gränser",
+        "fundamentalsatsen",
+        "area"
+      ],
+      "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+      "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
+      "location": "Satsen före beräkningen",
+      "body": "När F′(t)=f(t) och f är kontinuerlig på intervallet: ∫_a^b f(t) dt = [F(t)]_a^b = F(b) − F(a). Ställ upp gränserna, bestäm en primitiv funktion, skriv hela kedjan och tolka enheten. Om f är en förändringshastighet ger integralen förändringen, inte automatiskt slutvärdet.",
+      "kind": "knowledge",
+      "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "integral-start",
+      "course": "Ma3c",
+      "title": "Förändring och startvärde",
+      "keywords": [
+        "fiskar",
+        "population",
+        "tillväxt",
+        "integraler",
+        "startvärde",
+        "problemlösning"
+      ],
+      "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+      "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
+      "anchor": "repetition",
+      "location": "När det finns ett startvärde",
+      "body": "Integralen av N′(t) ger förändringen. Slutvärde = startvärde + förändring. Eleven ställer först upp integralen över tidsintervallet och beräknar den med fundamentalsatsen; sedan adderas startvärdet. Tillväxthastighet i individer/år integrerad över år ger individer.",
+      "kind": "knowledge",
+      "url": "mato1c/kapitel-3/tillampningar-av-integraler/#repetition",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "integral-enhet",
+      "course": "Ma3c",
+      "title": "Tolka integralens enhet",
+      "keywords": [
+        "dt",
+        "dx",
+        "hastighet",
+        "effekt",
+        "energi",
+        "vatten",
+        "flöde",
+        "rektanglar"
+      ],
+      "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+      "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
+      "location": "Från summan till dx och dt; Fyra sorters förändring",
+      "body": "Rektangelsummor närmar sig ett integralvärde när delintervallen blir smala. Differentialen följer integrationsvariabeln. Enheten blir funktionens enhet gånger integrationsvariabelns enhet. Positiv hastighet integrerad över tid ger sträcka; acceleration ger hastighetsändring; effekt ger energi; flöde ger mängdförändring.",
+      "kind": "knowledge",
+      "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "integral-area",
+      "course": "Ma3c",
+      "title": "Area mellan två kurvor",
+      "keywords": [
+        "area",
+        "två kurvor",
+        "övre",
+        "undre",
+        "integral"
+      ],
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+      "anchor": "repetition",
+      "location": "Två kurvor; Ställ upp integralen",
+      "body": "På ett intervall där den ena kurvan ligger över den andra beräknas arean som integralen av den övre funktionen minus integralen av den undre. Skriv upp rätt intervall och använd fundamentalsatsen med fullständiga mellanled. Behåll undervisningens uppställning.",
+      "kind": "knowledge",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/#repetition",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "newton2",
+      "course": "Fy1",
+      "title": "Newtons andra lag",
+      "keywords": [
+        "kraftresultant",
+        "kraftsumma",
+        "friktion",
+        "acceleration",
+        "massa",
+        "newton"
+      ],
+      "path": "fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js",
+      "blob": "ea5ee47871142cd74cf82bffdff52b95b1d4ed80",
+      "location": "law, solveA; crateModel",
+      "body": "F_res = ma. Bestäm först resultanten av de krafter som verkar på föremålet. Vid motriktade horisontella krafter med höger vald som positiv riktning: F_res = F_tryck − F_fr. Därefter a = F_res/m. Accelerationen har resultantens riktning. Enhet m/s². En positiv massa krävs.",
+      "url": "fy1/kapitel-4/newtons-andra-lag/",
+      "kind": "knowledge",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "circle",
+      "course": "Fy2",
+      "title": "Likformig cirkelrörelse",
+      "keywords": [
+        "centripetalacceleration",
+        "tangent",
+        "centrum",
+        "radie",
+        "cirkelrörelse",
+        "kraftresultant"
+      ],
+      "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
+      "blob": "bed66df43c2bba15229fe8cdd94b5bbea97e0552",
+      "location": "Hastighet och acceleration; härledning av centripetalaccelerationen",
+      "body": "Vid likformig cirkelrörelse är farten konstant men hastighetens riktning ändras. Hastigheten är tangent till cirkeln, centripetalaccelerationen är riktad in mot centrum och vinkelrät mot hastigheten. Den inåtriktade resultanten kan utgöras av en eller flera krafter. Rita pilar i föremålets aktuella läge.",
+      "kind": "knowledge",
+      "url": "fy2/kapitel-1/cirkular-centralrorelse/",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "complex",
+      "course": "Ma4",
+      "title": "Konjugat och absolutbelopp",
+      "keywords": [
+        "komplexa tal",
+        "konjugat",
+        "absolutbelopp",
+        "realaxeln",
+        "pythagoras"
+      ],
+      "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+      "blob": "0af2571358cab4891655c2212b7cf377b2674a66",
+      "anchor": "k-conjugate",
+      "location": "k-conjugate; k-modulus; k-product",
+      "body": "För z = a + bi är konjugatet z̄ = a − bi. Realdelen ändras inte; imaginärdelen byter tecken. Spegling i realaxeln. Absolutbeloppet är avståndet till origo, |z| = √(a² + b²), från Pythagoras. Produkten z z̄ = |z|² är reell; de blandade termerna tar ut varandra.",
+      "kind": "knowledge",
+      "url": "ma4/kapitel-4/konjugat-och-absolutbelopp/#k-conjugate",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ode",
+      "course": "Ma5",
+      "title": "Homogen differentialekvation av första ordningen",
+      "keywords": [
+        "differentialekvation",
+        "homogen",
+        "begynnelsevillkor",
+        "exponentialfunktion",
+        "verifiera"
+      ],
+      "path": "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+      "blob": "0e5d489cb33088a612327cd078846f7360d7c693",
+      "anchor": "sats",
+      "location": "Den allmänna lösningen",
+      "body": "Skriv ekvationen på standardform y′ + ay = 0, där a är konstant. Allmän lösning y = Ce^(−ax). Tecknet i exponenten är motsatt tecknet på a. Verifiera genom att derivera och sätta in i vänsterledet. Begynnelsevillkoret bestämmer C. Kontroll av ett lösningsförslag är inte en härledning av alla lösningar.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-4/homogena-forsta-ordningen/#sats",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "choose",
+      "course": "Ma5",
+      "title": "Kombinationer utan repetition",
+      "keywords": [
+        "kombinatorik",
+        "kombinationer",
+        "binomialkoefficient",
+        "ordning",
+        "repetition"
+      ],
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
+      "anchor": "formel",
+      "location": "formel",
+      "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval.",
+      "kind": "knowledge",
+      "url": "ma5/kapitel-1/kombinationer/#formel",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    }
+  ]
+}

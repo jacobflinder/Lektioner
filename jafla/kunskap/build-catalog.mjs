@@ -1,0 +1,63 @@
+import fs from "node:fs";import crypto from "node:crypto";import assert from "node:assert/strict";
+const courses={"fy1":"Fy1","fy2":"Fy2","mato1c":"Ma3c","ma4":"Ma4","ma5":"Ma5"};
+const paths=["granskning/fokuslage-register.md","fy1/planering/index.html","fy2/planering/index.html","mato1c/planering/index.html","ma4/planering/index.html","ma5/planering/index.html"];
+function buildCatalog(docs,courses,commit){
+ const decode=s=>s.replace(/<[^>]*>/g," ").replace(/&shy;/g,"").replace(/&(?:nbsp|#160);/g," ").replace(/&amp;/g,"&").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();
+ const attr=(s,k)=>s.match(new RegExp("\\b"+k+'=["\\\']([^"\\\']+)["\\\']',"i"))?.[1]||"";
+ const reg="granskning/fokuslage-register.md";
+ const pathPattern=/^(fy1|fy2|mato1c|ma4|ma5)\/kapitel-\d+\/(?:[a-z0-9][a-z0-9-]*\/)+index\.html$/;
+ const sensitivePath=/(?:^|\/)[^/]*(?:prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift)[^/]*\//i;
+ const sensitiveTitle=/provfråg|provfacit|bedömningsmatris|diagnosfacit|lärarstöd|lärarversion|skyddad|hemlig/i;
+ const records=new Map(),events=[],excluded=new Set();
+ const registerPaths=new Set([...docs[reg].html.matchAll(/^\|[^|\n]*\|\s*\[([^\]]+)\]\(\.\.\/([^)\s]+)\)/gm)].map(m=>m[2]).filter(p=>pathPattern.test(p)));
+ for(const p of registerPaths){if(sensitivePath.test(p)){excluded.add(p);continue;}let name=p.replace(/\/index\.html$/,"").split("/").slice(2).join(" · ").replace(/-/g," ");records.set(p,{kind:"lesson",course:courses[p.split("/")[0]],title:name[0].toUpperCase()+name.slice(1),titleStatus:"filnamn/sökord",path:p,url:p.replace(/index\.html$/,""),source:reg});}
+ function normalized(h,p){
+  if(!h||/^[a-z]+:|^\/|\\|[?%]/i.test(h))return null;
+  let raw=h.split("#")[0];if(!raw)return null;const arr=p.split("/").slice(0,-1);
+  for(const s of raw.split("/")){if(s===".."){if(!arr.length)return null;arr.pop();}else if(s&&s!==".")arr.push(s)}
+  let dest=arr.join("/");if(!dest.endsWith(".html"))dest+="/index.html";return dest;
+ }
+ function addTitle(p,title,source){
+  if(!records.has(p)||!title||title.length>150||sensitiveTitle.test(title)||/^(öppna|visa|läs mer|gå till)/i.test(title))return;
+  const r=records.get(p);r.title=title;r.titleStatus="planering";r.source=source;
+ }
+ function links(html,p,title){
+  for(const a of html.matchAll(/<a\b([^>]*?)>([\s\S]*?)<\/a>/gi)){let name=decode(a[2]);if(/^(öppna|visa|läs mer|gå till)/i.test(name)||!name)name=title;addTitle(normalized(attr(a[1],"href"),p),name,p);}
+ }
+ for(const [p,{html}] of Object.entries(docs)){
+  if(p===reg)continue;const c=p.split("/")[0];
+  const base=p.replace(/index\.html$/,"");
+  if(c!=="ma4"){
+   for(const m of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)){
+    const title=decode(m[2].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1]||"");
+    const id=attr(m[1],"id"),d=attr(m[1],"data-date")||m[2].match(/<time\b[^>]*datetime="(\d{4}-\d\d-\d\d)"/)?.[1]||"";
+    const date=/^\d{4}-\d\d-\d\d$/.test(d)?d:null,week=id.match(/^pass-(\d{4})-(\d{1,2})-/);
+    if(!title||title.length>150||sensitiveTitle.test(title))continue;
+    const assessment=/^(?:\d+[.:]?\s*)?(?:prov\b|veckokoll\b|andra chansen\b|tredje chansen\b|terminskoll\b|parprov\b)/i.test(title);
+    if(date||week)events.push({kind:"plan",course:courses[c],title,date,week:week?`${week[1]}-W${week[2].padStart(2,"0")}`:null,assessment,url:base+(week?"#"+id:""),source:p});
+    if(!assessment)for(const block of m[2].matchAll(/<div\b[^>]*class="[^"]*\blinks\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g))links(block[1],p,title);
+   }
+  }else{
+   for(const w of html.matchAll(/<section\b([^>]*class="[^"]*\bweek\b[^"]*"[^>]*)>([\s\S]*?)<\/section>/g)){
+    const wid=attr(w[1],"aria-labelledby");if(!/^v\d{1,2}$/.test(wid))continue;
+    for(const m of w[2].matchAll(/<li\b([^>]*)>\s*<span class="day">([\s\S]*?)<\/span>\s*<div class="topic">\s*<strong>([\s\S]*?)<\/strong>/g)){
+     const title=decode(m[3]);if(!title||title.length>150||sensitiveTitle.test(title))continue;
+     const date=m[2].match(/datetime="(\d{4}-\d\d-\d\d)"/)?.[1]||null;
+     const day=decode(m[2]);const assessment=/^(?:prov\b|veckokoll\b|terminskoll\b|andra chansen\b|parprov\b)/i.test(title);
+     events.push({kind:"plan",course:courses[c],title,date,week:wid.slice(1),day,assessment,url:base+"#"+wid,source:p});
+     if(!assessment)links(m[3],p,title);
+    }
+   }
+  }
+ }
+ return {schema:1,sourceCommit:commit,scope:"Navigation metadata from technical register and five plans; no lesson or assessment bodies.",sources:Object.fromEntries(Object.entries(docs).map(([p,d])=>[p,d.sha])),registerCount:registerPaths.size,excludedAssessmentPaths:excluded.size,lessons:[...records.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0),planning:events};
+}
+const docs=Object.fromEntries(paths.map(p=>{const bytes=fs.readFileSync(p);return [p,{html:bytes.toString("utf8"),sha:crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")}]}));
+const baseline=JSON.parse(fs.readFileSync("jafla/kunskap/catalog.json","utf8"));
+const current=buildCatalog(docs,courses,baseline.sourceCommit);
+if(process.argv.includes("--write")){fs.writeFileSync("jafla/kunskap/catalog.json",JSON.stringify(current,null,2)+"\n");console.log("Catalog regenerated; review metadata changes and update source revision before commit.");}
+else{assert.deepEqual(current,baseline,"Catalog stale: regenerate and review. Do not silently use changed sources.");}
+for(const r of current.lessons){assert.ok(fs.existsSync(r.path),"Missing lesson "+r.path)}
+const knowledge=JSON.parse(fs.readFileSync("jafla/kunskap/knowledge.json","utf8"));
+for(const c of knowledge.cards){const bytes=fs.readFileSync(c.path);const sha=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");assert.equal(sha,c.blob,"Reviewed content changed: re-review "+c.id);if(c.anchor)assert.ok(fs.readFileSync(c.path,"utf8").includes('id="'+c.anchor+'"'),"Missing source anchor "+c.id);}
+console.log("PASS catalog "+current.lessons.length+" lessons, "+current.planning.length+" planning headings, "+knowledge.cards.length+" source-pinned cards");
