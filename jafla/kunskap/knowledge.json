@@ -4372,6 +4372,587 @@
       "body": "Läs s. 186–194 och gör alla uppgifter 543–558 på s. 193–194. Börja 543–549 och fortsätt 550–558. Markera 549 om den gjordes gemensamt. Gör klart resten hemma. Socrative hänvisas till lektionen utan frågor eller svar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-book-vector",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: välj kraftkomposant",
+      "keywords": [
+        "bokarbete",
+        "välj",
+        "kraftkomposant"
+      ],
+      "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+      "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
+      "location": "Vrid dragkraften",
+      "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
+      "body": "W = FₛΔs vid konstant komposant. Fₛ är kraften längs förflyttningen. Pröva 0°, 60° och 90° i källans modell och motivera komposanten innan återkopplingen visas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-book-area",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: kraftgraf och area",
+      "keywords": [
+        "bokarbete",
+        "kraftgraf",
+        "och",
+        "area"
+      ],
+      "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+      "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
+      "location": "Hitta arbetet i grafen",
+      "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
+      "body": "Rita kraft i N mot förlängning i m. Markera området under grafen. Arean är arbetet i Nm = J. Visa areaberäkning med enheter i redovisningen; inga värden eller facit från bokuppgift 510.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-book-height",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: höjdskillnad och nollnivå",
+      "keywords": [
+        "bokarbete",
+        "höjdskillnad",
+        "och",
+        "nollnivå"
+      ],
+      "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+      "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
+      "location": "Vilken höjd behöver du?",
+      "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
+      "body": "Markera h₁, h₂ och Δh i skissen. ΔEₚ = mgΔh, där Δh = h₂ − h₁. En annan nollnivå ändrar båda höjderna lika mycket men inte skillnaden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-book-photo",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete och redovisning på s. 167",
+      "keywords": [
+        "bokarbete",
+        "och",
+        "redovisning",
+        "167"
+      ],
+      "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+      "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
+      "location": "Vad ska synas på fotot?",
+      "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
+      "body": "Gör klart alla uppgifter 501–514 på s. 167. Fotografera hela lösningen på 510 a–b enligt lärarens anvisning, med graf, markerad area, uträkning, enheter och svar. Gör klart resten hemma. Socrative när läraren startar; inga frågor eller svar importeras. Jafla ger inte facit till inlämningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-extra-ramp",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Ideala ramper: arbete och dragkraft",
+      "keywords": [
+        "ideala",
+        "ramper",
+        "arbete",
+        "och",
+        "dragkraft"
+      ],
+      "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "location": "Två vägar till samma höjd",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "body": "Vid konstant fart och utan friktion: arbete mot tyngden = tyngd gånger höjdskillnad. Dela arbetet med rampens längd för dragkraften parallellt med rampen. Källans exempel: 120 N · 1,0 m = 120 J; 120 J/4 m = 30 N, 120 J/2 m = 60 N.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-extra-spring",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Fjäderarbete vid dubblerad förlängning",
+      "keywords": [
+        "fjäderarbete",
+        "vid",
+        "dubblerad",
+        "förlängning"
+      ],
+      "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "location": "Dubbla fjäderns förlängning",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "body": "Med Hookes lag växer kraften linjärt. Triangelns area under F–s-grafen är arbetet. För k = 100 N/m: (0,10 m · 10 N)/2 = 0,50 J; (0,20 m · 20 N)/2 = 2,0 J. Både bas och höjd fördubblas; arbetet fyrdubblas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-extra-pendulum",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Pendeln: mekanisk energi och höjd",
+      "keywords": [
+        "pendeln",
+        "mekanisk",
+        "energi",
+        "och",
+        "höjd"
+      ],
+      "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "location": "Var har pendeln störst fart?",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "body": "Välj nollnivån i botten och försumma friktion. Eₚ + Eₖ är konstant. Jämför vänster vändläge, botten, höger vändläge och två lägen med samma höjd. Använd källans modell och GeoGebra-demo.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-extra-motor",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Motorlyft: nyttig energi, verkningsgrad, tillförd effekt",
+      "keywords": [
+        "motorlyft",
+        "nyttig",
+        "energi",
+        "verkningsgrad",
+        "tillförd",
+        "effekt"
+      ],
+      "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "location": "Från motor till lyft",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "body": "Räkna först nyttig energi som mgΔh, med höjdskillnad i meter. Därefter η = E_nyttig/E_tillförd och P_tillförd = E_tillförd/t. Källans mellanled visar fel enhet på höjdfaktorn; återges inte. Rita figur, givet och sökt före val av samband.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-extra-energy-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Extra övning: bokarbete energi och effekt",
+      "keywords": [
+        "extra",
+        "övning",
+        "bokarbete",
+        "energi",
+        "och",
+        "effekt"
+      ],
+      "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+      "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+      "location": "Välj din räkneväg",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "body": "Arbeta klart tidigare tilldelade 501–532 på s. 167, 174 och 179. Välj område från starten. Rita situationen, ange givet och sökt, motivera första sambandet och kontrollera enheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-cart-work-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vagnens energi: nettokraftens arbete från graf",
+      "keywords": [
+        "vagnens",
+        "energi",
+        "nettokraftens",
+        "arbete",
+        "från",
+        "graf"
+      ],
+      "path": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+      "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
+      "location": "Arbetet ligger under kraftgrafen",
+      "url": "fy1/kapitel-5/extra-vagnens-energi/",
+      "body": "Modellen är en punktmassa. Arean under nettokraftens graf längs plansträckan är arbetet. Vid toppkraft 8 N och bas 4,0 m: W = (4,0 m · 8 N)/2 = 16 J. Vid halverad toppkraft och samma bas halveras arbetet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-cart-work-speed",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Från nettokraftens arbete till vagnens fart",
+      "keywords": [
+        "från",
+        "nettokraftens",
+        "arbete",
+        "till",
+        "vagnens",
+        "fart"
+      ],
+      "path": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+      "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
+      "location": "Från arbete till fart vid B",
+      "url": "fy1/kapitel-5/extra-vagnens-energi/",
+      "body": "Källans genomarbetade exempel: vagnen på 2,0 kg startar i vila. Eₖ = W = 16 J. Eₖ = mv²/2 ger v² = 2Eₖ/m och v = √(2 · 16/2,0) m/s = 4,0 m/s.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-cart-turn",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vagnens vändhöjd och fart: energiprincipen",
+      "keywords": [
+        "vagnens",
+        "vändhöjd",
+        "och",
+        "fart",
+        "energiprincipen"
+      ],
+      "path": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+      "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
+      "location": "Hur högt når vagnen?",
+      "url": "fy1/kapitel-5/extra-vagnens-energi/",
+      "body": "Välj nollnivå i B, försumma friktion och använd g = 9,82 m/s². I vändpunkten är farten noll. Sätt Eₖ i B = Eₚ i vändpunkten = mgh, lös ut h = Eₖ/(mg). För samma massa och g är höjden proportionell mot arbetet från vila, farten mot kvadratroten ur arbetet. Friktion överför mekanisk energi till termisk energi och sänker vändhöjden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-cart-energy-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: vagnens energi",
+      "keywords": [
+        "bokarbete",
+        "vagnens",
+        "energi"
+      ],
+      "path": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+      "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
+      "location": "Extra övning – vagnens energi",
+      "url": "fy1/kapitel-5/extra-vagnens-energi/",
+      "body": "Arbeta vidare med tidigare tilldelade 501–524 på s. 167 och 174. Repetera särskilt 510 och 523 för grafarea, eller 518 och 520 för val av nollnivå. Rita situationen och sätt ut enheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-winch-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vinsch: nyttig ökning av lägesenergin",
+      "keywords": [
+        "vinsch",
+        "nyttig",
+        "ökning",
+        "lägesenergin"
+      ],
+      "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+      "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+      "location": "Samma last, samma höjd",
+      "url": "fy1/kapitel-5/extra-vinschens-effekt/",
+      "body": "Den nyttiga energin är lastens ökning av lägesenergi: E_nyttig = mgΔh. Använd kg, m/s², m. Samma massa och höjd ger samma nyttiga energi. Källans mellanled anger höjden med fel enhet; återges inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-winch-power-time",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vinsch: nyttig effekt, lyfttid och tillförd energi",
+      "keywords": [
+        "vinsch",
+        "nyttig",
+        "effekt",
+        "lyfttid",
+        "och",
+        "tillförd",
+        "energi"
+      ],
+      "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+      "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+      "location": "Hur mycket effekt går till lyftet?",
+      "url": "fy1/kapitel-5/extra-vinschens-effekt/",
+      "body": "Beräkningsordning: E_nyttig = mgΔh. η = P_nyttig/P_tillförd, alltså P_nyttig = ηP_tillförd. t = E_nyttig/P_nyttig. E_tillförd = P_tillförd·t = E_nyttig/η. Behåll oavrundad tid i sista ledet. Vid samma tillförda effekt och högre η får samma lyft högre nyttig effekt, kortare tid och mindre tillförd energi.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-winch-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: vinschens effekt",
+      "keywords": [
+        "bokarbete",
+        "vinschens",
+        "effekt"
+      ],
+      "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+      "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+      "location": "Extra övning – vinschens effekt",
+      "url": "fy1/kapitel-5/extra-vinschens-effekt/",
+      "body": "Arbeta vidare med tidigare tilldelade 525–532 på s. 179. Välj först en uppgift där nyttigt och tillfört måste skiljas åt. Rita energivägen och skriv vad varje storhet mäter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-lab-bag-measure",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Laboration: avläs vagnens fart före och efter landning",
+      "keywords": [
+        "laboration",
+        "avläs",
+        "vagnens",
+        "fart",
+        "före",
+        "och",
+        "efter",
+        "landning"
+      ],
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+      "location": "Mät före och efter landningen",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "body": "Plan vagnbana, sensorvagn, mjuk påse och våg. Väg vagnen, kontrollera positiv riktning, starta mätningen och släpp påsen lodrätt kort ovanför rullande vagn. Välj ett försök där de fortsätter tillsammans. Läs av på de stabila delarna före och efter stöten, inte medan påsen fortfarande glider.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-lab-bag-mass",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Laboration: bestäm påsens massa med bevarad rörelsemängd",
+      "keywords": [
+        "laboration",
+        "bestäm",
+        "påsens",
+        "massa",
+        "med",
+        "bevarad",
+        "rörelsemängd"
+      ],
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+      "location": "Räkna ut påsens massa",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "body": "Påsen har ingen horisontell fart före landningen. Vid försumbar yttre impuls längs banan: p_före = m_vagn v₁, p_efter = (m_vagn + m_påse)v₂. Sätt lika: m_vagn v₁ = (m_vagn + m_påse)v₂; lös ut m_påse = m_vagn v₁/v₂ − m_vagn. Använd egna avläsningar före kontrollvägning.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-lab-bag-error",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Laboration: jämför beräknad och vägd massa",
+      "keywords": [
+        "laboration",
+        "jämför",
+        "beräknad",
+        "och",
+        "vägd",
+        "massa"
+      ],
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+      "location": "Kontrollväg och förklara skillnaden",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "body": "Källan visar en stor skillnad mellan beräknad massa och kontrollvägning; den får inte döljas. En för hög avläst gemensam sluthastighet ger för liten beräknad massa. Prova bättre fäste och tätare mätpunkter så att gemensam fart framträder. Skillnaden är ett undersökningsresultat, inte bevis för en specifik felkälla.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-lab-collision-method",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Datorlabb: jämför två stötar",
+      "keywords": [
+        "datorlabb",
+        "jämför",
+        "två",
+        "stötar"
+      ],
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+      "location": "Räkna och jämför två stötar",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "body": "Använd samma startvärden i båda fallen och samma positiv riktning. Vid fastnande: p_före = p_efter = m_tot v. Vid elastisk stöt: rörelsemängdens bevarande tillsammans med att separationsfarten är lika med närmandefarten. Jämför egna beräknade och uppmätta hastigheter i tabell; kontrollera tecken och avrundning. Inga försöksfacit importeras.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-lab-momentum-report",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Redovisning: impuls och rörelsemängd",
+      "keywords": [
+        "redovisning",
+        "impuls",
+        "och",
+        "rörelsemängd"
+      ],
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+      "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+      "location": "Redovisa laborationen",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "body": "Redovisa försök A och B: v–t-graf, valda avläsningar, beräknad och vägd massa samt en konkret felkälla. Lägg till tabell för båda stötarna med beräknade och uppmätta hastigheter. Fortsätt med kvarvarande 533–558 på s. 185 och 193–194.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-work",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: välj kraftkomposant eller grafarea",
+      "keywords": [
+        "repetition",
+        "välj",
+        "kraftkomposant",
+        "eller",
+        "grafarea"
+      ],
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "location": "Välj vägen till arbetet",
+      "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
+      "body": "Vid konstant sned dragkraft: W = FₛΔs, använd komposanten längs vägen. Vid varierande kraft längs vägen: arean under grafen för samma komposant mot sträckan. Markera bas, höjd och område; enheten Nm = J.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-bounce-fall",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Boll före studsen: energiprincipen",
+      "keywords": [
+        "boll",
+        "före",
+        "studsen",
+        "energiprincipen"
+      ],
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "location": "Vad händer precis före studsen?",
+      "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
+      "body": "Källans genomarbetade exempel: h = 2,0 m, golvet nollnivå, försumma luftmotstånd. Eₚ = Eₖ ger mgh = mv²/2, v = √(2gh) = √(2 · 9,82 · 2,0) m/s ≈ 6,3 m/s.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-bounce-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Boll efter studsen: kvarvarande mekanisk energi",
+      "keywords": [
+        "boll",
+        "efter",
+        "studsen",
+        "kvarvarande",
+        "mekanisk",
+        "energi"
+      ],
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "location": "Flytta vändpunkten efter studsen",
+      "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
+      "body": "I båda högsta lägena är farten noll. Med golvet som nollnivå är mekanisk energi då mgh. Jämför höjderna för att bestämma kvarvarande andel. Vid stöten överförs energi bland annat till termisk energi, deformation och ljud. Totala energin bevaras om omgivningen ingår i systemet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-work-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetitionspass: arbete och mekanisk energi",
+      "keywords": [
+        "repetitionspass",
+        "arbete",
+        "och",
+        "mekanisk",
+        "energi"
+      ],
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+      "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+      "location": "Repetition 5.1–5.3 – arbete och mekanisk energi",
+      "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
+      "body": "Arbeta med alla uppgifter 559, 560, 562–566, 569, 571–573; 574–575, 577, 579–583, 585; 590–591, 593–594, 596 på s. 196–199 under de två repetitionspassen. Börja med arbete och mekanisk energi. Markera var du slutade för att fortsätta nästa pass.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-power-time",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: effektgraf, tid och energianvändning",
+      "keywords": [
+        "repetition",
+        "effektgraf",
+        "tid",
+        "och",
+        "energianvändning"
+      ],
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "location": "Tiden ändrar energianvändningen",
+      "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
+      "body": "Vid konstant tillförd effekt E = Pt. Rektangelns area i P–t-grafen ger energin; watt gånger timmar ger Wh. W är effekt, Wh är energi. Om tiden fördubblas med samma effekt fördubblas energianvändningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-efficiency",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: samma nyttiga effekt, olika verkningsgrad",
+      "keywords": [
+        "repetition",
+        "samma",
+        "nyttiga",
+        "effekt",
+        "olika",
+        "verkningsgrad"
+      ],
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "location": "Varför skiljer sig verkningsgraden?",
+      "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
+      "body": "För lampan som ska lysa är ljuseffekten nyttig. η = P_nyttig/P_tillförd. Vid samma nyttiga effekt har apparaten med lägre tillförd effekt högre verkningsgrad. Jämför delarna i källans stapelmodell.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-cost",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: energi från Wh till kWh och kronor",
+      "keywords": [
+        "repetition",
+        "energi",
+        "från",
+        "till",
+        "kwh",
+        "och",
+        "kronor"
+      ],
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "location": "Från wattimmar till kronor",
+      "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
+      "body": "Omvandla Wh till kWh genom att dividera med 1000. Multiplicera med elpriset i kr/kWh. Välj storhet utifrån situationen: höjdskillnad för lägesenergi, nyttig effekt utifrån syftet, effekt och tid för energianvändning. Kontrollera att inte W och Wh förväxlas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-energy-repeat-power-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetitionspass: effekt och verkningsgrad",
+      "keywords": [
+        "repetitionspass",
+        "effekt",
+        "och",
+        "verkningsgrad"
+      ],
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+      "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+      "location": "Repetition 5.1–5.3 – effekt och verkningsgrad",
+      "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
+      "body": "Fortsätt där du slutade och gör klart alla uppgifter 559, 560, 562–566, 569, 571–573; 574–575, 577, 579–583, 585; 590–591, 593–594, 596 på s. 196–199. Börja med effekt och verkningsgrad och avsluta uppgifterna från förra passet. Gör klart resten hemma.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -6128,7 +6709,7 @@
   },
   "fy1Chapter5Backfill": {
     "sourceCommit": "ced1e0bbd7525daf7b9556cdb30e5c3965f79d5f",
-    "scope": "Fem teorilektioner i energi och rörelsemängd, källbundna metodkort och källkarta; inte ny originalgranskning. Individuella målkontroller, Socrative, numrerade bokexempel och uppgiftsbanker utelämnas. Sju övnings-/laborations-/boklektioner återstår.",
+    "scope": "Samtliga 12 registrerade lektioner i kapitel 5: fem teorilektioner och sju övnings-, laborations- och boklektioner. Metodkort och källkarta; inte ny originalgranskning. Individuella målkontroller, Socrative, numrerade bokexempel och uppgiftsbanker utelämnas. Interaktiva modeller länkas till källan.",
     "lessons": [
       {
         "path": "fy1/kapitel-5/arbete-och-energi/arbete-och-energi.js",
@@ -6480,6 +7061,403 @@
           "Socrative och externa uppgiftsbanker",
           "numrerade bokuppgiftslösningar; endast metod och hänvisning"
         ]
+      },
+      {
+        "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/bokarbete-arbete-och-energi.js",
+        "blob": "33f689dd314953f4f8e00b4fa30dac1a8df1edb7",
+        "locations": [
+          {
+            "title": "Var fastnar du?",
+            "cardIds": [
+              "fy1-energy-book-photo"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vrid dragkraften",
+            "cardIds": [
+              "fy1-energy-book-vector"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hitta arbetet i grafen",
+            "cardIds": [
+              "fy1-energy-book-area"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilken höjd behöver du?",
+            "cardIds": [
+              "fy1-energy-book-height"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Socrative och gemensam genomgång",
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Vad ska synas på fotot?",
+            "cardIds": [
+              "fy1-energy-book-photo"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-book-photo"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+        "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+        "locations": [
+          {
+            "title": "Vilket samband behöver du?",
+            "cardIds": [
+              "fy1-energy-extra-energy-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två vägar till samma höjd",
+            "cardIds": [
+              "fy1-energy-extra-ramp"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Dubbla fjäderns förlängning",
+            "cardIds": [
+              "fy1-energy-extra-spring"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Var har pendeln störst fart?",
+            "cardIds": [
+              "fy1-energy-extra-pendulum"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från motor till lyft",
+            "cardIds": [
+              "fy1-energy-extra-motor"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj din räkneväg",
+            "cardIds": [
+              "fy1-energy-extra-energy-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-extra-energy-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/extra-vagnens-energi/extra-vagnens-energi.js",
+        "blob": "96d878e2b50d4638424a9eb1a2242e6cfced230f",
+        "locations": [
+          {
+            "title": "Följ energin från A till C",
+            "cardIds": [
+              "fy1-energy-cart-turn"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Arbetet ligger under kraftgrafen",
+            "cardIds": [
+              "fy1-energy-cart-work-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från arbete till fart vid B",
+            "cardIds": [
+              "fy1-energy-cart-work-speed"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur högt når vagnen?",
+            "cardIds": [
+              "fy1-energy-cart-turn"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Dubbelt så stort arbete",
+            "cardIds": [
+              "fy1-energy-cart-turn"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När når vagnen lägre?",
+            "cardIds": [
+              "fy1-energy-cart-turn"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-cart-energy-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+        "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+        "locations": [
+          {
+            "title": "Vad ändras när vinschen blir effektivare?",
+            "cardIds": [
+              "fy1-energy-winch-power-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma last, samma höjd",
+            "cardIds": [
+              "fy1-energy-winch-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur mycket effekt går till lyftet?",
+            "cardIds": [
+              "fy1-energy-winch-power-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Jämför två verkningsgrader",
+            "cardIds": [
+              "fy1-energy-winch-power-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna på det effektivare lyftet",
+            "cardIds": [
+              "fy1-energy-winch-power-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förklara den kortare energistapeln",
+            "cardIds": [
+              "fy1-energy-winch-power-time"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-winch-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/laboration-impuls-och-rorelsemangd.js",
+        "blob": "fcdfff04d000cd495b7f0ef98885512715fd8033",
+        "locations": [
+          {
+            "title": "Kan vi väga en påse med en hastighetsgraf?",
+            "cardIds": [
+              "fy1-energy-lab-bag-measure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mät före och efter landningen",
+            "cardIds": [
+              "fy1-energy-lab-bag-measure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj två avläsningspunkter",
+            "cardIds": [
+              "fy1-energy-lab-bag-measure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna ut påsens massa",
+            "cardIds": [
+              "fy1-energy-lab-bag-mass"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kontrollväg och förklara skillnaden",
+            "cardIds": [
+              "fy1-energy-lab-bag-error"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna och jämför två stötar",
+            "cardIds": [
+              "fy1-energy-lab-collision-method"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur stämmer beräkning och mätning?",
+            "cardIds": [
+              "fy1-energy-lab-collision-method"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-lab-momentum-report"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/repetition-arbete-och-energi/repetition-arbete-och-energi.js",
+        "blob": "c80f91f9062f88aad9cbd7df43962f66dc8bfaaa",
+        "locations": [
+          {
+            "title": "Samma boll, ny höjd",
+            "cardIds": [
+              "fy1-energy-repeat-bounce-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj vägen till arbetet",
+            "cardIds": [
+              "fy1-energy-repeat-work"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs arbetet ur grafen",
+            "cardIds": [
+              "fy1-energy-repeat-work"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer precis före studsen?",
+            "cardIds": [
+              "fy1-energy-repeat-bounce-fall"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flytta vändpunkten efter studsen",
+            "cardIds": [
+              "fy1-energy-repeat-bounce-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vart tog resten vägen?",
+            "cardIds": [
+              "fy1-energy-repeat-bounce-energy"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-repeat-work-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/repetition-effekt-och-verkningsgrad.js",
+        "blob": "64223fcbe4fbacb66d169b53b411b0b4b4b85ac0",
+        "locations": [
+          {
+            "title": "Samma ljuseffekt, olika elförbrukning",
+            "cardIds": [
+              "fy1-energy-repeat-efficiency"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tiden ändrar energianvändningen",
+            "cardIds": [
+              "fy1-energy-repeat-power-time"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Varför skiljer sig verkningsgraden?",
+            "cardIds": [
+              "fy1-energy-repeat-efficiency"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från wattimmar till kronor",
+            "cardIds": [
+              "fy1-energy-repeat-cost"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilket samband behöver du först?",
+            "cardIds": [
+              "fy1-energy-repeat-cost"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hitta felet i enhetskedjan",
+            "cardIds": [
+              "fy1-energy-repeat-power-time"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-energy-repeat-power-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative, externa uppgiftsbanker och inlämningsfacit",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning"
+        ]
       }
     ],
     "sourceIssues": [
@@ -6488,6 +7466,20 @@
         "blob": "f3b1d49fb23aab2df1e6c557112f9475d5188657",
         "location": "Beräkna hissens verkningsgrad",
         "description": "Räkneledet för Wₚ använder quantity(15,joule) som höjdfaktor trots att källfiguren anger 15 m. Felaktig dimension. Nummer 531: värden och facit importeras inte. Endast korrekt generell metod mgh med höjd i meter återges; ordinarie lektion är inte ändrad.",
+        "status": "source correction and review pending; no AI approval"
+      },
+      {
+        "path": "fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js",
+        "blob": "1403aac5f045dae5d094b3c369d3887cec548519",
+        "location": "Från motor till lyft",
+        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad.",
+        "status": "source correction and review pending; no AI approval"
+      },
+      {
+        "path": "fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js",
+        "blob": "1e7076e4f8097363c2345c5a137976b7394d78ac",
+        "location": "Samma last, samma höjd",
+        "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad.",
         "status": "source correction and review pending; no AI approval"
       }
     ]
