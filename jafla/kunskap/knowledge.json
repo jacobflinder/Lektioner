@@ -23718,7 +23718,7 @@
       "location": "Från spel till talföljd",
       "anchor": "mal",
       "url": "ma5/kapitel-2/talfoljder/inledning/#mal",
-      "body": "Minsta antal drag: N=2^n−1. Flytta n−1 översta till hjälppinnen, största till målpinnen, sedan n−1 översta till målpinnen. 1,3,7,15,31.",
+      "body": "Minsta antal drag: N=2^n−1. Flytta n−1 översta till hjälppinnen, största till målpinnen, sedan n−1 översta till målpinnen. 1,3,7,15,31. Källans Hanoi-modell: endast en bricka åt gången, större får inte läggas på mindre. För n brickor behövs först T(n−1) drag för att frilägga största, ett drag för största och T(n−1) för resten. T(n)=2T(n−1)+1, T(1)=1; följden 1,3,7,15,31 motiverar 2ⁿ−1. Skilj minsta antalet från ett godtyckligt antal drag.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23745,7 +23745,7 @@
       "location": "Exempel 1 – kvadrattal",
       "anchor": "kvadrattal",
       "url": "ma5/kapitel-2/talfoljder/inledning/#kvadrattal",
-      "body": "Ordnad ändlig eller oändlig följd av tal enligt regel. aₙ är n:te elementet. Kvadrattalen aₙ=n², här n=1,…,10; a₇=49.",
+      "body": "Ordnad ändlig eller oändlig följd av tal enligt regel. aₙ är n:te elementet. Kvadrattalen aₙ=n², här n=1,…,10; a₇=49. Index anger plats, inte värde. Sätt n=7 direkt i n²: 7²=49. En ändlig följd har slutindex; här börjar index på 1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23776,7 +23776,7 @@
       "location": "Fibonacci",
       "anchor": "fibonacci",
       "url": "ma5/kapitel-2/talfoljder/inledning/#fibonacci",
-      "body": "a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3. Följden börjar 1,1,2,3,5,8,13.",
+      "body": "a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3. Följden börjar 1,1,2,3,5,8,13. Skriv båda startvärdena, sedan beräkna i ordning: a₃=1+1=2, a₄=2+1=3, a₅=3+2=5. Enbart rekursionsregeln utan startvärden bestämmer inte följden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23805,7 +23805,7 @@
       "location": "Exempel 2 – vilket tal kommer sedan?",
       "anchor": "olika-regler",
       "url": "ma5/kapitel-2/talfoljder/inledning/#olika-regler",
-      "body": "Inledningen 2,3,5 kan följas av 7 (primtal), 8 (differenser 1,2,3) eller 9 (aₙ=2^(n−1)+1). Några inledande tal bestämmer inte i allmänhet en entydig regel.",
+      "body": "Inledningen 2,3,5 kan följas av 7 (primtal), 8 (differenser 1,2,3) eller 9 (aₙ=2^(n−1)+1). Några inledande tal bestämmer inte i allmänhet en entydig regel. Låt eleven formulera en regel som fungerar för samtliga tre givna tal, inte bara sista steget. Visa att 2^(n−1)+1 vid n=1,2,3 blir 2,3,5. Flera regler kan ge olika fortsättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23834,7 +23834,7 @@
       "location": "Exempel 3 – sluten och rekursiv formel (del 2)",
       "anchor": "formler",
       "url": "ma5/kapitel-2/talfoljder/inledning/#formler",
-      "body": "Tandpetarmodellen: a₁=3, aₙ=aₙ₋₁+3 för n≥2. Konstant differens d=3, aₙ=3+(n−1)·3=3n.",
+      "body": "Tandpetarmodellen: a₁=3, aₙ=aₙ₋₁+3 för n≥2. Konstant differens d=3, aₙ=3+(n−1)·3=3n. Källans tandpetarrader: a₁=3, ökning tre nya tandpetare per rad, från rad 1 till 5 fyra övergångar. Skilj rekursion aₙ=aₙ₋₁+3 från direkt aₙ=3n.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23862,7 +23862,7 @@
       "location": "Exempel 4 – hur många korvar låg på grillen? (del 2)",
       "anchor": "summa",
       "url": "ma5/kapitel-2/talfoljder/inledning/#summa",
-      "body": "Skriv summan 1+…+8 även i omvänd ordning. Åtta kolumner med parsumma 9, dubbla summan 8·9. s=8·9/2=36.",
+      "body": "Skriv summan 1+…+8 även i omvänd ordning. Åtta kolumner med parsumma 9, dubbla summan 8·9. s=8·9/2=36. Skriv en rad stigande och en fallande. Varje kolumn ger 9, det finns åtta kolumner och varje korv räknas två gånger: 2s=72, s=36. Detta förbereder Gauss summa.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23905,7 +23905,7 @@
       "location": "Konstant differens",
       "anchor": "formel",
       "url": "ma5/kapitel-2/talfoljder/aritmetiska/#formel",
-      "body": "d=aₙ₊₁−aₙ konstant. aₙ=a₁+(n−1)d; n−1 övergångar från första termen. För 2,5,8,…: a₁=2, d=3, a₁₀=2+9·3=29.",
+      "body": "d=aₙ₊₁−aₙ konstant. aₙ=a₁+(n−1)d; n−1 övergångar från första termen. För 2,5,8,…: a₁=2, d=3, a₁₀=2+9·3=29. Kontrollera konstant differens genom att subtrahera efterföljande tal i samma ordning. Från a₁ till aₙ är det n−1 steg, inte n. För a₁=2, d=3 blir a₁₀=2+9·3=29.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23936,7 +23936,7 @@
       "location": "Summan av en aritmetisk talföljd",
       "anchor": "summa",
       "url": "ma5/kapitel-2/talfoljder/aritmetiska/#summa",
-      "body": "Skriv sₙ=a₁+…+aₙ och sₙ=aₙ+…+a₁. Alla n kolumner har samma parsumma a₁+aₙ eftersom differenserna tar ut varandra. 2sₙ=n(a₁+aₙ) ⇒ sₙ=n(a₁+aₙ)/2.",
+      "body": "Skriv sₙ=a₁+…+aₙ och sₙ=aₙ+…+a₁. Alla n kolumner har samma parsumma a₁+aₙ eftersom differenserna tar ut varandra. 2sₙ=n(a₁+aₙ) ⇒ sₙ=n(a₁+aₙ)/2. Skriv sₙ=a₁+(a₁+d)+…+aₙ och omvänd rad. För varje kolumn aⱼ+aₙ₊₁₋ⱼ=a₁+aₙ, eftersom +d och −d tar ut varandra. 2sₙ=n(a₁+aₙ). Dela med 2 även vid udda n; det är två hela rader, inte ett krav på jämnt antal termer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -23963,7 +23963,7 @@
       "location": "Exempel 1 – Gauss summa",
       "anchor": "gauss",
       "url": "ma5/kapitel-2/talfoljder/aritmetiska/#gauss",
-      "body": "a₁=1, d=1, aₙ=n. s₁₀₀=100(1+100)/2=5050.",
+      "body": "a₁=1, d=1, aₙ=n. s₁₀₀=100(1+100)/2=5050. Identifiera n=100 och ändpunkter 1,100. Gauss parar 1 med 100, 2 med 99 osv; 50 par med summan 101 ger 5050, samma som formeln. Kontrollera att antalet termer verkligen är 100.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24012,7 +24012,7 @@
       "location": "Konstant kvot",
       "anchor": "formel",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#formel",
-      "body": "Konstant kvot k, för nollskilda element k=aₙ₊₁/aₙ. aₙ=a₁·k^(n−1). n−1 multiplikationer.",
+      "body": "Konstant kvot k, för nollskilda element k=aₙ₊₁/aₙ. aₙ=a₁·k^(n−1). n−1 multiplikationer. Pröva kvoten, inte differensen. Skriv aₙ=a₁·k·…·k med n−1 faktorer k. Om ett element är noll kan kvoten inte beräknas genom division med det.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24037,7 +24037,7 @@
       "location": "Exempel 1 – bestäm ett element",
       "anchor": "element",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#element",
-      "body": "a₁=8, k=3 ⇒ a₅=8·3^(5−1)=648.",
+      "body": "a₁=8, k=3 ⇒ a₅=8·3^(5−1)=648. För femte elementet används fyra multiplikationer: 8·3⁴=8·81=648. Be eleven ange a₁,k,n före insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24063,7 +24063,7 @@
       "location": "Exempel 2 – bestäm kvoten",
       "anchor": "kvot",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#kvot",
-      "body": "a₁=5, a₇=320 ⇒ 320=5k⁶ ⇒ k⁶=64 ⇒ k=±2. Jämn exponent ger båda reella teckenfallen.",
+      "body": "a₁=5, a₇=320 ⇒ 320=5k⁶ ⇒ k⁶=64 ⇒ k=±2. Jämn exponent ger båda reella teckenfallen. Dividera 320=5k⁶ med 5: k⁶=64=2⁶. Reella lösningar k=2 och k=−2; båda ger a₇=320. Testa båda i ursprungsekvationen, inte bara den positiva roten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24093,7 +24093,7 @@
       "location": "Geometrisk summa",
       "anchor": "summa",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#summa",
-      "body": "sₙ=a₁+a₁k+…+a₁k^(n−1). Multiplicera hela raden med k och subtrahera sₙ: (k−1)sₙ=a₁kⁿ−a₁. Därmed sₙ=a₁(kⁿ−1)/(k−1), k≠1; likvärdigt a₁(1−kⁿ)/(1−k). För k=1 är sₙ=na₁.",
+      "body": "sₙ=a₁+a₁k+…+a₁k^(n−1). Multiplicera hela raden med k och subtrahera sₙ: (k−1)sₙ=a₁kⁿ−a₁. Därmed sₙ=a₁(kⁿ−1)/(k−1), k≠1; likvärdigt a₁(1−kⁿ)/(1−k). För k=1 är sₙ=na₁. Skriv ksₙ=a₁k+…+a₁kⁿ. Subtrahera de två raderna termvis så att mellanliggande termer tar ut varandra; kvar (k−1)sₙ=a₁(kⁿ−1). Dividera endast för k≠1. Byt båda tecken om den andra formeln används.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24129,7 +24129,7 @@
       "location": "Exempel 5 – oändligt många matematiker",
       "anchor": "grans",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#grans",
-      "body": "För a₁=1 och k=1/2 gäller sₙ=((1/2)^n−1)/(1/2−1). Då (1/2)^n→0 när n→∞, går sₙ→2. Ingen ändlig delsumma är 2.",
+      "body": "För a₁=1 och k=1/2 gäller sₙ=((1/2)^n−1)/(1/2−1). Då (1/2)^n→0 när n→∞, går sₙ→2. Ingen ändlig delsumma är 2. Bartenderns delsumma efter n beställningar: sₙ=2(1−(1/2)^n). Skillnaden mot 2 är 2(1/2)^n; den går mot noll. Skilj varje ändlig delsumma från gränsvärdet, och summa från enskild term.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24157,7 +24157,7 @@
       "location": "Exempel 6 – summan börjar inte alltid vid ett",
       "anchor": "sigma",
       "url": "ma5/kapitel-2/talfoljder/geometriska/#sigma",
-      "body": "Från index p till q finns q−p+1 termer. Σ från n=3 till 8 av 2^n har 6 termer, a₁=2³=8, k=2, summa 8(2⁶−1)/(2−1)=504.",
+      "body": "Från index p till q finns q−p+1 termer. Σ från n=3 till 8 av 2^n har 6 termer, a₁=2³=8, k=2, summa 8(2⁶−1)/(2−1)=504. Skriv termerna 2³+2⁴+…+2⁸. Första termen 8, kvot 2, sex termer. 8(64−1)=504. Startindex är inte antalet termer; räkna båda ändpunkterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24206,7 +24206,7 @@
       "location": "Explicit och rekursiv formel",
       "anchor": "definition",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#definition",
-      "body": "Explicit formel använder index direkt, exempel aₙ=n². Rekursiv formel behöver startvärde och tidigare element; a₁=1, aₙ₊₁=aₙ+2 ger 1,3,5,7.",
+      "body": "Explicit formel använder index direkt, exempel aₙ=n². Rekursiv formel behöver startvärde och tidigare element; a₁=1, aₙ₊₁=aₙ+2 ger 1,3,5,7. För rekursion anger man startvärde och vilket index regeln gäller från. Visa hur nästa tal beror på föregående, inte bara en lista. En explicit formel kan användas direkt vid ett stort index.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24236,7 +24236,7 @@
       "location": "Exempel 1 – från ett element till nästa",
       "anchor": "plus-tre",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#plus-tre",
-      "body": "a₁=4, aₙ₊₁=aₙ+3 ger 4,7,10,13,16. Sluten form aₙ=4+(n−1)·3=3n+1.",
+      "body": "a₁=4, aₙ₊₁=aₙ+3 ger 4,7,10,13,16. Sluten form aₙ=4+(n−1)·3=3n+1. Följ startvärdet 4 och fyra upprepade +3 för att nå 16 vid n=5. Sluten form 4+3(n−1)=3n+1; kontrollera n=1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24268,7 +24268,7 @@
       "location": "Exempel 2 – fakultet",
       "anchor": "fakultet",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#fakultet",
-      "body": "n!=n·(n−1)!. a₁=1, aₙ=n aₙ₋₁ för n≥2, ger 1,2,6,24,…; även 0!=1.",
+      "body": "n!=n·(n−1)!. a₁=1, aₙ=n aₙ₋₁ för n≥2, ger 1,2,6,24,…; även 0!=1. a₂=2·1=2, a₃=3·2=6, a₄=4·6=24. Index n avgör vilken faktor som multipliceras. Här börjar följden vid 1 trots 0!=1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24301,7 +24301,7 @@
       "location": "Exempel 3 – beräkna a4",
       "anchor": "kvadrat",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#kvadrat",
-      "body": "a₁=1, aₙ₊₁=(aₙ)²+1 ger a₂=2, a₃=5, a₄=26. Beräkna i ordning; kvadrattalens formel beskriver en annan följd.",
+      "body": "a₁=1, aₙ₊₁=(aₙ)²+1 ger a₂=2, a₃=5, a₄=26. Beräkna i ordning; kvadrattalens formel beskriver en annan följd. Beräkna a₂=1²+1=2, a₃=2²+1=5, a₄=5²+1=26. Kvadrera föregående värde, inte index. I kalkylblad refereras föregående cell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24329,7 +24329,7 @@
       "location": "Exempel 4 – triangeltalen",
       "anchor": "triangeltal",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#triangeltal",
-      "body": "a₁=1; aₙ₊₁=aₙ+n+1 för n≥1, eller aₙ=aₙ₋₁+n för n≥2. Ny rad bidrar med n+1 prickar.",
+      "body": "a₁=1; aₙ₊₁=aₙ+n+1 för n≥1, eller aₙ=aₙ₋₁+n för n≥2. Ny rad bidrar med n+1 prickar. Rita triangeln radvis: 1,3,6,10. När n ökar till n+1 tillkommer en rad med n+1 prickar; vid aₙ=aₙ₋₁+n används samma regel med förskjutet index.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24359,7 +24359,7 @@
       "location": "Exempel 5 – Fibonaccis kaninmodell",
       "anchor": "kaniner",
       "url": "ma5/kapitel-2/talfoljder/rekursionsformler/#kaniner",
-      "body": "Idealiserad modell utan dödsfall: första nya par två månader efter födsel, sedan ett nytt par varje månad. a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3.",
+      "body": "Idealiserad modell utan dödsfall: första nya par två månader efter födsel, sedan ett nytt par varje månad. a₁=a₂=1, aₙ=aₙ₋₁+aₙ₋₂ för n≥3. Antalet vid nästa månad består av alla tidigare par plus de nya från par som är tillräckligt gamla. Två startvärden krävs. Detta är en idealisering utan dödsfall, inte en empirisk tillväxtlag.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24409,7 +24409,7 @@
       "location": "Exempel 1 – sparande",
       "anchor": "sparande",
       "url": "ma5/kapitel-2/talfoljder/tillampningar/#sparande",
-      "body": "2000 kr i början av varje år i tio år, 3 % ränta. Precis efter tionde insättningen har sista betalningen 0 och första 9 ränteperioder. s₁₀=2000(1,03^10−1)/(1,03−1)≈22928 kr.",
+      "body": "2000 kr i början av varje år i tio år, 3 % ränta. Precis efter tionde insättningen har sista betalningen 0 och första 9 ränteperioder. s₁₀=2000(1,03^10−1)/(1,03−1)≈22928 kr. Rita tidslinje för tio insättningar: första 9 perioder, nästa 8, sista 0. Slutvärde 2000+2000·1,03+…+2000·1,03⁹=2000(1,03¹⁰−1)/0,03≈22 928 kr. Kontrollera värderingsdatum före exponenterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24443,7 +24443,7 @@
       "location": "Exempel 2 – en modell för halverade doser",
       "anchor": "medicin",
       "url": "ma5/kapitel-2/talfoljder/tillampningar/#medicin",
-      "body": "Matematisk modell, inte verklig doseringsrekommendation. En mängd som halveras varje steg ger geometrisk summa med k=0,5. För n termer: sₙ=a₁(1−0,5^n)/(1−0,5).",
+      "body": "Matematisk modell, inte verklig doseringsrekommendation. En mängd som halveras varje steg ger geometrisk summa med k=0,5. För n termer: sₙ=a₁(1−0,5^n)/(1−0,5). Endast abstrakt talföljdsmodell. Skilj mängden i en enskild term från den ackumulerade summan; index räknar antal termer och halveringsfaktorn multipliceras, inte subtraheras. Ingen verklig doseringsvägledning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -24463,7 +24463,7 @@
       "location": "Exempel 3 – annuitetslån (del 1)",
       "anchor": "lan",
       "url": "ma5/kapitel-2/talfoljder/tillampningar/#lan",
-      "body": "Modell: lån 2500000 kr, fast ränta 3,5 %, 25 årliga betalningar vid årets slut, inga avgifter. Jämför värden i slutet av år 25; obetalt lån 2500000·1,035^25.",
+      "body": "Modell: lån 2500000 kr, fast ränta 3,5 %, 25 årliga betalningar vid årets slut, inga avgifter. Jämför värden i slutet av år 25; obetalt lån 2500000·1,035^25. Rita tidslinje: år 0 skuld, år 1 första betalning och år 25 sista. Välj slutet av år 25 som gemensam värdetidpunkt. Skulden utan betalning växer genom 25 ränteperioder.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24487,7 +24487,7 @@
       "location": "Exempel 3 – betalningarnas slutvärde (del 2)",
       "anchor": "betalningar",
       "url": "ma5/kapitel-2/talfoljder/tillampningar/#betalningar",
-      "body": "För lika betalning x vid slutet av varje år blir slutvärdet x+x·1,035+…+x·1,035^24=x(1,035^25−1)/(1,035−1).",
+      "body": "För lika betalning x vid slutet av varje år blir slutvärdet x+x·1,035+…+x·1,035^24=x(1,035^25−1)/(1,035−1). Betalning år 1 har 24 perioder kvar, år 2 har 23, år 25 har 0. Därför 25 termer med kvoten 1,035 när de skrivs i omvänd tidsordning; inga betalningar ska räknas två gånger.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24512,7 +24512,7 @@
       "location": "Exempel 3 – lös ekvationen (del 3)",
       "anchor": "ekvation",
       "url": "ma5/kapitel-2/talfoljder/tillampningar/#ekvation",
-      "body": "Likställ lånets och betalningarnas slutvärden: x(1,035^25−1)/(1,035−1)=2500000·1,035^25. Multiplicera med 0,035 och lös ut x≈151685 kr/år i modellen.",
+      "body": "Likställ lånets och betalningarnas slutvärden: x(1,035^25−1)/(1,035−1)=2500000·1,035^25. Multiplicera med 0,035 och lös ut x≈151685 kr/år i modellen. x=2500000·1,035²⁵·0,035/(1,035²⁵−1)≈151685,09 kr/år. Multiplicera båda led med 0,035, dividera med 1,035²⁵−1; avrunda först sist. Gäller källans förenklade modell.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24562,7 +24562,7 @@
       "location": "Delare, faktorer och multipler",
       "anchor": "delbarhet",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhet",
-      "body": "a∣b betyder att b/a är heltal, a≠0. 7∣14, 7∤13. ℤ är heltalen; ℤ⁺ positiva heltal; ℕ={0,1,2,…} i kursen.",
+      "body": "a∣b betyder att b/a är heltal, a≠0. 7∣14, 7∤13. ℤ är heltalen; ℤ⁺ positiva heltal; ℕ={0,1,2,…} i kursen. Skriv b=a·q med q∈ℤ och a≠0. Läs a∣b som a delar b; byt inte ordning. Skilj delare från multipel och ℤ från kursens ℕ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24596,7 +24596,7 @@
       "location": "Primtal och primtalsfaktorisering",
       "anchor": "primtal",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#primtal",
-      "body": "Primtal är heltal >1 med exakt två positiva delare, 1 och talet självt. Varje heltal >1 har entydig primtalsfaktorisering bortsett från ordning. 1 är inte primtal eftersom godtyckligt många ettor då skulle kunna införas.",
+      "body": "Primtal är heltal >1 med exakt två positiva delare, 1 och talet självt. Varje heltal >1 har entydig primtalsfaktorisering bortsett från ordning. 1 är inte primtal eftersom godtyckligt många ettor då skulle kunna införas. Exakt två positiva delare utesluter 1. Visa varför flera faktorer 1 skulle förstöra entydigheten i primtalsfaktorisering om 1 kallades primtal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24622,7 +24622,7 @@
       "location": "Sex delbarhetsregler",
       "anchor": "delbarhetsregler",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#delbarhetsregler",
-      "body": "2: jämnt. 3: siffersumman delbar med 3. 4: två sista siffror delbara med 4. 5: slut 0 eller 5. 6: delbart med 2 och 3. 9: siffersumman delbar med 9.",
+      "body": "2: jämnt. 3: siffersumman delbar med 3. 4: två sista siffror delbara med 4. 5: slut 0 eller 5. 6: delbart med 2 och 3. 9: siffersumman delbar med 9. För 4 kontrolleras de två sista siffrorna; för 6 krävs båda reglerna 2 och 3. Använd reglerna för att välja första primfaktor, inte som en uttömmande primtalstest för alla tal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24652,7 +24652,7 @@
       "location": "Hur långt måste vi testa?",
       "anchor": "kvadratrot",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#kvadratrot",
-      "body": "Sammansatt N=a·b med 1<a≤b ⇒ a²≤N ⇒ a≤√N. En primfaktor till a ligger också inom gränsen. Testa endast primtalen till och med √N.",
+      "body": "Sammansatt N=a·b med 1<a≤b ⇒ a²≤N ⇒ a≤√N. En primfaktor till a ligger också inom gränsen. Testa endast primtalen till och med √N. Om N=a·b med a≤b är a·a≤a·b=N, så a≤√N. Om a är sammansatt finns en mindre primdelare. Därför räcker primtalen upp till och med √N; ta med gränsen om den är ett heltal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24691,7 +24691,7 @@
       "location": "Exempel 1 · Primtalsfaktorisera 15 732",
       "anchor": "exempel-1",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-1",
-      "body": "15732=4·3933=4·9·437=2·2·3·3·19·23. Utnyttja delbarhetsreglerna; testa primfaktorer i ordning.",
+      "body": "15732=4·3933=4·9·437=2·2·3·3·19·23. Utnyttja delbarhetsreglerna; testa primfaktorer i ordning. 32 delbart med 4, siffersumman 18 delbar med 9. 15732=4·3933=4·9·437. √437 ligger mellan 20 och 21; 437=19·23. Dela upp 4 och 9 i primfaktorer, kontrollera slutprodukten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24720,7 +24720,7 @@
       "location": "Exempel 2 · Är 107 ett primtal?",
       "anchor": "exempel-2",
       "url": "ma5/kapitel-2/delbarhet-och-primtal/#exempel-2",
-      "body": "√107 mellan 10 och 11. Testa 2,3,5,7. Inget delar 107 (udda, siffersumma 8, slutar 7, mellan 105 och 112). Alltså primtal.",
+      "body": "√107 mellan 10 och 11. Testa 2,3,5,7. Inget delar 107 (udda, siffersumma 8, slutar 7, mellan 105 och 112). Alltså primtal. 10²=100<107<121=11², så endast 2,3,5,7 måste testas. 107 ligger mellan 7·15=105 och 7·16=112. Eftersom ingen delar talet är det primtal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24774,7 +24774,7 @@
       "location": "Största delaren och minsta multipeln",
       "anchor": "begrepp",
       "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#begrepp",
-      "body": "SGD/SGF är största positiva gemensamma delaren. MGM är minsta positiva gemensamma multipeln. Primfaktorisera och matcha faktorer en och en.",
+      "body": "SGD/SGF är största positiva gemensamma delaren. MGM är minsta positiva gemensamma multipeln. Primfaktorisera och matcha faktorer en och en. I källans matchningstabell får varje primfaktor högst en partner. SGD är produkten av paren, MGM produkten av en faktor per par och alla oparade faktorer. Skilj delare (delar båda) från multipel (delas av båda).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24800,7 +24800,7 @@
       "location": "Exempel 1 · Största gemensamma delare",
       "anchor": "exempel-1",
       "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-1",
-      "body": "48=2·2·2·2·3, 60=2·2·3·5. De matchade primfaktorerna är 2,2,3. SGD(48,60)=12.",
+      "body": "48=2·2·2·2·3, 60=2·2·3·5. De matchade primfaktorerna är 2,2,3. SGD(48,60)=12. Två tvåor och en trea kan matchas; övriga tvåor hos 48 och femman hos 60 saknar par. SGD=2·2·3=12; kontroll 48/12=4,60/12=5.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24832,7 +24832,7 @@
       "location": "När SGD är 1",
       "anchor": "relativt-prima",
       "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#relativt-prima",
-      "body": "SGD(a,b)=1 betyder inga gemensamma primfaktorer. 15=3·5, 14=2·7 är relativt prima men inte primtal.",
+      "body": "SGD(a,b)=1 betyder inga gemensamma primfaktorer. 15=3·5, 14=2·7 är relativt prima men inte primtal. Relativt prima betyder gemensam delare 1, inte att respektive tal måste vara primtal. Jämför primfaktorerna i 15=3·5 och 14=2·7.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24862,7 +24862,7 @@
       "location": "Exempel 2 · Minsta gemensamma multipel",
       "anchor": "exempel-2",
       "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-2",
-      "body": "Använd varje matchat par en gång och alla omatchade faktorer. För 48 och 60 blir MGM=2·2·2·2·3·5=240.",
+      "body": "Använd varje matchat par en gång och alla omatchade faktorer. För 48 och 60 blir MGM=2·2·2·2·3·5=240. En faktor per par 2,2,3 samt oparade 2,2,5 ger 240. Kontroll 240/48=5,240/60=4. Att ta båda kopiorna i varje par ger en onödigt stor multipel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24889,7 +24889,7 @@
       "location": "Exempel 3 · Käpphästträning",
       "anchor": "exempel-3",
       "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/#exempel-3",
-      "body": "För varvtider 90,80,60 s krävs en gemensam multipel. Första positiva mötestid är MGM(90,80,60)=720 s. Kontroll: 8,9,12 varv.",
+      "body": "För varvtider 90,80,60 s krävs en gemensam multipel. Första positiva mötestid är MGM(90,80,60)=720 s. Kontroll: 8,9,12 varv. 90=2·3·3·5,80=2·2·2·2·5,60=2·2·3·5. Behåll tillräckliga faktorer för samtliga: 2⁴·3²·5=720. Starttid 0 räknas inte som första återkomst.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24944,7 +24944,7 @@
       "location": "Kongruenta heltal och restklasser",
       "anchor": "definition",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#definition",
-      "body": "För heltal n≥2: a≡b (mod n) ⇔ n∣(a−b). a mod n är minsta icke-negativa rest 0≤r<n; negativa kongruenta representanter får användas.",
+      "body": "För heltal n≥2: a≡b (mod n) ⇔ n∣(a−b). a mod n är minsta icke-negativa rest 0≤r<n; negativa kongruenta representanter får användas. 32 mod 10=2 anger en rest; 32≡2 (mod 10) jämför heltal i samma restklass. 32−2=30 är delbart med 10. −1 kan vara representant, men minsta icke-negativa rest ligger mellan 0 och n−1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -24980,7 +24980,7 @@
       "location": "Fyra räknelagar",
       "anchor": "raknelagar",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#raknelagar",
-      "body": "Om a≡b och c≡d modulo n: a+c≡b+d; ac≡bd; ka≡kb för heltal k; a^m≡b^m för positivt heltal m.",
+      "body": "Om a≡b och c≡d modulo n: a+c≡b+d; ac≡bd; ka≡kb för heltal k; a^m≡b^m för positivt heltal m. Använd rätt lag för summa, produkt, heltalsfaktor eller positiv heltalspotens. Modulus hålls oförändrad. Ersätt med enklare kongruenta heltal före beräkning; gör slutreduktion till efterfrågad rest.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25027,7 +25027,7 @@
       "location": "Exempel 2 · Byt till enklare tal",
       "anchor": "exempel-2",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-2",
-      "body": "14+36+80≡0+1+3=4 mod 7; 62·17≡(−1)(−1)=1 mod 3; 13³≡2³=8 mod 11.",
+      "body": "14+36+80≡0+1+3=4 mod 7; 62·17≡(−1)(−1)=1 mod 3; 13³≡2³=8 mod 11. 14+36+80≡0+1+3≡4 (mod 7). 62≡17≡−1 (mod 3), därför produkt ≡1. 13≡2 (mod 11), därför 13³≡8. Behåll kongruenstecken mellan tal som inte är lika.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25065,7 +25065,7 @@
       "location": "Exempel 3 · Förklara siffersumman",
       "anchor": "exempel-3",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-3",
-      "body": "10≡100≡1000≡1 (mod 3). 8523=8·1000+5·100+2·10+3≡8+5+2+3=18≡0 mod 3.",
+      "body": "10≡100≡1000≡1 (mod 3). 8523=8·1000+5·100+2·10+3≡8+5+2+3=18≡0 mod 3. 9,99,999 är delbara med 3, därför 10,100,1000≡1 (mod 3). Utveckla 8523 efter platsvärden, ersätt dem med 1 och få 18≡0. Detta är förklaringen till siffersummeregeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25094,7 +25094,7 @@
       "location": "Exempel 4 · Använd −1 som representant",
       "anchor": "exempel-4",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-4",
-      "body": "47≡−1 mod 8. För positivt jämnt heltal n: 47^n−1≡(−1)^n−1=0 mod 8.",
+      "body": "47≡−1 mod 8. För positivt jämnt heltal n: 47^n−1≡(−1)^n−1=0 mod 8. 47=6·8−1. När n är positivt jämnt är (−1)^n=1, så 47^n−1≡1−1≡0 (mod 8). Slutsatsen är delbarhet, inte att uttrycket är noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25128,7 +25128,7 @@
       "location": "Exempel 5 · Visa att kongruens är transitiv",
       "anchor": "exempel-5",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-5",
-      "body": "a−b=kn, b−c=ln för heltal k,l. a−c=(a−b)+(b−c)=n(k+l). Alltså a≡c (mod n).",
+      "body": "a−b=kn, b−c=ln för heltal k,l. a−c=(a−b)+(b−c)=n(k+l). Alltså a≡c (mod n). Skriv de två differenserna från antagandet. Addera så att b tar ut sig: a−c=kn+ln=n(k+l). Eftersom k+l är heltal ger definitionen a≡c (mod n).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25173,7 +25173,7 @@
       "location": "Exempel 6 · Veckodagen efter 114 dagar",
       "anchor": "exempel-6",
       "url": "ma5/kapitel-2/kongruens-och-modulorakning/#exempel-6",
-      "body": "114=7·16+2. 16 hela veckor ger samma veckodag; två dagar framåt från måndag ger onsdag.",
+      "body": "114=7·16+2. 16 hela veckor ger samma veckodag; två dagar framåt från måndag ger onsdag. Dela 114 med 7: 114=112+2=16·7+2. Läs figuren med måndag index 0, gå två steg till onsdag. Hela cykler påverkar inte veckodagen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25219,7 +25219,7 @@
       "location": "Exempel 1 · Skriv 6 157 i utvecklad form",
       "anchor": "exempel-1",
       "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-1",
-      "body": "6157 i bas 10=6·10³+1·10²+5·10¹+7·10⁰. Varje siffra multipliceras med sitt platsvärde.",
+      "body": "6157 i bas 10=6·10³+1·10²+5·10¹+7·10⁰. Varje siffra multipliceras med sitt platsvärde. Läs platser från höger: 10⁰,10¹,10²,10³. 6000+100+50+7=6157. Varje siffra multipliceras med sitt platsvärde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25253,7 +25253,7 @@
       "location": "Vilka siffror hör till basen?",
       "anchor": "baser",
       "url": "ma5/kapitel-2/talsystem-med-olika-baser/#baser",
-      "body": "Bas 2: 0,1. Bas 8: 0–7. Bas 10: 0–9. Bas 16: 0–9,A–F med värden 10–15. Högersta platsen har värdet 1.",
+      "body": "Bas 2: 0,1. Bas 8: 0–7. Bas 10: 0–9. Bas 16: 0–9,A–F med värden 10–15. Högersta platsen har värdet 1. I bas b får varje siffra värdet 0 till b−1. I bas sexton representerar C värdet 12, inte en variabel. Högersta platsen är b⁰=1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25281,7 +25281,7 @@
       "location": "Exempel 3 · Byt till bas tio",
       "anchor": "exempel-3",
       "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-3",
-      "body": "6504 i bas 8=6·8³+5·8²+0·8+4=3396 i bas 10. 4C3 i bas 16=4·16²+12·16+3=1219 i bas 10.",
+      "body": "6504 i bas 8=6·8³+5·8²+0·8+4=3396 i bas 10. 4C3 i bas 16=4·16²+12·16+3=1219 i bas 10. 6504₈=3072+320+0+4=3396₁₀. 4C3₁₆=1024+192+3=1219₁₀. Skriv nollans plats även om dess bidrag försvinner.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25314,7 +25314,7 @@
       "location": "Exempel 4 a · Skriv 769 med bas åtta",
       "anchor": "exempel-4a",
       "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4a",
-      "body": "769: största användbara 8³=512, kvar 257. Fyra 64, kvar 1; noll 8; ett ental. 769 i bas 10=1401 i bas 8. Behåll nollan som platshållare.",
+      "body": "769: största användbara 8³=512, kvar 257. Fyra 64, kvar 1; noll 8; ett ental. 769 i bas 10=1401 i bas 8. Behåll nollan som platshållare. 512≤769<4096. 769−512=257; 257−4·64=1; 0·8, sedan 1·1. Siffrorna 1,4,0,1. Kontroll genom utvecklad form 512+256+0+1=769.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25358,7 +25358,7 @@
       "location": "Exempel 4 b · Skriv 769 med bas sexton",
       "anchor": "exempel-4b",
       "url": "ma5/kapitel-2/talsystem-med-olika-baser/#exempel-4b",
-      "body": "769: 3·256=768, kvar 1. Noll sextontal, ett ental. 769 i bas 10=301 i bas 16.",
+      "body": "769: 3·256=768, kvar 1. Noll sextontal, ett ental. 769 i bas 10=301 i bas 16. 256≤769<4096. 3·256=768, kvar 1; 0·16 och 1·1. Kontroll 301₁₆=768+0+1=769.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25414,7 +25414,7 @@
       "location": "Vad gör ett bevis direkt?",
       "anchor": "metod",
       "url": "ma5/kapitel-2/bevis/direkta/#metod",
-      "body": "Utgå från förutsättning P och härled slutsats Q i logiska steg: P⇒Q. Ett exempel bevisar inte ett allmänt påstående.",
+      "body": "Utgå från förutsättning P och härled slutsats Q i logiska steg: P⇒Q. Ett exempel bevisar inte ett allmänt påstående. Skriv först förutsättning P och slutsats Q. Ta godtyckliga objekt som uppfyller P, härled Q utan att anta Q. Numeriska exempel kan ge en hypotes men är inte bevis.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25441,7 +25441,7 @@
       "location": "Jämna och udda heltal",
       "anchor": "heltal",
       "url": "ma5/kapitel-2/bevis/direkta/#heltal",
-      "body": "Jämnt 2k, udda 2n+1, k,n∈ℤ. Använd olika heltalsparametrar för oberoende tal.",
+      "body": "Jämnt 2k, udda 2n+1, k,n∈ℤ. Använd olika heltalsparametrar för oberoende tal. Två oberoende udda tal skrivs 2k+1 och 2m+1, k,m∈ℤ. Samma parameter för båda skulle bara behandla lika tal. Heltalen inkluderar negativa och noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25474,7 +25474,7 @@
       "location": "Exempel 1 – summan av ett jämnt och ett udda tal",
       "anchor": "summan",
       "url": "ma5/kapitel-2/bevis/direkta/#summan",
-      "body": "2k+(2n+1)=2(k+n)+1. Sätt m=k+n∈ℤ. Summan har formen 2m+1 och är alltså udda. □",
+      "body": "2k+(2n+1)=2(k+n)+1. Sätt m=k+n∈ℤ. Summan har formen 2m+1 och är alltså udda. □ Låt 2k vara jämnt och 2n+1 udda med k,n∈ℤ. 2k+2n+1=2(k+n)+1. Eftersom m=k+n∈ℤ har resultatet formen 2m+1. Därför udda, □.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25505,7 +25505,7 @@
       "location": "Exempel 2 – produkten av två udda heltal",
       "anchor": "produkten",
       "url": "ma5/kapitel-2/bevis/direkta/#produkten",
-      "body": "(2k+1)(2m+1)=4km+2k+2m+1=2(2km+k+m)+1. Sätt n=2km+k+m∈ℤ. Produkten är udda. □",
+      "body": "(2k+1)(2m+1)=4km+2k+2m+1=2(2km+k+m)+1. Sätt n=2km+k+m∈ℤ. Produkten är udda. □ Låt k,m∈ℤ. Multiplicera alla termer: 4km+2k+2m+1. Bryt ut 2 ur de tre första: 2(2km+k+m)+1. Heltalsparametern n=2km+k+m ger udda form, □.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25537,7 +25537,7 @@
       "location": "Från algebra till slutsats",
       "anchor": "slutsats",
       "url": "ma5/kapitel-2/bevis/direkta/#slutsats",
-      "body": "Förklara varför parametern är heltal, koppla formen till slutsatsen och avsluta med □ eller vilket skulle visas.",
+      "body": "Förklara varför parametern är heltal, koppla formen till slutsatsen och avsluta med □ eller vilket skulle visas. Att skriva 2m+1 räcker bara om m är heltal; för godtyckligt reellt m kan uttrycket ge vilket reellt tal som helst. Knyt tillbaka till definition och påstående.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25580,7 +25580,7 @@
       "location": "Kontraposition",
       "anchor": "kontraposition",
       "url": "ma5/kapitel-2/bevis/indirekta/#kontraposition",
-      "body": "P⇒Q är logiskt likvärdigt med ¬Q⇒¬P. Anta att slutsatsen är falsk och härled att förutsättningen är falsk. ¬ betyder icke.",
+      "body": "P⇒Q är logiskt likvärdigt med ¬Q⇒¬P. Anta att slutsatsen är falsk och härled att förutsättningen är falsk. ¬ betyder icke. Skriv P⇒Q och ¬Q⇒¬P. Byt plats och negera båda, inte bara ordningen. Om P vore sant och Q falskt skulle kontrapositionen ge ¬P, vilket motsäger P.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25611,7 +25611,7 @@
       "location": "Exempel 1 – produkten av två positiva tal",
       "anchor": "faktorer",
       "url": "ma5/kapitel-2/bevis/indirekta/#faktorer",
-      "body": "För positiva reella x,y: visa xy>100 ⇒ minst en faktor >10. Kontraposition: 0<x≤10 och 0<y≤10 ⇒ xy≤10x≤100. Alltså ursprunglig implikation.",
+      "body": "För positiva reella x,y: visa xy>100 ⇒ minst en faktor >10. Kontraposition: 0<x≤10 och 0<y≤10 ⇒ xy≤10x≤100. Alltså ursprunglig implikation. Negationen av minst en >10 är båda ≤10. Positivitet ger 0<x,y≤10, så xy≤10x≤100. Detta är ¬P, alltså kontrapositionen till xy>100⇒minst en >10.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25644,7 +25644,7 @@
       "location": "Exempel 2 – när 3n+2 är udda",
       "anchor": "udda",
       "url": "ma5/kapitel-2/bevis/indirekta/#udda",
-      "body": "För n∈ℤ: 3n+2 udda ⇒ n udda. Anta n=2k, k∈ℤ. 3n+2=6k+2=2(3k+1) är jämnt. Kontrapositionen visad.",
+      "body": "För n∈ℤ: 3n+2 udda ⇒ n udda. Anta n=2k, k∈ℤ. 3n+2=6k+2=2(3k+1) är jämnt. Kontrapositionen visad. P: 3n+2 udda, Q: n udda. Anta ¬Q, dvs n=2k. 3(2k)+2=6k+2=2(3k+1), där 3k+1∈ℤ. Det är jämnt, dvs ¬P.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25681,7 +25681,7 @@
       "location": "Motsägelsebevis",
       "anchor": "motsagelse",
       "url": "ma5/kapitel-2/bevis/indirekta/#motsagelse",
-      "body": "Anta negationen av det som ska visas; härled motsägelse. Rationella tal kan skrivas i förkortat bråk a/b, a,b∈ℤ, b≠0.",
+      "body": "Anta negationen av det som ska visas; härled motsägelse. Rationella tal kan skrivas i förkortat bråk a/b, a,b∈ℤ, b≠0. Anta exakt negationen av det som ska visas; härled två oförenliga påståenden. Skilj detta från att systematiskt bevisa en kontraposition. För rationella tal får ett förkortat bråk väljas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25707,7 +25707,7 @@
       "location": "Exempel 3 – roten ur två är irrationell",
       "anchor": "roten",
       "url": "ma5/kapitel-2/bevis/indirekta/#roten",
-      "body": "Anta √2=a/b i förkortad form. Kvadrera ⇒ a²=2b². a² jämnt ⇒ a jämnt, a=2m. Då 2b²=4m² ⇒ b²=2m², b jämnt. Båda delbara med 2 strider mot förkortat bråk. Antagandet är falskt.",
+      "body": "Anta √2=a/b i förkortad form. Kvadrera ⇒ a²=2b². a² jämnt ⇒ a jämnt, a=2m. Då 2b²=4m² ⇒ b²=2m², b jämnt. Båda delbara med 2 strider mot förkortat bråk. Antagandet är falskt. Anta √2=a/b, a,b∈ℤ,b≠0 och inga gemensamma delare >1. a²=2b². Ett udda heltals kvadrat är udda enligt tidigare bevis, därför a jämnt. Sätt a=2m: 4m²=2b² ⇒ b²=2m² ⇒ b jämnt. Gemensam delare 2 motsäger förkortat bråk, så √2 är irrationellt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25767,7 +25767,7 @@
       "location": "Induktionsprincipen",
       "anchor": "princip",
       "url": "ma5/kapitel-2/bevis/induktion/#princip",
-      "body": "1. Basfall vid första tillåtna n=n₀. 2. Anta P(p) för godtyckligt heltal p≥n₀. 3. Använd antagandet och visa P(p+1). 4. Slutsats: P(n) för alla heltal n≥n₀.",
+      "body": "1. Basfall vid första tillåtna n=n₀. 2. Anta P(p) för godtyckligt heltal p≥n₀. 3. Använd antagandet och visa P(p+1). 4. Slutsats: P(n) för alla heltal n≥n₀. Basfallet startar kedjan; steget måste gälla varje godtyckligt p i området. Anta endast P(p), inte P(p+1). Formulera målet vid p+1 före algebra, avsluta uttryckligen för alla tillåtna n.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25804,7 +25804,7 @@
       "location": "Exempel 1 – rekursion",
       "anchor": "rekursion-1",
       "url": "ma5/kapitel-2/bevis/induktion/#rekursion-1",
-      "body": "a₀=3, aₙ₊₁=aₙ+5. Bas n=0: 3+5·0=3. Anta aₚ=3+5p för p≥0. aₚ₊₁=aₚ+5=3+5p+5=3+5(p+1). Därmed aₙ=3+5n för n≥0. □",
+      "body": "a₀=3, aₙ₊₁=aₙ+5. Bas n=0: 3+5·0=3. Anta aₚ=3+5p för p≥0. aₚ₊₁=aₚ+5=3+5p+5=3+5(p+1). Därmed aₙ=3+5n för n≥0. □ Bas vid n=0: a₀=3=3+5·0. Anta aₚ=3+5p för godtyckligt p≥0. Målet är aₚ₊₁=3+5(p+1). Använd rekursion aₚ₊₁=aₚ+5, sätt in antagandet och faktorisera. Induktionsprincipen ger påståendet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25842,7 +25842,7 @@
       "location": "Samma summa på två sätt",
       "anchor": "notation",
       "url": "ma5/kapitel-2/bevis/induktion/#notation",
-      "body": "Σ från k=1 till p+1 av k(k+1)=Σ från k=1 till p av k(k+1)+(p+1)(p+2). Använd antagandet enbart på den gamla summan.",
+      "body": "Σ från k=1 till p+1 av k(k+1)=Σ från k=1 till p av k(k+1)+(p+1)(p+2). Använd antagandet enbart på den gamla summan. Skriv ut 1·2+2·3+…+p(p+1)+(p+1)(p+2). Ny term fås genom att ersätta index k med p+1; inte genom att bara öka en faktor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25873,7 +25873,7 @@
       "location": "Exempel 2 – summa",
       "anchor": "summa",
       "url": "ma5/kapitel-2/bevis/induktion/#summa",
-      "body": "Visa Σ k(k+1) från k=1 till n = n(n+1)(n+2)/3. Bas n=1: 2=2. Anta för p≥1. Nästa summa=p(p+1)(p+2)/3+(p+1)(p+2)=(p+1)(p+2)(p+3)/3. Slutsats för n≥1. □",
+      "body": "Visa Σ k(k+1) från k=1 till n = n(n+1)(n+2)/3. Bas n=1: 2=2. Anta för p≥1. Nästa summa=p(p+1)(p+2)/3+(p+1)(p+2)=(p+1)(p+2)(p+3)/3. Slutsats för n≥1. □ Bas: 1·2=1·2·3/3=2. Anta summan till p lika med p(p+1)(p+2)/3. Lägg till nya termen: (p+1)(p+2)[p/3+1]=(p+1)(p+2)(p+3)/3, exakt målet vid p+1. Slutsats för alla n≥1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25912,7 +25912,7 @@
       "location": "Exempel 3 – delbarhet",
       "anchor": "delbarhet",
       "url": "ma5/kapitel-2/bevis/induktion/#delbarhet",
-      "body": "Visa 3∣(2^(2n)−1), n≥1. Bas 2²−1=3. Anta 2^(2p)−1=3k, k∈ℤ. Nästa: 2^(2(p+1))−1=4·2^(2p)−1=3·2^(2p)+(2^(2p)−1)=3(2^(2p)+k). Heltalsfaktor ⇒ delbart med 3. □",
+      "body": "Visa 3∣(2^(2n)−1), n≥1. Bas 2²−1=3. Anta 2^(2p)−1=3k, k∈ℤ. Nästa: 2^(2(p+1))−1=4·2^(2p)−1=3·2^(2p)+(2^(2p)−1)=3(2^(2p)+k). Heltalsfaktor ⇒ delbart med 3. □ Anta 2^(2p)−1=3k, k∈ℤ. För p+1: 2^(2p+2)−1=4·2^(2p)−1=3·2^(2p)+(2^(2p)−1)=3(2^(2p)+k). Parentesen är heltal, därmed delbar med 3. Bas n=1 måste stå separat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25951,7 +25951,7 @@
       "location": "Hitta vad du kan återanvända",
       "anchor": "metodval",
       "url": "ma5/kapitel-2/bevis/induktion/#metodval",
-      "body": "Rekursion: ersätt aₚ. Summa: dela gammal summa och ny term. Delbarhet: skriv om uttrycket så att den del som antas delbar blir synlig.",
+      "body": "Rekursion: ersätt aₚ. Summa: dela gammal summa och ny term. Delbarhet: skriv om uttrycket så att den del som antas delbar blir synlig. När eleven fastnar: be markera vilken del som redan finns i P(p). Vid summa isoleras sista termen; rekursion ersätter föregående term; delbarhet omskrivs till multipel plus antagen multipel. Inget antagande av målet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -25997,7 +25997,7 @@
       "location": "Exempel 2 – rekursion med fördubbling minus ett",
       "anchor": "rekursion-2",
       "url": "ma5/kapitel-2/bevis/induktion/exempel/#rekursion-2",
-      "body": "a₀=2, aₙ₊₁=2aₙ−1. Bas 2⁰+1=2. Anta aₚ=2^p+1 för p≥0. aₚ₊₁=2(2^p+1)−1=2^(p+1)+1. Slutsats aₙ=2^n+1 för n≥0. □",
+      "body": "a₀=2, aₙ₊₁=2aₙ−1. Bas 2⁰+1=2. Anta aₚ=2^p+1 för p≥0. aₚ₊₁=2(2^p+1)−1=2^(p+1)+1. Slutsats aₙ=2^n+1 för n≥0. □ Mål vid p+1 är 2^(p+1)+1. Efter bas vid 0 och antagande aₚ=2^p+1, använd rekursionen: aₚ₊₁=2aₚ−1=2(2^p+1)−1=2·2^p+1=2^(p+1)+1. Behåll p, inte byt till n mitt i beviset.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26038,7 +26038,7 @@
       "location": "Exempel 3 – rekursion med fördubbling plus ett",
       "anchor": "rekursion-3",
       "url": "ma5/kapitel-2/bevis/induktion/exempel/#rekursion-3",
-      "body": "a₀=1, aₙ₊₁=2aₙ+1. Bas 2^(0+1)−1=1. Anta aₚ=2^(p+1)−1. aₚ₊₁=2(2^(p+1)−1)+1=2^(p+2)−1. Slutsats aₙ=2^(n+1)−1 för n≥0. □",
+      "body": "a₀=1, aₙ₊₁=2aₙ+1. Bas 2^(0+1)−1=1. Anta aₚ=2^(p+1)−1. aₚ₊₁=2(2^(p+1)−1)+1=2^(p+2)−1. Slutsats aₙ=2^(n+1)−1 för n≥0. □ Mål vid p+1 är 2^((p+1)+1)−1=2^(p+2)−1. Bas a₀=1. Anta aₚ=2^(p+1)−1 för godtyckligt p≥0. aₚ₊₁=2aₚ+1=2·2^(p+1)−2+1=2^(p+2)−1. Slutsats enligt induktionsprincipen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
