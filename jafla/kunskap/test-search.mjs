@@ -71,3 +71,12 @@ near(.05*9.82,.491);near(.491/.3,1.6366666666666667);near(.25*1.6,.4);near((.439
 near((20-6-4)/(3+2),2);
 near((15-5)/(6-2),2.5);near(100/40,2.5);
 console.log("PASS all 13 force lesson paths, remaining lesson retrieval, lab source maps, book references and numeric checks");
+
+assert.equal(k.fy1Chapter5Backfill.lessons.length,5);
+for(const l of k.fy1Chapter5Backfill.lessons){assert.ok(cat.lessons.some(p=>p.path===l.path.replace(/[^/]+\.js$/,"index.html")));for(const m of l.locations)for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));for(const id of l.bookCards||[])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+for(const [q,id] of [["arbete när dragkraften är sned","fy1-energy-work-oblique"],["härledning av rörelseenergin från arbete","fy1-energy-kinetic-derivation"],["omvandling mellan joule och kilowattimme","fy1-energy-power-kwh"],["från newtons andra lag till impulslagen","fy1-energy-impulse-derivation"],["elastisk stöt två samband och relativfart","fy1-energy-collision-elastic"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.equal(k.fy1Chapter5Backfill.sourceIssues.length,1);assert.match(k.fy1Chapter5Backfill.sourceIssues[0].description,/quantity\(15,joule\)/);
+assert.ok(k.cards.find(c=>c.id==="fy1-energy-power-lift-method").body.includes("höjd i meter"));
+for(const l of k.fy1Chapter5Backfill.lessons)for(const m of l.locations.filter(m=>m.title.startsWith("502.")||m.title.startsWith("504.")||m.title==="Pröva resonemanget i par"))assert.equal(m.cardIds.length,0);
+near(30*Math.cos(Math.PI/6)*5,129.9038105676658);near(1000*(90/3.6)**2/2,312500);near(342*.3048,104.2416);assert.equal(Math.round(Math.sqrt(2*9.8*104.2416)),45);near(1000*3600,3600000);near((1*5-2*5)/(1+2),-5/3);
+console.log("PASS energy and momentum: source maps, retrieval, exclusions, source issue, numeric examples");
