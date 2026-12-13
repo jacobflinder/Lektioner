@@ -5098,7 +5098,7 @@
       "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
       "location": "Jämför två mätare samtidigt",
       "url": "fy1/kapitel-6/arkimedes-princip/",
-      "body": "Bägaren med vatten står på vågen. Kulan hänger i separat kraftsensor, utan kontakt med kärlet. Vid vila T + F_y = F_g. Vattnets uppåtriktade kraft på kulan motsvaras av lika stor nedåtriktad kraft på vattnet. Vågens belastning ökar lika mycket som sensorns utslag minskar i newton. Omvandla massvisning i gram till kraftändring. Läs båda mätarna före och under nedsänkningen och jämför förändringar, inte bara deras absoluta utslag. Rita kraftfigur för kulan och sedan kraftparet kula–vatten på två olika system. Upprepa med flytande träkloss. Om vågen anger massa, multiplicera dess massändring i kg med g för att jämföra i N.",
+      "body": "Bägaren med vatten står på vågen. Kulan hänger i separat kraftsensor, utan kontakt med kärlet. Vid vila T + F_lyft = F_g. Vattnets uppåtriktade kraft på kulan motsvaras av lika stor nedåtriktad kraft på vattnet. Vågens belastning ökar lika mycket som sensorns utslag minskar i newton. Omvandla massvisning i gram till kraftändring. Läs båda mätarna före och under nedsänkningen och jämför förändringar, inte bara deras absoluta utslag. Rita kraftfigur för kulan och sedan kraftparet kula–vatten på två olika system. Upprepa med flytande träkloss. Om vågen anger massa, multiplicera dess massändring i kg med g för att jämföra i N. Följ lektionsfigurens beteckningar T, F_lyft och F_g; snörets dragkraft och lyftkraften verkar på kulan, medan motkraften från kulan verkar på vattnet. Be eleven först identifiera vilket föremål varje kraft verkar på.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5117,7 +5117,7 @@
       "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
       "location": "Trycket under föremålet är större",
       "url": "fy1/kapitel-6/arkimedes-princip/",
-      "body": "För en rät kloss ligger undersidan djupare, horisontella krafter tar ut varandra. F_y = ΔpA = ρgΔhA = ρV_undanträngd g. Lyftkraften motsvarar tyngden av undanträngd vätska och gäller även andra former och i gas. Använd nedsänkt volym, inte automatiskt hela föremålets volym. I figuren ger undersidans större tryck en större uppåtkraft än nedåtkraften från ovansidan. Δp=ρgΔh och V_undanträngd=AΔh för rätblocket; sätt in i den ordningen. Be eleven peka på den undanträngda volymen före beräkningen.",
+      "body": "För en rät kloss ligger undersidan djupare, horisontella krafter tar ut varandra. F_lyft = ΔpA = ρ_vätska gΔhA = ρ_vätska V_undan g. Lyftkraften motsvarar tyngden av undanträngd vätska och gäller även andra former och i gas. Använd nedsänkt volym, inte automatiskt hela föremålets volym. I figuren ger undersidans större tryck en större uppåtkraft än nedåtkraften från ovansidan. Δp=ρgΔh och V_undan=AΔh för rätblocket; sätt in i den ordningen. Be eleven peka på den undanträngda volymen före beräkningen. Källans notation är F_lyft, ρ_vätska och V_undan. Förklara att trycket på undersidan och ovansidan måste jämföras vid olika djup, inte att vätskan endast trycker uppåt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -5136,7 +5136,7 @@
       "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
       "location": "Vilken volym tränger flotten undan?",
       "url": "fy1/kapitel-6/arkimedes-princip/",
-      "body": "För ett föremål som flyter i vila gäller F_y = F_g = mg. Ur F_y = ρ_vätska V_undanträngd g löses V_undanträngd = F_y/(ρ_vätska g). Vid helt nedsänkt kloss används hela volymen. För kula bestäms volym med 4πr³/3, radie i m. Bokuppgift 626 återges inte med värden eller facit. I nedsänkningsmodellen jämförs halva och hela klossen; förutsäg först hur lyftkraft och de båda instrumentens förändringar hänger ihop. För flytande föremål börjar räkneordningen med kraftjämvikt, sedan löses undanträngd volym ut. Använd vätskans densitet och omvandla volymen till m³.",
+      "body": "För ett föremål som flyter i vila gäller F_lyft = F_g = mg. Ur F_lyft = ρ_vätska V_undan g löses V_undan = F_lyft/(ρ_vätska g). Vid helt nedsänkt kloss används hela volymen. För kula bestäms volym med 4πr³/3, radie i m. Bokuppgift 626 återges inte med värden eller facit. I nedsänkningsmodellen jämförs halva och hela klossen; förutsäg först hur lyftkraft och de båda instrumentens förändringar hänger ihop. För flytande föremål börjar räkneordningen med kraftjämvikt, sedan löses undanträngd volym ut. Använd vätskans densitet och omvandla volymen till m³. Använd figurens F_lyft och V_undan genom hela kedjan. För klossmodellen: håll vattnets densitet konstant, välj först nedsänkt del av volymen, jämför sedan förändringarna hos vågen och kraftsensorn. Låt eleven själv förutsäga och kontrollera i modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
