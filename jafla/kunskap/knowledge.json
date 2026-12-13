@@ -11658,7 +11658,7 @@
       "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
       "location": "Folkmängd i genomsnitt",
       "url": "mato1c/kapitel-2/andringskvoter/",
-      "body": "Δy/Δx, samma ordning för differenserna. (392−320)/(2020−2008)=6 tusen invånare/år.",
+      "body": "Δy/Δx, samma ordning för differenserna. (392−320)/(2020−2008)=6 tusen invånare/år. Källans regionexempel: Δy=392−320=72 tusen invånare, Δx=2020−2008=12 år, Δy/Δx=72/12=6 tusen invånare/år. Skilj den sammanlagda ökningen från genomsnittlig ökning per år.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11681,7 +11681,7 @@
       "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
       "location": "Sekantens lutning",
       "url": "mato1c/kapitel-2/andringskvoter/",
-      "body": "k=(f(b)−f(a))/(b−a).",
+      "body": "k=(f(b)−f(a))/(b−a). I s–t-diagrammet är P=(2 s,9 m), Q=(5 s,36 m). Δs/Δt=(36−9)/(5−2)=27/3=9 m/s. Från uttrycket s(t)=2t²: s(1)=2, s(4)=32, (32−2)/(4−1)=30/3=10 m/s. Rita sekantens lutningstriangel och märk axelenheterna; båda punkter ska ligga på kurvan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11715,7 +11715,7 @@
       "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
       "location": "Skriv sekantens lutning med h",
       "url": "mato1c/kapitel-2/andringskvoter/",
-      "body": "Punkterna (x,f(x)), (x+h,f(x+h)); kvot (f(x+h)−f(x))/h, h≠0.",
+      "body": "Punkterna (x,f(x)), (x+h,f(x+h)); kvot (f(x+h)−f(x))/h, h≠0. Δx=(x+h)−x=h, Δy=f(x+h)−f(x), alltså kvoten. Använd samma ordning i båda differenserna och h≠0; h är en förändring i x, inte automatiskt x-koordinaten. På en rät linje är kvoten konstant över alla intervall, på en böjd graf kan den variera.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11742,7 +11742,7 @@
       "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
       "location": "Tecken och intervall",
       "url": "mato1c/kapitel-2/andringskvoter/",
-      "body": "Negativ kvot beskriver minskning. Jämför intervall och ange enheter.",
+      "body": "Negativ kvot beskriver minskning. Jämför intervall och ange enheter. I temperaturmodellen: kl. 9–11 ger (15−19)/(11−9)=−4/2=−2 °C/h; kl. 11–13 ger (14−15)/(13−11)=−1/2=−0,5 °C/h. Första intervallet svalnar snabbast eftersom minskningen per timme är större i belopp. Fråga efter både riktning och enhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11786,7 +11786,7 @@
       "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
       "location": "Lutningen i en punkt",
       "url": "mato1c/kapitel-2/begreppet-derivata/",
-      "body": "Välj två avläsbara punkter på tangentlinjen, inte kurvan.",
+      "body": "Välj två avläsbara punkter på tangentlinjen, inte kurvan. f′(1) är lutningen just vid x=1. P markerar var tangenten är dragen; två tydligt avläsbara punkter på den räta tangentlinjen behöver inte ligga på funktionskurvan. Låt eleven först peka ut tangent och sekant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11817,7 +11817,7 @@
       "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
       "location": "Beräkna tangentens lutning",
       "url": "mato1c/kapitel-2/begreppet-derivata/",
-      "body": "f′(1)=(6−2)/(2−0)=2.",
+      "body": "f′(1)=(6−2)/(2−0)=2. Källans tangentpunktsberäkning använder (0,2) och (2,6): Δy=6−2=4, Δx=2−0=2, k=4/2=2, alltså f′(1)=2. Kontrollera samma punktordning och skalorna på axlarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11846,7 +11846,7 @@
       "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
       "location": "Höjden och lutningen",
       "url": "mato1c/kapitel-2/begreppet-derivata/",
-      "body": "Höjden är funktionsvärdet, tecknet på tangentens lutning är derivatans tecken.",
+      "body": "Höjden är funktionsvärdet, tecknet på tangentens lutning är derivatans tecken. I källans figur ligger A,B,C över x-axeln men tangenterna lutar uppåt, vågrätt respektive nedåt, alltså f′ positiv, noll respektive negativ. I temperaturmodellen T(3)=12 och T′(3)=−2 vid kl. 10 (tre timmar efter 07): temperaturen är 12 °C, den sjunker just då med 2 °C/h. Skilj enheterna och tecknen åt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11878,7 +11878,7 @@
       "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
       "location": "Just nu eller i genomsnitt?",
       "url": "mato1c/kapitel-2/begreppet-derivata/",
-      "body": "Derivatan anger förändringshastighet vid en tidpunkt, ändringskvoten över ett intervall. Ange tid, riktning och enhet.",
+      "body": "Derivatan anger förändringshastighet vid en tidpunkt, ändringskvoten över ett intervall. Ange tid, riktning och enhet. Vattennivå: h(2)=28 cm, h(5)=16 cm, h′(2)=−3 cm/min. Ändringskvoten (16−28)/(5−2)=−12/3=−4 cm/min. Tangenten beskriver ögonblicket, sekanten intervallet; förväxla inte nivå med nivåändring.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11929,7 +11929,7 @@
       "blob": "56f77743612a38700e9753db12efc6deeff106ad",
       "location": "Tre sätt att välja två punkter",
       "url": "mato1c/kapitel-2/numerisk-derivering/",
-      "body": "h>0. Framåt (f(a+h)−f(a))/h, bakåt (f(a)−f(a−h))/h, centralt (f(a+h)−f(a−h))/(2h).",
+      "body": "h>0. Framåt (f(a+h)−f(a))/h, bakåt (f(a)−f(a−h))/h, centralt (f(a+h)−f(a−h))/(2h). I figuren väljs a och a+h, a−h och a, eller a−h och a+h. Centrala stegets längd är (a+h)−(a−h)=2h, inte h. Förutsäg lutningen i GeoGebra innan punkterna flyttas; på en slät del närmar sig sekantens lutning tangentens.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11959,7 +11959,7 @@
       "blob": "56f77743612a38700e9753db12efc6deeff106ad",
       "location": "Central differenskvot ur en tabell",
       "url": "mato1c/kapitel-2/numerisk-derivering/",
-      "body": "f′(3)≈(6,9−5,7)/(3,1−2,9)=6.",
+      "body": "f′(3)≈(6,9−5,7)/(3,1−2,9)=6. Välj tabellvärden på var sin sida om a=3, inte värdet i mitten. Differenserna är 1,2 och 0,2, så f′(3)≈1,2/0,2=6. Skriv ≈ eftersom två punkter normalt ger en uppskattning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11992,7 +11992,7 @@
       "blob": "56f77743612a38700e9753db12efc6deeff106ad",
       "location": "Minska steget",
       "url": "mato1c/kapitel-2/numerisk-derivering/",
-      "body": "För x² vid x=3 ger framåtkvoten 6,1 respektive 6,01 för h=0,1 och 0,01. GeoGebra ger 6. Central kvot ensam avgör inte deriverbarhet i en skarv.",
+      "body": "För x² vid x=3 ger framåtkvoten 6,1 respektive 6,01 för h=0,1 och 0,01. GeoGebra ger 6. Central kvot ensam avgör inte deriverbarhet i en skarv. För f(x)=x² är framåtkvoten (9,61−9)/0,1=6,1 respektive (9,0601−9)/0,01=6,01. I GeoGebra skriv f(x)=x^2 och f′(3), som ger 6. Kontrollera vilket h som ger närmast värde i detta exempel. En central kvot kan dölja ett hörn; vid skarv krävs ensidiga gränsvärden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12036,7 +12036,7 @@
       "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
       "location": "Derivatans definition",
       "url": "mato1c/kapitel-2/derivatans-definition/",
-      "body": "f′(a)=lim(h→0)(f(a+h)−f(a))/h. Förenkla för h≠0 före gränsövergången.",
+      "body": "f′(a)=lim(h→0)(f(a+h)−f(a))/h. Förenkla för h≠0 före gränsövergången. Håll a fast, flytta x=a+h från båda sidor i Desmos. Sekantens nämnare är (a+h)−a=h. Om gränsvärdet finns är det tangentens lutning. Behåll lim i varje led före gränsövergången, och sätt inte h=0 före förkortningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12061,7 +12061,7 @@
       "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
       "location": "Beräkna derivatan med definitionen",
       "url": "mato1c/kapitel-2/derivatans-definition/",
-      "body": "f(x)=x²+3x; f(3+h)=18+9h+h², f(3)=18. Behåll lim: f′(3)=lim(h→0)(9h+h²)/h=lim(h→0)(9+h)=9.",
+      "body": "f(x)=x²+3x; f(3+h)=18+9h+h², f(3)=18. Behåll lim: f′(3)=lim(h→0)(9h+h²)/h=lim(h→0)(9+h)=9. Skriv först f(3+h)=(3+h)²+3(3+h)=9+6h+h²+9+3h=18+9h+h²; f(3)=3²+3·3=18. Därför f′(3)=lim(h→0)(18+9h+h²−18)/h=lim(h→0)h(9+h)/h=lim(h→0)(9+h)=9. Tangenten vid x=3 har lutning 9. Vid fel i elevlösning: kontrollera parentesutveckling, sedan subtraktion, faktorisering och först därefter gränsövergång.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12096,7 +12096,7 @@
       "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
       "location": "En linjär funktion och en konstant",
       "url": "mato1c/kapitel-2/derivatans-definition/",
-      "body": "g(x)=2x−4 ger kvoten 2h/h=2; p(x)=7 ger (7−7)/h=0.",
+      "body": "g(x)=2x−4 ger kvoten 2h/h=2; p(x)=7 ger (7−7)/h=0. g(5+h)=2(5+h)−4=6+2h; g(5)=6. g′(5)=lim(h→0)(6+2h−6)/h=lim(h→0)2h/h=lim(h→0)2=2. p(5+h)=p(5)=7 ger p′(5)=lim(h→0)(7−7)/h=lim(h→0)0=0. Rät linje har samma lutning överallt; konstant graf har lutningen noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12148,7 +12148,7 @@
       "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
       "location": "Potens och konstant faktor",
       "url": "mato1c/kapitel-2/deriveringsregler/",
-      "body": "För positiva heltalsexponenter (kxⁿ)′=knxⁿ⁻¹. Konstantens derivata är 0. Derivera termvis.",
+      "body": "För positiva heltalsexponenter (kxⁿ)′=knxⁿ⁻¹. Konstantens derivata är 0. Derivera termvis. I källan etableras först konstant och rät linje, sedan x²→2x och x³→3x². För f(x)=5x³+7x fås f′(x)=5·3x²+7·1=15x²+7. Förklara att exponenten minskar med ett och konstantfaktorn följer med; en konstant term bidrar med noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12177,7 +12177,7 @@
       "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
       "location": "Var",
       "url": "mato1c/kapitel-2/deriveringsregler/",
-      "body": "lim(h→0)[k(x+h)²−kx²]/h=lim(h→0)(2kxh+kh²)/h=lim(h→0)(2kx+kh)=2kx.",
+      "body": "lim(h→0)[k(x+h)²−kx²]/h=lim(h→0)(2kxh+kh²)/h=lim(h→0)(2kx+kh)=2kx. Mellanleden: k(x+h)²−kx²=k(x²+2xh+h²)−kx²=kx²+2kxh+kh²−kx²=h(2kx+kh). Behåll lim(h→0) framför kvoten tills h förkortats för h≠0. lim(h→0)(2kx+kh)=2kx. Detta härleder kvadratfallet, inte ett bevis för alla reella exponenter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12210,7 +12210,7 @@
       "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
       "location": "Tangentens punkt och lutning",
       "url": "mato1c/kapitel-2/deriveringsregler/",
-      "body": "Beräkna f(a), därefter f′(a)=k, skriv y−f(a)=k(x−a).",
+      "body": "Beräkna f(a), därefter f′(a)=k, skriv y−f(a)=k(x−a). För f(x)=x²−3x+2 vid x=3: f(3)=9−9+2=2, P=(3,2); f′(x)=2x−3, k=f′(3)=3. y−2=3(x−3) ⇒ y=3x−7. Kontrollera att linjen går genom P och har rätt lutning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12240,7 +12240,7 @@
       "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
       "location": "Höjd och hastighet",
       "url": "mato1c/kapitel-2/deriveringsregler/",
-      "body": "v(t)=s′(t). Negativ v nedåt. Vändpunkt: v(t)=0, sätt t i s(t).",
+      "body": "v(t)=s′(t). Negativ v nedåt. Vändpunkt: v(t)=0, sätt t i s(t). s(t)=15+10t−5t² m, t i s. v(t)=10−10t; v(1,5)=10−15=−5 m/s, alltså 5 m/s nedåt. v(t)=0 ⇒ t=1 s; s(1)=15+10−5=20 m. Vändpunktens höjd är ett funktionsvärde, inte en derivata.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12271,7 +12271,7 @@
       "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
       "location": "Hastigheten vid landning",
       "url": "mato1c/kapitel-2/deriveringsregler/",
-      "body": "Lös s(t)=0, välj tiden efter start, sätt in i v(t).",
+      "body": "Lös s(t)=0, välj tiden efter start, sätt in i v(t). Samma höjdmodell: 15+10t−5t²=0 ⇒ t²−2t−3=0 ⇒ t=1±√(1+3)=1±2, alltså −1 och 3. Den negativa tiden ligger före start; v(3)=10−30=−20 m/s. Kontrollera modellens tidsintervall och ange riktning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12315,7 +12315,7 @@
       "blob": "2160847f870d52c0695326368c528429340f1d11",
       "location": "Samma regler, fler termer",
       "url": "mato1c/kapitel-2/mer-om-polynom/",
-      "body": "Derivera varje term; konstant faktor följer med, konstant term ger noll.",
+      "body": "Derivera varje term; konstant faktor följer med, konstant term ger noll. Källans f(x)=2x⁴−3x³+7x−9: f′(x)=2·4x³−3·3x²+7·1−0=8x³−9x²+7. Visa varje term innan förenkling; negativa koefficienter står kvar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12339,7 +12339,7 @@
       "blob": "2160847f870d52c0695326368c528429340f1d11",
       "location": "Utveckla först",
       "url": "mato1c/kapitel-2/mer-om-polynom/",
-      "body": "(2x−3)²=4x²−12x+9, derivatan 8x−12. Multiplicera parenteser före derivering.",
+      "body": "(2x−3)²=4x²−12x+9, derivatan 8x−12. Multiplicera parenteser före derivering. (2x−3)(2x−3)=4x²−6x−6x+9=4x²−12x+9, f′(x)=4·2x−12+0=8x−12. För g(x)=(x+2)(x−5) skriv x²−5x+2x−10=x²−3x−10, g′(x)=2x−3. Använd kursens utveckling före derivering, inte en ny produkt- eller kedjeregel.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12365,7 +12365,7 @@
       "blob": "2160847f870d52c0695326368c528429340f1d11",
       "location": "Horisontell tangent",
       "url": "mato1c/kapitel-2/mer-om-polynom/",
-      "body": "Sätt f′(x)=0 och lös, beräkna sedan f(x).",
+      "body": "Sätt f′(x)=0 och lös, beräkna sedan f(x). För f(x)=12+8x−2x² ger f′(x)=0+8−2·2x=8−4x. 8−4x=0 ⇒4x=8 ⇒x=2; f(2)=12+16−8=20 ⇒P=(2,20). Tangenten är vågrät; f(x)=0 är en annan fråga.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12406,7 +12406,7 @@
       "blob": "2160847f870d52c0695326368c528429340f1d11",
       "location": "Olika sätt att skriva derivatan",
       "url": "mato1c/kapitel-2/mer-om-polynom/",
-      "body": "y′, y′(x), f′(x), dy/dx, Df, Df(x). Skilj funktion från värde.",
+      "body": "y′, y′(x), f′(x), dy/dx, Df, Df(x). Skilj funktion från värde. För f(x)=2x³−5x: f′(x)=2·3x²−5=6x²−5, och dy/dx samt Df(x) beskriver samma derivatafunktion. f′(2)=6·2²−5=24−5=19. Skilj funktionsuttryck för derivatan från värdet efter insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12443,7 +12443,7 @@
       "blob": "2160847f870d52c0695326368c528429340f1d11",
       "location": "Bråk och konstanta faktorer",
       "url": "mato1c/kapitel-2/mer-om-polynom/",
-      "body": "D(x/3+x²/6+1/2)=1/3+2x/6=(1+x)/3. (ax³−6x²)/3=(a/3)x³−2x² ger derivata ax²−4x.",
+      "body": "D(x/3+x²/6+1/2)=1/3+2x/6=(1+x)/3. (ax³−6x²)/3=(a/3)x³−2x² ger derivata ax²−4x. Skriv varje bråkterm separat. D(x/3+x²/6+1/2)=1/3+2x/6+0=(1+x)/3. För a konstant: dy/dx=(a/3)·3x²−2·2x=ax²−4x. Fråga vilken variabel deriveringen gäller.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12491,7 +12491,7 @@
       "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
       "location": "Var",
       "url": "mato1c/kapitel-2/potensfunktioner/",
-      "body": "x>0. Förläng (√(x+h)−√x)/h med konjugatuttrycket. Täljaren blir h; förkorta till 1/(√(x+h)+√x), låt h→0, få 1/(2√x)=½x⁻½.",
+      "body": "x>0. Förläng (√(x+h)−√x)/h med konjugatuttrycket. Täljaren blir h; förkorta till 1/(√(x+h)+√x), låt h→0, få 1/(2√x)=½x⁻½. För f(x)=√x, x>0: multiplicera kvoten med (√(x+h)+√x)/(√(x+h)+√x). Täljaren blir (x+h)−x=h; för h≠0 blir kvoten 1/(√(x+h)+√x). Gränsen är 1/(√x+√x)=1/(2√x)=½x⁻½. Visa konjugatsteget tydligt, och att den positiva nämnaren tillåter förlängningen nära h=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12529,7 +12529,7 @@
       "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
       "location": "Från heltal till andra exponenter",
       "url": "mato1c/kapitel-2/potensfunktioner/",
-      "body": "För x>0: (xᵃ)′=axᵃ⁻¹. Rotbeviset illustrerar regeln.",
+      "body": "För x>0: (xᵃ)′=axᵃ⁻¹. Rotbeviset illustrerar regeln. Härledningens resultat stämmer med a=1/2. För y=√x vid x=4 är y′(4)=1/(2√4)=1/4. För h(x)=2x^(3/2) ger h′(x)=2·(3/2)x^(1/2)=3√x, h′(4)=6. För allmän reell exponent anges x>0; heltalsexponenters naturliga definitionsmängder hanteras separat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12556,7 +12556,7 @@
       "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
       "location": "Bråk skrivs som negativa potenser",
       "url": "mato1c/kapitel-2/potensfunktioner/",
-      "body": "3/x²=3x⁻² ⇒ derivata −6/x³, x≠0.",
+      "body": "3/x²=3x⁻² ⇒ derivata −6/x³, x≠0. f(x)=3/x²=3x⁻² ⇒ f′(x)=3·(−2)x⁻³=−6/x³. Ursprungsvillkor x≠0. Negativ exponent är en invers, inte en negativ potensbas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12581,7 +12581,7 @@
       "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
       "location": "Rot i nämnaren",
       "url": "mato1c/kapitel-2/potensfunktioner/",
-      "body": "4/√x=4x⁻½ ⇒ derivata −2x⁻³⁄², x>0.",
+      "body": "4/√x=4x⁻½ ⇒ derivata −2x⁻³⁄², x>0. g(x)=4/√x=4x^(−1/2) ⇒ g′(x)=4·(−1/2)x^(−3/2)=−2/x^(3/2). Ursprungsvillkor x>0; roten måste vara definierad och nämnaren skild från noll. Låt eleven skriva om före derivering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12623,7 +12623,7 @@
       "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
       "location": "Tangentens två former",
       "url": "mato1c/kapitel-2/tangenter-och-derivata/",
-      "body": "y₁=f(x₁), k=f′(x₁). y−y₁=k(x−x₁), alternativt y=kx+m där punkten ger m.",
+      "body": "y₁=f(x₁), k=f′(x₁). y−y₁=k(x−x₁), alternativt y=kx+m där punkten ger m. Metodordning: punktens y-värde först, derivera funktionen, sätt in x₁ för k, därefter linjeekvation. Kontrollera att både punkt och lutning stämmer; m är skärningen med y-axeln, inte funktionsvärdet i allmänhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12656,7 +12656,7 @@
       "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
       "location": "Enpunktsform och k-form",
       "url": "mato1c/kapitel-2/tangenter-och-derivata/",
-      "body": "f(x)=2x+√x, f(1)=3, f′(1)=2,5. y−3=2,5(x−1) ⇒y=2,5x+0,5.",
+      "body": "f(x)=2x+√x, f(1)=3, f′(1)=2,5. y−3=2,5(x−1) ⇒y=2,5x+0,5. f′(x)=2+½x⁻½=2+1/(2√x); f′(1)=2+1/2=2,5. Enpunktsform y−3=2,5(x−1) ⇒ y=2,5x−2,5+3=2,5x+0,5. K-form y=2,5x+m, 3=2,5·1+m ⇒ m=0,5. Källans andra rotexempel vid x=16: P=(16,4), k=1/(2√16)=1/8=0,125, y−4=0,125(x−16) ⇒ y=0,125x+2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12702,7 +12702,7 @@
       "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
       "location": "När lutningen är given",
       "url": "mato1c/kapitel-2/tangenter-och-derivata/",
-      "body": "Sätt derivatan lika med given lutning, lös alla x och beräkna f(x) för varje.",
+      "body": "Sätt derivatan lika med given lutning, lös alla x och beräkna f(x) för varje. För f(x)=3x³+2x är f′(x)=9x²+2; f′(2)=38. Vid given lutning 11: 9x²+2=11 ⇒9x²=9 ⇒x²=1 ⇒x=±1. f(1)=5, f(−1)=−5, alltså (1,5),(−1,−5). För g(x)=−x²+6x−5, horisontell tangent: −2x+6=0 ⇒x=3; g(3)=4. Be eleven skilja mellan k, x och punkt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12762,7 +12762,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "Konstant gånger x i exponenten",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "(Ceᵏˣ)′=Ckeᵏˣ, C och k konstanta.",
+      "body": "(Ceᵏˣ)′=Ckeᵏˣ, C och k konstanta. e≈2,71828, (eˣ)′=eˣ; vid x=0 är höjden och lutningen båda 1. Källans (5e^(3x))′=5·3e^(3x)=15e^(3x); (−2e^(−x))′=(−2)(−1)e^(−x)=2e^(−x). h(x)=3x²+2e^(−2x) ⇒h′(x)=6x−4e^(−2x). Skilj x i exponenten från x som bas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12793,7 +12793,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "Naturlig logaritm",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "y=eˣ ⇔ x=ln y, y>0. ln(eˣ)=x och e^(ln y)=y.",
+      "body": "y=eˣ ⇔ x=ln y, y>0. ln(eˣ)=x och e^(ln y)=y. eˣ=3 ⇒ ln(eˣ)=ln3 ⇒x=ln3≈1,10. Grafiskt läses skärningen mellan y=eˣ och y=3. För f(x)=3e^(2x): f′(x)=6e^(2x); f′(x)=12 ⇒e^(2x)=2 ⇒2x=ln2 ⇒x=ln2/2≈0,347.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12835,7 +12835,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "Logaritmens räkneregler",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "För positiva a,b: ln(ab)=ln a+ln b, ln(a/b)=ln a−ln b, ln(aʳ)=r ln a. Kontrollera definitionsvillkoren.",
+      "body": "För positiva a,b: ln(ab)=ln a+ln b, ln(a/b)=ln a−ln b, ln(aʳ)=r ln a. Kontrollera definitionsvillkoren. Källans ln(2³)=3ln2 och ln6−ln2=ln(6/2)=ln3. ln(4x)=3 kräver x>0; exponentiera båda leden e^(ln(4x))=e³ ⇒4x=e³ ⇒x=e³/4≈5,02. Kontrollera positivt argument före logaritmering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12873,7 +12873,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "En annan bas",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "aˣ=(e^(ln a))ˣ=e^(x ln a), a>0.",
+      "body": "aˣ=(e^(ln a))ˣ=e^(x ln a), a>0. Källans jämförelse: 2=10^(lg2) ger 2ˣ=10^(x lg2); på samma sätt 2=e^(ln2) ⇒2ˣ=e^(x ln2). Konstanten som multiplicerar x är ln2. Om C·aˣ=C·e^(kx) är k=ln a, omvänt a=eᵏ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12908,7 +12908,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "Derivera a x",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "Skriv aˣ=e^(x ln a), derivera med e-regeln och skriv tillbaka: (aˣ)′=(ln a)aˣ. (aᵏˣ)′=k ln(a)aᵏˣ.",
+      "body": "Skriv aˣ=e^(x ln a), derivera med e-regeln och skriv tillbaka: (aˣ)′=(ln a)aˣ. (aᵏˣ)′=k ln(a)aᵏˣ. f(x)=500·1,02ˣ=500e^(x ln(1,02)); f′(x)=500 ln(1,02)e^(x ln(1,02))=500 ln(1,02)·1,02ˣ. g(x)=3^(2x)=e^(2x ln3) ⇒g′(x)=2ln3·3^(2x). Behåll logaritmen exakt under beräkning. Vid omvänd basomskrivning 200e^(−0,04x)=200(e^(−0,04))ˣ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12947,7 +12947,7 @@
       "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
       "location": "Lösa ekvationer med en annan bas",
       "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
-      "body": "4·3ˣ=20 ⇒3ˣ=5 ⇒ln(3ˣ)=ln 5 ⇒x ln 3=ln 5 ⇒x=ln 5/ln 3.",
+      "body": "4·3ˣ=20 ⇒3ˣ=5 ⇒ln(3ˣ)=ln 5 ⇒x ln 3=ln 5 ⇒x=ln 5/ln 3. x=ln5/ln3≈1,46. Isolera exponentialuttrycket före logaritmering, ta ln på båda leden, använd potenslagen för logaritm och dela med konstanten. Kontrollera insättning i originalet; dela inte exponenten direkt med basen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -12995,7 +12995,7 @@
       "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
       "location": "1 · Skapa en funktion",
       "url": "mato1c/kapitel-2/tillampningar/",
-      "body": "f(x)=Ceᵏˣ, C=f(0). Sätt in andra värdet med tidpunkten; lös ut e-potensen, logaritmera, lös k. Behåll exakt värde.",
+      "body": "f(x)=Ceᵏˣ, C=f(0). Sätt in andra värdet med tidpunkten; lös ut e-potensen, logaritmera, lös k. Behåll exakt värde. Källans vattenväxter: f(0)=160 m², f(5)=240 m², f(x)=160e^(kx). 160e^(5k)=240 ⇒e^(5k)=240/160=3/2 ⇒ln(e^(5k))=ln(3/2) ⇒5k=ln(3/2) ⇒k=ln(3/2)/5≈0,081093 år⁻¹. Behåll exakt k. Tiden räknas från start och exponenten är dimensionslös.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -13014,7 +13014,7 @@
       "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
       "location": "Hur snabbt växer arean?",
       "url": "mato1c/kapitel-2/tillampningar/",
-      "body": "Sätt tillbaka k i funktionen. Derivera f′(x)=Ckeᵏˣ före insättning av tiden. Skilj värde i m² från tillväxt i m²/år.",
+      "body": "Sätt tillbaka k i funktionen. Derivera f′(x)=Ckeᵏˣ före insättning av tiden. Skilj värde i m² från tillväxt i m²/år. f(12)=160e^(12 ln(3/2)/5)≈423,388 m²≈423 m² (tre gällande siffror). Derivera först: f′(x)=(ln(3/2)/5)·160e^(x ln(3/2)/5); f′(12)≈34,33 m²/år≈34 m²/år (två gällande). Funktionsvärde är area; derivata är momentan förändringshastighet. Vid självständiga modellen: vägled symboliskt från f(0),f(t) till k, inte talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -35736,7 +35736,171 @@
           "numrerade bokexempel; modeller länkas"
         ]
       }
-    ]
+    ],
+    "deepening": {
+      "scope": "Fördjupningsrunda mot versionsbundna webblektioner; inte original- eller lärarattest.",
+      "lessons": [
+        {
+          "path": "mato1c/kapitel-2/andringskvoter/index.html",
+          "blob": "8eb19d6b5563d0ddff093ccdcf49c72e55bb1e12",
+          "changedCardIds": [
+            "ma3c-deriv-andringskvoter-1",
+            "ma3c-deriv-andringskvoter-2",
+            "ma3c-deriv-andringskvoter-3",
+            "ma3c-deriv-andringskvoter-4"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+          "blob": "9668b42e39266d43679f5ccd9631118a1ec1ed81",
+          "changedCardIds": [
+            "ma3c-deriv-begreppet-derivata-1",
+            "ma3c-deriv-begreppet-derivata-2",
+            "ma3c-deriv-begreppet-derivata-3",
+            "ma3c-deriv-begreppet-derivata-4"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+          "blob": "56f77743612a38700e9753db12efc6deeff106ad",
+          "changedCardIds": [
+            "ma3c-deriv-numerisk-derivering-1",
+            "ma3c-deriv-numerisk-derivering-2",
+            "ma3c-deriv-numerisk-derivering-3"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+          "blob": "a85e082dcf4766e9d27284a379eef9216ee39028",
+          "changedCardIds": [
+            "ma3c-deriv-derivatans-definition-1",
+            "ma3c-deriv-derivatans-definition-2",
+            "ma3c-deriv-derivatans-definition-3"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+          "blob": "2ab7c88a7b2ba492b619a07a8dfb23383f2039a1",
+          "changedCardIds": [
+            "ma3c-deriv-deriveringsregler-1",
+            "ma3c-deriv-deriveringsregler-2",
+            "ma3c-deriv-deriveringsregler-3",
+            "ma3c-deriv-deriveringsregler-4",
+            "ma3c-deriv-deriveringsregler-5"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+          "blob": "2160847f870d52c0695326368c528429340f1d11",
+          "changedCardIds": [
+            "ma3c-deriv-mer-om-polynom-1",
+            "ma3c-deriv-mer-om-polynom-2",
+            "ma3c-deriv-mer-om-polynom-3",
+            "ma3c-deriv-mer-om-polynom-4",
+            "ma3c-deriv-mer-om-polynom-5"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+          "blob": "c40c3ebecb9e95b171508a07c4ae83c48a10e7fb",
+          "changedCardIds": [
+            "ma3c-deriv-potensfunktioner-1",
+            "ma3c-deriv-potensfunktioner-2",
+            "ma3c-deriv-potensfunktioner-3",
+            "ma3c-deriv-potensfunktioner-4"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+          "blob": "bdab6ebb483064e01a5244bbe6d7ccee7b1439ac",
+          "changedCardIds": [
+            "ma3c-deriv-tangenter-och-derivata-1",
+            "ma3c-deriv-tangenter-och-derivata-2",
+            "ma3c-deriv-tangenter-och-derivata-3"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+          "blob": "138d978c4a40502629c11dde6d0f8c6b80054575",
+          "changedCardIds": [
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-1",
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-2",
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-3",
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-4",
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-5",
+            "ma3c-deriv-exponentialfunktioner-och-logaritmer-6"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-2/tillampningar/index.html",
+          "blob": "9386604e54f0a5b40cd303819559881ea819d6ca",
+          "changedCardIds": [
+            "ma3c-deriv-tillampningar-1",
+            "ma3c-deriv-tillampningar-2"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        }
+      ]
+    }
   },
   "ma3cChapter3Backfill": {
     "scope": "Tio tidigare otäckta adresser i kapitel 3, valda metodavsnitt. Integralavsnittet har tidigare källkarta. Tre nivåurval behöver bokkontroll. Ingen ny fullständig originalgranskning.",
