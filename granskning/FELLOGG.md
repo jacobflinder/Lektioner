@@ -129,6 +129,27 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Rättelse: metodkorten kompletterade i commit `57554cb41ae4a23ecaf7a19b90038a3f0930b97c`; regressionstest i `eb406ebe5ffb6eeff8b3336196c32c285b2e27de`. Källa och beräkningar kontrollerade; slutlig renderingsgranskning och lärarattest återstår.
 
 
+
+### JAFLA-MA4-004-003 – Utelämnade bevis och villkor i komplexa tal
+- Upptäckt: 2026-12-13; källa: efterkontroll av Ma4-kort mot publicerad lektionskod.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/de-moivre/index.html` (blob `214b937e3a7775158f4312ad2e4d1c804c727048`), `ma4/kapitel-4/ekvationen-zn-a/index.html` (blob `df5b3eac377c04d47f3aed9b696a4aa00c5a797d`), `ma4/kapitel-4/polar-multiplikation-division/index.html` (blob `4110061e551c363b076328722b1040a24e72a091`), `ma4/kapitel-4/multiplicera-dividera-med-i/index.html` (blob `95541625f55d2db66887fd501f784ef81e0116b6`), `ma4/kapitel-4/hogre-grad/index.html` (blob `41916214f1d685c292cceedac75de9c91dad20fc`).
+- Belägg: Jaflas kort för de Moivres formel (bild 3), potensekvationer (bild 6), polär multiplikation/division (bild 2–3), rotation med i (bild 3) och konjugatregeln (bild 5) saknade delar av källans motiveringar och villkor. Även nolltalets specialfall, inversen och kontrollen av kvoten var ofullständiga.
+- Rättelse: sex befintliga kort kompletterade med källans uttryckliga villkor och motiveringar i commit `0052d383a8474793ff6f5bbf636b990a40afb753`. Två ursprungliga MathML-fragment för konjugatbeviset tillagda. Inga elevlektioner ändrade. Renderingskontroll och lärarattest återstår.
+
+### JAFLA-MA4-004-004 – Polynomdivision: inledande metodexempel saknas
+- Upptäckt: 2026-12-13; källa: efterkontroll av Ma4-kort.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/polynomdivision/index.html` (blob `b2c9ce0261e0486cf274264fd4b3e0c4fa482630`), bild 3.
+- Belägg: endast divisionssamband och stoppvillkor återgavs, trots källans tre genomgångar i filmens ordning, inklusive heltalsdivisioner och två exakta polynomdivisioner.
+- Rättelse: befintligt kort kompletterat med dessa räkneled och gradkolumner i commit `0052d383a8474793ff6f5bbf636b990a40afb753`. Algebraiska mellanled beräknade från källans givna uttryck; grafisk uppställning och originalfilm ej verifierade. Inga individuella slutkontroller eller bokfacit tillagda.
+
+### JAFLA-TEKNIK-001 – Felaktigt regressionstest för pq-formeln
+- Upptäckt: 2026-12-13; källa: GitHub Actions på commit `43d972b0b7d7dd788cea783cfe9c872d0b58373d`.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Belägg: test-search.mjs förväntade en förkortad slutrad som inte finns sammanhängande i de fullständiga ekvationskedjorna. Båda arbetsflödena stoppades av detta; matematiken i kortet var korrekt.
+- Rättelse: commit `577db23a18bdb1e6830d2096c8ebbbe2faf1dd84` testar hela pq-kedjorna. Fyra berörda textassertioner kontrollerade direkt. Fullständiga CI-resultat för aktuell revision återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
