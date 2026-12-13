@@ -447,3 +447,30 @@ for(const x of [-120,0,30,90,180]){
 }
 for(const n of [1,2,3,4])near(Math.tan(Math.atan(-.8)+n*Math.PI),-.8);
 console.log("PASS Ma4 graph parameters and independent sketch protection");
+
+
+// Regressions JAFLA-MA4-001-013–015: phase, radians and periodic modelling.
+for(const [id,needle] of [
+ ["ma4-trig-summan-av-sinus-och-cosinus-koefficienter","−90°<v<90°"],
+ ["ma4-trig-summan-av-sinus-och-cosinus-harledning","b/a=(c sin v)/(c cos v)"],
+ ["ma4-trig-summan-av-sinus-och-cosinus-fas","tan v=−6/8=−3/4"],
+ ["ma4-trig-summan-av-sinus-och-cosinus-extrem","fasen behöver inte beräknas"],
+ ["ma4-trig-radianer-och-trigonometriska-ekvationer-radian","v=(2πr)/r=2π"],
+ ["ma4-trig-radianer-och-trigonometriska-ekvationer-omvandling","sin 2 betyder 2 radianer"],
+ ["ma4-trig-radianer-och-trigonometriska-ekvationer-period","π−(−π/6)=7π/6"],
+ ["ma4-trig-radianer-och-trigonometriska-ekvationer-intervall","intervallet är halvöppet"],
+ ["ma4-trig-trigonometriska-modeller-temperatur","k=π/12 radianer per timme"],
+ ["ma4-trig-trigonometriska-modeller-ekvation","4sin(πt/12)=2"],
+ ["ma4-trig-trigonometriska-modeller-mittlinje","−25≤−d≤−17 ⇒ 17≤d≤25"],
+ ["ma4-trig-trigonometriska-modeller-hjul","π/10 radianer per sekund"],
+ ["ma4-trig-trigonometriska-modeller-fas","v=5 s"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+for(const [a,b] of [[8,-6],[3,4],[9,12],[2,0]])for(const x of [-2,0,.7,2]){
+ const c=Math.hypot(a,b),v=Math.atan(b/a);
+ near(a*Math.sin(x)+b*Math.cos(x),c*Math.sin(x+v));
+}
+for(const x of [0,Math.PI/2])near(Math.cos(x-Math.PI/4),Math.sqrt(2)/2);
+for(const n of [-1,0,1])for(const t of [2+24*n,10+24*n])near(19+4*Math.sin(Math.PI*t/12),21);
+const lamp=t=>1.5*Math.sin(Math.PI/10*(t+5))+2.5;
+near(lamp(0),4);near(lamp(10),1);near(lamp(20),4);
+console.log("PASS Ma4 phase combination, radians and periodic modelling");
