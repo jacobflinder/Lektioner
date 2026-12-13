@@ -140,3 +140,18 @@ if(knowledge.ma4Chapter1Backfill){
  for(const l of b.lessons){const raw=fs.readFileSync(l.path,"utf8");const plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," ");for(const m of l.locations){assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing Ma4 source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Ma4 card "+id);}}
  console.log("PASS Ma4 chapter 1 source locations and address coverage");
 }
+
+if(knowledge.ma4Chapter2Backfill){
+ const b=knowledge.ma4Chapter2Backfill;
+ assert.deepEqual(b.lessons.map(l=>l.path).sort(),current.lessons.filter(l=>l.path.startsWith("ma4/kapitel-2/")).map(l=>l.path).sort());
+ for(const l of b.lessons){
+  const raw=fs.readFileSync(l.path,"utf8"),plain=raw.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+  assert.equal(crypto.createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex"),l.blob);
+  for(const m of l.locations){assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing Ma4 source location "+m.title);for(const id of m.cardIds)assert.ok(knowledge.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob),"Unmapped Ma4 card "+id);}
+  for(const m of l.exclusions){assert.ok(raw.includes(m.title)||plain.includes(m.title),"Missing excluded source location "+m.title);}
+  const slides=[...raw.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)].filter(m=>/\bclass="[^"]*\bslide\b/.test(m[1]));
+  assert.equal(l.locations.length+l.exclusions.length,slides.length,"Incomplete slide disposition "+l.path);
+  assert.ok(l.exclusions.every(m=>/Individuell övning eller målåterkoppling/.test(m.reason)));
+ }
+ console.log("PASS Ma4 chapter 2 source locations, address coverage and excluded individual exercises");
+}
