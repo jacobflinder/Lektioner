@@ -9517,6 +9517,1732 @@
       "body": "Gruppen läser, väljer central idé och förklarande figur, kontrollerar symboler, axlar, enheter och källor. Kort poster med egen förklaring. Vid tvärgrupper stannar några och berättar medan övriga besöker; byt roller så alla förklarar och ställer frågor. Ingen gemensam PowerPoint. Inga elevredovisningar eller bedömningsfacit importeras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-polynomial-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Vad är ett polynom?",
+      "keywords": [
+        "vad",
+        "ett",
+        "polynom?"
+      ],
+      "path": "mato1c/kapitel-1/introduktion/index.html",
+      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "location": "Vad är ett polynom?",
+      "url": "mato1c/kapitel-1/introduktion/",
+      "body": "Polynom är summa av termer axⁿ, a reell och n icke-negativt heltal. Efter förenkling bestämmer högsta exponent med koefficient skild från noll graden. Negativ exponent utesluter polynom. Sätt in hela argumentet med parenteser när funktionsvärde beräknas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>a</mi><msup><mi>x</mi><mrow><mi>n</mi></mrow></msup></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>n</mi></mrow></math>",
+        "<math><mrow><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mn>4</mn><mi>x</mi></mfrac></mrow></math>",
+        "<math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mn>4</mn><mi>x</mi></mfrac><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-algebra-rules",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Repetition: algebra och aritmetik",
+      "keywords": [
+        "repetition",
+        "algebra",
+        "och",
+        "aritmetik"
+      ],
+      "path": "mato1c/kapitel-1/introduktion/index.html",
+      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "location": "Repetition av algebra och aritmetik",
+      "url": "mato1c/kapitel-1/introduktion/",
+      "body": "Distributiva lagen, konjugat- och kvadreringsregler samt potenslagar. Multiplicera parenteser, behåll parentes runt uttryck som subtraheras och samla termer av samma grad. Källans exempel (x+5)(x−5)−(x−2)²=x²−25−(x²−4x+4)=4x−29.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>−</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>−</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>25</mn><mo>−</mo><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>25</mn><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>29</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-intro-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: kursintroduktion och polynom",
+      "keywords": [
+        "bokarbete",
+        "kursintroduktion",
+        "och",
+        "polynom"
+      ],
+      "path": "mato1c/kapitel-1/introduktion/index.html",
+      "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+      "location": "Bokarbete – repetition",
+      "url": "mato1c/kapitel-1/introduktion/",
+      "body": "Teams: hitta planering, välj mål och planera nästa övning. Repetition s.11–12: nivå 1 1104–1114; nivå 2 1115–1120; nivå 3 1121. Polynom s.14–15: nivå 1 1125–1135; nivå 2 1136–1139; nivå 3 1140–1141. Gör samtliga uppgifter och deluppgifter på minst två hela nivåer per tilldelad del. Diagnosen är separat och importeras inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-factor-pq",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Faktorform från pq-formeln",
+      "keywords": [
+        "faktorform",
+        "från",
+        "pq-formeln"
+      ],
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "location": "Faktorisera med pq-formeln",
+      "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
+      "body": "Sätt polynom lika med noll. För x²+px+q=0: x=−p/2±√((p/2)²−q). Rötterna x₁,x₂ ger (x−x₁)(x−x₂). Källans x²−x−6=0 ger x=0,5±√(0,5²+6)=0,5±2,5, rötter −2,3, faktorform (x+2)(x−3).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>x</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>y</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>0</mn></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mn>0</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>q</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><msup><mn>0,5</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>0,5</mn><mo>±</mo><msqrt><mrow><mn>6,25</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>0,5</mn><mo>±</mo><mn>2,5</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor-rules",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Välj faktoriseringsregel",
+      "keywords": [
+        "välj",
+        "faktoriseringsregel"
+      ],
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "location": "Se en faktor direkt",
+      "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
+      "body": "Bryt ut gemensam faktor; använd konjugatregeln a²−b²=(a+b)(a−b) eller kvadreringsreglerna baklänges. Kontrollera genom att utveckla produkten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn><mi>x</mi><mo>,</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>121</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>36</mn></mrow></math>",
+        "<math><mrow><mn>6</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>16</mn><mi>x</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>x</mi><mo>·</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>2</mn><mi>x</mi><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>8</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>121</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mn>11</mn><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mo>=</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>11</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>11</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>36</mn><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><mi>x</mi><mo>·</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mo>+</mo><msup><mn>6</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor-coefficient",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Behåll ledande koefficient vid faktorisering",
+      "keywords": [
+        "behåll",
+        "ledande",
+        "koefficient",
+        "vid",
+        "faktorisering"
+      ],
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "location": "Behåll faktorn framför parenteserna",
+      "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
+      "body": "Bryt ut ledande koefficient före pq-formeln och behåll framför faktorerna. Exempel: 2x²−4x−6=2(x²−2x−3); x²−2x−3=0 ⇒ x=1±√(1²+3)=1±2, rötter −1,3; 2(x+1)(x−3).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>±</mo><msqrt><mrow><msup><mn>1</mn><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn></mrow></msqrt><mo>=</mo><mn>1</mn><mo>±</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: faktorisera polynom",
+      "keywords": [
+        "bokarbete",
+        "faktorisera",
+        "polynom"
+      ],
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+      "location": "Bokarbete – faktorisera polynom",
+      "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
+      "body": "S.19. Nivå 1 1145–1151, nivå 2 1152–1156, nivå 3 1157–1159. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-square-root",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Kvadratrotsmetoden",
+      "keywords": [
+        "kvadratrotsmetoden"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "location": "Kvadratrotsmetoden",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "body": "Samla allt i vänster led, förenkla och isolera x². Vid x²=a>0: x=±√a. Exempel 5x²−48=2x² ⇒3x²−48=0 ⇒3x²=48 ⇒x²=16 ⇒x=±4.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow></math>",
+        "<math><mrow><mn>5</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>48</mn><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mn>5</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>48</mn><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>48</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>48</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><msqrt><mrow><mn>16</mn></mrow></msqrt><mo>=</mo><mo>±</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-equation-pq",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Gör andragradens koefficient ett",
+      "keywords": [
+        "gör",
+        "andragradens",
+        "koefficient",
+        "ett"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "location": "Gör koefficienten framför",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "body": "Multiplicera parenteser och samla termer innan graden bestäms. Dividera båda led med ledande koefficient så x²+px+q=0; använd pq-formeln. Exempel 16x²−24x+9=0 ⇒x²−3x/2+9/16=0 ⇒x=3/4±√(9/16−9/16)=3/4, dubbelrot.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>p</mi><mi>x</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mi>p</mi><mn>2</mn></mfrac><mo>±</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mi>p</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>q</mi></msqrt></math>",
+        "<math><mrow><mn>16</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>24</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>q</mi></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mrow><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>x</mi><mo>+</mo><mfrac><mn>9</mn><mn>16</mn></mfrac><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math><mrow><mi>q</mi><mo>=</mo><mfrac><mn>9</mn><mn>16</mn></mfrac></mrow></math>",
+        "<math><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>±</mo><msqrt><msup><mrow><mo>(</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><mn>9</mn><mn>16</mn></mfrac></msqrt></math>",
+        "<math><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>±</mo><msqrt><mfrac><mn>9</mn><mn>16</mn></mfrac><mo>−</mo><mfrac><mn>9</mn><mn>16</mn></mfrac></msqrt><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>±</mo><mn>0</mn></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-substitution-root",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Substitution med kvadratrot",
+      "keywords": [
+        "substitution",
+        "med",
+        "kvadratrot"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "location": "Byt variabel och kontrollera",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "body": "t=√x innebär t≥0, x=t². Lös i t och kontrollera att kandidaten uppfyller t=√x, sedan ursprungsekvationen. x+2√x−8=0 ⇒t²+2t−8=0 ⇒t=−1±3. t=2 ger x=4; t=−4 utesluts, eftersom √16=4≠−4. Kontroll 4+4−8=0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>t</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>t</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></math>",
+        "<math><mrow><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>2</mn><msqrt><mrow><mi>x</mi></mrow></msqrt><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>t</mi><mo>=</mo><msqrt><mrow><mi>x</mi></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>t</mi></mrow></math>",
+        "<math><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>8</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><msqrt><mrow><mn>4</mn></mrow></msqrt><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math><mrow><msqrt><mrow><mn>16</mn></mrow></msqrt><mo>=</mo><mn>4</mn><mo>≠</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-substitution-fourth",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Nollprodukt och fjärdegradssubstitution",
+      "keywords": [
+        "nollprodukt",
+        "och",
+        "fjärdegradssubstitution"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "location": "Substitution i en fjärdegradsekvation",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "body": "En produkt är noll precis när minst en faktor är noll. När x⁴=(x²)², sätt t=x²≥0. Lös andragradsekvationen i t, byt tillbaka och ta båda rötter när t>0. Exempel x⁴−20x²+64=0 ⇒ t²−20t+64=0 ⇒t=10±6, t=16,4 ⇒x=±4,±2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>x</mi><mrow><mn>4</mn></mrow></msup><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>t</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>4</mn></mrow></msup><mo>−</mo><mn>20</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>64</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>20</mn><mi>t</mi><mo>+</mo><mn>64</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>t</mi><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><msup><mn>10</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>64</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>10</mn><mo>±</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mn>10</mn><mo>±</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>16</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>t</mi></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>4</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-equation-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: ekvationer första passet",
+      "keywords": [
+        "bokarbete",
+        "ekvationer",
+        "första",
+        "passet"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "body": "S.22–23. Nivå 1 1165–1173, nivå 2 1174–1178, nivå 3 1179–1182. Minst två hela nivåer inklusive deluppgifter i första passet. Grafisk lösning och symbolhantering jämförs i 1169. Nästa pass fortsätt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-factor-negative",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Faktorform med negativ koefficient",
+      "keywords": [
+        "faktorform",
+        "med",
+        "negativ",
+        "koefficient"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "location": "Behåll minustecknet i faktorformen",
+      "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
+      "body": "Bryt ut koefficienten så parentesen börjar med positiv x²-term. Sätt polynom lika med noll, pq-formeln, sätt tillbaka koefficienten. Exempel 20+15z−5z²=−5(z²−3z−4); rötter 4,−1 ⇒−5(z−4)(z+1).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>15</mn><mi>z</mi><mo>−</mo><mn>5</mn><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>−</mo><mn>3</mn><mi>z</mi><mo>+</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mi>z</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>4</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>z</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><msqrt><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>16</mn><mn>4</mn></mfrac></mrow></msqrt></mrow></math>",
+        "<math><mrow><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>±</mo><mfrac><mn>5</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math><mrow><msub><mi>z</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><msub><mi>z</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mo>−</mo><mn>5</mn><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor-parenthesis",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bryt ut en gemensam parentes",
+      "keywords": [
+        "bryt",
+        "gemensam",
+        "parentes"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "location": "Bryt ut en hel parentes",
+      "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
+      "body": "Lös x²(x+2)−36(x+2)=0 ⇒(x+2)(x²−36)=0. Nollproduktmetoden: x+2=0 ⇒x=−2 eller x²=36 ⇒x=±6. Konstant faktor skild från noll ger ingen rot.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>−</mo><mn>36</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>36</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>36</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>36</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><msqrt><mrow><mn>36</mn></mrow></msqrt><mo>=</mo><mo>±</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>6</mn><mo>,</mo><mo>−</mo><mn>2</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor-groups",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Faktorisera grupper av termer",
+      "keywords": [
+        "faktorisera",
+        "grupper",
+        "termer"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "location": "Faktorisera grupper av termer",
+      "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
+      "body": "Faktorisera varje grupp för sig. (x³−5x²)−(3x−15)=0 ⇒x²(x−5)−3(x−5)=0 ⇒(x−5)(x²−3)=0 ⇒(x−5)(x+√3)(x−√3)=0. Nollprodukt ger −√3,√3,5.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>5</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>15</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>−</mo><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mo>−</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>,</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-factor2-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: ekvationer andra passet",
+      "keywords": [
+        "bokarbete",
+        "ekvationer",
+        "andra",
+        "passet"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
+      "body": "S.22–23. Fortsätt där du slutade och slutför alla uppgifter och deluppgifter på alla tre nivåerna: 1165–1173,1174–1178,1179–1182. Detta är källans särskilda andra-pass-instruktion.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-absolute-definition",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Absolutbelopp som avstånd",
+      "keywords": [
+        "absolutbelopp",
+        "som",
+        "avstånd"
+      ],
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "location": "Avståndet från noll",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "body": "|a|=a om a≥0, −a om a<0. Avstånd från noll. |x−c| är avstånd mellan x och c; |x−c|=|c−x|. Minus utanför beloppstecken står kvar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow><mo>=</mo><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow><mo>=</mo><mo>−</mo><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mo>−</mo><mn>2</mn><mo>|</mo></mrow></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>−</mo><mrow><mo>|</mo><mo>−</mo><mn>2</mn><mo>|</mo></mrow></mrow></math>",
+        "<math><mrow><mo>−</mo><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mn>6</mn><mo>|</mo></mrow><mo>=</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>+</mo><mrow><mo>|</mo><mo>−</mo><mn>2</mn><mo>|</mo></mrow><mo>=</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>−</mo><mrow><mo>|</mo><mo>−</mo><mn>2</mn><mo>|</mo></mrow><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>|</mo></mrow><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-absolute-cases",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Dela upp i teckenfall",
+      "keywords": [
+        "dela",
+        "upp",
+        "teckenfall"
+      ],
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "location": "Dela upp i två teckenfall",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "body": "Sätt inre uttrycket lika med noll, dela vid nollstället. Noll hör till icke-negativt fall. |x+4|=x+4 vid x≥−4, −(x+4)=−x−4 vid x<−4. Behåll parentes när minuset bryts ut.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo></mrow></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>≥</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>&lt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&lt;</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mo>−</mo><mn>2</mn><mo>|</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mn>0</mn><mo>|</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-absolute-equation",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Lös beloppsekvation genom två fall",
+      "keywords": [
+        "lös",
+        "beloppsekvation",
+        "genom",
+        "två",
+        "fall"
+      ],
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "location": "Lös en ekvation på tallinjen och algebraiskt",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "body": "Tolka avstånd först, skriv två teckenfall och kontrollera varje rot mot rätt intervall och ursprungsekvation. |x−4|=5: x≥4 ⇒x−4=5 ⇒x=9; x<4 ⇒−(x−4)=5 ⇒x=−1. Båda tillåtna.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>5</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>5</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mo>−</mo><mn>1</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>4</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>9</mn></math>",
+        "<math><mrow><mi>x</mi><mo>≥</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>9</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mn>9</mn><mo>−</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>&lt;</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mo>−</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>|</mo></mrow><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>9</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-absolute-inequality",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Absolutbelopp och olikhet",
+      "keywords": [
+        "absolutbelopp",
+        "och",
+        "olikhet"
+      ],
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "location": "Vilka punkter ligger tillräckligt nära?",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "body": "|x−2|<6: gränser 2−6=−4 och 2+6=8; −4<x<8. Med ≤ ingår gränspunkterna. Markera gränserna på tallinje. När x står i båda led, lös respektive teckenfall och kontrollera.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>|</mo></mrow><mo>&lt;</mo><mn>6</mn></mrow></math>",
+        "<math><mrow><mo>≤</mo></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>−</mo><mn>6</mn><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mn>2</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>8</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mo>−</mo><mn>4</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>2</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:17px\"><mn>8</mn></math>",
+        "<math><mrow><mo>&lt;</mo></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>4</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>8</mn></mrow></math>",
+        "<math><mrow><mo>≤</mo></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>4</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>8</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-absolute-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: absolutbelopp",
+      "keywords": [
+        "bokarbete",
+        "absolutbelopp"
+      ],
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "body": "S.28. Nivå 1 1186–1191; nivå 2 1192–1196; nivå 3 1197. Samtliga uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-function-def",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Funktion, definitionsmängd och värdemängd",
+      "keywords": [
+        "funktion",
+        "definitionsmängd",
+        "och",
+        "värdemängd"
+      ],
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+      "location": "Ett tillåtet",
+      "url": "mato1c/kapitel-1/funktioner/",
+      "body": "Exakt ett funktionsvärde för varje tillåtet x. D_f alla tillåtna x, V_f alla faktiskt uppnådda y. Vertikaltest: högst en träff för varje lodrät linje. Diskret modell har enskilda tillåtna värden; sammanhängande definitionsintervall utesluter inte hopp.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-function-argument",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Sätt in hela funktionsargumentet",
+      "keywords": [
+        "sätt",
+        "hela",
+        "funktionsargumentet"
+      ],
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+      "location": "Sätt in hela uttrycket",
+      "url": "mato1c/kapitel-1/funktioner/",
+      "body": "Ersätt varje x med hela argumentet inom parentes. f(x)=2x−1 ⇒f(a+h)=2(a+h)−1=2a+2h−1. Vid funktionsdifferens: sätt hela subtraherade funktionsvärdet inom parentes innan förenkling.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>g</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>g</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>g</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mo>=</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mo>·</mo><mi>a</mi><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mo>=</mo><msup><mi>a</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>6</mn><mi>a</mi><mo>+</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-function-root",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Definitionsmängd och värdemängd för rot",
+      "keywords": [
+        "definitionsmängd",
+        "och",
+        "värdemängd",
+        "för",
+        "rot"
+      ],
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+      "location": "Definitionsmängd och värdemängd för en rot",
+      "url": "mato1c/kapitel-1/funktioner/",
+      "body": "Rotens radikand ska vara ≥0 och roten är ≥0. r(x)=√(x+5): x+5≥0 ⇒x≥−5, D_r=[−5,∞). Minsta värde r(−5)=0; varje icke-negativt y nås, V_r=[0,∞).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>r</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>5</mn><mo>≥</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>≥</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><msub><mi>D</mi><mrow><mi>r</mi></mrow></msub></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>≥</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>r</mi><mrow><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><msqrt><mrow><mn>0</mn></mrow></msqrt><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>r</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><msub><mi>V</mi><mrow><mi>r</mi></mrow></msub></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-function-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: funktioner",
+      "keywords": [
+        "bokarbete",
+        "funktioner"
+      ],
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/funktioner/",
+      "body": "S.30–31. Nivå 1 1203–1211, nivå 2 1212–1215, nivå 3 1216. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-poly-zero",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Polynomfunktion och nollställen",
+      "keywords": [
+        "polynomfunktion",
+        "och",
+        "nollställen"
+      ],
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+      "location": "Från funktion till nollställen",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "body": "Polynomfunktion definierad för alla reella x. Nollställen är x-värden där f(x)=0; grafiskt x-koordinater där grafen möter x-axeln. Lös f(x)=0 med pq-formeln eller faktorisering enligt källan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>p</mi></mrow></math>",
+        "<math><mrow><mi>q</mi></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>p</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>q</mi><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math><mrow><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mrow><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></msqrt></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><mn>4</mn><mo>+</mo><mn>5</mn></mrow></msqrt><mo>=</mo><mn>2</mn><mo>±</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>x</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>y</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mo>−</mo><mn>1</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>5</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-poly-construct",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bygg funktion från nollställen och punkt",
+      "keywords": [
+        "bygg",
+        "funktion",
+        "från",
+        "nollställen",
+        "och",
+        "punkt"
+      ],
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+      "location": "Bygg en tredjegradsfunktion från grafen",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "body": "f(x)=k(x−x₁)(x−x₂)(x−x₃), k≠0. Använd punkt utanför x-axeln för att bestämma k. Exempel nollställen −2,1,3 ⇒f(x)=k(x+2)(x−1)(x−3). f(0)=12 ger 12=k·2·(−1)·(−3)=6k ⇒k=2. Faktorform 2(x+2)(x−1)(x−3).",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mn>3</mn></mrow></msub><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>k</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>x</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>y</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mo>−</mo><mn>2</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>1</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>3</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>12</mn></math>",
+        "<math><mrow><mi>y</mi></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>2</mn><mo>,</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>k</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>12</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>12</mn></mrow></math>",
+        "<math><mrow><mn>12</mn><mo>=</mo><mi>k</mi><mo>·</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>6</mn><mi>k</mi></mrow></math>",
+        "<math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mo>=</mo><mn>2</mn><msup><mi>x</mi><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>10</mn><mi>x</mi><mo>+</mo><mn>12</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-poly-vertex",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Parabelns symmetrilinje och vertex",
+      "keywords": [
+        "parabelns",
+        "symmetrilinje",
+        "och",
+        "vertex"
+      ],
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+      "location": "Parabelns symmetrilinje och vertex",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "body": "a>0 uppåt, a<0 nedåt. Vid två nollställen symmetrilinje x=(x₁+x₂)/2. För normaliserad andragradsekvation även −p/2. Beräkna y-värdet genom insättning i f. Vertex min- eller maximipunkt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>x</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mi>y</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mo>−</mo><mn>1</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>2</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>4</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mn>5</mn></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" style=\"font-size:13px\"><mo>−</mo><mn>5</mn></math>",
+        "<math><mrow><mo>−</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mfrac><mi>p</mi><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mrow><mo>(</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>9</mn><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>−</mo><mn>8</mn><mo>−</mo><mn>5</mn><mo>=</mo><mo>−</mo><mn>9</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-poly-degree",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Graden begränsar nollställena",
+      "keywords": [
+        "graden",
+        "begränsar",
+        "nollställena"
+      ],
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+      "location": "Graden begränsar antalet nollställen",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "body": "Icke-nollpolynom grad n har högst n olika reella nollställen. Udda grad har minst ett. Jämn grad kan sakna nollställe. Konstant skild från noll grad 0, saknar nollställe; nollpolynom saknar bestämt gradtal och alla x är nollställen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-poly-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: polynomfunktioner",
+      "keywords": [
+        "bokarbete",
+        "polynomfunktioner"
+      ],
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "body": "S.37–39. Nivå 1 1219–1228, nivå 2 1229–1238, nivå 3 1239–1242. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-rational-domain",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Rationellt uttryck och definitionsmängd",
+      "keywords": [
+        "rationellt",
+        "uttryck",
+        "och",
+        "definitionsmängd"
+      ],
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+      "location": "En kvot av två polynom",
+      "url": "mato1c/kapitel-1/rationella-uttryck/",
+      "body": "p(x)/q(x), p,q polynom. Tillåtna x uppfyller q(x)≠0. Nollställe kräver p(x)=0 och q(x)≠0. Nämnare noll är odefinierat, inte värdet noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mn>4</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>2</mn></mrow></mfrac></math>",
+        "<math><mrow><mo>=</mo></mrow></math>",
+        "<math><mfrac><mrow><mn>0</mn></mrow><mrow><mn>6</mn></mrow></mfrac></math>",
+        "<math><mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>",
+        "<math><mrow><mo>−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>f</mi><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-excluded",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bestäm uteslutna x med nollprodukt och pq",
+      "keywords": [
+        "bestäm",
+        "uteslutna",
+        "med",
+        "nollprodukt",
+        "och"
+      ],
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+      "location": "Sätt nämnaren lika med noll",
+      "url": "mato1c/kapitel-1/rationella-uttryck/",
+      "body": "Lös q(x)=0. Bryt ut gemensam faktor, använd nollproduktmetod; för återstående andragrad använd pq-formeln. Exempel 3x²+12x=0 ⇒3x(x+4)=0 ⇒x=0 eller −4, båda utesluts.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>8</mn></mrow><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>12</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>12</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mn>3</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-construct",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bygg rationellt uttryck från villkor",
+      "keywords": [
+        "bygg",
+        "rationellt",
+        "uttryck",
+        "från",
+        "villkor"
+      ],
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+      "location": "Bygg ett uttryck med två villkor",
+      "url": "mato1c/kapitel-1/rationella-uttryck/",
+      "body": "Nollställe x=a kan skapas med faktor x−a i täljaren, uteslutet x=b med faktor x−b i nämnaren. Kontrollera att täljaren noll och nämnaren skild från noll vid nollstället. Skriv parenteser kring flertemstäljare/nämnare digitalt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>",
+        "<math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math>",
+        "<math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: rationella uttryck",
+      "keywords": [
+        "bokarbete",
+        "rationella",
+        "uttryck"
+      ],
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/rationella-uttryck/",
+      "body": "S.42–43. Nivå 1 1304–1308, nivå 2 1309–1314, nivå 3 1315. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-cancel",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Förkorta gemensamma faktorer, inte termer",
+      "keywords": [
+        "förkorta",
+        "gemensamma",
+        "faktorer",
+        "inte",
+        "termer"
+      ],
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+      "location": "Förkorta med en gemensam faktor",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "body": "Skriv ursprungliga definitionsvillkor först. Faktorisera täljare/nämnare, dividera med gemensam faktor skild från noll. (6x+18)/(12x)=6(x+3)/(6·2x)=(x+3)/(2x), x≠0. Förkorta inte x i summan x+3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>18</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mn>12</mn><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mfrac><mrow><mn>6</mn><mi>x</mi><mo>+</mo><mn>18</mn></mrow><mrow><mn>12</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mn>6</mn><mo>·</mo><mn>2</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>+</mo><mn>3</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-cancel-roots",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Förkorta efter faktorisering med rötter",
+      "keywords": [
+        "förkorta",
+        "efter",
+        "faktorisering",
+        "med",
+        "rötter"
+      ],
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+      "location": "Faktorisera med hjälp av rötterna",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "body": "Bestäm villkor innan faktorisering med pq. (x²−7x+10)/(x−5) ⇒rötter 2,5 ⇒(x−2)(x−5)/(x−5)=x−2 för x≠5. Ursprungsvillkor kvar trots att nämnaren försvinner.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mi>p</mi><mi>q</mi></math>",
+        "<math><msub><mi>x</mi><mn>1</mn></msub></math>",
+        "<math><msub><mi>x</mi><mn>2</mn></msub></math>",
+        "<math><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>5</mn></math>",
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn><mo>=</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>10</mn></mrow></msqrt></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><msqrt><mrow><mfrac><mrow><mn>9</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>±</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>",
+        "<math><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mi>x</mi><mo>−</mo><mn>2</mn></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>5</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>5</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-cancel-negative",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Konjugatregel och minustecken vid förkortning",
+      "keywords": [
+        "konjugatregel",
+        "och",
+        "minustecken",
+        "vid",
+        "förkortning"
+      ],
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+      "location": "Bryt ut minustecknet",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "body": "a²−b²=(a+b)(a−b); a−b=−(b−a). Exempel (10−2x)/(x(x−5))=−2(x−5)/(x(x−5))=−2/x med x≠0,5. Vänd differens genom att bryta ut −1.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow></math>",
+        "<math><mo>−</mo><mn>1</mn></math>",
+        "<math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>5</mn></math>",
+        "<math><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>2</mn><mrow><mo>(</mo><mn>5</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>5</mn></math>",
+        "<math><mn>5</mn><mo>−</mo><mi>x</mi><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></math>",
+        "<math><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mo>=</mo><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn><mo>−</mo><mi>x</mi></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-extend",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Förläng täljare och nämnare",
+      "keywords": [
+        "förläng",
+        "täljare",
+        "och",
+        "nämnare"
+      ],
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+      "location": "Förläng täljare och nämnare",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "body": "Multiplicera båda med samma faktor skild från noll. Villkoren omfattar ursprungsnämnaren och förlängningsfaktorn; 5/(x−4)=5x/[x(x−4)] endast för x≠4 och x≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>5</mn></mrow><mrow><mn>3</mn><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>15</mn></mrow><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>4</mn></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mfrac><mrow><mn>5</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi><mo>·</mo><mn>5</mn></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>4</mn></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-cancel-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: förkorta rationella uttryck",
+      "keywords": [
+        "bokarbete",
+        "förkorta",
+        "rationella",
+        "uttryck"
+      ],
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "body": "S.46–47. Nivå 1 1320–1328, nivå 2 1329–1337, nivå 3 1338–1343. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-mgn",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Minsta gemensamma nämnare",
+      "keywords": [
+        "minsta",
+        "gemensamma",
+        "nämnare"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+      "location": "Hitta en minsta gemensam nämnare",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "body": "Faktorisera nämnarna; ta varje faktor i högsta nödvändiga potens, så varje nämnare delar MGN. För 6x, x², x+4: MGN=6x²(x+4), x≠0,−4. Förläng de bråk som behöver gemensam nämnare.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mn>6</mn><mo>·</mo><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>·</mo><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>+</mo><mn>4</mn></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>+</mo><mn>4</mn></math>",
+        "<math><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></math>",
+        "<math><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></math>",
+        "<math><mn>6</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></math>",
+        "<math><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>≠</mo><mo>−</mo><mn>4</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-subtract",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Subtrahera hela täljaren",
+      "keywords": [
+        "subtrahera",
+        "hela",
+        "täljaren"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+      "location": "Behåll parentesen vid subtraktion",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "body": "Gemensam nämnare, behåll parentes runt hela täljaren som subtraheras. 2−(7−x)/x = [2x−(7−x)]/x=(3x−7)/x, x≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>y</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>y</mi></mrow></mfrac></math>",
+        "<math><mn>2</mn><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mi>y</mi><mo>−</mo><mn>6</mn></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>y</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>3</mn><mi>y</mi></mrow></mfrac></math>",
+        "<math><mi>y</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mn>2</mn><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>7</mn><mo>−</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mrow><mo>(</mo><mn>7</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>7</mn><mo>+</mo><mi>x</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>7</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-equation",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Multiplicera alla termer i ekvationen med MGN",
+      "keywords": [
+        "multiplicera",
+        "alla",
+        "termer",
+        "ekvationen",
+        "med",
+        "mgn"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+      "location": "Multiplicera varje term med MGN",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "body": "Villkor först; MGN skild från noll på definitionsmängden. Multiplicera varje term i båda led med MGN, förenkla och lös. x/3+2/x=1/x, x≠0. Multiplicera med 3x: x²+6=3 ⇒x²=−3, inga reella lösningar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>x</mi></math>",
+        "<math><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mn>3</mn><mi>x</mi></math>",
+        "<math><mfrac><mrow><mn>3</mn><mi>x</mi><mo>·</mo><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>·</mo><mn>2</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>·</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>",
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mo>=</mo><mn>3</mn></math>",
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>3</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-reject-root",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Uteslut otillåtna rötter efter MGN",
+      "keywords": [
+        "uteslut",
+        "otillåtna",
+        "rötter",
+        "efter",
+        "mgn"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+      "location": "En rot kan vara utesluten",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "body": "Skriv ursprungsvillkor, multiplicera med MGN, lös nya ekvationen och sortera bort kandidater som bryter mot villkoren. Källans exempel ger x²+3x=x(x+3)=0, men x=0 är utesluten så bara −3 återstår.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mo>−</mo><mi>x</mi></mrow><mrow><mn>4</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mn>4</mn><mi>x</mi></math>",
+        "<math><mfrac><mrow><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mo>·</mo><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>x</mi><mrow><mo>(</mo><mn>6</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mn>4</mn><mi>x</mi></mrow></mfrac></math>",
+        "<math><mn>2</mn><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>6</mn><mo>−</mo><mi>x</mi></math>",
+        "<math><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>6</mn><mo>−</mo><mi>x</mi></math>",
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math>",
+        "<math><mo>−</mo><mn>3</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-mgn-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: ekvationer och rationella uttryck",
+      "keywords": [
+        "bokarbete",
+        "ekvationer",
+        "och",
+        "rationella",
+        "uttryck"
+      ],
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "body": "S.50–51. Nivå 1 1348–1354, nivå 2 1355–1362, nivå 3 1363–1365. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-rational-multiply",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Multiplicera rationella uttryck",
+      "keywords": [
+        "multiplicera",
+        "rationella",
+        "uttryck"
+      ],
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+      "location": "Skriv produkten på ett bråkstreck",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "body": "a/b·c/d=ac/(bd), b,d≠0. Skriv som produkt, faktorisera och förkorta. Bevara ursprungsvillkor. Multiplicera hela täljaren inom parentes om den innehåller flera termer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi><mo>·</mo><mi>c</mi></mrow><mrow><mi>b</mi><mo>·</mo><mi>d</mi></mrow></mfrac></math>",
+        "<math><mi>b</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>d</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>12</mn></mrow></mfrac></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mfrac><mrow><mn>3</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>·</mo><mn>12</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>·</mo><mi>x</mi></mrow><mrow><mn>3</mn><mi>x</mi><mo>·</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>",
+        "<math><mn>3</mn><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-divide",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Dividera genom att multiplicera med inversen",
+      "keywords": [
+        "dividera",
+        "genom",
+        "att",
+        "multiplicera",
+        "med",
+        "inversen"
+      ],
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+      "location": "Invertera bråket du dividerar med",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "body": "(a/b)/(c/d)=a/b·d/c=ad/(bc); b,d,c≠0. Första bråket står kvar, andra inverteras. Divisorn får inte vara noll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mfrac><mrow><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow><mrow><mfrac><mrow><mi>c</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi><mo>·</mo><mi>d</mi></mrow><mrow><mi>b</mi><mo>·</mo><mi>c</mi></mrow></mfrac></math>",
+        "<math><mi>b</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>d</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>c</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math displaystyle=\"true\"><mfrac><mrow><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>10</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mfrac><mrow><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mrow><mfrac><mrow><mn>10</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>10</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>45</mn></mrow><mrow><mn>60</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-rational-divide-factors",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Faktorisera före förkortning vid division",
+      "keywords": [
+        "faktorisera",
+        "före",
+        "förkortning",
+        "vid",
+        "division"
+      ],
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+      "location": "Faktorisera före förkortningen",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "body": "Skriv villkor från båda nämnare och divisorns täljare, invertera divisorn, faktorisera och förkorta. Exempel [(a²−9)/(4a³)]/[(a+3)/(8a²)]=(a²−9)/(4a³)·8a²/(a+3)=2(a−3)/a, a≠0,−3.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mfrac><mrow><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>3</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math>",
+        "<math><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></math>",
+        "<math><mi>a</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>a</mi><mo>+</mo><mn>3</mn><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>a</mi><mo>≠</mo><mo>−</mo><mn>3</mn></math>",
+        "<math displaystyle=\"true\"><mfrac><mrow><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>3</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>3</mn></msup></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mi>a</mi><mo>+</mo><mn>3</mn></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mo>·</mo><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>3</mn></msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>·</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>·</mo><mi>a</mi></mrow></mfrac></math>",
+        "<math><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow><mrow><mi>a</mi></mrow></mfrac></math>",
+        "<math><mi>a</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>a</mi><mo>≠</mo><mo>−</mo><mn>3</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-inverse-power",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Negativ exponent −1 och invers",
+      "keywords": [
+        "negativ",
+        "exponent",
+        "och",
+        "invers"
+      ],
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+      "location": "Exponent minus ett ger inversen",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "body": "u⁻¹=1/u för u≠0. För bråk krävs ursprunglig nämnare och täljare skilda från noll. (3x/(2y))⁻¹=2y/(3x), x,y≠0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>u</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><msup><mi>u</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>",
+        "<math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>u</mi></mrow></mfrac></math>",
+        "<math><msup><mrow><mo>(</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>y</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>",
+        "<math><mi>y</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mi>x</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><msup><mrow><mo>(</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>y</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>y</mi></mrow></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>y</mi></mrow><mrow><mn>3</mn><mi>x</mi></mrow></mfrac></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-multiply-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: multiplicera och dividera",
+      "keywords": [
+        "bokarbete",
+        "multiplicera",
+        "och",
+        "dividera"
+      ],
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "body": "S.53–54. Nivå 1 1368–1374, nivå 2 1375–1383, nivå 3 1384–1389. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-secant",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tangent, sekant och medellutning",
+      "keywords": [
+        "tangent",
+        "sekant",
+        "och",
+        "medellutning"
+      ],
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+      "location": "Sekantens lutning är medellutningen",
+      "url": "mato1c/kapitel-1/tangent-och-sekant/",
+      "body": "Sekant genom två olika punkter; tangent beskriver lutningen i en punkt. k=Δy/Δx=(y₂−y₁)/(x₂−x₁)=[f(b)−f(a)]/(b−a). Samma punktordning. f(x)=8−x², a=1,b=3 ⇒(−1−7)/(3−1)=−4.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>y</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mi>k</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></math>",
+        "<math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>1</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>3</mn></math>",
+        "<math><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>7</mn></math>",
+        "<math><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>−</mo><mn>9</mn><mo>=</mo><mo>−</mo><mn>1</mn></math>",
+        "<math><mi>k</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn><mo>−</mo><mn>7</mn></mrow><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>8</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-tangent-equation",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tangentens ekvation via parallell linje",
+      "keywords": [
+        "tangentens",
+        "ekvation",
+        "via",
+        "parallell",
+        "linje"
+      ],
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+      "location": "Bestäm tangentens ekvation",
+      "url": "mato1c/kapitel-1/tangent-och-sekant/",
+      "body": "Parallella icke-lodräta linjer har samma k. Använd y=kx+m; sätt in tangentpunkten och lös m. Punkt (2,3), parallell y=−2x+5 ⇒3=−2·2+m ⇒m=7 ⇒y=−2x+7.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>m</mi></math>",
+        "<math><mi>m</mi></math>",
+        "<math><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>)</mo></math>",
+        "<math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></math>",
+        "<math><mi>k</mi><mo>=</mo><mo>−</mo><mn>2</mn></math>",
+        "<math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>m</mi></math>",
+        "<math><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>+</mo><mi>m</mi></math>",
+        "<math><mn>3</mn><mo>=</mo><mo>−</mo><mn>4</mn><mo>+</mo><mi>m</mi></math>",
+        "<math><mi>m</mi><mo>=</mo><mn>7</mn></math>",
+        "<math><mi>y</mi><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>7</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-difference-h",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Differenskvot med h",
+      "keywords": [
+        "differenskvot",
+        "med"
+      ],
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+      "location": "Skriv ändringen i",
+      "url": "mato1c/kapitel-1/tangent-och-sekant/",
+      "body": "Sekantens punkter x och x+h. k=[f(x+h)−f(x)]/h, h≠0. När h närmar sig 0 från båda håll kan sekantlutningen närma sig tangentlutningen. Vid h=0 är differenskvoten odefinierad.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mrow><mi>h</mi></mrow></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mi>x</mi></math>",
+        "<math><mi>x</mi><mo>+</mo><mi>h</mi></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mi>h</mi></math>",
+        "<math><mfrac><mrow><mi>Δ</mi><mi>y</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></math>",
+        "<math><mi>h</mi><mo>≠</mo><mn>0</mn></math>",
+        "<math><mrow><mi>x</mi></mrow></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>2</mn></math>",
+        "<math><mi>h</mi><mo>=</mo><mn>0,5</mn></math>",
+        "<math><mi>h</mi></math>",
+        "<math><mi>x</mi><mo>+</mo><mi>h</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>0,5</mn><mo>=</mo><mn>2,5</mn></math>",
+        "<math><mi>x</mi><mo>=</mo><mn>2</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-secant-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: tangent och sekant",
+      "keywords": [
+        "bokarbete",
+        "tangent",
+        "och",
+        "sekant"
+      ],
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/tangent-och-sekant/",
+      "body": "S.56–57. Nivå 1 1404–1410, nivå 2 1411–1414, nivå 3 1415–1418. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-limit-def",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Tvåsidigt gränsvärde",
+      "keywords": [
+        "tvåsidigt",
+        "gränsvärde"
+      ],
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+      "location": "Vad närmar sig värdena?",
+      "url": "mato1c/kapitel-1/gransvarde/",
+      "body": "lim x→a f(x)=b om funktionsvärden närmar sig samma b från vänster och höger. Själva funktionsvärdet i a kan saknas. Läs av från båda håll; kontrollera algebra.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>b</mi></math>",
+        "<math displaystyle=\"true\"><mi>x</mi></math>",
+        "<math displaystyle=\"true\"><mi>a</mi></math>",
+        "<math displaystyle=\"true\"><mi>b</mi></math>",
+        "<math displaystyle=\"true\"><mi>x</mi></math>",
+        "<math displaystyle=\"true\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+        "<math><mrow><mo>≈</mo></mrow></math>",
+        "<math displaystyle=\"true\"><mn>1,9</mn></math>",
+        "<math displaystyle=\"true\"><mn>0,25641</mn></math>",
+        "<math displaystyle=\"true\"><mn>1,99</mn></math>",
+        "<math displaystyle=\"true\"><mn>0,25063</mn></math>",
+        "<math displaystyle=\"true\"><mn>2,01</mn></math>",
+        "<math displaystyle=\"true\"><mn>0,24938</mn></math>",
+        "<math displaystyle=\"true\"><mn>2,1</mn></math>",
+        "<math displaystyle=\"true\"><mn>0,24390</mn></math>",
+        "<math displaystyle=\"true\"><mn>0,25</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-limit-cancel",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Gränsvärde: förkorta före insättning",
+      "keywords": [
+        "gränsvärde",
+        "förkorta",
+        "före",
+        "insättning"
+      ],
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+      "location": "Förkorta före insättning",
+      "url": "mato1c/kapitel-1/gransvarde/",
+      "body": "lim x→2 (x−2)/(x²−4)=lim x→2 (x−2)/[(x−2)(x+2)]=lim x→2 1/(x+2)=1/4. Förkortning gäller nära punkten x≠2, inte i själva punkten. Ursprungskvoten är fortfarande odefinierad där.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mi>x</mi><mo>=</mo><mn>2</mn></math>",
+        "<math displaystyle=\"true\"><mi>x</mi><mo>≠</mo><mn>2</mn></math>",
+        "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-limit-infinity",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Gränsvärde vid oändligheten",
+      "keywords": [
+        "gränsvärde",
+        "vid",
+        "oändligheten"
+      ],
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+      "location": "Samma kvot långt åt höger",
+      "url": "mato1c/kapitel-1/gransvarde/",
+      "body": "Dividera varje term i täljare och nämnare med högsta potens av variabeln i kvoten. (x−2)/(x²−4)=[1/x−2/x²]/[1−4/x²]→(0−0)/(1−0)=0 då x→∞. För 1/x vid x→±∞ blir gränsvärdet 0; nära 0 olika ensidiga oändliga gränser.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math displaystyle=\"true\"><mi>x</mi><mo>→</mo><mo>∞</mo></math>",
+        "<math displaystyle=\"true\"><mi>x</mi></math>",
+        "<math displaystyle=\"true\"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mfrac><mrow><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></mfrac></math>",
+        "<math displaystyle=\"true\"><mo>=</mo><mfrac><mrow><mn>0</mn><mo>−</mo><mn>0</mn></mrow><mrow><mn>1</mn><mo>−</mo><mn>0</mn></mrow></mfrac><mo>=</mo><mn>0</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-limit-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: gränsvärde",
+      "keywords": [
+        "bokarbete",
+        "gränsvärde"
+      ],
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/gransvarde/",
+      "body": "S.60–61. Nivå 1 1421–1425, nivå 2 1426–1431, nivå 3 1432. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "ma3c-algebra-continuous",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Kontinuitet och definitionsmängd",
+      "keywords": [
+        "kontinuitet",
+        "och",
+        "definitionsmängd"
+      ],
+      "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+      "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
+      "location": "Gränsvärdet ska vara funktionsvärdet",
+      "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
+      "body": "a måste ingå i definitionsmängden och lim x→a f(x)=f(a). Inuti intervall undersök båda sidor, i ändpunkt från tillåten sida. Om båda sidor närmar sig 4 men f(a)=6 är funktionen diskontinuerlig där. Polynom kontinuerliga; 1/x kontinuerlig på sin definitionsmängd, inte definierad i 0.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>a</mi></math>",
+        "<math><mi>a</mi></math>",
+        "<math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mrow><mi>a</mi></mrow></math>",
+        "<math><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>6</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-continuous-piece",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Kontinuitet i en skarv",
+      "keywords": [
+        "kontinuitet",
+        "skarv"
+      ],
+      "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+      "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
+      "location": "Vilken regel gäller vid skarven?",
+      "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
+      "body": "Beräkna vänstergräns med vänster regel, högergräns med höger regel och f(a) med regel vars intervall innehåller a. Exempel f(x)=2x+1 om x<2, x+3 om x≥2. Vänstergräns 5, högergräns 5, f(2)=5 ⇒ kontinuerlig.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>{</mo><mtable columnalign=\"left\"><mtr><mtd><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mtd><mtd><mi>x</mi><mo>&lt;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mi>x</mi><mo>+</mo><mn>3</mn></mtd><mtd><mi>x</mi><mo>≥</mo><mn>2</mn></mtd></mtr></mtable></math>",
+        "<math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></math>",
+        "<math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>",
+        "<math><mi>f</mi><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>"
+      ]
+    },
+    {
+      "id": "ma3c-algebra-continuous-book",
+      "kind": "knowledge",
+      "course": "Ma3c",
+      "title": "Bokarbete: kontinuerliga funktioner",
+      "keywords": [
+        "bokarbete",
+        "kontinuerliga",
+        "funktioner"
+      ],
+      "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+      "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
+      "location": "Bokarbete",
+      "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
+      "body": "S.64. Nivå 1 1434–1438, nivå 2 1439–1441, nivå 3 1442–1443. Alla uppgifter och deluppgifter på minst två hela nivåer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -15066,6 +16792,557 @@
         ],
         "excluded": [
           "Socrative, individuella slutkontroller, numrerade uppgiftsfacit; modeller länkas"
+        ]
+      }
+    ]
+  },
+  "ma3cChapter1Backfill": {
+    "scope": "Samtliga 14 registrerade lektionsadresser. Valda metodavsnitt med exakta MathML-utdrag där sådana finns. Inte ny fullständig originalgranskning. Bokarbete enligt respektive källa.",
+    "lessons": [
+      {
+        "path": "mato1c/kapitel-1/introduktion/index.html",
+        "blob": "18909edc8239e098ee49828e54b0a224beea1a27",
+        "locations": [
+          {
+            "title": "Vad är ett polynom?",
+            "cardIds": [
+              "ma3c-algebra-polynomial-definition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Repetition av algebra och aritmetik",
+            "cardIds": [
+              "ma3c-algebra-algebra-rules"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete – repetition",
+            "cardIds": [
+              "ma3c-algebra-intro-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+        "blob": "1f29021a91cf2b1b90156455f26ee79d91d7aee5",
+        "locations": [
+          {
+            "title": "Faktorisera med pq-formeln",
+            "cardIds": [
+              "ma3c-algebra-factor-pq"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Se en faktor direkt",
+            "cardIds": [
+              "ma3c-algebra-factor-rules"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Behåll faktorn framför parenteserna",
+            "cardIds": [
+              "ma3c-algebra-factor-coefficient"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete – faktorisera polynom",
+            "cardIds": [
+              "ma3c-algebra-factor-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/ekvationer/index.html",
+        "blob": "a32c053a4a893e6b4801842b7324ad218450e25a",
+        "locations": [
+          {
+            "title": "Kvadratrotsmetoden",
+            "cardIds": [
+              "ma3c-algebra-square-root"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Gör koefficienten framför",
+            "cardIds": [
+              "ma3c-algebra-equation-pq"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Byt variabel och kontrollera",
+            "cardIds": [
+              "ma3c-algebra-substitution-root"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Substitution i en fjärdegradsekvation",
+            "cardIds": [
+              "ma3c-algebra-substitution-fourth"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-equation-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+        "blob": "f22c771b5c2bf8235c462a6cabc3893b8b941b97",
+        "locations": [
+          {
+            "title": "Behåll minustecknet i faktorformen",
+            "cardIds": [
+              "ma3c-algebra-factor-negative"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bryt ut en hel parentes",
+            "cardIds": [
+              "ma3c-algebra-factor-parenthesis"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Faktorisera grupper av termer",
+            "cardIds": [
+              "ma3c-algebra-factor-groups"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-factor2-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+        "blob": "0590f67137a6f7cad0f8a5b069e67da705715cc7",
+        "locations": [
+          {
+            "title": "Avståndet från noll",
+            "cardIds": [
+              "ma3c-algebra-absolute-definition"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Dela upp i två teckenfall",
+            "cardIds": [
+              "ma3c-algebra-absolute-cases"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lös en ekvation på tallinjen och algebraiskt",
+            "cardIds": [
+              "ma3c-algebra-absolute-equation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilka punkter ligger tillräckligt nära?",
+            "cardIds": [
+              "ma3c-algebra-absolute-inequality"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-absolute-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/funktioner/index.html",
+        "blob": "743bf40fa1276414bb96b7e26d5375ce30079a69",
+        "locations": [
+          {
+            "title": "Ett tillåtet",
+            "cardIds": [
+              "ma3c-algebra-function-def"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sätt in hela uttrycket",
+            "cardIds": [
+              "ma3c-algebra-function-argument"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Definitionsmängd och värdemängd för en rot",
+            "cardIds": [
+              "ma3c-algebra-function-root"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-function-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+        "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+        "locations": [
+          {
+            "title": "Från funktion till nollställen",
+            "cardIds": [
+              "ma3c-algebra-poly-zero"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bygg en tredjegradsfunktion från grafen",
+            "cardIds": [
+              "ma3c-algebra-poly-construct"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Parabelns symmetrilinje och vertex",
+            "cardIds": [
+              "ma3c-algebra-poly-vertex"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Graden begränsar antalet nollställen",
+            "cardIds": [
+              "ma3c-algebra-poly-degree"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-poly-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+        "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+        "locations": [
+          {
+            "title": "En kvot av två polynom",
+            "cardIds": [
+              "ma3c-algebra-rational-domain"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sätt nämnaren lika med noll",
+            "cardIds": [
+              "ma3c-algebra-rational-excluded"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bygg ett uttryck med två villkor",
+            "cardIds": [
+              "ma3c-algebra-rational-construct"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-rational-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+        "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+        "locations": [
+          {
+            "title": "Förkorta med en gemensam faktor",
+            "cardIds": [
+              "ma3c-algebra-cancel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Faktorisera med hjälp av rötterna",
+            "cardIds": [
+              "ma3c-algebra-cancel-roots"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bryt ut minustecknet",
+            "cardIds": [
+              "ma3c-algebra-cancel-negative"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förläng täljare och nämnare",
+            "cardIds": [
+              "ma3c-algebra-extend"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-cancel-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+        "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+        "locations": [
+          {
+            "title": "Hitta en minsta gemensam nämnare",
+            "cardIds": [
+              "ma3c-algebra-mgn"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Behåll parentesen vid subtraktion",
+            "cardIds": [
+              "ma3c-algebra-subtract"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Multiplicera varje term med MGN",
+            "cardIds": [
+              "ma3c-algebra-rational-equation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "En rot kan vara utesluten",
+            "cardIds": [
+              "ma3c-algebra-reject-root"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-mgn-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+        "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+        "locations": [
+          {
+            "title": "Skriv produkten på ett bråkstreck",
+            "cardIds": [
+              "ma3c-algebra-rational-multiply"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Invertera bråket du dividerar med",
+            "cardIds": [
+              "ma3c-algebra-rational-divide"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Faktorisera före förkortningen",
+            "cardIds": [
+              "ma3c-algebra-rational-divide-factors"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Exponent minus ett ger inversen",
+            "cardIds": [
+              "ma3c-algebra-inverse-power"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-multiply-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+        "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+        "locations": [
+          {
+            "title": "Sekantens lutning är medellutningen",
+            "cardIds": [
+              "ma3c-algebra-secant"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm tangentens ekvation",
+            "cardIds": [
+              "ma3c-algebra-tangent-equation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Skriv ändringen i",
+            "cardIds": [
+              "ma3c-algebra-difference-h"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-secant-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/gransvarde/index.html",
+        "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+        "locations": [
+          {
+            "title": "Vad närmar sig värdena?",
+            "cardIds": [
+              "ma3c-algebra-limit-def"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förkorta före insättning",
+            "cardIds": [
+              "ma3c-algebra-limit-cancel"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma kvot långt åt höger",
+            "cardIds": [
+              "ma3c-algebra-limit-infinity"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-limit-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
+        ]
+      },
+      {
+        "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+        "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
+        "locations": [
+          {
+            "title": "Gränsvärdet ska vara funktionsvärdet",
+            "cardIds": [
+              "ma3c-algebra-continuous"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilken regel gäller vid skarven?",
+            "cardIds": [
+              "ma3c-algebra-continuous-piece"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bokarbete",
+            "cardIds": [
+              "ma3c-algebra-continuous-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "excluded": [
+          "diagnoser, utcheckningar, bedömningsfacit; modeller länkas"
         ]
       }
     ]
