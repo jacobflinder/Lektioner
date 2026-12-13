@@ -544,3 +544,42 @@ assert.equal(meanMa4.workedMath.length,1);
 assert.ok(!meanMa4.body.includes("−5/2")&&!meanMa4.body.includes("−1/2"));
 assert.ok(!findCard("ma4-integral-arean-mellan-tva-kurvor-par").workedMath);
 console.log("PASS Ma4 chapters 2 and 3: source-bound proofs, computations and exercise safeguards");
+
+
+// Fy1 chapter 2 deepening: source-bound teaching, diagnostic prompts and assessment boundaries.
+for(const [id,needle] of [
+ ["fy1-si-base","0,00502 har tre"],
+ ["fy1-si-prefix","i m/s för meter"],
+ ["fy1-si-light","(m/s)·s=m"],
+ ["fy1-si-models","både storlek och fart"],
+ ["fy1-si-dimensions","10 cm·10 cm·10 cm=1 000 cm³"],
+ ["fy1-density-definition","m/ρ=(ρ·V)/ρ=V"],
+ ["fy1-density-convert","0,3·10³=3·10²"],
+ ["fy1-density-slope","taxi med startavgift"],
+ ["fy1-precision-interval","finare skalsteg garanterar inte bättre noggrannhet"],
+ ["fy1-precision-football","(0,0819859+0,0740877)/2"],
+ ["fy1-precision-midpoint","återbilda båda gränserna"],
+ ["fy1-measurement-tools","händelser som avgränsar tiden"],
+ ["fy1-solve-method","(m/s)/s=m/(s·s)=m/s²"],
+ ["fy1-measurement-book","inte gissas"]
+]){
+ const c=k.cards.find(c=>c.id===id);
+ assert.ok(c?.body.includes(needle),id+" "+needle);
+ assert.deepEqual(grounding([c],k,[]),[]);
+}
+assert.equal(k.fy1Chapter2Backfill.lessons.length,4);
+const chapter2Cards=k.cards.filter(c=>c.course==="Fy1"&&c.path?.includes("kapitel-2/"));
+assert.equal(chapter2Cards.length,17);
+assert.ok(!k.cards.find(c=>c.id==="fy1-precision-midpoint").body.includes("13,9"));
+assert.ok(!k.cards.find(c=>c.id==="fy1-precision-interval").body.includes("174 638"));
+assert.ok(!k.cards.find(c=>c.id==="fy1-si-base").body.includes("5,20 mg"));
+near(300*1e6*0.10*1e-3,30000);
+near(90/3.6,25);
+near(27/10,2.7);
+const footballVol=O=>4*Math.PI*(O/(2*Math.PI))**3/3;
+const footballMax=445/footballVol(68.5),footballMin=420/footballVol(69.5);
+assert.ok(Math.abs(footballMax-0.0819859)<1e-7);
+assert.ok(Math.abs(footballMin-0.0740877)<1e-7);
+assert.equal(((footballMax+footballMin)/2).toFixed(3),"0.078");
+assert.equal(((footballMax-footballMin)/2).toFixed(3),"0.004");
+console.log("PASS Fy1 chapter 2 teaching chains, numerical checks and withheld assessment answers");
