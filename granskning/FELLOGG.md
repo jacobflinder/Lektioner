@@ -182,6 +182,27 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Åtgärd: fördjupa Jaflas befintliga kunskapskort. Inga ändringar av ordinarie lektioner. Individuella kontroller, egna försök och facit till dessa ska inte importeras.
 - Rättelse: tre befintliga Jafla-kort och källkarta kompletterade i `0f340851753bc1897c64638ddc244302fdfc253c`; regressionstest i `83f4d49c8c68e498bb9b31af049c4d18ab0eb64f`. Inga ordinarie lektioner ändrade. Webbkällans uttryck och räkneled kontrollerade; full originalgranskning, visuell kontroll och lärarattest återstår.
 
+### JAFLA-MA4-004-009 – Multiplikation och division: konjugatbevis och kontroll
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/multiplikation-division-komplexa/index.html` (blob `99c08866d69630de05dff0af728d35e5a3071057`), bild 1–3, 6; `math-solutions.js` (blob `b78ba086ee999e0f61b4e41a00358d22225eba72`), d-extraans.
+- Belägg: Jaflas kort 2–3 saknar fyra delprodukter, fulla teckenled och multiplikationskontroll. Kort 6 saknar härledningen av 1/i och mellanled.
+- Åtgärd: komplettera befintliga kort och versionsbind den kompletterande lösningsfilen. Inga självständiga försök eller slutkontroller importeras.
+
+### JAFLA-MA4-004-010 – Polär form: koordinatbyte och kvadrantkontroll
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/polar-form/index.html` (blob `f167159fc12562a375eafdaa10710e8a7e703153`), bild 2–5.
+- Belägg: Jaflas kort 3–4 sammanfattar resultaten men tappar den fulla kedjan för koordinatbyte, heltalsvalet i argumentet och återomvandlingen. Kort 2 saknar r=0 för nolltalet.
+- Åtgärd: återge fulla genomgångsled, figurens teckenkontroll och metodens villkor; utelämna egna försök och individuell kontroll.
+
+### JAFLA-MA4-004-011 – Eulers formel: saknade exempel, villkor och serieresonemang
+- Upptäckt: 2026-12-13; källa: Jaflas kunskapsinhämtning.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfiler: `ma4/kapitel-4/eulers-formel/index.html` (blob `bc6f65c0885547734faca79765211d372435008f`), bild 4–10, 12–13; `math-polish.js` (blob `65c33eff74d952ec786707a2842290e1ed289ea1`).
+- Belägg: Kort 6 saknar radianvillkor och skillnad mellan illustration och bevis. Bild 8:s tangensmetod och återomvandling saknas; kort 13 saknar själva seriekedjan och dess förutsättningar. Frivilliga bild 5/7/12 innehåller innehåll som inte finns i biblioteket.
+- Åtgärd: komplettera kort med källans metoder, hela räkneleden och explicita fördjupningsgränser; håll individuell utcheckning utanför. Ingen ny metod eller ändring av elevlektionen.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
