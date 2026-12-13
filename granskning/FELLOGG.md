@@ -333,6 +333,28 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: fem kort fördjupade med divisionens nollfall, nollproduktens båda faktorer, fullständigt igenkänningsexempel för cosinus av dubbla vinkeln, pq-formelns mellanled samt kontroll mot sinus värdemängd. Bild 3 och 4 kartlagda. Självständigt försök och individuell kontroll ej importerade.
 - Rättelse: `98b33ec37e7551abbc691257b2bf7b3ed7c59ccb`; regression `a78e5dfdf26f25c4f2cb7ae31640ac1b0138e598`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-MA4-001-010 – Sinus- och cosinusfunktioner: cirkelkoppling, period och skissmetod
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html` (blob `53d658b231931ae43c639c5add9b91f862e56e51`), bild 1–9.
+- Belägg och åtgärd: fem kort fördjupade med koordinatkoppling, perioddefinition, hela periodberäkningar, amplitud och avläsning samt grafreglagens förutsägelsefrågor. Äldre skisskort innehöll facit och tre MathML-fragment från självständigt försök på bild 8; ersatt med generell fempunktsmetod utan uppgiftens värden. Bild 1–3 och 6 kartlagda.
+- Rättelse: `eb8675d33205dd5f68eb6e067e50cf2d32aa8e03`; regression `b81d6551714b05f5f08f4965be44e7e2964ce6ff`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-011 – Förskjutna kurvor: faktorutbrytning och mittlinje
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/forskjutna-kurvor/index.html` (blob `d4a35ff61d66e8d04c979b38f7f9442f0cb644ba`), bild 1–8, 10.
+- Belägg och åtgärd: fyra kort fördjupade med fulla avläsnings- och omskrivningsled, parametertecken, mittlinje, extremvärden, interaktiv parameterjämförelse och generell skissmetod. Bild 2, 3 och 5 kartlagda. Självständigt skissfacit, Socrative och individuell kontroll ej importerade.
+- Rättelse: `eb8675d33205dd5f68eb6e067e50cf2d32aa8e03`; regression `b81d6551714b05f5f08f4965be44e7e2964ce6ff`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+### JAFLA-MA4-001-012 – Tangensfunktioner: asymptoter, period och sammansatt argument
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `ma4/kapitel-1/tangensfunktioner/index.html` (blob `4ca1c0e1229dcdc917c81d7e46a31be8e6d23b83`), bild 1–6, 9.
+- Belägg och åtgärd: fem kort fördjupade med lutning och division med noll, asymptotens ensidiga beteende, halvvarvsperiod, skillnad mellan vertikal skalning och vinkelfaktor samt fullständig intervallmetod. Bild 1–2 kartlagda. Självständigt försök och Socrative ej importerade.
+- Rättelse: `eb8675d33205dd5f68eb6e067e50cf2d32aa8e03`; regression `b81d6551714b05f5f08f4965be44e7e2964ce6ff`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
