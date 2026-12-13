@@ -4953,6 +4953,863 @@
       "body": "Fortsätt där du slutade och gör klart alla uppgifter 559, 560, 562–566, 569, 571–573; 574–575, 577, 579–583, 585; 590–591, 593–594, 596 på s. 196–199. Börja med effekt och verkningsgrad och avsluta uppgifterna från förra passet. Gör klart resten hemma.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Tryck från vinkelrät kraft och area",
+      "keywords": [
+        "tryck",
+        "från",
+        "vinkelrät",
+        "kraft",
+        "och",
+        "area"
+      ],
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+      "location": "Fördela kraften över en större yta",
+      "url": "fy1/kapitel-6/tryck/",
+      "body": "p = F/A, där kraften är vinkelrät mot ytan. 1 Pa = 1 N/m². Vid samma kraft och dubbel area halveras trycket. Vikning av ett papper halverar arean med samma tyngd; delning och användning av en halva halverar både tyngd och area, så trycket är oförändrat.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-hydrostatic",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härledning av vätsketryck",
+      "keywords": [
+        "härledning",
+        "vätsketryck"
+      ],
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+      "location": "Härled trycket från en vätskepelare",
+      "url": "fy1/kapitel-6/tryck/",
+      "body": "Pelaren har höjd h, tvärsnittsarea A och densitet ρ. Vätsketrycket p_v = F/A = mg/A. m = ρV = ρAh. Sätt in p_v = ρAhg/A = ρgh. Totaltrycket i öppen vätska är p_tot = p₀ + ρgh; en mätare nollställd vid ytan visar bara tryckökningen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-hydraulics",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Hydraulik: tryckökning och kraft",
+      "keywords": [
+        "hydraulik",
+        "tryckökning",
+        "och",
+        "kraft"
+      ],
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+      "location": "Stor kraft med hydraulik",
+      "url": "fy1/kapitel-6/tryck/",
+      "body": "En tryckökning i instängd vätska fortplantas åt alla håll. Kolvar på samma höjd, friktion försumbar: F₁/A₁ = F₂/A₂; F₂ = F₁·A₂/A₁. Källans genomarbetade originalexempel: 80 N · 400/2 = 16 kN. Areorna anges i samma enhet. Den stora kolven går kortare väg.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-barometer",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Barometer: luftdensitet från tryckskillnad",
+      "keywords": [
+        "barometer",
+        "luftdensitet",
+        "från",
+        "tryckskillnad"
+      ],
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+      "location": "Mät tryckskillnaden mellan bord och golv",
+      "url": "fy1/kapitel-6/tryck/",
+      "body": "Mät tryck med phyphox och barometer vid olika höjder, samt höjdskillnad. Använd ρ = Δp/(gh) för liten höjdskillnad. Källans exempel: (100 970 − 100 951) Pa = 19 Pa; ρ = 19/(9,82·0,91) kg/m³ ≈ 2,1 kg/m³. Fler punkter ger graf mot djup räknat nedåt, lutningen ρg vid nästan konstant densitet. Mätvärdet är ett försök, inte tabellvärde.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: tryck",
+      "keywords": [
+        "bokarbete",
+        "tryck"
+      ],
+      "path": "fy1/kapitel-6/tryck/tryck.js",
+      "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+      "location": "Tryck",
+      "url": "fy1/kapitel-6/tryck/",
+      "body": "Läs s. 200–213. Gör alla 601–610 och 611–624 på s. 203 och 212–213. Börja med 601–610; markera 611 om den gjordes gemensamt. Gör klart resten hemma. Socrative finns i källan; inga frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-buoyancy-demo",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Arkimedes: jämför våg och kraftsensor",
+      "keywords": [
+        "arkimedes",
+        "jämför",
+        "våg",
+        "och",
+        "kraftsensor"
+      ],
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+      "location": "Jämför två mätare samtidigt",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "body": "Bägaren med vatten står på vågen. Kulan hänger i separat kraftsensor, utan kontakt med kärlet. Vid vila T + F_y = F_g. Vattnets uppåtriktade kraft på kulan motsvaras av lika stor nedåtriktad kraft på vattnet. Vågens belastning ökar lika mycket som sensorns utslag minskar i newton. Omvandla massvisning i gram till kraftändring.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-buoyancy-derivation",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härled lyftkraft från tryckskillnaden",
+      "keywords": [
+        "härled",
+        "lyftkraft",
+        "från",
+        "tryckskillnaden"
+      ],
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+      "location": "Trycket under föremålet är större",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "body": "För en rät kloss ligger undersidan djupare, horisontella krafter tar ut varandra. F_y = ΔpA = ρgΔhA = ρV_undanträngd g. Lyftkraften motsvarar tyngden av undanträngd vätska och gäller även andra former och i gas. Använd nedsänkt volym, inte automatiskt hela föremålets volym.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-buoyancy-equilibrium",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Flyta eller sjunka: kraftjämvikt",
+      "keywords": [
+        "flyta",
+        "eller",
+        "sjunka",
+        "kraftjämvikt"
+      ],
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+      "location": "Vilken volym tränger flotten undan?",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "body": "För ett föremål som flyter i vila gäller F_y = F_g = mg. Ur F_y = ρ_vätska V_undanträngd g löses V_undanträngd = F_y/(ρ_vätska g). Vid helt nedsänkt kloss används hela volymen. För kula bestäms volym med 4πr³/3, radie i m. Bokuppgift 626 återges inte med värden eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-buoyancy-hull",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Skrov och ballong: undanträngd volym",
+      "keywords": [
+        "skrov",
+        "och",
+        "ballong",
+        "undanträngd",
+        "volym"
+      ],
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+      "location": "När räcker lyftkraften?",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "body": "Ett ihåligt skrov kan tränga undan större vattenvolym än en kompakt metallbit med samma massa innan det blir helt nedsänkt. Ballongen stiger om undanträngda luftens tyngd överstiger ballongens sammanlagda tyngd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-buoyancy-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: Arkimedes princip",
+      "keywords": [
+        "bokarbete",
+        "arkimedes",
+        "princip"
+      ],
+      "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+      "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+      "location": "Arkimedes princip",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "body": "Läs s. 214–219. Gör alla 625–639 på s. 218–219. Börja 625–631, fortsätt 632–639 och markera 626 om den gjordes gemensamt. Gör klart resten hemma. Socrative i källan utan frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-model",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Ideala gaslagen: modell och enheter",
+      "keywords": [
+        "ideala",
+        "gaslagen",
+        "modell",
+        "och",
+        "enheter"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Läs gaslagens fyra storheter",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "Ideal gas: försumbar partikelvolym och inga växelverkningar utom vid stötar; bäst vid måttligt tryck långt från kondensering. pV = nRT, p absolut i Pa, V i m³, n i mol, T i K; R = 8,31451 J/(mol·K). Räknas partiklar i stället för mol: pV = NkT med Boltzmanns konstant k.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-boyle",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Boyles lag vid konstant temperatur och substansmängd",
+      "keywords": [
+        "boyles",
+        "lag",
+        "vid",
+        "konstant",
+        "temperatur",
+        "och",
+        "substansmängd"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Halvera volymen i sprutan",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "Vid tät spruta och långsam kompression vid samma temperatur är n och T konstanta. Då är pV konstant: p₁V₁ = p₂V₂. Mindre utrymme ger tätare stötar mot väggarna. Halv volym ger dubbelt absolut tryck. Läs av i källans tryck–volymgraf.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-kelvin",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kelvin och temperaturkvoter",
+      "keywords": [
+        "kelvin",
+        "och",
+        "temperaturkvoter"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Använd kelvin innan du räknar en kvot",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "T_K = 273,15 + T_C. En kelvin och en celsiusgrad är lika stora temperatursteg, men kvoter i gaslagen kräver absoluta temperaturer. 20 °C = 293,15 K och 40 °C = 313,15 K; kvoten ≈ 1,07, inte 2.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-pressure-volume",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Gaslagen under vatten: totaltryck, volym och lyftkraft",
+      "keywords": [
+        "gaslagen",
+        "under",
+        "vatten",
+        "totaltryck",
+        "volym",
+        "och",
+        "lyftkraft"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Luften i påsen på 10,3 meters djup",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "För en sluten mjuk påse i tryckjämvikt med vattnet: p₂ = p₀ + ρgh. Vid konstant temperatur p₁V₁ = p₂V₂, så V₂/V₁ = p₁/p₂. Minskad volym ger mindre undanträngd vattenvolym och lyftkraft. Vid beräkning ur pV=nRT lös ut p=nRT/V. Bokuppgifterna 640 och 644 återges inte med värden eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-constraints",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Gaslagen: vad hålls konstant?",
+      "keywords": [
+        "gaslagen",
+        "vad",
+        "hålls",
+        "konstant?"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Vad hålls konstant?",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "I stel tät behållare är n och V konstanta; vid uppvärmning ökar absolut tryck. Vid konstant tryck för samma gas ökar i stället volymen med absoluta temperaturen. Motivera genom pV = nRT.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-gas-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: ideala gaslagen",
+      "keywords": [
+        "bokarbete",
+        "ideala",
+        "gaslagen"
+      ],
+      "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+      "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+      "location": "Ideala gaslagen",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "body": "Läs s. 220–223, gör alla 640–648 på s. 223. Börja 640–643, fortsätt 644–648, markera 640 och 644 om gemensamt gjorda. Gör klart resten hemma. Socrative i källan utan frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure-lab",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Mät tryck mot djup och välj grafaxlar",
+      "keywords": [
+        "mät",
+        "tryck",
+        "mot",
+        "djup",
+        "och",
+        "välj",
+        "grafaxlar"
+      ],
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+      "blob": "3934721c757ff0ca8b2f95d0e9e9932a51be118b",
+      "location": "Mät trycket på fyra djup",
+      "url": "fy1/kapitel-6/extra-tryck-och-gaser/",
+      "body": "Givare avsedd för vätska, behållare och linjal. Nollställ vid ytan, håll stilla på olika djup, anteckna minst fyra värdepar. Djup i m på x-axeln, vätsketryck på y-axeln. Om givaren saknas används modellvärden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure-slope",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Densitet från tryckgrafens lutning",
+      "keywords": [
+        "densitet",
+        "från",
+        "tryckgrafens",
+        "lutning"
+      ],
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+      "blob": "3934721c757ff0ca8b2f95d0e9e9932a51be118b",
+      "location": "Från grafens lutning till densitet",
+      "url": "fy1/kapitel-6/extra-tryck-och-gaser/",
+      "body": "p_v = ρgh. Δp/Δh = ρg, så ρ = (Δp/Δh)/g. Omvandla kPa/m till Pa/m före beräkningen. Totaltryck ger ett skärningsvärde vid ytan; lutningen påverkas inte av det. För liten höjdskillnad kan luftdensitet behandlas som nästan konstant.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure-gas-link",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Välj totalt tryck i gaslagen",
+      "keywords": [
+        "välj",
+        "totalt",
+        "tryck",
+        "gaslagen"
+      ],
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+      "blob": "3934721c757ff0ca8b2f95d0e9e9932a51be118b",
+      "location": "Vilket tryck hör hemma i gaslagen?",
+      "url": "fy1/kapitel-6/extra-tryck-och-gaser/",
+      "body": "När en mjuk sluten luftpåse sänks används det absoluta trycket, inte enbart vätsketrycket. Jämför p₁V₁ och p₂V₂ vid konstant temperatur. Rita vilken tryckökning som kommer från vätskan och vilken del som är yttryck.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-pressure-extra-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: extra tryck och gaser",
+      "keywords": [
+        "bokarbete",
+        "extra",
+        "tryck",
+        "och",
+        "gaser"
+      ],
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+      "blob": "3934721c757ff0ca8b2f95d0e9e9932a51be118b",
+      "location": "Extra övning – tryck och gaser",
+      "url": "fy1/kapitel-6/extra-tryck-och-gaser/",
+      "body": "Gör klart tidigare tilldelade 601–648 på s. 203, 212–213, 218–219 och 223. Börja med det valda området, välj sedan en uppgift där två samband kopplas ihop, exempelvis 644.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-transfer",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Temperatur, värme och tre överföringssätt",
+      "keywords": [
+        "temperatur",
+        "värme",
+        "och",
+        "tre",
+        "överföringssätt"
+      ],
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+      "location": "Tre sätt för värme att överföras",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "body": "Temperatur hänger samman med partiklarnas genomsnittliga rörelseenergi. Energi överförs spontant som värme från högre till lägre temperatur. Ledning genom material (metall leder energi från omgivning till is snabbare), strömning med rörlig vätska eller gas, strålning som kan färdas genom vakuum. Samma metall känns kall mot handen eftersom energi leds från handen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-calorie",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kilojoule och kilokalori",
+      "keywords": [
+        "kilojoule",
+        "och",
+        "kilokalori"
+      ],
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+      "location": "Samma energi i två enheter",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "body": "Källans energietikett visar 2 090 kJ och 498 kcal för samma mängd choklad. Kvoten 2 090/498 ≈ 4,20 kJ/kcal. En kilokalori är ungefär energin som höjer 1 kg vatten 1 K.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-capacity",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Specifik värmekapacitet och temperaturändring",
+      "keywords": [
+        "specifik",
+        "värmekapacitet",
+        "och",
+        "temperaturändring"
+      ],
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+      "location": "Samma energi till olika mycket vatten",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "body": "E = cmΔT. Specifik värmekapacitet är energi per kilogram och kelvin; vatten ungefär 4,18 kJ/(kg·K). Samma energi till större massa av samma ämne ger mindre temperaturändring. Temperaturdifferensen har samma talvärde i K och °C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-volume-mass",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Värmeberäkning: volym, massa och temperaturökning",
+      "keywords": [
+        "värmeberäkning",
+        "volym",
+        "massa",
+        "och",
+        "temperaturökning"
+      ],
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+      "location": "Beräkna energin för att värma poolen",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "body": "Beräkna först volymen V = Ah, därefter m = ρV, sedan ΔT = T₂ − T₁. Sätt in E = cmΔT. Matcha enheter: kg, K, kJ/(kg·K) ger kJ; omvandla till MJ vid behov. Försumma energiöverföring till omgivningen enligt källmodellen. Numrerad uppgift 705:s värden och facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: värme och temperatur",
+      "keywords": [
+        "bokarbete",
+        "värme",
+        "och",
+        "temperatur"
+      ],
+      "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+      "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+      "location": "Värme och temperatur 1",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "body": "Läs s. 230–236. Gör alla 701–713 på s. 236. Börja 701–705 och fortsätt 706–713; markera 705 om gemensamt gjord. Gör klart resten hemma. Socrative i källan utan frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-phase-curve",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Uppvärmningskurva: temperatur och fas",
+      "keywords": [
+        "uppvärmningskurva",
+        "temperatur",
+        "och",
+        "fas"
+      ],
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+      "location": "Läs kurvan från vänster till höger",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "body": "Vågrätt tillförd energi, lodrätt temperatur. Lutande delar visar temperaturändring; platåer visar fasövergång vid samma temperatur. Is har lägre specifik värmekapacitet än vatten och värms snabbare vid samma massa och tillförd effekt. Följ källans lärardemo och kurva. Vid normalt lufttryck smälter is vid 0 °C och kokar vatten vid ungefär 100 °C.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-phase-energy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Energi vid temperaturändring och fasövergång",
+      "keywords": [
+        "energi",
+        "vid",
+        "temperaturändring",
+        "och",
+        "fasövergång"
+      ],
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+      "location": "Vad går energin till på platåerna?",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "body": "Vid temperaturökning ökar molekylernas genomsnittliga rörelseenergi. Vid smältning och kokning ökar potentiell energi i molekylernas växelverkan medan genomsnittlig rörelseenergi är konstant. E = cmΔT vid temperaturändring, E_s = L_s m vid smältning, E_å = L_å m vid kokning. För vatten: L_s = 334 kJ/kg och L_å = 2 260 kJ/kg. Stelning och kondensation avger lika stor energi per massa som motsvarande omvänd övergång. Avdunstning under kokpunkten kan kyla vätskan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-phase-balance",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Energibalans: varm vätska, kall is och sluttemperatur",
+      "keywords": [
+        "energibalans",
+        "varm",
+        "vätska",
+        "kall",
+        "och",
+        "sluttemperatur"
+      ],
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+      "location": "Is i saftglaset",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "body": "I källans idealiserade modell behandlas saften som vatten; glas och luft försummas. Avgiven energi E_a = c_v m (T₀ − T_s). Upptagen energi E_u = E₁ + E₂ + E₃, där E₁ = c_is m_is ΔT_is till 0 °C, E₂ = L_s m_is, E₃ = c_v m_is (T_s − 0). Sätt E_u = E_a. E₁ + E₂ + c_v m_is T_s = c_v m T₀ − c_v m T_s. Samla T_s-termer: E₁ + E₂ − c_v m T₀ = T_s(−c_v m − c_v m_is). Lös ut T_s genom division; täljare J, nämnare J/K. Kontrollera att sluttemperaturen är över 0 °C för antagandet att all is smälte. Källan har anknytning till Socrative: värden och facit hålls utanför.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-phase-three-steps",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Från is till ånga: tre delenergier",
+      "keywords": [
+        "från",
+        "till",
+        "ånga",
+        "tre",
+        "delenergier"
+      ],
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+      "location": "Er tur – från iskub till ånga",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "body": "Bestäm massan först med m = ρV. Vid is som startar vid smältpunkten: E₁ = L_s m, E₂ = c_v m ΔT för smältvattnets uppvärmning, E₃ = L_å m vid kokpunkten. E_tot = E₁ + E₂ + E₃. Använd samma energienhet och jämför delenergierna efter beräkning. Elevövningens facit återges inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-phase-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete och nästa laboration: smälta och stelna",
+      "keywords": [
+        "bokarbete",
+        "och",
+        "nästa",
+        "laboration",
+        "smälta",
+        "och",
+        "stelna"
+      ],
+      "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+      "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+      "location": "Smälta och stelna",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "body": "Läs s. 237–246. Gör alla 714–729 på s. 245–246, i ordning 714–720, 721–726, 727–729. Gör klart resten hemma. Inför nästa lektion: läs instruktionen till laborationen om specifik värmekapacitet och ta reda på labbgruppen. Socrative i källan utan frågor eller facit.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-calorimetry-setup",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Laboration: mätning av vattnets temperatur",
+      "keywords": [
+        "laboration",
+        "mätning",
+        "vattnets",
+        "temperatur"
+      ],
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+      "blob": "377055789c8265c6b26c9a5af8b481a83ae8f8d0",
+      "location": "Bygg upp försöket",
+      "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/",
+      "body": "Kalorimeterkärl, termometer, våg, doppvärmare och tidtagarur. Läs av värmarens effekt, väg kärlet tomt och med vatten. Kontrollera uppställningen med läraren, följ nedsänkningsmarkering, slå av innan värmaren lyfts. Mät starttemperatur, starta tid och värmare samtidigt, rör om och läs temperatur var 30:e sekund. Rita tid på x-axeln och temperatur på y-axeln, anpassa linje i ungefär linjär del.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-calorimetry-derive",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Härled specifik värmekapacitet från lutningen",
+      "keywords": [
+        "härled",
+        "specifik",
+        "värmekapacitet",
+        "från",
+        "lutningen"
+      ],
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+      "blob": "377055789c8265c6b26c9a5af8b481a83ae8f8d0",
+      "location": "Bestäm c från lutningen",
+      "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/",
+      "body": "Vid konstant P och antagandet att all tillförd energi går till vattnets uppvärmning: E = cmΔT och E = Pt. Pt = cmΔT, ΔT = (P/cm)t. Lutning k = (T₂ − T₁)/(t₂ − t₁) = P/(cm). Lös ut c = P/(mk). Enhet W/(kg·K/s) = J/(kg·K). Välj två punkter på den anpassade linjen långt isär. Samma lutning för temperatur i °C som för temperaturökning i K. Vid samma P är lutningen omvänt proportionell mot vattenmassan.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-calorimetry-errors",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Värmekapacitetslabb: felkällornas riktning",
+      "keywords": [
+        "värmekapacitetslabb",
+        "felkällornas",
+        "riktning"
+      ],
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+      "blob": "377055789c8265c6b26c9a5af8b481a83ae8f8d0",
+      "location": "Förklara om resultatet avviker",
+      "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/",
+      "body": "Jämför med ungefär 4 180 J/(kg·K) vid rumstemperatur. Energi till kärlet eller svalare luft ger mindre temperaturökning och flackare linje. Eftersom c = P/(mk) blir beräknat c större. Om rummet värmer vattnet kan felet gå åt andra hållet. Motivera vald felkälla med energins riktning och konkret förbättring.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-calorimetry-report",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Redovisning av laboration om värmekapacitet",
+      "keywords": [
+        "redovisning",
+        "laboration",
+        "värmekapacitet"
+      ],
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+      "blob": "377055789c8265c6b26c9a5af8b481a83ae8f8d0",
+      "location": "Bearbeta mätningen och skriv rapporten",
+      "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/",
+      "body": "Spara tabell och graf. Ange två punkter för lutning, beräkna c och enhet. Rapport: syfte, teori med storheter och formler, materiel och reproducerbar metod, resultat med tabell och graf, diskussion med tabellvärde, tecken på mätfel och förbättring, referenser. Hypotes om sådan prövades. Följ lärarens inlämningsanvisningar; inga personuppgifter eller elevrapporter i Jafla.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-report-slope",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Labbrapport: två punkter på linjen",
+      "keywords": [
+        "labbrapport",
+        "två",
+        "punkter",
+        "linjen"
+      ],
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+      "location": "Från mätvärden till lutning",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "body": "Tid på x-axeln, temperaturökning på y-axeln. Välj två punkter på anpassad linje: k = (T₂ − T₁)/(t₂ − t₁) i K/s. På en rät linje ger andra avstånd mellan punkterna samma kvot. Använd egna mätvärden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-report-calc",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Labbrapport: beräkna c med egna värden",
+      "keywords": [
+        "labbrapport",
+        "beräkna",
+        "med",
+        "egna",
+        "värden"
+      ],
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+      "location": "Bestäm c med era egna värden",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "body": "E = Pt = cmΔT, ΔT = (P/(cm))t, k = P/(cm), c = P/(mk). Källans rimlighetskontroll med övningsgrafen: P = 84 W, m = 0,50 kg, k = 0,040 K/s; c = 84/(0,50·0,040) J/(kg·K) = 4 200 J/(kg·K) = 4,2 kJ/(kg·K). Använd gruppens egna värden i rapporten.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-report-discussion",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Resultat eller diskussion i labbrapport",
+      "keywords": [
+        "resultat",
+        "eller",
+        "diskussion",
+        "labbrapport"
+      ],
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+      "location": "Resultat eller diskussion?",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "body": "Resultat: tabell, graf, beräkningar och enheter. Diskussion: jämför med tabellvärdet 4 180 J/(kg·K), motivera varför felkällan kan ge större eller mindre beräknat c. Skilj observation från förklaring. Välj E = cmΔT eller E_s = L_s m efter om temperaturen ändras eller fas ändras; inga lösningar till numrerade bokuppgifter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-heat-coast",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Värmekapacitet och strömning vid kusten",
+      "keywords": [
+        "värmekapacitet",
+        "och",
+        "strömning",
+        "vid",
+        "kusten"
+      ],
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+      "location": "Värme och rörelse vid kusten",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "body": "På solig dag värms marken snabbare än sjön. Vatten har hög specifik värmekapacitet. Luften över varmare land stiger; svalare luft strömmar nära marken från sjön mot land och ersätter den stigande luften. Rita kustlinje och pilar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-report-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete och labbrapport: värme",
+      "keywords": [
+        "bokarbete",
+        "och",
+        "labbrapport",
+        "värme"
+      ],
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+      "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+      "location": "Arbeta vidare med uppgifterna och rapporten",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "body": "Gör klart rapportens graf, beräkning och diskussion. Läs rapporten som om du själv skulle upprepa försöket och lämna enligt klassens instruktion. Fortsätt med tidigare tilldelade 701–729 på s. 236 och 245–246. Inför nästa pass: försök lösa om en uppgift där du fastnade och markera raden.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-repeat-pressure",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: tryckkraft, area och totaltryck",
+      "keywords": [
+        "repetition",
+        "tryckkraft",
+        "area",
+        "och",
+        "totaltryck"
+      ],
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+      "location": "Vilken area bär kraften?",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "body": "p = F/A och F = pA. Vid samma kraft ger mindre kontaktyta större tryck. Mät djup från vattenytan: Δp = ρgh, p_tot = p_yta + Δp. Vid oförändrad densitet fördubblas vätsketrycket om djupet fördubblas; totaltryck inkluderar yttrycket.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-repeat-gas-buoyancy",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: tryck, gasvolym och lyftkraft",
+      "keywords": [
+        "repetition",
+        "tryck",
+        "gasvolym",
+        "och",
+        "lyftkraft"
+      ],
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+      "location": "Vad händer med en mjuk luftpåse?",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "body": "Sluten mjuk påse helt under vatten; konstant temperatur, gasmängd och vattendensitet. Använd totalt p i p₁V₁ = p₂V₂. Större absolut tryck ger mindre volym, mindre undanträngd vattenvolym och därmed mindre F_lyft = ρ_vätska gV_undanträngd.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-repeat-heating-curve",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: värmekurva vid konstant effekt",
+      "keywords": [
+        "repetition",
+        "värmekurva",
+        "vid",
+        "konstant",
+        "effekt"
+      ],
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+      "location": "Läs av energi ur en värmekurva",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "body": "Läs av tider och temperaturer före platån. Beräkna E = PΔt. Använd E = cmΔT och lös ut c = E/(mΔT). Smältpunkten läses av på platån. Beräkna platåns tidslängd, E = PΔt, E = L_s m, L_s = E/m. Jämför flera egenskaper med tabell om ämnet ska identifieras. Äldre repetitionsbladets exakta uppgift, värden, ämnesidentifiering och facit utelämnas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-repeat-condensation",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: energi vid kondensation",
+      "keywords": [
+        "repetition",
+        "energi",
+        "vid",
+        "kondensation"
+      ],
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+      "location": "Från varm ånga till vattendroppe",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "body": "Vid kondensation avger ångan energi till svalare yta och omgivning. Lika stor energi frigörs som behövs för att förånga samma massa vid samma temperatur: E = L_å m. Bokuppgift 725:s facit ingår inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-thermal-repeat-pressure-heat-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Repetition: välj tryck- och värmeuppgift",
+      "keywords": [
+        "repetition",
+        "välj",
+        "tryck-",
+        "och",
+        "värmeuppgift"
+      ],
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+      "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+      "location": "Gör om en tryckuppgift och en värmeuppgift",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "body": "Gör om en tidigare tilldelad uppgift ur 601–648 på s. 203, 212–213, 218–219 och 223 samt en ur 701–729 på s. 236 och 245–246. Välj typen du har svårast med, rätta raden där du fastnade och gör klart kvarvarande uppgifter. Datum för avstämning hämtas från aktuell planering, inte från äldre lektionsuppgift.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -7481,6 +8338,587 @@
         "location": "Samma last, samma höjd",
         "description": "Höjdfaktorn i mgh anges med quantity('2,0',J) trots 2,0 m i källfiguren. Felaktig dimension. Generell metod anges med höjd i meter; det felaktiga räkneledet importeras inte. Ordinarie lektion är inte ändrad.",
         "status": "source correction and review pending; no AI approval"
+      }
+    ]
+  },
+  "fy1Chapter6Backfill": {
+    "sourceCommit": "ced1e0bbd7525daf7b9556cdb30e5c3965f79d5f",
+    "scope": "Samtliga registrerade lektioner i kapitlet. Källbundna metodkort och källkarta; inte ny originalgranskning. Socrative, målkontroller, numrerade bokuppgiftsfacit och elevinlämningar utelämnas.",
+    "lessons": [
+      {
+        "path": "fy1/kapitel-6/tryck/tryck.js",
+        "blob": "963deeba04cba070a55d59cbb9f8b4be59c17986",
+        "locations": [
+          {
+            "title": "Samma vikt, olika avtryck",
+            "cardIds": [
+              "fy1-thermal-pressure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Fördela kraften över en större yta",
+            "cardIds": [
+              "fy1-thermal-pressure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Härled trycket från en vätskepelare",
+            "cardIds": [
+              "fy1-thermal-hydrostatic"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Hur mycket trycker vattnet på tre meters djup?",
+            "cardIds": [
+              "fy1-thermal-hydrostatic"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Stor kraft med hydraulik",
+            "cardIds": [
+              "fy1-thermal-hydraulics"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mät tryckskillnaden mellan bord och golv",
+            "cardIds": [
+              "fy1-thermal-barometer"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Jämför vätsketryck och lufttryck",
+            "cardIds": [
+              "fy1-thermal-hydrostatic"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "601. Tryck, lufttryck, vätsketryck",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-pressure-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js",
+        "blob": "13cb4eb32020c8c25c2b5078d12a7a44bc8169f1",
+        "locations": [
+          {
+            "title": "Vad visar vågen när kulan sänks ner?",
+            "cardIds": [
+              "fy1-thermal-buoyancy-demo"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Jämför två mätare samtidigt",
+            "cardIds": [
+              "fy1-thermal-buoyancy-demo"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Trycket under föremålet är större",
+            "cardIds": [
+              "fy1-thermal-buoyancy-derivation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Sänk ned olika stor del av klossen",
+            "cardIds": [
+              "fy1-thermal-buoyancy-derivation"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Stenen och kopparkulan",
+            "cardIds": [
+              "fy1-thermal-buoyancy-equilibrium"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilken volym tränger flotten undan?",
+            "cardIds": [
+              "fy1-thermal-buoyancy-equilibrium"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "När räcker lyftkraften?",
+            "cardIds": [
+              "fy1-thermal-buoyancy-hull"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "604. Arkimedes princip mm",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-buoyancy-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-6/ideala-gaslagen/ideala-gaslagen.js",
+        "blob": "aaa07a25da35db0715d9d1c7fe5149e51116f966",
+        "locations": [
+          {
+            "title": "Vad händer när du trycker in kolven?",
+            "cardIds": [
+              "fy1-thermal-gas-boyle"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Halvera volymen i sprutan",
+            "cardIds": [
+              "fy1-thermal-gas-boyle"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs gaslagens fyra storheter",
+            "cardIds": [
+              "fy1-thermal-gas-model"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Använd kelvin innan du räknar en kvot",
+            "cardIds": [
+              "fy1-thermal-gas-kelvin"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Lös ut trycket",
+            "cardIds": [
+              "fy1-thermal-gas-pressure-volume"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Luften i påsen på 10,3 meters djup",
+            "cardIds": [
+              "fy1-thermal-gas-pressure-volume"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad hålls konstant?",
+            "cardIds": [
+              "fy1-thermal-gas-constraints"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "605. Gaslagen",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-gas-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-6/extra-tryck-och-gaser/extra-tryck-och-gaser.js",
+        "blob": "3934721c757ff0ca8b2f95d0e9e9932a51be118b",
+        "locations": [
+          {
+            "title": "Kan en graf avslöja vilken vätska det är?",
+            "cardIds": [
+              "fy1-thermal-pressure-slope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mät trycket på fyra djup",
+            "cardIds": [
+              "fy1-thermal-pressure-lab"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Jämför två linjära tryckgrafer",
+            "cardIds": [
+              "fy1-thermal-pressure-slope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från grafens lutning till densitet",
+            "cardIds": [
+              "fy1-thermal-pressure-slope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Flytta nollnivån till bordsskivan",
+            "cardIds": [
+              "fy1-thermal-pressure-slope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilket tryck hör hemma i gaslagen?",
+            "cardIds": [
+              "fy1-thermal-pressure-gas-link"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-pressure-extra-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      }
+    ]
+  },
+  "fy1Chapter7Backfill": {
+    "sourceCommit": "ced1e0bbd7525daf7b9556cdb30e5c3965f79d5f",
+    "scope": "Samtliga registrerade lektioner i kapitlet. Källbundna metodkort och källkarta; inte ny originalgranskning. Socrative, målkontroller, numrerade bokuppgiftsfacit och elevinlämningar utelämnas.",
+    "lessons": [
+      {
+        "path": "fy1/kapitel-7/varme-och-temperatur/varme-och-temperatur.js",
+        "blob": "b8ba8a628411d45fcab4c9c2d9b9f70cfb453a75",
+        "locations": [
+          {
+            "title": "Vilken isbit smälter snabbast?",
+            "cardIds": [
+              "fy1-thermal-heat-transfer"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Se isen smälta",
+            "cardIds": [
+              "fy1-thermal-heat-transfer"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Tre sätt för värme att överföras",
+            "cardIds": [
+              "fy1-thermal-heat-transfer"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma energi i två enheter",
+            "cardIds": [
+              "fy1-thermal-heat-calorie"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Samma energi till olika mycket vatten",
+            "cardIds": [
+              "fy1-thermal-heat-capacity"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Beräkna energin för att värma poolen",
+            "cardIds": [
+              "fy1-thermal-heat-volume-mass"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "701. Värme",
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Förklara om efter Socrative",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-heat-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-7/smalta-och-stelna/smalta-och-stelna.js",
+        "blob": "c2efd4fb99ce71a8af7b42a98376029b4e85d4bc",
+        "locations": [
+          {
+            "title": "Från is till vattenånga",
+            "cardIds": [
+              "fy1-thermal-phase-curve"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Följ isen hela vägen till vattenånga",
+            "cardIds": [
+              "fy1-thermal-phase-curve"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs kurvan från vänster till höger",
+            "cardIds": [
+              "fy1-thermal-phase-curve"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad går energin till på platåerna?",
+            "cardIds": [
+              "fy1-thermal-phase-energy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Is i saftglaset",
+            "cardIds": [
+              "fy1-thermal-phase-balance"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Er tur – från iskub till ånga",
+            "cardIds": [
+              "fy1-thermal-phase-three-steps"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "702. Smältvärme",
+            "cardIds": [],
+            "status": "excluded-activity"
+          },
+          {
+            "title": "Följ upp en fråga och rätta den",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-phase-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/laboration-specifik-varmekapacitet.js",
+        "blob": "377055789c8265c6b26c9a5af8b481a83ae8f8d0",
+        "locations": [
+          {
+            "title": "Hur mycket energi behöver vattnet?",
+            "cardIds": [
+              "fy1-thermal-calorimetry-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bygg upp försöket",
+            "cardIds": [
+              "fy1-thermal-calorimetry-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Mät och rita temperaturen mot tiden",
+            "cardIds": [
+              "fy1-thermal-calorimetry-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm c från lutningen",
+            "cardIds": [
+              "fy1-thermal-calorimetry-derive"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Pröva hur massan påverkar grafen",
+            "cardIds": [
+              "fy1-thermal-calorimetry-derive"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Förklara om resultatet avviker",
+            "cardIds": [
+              "fy1-thermal-calorimetry-errors"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-calorimetry-report"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-7/uppgifter-och-labbrapport/uppgifter-och-labbrapport.js",
+        "blob": "023ff4425add9c1172d8dfdd0727c64262a2cfea",
+        "locations": [
+          {
+            "title": "Vad behöver bli klart i dag?",
+            "cardIds": [
+              "fy1-thermal-report-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från mätvärden till lutning",
+            "cardIds": [
+              "fy1-thermal-report-slope"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Bestäm c med era egna värden",
+            "cardIds": [
+              "fy1-thermal-report-calc"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Resultat eller diskussion?",
+            "cardIds": [
+              "fy1-thermal-report-discussion"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj första formelraden",
+            "cardIds": [
+              "fy1-thermal-report-discussion"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Värme och rörelse vid kusten",
+            "cardIds": [
+              "fy1-thermal-heat-coast"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-report-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-7/repetition-tryck-och-varme/repetition-tryck-och-varme.js",
+        "blob": "a02f0060dfd4f0bdcfe59f44a2f27653fbd693c1",
+        "locations": [
+          {
+            "title": "Vad fastnade du på?",
+            "cardIds": [
+              "fy1-thermal-repeat-pressure-heat-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilken area bär kraften?",
+            "cardIds": [
+              "fy1-thermal-repeat-pressure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vilket tryck mäts under ytan?",
+            "cardIds": [
+              "fy1-thermal-repeat-pressure"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Vad händer med en mjuk luftpåse?",
+            "cardIds": [
+              "fy1-thermal-repeat-gas-buoyancy"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs av energi ur en värmekurva",
+            "cardIds": [
+              "fy1-thermal-repeat-heating-curve"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Från varm ånga till vattendroppe",
+            "cardIds": [
+              "fy1-thermal-repeat-condensation"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-thermal-repeat-pressure-heat-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "Socrative och externa uppgiftsbanker",
+          "numrerade bokuppgiftslösningar; endast metod och hänvisning",
+          "elevinlämningar"
+        ]
       }
     ]
   }
