@@ -393,3 +393,33 @@ for(const x of [0.2,0.5,-0.5,2.4]){
  near(1/c-t,c/(1+s));
 }
 console.log("PASS Ma4 chapter 1: trig equations, digital graph and identities");
+
+
+// Regressions JAFLA-MA4-001-007–009: addition, double angle and equation methods.
+for(const [id,needle] of [
+ ["ma4-trig-additions-och-subtraktionsformler-formler","sin(90°+30°)=sin120°"],
+ ["ma4-trig-additions-och-subtraktionsformler-harledning","−2(cos u cos v+sin u sin v)=−2cos(u−v)"],
+ ["ma4-trig-additions-och-subtraktionsformler-harledning","cos(90°−u+v)"],
+ ["ma4-trig-additions-och-subtraktionsformler-exakt","√6/4−√2/4"],
+ ["ma4-trig-formler-for-dubbla-vinkeln-cos2","1152/625−625/625=527/625"],
+ ["ma4-trig-formler-for-dubbla-vinkeln-kvadrant","sin v=±√(144/169)"],
+ ["ma4-trig-formler-for-dubbla-vinkeln-baklanges","4/7=2cos²x"],
+ ["ma4-trig-ekvationer-och-formler-division","VL=±1 och HL=0"],
+ ["ma4-trig-ekvationer-och-formler-nollprodukt","Alla tre familjer ingår"],
+ ["ma4-trig-ekvationer-och-formler-nollprodukt","2x=±60°+n·360°"],
+ ["ma4-trig-ekvationer-och-formler-substitution","t=−1/2±√(1/4+3/4)"],
+ ["ma4-trig-ekvationer-och-formler-rotkontroll","−1≤sin x≤1"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+for(const u of [-1,0.2,2])for(const v of [-0.8,0.3,1.7]){
+ near(Math.cos(u-v),Math.cos(u)*Math.cos(v)+Math.sin(u)*Math.sin(v));
+ near(Math.sin(u-v),Math.sin(u)*Math.cos(v)-Math.cos(u)*Math.sin(v));
+ near(Math.sin(u+v),Math.sin(u)*Math.cos(v)+Math.cos(u)*Math.sin(v));
+ near(Math.cos(u+v),Math.cos(u)*Math.cos(v)-Math.sin(u)*Math.sin(v));
+}
+near(Math.sin(165*Math.PI/180),(Math.sqrt(6)-Math.sqrt(2))/4);
+near(2*(24/25)**2-1,527/625);near(2*7/25*24/25,336/625);
+for(const n of [-2,-1,0,1,2]){
+ for(const x of [n*Math.PI,Math.asin(.4)+n*2*Math.PI,Math.PI-Math.asin(.4)+n*2*Math.PI])near(2*Math.sin(x)*(Math.sin(x)-.4),0);
+ for(const x of [n*Math.PI,Math.acos(1/3)+n*2*Math.PI,-Math.acos(1/3)+n*2*Math.PI])near(3*Math.sin(2*x),2*Math.sin(x));
+}
+console.log("PASS Ma4 addition formulas, double angles and equations");
