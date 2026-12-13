@@ -1,8 +1,10 @@
 // Local model transport for synthetic teacher tests only. Never expose a model
 // endpoint directly to the LAN, browser or tunnel. No external fallback.
 import http from "node:http";
+import {createHash} from "node:crypto";
 const positive=(v,max)=>Number.isSafeInteger(v)&&v>0&&v<=max;
-export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000}={}){
+export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto"}={}){
+ if(!["auto","off"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
  if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
  const request=(body,signal)=>new Promise((resolve,reject)=>{
   let completed=false,timer,req;
@@ -33,16 +35,26 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const system=input.instructions+"\n"+contract;
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
   const started=performance.now();
-  const r=await request({model,messages:[{role:"system",content:system},{role:"user",content:user}],stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"}},signal);
+  const messages=[{role:"system",content:system},{role:"user",content:user}];
+  // oMLX v0.8.5 ChatCompletionRequest normalizes enable_thinking into the template.
+  // Auto deliberately leaves the parameter absent. Do not send reasoning_effort=none.
+  // Model/profile forced settings may override a request, so this is requested mode only.
+  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"},...(omlxReasoning==="off"?{chat_template_kwargs:{enable_thinking:false}}:{})},signal);
   const usage=r?.usage;
   // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
   // of the gate. The reservation must be provisioned for the local workload.
   const units=usage?.total_tokens;
   if(!Number.isSafeInteger(units)||units<1||!Number.isSafeInteger(usage.prompt_tokens)||usage.prompt_tokens<1||!Number.isSafeInteger(usage.completion_tokens)||usage.completion_tokens<0||units!==usage.prompt_tokens+usage.completion_tokens)throw Error("local-usage-unavailable");
-  const metrics={elapsedMs:Math.round(performance.now()-started),promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units};
+  const firstChoice=Array.isArray(r.choices)&&r.choices.length===1?r.choices[0]:null;
+  const reportedReasoning=usage.completion_tokens_details?.reasoning_tokens;
+  const reasoningTokens=Number.isSafeInteger(reportedReasoning)&&reportedReasoning>=0&&reportedReasoning<=usage.completion_tokens?reportedReasoning:null;
+  const finishReason=["stop","length","tool_calls","content_filter","function_call"].includes(firstChoice?.finish_reason)?firstChoice.finish_reason:null;
+  const metrics={elapsedMs:Math.round(performance.now()-started),promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
+   promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")};
   // Keep reported usage even if output is malformed, truncated or tool-like.
   const invalid=()=>({output:null,usageUnits:units,metrics});
   if(usage.completion_tokens>maxTokens)return {output:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
+  if(omlxReasoning==="off"&&((metrics.reasoningTokens??0)>0||metrics.reasoningContentPresent===true))return invalid();
   if(!Array.isArray(r.choices)||r.choices.length!==1)return invalid();
   const choice=r.choices[0],m=choice?.message;
   if(choice.finish_reason!=="stop"||m?.role!=="assistant"||typeof m.content!=="string"||m.content.length>20000||(m.tool_calls&&(!Array.isArray(m.tool_calls)||m.tool_calls.length))||m.function_call)return invalid();

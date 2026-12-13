@@ -39,7 +39,9 @@ if(args[0]!=="--run-local-synthetic"||args.length!==5){
 }
 const [port,model,questions,concurrency]=[Number(args[1]),args[2],Number(args[3]),Number(args[4])];
 if(!Number.isSafeInteger(questions)||questions<1||questions>30||!Number.isSafeInteger(concurrency)||concurrency<1||concurrency>8||concurrency>questions)throw Error("Invalid benchmark limits");
-const provider=createLocalProvider({port,model,apiKey:process.env.JAFLA_LOCAL_API_KEY||"",maxTokens:768,timeoutMs:120000});
+const omlxReasoning=process.env.JAFLA_OMLX_REASONING??"auto";
+const maxTokens=Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??768);
+const provider=createLocalProvider({port,model,apiKey:process.env.JAFLA_LOCAL_API_KEY||"",maxTokens,omlxReasoning,timeoutMs:120000});
 const pedagogy=readFileSync(new URL("../../jafla/pedagogik/kravspecifikation.md",import.meta.url),"utf8");
 const reserveUnits=32000;
 const gate=createPilotGate({revision:"a".repeat(40),knowledge:cards,verifiedIds:cards.map(c=>c.id),selectIds:(_q,course)=>cards.filter(c=>c.course===course).map(c=>c.id),maxRequests:questions,budgetUnits:questions*reserveUnits,reserveUnits});
@@ -80,5 +82,5 @@ const elapsedMs=Math.round(performance.now()-started),completed=results.filter(B
 const latencies=completed.map(x=>x.latencyMs).sort((a,b)=>a-b);
 const percentile=p=>latencies.length?latencies[Math.min(latencies.length-1,Math.ceil(latencies.length*p)-1)]:null;
 const tokens=completed.reduce((sum,x)=>sum+(x.metrics?.completionTokens||0),0);
-console.log(JSON.stringify({kind:"local-synthetic-benchmark",model,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),queue:queue.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
+console.log(JSON.stringify({kind:"local-synthetic-benchmark",model,omlxReasoningRequested:omlxReasoning,maxTokens,temperature:0,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,truncated:completed.filter(x=>x.metrics?.finishReason==="length").length,reasoningTokenReports:completed.filter(x=>x.metrics?.reasoningTokens!==null&&x.metrics?.reasoningTokens!==undefined).length,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),queue:queue.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
 if(completed.length!==questions||completed.some(x=>!x.response.ok))process.exitCode=1;

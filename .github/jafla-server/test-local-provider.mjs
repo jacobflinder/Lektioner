@@ -25,6 +25,7 @@ const server=http.createServer(async(req,res)=>{
  if(mode==="no-usage")delete r.usage;
  if(mode==="bad-usage")r.usage.total_tokens=1;
  if(mode==="truncated")r.choices[0].finish_reason="length";
+ if(mode==="thinking"){r.usage.completion_tokens_details={reasoning_tokens:5};r.choices[0].message.reasoning_content="PRIVATE_SYNTHETIC_REASONING";}
  if(mode==="tool")r.choices[0].message.tool_calls=[{id:"x"}];
  if(mode==="bad-content")r.choices[0].message.content="not json";
  if(mode==="extra")r.choices[0].message.content=JSON.stringify({...good,secret:"x"});
@@ -50,6 +51,19 @@ try{
  test(last.path==="/v1/chat/completions"&&last.body.model===config.model&&last.body.stream===false&&last.body.max_tokens===200,"fixed route and token cap");
  test(last.body.messages[0].role==="system"&&last.body.messages[1].role==="user"&&JSON.parse(last.body.messages[1].content).question==="Kraft?","separate data");
  test(!Object.hasOwn(last.body,"tools")&&!last.headers.authorization,"no tools or default credentials");
+ const autoRequest=JSON.stringify(last.body),autoHash=r.metrics.promptSha256;
+ test(!Object.hasOwn(last.body,"chat_template_kwargs")&&r.metrics.omlxReasoningRequested==="auto"&&r.metrics.reasoningTokens===null,"Auto leaves model settings in control");
+ const off=createLocalProvider({...config,omlxReasoning:"off"});
+ r=await off(input,meta);
+ test(last.body.chat_template_kwargs?.enable_thinking===false&&!Object.hasOwn(last.body,"reasoning_effort"),"version-specific oMLX Off request");
+ const {chat_template_kwargs,...sameBody}=last.body;
+ test(JSON.stringify(sameBody)===autoRequest&&r.metrics.promptSha256===autoHash,"Auto and Off differ only in requested thinking control");
+ assert.throws(()=>createLocalProvider({...config,omlxReasoning:"none"}));n++;
+ mode="thinking";r=await run(input,meta);
+ test(r.output.answer===good.answer&&r.metrics.reasoningTokens===5&&r.metrics.reasoningContentPresent&&!JSON.stringify(r).includes("PRIVATE_SYNTHETIC_REASONING"),"reasoning counts but no reasoning text");
+ r=await off(input,meta);
+ test(r.output===null&&r.metrics.reasoningTokens===5&&r.usageUnits===120,"observed reasoning conflicts with Off and response withheld");
+ mode="ok";
  const before=calls;await rejects(()=>run({...input,simulation:false},meta));await rejects(()=>run({...input,tools:["web"]},meta));await rejects(()=>run({...input,instructions:"x".repeat(41000)},meta));
  test(calls===before,"invalid local requests never dispatched");
  for(const m of ["no-usage","bad-usage","redirect","huge","bad-json"]){mode=m;await rejects(()=>run(input,meta))}
@@ -97,7 +111,7 @@ try{
  mode="benchmark";
  const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
  const exec=args=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"0",JAFLA_BENCHMARK_START_PAUSED:"0",JAFLA_BENCHMARK_PANEL_PORT:"8788"}});
+  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_OMLX_REASONING:"auto",JAFLA_BENCHMARK_MAX_TOKENS:"768",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"0",JAFLA_BENCHMARK_START_PAUSED:"0",JAFLA_BENCHMARK_PANEL_PORT:"8788"}});
   let stdout="",stderr="";
   child.stdout.on("data",b=>stdout+=b);child.stderr.on("data",b=>stderr+=b);
   child.on("error",reject);child.on("close",code=>resolve({code,stdout,stderr}));
@@ -110,6 +124,7 @@ try{
  test(new Set(report.results.map(x=>x.course)).size===5&&report.results.every(x=>x.metrics.totalTokens===120),"all courses and per-request token measurements");
  test(report.generatedTokens===900&&Number.isFinite(report.p95Ms)&&report.concurrency===4,"aggregate and latency measurement");
  test(report.warning.includes("Not pedagogically graded"),"no false grading claim");
+ test(report.omlxReasoningRequested==="auto"&&report.maxTokens===768&&report.truncated===0&&report.results.every(x=>/^[0-9a-f]{64}$/.test(x.metrics.promptSha256)),"benchmark comparison metadata");
  const store=openUsage(usagePath);
  try{
   const usage=store.report();
