@@ -3304,6 +3304,444 @@
       "body": "Läs s. 119–126, gör alla uppgifter 448–459 på s. 126. Välj samband och kontrollera meter, kilogram och centrumavstånd. Gör klart resten hemma. Socrative hänvisas till respektive lektion, utan frågor/svar i kortet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-protocol",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kraftdiagram och mätprotokoll vid kraftstationer",
+      "keywords": [
+        "dynamometer",
+        "angreppspunkt",
+        "kraftpilar",
+        "protokoll"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Ordna stationer och protokoll",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Nollställ dynamometern och kontrollera mätområdet. Välj ett föremål, rita angreppspunkt, riktning och namn för varje kraft; lika stora krafter ritas lika långa i samma figur. Skilj uppmätta och beräknade värden och ange enheter. Byt roller mellan mätning, ritning och kontroll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-contact",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kraftjämvikt vid kontakt och drag",
+      "keywords": [
+        "normalkraft",
+        "fjäder",
+        "statisk friktion",
+        "kraftjämvikt"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Station 1–3 · vikt och kloss",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Rita tyngdkraft lodrätt nedåt, stödets normalkraft vid kontakten och eventuell fjäderkraft uppåt. I vila är summan noll: Fₙ + F_fjäder − F_g = 0 så länge klossen har kontakt med bordet. Vid horisontellt drag på en stillastående kloss balanserar den statiska friktionen draget i motsatt riktning. Läs av draget med dynamometer.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-free",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kraftjämvikt för boll, puck och idealiserad raket",
+      "keywords": [
+        "snörkraft",
+        "luftkuddepuck",
+        "raket",
+        "konstant hastighet"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Station 4–6 · boll, puck och raket",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Välj föremålet. För en hängande boll verkar snörkraft uppåt och tyngdkraft nedåt. För luftkuddepucken balanserar stödet tyngdkraften och horisontella krafter kan försummas efter knuffen. För den idealiserade raketen långt från himlakroppar med avstängd motor försummas yttre påverkan. Samtliga illustrerar noll resultant men olika kraftdiagram.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-slope-filter",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Mätmetod för lutande plan och fallande filter",
+      "keywords": [
+        "lutande plan",
+        "kaffefilter",
+        "luftmotstånd",
+        "dynamometer"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Station 7–8 · lutning och fall",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Håll vagnen stilla och dra med dynamometern parallellt med planet. Dela upp tyngdkraften i mg sin α längs planet och mg cos α vinkelrätt mot planet. Vid liten friktion balanserar draget den parallella komponenten. Väg filtret och studera först den del av fallet där hastigheten är ungefär konstant; använd då kraftjämvikt. Använd egna mätningar.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-supports",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kraftdiagram för två stöd",
+      "keywords": [
+        "två snören",
+        "planka",
+        "bockar",
+        "polygontåg",
+        "parallellogram"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Station 9–10 · två stöd",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Välj kulan respektive plankan som system. Rita spännkrafterna längs snörena och addera med parallellogram eller polygontåg. Deras summa balanserar tyngdkraften i vila. Rita plankans normalkrafter vid stöden; deras summa balanserar tyngden. Lika stora stödreaktioner gäller här vid jämn planka och symmetrisk uppställning, inte generellt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-lab-force-report",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Redovisning av laboration olika krafter",
+      "keywords": [
+        "redovisning",
+        "stationer",
+        "bokstöd"
+      ],
+      "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+      "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+      "location": "Redovisa station 1–10",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "body": "Redovisa station 1–10 med kraftdiagram och motiveringar. Ange avläsningar med enhet och visa minst en kraftbestämning med jämvikt. Bokstöd 401–403, 402–404, 404–409 och 411 enligt målen. Vid räknestuga hänvisas till extra övning om Newtons första och andra lag. Ingen lösning till bokuppgift 411 ingår.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-cart-setup",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vagn och vikt: figur, givet och sökt",
+      "keywords": [
+        "sensorvagn",
+        "trissa",
+        "vagn och vikt",
+        "system"
+      ],
+      "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+      "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+      "location": "Rita figur, ange givet och sökt",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "body": "Vågrät bana, sensorvagn 250 g, hängande vikt 50 g, lätt tråd och trissa. Tråden löper i höjd med fästet; använd stopp så att vagnen fångas upp och vikten inte träffar golvet. Modellen försummar friktion samt trådens och trissans massa. Omvandla massor till kg, markera framåt för vagnen och nedåt för vikten, ange a och Fₛ som sökta.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-cart-acceleration",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vagn och vikt: gemensam acceleration",
+      "keywords": [
+        "vagn och vikt",
+        "gemensam acceleration",
+        "systemgräns",
+        "interna krafter"
+      ],
+      "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+      "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+      "location": "A · Bestäm accelerationen",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "body": "Välj vagn och vikt som ett system. Snörkrafterna är interna och accelerationerna har samma belopp. Vagnens tyngdkraft och normalkraft balanseras. Newton II längs rörelsen: F_res = ma; m_vi g = (m_va + m_vi)a; a = m_vi g/(m_va + m_vi). Källans genomarbetade exempel: a = (0,050 kg · 9,82 m/s²)/(0,250 kg + 0,050 kg) = 0,491 N/0,300 kg ≈ 1,6 m/s².",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-cart-tension",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Vagn och vikt: byt system för snörkraft",
+      "keywords": [
+        "snörkraft",
+        "systembyte",
+        "kraftlagen"
+      ],
+      "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+      "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+      "location": "B · Byt system till bara vagnen",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "body": "Välj bara vagnen och rita om krafterna. I den friktionsfria modellen är F_res = Fₛ och därför Fₛ = m_va a. Med accelerationen från A: Fₛ ≈ 0,250 kg · 1,6 m/s² = 0,40 N. Den är mindre än viktens tyngdkraft 0,491 N; skillnaden accelererar själva vikten nedåt. Detta är källans genomarbetade exempel, inte en separat målkontroll.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-cart-measurement",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Sensorvagn: mät accelerationen med v–t-graf",
+      "keywords": [
+        "SPARKvue",
+        "Smart Cart",
+        "mätintervall",
+        "lutning",
+        "sekant"
+      ],
+      "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+      "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+      "location": "C · Mät med sensorvagnen",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "body": "Anslut Smart Cart i PASCO SPARKvue, välj hastighet mot tid, släpp utan knuff, stoppa insamlingen efter passagen. Välj den tidiga ungefär räta delen efter att vagnen börjat röra sig och före stoppet. Beräkna a = Δv/Δt från två punkter eller läs koefficienten för t vid linjär anpassning. Originalets tangentverktyg visade 1,617 m/s² vid t = 1,270 s. Källans övningsdata för det tidiga intervallet: (0,439 − 0,119) m/s / (1,30 − 1,10) s = 1,60 m/s². Mätningen startade före rörelsen, så v/t från en enda punkt är olämpligt.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-cart-report",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Redovisning av försök med vagn och vikt",
+      "keywords": [
+        "försök A C",
+        "bokstöd",
+        "mätosäkerhet"
+      ],
+      "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+      "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+      "location": "Redovisa försöket",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "body": "Redovisa A–C: figur, båda kraftberäkningarna, v–t-graf, mätintervall, uppmätt acceleration och förklaring till skillnader. Beakta friktion, trissans rotation och val av intervall. Bokstöd 412–414, 412 och 425, 416–417 enligt målen. Vid tid över: tidigare tilldelade bokuppgifter samt Kraftlagen och Kraft och rörelse i Kunskapsmatrisen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-phet-force-setup",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "PhET kraft och rörelse: mätserie",
+      "keywords": [
+        "PhET",
+        "laboration 13",
+        "friktion",
+        "målhastighet"
+      ],
+      "path": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+      "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
+      "location": "Ställ in PhET",
+      "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
+      "body": "Öppna Kraft och rörelse – Grunder, fliken Acceleration. Slå på Krafter, Summan av krafter, Värden, Massor, Fart och Acceleration. Ta bort startlådan; välj flickan 40 kg. Ställ påskjutande kraft till 150 N och låg men synlig friktion så att hon börjar glida. Behåll inställningarna. Starta från vila för varje målhastighet 5, 10, 15, 20, 25, 30, 35 och 40 m/s. Upprepa minst en mätning; vid 40 m/s antecknas första gången mätaren når gränsen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-phet-force-compare",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "PhET: två sätt att bestämma accelerationen",
+      "keywords": [
+        "PhET",
+        "grafens lutning",
+        "nettokraft",
+        "acceleration"
+      ],
+      "path": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+      "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
+      "location": "2–3 · Två vägar till acceleration",
+      "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
+      "body": "Sätt tid på x-axeln och hastighet på y-axeln, anpassa en linje till punkterna i delen med ungefär konstant acceleration. Välj två punkter på linjen: a = Δv/Δt. Använd sedan nettokraften under glidningen: a = (150 N − F_fr)/(40 kg). Jämför värden med enhet och rimlighet utifrån tidmätningen; accelerationsmätaren är en tredje kontroll. Exempel på linjelutning finns i källan; använd egna mätvärden i slutsatsen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-phet-force-friction",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "PhET: friktionens inverkan på v–t-grafen",
+      "keywords": [
+        "friktionsreglage",
+        "v-t-graf",
+        "fartgräns",
+        "nettokraft"
+      ],
+      "path": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+      "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
+      "location": "4 c · Få grafen att plana ut",
+      "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
+      "body": "Behåll massa och påskjutande kraft. Jämför körningar med olika friktion före fartgränsen. Förklara ändrad lutning via nettokraft och acceleration. I glidning blir accelerationen noll när friktionen balanserar dragkraften; en fartgräns i simuleringen är en separat effekt och får inte förväxlas med kraftjämvikt. Pröva själv i källans modell.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-phet-force-report",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Redovisning av PhET laboration 13",
+      "keywords": [
+        "labbprotokoll",
+        "bokstöd",
+        "tidtabell"
+      ],
+      "path": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+      "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
+      "location": "Lämna in laboration 13",
+      "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
+      "body": "Redovisa labbuppgift 1–5: tidtabell, v–t-graf, båda beräkningarna av acceleration och slutsats. Bifoga egna svar på 4 a–c och hur grafen försöktes planas ut. Kontrollera enheter för tid, hastighet, kraft och acceleration. Bokstöd 416, 412 och 416, 460 och 462 enligt målen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-mass-weight",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Massa och tyngd på jorden och månen",
+      "keywords": [
+        "massa",
+        "tyngdkraft",
+        "månen",
+        "gravitation"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+      "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
+      "location": "Massa och tyngd på jorden och månen",
+      "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
+      "body": "Fg = mg. g kan anges i m/s² eller N/kg. Använd 9,82 N/kg på jorden och ungefär 1,6 N/kg på månen. Samma föremål har samma massa, men tyngdkraften beror på lokalt g. Rita tyngdkraftspilarna i samma skala.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-motion-graphs",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Två rörelsefall i v–t-grafen",
+      "keywords": [
+        "konstant acceleration",
+        "konstant hastighet",
+        "area",
+        "förflyttning"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+      "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
+      "location": "En hastighet, två rörelsefall",
+      "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
+      "body": "Vid konstant acceleration gäller v = v₀ + at och s = v₀t + at²/2. Arean under v–t-grafen ger förflyttning: rektangel från starthastigheten och triangel från förändringen i hastighet. Vid a = 0 återstår rektangeln. Källans interaktiva graf visar de båda fallen; pröva själv innan arean visas.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-force-law",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Tröghetslagen eller kraftlagen: val av metod",
+      "keywords": [
+        "tröghetslagen",
+        "kraftlagen",
+        "bromsning",
+        "resultant"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+      "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
+      "location": "Välj mellan tröghetslagen och kraftlagen",
+      "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
+      "body": "Läs först av rörelsen. Vid konstant hastighet är kraftresultanten noll. Om en vagn fortfarande rör sig framåt men saktar ner, är accelerationen och resultanten bakåtriktade. Följ figur → givet → sökt → formel → svar, med riktning och enheter.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-newton-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: extra övning Newtons lagar",
+      "keywords": [
+        "bokarbete",
+        "401",
+        "425",
+        "488",
+        "489",
+        "Kunskapsmatrisen"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+      "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
+      "location": "Extra övning – Newtons första och andra lag",
+      "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
+      "body": "Gör klart de redan tilldelade uppgifterna 401–425 på s. 98–99 och 103–104. Markera en uppgift du kan motivera och en du vill fråga om. Vidare träning 488–489 på s. 149; välj i 489 en situation med redan behandlade krafter. I Kunskapsmatrisen: Tröghetslagen, Kraftlagen eller Resultant och komposanter enligt vilket steg du behöver öva. Inga uppgiftslösningar återges.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-force-system",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Kraftuppgift: välj föremål och systemgräns",
+      "keywords": [
+        "systemgräns",
+        "figur",
+        "givet",
+        "sökt",
+        "intern kraft"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+      "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
+      "location": "Börja med figuren",
+      "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
+      "body": "Följ figur → givet → sökt → formel → svar. Markera systemgräns och rita enbart krafter på valt system. Avgör vilka krafter som är interna respektive externa vid systembyte. Ange riktning och enhet i slutsatsen.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-sleds",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Två kälkar: kraftlagen och systembyte",
+      "keywords": [
+        "kälkar",
+        "snörkraft",
+        "friktion",
+        "system"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+      "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
+      "location": "Två kälkar, ett system",
+      "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
+      "body": "Källans genomarbetade övningsexempel: välj båda kälkarna, summera yttre krafter längs rörelsen: 20 − 6 − 4 = 10 N. Båda massorna accelereras: m_tot = 3,0 + 2,0 = 5,0 kg. Newton II: a = F_res/m_tot = 10 N/5,0 kg = 2,0 m/s² åt höger. Byt därefter till bakre kälken för snörkraften: Fₛ − F_fr = ma. Behåll accelerationen från hela systemet; använd den bakre kälkens massa och friktion. Övningens övriga reglagelägen och elevsvar ingår inte.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-equilibrium",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Skilj kraftjämvikt och momentjämvikt",
+      "keywords": [
+        "momentjämvikt",
+        "kraftjämvikt",
+        "momentpunkt"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+      "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
+      "location": "Kraftjämvikt och momentjämvikt",
+      "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
+      "body": "Rita krafterna på stången och ange vald momentpunkt. Markera medurs och moturs. En kropp i jämvikt kräver både att summan av krafterna är noll och att summan av momenten är noll. Stödkrafter måste därför också ingå i kraftdiagrammet.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+    },
+    {
+      "id": "fy1-force-review-force-book",
+      "kind": "knowledge",
+      "course": "Fy1",
+      "title": "Bokarbete: extra övning kraftkapitlet",
+      "keywords": [
+        "bokarbete",
+        "401",
+        "487",
+        "488",
+        "489"
+      ],
+      "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+      "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
+      "location": "Extra övning – kraftkapitlet",
+      "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
+      "body": "Fortsätt med redan tilldelade uppgifter 401–487. Prioritera en oavslutad uppgift i det område du valde vid starten. När bokarbetet är klart: Kunskapsmatrisen eller 488–489 på s. 149. Lämna en lösning där figur, motivering och enheter går att följa.",
+      "review": "source-reviewed pilot; teacher approval pending",
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     }
   ],
   "coverage": {
@@ -4330,7 +4768,7 @@
   },
   "fy1Chapter4Backfill": {
     "sourceCommit": "e880d2f0bcc46c3be31e6b05f7f61d30e69e854b",
-    "scope": "Åtta teorilektioner. Metodkort och källkarta; inte ny originalgranskning. Aktiviteter, numrerade bokexempel och målkontroller hålls utanför. Fem kompletterande övnings-/laborationslektioner återstår.",
+    "scope": "Samtliga 13 registrerade lektioner: åtta teorilektioner, två extra övningar och tre laborations-/försökslektioner. Metodkort och källkarta; inte ny originalgranskning. Individuella målkontroller, numrerade bokexempel och uppgiftsbanker hålls utanför. Interaktiva modeller länkas till lektionen.",
     "lessons": [
       {
         "path": "fy1/kapitel-4/newtons-forsta-lag/newtons-forsta-lag.js",
@@ -4769,6 +5207,291 @@
         ],
         "bookCards": [
           "fy1-force-hooke-book"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-4/olika-krafter/olika-krafter.js",
+        "blob": "167e5eee4b39edb6cea326145ebddf21d60875a3",
+        "locations": [
+          {
+            "title": "Rita krafterna innan du mäter",
+            "cardIds": [
+              "fy1-force-lab-force-contact"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ordna stationer och protokoll",
+            "cardIds": [
+              "fy1-force-lab-force-protocol"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Station 1–3 · vikt och kloss",
+            "cardIds": [
+              "fy1-force-lab-force-contact"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Station 4–6 · boll, puck och raket",
+            "cardIds": [
+              "fy1-force-lab-force-free"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Station 7–8 · lutning och fall",
+            "cardIds": [
+              "fy1-force-lab-force-slope-filter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Station 9–10 · två stöd",
+            "cardIds": [
+              "fy1-force-lab-force-supports"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kontrollera modellen med ett flygplan",
+            "cardIds": [],
+            "status": "excluded-activity"
+          }
+        ],
+        "bookCards": [
+          "fy1-force-lab-force-report"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "numrerade bokuppgiftslösningar",
+          "övningsbank och elevsvar; endast metodstöd och utvalda offentliga genomarbetade undervisningsexempel"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-4/vagn-och-vikt/vagn-och-vikt.js",
+        "blob": "600a48b1f01ebedf4d12216e85648afb647d4238",
+        "locations": [
+          {
+            "title": "Hur stor acceleration får vagnen?",
+            "cardIds": [
+              "fy1-force-cart-acceleration"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Rita figur, ange givet och sökt",
+            "cardIds": [
+              "fy1-force-cart-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "A · Bestäm accelerationen",
+            "cardIds": [
+              "fy1-force-cart-acceleration"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "B · Byt system till bara vagnen",
+            "cardIds": [
+              "fy1-force-cart-tension"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "C · Mät med sensorvagnen",
+            "cardIds": [
+              "fy1-force-cart-measurement"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Läs lutningen, jämför intervallen",
+            "cardIds": [
+              "fy1-force-cart-measurement"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-force-cart-report"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "numrerade bokuppgiftslösningar",
+          "övningsbank och elevsvar; endast metodstöd och utvalda offentliga genomarbetade undervisningsexempel"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-4/phet-newtons-andra-lag/phet-newtons-andra-lag.js",
+        "blob": "104159ab205cb4ad5283e064662cddbd73e83d10",
+        "locations": [
+          {
+            "title": "Hur syns en kraft i en v–t-graf?",
+            "cardIds": [
+              "fy1-force-phet-force-friction"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ställ in PhET",
+            "cardIds": [
+              "fy1-force-phet-force-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "1 · Mät tider till 5–40 m/s",
+            "cardIds": [
+              "fy1-force-phet-force-setup"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "2–3 · Två vägar till acceleration",
+            "cardIds": [
+              "fy1-force-phet-force-compare"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "4 a–b · Ändra friktionen",
+            "cardIds": [
+              "fy1-force-phet-force-friction"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "4 c · Få grafen att plana ut",
+            "cardIds": [
+              "fy1-force-phet-force-friction"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-force-phet-force-report"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "numrerade bokuppgiftslösningar",
+          "övningsbank och elevsvar; endast metodstöd och utvalda offentliga genomarbetade undervisningsexempel"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/extra-ovning-newtons-lagar.js",
+        "blob": "cafdc8cc6d618816f4f5503c94d316f1351a7a08",
+        "locations": [
+          {
+            "title": "Vilket steg behöver du träna på?",
+            "cardIds": [
+              "fy1-force-review-newton-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Massa och tyngd på jorden och månen",
+            "cardIds": [
+              "fy1-force-review-mass-weight"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "En hastighet, två rörelsefall",
+            "cardIds": [
+              "fy1-force-review-motion-graphs"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Välj mellan tröghetslagen och kraftlagen",
+            "cardIds": [
+              "fy1-force-review-force-law"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Räkna och jämför lösningar",
+            "cardIds": [
+              "fy1-force-review-newton-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Träna där du fastnade",
+            "cardIds": [
+              "fy1-force-review-newton-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-force-review-newton-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "numrerade bokuppgiftslösningar",
+          "övningsbank och elevsvar; endast metodstöd och utvalda offentliga genomarbetade undervisningsexempel"
+        ]
+      },
+      {
+        "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/extra-ovning-kraftkapitlet.js",
+        "blob": "e027d2e825e536499f97b0263c10bc80b27bd679",
+        "locations": [
+          {
+            "title": "Vilket steg behöver du öva på?",
+            "cardIds": [
+              "fy1-force-review-force-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Börja med figuren",
+            "cardIds": [
+              "fy1-force-review-force-system"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Två kälkar, ett system",
+            "cardIds": [
+              "fy1-force-review-sleds"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Ta reda på snörkraften",
+            "cardIds": [
+              "fy1-force-review-sleds"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Kraftjämvikt och momentjämvikt",
+            "cardIds": [
+              "fy1-force-review-equilibrium"
+            ],
+            "status": "method-support"
+          },
+          {
+            "title": "Gör om ett steg själv",
+            "cardIds": [
+              "fy1-force-review-force-book"
+            ],
+            "status": "method-support"
+          }
+        ],
+        "bookCards": [
+          "fy1-force-review-force-book"
+        ],
+        "excluded": [
+          "individuella målkontroller och svar",
+          "numrerade bokuppgiftslösningar",
+          "övningsbank och elevsvar; endast metodstöd och utvalda offentliga genomarbetade undervisningsexempel"
         ]
       }
     ]
