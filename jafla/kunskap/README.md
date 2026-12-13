@@ -56,3 +56,6 @@ Den numeriska efterkontrollen av första importen prövade 266 uttryck som kunde
 
 ### Ma4 – kapitel 1
 72 nya källbundna metodkort från samtliga 15 tidigare otäckta lektionsadresser, inklusive 288 byteexakta MathML-fragment från valda undervisningsavsnitt. Källkarta ma4Chapter1Backfill. Bevarad katetnotation, symmetrier, lösningsfamiljer, additions- och dubbelvinkelformler, identiteter, grafavläsning, radianer och modeller. Fasomskrivningen behåller källans villkor a>0. Bokhänvisningar utan numrerade bokfacit. Ingen fullständig original- eller bild-för-bild-granskning, ingen lärarattest, ingen AI-anslutning och inga ordinarie lektioner ändrade. Hela biblioteket 717 kort från 155/218 registrerade adresser; Ma4 17/49.
+
+## Ma4 kapitel 2 – 2026-12-13
+106 nya metodkort, 435 exakta MathML-fragment, samtliga 12 registrerade lektionsadresser. Kartan anger valda undervisningsavsnitt och 24 utelämnade individuella övnings-/målbilder. Deriveringsregler, gränsvärden i radianer, kedje-, produkt- och kvotregel, logaritmderivata, extremvärden, tillämpningar, asymptoter och grafskissning. Bokreferenser återger publicerade uppgiftsnummer och nivåkrav; bokens uppgifter har inte återverifierats. Ingen ny original- eller fullständig renderingsgranskning. Inga lärargodkännanden eller AI-anrop. Ordinarie webblektioner oförändrade.
