@@ -561,6 +561,55 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och åtgärd: Tre kort kompletterade med reproducerbar mätmetod, fysikens problemlösningsordning, enhetsanalys som ledtråd och hänvisning till aktuella planeringen. Inga nya bedömningsfacit eller elevlektioner ändrade.
 - Rättelse: `7b4520c42463167b00440b3e5d8b05210f153811`; regression `9c4a5b9503aafa4e9e87495ea3b9464ba81fe7cb`. Originalfilm/PDF, bok och faktisk rendering ej nyverifierade. Ingen lärarattest.
 
+
+### JAFLA-FY1-003-001 – Hastighet
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/hastighet/hastighet.js` (blob `4ca7e7c17e6a893e382564598bf849c424adb6cc`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 5 kort: tydligare referenssystem, proportionell graf, ljudmätningens härledning och enhetskontroll.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-003-002 – s–t-graf
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/s-t-graf/s-t-graf.js` (blob `4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 3 kort: grafens höjd/lutning, tangentmetod och gångmodell. Ett tidigare kort innehöll tabellfacit till en enskild skiss. Numeriska svar borttagna, generell metod och ledtråd kvar.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-003-003 – Vagnlaborationen
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/hastigheten-for-en-vagn/hastigheten-for-en-vagn.js` (blob `5952728ad113613d741d8b08fa3242775919930b`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 3 kort: testklipp, rollfördelning, sekantintervall, jämförelse av mätosäkerhet och samma körning i båda graferna.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-003-004 – Acceleration
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/acceleration/acceleration.js` (blob `0a9bb4bf1dbcc5194acb95a065fe48086c46339b`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 3 kort: observationsvillkor, medelacceleration, teckenvägledning och fallmodell; självständigt bromsfacit uteslutet.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-003-005 – Konstant acceleration
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/konstant-acceleration/konstant-acceleration.js` (blob `61494f12e5bb6d63b889c8b29347662c47718a1c`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 5 kort: starthastighet kontra ändring, areamodell, tecken, enhetskontroll och stegvis härledningsstöd. Bokuppgiftens värden och facit ej importerade.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
+### JAFLA-FY1-003-006 – v–t- och a–t-grafer
+- Upptäckt: 2026-12-13; källa: Jaflas fördjupning mot befintlig webblektion.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P1.
+- Källfil: `fy1/kapitel-3/v-t-och-a-t-grafer/v-t-och-a-t-grafer.js` (blob `9bf7d65cf371cd1f3cd5ed14960be74000e81db5`); källavsnitten anges i knowledge.json/fy1Chapter3Backfill.
+- Belägg och åtgärd: 4 kort: skiljer idealiserad graf från lärarens mätvärde, tecknad area kontra sträcka, jämför tre uttryckliga metoder och två samtidiga grafer.
+- Rättelse: `d6f11b5a57e35990195f9d73d9e848a2dd0bdc29`; regression `b013b9a38675146971ca62f6ff8b71a3ade08515`. Originalfilm/PDF och faktisk rendering ej nyverifierade. Ingen lärarattest.
+
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
