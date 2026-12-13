@@ -7962,7 +7962,10 @@
       "url": "fy2/kapitel-3/elektriska-falt/",
       "body": "F⃗=qE⃗, a⃗=F⃗/m. Positiv laddning med fältet, negativ mot fältet. Samma laddningsbelopp ger samma kraftbelopp, elektronen får större acceleration än protonen på grund av mindre massa. E=U/d för homogent fält mellan ideala parallella plattor. Definiera E:s riktning med positiv testladdning. Rita E, F, a i den ordningen. Vid lika kraftbelopp får elektronen cirka 1836 gånger protonens acceleration. F_y=qE_y använder tecknad laddning; E=U/d avser belopp. Randfält och tyngdkraft försummas.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>d</mi></mrow></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-eenergy",
@@ -7982,7 +7985,17 @@
       "url": "fy2/kapitel-3/elektriska-falt/",
       "body": "Definiera ΔV=V_slut−V_start. ΔE_k=−qΔV. När en proton accelereras från vila genom positivt spänningsbelopp U: |q|U=mv²/2; 2|q|U=mv²; v²=2|q|U/m; v=√(2|q|U/m). Källans 250 V ger cirka 2,19·10⁵ m/s. Beloppsformen gäller denna accelererande situation, inte godtycklig ΔV. Full insättning: v=√[(2·1,602·10⁻¹⁹ C·250 V)/(1,673·10⁻²⁷ kg)]≈2,19·10⁵ m/s. Positiv rot för fart. C·V=J, J/kg=m²/s². Reglagets v∝√U gäller samma proton från vila; håll isär fast undervisningsexempel och ändrad spänning.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>W</mi><mi>fält</mi></msub><mo>=</mo><msub><mrow><mo>Δ</mo><mi>E</mi></mrow><mi>k</mi></msub></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>p</mi></msub><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mn>2</mn><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi><mo>=</mo><msub><mi>m</mi><mi>p</mi></msub><msup><mi>v</mi><mn>2</mn></msup></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>2</mn><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi></mrow><msub><mi>m</mi><mi>p</mi></msub></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi></mrow><msub><mi>m</mi><mi>p</mi></msub></mfrac></msqrt></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>v</mi><mo>≈</mo><mn>2,19</mn><mo>·</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mrow><mo>Δ</mo><mi>E</mi></mrow><mi>k</mi></msub><mo>=</mo><mo>−</mo><mi>q</mi><mo>Δ</mo><mi>V</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mrow><mo>Δ</mo><mi>E</mi></mrow><mi>k</mi></msub><mo>=</mo><mo>|</mo><mi>q</mi><mo>|</mo><mi>U</mi></math>"
+      ]
     },
     {
       "id": "fy2-edeflect",
@@ -8002,7 +8015,20 @@
       "url": "fy2/kapitel-3/elektriska-falt/",
       "body": "Övre plattan positiv, elektron vågrätt in, acceleration uppåt. 1 E=U/d. 2 a_y=|q|E/m_e. 3 v_x=v₀, t=L/v₀. 4 y=a_yt²/2. 5 v_y=a_yt. 6 α=arctan(v_y/v_x). Kontrollera y<d/2 vid start mitt i gapet. Källans exempel U=60 V, d=0,030 m, L=0,050 m, v₀=8,0·10⁶ m/s: E=2000 V/m, a_y≈3,52·10¹⁴ m/s², t=6,25 ns, y≈6,87 mm, v_y≈2,20·10⁶ m/s, α≈15,4°. Randfält och andra krafter försummas. Full insättning: E=60/0,030 V/m=2,0·10³ V/m; a_y=(1,602·10⁻¹⁹·2,0·10³)/(9,109·10⁻³¹) m/s²≈3,52·10¹⁴ m/s². t=0,050/(8,0·10⁶) s=6,25·10⁻⁹ s. y=(3,52·10¹⁴)(6,25·10⁻⁹)²/2 m≈6,87·10⁻³ m; v_y=(3,52·10¹⁴)(6,25·10⁻⁹) m/s≈2,20·10⁶ m/s; α=arctan(2,20/8,0)≈15,4°. Jämför med d/2=15 mm före tolkning. Gemensam geometrisk skala, pilar är riktningssymboler.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>60</mn><mspace width=\"0.25em\"/><mtext>V</mtext></mrow><mrow><mn>0,030</mn><mspace width=\"0.25em\"/><mtext>m</mtext></mrow></mfrac><mo>=</mo><mn>2,0</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=\"0.25em\"/><mtext>V/m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo>|</mo><mi>q</mi><mo>|</mo><mi>E</mi></mrow><mrow><msub><mi>m</mi><mi>e</mi></msub></mrow></mfrac><mo>≈</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1,602</mn><mo>·</mo><msup><mn>10</mn><mn>−19</mn></msup><mspace width=\"0.25em\"/><mtext>C</mtext><mo>)</mo><mo>(</mo><mn>2,0</mn><mo>·</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width=\"0.25em\"/><mtext>N/C</mtext><mo>)</mo></mrow><mrow><mn>9,109</mn><mo>·</mo><msup><mn>10</mn><mn>−31</mn></msup><mspace width=\"0.25em\"/><mtext>kg</mtext></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>≈</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext></mrow></mtd></mtr></mtable></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>L</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>⇒</mo><mi>t</mi><mo>=</mo><mfrac><mi>L</mi><msub><mi>v</mi><mn>0</mn></msub></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>t</mi><mo>=</mo><mfrac><mrow><mn>0,050</mn><mspace width=\"0.25em\"/><mtext>m</mtext></mrow><mrow><mn>8,0</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></mrow></mfrac><mo>=</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>y</mi><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>y</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>6,87</mn><mspace width=\"0.25em\"/><mtext>mm</mtext><mspace width=\"0.25em\"/><mtext>uppåt</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><msup><mrow><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>≈</mo><mn>6,87</mn><mo>·</mo><msup><mn>10</mn><mn>−3</mn></msup><mspace width=\"0.25em\"/><mtext>m</mtext></mrow></mtd></mtr></mtable></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><msub><mi>a</mi><mi>y</mi></msub><mi>t</mi><mo>≈</mo><mn>2,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>≈</mo><mo>(</mo><mn>3,52</mn><mo>·</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width=\"0.25em\"/><mtext>m/s²</mtext><mo>)</mo><mo>(</mo><mn>6,25</mn><mo>·</mo><msup><mn>10</mn><mn>−9</mn></msup><mspace width=\"0.25em\"/><mtext>s</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>2,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></mrow></mtd></mtr></mtable></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>α</mi><mo>=</mo><mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><mrow><msub><mi>v</mi><mi>y</mi></msub></mrow><mrow><msub><mi>v</mi><mi>x</mi></msub></mrow></mfrac><mo>)</mo><mo>≈</mo><mn>15,4</mn><mo>°</mo></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>α</mi><mo>=</mo><mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><mrow><mn>2,20</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></mrow><mrow><mn>8,0</mn><mo>·</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width=\"0.25em\"/><mtext>m/s</mtext></mrow></mfrac><mo>)</mo><mo>≈</mo><mn>15,4</mn><mo>°</mo></math>"
+      ]
     },
     {
       "id": "fy2-eproportion",
@@ -8021,7 +8047,11 @@
       "url": "fy2/kapitel-3/elektriska-falt/",
       "body": "Ingen horisontell kraft, konstant v_x. Med samma v₀,d,L är y proportionell mot U. Från y=a_y L²/(2v₀²) följer att dubbel ingångsfart ger en fjärdedel av avböjningen, om partikeln går fri från plattorna. Eliminera t ur x=v₀t och y=a_yt²/2: y=a_yL²/(2v₀²)=|q|UL²/(2m_edv₀²). v_y/v_x=a_yL/v₀²; vinkeln bestäms med arctan, inte direkt proportionalitet för själva vinkeln. Pröva en variabel åt gången; inget individuellt talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>x</mi><mo>=</mo><msub><mi>v</mi><mrow><mn>0</mn><mi>x</mi></mrow></msub><mi>t</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>y</mi><mo>=</mo><msub><mi>v</mi><mrow><mn>0</mn><mi>y</mi></mrow></msub><mi>t</mi><mo>+</mo><mfrac><mrow><msub><mi>a</mi><mi>y</mi></msub><msup><mi>t</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-efield-book",
@@ -8096,7 +8126,11 @@
       "url": "fy2/kapitel-3/magnetism/",
       "body": "Kompassens nordände följer lokalt B; fältlinjer går N→S utanför och S→N inuti magneten. Φ=BA för homogent fält vinkelrätt mot ytan. Allmänt Φ=BA cos θ där θ är vinkeln mellan fält och normal. 1 T=1 Wb/m². Ändrad area vid samma B ändrar Φ, inte B. I areamodellen ligger prickarna kvar när endast A ändras; när B ökar blir symboltätheten större över hela fältet. Prickar ut ur bilden, kryss in. Symbolantal är inte verkligt antal fältlinjer. Kompassmodellen försummar jordfältet.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>=</mo><mfrac><mi>Φ</mi><mi>A</mi></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-fluxcalc",
@@ -8116,7 +8150,16 @@
       "url": "fy2/kapitel-3/magnetism/",
       "body": "4,0 cm=0,040 m, 6,0 cm=0,060 m, A=0,040·0,060 m²=0,0024 m². Φ=0,96 mWb=0,00096 Wb. B=Φ/A=0,40 T för vinkelrätt homogent fält. Areaomvandling 1 cm²=10⁻⁴ m². Lös först B ur Φ=BA: B=0,00096 Wb/0,0024 m²=0,40 Wb/m²=0,40 T. Figurens fält går ut ur sidan. Omvandla båda sidlängder före multiplikation eller 24 cm²=24·10⁻⁴ m².",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mn>4,0</mn><mspace width=\"0.25em\"/><mtext>cm</mtext><mo>=</mo><mn>0,040</mn><mspace width=\"0.25em\"/><mtext>m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mn>6,0</mn><mspace width=\"0.25em\"/><mtext>cm</mtext><mo>=</mo><mn>0,060</mn><mspace width=\"0.25em\"/><mtext>m</mtext></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>A</mi><mo>=</mo><mn>0,040</mn><mo>·</mo><mn>0,060</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup><mo>=</mo><mn>0,0024</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtable columnalign=\"left\" rowspacing=\"0.35em\"><mtr><mtd><mrow><mi>Φ</mi><mo>=</mo><mn>0,96</mn><mspace width=\"0.25em\"/><mtext>mWb</mtext></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mn>9,6</mn><mo>·</mo><msup><mn>10</mn><mn>−4</mn></msup><mspace width=\"0.25em\"/><mtext>Wb</mtext></mrow></mtd></mtr></mtable></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>=</mo><mfrac><mi>Φ</mi><mi>A</mi></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>=</mo><mfrac><mrow><mn>0,00096</mn><mspace width=\"0.25em\"/><mtext>Wb</mtext></mrow><mrow><mn>0,0024</mn><mspace width=\"0.25em\"/><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mrow></mfrac></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>=</mo><mn>0,40</mn><mspace width=\"0.25em\"/><mtext>T</mtext></math>"
+      ]
     },
     {
       "id": "fy2-mag-book",
@@ -8561,7 +8604,12 @@
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Φ=BA cos θ med θ mellan normal och B. Vid jämn rotation θ=ωt (vald startfas). u=−N dΦ/dt=NBAω sin θ. Maxflöde ger nollspänning, nollflöde vid 90° ger maximal positiv spänning enligt vald orientering. Stoppad spole ger ingen induktion. Härled Φ(t)=BA cos(ωt), dΦ/dt=−BAω sin(ωt), u=−N dΦ/dt=NBAω sin(ωt); Û=NBAω. Välj normal, inte spolplan. Paus i grafen är inte fysiskt stoppad spole. Knyt till ström → B → ändrat Φ → inducerad u.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>A</mi><mi mathvariant=\"normal\">cos</mi><mi>θ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mo>−</mo><mi>N</mi><mfrac><mrow><mi>d</mi><mi>Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mi>ω</mi><mi mathvariant=\"normal\">sin</mi><mi>θ</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-ac",
@@ -8578,7 +8626,18 @@
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "u(t)=Û sin(ωt), ω=2πf, T=1/f. Û toppvärde, u ögonblicksvärde, U_eff effektivvärde. För sinus U_eff=Û/√2 och I_eff=Î/√2. T i s, f i Hz. Nätspänningsexemplet: Û=√2·230 V≈325 V; T=1/50 s=0,020 s; ω=2π·50 rad/s=100π rad/s; u(t)=325 sin(100πt) V, t i sekunder. Startfas vald så u(0)=0 och u ökar. Skilj ögonblicks-, topp- och effektivvärde. Inget talfacit till självständiga följdexemplet.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mover><mi>U</mi><mo>^</mo></mover><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><msub><mi>U</mi><mtext>eff</mtext></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mover><mi>U</mi><mo>^</mo></mover><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>·</mo><mn>230</mn><mspace width=\".2em\"/><mtext>V</mtext><mo>≈</mo><mn>325</mn><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mi>f</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>50</mn><mspace width=\".2em\"/><mtext>Hz</mtext></mrow></mfrac><mo>=</mo><mn>0,020</mn><mspace width=\".2em\"/><mtext>s</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>100</mn><mi>π</mi><mspace width=\".2em\"/><mtext>rad/s</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>325</mn><mi mathvariant=\"normal\">sin</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo><mspace width=\".2em\"/><mtext>V</mtext></mrow></math>"
+      ]
     },
     {
       "id": "fy2-rms",
@@ -8597,7 +8656,25 @@
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Konstant R: p(t)=u²(t)/R. sin²θ+cos²θ=1; kvadratmedelvärden över hel period lika, alltså medel(sin²)=1/2. Medeleffekt=Û²/(2R). Likställ U_eff²/R=Û²/(2R), så U_eff²=Û²/2 och U_eff=Û/√2. Medelvärdet av tecknad sinus är noll, inte dess kvadrat. Motivera att sin² och cos² har lika medelvärde: de är förskjutna en fjärdedels period och medel tas över hel period. Därför 2·medel(sin²)=1. Sätt u=Û sin(ωt) i p=u²/R; medel(p)=Û²·medel(sin²)/R=Û²/(2R). Likställ likspänningens effekt och ta positiv rot. Faktor √2 gäller sinus.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><msqrt><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover></msqrt><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>I</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>I</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mover><mi>U</mi><mo>^</mo></mover><mo>·</mo><mrow><mi>sin</mi><mo>(</mo><mrow><mi>ω</mi><mi>t</mi></mrow><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>+</mo><mrow><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mover><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>¯</mo></mover><mo>=</mo><mover><mrow><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>¯</mo></mover></mrow></math>",
+        "<math display=\"block\"><mrow><mn>2</mn><mo>·</mo><mover><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>¯</mo></mover><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mover><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mover><mi>p</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mover><msup><mi>u</mi><mn>2</mn></msup><mo>¯</mo></mover><mi>R</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mi>R</mi></mfrac><mo>·</mo><mover><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mrow><mi>ω</mi><mi>t</mi></mrow><mo>)</mo></mrow><mo>¯</mo></mover></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mrow><mn>2</mn><mi>R</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><msup><msub><mi>U</mi><mtext>eff</mtext></msub><mn>2</mn></msup><mi>R</mi></mfrac><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mrow><mn>2</mn><mi>R</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msup><msub><mi>U</mi><mtext>eff</mtext></msub><mn>2</mn></msup><mo>=</mo><mfrac><msup><mover><mi>U</mi><mo>^</mo></mover><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>U</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mover><mi>U</mi><mo>^</mo></mover><msqrt><mn>2</mn></msqrt></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-acbook",
@@ -8614,7 +8691,10 @@
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Uppgifter 373–379, stöd s. 188–191. Frivillig transformator: ideal U₁/U₂=N₁/N₂; kräver växlande flöde. Uppgifter 380–385 separat fortsättning. Nästa områdes läsning/läxa bekräftas av läraren. Socrative utan frågor/svar. Frivillig transformator: konstant likström ger efter transienten konstant flöde och ingen kontinuerlig sekundärspänning. Mobilens laddning kräver även likriktning och reglering. Uppgift 383 frivillig, inget facit.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mfrac><msub><mi>U</mi><mn>1</mn></msub><msub><mi>U</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-demo-method",
@@ -8844,7 +8924,13 @@
       "url": "fy2/kapitel-4/interferens-spalt-gitter/",
       "body": "Vinkelrätt infall, spalter med fast fasförhållande, avlägsen skärm. d är avstånd mellan spalters mittpunkter, α_k mäts från centralriktningen. Nästan parallella strålar ger sin α_k≈Δs/d, alltså Δs≈d sin α_k. Maxvillkor Δs=kλ ger d sin α_k=kλ. Samma maxvillkor för intilliggande spalter i gitter. Markera spalternas mittpunkter, nästan parallella strålar mot avlägsen skärm och den lilla rätvinkliga triangeln vars hypotenusa är d, motstående katet Δs. Skriv Δs≈d sin α_k före maxvillkoret. Positiv och negativ ordning på var sin sida.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mi>B</mi><mi>C</mi></mrow><mi>d</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow><mo>≈</mo><mi>d</mi><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mi>k</mi></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-grating-screen",
@@ -8906,7 +8992,15 @@
       "url": "fy2/kapitel-4/diffraktion/",
       "body": "Dela jämnt belyst spalt i två halvor och para motsvarande punkter. Vägskillnad Δs≈(d/2)sin α₁. Motfas när Δs=λ/2; (d/2)sin α₁=λ/2 ⇒ d sin α₁=λ. För k: dela i 2k lika delar och para intilliggande delar, (d/(2k))sin α_k=λ/2 ⇒ d sin α_k=kλ. k börjar på 1 för mörka minima. Babinet: motsvarande hårstrå ger samma mönster utanför direkta framåtriktningen i idealmodellen. I fjärrfältet har motsvarande punktpar samma vägskillnad. Vid första minimum tar alla punktpar i de två halvorna ut varandra. För högre minimum: dela i 2k lika delar och para intilliggande delar. Skilj från gittermaxvillkoret. Centralmaximum avgränsas av de första mörka minima.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mi>d</mi><mi mathvariant=\"normal\">sin</mi><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></math>",
+        "<math display=\"block\"><mrow><mrow><mi>Δ</mi><mi>s</mi></mrow><mo>≈</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mn>1</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mi>λ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mi>d</mi><mrow><mn>2</mn><mi>k</mi></mrow></mfrac><mo>·</mo><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mspace width=\".2em\"/><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi>λ</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-hair",
@@ -8925,7 +9019,15 @@
       "url": "fy2/kapitel-4/diffraktion/",
       "body": "Mät L till skärm och bredd 2y mellan första mörka minima. Halvera bredden: y=bredd/2. tan α=y/L, α=arctan(y/L), d sin α=λ, d=λ/sin α. Samma enhet för y,L; omvandla λ till m, d till μm. Behåll oavrundad vinkel. Tunnare hårstrå eller längre λ ger bredare centralmaximum vid samma L. Läraren hanterar lasern. Rita centrumlinje och första mörka minimum med L och y. Centralbredden är 2y. Lös y=bredd/2; α=arctan(y/L); d=kλ/sin α, k=1 vid första minimum. Använd inte avstånd mellan godtyckliga ljusa punkter. Låt eleven jämföra egna mätningar.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mi>y</mi><mo>=</mo><mfrac><mrow><mtext>uppmätt bredd</mtext></mrow><mrow><mn>2</mn></mrow></mfrac></math>",
+        "<math display=\"block\"><mi mathvariant=\"normal\">tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>L</mi></mrow></mfrac></math>",
+        "<math display=\"block\"><mi>α</mi><mo>=</mo><mi mathvariant=\"normal\">arctan</mi><mo>(</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>L</mi></mrow></mfrac><mo>)</mo></math>",
+        "<math display=\"block\"><mi>d</mi><mi mathvariant=\"normal\">sin</mi><mi>α</mi><mo>=</mo><mi>k</mi><mi>λ</mi></math>",
+        "<math display=\"block\"><mi>d</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>λ</mi></mrow><mrow><mi mathvariant=\"normal\">sin</mi><mi>α</mi></mrow></mfrac></math>",
+        "<math display=\"block\"><mi>d</mi><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mi mathvariant=\"normal\">sin</mi><mi>α</mi></mrow></mfrac></math>"
+      ]
     },
     {
       "id": "fy2-diffraction-book",
@@ -8960,7 +9062,14 @@
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Läraren och hela klassen mäter samma uppställning med nära vinkelrätt infall. Markera centralriktning och första ljusmaximum, mät L till vägg och y från mitten. tan α=y/L ⇒ α=arctan(y/L); d sin α=nλ ⇒ d=nλ/sin α. Vid känt d: λ=d sin α/n, n≠0. Använd egna gemensamma mätvärden och kontrollera laser/reflexer. Härled från klassens gemensamma uppställning: tan α=y/L ⇒ α=arctan(y/L); d sin α=nλ ⇒ d=nλ/sin α. För annan laser och känt d: λ=d sin α/n. Individuell redovisning ska använda faktiska gemensamma mätvärden, inte påhittad mätserie.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mi>y</mi><mi>L</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>α</mi><mo>=</mo><mi>arctan</mi><mo>(</mo><mfrac><mi>y</mi><mi>L</mi></mfrac><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mi>sin</mi><mi>α</mi><mo>=</mo><mi>n</mi><mi>λ</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mi>λ</mi></mrow><mrow><mi>sin</mi><mi>α</mi></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>sin</mi><mi>α</mi></mrow><mi>n</mi></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-cd-depth",
@@ -8978,7 +9087,12 @@
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Källans förenklade modell med samma reflektionsfas vid båda lägena och angiven våglängd: vägskillnad Δs=2h. För första destruktiva läget Δs=λ/2, alltså 2h=λ/2 och h=λ/4. Giltigheten beror på våglängden i materialet; importeras som idealiserad modell, inte verkligt konstruktionsmått. Visa fasvillkoret: ljus till djupare nivå och tillbaka ger 2h, första destruktiva läget antas λ/2, alltså h=λ/4. Öppet modellvillkor FY2-004-002 om våglängd i material och reflektionsfas. Inget verkligt konstruktionsmått eller laborationsfacit importeras.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mn>2</mn><mi>h</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>Δ</mi><mi>s</mi><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mn>2</mn><mi>h</mi><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-cd-length",
@@ -8995,7 +9109,12 @@
       "url": "fy2/kapitel-4/cd-laboration/",
       "body": "Konstant spåravstånd d. Inre och yttre inspelad radie r_i respektive r_y. N≈(r_y−r_i)/d, r_medel=(r_i+r_y)/2, s≈N·2πr_medel. Medelvarv per minut N/t; inte konstant varvtal. Sätt in klassens d i samma enhet som radierna. Härled N som radiellt inspelat intervall dividerat med uppmätt d. Omkretsen varierar med r; använd medelradie och medelomkrets 2πr_medel. Dela N med speltiden i minuter för medelvarv/min. Ange antaganden före egna mätvärden.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>N</mi><mo>≈</mo><mfrac><mrow><msub><mi>r</mi><mi>y</mi></msub><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub></mrow><mi>d</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>r</mi><mtext>medel</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msub><mi>r</mi><mi>y</mi></msub></mrow><mn>2</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>s</mi><mo>≈</mo><mi>N</mi><mo>·</mo><mn>2</mn><mi>π</mi><msub><mi>r</mi><mtext>medel</mtext></msub></mrow></math>"
+      ]
     },
     {
       "id": "fy2-cd-report",
@@ -9320,7 +9439,15 @@
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
       "body": "Fotonens E=hf=hc/λ, p=h/λ. Vid spridning mot elektron i vila: hf₁=hf₂+W_k,elektron, p⃗₁=p⃗₂+p⃗_e. Fotonen tappar energi, f₂<f₁ och λ₂>λ₁ vid icke-noll energiöverföring. Rörelsemängd bevaras som vektor. Rita p⃗₁, p⃗₂ och elektronens p⃗_e, jämför vektorsumman före och efter, inte bara beloppen. Skriv hf₁=hf₂+W_k,e för elektron från vila. Förklara med E=hc/λ varför energiförlust ger längre λ.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>λ</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>λ</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>=</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>k</mi><mo>,</mo><mi mathvariant=\"normal\">elektron</mi></mrow></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mi>h</mi><msub><mi>f</mi><mn>2</mn></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>k</mi><mo>,</mo><mi mathvariant=\"normal\">elektron</mi></mrow></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>f</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>f</mi><mn>1</mn></msub><mspace width=\"0.22em\"/><mo>⇒</mo><mspace width=\"0.22em\"/><msub><mi>λ</mi><mn>2</mn></msub><mo>&gt;</mo><msub><mi>λ</mi><mn>1</mn></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mover accent=\"true\"><mi>p</mi><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><msub><mover accent=\"true\"><mi>p</mi><mo>→</mo></mover><mn>2</mn></msub><mo>+</mo><msub><mover accent=\"true\"><mi>p</mi><mo>→</mo></mover><mi>e</mi></msub></mrow></math>"
+      ]
     },
     {
       "id": "fy2-pair",
@@ -9338,7 +9465,11 @@
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
       "body": "Nära kärna kan foton bilda elektron och positron; kärnan tar upp rekyl. Minsta sammanlagda viloenergi 2m_ec²≈1,022 MeV. Överskott går till rörelseenergi och rekyl. Vid annihilation av elektron och positron i vila kan två motriktade fotoner bevara både energi och rörelsemängd. En ensam foton skulle inte bevara rörelsemängden. Knyt fotonenergin till sammanlagd viloenergi E_vila=2m_ec². Kärnan kan ta rekyl, så 1,022 MeV anger sammanlagd viloenergi. Vid annihilation av paret i vila måste total rörelsemängd vara noll; två motsatt riktade fotoner kan uppfylla detta.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>≥</mo><mn>2</mn><msub><mi>m</mi><mi>e</mi></msub><msup><mi>c</mi><mrow><mn>2</mn></mrow></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mn>2</mn><msub><mi>m</mi><mi>e</mi></msub><msup><mi>c</mi><mrow><mn>2</mn></mrow></msup><mo>≈</mo><mn>1,022</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">MeV</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-compton-book",
@@ -34273,7 +34404,25 @@
           "fy2-stefan": 5,
           "fy2-wien": 2,
           "fy2-atom-history": 2,
-          "fy2-debroglie": 6
+          "fy2-debroglie": 6,
+          "fy2-grating-proof": 4,
+          "fy2-diffraction-minima": 6,
+          "fy2-hair": 6,
+          "fy2-cd-measure": 5,
+          "fy2-cd-depth": 3,
+          "fy2-cd-length": 3,
+          "fy2-compton": 6,
+          "fy2-pair": 2,
+          "fy2-eforce": 1,
+          "fy2-eenergy": 8,
+          "fy2-edeflect": 11,
+          "fy2-eproportion": 2,
+          "fy2-flux": 2,
+          "fy2-fluxcalc": 7,
+          "fy2-generator": 3,
+          "fy2-ac": 9,
+          "fy2-rms": 16,
+          "fy2-acbook": 1
         }
       }
     }
