@@ -9032,7 +9032,13 @@
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Vinklar i (infall) och b (brytning) mäts från normalen. n=c/v. v=λf; frekvensen är konstant vid gränsen, λ=c/(nf). Större n ger mindre v och λ, brytning mot normalen när ljuset går in i optiskt tätare medium. Reflektionsvinkeln är lika med infallsvinkeln. Rita normal i träffpunkten före vinklar. Vid luft→plexiglas jämför omvänd övergång och leta även efter reflekterad stråle. Från v=λf och n=c/v fås λ=c/(nf); eftersom f är konstant är λ₂/λ₁=n₁/n₂.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>=</mo><mfrac><mi>c</mi><mi>v</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mi>λ</mi><mi>f</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mfrac><mi>c</mi><mi>v</mi></mfrac><mo>⇒</mo><mi>v</mi><mo>=</mo><mfrac><mi>c</mi><mi>n</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>v</mi><mi>f</mi></mfrac><mo>=</mo><mfrac><mi>c</mi><mrow><mi>n</mi><mi>f</mi></mrow></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-snell-proof",
@@ -9052,7 +9058,18 @@
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Plan våg vid stillastående plan gränsyta. Samma Δt, gemensam hypotenusa s. sin i=v₁Δt/s, sin b=v₂Δt/s. Dividera: sin i/sin b=v₁/v₂. Med v₁=c/n₁, v₂=c/n₂ fås sin i/sin b=n₂/n₁ ⇒ n₁ sin i=n₂ sin b. Lös b=arcsin(n₁ sin i/n₂) när bryten stråle finns; kontrollera figuren. I Huygensfiguren har vågfronten hunnit v₁Δt respektive v₂Δt på samma tid. Trianglar har gemensam hypotenusa s. Skriv vardera sinuskvoten före division, därefter v₁/v₂=(c/n₁)/(c/n₂)=n₂/n₁. Vid normalinfall är båda vinklar noll. Härledningen förutsätter utgående bruten våg.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>n</mi><mn>1</mn></msub><mi mathvariant=\"normal\">sin</mi><mspace width=\"0.22em\"/><mi>i</mi><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mi mathvariant=\"normal\">sin</mi><mspace width=\"0.22em\"/><mi>b</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><mspace width=\"0.22em\"/><mi>b</mi><mo>=</mo><mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mfrac><mi mathvariant=\"normal\">sin</mi><mspace width=\"0.22em\"/><mi>i</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>b</mi><mo>=</mo><mi mathvariant=\"normal\">arcsin</mi><mrow><mo>(</mo><mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mfrac><mi mathvariant=\"normal\">sin</mi><mspace width=\"0.22em\"/><mi>i</mi><mo>)</mo></mrow></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mi>i</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>1</mn></msub><mi>Δ</mi><mi>t</mi></mrow><mi>s</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>sin</mi><mi>b</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>2</mn></msub><mi>Δ</mi><mi>t</mi></mrow><mi>s</mi></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mi>i</mi></mrow><mrow><mi>sin</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>v</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>c</mi><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>c</mi><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mi>sin</mi><mi>i</mi></mrow><mrow><mi>sin</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>n</mi><mn>1</mn></msub><mi>sin</mi><mi>i</mi><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mi>sin</mi><mi>b</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-total-reflection",
@@ -9070,7 +9087,13 @@
       "url": "fy2/kapitel-4/brytningslagen/",
       "body": "Vid övergång från optiskt tätare till tunnare medium växer brytningsvinkeln snabbare än infallsvinkeln. Gränsvinkel då b=90°, över den uppstår totalreflektion. Optisk fiber utnyttjar detta. Prisma: olika våglängder bryts olika mycket; violett bryts mer än rött i källans demonstration. Härled gränsvinkeln: n₁>n₂, b=90°, n₁ sin i_g=n₂ sin 90°=n₂, sin i_g=n₂/n₁, i_g=arcsin(n₂/n₁). Över i_g finns ingen utgående bruten stråle. Vid gränsfallet går den längs gränsytan. Förutsäg före laser-/plexiglasdemon.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><msub><mi>n</mi><mn>1</mn></msub><mi mathvariant=\"normal\">sin</mi><msub><mi>i</mi><mi>g</mi></msub><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mi mathvariant=\"normal\">sin</mi><mn>90</mn><mo>°</mo></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>n</mi><mn>1</mn></msub><mi mathvariant=\"normal\">sin</mi><msub><mi>i</mi><mi>g</mi></msub><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">sin</mi><msub><mi>i</mi><mi>g</mi></msub><mo>=</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>i</mi><mi>g</mi></msub><mo>=</mo><mi mathvariant=\"normal\">arcsin</mi><mo>(</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow></math>"
+      ]
     },
     {
       "id": "fy2-refraction-book",
@@ -9125,7 +9148,12 @@
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "Kroppar över 0 K avger temperaturstrålning. Uppmätta svartkroppskurvor har maximum och avtar mot korta våglängder, till skillnad från klassisk förutsägelse. Planck: energi utbyts i kvanta. E=hf=hc/λ. I PhET förutsäg hur toppens läge och kurvans höjd ändras när temperaturen ökar. Skilj experimentell svartkroppskurva från normaliserad modell. Koppla våglängd och frekvens till fotonenergi.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>=</mo><mfrac><mi>c</mi><mi>λ</mi></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-stefan",
@@ -9143,7 +9171,14 @@
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "Emittans M=P/A i W/m², arean under svartkroppens spektralkurva. M=σT⁴, σ=5,67·10⁻⁸ W/(m²K⁴), T i K. M₂/M₁=(T₂/T₁)⁴, dubbelt T ger 16 gånger M. M är utstrålad effekt per area, inte total P. Lös P=MA om yta ges. För jämförelse av ideal svart kropp M₂/M₁=σT₂⁴/(σT₁⁴)=(T₂/T₁)⁴. T i K; normaliserad modellkurvas area är inte absolut emittans.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>M</mi><mo>=</mo><mfrac><mi>P</mi><mi>A</mi></mfrac><mspace width=\"0.22em\"/><mo>[</mo><mfrac><mi mathvariant=\"normal\">W</mi><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup></mfrac><mo>]</mo></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>M</mi><mo>=</mo><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>σ</mi><mo>=</mo><mn>5,67</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><mspace width=\"0.22em\"/><mfrac><mi mathvariant=\"normal\">W</mi><mrow><msup><mi mathvariant=\"normal\">m</mi><mn>2</mn></msup><mo>·</mo><msup><mi mathvariant=\"normal\">K</mi><mn>4</mn></msup></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mfrac><msub><mi>M</mi><mn>2</mn></msub><msub><mi>M</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mi>σ</mi><msup><msub><mi>T</mi><mn>2</mn></msub><mn>4</mn></msup></mrow><mrow><mi>σ</mi><msup><msub><mi>T</mi><mn>1</mn></msub><mn>4</mn></msup></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mfrac><msub><mi>M</mi><mn>2</mn></msub><msub><mi>M</mi><mn>1</mn></msub></mfrac><mo>=</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mn>4</mn></msup><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow></math>"
+      ]
     },
     {
       "id": "fy2-wien",
@@ -9160,7 +9195,11 @@
       "url": "fy2/kapitel-4/temperaturstralning/",
       "body": "λ_max T=2,90·10⁻³ mK ⇒ λ_max=2,90·10⁻³ mK/T. λ_max är kurvans maximum, inte längsta utsända våglängden. Dubbelt T i kelvin ger halva λ_max. Normaliserad webbmodell visar toppläge, inte emittans; använd PhET för area. Markera maximum på våglängdsaxeln, inte spektrumets slut. Lös T=(2,90·10⁻³ mK)/λ_max när λ_max ges i meter. Knyt kortare toppvåglängd till f=c/λ. Modellens topphöjd normaliseras.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">max</mi></msub><mi>T</mi><mo>=</mo><mn>2,90</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">m</mi><mo>·</mo><mi mathvariant=\"normal\">K</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">max</mi></msub><mo>=</mo><mfrac><mrow><mn>2,90</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">m</mi><mo>·</mo><mi mathvariant=\"normal\">K</mi></mrow><mi>T</mi></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-blackbody-book",
@@ -9195,7 +9234,11 @@
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "W_u=hf₀. Vid f<f₀ sker ingen emission i idealmodellen oavsett intensitet. Över tröskeln kan ökad intensitet ge fler emitterade elektroner, men höjer inte deras maximala rörelseenergi vid samma f. I PhET välj natrium, börja med rött ljus och hög intensitet och minska sedan λ stegvis med fast intensitet. Skilj f från intensitet: kortare λ ger högre f och energi per foton. Pröva hf≥W_u före beräkning av rörelseenergi.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><msub><mi>f</mi><mn>0</mn></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><mi>h</mi><mi>f</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-photoenergy",
@@ -9213,7 +9256,12 @@
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "hf=W_u+W_k,max, alltså W_k,max=hf−W_u=h(f−f₀). W_k,max=mv_max²/2. Vid tröskeln är max rörelseenergi noll. Skriv energibalansen först, kontrollera enheter och villkor. Energiordning: beräkna hf eller hc/λ, jämför med W_u, subtrahera W_u först när emission är möjlig, lös vid behov v_max=√(2W_k,max/m_e). Med h i J·s ska W_u vara i J. Negativ beräknad W_k betyder att emissionsvillkoret inte uppfylls.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><mi>f</mi><mo>=</mo><msub><mi>W</mi><mi>u</mi></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>k</mi><mo>,</mo><mi mathvariant=\"normal\">max</mi></mrow></msub></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mrow><mi>k</mi><mo>,</mo><mi mathvariant=\"normal\">max</mi></mrow></msub><mo>=</mo><mi>h</mi><mi>f</mi><mo>−</mo><msub><mi>W</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mrow><mo>(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mrow><mi>k</mi><mo>,</mo><mi mathvariant=\"normal\">max</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><msub><mi>v</mi><mi mathvariant=\"normal\">max</mi></msub><mn>2</mn></msup></mrow></math>"
+      ]
     },
     {
       "id": "fy2-stopping",
@@ -9230,7 +9278,12 @@
       "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
       "body": "eU_stopp=W_k,max=hf−W_u. U_stopp=(h/e)f−W_u/e. Lutning i U(f)-grafen är h/e, för eU(f) är lutningen h. Bytt metall ändrar utträdesarbete och tröskelfrekvens, inte lutning. Fotonens rörelsemängd p=h/λ. Bromsfältet måste hindra även de snabbaste elektronerna. e är positivt laddningsbelopp och U_stopp bromsspänningens belopp. Tolka x-skärningen f₀ och lutningen i grafen där U verkligen står på y-axeln; skilj graf med energi på y-axeln.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>e</mi><msub><mi>U</mi><mi mathvariant=\"normal\">stopp</mi></msub><mo>=</mo><mi>h</mi><mi>f</mi><mo>−</mo><msub><mi>W</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mrow><mo>(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub><mo>)</mo></mrow></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>U</mi><mi mathvariant=\"normal\">stopp</mi></msub><mo>=</mo><mfrac><mi>h</mi><mi>e</mi></mfrac><mi>f</mi><mo>−</mo><mfrac><msub><mi>W</mi><mi>u</mi></msub><mi>e</mi></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>p</mi><mo>=</mo><mfrac><mi>h</mi><mi>λ</mi></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-photo-book",
@@ -9341,7 +9394,19 @@
       "url": "fy2/kapitel-4/rontgen/",
       "body": "Gränsfall: hela elektronens rörelseenergi överförs till en foton. W=eU=hc/λ_min ⇒ λ_min=hc/(eU). Dubbel U ger halva λ_min. Källans U=33 kV=33·10³ V: E=eU≈5,29·10⁻¹⁵ J; λ_min≈3,76·10⁻¹¹ m=0,0376 nm. Full insättning: E=(1,602·10⁻¹⁹ C)(33·10³ V)≈5,29·10⁻¹⁵ J; λ_min=(6,626·10⁻³⁴ J·s)(2,998·10⁸ m/s)/(5,29·10⁻¹⁵ J)≈3,76·10⁻¹¹ m=0,0376 nm. Övriga fotoner kan ha längre λ. Jämför storleksordning med synligt ljus.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>W</mi><mo>=</mo><mi>q</mi><mi>U</mi><mo>=</mo><mi>e</mi><mi>U</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">elektron</mi></msub><mo>=</mo><mi>e</mi><mi>U</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mrow><mi mathvariant=\"normal\">foton</mi><mo>,</mo><mi mathvariant=\"normal\">max</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>e</mi><mi>U</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>e</mi><mi>U</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>e</mi><mi>U</mi><mo>=</mo><mo>(</mo><mn>1,602</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">C</mi><mo>)</mo><mo>(</mo><mn>33</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>3</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">V</mi><mo>)</mo></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>≈</mo><mn>5,29</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>E</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mn>6,626</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi><mo>·</mo><mi mathvariant=\"normal\">s</mi><mo>)</mo><mo>(</mo><mn>2,998</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>8</mn></mrow></msup><mspace width=\"0.22em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>5,29</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mi mathvariant=\"normal\">min</mi></msub><mo>≈</mo><mn>3,76</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">m</mi><mo>=</mo><mn>0,0376</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">nm</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-xray-book",
@@ -9395,7 +9460,11 @@
       "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
       "body": "Thomson: elektroner i utbredd positiv laddning. Rutherford: de flesta alfapartiklar går igenom folie men några sprids kraftigt, stöd för liten koncentrerad positiv kärna. Bohr: diskreta energinivåer, foton vid övergång till lägre nivå. Jämför observationernas stöd för modellerna. Kraftiga spridningar i Rutherfordförsöket stöder liten koncentrerad kärna. Bohr lägger till diskreta stationära tillstånd för att beskriva spektrallinjer. Bohrbana är inte modern orbital.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>W</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><msub><mi>W</mi><mi mathvariant=\"normal\">före</mi></msub><mo>−</mo><msub><mi>W</mi><mi mathvariant=\"normal\">efter</mi></msub></mrow></math>"
+      ]
     },
     {
       "id": "fy2-debroglie",
@@ -9412,7 +9481,15 @@
       "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
       "body": "λ=h/p. I icke-relativistiskt fall p=mv ⇒ λ=h/(mv). p₂=2p₁ ger λ₂=h/(2p₁), λ₂/λ₁=1/2. Elektrondiffraktion gav stöd för materievågor. Förhållandet i källan: λ₂/λ₁=(h/(2p₁))/(h/p₁)=1/2. Enhetskontroll J·s/(kg·m/s)=m. Fråga om p eller m och v är givna; p=mv är icke-relativistiskt.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>p</mi><mo>=</mo><mi>m</mi><mi>v</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mrow><mi>m</mi><mi>v</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>h</mi><msub><mi>p</mi><mn>1</mn></msub></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>h</mi><mrow><mn>2</mn><msub><mi>p</mi><mn>1</mn></msub></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mfrac><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-matterwave-book",
@@ -9449,7 +9526,14 @@
       "url": "fy2/kapitel-4/atomens-elektronstruktur/",
       "body": "E_n=−13,6 eV/n² för väte, n=1,2,3,… Högre n ger högre (mindre negativ) energi. Stationära tillåtna banor strålar inte i modellen. Vid emission E_foton=E_före−E_efter>0; absorption tar upp motsvarande energi. Rita energinivåer med n och E, högre nivå när E blir mindre negativ. Vid hopp nedåt E_foton=E_före−E_efter>0. Skriv E_foton=hf=hc/λ, lös λ=hc/E_foton; SI-värden på h,c kräver J. Skilj fotonens positiva energi från atomens negativa nivåenergi.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mn>13,6</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow><mrow><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width=\"0.5em\"/><mtext>(väte)</mtext></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=\"0.22em\"/><mn>2</mn><mo>,</mo><mspace width=\"0.22em\"/><mn>3</mn><mo>,</mo><mspace width=\"0.22em\"/><mo>…</mo></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><msub><mi>E</mi><mi mathvariant=\"normal\">före</mi></msub><mo>−</mo><msub><mi>E</mi><mi mathvariant=\"normal\">efter</mi></msub><mo>&gt;</mo><mn>0</mn><mspace width=\"0.5em\"/><mtext>(emission)</mtext></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>λ</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub></mrow></mfrac></mrow></math>"
+      ]
     },
     {
       "id": "fy2-balmer",
@@ -9469,7 +9553,17 @@
       "url": "fy2/kapitel-4/atomens-elektronstruktur/",
       "body": "Balmer-serien går från högre nivåer till n=2. Källans 3→2: E₃≈−1,51 eV, E₂=−3,40 eV; E_foton=E₃−E₂≈1,89 eV. Omvandla till J: ≈3,03·10⁻¹⁹ J. λ=hc/E≈6,56·10⁻⁷ m=656 nm. Full kedja E₃=−13,6 eV/3²≈−1,51 eV; E₂=−13,6 eV/2²=−3,40 eV; E_foton=E₃−E₂≈1,89 eV; E_foton=1,89·1,602·10⁻¹⁹ J≈3,03·10⁻¹⁹ J; λ=(6,626·10⁻³⁴ J·s)(2,998·10⁸ m/s)/(3,03·10⁻¹⁹ J)≈6,56·10⁻⁷ m=656 nm.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mn>13,6</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow><mrow><msup><mn>3</mn><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>1,51</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mn>13,6</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow><mrow><msup><mn>2</mn><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>3,40</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><msub><mi>E</mi><mn>3</mn></msub><mo>−</mo><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>1,89</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">eV</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>E</mi><mi mathvariant=\"normal\">foton</mi></msub><mo>=</mo><mn>1,89</mn><mo>·</mo><mn>1,602</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>≈</mo><mn>3,03</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>E</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mn>6,626</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi><mo>·</mo><mi mathvariant=\"normal\">s</mi><mo>)</mo><mo>(</mo><mn>2,998</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>8</mn></mrow></msup><mspace width=\"0.22em\"/><mfrac><mrow><mi mathvariant=\"normal\">m</mi></mrow><mrow><mi mathvariant=\"normal\">s</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mn>3,03</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">J</mi></mrow></mfrac></mrow></math>",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>λ</mi><mo>≈</mo><mn>6,56</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">m</mi><mo>=</mo><mn>656</mn><mspace width=\"0.22em\"/><mi mathvariant=\"normal\">nm</mi></mrow></math>"
+      ]
     },
     {
       "id": "fy2-spectra",
@@ -34162,7 +34256,26 @@
         "FY2-004-001",
         "FY2-004-002"
       ],
-      "note": "Befintliga kunskapskort fördjupade, inte nya elevlektioner. Numrerade bokfacit, Socrative, individuella slutkontroller, elevredovisningar och bedömningsfacit hålls utanför. Ingen ny ämnesattest."
+      "note": "Befintliga kunskapskort fördjupade, inte nya elevlektioner. Numrerade bokfacit, Socrative, individuella slutkontroller, elevredovisningar och bedömningsfacit hålls utanför. Ingen ny ämnesattest.",
+      "mathmlSupplement": {
+        "scope": "Exakta blockfragment från utvalda undervisningsbilder, ej slutkontroller, numrerade uppgiftsfacit eller laborationsdata; dynamiskt JS-renderad matematik finns som textkedjor där säkert fragmentuttag saknas.",
+        "counts": {
+          "fy2-refraction": 4,
+          "fy2-snell-proof": 9,
+          "fy2-total-reflection": 4,
+          "fy2-bohr": 5,
+          "fy2-balmer": 8,
+          "fy2-xray-limit": 10,
+          "fy2-threshold": 2,
+          "fy2-photoenergy": 3,
+          "fy2-stopping": 3,
+          "fy2-blackbody": 3,
+          "fy2-stefan": 5,
+          "fy2-wien": 2,
+          "fy2-atom-history": 2,
+          "fy2-debroglie": 6
+        }
+      }
     }
   },
   "ma3cChapter1Backfill": {
