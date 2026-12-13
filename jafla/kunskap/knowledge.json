@@ -17,7 +17,7 @@
       "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Satsen före beräkningen",
-      "body": "När F′(t)=f(t) och f är kontinuerlig på intervallet: ∫_a^b f(t) dt = [F(t)]_a^b = F(b) − F(a). Ställ upp gränserna, bestäm en primitiv funktion, skriv hela kedjan och tolka enheten. Om f är en förändringshastighet ger integralen förändringen, inte automatiskt slutvärdet.",
+      "body": "När F′(t)=f(t) och f är kontinuerlig på intervallet: ∫_a^b f(t) dt = [F(t)]_a^b = F(b) − F(a). Ställ upp gränserna, bestäm en primitiv funktion, skriv hela kedjan och tolka enheten. Om f är en förändringshastighet ger integralen förändringen, inte automatiskt slutvärdet. Om s′ är en förändringshastighet: ∫ₐᵇ s′(t) dt=[s(t)]ₐᵇ=s(b)−s(a), alltså s(b)=s(a)+∫ₐᵇ s′(t) dt. Behåll denna metod även för effekt och population.",
       "kind": "knowledge",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -46,7 +46,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "anchor": "repetition",
       "location": "När det finns ett startvärde",
-      "body": "Integralen av N′(t) ger förändringen. Slutvärde = startvärde + förändring. Eleven ställer först upp integralen över tidsintervallet och beräknar den med fundamentalsatsen; sedan adderas startvärdet. Tillväxthastighet i individer/år integrerad över år ger individer.",
+      "body": "Integralen av N′(t) ger förändringen. Slutvärde = startvärde + förändring. Eleven ställer först upp integralen över tidsintervallet och beräknar den med fundamentalsatsen; sedan adderas startvärdet. Tillväxthastighet i individer/år integrerad över år ger individer. I den gemensamma genomgången: ΔN=∫₀³(6+2t) dt=[6t+t²]₀³=F(3)−F(0)=(18+9)−0=27. Med startvärde 90 blir N(3)=90+27=117 fiskar. Integralen ensam gav ökningen.",
       "kind": "knowledge",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/#repetition",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -79,7 +79,7 @@
       "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Från summan till dx och dt; Fyra sorters förändring",
-      "body": "Rektangelsummor närmar sig ett integralvärde när delintervallen blir smala. Differentialen följer integrationsvariabeln. Enheten blir funktionens enhet gånger integrationsvariabelns enhet. Positiv hastighet integrerad över tid ger sträcka; acceleration ger hastighetsändring; effekt ger energi; flöde ger mängdförändring.",
+      "body": "Rektangelsummor närmar sig ett integralvärde när delintervallen blir smala. Differentialen följer integrationsvariabeln. Enheten blir funktionens enhet gånger integrationsvariabelns enhet. Positiv hastighet integrerad över tid ger sträcka; acceleration ger hastighetsändring; effekt ger energi; flöde ger mängdförändring. Koppla enheten till differentialen: m/s·s=m, m/s²·s=m/s, W·s=J. Positiv hastighet i den visade bollsituationen gör sträcka och förflyttning lika.",
       "kind": "knowledge",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -100,7 +100,7 @@
       "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
       "anchor": "repetition",
       "location": "Två kurvor; Ställ upp integralen; Fullständig lösning",
-      "body": "När f ligger över g på ett intervall: arean under f minus arean under g, alltså integralen av f−g. I lektionen är f(x)=6x−3x²+4, g(x)=2x, gränserna 0 och 2. Skillnaden är 4x−3x²+4. Bestäm en primitiv funktion och använd hela kedjan med F(2)−F(0).",
+      "body": "När f ligger över g på ett intervall: arean under f minus arean under g, alltså integralen av f−g. I lektionen är f(x)=6x−3x²+4, g(x)=2x, gränserna 0 och 2. Skillnaden är 4x−3x²+4. Bestäm en primitiv funktion och använd hela kedjan med F(2)−F(0). Gemensam genomgång: F(x)=2x²−x³+4x. A=∫₀²(4x−3x²+4) dx=[2x²−x³+4x]₀²=F(2)−F(0)=(8−8+8)−(0−0+0)=8 a.e. Kontrollera F′=4x−3x²+4. Rektangelns höjd vid samma x är f(x)−g(x).",
       "kind": "knowledge",
       "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/#repetition",
       "review": "source-reviewed pilot; teacher approval pending",
@@ -308,7 +308,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Start och tre mål",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Vid konstant flöde ger hastighet gånger tid mängden. Vid varierande flöde summeras små delar. Målen är att tolka förändring och enhet, beräkna med fundamentalsatsen och bestämma total mängd när startvärdet är känt.",
+      "body": "Vid konstant flöde ger hastighet gånger tid mängden. Vid varierande flöde summeras små delar. Målen är att tolka förändring och enhet, beräkna med fundamentalsatsen och bestämma total mängd när startvärdet är känt. Vid konstant flöde är mängden en rektangelarea; vid varierande flöde behövs en summa av små delar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "En kran ger 8 liter per minut under 3 minuter. Bestäm mängden och enheten.",
@@ -330,7 +330,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Rektanglar och summor",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Dela intervallet i lika breda rektanglar. Höjden är f(xᵢ) vid rektangelns mittpunkt och bredden Δx. Varje rektangels area är produkten; summan approximerar arean. Pröva 9, 18 och 36 rektanglar i lektionens modell.",
+      "body": "Dela intervallet i lika breda rektanglar. Höjden är f(xᵢ) vid rektangelns mittpunkt och bredden Δx. Varje rektangels area är produkten; summan approximerar arean. Pröva 9, 18 och 36 rektanglar i lektionens modell. Aᵢ=f(xᵢ)Δx och A≈Σf(xᵢ)Δx. När Δx→0 närmar sig summan ∫ₐᵇf(x) dx. För tidsaxel skriv t och dt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "theoremMath": "<math display=\"block\"><mrow><mi>A</mi><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mi>Δ</mi><mi>x</mi></mrow></math>"
@@ -352,7 +352,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Bollen och sträckan",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Ställ först upp integralen av den givna hastigheten med rätt tidsgränser. Hitta en primitiv funktion och använd hela kedjan med F(b)−F(a). Hastigheten är positiv i hela det aktuella intervallet; därmed är sträckan lika med förflyttningen uppåt.",
+      "body": "Ställ först upp integralen av den givna hastigheten med rätt tidsgränser. Hitta en primitiv funktion och använd hela kedjan med F(b)−F(a). Hastigheten är positiv i hela det aktuella intervallet; därmed är sträckan lika med förflyttningen uppåt. v(t)=16−8t. ∫₀^1,5(16−8t) dt=[16t−4t²]₀^1,5=F(1,5)−F(0)=(24−9)−0=15 m. Hastigheten är positiv hela intervallet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "v(t) = 16 − 8t m/s. Hur långt uppåt kommer bollen efter 1,5 s?",
@@ -382,18 +382,9 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Samma metod med vatten",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Integrera inflödet över tiden. När behållaren är tom från början är integralvärdet hela vattenmängden. Liter/minut gånger minuter ger liter.",
+      "body": "Egen tillämpning: integrera inflödet över tiden. När behållaren är tom från början är integralvärdet hela vattenmängden. Liter/minut gånger minuter ger liter. Inget talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "exercise": "En tom behållare fylls med q(t) = 12 + 3t liter/minut. Bestäm mängden efter 4 min.",
-      "hint": "Ange gränserna, skriv integralen och hitta en primitiv funktion.",
-      "workedMath": [
-        "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mo stretchy=\"false\">(</mo><mn>12</mn><mo>+</mo><mn>3</mn><mi>t</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mn>12</mn><mi>t</mi><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msup><mi>t</mi><mn>2</mn></msup><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>4</mn></msubsup></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>12</mn><mo>·</mo><mn>4</mn><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>·</mo><msup><mn>4</mn><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>12</mn><mo>·</mo><mn>0</mn><mo>+</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>·</mo><msup><mn>0</mn><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mn>48</mn><mo>+</mo><mn>24</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>72</mn><mtext> liter</mtext></mrow></math>"
-      ],
-      "interpretation": "Det har runnit in 72 liter."
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
       "id": "integral-acceleration",
@@ -412,7 +403,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Fyra sorters förändring",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "En integral av hastighet ger förflyttning (sträcka om hastigheten är positiv i intervallet); acceleration ger hastighetsändring; effekt ger energi; tillväxthastighet ger förändring av antal. Enheten följer av storhetens enhet multiplicerad med tidsenheten.",
+      "body": "En integral av hastighet ger förflyttning (sträcka om hastigheten är positiv i intervallet); acceleration ger hastighetsändring; effekt ger energi; tillväxthastighet ger förändring av antal. Enheten följer av storhetens enhet multiplicerad med tidsenheten. Δv=∫₀⁴3 dt=[3t]₀⁴=F(4)−F(0)=3·4−3·0=12 m/s. Det är hastighetsändring, inte hastighet eller sträcka i allmänhet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "a(t) = 3 m/s² under fyra sekunder. Hur mycket ökar hastigheten?",
@@ -440,7 +431,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Kan du tolka själv?",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Utgå från vad funktionen mäter och multiplicera enheten med tidsenheten. För effekt får vi energi, för tillväxthastighet en förändring i antal, och för hastighet i km/h integrerad över timmar får vi kilometer.",
+      "body": "Utgå från vad funktionen mäter och multiplicera enheten med tidsenheten. För effekt får vi energi, för tillväxthastighet en förändring i antal, och för hastighet i km/h integrerad över timmar får vi kilometer. Fråga först vilken storhet som integreras och vilken variabel som står på vågrät axel. Räkna enhet innan tal.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "Tolka tre integraler: effekt 500 W under 20 s; tillväxthastighet av träd mellan år 2 och 5; hastighet i km/h över tid i timmar.",
@@ -462,7 +453,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Extra: effekt och energi",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Integralen av effekt över tid är energi. En wattsekund är en joule. Använd samma fundamentalsats som för sträcka och flöde.",
+      "body": "Integralen av effekt över tid är energi. En wattsekund är en joule. Använd samma fundamentalsats som för sträcka och flöde. I valbart gemensamt exempel: ∫₀²⁰(300+10t) dt=[300t+5t²]₀²⁰=F(20)−F(0)=(6000+2000)−0=8000 J=8 kJ.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "P(t) = 300 + 10t W under 20 s. Beräkna energi.",
@@ -492,7 +483,7 @@
       "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
       "location": "Extra: kontroll med digitalt verktyg",
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
-      "body": "Ställ upp integralen och identifiera primitiv funktion innan tekniken används för kontroll. Samma fundamentalsats och tolkning gäller även om resultatet kontrolleras digitalt.",
+      "body": "Ställ upp integralen och identifiera primitiv funktion innan tekniken används för kontroll. Samma fundamentalsats och tolkning gäller även om resultatet kontrolleras digitalt. Kontrollverktyg får inte ersätta uppställning, primitiv funktion och differens. Tolka resultatet i sammanhanget och ange enheten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "exercise": "P(t) = 100 + 4t + 0,05t² W under de första 60 sekunderna. Beräkna energin.",
@@ -525,15 +516,7 @@
       "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
       "body": "Tolka förändringen och enheten; beräkna med fundamentalsatsen och full kedja; addera startvärdet vid behov. Boken s. 201–202: alla uppgifter och deluppgifter på minst två hela nivåer. Nivå 1 (s. 201) 3382–3386; nivå 2 (s. 202) 3387–3393; nivå 3 (s. 202) 3394–3395. Fortsätt därefter i Kunskapsmatrisen enligt lektionen.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "exercise": "En tank innehåller 20 liter. Inflödet är 2+t liter/minut. Bestäm mängden efter 3 minuter.",
-      "hint": "Beräkna tillflödet, lägg sedan till 20 liter.",
-      "workedMath": [
-        "<math display=\"block\"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mn>2</mn><mi>t</mi><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>6</mn><mo>+</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mn>0</mn><mo>=</mo><mn>10,5</mn><mtext> liter</mtext></mrow></math>",
-        "<math display=\"block\"><mrow><mn>20</mn><mo>+</mo><mn>10,5</mn><mo>=</mo><mn>30,5</mn><mtext> liter</mtext></mrow></math>"
-      ],
-      "interpretation": "30,5 liter."
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
       "id": "primitive-definition",
@@ -550,7 +533,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "goal",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#goal",
-      "body": "F är en primitiv funktion till f när F′(x)=f(x). Alla primitiva funktioner på intervallet skiljer sig med en konstant. Exempel: f(x)=6x−4 ger F(x)=3x²−4x+C, där C är godtycklig. Kontrollera genom att derivera tillbaka.",
+      "body": "F är en primitiv funktion till f när F′(x)=f(x). Alla primitiva funktioner på intervallet skiljer sig med en konstant. Exempel: f(x)=6x−4 ger F(x)=3x²−4x+C, där C är godtycklig. Kontrollera genom att derivera tillbaka. A(x)=2x³−3x och B(x)=2x³−3x+7 har båda derivatan 6x²−3. Konstanten försvinner; därför är +C nödvändigt när alla primitiva funktioner efterfrågas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "goal",
@@ -603,7 +586,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "graph",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#graph",
-      "body": "F(x)=x²−2x+C. Att ändra C flyttar grafen lodrätt utan att ändra formen eller tangentlutningarna. F′(x)=2x−2 för hela familjen. Förutsäg grafens förändring innan reglaget används.",
+      "body": "F(x)=x²−2x+C. Att ändra C flyttar grafen lodrätt utan att ändra formen eller tangentlutningarna. F′(x)=2x−2 för hela familjen. Förutsäg grafens förändring innan reglaget används. När C ökar med 2 förskjuts varje funktionsvärde 2 uppåt men varje tangent behåller sin lutning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "graph",
@@ -636,7 +619,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "power",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#power",
-      "body": "Öka exponenten med ett och dividera med den nya exponenten, term för term. För n≠−1 på ett intervall där potensen är definierad och deriverbar: f(x)=xⁿ, F(x)=xⁿ⁺¹/(n+1)+C. Exempel f(x)=12x³−6x ger F(x)=3x⁴−3x²+C och F′(x)=12x³−6x.",
+      "body": "Öka exponenten med ett och dividera med den nya exponenten, term för term. För n≠−1 på ett intervall där potensen är definierad och deriverbar: f(x)=xⁿ, F(x)=xⁿ⁺¹/(n+1)+C. Exempel f(x)=12x³−6x ger F(x)=3x⁴−3x²+C och F′(x)=12x³−6x. Motivering: derivatan av x^(n+1)/(n+1) är ((n+1)/(n+1))x^n=x^n. I exemplet: 12x³→12x⁴/4=3x⁴ och −6x→−6x²/2=−3x². Lägg till en gemensam konstant.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "power",
@@ -692,7 +675,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "fractional",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#fractional",
-      "body": "Skriv om rötter och bråk som potenser. För x>0: 3/√x=3x⁻¹ᐟ². Höj exponenten till 1/2 och dividera med 1/2: F(x)=6√x+C. Kontroll: F′(x)=3/√x. Regeln omfattar inte n=−1 eftersom den nya exponenten då är noll.",
+      "body": "Skriv om rötter och bråk som potenser. För x>0: 3/√x=3x⁻¹ᐟ². Höj exponenten till 1/2 och dividera med 1/2: F(x)=6√x+C. Kontroll: F′(x)=3/√x. Regeln omfattar inte n=−1 eftersom den nya exponenten då är noll. 3x^(−1/2)→3x^(1/2)/(1/2)=6x^(1/2). Kontroll: 6·(1/2)x^(−1/2)=3/√x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "fractional",
@@ -738,7 +721,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "exponential",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#exponential",
-      "body": "För k≠0 ger f(x)=e^(kx) familjen F(x)=(1/k)e^(kx)+C. Kedjeregeln ger tillbaka faktorn k vid derivering. Exempel: 7e^(−x) ger −7e^(−x)+C. Derivera: minus gånger minus ger plus.",
+      "body": "För k≠0 ger f(x)=e^(kx) familjen F(x)=(1/k)e^(kx)+C. Kedjeregeln ger tillbaka faktorn k vid derivering. Exempel: 7e^(−x) ger −7e^(−x)+C. Derivera: minus gånger minus ger plus. Motivering: [(1/k)e^(kx)+C]′=(1/k)·k·e^(kx)+0=e^(kx). Exemplet 6e^(3x)→(6/3)e^(3x)+C. För 7e^(−x) divideras med −1, inte med x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "exponential",
@@ -796,7 +779,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "combined",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#combined",
-      "body": "För f(x)=6x²−8x+5+4e^(−2x) behandlas termerna var för sig: 6x²→2x³, −8x→−4x², 5→5x, 4e^(−2x)→−2e^(−2x). Samla: F(x)=2x³−4x²+5x−2e^(−2x)+C. Derivera hela uttrycket och kontrollera att f återkommer.",
+      "body": "För f(x)=6x²−8x+5+4e^(−2x) behandlas termerna var för sig: 6x²→2x³, −8x→−4x², 5→5x, 4e^(−2x)→−2e^(−2x). Samla: F(x)=2x³−4x²+5x−2e^(−2x)+C. Derivera hela uttrycket och kontrollera att f återkommer. Kontroll termvis: (2x³)′=6x², (−4x²)′=−8x, (5x)′=5, (−2e^(−2x))′=(−2)(−2)e^(−2x)=4e^(−2x).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "combined",
@@ -844,26 +827,10 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "practice",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#practice",
-      "body": "Bestäm F, motivera C och derivera tillbaka. För f(x)=10x⁴−9x²+2e^(−x) är F(x)=2x⁵−3x³−2e^(−x)+C. Kontroll: F′(x)=10x⁴−9x²+2e^(−x).",
+      "body": "Självständigt försök: dela upp i termer, använd potensregeln respektive exponentialregeln, lägg till +C och kontrollera genom derivering. Inget facit till den självständiga uppgiften.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "anchor": "practice",
-      "exercise": "Bestäm alla primitiva funktioner till 10x⁴−9x²+2e^(−x).",
-      "hint": "Behandla de tre termerna var för sig.",
-      "sourceFormulae": [
-        {
-          "type": "formula",
-          "value": "f(x)=10x⁴−9x²+2e^{−x}"
-        },
-        {
-          "type": "formula",
-          "value": "F(x)=2x⁵−3x³−2e^{−x}+C"
-        },
-        {
-          "type": "formula",
-          "value": "F′(x)=10x⁴−9x²+2e^{−x}"
-        }
-      ]
+      "anchor": "practice"
     },
     {
       "id": "primitive-parameter",
@@ -879,7 +846,7 @@
       "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
       "location": "parameter",
       "url": "mato1c/kapitel-3/primitiva-funktioner/#parameter",
-      "body": "För h(a,x)=2ax+3: om x varierar och a hålls fast, F(x)=ax²+3x+C. Om a varierar och x hålls fast, G(a)=xa²+3a+C. Derivera med avseende på rätt variabel. I en allmän funktion av två variabler kan den tillagda konstanten bero på den andra variabeln.",
+      "body": "För h(a,x)=2ax+3: om x varierar och a hålls fast, F(x)=ax²+3x+C. Om a varierar och x hålls fast, G(a)=xa²+3a+C. Derivera med avseende på rätt variabel. I en allmän funktion av två variabler kan den tillagda konstanten bero på den andra variabeln. Kontroll: med a konstant är (ax²+3x+C)′=2ax+3; med x konstant är derivatan av xa²+3a+C med avseende på a också 2ax+3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "parameter",
@@ -932,7 +899,7 @@
       "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
       "location": "goal",
       "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#goal",
-      "body": "Derivatan bestämmer grafens lutningar. Ett känt funktionsvärde F(a)=b bestämmer den lodräta placeringen och därmed C. Bestäm först alla primitiva funktioner, sätt sedan in villkoret i hela F, lös C och kontrollera både derivatan och villkoret.",
+      "body": "Derivatan bestämmer grafens lutningar. Ett känt funktionsvärde F(a)=b bestämmer den lodräta placeringen och därmed C. Bestäm först alla primitiva funktioner, sätt sedan in villkoret i hela F, lös C och kontrollera både derivatan och villkoret. Om G är en vald primitiv funktion utan konstant: F(x)=G(x)+C, F(a)=G(a)+C=b, alltså C=b−G(a). Kontrollera F′=f och F(a)=b separat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "goal"
@@ -951,7 +918,7 @@
       "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
       "location": "worked",
       "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#worked",
-      "body": "f(x)=x+2, F(6)=35. Först F(x)=x²/2+2x+C. Sätt in hela villkoret: 35=6²/2+2·6+C; 35=36/2+12+C; 35=18+12+C; 35=30+C; C=35−30=5. Svar F(x)=x²/2+2x+5. Kontroll: F′(x)=x+2 och F(6)=18+12+5=35.",
+      "body": "f(x)=x+2, F(6)=35. Först F(x)=x²/2+2x+C. Sätt in hela villkoret: 35=6²/2+2·6+C; 35=36/2+12+C; 35=18+12+C; 35=30+C; C=35−30=5. Svar F(x)=x²/2+2x+5. Kontroll: F′(x)=x+2 och F(6)=18+12+5=35. Skilj den givna derivatan f från den sökta funktionen F; villkoret ska sättas in i F, inte f. Behåll C tills insättningen i villkoret är gjord.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "worked",
@@ -1023,7 +990,7 @@
       "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
       "location": "lab-one",
       "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#lab-one",
-      "body": "Valbart grafstöd: F(x)=x²+2x+C ska gå genom (1,6). 6=1²+2·1+C=3+C, alltså C=3. Derivatan 2x+2 är densamma oavsett C.",
+      "body": "Valbart grafstöd: F(x)=x²+2x+C ska gå genom (1,6). 6=1²+2·1+C=3+C, alltså C=3. Derivatan 2x+2 är densamma oavsett C. Förutsäg förskjutningen från referensgrafen C=0 innan reglaget flyttas. Formen och tangenternas lutning förblir desamma.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "lab-one",
@@ -1065,7 +1032,7 @@
       "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
       "location": "lab-two",
       "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/#lab-two",
-      "body": "Valbart grafstöd med f(x)=2x+2 och F(1)=b. Då b=1²+2·1+C=3+C och C=b−3. När b ökar två enheter ökar C två enheter, medan derivatan är oförändrad.",
+      "body": "Valbart grafstöd med f(x)=2x+2 och F(1)=b. Då b=1²+2·1+C=3+C och C=b−3. När b ökar två enheter ökar C två enheter, medan derivatan är oförändrad. Detta följer direkt av differensen b−G(1); villkorspunkten bestämmer en graf, inte en ny derivata.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "lab-two",
@@ -1122,7 +1089,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "notation",
       "url": "mato1c/kapitel-3/integraler-och-area/#notation",
-      "body": "Integralens stora S betecknar en summa av smala rektanglar. a och b är integrationsgränserna, f(x) är grafens höjd och dx anger summering längs x-axeln. När grafen ligger över x-axeln ger integralen arean. Exempel: grafen x+2 mellan x=0 och x=3.",
+      "body": "Integralens stora S betecknar en summa av smala rektanglar. a och b är integrationsgränserna, f(x) är grafens höjd och dx anger summering längs x-axeln. När grafen ligger över x-axeln ger integralen arean. Exempel: grafen x+2 mellan x=0 och x=3. I introduktionen gäller den positiva grafens area: en smal rektangel har höjd f(x) och bredd Δx; summan närmar sig den bestämda integralen. Satsen introduceras före den algebraiska beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "notation",
@@ -1164,7 +1131,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "ftc",
       "url": "mato1c/kapitel-3/integraler-och-area/#ftc",
-      "body": "Förutsätt f kontinuerlig och icke-negativ på [a,b]. Låt A(x) vara arean från a till x. A(a)=0. Mellan x och x+h ligger differenskvoten mellan minsta och största funktionshöjden. Detta gäller också negativt h; kontinuiteten gör att båda höjderna går mot f(x). Därför A′=f. Eftersom F′=f blir A′−F′=0 och A−F=C på intervallet. Sätt x=a: C=−F(a). Då A(x)=F(x)−F(a). Sätt x=b. Integralen blir F(b)−F(a). Bevisets areatolkning förutsätter f≥0.",
+      "body": "Förutsätt f kontinuerlig och icke-negativ på [a,b]. Låt A(x) vara arean från a till x. A(a)=0. Mellan x och x+h ligger differenskvoten mellan minsta och största funktionshöjden. Detta gäller också negativt h; kontinuiteten gör att båda höjderna går mot f(x). Därför A′=f. Eftersom F′=f blir A′−F′=0 och A−F=C på intervallet. Sätt x=a: C=−F(a). Då A(x)=F(x)−F(a). Sätt x=b. Integralen blir F(b)−F(a). Bevisets areatolkning förutsätter f≥0. Skriv för h≠0 min f ≤ [A(x+h)−A(x)]/h ≤ max f på intervallet mellan x och x+h. Vid h→0 går båda gränserna mot f(x); därmed A′(x)=f(x). Eftersom A′=F′ är A(x)−F(x) konstant, och A(a)=0 bestämmer konstanten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "ftc",
@@ -1216,7 +1183,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "bridge",
       "url": "mato1c/kapitel-3/integraler-och-area/#bridge",
-      "body": "Beräkna ∫₀³(x+2) dx. F(x)=x²/2+2x. Integralen = [x²/2+2x]₀³ = F(3)−F(0) = (3²/2+2·3)−(0²/2+2·0) = (9/2+6)−(0+0) = 9/2+6−0 = 4,5+6 = 10,5. Kontrollera geometriskt efter beräkningen.",
+      "body": "Beräkna ∫₀³(x+2) dx. F(x)=x²/2+2x. Integralen = [x²/2+2x]₀³ = F(3)−F(0) = (3²/2+2·3)−(0²/2+2·0) = (9/2+6)−(0+0) = 9/2+6−0 = 4,5+6 = 10,5. Kontrollera geometriskt efter beräkningen. Den valda primitiva funktionen kontrolleras med F′(x)=x+2. Sätt alltid båda gränserna i samma differens innan förenkling; den undre gränsen får inte utelämnas även om den ger noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "bridge",
@@ -1299,7 +1266,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "geometric",
       "url": "mato1c/kapitel-3/integraler-och-area/#geometric",
-      "body": "Samma område: f(x)=x+2 mellan 0 och 3. Rektangel: A₁=3·2=6. Triangel: A₂=(3·3)/2=4,5. Totalt A=6+4,5=10,5 areaenheter. Detta kontrollerar den algebraiska beräkningen.",
+      "body": "Samma område: f(x)=x+2 mellan 0 och 3. Rektangel: A₁=3·2=6. Triangel: A₂=(3·3)/2=4,5. Totalt A=6+4,5=10,5 areaenheter. Detta kontrollerar den algebraiska beräkningen. Geometrin är en kontroll efter den algebraiska metoden, inte en konkurrerande standardmetod.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "geometric",
@@ -1335,54 +1302,10 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "practice",
       "url": "mato1c/kapitel-3/integraler-och-area/#practice",
-      "body": "Beräkna ∫₁³(2x+1) dx. F(x)=x²+x. Integralen = [x²+x]₁³ = F(3)−F(1) = (3²+3)−(1²+1) = (9+3)−(1+1) = 12−2 = 10.",
+      "body": "Självständig tillämpning: bestäm en primitiv funktion, skriv hakparentes med gränser, beräkna F(b)−F(a) och kontrollera. Inget talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "anchor": "practice",
-      "exercise": "Beräkna integralen av 2x+1 mellan 1 och 3.",
-      "hint": "Använd fundamentalsatsen, inte geometrin som huvudmetod.",
-      "sourceFormulae": [
-        {
-          "type": "integral",
-          "value": "1|3|2x+1|x"
-        },
-        {
-          "type": "formula",
-          "value": "F(x)=x²+x"
-        },
-        {
-          "type": "formula-inline",
-          "value": "F′(x)=2x+1"
-        },
-        {
-          "type": "fundamental-theorem",
-          "value": "1|3|2x+1|x|x²+x|F(3)−F(1)"
-        },
-        {
-          "type": "formula-inline",
-          "value": "=(3²+3)"
-        },
-        {
-          "type": "formula-inline",
-          "value": "−(1²+1)"
-        },
-        {
-          "type": "formula-inline",
-          "value": "=(9+3)"
-        },
-        {
-          "type": "formula-inline",
-          "value": "−(1+1)"
-        },
-        {
-          "type": "formula",
-          "value": "=12−2"
-        },
-        {
-          "type": "formula",
-          "value": "=10"
-        }
-      ]
+      "anchor": "practice"
     },
     {
       "id": "integral-rectangles-approx",
@@ -1397,7 +1320,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "rect-lab",
       "url": "mato1c/kapitel-3/integraler-och-area/#rect-lab",
-      "body": "Valbart grafstöd: f(x)=x+2 mellan 0 och 3. Exakt area 10,5. Vänsterrektanglar underskattar den växande grafens area, högerrektanglar överskattar. Ändra antal rektanglar och undersök närmevärdet. Rektangelsumman är inte automatiskt exakt.",
+      "body": "Valbart grafstöd: f(x)=x+2 mellan 0 och 3. Exakt area 10,5. Vänsterrektanglar underskattar den växande grafens area, högerrektanglar överskattar. Ändra antal rektanglar och undersök närmevärdet. Rektangelsumman är inte automatiskt exakt. Bredden är intervallets längd dividerad med antalet rektanglar. Fler rektanglar gör bredden mindre och approximationen bättre i den visade modellen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "rect-lab",
@@ -1416,7 +1339,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "linear-lab",
       "url": "mato1c/kapitel-3/integraler-och-area/#linear-lab",
-      "body": "Valbart grafstöd: flytta den övre gränsen från 3 till 4 för samma positiva graf. Undersök hur integralen och geometriska arean växer. Förutsäg innan reglaget ändras.",
+      "body": "Valbart grafstöd: flytta den övre gränsen från 3 till 4 för samma positiva graf. Undersök hur integralen och geometriska arean växer. Förutsäg innan reglaget ändras. Höjden f är positiv, så när den övre gränsen ökar tillkommer positiv area. Följ gränsens position och den nya ytan tillsammans.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "linear-lab",
@@ -1436,7 +1359,7 @@
       "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
       "location": "velocity",
       "url": "mato1c/kapitel-3/integraler-och-area/#velocity",
-      "body": "Valbart grafstöd: v=4 m/s under första delen och 2 m/s därefter, total tid 6 s. De två positiva rektangelareorna ger sträckan. Om den högre hastigheten gäller längre blir sträckan större. (m/s)·s=m.",
+      "body": "Valbart grafstöd: v=4 m/s under första delen och 2 m/s därefter, total tid 6 s. De två positiva rektangelareorna ger sträckan. Om den högre hastigheten gäller längre blir sträckan större. (m/s)·s=m. Med två konstanta positiva hastigheter summeras respektive hastighet gånger respektive tidsintervall. Enheten blir meter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "velocity",
@@ -1475,7 +1398,7 @@
       "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
       "location": "Fundamentalsatsen",
       "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
-      "body": "Samma C finns i båda funktionsvärdena: (F(b)+C)−(F(a)+C)=F(b)−F(a). Därför räcker det att välja en primitiv funktion. Använd först f i integralen, sedan F för beräkningen.",
+      "body": "Samma C finns i båda funktionsvärdena: (F(b)+C)−(F(a)+C)=F(b)−F(a). Därför räcker det att välja en primitiv funktion. Använd först f i integralen, sedan F för beräkningen. Skriv [F(x)+C]ₐᵇ=(F(b)+C)−(F(a)+C)=F(b)−F(a). Det är samma C vid båda gränserna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1499,7 +1422,7 @@
       "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
       "location": "Beräkna samma integral",
       "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
-      "body": "Integralen av x+2 från 0 till 3 beräknas med primitiv funktion och hela differensen. Kontrollera sedan geometriskt med rektangel och triangel.",
+      "body": "Integralen av x+2 från 0 till 3 beräknas med primitiv funktion och hela differensen. Kontrollera sedan geometriskt med rektangel och triangel. F(x)=x²/2+2x. ∫₀³(x+2) dx=[x²/2+2x]₀³=F(3)−F(0)=(9/2+6)−(0+0)=10,5. Geometrisk kontroll: 3·2+3·3/2=10,5.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1528,20 +1451,9 @@
       "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
       "location": "Pröva själv",
       "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
-      "body": "f(x)=−x²+4x+1 och g(x)=x+1 mellan 0 och 3. Övre minus undre ger −x²+3x. Använd fundamentalsatsen med båda gränserna i samma differens.",
+      "body": "Självständig tillämpning: identifiera övre och undre kurva, skriv integralen av skillnaden med givna gränser, förenkla och använd fundamentalsatsen. Inget talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "exercise": "Beräkna arean mellan dessa kurvor från 0 till 3.",
-      "hint": "Skillnaden är −x²+3x; hitta en primitiv funktion.",
-      "interpretation": "9/2 areaenheter.",
-      "workedMath": [
-        "<math><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy=\"false\">(</mo><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
-        "<math><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>3</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mfrac><msup><mn>3</mn><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mo>·</mo><msup><mn>3</mn><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>9</mn><mo>+</mo><mfrac><mn>27</mn><mn>2</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mn>0</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mtext> a.e.</mtext></mrow></math>"
-      ]
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
     {
       "id": "integral-two-curves-book",
@@ -1575,7 +1487,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Fundamentalsatsen",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "Om f är kontinuerlig och F′=f används samma fundamentalsats oavsett integralvärdets tecken. Bestäm F, skriv hakparentesen med gränser och beräkna F(b)−F(a).",
+      "body": "Om f är kontinuerlig och F′=f används samma fundamentalsats oavsett integralvärdets tecken. Bestäm F, skriv hakparentesen med gränser och beräkna F(b)−F(a). Gemensam repetition: ∫₀²(2x+1) dx=[x²+x]₀²=F(2)−F(0)=(4+2)−0=6. Teckentolkningen ändrar inte räknemetoden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1598,7 +1510,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Negativ integral",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "f(x)=x−1 ligger under x-axeln på [0,1]. Integralvärdet är −0,5. Geometrisk area är 0,5 areaenheter, vilket kan kontrolleras med triangeln eller genom att integrera 0−f(x).",
+      "body": "f(x)=x−1 ligger under x-axeln på [0,1]. Integralvärdet är −0,5. Geometrisk area är 0,5 areaenheter, vilket kan kontrolleras med triangeln eller genom att integrera 0−f(x). ∫₀¹(x−1) dx=[x²/2−x]₀¹=F(1)−F(0)=(1/2−1)−(0−0)=−1/2. Triangelns area är 1·1/2=1/2 a.e.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1624,7 +1536,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "En integral över båda",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "För f(x)=x−1 på [0,3] ger området under x-axeln −0,5 och området över +2. Integralen är 1,5, inte 2,5. Använd samma primitiva funktion och fundamentalsats för hela intervallet.",
+      "body": "För f(x)=x−1 på [0,3] ger området under x-axeln −0,5 och området över +2. Integralen är 1,5, inte 2,5. Använd samma primitiva funktion och fundamentalsats för hela intervallet. ∫₀³(x−1) dx=[x²/2−x]₀³=F(3)−F(0)=(9/2−3)−0=3/2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1649,7 +1561,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Geometrisk area",
       "url": "mato1c/kapitel-3/mer-om-integraler/#repetition",
-      "body": "För f(x)=x−1 från 0 till 3 delas arean vid x=1. Under axeln integreras 0−f=1−x från 0 till 1, ovanför integreras f=x−1 från 1 till 3. Summera positiva delareor: 1/2+2=5/2=2,5 areaenheter. Integralvärdet är däremot 1,5. Rektangelhöjden är övre minus undre funktion.",
+      "body": "För f(x)=x−1 från 0 till 3 delas arean vid x=1. Under axeln integreras 0−f=1−x från 0 till 1, ovanför integreras f=x−1 från 1 till 3. Summera positiva delareor: 1/2+2=5/2=2,5 areaenheter. Integralvärdet är däremot 1,5. Rektangelhöjden är övre minus undre funktion. Under: ∫₀¹(1−x) dx=[x−x²/2]₀¹=G(1)−G(0)=(1−1/2)−0=1/2. Över: ∫₁³(x−1) dx=[x²/2−x]₁³=F(3)−F(1)=(9/2−3)−(1/2−1)=2. Summan är 5/2 a.e.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "repetition",
@@ -1682,7 +1594,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Mellan två kurvor",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "f(x)=4+2x−x² och g(x)=4 möts vid 0 och 2. På intervallet ligger f över g. Höjden f−g=2x−x². Integrera denna höjd från 0 till 2. Reglaget visar skillnaden vid ett valt x.",
+      "body": "f(x)=4+2x−x² och g(x)=4 möts vid 0 och 2. På intervallet ligger f över g. Höjden f−g=2x−x². Integrera denna höjd från 0 till 2. Reglaget visar skillnaden vid ett valt x. A=∫₀²f(x) dx−∫₀²g(x) dx=∫₀²(f(x)−g(x)) dx. Höjden är 2x−x², positiv mellan skärningarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1704,7 +1616,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Räkna area mellan kurvor",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "Integrera 2x−x² från 0 till 2. F(x)=x²−x³/3. Använd hela kedjan med F(2)−F(0), sätt in båda gränserna och förenkla. Arean är 4/3 areaenheter.",
+      "body": "Integrera 2x−x² från 0 till 2. F(x)=x²−x³/3. Använd hela kedjan med F(2)−F(0), sätt in båda gränserna och förenkla. Arean är 4/3 areaenheter. A=[x²−x³/3]₀²=F(2)−F(0)=(4−8/3)−(0−0)=4/3 a.e. Kontroll: F′(x)=2x−x².",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -1730,7 +1642,7 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Extra: integral noll",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "Valbart exempel: h(x)=2x−4 från 0 till 4. Nollstället är 2. Två lika stora trianglar ger integralvärde 0. Varje triangel har area 4, så sammanlagd area är 8 areaenheter.",
+      "body": "Valbart exempel: h(x)=2x−4 från 0 till 4. Nollstället är 2. Två lika stora trianglar ger integralvärde 0. Varje triangel har area 4, så sammanlagd area är 8 areaenheter. ∫₀⁴(2x−4) dx=[x²−4x]₀⁴=F(4)−F(0)=(16−16)−0=0. Den geometriska arean är inte noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "optional": true,
@@ -1753,17 +1665,10 @@
       "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
       "location": "Extra: pröva själv",
       "url": "mato1c/kapitel-3/mer-om-integraler/",
-      "body": "Valbart exempel: f(x)=3+x−x², g(x)=3. Lös x−x²=0: x=0 och x=1. Övre minus undre ger x−x², integrera på [0,1] med hela kedjan. Arean är 1/6 areaenheter.",
+      "body": "Valbar egen utmaning: lös f(x)=g(x) för gränserna, undersök övre och undre funktion och använd hela kedjan med F(b)−F(a). Inget talfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "optional": true,
-      "workedMath": [
-        "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mi>d</mi><mi>x</mi></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><msubsup><mrow><mo stretchy=\"false\">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy=\"false\">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></math>",
-        "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mspace width=\".35em\"/><mtext>a.e.</mtext></mrow></math>"
-      ]
+      "optional": true
     },
     {
       "id": "signed-integral-book",
@@ -28259,7 +28164,128 @@
           }
         ]
       }
-    ]
+    ],
+    "deepening": {
+      "scope": "Sex webblektioner, källbundna genomgångar och motiveringar; självständiga facit ej med.",
+      "lessons": [
+        {
+          "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+          "blob": "0d57019445abc4612fe641717d7ce26ff578beca",
+          "changedCardIds": [
+            "primitive-definition",
+            "primitive-graph",
+            "primitive-power",
+            "primitive-fraction",
+            "primitive-exp",
+            "primitive-combined",
+            "primitive-parameter",
+            "primitive-practice"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+          "blob": "9508c73fc145ba7978377fa4c210c7dfa5731327",
+          "changedCardIds": [
+            "condition-definition",
+            "condition-worked",
+            "condition-graph",
+            "condition-parameter"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+          "blob": "2b050835b8b39098bd6c2160c8b0d2bf53cbdaf7",
+          "changedCardIds": [
+            "integral-notation",
+            "integral-proof",
+            "integral-basic-chain",
+            "integral-geometric-check",
+            "integral-rectangles-approx",
+            "integral-moving-bound",
+            "integral-velocity-model",
+            "integral-practice-chain"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+          "blob": "e07a1fca2ff9c7dc6a3350f0f955dd3970ae2e13",
+          "changedCardIds": [
+            "integral-constant-cancel",
+            "integral-area-recap",
+            "integral-area",
+            "integral-two-curves-practice"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+          "blob": "de81a3ab2b84813db941f97f2bac9932df29c188",
+          "changedCardIds": [
+            "signed-integral-method",
+            "signed-integral-negative",
+            "signed-integral-both",
+            "signed-integral-geometry",
+            "signed-integral-between",
+            "signed-integral-between-chain",
+            "signed-integral-zero",
+            "signed-integral-extra"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+          "blob": "725f83b495f4340011ee8b60bc0aae127926c572",
+          "changedCardIds": [
+            "integral-fundamental",
+            "integral-start",
+            "integral-startfraga",
+            "integral-rektanglar",
+            "integral-enhet",
+            "integral-boll",
+            "integral-acceleration",
+            "integral-tolka",
+            "integral-energi",
+            "integral-digital",
+            "integral-vatten",
+            "integral-bokarbete"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "Socrative",
+            "självständiga facit",
+            "bokfacit"
+          ]
+        }
+      ]
+    }
   },
   "fy1Chapter2Backfill": {
     "sourceCommit": "efe0bc13ebcd574a2b9351a7a78cc3be1eb31181",
