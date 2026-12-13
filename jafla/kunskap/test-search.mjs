@@ -815,3 +815,24 @@ near(80/(4*Math.PI*4),1.591549431,1e-8);
 near((6.626e-34*2.998e8/(1.602e-19*33000))*1e9,.037577,1e-5);
 near((6.626e-34*2.998e8/(13.6*(1/4-1/9)*1.602e-19))*1e9,656.48,1);
 console.log("PASS Fy2 28 lesson addresses, 98 cards, physical reasoning and protected assessment boundaries");
+
+
+// Exact source MathML fragments and the distinction between modeled examples and independent work.
+const fy2MathSupplement=k.fy2Backfill.deepeningChapter345.mathmlSupplement.counts;
+assert.equal(Object.values(fy2MathSupplement).reduce((a,b)=>a+b,0),219);
+for(const [id,n] of Object.entries(fy2MathSupplement)){
+ const c=findCard(id);
+ assert.ok(Number.isInteger(n)&&n>0&&c.workedMath.length>0,id);
+ for(const m of c.workedMath)assert.match(m,/^<math\b[\s\S]*<\/math>$/);
+}
+const fy2MathText=id=>findCard(id).workedMath.join("").replace(/<[^>]+>/g,"").replace(/\s/g,"");
+assert.ok(!findCard("fy2-coil-model").body.includes("63 μT"));
+assert.ok(!fy2MathText("fy2-coil-model").includes("63μT"));
+assert.ok(!fy2MathText("fy2-earth-inverse").includes("36μT"));
+assert.ok(!fy2MathText("fy2-lorentz-size").includes("1,28"));
+assert.ok(!fy2MathText("fy2-wireforce").includes("0,10N"));
+assert.ok(!fy2MathText("fy2-cd-depth").includes("198nm"));
+assert.ok(!fy2MathText("fy2-ac").includes("84,9V"));
+assert.ok(findCard("fy2-compton").body.includes("solförmörkelsen 1919"));
+assert.ok(findCard("fy2-orbital").body.includes("Solvayfotot 1927"));
+console.log("PASS Fy2 exact source MathML and independent exercise protection");
