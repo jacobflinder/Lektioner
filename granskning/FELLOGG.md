@@ -956,3 +956,18 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
+
+### JAFLA-FY1-006-005 – Arkimedes: beteckningar och systemgräns i metodkort
+- Upptäckt: 2026-12-13; riktad efterkontroll efter Fy1:s fördjupningsrunda.
+- Status: Åtgärdad i kunskapskort (verifiering återstår). Prioritet: P1 – metod- och notationstrohet.
+- Källfil: `fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js` (blob `13cb4eb32020c8c25c2b5078d12a7a44bc8169f1`), Jämför två mätare samtidigt, Trycket under föremålet är större, Sänk ned olika stor del av klossen, Vilken volym tränger flotten undan?
+- Belägg: Jaflas tre kort använde F_y och V_undanträngd där lektionskoden uttryckligen använder F_lyft och V_undan. Förtydligande behövdes också av vilken kropp varje kraft verkar på och hur tryckskillnaden ger nettokraft.
+- Rättelse: tre befintliga kort (`fy1-thermal-buoyancy-demo`, `fy1-thermal-buoyancy-derivation`, `fy1-thermal-buoyancy-equilibrium`) anpassade till källans notation och diagnostiska stöd i commit `2459a13b07e07adade0585fa8e98e1ff20e3ba64`. Inga bokfacit, individuella svar eller nya metoder införda. Elevlektion och attester oförändrade. Original- och renderingskontroll samt CI för aktuell revision återstår.
+
+### FY1-006-001 – Arkimedes: enhetsredovisning i två räkneled
+- Upptäckt: 2026-12-13; riktad efterkontroll av webbkällan.
+- Status: Utreds (enhetsnotation). Prioritet: P2, möjlig P1 om enheten avser enskild faktor.
+- Källfil: `fy1/kapitel-6/arkimedes-princip/arkimedes-princip.js` (blob `13cb4eb32020c8c25c2b5078d12a7a44bc8169f1`), Stenen och kopparkulan samt Vilken volym tränger flotten undan?
+- Belägg: Sista talfaktorn 9,82 sätts med enheten N i källans MathML-byggare, trots att g anges som m/s². Om N avser hela numeriska produkten efter insättning av SI-tal är resultatets enhet riktig, men grupperingen kan läsas som att g har enheten N. Detta är inte ett verifierat fysikaliskt räknefel.
+- Föreslagen åtgärd: Kontrollera original och renderad kedja; gör tydlig skillnad mellan varje faktors enhet och den sammanlagda enheten. Bevara metod och tal. Inga bokuppgiftsvärden eller facit kopierade till loggen eller kunskapskort. Ingen elevlektion ändrad.
+
