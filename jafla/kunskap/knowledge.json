@@ -238,12 +238,47 @@
       "path": "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
       "blob": "0e5d489cb33088a612327cd078846f7360d7c693",
       "anchor": "sats",
-      "location": "Den allmänna lösningen",
-      "body": "Skriv ekvationen på standardform y′ + ay = 0, där a är konstant. Allmän lösning y = Ce^(−ax). Tecknet i exponenten är motsatt tecknet på a. Verifiera genom att derivera och sätta in i vänsterledet. Begynnelsevillkoret bestämmer C. Kontroll av ett lösningsförslag är inte en härledning av alla lösningar.",
+      "location": "Den allmänna lösningen; fördjupning: sats, kurvskara, ex1, ex1b och eget-arbete",
+      "body": "Skriv ekvationen på standardform y′ + ay = 0, där a är konstant. Allmän lösning y = Ce^(−ax). Tecknet i exponenten är motsatt tecknet på a. Verifiera genom att derivera och sätta in i vänsterledet. Begynnelsevillkoret bestämmer C. Kontroll av ett lösningsförslag är inte en härledning av alla lösningar. Källans verifiering: y′=−aCe^(−ax)=−ay, VL=y′+ay=−ay+ay=0=HL, □. Kurvskaran y=Ce^(−x): y(0)=4 ⇒ 4=Ce⁰=C ⇒ y=4e^(−x); C=0 ger nollfunktionen och C<0 speglar grafen. Kylmodell (endast matematisk modell, inte säkerhetsbedömning): y′=−0,013y ⇒ y′+0,013y=0 ⇒ a=0,013 ⇒ yₕ=Ce^(−0,013x). Vid x=0 är y=37, så C=37 och yₚ=37e^(−0,013x). För y=25: 25/37=e^(−0,013x), ln(25/37)=−0,013x·ln e=−0,013x, x=ln(25/37)/(−0,013)≈30,16 min, cirka 30 minuter enligt modellen. Fråga eleven först vad a är i standardformen; bestäm C före logaritmekvationen. NOKflex 4201–4218, alla angivna uppgifter på minst 3 av 5 nivåer.",
       "kind": "knowledge",
       "url": "ma5/kapitel-4/homogena-forsta-ordningen/#sats",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mi>a</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mi>a</mi><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>x</mi></mrow></msup><mo>=</mo><mo>−</mo><mi>a</mi><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">VL</mi><mo>=</mo><mi>y</mi><mo>′</mo><mo>+</mo><mi>a</mi><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>=</mo><mo>−</mo><mi>a</mi><mi>y</mi><mo>+</mo><mi>a</mi><mi>y</mi><mo>=</mo><mn>0</mn><mo>=</mo><mi mathvariant=\"normal\">HL</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"y(0)=4\" display=\"inline\"><mrow><mi>y</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>4</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>=</mo><mi>C</mi><msup><mi>e</mi><mn>0</mn></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>4</mn><mo>=</mo><mi>C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"C = 1\" display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mn>0,013</mn><mi>y</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"37 °C\" display=\"inline\"><mrow><mn>37</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"25 °C\" display=\"inline\"><mrow><mn>25</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>=</mo><mo>−</mo><mn>0,013</mn><mi>y</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi>y</mi><mo>′</mo><mo>+</mo><mn>0,013</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mn>0,013</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>h</mi></msub><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>y</mi><mo>=</mo><mn>37</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mn>37</mn><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mo>·</mo><mn>0</mn></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mn>37</mn><mo>=</mo><mi>C</mi><mo>·</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mn>37</mn></mrow></math>",
+        "<math display=\"block\"><mrow><msub><mi>y</mi><mi>p</mi></msub><mo>=</mo><mn>37</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math data-del21-notation=\"\" aria-label=\"y = 25 °C\" display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mn>25</mn><mi mathvariant=\"normal\">°C</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mn>25</mn><mo>=</mo><mn>37</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mfrac><mrow><mn>25</mn></mrow><mrow><mn>37</mn></mrow></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mi>x</mi></mrow></msup></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>37</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mi mathvariant=\"normal\">ln</mi><mo>(</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>0,013</mn><mi>x</mi></mrow></msup><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>37</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mo>−</mo><mn>0,013</mn><mi>x</mi><mo>·</mo><mi mathvariant=\"normal\">ln</mi><mspace width=\".2em\"/><mi>e</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mi mathvariant=\"normal\">ln</mi><mspace width=\".2em\"/><mi>e</mi><mo>=</mo><mn>1</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mo>(</mo><mfrac><mn>25</mn><mn>37</mn></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mn>0,013</mn></mrow></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>30,16</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>x</mi><mo>≈</mo><mn>30</mn></mrow></math>"
+      ]
     },
     {
       "id": "choose",
@@ -26076,7 +26111,7 @@
       "location": "Derivatans definition",
       "anchor": "definition",
       "url": "ma5/kapitel-3/repetition/#definition",
-      "body": "f′(a)=lim h→0 (f(a+h)−f(a))/h = lim x→a (f(x)−f(a))/(x−a), om gränsvärdet finns och är ändligt. Sekantens lutning närmar sig tangentens lutning.",
+      "body": "f′(a)=lim h→0 (f(a+h)−f(a))/h = lim x→a (f(x)−f(a))/(x−a), om gränsvärdet finns och är ändligt. Sekantens lutning närmar sig tangentens lutning. Koppla differenskvoten till sekant mellan (a,f(a)) och (a+h,f(a+h)); h får inte vara noll i kvoten. Deriverbarhet i a kräver ändligt gemensamt gränsvärde, inte enbart att funktionen är kontinuerlig.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26100,7 +26135,7 @@
       "location": "Exempel 1 – från sekant till tangent",
       "anchor": "sekant",
       "url": "ma5/kapitel-3/repetition/#sekant",
-      "body": "f(x)=x² vid a=1: ((1+h)²−1)/h=(2h+h²)/h=2+h, h≠0. När h→0 från båda håll fås f′(1)=2.",
+      "body": "f(x)=x² vid a=1: ((1+h)²−1)/h=(2h+h²)/h=2+h, h≠0. När h→0 från båda håll fås f′(1)=2. Utveckla (1+h)²=1+2h+h²; subtrahera 1, faktorisera h, förkorta endast för h≠0. Prova reglagets h från båda håll; den fasta punkten är (1,1). Gränsvärdet 2 blir tangentlutningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26128,7 +26163,7 @@
       "location": "Derivator av grundfunktioner",
       "anchor": "regler",
       "url": "ma5/kapitel-3/repetition/#regler",
-      "body": "D(x^k)=kx^(k−1), D(1/x)=−1/x², D(e^(kx))=ke^(kx), D(a^x)=a^x ln a, D(ln x)=1/x, D(sin x)=cos x, D(cos x)=−sin x, D(tan x)=1+tan²x=1/cos²x. Vinklar i radianer. x≠0 för 1/x; x>0 för ln och allmän reell exponent, a>0.",
+      "body": "D(x^k)=kx^(k−1), D(1/x)=−1/x², D(e^(kx))=ke^(kx), D(a^x)=a^x ln a, D(ln x)=1/x, D(sin x)=cos x, D(cos x)=−sin x, D(tan x)=1+tan²x=1/cos²x. Vinklar i radianer. x≠0 för 1/x; x>0 för ln och allmän reell exponent, a>0. För a^x är basen a positiv; för ln x och allmän reell exponent x>0. För tan x måste cos x≠0. Skriv innerfaktorn för en sammansatt grundfunktion, exempelvis D(e^(kx))=ke^(kx).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26173,7 +26208,7 @@
       "location": "Summa, konstant faktor, produkt och kvot",
       "anchor": "kombinera",
       "url": "ma5/kapitel-3/repetition/#kombinera",
-      "body": "D(kf)=kf′, D(f+g)=f′+g′, D(fg)=fg′+f′g, D(f/g)=(f′g−fg′)/g², g≠0. D(x² sin x)=x² cos x+2x sin x.",
+      "body": "D(kf)=kf′, D(f+g)=f′+g′, D(fg)=fg′+f′g, D(f/g)=(f′g−fg′)/g², g≠0. D(x² sin x)=x² cos x+2x sin x. I produktregeln deriveras den ena faktorn i varje term: x²·cos x+2x·sin x. Kvotregeln har nämnaren g² och täljaren f′g−fg′; håll ordningen. Derivera inte en produkt genom att multiplicera derivatorna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26209,7 +26244,7 @@
       "location": "Första och andra derivatan",
       "anchor": "andra",
       "url": "ma5/kapitel-3/repetition/#andra",
-      "body": "y″ är derivatan av y′. För f′(a)=0 ger f″(a)>0 lokal minpunkt, f″(a)<0 lokal maxpunkt. f=x³−3x ⇒ f′=3x²−3=0 vid x=±1; f″=6x, max vid −1 och min vid 1.",
+      "body": "y″ är derivatan av y′. För f′(a)=0 ger f″(a)>0 lokal minpunkt, f″(a)<0 lokal maxpunkt. f=x³−3x ⇒ f′=3x²−3=0 vid x=±1; f″=6x, max vid −1 och min vid 1. För f=x³−3x: f′=3x²−3, 3x²=3, x=±1. f″=6x, f″(−1)=−6 och f″(1)=6. Lokalt max vid x=−1, min vid x=1; skilj punktens x-koordinat från funktionsvärdet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26238,7 +26273,7 @@
       "location": "Kedjeregeln",
       "anchor": "kedja",
       "url": "ma5/kapitel-3/repetition/#kedja",
-      "body": "y=f(u), u=g(x). dy/dx=(dy/du)(du/dx). För y=e^(x²), u=x², dy/du=e^u, du/dx=2x ⇒ y′=e^(x²)·2x.",
+      "body": "y=f(u), u=g(x). dy/dx=(dy/du)(du/dx). För y=e^(x²), u=x², dy/du=e^u, du/dx=2x ⇒ y′=e^(x²)·2x. Skriv y=e^u och u=x². Derivera separat dy/du=e^u, du/dx=2x. Multiplicera och ersätt u med x²: dy/dx=e^(x²)·2x. Faktoren 2x förklaras av den inre funktionen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26288,7 +26323,7 @@
       "location": "Derivera ekvationen direkt",
       "anchor": "metod",
       "url": "ma5/kapitel-3/implicit-derivering/#metod",
-      "body": "Behandla y som y(x) lokalt. Derivera båda leden med avseende på x. dy/dx=y′, dx/dx=1. Använd kedje-, produkt- och kvotregler när uttrycken kräver dem; lös ut y′.",
+      "body": "Behandla y som y(x) lokalt. Derivera båda leden med avseende på x. dy/dx=y′, dx/dx=1. Använd kedje-, produkt- och kvotregler när uttrycken kräver dem; lös ut y′. En hel cirkel är inte en enda y(x)-funktion, men en gren kan vara lokal. Derivera hela sambandet innan punktens koordinater sätts in. Samla y′-termer på en sida, faktorisera och lös ut där koefficienten är nollskild; annars krävs separat bedömning av den lokala lutningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26313,7 +26348,7 @@
       "location": "Hitta den inre derivatan",
       "anchor": "termer",
       "url": "ma5/kapitel-3/implicit-derivering/#termer",
-      "body": "D(y²)=2y·y′, D(x²)=2x, D(e^(−y))=e^(−y)(−y′).",
+      "body": "D(y²)=2y·y′, D(x²)=2x, D(e^(−y))=e^(−y)(−y′). För y² är den yttre derivatan 2y och den inre y′. För e^(−y) är den inre derivatan −y′; behåll minustecknet. D_x(x²)=2x utan extra y′.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26344,7 +26379,7 @@
       "location": "Exempel 1 – bestäm lutningen i origo",
       "anchor": "origo",
       "url": "ma5/kapitel-3/implicit-derivering/#origo",
-      "body": "y²+x²+x+1=e^(−y). Derivera: 2y·y′+2x+1=e^(−y)(−y′). Sätt först därefter in x=y=0: 1=−y′(0), alltså y′(0)=−1.",
+      "body": "y²+x²+x+1=e^(−y). Derivera: 2y·y′+2x+1=e^(−y)(−y′). Sätt först därefter in x=y=0: 1=−y′(0), alltså y′(0)=−1. Kontrollera att origo uppfyller ursprungssambandet 0+0+0+1=e⁰=1. Derivera först, sätt sedan x=y=0: 2·0·y′+2·0+1=e⁰(−y′), 1=−y′, y′(0)=−1. Sätt inte in punkten före deriveringen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26370,7 +26405,7 @@
       "location": "När storheterna beror på tiden",
       "anchor": "hastighet",
       "url": "ma5/kapitel-3/implicit-derivering/#hastighet",
-      "body": "När r=r(t), D_t(r²)=2r·dr/dt. Konstanta faktorer står kvar, två varierande faktorer kräver produktregeln. Enheter anpassas innan insättning.",
+      "body": "När r=r(t), D_t(r²)=2r·dr/dt. Konstanta faktorer står kvar, två varierande faktorer kräver produktregeln. Enheter anpassas innan insättning. Gör en skiss och skriv sambandet mellan varierande storheter före tidsderivering. För konstant höjd h i en cirkulär volymmodell V=πr²h fås dV/dt=2πhr·dr/dt; lösa ut symboliskt först, enheter i samma längd- och tidsenhet. I en avståndsmodell med en konstant katet deriveras Pythagoras samband före insättning. Teamsuppgifternas konkreta lösningar ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26414,7 +26449,7 @@
       "location": "Produktregeln baklänges",
       "anchor": "regel",
       "url": "ma5/kapitel-3/partiell-integration/#regel",
-      "body": "F′=f. (Fg)′=fg+Fg′ ⇒ fg=(Fg)′−Fg′. Integrera: ∫fg dx=Fg−∫Fg′ dx. Vid obestämd integral skriv +C i slutsvaret.",
+      "body": "F′=f. (Fg)′=fg+Fg′ ⇒ fg=(Fg)′−Fg′. Integrera: ∫fg dx=Fg−∫Fg′ dx. Vid obestämd integral skriv +C i slutsvaret. Utgå från (Fg)′=F′g+Fg′=fg+Fg′. Flytta Fg′: fg=(Fg)′−Fg′. Integrera båda led: ∫fg dx=Fg−∫Fg′ dx. Definiera f,F,g,g′ före insättning; +C en gång i slutet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26447,7 +26482,7 @@
       "location": "Välj g så att den nya integralen blir enklare",
       "anchor": "val",
       "url": "ma5/kapitel-3/partiell-integration/#val",
-      "body": "LIATE-tumregel för g: logaritm, invers trigonometrisk, algebraisk, trigonometrisk, exponentialfunktion. Välj så att ∫Fg′ blir enklare.",
+      "body": "LIATE-tumregel för g: logaritm, invers trigonometrisk, algebraisk, trigonometrisk, exponentialfunktion. Välj så att ∫Fg′ blir enklare. Källans LIATE gäller g, alltså den faktor som deriveras, inte f som integreras. Tumregel, inte garanti: kontrollera att den nya integralen faktiskt blir enklare. Exponential- eller trigonometrisk inre faktor måste beaktas i F.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26476,7 +26511,7 @@
       "location": "Exempel 1 – jämför två val",
       "anchor": "sinus",
       "url": "ma5/kapitel-3/partiell-integration/#sinus",
-      "body": "Välj f=sin x, g=x, F=−cos x, g′=1. ∫x sin x dx=−x cos x−∫(−cos x)dx=−x cos x+sin x+C. Att i stället derivera sin x ökar polynomgraden, vilket källan jämför.",
+      "body": "Välj f=sin x, g=x, F=−cos x, g′=1. ∫x sin x dx=−x cos x−∫(−cos x)dx=−x cos x+sin x+C. Att i stället derivera sin x ökar polynomgraden, vilket källan jämför. Källan jämför valen. Om g=sin x och f=x blir F=x²/2, g′=cos x, den nya integralen har högre polynomgrad. Välj i stället f=sin x, F=−cos x, g=x, g′=1: ∫x sin x dx=−x cos x−∫(−cos x)·1 dx=−x cos x+∫cos x dx=−x cos x+sin x+C. Kontroll genom produktregeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26518,7 +26553,7 @@
       "location": "Exempel 2 – logaritmen deriveras bort",
       "anchor": "logaritm",
       "url": "ma5/kapitel-3/partiell-integration/#logaritm",
-      "body": "x>0. f=x², F=x³/3, g=ln x, g′=1/x. ∫x²ln x dx=(x³/3)ln x−(1/3)∫x²dx=(x³/3)(ln x−1/3)+C.",
+      "body": "x>0. f=x², F=x³/3, g=ln x, g′=1/x. ∫x²ln x dx=(x³/3)ln x−(1/3)∫x²dx=(x³/3)(ln x−1/3)+C. Skriv f=x², F=x³/3, g=ln x, g′=1/x. Fg′=(x³/3)(1/x)=x²/3 för x>0. ∫x²ln x dx=(x³/3)ln x−(1/3)(x³/3)+C=(x³/3)(ln x−1/3)+C. Derivera slutresultatet som kontroll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26556,7 +26591,7 @@
       "location": "Gränser och återkommande integraler",
       "anchor": "varianter",
       "url": "ma5/kapitel-3/partiell-integration/#varianter",
-      "body": "För A′: ∫_a^b A′(x)dx=[A(x)]_a^b=A(b)−A(a). Om två partiella integrationer ger I=B−I, samla till 2I=B, så I=B/2.",
+      "body": "För A′: ∫_a^b A′(x)dx=[A(x)]_a^b=A(b)−A(a). Om två partiella integrationer ger I=B−I, samla till 2I=B, så I=B/2. För bestämd integral används [A(x)] från a till b = A(b)−A(a); konstanten tar ut sig. Om I=B−I efter två partiella integrationer, addera I i båda led, 2I=B, I=B/2. Skilj den återkommande integralen från en ny integral.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26601,7 +26636,7 @@
       "location": "Kedjeregeln baklänges",
       "anchor": "metod",
       "url": "ma5/kapitel-3/substitution/#metod",
-      "body": "Kedjeregeln baklänges: D_xF(u(x))=f(u(x))u′(x), F′=f. Välj u, skriv du=u′(x)dx, ersätt hela faktorn u′dx och integrera i u. Återgå till x vid obestämd integral.",
+      "body": "Kedjeregeln baklänges: D_xF(u(x))=f(u(x))u′(x), F′=f. Välj u, skriv du=u′(x)dx, ersätt hela faktorn u′dx och integrera i u. Återgå till x vid obestämd integral. Välj u(x), skriv du/dx=u′(x) och du=u′(x)dx. Ersätt alla x-beroende delar i integranden så att endast u och du återstår. Integrera därefter, återgå till x om obestämd. En kvarvarande faktor x signalerar att bytet inte är komplett.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26629,7 +26664,7 @@
       "location": "Exempel 1 – en exponentialfunktion",
       "anchor": "exponent",
       "url": "ma5/kapitel-3/substitution/#exponent",
-      "body": "∫2xe^(x²)dx. u=x², du/dx=2x, du=2xdx ⇒ ∫e^u du=e^u+C=e^(x²)+C.",
+      "body": "∫2xe^(x²)dx. u=x², du/dx=2x, du=2xdx ⇒ ∫e^u du=e^u+C=e^(x²)+C. Källans mellanled: ∫2xe^(x²)dx=∫e^u·2xdx=∫e^u du=e^u+C=e^(x²)+C. Kontroll: D_x(e^(x²))=e^(x²)·2x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26660,7 +26695,7 @@
       "location": "Byt även gränserna",
       "anchor": "granser",
       "url": "ma5/kapitel-3/substitution/#granser",
-      "body": "∫_a^b f(u(x))u′(x)dx=∫_(u(a))^(u(b)) f(u)du. Alternativt återgå till x i primitiv funktion och sätt in de ursprungliga x-gränserna. Blanda inte variabler och gränser.",
+      "body": "∫_a^b f(u(x))u′(x)dx=∫_(u(a))^(u(b)) f(u)du. Alternativt återgå till x i primitiv funktion och sätt in de ursprungliga x-gränserna. Blanda inte variabler och gränser. Vid byte av variabel ändras både integrand, differential och gränser. u-gränser räknas u(a),u(b), inte gamla x-värden. Källans alternativ är återgång till x innan [A(x)]_a^b används. Välj en sammanhängande väg och blanda inte de två.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26707,7 +26742,7 @@
       "location": "Begrepp",
       "anchor": "begrepp",
       "url": "ma5/kapitel-4/primitiva-funktioner/#begrepp",
-      "body": "Differentialekvation har obekant funktion och dess derivator. Högsta derivatan avgör ordning. Allmän lösning beskriver alla lösningar, kurvskara deras grafer, partikulärlösning en enskild lösning. Begynnelsevillkor bestämmer konstanter.",
+      "body": "Differentialekvation har obekant funktion och dess derivator. Högsta derivatan avgör ordning. Allmän lösning beskriver alla lösningar, kurvskara deras grafer, partikulärlösning en enskild lösning. Begynnelsevillkor bestämmer konstanter. Ordningen avgörs av högsta förekommande derivata, även om y självt saknas. Skilj allmän lösning med godtyckliga konstanter från en enskild lösning som uppfyller villkor. En verifiering av en funktion säger inte automatiskt att alla lösningar hittats.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26730,7 +26765,7 @@
       "location": "Exempel 1 – allmän lösning",
       "anchor": "ex1",
       "url": "ma5/kapitel-4/primitiva-funktioner/#ex1",
-      "body": "y′=x+1 ⇒ y=x²/2+x+C. C godtycklig; derivering tar bort konstanten.",
+      "body": "y′=x+1 ⇒ y=x²/2+x+C. C godtycklig; derivering tar bort konstanten. Integrera termvis: ∫(x+1)dx=x²/2+x+C. Derivera x²/2+x+C för kontroll, det ger x+1 för varje C.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26756,7 +26791,7 @@
       "location": "Kurvskara och begynnelsevillkor",
       "anchor": "kurvskara",
       "url": "ma5/kapitel-4/primitiva-funktioner/#kurvskara",
-      "body": "y=x²/2+x+C; y(0)=2 ⇒ C=2. Samma derivata för hela kurvskaran.",
+      "body": "y=x²/2+x+C; y(0)=2 ⇒ C=2. Samma derivata för hela kurvskaran. y(0)=0²/2+0+C=C, alltså C=2. Visa på grafen att C flyttar kurvan i höjdled utan att ändra tangentlutningen; skilj heldragen vald lösning från övriga kurvor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26785,7 +26820,7 @@
       "location": "Exempel 2 – två integreringar",
       "anchor": "ex2",
       "url": "ma5/kapitel-4/primitiva-funktioner/#ex2",
-      "body": "y″=3x ⇒ y′=3x²/2+C ⇒ y=x³/2+Cx+D. Två lämpliga oberoende villkor behövs för att bestämma C,D.",
+      "body": "y″=3x ⇒ y′=3x²/2+C ⇒ y=x³/2+Cx+D. Två lämpliga oberoende villkor behövs för att bestämma C,D. Integrera y″=3x först till y′=3x²/2+C. Integrera varje term igen, inklusive C: y=x³/2+Cx+D. C försvinner inte vid integrering. Två oberoende villkor exempelvis y(0) och y′(0) bestämmer D respektive C.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26814,7 +26849,7 @@
       "location": "Exempel 3 – från hastighet till läge",
       "anchor": "ex3",
       "url": "ma5/kapitel-4/primitiva-funktioner/#ex3",
-      "body": "v=s′(t)=2,4cos(4,0t). s(t)=2,4sin(4,0t)/4,0+C=0,6sin(4,0t)+C. s(0)=0 ⇒ C=0.",
+      "body": "v=s′(t)=2,4cos(4,0t). s(t)=2,4sin(4,0t)/4,0+C=0,6sin(4,0t)+C. s(0)=0 ⇒ C=0. Eftersom s′=v integreras v: s=2,4·(sin(4,0t)/4,0)+C=0,6sin(4,0t)+C. Vid t=0 är sin 0=0, alltså C=0. Kontroll: derivatan ger 0,6·4,0 cos(4,0t)=2,4cos(4,0t).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26869,7 +26904,7 @@
       "location": "Varför exponential- och trigonometriska funktioner?",
       "anchor": "derivator",
       "url": "ma5/kapitel-4/verifiering/#derivator",
-      "body": "D(e^(kx))=ke^(kx), D²(e^(kx))=k²e^(kx). Sinuscykeln sin→cos→−sin→−cos→sin. D(cos 2x)=−2sin 2x, D²(cos 2x)=−4cos 2x.",
+      "body": "D(e^(kx))=ke^(kx), D²(e^(kx))=k²e^(kx). Sinuscykeln sin→cos→−sin→−cos→sin. D(cos 2x)=−2sin 2x, D²(cos 2x)=−4cos 2x. Exponentialfunktionen behåller formen men får faktorn k vid varje derivering. För cos 2x: först −2sin 2x, sedan −2·2cos 2x=−4cos 2x. Glöm inte kedjeregeln vid båda stegen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26898,7 +26933,7 @@
       "location": "Metod – VL och HL",
       "anchor": "metod",
       "url": "ma5/kapitel-4/verifiering/#metod",
-      "body": "Skriv föreslagen funktion. Beräkna behövliga derivator. Sätt in i VL och förenkla till HL för alla aktuella x. Avsluta verifieringen med □. Skilj verifiering från att hitta lösning.",
+      "body": "Skriv föreslagen funktion. Beräkna behövliga derivator. Sätt in i VL och förenkla till HL för alla aktuella x. Avsluta verifieringen med □. Skilj verifiering från att hitta lösning. Källans ordning: skriv förslaget, beräkna alla erforderliga derivator, sätt in i VL och förenkla till HL. Visa att likheten gäller alla aktuella x, inte bara ett punktvärde. Avsluta verifieringen med □; om villkor ingår kontrolleras även dem separat.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26920,7 +26955,7 @@
       "location": "Exempel 1 – exponentialfunktion",
       "anchor": "ex1",
       "url": "ma5/kapitel-4/verifiering/#ex1",
-      "body": "y=2e^(3x)+4e^(−2x), y′=6e^(3x)−8e^(−2x). VL=y′+2y=6e^(3x)−8e^(−2x)+4e^(3x)+8e^(−2x)=10e^(3x)=HL. □",
+      "body": "y=2e^(3x)+4e^(−2x), y′=6e^(3x)−8e^(−2x). VL=y′+2y=6e^(3x)−8e^(−2x)+4e^(3x)+8e^(−2x)=10e^(3x)=HL. □ Gruppera e^(3x)-termerna och e^(−2x)-termerna: VL=(6+4)e^(3x)+(−8+8)e^(−2x)=10e^(3x)=HL. Konstantfaktorerna är viktiga; □.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26950,7 +26985,7 @@
       "location": "Exempel 2 – trigonometriska funktioner",
       "anchor": "ex2",
       "url": "ma5/kapitel-4/verifiering/#ex2",
-      "body": "y=Acos 2x+Bsin 2x. y′=−2A sin 2x+2B cos 2x, y″=−4A cos 2x−4B sin 2x. VL=y″+4y=0=HL för alla A,B. □",
+      "body": "y=Acos 2x+Bsin 2x. y′=−2A sin 2x+2B cos 2x, y″=−4A cos 2x−4B sin 2x. VL=y″+4y=0=HL för alla A,B. □ Sätt in i VL: −4Acos 2x−4Bsin 2x+4(Acos 2x+Bsin 2x)=0=HL. Både A-termer och B-termer tar ut varandra oberoende av konstanterna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -26983,7 +27018,7 @@
       "location": "Exempel 3 – bestäm konstanten",
       "anchor": "ex3",
       "url": "ma5/kapitel-4/verifiering/#ex3",
-      "body": "y=4e^(3x), y′+ky=24e^(3x). y′=12e^(3x); e^(3x)(12+4k)=24e^(3x). Dividera med nollskild exponentialfunktion: 12+4k=24 ⇒ k=3.",
+      "body": "y=4e^(3x), y′+ky=24e^(3x). y′=12e^(3x); e^(3x)(12+4k)=24e^(3x). Dividera med nollskild exponentialfunktion: 12+4k=24 ⇒ k=3. VL=12e^(3x)+4ke^(3x)=e^(3x)(12+4k). Likställ med 24e^(3x). Eftersom e^(3x)>0 kan den förkortas: 12+4k=24 ⇒ 4k=12 ⇒ k=3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27034,7 +27069,7 @@
       "location": "Metod – två lösningar som adderas",
       "anchor": "metod",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#metod",
-      "body": "y′+ay=f(x). Bestäm yₕ till y′+ay=0 och en partikulärlösning yₚ till ursprunglig ekvation. y=yₕ+yₚ. Linjäritet motiverar: summan har rätt högerled, skillnaden mellan två lösningar är homogen. I exemplet börjar läraren med yₕ.",
+      "body": "y′+ay=f(x). Bestäm yₕ till y′+ay=0 och en partikulärlösning yₚ till ursprunglig ekvation. y=yₕ+yₚ. Linjäritet motiverar: summan har rätt högerled, skillnaden mellan två lösningar är homogen. I exemplet börjar läraren med yₕ. Skriv motsvarande homogen ekvation genom att ersätta högerledet med noll, inte genom att stryka vänsterledstermer. Källan tillåter valfri ordning men börjar med yₕ i exemplet. Linjärt uttryck L ger L(yₕ+yₚ)=0+f(x). Skillnaden mellan två lösningar uppfyller L(y−yₚ)=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27061,7 +27096,7 @@
       "location": "Ansättning av partikulärlösning",
       "anchor": "ansattning",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ansattning",
-      "body": "Konstant högerled → konstant. Linjärt → ax+b, kvadratiskt → ax²+bx+c. Sinus → a sin(2x)+b cos(2x) vid frekvens 2. Exponential e^(4x) → a e^(4x). Koefficienter obekanta; pröva alltid genom insättning.",
+      "body": "Konstant högerled → konstant. Linjärt → ax+b, kvadratiskt → ax²+bx+c. Sinus → a sin(2x)+b cos(2x) vid frekvens 2. Exponential e^(4x) → a e^(4x). Koefficienter obekanta; pröva alltid genom insättning. Bokstäverna i ansättningen är okända koefficienter, inte samma a som i differentialekvationen. Sinus och cosinus behövs tillsammans eftersom derivatorna växlar. Ansättningen är ett försök som måste kontrolleras; om koefficientjämförelsen inte går ihop är tabellen inte ett bevis för att ansättningen fungerar. Följ källan och lämna ej undervisade specialfall till lärargranskning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27095,7 +27130,7 @@
       "location": "Exempel 1 – homogen lösning (del 1)",
       "anchor": "ex1",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1",
-      "body": "y′+5y=3+15x ⇒ homogen y′+5y=0 ⇒ yₕ=Ce^(−5x).",
+      "body": "y′+5y=3+15x ⇒ homogen y′+5y=0 ⇒ yₕ=Ce^(−5x). Skriv y′+5y=0 ⇒ a=5 ⇒ yₕ=Ce^(−5x). Högerledet 3+15x ska inte påverka den homogena lösningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27123,7 +27158,7 @@
       "location": "Exempel 1 – ansättning (del 2)",
       "anchor": "ex1b",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1b",
-      "body": "yₚ=ax+b, yₚ′=a. Insätt: a+5(ax+b)=3+15x ⇒ a+5b=3, 5a=15.",
+      "body": "yₚ=ax+b, yₚ′=a. Insätt: a+5(ax+b)=3+15x ⇒ a+5b=3, 5a=15. Med yₚ=ax+b och yₚ′=a blir VL=a+5ax+5b=(a+5b)+5ax. Jämför samma potenser på båda sidor: konstantterm a+5b=3 (1), x-koefficient 5a=15 (2).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27154,7 +27189,7 @@
       "location": "Exempel 1 – lös ekvationssystemet (del 3)",
       "anchor": "ex1c",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1c",
-      "body": "5a=15 ⇒ a=3. a+5b=3 ⇒ b=0. yₚ=3x.",
+      "body": "5a=15 ⇒ a=3. a+5b=3 ⇒ b=0. yₚ=3x. Från (2) a=15/5=3. Sätt in i (1): 3+5b=3 ⇒ 5b=0 ⇒ b=0. Därför yₚ=3x, utan godtycklig C i detta särskilda val.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27185,7 +27220,7 @@
       "location": "Exempel 1 – allmän lösning (del 4)",
       "anchor": "ex1d",
       "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/#ex1d",
-      "body": "y=yₕ+yₚ=Ce^(−5x)+3x. Ingen begynnelse given, C godtycklig. Kontroll: y′+5y=3+15x.",
+      "body": "y=yₕ+yₚ=Ce^(−5x)+3x. Ingen begynnelse given, C godtycklig. Kontroll: y′+5y=3+15x. y′=−5Ce^(−5x)+3; VL=y′+5y=−5Ce^(−5x)+3+5Ce^(−5x)+15x=3+15x=HL. Grafen visar att yₚ är fast och yₕ varierar med C; deras summa är vald lösning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27235,7 +27270,7 @@
       "location": "Karakteristisk ekvation",
       "anchor": "karakteristisk",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#karakteristisk",
-      "body": "y″+ay′+by=0. Pröva y=e^(rx); y′=re^(rx), y″=r²e^(rx). Insätt: e^(rx)(r²+ar+b)=0. Exponentialfaktorn nollskild ⇒ r²+ar+b=0. Lös r=−a/2±√((a/2)²−b).",
+      "body": "y″+ay′+by=0. Pröva y=e^(rx); y′=re^(rx), y″=r²e^(rx). Insätt: e^(rx)(r²+ar+b)=0. Exponentialfaktorn nollskild ⇒ r²+ar+b=0. Lös r=−a/2±√((a/2)²−b). Källans pq-metod: insätt y=e^(rx), y′=re^(rx), y″=r²e^(rx) i VL. Faktorisera e^(rx)(r²+ar+b); e^(rx)≠0, så r²+ar+b=0. Använd pq-formeln på denna moniska ekvation och klassificera rötterna före val av y.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27268,7 +27303,7 @@
       "location": "Exempel 1 – två olika reella rötter",
       "anchor": "ex1",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex1",
-      "body": "y″−6y′+8y=0 ⇒ r²−6r+8=0 ⇒ r=3±√(9−8)=3±1 ⇒ r₁=4,r₂=2. Allmän lösning y=Ce^(4x)+De^(2x).",
+      "body": "y″−6y′+8y=0 ⇒ r²−6r+8=0 ⇒ r=3±√(9−8)=3±1 ⇒ r₁=4,r₂=2. Allmän lösning y=Ce^(4x)+De^(2x). Identifiera p=−6 och q=8 i r²+pr+q=0. r=−(−6)/2±√((−6/2)²−8)=3±1. Båda rötter 4 och 2 ger varsin exponentialterm med oberoende konstant; skriv inte extra minustecken i exponenten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27300,7 +27335,7 @@
       "location": "Exempel 2 – dubbelrot",
       "anchor": "ex2",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex2",
-      "body": "y″−4y′+4y=0 ⇒ r²−4r+4=0 ⇒ r=2±0=2. y=e^(2x)(Cx+D). Två oberoende lösningsdelar; källan använder y=u·e^(2x), u=Cx+D.",
+      "body": "y″−4y′+4y=0 ⇒ r²−4r+4=0 ⇒ r=2±0=2. y=e^(2x)(Cx+D). Två oberoende lösningsdelar; källan använder y=u·e^(2x), u=Cx+D. Källan anger y=u·e^(2x), u=Cx+D. Förtydligande av det angivna mellanledet: y′=(u′+2u)e^(2x), y″=(u″+4u′+4u)e^(2x). VL=y″−4y′+4y=e^(2x)u″. Eftersom e^(2x)≠0 blir u″=0 ⇒ u′=C ⇒ u=Cx+D. Därav y=e^(2x)(Cx+D). Detta är motivering till källans val, inte en annan lösningsmetod.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27336,7 +27371,7 @@
       "location": "Exempel 3 – två icke-reella rötter",
       "anchor": "ex3",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex3",
-      "body": "y″−4y′+20y=0 ⇒ r²−4r+20=0 ⇒ r=2±√(−16)=2±4i. e^((2±4i)x)=e^(2x)(cos 4x±i sin 4x). Reell lösning y=e^(2x)(C cos 4x+D sin 4x).",
+      "body": "y″−4y′+20y=0 ⇒ r²−4r+20=0 ⇒ r=2±√(−16)=2±4i. e^((2±4i)x)=e^(2x)(cos 4x±i sin 4x). Reell lösning y=e^(2x)(C cos 4x+D sin 4x). pq: r=2±√(4−20)=2±√(−16)=2±4i. Med Eulers formel ger e^((2+4i)x)=e^(2x)(cos 4x+i sin 4x). Reell och imaginär del ger de två reella lösningsdelarna. α=2 är exponentialfaktor, β=4 vinkelfaktor, båda C,D reella.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27372,7 +27407,7 @@
       "location": "Tre rotfall – sammanfattning",
       "anchor": "rotfall",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#rotfall",
-      "body": "Olika reella r₁,r₂: y=Ce^(r₁x)+De^(r₂x). Dubbelrot r₀: y=e^(r₀x)(Cx+D). Icke-reella α±βi, β≠0: y=e^(αx)(Ccos βx+Dsin βx). C,D reella och godtyckliga.",
+      "body": "Olika reella r₁,r₂: y=Ce^(r₁x)+De^(r₂x). Dubbelrot r₀: y=e^(r₀x)(Cx+D). Icke-reella α±βi, β≠0: y=e^(αx)(Ccos βx+Dsin βx). C,D reella och godtyckliga. Välj rotfall efter pq-formeln, inte efter högerledets utseende. Olika reella rötter ger två exponentiella delar; dubbelrot kräver x-faktorn för oberoende; komplexkonjugerade rötter ger sinus och cosinus med samma exponentialfaktor. Grafmodellen är jämförelse av representativa lösningar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27404,7 +27439,7 @@
       "location": "Exempel 4 – maxvärde (del 1)",
       "anchor": "ex4",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex4",
-      "body": "y″+y′−2y=0 ⇒ r²+r−2=0 ⇒ r=−1/2±3/2=1 eller −2. y=Ce^x+De^(−2x), y′=Ce^x−2De^(−2x). Maxvärde −3 vid x=0 ger C+D=−3, C−2D=0.",
+      "body": "y″+y′−2y=0 ⇒ r²+r−2=0 ⇒ r=−1/2±3/2=1 eller −2. y=Ce^x+De^(−2x), y′=Ce^x−2De^(−2x). Maxvärde −3 vid x=0 ger C+D=−3, C−2D=0. Max vid x=0 med värde −3 innebär y(0)=−3 och y′(0)=0. Efter rötterna 1 och −2 skriv y=Ce^x+De^(−2x), y′=Ce^x−2De^(−2x), sätt in x=0 med e⁰=1. Villkoren ger C+D=−3, C−2D=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27442,7 +27477,7 @@
       "location": "Exempel 4 – bestäm och kontrollera (del 2)",
       "anchor": "ex4b",
       "url": "ma5/kapitel-4/homogena-andra-ordningen/#ex4b",
-      "body": "C=2D ⇒ 3D=−3 ⇒ D=−1, C=−2. y=−2e^x−e^(−2x), y′=−2e^x+2e^(−2x), y″=−2e^x−4e^(−2x). y″(0)=−6<0; andraderivatan negativ överallt, därför max −3.",
+      "body": "C=2D ⇒ 3D=−3 ⇒ D=−1, C=−2. y=−2e^x−e^(−2x), y′=−2e^x+2e^(−2x), y″=−2e^x−4e^(−2x). y″(0)=−6<0; andraderivatan negativ överallt, därför max −3. Lös C=2D, sätt in 2D+D=−3 ⇒ D=−1, C=−2. y(0)=−2−1=−3, y′(0)=−2+2=0. y″=−2e^x−4e^(−2x)<0 för alla reella x, så y är strikt konkav och den stationära punkten är global maxpunkt. Kontrollera båda villkoren, inte enbart y′=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27496,7 +27531,7 @@
       "location": "Metoden",
       "anchor": "metod",
       "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#metod",
-      "body": "y″+ay′+by=f(x). Finn yₚ till inhomogena ekvationen; yₕ till y″+ay′+by=0; addera y=yₕ+yₚ. I källexemplet börjar vi med yₚ.",
+      "body": "y″+ay′+by=f(x). Finn yₚ till inhomogena ekvationen; yₕ till y″+ay′+by=0; addera y=yₕ+yₚ. I källexemplet börjar vi med yₚ. Källan tillåter valfri ordning men börjar med yₚ i just detta exempel. Bestäm därefter yₕ genom högerled 0, addera och verifiera i ursprunglig ekvation. Linjäriteten förklarar varför summan har rätt högerled.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27524,7 +27559,7 @@
       "location": "Exempel 1 – partikulärlösning (del 1)",
       "anchor": "ex1",
       "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1",
-      "body": "y″−4y′−5y=10. Ansätt yₚ=k, yₚ′=yₚ″=0. Insätt: −5k=10 ⇒ k=−2.",
+      "body": "y″−4y′−5y=10. Ansätt yₚ=k, yₚ′=yₚ″=0. Insätt: −5k=10 ⇒ k=−2. Konstant högerled 10: pröva yₚ=k, båda derivatorna noll. VL=0−4·0−5k=−5k=10 ⇒ k=−2. Kontroll −5(−2)=10.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27557,7 +27592,7 @@
       "location": "Exempel 1 – homogen lösning (del 2)",
       "anchor": "ex1b",
       "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1b",
-      "body": "r²−4r−5=0 ⇒ r=2±√(4+5)=2±3 ⇒ r₁=5,r₂=−1. yₕ=Ce^(5x)+De^(−x).",
+      "body": "r²−4r−5=0 ⇒ r=2±√(4+5)=2±3 ⇒ r₁=5,r₂=−1. yₕ=Ce^(5x)+De^(−x). r²−4r−5=0, pq ger r=2±√(2²−(−5))=2±3, alltså 5 och −1. Två olika reella rötter ger yₕ=Ce^(5x)+De^(−x).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27587,7 +27622,7 @@
       "location": "Exempel 1 – allmän lösning (del 3)",
       "anchor": "ex1c",
       "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#ex1c",
-      "body": "y=yₕ+yₚ=Ce^(5x)+De^(−x)−2. C,D godtyckliga när begynnelsevillkor saknas.",
+      "body": "y=yₕ+yₚ=Ce^(5x)+De^(−x)−2. C,D godtyckliga när begynnelsevillkor saknas. Addera yₕ och yₚ: y=Ce^(5x)+De^(−x)−2. yₚ är en fast förskjutning av kurvskaran; C,D är godtyckliga tills villkor bestämmer dem.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -27619,7 +27654,7 @@
       "location": "Kontrollera lösningen",
       "anchor": "verifiera",
       "url": "ma5/kapitel-4/inhomogena-andra-ordningen/#verifiera",
-      "body": "y′=5Ce^(5x)−De^(−x), y″=25Ce^(5x)+De^(−x). VL=y″−4y′−5y=(25−20−5)Ce^(5x)+(1+4−5)De^(−x)+10=10=HL. □",
+      "body": "y′=5Ce^(5x)−De^(−x), y″=25Ce^(5x)+De^(−x). VL=y″−4y′−5y=(25−20−5)Ce^(5x)+(1+4−5)De^(−x)+10=10=HL. □ Derivera båda exponentialtermerna två gånger; konstanten −2 försvinner vid derivering. VL=25Ce^(5x)+De^(−x)−4(5Ce^(5x)−De^(−x))−5(Ce^(5x)+De^(−x)−2)=(25−20−5)Ce^(5x)+(1+4−5)De^(−x)+10=10=HL, □.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
