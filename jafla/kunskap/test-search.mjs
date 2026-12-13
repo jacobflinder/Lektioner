@@ -474,3 +474,73 @@ for(const n of [-1,0,1])for(const t of [2+24*n,10+24*n])near(19+4*Math.sin(Math.
 const lamp=t=>1.5*Math.sin(Math.PI/10*(t+5))+2.5;
 near(lamp(0),4);near(lamp(10),1);near(lamp(20),4);
 console.log("PASS Ma4 phase combination, radians and periodic modelling");
+
+
+// Regressions JAFLA-MA4-002-001–012 and JAFLA-MA4-003-001–007:
+// source-bound teaching chains, numerical checks and retained exercise boundaries.
+for(const [id,needle] of [
+ ["ma4-deriv-deriveringsregler-repetition-definition","4+4h+h²−4−2h+3−3"],
+ ["ma4-deriv-derivatan-av-sinus-och-cosinus-gransvarden","sin x·0+cos x·1=cos x"],
+ ["ma4-deriv-derivatan-av-sinus-och-cosinus-enhetscirkel","cos²h−1=−sin²h"],
+ ["ma4-deriv-kedjeregeln-bevis","identiteten gäller också då"],
+ ["ma4-deriv-produktregeln-bevis","f(x+h)g(x+h)−f(x)g(x+h)"],
+ ["ma4-deriv-kvotregeln-bevis","f′g/g²−fg′/g²"],
+ ["ma4-deriv-kvotregeln-tangens","sin x·(−sin x)"],
+ ["ma4-deriv-derivatan-av-exponential-och-logaritmfunktioner-harled-ln","1=e^(ln x)·D(ln x)"],
+ ["ma4-deriv-derivatan-av-exponential-och-logaritmfunktioner-inre-logaritm","ln(2x)>0 ⇔ 2x>1 ⇔ x>1/2"],
+ ["ma4-deriv-derivator-och-grafer-metodstod","x−a<0 ger f′>0"],
+ ["ma4-deriv-derivator-och-tillampningar-snabbaste-okning","Q′(5)=120−150=−30"],
+ ["ma4-deriv-tillampningar-med-kedjeregeln-krympande-klot","4π·3²·(−0,04)"],
+ ["ma4-deriv-olika-typer-av-grafer-och-dominerande-term-lika-belopp","|x|³=12|x|"],
+ ["ma4-deriv-asymptoter-lodat","bara kandidat tills obegränsat beteende är kontrollerat"],
+ ["ma4-deriv-skissa-grafer-med-derivata-och-asymptoter-karaktar","f″(−3)=18/(−3)³=−2/3"],
+ ["ma4-integral-primitiva-funktioner-villkor","3/2+C=4 ⇒ C=5/2"],
+ ["ma4-integral-integralberakningar-huvudsatsen","(3²+3)−(1²+1)=12−2=10"],
+ ["ma4-integral-integralberakningar-huvudsatsen","A(a)=0=F(a)+C"],
+ ["ma4-integral-area-under-x-axeln-cosinus","A=2−(√3−2)=4−√3"],
+ ["ma4-integral-arean-mellan-tva-kurvor-tre","16/3−4=4/3"],
+ ["ma4-integral-integraler-och-storheter-bestam-tid","t/2=ln6"],
+ ["ma4-integral-sannolikhetsfordelning-svans","0,5−0,47725=0,02275"],
+ ["ma4-integral-rotationsvolymer-kring-x","27−18+27/5"],
+ ["ma4-integral-rotationsvolymer-kring-y","27−27/2"]
+])assert.ok(findCard(id).body.includes(needle),id+" "+needle);
+
+for(const x of [-2,-.5,.4,2,4]){
+ near((3*x*x*Math.cos(x)-x**3*Math.sin(x)),3*x*x*Math.cos(x)+x**3*(-Math.sin(x)));
+ near((Math.cos(x)**2+Math.sin(x)**2)/Math.cos(x)**2,1+Math.tan(x)**2);
+ near((2*(x*x+9)-(2*x)*(2*x))/(x*x+9)**2,(18-2*x*x)/(x*x+9)**2);
+}
+near(2*9*1.2,21.6);near(4*Math.PI*3**2*(-.04),-1.44*Math.PI);
+const cubicMa4=x=>x**3-12*x;
+near(cubicMa4(-2),16);near(cubicMa4(2),-16);
+const qMa4=t=>30+12*t*t-2*t**3;
+near(qMa4(4),94);near(qMa4(5),80);
+const sketchMa4=x=>x+9/x;
+near(sketchMa4(-3),-6);near(sketchMa4(3),6);
+near((3**2+3)-(1**2+1),10);
+const FsignedMa4=x=>x**4/4-x*x/2;
+near(FsignedMa4(1)-FsignedMa4(-1),0);
+near(FsignedMa4(0)-FsignedMa4(-1),.25);
+near(2-(2*Math.sin(2*Math.PI/3)-2),4-Math.sqrt(3));
+near(4-8/3,4/3);near((64/3-16)-(8/3-4),20/3);
+const FthreeMa4=x=>4*x-3*x*x/4;
+near(FthreeMa4(8/3)-FthreeMa4(4/3),4/3);
+near(10+4*(Math.exp((2*Math.log(6))/2)-1),30);
+near((3/2-9/16)-(1/2-1/16),.5);
+near(0.5-0.47725,0.02275);
+near(Math.PI*(27-27+9),9*Math.PI);
+near(Math.PI*(27-18+27/5),72*Math.PI/5);
+near(Math.PI*(27-27/2),27*Math.PI/2);
+assert.equal(k.cards.filter(c=>c.course==="Ma4").length,308);
+for(const [chapter,count] of [[2,106],[3,56]]){
+ assert.equal(k.cards.filter(c=>c.path?.startsWith("ma4/kapitel-"+chapter+"/")).length,count);
+ for(const l of k["ma4Chapter"+chapter+"Backfill"].lessons){
+  assert.ok(l.exclusions.some(m=>m.title.includes("Din tur")));
+  assert.ok(!l.locations.some(m=>m.title.includes("Din tur")));
+ }
+}
+const meanMa4=findCard("ma4-integral-area-under-x-axeln-medelvarde");
+assert.equal(meanMa4.workedMath.length,1);
+assert.ok(!meanMa4.body.includes("−5/2")&&!meanMa4.body.includes("−1/2"));
+assert.ok(!findCard("ma4-integral-arean-mellan-tva-kurvor-par").workedMath);
+console.log("PASS Ma4 chapters 2 and 3: source-bound proofs, computations and exercise safeguards");
