@@ -2221,7 +2221,7 @@
       "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
       "location": "Sträcka och förflyttning",
       "url": "fy1/kapitel-3/hastighet/",
-      "body": "Sträckan följer hela vägen och är inte negativ. Förflyttningen går från start till slut och har storlek och riktning. Rita först vägen och sedan pilen direkt från start till slut. Lektionens exempel: 3 m åt höger och 4 m rakt uppåt. Sträckan = 3+4 = 7 m. Förflyttningens längd c fås ur den rätvinkliga triangeln: c²=3²+4²=9+16=25; c=√25 m=5 m. Riktningen är från startpunkten till slutpunkten, längs diagonalen.",
+      "body": "Sträckan följer hela vägen och är inte negativ. Förflyttningen går från start till slut och har storlek och riktning. Rita först vägen och sedan pilen direkt från start till slut. Lektionens exempel: 3 m åt höger och 4 m rakt uppåt. Sträckan = 3+4 = 7 m. Förflyttningens längd c fås ur den rätvinkliga triangeln: c²=3²+4²=9+16=25; c=√25 m=5 m. Riktningen är från startpunkten till slutpunkten, längs diagonalen. Figuren visar två heldragna delsträckor och den streckade diagonalen. Be eleven rita båda innan beräkningen: summera vägens längder för sträckan, använd den rätvinkliga triangeln för förflyttningens längd. c är en längd och väljs positiv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2240,7 +2240,7 @@
       "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
       "location": "Lägg ihop vektorer",
       "url": "fy1/kapitel-3/hastighet/",
-      "body": "En vektor har storlek och riktning. En pil får parallellförflyttas utan att vektorn ändras. Lägg den andra vektorns svans vid den första vektorns spets; summan går från första svansen till sista spetsen. Lektionens vektorer: A fem rutor höger och tio upp; B tio höger och fem ned. Summans komponenter blir 5+10=15 åt höger och 10−5=5 uppåt. Jämför med PhET Vector Addition i två dimensioner. Låt eleven rita och förutsäga innan summan visas.",
+      "body": "En vektor har storlek och riktning. En pil får parallellförflyttas utan att vektorn ändras. Lägg den andra vektorns svans vid den första vektorns spets; summan går från första svansen till sista spetsen. Lektionens vektorer: A fem rutor höger och tio upp; B tio höger och fem ned. Summans komponenter blir 5+10=15 åt höger och 10−5=5 uppåt. Jämför med PhET Vector Addition i två dimensioner. Låt eleven rita och förutsäga innan summan visas. Båda pilarna ritas i samma skala. I tvådimensionella PhET-modellen ska eleven förutsäga komponenterna först, sedan placera B vid A och slå på Sum för kontroll. Fråga var summans start- och slutpunkt ligger; att enbart flytta en pil ändrar inte dess komponenter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2259,7 +2259,7 @@
       "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
       "location": "Fart på tåget",
       "url": "fy1/kapitel-3/hastighet/",
-      "body": "Ange vad hastigheten är relativ till. Välj tågets färdriktning som positiv. Tåget har hastigheten 15 m/s mot marken och personen springer med farten 5 m/s relativt tåget. Framåt: v=15+5=20 m/s mot marken, framåt. Bakåt: v=15−5=10 m/s mot marken, fortfarande framåt. Rita två pilar och jämför deras riktningar innan tecknen sätts.",
+      "body": "Ange vad hastigheten är relativ till. Välj tågets färdriktning som positiv. Tåget har hastigheten 15 m/s mot marken och personen springer med farten 5 m/s relativt tåget. Framåt: v=15+5=20 m/s mot marken, framåt. Bakåt: v=15−5=10 m/s mot marken, fortfarande framåt. Rita två pilar och jämför deras riktningar innan tecknen sätts. Modellen växlar personens löpriktning innan resultatet mot marken visas. Be eleven skilja mellan personens fart i tåget och den riktade hastigheten mot marken; välj samma referenssystem och positiv riktning innan additionen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2278,7 +2278,7 @@
       "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
       "location": "Hur snabbt och åt vilket håll?; Hastighet och tillryggalagd sträcka; Hur lång tid tar fotbollsskottet?",
       "url": "fy1/kapitel-3/hastighet/",
-      "body": "Medelhastigheten för rörelse i en riktning är vₘ=Δs/Δt, där Δs är ändring i läge. Momentanhastighet hör till en tidpunkt. Vid konstant hastighet från start gäller s=v·t. Från km/h till m/s divideras mätetalet med 3,6; åt andra hållet multipliceras det med 3,6. Lektionens egna fotbollsexempel: s=10,0 m, v=103,4 km/h. v≈(103,4/3,6) m/s≈28,72 m/s. Från s=v·t fås s/v=(v·t)/v=t. t≈10,0 m/(28,72 m/s)≈0,35 s. Bollen antas hålla samma hastighet över den korta sträckan. Rita figur, skriv givet och sökt före uträkningen.",
+      "body": "Medelhastigheten för rörelse i en riktning är vₘ=Δs/Δt, där Δs är ändring i läge. Momentanhastighet hör till en tidpunkt. Vid konstant hastighet från start gäller s=v·t. Från km/h till m/s divideras mätetalet med 3,6; åt andra hållet multipliceras det med 3,6. Lektionens egna fotbollsexempel: s=10,0 m, v=103,4 km/h. v≈(103,4/3,6) m/s≈28,72 m/s. Från s=v·t fås s/v=(v·t)/v=t. t≈10,0 m/(28,72 m/s)≈0,35 s. Bollen antas hålla samma hastighet över den korta sträckan. Rita figur, skriv givet och sökt före uträkningen. Grafen i genomgången går från (0 s;0 m) till (4 s;20 m): vid 2 s är sträckan 10 m, vid 4 s 20 m. Vid konstant hastighet från origo är sträckan proportionell mot tiden. I fotbollsexemplet visar enhetskontrollen m/(m/s)=s. Använd det oavrundade omvandlade värdet i räknaren och avrunda slutsvaret. Låt eleven själv välja givet, sökt och rätt formel innan insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "hint": "Byt hastigheten till m/s och lös sedan ut tiden ur s=v·t."
@@ -2298,7 +2298,7 @@
       "blob": "4ca7e7c17e6a893e382564598bf849c424adb6cc",
       "location": "Mät ljudets hastighet",
       "url": "fy1/kapitel-3/hastighet/",
-      "body": "Lärarens demonstration: två telefoner med Phyphox akustiska stoppur, avstånd d mellan mikrofonerna. En kort klapp nära den första mobilen startar den först, sedan en klapp nära den andra mobilen stoppar den andra först. Skillnaden mellan telefonernas uppmätta tidsintervall är ljudets färdtid två gånger över avståndet d. Därför v=2d/Δt. Använd skillnaden mellan mättiderna, inte hela tiden mellan klapparna. Förutsäg vilken telefon som mäter det längre tidsintervallet. Se uppställningen och den länkade instruktionen i lektionen.",
+      "body": "Lärarens demonstration: två telefoner med Phyphox akustiska stoppur, avstånd d mellan mikrofonerna. En kort klapp nära den första mobilen startar den först, sedan en klapp nära den andra mobilen stoppar den andra först. Skillnaden mellan telefonernas uppmätta tidsintervall är ljudets färdtid två gånger över avståndet d. Därför v=2d/Δt. Använd skillnaden mellan mättiderna, inte hela tiden mellan klapparna. Förutsäg vilken telefon som mäter det längre tidsintervallet. Se uppställningen och den länkade instruktionen i lektionen. Telefonen vid den första klappen startar först och stannar sist; den andra startar sist och stannar först. Mättidernas skillnad blir d/v+d/v=2d/v, vilket ger v=2d/Δt. Δt är den positiva skillnaden mellan intervallen. Be eleven märka ut mikrofonernas avstånd och de båda ljudens färdriktningar innan beräkningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2336,7 +2336,7 @@
       "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
       "location": "Vilken rörelse hör ihop med linjen?; Gå grafen; Läs lutningen",
       "url": "fy1/kapitel-3/s-t-graf/",
-      "body": "Tiden t på x-axeln och läget s på y-axeln. I gångövningen väljs bort från sensorn som positiv riktning. Stigande graf betyder rörelse i positiv riktning; vågrät graf betyder oförändrat läge; fallande graf betyder rörelse i negativ riktning. Målgrafens punkter (t i s, s i m): (0;0,4), (1;0,4), (3;1,4), (5;1,4), (9;0,6), (10;0,6). Stå stilla 0–1 s, gå bort 1–3 s, stå stilla 3–5 s, gå tillbaka 5–9 s, stå stilla 9–10 s. Lutning på rakt avsnitt v=Δs/Δt. Bort: v=(1,4−0,4)m/(2 s)=0,5 m/s. Tillbaka: v=(0,6−1,4)m/(4 s)=−0,2 m/s. Negativt tecken anger riktning, inte negativ fart. Gångmodellen och rörelsesensorn finns i källlektionen.",
+      "body": "Tiden t på x-axeln och läget s på y-axeln. I gångövningen väljs bort från sensorn som positiv riktning. Stigande graf betyder rörelse i positiv riktning; vågrät graf betyder oförändrat läge; fallande graf betyder rörelse i negativ riktning. Målgrafens punkter (t i s, s i m): (0;0,4), (1;0,4), (3;1,4), (5;1,4), (9;0,6), (10;0,6). Stå stilla 0–1 s, gå bort 1–3 s, stå stilla 3–5 s, gå tillbaka 5–9 s, stå stilla 9–10 s. Lutning på rakt avsnitt v=Δs/Δt. Bort: v=(1,4−0,4)m/(2 s)=0,5 m/s. Tillbaka: v=(0,6−1,4)m/(4 s)=−0,2 m/s. Negativt tecken anger riktning, inte negativ fart. Gångmodellen och rörelsesensorn finns i källlektionen. Δ betyder slutvärde minus startvärde. Be eleven beskriva rörelsen före beräkningen; använd reglaget för att jämföra förutsagt läge vid 2 s och 7 s. Vid Graph Match placeras rörelsesensorn vid början av den fria gångsträckan, en elev går, klassen föreslår en ändring och eleven provar igen. Höjd i grafen är läge, inte hastighet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2356,7 +2356,7 @@
       "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
       "location": "Medelhastighet eller ögonblickshastighet?; Dra en tangent vid 5,0 sekunder",
       "url": "fy1/kapitel-3/s-t-graf/",
-      "body": "En sekants lutning mellan två punkter är medelhastigheten över intervallet. Momentanhastigheten vid en tidpunkt fås genom tangentens lutning. Rita tangenten vid den valda punkten och välj två avlästa punkter på själva tangenten, inte två godtyckliga punkter på den krökta grafen. Lektionens tangent vid t=5,0 s: avlästa punkter (2,5 s;10 m) och (7,0 s;17,5 m). Δs=17,5−10=7,5 m; Δt=7,0−2,5=4,5 s. v=Δs/Δt=7,5 m/4,5 s≈1,7 m/s. Radar nära en passage ger ett ögonblicksvärde, mätning mellan två platser medelhastighet.",
+      "body": "En sekants lutning mellan två punkter är medelhastigheten över intervallet. Momentanhastigheten vid en tidpunkt fås genom tangentens lutning. Rita tangenten vid den valda punkten och välj två avlästa punkter på själva tangenten, inte två godtyckliga punkter på den krökta grafen. Lektionens tangent vid t=5,0 s: avlästa punkter (2,5 s;10 m) och (7,0 s;17,5 m). Δs=17,5−10=7,5 m; Δt=7,0−2,5=4,5 s. v=Δs/Δt=7,5 m/4,5 s≈1,7 m/s. Radar nära en passage ger ett ögonblicksvärde, mätning mellan två platser medelhastighet. Rita först en egen tangent i den markerade punkten innan modellen visar sin. Δs=17,5−10,0=7,5 m, Δt=7,0−2,5=4,5 s; enhetskvoten m/s anger hastighet. En lång tangent kan göra avläsningen tydligare. Kontrollera att båda valda punkterna verkligen ligger på tangenten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2375,9 +2375,10 @@
       "blob": "4d7ac1d43b7ffe3945b7b6501cd447a3d5f45ebe",
       "location": "Din tur att välja graf; Nästa fråga handlar om förändrad hastighet",
       "url": "fy1/kapitel-3/s-t-graf/",
-      "body": "Lektionens övning: start 2 m från sensorn; gå bortåt med 1 m/s i 3 s, stå still 2 s, gå tillbaka 2 m på 2 s. Lägespunkter: (0;2), (3;5), (5;5), (7;3), tid i s och läge i m. Förbind med raka linjer; första lutningen positiv, mitten noll, sista negativ. Utgå från läget, inte hastighetens storlek när grafen ritas. Nästa steg är att rita hastighet på y-axeln för att beskriva förändrad hastighet.",
+      "body": "När du skissar en s–t-graf utifrån en rörelse: sätt tid på x-axeln och läge på y-axeln. Markera startläget, beräkna tidsgränser och lägesändringar del för del, markera nya lägen och förbind dem med räta linjer när hastigheten är konstant. Vid stillastående är linjen vågrät; vid rörelse mot minskande läge är lutningen negativ. Utgå från läge, inte hastighetens storlek. Ge inte tabellvärdena eller facit till den enskilda skissen. Nästa steg är hastighet på y-axeln för att beskriva förändrad hastighet.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "hint": "Börja med läget vid t=0. Beräkna lägesändringen under varje del av rörelsen, med tecken."
     },
     {
       "id": "fy1-motion-st-book",
@@ -2413,7 +2414,7 @@
       "blob": "5952728ad113613d741d8b08fa3242775919930b",
       "location": "Hur fort går vagnen precis här?; Ställ i ordning mätningen; Filma en hel passage",
       "url": "fy1/kapitel-3/hastigheten-for-en-vagn/",
-      "body": "Lägg ut den vågräta banan och linjalen med 0, 60 och 120 cm. Kontrollera att vagnen rullar lika lätt åt båda håll. Lägg ett synligt tidtagarur i vagnen; filma hela banan, linjalen och uret uppifrån. Ge vagnen en lätt knuff. Använd samma punkt på vagnen vid alla avläsningar, välj en bildruta strax före och en strax efter passagen vid 60 cm. Anteckna s₁,t₁ och s₂,t₂ med enhet. Gör ny tagning om någon avläsning saknas. Beräkna med elevgruppens egna data; Jafla hittar inte på mätvärden.",
+      "body": "Lägg ut den vågräta banan och linjalen med 0, 60 och 120 cm. Kontrollera att vagnen rullar lika lätt åt båda håll. Lägg ett synligt tidtagarur i vagnen; filma hela banan, linjalen och uret uppifrån. Ge vagnen en lätt knuff. Använd samma punkt på vagnen vid alla avläsningar, välj en bildruta strax före och en strax efter passagen vid 60 cm. Anteckna s₁,t₁ och s₂,t₂ med enhet. Gör ny tagning om någon avläsning saknas. Beräkna med elevgruppens egna data; Jafla hittar inte på mätvärden. Fördela ansvar för vagn, kamera och protokoll. Gör testklipp före försöket: går klockan och vagnens referenspunkt att läsa samtidigt? Stega framåt och bakåt bildruta för bildruta.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2433,7 +2434,7 @@
       "blob": "5952728ad113613d741d8b08fa3242775919930b",
       "location": "Välj ett mätintervall; Beräkna och jämför",
       "url": "fy1/kapitel-3/hastigheten-for-en-vagn/",
-      "body": "Beräkna Δs=s₂−s₁, Δt=t₂−t₁ och vₘ=Δs/Δt med enheter. Upprepa med ett annat intervall runt 60 cm. Sekantens lutning är medelhastigheten; en tangent ger momentanhastigheten vid passagen. Ett kortare intervall runt passagen kan ge en bättre uppskattning av momentanhastigheten om avläsningarna är bra, men samma absoluta avläsningsfel blir mer betydande när Δs och Δt blir små. Jämför båda uträkningarna och motivera valet. Om uret startar tidigare får båda tiderna samma tillägg: (t₂+c)−(t₁+c)=t₂−t₁. Tidsskillnaden är oförändrad. Modellens exempeldata är inte gruppens mätdata.",
+      "body": "Beräkna Δs=s₂−s₁, Δt=t₂−t₁ och vₘ=Δs/Δt med enheter. Upprepa med ett annat intervall runt 60 cm. Sekantens lutning är medelhastigheten; en tangent ger momentanhastigheten vid passagen. Ett kortare intervall runt passagen kan ge en bättre uppskattning av momentanhastigheten om avläsningarna är bra, men samma absoluta avläsningsfel blir mer betydande när Δs och Δt blir små. Jämför båda uträkningarna och motivera valet. Om uret startar tidigare får båda tiderna samma tillägg: (t₂+c)−(t₁+c)=t₂−t₁. Tidsskillnaden är oförändrad. Modellens exempeldata är inte gruppens mätdata. Modellens valbara tidsintervall är 0,2–1,8 s, 0,6–1,4 s, 0,8–1,2 s och 0,9–1,1 s. De är exempeldata runt passagen och ska inte redovisas som gruppens mätningar. Förutsäg hur sekanten förändras innan mätpunkterna visas. Stöd eleven med att jämföra skillnaden mellan sina två resultat med storleken på avläsningsfelen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2453,7 +2454,7 @@
       "blob": "5952728ad113613d741d8b08fa3242775919930b",
       "location": "Mät med PASCO Capstone; Redovisa laborationen",
       "url": "fy1/kapitel-3/hastigheten-for-en-vagn/",
-      "body": "Lärardemo: anslut sensorvagnen till PASCO Capstone, nollställ läget vid banans början, samla data under en körning. Bestäm först tidpunkten när s=60 cm i s–t-grafen. Använd tangentens lutning där för hastigheten, eller läs v vid samma tidpunkt i v–t-grafen. Jämför metoderna och mätprecisionen. Ett nytt försök kan ha fått en annorlunda knuff; jämför helst grafer från samma körning. Redovisa egna mätvärden, mellanled, enheter och slutsatser. Filmfrågor 1–5 och Capstonefrågor 1–4 hör till laborationen; inga individuella svar importeras. Stöd i boken s. 63–76.",
+      "body": "Lärardemo: anslut sensorvagnen till PASCO Capstone, nollställ läget vid banans början, samla data under en körning. Bestäm först tidpunkten när s=60 cm i s–t-grafen. Använd tangentens lutning där för hastigheten, eller läs v vid samma tidpunkt i v–t-grafen. Jämför metoderna och mätprecisionen. Ett nytt försök kan ha fått en annorlunda knuff; jämför helst grafer från samma körning. Redovisa egna mätvärden, mellanled, enheter och slutsatser. Filmfrågor 1–5 och Capstonefrågor 1–4 hör till laborationen; inga individuella svar importeras. Stöd i boken s. 63–76. Visa s–t- och v–t-graferna för samma körning och markera den gemensamma tidpunkten. Fråga vilken graf som först ger passagens tid och vilken som därefter ger hastigheten direkt. Låt eleven motivera metodval utifrån egna mätningar, inte ett förutbestämt labbsvar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2472,7 +2473,7 @@
       "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
       "location": "Vilket föremål kommer först?; Observera fritt fall; Påverkar massan fallet?",
       "url": "fy1/kapitel-3/acceleration/",
-      "body": "Jämför föremål som släpps samtidigt från samma höjd. Nära jordytan har fritt fall samma tyngdacceleration oberoende av massa när luftmotståndet kan försummas. I luft kan föremålens form och luftmotstånd påverka fallet. Lektionens resonemang: anta att det tyngre föremålet faller snabbare utan luftmotstånd. Om det binds samman med ett lättare skulle det lättare hålla tillbaka det tyngre, men den sammanlagda massan skulle enligt antagandet ge ännu snabbare fall. De motstridiga förutsägelserna visar problemet med antagandet. Bevara skillnaden mellan förutsägelse, observation och förklaring.",
+      "body": "Jämför föremål som släpps samtidigt från samma höjd. Nära jordytan har fritt fall samma tyngdacceleration oberoende av massa när luftmotståndet kan försummas. I luft kan föremålens form och luftmotstånd påverka fallet. Lektionens resonemang: anta att det tyngre föremålet faller snabbare utan luftmotstånd. Om det binds samman med ett lättare skulle det lättare hålla tillbaka det tyngre, men den sammanlagda massan skulle enligt antagandet ge ännu snabbare fall. De motstridiga förutsägelserna visar problemet med antagandet. Bevara skillnaden mellan förutsägelse, observation och förklaring. Utgå från originalets demo och elevens förutsägelse; be eleven ange vilken observation som stöder förklaringen och vilka fallvillkor som hölls lika. Motsägelseargumentet gäller antagandet om massans inverkan vid försumbart luftmotstånd.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2492,7 +2493,7 @@
       "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
       "location": "Hastighetsändring per sekund; Tecknet vid bromsning",
       "url": "fy1/kapitel-3/acceleration/",
-      "body": "a=Δv/Δt=(v₁−v₀)/Δt. Enhet (m/s)/s=m/s². Lektionens egna vagnexempel: från 3 m/s till 15 m/s på 4 s. Δv=v₁−v₀=15−3=12 m/s. a=Δv/Δt=12 m/s/(4 s)=3 m/s². Vid konstant acceleration ökar hastigheten med 3 m/s varje sekund. Vid bromsning i positiv färdriktning är v fortfarande positiv men Δv och a negativa. Välj positiv riktning först. Inget facit till den bokuppgift som används på bilden Elevernas tur importeras.",
+      "body": "a=Δv/Δt=(v₁−v₀)/Δt. Enhet (m/s)/s=m/s². Lektionens egna vagnexempel: från 3 m/s till 15 m/s på 4 s. Δv=v₁−v₀=15−3=12 m/s. a=Δv/Δt=12 m/s/(4 s)=3 m/s². Vid konstant acceleration ökar hastigheten med 3 m/s varje sekund. Vid bromsning i positiv färdriktning är v fortfarande positiv men Δv och a negativa. Välj positiv riktning först. Inget facit till den bokuppgift som används på bilden Elevernas tur importeras. a betecknar här medelaccelerationen över intervallet. I figurens båda hastighetspilar används samma skala och vagnens lägen är schematiska. Fråga först efter Δv, därefter förändringen per sekund. Vid bromsning: rita positiv färdriktning, jämför hastighetspilarna och använd slut minus start. Ge inte det numeriska facit till den självständiga bromsuppgiften.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2512,7 +2513,7 @@
       "blob": "0a9bb4bf1dbcc5194acb95a065fe48086c46339b",
       "location": "Fallet sekund för sekund",
       "url": "fy1/kapitel-3/acceleration/",
-      "body": "Tyngdaccelerationen g≈9,82 m/s² nära jordytan. Välj nedåt som positiv i fallmodellen: a=g; med uppåt positivt blir a=−g. Vid konstant acceleration v=v₀+at. Överslag med g≈10 m/s² och start från vila: efter 0,1,2,3 s är farterna 0,10,20,30 m/s och fallsträckorna 0,5,20,45 m. Medelfarterna under de tre ensekundsintervallen är 5,15,25 m/s, så tillkommande sträckor är 5,15,25 m. Hastigheten ökar lika mycket varje sekund, fallsträckan per sekund gör det inte. Skilj överslagets 10 från modellens 9,82.",
+      "body": "Tyngdaccelerationen g≈9,82 m/s² nära jordytan. Välj nedåt som positiv i fallmodellen: a=g; med uppåt positivt blir a=−g. Vid konstant acceleration v=v₀+at. Överslag med g≈10 m/s² och start från vila: efter 0,1,2,3 s är farterna 0,10,20,30 m/s och fallsträckorna 0,5,20,45 m. Medelfarterna under de tre ensekundsintervallen är 5,15,25 m/s, så tillkommande sträckor är 5,15,25 m. Hastigheten ökar lika mycket varje sekund, fallsträckan per sekund gör det inte. Skilj överslagets 10 från modellens 9,82. Förutsäg först fart och fallsträcka sekund för sekund, kontrollera därefter med reglaget. Koppla grafens linjära hastighetsökning till att de lika långa tidsintervallens medelfarter blir större. Be eleven skilja den tillkommande sträckan under en sekund från den sammanlagda fallsträckan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2548,7 +2549,7 @@
       "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
       "location": "När hastigheten ändras jämnt; Från lutning till hastighet",
       "url": "fy1/kapitel-3/konstant-acceleration/",
-      "body": "Vid konstant acceleration är v–t-grafen rät. v₀ är starthastighet, v hastighet efter tiden t och a konstant acceleration. Börja med a=(v−v₀)/t. Multiplicera båda led med t: v−v₀=at. Addera v₀: v=v₀+at. Vid a≠0 kan t lösas ut: t=(v−v₀)/a. Starthastigheten bestämmer grafens startvärde, accelerationen dess lutning. Vid negativ a lutar linjen nedåt.",
+      "body": "Vid konstant acceleration är v–t-grafen rät. v₀ är starthastighet, v hastighet efter tiden t och a konstant acceleration. Börja med a=(v−v₀)/t. Multiplicera båda led med t: v−v₀=at. Addera v₀: v=v₀+at. Vid a≠0 kan t lösas ut: t=(v−v₀)/a. Starthastigheten bestämmer grafens startvärde, accelerationen dess lutning. Vid negativ a lutar linjen nedåt. Startfrågan jämför två v–t-linjer med samma acceleration 2 m/s² men olika starthastigheter. Linjerna har samma lutning; starthastigheten anger höjden vid t=0. I undervisningsexemplet är Δv=a·t=2·3 m/s=6 m/s. Med v₀=4 m/s ger v=4+6=10 m/s. Be eleven skilja hastighetsökning från sluthastighet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2568,7 +2569,7 @@
       "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
       "location": "Från area till sträcka",
       "url": "fy1/kapitel-3/konstant-acceleration/",
-      "body": "Med startpunkten som noll anger s förflyttningen från start. I lektionens fall rör sig vagnen framåt hela tiden. Rektangelns area v₀t, triangelns höjd at och bas t. Summan ger s=v₀t+(at·t)/2=v₀t+at²/2. Vid start från vila återstår at²/2; vid a=0 återstår v₀t. För konstant acceleration är medelhastigheten (v₀+v)/2, vilket ger s=((v₀+v)/2)t. Använd tecknad area om hastigheten går under tidsaxeln; förflyttning är då inte automatiskt tillryggalagd sträcka.",
+      "body": "Med startpunkten som noll anger s förflyttningen från start. I lektionens fall rör sig vagnen framåt hela tiden. Rektangelns area v₀t, triangelns höjd at och bas t. Summan ger s=v₀t+(at·t)/2=v₀t+at²/2. Vid start från vila återstår at²/2; vid a=0 återstår v₀t. För konstant acceleration är medelhastigheten (v₀+v)/2, vilket ger s=((v₀+v)/2)t. Använd tecknad area om hastigheten går under tidsaxeln; förflyttning är då inte automatiskt tillryggalagd sträcka. I den valbara areamodellen: förutsäg vad som försvinner vid start från vila och vad som återstår vid a=0, innan arean visas. Båda delarnas bas är t, triangelns höjd är v−v₀=at. Kontrollera areans enhet (m/s)·s=m. Vid konstant acceleration används den aritmetiska medelhastigheten för hela intervallet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2587,7 +2588,7 @@
       "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
       "location": "Fritt fall med uppåt som plus",
       "url": "fy1/kapitel-3/konstant-acceleration/",
-      "body": "När luftmotståndet är försumbart och uppåt är positivt gäller a=−g=−9,82 m/s². Välj startpunkten som nollnivå. Stenen släpps från vila och t=2 s. v=v₀+at=0−9,82·2=−19,64 m/s. s=v₀t+at²/2=0+(−9,82·2²)/2=−19,64 m. Stenen är ungefär 20 m under startpunkten, med fart ungefär 20 m/s riktad nedåt. Negativ lägesändring betyder nedanför start; farten är hastighetens belopp. Accelerationen är nedåt även under uppfärd för ett vertikalt kast, då luftmotstånd försummas.",
+      "body": "När luftmotståndet är försumbart och uppåt är positivt gäller a=−g=−9,82 m/s². Välj startpunkten som nollnivå. Stenen släpps från vila och t=2 s. v=v₀+at=0−9,82·2=−19,64 m/s. s=v₀t+at²/2=0+(−9,82·2²)/2=−19,64 m. Stenen är ungefär 20 m under startpunkten, med fart ungefär 20 m/s riktad nedåt. Negativ lägesändring betyder nedanför start; farten är hastighetens belopp. Accelerationen är nedåt även under uppfärd för ett vertikalt kast, då luftmotstånd försummas. Med uppåt positivt kan källans specialiserade uttryck skrivas v=v₀−gt och s=v₀t−gt²/2. Rita nollnivån vid start och pilen för positiv riktning. Negativt v betyder nedåt; negativt s betyder nedanför start. Be eleven tolka tecknen var för sig.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2606,7 +2607,7 @@
       "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
       "location": "När tiden saknas",
       "url": "fy1/kapitel-3/konstant-acceleration/",
-      "body": "Vid konstant acceleration gäller 2as=v²−v₀², där s är förflyttningen från start. Lektionens flygplan: v₀=0, v=340 km/h≈94,44 m/s och s=1,0 km=1 000 m. Sök a. a=(v²−v₀²)/(2s)≈((94,44 m/s)²−(0 m/s)²)/(2·1 000 m)≈4,5 m/s². Omvandla givna storheter först och välj sambandet eftersom tiden saknas.",
+      "body": "Vid konstant acceleration gäller 2as=v²−v₀², där s är förflyttningen från start. Lektionens flygplan: v₀=0, v=340 km/h≈94,44 m/s och s=1,0 km=1 000 m. Sök a. a=(v²−v₀²)/(2s)≈((94,44 m/s)²−(0 m/s)²)/(2·1 000 m)≈4,5 m/s². Omvandla givna storheter först och välj sambandet eftersom tiden saknas. Om eleven försöker använda en formel med tiden, be eleven jämföra vilka storheter som faktiskt är givna med vilka som söks. Kontrollera enheten för a: (m/s)²/m=m/s².",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2625,7 +2626,7 @@
       "blob": "61494f12e5bb6d63b889c8b29347662c47718a1c",
       "location": "Härled sambandet utan tid",
       "url": "fy1/kapitel-3/konstant-acceleration/",
-      "body": "För konstant a≠0: v=v₀+at och s=v₀t+at²/2. Från v−v₀=at fås t=(v−v₀)/a. Sätt in i sträckformeln: s=v₀(v−v₀)/a + a((v−v₀)/a)²/2. Skriv s=2v₀(v−v₀)/(2a)+a(v−v₀)²/(2a²). Förläng första termen med 2 och förkorta en faktor a ur andra: s=[2v₀(v−v₀)+(v−v₀)²]/(2a). Bryt ut (v−v₀): s=(v−v₀)(2v₀+v−v₀)/(2a)=(v−v₀)(v+v₀)/(2a). Utveckla produkten: v²+vv₀−v₀v−v₀²=v²−v₀². Därmed s=(v²−v₀²)/(2a), alltså 2as=v²−v₀². Härledningen delar med a, varför a≠0 krävs i dessa led. Bevara den algebraiska ordningen.",
+      "body": "För konstant a≠0: v=v₀+at och s=v₀t+at²/2. Från v−v₀=at fås t=(v−v₀)/a. Sätt in i sträckformeln: s=v₀(v−v₀)/a + a((v−v₀)/a)²/2. Skriv s=2v₀(v−v₀)/(2a)+a(v−v₀)²/(2a²). Förläng första termen med 2 och förkorta en faktor a ur andra: s=[2v₀(v−v₀)+(v−v₀)²]/(2a). Bryt ut (v−v₀): s=(v−v₀)(2v₀+v−v₀)/(2a)=(v−v₀)(v+v₀)/(2a). Utveckla produkten: v²+vv₀−v₀v−v₀²=v²−v₀². Därmed s=(v²−v₀²)/(2a), alltså 2as=v²−v₀². Härledningen delar med a, varför a≠0 krävs i dessa led. Bevara den algebraiska ordningen. Första ledtråden: isolera t i v−v₀=at; andra: sätt in i sträckformeln; tredje: skapa gemensam nämnare 2a; fjärde: bryt ut v−v₀. Förklara att vv₀−v₀v=0. Visa inte hela härledningen innan eleven fått försöka.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2663,7 +2664,7 @@
       "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
       "location": "Vad visar grafens höjd och lutning?; Förutsäg vagnens v–t-graf; Lutningen i v–t-grafen",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
-      "body": "Höjden i v–t-grafen är hastighet; lutningen ger acceleration. Välj uppför en svagt lutande bana som positiv riktning. Vagnens idealiserade hastighet är först positiv, sedan noll vid vändningen och därefter negativ. Accelerationen är riktad nedför under hela den del av rörelsen som studeras, även vid vändningen. Läs två punkter i den räta grafen: v₀=1,2 m/s, v₁=−1,2 m/s efter 3 s. a=Δv/Δt=(−1,2−1,2)/3 m/s²=−2,4/3 m/s²=−0,8 m/s². Vid krökt graf används tangentens lutning vid vald tidpunkt. Mätkurvans små hack kan bero på mätningen eller rörelsen. Bortse från själva stöten mot stoppet.",
+      "body": "Höjden i v–t-grafen är hastighet; lutningen ger acceleration. Välj uppför en svagt lutande bana som positiv riktning. Vagnens idealiserade hastighet är först positiv, sedan noll vid vändningen och därefter negativ. Accelerationen är riktad nedför under hela den del av rörelsen som studeras, även vid vändningen. Läs två punkter i den räta grafen: v₀=1,2 m/s, v₁=−1,2 m/s efter 3 s. a=Δv/Δt=(−1,2−1,2)/3 m/s²=−2,4/3 m/s²=−0,8 m/s². Vid krökt graf används tangentens lutning vid vald tidpunkt. Mätkurvans små hack kan bero på mätningen eller rörelsen. Bortse från själva stöten mot stoppet. Lärarens uppmätta kurva gav ungefär −0,81 m/s², vilket är ett separat faktiskt demonstrationsvärde, inte den idealiserade grafens −0,8 m/s². På den svaga lutningen är accelerationens belopp mindre än vid fritt fall. Be eleven skissa höjdens och lutningens tecken före och efter vändningen innan mätgrafen visas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2683,7 +2684,7 @@
       "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
       "location": "Area mellan v–t-grafen och tidsaxeln",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
-      "body": "Areans enhet blir (m/s)·s=m. Vid konstant hastighet 3 m/s under 10 s: Δs=v·t=3 m/s·10 s=30 m. Arean ovanför tidsaxeln är positiv, under den negativ. Summera areorna med tecken för förflyttning. Summera areornas belopp för tillryggalagd sträcka. För vagnen som åker upp och tillbaka har förflyttningarna olika tecken även om sträckornas belopp är ungefär lika.",
+      "body": "Areans enhet blir (m/s)·s=m. Vid konstant hastighet 3 m/s under 10 s: Δs=v·t=3 m/s·10 s=30 m. Arean ovanför tidsaxeln är positiv, under den negativ. Summera areorna med tecken för förflyttning. Summera areornas belopp för tillryggalagd sträcka. För vagnen som åker upp och tillbaka har förflyttningarna olika tecken även om sträckornas belopp är ungefär lika. I lärarens vagnförsök var sträckorna uppför och nedför ungefär 0,79 m vardera, med motsatta tecken för förflyttningarna. Be eleven identifiera varje delarea och först avgöra om frågan gäller sträcka eller förflyttning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2702,7 +2703,7 @@
       "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
       "location": "Tre vägar till sträckan",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
-      "body": "Vagnen ökar jämnt från 3 till 15 m/s på 4 s, hela tiden framåt. Metod 1: vₘ=(v₀+v₁)/2=(3+15)/2 m/s=9 m/s; Δs=vₘt=9·4 m=36 m. Metod 2: rektangel Δs₁=v₀t=3·4=12 m; triangel Δs₂=(v₁−v₀)t/2=(15−3)·4/2=24 m; Δs=12+24=36 m. Metod 3: a=(15−3)/4=3 m/s², s=v₀t+at²/2=3·4+3·4²/2=12+24=36 m. De tre vägarna ingår uttryckligen i undervisningen, så eleven får jämföra dem.",
+      "body": "Vagnen ökar jämnt från 3 till 15 m/s på 4 s, hela tiden framåt. Metod 1: vₘ=(v₀+v₁)/2=(3+15)/2 m/s=9 m/s; Δs=vₘt=9·4 m=36 m. Metod 2: rektangel Δs₁=v₀t=3·4=12 m; triangel Δs₂=(v₁−v₀)t/2=(15−3)·4/2=24 m; Δs=12+24=36 m. Metod 3: a=(15−3)/4=3 m/s², s=v₀t+at²/2=3·4+3·4²/2=12+24=36 m. De tre vägarna ingår uttryckligen i undervisningen, så eleven får jämföra dem. Låt eleven skissa grafen och själv välja metod innan jämförelsen. Förklara att triangeln har höjden v₁−v₀=at, och att grafmetoden och formeln därför ger samma uppdelning. Vid v₀=0 återstår triangeln. Jämför vilka givna storheter som behövs i respektive metod.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -2722,7 +2723,7 @@
       "blob": "9bf7d65cf371cd1f3cd5ed14960be74000e81db5",
       "location": "Läs accelerationen och räkna area; Pröva två diagram för samma rörelse",
       "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
-      "body": "Höjden i a–t-grafen är acceleration. Arean med tecken är Δv, inte sträcka. Enhet (m/s²)·s=m/s. För konstant acceleration Δv=at. Lektionens rektangel: Δv₁=5 m/s²·2 s=10 m/s. Triangel under axeln: Δv₂=(−4 m/s²·3 s)/2=−6 m/s. Totalt Δv=10−6=4 m/s. Lägg hastighetsändringen till starthastigheten för att få sluthastigheten. Negativ acceleration minskar farten om v är positiv, men kan öka farten om v är negativ. I den länkade modellen med v₀=3 m/s och a=3 m/s² ger t=2 s Δv=6 m/s och Δs=3·2+3·2²/2=12 m. Välj rätt graf för rätt fråga.",
+      "body": "Höjden i a–t-grafen är acceleration. Arean med tecken är Δv, inte sträcka. Enhet (m/s²)·s=m/s. För konstant acceleration Δv=at. Lektionens rektangel: Δv₁=5 m/s²·2 s=10 m/s. Triangel under axeln: Δv₂=(−4 m/s²·3 s)/2=−6 m/s. Totalt Δv=10−6=4 m/s. Lägg hastighetsändringen till starthastigheten för att få sluthastigheten. Negativ acceleration minskar farten om v är positiv, men kan öka farten om v är negativ. I den länkade modellen med v₀=3 m/s och a=3 m/s² ger t=2 s Δv=6 m/s och Δs=3·2+3·2²/2=12 m. Välj rätt graf för rätt fråga. Figuren visar en rektangel över tidsaxeln 0–2 s och en triangel under 2–5 s. Be eleven identifiera höjd och bas med enheter. I modellen med två samtidiga grafer: välj först vilken graf som besvarar respektive fråga, förutsäg resultatet och pröva sedan en annan tid med reglaget. Skillnaden mellan Δv och v är starthastigheten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
