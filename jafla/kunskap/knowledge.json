@@ -1744,10 +1744,20 @@
       "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
       "location": "Förstå från början – steg 1",
       "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
-      "body": "Radien är 1. För en punkt på enhetscirkeln gäller x=cos v och y=sin v. Punkten skrivs (cos v; sin v). Vid 90° är x=0 och y=1. Använd cirkelns axlar och projektioner för att förklara tecknen.",
+      "body": "Enhetscirkelns radie är 1. För en punkt på enhetscirkeln gäller x=cos v och y=sin v; punkten skrivs (cos v; sin v). Cosinus är den horisontella projektionen, sinus den vertikala. Axelvinklar: 0° ger (1;0), 90° ger (0;1), 180° ger (−1;0) och 270° ger (0;−1). På axlarna är en koordinat noll. Förklara genom att följa punktens projektion till rätt axel. När detta används för z=r(cos v+i sin v) multipliceras båda koordinaterna med beloppet r.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "anchor": "foundation-panel"
+      "anchor": "foundation-panel",
+      "supplementarySources": [
+        {
+          "path": "ma4/kapitel-4/enhetscirkeln/understand.js",
+          "blob": "ea30529633177eb8040b17a47ca3e2062909ebc0",
+          "locations": [
+            "AXIS_VALUES"
+          ],
+          "note": "Endast axelvinklar från undervisningsstödet."
+        }
+      ]
     },
     {
       "id": "unit-circle-radians",
@@ -1764,7 +1774,7 @@
       "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
       "location": "Förstå från början – steg 2",
       "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
-      "body": "Vinkelns radianmått är v=s/r, där s är båglängden. När r=1 är v=s numeriskt. Helt varv: s=2π·1=2π, alltså 360°=2π rad. Halvt varv: 2π/2=π, alltså 180°=π rad. Omräkning: gradtalet multiplicerat med π/180.",
+      "body": "Vinkelns radianmått är v=s/r, där s är båglängden och r radien. När r=1 är v=s numeriskt. Helt varv: s=2π·1=2π, alltså 360°=2π rad. Halvt varv: s=2π/2=π, alltså 180°=π rad. Vinkelns mätetal i radianer: v_rad=v_grader·π/180. Jämför med vilket bråk av ett halvt varv gradtalet är; multiplicera det bråket med π. En vinkel och dess radianmått beskriver samma riktning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "anchor": "foundation-panel"
@@ -1785,7 +1795,7 @@
       "blob": "ea30529633177eb8040b17a47ca3e2062909ebc0",
       "location": "triangelns stegvisa återkoppling",
       "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
-      "body": "Vid 45° är kateterna lika: x=y=a. Hypotenusan är 1. Pythagoras: a²+a²=1², 2a²=1, a²=1/2, a=√2/2. Vid 30° halveras en liksidig triangel med sidan 2. Halv bas=1, hypotenusa=2, höjd=√(2²−1²)=√3. Skala hypotenusan till 1: kateterna 1/2 och √3/2. Vid 60° är den lodräta kateten längst. Cosinus är x-koordinaten, sinus y-koordinaten.",
+      "body": "Hypotenusan är enhetscirkelns radie 1. Vid 45° får vi en likbent rätvinklig triangel: x=y=a. Pythagoras: a²+a²=1² ⇒ 2a²=1 ⇒ a²=1/2 ⇒ a=√2/2 (positiv längd). Alltså cos 45°=sin 45°=√2/2. Vid 30° halveras en liksidig triangel med sidan 2. Halv bas=1, hypotenusa=2, höjd=√(2²−1²)=√3. Skala hypotenusan från 2 till radien 1; kateterna blir 1/2 och √3/2. Vid 30° är den horisontella kateten längst: cos 30°=√3/2 och sin 30°=1/2. Vid 60° används samma triangel med den lodräta kateten längst: cos 60°=1/2 och sin 60°=√3/2. Härled beloppen med triangeln innan tecken bestäms; cosinus är x-koordinaten och sinus y-koordinaten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -1804,10 +1814,20 @@
       "blob": "e8bd2bd5d783351ed504906ee67b71686b5d6b84",
       "location": "Förstå från början – steg 4 och Utforska",
       "url": "ma4/kapitel-4/enhetscirkeln/#foundation-panel",
-      "body": "Spegling i y-axeln: x byter tecken och y är oförändrad. 30°: (√3/2; 1/2). 150°=180°−30°=5π/6 rad: (−√3/2; 1/2). Kvadrant II: (−,+), III: (−,−), IV: (+,−). Bestäm referensvinkelns belopp först, sedan tecknen utifrån kvadranten.",
+      "body": "Spegling i y-axeln: x byter tecken och y är oförändrad. Källans genomgång: 30° ger (√3/2;1/2); 150°=180°−30°=5π/6 rad ger (−√3/2;1/2). Kvadrant I: (+,+), II: (−,+), III: (−,−), IV: (+,−). Bestäm först kvadrant, sedan referensvinkel och de exakta beloppen från triangeln; sätt sist rätt tecken utifrån koordinaternas riktning. Om beloppen är rätt men tecknen fel, vägled eleven att kontrollera kvadranten. Om kateterna är förväxlade, återkalla vilken som är horisontell (cos) och vertikal (sin). När eleven överför till polär form, påminn vid behov om att multiplicera båda koordinaterna med r. Ge stegvis stöd efter elevens försök, inte hela lösningen på den aktuella självständiga träningsfrågan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
-      "anchor": "foundation-panel"
+      "anchor": "foundation-panel",
+      "supplementarySources": [
+        {
+          "path": "ma4/kapitel-4/enhetscirkeln/understand.js",
+          "blob": "ea30529633177eb8040b17a47ca3e2062909ebc0",
+          "locations": [
+            "promptFeedback"
+          ],
+          "note": "Generella pedagogiska ledtrådar; individuella svar ej importerade."
+        }
+      ]
     },
     {
       "id": "harmonics-fixed-string",
