@@ -160,3 +160,16 @@ for(const [q,id] of [["Kedjeregeln varför faktorerna multipliceras","ma4-deriv-
 }
 near(2*9*1.2,21.6);near(7.2/18,.4);near(4*Math.PI*9*(-.04),-1.44*Math.PI);near(20/(4*Math.PI*25),1/(5*Math.PI));near(30+12*16-2*64,94);near(24*2-6*4,24);near(18/(-3)**3,-2/3);
 console.log("PASS Ma4 chapter 2 method retrieval, source maps, exclusions and sample arithmetic");
+
+assert.equal(k.ma4Chapter3Backfill.lessons.length,7);
+const ma4ch3=k.cards.filter(c=>c.id.startsWith("ma4-integral-"));
+assert.equal(ma4ch3.length,56);
+for(const l of k.ma4Chapter3Backfill.lessons){assert.equal(l.exclusions.length,2);for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(ma4ch3.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+assert.ok(ma4ch3.every(c=>!["din-tur","mal"].includes(c.anchor)));
+assert.equal(ma4ch3.find(c=>c.anchor==="medelvarde").workedMath.length,1);
+assert.ok(!ma4ch3.find(c=>c.anchor==="par").workedMath);
+for(const [q,id] of [["Sätt in övre gränsen och dra ifrån den undre","ma4-integral-integralberakningar-huvudsatsen"],["Byt tecken på integralen för att få arean","ma4-integral-area-under-x-axeln-helt-under"],["Dela där kurvorna byter plats","ma4-integral-arean-mellan-tva-kurvor-byte"],["Rotera samma område kring y axeln","ma4-integral-rotationsvolymer-kring-y"],["Beräkna en svans med komplement","ma4-integral-sannolikhetsfordelning-svans"]]){
+ const hits=searchLibrary(cat,k,q,"Ma4",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near((3**2+3)-(1**2+1),10);near((4/3)+(20/3),8);near(9*Math.PI,Math.PI*(27-27+9));near(27*Math.PI/2,Math.PI*(27-27/2));near(.5-.47725,.02275);
+console.log("PASS Ma4 chapter 3 method retrieval, source maps, exclusions and sample arithmetic");
