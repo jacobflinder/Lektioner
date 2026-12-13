@@ -85,3 +85,15 @@ assert.deepEqual(k.fy1Chapter5Backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$
 for(const [q,id] of [["bokarbete redovisning s 167","fy1-energy-book-photo"],["fjäderarbete dubblerad förlängning","fy1-energy-extra-spring"],["vagnens energi nettokraftens arbete från graf","fy1-energy-cart-work-energy"],["vinsch nyttig effekt lyfttid tillförd energi","fy1-energy-winch-power-time"],["laboration bestäm påsens massa bevarad rörelsemängd","fy1-energy-lab-bag-mass"],["boll före studsen energiprincipen","fy1-energy-repeat-bounce-fall"],["repetition energi Wh kWh kronor","fy1-energy-repeat-cost"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
 near(120/4,30);near(.1*10/2,.5);near(.2*20/2,2);near(Math.sqrt(2*16/2),4);near(16/(2*9.82),.8146639511201629);near((.272*.362/.255)-.272,.11413333333333331);near(Math.sqrt(2*9.82*2),6.267375846396959);near(20*9.82*2,392.8);near(392.8/.75,523.7333333333333);
 console.log("PASS chapter 5 all 12 source paths, 7 new lesson retrieval checks, independent arithmetic");
+
+for(const ch of [6,7]){
+ const b=k["fy1Chapter"+ch+"Backfill"];
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of b.lessons)for(const id of [...l.locations.flatMap(m=>m.cardIds),...l.bookCards])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["härledning av vätsketryck","fy1-thermal-hydrostatic"],["härled lyftkraft från tryckskillnaden","fy1-thermal-buoyancy-derivation"],["gaslagen under vatten totaltryck volym lyftkraft","fy1-thermal-gas-pressure-volume"],["densitet från tryckgrafens lutning","fy1-thermal-pressure-slope"],["specifik värmekapacitet och temperaturändring","fy1-thermal-heat-capacity"],["energibalans varm vätska kall is sluttemperatur","fy1-thermal-phase-balance"],["härled specifik värmekapacitet från lutningen","fy1-thermal-calorimetry-derive"],["labbrapport beräkna c egna värden","fy1-thermal-report-calc"],["repetition värmekurva konstant effekt","fy1-thermal-repeat-heating-curve"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(80*400/2,16000);near(7856/9.82,800);near(84/(.5*.04),4200);near((100970-100951)/(9.82*.91),2.126183388912513);
+assert.equal((2090/498).toFixed(2),"4.20");assert.equal((313.15/293.15).toFixed(2),"1.07");
+console.log("PASS pressure and heat: all nine lessons, source maps, retrieval, exclusions and independent calculations");
