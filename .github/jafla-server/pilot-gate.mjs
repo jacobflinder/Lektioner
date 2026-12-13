@@ -1,0 +1,95 @@
+// Offline, text-only teacher-pilot request policy. No HTTP, storage or provider calls.
+// Trusted configuration/authorization must be supplied by a server, never the browser.
+// Units are integers configured server-side; this is a process-lifetime test ledger,
+// NOT a persistent or distributed production cost limit.
+export function createPilotGate(config) {
+  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits} = config;
+  const positive = n => Number.isSafeInteger(n) && n > 0;
+  if (!/^[0-9a-f]{40}$/.test(revision) || !Array.isArray(knowledge) || !Array.isArray(verifiedIds) || typeof selectIds !== "function" || ![maxRequests,budgetUnits,reserveUnits].every(positive) || reserveUnits > budgetUnits) throw Error("Invalid trusted pilot configuration");
+  const courses = new Set(["Fy1","Fy2","Ma3c","Ma4","Ma5"]);
+  const allowedFields = ["id","course","title","body","url","blob","location","theoremMath","motivation","motivationMath","exercise","hint","workedMath","interpretation","optional","sourceFormulae"];
+  const allowed = new Set(verifiedIds), cards = new Map(), seen = new Set();
+  for (const c of knowledge) {
+    if (typeof c.id !== "string" || seen.has(c.id)) throw Error("Invalid or duplicate card");
+    seen.add(c.id);
+    if (!allowed.has(c.id)) continue;
+    if (c.kind !== "knowledge" || !courses.has(c.course) || !/^[0-9a-f]{40}$/.test(c.blob) || typeof c.title !== "string" || typeof c.body !== "string" || typeof c.url !== "string" || !/^(fy1|fy2|mato1c|ma4|ma5)\/kapitel-\d+\//.test(c.url)) throw Error("Invalid approved card");
+    cards.set(c.id, JSON.stringify(Object.fromEntries(allowedFields.filter(k=>Object.hasOwn(c,k)).map(k=>[k,c[k]]))));
+  }
+  if (allowed.size !== verifiedIds.length || cards.size !== allowed.size) throw Error("Unresolved or duplicate verified approval");
+  let remaining = budgetUnits, accepted = 0, pending = 0, locked = false;
+  const deny = reason => ({ok:false,reason});
+  function begin(body, auth) {
+    // auth must originate from a trusted server adapter; never pass client claims.
+    if (auth?.teacher !== true || auth?.syntheticOnly !== true) return deny("teacher-pilot-only");
+    if (locked) return deny("locked");
+    if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).sort().join(",") !== "course,question" || !courses.has(body.course) || typeof body.question !== "string" || !body.question.trim() || body.question.length > 3000) return deny("invalid-request");
+    if (!cards.size) return deny("no-approved-sources");
+    if (accepted >= maxRequests || remaining < reserveUnits) return deny("budget-exhausted");
+    const question = body.question.trim(), course = body.course;
+    let selected;
+    try { selected = selectIds(question, course); } catch { return deny("source-search-failed"); }
+    if (!Array.isArray(selected)) return deny("source-search-failed");
+    const evidence = [];
+    let chars = 0;
+    for (const id of [...new Set(selected)].slice(0,30)) {
+      if (!cards.has(id)) continue;
+      const encoded = cards.get(id), card = JSON.parse(encoded);
+      if (card.course !== course || encoded.length > 24000 || chars + encoded.length > 48000) continue;
+      evidence.push(card); chars += encoded.length;
+      if (evidence.length === 4) break;
+    }
+    if (!evidence.length) return deny("no-approved-matching-source");
+    // Reserve synchronously before handing the request to any provider adapter.
+    remaining -= reserveUnits; accepted++; pending++;
+    let closed = false;
+    return {
+      ok:true, revision, course, question, evidence, reservationUnits:reserveUnits,
+      finish(actualUnits) {
+        if (closed) throw Error("Reservation already closed");
+        closed = true; pending--;
+        if (!Number.isSafeInteger(actualUnits) || actualUnits < 0) return {charged:reserveUnits,locked};
+        if (actualUnits > reserveUnits) { locked = true; remaining = 0; return {charged:actualUnits,locked}; }
+        if (!locked) remaining += reserveUnits - actualUnits;
+        return {charged:actualUnits,locked};
+      }
+    };
+  }
+  return {begin, status:()=>({revision,approvedCards:cards.size,remaining,accepted,pending,locked})};
+}
+
+function selfTest(){
+ const ok=(v,m)=>{if(!v)throw Error(m)};
+ const revision="a".repeat(40), blob="b".repeat(40);
+ const card=(id,course,url)=>({id,course,kind:"knowledge",blob,title:"Test",body:"Test evidence",url,privateNotes:"never include"});
+ const knowledge=[card("a","Fy1","fy1/kapitel-2/densitet/"),card("b","Fy2","fy2/kapitel-1/test/"),card("unapproved","Fy1","fy1/kapitel-2/test/")];
+ const base={revision,knowledge,verifiedIds:["a","b"],selectIds:()=>["unapproved","b","a","a"],maxRequests:3,budgetUnits:100,reserveUnits:40};
+ const auth={teacher:true,syntheticOnly:true},req={course:"Fy1",question:"Densitet?"};
+ let n=0; const check=(v,m)=>{ok(v,m);n++};
+ let gate=createPilotGate(base);
+ check(gate.begin(req,{teacher:true}).reason==="teacher-pilot-only","auth");
+ check(gate.begin({...req,approvedIds:["unapproved"]},auth).reason==="invalid-request","client approvals");
+ check(gate.begin({...req,question:"x".repeat(3001)},auth).reason==="invalid-request","length");
+ check(createPilotGate({...base,verifiedIds:[]}).begin(req,auth).reason==="no-approved-sources","empty approval");
+ check(createPilotGate({...base,selectIds:()=>["b","unapproved"]}).begin(req,auth).reason==="no-approved-matching-source","course and approval filter");
+ check(createPilotGate({...base,selectIds:()=>{throw Error("x")}}).begin(req,auth).reason==="source-search-failed","search failure");
+ const a=gate.begin(req,auth), b=gate.begin(req,auth);
+ check(a.ok&&a.evidence.length===1&&a.evidence[0].id==="a"&&!Object.hasOwn(a.evidence[0],"privateNotes"),"whitelist");
+ check(b.ok&&gate.status().remaining===20&&gate.status().pending===2,"atomic reservations");
+ check(gate.begin(req,auth).reason==="budget-exhausted","overspend prevention");
+ check(a.finish(10).charged===10&&gate.status().remaining===50,"settle");
+ let duplicate=false;try{a.finish(0)}catch{duplicate=true}
+ check(duplicate&&gate.status().remaining===50,"double settlement");
+ check(b.finish(undefined).charged===40&&gate.status().remaining===50,"unknown usage conservative");
+ const c=gate.begin(req,auth);
+ check(c.ok&&gate.status().accepted===3,"third request");
+ check(c.finish(41).locked&&gate.status().remaining===0,"overrun locks");
+ check(gate.begin(req,auth).reason==="locked","lock enforced");
+ let invalid=false;try{createPilotGate({...base,verifiedIds:["absent"]})}catch{invalid=true}
+ check(invalid,"unknown approvals fail closed");
+ let gate2=createPilotGate({...base,maxRequests:1});gate2.begin(req,auth).finish(0);
+ check(gate2.begin(req,auth).reason==="budget-exhausted","request cap");
+ return n;
+}
+
+export function testPilotGate(){return selfTest();}
