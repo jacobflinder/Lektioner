@@ -62,3 +62,6 @@ Den numeriska efterkontrollen av första importen prövade 266 uttryck som kunde
 
 ## Ma4 kapitel 3 – 2026-12-13
 56 nya kort, 245 exakta MathML-fragment, samtliga sju registrerade adresser. Integralkalkylens huvudsats och motivering, primitiva funktioner, tecknad integral/area (explicit Ma4-stoff), förändring och enheter, skivmetoden, sannolikhetstäthet. 14 individuella övnings-/målbilder utelämnade. Uppgiftsanknutet medelvärdesexempel: bara allmän formel; paraktivitet: metod men inget facit. Bokreferenser från publicerade lektioner. Ingen ny original-/fullständig renderingsgranskning, lärarattest eller AI-anslutning.
+
+## Ma4 kapitel 4 – 2026-12-13
+69 nya metodkort från 13 tidigare otäckta adresser; 12 exakta MathML-fragment från Eulers formel. Äldre källors textmatematik återges i metodsammandragen; fullständig matematisk rendering och liggande stolens grafiska uppställning har inte verifierats i Jafla. Samtliga 49 Ma4-adresser har minst ett kort. Källkarta med bildnummer och exkluderade bilder, individuella utcheckningar ej importerade. NOKflex-hänvisningar bevarar källans minst tre av fem nivåer. Ursprungliga PDF/filmer och lärobok ej nykontrollerade. Totalt 948 kort från 187/218 adresser, återstående 31 i Ma5. Ingen lärarattest eller AI-anslutning. Inga ordinarie lektioner ändrade.
