@@ -20743,7 +20743,7 @@
       "location": "De Moivres formel",
       "anchor": "formula",
       "url": "ma4/kapitel-4/de-moivre/#formula",
-      "body": "z=r(cos v+i sin v). z²=r²(cos 2v+i sin 2v), z³=r³(cos 3v+i sin 3v) genom multiplikation av längder och addition av argument. Allmänt zⁿ=rⁿ(cos nv+i sin nv) för heltal n med definierade uttryck; z≠0 vid negativa exponenter. Argument för z=0 saknas.",
+      "body": "z=r(cos v+i sin v). z²=r²(cos 2v+i sin 2v), z³=r³(cos 3v+i sin 3v) genom multiplikation av längder och addition av argument. Allmänt zⁿ=rⁿ(cos nv+i sin nv) för heltal n med definierade uttryck; z≠0 vid negativa exponenter. Argument för z=0 saknas. För z≠0 gäller formeln för alla heltal n: z⁰=1 och z⁻¹=(cos v−i sin v)/r (cosinus jämn, sinus udda). Inversen har argument −v; upprepad multiplikation av inversen ger negativa heltalspotenser. För z=0 gäller 0ⁿ=0 när n är positivt heltal; 0⁰ och negativa potenser av noll är inte definierade här.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20916,7 +20916,7 @@
       "location": "Skriv alla tre rötter exakt",
       "anchor": "rectangular",
       "url": "ma4/kapitel-4/ekvationen-zn-a/#rectangular",
-      "body": "För z³=8i: 2(cos(π/6)+i sin(π/6))=√3+i; 2(cos(5π/6)+i sin(5π/6))=−√3+i; 2(cos(3π/2)+i sin(3π/2))=−2i. Kontrollera beloppets kub och tredubbla argumentet.",
+      "body": "För z³=8i: 2(cos(π/6)+i sin(π/6))=√3+i; 2(cos(5π/6)+i sin(5π/6))=−√3+i; 2(cos(3π/2)+i sin(3π/2))=−2i. Kontrollera beloppets kub och tredubbla argumentet. Motivering för exakt n rötter: för R>0 är r den positiva n:te roten ur R, v=(θ+2πk)/n. k=0,1,…,n−1 ger n olika riktningar eftersom vinkelskillnaden för olika sådana k är en icke-noll multipel av 2π/n mindre än ett helt varv i absolutbelopp. När k ökar med n tillkommer exakt 2π, alltså ingen ny rot. Källans specialfall a=0 ger bara roten z=0. I kubexemplet är 3v₁=π/2, 3v₂=π/2+2π, 3v₃=π/2+4π; alla har r³=8.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21299,9 +21299,13 @@
       "location": "Konjugatpar ger en reell faktor",
       "anchor": "h-konjugat",
       "url": "ma4/kapitel-4/hogre-grad/#h-konjugat",
-      "body": "För polynom med reella koefficienter: p(z)=0 ⇒ p(z̄)=0. Om i är rot, är −i rot, och (z−i)(z+i)=z²+1. Dividera med den reella andragradsfaktorn.",
+      "body": "För polynom med reella koefficienter: p(z)=0 ⇒ p(z̄)=0. Om i är rot, är −i rot, och (z−i)(z+i)=z²+1. Dividera med den reella andragradsfaktorn. Motivering: konjugering fördelas över addition och multiplikation och lämnar reella koefficienter oförändrade. Därför p(z̄)=överlinjen av p(z). Om p(z)=0 blir p(z̄)=överlinjen av 0=0. Källans motexempel med komplex koefficient p(z)=z−i har p(i)=0 men p(−i)=−2i≠0. För p(z)=z⁴+2z³+6z²+2z+5 är p(i)=1−2i−6+2i+5=(1−6+5)+(−2i+2i)=0; faktorn (z−i)(z+i)=z²+1. Se nästa bild för liggande stolen.",
       "review": "source-reviewed pilot; teacher approval pending",
-      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
+      "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
+      "workedMath": [
+        "<math display=\"block\"><mrow><mover><mrow><mi>p</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>¯</mo></mover><mo>=</mo><mi>p</mi><mo>(</mo><mover><mi>z</mi><mo>¯</mo></mover><mo>)</mo></mrow></math>",
+        "<math display=\"block\"><mrow><mi>p</mi><mo>(</mo><mover><mi>z</mi><mo>¯</mo></mover><mo>)</mo><mo>=</mo><mover><mrow><mi>p</mi><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>¯</mo></mover><mo>=</mo><mn>0</mn></mrow></math>"
+      ]
     },
     {
       "id": "ma4-komplex-hogre-grad-6",
@@ -21620,7 +21624,7 @@
       "location": "Förklara rotationsreglerna med algebra",
       "anchor": "proof",
       "url": "ma4/kapitel-4/multiplicera-dividera-med-i/#proof",
-      "body": "iz=i(a+bi)=ai+bi²=−b+ai, koordinater (a,b)→(−b,a). 1/i=−i, så z/i=−i(a+bi)=b−ai, koordinater (a,b)→(b,−a). Båda bevarar √(a²+b²).",
+      "body": "iz=i(a+bi)=ai+bi²=−b+ai, koordinater (a,b)→(−b,a). 1/i=−i, så z/i=−i(a+bi)=b−ai, koordinater (a,b)→(b,−a). Båda bevarar √(a²+b²). Fullständiga led för inversen: i(−i)=−i²=1, 1/i=(−i)/(i(−i))=−i. z/i=−ai−bi²=−ai+b. |iz|=√((−b)²+a²)=√(a²+b²), |z/i|=√(b²+(−a)²)=√(a²+b²)=|z|. Vid z=0 är längden fortfarande 0 men riktningen odefinierad.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21877,7 +21881,7 @@
       "location": "Multiplicera längderna – addera vinklarna",
       "anchor": "product",
       "url": "ma4/kapitel-4/polar-multiplikation-division/#product",
-      "body": "Multiplicera absolutbeloppen r=r₁r₂ och addera argumenten v=v₁+v₂. För r₁=12, v₁=2π/3, r₂=6, v₂=π/3: r=72, v=π, resultat −72.",
+      "body": "Multiplicera absolutbeloppen r=r₁r₂ och addera argumenten v=v₁+v₂. För r₁=12, v₁=2π/3, r₂=6, v₂=π/3: r=72, v=π, resultat −72. Varför: sätt c₁=cos α, s₁=sin α, c₂=cos β, s₂=sin β. P=(c₁+is₁)(c₂+is₂). T₁=c₁(c₂+is₂)=c₁c₂+ic₁s₂. T₂=is₁(c₂+is₂)=is₁c₂+i²s₁s₂=is₁c₂−s₁s₂. P=T₁+T₂. Re(P)=c₁c₂−s₁s₂=cos(α+β), Im(P)=c₁s₂+s₁c₂=sin(α+β) enligt additionsformlerna. P=cos(α+β)+i sin(α+β); med beloppsfaktorn r₁r₂ fås regeln. Argumentregeln gäller nollskilda tal, modulo hela varv.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21899,7 +21903,7 @@
       "location": "Dividera längderna – subtrahera vinklarna",
       "anchor": "quotient",
       "url": "ma4/kapitel-4/polar-multiplikation-division/#quotient",
-      "body": "Dividera absolutbeloppen r=r₁/r₂ och subtrahera argumenten v=v₁−v₂; z₂≠0. Med 12, 2π/3 respektive 6, π/3 fås r=2, v=π/3, kvot 2(cos(π/3)+i sin(π/3)).",
+      "body": "Dividera absolutbeloppen r=r₁/r₂ och subtrahera argumenten v=v₁−v₂; z₂≠0. Med 12, 2π/3 respektive 6, π/3 fås r=2, v=π/3, kvot 2(cos(π/3)+i sin(π/3)). Fortsätt till rektangulär form: 2(cos(π/3)+i sin(π/3))=2(1/2+i√3/2)=1+√3i. Kontroll: 2·6=12, π/3+π/3=2π/3. Motivering: w=z₁/z₂ innebär wz₂=z₁; |w|r₂=r₁ ⇒ |w|=r₁/r₂. Om z₁≠0 gäller arg(w)+v₂≡v₁ (mod 2π) ⇒ arg(w)≡v₁−v₂ (mod 2π). Vid z₁=0 är kvoten noll utan argument.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -21982,7 +21986,7 @@
       "blob": "b2c9ce0261e0486cf274264fd4b3e0c4fa482630",
       "location": "Vad betyder division?",
       "url": "ma4/kapitel-4/polynomdivision/",
-      "body": "p(x)/q(x)=k(x)+rest/q(x), q(x)≠0. Avsluta när resten är 0 eller har lägre grad än divisorn.",
+      "body": "p(x)/q(x)=k(x)+rest/q(x), q(x)≠0. Avsluta när resten är 0 eller har lägre grad än divisorn. Källans koppling till heltalsdivision: 17/5=3+2/5. Vid 261÷3: 26÷3 ger 8, 8·3=24, 26−24=2, ta ned 1; 21÷3=7, 21−21=0. Kvot 87. Vid 1169÷7: 11÷7 ger 1, subtrahera 7, ta ned 6; 46÷7 ger 6, subtrahera 42, ta ned 9; 49÷7 ger 7, rest 0. Kvot 167. Överför principen till polynom med gradkolumner. För (x³−9x+8)÷(x−1), skriv x³+0x²−9x+8: kvottermer x², x, −8; produkterna x³−x², x²−x, −8x+8; rester i turordning x²−9x+8, −8x+8, 0. För (x³+4x²+x−6)÷(x+2): kvottermer x², 2x, −3; produkter x³+2x², 2x²+4x, −3x−6; rester 2x²+x−6, −3x−6, 0. Båda exakta divisioner. Liggande stolen är standardmetoden; de grafiska uppställningarna behöver separat renderingskontroll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
