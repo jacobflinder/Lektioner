@@ -8289,13 +8289,11 @@
       "blob": "00e397768b148c9c3ac21dc390e8551febef1b27",
       "location": "Platt spole eller lång solenoid?",
       "url": "fy2/kapitel-3/spolar-och-solenoider/",
-      "body": "Platt cirkulär luftspole: B≈μ₀NI/(2r) i centrum. Lång luftsolenoid: B≈μ₀NI/L långt från ändarna. N antal varv, I ström, r radie, L spolens längd. Välj formel efter geometrin. B proportionell mot I och N, omvänt mot respektive längd. Solenoidexemplet N=300, I=0,80 A, L=0,30 m: B≈4π·10⁻⁷·300·0,80/0,30 T≈1,01·10⁻³ T. Platt spole i centrum N=5, I=0,80 A, r=4,0 cm=0,040 m: B≈4π·10⁻⁷·5·0,80/(2·0,040) T≈6,28·10⁻⁵ T≈63 μT. Markera r respektive L och välj formel före insättning.",
+      "body": "Platt cirkulär luftspole: B≈μ₀NI/(2r) i centrum. Lång luftsolenoid: B≈μ₀NI/L långt från ändarna. N antal varv, I ström, r radie, L spolens längd. Välj formel efter geometrin. B proportionell mot I och N, omvänt mot respektive längd. Solenoidexemplet N=300, I=0,80 A, L=0,30 m: B≈4π·10⁻⁷·300·0,80/0,30 T≈1,01·10⁻³ T. För platt spole: använd B≈μ₀NI/(2r), omvandla radien till meter och omvandla slutligen T till μT. Det självständiga exemplet och dess talfacit hålls utanför. Markera r respektive L och välj formel före insättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mo>·</mo><msup><mn>10</mn><mn>−7</mn></msup><mtext> T·m/A</mtext><mo>·</mo><mn>5</mn><mo>·</mo><mn>0,80</mn><mtext> A</mtext></mrow><mrow><mn>2</mn><mo>·</mo><mn>0,040</mn><mtext> m</mtext></mrow></mfrac></math>",
-        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mn>6,3</mn><mo>·</mo><msup><mn>10</mn><mn>−5</mn></msup><mtext> T</mtext><mo>≈</mo><mn>63</mn><mtext> μT</mtext></math>"
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>B</mi><mo>≈</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac></math>"
       ]
     },
     {
@@ -9511,7 +9509,7 @@
       "blob": "ce9255316e78608740101b9c4d102e67cd98090e",
       "location": "Energibalans",
       "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
-      "body": "Fotonens E=hf=hc/λ, p=h/λ. Vid spridning mot elektron i vila: hf₁=hf₂+W_k,elektron, p⃗₁=p⃗₂+p⃗_e. Fotonen tappar energi, f₂<f₁ och λ₂>λ₁ vid icke-noll energiöverföring. Rörelsemängd bevaras som vektor. Rita p⃗₁, p⃗₂ och elektronens p⃗_e, jämför vektorsumman före och efter, inte bara beloppen. Skriv hf₁=hf₂+W_k,e för elektron från vila. Förklara med E=hc/λ varför energiförlust ger längre λ.",
+      "body": "Fotonens E=hf=hc/λ, p=h/λ. Vid spridning mot elektron i vila: hf₁=hf₂+W_k,elektron, p⃗₁=p⃗₂+p⃗_e. Fotonen tappar energi, f₂<f₁ och λ₂>λ₁ vid icke-noll energiöverföring. Rörelsemängd bevaras som vektor. Rita p⃗₁, p⃗₂ och elektronens p⃗_e, jämför vektorsumman före och efter, inte bara beloppen. Skriv hf₁=hf₂+W_k,e för elektron från vila. Förklara med E=hc/λ varför energiförlust ger längre λ. Ljusets böjning nära solen: vid solförmörkelsen 1919 jämfördes stjärnors skenbara lägen med deras lägen vid annan tid. Skillnaden stödjer att ljusets väg böjs nära solen. Detta är en separat observation, inte Comptonspridning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -9579,7 +9577,7 @@
       "blob": "899ed6279b670ca0d692613eed0dadd89c765f0e",
       "location": "Två slags strålning",
       "url": "fy2/kapitel-4/rontgen/",
-      "body": "Elektroner accelereras mot metallanod. Bromsstrålning ger kontinuerligt spektrum; karakteristiska linjer uppstår när elektroner fyller luckor i anodmaterialets elektronskal. Gränsvåglängd bestäms av accelerationsspänning. Följ röret från upphettad katod via accelerationsspänning till metallanod. Inbromsning ger olika fotonenergier och kontinuerlig fördelning; övergång mellan anodens elektronskal ger diskreta linjer. Skilj gränsvåglängd från karakteristisk linje.",
+      "body": "Elektroner accelereras mot metallanod. Bromsstrålning ger kontinuerligt spektrum; karakteristiska linjer uppstår när elektroner fyller luckor i anodmaterialets elektronskal. Gränsvåglängd bestäms av accelerationsspänning. Följ röret från upphettad katod via accelerationsspänning till metallanod. Inbromsning ger olika fotonenergier och kontinuerlig fördelning; övergång mellan anodens elektronskal ger diskreta linjer. Skilj gränsvåglängd från karakteristisk linje. Källans historiska tidslinje: 1895 röntgenstrålning, 1896 radioaktivitet, 1897 elektronen, 1900 Plancks energikvanta, 1905 fotoelektrisk effekt. Jämför fotoelektrisk effekt (foton in, elektron ut) med röntgenrör (accelererad elektron in, foton ut); inte exakt omvända processer på mikronivå.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -9821,7 +9819,7 @@
       "blob": "4439b4bdbd30d8dee31fdbec0054670554081836",
       "location": "Från bana till orbital",
       "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
-      "body": "Schrödingers vågmekanik beskriver tillåtna stationära vågtillstånd. En orbital beskriver sannolikhetsfördelning för elektronens läge, inte en klassisk bana. Skilj tillåten energinivå från ett klassiskt omloppsspår. Orbital beskriver sannolikhetsfördelning i rummet. Knyt till Heisenbergs osäkerhet för läge och rörelsemängd, inte till ett vanligt apparatfel.",
+      "body": "Schrödingers vågmekanik beskriver tillåtna stationära vågtillstånd. En orbital beskriver sannolikhetsfördelning för elektronens läge, inte en klassisk bana. Skilj tillåten energinivå från ett klassiskt omloppsspår. Orbital beskriver sannolikhetsfördelning i rummet. Knyt till Heisenbergs osäkerhet för läge och rörelsemängd, inte till ett vanligt apparatfel. Schrödingers katt används som inledning till kvantbeskrivning, inte som en mätning av elektronbana. Solvayfotot 1927 knyter historiskt samman Bohr (energinivåer), Schrödinger (vågbeskrivning) och Heisenberg (osäkerhet).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -34461,7 +34459,7 @@
         "FY2-004-001",
         "FY2-004-002"
       ],
-      "note": "Befintliga kunskapskort fördjupade, inte nya elevlektioner. Numrerade bokfacit, Socrative, individuella slutkontroller, elevredovisningar och bedömningsfacit hålls utanför. Ingen ny ämnesattest.",
+      "note": "Befintliga kunskapskort fördjupade, inte nya elevlektioner. Numrerade bokfacit, Socrative, individuella slutkontroller, elevredovisningar och bedömningsfacit hålls utanför. Ingen ny ämnesattest. Vid efterkontroll av platt spole behålls endast symboliskt samband; självständigt talfacit borttaget. Historiska undervisningsanknytningar kompletterade.",
       "mathmlSupplement": {
         "scope": "Exakta blockfragment från utvalda undervisningsbilder, ej slutkontroller, numrerade uppgiftsfacit eller laborationsdata; dynamiskt JS-renderad matematik finns som textkedjor där säkert fragmentuttag saknas.",
         "counts": {
@@ -34497,7 +34495,7 @@
           "fy2-ac": 9,
           "fy2-rms": 16,
           "fy2-acbook": 1,
-          "fy2-coil-model": 3,
+          "fy2-coil-model": 1,
           "fy2-lorentz-size": 5,
           "fy2-radius": 8,
           "fy2-wireforce": 6,
