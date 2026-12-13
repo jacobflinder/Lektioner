@@ -15699,7 +15699,7 @@
       "blob": "296e6be223dd81a651435a01f6a78808c97b2ee7",
       "location": "Jämför koefficienterna",
       "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
-      "body": "a sin x+b cos x=c sin(x+v). Utveckla högerledet: c cos v sin x+c sin v cos x. Jämför koefficienterna: a=c cos v, b=c sin v.",
+      "body": "a sin x+b cos x=c sin(x+v). Utveckla högerledet: c cos v sin x+c sin v cos x. Jämför koefficienterna: a=c cos v, b=c sin v. Källans metod gäller a>0 och positiv amplitud c. Skriv först c sin(x+v)=c(sin x cos v+cos x sin v)=c cos v·sin x+c sin v·cos x. Jämför koefficienterna för samma funktion: a=c cos v och b=c sin v. Här väljs −90°<v<90°. Sinus och cosinus har samma period; omskrivningen beskriver samma graf.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15725,7 +15725,7 @@
       "blob": "296e6be223dd81a651435a01f6a78808c97b2ee7",
       "location": "Härled amplitud och fas",
       "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
-      "body": "Kvadrera och addera: a²+b²=c²(cos²v+sin²v)=c². Välj c=√(a²+b²). Dividera b med a: tan v=b/a. Källans metod för a>0, c>0 och −90°<v<90°.",
+      "body": "Kvadrera och addera: a²+b²=c²(cos²v+sin²v)=c². Välj c=√(a²+b²). Dividera b med a: tan v=b/a. Källans metod för a>0, c>0 och −90°<v<90°. Fullständig härledning: a²+b²=c²cos²v+c²sin²v=c²(cos²v+sin²v)=c² ⇒ c=√(a²+b²). Dividera ekvationerna: b/a=(c sin v)/(c cos v)=sin v/cos v=tan v. Eftersom a>0 och c>0 är cos v positiv; b:s tecken avgör sin v:s tecken. Inget generellt fasförfarande för a≤0 införs.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15751,7 +15751,7 @@
       "blob": "296e6be223dd81a651435a01f6a78808c97b2ee7",
       "location": "Skriv om och kontrollera fasens tecken",
       "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
-      "body": "8sin x−6cos x: c=√(64+36)=10, v=arctan(−6/8)≈−36,9°. Alltså cirka 10sin(x−36,9°).",
+      "body": "8sin x−6cos x: c=√(64+36)=10, v=arctan(−6/8)≈−36,9°. Alltså cirka 10sin(x−36,9°). c=√(8²+(−6)²)=√(64+36)=10. tan v=−6/8=−3/4 ⇒ v=arctan(−3/4)≈−36,9°. Negativt v innebär en förskjutning åt höger. Avrunda fasen först i svaret. I källans grafverktyg visas summan och sinusformen med oavrundad fas; exempel a=3, b=4 ger c=5 och v≈53,1°. Förutsäg vad som händer med förskjutningen när b byter tecken och kontrollera att båda uttrycken ger samma värde för varje x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15779,7 +15779,7 @@
       "blob": "296e6be223dd81a651435a01f6a78808c97b2ee7",
       "location": "Bestäm största och minsta värdet",
       "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
-      "body": "4+9sin x+12cos x har amplituden √(81+144)=15 och mittlinjen 4. Största värde 4+15=19, minsta värde 4−15=−11.",
+      "body": "4+9sin x+12cos x har amplituden √(81+144)=15 och mittlinjen 4. Största värde 4+15=19, minsta värde 4−15=−11. För att hitta extremvärden räcker amplituden och mittlinjen; fasen behöver inte beräknas. I f(x)=4+9sin x+12cos x är c=√(9²+12²)=15 och mittlinjen 4. Sinusdelen ligger mellan −15 och 15, så extremvärdena blir 4−15=−11 och 4+15=19. För en ekvation: skriv om summan, isolera sinusvärdet, lös för hela x+v, dra bort v i båda lösningsfamiljerna och välj heltal efter intervallet. Inget facit till Din tur.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15805,7 +15805,7 @@
       "blob": "296e6be223dd81a651435a01f6a78808c97b2ee7",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
-      "body": "S. 51–53. Nivå 1: 1356–1359; nivå 2: 1360–1365; nivå 3: 1366–1368.",
+      "body": "S. 51–53. Nivå 1: 1356–1359; nivå 2: 1360–1365; nivå 3: 1366–1368. Läs vid behov bokexempel 1355. Välj två hela nivåer och gör alla uppgifter och deluppgifter. Kontrollera fasens tecken utifrån cosinuskoefficienten. Källans villkor är a>0, −90°<v<90°. Socrative och självständigt facit ej importerade.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15823,7 +15823,7 @@
       "blob": "d93612ecabcaecb7791879d52ce115d26362eb5f",
       "location": "Jämför radien och båglängden",
       "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
-      "body": "v=b/r och b=rv när v anges i radianer. 360°=2π radianer och 180°=π radianer.",
+      "body": "v=b/r och b=rv när v anges i radianer. 360°=2π radianer och 180°=π radianer. En radian är vinkeln som täcker en båge lika lång som radien. Ett helt varv har båglängden 2πr och v=(2πr)/r=2π. Ett kvarts varv är 2π/4=π/2. När vinkeln är fast dubbleras båglängden om radien dubbleras, eftersom b=rv. Källans reglage varierar radie och vinkel i radianer; låt eleven förutsäga effekten innan ändring.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15845,7 +15845,7 @@
       "blob": "d93612ecabcaecb7791879d52ce115d26362eb5f",
       "location": "Gå mellan grader och radianer",
       "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
-      "body": "150°·π/180=5π/6. (7π/12)·180°/π=105°.",
+      "body": "150°·π/180=5π/6. (7π/12)·180°/π=105°. 1°=π/180 rad och 1 rad=180°/π. Grader till radianer: multiplicera gradtalet med π/180. Radianer till grader: multiplicera radianvärdet med 180°/π. Samma vinkel ger samma trigonometriska värden oavsett enhet. sin 2 betyder 2 radianer, medan sin 2° betyder två grader. Kontrollera RAD-läge. Exakta värden för π/6, π/4, π/3: sinus 1/2, √2/2, √3/2; cosinus √3/2, √2/2, 1/2; tangens 1/√3, 1, √3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15869,7 +15869,7 @@
       "blob": "d93612ecabcaecb7791879d52ce115d26362eb5f",
       "location": "Välj period för sinus, cosinus och tangens",
       "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
-      "body": "Sinus: v+2πn eller π−v+2πn. Cosinus: ±v+2πn. Tangens: v+πn. v bestäms med rätt arcusfunktion i radianläge.",
+      "body": "Sinus: v+2πn eller π−v+2πn. Cosinus: ±v+2πn. Tangens: v+πn. v bestäms med rätt arcusfunktion i radianläge. För sinus och cosinus krävs −1≤c≤1. n∈ℤ och v bestäms med rätt arcusfunktion i radianläge. Källans tangensexempel tan x=−1 ⇒ v=arctan(−1)=−π/4 ⇒ x=−π/4+nπ. Källans sinusfall sin x=−1/2: v=−π/6, andra vinkeln π−v=π−(−π/6)=7π/6. Allmänt x=−π/6+2πn eller x=7π/6+2πn. Sinusperioden är 2π och tangensperioden π.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15894,7 +15894,7 @@
       "blob": "d93612ecabcaecb7791879d52ce115d26362eb5f",
       "location": "Lös en cosinusekvation i ett intervall",
       "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
-      "body": "cos(x−π/4)=√2/2 ⇒ x−π/4=±π/4+2πn ⇒ x=2πn eller π/2+2πn. På 0≤x<2π fås 0 och π/2.",
+      "body": "cos(x−π/4)=√2/2 ⇒ x−π/4=±π/4+2πn ⇒ x=2πn eller π/2+2πn. På 0≤x<2π fås 0 och π/2. Lös först för hela argumentet x−π/4: x−π/4=±π/4+2πn. Addera π/4 till båda fallen: x=π/4−π/4+2πn=2πn eller x=π/4+π/4+2πn=π/2+2πn. n=0 i båda fallen ger x=0 och π/2. x=2π utesluts eftersom intervallet är halvöppet. Kontrollera i radianläge med grafen cos(x−π/4) och nivån √2/2. För en sammansatt tangensvinkel, dela både grundvinkel och period innan heltal väljs; inget facit till Din tur.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15918,7 +15918,7 @@
       "blob": "d93612ecabcaecb7791879d52ce115d26362eb5f",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
-      "body": "S. 57–61. Nivå 1: 1406–1416; nivå 2: 1417–1421; nivå 3: 1422–1423.",
+      "body": "S. 57–61. Nivå 1: 1406–1416; nivå 2: 1417–1421; nivå 3: 1422–1423. Läs vid behov bokexempel 1401–1405. Välj två hela nivåer och gör alla uppgifter och deluppgifter. Ange exakta radianvärden när uppgiften kräver det, kontrollera period och intervallgränser.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -15936,7 +15936,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Beräkna temperatur och period",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "T(t)=19+4sin(πt/12), t i timmar från kl. 06. T(0)=19 °C, T(6)=23 °C. P=2π/(π/12)=24 h.",
+      "body": "T(t)=19+4sin(πt/12), t i timmar från kl. 06. T(0)=19 °C, T(6)=23 °C. P=2π/(π/12)=24 h. Standardmodell h(t)=A sin(k(t+v))+d: t är tid, h(t) modellvärdet, |A| amplitud, d mittlinje, −v förskjutning i tidsled. P=2π/k när k>0 och A≠0. I temperaturmodellen är t timmar från kl. 06.00 och T i °C; t=6 betyder kl. 12.00. T(0)=19+4·0=19; T(6)=19+4sin(π/2)=19+4·1=23. k=π/12 radianer per timme och P=2π/(π/12)=24 timmar. Tolka alltid både variabelns enhet och starttid.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15961,7 +15961,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Kontrollera skärningarna med en ekvation",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "T(t)=21 ⇒ sin(πt/12)=1/2 ⇒ πt/12=π/6+2πn eller 5π/6+2πn ⇒ t=2+24n eller 10+24n. Första dygnet kl. 08 och 16.",
+      "body": "T(t)=21 ⇒ sin(πt/12)=1/2 ⇒ πt/12=π/6+2πn eller 5π/6+2πn ⇒ t=2+24n eller 10+24n. Första dygnet kl. 08 och 16. Grafisk kontroll först: nivån T=21 skär temperaturkurvan vid t=2 och t=10 under ett dygn. Algebraiskt: 19+4sin(πt/12)=21 ⇒ 4sin(πt/12)=2 ⇒ sin(πt/12)=1/2. Första familjen πt/12=π/6+2πn ⇒ t=2+24n. Andra familjen πt/12=5π/6+2πn ⇒ t=10+24n. Under första dygnet n=0, så addera 2 respektive 10 timmar till kl. 06.00.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -15988,7 +15988,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Vilka mittlinjer gör nivån möjlig?",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "d+4sin(πt/12)=21 kräver −1≤(21−d)/4≤1 ⇒ 17≤d≤25.",
+      "body": "d+4sin(πt/12)=21 kräver −1≤(21−d)/4≤1 ⇒ 17≤d≤25. Fullständig olikhetskedja: d+4sin(πt/12)=21 ⇒ sin(πt/12)=(21−d)/4. Eftersom −1≤sin≤1 krävs −1≤(21−d)/4≤1 ⇒ −4≤21−d≤4 ⇒ −25≤−d≤−17 ⇒ 17≤d≤25. Vid multiplikation med −1 vänds olikhetstecknen. Båda gränserna ingår eftersom sinus kan bli ±1 under ett helt dygn.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16016,7 +16016,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Bygg en modell från ett hjul",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "Maxhöjd 4 m och minhöjd 1 m ger A=(4−1)/2=1,5 och d=(4+1)/2=2,5. Varvtid P=20 s ger k=2π/20=π/10.",
+      "body": "Maxhöjd 4 m och minhöjd 1 m ger A=(4−1)/2=1,5 och d=(4+1)/2=2,5. Varvtid P=20 s ger k=2π/20=π/10. Källans lampa sitter på kanten av ett hjul, startar högst upp, går mellan 1 m och 4 m och har varvtid 20 s. Välj positiv A=(max−min)/2 och d=(max+min)/2. A=1,5 m, d=2,5 m. Vinkelhastigheten k=2π/P=2π/20=π/10 radianer per sekund. Bestäm därefter tidstillägget från startläget, inte från amplituden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16042,7 +16042,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Bestäm fasen och följ lampans höjd",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "Med h(t)=1,5sin((π/10)(t+v))+2,5 och h(0)=4 fås sin(πv/10)=1. Välj πv/10=π/2 ⇒ v=5. Modellen blir h(t)=1,5sin((π/10)(t+5))+2,5.",
+      "body": "Med h(t)=1,5sin((π/10)(t+v))+2,5 och h(0)=4 fås sin(πv/10)=1. Välj πv/10=π/2 ⇒ v=5. Modellen blir h(t)=1,5sin((π/10)(t+5))+2,5. Utgå från h(t)=1,5sin((π/10)(t+v))+2,5. Startvillkor: 4=1,5sin(πv/10)+2,5 ⇒ 1,5sin(πv/10)=1,5 ⇒ sin(πv/10)=1. Välj πv/10=π/2 ⇒ v=5 s. Modellen h(t)=1,5sin((π/10)(t+5))+2,5. Kontrollera startvärde, max/min och varvtid med källans hjul- och graffigur; tidstillägget v betyder förskjutning −v i tidsled.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -16068,7 +16068,7 @@
       "blob": "0a16c7a28fcd115a024e5f84572141e05b6e79ef",
       "location": "Arbeta i boken",
       "url": "ma4/kapitel-1/trigonometriska-modeller/",
-      "body": "S. 62–65. Nivå 1: 1426–1430; nivå 2: 1431–1439; nivå 3: 1440.",
+      "body": "S. 62–65. Nivå 1: 1426–1430; nivå 2: 1431–1439; nivå 3: 1440. Läs vid behov bokexempel 1424–1425. Välj två hela nivåer och gör alla uppgifter och deluppgifter. Skriv enheterna för variabel, modellvärde och period. Vid första positiva tidpunkt: lös hela argumentet, välj den tid som uppfyller villkoret och kontrollera mot modellen. Inget facit till självständigt försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -35315,6 +35315,22 @@
               "ma4-trig-summan-av-sinus-och-cosinus-book"
             ],
             "status": "method-support"
+          },
+          {
+            "slide": 1,
+            "title": "Kurvan y = a sin x + b cos x",
+            "cardIds": [
+              "ma4-trig-summan-av-sinus-och-cosinus-koefficienter"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 5,
+            "title": "Kontrollera att uttrycken ger samma graf",
+            "cardIds": [
+              "ma4-trig-summan-av-sinus-och-cosinus-fas"
+            ],
+            "status": "method-support"
           }
         ]
       },
@@ -35354,6 +35370,30 @@
             "title": "Arbeta i boken",
             "cardIds": [
               "ma4-trig-radianer-och-trigonometriska-ekvationer-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 1,
+            "title": "Radianer och trigonometriska ekvationer",
+            "cardIds": [
+              "ma4-trig-radianer-och-trigonometriska-ekvationer-radian"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 4,
+            "title": "Använd samma exakta värden",
+            "cardIds": [
+              "ma4-trig-radianer-och-trigonometriska-ekvationer-omvandling"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 6,
+            "title": "Skriv två sinusfamiljer i radianer",
+            "cardIds": [
+              "ma4-trig-radianer-och-trigonometriska-ekvationer-period"
             ],
             "status": "method-support"
           }
@@ -35402,6 +35442,30 @@
             "title": "Arbeta i boken",
             "cardIds": [
               "ma4-trig-trigonometriska-modeller-book"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 1,
+            "title": "Trigonometriska modeller",
+            "cardIds": [
+              "ma4-trig-trigonometriska-modeller-temperatur"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 2,
+            "title": "Tolka en temperaturmodell",
+            "cardIds": [
+              "ma4-trig-trigonometriska-modeller-temperatur"
+            ],
+            "status": "method-support"
+          },
+          {
+            "slide": 4,
+            "title": "När når temperaturen 21 °C?",
+            "cardIds": [
+              "ma4-trig-trigonometriska-modeller-ekvation"
             ],
             "status": "method-support"
           }
