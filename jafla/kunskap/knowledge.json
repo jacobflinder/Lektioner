@@ -10645,7 +10645,7 @@
       "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
       "location": "Från funktion till nollställen",
       "url": "mato1c/kapitel-1/polynomfunktioner/",
-      "body": "Polynomfunktion definierad för alla reella x. Nollställen är x-värden där f(x)=0; grafiskt x-koordinater där grafen möter x-axeln. Lös f(x)=0 med pq-formeln eller faktorisering enligt källan.",
+      "body": "Polynomfunktion definierad för alla reella x. Nollställen är x-värden där f(x)=0; grafiskt x-koordinater där grafen möter x-axeln. Lös f(x)=0 med pq-formeln eller faktorisering enligt källan. För f(x)=x²−4x−5 är p=−4,q=−5: x=2±√(4+5)=2±3, x₁=−1,x₂=5. Grafens punkter är (−1,0),(5,0), inte rötter i y-led. Tredjegradsexemplet x³−9x=0 ⇒ x(x²−9)=0 ⇒ x(x−3)(x+3)=0 ⇒ x=−3,0,3. Jämför grafens skärningar med algebraisk nollprodukt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10693,7 +10693,7 @@
       "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
       "location": "Bygg en tredjegradsfunktion från grafen",
       "url": "mato1c/kapitel-1/polynomfunktioner/",
-      "body": "f(x)=k(x−x₁)(x−x₂)(x−x₃), k≠0. Använd punkt utanför x-axeln för att bestämma k. Exempel nollställen −2,1,3 ⇒f(x)=k(x+2)(x−1)(x−3). f(0)=12 ger 12=k·2·(−1)·(−3)=6k ⇒k=2. Faktorform 2(x+2)(x−1)(x−3).",
+      "body": "f(x)=k(x−x₁)(x−x₂)(x−x₃), k≠0. Använd punkt utanför x-axeln för att bestämma k. Exempel nollställen −2,1,3 ⇒f(x)=k(x+2)(x−1)(x−3). f(0)=12 ger 12=k·2·(−1)·(−3)=6k ⇒k=2. Faktorform 2(x+2)(x−1)(x−3). Källans andragrad med rötter −2,4: f(x)=k(x+2)(x−4), k≠0; punkten (0,8) ger 8=k·2·(−4)=−8k ⇒ k=−1. Tredjegradsfallet med rötter −2,1,3 och punkt (0,12): 12=k·2·(−1)·(−3)=6k ⇒ k=2, alltså 2(x+2)(x−1)(x−3)=2(x²+x−2)(x−3)=2(x³−2x²−5x+6)=2x³−4x²−10x+12. Nollställena räcker inte ensamma för att bestämma k; använd punkt utanför x-axeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10737,7 +10737,7 @@
       "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
       "location": "Parabelns symmetrilinje och vertex",
       "url": "mato1c/kapitel-1/polynomfunktioner/",
-      "body": "a>0 uppåt, a<0 nedåt. Vid två nollställen symmetrilinje x=(x₁+x₂)/2. För normaliserad andragradsekvation även −p/2. Beräkna y-värdet genom insättning i f. Vertex min- eller maximipunkt.",
+      "body": "a>0 uppåt, a<0 nedåt. Vid två nollställen symmetrilinje x=(x₁+x₂)/2. För normaliserad andragradsekvation även −p/2. Beräkna y-värdet genom insättning i f. Vertex min- eller maximipunkt. För f(x)=x²−4x−5 är symmetrilinjen x=(−1+5)/2=2, även −p/2=2. f(2)=4−8−5=−9 ger vertex (2,−9); eftersom a>0 är den minimum. Punkter lika långt från symmetrilinjen har lika funktionsvärde, f(0)=f(4)=−5. Om a<0 öppnar parabeln nedåt och vertex är maximum.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10778,7 +10778,7 @@
       "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
       "location": "Graden begränsar antalet nollställen",
       "url": "mato1c/kapitel-1/polynomfunktioner/",
-      "body": "Icke-nollpolynom grad n har högst n olika reella nollställen. Udda grad har minst ett. Jämn grad kan sakna nollställe. Konstant skild från noll grad 0, saknar nollställe; nollpolynom saknar bestämt gradtal och alla x är nollställen.",
+      "body": "Icke-nollpolynom grad n har högst n olika reella nollställen. Udda grad har minst ett. Jämn grad kan sakna nollställe. Konstant skild från noll grad 0, saknar nollställe; nollpolynom saknar bestämt gradtal och alla x är nollställen. En polynomfunktion av grad n har högst n olika reella nollställen. För udda grad går grafens ändar åt olika håll och minst en skärning finns. Jämn grad kan sakna nollställen. Tangering räknas som ett distinkt nollställe. En konstant skild från noll har grad 0 och saknar nollställen; nollpolynomet har inget bestämt gradtal och alla x är nollställen. Låt eleven jämföra kurvornas ändar, inte bara räkna vändningar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -10814,7 +10814,7 @@
       "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
       "location": "En kvot av två polynom",
       "url": "mato1c/kapitel-1/rationella-uttryck/",
-      "body": "p(x)/q(x), p,q polynom. Tillåtna x uppfyller q(x)≠0. Nollställe kräver p(x)=0 och q(x)≠0. Nämnare noll är odefinierat, inte värdet noll.",
+      "body": "p(x)/q(x), p,q polynom. Tillåtna x uppfyller q(x)≠0. Nollställe kräver p(x)=0 och q(x)≠0. Nämnare noll är odefinierat, inte värdet noll. Exempel f(x)=(x−4)/(x+2): f(4)=0/6=0 men vid x=−2 är nämnaren noll. För (x−3)/(x²+9) saknar x²+9=0 reell rot, så alla reella x är tillåtna; x=3 ger 0/18=0. I grafen till 6/(x+2) ger x=1 värdet 2 men x=−2 saknar funktionsvärde. Förklara skillnaden mellan noll i täljare och noll i nämnare.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10853,7 +10853,7 @@
       "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
       "location": "Sätt nämnaren lika med noll",
       "url": "mato1c/kapitel-1/rationella-uttryck/",
-      "body": "Lös q(x)=0. Bryt ut gemensam faktor, använd nollproduktmetod; för återstående andragrad använd pq-formeln. Exempel 3x²+12x=0 ⇒3x(x+4)=0 ⇒x=0 eller −4, båda utesluts.",
+      "body": "Lös q(x)=0. Bryt ut gemensam faktor, använd nollproduktmetod; för återstående andragrad använd pq-formeln. Exempel 3x²+12x=0 ⇒3x(x+4)=0 ⇒x=0 eller −4, båda utesluts. Lös 3x²+12x=0 ⇒ 3x(x+4)=0 ⇒ x=0 eller −4. För nämnaren x³−3x²−4x=0 ⇒ x(x²−3x−4)=0 ⇒ x=0 eller x²−3x−4=0. pq ger x=3/2±√(9/4+4)=3/2±5/2, alltså −1 och 4. Dessa tre värden utesluts, de är inte lösningar till att kvoten är noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10885,7 +10885,7 @@
       "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
       "location": "Bygg ett uttryck med två villkor",
       "url": "mato1c/kapitel-1/rationella-uttryck/",
-      "body": "Nollställe x=a kan skapas med faktor x−a i täljaren, uteslutet x=b med faktor x−b i nämnaren. Kontrollera att täljaren noll och nämnaren skild från noll vid nollstället. Skriv parenteser kring flertemstäljare/nämnare digitalt.",
+      "body": "Nollställe x=a kan skapas med faktor x−a i täljaren, uteslutet x=b med faktor x−b i nämnaren. Kontrollera att täljaren noll och nämnaren skild från noll vid nollstället. Skriv parenteser kring flertemstäljare/nämnare digitalt. Ställ upp täljaren som en faktor med önskat nollställe och nämnaren som en faktor med önskat otillåtet värde. Kontrollera båda villkoren var för sig; täljaren får inte bli noll samtidigt som nämnaren vid ett önskat nollställe. I digital text skriv (täljare)/(nämnare) med parenteser runt sammansatta uttryck.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10930,7 +10930,7 @@
       "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
       "location": "Förkorta med en gemensam faktor",
       "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
-      "body": "Skriv ursprungliga definitionsvillkor först. Faktorisera täljare/nämnare, dividera med gemensam faktor skild från noll. (6x+18)/(12x)=6(x+3)/(6·2x)=(x+3)/(2x), x≠0. Förkorta inte x i summan x+3.",
+      "body": "Skriv ursprungliga definitionsvillkor först. Faktorisera täljare/nämnare, dividera med gemensam faktor skild från noll. (6x+18)/(12x)=6(x+3)/(6·2x)=(x+3)/(2x), x≠0. Förkorta inte x i summan x+3. Källans (6x+18)/(12x)=6(x+3)/(6·2x)=(x+3)/(2x), x≠0. Även 12ab³/(30a³b)=(6ab·2b²)/(6ab·5a²)=2b²/(5a²), där både a≠0 och b≠0 kvarstår. Be eleven visa produkterna före förkortning; en term i en summa får inte strykas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -10960,7 +10960,7 @@
       "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
       "location": "Faktorisera med hjälp av rötterna",
       "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
-      "body": "Bestäm villkor innan faktorisering med pq. (x²−7x+10)/(x−5) ⇒rötter 2,5 ⇒(x−2)(x−5)/(x−5)=x−2 för x≠5. Ursprungsvillkor kvar trots att nämnaren försvinner.",
+      "body": "Bestäm villkor innan faktorisering med pq. (x²−7x+10)/(x−5) ⇒rötter 2,5 ⇒(x−2)(x−5)/(x−5)=x−2 för x≠5. Ursprungsvillkor kvar trots att nämnaren försvinner. För (x²−7x+10)/(x−5) skriv x≠5 först. pq: x=7/2±√(49/4−10)=7/2±√(9/4)=7/2±3/2, alltså 2 och 5. Täljaren=(x−2)(x−5); kvoten blir x−2 för x≠5. Ett bortförkortat x-värde får inte återinföras i definitionsmängden.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11000,7 +11000,7 @@
       "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
       "location": "Bryt ut minustecknet",
       "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
-      "body": "a²−b²=(a+b)(a−b); a−b=−(b−a). Exempel (10−2x)/(x(x−5))=−2(x−5)/(x(x−5))=−2/x med x≠0,5. Vänd differens genom att bryta ut −1.",
+      "body": "a²−b²=(a+b)(a−b); a−b=−(b−a). Exempel (10−2x)/(x(x−5))=−2(x−5)/(x(x−5))=−2/x med x≠0,5. Vänd differens genom att bryta ut −1. (64−x²)/(8−x)=(8+x)(8−x)/(8−x)=8+x, x≠8. (x+9)/(x²−81)=1/(x−9), x≠−9,9. I (10−2x)/(x(x−5)) gäller x≠0,5 och 10−2x=2(5−x)=−2(x−5), så kvoten blir −2/x. I (x−5)²/(5−x) skriv nämnaren −(x−5), vilket ger −(x−5)=5−x, x≠5. Byt inte plats på termer i en differens utan −1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11036,7 +11036,7 @@
       "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
       "location": "Förläng täljare och nämnare",
       "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
-      "body": "Multiplicera båda med samma faktor skild från noll. Villkoren omfattar ursprungsnämnaren och förlängningsfaktorn; 5/(x−4)=5x/[x(x−4)] endast för x≠4 och x≠0.",
+      "body": "Multiplicera båda med samma faktor skild från noll. Villkoren omfattar ursprungsnämnaren och förlängningsfaktorn; 5/(x−4)=5x/[x(x−4)] endast för x≠4 och x≠0. 5/(x−4) förlängt med 3 ger 15/(3x−12), x≠4. Förlängning av samma ursprungsbråk med x ger 5x/(x²−4x) och kräver både x≠4 och x≠0. Kontrollera att täljare och hela nämnaren multiplicerats med samma faktor.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11084,7 +11084,7 @@
       "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
       "location": "Hitta en minsta gemensam nämnare",
       "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
-      "body": "Faktorisera nämnarna; ta varje faktor i högsta nödvändiga potens, så varje nämnare delar MGN. För 6x, x², x+4: MGN=6x²(x+4), x≠0,−4. Förläng de bråk som behöver gemensam nämnare.",
+      "body": "Faktorisera nämnarna; ta varje faktor i högsta nödvändiga potens, så varje nämnare delar MGN. För 6x, x², x+4: MGN=6x²(x+4), x≠0,−4. Förläng de bråk som behöver gemensam nämnare. Vid 5/(6x)−1/(4x) är MGN 12x, så 10/(12x)−3/(12x)=7/(12x), x≠0. För 1/(6x),1/x²,1/(x+4) är MGN 6x²(x+4) med förlängningsfaktorer x(x+4),6(x+4),6x². Ursprungsvillkor x≠0,−4. Ta högsta behövda potens av varje faktor, inte alla nämnare multiplicerade mekaniskt.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11119,7 +11119,7 @@
       "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
       "location": "Behåll parentesen vid subtraktion",
       "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
-      "body": "Gemensam nämnare, behåll parentes runt hela täljaren som subtraheras. 2−(7−x)/x = [2x−(7−x)]/x=(3x−7)/x, x≠0.",
+      "body": "Gemensam nämnare, behåll parentes runt hela täljaren som subtraheras. 2−(7−x)/x = [2x−(7−x)]/x=(3x−7)/x, x≠0. 2−(7−x)/x=2x/x−(7−x)/x=(2x−(7−x))/x=(2x−7+x)/x=(3x−7)/x, x≠0. Vid additions-/subtraktionsuttryck försvinner inte MGN; vid ekvation multipliceras båda leden med MGN. Kontrollera tecknet framför hela andra täljaren.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11152,7 +11152,7 @@
       "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
       "location": "Multiplicera varje term med MGN",
       "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
-      "body": "Villkor först; MGN skild från noll på definitionsmängden. Multiplicera varje term i båda led med MGN, förenkla och lös. x/3+2/x=1/x, x≠0. Multiplicera med 3x: x²+6=3 ⇒x²=−3, inga reella lösningar.",
+      "body": "Villkor först; MGN skild från noll på definitionsmängden. Multiplicera varje term i båda led med MGN, förenkla och lös. x/3+2/x=1/x, x≠0. Multiplicera med 3x: x²+6=3 ⇒x²=−3, inga reella lösningar. Källans x/3+2/x=1/x, x≠0: multiplicera 3x·x/3+3x·2/x=3x·1/x ⇒ x²+6=3 ⇒ x²=−3, inga reella lösningar. För 2/(x−2)+1/(x+2)=1/(x²−4), x≠±2, MGN=(x−2)(x+2); multiplikation ger 2(x+2)+(x−2)=1 ⇒ 3x+2=1 ⇒ x=−1/3, tillåten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11181,7 +11181,7 @@
       "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
       "location": "En rot kan vara utesluten",
       "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
-      "body": "Skriv ursprungsvillkor, multiplicera med MGN, lös nya ekvationen och sortera bort kandidater som bryter mot villkoren. Källans exempel ger x²+3x=x(x+3)=0, men x=0 är utesluten så bara −3 återstår.",
+      "body": "Skriv ursprungsvillkor, multiplicera med MGN, lös nya ekvationen och sortera bort kandidater som bryter mot villkoren. Källans exempel ger x²+3x=x(x+3)=0, men x=0 är utesluten så bara −3 återstår. Källans (x+3)/(2x)+x/4=(6−x)/(4x), x≠0: MGN 4x ger 2(x+3)+x²=6−x ⇒ x²+3x=0 ⇒ x(x+3)=0 ⇒ x=0 eller −3. Bara −3 uppfyller ursprungsvillkoret. Be eleven peka ut vilken ursprungsnämnare som utesluter den andra roten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11231,7 +11231,7 @@
       "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
       "location": "Skriv produkten på ett bråkstreck",
       "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
-      "body": "a/b·c/d=ac/(bd), b,d≠0. Skriv som produkt, faktorisera och förkorta. Bevara ursprungsvillkor. Multiplicera hela täljaren inom parentes om den innehåller flera termer.",
+      "body": "a/b·c/d=ac/(bd), b,d≠0. Skriv som produkt, faktorisera och förkorta. Bevara ursprungsvillkor. Multiplicera hela täljaren inom parentes om den innehåller flera termer. 3/x·x²/12=3x²/(12x)=(3x·x)/(3x·4)=x/4, x≠0. 3·(x−4)/x=3(x−4)/x=(3x−12)/x, x≠0; ingen ytterligare förkortning med x eftersom hela täljaren inte har faktorn x.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11263,7 +11263,7 @@
       "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
       "location": "Invertera bråket du dividerar med",
       "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
-      "body": "(a/b)/(c/d)=a/b·d/c=ad/(bc); b,d,c≠0. Första bråket står kvar, andra inverteras. Divisorn får inte vara noll.",
+      "body": "(a/b)/(c/d)=a/b·d/c=ad/(bc); b,d,c≠0. Första bråket står kvar, andra inverteras. Divisorn får inte vara noll. För a/b delat med c/d gäller (a/b)·(d/c)=ad/(bc) med b,d,c≠0. Källans ((x+2)/x)/((x+2)/x²)=((x+2)/x)·(x²/(x+2))=x, x≠0 och x≠−2. Det andra bråket måste vara både definierat och skilt från noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11292,7 +11292,7 @@
       "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
       "location": "Faktorisera före förkortningen",
       "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
-      "body": "Skriv villkor från båda nämnare och divisorns täljare, invertera divisorn, faktorisera och förkorta. Exempel [(a²−9)/(4a³)]/[(a+3)/(8a²)]=(a²−9)/(4a³)·8a²/(a+3)=2(a−3)/a, a≠0,−3.",
+      "body": "Skriv villkor från båda nämnare och divisorns täljare, invertera divisorn, faktorisera och förkorta. Exempel [(a²−9)/(4a³)]/[(a+3)/(8a²)]=(a²−9)/(4a³)·8a²/(a+3)=2(a−3)/a, a≠0,−3. Källans ((a²−9)/(4a³))/((a+3)/(8a²)) = ((a+3)(a−3)·8a²)/(4a³(a+3)) = (4a²(a+3)·2(a−3))/(4a²(a+3)·a)=2(a−3)/a, a≠0,−3. Ta villkoren innan inversion och stryk endast gemensamma faktorer.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11324,7 +11324,7 @@
       "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
       "location": "Exponent minus ett ger inversen",
       "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
-      "body": "u⁻¹=1/u för u≠0. För bråk krävs ursprunglig nämnare och täljare skilda från noll. (3x/(2y))⁻¹=2y/(3x), x,y≠0.",
+      "body": "u⁻¹=1/u för u≠0. För bråk krävs ursprunglig nämnare och täljare skilda från noll. (3x/(2y))⁻¹=2y/(3x), x,y≠0. ((3x)/(2y))⁻¹=1/((3x)/(2y))=2y/(3x), y≠0 och x≠0. Negativ exponent är inte minustecken framför bråket. Skilj kravet på att ursprungsbråket är definierat från kravet att det inte är noll.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11371,7 +11371,7 @@
       "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
       "location": "Sekantens lutning är medellutningen",
       "url": "mato1c/kapitel-1/tangent-och-sekant/",
-      "body": "Sekant genom två olika punkter; tangent beskriver lutningen i en punkt. k=Δy/Δx=(y₂−y₁)/(x₂−x₁)=[f(b)−f(a)]/(b−a). Samma punktordning. f(x)=8−x², a=1,b=3 ⇒(−1−7)/(3−1)=−4.",
+      "body": "Sekant genom två olika punkter; tangent beskriver lutningen i en punkt. k=Δy/Δx=(y₂−y₁)/(x₂−x₁)=[f(b)−f(a)]/(b−a). Samma punktordning. f(x)=8−x², a=1,b=3 ⇒(−1−7)/(3−1)=−4. k=(y₂−y₁)/(x₂−x₁)=(f(b)−f(a))/(b−a), a≠b; samma punktordning i båda differenser. För f(x)=8−x² från 1 till 3: f(1)=7,f(3)=−1, k=(−1−7)/(3−1)=−8/2=−4. Sekanten går genom P och Q, tangenten har kurvans lutning vid P. Negativt k betyder att funktionsvärdet minskar i medeltal över intervallet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11402,7 +11402,7 @@
       "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
       "location": "Bestäm tangentens ekvation",
       "url": "mato1c/kapitel-1/tangent-och-sekant/",
-      "body": "Parallella icke-lodräta linjer har samma k. Använd y=kx+m; sätt in tangentpunkten och lös m. Punkt (2,3), parallell y=−2x+5 ⇒3=−2·2+m ⇒m=7 ⇒y=−2x+7.",
+      "body": "Parallella icke-lodräta linjer har samma k. Använd y=kx+m; sätt in tangentpunkten och lös m. Punkt (2,3), parallell y=−2x+5 ⇒3=−2·2+m ⇒m=7 ⇒y=−2x+7. Källans tangent genom (2,3) parallell med y=−2x+5 har k=−2. Skriv y=−2x+m, sätt in 3=−2·2+m=−4+m ⇒ m=7 ⇒ y=−2x+7. Samma k betyder inte samma m; kontrollera att den givna punkten ligger på linjen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11431,7 +11431,7 @@
       "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
       "location": "Skriv ändringen i",
       "url": "mato1c/kapitel-1/tangent-och-sekant/",
-      "body": "Sekantens punkter x och x+h. k=[f(x+h)−f(x)]/h, h≠0. När h närmar sig 0 från båda håll kan sekantlutningen närma sig tangentlutningen. Vid h=0 är differenskvoten odefinierad.",
+      "body": "Sekantens punkter x och x+h. k=[f(x+h)−f(x)]/h, h≠0. När h närmar sig 0 från båda håll kan sekantlutningen närma sig tangentlutningen. Vid h=0 är differenskvoten odefinierad. För f(x)=x²/2 och fast P vid x=2: flytta Q med x_Q=2+h, h≠0. Följ den gröna sekanten och lutningstriangeln; från höger närmar sig k värdet 2 ovanifrån, från vänster underifrån. Låt eleven förutsäga innan reglaget ändras. Vid h=0 sammanfaller punkterna och kvoten är odefinierad; gränsvärdet är inte direktinsättning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11484,7 +11484,7 @@
       "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
       "location": "Vad närmar sig värdena?",
       "url": "mato1c/kapitel-1/gransvarde/",
-      "body": "lim x→a f(x)=b om funktionsvärden närmar sig samma b från vänster och höger. Själva funktionsvärdet i a kan saknas. Läs av från båda håll; kontrollera algebra.",
+      "body": "lim x→a f(x)=b om funktionsvärden närmar sig samma b från vänster och höger. Själva funktionsvärdet i a kan saknas. Läs av från båda håll; kontrollera algebra. Tabellen nära x=2 ger 0,25641 vid 1,9 och 0,24390 vid 2,1; närmare punkter ger 0,25063 och 0,24938. Båda närmar sig 0,25. För 1/x nära noll går vänster gren mot −∞, höger mot +∞; inget tvåsidigt gränsvärde. Funktionsvärdet i punkten behöver inte finnas; be eleven undersöka båda riktningarna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11521,7 +11521,7 @@
       "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
       "location": "Förkorta före insättning",
       "url": "mato1c/kapitel-1/gransvarde/",
-      "body": "lim x→2 (x−2)/(x²−4)=lim x→2 (x−2)/[(x−2)(x+2)]=lim x→2 1/(x+2)=1/4. Förkortning gäller nära punkten x≠2, inte i själva punkten. Ursprungskvoten är fortfarande odefinierad där.",
+      "body": "lim x→2 (x−2)/(x²−4)=lim x→2 (x−2)/[(x−2)(x+2)]=lim x→2 1/(x+2)=1/4. Förkortning gäller nära punkten x≠2, inte i själva punkten. Ursprungskvoten är fortfarande odefinierad där. lim x→2 (x−2)/(x²−4)=lim x→2 (x−2)/((x−2)(x+2))=lim x→2 1/(x+2)=1/4. Förkortning gäller nära punkten där x≠2 (och x≠−2); originalet är odefinierat i x=2. Om direktinsättning fungerar behövs ingen förkortning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11547,7 +11547,7 @@
       "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
       "location": "Samma kvot långt åt höger",
       "url": "mato1c/kapitel-1/gransvarde/",
-      "body": "Dividera varje term i täljare och nämnare med högsta potens av variabeln i kvoten. (x−2)/(x²−4)=[1/x−2/x²]/[1−4/x²]→(0−0)/(1−0)=0 då x→∞. För 1/x vid x→±∞ blir gränsvärdet 0; nära 0 olika ensidiga oändliga gränser.",
+      "body": "Dividera varje term i täljare och nämnare med högsta potens av variabeln i kvoten. (x−2)/(x²−4)=[1/x−2/x²]/[1−4/x²]→(0−0)/(1−0)=0 då x→∞. För 1/x vid x→±∞ blir gränsvärdet 0; nära 0 olika ensidiga oändliga gränser. lim x→∞ (x−2)/(x²−4)=lim x→∞ ((1/x)−2/x²)/(1−4/x²)=(0−0)/(1−0)=0. Dividera samtliga termer med högsta förekommande potens; för 1/x går båda gränserna vid ±∞ mot 0. Skilj från beteendet nära x=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11590,7 +11590,7 @@
       "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
       "location": "Gränsvärdet ska vara funktionsvärdet",
       "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
-      "body": "a måste ingå i definitionsmängden och lim x→a f(x)=f(a). Inuti intervall undersök båda sidor, i ändpunkt från tillåten sida. Om båda sidor närmar sig 4 men f(a)=6 är funktionen diskontinuerlig där. Polynom kontinuerliga; 1/x kontinuerlig på sin definitionsmängd, inte definierad i 0.",
+      "body": "a måste ingå i definitionsmängden och lim x→a f(x)=f(a). Inuti intervall undersök båda sidor, i ändpunkt från tillåten sida. Om båda sidor närmar sig 4 men f(a)=6 är funktionen diskontinuerlig där. Polynom kontinuerliga; 1/x kontinuerlig på sin definitionsmängd, inte definierad i 0. Kontinuitet i a kräver att a tillhör D_f och lim x→a f(x)=f(a). Inuti intervall jämför båda sidor, i ändpunkt den sida där funktionen är definierad. Grafens fyllda punkt visar faktiskt värde, öppna punkten gränsläge. Om båda sidor närmar sig 4 men f(a)=6 är funktionen diskontinuerlig. 1/x är kontinuerlig på sin definitionsmängd (x<0 respektive x>0); noll ingår inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -11616,7 +11616,7 @@
       "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
       "location": "Vilken regel gäller vid skarven?",
       "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
-      "body": "Beräkna vänstergräns med vänster regel, högergräns med höger regel och f(a) med regel vars intervall innehåller a. Exempel f(x)=2x+1 om x<2, x+3 om x≥2. Vänstergräns 5, högergräns 5, f(2)=5 ⇒ kontinuerlig.",
+      "body": "Beräkna vänstergräns med vänster regel, högergräns med höger regel och f(a) med regel vars intervall innehåller a. Exempel f(x)=2x+1 om x<2, x+3 om x≥2. Vänstergräns 5, högergräns 5, f(2)=5 ⇒ kontinuerlig. Källans f(x)=2x+1 för x<2 och x+3 för x≥2. Vänstergräns=2·2+1=5, högergräns=2+3=5, f(2)=2+3=5. Alla tre stämmer, alltså kontinuitet. Fråga först vilken regel som faktiskt gäller i skarven; samma gränsvärde utan rätt funktionsvärde räcker inte.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -35148,6 +35148,121 @@
           "excluded": [
             "Utcheckning",
             "diagnos",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+          "blob": "4311e1bee0644e0e6a88d6a8534032acad704746",
+          "changedCardIds": [
+            "ma3c-algebra-poly-zero",
+            "ma3c-algebra-poly-construct",
+            "ma3c-algebra-poly-vertex",
+            "ma3c-algebra-poly-degree"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+          "blob": "a1f8b6395488b88b6e0674b012c35bfea715a62e",
+          "changedCardIds": [
+            "ma3c-algebra-rational-domain",
+            "ma3c-algebra-rational-excluded",
+            "ma3c-algebra-rational-construct"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+          "blob": "9fd63932a6afbe1d83403dd0daeb43e0bd0de37a",
+          "changedCardIds": [
+            "ma3c-algebra-cancel",
+            "ma3c-algebra-cancel-roots",
+            "ma3c-algebra-cancel-negative",
+            "ma3c-algebra-extend"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+          "blob": "daae8823d114774188f6d8b4ad9c0f5f8cb12ec3",
+          "changedCardIds": [
+            "ma3c-algebra-mgn",
+            "ma3c-algebra-subtract",
+            "ma3c-algebra-rational-equation",
+            "ma3c-algebra-reject-root"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+          "blob": "fea3a68783de8daf89a3c64be87a28dc3bfe9db0",
+          "changedCardIds": [
+            "ma3c-algebra-rational-multiply",
+            "ma3c-algebra-rational-divide",
+            "ma3c-algebra-rational-divide-factors",
+            "ma3c-algebra-inverse-power"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+          "blob": "d333732c06b63c8269d5da8971493b1e14b0d866",
+          "changedCardIds": [
+            "ma3c-algebra-secant",
+            "ma3c-algebra-tangent-equation",
+            "ma3c-algebra-difference-h"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/gransvarde/index.html",
+          "blob": "eeb37d9642788b6c7fdb2d36e1fdfee14fbdc730",
+          "changedCardIds": [
+            "ma3c-algebra-limit-def",
+            "ma3c-algebra-limit-cancel",
+            "ma3c-algebra-limit-infinity"
+          ],
+          "excluded": [
+            "Utcheckning",
+            "numrerade bokfacit",
+            "självständiga uppgifter"
+          ]
+        },
+        {
+          "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+          "blob": "db956f8e98a148ef68ac0b2eeb8edfcf0ee6b512",
+          "changedCardIds": [
+            "ma3c-algebra-continuous",
+            "ma3c-algebra-continuous-piece"
+          ],
+          "excluded": [
+            "Utcheckning",
             "numrerade bokfacit",
             "självständiga uppgifter"
           ]
