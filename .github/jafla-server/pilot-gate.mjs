@@ -64,7 +64,12 @@ export function createPilotGate(config) {
       }
     };
   }
-  return {begin, status:()=>({revision,approvedCards:cards.size,...(budgetLedger?budgetLedger.status():{remaining,accepted,pending,locked}),durableBudget:!!budgetLedger})};
+  return {begin, status:()=>{
+    const base={revision,approvedCards:cards.size,durableBudget:!!budgetLedger};
+    if(!budgetLedger)return {...base,remaining,accepted,pending,locked};
+    try{const s=budgetLedger.status();return {...base,...s,locked:locked||s.locked,available:locked?0:s.available}}
+    catch{locked=true;return {...base,locked:true,enabled:false,available:0,accountingUnavailable:true}}
+  }};
 }
 
 function selfTest(){
