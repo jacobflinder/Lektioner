@@ -131,12 +131,15 @@ export function acquireRunMarker(directory){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2);
  if(args[0]==="provision"&&args.length===2){
-  const guard=acquireRunMarker(args[1]);try{provisionUsage(join(args[1],"usage.sqlite"))}finally{guard.release()}
-  console.log("Private synthetic pilot statistics provisioned");
+  try{
+   const guard=acquireRunMarker(args[1]);try{provisionUsage(join(args[1],"usage.sqlite"))}finally{guard.release()}
+   console.log("Private synthetic pilot statistics provisioned");
+  }catch{console.error("Provisioning refused; check private state directory and existing marker/database.");process.exitCode=1}
  }else if(args[0]==="serve-synthetic"&&args.length===3){
   const [,expectedRevision,directory]=args;
-  const guard=acquireRunMarker(directory);let store,service;
+  let guard,store,service;
   try{
+   guard=acquireRunMarker(directory);
    store=openUsage(join(directory,"usage.sqlite"));
    const local={port:8000,model:process.env.JAFLA_LOCAL_MODEL,apiKey:process.env.JAFLA_LOCAL_API_KEY,omlxContextTokens:8192,maxTokens:Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),omlxReasoning:process.env.JAFLA_OMLX_REASONING??"off"};
    service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:process.env.JAFLA_EXPERIMENTAL_SYNTHETIC_IMAGES==="1",python:process.env.JAFLA_PYTHON??"python3"});
@@ -155,6 +158,6 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     process.exit(1);
    };
    process.once("SIGINT",stop);process.once("SIGTERM",stop);
-  }catch{store?.close();guard.release();console.error("Local pilot startup refused. Check trusted revision, private state, credentials and port.");process.exitCode=1}
+  }catch{store?.close();guard?.release();console.error("Local pilot startup refused. Check trusted revision, private state, run marker, credentials and port.");process.exitCode=1}
  }else{console.error("Usage: node teacher-service.mjs provision /canonical/private/state | serve-synthetic TRUSTED_REVISION /canonical/private/state");process.exitCode=2}
 }

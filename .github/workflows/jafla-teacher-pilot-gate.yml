@@ -48,6 +48,8 @@ jobs:
         run: node .github/jafla-server/test-usage-panel.mjs
       - name: Test authenticated integrated local teacher service
         run: node .github/jafla-server/test-teacher-service.mjs "$(git rev-parse HEAD)"
+      - name: Test actual pilot CLI startup and interruption
+        run: node .github/jafla-server/test-teacher-cli.mjs "$(git rev-parse HEAD)"
       - name: Test bounded local queue and pause/resume
         run: node .github/jafla-server/test-local-queue.mjs
   local-image-browser:
