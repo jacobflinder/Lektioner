@@ -73,7 +73,7 @@ try{
  mode="benchmark";
  const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
  const exec=args=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath}});
+  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"0",JAFLA_BENCHMARK_START_PAUSED:"0",JAFLA_BENCHMARK_PANEL_PORT:"8788"}});
   let stdout="",stderr="";
   child.stdout.on("data",b=>stdout+=b);child.stderr.on("data",b=>stderr+=b);
   child.on("error",reject);child.on("close",code=>resolve({code,stdout,stderr}));
@@ -92,5 +92,29 @@ try{
   test(usage.total.received===30&&usage.total.finished===30&&usage.total.accepted===30&&usage.total.images===0,"benchmark records actual 30 arrivals and results");
   test(usage.courses.every(c=>c.received===6)&&usage.total.meanLatencyMs!==null,"all five course counters and measured latency");
  }finally{store.close()}
+ const livePassword="synthetic-benchmark-panel-password";
+ const beforeLive=calls;
+ const live=spawn(process.execPath,[script,"--run-local-synthetic",String(port),config.model,"5","2"],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"1",JAFLA_BENCHMARK_START_PAUSED:"1",JAFLA_BENCHMARK_PANEL_PORT:"0",JAFLA_PANEL_PASSWORD:livePassword}});
+ let liveOut="",liveErr="";
+ live.stdout.on("data",b=>liveOut+=b);live.stderr.on("data",b=>liveErr+=b);
+ const closed=new Promise(resolve=>{live.once("close",code=>resolve(code));live.once("error",()=>resolve(-1))});
+ try{
+  const until=Date.now()+5000;let address;
+  while(Date.now()<until){address=liveErr.match(/JAFLA_LIVE_PANEL (http:\/\/127\.0\.0\.1:\d+\/)/)?.[1];if(address)break;await new Promise(r=>setTimeout(r,20))}
+  test(!!address,"live benchmark panel started");
+  const authHeader={Authorization:"Basic "+Buffer.from("jacob:"+livePassword).toString("base64")};
+  const page=await(await fetch(address,{headers:authHeader})).text();
+  const csrf=page.match(/name="csrf" value="([a-f0-9]{64})"/)?.[1];
+  test(!!csrf&&page.includes('value="pause" aria-pressed="true"')&&calls===beforeLive,"live benchmark holds all work until operator resumes");
+  const activeStore=openUsage(usagePath);
+  try{test(activeStore.report().total.received===35&&activeStore.report().total.finished===30,"paused batch counts all five arrivals without completions")}finally{activeStore.close()}
+  const resume=await fetch(address+"mode",{method:"POST",redirect:"manual",headers:{...authHeader,Origin:new URL(address).origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf,period:"today",mode:"normal"})});
+  test(resume.status===303,"live operator resume accepted");
+  const code=await Promise.race([closed,new Promise(r=>{const t=setTimeout(()=>r(-2),5000);t.unref()})]);
+  const liveReport=JSON.parse(liveOut||"null");
+  test(code===0&&liveReport?.completed===5&&liveReport.queue.finished===5&&calls-beforeLive===5,"actual mock inference and live queue completed");
+  const saved=openUsage(usagePath);
+  try{test(saved.report().total.finished===35,"live benchmark persisted its five completions")}finally{saved.close()}
+ }finally{if(live.exitCode===null){live.kill("SIGKILL");await closed}}
  console.log("PASS",n,"local adapter assertions; mock HTTP only, no real model");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r));rmSync(usageDir,{recursive:true,force:true})}
