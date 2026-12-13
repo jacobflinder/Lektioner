@@ -19074,7 +19074,7 @@
       "location": "Area under x-axeln",
       "anchor": "start",
       "url": "ma4/kapitel-3/area-under-x-axeln/#start",
-      "body": "Bestämd integral är A_över−A_under, medan geometrisk area är A_över+A_under. Dela vid nollställen där grafen byter tecken. Detta specialfall ingår uttryckligen i Ma4-källlektionen.",
+      "body": "Bestämd integral är A_över−A_under, medan geometrisk area är A_över+A_under. Dela vid nollställen där grafen byter tecken. Detta specialfall ingår uttryckligen i Ma4-källlektionen. A_över och A_under är båda icke-negativa geometriska delareor. Integralen räknar negativa bidrag under axeln; totalarea summerar delarnas storlek.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19103,7 +19103,7 @@
       "location": "Byt tecken på integralen för att få arean",
       "anchor": "helt-under",
       "url": "ma4/kapitel-3/area-under-x-axeln/#helt-under",
-      "body": "Om f≤0 på [a,b] är A=−∫_a^b f(x)dx. För f=−2x på [1,3] ger [−x²]_1^3=−9−(−1)=−8, så A=8.",
+      "body": "Om f≤0 på [a,b] är A=−∫_a^b f(x)dx. För f=−2x på [1,3] ger [−x²]_1^3=−9−(−1)=−8, så A=8. ∫₁³(−2x)dx=[−x²]₁³=(−9)−(−1)=−8. A=−(−8)=8 areaenheter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19135,7 +19135,7 @@
       "location": "Lika stora delareor kan ge integralen noll",
       "anchor": "symmetri",
       "url": "ma4/kapitel-3/area-under-x-axeln/#symmetri",
-      "body": "En udda funktion på ett symmetriskt intervall ger integral noll. För x³−x på [−1,1] blir delintegralerna 1/4 och −1/4; total area 1/2.",
+      "body": "En udda funktion på ett symmetriskt intervall ger integral noll. För x³−x på [−1,1] blir delintegralerna 1/4 och −1/4; total area 1/2. ∫₋₁¹(x³−x)dx=[x⁴/4−x²/2]₋₁¹=(1/4−1/2)−((−1)⁴/4−(−1)²/2)=(−1/4)−(−1/4)=0. Vänster del: 0−(−1/4)=1/4; höger del: (−1/4)−0=−1/4. Totalarea=1/4+1/4=1/2.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19167,7 +19167,7 @@
       "location": "Flytta den övre integrationsgränsen",
       "anchor": "flytta-gransen",
       "url": "ma4/kapitel-3/area-under-x-axeln/#flytta-gransen",
-      "body": "I(b)=∫_0^b(2−x)dx=2b−b²/2. För b≥0 växer integralen fram till nollstället b=2 och minskar därefter, medan total area fortsätter växa.",
+      "body": "I(b)=∫_0^b(2−x)dx=2b−b²/2. För b≥0 växer integralen fram till nollstället b=2 och minskar därefter, medan total area fortsätter växa. I(1)=1,5, I(b)=[2x−x²/2]₀ᵇ=2b−b²/2. Förutsäg före reglageval b=2 och b=4. Fram till x=2 tillkommer positiva bidrag, därefter negativa; totalarean fortsätter växa.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19197,7 +19197,7 @@
       "location": "Bestäm gränsen som ger integral noll",
       "anchor": "balans",
       "url": "ma4/kapitel-3/area-under-x-axeln/#balans",
-      "body": "För f=2−x och b>2 är vänster triangelarea 2. Den högra är (b−2)²/2. Likhet ger b−2=2, alltså b=4. Integralens hakparentes ger noll.",
+      "body": "För f=2−x och b>2 är vänster triangelarea 2. Den högra är (b−2)²/2. Likhet ger b−2=2, alltså b=4. Integralens hakparentes ger noll. A_över=2·2/2=2. A_under=(b−2)(b−2)/2. Likhet (b−2)²/2=2 ⇒ b−2=2 eftersom b>2 ⇒ b=4. Kontroll ∫₀⁴(2−x)dx=[2x−x²/2]₀⁴=(8−8)−0=0.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19231,7 +19231,7 @@
       "location": "Dela vid nollstället på en cosinuskurva",
       "anchor": "cosinus",
       "url": "ma4/kapitel-3/area-under-x-axeln/#cosinus",
-      "body": "För 2cos x på [0,2π/3] i radianer: dela vid π/2. Delintegraler 2 och √3−2. Integral √3, total area 4−√3.",
+      "body": "För 2cos x på [0,2π/3] i radianer: dela vid π/2. Delintegraler 2 och √3−2. Integral √3, total area 4−√3. Dela vid π/2: ∫₀^(π/2)2cos x dx=[2sin x]₀^(π/2)=2−0=2. ∫_(π/2)^(2π/3)2cos x dx=[2sin x]_(π/2)^(2π/3)=2·√3/2−2=√3−2. I=2+(√3−2)=√3. A=2−(√3−2)=4−√3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19262,7 +19262,7 @@
       "location": "Medelvärde över ett intervall",
       "anchor": "medelvarde",
       "url": "ma4/kapitel-3/area-under-x-axeln/#medelvarde",
-      "body": "Medelvärdet av f på [a,b], a<b, är m=(∫_a^b f(x)dx)/(b−a). Det är den konstanta höjd som ger samma integral. Endast allmän formel; källans uppgiftsanknutna exempel hålls utanför.",
+      "body": "Medelvärdet av f på [a,b], a<b, är m=(∫_a^b f(x)dx)/(b−a). Det är den konstanta höjd som ger samma integral. Endast allmän formel; källans uppgiftsanknutna exempel hålls utanför. Metod: beräkna den tecknade integralen och dividera med intervallets bredd b−a, inte total geometrisk area. Negativt medelvärde är möjligt. Uppgiftsanknutna numeriska led utelämnas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19286,7 +19286,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/area-under-x-axeln/#bokarbete",
-      "body": "S. 153–156. Samtliga uppgifter och deluppgifter på två hela nivåer: 3137–3141, 3142–3144, 3145–3146.",
+      "body": "S. 153–156. Samtliga uppgifter och deluppgifter på två hela nivåer: 3137–3141, 3142–3144, 3145–3146. Läs 3135–3136 vid behov. För totalarea: bestäm nollställen i intervallet, dela, beräkna varje del och byt tecken på negativa bidrag. Inga bokfacit eller självständiga kontrollsvar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19306,7 +19306,7 @@
       "location": "Arean mellan två kurvor",
       "anchor": "start",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#start",
-      "body": "Om f≥g på [a,b] är A=∫_a^b(f−g)dx, även när graferna ligger under x-axeln. Om funktionerna byter plats delas intervallet och övre minus undre används i varje del.",
+      "body": "Om f≥g på [a,b] är A=∫_a^b(f−g)dx, även när graferna ligger under x-axeln. Om funktionerna byter plats delas intervallet och övre minus undre används i varje del. A=∫ₐᵇ(f−g)dx=∫ₐᵇf dx−∫ₐᵇg dx när f≥g. Mellanhöjden är skillnad i y-värden vid samma x, inte avstånd till x-axeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19335,7 +19335,7 @@
       "location": "Ställ upp övre minus undre",
       "anchor": "skillnaden",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#skillnaden",
-      "body": "För f=x²+1 och g=−x på [0,2]: integrand (x²+1)−(−x)=x²+x+1. Hakparentes [x³/3+x²/2+x]_0^2=20/3.",
+      "body": "För f=x²+1 och g=−x på [0,2]: integrand (x²+1)−(−x)=x²+x+1. Hakparentes [x³/3+x²/2+x]_0^2=20/3. A=∫₀²((x²+1)−(−x))dx=∫₀²(x²+x+1)dx=[x³/3+x²/2+x]₀²=(8/3+2+2)−0=20/3 areaenheter.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19367,7 +19367,7 @@
       "location": "Flytta båda graferna lika mycket",
       "anchor": "forskjutning",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#forskjutning",
-      "body": "Gemensam vertikal förskjutning C ändrar inte mellanhöjden: (f+C)−(g+C)=f−g. För f=3, g=x på [0,2] är arean 4 även efter förskjutningen.",
+      "body": "Gemensam vertikal förskjutning C ändrar inte mellanhöjden: (f+C)−(g+C)=f−g. För f=3, g=x på [0,2] är arean 4 även efter förskjutningen. A=∫₀²((3+C)−(x+C))dx=∫₀²(3−x)dx=[3x−x²/2]₀²=(6−2)−0=4. Förutsäg vid C=−4 innan reglaget ändras. Båda kan ligga under x-axeln utan att mellanhöjden ändras.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19398,7 +19398,7 @@
       "location": "Undersök höjden mellan två kurvor i Desmos",
       "anchor": "demo",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#demo",
-      "body": "I Desmos jämförs funktionernas y-värden vid samma x. Mellanhöjden är skillnaden mellan dem; länka till källans modell.",
+      "body": "I Desmos jämförs funktionernas y-värden vid samma x. Mellanhöjden är skillnaden mellan dem; länka till källans modell. Välj två x-värden i skuggat intervall, jämför övre och undre y-värden, förklara var mellanhöjden är störst. Detta är källans undersökning, inte ett uppgiftsfacit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19423,7 +19423,7 @@
       "location": "Dela där kurvorna byter plats",
       "anchor": "byte",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#byte",
-      "body": "För f=x² och g=2x på [0,4], skärningar x=0,2. Integrera 2x−x² på [0,2] och x²−2x på [2,4]; delareor 4/3 och 20/3 ger 8.",
+      "body": "För f=x² och g=2x på [0,4], skärningar x=0,2. Integrera 2x−x² på [0,2] och x²−2x på [2,4]; delareor 4/3 och 20/3 ger 8. x²=2x ⇔ x(x−2)=0 ⇒ x=0 eller 2. ∫₀²(2x−x²)dx=[x²−x³/3]₀²=(4−8/3)−0=4/3. ∫₂⁴(x²−2x)dx=[x³/3−x²]₂⁴=(64/3−16)−(8/3−4)=20/3. A=4/3+20/3=8.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19460,7 +19460,7 @@
       "location": "När en tredje kurva blir gräns",
       "anchor": "tre",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#tre",
-      "body": "För f=2x, g=x/2 och h=4−x är g nedre gräns. Skärning f=h ger x=4/3; h=g ger x=8/3. Integrera f−g från 0 till 4/3 och h−g från 4/3 till 8/3; båda delareor 4/3, totalt 8/3.",
+      "body": "För f=2x, g=x/2 och h=4−x är g nedre gräns. Skärning f=h ger x=4/3; h=g ger x=8/3. Integrera f−g från 0 till 4/3 och h−g från 4/3 till 8/3; båda delareor 4/3, totalt 8/3. 2x=4−x ⇒ 3x=4 ⇒ x=4/3. 4−x=x/2 ⇒ 3x/2=4 ⇒ x=8/3. A₁=∫₀^(4/3)(2x−x/2)dx=[3x²/4]₀^(4/3)=3(4/3)²/4−0=4/3. A₂=∫_(4/3)^(8/3)(4−3x/2)dx=[4x−3x²/4]_(4/3)^(8/3)=16/3−4=4/3. Totalt 8/3.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19501,7 +19501,7 @@
       "location": "Två areor med samma gränser",
       "anchor": "par",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#par",
-      "body": "För att jämföra area under g och area mellan f och g på samma intervall använder du ∫g respektive ∫(f−g) där de ligger rätt. Motivera först med figuren och jämför i par. Aktivitetens numeriska facit utelämnas.",
+      "body": "För att jämföra area under g och area mellan f och g på samma intervall använder du ∫g respektive ∫(f−g) där de ligger rätt. Motivera först med figuren och jämför i par. Aktivitetens numeriska facit utelämnas. Be eleven först motivera med figuren, sedan jämföra i par och enas med ett annat par. Beräkna en area var och förklara skillnaden mellan höjd över axeln och mellanhöjd. Numeriskt facit hålls utanför.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19523,7 +19523,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/#bokarbete",
-      "body": "S. 157–161. Samtliga uppgifter och deluppgifter på två hela nivåer: 3149–3155, 3156–3160, 3161–3164.",
+      "body": "S. 157–161. Samtliga uppgifter och deluppgifter på två hela nivåer: 3149–3155, 3156–3160, 3161–3164. Läs 3147–3148 vid behov. Bestäm skärningarna, välj övre minus undre på varje del och kontrollera mot skuggat område; inget facit till självständigt försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19540,7 +19540,7 @@
       "location": "Integralberäkningar",
       "anchor": "start",
       "url": "ma4/kapitel-3/integralberakningar/#start",
-      "body": "I ∫_a^b f(x) dx är a undre gräns, b övre, f integrand och x integrationsvariabel. För f≥0 på intervallet ger integralen områdets area.",
+      "body": "I ∫_a^b f(x) dx är a undre gräns, b övre, f integrand och x integrationsvariabel. För f≥0 på intervallet ger integralen områdets area. Gränserna a och b, integranden f(x), dx visar integrationsvariabel. När f≥0 är området avgränsat av grafen, x-axeln och de två gränslinjerna.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19564,7 +19564,7 @@
       "location": "Uppskatta arean med mittpunktsrektanglar",
       "anchor": "rektanglar",
       "url": "ma4/kapitel-3/integralberakningar/#rektanglar",
-      "body": "Dela [0,2] i n lika delar, Δx=2/n. Välj funktionsvärdet vid varje mittpunkt som rektangelhöjd och summera höjd·bredd. För f=1+x² närmar sig mittpunktssumman 14/3 underifrån.",
+      "body": "Dela [0,2] i n lika delar, Δx=2/n. Välj funktionsvärdet vid varje mittpunkt som rektangelhöjd och summera höjd·bredd. För f=1+x² närmar sig mittpunktssumman 14/3 underifrån. Mittpunktsrektanglar: för n=2 är Δx=1 och S=4,5. Förutsäg vad som händer vid n=8 och jämför med 14/3≈4,667. För just denna kurva närmar sig summan underifrån; inte en allmän regel för alla funktioner.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19596,7 +19596,7 @@
       "location": "Sätt in övre gränsen och dra ifrån den undre",
       "anchor": "huvudsatsen",
       "url": "ma4/kapitel-3/integralberakningar/#huvudsatsen",
-      "body": "För kontinuerlig f och F′=f: ∫_a^b f(x) dx=[F(x)]_a^b=F(b)−F(a). Exempel ∫_1^3 (2x+1)dx=[x²+x]_1^3=12−2=10. Motivering: A(x)=∫_a^x f(t)dt; differenskvoten av A är medelvärdet av f på det korta intervallet och går mot f(x) genom kontinuitet. A′=f, A=F+C, A(a)=0 ger C=−F(a).",
+      "body": "För kontinuerlig f och F′=f: ∫_a^b f(x) dx=[F(x)]_a^b=F(b)−F(a). Exempel ∫_1^3 (2x+1)dx=[x²+x]_1^3=12−2=10. Motivering: A(x)=∫_a^x f(t)dt; differenskvoten av A är medelvärdet av f på det korta intervallet och går mot f(x) genom kontinuitet. A′=f, A=F+C, A(a)=0 ger C=−F(a). Visa satsen före algebraisk användning. ∫₁³(2x+1)dx=[x²+x]₁³=F(3)−F(1)=(3²+3)−(1²+1)=12−2=10. Motiveringen i källan: A(x+h)−A(x)=∫ₓ^(x+h) f(t)dt≈f(x)h. För h→0 från båda håll går medelvärdet mot f(x), så A′=f. A=F+C, A(a)=0=F(a)+C ⇒ C=−F(a) ⇒ A(b)=F(b)−F(a).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19633,7 +19633,7 @@
       "location": "Läs av den primitiva funktionen",
       "anchor": "avlasning",
       "url": "ma4/kapitel-3/integralberakningar/#avlasning",
-      "body": "Om grafen visar den primitiva funktionen F läser du av F(b)−F(a), inte arean under F. För F=x²+x på [1,3] ger 12−2=10.",
+      "body": "Om grafen visar den primitiva funktionen F läser du av F(b)−F(a), inte arean under F. För F=x²+x på [1,3] ger 12−2=10. F-grafens höjder vid 3 och 1 är 12 respektive 2; integralvärdet är 12−2. Avlästa approximativa höjder ger approximativ integral.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19661,7 +19661,7 @@
       "location": "Jämför två grafiska uppskattningar",
       "anchor": "grafisk-metod",
       "url": "ma4/kapitel-3/integralberakningar/#grafisk-metod",
-      "body": "För f=1+x² på [0,2]: en trapets med ändhöjderna 1 och 5 ger 6, en mittpunktsrektangel med höjd 2 ger 4. Det exakta värdet 14/3 ligger däremellan.",
+      "body": "För f=1+x² på [0,2]: en trapets med ändhöjderna 1 och 5 ger 6, en mittpunktsrektangel med höjd 2 ger 4. Det exakta värdet 14/3 ligger däremellan. T=2·(1+5)/2=6, R=2·2=4. Jämför med 14/3≈4,667. För just denna konvexa kurva ligger trapetsen över och mittpunktsrektangeln under det exakta värdet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19688,7 +19688,7 @@
       "location": "Använd logaritmen när integranden innehåller 1/x",
       "anchor": "logaritm",
       "url": "ma4/kapitel-3/integralberakningar/#logaritm",
-      "body": "På positivt intervall är 4ln x primitiv till 4/x. ∫_1^4 4/x dx=[4ln x]_1^4=4ln 4−4ln 1=4ln 4.",
+      "body": "På positivt intervall är 4ln x primitiv till 4/x. ∫_1^4 4/x dx=[4ln x]_1^4=4ln 4−4ln 1=4ln 4. ∫₁⁴(4/x)dx=[4ln x]₁⁴=(4ln4)−(4ln1)=4ln4−0=4ln4. Positivt intervall, båda insättningar synliga.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19717,7 +19717,7 @@
       "location": "Beräkna och kontrollera med grafverktyg",
       "anchor": "digital-kontroll",
       "url": "ma4/kapitel-3/integralberakningar/#digital-kontroll",
-      "body": "Använd Desmos int eller GeoGebra Integral med uttryck och korrekta gränser. För ∫_0^2 e^(−x²)dx fås ≈0,882 numeriskt; kontrollera skuggat område.",
+      "body": "Använd Desmos int eller GeoGebra Integral med uttryck och korrekta gränser. För ∫_0^2 e^(−x²)dx fås ≈0,882 numeriskt; kontrollera skuggat område. Källans GeoGebra-kommando Integral(exp(-x^2), 0, 2). I Desmos: int, gränserna 0 och 2, integrand och dx. Numeriskt ≈0,882; kontrollera skuggat område.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19740,7 +19740,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/integralberakningar/#bokarbete",
-      "body": "S. 148–152. Samtliga uppgifter och deluppgifter på två hela nivåer: 3118–3125, 3126–3130, 3131–3134.",
+      "body": "S. 148–152. Samtliga uppgifter och deluppgifter på två hela nivåer: 3118–3125, 3126–3130, 3131–3134. Läs 3116–3117 vid behov. Skriv först primitiv funktion och hakparentes, sätt in övre och undre gräns med parenteser och kontrollera tecken. Inget facit till självständigt försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19759,7 +19759,7 @@
       "location": "Integraler och storheter",
       "anchor": "start",
       "url": "ma4/kapitel-3/integraler-och-storheter/#start",
-      "body": "Förändring ∫_a^b F′(x)dx=[F(x)]_a^b=F(b)−F(a). Slutvärde = startvärde + förändring. Integralens enhet är integrandens enhet gånger integrationsvariabelns enhet.",
+      "body": "Förändring ∫_a^b F′(x)dx=[F(x)]_a^b=F(b)−F(a). Slutvärde = startvärde + förändring. Integralens enhet är integrandens enhet gånger integrationsvariabelns enhet. F(b)=F(a)+∫ₐᵇF′(x)dx. Exempel på enhetskontroll: liter/s·s=liter. Skilj nettoförändring från slutvärde.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19787,7 +19787,7 @@
       "location": "Följ påfyllt vatten och total volym",
       "anchor": "tank",
       "url": "ma4/kapitel-3/integraler-och-storheter/#tank",
-      "body": "Med startvolym 7 liter och r(t)=2+t liter/s: V(T)=7+∫_0^T r(t)dt. För T=4 är påfyllningen [2t+t²/2]_0^4=16 liter och slutvolym 23 liter.",
+      "body": "Med startvolym 7 liter och r(t)=2+t liter/s: V(T)=7+∫_0^T r(t)dt. För T=4 är påfyllningen [2t+t²/2]_0^4=16 liter och slutvolym 23 liter. Källans figur visar ∫₀¹(2+t)dt=2,5 l och V(1)=9,5 l. För T=4: ∫₀⁴(2+t)dt=[2t+t²/2]₀⁴=(8+8)−0=16 l. V(4)=7+16=23 l. Förutsäg påfyllning och totalvolym var för sig.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19819,7 +19819,7 @@
       "location": "Hastighet gånger tid ger meter",
       "anchor": "hastighet",
       "url": "ma4/kapitel-3/integraler-och-storheter/#hastighet",
-      "body": "Integralen av hastighet ger förflyttning. När v≥0 är sträckan densamma. För v=1+t på [1,4]: [t+t²/2]_1^4=10,5 m.",
+      "body": "Integralen av hastighet ger förflyttning. När v≥0 är sträckan densamma. För v=1+t på [1,4]: [t+t²/2]_1^4=10,5 m. ∫₁⁴(1+t)dt=[t+t²/2]₁⁴=(4+8)−(1+1/2)=10,5 m. Eftersom v>0 är sträckan densamma som förflyttningen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19849,7 +19849,7 @@
       "location": "Förflyttning och väg kan ge olika svar",
       "anchor": "riktning",
       "url": "ma4/kapitel-3/integraler-och-storheter/#riktning",
-      "body": "Nettoförflyttning ∫v dt; väg L=∫|v|dt. För v=2−t från 0 till 4 är delbidragen +2 m och −2 m, netto 0 m, väg 4 m.",
+      "body": "Nettoförflyttning ∫v dt; väg L=∫|v|dt. För v=2−t från 0 till 4 är delbidragen +2 m och −2 m, netto 0 m, väg 4 m. Källans två trianglar: ∫₀²v(t)dt=2·2/2=2 m; ∫₂⁴v(t)dt=−2·2/2=−2 m. s(4)−s(0)=0 m men L=2+2=4 m. Föremålet är tillbaka vid startpunkten.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19881,7 +19881,7 @@
       "location": "Integrera effekten för att få energin",
       "anchor": "effekt",
       "url": "ma4/kapitel-3/integraler-och-storheter/#effekt",
-      "body": "E(b)−E(a)=∫_a^b P(t)dt. W·s=J. För P=20+10t under 0–3 s blir [20t+5t²]_0^3=105 J.",
+      "body": "E(b)−E(a)=∫_a^b P(t)dt. W·s=J. För P=20+10t under 0–3 s blir [20t+5t²]_0^3=105 J. ∫₀³(20+10t)dt=[20t+5t²]₀³=(60+45)−0=105 J. W·s=J; skuggningen visar överförd energi.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19911,7 +19911,7 @@
       "location": "Kraft längs vägen ger arbete",
       "anchor": "arbete",
       "url": "ma4/kapitel-3/integraler-och-storheter/#arbete",
-      "body": "För kraft längs rörelsen är W=∫_a^b F(s)ds, N·m=J. För F=4+s² från s=0 till 3 blir [4s+s³/3]_0^3=21 J.",
+      "body": "För kraft längs rörelsen är W=∫_a^b F(s)ds, N·m=J. För F=4+s² från s=0 till 3 blir [4s+s³/3]_0^3=21 J. ∫₀³(4+s²)ds=[4s+s³/3]₀³=(12+9)−0=21 J. Integrationsvariabel är väg s, inte tid t. Kraften verkar längs rörelsen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19941,7 +19941,7 @@
       "location": "Bestäm tiden när startvärdet är känt",
       "anchor": "bestam-tid",
       "url": "ma4/kapitel-3/integraler-och-storheter/#bestam-tid",
-      "body": "Med V(0)=10 liter och r(t)=2e^(t/2) liter/min: V(t)=10+∫_0^t r(u)du=10+4(e^(t/2)−1). V(t)=30 ger e^(t/2)=6, t=2ln6≈3,58 min. Skilj räkningsvariabel u från övre gränsen t.",
+      "body": "Med V(0)=10 liter och r(t)=2e^(t/2) liter/min: V(t)=10+∫_0^t r(u)du=10+4(e^(t/2)−1). V(t)=30 ger e^(t/2)=6, t=2ln6≈3,58 min. Skilj räkningsvariabel u från övre gränsen t. ∫₀ᵗ2e^(u/2)du=[4e^(u/2)]₀ᵗ=4e^(t/2)−4. V(t)=10+4(e^(t/2)−1). V(t)=30 ⇒ 4(e^(t/2)−1)=20 ⇒ e^(t/2)=6 ⇒ t/2=ln6 ⇒ t=2ln6≈3,58 min. Ökningen är 20 l, inte 30.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -19972,7 +19972,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/integraler-och-storheter/#bokarbete",
-      "body": "S. 162–166. Samtliga uppgifter och deluppgifter på två hela nivåer: 3203–3208, 3209–3213, 3214–3217.",
+      "body": "S. 162–166. Samtliga uppgifter och deluppgifter på två hela nivåer: 3203–3208, 3209–3213, 3214–3217. Läs 3201–3202 vid behov. Namnge axlarnas storheter och enheter, beräkna nettoförändring och lägg till startvärde om slutvärdet efterfrågas. Inget självständigt facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -19990,7 +19990,7 @@
       "location": "Primitiva funktioner",
       "anchor": "start",
       "url": "ma4/kapitel-3/primitiva-funktioner/#start",
-      "body": "F är primitiv till f när F′(x)=f(x). Kontrollera förslaget genom att derivera F.",
+      "body": "F är primitiv till f när F′(x)=f(x). Kontrollera förslaget genom att derivera F. Antiderivering är att hitta F så att F′=f. Derivera F för att kontrollera, inte den givna f.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20014,7 +20014,7 @@
       "location": "Vad ändras när C ändras?",
       "anchor": "konstanten",
       "url": "ma4/kapitel-3/primitiva-funktioner/#konstanten",
-      "body": "På ett intervall skiljer sig primitiva funktioner med en konstant. För f=4x är F=2x²+C; C förskjuter grafens höjd men förändrar inte lutningen.",
+      "body": "På ett intervall skiljer sig primitiva funktioner med en konstant. För f=4x är F=2x²+C; C förskjuter grafens höjd men förändrar inte lutningen. F(1)=2+C och F′(1)=4 för f=4x. Källans reglage ändrar C från 0 till 2: grafens höjd ändras men tangentens lutning vid samma x är oförändrad. F′=4x+0=f.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20044,7 +20044,7 @@
       "location": "Öka exponenten och dividera",
       "anchor": "potenser",
       "url": "ma4/kapitel-3/primitiva-funktioner/#potenser",
-      "body": "Öka exponenten och dividera med den nya exponenten: F=x^(n+1)/(n+1)+C, n≠−1, där uttrycken är definierade. Derivera för kontroll. För f=6x²−4x+3 blir F=2x³−2x²+3x+C.",
+      "body": "Öka exponenten och dividera med den nya exponenten: F=x^(n+1)/(n+1)+C, n≠−1, där uttrycken är definierade. Derivera för kontroll. För f=6x²−4x+3 blir F=2x³−2x²+3x+C. Konstant k ger kx+C. För polynomet: F=6x³/3−4x²/2+3x+C=2x³−2x²+3x+C. Kontroll F′=6x²−4x+3. Härledning för n≠−1: D(x^(n+1)/(n+1)+C)=(n+1)x^n/(n+1)+0=x^n.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20081,7 +20081,7 @@
       "location": "Vänd på kedjeregeln för sinus och cosinus",
       "anchor": "trigonometri",
       "url": "ma4/kapitel-3/primitiva-funktioner/#trigonometri",
-      "body": "För k≠0: primitiv till sin(kx) är −cos(kx)/k+C och till cos(kx) är sin(kx)/k+C, radianer. Kontrollera med kedjeregeln.",
+      "body": "För k≠0: primitiv till sin(kx) är −cos(kx)/k+C och till cos(kx) är sin(kx)/k+C, radianer. Kontrollera med kedjeregeln. Källans exempel f=3sin(2x): F=−3cos(2x)/2+C. Kontroll F′=(−3/2)(−sin(2x))·2=3sin(2x). Behåll argumentet, dividera med k och kontrollera tecknet.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20111,7 +20111,7 @@
       "location": "Exponentialtermer och 1/x",
       "anchor": "exponential-och-logaritm",
       "url": "ma4/kapitel-3/primitiva-funktioner/#exponential-och-logaritm",
-      "body": "För e^(kx), k≠0, är F=e^(kx)/k+C; för a^x, a>0 och a≠1, är F=a^x/ln a+C. För 1/x på ett intervall på ena sidan om noll är F=ln|x|+C. Vid x>0 kan ln x användas.",
+      "body": "För e^(kx), k≠0, är F=e^(kx)/k+C; för a^x, a>0 och a≠1, är F=a^x/ln a+C. För 1/x på ett intervall på ena sidan om noll är F=ln|x|+C. Vid x>0 kan ln x användas. Källans exempel f=4e^(3x)+2/x, x>0: F=4e^(3x)/3+2ln x+C. F′=4e^(3x)+2/x. Intervallvillkoret för 1/x får inte tappas.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20143,7 +20143,7 @@
       "location": "Skriv om en kvadrerad sinus",
       "anchor": "dubbla-vinkeln",
       "url": "ma4/kapitel-3/primitiva-funktioner/#dubbla-vinkeln",
-      "body": "Skriv sin²u=(1−cos(2u))/2. För 6sin²(2x)=3−3cos(4x) blir F=3x−3sin(4x)/4+C.",
+      "body": "Skriv sin²u=(1−cos(2u))/2. För 6sin²(2x)=3−3cos(4x) blir F=3x−3sin(4x)/4+C. sin²(2x)=(1−cos(4x))/2. f=6·(1−cos(4x))/2=3−3cos(4x). F=3x−3sin(4x)/4+C, F′=3−3cos(4x)=f.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20173,7 +20173,7 @@
       "location": "Använd funktionsvärdet för att bestämma C",
       "anchor": "villkor",
       "url": "ma4/kapitel-3/primitiva-funktioner/#villkor",
-      "body": "Skriv alla primitiva funktioner först och sätt sedan in startvillkoret. För f=3e^(2x)+2x och F(0)=4: F=3e^(2x)/2+x²+C; C=5/2. Kontrollera både derivatan och villkoret.",
+      "body": "Skriv alla primitiva funktioner först och sätt sedan in startvillkoret. För f=3e^(2x)+2x och F(0)=4: F=3e^(2x)/2+x²+C; C=5/2. Kontrollera både derivatan och villkoret. F(0)=3e^(2·0)/2+0²+C=4 ⇒ 3/2+C=4 ⇒ C=5/2. F(x)=3e^(2x)/2+x²+5/2. Kontroll F(0)=3/2+5/2=4 och F′=f.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20201,7 +20201,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/primitiva-funktioner/#bokarbete",
-      "body": "S. 144–147. Samtliga uppgifter och deluppgifter på två hela nivåer: 3104–3110, 3111–3113, 3114–3115.",
+      "body": "S. 144–147. Samtliga uppgifter och deluppgifter på två hela nivåer: 3104–3110, 3111–3113, 3114–3115. Läs vid behov 3101–3103. Gör samtliga deluppgifter på båda valda nivåer. Kontrollera F′=f samt eventuellt startvärde; ge inte facit till självständigt försök.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20218,7 +20218,7 @@
       "location": "Rotationsvolymer",
       "anchor": "start",
       "url": "ma4/kapitel-3/rotationsvolymer/#start",
-      "body": "Skivmetoden: V=∫_a^b A(x)dx; A=πr². Tvärsnitt vinkelrätt mot rotationsaxeln; radie mäts från axeln till profilen.",
+      "body": "Skivmetoden: V=∫_a^b A(x)dx; A=πr². Tvärsnitt vinkelrätt mot rotationsaxeln; radie mäts från axeln till profilen. V=∫ₐᵇA(x)dx. Det är skivans area πr², inte radien, som integreras. Radie vinkelrätt mot axeln, tjocklek längs axeln.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20243,7 +20243,7 @@
       "location": "Flytta skivan längs rotationsaxeln",
       "anchor": "skiva",
       "url": "ma4/kapitel-3/rotationsvolymer/#skiva",
-      "body": "En tunn skiva har approximativ volym A(x₀)Δx. För f=3−x kring x-axeln är A=π(3−x)². När radien halveras blir arean en fjärdedel.",
+      "body": "En tunn skiva har approximativ volym A(x₀)Δx. För f=3−x kring x-axeln är A=π(3−x)². När radien halveras blir arean en fjärdedel. Källans profil f=3−x, A(x)=π(3−x)². Vid x₀=1 är r=2, A=4π. Vid x₀=2 är r=1, A=π. Förutsäg innan skivan flyttas; halverad radie ger en fjärdedel av arean. Volymelement≈A(x₀)Δx.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20271,7 +20271,7 @@
       "location": "Beräkna konens volym med skivmetoden",
       "anchor": "kon",
       "url": "ma4/kapitel-3/rotationsvolymer/#kon",
-      "body": "För f=3−x kring x-axeln på [0,3]: V=π∫_0^3(3−x)²dx=π[9x−3x²+x³/3]_0^3=9π.",
+      "body": "För f=3−x kring x-axeln på [0,3]: V=π∫_0^3(3−x)²dx=π[9x−3x²+x³/3]_0^3=9π. V=π∫₀³(3−x)²dx=π∫₀³(9−6x+x²)dx=π[9x−3x²+x³/3]₀³=π((27−27+9)−0)=9π. Kontroll med konformeln π·3²·3/3=9π.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20301,7 +20301,7 @@
       "location": "Rotera ett parabelområde kring x-axeln",
       "anchor": "kring-x",
       "url": "ma4/kapitel-3/rotationsvolymer/#kring-x",
-      "body": "För y=3−x²/3 i första kvadranten kring x-axeln: gränser 0,3 och radie y. Kvadrera till 9−2x²+x⁴/9; V=π[9x−2x³/3+x⁵/45]_0^3=72π/5.",
+      "body": "För y=3−x²/3 i första kvadranten kring x-axeln: gränser 0,3 och radie y. Kvadrera till 9−2x²+x⁴/9; V=π[9x−2x³/3+x⁵/45]_0^3=72π/5. Positiv skärning: 3−x²/3=0 ⇒ x²=9 ⇒ x=3 i första kvadranten. V=π∫₀³(3−x²/3)²dx=π∫₀³(9−2x²+x⁴/9)dx=π[9x−2x³/3+x⁵/45]₀³=π((27−18+27/5)−0)=72π/5.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20334,7 +20334,7 @@
       "location": "Rotera samma område kring y-axeln",
       "anchor": "kring-y",
       "url": "ma4/kapitel-3/rotationsvolymer/#kring-y",
-      "body": "För samma område kring y-axeln: x²=9−3y, x=√(9−3y). Radie x; integrera med dy från 0 till 3: V=π[9y−3y²/2]_0^3=27π/2.",
+      "body": "För samma område kring y-axeln: x²=9−3y, x=√(9−3y). Radie x; integrera med dy från 0 till 3: V=π[9y−3y²/2]_0^3=27π/2. y=3−x²/3 ⇒ x²=9−3y ⇒ x=√(9−3y) (icke-negativ radie). V=π∫₀³(√(9−3y))²dy=π∫₀³(9−3y)dy=π[9y−3y²/2]₀³=π(27−27/2)=27π/2. Skivan är vågrät; använd y-gränser.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20364,7 +20364,7 @@
       "location": "Ta bort hålet ur tvärsnittsarean",
       "anchor": "ring",
       "url": "ma4/kapitel-3/rotationsvolymer/#ring",
-      "body": "Vid ringformigt tvärsnitt: A=π(R²−r²). Med ytterradie 3, innerradie 1 och längd 2 blir A=8π, V=16π.",
+      "body": "Vid ringformigt tvärsnitt: A=π(R²−r²). Med ytterradie 3, innerradie 1 och längd 2 blir A=8π, V=16π. A=π(R²−r²)=π(3²−1²)=8π. V=∫₀²8π dx=[8πx]₀²=16π. Hålet räknas bort, inte skillnaden mellan radierna före kvadrering.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20392,7 +20392,7 @@
       "location": "Välj radie och tjocklek före beräkningen",
       "anchor": "jamfor",
       "url": "ma4/kapitel-3/rotationsvolymer/#jamfor",
-      "body": "Kring x-axeln används radien y och tjocklek Δx; kring y-axeln används radien x och tjocklek Δy. Lös ut radien som funktion av integrationsvariabeln.",
+      "body": "Kring x-axeln används radien y och tjocklek Δx; kring y-axeln används radien x och tjocklek Δy. Lös ut radien som funktion av integrationsvariabeln. Kring x-axeln: A(x)=πy² och Δx. Kring y-axeln: A(y)=πx² och Δy. Källans exempel på gränsval vid y=1 till y=4: integrera från 1 till 4 i y-led. Välj axel, radie och gränser före räkning.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20417,7 +20417,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/rotationsvolymer/#bokarbete",
-      "body": "S. 176–181. Samtliga uppgifter och deluppgifter på två hela nivåer: 3231–3236, 3237–3242, 3243–3248.",
+      "body": "S. 176–181. Samtliga uppgifter och deluppgifter på två hela nivåer: 3231–3236, 3237–3242, 3243–3248. Läs 3230 vid behov. Motivera axel, radie, tvärsnittsarea och gränser, visa hakparentesen och volymenheten. Inget självständigt facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -20434,7 +20434,7 @@
       "location": "Sannolikhetsfördelning",
       "anchor": "start",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#start",
-      "body": "För kontinuerlig slumpvariabel har tätheten f≥0 och total integral 1. P(a≤X≤b)=∫_a^b f(x)dx. Sannolikhet för en enskild punkt är noll. Diskret variabel har enskilda utfall.",
+      "body": "För kontinuerlig slumpvariabel har tätheten f≥0 och total integral 1. P(a≤X≤b)=∫_a^b f(x)dx. Sannolikhet för en enskild punkt är noll. Diskret variabel har enskilda utfall. Sannolikhet är area under täthetskurvan, inte höjden vid ett visst x. Diskret variabel har enskilda utfall, kontinuerlig variabel intervall. f≥0 och hela arean 1.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20460,7 +20460,7 @@
       "location": "Kontrollera att den totala arean är 1",
       "anchor": "tathet",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#tathet",
-      "body": "För f=(4−x)/8 på [0,4], noll annars, är hela triangelns area 1. ∫_1^3 f dx=[x/2−x²/16]_1^3=1/2.",
+      "body": "För f=(4−x)/8 på [0,4], noll annars, är hela triangelns area 1. ∫_1^3 f dx=[x/2−x²/16]_1^3=1/2. Hela triangeln har bas 4, höjd 1/2 ⇒ area 4·(1/2)/2=1. ∫₁³(4−x)/8 dx=[x/2−x²/16]₁³=(3/2−9/16)−(1/2−1/16)=1/2=50 %.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20485,7 +20485,7 @@
       "location": "Använd normalfördelningens täthetsfunktion",
       "anchor": "normal",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#normal",
-      "body": "Normalfördelningens täthet f(x)=e^(−((x−μ)/σ)²/2)/(σ√(2π)), σ>0. μ medelvärde, σ standardavvikelse. Symmetri kring μ och större σ ger bredare kurva. För μ=50, σ=5 är sannolikheten 50–55 cirka 0,3413.",
+      "body": "Normalfördelningens täthet f(x)=e^(−((x−μ)/σ)²/2)/(σ√(2π)), σ>0. μ medelvärde, σ standardavvikelse. Symmetri kring μ och större σ ger bredare kurva. För μ=50, σ=5 är sannolikheten 50–55 cirka 0,3413. Källans μ=50 g, σ=5 g. Förutsäg före ändring av övre gränsen b från 55 till 60 och 65 g. Lika breda intervall allt längre åt höger tillför mindre area eftersom tätheten blir lägre.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20510,7 +20510,7 @@
       "location": "Använd symmetrin kring medelvärdet",
       "anchor": "symmetri",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#symmetri",
-      "body": "Symmetri kring μ ger lika sannolikhet på båda sidor om medelvärdet. För μ=50, σ=5 är P(45≤X≤55)≈0,6827. Använd numerisk integral i grafverktyg.",
+      "body": "Symmetri kring μ ger lika sannolikhet på båda sidor om medelvärdet. För μ=50, σ=5 är P(45≤X≤55)≈0,6827. Använd numerisk integral i grafverktyg. En standardavvikelse åt varje håll från 50 g ger intervallet [45,55]. Dubbla arean på ena sidan; numeriskt 0,6827. GeoGebra Integral(f,45,55) eller Desmos int med täthetsfunktionen.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20537,7 +20537,7 @@
       "location": "Sätt in gränserna för ett osymmetriskt intervall",
       "anchor": "intervall",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#intervall",
-      "body": "För osymmetriskt intervall anges faktiska gränser. Vid μ=40, σ=5 är P(37≤X≤47)=∫_37^47 f(x)dx≈0,6450.",
+      "body": "För osymmetriskt intervall anges faktiska gränser. Vid μ=40, σ=5 är P(37≤X≤47)=∫_37^47 f(x)dx≈0,6450. Ange μ=40 g och σ=5 g i tätheten; intervallet är 37–47 g, inte symmetriskt kring 40. ∫₃₇⁴⁷ f(x)dx≈0,6450≈64,5 %. Normalfördelningens täthet integreras numeriskt i källan.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20562,7 +20562,7 @@
       "location": "Beräkna en svans med komplement",
       "anchor": "svans",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#svans",
-      "body": "F(x)=P(X≤x)=∫_(−∞)^x f(t)dt. Höger svans P(X>x)=1−F(x). För μ=50, σ=5 fås P(X>60)=0,5−0,47725=0,02275.",
+      "body": "F(x)=P(X≤x)=∫_(−∞)^x f(t)dt. Höger svans P(X>x)=1−F(x). För μ=50, σ=5 fås P(X>60)=0,5−0,47725=0,02275. P(X>60)=∫₆₀^∞ f(x)dx=1/2−∫₅₀⁶⁰ f(x)dx=0,5−0,47725=0,02275≈2,3 %. Högersvansen fortsätter utanför grafutsnittet; förväxla inte den givna delarean med hela F(60).",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20590,7 +20590,7 @@
       "location": "Använd en exponentiell täthet",
       "anchor": "exponentiell",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#exponentiell",
-      "body": "För f(x)=(1/5)e^(−x/5) på x≥0: primitiv −e^(−x/5). P(5≤X≤10)=e^(−1)−e^(−2)≈0,2325. P(X>10)=e^(−2)≈0,1353 genom komplement.",
+      "body": "För f(x)=(1/5)e^(−x/5) på x≥0: primitiv −e^(−x/5). P(5≤X≤10)=e^(−1)−e^(−2)≈0,2325. P(X>10)=e^(−2)≈0,1353 genom komplement. ∫₅¹⁰(1/5)e^(−x/5)dx=[−e^(−x/5)]₅¹⁰=(−e^(−2))−(−e^(−1))=e^(−1)−e^(−2)≈0,2325. P(X>10)=1−∫₀¹⁰ f(x)dx=1−(1−e^(−2))=e^(−2)≈0,1353. Cirka 23,3 % respektive 13,5 %.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
@@ -20617,7 +20617,7 @@
       "location": "Arbeta i boken",
       "anchor": "bokarbete",
       "url": "ma4/kapitel-3/sannolikhetsfordelning/#bokarbete",
-      "body": "S. 168–173. Samtliga uppgifter och deluppgifter på två hela nivåer: 3220–3224, 3225–3228, 3229.",
+      "body": "S. 168–173. Samtliga uppgifter och deluppgifter på två hela nivåer: 3220–3224, 3225–3228, 3229. Läs 3218–3219 vid behov. Kontrollera gränser, symmetri/komplement och att svaret ligger mellan 0 och 1. Vid konstant täthet bestäms höjden av total area 1, utan att ge elevens självständiga facit.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
