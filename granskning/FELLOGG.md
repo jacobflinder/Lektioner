@@ -158,6 +158,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: komplettera befintliga kort och dokumentera bild 5–6 som stöd/figur till kort 7; bevara frivillig status och huvudmetoderna pq och ansats. Ingen ny standardmetod. Originalfilm och faktisk rendering återstår.
 - Rättelse: tre befintliga kort och källkartan kompletterade i `dfc05f2b765e8c85d87204ec2fca1ef51f3d154d`; regressionstest i `f17c5dc94df4e86db0113ecea41d65b4a0026127`. Källans räknesteg och nollproduktbevis kontrollerade; CI, original- och visuell granskning samt lärarattest återstår.
 
+### JAFLA-MA4-004-006 – Faktorsatsen: två genomgångsfall saknas
+- Upptäckt: 2026-12-13; källa: webblektion samt 261119 4.4 Polynomekvationer Faktorsatsen.pdf, sida 3.
+- Status: Öppen (verifierat). Prioritet: P1.
+- Källfil: `ma4/kapitel-4/faktorsatsen/index.html` (blob `c76cd1678cffe7fc745514ecc92baaaecab7ce19`), bild 3.
+- Belägg: kort 3 återger fjärdegradsexemplet men saknar två genomgångsfall som visar skillnaden mellan nollrest och rest skild från noll, även belagda i PDF sida 3. Därmed uteblir en central jämförelse. PDF sida 4 och webbild 5 stöder även skalfaktormetoden, som redan finns i kort 5.
+- Föreslagen åtgärd: återför båda genomgångskedjorna i befintligt kort 3, behåll första filmanknutna exemplet och källans ordning. Ta inte med elevens självständiga tredje försök eller slutkontroll. Dokumentera teckenvalet generellt.
+- Rättelse och verifiering: återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
