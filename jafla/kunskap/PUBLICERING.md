@@ -1,4 +1,7 @@
 # Jafla: sampublicering av undervisning och kunskapsbibliotek
+
+## Tillägg 2026-12-14 – statisk Jafla 1.0
+Läs [konstruktörsstandarden, särskilt §7–8](../pedagogik/JAFLA-1.0.md). Lektion och Jafla ska hållas synkroniserade i samma PR: ändrad undervisning, bildordning, figurer, notation, mål, bokarbete eller förkunskaper ska ge motsvarande uppdaterad statisk hjälp, uppgiftsgenerator, bildkarta, sammanfattning och kunskapskort. Dokumentera verklig omgranskning även om teknisk ändring lämnar hjälpens innehåll oförändrat. En uppdaterad digest är inte ett godkännande. Befintlig publiceringskontroll kompletteras med faktisk jämförelse och browser-QA av hjälpvalen. Ingen elev-LLM i 1.0; nedanstående AI-godkännandegrind bibehålls för separat framtida generativt spår.
 Lärarbeslut 2026-12-13 · gäller alla fem kurser.
 
 ## Två spår, samma format

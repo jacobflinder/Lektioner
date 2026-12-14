@@ -1,5 +1,7 @@
 # Ma5 27 – obligatoriska lektionskrav
 
+**Jafla 1.0 (2026-12-14):** Läs [gemensamma konstruktörsstandarden](../jafla/pedagogik/JAFLA-1.0.md). Ändrad lektion och berörd statisk Jafla-hjälp sampubliceras i samma PR; bevara kursens metod, förkunskapsordning och sekretess. Ingen bred aktivering utan lektionsgranskning.
+
 Gäller samtliga filer under ma5/ samt arbetet med kursens lektionsplanering, skapande, ändringar och QA.
 
 **Innan arbete påbörjas: läs hela [kravspecifikationen 1.0](../granskning/ma5-27-kravspecifikation.md), [repots AGENTS.md](../AGENTS.md) och relevanta delar av [figur- och interaktionskraven](../granskning/figurer-interaktioner-instruktion.md).** Kravspecifikationen är normerande, inte en rekommendation. Följ lärarens senare uttryckliga beslut om något behöver preciseras.

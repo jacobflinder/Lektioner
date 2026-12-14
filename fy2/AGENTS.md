@@ -1,5 +1,7 @@
 # Fy2 – bindande kurskrav
 
+**Jafla 1.0 (2026-12-14):** Läs [gemensamma konstruktörsstandarden](../jafla/pedagogik/JAFLA-1.0.md). Ändrad lektion och berörd statisk Jafla-hjälp sampubliceras i samma PR; bevara kursens metod, förkunskapsordning och sekretess. Ingen bred aktivering utan lektionsgranskning.
+
 Gäller samtliga befintliga och nya webblektioner i Fysik 2 / Fysik nivå 2, inklusive kursplanering, repetition, Andra chansen och kvalitetsgranskning. Lärarbeslut 2026-12-03. Läs och följ även [repositoryts AGENTS.md](../AGENTS.md) och kursens didaktiska källdokument. Senare uttryckliga lärarbeslut gäller före generiska mallar.
 
 ## Gemensam lektionsstandard i Fy2

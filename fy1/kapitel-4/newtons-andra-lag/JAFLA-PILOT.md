@@ -1,4 +1,6 @@
 # Jafla 1.0 – avgränsad lärarpilot Newtons andra lag
+
+**Aktuell standard:** [Jafla 1.0 – gemensam konstruktörsstandard](../../../jafla/pedagogik/JAFLA-1.0.md) (särskilt sampublicering §7). Nedanstående är historik; den senaste layouten under lektionen ersätter den äldre sidopanelen. Jacob bedömde elevversionen som ganska bra för 1.0 den 14 december. Originalgranskning och alla framtida lektioners innehåll är inte därmed slutattesterade.
 Oförändrad lektionskälla ea5ee47871142cd74cf82bffdff52b95b1d4ed80; index ändras endast med två tillgångslänkar. Befintlig elevnavigering, lärobok, mål, PhET och figurer kvar. V7 med exakt filhash (FNV-1a UTF16 4231892058) återanvänd; tre originalposer från PR #538; förbättrad isolering och slidekoppling. Ingen språkmodell eller anrop till Mac, ingen lagring, inga konton. Iframe sandbox allow-scripts utan same-origin, fast lokal källa, CSP connect-src none. Endast numeriskt slideindex över postMessage; validering av avsändare och tillåtna index. Ingen fritext eller foto. Inga uppgiftsnummer används som facit. Vid slutavstämning enbart generell sammanfattning och förkunskapsstöd efter eget försök.
 ## Källkarta
 1 Start: vilofriktion och balanserad kraft.
