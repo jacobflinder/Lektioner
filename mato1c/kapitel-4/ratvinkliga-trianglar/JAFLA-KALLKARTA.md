@@ -24,3 +24,6 @@ Utkast: 10 bildkopplingar, 108 konstruerade övningsposter i tre stödnivåer. A
 - Samma figur delas av korta steg; tidigare lösning ligger kvar. Sammansatt figur har uttryckliga AC/AD/AB-värden.
 - Källfingeravtryck per bild, dessutom titlar. Måste verifieras i båda motorerna.
 - De fem befintliga kunskapskorten har lästs mot samtliga relevanta originalbilder i exakt publicerad HTML: kvotdefinition/likformighet, sin-ekvation med nämnaralgebra, arcus, två arctan och differens, boknivåer. Källfilen skiljer sig från föregående blob endast genom två Jafla-länktaggar, verifierat byte för byte. Kortens innehåll kvar, blob uppdaterad till faktisk HTML. Ingen lärarattest. Sampubliceringspost väntar på avslutande variant- och bildgranskning.
+
+## Ny rättning
+Källspärr jämför exakt ursprunglig statisk HTML med Git-blob 443f29c650a6c7303571038af454e20ef7e4c02c, endast två dokumenterade tilläggstaggar undantas. Samma-origin för statisk fil, inga elevuppgifter, ingen AI-server. Sandbox har fortsatt nätförbud. Kartans blob synkroniserad med de fem redan omgranskade korten (innehåll oförändrat). Figuren flyttas in i lösningsparet vid första steget i stället för att dupliceras; tidigare led ligger kvar. Nya tester krävs.

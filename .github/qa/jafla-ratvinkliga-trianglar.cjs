@@ -18,6 +18,8 @@ for(const [i,t] of data.entries()){
  await page.route('**/*',r=>{if(!r.request().url().startsWith('http://127.0.0.1:8123/')&&!r.request().url().startsWith('data:')){external.push(r.request().url());return r.abort()}return r.continue()});
  await page.goto('http://127.0.0.1:8123'+lesson);
  await page.locator('#jafla-launch').waitFor();
+ // The old fixed navigation must remain clickable while the helper is active.
+ assert.ok(await page.locator('nav.controls').isVisible());
  assert.equal(await page.locator('main .slide').count(),10);
  const stageWidth=await page.locator('main').evaluate(el=>el.getBoundingClientRect().width);
  assert.equal(await page.locator('#jafla-inline').evaluate(el=>el.previousElementSibling.matches('nav.controls')),true);
@@ -54,6 +56,7 @@ for(const [i,t] of data.entries()){
      }
      assert.ok(n>=2);
      assert.equal(await f.locator('.solution-pair').count(),1);
+     assert.equal(await f.locator('#figure').evaluate(el=>el.childElementCount),0,'move, do not duplicate the original diagram');
    }
    await page.locator('#jafla-drawer').screenshot({path:'jafla-ratvinkliga-trianglar-qa/slide-'+(i+1)+'-'+width+'.png'});
  }
