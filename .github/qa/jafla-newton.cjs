@@ -61,6 +61,14 @@ const child=page.frames().find(x=>x.url().endsWith('jafla-panel.html'));
 assert.ok(child);assert.equal(await child.evaluate(()=>{try{void parent.document;return false}catch{return true}}),true);
 assert.equal(await child.evaluate(()=>{try{void localStorage.length;return false}catch{return true}}),true);
 assert.equal(await child.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'")),true);
+// A forged message from either page itself must not change the active view or close the drawer.
+await page.evaluate(()=>window.postMessage({type:'jafla:close'},location.origin));
+await child.evaluate(()=>window.postMessage({type:'jafla:context',index:9},'*'));
+await child.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+assert.equal(await page.locator('#jafla-drawer').isVisible(),true);
+assert.ok((await f.locator('#jafla-context').textContent()).includes('Bild 4 av 10'));
+assert.equal(await child.evaluate(async()=>{try{await fetch('http://127.0.0.1:8123/jafla-prohibited-test');return false}catch{return true}}),true);
+assert.ok(!requests.some(u=>u.includes('jafla-prohibited-test')));
 await close();
 assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
 assert.equal(requests.filter(u=>u.includes('jafla-panel.html')).length,1);
