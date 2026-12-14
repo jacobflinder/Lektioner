@@ -12,3 +12,5 @@ Oförändrad lektionskälla ea5ee47871142cd74cf82bffdff52b95b1d4ed80; index änd
 9 Bokarbete: s.100–104, 412–425 s.103–104, 413 markerad om klar; hellektionssammanfattning.
 10 Individuell avstämning: inga kontrollfrågesvar i Jafla; endast repetitionsstöd.
 Nya syntetiska tal och utmaningar använder samma metoder. Originalfilm och PDF inte åtkomliga i denna chatt; de är ännu inte slutgranskade. Ingen slutattest. Ingen allkursutrullning: först lärarens godkännande av pilot, därefter endast undervisning från jullov och framåt enligt planeringar. Inga ändringar på Mac, övriga kurser, gemensamma lektionsskript, serverpilot #554 eller parallella kunskapsgrenar.
+
+Visuell omgranskning efter första sex godkända browserjobb: Fokus överlappade panelen och figuren försvann ur blickfältet vid nästa lösningssteg på mobil. Åtgärdat: Fokus på lektionssidan (dolt i mobilens öppna hjälppanel), figuren flyttas till aktuellt lösningssteg utan att tidigare matematik försvinner, lösningsknapp kvar nära arbetsytan. Ny browser-QA krävs.

@@ -24,6 +24,13 @@ for(let i=0;i<10;i++){
  await f.locator('#help-menu').waitFor();
  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
  assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
+ if(await page.locator('#pf-ui').count()){
+   if(width<1180)assert.equal(await page.locator('#pf-ui').isVisible(),false);
+   else if(await page.locator('#pf-ui').isVisible()){
+     const pf=await page.locator('#pf-ui').boundingBox(),draw=await page.locator('#jafla-drawer').boundingBox();
+     assert.ok(pf.x+pf.width<=draw.x+2,'Focus control must not cover Jafla');
+   }
+ }
  await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
  await f.locator('.summary-point').first().waitFor();
  assert.equal(await f.locator('.summary-assignment').count(),i===8?1:0);
@@ -46,6 +53,8 @@ for(let i=0;i<10;i++){
   assert.ok(steps>=2);
   assert.ok(await f.locator('#math math').count()>0);
   assert.equal(await f.locator('#math .solution-step').count(),steps);
+  assert.equal(await f.locator('#math .solution-step:last-child #figures svg').first().isVisible(),true);
+  assert.equal(await f.locator('#math .solution-step #figures').count(),1);
  }
  if(i===3){await f.locator('#figures svg [data-term]').first().hover();await f.locator('#local-term-tooltip').waitFor();await page.screenshot({path:'jafla-newton-qa/tooltip-'+width+'.png'});}
  await page.screenshot({path:'jafla-newton-qa/slide-'+(i+1)+'-'+width+'.png'});

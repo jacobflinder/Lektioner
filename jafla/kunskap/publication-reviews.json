@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "58710494e3166382a3d845847b815d84dfdebad0980aa9c3d02ce7ec55ea205d",
+      "sourceDigest": "0d4f6a9e247668d2e254031595e133d68a5f6750ff6f32ec95058503086684a7",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -11,7 +11,7 @@
         "fy1-force-system-cart",
         "newton2"
       ],
-      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning.",
+      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan.",
       "coverage": "Samtliga tio bilder mappade i JAFLA-PILOT.md: start och PhET, kraftlag, demon, krafter längs linje och vinkelrätt, systemval, bokarbete, slutavstämning utan facit. Befintliga fem kort bibehålls, nytt statiskt stöd använder samma metoder med nya exempel."
     }
   },
