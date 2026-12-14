@@ -29,3 +29,6 @@ Kvar före publicering: kontrollera varje variant och feedback, tydliggör skill
 - Källfingeravtryck 14cb3b42 hämtat från första Chromium-testet; hjälp döljs när lektionsdata skiljer sig. Kontroll i båda motorerna krävs.
 - Felaktig arbetsflödessökväg korrigerad. Gammal källjämförelse tillåter exakt två nya Jafla-taggar men jämför hela återstående originalet och kör tidigare interaktionskontroller.
 - Publiceringsgrinden saknar fortfarande granskad sampubliceringspost. Ingen attest läggs till förrän ämnes-, variant- och bildgranskning är klar.
+
+## Visuell kontroll och ämnesrättning
+Renderade bilder från 49315244591 (Chromium 390 och 1280) inspekterade. Identifierat upprepade figurer i lösningen och överdriven decimalprecision i distraktorer. En och samma figur flyttas till det kumulativa lösningsparet, utan duplicering; upprepade stegsiffror tas bort; distraktorer avrundas. Utmaningar för nuklid, alfa, beta, emission, massdefekt, SI, beta-plus, bindningsenergi och sönderfallskedja omarbetade till omvända frågor, felanalys eller jämförelse. Alla 156 poster och deras svar/avslutande steg har inventerats; nya uppgifter behöver ny kontroll. Stabilitet, gamma och reaktionsbalans behöver ytterligare nivådifferentiering. Sampubliceringsattest och full visuell omkontroll återstår.

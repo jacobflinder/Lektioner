@@ -34,7 +34,7 @@ for(const [i,t] of data.entries()){
    await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
    assert.ok((await f.locator('#explain').textContent()).trim().length>20,'summary '+(i+1));
    await f.getByRole('button',{name:'Vad behöver jag kunna?',exact:true}).click();
-   if(i===13){assert.equal(await f.locator('#nav button').count(),0);continue}
+   if(i===13){assert.equal(await f.locator('#nav button').count(),0);await page.locator('#jafla-drawer').screenshot({path:'jafla-karnreaktioner-qa/slide-14-'+width+'.png'});continue}
    await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
    await f.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
    await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
@@ -55,9 +55,10 @@ for(const [i,t] of data.entries()){
        assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,before.length+1);if(++n>10)throw Error('step limit');
      }
      assert.ok(n>=2);
-     assert.equal(await f.locator('.solution-pair').count(),Math.ceil(n/2));
+     assert.equal(await f.locator('.solution-pair').count(),1);
+     assert.equal(await f.locator('#figure').evaluate(el=>el.childElementCount),0,'do not duplicate the original diagram');
    }
-   await page.screenshot({path:'jafla-karnreaktioner-qa/slide-'+(i+1)+'-'+width+'.png'});
+   await page.locator('#jafla-drawer').screenshot({path:'jafla-karnreaktioner-qa/slide-'+(i+1)+'-'+width+'.png'});
  }
  const child=page.frames().find(x=>x.url().endsWith('jafla-panel.html'));
  assert.ok(child);assert.equal(await child.evaluate(()=>{try{void parent.document;return false}catch{return true}}),true);
