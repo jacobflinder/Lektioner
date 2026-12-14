@@ -22,3 +22,10 @@ Underlag: publicerade karnreaktioner.js (6c1ed9f8d8ad3550a8fa08645f878ba8007faa8
 Bevarat: A/Z-bokföring i rätt ordning, full SI-metod, neutral atommassa, kedjan masstal först och laddning sist, bokreferenser, befintliga aktiviteter. Nya exempel är konstruerade eller andra nuklider än originalexemplen; inga kopior av bokuppgift 937 och inga kontrollfacit. Inga elevdata, fritext eller nätanrop. Sandboxad panel bygger på Newtons host och avatar. 
 
 Kvar före publicering: kontrollera varje variant och feedback, tydliggör skillnaden mellan enklare exempel och utmaning där uppgifterna fortfarande är lika, komplettera figurstadier och lokal begreppshjälp, bind källversionen till innehållet (inte bara titel), verifiera sampubliceringspost/kunskapskort, kör browser- och säkerhetstester samt granska bilder visuellt. Denna PR är medvetet ett utkast; befintlig publiceringsgrind får inte passeras med oattesterad granskningspost.
+
+## Rättning efter första testkörningen
+- Sammanfattningar på bild 3, 4, 8, 10 och 11 kompletterade med begriplig prosa utan ändrad matematik.
+- Ordinarie övning och självtest använder mellannivån; utmaning använder nivå 3. Nivåernas verkliga skillnad måste fortfarande granskas.
+- Källfingeravtryck 14cb3b42 hämtat från första Chromium-testet; hjälp döljs när lektionsdata skiljer sig. Kontroll i båda motorerna krävs.
+- Felaktig arbetsflödessökväg korrigerad. Gammal källjämförelse tillåter exakt två nya Jafla-taggar men jämför hela återstående originalet och kör tidigare interaktionskontroller.
+- Publiceringsgrinden saknar fortfarande granskad sampubliceringspost. Ingen attest läggs till förrän ämnes-, variant- och bildgranskning är klar.

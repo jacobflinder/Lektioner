@@ -22,7 +22,7 @@ for(const [i,t] of data.entries()){
  const stageWidth=await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width);
  assert.equal(await page.locator('#jafla-inline').evaluate(el=>el.previousElementSibling.classList.contains('end-controls')),true);
  const sig=await page.evaluate(()=>{let h=2166136261;for(const c of document.getElementById('lesson-data').textContent){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}return h.toString(16)});
- console.log('SOURCE_FNV',sig);
+ assert.equal(sig,'14cb3b42','reviewed lesson data fingerprint'); console.log('SOURCE_FNV',sig);
  const f=page.frameLocator('#jafla-drawer iframe');
  await page.locator('#jafla-launch').click();
  for(let i=0;i<14;i++){
@@ -32,7 +32,7 @@ for(const [i,t] of data.entries()){
    assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2);
    assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
    await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
-   assert.ok((await f.locator('#explain').textContent()).trim().length>20);
+   assert.ok((await f.locator('#explain').textContent()).trim().length>20,'summary '+(i+1));
    await f.getByRole('button',{name:'Vad behöver jag kunna?',exact:true}).click();
    if(i===13){assert.equal(await f.locator('#nav button').count(),0);continue}
    await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();

@@ -107,7 +107,11 @@
       "fy1/kapitel-9/karnreaktioner/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/karnreaktioner/karnreaktioner.css": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/karnreaktioner/lektionsstandard.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
-    }
+    },
+    "jaflaAdditions": [
+      "<link rel=\"stylesheet\" href=\"jafla.css\">",
+      "<script src=\"jafla.js\"></script>\n"
+    ]
   },
   {
     "model": "medicinska-metoder",

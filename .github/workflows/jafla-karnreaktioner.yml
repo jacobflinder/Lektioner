@@ -2,7 +2,7 @@ name: Jafla 1 kärnreaktioner draft QA
 on:
   pull_request:
     paths:
-      - 'fy1/kapitel-4/karnreaktioner/**'
+      - 'fy1/kapitel-9/karnreaktioner/**'
       - '.github/qa/jafla-karnreaktioner.cjs'
       - '.github/workflows/jafla-karnreaktioner.yml'
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
       - run: |
           mkdir -p jafla-karnreaktioner-qa
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla-karnreaktioner.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/fy1/kapitel-4/karnreaktioner/ >/dev/null && break; sleep 1; done
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/fy1/kapitel-9/karnreaktioner/ >/dev/null
       - run: node .github/qa/jafla-karnreaktioner.cjs
         env:
           ENGINE: ${{ matrix.engine }}
