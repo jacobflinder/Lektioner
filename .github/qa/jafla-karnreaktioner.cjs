@@ -67,6 +67,9 @@ for(const [i,t] of data.entries()){
      assert.ok(n>=2);
      assert.equal(await f.locator('.solution-pair').count(),1);
      assert.equal(await f.locator('#figure').evaluate(el=>el.childElementCount),0,'do not duplicate the original diagram');
+     for(const m of await f.locator('#steps math:has(mtable)').all()){
+       assert.ok(await m.evaluate(el=>{const box=el.getBoundingClientRect(),table=el.querySelector('mtable').getBoundingClientRect();return table.left>=box.left-2&&table.right<=box.right+2&&el.scrollWidth<=el.clientWidth+2}),'radbruten fysikekvation ryms på bild '+(i+1));
+     }
    }
    await page.locator('#jafla-drawer').screenshot({path:'jafla-karnreaktioner-qa/slide-'+(i+1)+'-'+width+'.png'});
  }

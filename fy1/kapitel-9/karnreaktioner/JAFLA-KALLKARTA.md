@@ -41,3 +41,8 @@ Renderade bilder från 49315244591 (Chromium 390 och 1280) inspekterade. Identif
 - Rättat förutsägbar svarsalternativordning och identiskt exempel/självtest. Svar blandas lokalt; uppgiftsval jämför prompt och figur för att undvika omedelbar repetition. Ingen elevdata lagras.
 - Bild 7–11: enklaste stödvägen börjar nu med ett delsteg (masstal, differensordning, u till kg, elektronbokföring, division per nukleon) i stället för att upprepa den ordinarie frågan. Mellannivå och utmaning bevaras. Ny regression för byte mellan exempel, uppgift och självtest samt respons på alla tre svarsknappar.
 - Ändringarna är sparade i 39d74b98d2950d26fbf7df22016e449cffdbcfd8 och testet i 9577eb4e9f4d9060fb0693d8c692bcfb861327a6. Ny browserkörning, slutlig visuell kontroll och sampubliceringspost krävs fortfarande. Ingen lärarattest.
+
+## Sampubliceringsgranskning och mobilrättning
+- Alla 14 renderade utmanings-/slutbilder granskade i WebKit 390 och Chromium 1280, run 49333311201. Bild 9 och 10 hade för långa uttryck i mobilvyn; full SI-insättning och beta-plus-massdefekt radbrutna i 19 förekomster, utan att ta bort enhet eller räkneled (1cad965c432895e1f24630afddf2bec3d1028b34). Lokal Chromium-fixture med exakt två aktuella MathML-uttryck visar tabellbredder 189 och 164 px inom 305 px. Ny browserkontroll för den faktiska panelen krävs.
+- Ordinarie index.html jämfört byte för byte med base efter borttagning av de två additiva länkarna. 156 poster, 20 oberoende numeriska kontroller godkända. KALLKONTROLL.md återläst; originalfilm/PDF inte nygranskade.
+- Källfingeravtryck och kortlista registrerade i publication-reviews.json. Godkänner inte AI-kort. Ingen elevlansering av språkmodell.
