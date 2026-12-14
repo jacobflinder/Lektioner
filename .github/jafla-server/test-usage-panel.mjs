@@ -42,10 +42,11 @@ try{
  const c=store.begin({course:"Ma4",image:false,syntheticOnly:true});c({accepted:true,latencyMs:2000,queueMs:0});
  store.close();store=openUsage(path,{clock:()=>now});
  check(store.report("month").total.received===3&&store.report("month").total.meanLatencyMs===1333,"persistence and weighted aggregation after restart");
+ check(store.report("month").timing.aiCount===0&&store.report("month").timing.meanAiMs===null&&store.report("month").timing.unclassified===3,"no fabricated historical timings");
  const db=new DatabaseSync(path);
  const rows=db.prepare("SELECT * FROM aggregate").all();
  check(rows.every(x=>["hour","course","topic"].includes(x.dimension))&&!JSON.stringify(rows).includes("PRIVATE"),"no private content or per-request rows");
- check(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(x=>x.name).join(",")==="aggregate,meta","no event-level table");
+ check(db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(x=>x.name).join(",")==="aggregate,meta,timing","no event-level table");
  db.close();
  const link=join(dir,"link.sqlite");symlinkSync(path,link);throws(()=>openUsage(link));chmodSync(path,0o644);throws(()=>openUsage(path));chmodSync(path,0o600);
  throws(()=>store.report("arbitrary"));

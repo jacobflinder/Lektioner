@@ -11,7 +11,7 @@ const revision=process.argv[2],directory=realpathSync(mkdtempSync(join(tmpdir(),
 const script=fileURLToPath(new URL("./teacher-service.mjs",import.meta.url));
 const password="synthetic-cli-test-password-long",key="synthetic-cli-api-key";
 const origin="http://127.0.0.1:8787",headers={Authorization:"Basic "+Buffer.from("jacob:"+password).toString("base64")};
-const env={...process.env,JAFLA_LOCAL_MODEL:"synthetic-cli-model",JAFLA_LOCAL_API_KEY:key,JAFLA_PANEL_PASSWORD:password,JAFLA_OMLX_REASONING:"off",JAFLA_BENCHMARK_MAX_TOKENS:"2048",JAFLA_EXPERIMENTAL_SYNTHETIC_IMAGES:"0"};
+const env={...process.env,JAFLA_LOCAL_MODEL:"synthetic-cli-model",JAFLA_LOCAL_API_KEY:key,JAFLA_PANEL_PASSWORD:password,JAFLA_OMLX_REASONING:"off",JAFLA_BENCHMARK_MAX_TOKENS:"2048",JAFLA_EXPERIMENTAL_SYNTHETIC_IMAGES:"1"};
 let children=new Set(),calls=0,hold=false,arrived;
 const engine=http.createServer(async(req,res)=>{
  let raw="";for await(const c of req)raw+=c;
@@ -50,7 +50,8 @@ try{
  let p=await start();
  check(existsSync(marker),"actual server creates run marker");
  let res=await fetch(origin+"/api/status",{headers});const status=await res.json();
- check(res.status===200&&status.syntheticOnly&&status.imagesEnabled===false&&status.revision===revision,"actual CLI defaults to safe text-only pilot");
+ check(res.status===200&&status.syntheticOnly&&status.imagesEnabled===false&&status.revision===revision,"actual CLI stays text-only even with former env flag");
+ const textPage=await (await fetch(origin+"/pilot",{headers})).text();check(!textPage.includes('type="file"')&&textPage.includes("Textbaserad 1.0"),"photo controls absent from actual CLI UI");
  result=await bounded(launch(["serve-synthetic",revision,directory]).exited);
  check(result.code===1&&existsSync(marker),"duplicate process refuses without deleting active marker");
  res=await fetch(origin+"/api/status",{headers});check(res.status===200,"original process survives duplicate attempt");

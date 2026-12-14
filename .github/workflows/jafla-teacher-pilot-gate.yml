@@ -50,6 +50,10 @@ jobs:
         run: node .github/jafla-server/test-teacher-service.mjs "$(git rev-parse HEAD)"
       - name: Test actual pilot CLI startup and interruption
         run: node .github/jafla-server/test-teacher-cli.mjs "$(git rev-parse HEAD)"
+      - name: Test grade-neutral tutoring boundary
+        run: node .github/jafla-server/test-grade-neutral.mjs
+      - name: Test measured local drift telemetry
+        run: node .github/jafla-server/test-drift-probe.mjs
       - name: Test bounded local queue and pause/resume
         run: node .github/jafla-server/test-local-queue.mjs
   local-image-browser:

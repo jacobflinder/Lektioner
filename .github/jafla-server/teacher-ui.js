@@ -38,7 +38,7 @@ function show(v){
 async function refresh(){
  const s=await api("/api/status");
  $("status").textContent="Modell: "+s.model+" (konfigurerad)\nResonemang: "+s.reasoning+" · Kontext: "+s.context+" · Reserverat svar: "+s.maxTokens+"\nLärargodkända kurskort: "+s.approvedCards+"\nKö: "+s.queue.queued+" · Aktiva jobb: "+s.queue.active+" · Driftläge: "+(s.queue.blocked?"spärrat":s.queue.mode)+"\nSyntetiska testanrop: "+s.session.attempts+" / "+s.session.maxBatch+(s.telemetryFault?" · Statistikfel":"");
- $("imageArea").hidden=!s.imagesEnabled;
+ if($("imageArea"))$("imageArea").hidden=!s.imagesEnabled;
 }
 function fill(){
  $("lesson").replaceChildren(...lessons.filter(l=>l.course===$("course").value).map(l=>{const o=document.createElement("option");o.value=l.url;o.textContent=l.title;return o}));
@@ -48,15 +48,15 @@ function clearReview(){review=null;$("review").hidden=true;$("lines").replaceChi
 function task(fn){return async()=>{
  if(busy)return;busy=true;
  const buttons=["ask","fixture","read","confirm","discard","refresh"];
- buttons.forEach(id=>$(id).disabled=true);
+ buttons.forEach(id=>{if($(id))$(id).disabled=true});
  $("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
- try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>$(id).disabled=false)}
+ try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false})}
 }}
 $("course").onchange=fill;
 $("refresh").onclick=async()=>{try{await refresh()}catch{show("Driftstatus inte tillgänglig.")}};
 $("ask").onclick=task(async()=>show(await api("/api/answer",context())));
 $("fixture").onclick=task(async()=>show(await api("/api/fixture",{})));
-$("read").onclick=task(async()=>{
+if($("read"))$("read").onclick=task(async()=>{
  const f=$("file").files[0];if(!f||f.size>4*1024*1024){show("Välj en syntetisk PNG/JPEG under 4 MiB.");return}
  const bytes=new Uint8Array(await f.arrayBuffer());let binary="";
  for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
@@ -65,12 +65,12 @@ $("read").onclick=task(async()=>{
  for(const l of r.lines){const label=document.createElement("label"),a=document.createElement("textarea");a.rows=2;a.maxLength=500;a.value=l.text;label.textContent=l.uncertain?"Osäker rad – kontrollera":"Kontrollera rad";label.append(a);$("lines").append(label)}
  $("confirmCheck").checked=false;$("review").hidden=false;
 });
-$("confirm").onclick=task(async()=>{
+if($("confirm"))$("confirm").onclick=task(async()=>{
  if(!review||!$("confirmCheck").checked){show("Bekräfta först alla rader.");return}
  const correctedLines=[...$("lines").querySelectorAll("textarea")].map(a=>({text:a.value,uncertain:a.value.includes("[?]")}));
  const r=await api("/api/image/confirm",{reviewId:review.id,revision:review.version,correctedLines,confirmed:true});show(r);
  if(!r.ok)return;
  const answer=await api("/api/image/correct",{reviewId:review.id,revision:r.version});show(answer);clearReview();
 });
-$("discard").onclick=task(async()=>{const r=await api("/api/image/discard",{});show(r);if(r.ok)clearReview()});
+if($("discard"))$("discard").onclick=task(async()=>{const r=await api("/api/image/discard",{});show(r);if(r.ok)clearReview()});
 (async()=>{try{lessons=await api("/api/lessons");fill();await refresh()}catch{show("Lokal pilot ej tillgänglig.")}})();

@@ -34,13 +34,18 @@ export function provisionUsage(path){
 export function openUsage(path,{clock=()=>Date.now()}={}){
  const db=connect(path);
  try{const m=db.prepare("SELECT version,mode FROM meta").get();if(m?.version!==1||m.mode!=="synthetic")throw Error("Not a synthetic usage database")}catch(e){db.close();throw e}
+ // Backwards-compatible aggregate-only extension. Historical rows have no
+ // AI timing and remain unmeasured, not retroactively estimated.
+ db.exec("CREATE TABLE IF NOT EXISTS timing(day TEXT PRIMARY KEY, aiCount INTEGER NOT NULL, aiMs INTEGER NOT NULL, directCount INTEGER NOT NULL, directMs INTEGER NOT NULL)");
+ const timeUpsert=db.prepare("INSERT INTO timing VALUES(?,?,?,?,?) ON CONFLICT(day) DO UPDATE SET aiCount=aiCount+excluded.aiCount,aiMs=aiMs+excluded.aiMs,directCount=directCount+excluded.directCount,directMs=directMs+excluded.directMs");
  const upsert=db.prepare(`INSERT INTO aggregate VALUES(?,?,?,?,?,?,?,?,?,?)
  ON CONFLICT(day,dimension,category) DO UPDATE SET
  received=received+excluded.received,finished=finished+excluded.finished,accepted=accepted+excluded.accepted,rejected=rejected+excluded.rejected,images=images+excluded.images,latencyMs=latencyMs+excluded.latencyMs,queueMs=queueMs+excluded.queueMs`);
- const write=(when,course,values,category=course)=>{
+ const write=(when,course,values,category=course,timing=null)=>{
   db.exec("BEGIN IMMEDIATE");
   try{
    for(const [dim,key] of [["hour",String(when.hour).padStart(2,"0")],["course",course],["topic",category]])upsert.run(when.day,dim,key,...values);
+   if(timing)timeUpsert.run(when.day,...(timing.kind==="ai"?[1,timing.ms,0,0]:[0,0,1,timing.ms]));
    db.exec("COMMIT");
   }catch(e){try{db.exec("ROLLBACK")}catch{}throw e}
  };
@@ -56,9 +61,11 @@ export function openUsage(path,{clock=()=>Date.now()}={}){
   return result=>{
    if(closed)throw Error("Usage attempt already closed");
    const time=n=>Number.isSafeInteger(n)&&n>=0&&n<=3600000;
-   if(!result||Object.keys(result).sort().join(",")!=="accepted,latencyMs,queueMs"||typeof result.accepted!=="boolean"||!time(result.latencyMs)||!time(result.queueMs))throw Error("Invalid aggregate result");
+   if(!result||!["accepted,latencyMs,queueMs","accepted,latencyMs,queueMs,timing"].includes(Object.keys(result).sort().join(","))||typeof result.accepted!=="boolean"||!time(result.latencyMs)||!time(result.queueMs))throw Error("Invalid aggregate result");
+   const timing=result.timing??null;
+   if(timing!==null&&(!timing||Object.keys(timing).sort().join(",")!=="kind,ms"||!["ai","direct-rejection"].includes(timing.kind)||!time(timing.ms)||(timing.kind==="direct-rejection"&&result.accepted)))throw Error("Invalid measured timing");
    // Attribute the terminal result to the original arrival bucket, even after midnight.
-   write(when,course,[0,1,Number(result.accepted),Number(!result.accepted),0,result.latencyMs,result.queueMs],category);closed=true;
+   write(when,course,[0,1,Number(result.accepted),Number(!result.accepted),0,result.latencyMs,result.queueMs],category,timing);closed=true;
   };
  }
  function report(period="today"){
@@ -75,7 +82,8 @@ export function openUsage(path,{clock=()=>Date.now()}={}){
   for(const r of rows.filter(r=>r.dimension==="hour"))for(const f of fields)total[f]+=r[f];
   const summarize=r=>({...Object.fromEntries(fields.slice(0,5).map(k=>[k,r[k]])),unreported:r.received-r.finished,meanLatencyMs:r.finished?Math.round(r.latencyMs/r.finished):null,meanQueueMs:r.finished?Math.round(r.queueMs/r.finished):null});
   const get=(dimension,category)=>rows.find(r=>r.dimension===dimension&&r.category===category)||empty();
-  return {mode:"synthetic",period,start,end:day,total:summarize(total),
+  const measured=db.prepare("SELECT COALESCE(SUM(aiCount),0) aiCount,COALESCE(SUM(aiMs),0) aiMs,COALESCE(SUM(directCount),0) directCount,COALESCE(SUM(directMs),0) directMs FROM timing WHERE day BETWEEN ? AND ?").get(start,day);
+  return {mode:"synthetic",period,start,end:day,timing:{aiCount:measured.aiCount,meanAiMs:measured.aiCount?Math.round(measured.aiMs/measured.aiCount):null,directCount:measured.directCount,meanDirectMs:measured.directCount?Math.round(measured.directMs/measured.directCount):null,unclassified:Math.max(0,total.finished-measured.aiCount-measured.directCount)},total:summarize(total),
    courses:courses.map(course=>({course,...summarize(get("course",course))})),
    hours:Array.from({length:24},(_,h)=>({hour:h,...summarize(get("hour",String(h).padStart(2,"0")))})),
    topics:[...courses.map(course=>({course,lesson:"Syntetisk testlektion",topic:syntheticTopics[course],...summarize(get("topic",course))})),...rows.filter(r=>r.dimension==="topic"&&!courses.includes(r.category)).map(r=>{const [course,lesson,topic]=JSON.parse(r.category);return {course,lesson,topic,...summarize(r)}})]};

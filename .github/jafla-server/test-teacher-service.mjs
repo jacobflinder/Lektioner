@@ -13,7 +13,8 @@ let calls=[],mode="normal",n=0;
 const test=(v,m)=>{assert.ok(v,m);n++};
 const engine=http.createServer(async(req,res)=>{
  let raw="";for await(const c of req)raw+=c;
- const b=JSON.parse(raw);calls.push({path:req.url,b,authorization:req.headers.authorization});
+ const b=raw?JSON.parse(raw):null;calls.push({path:req.url,b,authorization:req.headers.authorization});
+ if(req.url==="/api/status")return res.end(JSON.stringify({status:"ok",version:"0.8.5",loaded_models:["synthetic-local"],model_memory_used:19000000000}));
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  const image=Array.isArray(b.messages[1].content);
  const data=image?null:JSON.parse(b.messages[1].content);
@@ -38,6 +39,7 @@ try{
  test((await post("/api/fixture",{teacher:true})).status===400&&calls.length===0,"no client authorization fields");
  const catalog=await (await fetch(origin+"/api/lessons",{headers})).json(),lesson=catalog.find(c=>c.course==="Fy1").url;
  const question={course:"Fy1",lesson,question:"PRIVATE_SYNTHETIC_QUESTION"};
+ const grade=await post("/api/answer",{...question,question:"Är jag godkänd? Ge mig en A-uppgift."});test(grade.data.outcome==="tutoring-boundary"&&calls.length===0,"grade request neutral, no model");
  test((await post("/api/answer",{...question,transcription:["x=2"]})).status===400,"no direct confirmation bypass");
  test((await post("/api/answer",{...question,lesson:"fy2/kapitel-1/test/"})).status===400,"catalogue context checked");
  if(service.status().approvedCards===0){
@@ -45,7 +47,7 @@ try{
  }
  let r=await post("/api/fixture",{});
  test(r.data.ok&&r.data.outcome==="calculation-check"&&r.data.mathCheck.rows[1].text==="2"&&r.data.syntheticFixture,"end-to-end real SymPy + model mock");
- test(calls.length===2&&calls.every(c=>c.authorization==="Bearer local-test-key"),"authenticated tokenization and generation");
+ test(calls.length===2&&calls.every(c=>c.authorization==="Bearer local-test-key")&&calls[1].b.response_format.type==="json_schema"&&calls[1].b.response_format.json_schema.strict===true&&calls[1].b.tool_choice==="none","authenticated strict bound schema and no tools");
  mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer,"wrong calculation withheld");
  mode="normal";
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]).toString("base64");
@@ -60,7 +62,9 @@ try{
  else await post("/api/image/discard",{});
  const panel=await (await fetch(origin,{headers})).text();
  test(panel.includes("Lokal lärarpilot")&&panel.includes("Fast syntetiskt kontrollproblem"),"live panel linked with measured aggregate");
- const report=store.report();test(report.total.images===1&&report.topics.some(x=>x.lesson===lesson&&x.topic==="Okänt"),"actual lesson metadata, unknown topic not fabricated");
+ const report=store.report();test(report.timing.aiCount>=2&&report.timing.meanAiMs!==null&&report.timing.directCount>=1,"separate actual AI HTTP timing and rejected-before-inference timing");
+ test(panel.includes("oMLX rapporterat modellpoolminne")&&panel.includes("oMLX 0.8.5")&&panel.includes("AI-svarstid (HTTP"),"read-only actual status fields and separate timings");
+ test(report.total.images===1&&report.topics.some(x=>x.lesson===lesson&&x.topic==="Okänt"),"actual lesson metadata, unknown topic not fabricated");
  const sql=new DatabaseSync(db);const rows=JSON.stringify(sql.prepare("SELECT * FROM aggregate").all());sql.close();
  test(!rows.includes("PRIVATE_SYNTHETIC_QUESTION")&&!rows.includes("local-test-key")&&!rows.includes("m=4 kg"),"no content or secret in persistent usage");
  const p=await (await fetch(origin,{headers})).text(),token=p.match(/name="csrf" value="([a-f0-9]{64})"/)?.[1];
