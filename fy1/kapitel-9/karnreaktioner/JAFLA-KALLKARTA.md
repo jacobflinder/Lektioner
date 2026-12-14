@@ -35,3 +35,9 @@ Renderade bilder från 49315244591 (Chromium 390 och 1280) inspekterade. Identif
 
 ## Ny ämnes- och bildkontroll
 49329579499: 8/8 browserjobb godkända för föregående head. Fullständiga skärmbilder för 14 bilder i Chromium 390 och 1280 hämtade; bild 9 granskad i full storlek. Rättat enhetsmellanrum och uttryckliga parenteser kring ljushastigheten i kvadrerad faktor. Kärnmassa i utmaningens svar behåller åtta decimaler från beräkningsledet. Oberoende 20 numeriska kontrollpunkter för SI-kedja, kärnmassa och betaenergier. Gamma/elektroninfångning och reaktionsbalans får dessutom nya omvända frågor. Nya ändringar kräver omtest. Inget godkännande eller merge ännu.
+
+## Fortsatt granskning 14 december
+- Källfilen karnreaktioner.js återläst (blob 6c1ed9f8d8ad3550a8fa08645f878ba8007faa89): full SI-kedja på bild 9, kortare omvandling först därefter, neutral atommassa på bild 10. Befintliga metoder och ordinarie lektionsbilder oförändrade.
+- Rättat förutsägbar svarsalternativordning och identiskt exempel/självtest. Svar blandas lokalt; uppgiftsval jämför prompt och figur för att undvika omedelbar repetition. Ingen elevdata lagras.
+- Bild 7–11: enklaste stödvägen börjar nu med ett delsteg (masstal, differensordning, u till kg, elektronbokföring, division per nukleon) i stället för att upprepa den ordinarie frågan. Mellannivå och utmaning bevaras. Ny regression för byte mellan exempel, uppgift och självtest samt respons på alla tre svarsknappar.
+- Ändringarna är sparade i 39d74b98d2950d26fbf7df22016e449cffdbcfd8 och testet i 9577eb4e9f4d9060fb0693d8c692bcfb861327a6. Ny browserkörning, slutlig visuell kontroll och sampubliceringspost krävs fortfarande. Ingen lärarattest.
