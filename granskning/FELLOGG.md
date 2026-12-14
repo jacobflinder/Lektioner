@@ -99,6 +99,23 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
 - Rättelse och verifiering: återstår; ingen elevlektion ändrad.
 
+### JAFLA-001-001 – Självtest och svarsalternativ i två pilotlektioner
+- Upptäckt: 2026-12-14; källa: ny granskning av PR #558 och #560.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Fy1 Kärnreaktioner, bild 1–13; Ma3c Rätvinkliga trianglar, bild 1–9.
+- Källfiler: respektive jafla-panel.html (ursprungliga blobbar f255d10d937a7c50cf1c154d5004b46d96bdf465 respektive 3c376ab9e5b3875167c8256466bf7ffddccc65ab).
+- Belägg: samtliga korrekta svar hade första positionen i databanken; öppning av ny bild gav variant 0 och korrekt alternativ först. Exempel, ordinarie uppgift och självtest kunde visa samma prompt och figur.
+- Konsekvens: svarsmönster och upprepning kan ersätta matematiskt/fysikaliskt tänkande.
+- Rättelse: lokal blandning av svar, jämförelse av prompt och figur för att byta variant, regressionskontroll av exempel → uppgift → självtest och samtliga svarsknappar. PR #558 commit 39d74b98d2950d26fbf7df22016e449cffdbcfd8; PR #560 commit 0c31dd0431d9bcc3913ac86271428d0fa4ee59d2. Webbläsarverifiering och publiceringskontroll återstår.
+
+### JAFLA-001-002 – Stödnivåer och figurens ledtråd
+- Upptäckt: 2026-12-14; källa: samma granskning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Fy1 Kärnreaktioner, bild 7–11; Ma3c Rätvinkliga trianglar, bild 1.
+- Källfiler: samma jafla-panel.html och blobbar som JAFLA-001-001.
+- Belägg: enklaste fysikstödets uppgift låg för nära ordinarie träning. Triangelfigurens bildtext gav direkt slutsatsen som efterfrågades.
+- Rättelse: enklaste fysikstödet inleds med delsteg, slutsatsen tas bort från triangelfigurens bildtext. Ordinarie lektionsinnehåll oförändrat. Samma rättelsecommits som JAFLA-001-001. Renderad verifiering återstår.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
