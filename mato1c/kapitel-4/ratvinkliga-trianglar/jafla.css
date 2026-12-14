@@ -12,3 +12,9 @@
 @media print{#jafla-inline{display:none!important}}
 
 #jafla-inline{max-width:1120px;margin:12px auto 24px;padding:0 12px;width:100%;box-sizing:border-box}#jafla-drawer iframe{width:100%;border:0;display:block}
+
+/* Keep the fixed navigation exactly as before. Reserve actual measured height below the helper and during scrolling. */
+html:has(#jafla-inline){scroll-padding-bottom:calc(var(--jafla-nav-height,80px) + 18px)}
+body:has(#jafla-inline){padding-bottom:calc(var(--jafla-nav-height,80px) + 24px)}
+#jafla-inline{scroll-margin-bottom:calc(var(--jafla-nav-height,80px) + 18px)}
+#jafla-drawer iframe{scroll-margin-bottom:calc(var(--jafla-nav-height,80px) + 18px)}

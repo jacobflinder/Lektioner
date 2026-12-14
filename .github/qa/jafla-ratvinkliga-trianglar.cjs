@@ -53,9 +53,9 @@ for(const [i,t] of data.entries()){
        assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,before.length+1);if(++n>10)throw Error('step limit');
      }
      assert.ok(n>=2);
-     assert.equal(await f.locator('.solution-pair').count(),Math.ceil(n/2));
+     assert.equal(await f.locator('.solution-pair').count(),1);
    }
-   await page.screenshot({path:'jafla-ratvinkliga-trianglar-qa/slide-'+(i+1)+'-'+width+'.png'});
+   await page.locator('#jafla-drawer').screenshot({path:'jafla-ratvinkliga-trianglar-qa/slide-'+(i+1)+'-'+width+'.png'});
  }
  const child=page.frames().find(x=>x.url().endsWith('jafla-panel.html'));
  assert.ok(child);assert.equal(await child.evaluate(()=>{try{void parent.document;return false}catch{return true}}),true);

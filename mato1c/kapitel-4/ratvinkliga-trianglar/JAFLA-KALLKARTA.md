@@ -18,3 +18,9 @@ Baslinje 7c8ce6723a78a53a0b2326d3d2a7f9a48abc0048. Planerad 12 januari 2027. Ori
 Metod: sidroller före kvot; tan för motstående från närliggande, cos för närliggande från hypotenusan, sin för hypotenusan med full nämnaralgebra; arcus först efter vald kvot; två arctan och skillnad för deltrianglar. Exakta specialvinklar introduceras inte i hjälpen. Alla ursprungliga bilder, mål, länkar, interaktioner, bokuppgifter och lösningar oförändrade. Nya siffror i egna övningar; ingen kopierad bokuppgift. Minst två hela nivåer, 4101–4106 / 4107–4109 / 4110–4111.
 
 Utkast: 10 bildkopplingar, 108 konstruerade övningsposter i tre stödnivåer. Alternativens entydighet kontrollerad vid generering, ingen full ämnes-/variantgranskning. Figurerna behöver kontrolleras särskilt för långa etiketter, vinklar, mobil och sammansatt figur. Full källfingeravtrycksspärr, kontroll av varierad svårighetsgrad, symbolhjälp, före/efter-regression, säkerhet, visuell granskning och sampubliceringsattest återstår. Inga ändringar på main.
+
+## Rättning 14 december
+- Fast navigation lämnas oförändrad; Jafla får faktisk uppmätt bottenmarginal och scrollmarginal. Inte ett kringgående av klicktestet.
+- Samma figur delas av korta steg; tidigare lösning ligger kvar. Sammansatt figur har uttryckliga AC/AD/AB-värden.
+- Källfingeravtryck per bild, dessutom titlar. Måste verifieras i båda motorerna.
+- De fem befintliga kunskapskorten har lästs mot samtliga relevanta originalbilder i exakt publicerad HTML: kvotdefinition/likformighet, sin-ekvation med nämnaralgebra, arcus, två arctan och differens, boknivåer. Källfilen skiljer sig från föregående blob endast genom två Jafla-länktaggar, verifierat byte för byte. Kortens innehåll kvar, blob uppdaterad till faktisk HTML. Ingen lärarattest. Sampubliceringspost väntar på avslutande variant- och bildgranskning.
