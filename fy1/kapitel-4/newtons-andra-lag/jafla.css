@@ -14,9 +14,5 @@
 @media print{#jafla-launch,#jafla-drawer{display:none!important}body.jafla-open>.shell{width:auto;margin:auto}}
 @media(prefers-reduced-motion:reduce){#jafla-launch,#jafla-drawer{transition:none!important}}
 
-/* Keep the original teacher's focus control on the lesson side, never over help. */
-@media(min-width:1180px){
- body.jafla-open #pf-ui:not([data-pf-docked="true"]):not([data-pf-footer="true"]){right:var(--jafla-width)!important}
- body.jafla-open #pf-ui:not([data-pf-docked="true"]):not([data-pf-footer="true"]) #pf-panel{right:calc(var(--jafla-width) + 30px)!important}
-}
-@media(max-width:1179px){body.jafla-open #pf-ui{visibility:hidden!important}}
+/* Temporarily hide teacher focus controls while the pupil helper is open. The underlying focus mode remains unchanged. */
+body.jafla-open #pf-ui{visibility:hidden!important;pointer-events:none!important}

@@ -24,13 +24,7 @@ for(let i=0;i<10;i++){
  await f.locator('#help-menu').waitFor();
  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
  assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
- if(await page.locator('#pf-ui').count()){
-   if(width<1180)assert.equal(await page.locator('#pf-ui').isVisible(),false);
-   else if(await page.locator('#pf-ui').isVisible()){
-     const pf=await page.locator('#pf-ui').boundingBox(),draw=await page.locator('#jafla-drawer').boundingBox();
-     assert.ok(pf.x+pf.width<=draw.x+2,'Focus control must not cover Jafla');
-   }
- }
+ if(await page.locator('#pf-ui').count())assert.equal(await page.locator('#pf-ui').isVisible(),false);
  await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
  await f.locator('.summary-point').first().waitFor();
  assert.equal(await f.locator('.summary-assignment').count(),i===8?1:0);
@@ -63,6 +57,7 @@ await close();
 assert.equal(await page.locator('#jafla-drawer').isVisible(),false);
 assert.deepEqual(await page.locator('#stage .slide').evaluateAll(s=>s.map(x=>x.querySelectorAll('.step').length)),counts);
 assert.equal(await page.locator('#jafla-launch').getAttribute('aria-expanded'),'false');
+if(await page.locator('#pf-ui').count())assert.notEqual(await page.locator('#pf-ui').evaluate(el=>getComputedStyle(el).visibility),'hidden');
 await page.locator('#jump').selectOption('2');
 await page.locator('#next').click();assert.equal(await page.locator('#counter').textContent(),'4 / 10');
 await open();await f.locator('#jafla-context').filter({hasText:'Bild 4 av 10'}).waitFor();
