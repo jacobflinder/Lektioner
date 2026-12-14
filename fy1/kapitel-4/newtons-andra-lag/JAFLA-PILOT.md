@@ -16,3 +16,6 @@ Nya syntetiska tal och utmaningar använder samma metoder. Originalfilm och PDF 
 Visuell omgranskning efter första sex godkända browserjobb: Fokus överlappade panelen och figuren försvann ur blickfältet vid nästa lösningssteg på mobil. Åtgärdat: Fokus på lektionssidan (dolt i mobilens öppna hjälppanel), figuren flyttas till aktuellt lösningssteg utan att tidigare matematik försvinner, lösningsknapp kvar nära arbetsytan. Ny browser-QA krävs.
 
 WebKit 1280/1920 visade fortsatt överlappsrisk. Fokus-kontrollen döljs därför endast medan Jafla är öppen oavsett skärmbredd, utan att ändra fokusläget; test kräver återställning när panelen stängs.
+
+## 14 december – Jafla under lektionen
+Jacob valde en utfällbar panel efter ordinarie lektionsbild och navigering, inte sidopanel eller helskärmsvy. Ordinarie bredd, fokusläge och navigering bevaras på alla skärmar. Isolerad iframe med automatisk innehållshöjd (endast validerat heltal 120–24000 från känd sandboxad ram); ingen fritext, ny nätåtkomst eller lagring. Samma pedagogiska innehåll, ingen ny metod. Testar placering, oförändrad bredd och höjd efter varje lösning i Chromium/WebKit. Originalkällornas tidigare granskningsbegränsning kvarstår.
