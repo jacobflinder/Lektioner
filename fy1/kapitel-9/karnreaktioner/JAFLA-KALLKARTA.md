@@ -1,0 +1,24 @@
+# Jafla – 9.4 Kärnreaktioner (utkast 2026-12-14)
+
+Underlag: publicerade karnreaktioner.js (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89), lektionsstandard.js (ce5b6f1b98a286c6aa787b32fba70e9f89fc2342), KALLKONTROLL.md med tidigare originalgranskning. Originalfilm och PDF är inte återöppnade i detta arbete. Ingen ny originalattest. Originalets elevbilder lämnas orörda. 
+
+| Bild | Stödets innehåll |
+|---|---|
+| 1 | Varför förändras en atomkärna? – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 2 | Varför är vissa kärnor instabila? – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 3 | Alfasönderfall: kärnan blir mindre – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 4 | Beta: en neutron eller proton byter identitet – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 5 | Gamma och elektroninfångning – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 6 | Fler sätt att förändra en kärna – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 7 | Lös reaktionsformler med två kontroller – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 8 | Vad menas med massdefekt? – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 9 | Räkna hela vägen: deuterium – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 10 | När tabellen anger atommassa – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 11 | Bindningsenergi, fission och fusion – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 12 | Från uran-238 till bly-206 – bildspecifik förklaring, alternativ förklaring, motivering, förkunskaper, exempel och nya övningsval |
+| 13 | Bokarbete: uppgifter 930–939 – hela lektionen inför bokarbete 930–939 och nya övningar |
+| 14 | Avslut: visa vad du kan – endast generell repetition/förkunskaper, inga svar på avstämning |
+
+Bevarat: A/Z-bokföring i rätt ordning, full SI-metod, neutral atommassa, kedjan masstal först och laddning sist, bokreferenser, befintliga aktiviteter. Nya exempel är konstruerade eller andra nuklider än originalexemplen; inga kopior av bokuppgift 937 och inga kontrollfacit. Inga elevdata, fritext eller nätanrop. Sandboxad panel bygger på Newtons host och avatar. 
+
+Kvar före publicering: kontrollera varje variant och feedback, tydliggör skillnaden mellan enklare exempel och utmaning där uppgifterna fortfarande är lika, komplettera figurstadier och lokal begreppshjälp, bind källversionen till innehållet (inte bara titel), verifiera sampubliceringspost/kunskapskort, kör browser- och säkerhetstester samt granska bilder visuellt. Denna PR är medvetet ett utkast; befintlig publiceringsgrind får inte passeras med oattesterad granskningspost.
