@@ -49,12 +49,22 @@ for(let i=0;i<10;i++){
     await f.locator('#hint').click();
     await f.locator('#new').click();
   }
-  let steps=0;while(await f.locator('#solution').isEnabled()){await f.locator('#solution').click();if(++steps>10)throw Error('step limit')}
+  let steps=0;const work=f.locator('#work-area');
+  while(await f.locator('#solution').isEnabled()){
+    const before=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    await f.locator('#solution').click();if(++steps>10)throw Error('step limit');
+    const after=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    assert.equal(after.given,before.given,'Initial figure must remain');
+    assert.deepEqual(after.steps.slice(0,-1),before.steps,'All earlier mathematics and figures must remain verbatim');
+    assert.equal(after.steps.length,before.steps.length+1,'Exactly one new step appended');
+  }
   assert.ok(steps>=2);
   assert.ok(await f.locator('#math math').count()>0);
   assert.equal(await f.locator('#math .solution-step').count(),steps);
-  assert.equal(await f.locator('#math .solution-step:last-child #figures svg').first().isVisible(),true);
-  assert.equal(await f.locator('#math .solution-step #figures').count(),1);
+  assert.equal(await f.locator('#figures svg').first().isVisible(),true);
+  assert.equal(await f.locator('#work-area #figures').count(),1);
+  const snapshots=await f.locator('#work-area .figures').evaluateAll(nodes=>nodes.map(el=>el.innerHTML));
+  for(let j=1;j<snapshots.length;j++)assert.notEqual(snapshots[j],snapshots[j-1],'Do not repeat unchanged figures');
   await page.waitForFunction(()=>Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)>120);
   const fit=await f.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
   await page.waitForFunction(h=>Math.abs(Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)-h)<=4,fit);

@@ -19,3 +19,6 @@ WebKit 1280/1920 visade fortsatt överlappsrisk. Fokus-kontrollen döljs därfö
 
 ## 14 december – Jafla under lektionen
 Jacob valde en utfällbar panel efter ordinarie lektionsbild och navigering, inte sidopanel eller helskärmsvy. Ordinarie bredd, fokusläge och navigering bevaras på alla skärmar. Isolerad iframe med automatisk innehållshöjd (endast validerat heltal 120–24000 från känd sandboxad ram); ingen fritext, ny nätåtkomst eller lagring. Samma pedagogiska innehåll, ingen ny metod. Testar placering, oförändrad bredd och höjd efter varje lösning i Chromium/WebKit. Originalkällornas tidigare granskningsbegränsning kvarstår.
+
+## Kumulativ lösning enligt Jacobs återkoppling
+Uppgiften, givna storheter, startfiguren och alla redan visade lösningssteg ligger kvar. Nästa steg lägger till exakt ett nytt steg med MathML; om figuren ändras tillkommer en ny figur intill det steget, utan att tidigare figurer flyttas eller raderas. Oförändrade figurer dupliceras inte. Ingen automatisk scroll tillbaka till början. Test jämför föregående stegs innehåll före och efter varje klick. Ämnesinnehållet är oförändrat.
