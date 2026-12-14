@@ -116,6 +116,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg: enklaste fysikstödets uppgift låg för nära ordinarie träning. Triangelfigurens bildtext gav direkt slutsatsen som efterfrågades.
 - Rättelse: enklaste fysikstödet inleds med delsteg, slutsatsen tas bort från triangelfigurens bildtext. Ordinarie lektionsinnehåll oförändrat. Samma rättelsecommits som JAFLA-001-001. Renderad verifiering återstår.
 
+### JAFLA-001-003 – Långa fysikekvationer i mobilvyn
+- Upptäckt: 2026-12-14; PR #558, run 49333311201, artifact 16783640963.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Kärnreaktioner, bild 9–10 samt återanvända övningar på bild 13.
+- Källfil: jafla-panel.html, blob ed6c2e074f2146b7f4a2abfe49f91d63cd7e7b1e.
+- Belägg: SI-insättningens ljushastighetsfaktor och beta-plus-insättningens elektronmassa når utanför mobilens synliga panel.
+- Rättelse: 19 radbrutna MathML-uttryck, alla enheter och mellanled kvar; commit 1cad965c432895e1f24630afddf2bec3d1028b34. Lokal Chromium-fixture godkänd; test av faktiskt renderad panel kvar.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

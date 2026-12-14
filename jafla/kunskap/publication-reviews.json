@@ -26,6 +26,23 @@
       ],
       "note": "Granskning av den statiska Jafla-piloten mot befintlig publicerad webblektion, inte ny lärarattest för AI. Ordinarie HTML är byte för byte identisk efter borttagning av exakt två additiva Jafla-taggar; blob 443f29c650a6c7303571038af454e20ef7e4c02c före, 04a4b23037ff4912127c83b54faede2128ef2799 efter. De fem befintliga ämneskorten har källbindning till det nya HTML-blobbet. Alla 108 övningsposter genomgångna i föregående granskning och strukturkontrollerade efter ändring; 24 numeriska sid- och vinkelkontroller oberoende omräknade igen, 144 uppgiftsbyten utan omedelbar upprepning. Renderade utmanings-/avslutsvyer för alla 10 bilder granskade i Chromium 390 och 1280 (run 49333302093, artifacts 16783346762, 16784620857). Kvarvarande fast navigering är scrollbar, inte en avklippt formel. Original-PDF 240124/29 och transkription återlästa; äldre repetitionsvideo och nya bokens nivågränser inte nyverifierade. Stödet följer redan publicerad uppdelning och uppgiftsangivelser, inte en ändring av ordinarie lektion. Full webbläsarmatris och grön sampubliceringskontroll krävs innan merge; ingen ändring av approvals.json.",
       "coverage": "JAFLA-KALLKARTA.md: alla 10 publicerade bilder. Likformighet, sidroller, tre kvotdefinitioner och tan=sin/cos; tre sidfall i etablerad ordning inklusive x i nämnaren; arcus före beräkning, gradläge; två rätvinkliga deltrianglar med två arctan och differens enligt webbens valda exempel; bokarbete enligt befintliga sidor och hela nivåer. Slutbild begränsad till repetition utan facit. Inga nya filmer, Socrative, bedömningsuppgifter eller AI-anslutningar."
+    },
+    "fy1/kapitel-9/karnreaktioner/index.html": {
+      "kind": "content",
+      "sourceDigest": "d70840d857af6a88f30d581b1a05fa91500fc5483f6ffc085f1905fc94052925",
+      "cardIds": [
+        "fy1-nuclear-alpha",
+        "fy1-nuclear-atomic-mass",
+        "fy1-nuclear-balance",
+        "fy1-nuclear-beta",
+        "fy1-nuclear-capture",
+        "fy1-nuclear-deuterium",
+        "fy1-nuclear-mass-defect",
+        "fy1-nuclear-reaction-book",
+        "fy1-nuclear-stability"
+      ],
+      "note": "Granskning av statiskt Jafla-stöd mot publicerad lektion och dokumenterad originalkontroll i KALLKONTROLL.md. Inga nya originalattester; originalfilm/PDF finns inte i denna arbetsyta. Ordinarie index.html byteidentisk efter borttagning av exakt två additiva Jafla-taggar; karnreaktioner.js oförändrad (6c1ed9f8d8ad3550a8fa08645f878ba8007faa89). Nio befintliga källbundna kort bibehålls. 156 övningsposter genomgångna i föregående granskning, ny strukturkontroll samt 20 oberoende numeriska kontroller av massdefekt, kärnmassa, SI, betaenergi och bindningsenergi. 208 uppgiftsbyten kontrollerade föregående revision. Renderade utmanings-/avslutsvyer för alla 14 bilder granskade i WebKit 390 och Chromium 1280 (run 49333311201, artifacts 16783640963, 16783986814). Mobilfynd i två uttryckstyper åtgärdade med 19 radbrutna MathML-uttryck och lokal Chromium-kontroll av båda uttryckstypernas bredd. Ny fullständig browser- och sampubliceringskontroll samt renderad kontroll av rättelsen krävs före merge. Ingen AI-anslutning eller lärarattest för kort; approvals.json lämnas oförändrad.",
+      "coverage": "JAFLA-KALLKARTA.md: alla 14 bilder i ordinarie webblektion, nuklidnotation, stabilitet, alfa/beta/gamma/elektroninfångning, emission, A/Z-balans, massdefekt, full SI-kedja på bild 9, neutral atommassa på bild 10 med kortare omvandling först efter SI, bindningsenergi per nukleon, sönderfallskedja med A före Z, bokarbete 930–939 och slutbild endast generell repetition. Originalets metoder, bokuppgifter och aktiviteter oförändrade; inga kopior av bokuppgift 937 och inga bedömningsfacit."
     }
   },
   "shared": {},
