@@ -1,0 +1,173 @@
+// One local, authenticated SYNTHETIC teacher process. No LAN, tunnel, student
+// traffic, arbitrary model choice, client approvals or persistent raw content.
+import {readFileSync,lstatSync,openSync,closeSync,unlinkSync,realpathSync} from "node:fs";
+import {resolve,join,isAbsolute} from "node:path";
+import {fileURLToPath} from "node:url";
+import {createVerifiedLocalPilot} from "./verified-library.mjs";
+import {createLocalProvider} from "./local-provider.mjs";
+import {createPilotGate} from "./pilot-gate.mjs";
+import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
+import {gradeRequest,neutralGradeReply} from "./grade-neutral.mjs";
+import {checkCalculation} from "./sympy-adapter.mjs";
+import {createLocalQueue} from "./local-queue.mjs";
+import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
+import {createDriftProbe} from "./drift-probe.mjs";
+import {openUsage,provisionUsage} from "./usage-store.mjs";
+const auth=Object.freeze({teacher:true,syntheticOnly:true});
+const courses=["Fy1","Fy2","Ma3c","Ma4","Ma5"];
+const root=fileURLToPath(new URL("../../",import.meta.url));
+const fixtureLesson="fy1/kapitel-1/synthetic-service-test/";
+const fixtureQuestion="Två krafter, 12 N åt höger och 4 N åt vänster, verkar på en kropp med massan 4 kg. Höger är positiv riktning. Kontrollera accelerationen.";
+const fixtureCard={id:"synthetic-service-force",kind:"knowledge",course:"Fy1",title:"Påhittat testkort – ej kursattest",body:"I detta syntetiska test: positiv riktning åt höger, F_res = F_höger − F_vänster och F_res = ma. Beräkna resultantkraften före accelerationen.",url:fixtureLesson,blob:"a".repeat(40)};
+const fixtureBinding={id:"synthetic-service-check",course:"Fy1",lesson:fixtureLesson,question:fixtureQuestion,kind:"force",values:{push:"12",friction:"4",mass:"4"}};
+const uncertain=new Set(["provider-failed-or-timeout","budget-locked","usage-unverified","locked","worker-failed","queue-blocked","image-resource-unverified","image-provider-failed"]);
+const exact=(b,keys)=>b&&typeof b==="object"&&!Array.isArray(b)&&Object.keys(b).sort().join(",")===keys;
+const failure=reason=>({ok:false,reason});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function readJson(req,limit){
+ return new Promise((resolve,reject)=>{
+  const length=Number(req.headers["content-length"]);
+  if(req.headers["content-type"]!=="application/json"||req.headers["transfer-encoding"]||!Number.isSafeInteger(length)||length<1||length>limit){reject(Error("invalid-size-or-type"));return}
+  let size=0;const chunks=[];
+  req.on("data",c=>{size+=c.length;if(size>limit){req.destroy();reject(Error("body-limit"))}else chunks.push(c)});
+  req.on("error",reject);req.on("aborted",()=>reject(Error("aborted")));
+  req.on("end",()=>{try{if(size!==length)throw Error("length");resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")))}catch(e){reject(e)}});
+ });
+}
+// Runtime is trusted local code. Only the authenticated route creates auth.
+// The fixed synthetic test card is isolated from verified lesson requests.
+export function createTeacherService({library,local,store,password,allowSyntheticImages=false,python="python3",maxBatch=100}){
+ if(!store||typeof store.begin!=="function"||typeof allowSyntheticImages!=="boolean"||!Number.isSafeInteger(maxBatch)||maxBatch<1||maxBatch>200)throw Error("Invalid teacher service options");
+ if(local.omlxContextTokens!==8192||local.maxTokens>4096||!local.apiKey)throw Error("Require authenticated oMLX and explicit 8192 context limit");
+ const queue=createLocalQueue({maxParallel:1,maxPending:30});
+ const verified=createVerifiedLocalPilot({library,local,sharedQueue:queue,image:allowSyntheticImages?{python,maxReads:15,reserveUnits:8192}:null,reportTechnicalMetadata:true});
+ const catalog=JSON.parse(readFileSync(join(root,"jafla/kunskap/catalog.json"),"utf8"));
+ const lessons=catalog.lessons.filter(c=>c.kind==="lesson"&&courses.includes(c.course)).map(c=>({course:c.course,url:c.url,title:c.title}));
+ const lessonMap=new Map(lessons.map(c=>[c.url,c]));
+ const provider=createLocalProvider(local);
+ const fixtureGate=createPilotGate({revision:library.expectedRevision,knowledge:[fixtureCard],verifiedIds:[fixtureCard.id],selectIds:()=>[fixtureCard.id],requireLesson:true,maxRequests:30,budgetUnits:30*8192,reserveUnits:8192});
+ const pedagogy=readFileSync(join(root,"jafla/pedagogik/kravspecifikation.md"),"utf8");
+ const drift=createDriftProbe(local);
+ async function fixtureRun(body,auth){
+  let metrics=null,providerInvoked=false;
+  const run=createSimulatedPipeline({gate:fixtureGate,pedagogy,provider:async(input,meta)=>{providerInvoked=true;const r=await provider(input,meta);metrics=r.metrics??null;return r},timeoutMs:125000,verifier:(course,claim)=>checkCalculation(course,claim,{python}),calculationBindings:[fixtureBinding]});
+  const r=await run(body,auth);return {...r,technical:{providerInvoked,metrics}};
+ }
+ let stopping=false,active=0,imageUpload=false,attempts=0,reviewContext=null,telemetryFault=false;
+ const validContext=b=>courses.includes(b?.course)&&typeof b.lesson==="string"&&lessonMap.get(b.lesson)?.course===b.course&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&(!Object.hasOwn(b,"slide")||(typeof b.slide==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(b.slide)));
+ const safeMeta=(course,lesson,image,topic="Okänt")=>({course,image,syntheticOnly:true,lesson,topic});
+ async function measured(meta,work){
+  if(telemetryFault)return failure("usage-unavailable");
+  if(attempts>=maxBatch)return failure("synthetic-session-limit");
+  attempts++;
+  const start=performance.now();let finish;
+  try{finish=store.begin(meta)}catch{telemetryFault=true;queue.halt();return failure("usage-unavailable")}
+  let r;
+  try{r=await work()}catch{queue.halt();r=failure("worker-failed")}
+  const total=Math.max(0,Math.round(performance.now()-start));
+  const queueMs=Number.isSafeInteger(r?.queueMs)&&r.queueMs>=0?Math.min(r.queueMs,total):0;
+  const aiMs=r?.technical?.metrics?.inferenceMs??r?.metrics?.inferenceMs;
+  const knownAI=Number.isSafeInteger(aiMs)&&aiMs>=0&&aiMs<=3600000;
+  const directRejection=!r?.ok&&(r?.technical?.providerInvoked===false||r?.reason==="local-context-insufficient");
+  try{finish({accepted:r?.ok===true,latencyMs:Math.min(3600000,total-queueMs),queueMs:Math.min(3600000,queueMs),...(knownAI?{timing:{kind:"ai",ms:aiMs}}:directRejection?{timing:{kind:"direct-rejection",ms:Math.min(3600000,total-queueMs)}}:{})})}catch{telemetryFault=true;queue.halt();return failure("usage-unavailable")}
+  return r;
+ }
+ const status=()=>({syntheticOnly:true,revision:library.expectedRevision,approvedCards:verified.status().approvedCards,queue:queue.status(),session:{attempts,maxBatch},imagesEnabled:allowSyntheticImages,imageState:verified.images?.status()??null,telemetryFault,model:local.model,reasoning:local.omlxReasoning,context:local.omlxContextTokens,maxTokens:local.maxTokens});
+ const script=readFileSync(new URL("./teacher-ui.js",import.meta.url),"utf8");
+ const page=csrf=>'<'+ '!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="'+esc(csrf)+'"><title>Jafla – lokal lärarpilot</title><style>body{font:16px system-ui;max-width:850px;margin:auto;padding:20px;line-height:1.5}label{display:block;margin:10px 0}select,input,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}textarea,select{width:100%}button{padding:10px;margin:6px 6px 6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;padding:14px}#result{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;border-radius:8px;padding:14px;min-height:2em}#status{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.6}fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box;margin:16px 0;padding:12px;overflow-wrap:anywhere}select,textarea,input[type=file]{min-inline-size:0;max-width:100%;width:100%}button{white-space:normal;overflow-wrap:anywhere}details{min-width:0}strong{color:inherit}</style><h1>Jafla – lokal lärarpilot</h1><p><strong>Endast påhittade testdata. Inga elevfrågor, elevbilder eller personuppgifter.</strong> Jafla hjälper till med uträkningen, inte betyg eller omdömen om elevens kunskapsnivå.</p><p><a href="/">Lärarpanel och paus</a></p><p id="status" role="status">Hämtar status…</p><button id="refresh">Uppdatera driftstatus</button><fieldset><legend>Fast syntetiskt SymPy-test</legend><p>'+esc(fixtureQuestion)+'</p><button id="fixture">Kör modell + oberoende kontroll</button></fieldset><fieldset><legend>Test mot verkliga versionsgodkända kurskort</legend><label>Kurs <select id="course">'+courses.map(c=>'<option>'+c+'</option>').join("")+'</select></label><label>Lektion <select id="lesson"></select></label><label>Valfri position i lektionen <input id="slide" maxlength="100"></label><label>Påhittad fråga <textarea id="question" maxlength="3000" rows="4"></textarea></label><button id="ask">Fråga Jafla</button>'+(allowSyntheticImages?'<div id="imageArea" hidden><label>Syntetisk PNG/JPEG (max 4 MiB) <input id="file" type="file" accept="image/png,image/jpeg"></label><button id="read">Läs av bild</button><div id="review" hidden><p>Kontrollera och korrigera varje rad. Ersätt [?] endast när du vet vad som står.</p><div id="lines"></div><label><input id="confirmCheck" type="checkbox"> Jag har läst och bekräftar alla rader</label><button id="confirm">Bekräfta och begär återkoppling</button></div><button id="discard">Kassera bildgranskning</button></div>':'<p>Textbaserad 1.0 – foto ingår inte.</p>')+'</fieldset><h2>Senaste testsvar</h2><div id="result" role="status" aria-live="polite"></div><details><summary>Tekniska testdetaljer</summary><pre id="technical"></pre></details><script src="/pilot.js" defer></script></html>';
+ const send=(res,code,data,type="application/json; charset=utf-8")=>{res.writeHead(code,{"Content-Type":type});res.end(type.startsWith("application/json")?JSON.stringify(data):data)};
+ const server=createUsagePanel({store,password,runtime:{snapshot:async()=>({...runtimeSnapshot(queue,local.model),...await drift.sample()}),setMode:m=>queue.setMode(m)},pilotRoute:async(req,res,{csrf,origin})=>{
+  if(req.method==="GET"&&req.url==="/pilot"){
+   res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+   return send(res,200,page(csrf),"text/html; charset=utf-8");
+  }
+  if(req.method==="GET"&&req.url==="/pilot.js")return send(res,200,script,"text/javascript; charset=utf-8");
+  if(req.method==="GET"&&req.url==="/api/status")return send(res,200,status());
+  if(req.method==="GET"&&req.url==="/api/lessons")return send(res,200,lessons);
+  const routes=new Set(["/api/answer","/api/fixture","/api/image/read","/api/image/confirm","/api/image/correct","/api/image/discard"]);
+  if(req.method!=="POST"||!routes.has(req.url))return send(res,404,failure("unknown-route"));
+  if(req.headers.origin!==origin||req.headers["x-jafla-csrf"]!==csrf)return send(res,403,failure("invalid-origin-or-csrf"));
+  if(stopping)return send(res,503,failure("stopping"));
+  const isImage=req.url.startsWith("/api/image/");
+  if(isImage&&!allowSyntheticImages)return send(res,409,failure("synthetic-image-mode-disabled"));
+  if(active>=32||(req.url==="/api/image/read"&&imageUpload))return send(res,429,failure("local-incoming-limit"));
+  active++;if(req.url==="/api/image/read")imageUpload=true;
+  try{
+   let b;try{b=await readJson(req,req.url==="/api/image/read"?5600000:20000)}catch{return send(res,400,failure("invalid-body"))}
+   let r;
+   if(req.url==="/api/answer"){
+    if((!exact(b,"course,lesson,question")&&!exact(b,"course,lesson,question,slide"))||!validContext(b))return send(res,400,failure("invalid-request"));
+    r=await measured(safeMeta(b.course,b.lesson,false),()=>gradeRequest(b.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[],technical:{providerInvoked:false,sourceIds:[],metrics:null}}:verified.answer(b,auth));
+   }else if(req.url==="/api/fixture"){
+    if(!exact(b,""))return send(res,400,failure("invalid-request"));
+    r=await measured(safeMeta("Fy1","Fast syntetiskt kontrollproblem",false,"Resultantkraft"),async()=>{
+     const q=await queue.submit(async()=>{const result=await fixtureRun({course:"Fy1",lesson:fixtureLesson,question:fixtureQuestion},auth);return {...result,uncertain:!result.ok&&uncertain.has(result.reason)}});
+     return {...(q.value??failure(q.reason??"queue-unavailable")),queueMs:q.queueMs??null,syntheticFixture:true};
+    });
+   }else if(req.url==="/api/image/read"){
+    if((!exact(b,"course,imageBase64,lesson,question")&&!exact(b,"course,imageBase64,lesson,question,slide"))||!validContext(b)||typeof b.imageBase64!=="string"||b.imageBase64.length>5592408||!/^[A-Za-z0-9+/]+={0,2}$/.test(b.imageBase64)||b.imageBase64.length%4!==0)return send(res,400,failure("invalid-image-request"));
+    const {imageBase64,...context}=b,image=Buffer.from(imageBase64,"base64");
+    if(image.length>4*1024*1024||image.toString("base64")!==imageBase64)return send(res,400,failure("invalid-image-encoding"));
+    r=await measured(safeMeta(b.course,b.lesson,true),()=>verified.images.start({...context,image},auth));
+    if(r.ok)reviewContext={course:b.course,lesson:b.lesson,id:r.id};
+   }else if(req.url==="/api/image/confirm"){
+    if(!exact(b,"confirmed,correctedLines,reviewId,revision")||!reviewContext||b.reviewId!==reviewContext.id)return send(res,400,failure("invalid-review"));
+    r=verified.images.confirm(b,auth);
+   }else if(req.url==="/api/image/correct"){
+    if(!exact(b,"reviewId,revision")||!reviewContext||b.reviewId!==reviewContext.id)return send(res,400,failure("invalid-review"));
+    const meta=reviewContext;
+    r=await measured(safeMeta(meta.course,meta.lesson,false),()=>verified.images.correct(b,auth));
+    if(verified.images.status().stage==="none")reviewContext=null;
+   }else{
+    if(!exact(b,""))return send(res,400,failure("invalid-request"));
+    r=verified.images.discard(auth);if(r.ok)reviewContext=null;
+   }
+   return send(res,200,r);
+  }finally{active--;if(req.url==="/api/image/read")imageUpload=false}
+ }});
+ server.maxConnections=64;
+ // No automated restart or replay; an uncertain model workload requires manual reconciliation.
+ function halt(){stopping=true;queue.halt();verified.images?.discard(auth)}
+ return {server,status,halt,isClean:()=>!telemetryFault&&!queue.status().active&&!active&&!queue.status().blocked,active:()=>active};
+}
+export function acquireRunMarker(directory){
+ if(!isAbsolute(directory)||realpathSync(directory)!==directory)throw Error("Canonical absolute private state directory required");
+ const stat=lstatSync(directory);if(!stat.isDirectory()||stat.isSymbolicLink()||(stat.mode&0o077)!==0||(typeof process.getuid==="function"&&stat.uid!==process.getuid()))throw Error("Private owned state directory required");
+ const marker=join(directory,"pilot-running.lock");
+ const fd=openSync(marker,"wx",0o600);closeSync(fd);
+ let released=false;
+ return {release(){if(released)throw Error("Marker already released");unlinkSync(marker);released=true}};
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const args=process.argv.slice(2);
+ if(args[0]==="provision"&&args.length===2){
+  try{
+   const guard=acquireRunMarker(args[1]);try{provisionUsage(join(args[1],"usage.sqlite"))}finally{guard.release()}
+   console.log("Private synthetic pilot statistics provisioned");
+  }catch{console.error("Provisioning refused; check private state directory and existing marker/database.");process.exitCode=1}
+ }else if(args[0]==="serve-synthetic"&&args.length===3){
+  const [,expectedRevision,directory]=args;
+  let guard,store,service;
+  try{
+   guard=acquireRunMarker(directory);
+   store=openUsage(join(directory,"usage.sqlite"));
+   const local={port:8000,model:process.env.JAFLA_LOCAL_MODEL,apiKey:process.env.JAFLA_LOCAL_API_KEY,omlxContextTokens:8192,maxTokens:Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),omlxReasoning:process.env.JAFLA_OMLX_REASONING??"off"};
+   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3"});
+   await new Promise((resolve,reject)=>{service.server.once("error",reject);service.server.listen(8787,"127.0.0.1",resolve)});
+   console.log("Syntetisk lokal lärarpilot: http://127.0.0.1:8787/pilot (jacob)");
+   let stopping=false;
+   const stop=async()=>{
+    if(stopping)return;stopping=true;
+    // Capture clean status BEFORE halt marks the queue blocked. Active/pending
+    // jobs or a previously blocked queue keep the marker for manual reconciliation.
+    const s=service.status(),clean=service.isClean()&&s.queue.queued===0;
+    service.halt();service.server.closeAllConnections();
+    await new Promise(r=>service.server.close(r));
+    if(clean){store.close();guard.release();process.exit(0)}
+    console.error("Pilot stopped with unreconciled work. Marker retained; no automatic restart.");
+    process.exit(1);
+   };
+   process.once("SIGINT",stop);process.once("SIGTERM",stop);
+  }catch{store?.close();guard?.release();console.error("Local pilot startup refused. Check trusted revision, private state, run marker, credentials and port.");process.exitCode=1}
+ }else{console.error("Usage: node teacher-service.mjs provision /canonical/private/state | serve-synthetic TRUSTED_REVISION /canonical/private/state");process.exitCode=2}
+}

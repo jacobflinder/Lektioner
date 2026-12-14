@@ -1,0 +1,138 @@
+name: Jafla teacher pilot gate
+on:
+  pull_request:
+    paths:
+      - '.github/jafla-server/**'
+      - '.github/workflows/jafla-teacher-pilot-gate.yml'
+      - 'jafla/kunskap/**'
+permissions:
+  contents: read
+jobs:
+  offline-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test offline request gate
+        run: node --input-type=module -e 'import {testPilotGate} from "./.github/jafla-server/pilot-gate.mjs"; console.log("PASS",testPilotGate(),"policy assertions")'
+      - name: Test simulated provider and answer pipeline
+        run: node --input-type=module -e 'import {testSimulatedPipeline} from "./.github/jafla-server/simulated-pipeline.mjs"; console.log("PASS",await testSimulatedPipeline(),"pipeline assertions")'
+      - name: Check trusted revision and real approval state
+        run: node .github/jafla-server/verified-library.mjs "$(git rev-parse HEAD)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned offline calculation dependencies
+        run: python -m pip install sympy==1.14.0 mpmath==1.3.0 Pillow==13.0.0
+      - name: Test real SymPy adapter and simulated answer flow
+        run: node .github/jafla-server/test-sympy-integration.mjs
+      - name: Test persistent budget and multiprocess reservations
+        run: node .github/jafla-server/test-durable-budget.mjs
+      - name: Test offline image sanitation
+        run: python -B .github/jafla-server/test-image-sanitize.py
+      - name: Test separate transcription and correction
+        run: node .github/jafla-server/test-transcription-review.mjs
+      - name: Test local image inference transport and confirmation
+        run: node .github/jafla-server/test-image-pilot.mjs
+      - name: Test local context reservation before generation
+        run: node .github/jafla-server/test-context-reservation.mjs
+      - name: Test local model adapter and synthetic class benchmark
+        run: node .github/jafla-server/test-local-provider.mjs
+      - name: Test synthetic usage statistics and authenticated local dashboard
+        run: node .github/jafla-server/test-usage-panel.mjs
+      - name: Test authenticated integrated local teacher service
+        run: node .github/jafla-server/test-teacher-service.mjs "$(git rev-parse HEAD)"
+      - name: Test actual pilot CLI startup and interruption
+        run: node .github/jafla-server/test-teacher-cli.mjs "$(git rev-parse HEAD)"
+      - name: Test grade-neutral tutoring boundary
+        run: node .github/jafla-server/test-grade-neutral.mjs
+      - name: Test measured local drift telemetry
+        run: node .github/jafla-server/test-drift-probe.mjs
+      - name: Test bounded local queue and pause/resume
+        run: node .github/jafla-server/test-local-queue.mjs
+  local-image-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 1280]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and OS dependencies (retry transient repository errors)
+        run: |
+          npm install --no-save playwright@1.56.1
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps ${{ matrix.engine }}; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - run: node .github/jafla-server/test-image-preview.mjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - run: node .github/jafla-server/test-panel-browser.mjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0 sympy==1.14.0 mpmath==1.3.0
+      - name: Test integrated teacher pilot in browser
+        run: node .github/jafla-server/test-teacher-browser.mjs "$(git rev-parse HEAD)"
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+
+  synthetic-image-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Both PRs are still separate drafts. Pin their exact known commits and
+      # only check out the required files for synthetic test data; no merge.
+      - uses: actions/checkout@v4
+        with:
+          ref: 935cbeb19b73b67e14da871cdb527681483f59c2
+          path: .jafla-fixture-bank
+          sparse-checkout: jafla/pedagogik/larartestbank.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b7fe4a79412693e7c5f58d0e0a4585c4205d3ef
+          path: .jafla-fixture-generator
+          sparse-checkout: .github/qa/jafla-generate-image-fixtures.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Generate the existing 15 synthetic cases, using DejaVu Sans
+        run: |
+          python -m pip install Pillow==13.0.0
+          FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          test -f "$FONT" || (sudo apt-get update -qq && sudo apt-get install -y fonts-dejavu-core)
+          python -B .jafla-fixture-generator/.github/qa/jafla-generate-image-fixtures.py .jafla-fixture-bank/jafla/pedagogik/larartestbank.json "$RUNNER_TEMP/jafla-image-fixtures" --font "$FONT" --symbols "$FONT"
+      - name: Exercise all 15 synthetic images through local HTTP mock
+        run: node .github/jafla-server/test-local-image-benchmark.mjs "$RUNNER_TEMP/jafla-image-fixtures" .jafla-fixture-bank/jafla/pedagogik/larartestbank.json
+      - name: Preflight all 100 teacher cases and verify blocked source state
+        run: node .github/jafla-server/test-local-teacher-benchmark.mjs .jafla-fixture-bank/jafla/pedagogik/larartestbank.json "$RUNNER_TEMP/jafla-image-fixtures" "$(git rev-parse HEAD)"
