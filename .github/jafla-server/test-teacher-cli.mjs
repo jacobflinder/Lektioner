@@ -52,6 +52,9 @@ try{
  let res=await fetch(origin+"/api/status",{headers});const status=await res.json();
  check(res.status===200&&status.syntheticOnly&&status.imagesEnabled===false&&status.revision===revision,"actual CLI stays text-only even with former env flag");
  const textPage=await (await fetch(origin+"/pilot",{headers})).text();check(!textPage.includes('type="file"')&&textPage.includes("Textbaserad 1.0"),"photo controls absent from actual CLI UI");
+ const csrfText=textPage.match(/name="csrf" content="([a-f0-9]{64})"/)?.[1];
+ const noPhoto=await fetch(origin+"/api/image/read",{method:"POST",headers:{...headers,Origin:origin,"X-Jafla-CSRF":csrfText,"Content-Type":"application/json"},body:"{}"});
+ check(noPhoto.status===409&&calls===0,"old photo endpoint disabled before inference even with env flag");
  result=await bounded(launch(["serve-synthetic",revision,directory]).exited);
  check(result.code===1&&existsSync(marker),"duplicate process refuses without deleting active marker");
  res=await fetch(origin+"/api/status",{headers});check(res.status===200,"original process survives duplicate attempt");

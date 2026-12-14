@@ -7,7 +7,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
  if(!["auto","off","on"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
  if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
  if(omlxContextTokens!==null&&(!positive(omlxContextTokens,32768)||maxTokens>=omlxContextTokens))throw Error("Invalid operator oMLX context reservation");
- const request=(body,signal,requestLimit=maxPromptBytes+4096,path="/v1/chat/completions")=>new Promise((resolve,reject)=>{
+ const request=(body,signal,requestLimit=maxPromptBytes+4096,path="/v1/chat/completions",captureHeaders=false)=>new Promise((resolve,reject)=>{
   let completed=false,timer,req;
   const finish=(err,value)=>{if(completed)return;completed=true;clearTimeout(timer);signal?.removeEventListener("abort",cancel);err?reject(Error(err)):resolve(value)};
   const cancel=()=>{req?.destroy();finish("local-model-aborted")};
@@ -20,7 +20,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
    res.on("data",c=>{bytes+=c.length;if(bytes>256000){res.destroy();finish("local-response-too-large")}else chunks.push(c)});
    res.on("error",()=>finish("local-response-error"));
    res.on("aborted",()=>finish("local-response-aborted"));
-   res.on("end",()=>{try{finish(null,JSON.parse(Buffer.concat(chunks).toString("utf8")))}catch{finish("local-invalid-json")}});
+   res.on("end",()=>{try{const json=JSON.parse(Buffer.concat(chunks).toString("utf8"));finish(null,captureHeaders?{json,formatWarning:typeof res.headers.warning==="string"&&/response_format.*not enforced|not schema-enforced/i.test(res.headers.warning)}:json)}catch{finish("local-invalid-json")}});
   });
   req.on("error",()=>finish("local-model-unavailable"));
   timer=setTimeout(()=>{req.destroy();finish("local-model-timeout")},timeoutMs);
@@ -46,7 +46,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   // Auto deliberately leaves the parameter absent. Do not send reasoning_effort=none.
   // Model/profile forced settings may override a request, so this is requested mode only.
   const inferenceStarted=performance.now();
-  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:responseFormat,tool_choice:"none",...thinking},signal,requestLimit);
+  const {json:r,formatWarning}=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:responseFormat,tool_choice:"none",...thinking},signal,requestLimit,"/v1/chat/completions",true);
   const inferenceMs=Math.round(performance.now()-inferenceStarted);
   const usage=r?.usage;
   // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
@@ -57,7 +57,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const reportedReasoning=usage.completion_tokens_details?.reasoning_tokens;
   const reasoningTokens=Number.isSafeInteger(reportedReasoning)&&reportedReasoning>=0&&reportedReasoning<=usage.completion_tokens?reportedReasoning:null;
   const finishReason=["stop","length","tool_calls","content_filter","function_call"].includes(firstChoice?.finish_reason)?firstChoice.finish_reason:null;
-  const metrics={elapsedMs:Math.round(performance.now()-started),inferenceMs,promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
+  const metrics={elapsedMs:Math.round(performance.now()-started),inferenceMs,formatWarning,promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
    contextPreflight:preflight,contextLimitConfigured:omlxContextTokens,contextCheck:isImage?"media-not-precounted":preflight?"text-precounted":"not-configured",
    promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")};
   // Keep reported usage even if output is malformed, truncated or tool-like.

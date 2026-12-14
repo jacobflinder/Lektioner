@@ -31,6 +31,11 @@ const server=http.createServer(async(req,res)=>{
  if(mode==="bad-content")r.choices[0].message.content="not json";
  if(mode==="extra")r.choices[0].message.content=JSON.stringify({...good,secret:"x"});
  if(mode==="overrun")r.usage={prompt_tokens:100,completion_tokens:900,total_tokens:1000};
+ if(mode==="bound")r.choices[0].message.content=JSON.stringify({expected:"2"});
+ if(mode==="bound-null")r.choices[0].message.content=JSON.stringify({expected:null});
+ if(mode==="bound-prose")r.choices[0].message.content=JSON.stringify({expected:"2",answer:"PRIVATE_SYNTHETIC_PROSE"});
+ if(mode==="bound-number")r.choices[0].message.content=JSON.stringify({expected:2});
+ if(mode==="bound-warning"){r.choices[0].message.content=JSON.stringify({expected:"2"});res.setHeader("Warning",'199 omlx "response_format strict json_schema not enforced; output is NOT schema-enforced"')}
  if(mode==="calculation")r.choices[0].message.content=JSON.stringify({...good,calculation:{kind:"force",values:{push:"8",friction:"0",mass:"2"},expected:"4"}});
  res.writeHead(200,{"Content-Type":"application/json"});res.end(JSON.stringify(r));
 });
@@ -73,6 +78,14 @@ try{
  mode="calculation";r=await run({...input,outputContract:"jafla-response-with-optional-calculation-v2"},meta);
  test(r.calculation.kind==="force"&&r.output.answer===good.answer,"optional structured calculation");
  r=await run(input,meta);test(r.output===null,"calculation prohibited without verifier contract");
+ const bound={...input,outputContract:"jafla-bound-calculation-v3"};
+ mode="bound";r=await run(bound,meta);
+ test(r.check?.expected==="2"&&!Object.hasOwn(r,"output")&&r.metrics.contractMatched&&last.body.response_format.json_schema.strict===true&&last.body.response_format.json_schema.schema.additionalProperties===false,"new scalar-only strict schema transported");
+ mode="bound-null";r=await run(bound,meta);test(r.check?.expected===null&&r.metrics.contractMatched,"explicit abstention allowed");
+ mode="bound-prose";r=await run(bound,meta);test(r.check===null&&r.metrics.unexpectedAnswer&&!JSON.stringify(r).includes("PRIVATE_SYNTHETIC_PROSE"),"reported real failure shape rejected without leaking prose");
+ mode="calculation";r=await run(bound,meta);test(r.check===null&&r.metrics.unexpectedAnswer,"legacy free-text contract rejected");
+ mode="bound-number";r=await run(bound,meta);test(r.check===null&&!r.metrics.contractMatched,"non-string scalar rejected without coercion");
+ mode="bound-warning";r=await run(bound,meta);test(r.check?.expected==="2"&&r.metrics.formatWarning===true,"oMLX downgrade captured; server still enforces shape");
  mode="hang";await rejects(()=>createLocalProvider({...config,timeoutMs:20})(input,meta));
  const abort=new AbortController();abort.abort();await rejects(()=>run(input,{...meta,signal:abort.signal}));
  mode="ok";
