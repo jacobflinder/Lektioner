@@ -27,3 +27,6 @@ Utkast: 10 bildkopplingar, 108 konstruerade övningsposter i tre stödnivåer. A
 
 ## Ny rättning
 Källspärr jämför exakt ursprunglig statisk HTML med Git-blob 443f29c650a6c7303571038af454e20ef7e4c02c, endast två dokumenterade tilläggstaggar undantas. Samma-origin för statisk fil, inga elevuppgifter, ingen AI-server. Sandbox har fortsatt nätförbud. Kartans blob synkroniserad med de fem redan omgranskade korten (innehåll oförändrat). Figuren flyttas in i lösningsparet vid första steget i stället för att dupliceras; tidigare led ligger kvar. Nya tester krävs.
+
+## Ämnes- och bildkontroll
+Samtliga 108 poster: prompt, korrekt svar och sista lösningsled genomgångna; sidroller, likformighet, kvotval, arcus, nämnaralgebra och de två arctan-metoderna stämmer. Oberoende numerisk kontroll för samtliga fyra varianter av tre sidberäkningar, två vinkelberäkningar och sammansatt vinkel (24 numeriska kontrollpunkter). Chromium 390 och 1280 renderade utmaningsbilder inspekterade; särskilt sidrollsbyte och deltrianglar. Enhetsmellanrum och gemensam längdskala för likformighetsfigurer rättade; BCD namnges tydligt i felanalysen. Slutbild får separat skärmbild i nästa test. Ny version behöver omtest och ny visuell kontroll innan publicering.

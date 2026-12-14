@@ -34,7 +34,7 @@ for(const [i,t] of data.entries()){
    await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
    assert.ok((await f.locator('#explain').textContent()).trim().length>20,'summary '+(i+1));
    await f.getByRole('button',{name:'Vad behöver jag kunna?',exact:true}).click();
-   if(i===9){assert.equal(await f.locator('#nav button').count(),0);continue}
+   if(i===9){assert.equal(await f.locator('#nav button').count(),0);await page.locator('#jafla-drawer').screenshot({path:'jafla-ratvinkliga-trianglar-qa/slide-10-'+width+'.png'});continue}
    await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
    await f.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
    await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
