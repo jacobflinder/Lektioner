@@ -13,6 +13,19 @@
       ],
       "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan. WebKit-regression åtgärdad: Fokus-kontrollen döljs tillfälligt under öppen Jafla, återställs vid stängning. Layout enligt Jacob: Jafla i normal dokumentordning under lektionen; ingen ändring av ämnesinnehåll eller godkännande. Lösningsstegen och figurerna bevaras kumulativt enligt Jacobs uttryckliga beslut; ny figur enbart vid förändring, tidigare matematik ligger kvar. Figur och beräkning sammanförda i kompakta par, tidigare lösning bevaras; inget ändrat ämnesinnehåll.",
       "coverage": "Samtliga tio bilder mappade i JAFLA-PILOT.md: start och PhET, kraftlag, demon, krafter längs linje och vinkelrätt, systemval, bokarbete, slutavstämning utan facit. Befintliga fem kort bibehålls, nytt statiskt stöd använder samma metoder med nya exempel."
+    },
+    "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
+      "kind": "content",
+      "sourceDigest": "771c034dcfac2b9c3de508877c5eac77ada230327442993500e9928fbae85af4",
+      "cardIds": [
+        "ma3c-trig-ratvinkliga-trianglar-arcus",
+        "ma3c-trig-ratvinkliga-trianglar-book",
+        "ma3c-trig-ratvinkliga-trianglar-ratios",
+        "ma3c-trig-ratvinkliga-trianglar-side",
+        "ma3c-trig-ratvinkliga-trianglar-subtriangles"
+      ],
+      "note": "Granskning av den statiska Jafla-piloten mot befintlig publicerad webblektion, inte ny lärarattest för AI. Ordinarie HTML är byte för byte identisk efter borttagning av exakt två additiva Jafla-taggar; blob 443f29c650a6c7303571038af454e20ef7e4c02c före, 04a4b23037ff4912127c83b54faede2128ef2799 efter. De fem befintliga ämneskorten har källbindning till det nya HTML-blobbet. Alla 108 övningsposter genomgångna i föregående granskning och strukturkontrollerade efter ändring; 24 numeriska sid- och vinkelkontroller oberoende omräknade igen, 144 uppgiftsbyten utan omedelbar upprepning. Renderade utmanings-/avslutsvyer för alla 10 bilder granskade i Chromium 390 och 1280 (run 49333302093, artifacts 16783346762, 16784620857). Kvarvarande fast navigering är scrollbar, inte en avklippt formel. Original-PDF 240124/29 och transkription återlästa; äldre repetitionsvideo och nya bokens nivågränser inte nyverifierade. Stödet följer redan publicerad uppdelning och uppgiftsangivelser, inte en ändring av ordinarie lektion. Full webbläsarmatris och grön sampubliceringskontroll krävs innan merge; ingen ändring av approvals.json.",
+      "coverage": "JAFLA-KALLKARTA.md: alla 10 publicerade bilder. Likformighet, sidroller, tre kvotdefinitioner och tan=sin/cos; tre sidfall i etablerad ordning inklusive x i nämnaren; arcus före beräkning, gradläge; två rätvinkliga deltrianglar med två arctan och differens enligt webbens valda exempel; bokarbete enligt befintliga sidor och hela nivåer. Slutbild begränsad till repetition utan facit. Inga nya filmer, Socrative, bedömningsuppgifter eller AI-anslutningar."
     }
   },
   "shared": {},
