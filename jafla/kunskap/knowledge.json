@@ -13269,7 +13269,7 @@
         "tangens"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
@@ -13308,7 +13308,7 @@
         "sinus"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
@@ -13333,7 +13333,7 @@
         "vinkelberäkning"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
@@ -13361,7 +13361,7 @@
         "deltrianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
       "location": "Två vinklar ger den sökta vinkeln",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "Beräkna båda vinklarna från samma referenslinje med tangens och ta deras skillnad. ∠ACD=arctan(8/6)≈53,13°, ∠ACB=arctan(13/6)≈65,22°, ∠DCB≈12,1°.",
@@ -13386,7 +13386,7 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+      "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
       "location": "Nu räknar du i boken",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -21212,7 +21212,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "blob": "443f29c650a6c7303571038af454e20ef7e4c02c",
+        "blob": "04a4b23037ff4912127c83b54faede2128ef2799",
         "locations": [
           {
             "title": "Sinus, cosinus och tangens",
