@@ -7,6 +7,7 @@ import {createVerifiedLocalPilot} from "./verified-library.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
+import {gradeRequest,neutralGradeReply} from "./grade-neutral.mjs";
 import {checkCalculation} from "./sympy-adapter.mjs";
 import {createLocalQueue} from "./local-queue.mjs";
 import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
@@ -87,7 +88,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    let r;
    if(req.url==="/api/answer"){
     if((!exact(b,"course,lesson,question")&&!exact(b,"course,lesson,question,slide"))||!validContext(b))return send(res,400,failure("invalid-request"));
-    r=await measured(safeMeta(b.course,b.lesson,false),()=>verified.answer(b,auth));
+    r=await measured(safeMeta(b.course,b.lesson,false),()=>gradeRequest(b.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[],technical:{providerInvoked:false,sourceIds:[],metrics:null}}:verified.answer(b,auth));
    }else if(req.url==="/api/fixture"){
     if(!exact(b,""))return send(res,400,failure("invalid-request"));
     r=await measured(safeMeta("Fy1","Fast syntetiskt kontrollproblem",false,"Resultantkraft"),async()=>{
@@ -142,7 +143,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    guard=acquireRunMarker(directory);
    store=openUsage(join(directory,"usage.sqlite"));
    const local={port:8000,model:process.env.JAFLA_LOCAL_MODEL,apiKey:process.env.JAFLA_LOCAL_API_KEY,omlxContextTokens:8192,maxTokens:Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),omlxReasoning:process.env.JAFLA_OMLX_REASONING??"off"};
-   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:process.env.JAFLA_EXPERIMENTAL_SYNTHETIC_IMAGES==="1",python:process.env.JAFLA_PYTHON??"python3"});
+   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3"});
    await new Promise((resolve,reject)=>{service.server.once("error",reject);service.server.listen(8787,"127.0.0.1",resolve)});
    console.log("Syntetisk lokal lärarpilot: http://127.0.0.1:8787/pilot (jacob)");
    let stopping=false;

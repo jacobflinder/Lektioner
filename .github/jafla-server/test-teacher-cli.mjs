@@ -19,7 +19,7 @@ const engine=http.createServer(async(req,res)=>{
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  if(hold){arrived?.();return}
  const data=JSON.parse(b.messages[1].content);
- res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify({outcome:"answer",answer:"",citations:[data.evidence[0].id],calculation:{kind:"force",values:{push:"12",friction:"4",mass:"4"},expected:"2"}})}}]}));
+ res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify({expected:"2"})}}]}));
 });
 let n=0;const check=(v,m)=>{assert.ok(v,m);n++};
 const bounded=(p,ms=12000)=>new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error("CLI test timeout")),ms);p.then(v=>{clearTimeout(t);resolve(v)},e=>{clearTimeout(t);reject(e)})});

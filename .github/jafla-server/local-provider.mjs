@@ -27,7 +27,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   signal?.addEventListener("abort",cancel,{once:true});
   req.end(raw);
  });
- async function complete(messages,{signal,reservationUnits},requestLimit){
+ async function complete(messages,{signal,reservationUnits},requestLimit,responseFormat={type:"json_object"}){
   if(!positive(reservationUnits,100000))throw Error("Invalid local reservation");
   const started=performance.now();
   const thinking=omlxReasoning==="auto"?{}:{chat_template_kwargs:{enable_thinking:omlxReasoning==="on"}};
@@ -45,7 +45,9 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   // oMLX v0.8.5 ChatCompletionRequest normalizes enable_thinking into the template.
   // Auto deliberately leaves the parameter absent. Do not send reasoning_effort=none.
   // Model/profile forced settings may override a request, so this is requested mode only.
-  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:{type:"json_object"},...thinking},signal,requestLimit);
+  const inferenceStarted=performance.now();
+  const r=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:responseFormat,tool_choice:"none",...thinking},signal,requestLimit);
+  const inferenceMs=Math.round(performance.now()-inferenceStarted);
   const usage=r?.usage;
   // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
   // of the gate. The reservation must be provisioned for the local workload.
@@ -55,7 +57,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const reportedReasoning=usage.completion_tokens_details?.reasoning_tokens;
   const reasoningTokens=Number.isSafeInteger(reportedReasoning)&&reportedReasoning>=0&&reportedReasoning<=usage.completion_tokens?reportedReasoning:null;
   const finishReason=["stop","length","tool_calls","content_filter","function_call"].includes(firstChoice?.finish_reason)?firstChoice.finish_reason:null;
-  const metrics={elapsedMs:Math.round(performance.now()-started),promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
+  const metrics={elapsedMs:Math.round(performance.now()-started),inferenceMs,promptTokens:usage.prompt_tokens,completionTokens:usage.completion_tokens,totalTokens:units,omlxReasoningRequested:omlxReasoning,reasoningTokens,reasoningContentPresent:typeof firstChoice?.message?.reasoning_content==="string"?!!firstChoice.message.reasoning_content.trim():null,finishReason,
    contextPreflight:preflight,contextLimitConfigured:omlxContextTokens,contextCheck:isImage?"media-not-precounted":preflight?"text-precounted":"not-configured",
    promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")};
   // Keep reported usage even if output is malformed, truncated or tool-like.
@@ -73,14 +75,22 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
  async function localProvider(input,{signal,reservationUnits}={}){
   if(!input||input.simulation!==true||!Array.isArray(input.tools)||input.tools.length!==0||typeof input.instructions!=="string"||!input.data||!positive(reservationUnits,100000))throw Error("Invalid synthetic pilot input");
   const user=JSON.stringify(input.data);
-  const contract=input.outputContract==="jafla-response-with-optional-calculation-v2"
+  const bound=input.outputContract==="jafla-bound-calculation-v3";
+  const contract=bound? "Return only the JSON object with the single key expected (string or null). No answer, calculation, citations or other properties.":input.outputContract==="jafla-response-with-optional-calculation-v2"
    ?"Return a JSON object with outcome, answer, citations and optionally calculation. calculation must be {kind,values,expected}. Do not add any other fields."
    :"Return a JSON object with exactly outcome, answer, citations.";
   const system=input.instructions+"\n"+contract;
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
-  if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2"].includes(input.outputContract))throw Error("Invalid text output contract");
-  const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits});
+  if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3"].includes(input.outputContract))throw Error("Invalid text output contract");
+  const schema=bound?{type:"json_schema",json_schema:{name:"jafla_bound_value",strict:true,schema:{type:"object",properties:{expected:{type:["string","null"]}},required:["expected"],additionalProperties:false}}}:undefined;
+  const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits},undefined,schema);
   if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
+  if(bound){
+   const shape=parsed&&Object.keys(parsed).join(",")==="expected"&&(parsed.expected===null||typeof parsed.expected==="string"&&parsed.expected.length>0&&parsed.expected.length<=120);
+   // No raw model output in diagnostics, not even unrecognized key names.
+   const diagnostic={...metrics,contract:"jafla-bound-calculation-v3",contractMatched:!!shape,unexpectedAnswer:typeof parsed?.answer==="string"&&parsed.answer.length>0};
+   return {check:shape?{expected:parsed.expected}:null,usageUnits,metrics:diagnostic};
+  }
   const invalid=()=>({output:null,usageUnits,metrics});
   if(!parsed)return invalid();
   const keys=Object.keys(parsed).sort().join(",");

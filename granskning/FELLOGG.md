@@ -162,6 +162,10 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Status: Delrättelse kodimplementerad, CI och riktig oMLX-körning återstår.
 - Åtgärd: operatörsvalt oMLX-kontexttak, verklig tokenizerförhandskontroll för text inklusive utdatareservation, ingen tyst förkortning, efterkontroll av rapporterad användning. Off/On kan provas med samma kontext. Versionens tokenizer avvisar bilddelar; exakt multimodal förhandskontroll saknas. Ingen elevgodkänd drift.
 
+### JAFLA-TECH-010 – Verkligt M3-prov: motstridigt check-only-format
+- Rapport 2026-12-14: PR #554 kommentar 7694601317, exakt math-check-free-text-not-allowed före verifier.
+- Åtgärd: separat en-fältskontrakt med oMLX strict json_schema, serverbundna givna värden, inga fria svar. Rå modellutdata ej observerade. CI och omprov på verklig modell krävs; inte stängt som verkligt driftfel ännu.
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

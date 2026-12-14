@@ -7,6 +7,8 @@ const reasons={
  "no-approved-matching-source":"Inget godkänt kort för denna fråga i vald lektion. Jafla avstår.",
  "no-approved-slide-context":"Inget godkänt kort vid den angivna lektionsbilden.",
  "local-context-insufficient":"Frågan, metodunderlaget och det reserverade svaret ryms inte i kontexten. Ingen generering genomfördes.",
+ "math-check-contract-invalid":"Modellen följde inte det avgränsade beräkningsformatet. Ingen oberoende kontroll kunde genomföras.",
+ "grade-like-feedback":"Jafla höll tillbaka ett betygsliknande svar. Be i stället om konkret hjälp med ett steg i lösningen.",
  "math-check-mismatch":"Den oberoende kontrollen stämmer inte. Modellsvar har hållits tillbaka.",
  "invalid-stage-or-version":"Bildgranskningens aktuella version måste bekräftas.",
  "unresolved-transcription":"Minst en rad behöver fortfarande förtydligas.",

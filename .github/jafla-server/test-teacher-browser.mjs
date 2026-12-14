@@ -16,7 +16,7 @@ const engine=http.createServer(async(req,res)=>{
  const b=JSON.parse(raw);calls.push({path:req.url,b});
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  const image=Array.isArray(b.messages[1].content),data=image?null:JSON.parse(b.messages[1].content);
- const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:{outcome:"answer",answer:"",citations:[data.evidence[0].id],calculation:{kind:"force",values:{push:"12",friction:"4",mass:"4"},expected:"2"}};
+ const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:{expected:"2"};
  res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify(content)}}]}));
 });
 await new Promise(r=>engine.listen(0,"127.0.0.1",r));
