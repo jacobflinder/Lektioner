@@ -30,3 +30,8 @@ Källspärr jämför exakt ursprunglig statisk HTML med Git-blob 443f29c650a6c73
 
 ## Ämnes- och bildkontroll
 Samtliga 108 poster: prompt, korrekt svar och sista lösningsled genomgångna; sidroller, likformighet, kvotval, arcus, nämnaralgebra och de två arctan-metoderna stämmer. Oberoende numerisk kontroll för samtliga fyra varianter av tre sidberäkningar, två vinkelberäkningar och sammansatt vinkel (24 numeriska kontrollpunkter). Chromium 390 och 1280 renderade utmaningsbilder inspekterade; särskilt sidrollsbyte och deltrianglar. Enhetsmellanrum och gemensam längdskala för likformighetsfigurer rättade; BCD namnges tydligt i felanalysen. Slutbild får separat skärmbild i nästa test. Ny version behöver omtest och ny visuell kontroll innan publicering.
+
+## Fortsatt granskning 14 december
+- Läste samtliga tio befintliga lektionsbilder (index.html blob 04a4b23037ff4912127c83b54faede2128ef2799). Definitioner före beräkningar, x i nämnare, arcus, två arctan och differens samt alla deluppgifter på minst två hela nivåer bevaras. Exakta trigonometriska värden hör till nästa lektion enligt befintlig uppdelning.
+- Rättat förutsägbar svarsalternativordning och identiskt exempel/självtest. Svar blandas lokalt; uppgiftsval jämför prompt och figur för att undvika omedelbar repetition. Figurerna på startbilden avslöjar inte längre den efterfrågade slutsatsen om vinklarna. Ingen elevdata lagras.
+- Ny regression för byte mellan exempel, uppgift och självtest samt respons på alla tre svarsknappar. Ändringar sparade i 0c31dd0431d9bcc3913ac86271428d0fa4ee59d2 och testet i 91785fc176011ca882692b7c19ce6a89628a2fca. Ny browserkörning, slutlig visuell kontroll och sampubliceringspost krävs fortfarande. Ingen lärarattest.
