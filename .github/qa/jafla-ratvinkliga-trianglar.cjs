@@ -40,6 +40,16 @@ for(const [i,t] of data.entries()){
    await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
    await f.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
    await f.getByRole('button',{name:'Förklara varför',exact:true}).click();
+   // A solved example and a subsequent quiz/self-test must not have identical prompts and figures.
+   const questionKey=async()=>[await f.locator('#explain').innerHTML(),await f.locator('#figure').innerHTML()].join('\u0000');
+   await f.locator('#actions').getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
+   const solved=await questionKey();
+   await f.locator('#actions').getByRole('button',{name:'Ge mig en uppgift',exact:true}).click();
+   const practice=await questionKey();assert.notEqual(practice,solved,'practice repeats solved example '+i);
+   await f.locator('#actions').getByRole('button',{name:'Testa om jag förstått',exact:true}).click();
+   assert.notEqual(await questionKey(),practice,'self-test repeats practice '+i);
+   // Exercise all three answer buttons; feedback must exist regardless of shuffled position.
+   for(const b of await f.locator('#choices button').all()){await b.click();assert.ok((await f.locator('#feedback').textContent()).trim().length>0);}
    for(const name of ['Visa ett enklare exempel','Ge mig en uppgift','Testa om jag förstått','Utmana mig mer']){
      await f.locator('#actions').getByRole('button',{name,exact:true}).click();
      if(name!=='Visa ett enklare exempel'){
