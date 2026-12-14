@@ -63,8 +63,17 @@ for(let i=0;i<10;i++){
   assert.equal(await f.locator('#math .solution-step').count(),steps);
   assert.equal(await f.locator('#figures svg').first().isVisible(),true);
   assert.equal(await f.locator('#work-area #figures').count(),1);
-  const snapshots=await f.locator('#work-area .figures').evaluateAll(nodes=>nodes.map(el=>el.innerHTML));
-  for(let j=1;j<snapshots.length;j++)assert.notEqual(snapshots[j],snapshots[j-1],'Do not repeat unchanged figures');
+  const layout=await f.locator('#math').evaluate(el=>[...el.querySelectorAll('.solution-pair')].map(pair=>{
+    const figure=pair.querySelector(':scope > .figures'),steps=pair.querySelector('.pair-steps'),fr=figure.getBoundingClientRect(),sr=steps.getBoundingClientRect();
+    const mobile=matchMedia('(max-width:700px)').matches;
+    return {mobile,figureCount:figure.querySelectorAll('svg').length,stepCount:steps.querySelectorAll('.solution-step').length,gap:mobile?sr.top-fr.bottom:sr.left-fr.right,refs:[...steps.querySelectorAll('.solution-step')].map((s,i)=>({i,math:s.querySelectorAll('math[display="block"]').length,near:!!s.querySelector('.mobile-figure-reference'),shown:!!s.querySelector('.mobile-figure-reference')?.getClientRects().length}))};
+  }));
+  assert.ok(layout.length>0);
+  for(const row of layout){
+    assert.ok(row.figureCount>0,'Every calculation group has a figure');
+    assert.ok(row.gap>=-2&&row.gap<=18,'Figure and calculation must be adjacent: '+JSON.stringify(row));
+    for(const step of row.refs)if(step.i>0&&step.math){assert.equal(step.near,true);assert.equal(step.shown,row.mobile);}
+  }
   await page.waitForFunction(()=>Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)>120);
   const fit=await f.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
   await page.waitForFunction(h=>Math.abs(Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)-h)<=4,fit);

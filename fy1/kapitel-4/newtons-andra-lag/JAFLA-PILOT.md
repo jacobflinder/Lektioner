@@ -22,3 +22,6 @@ Jacob valde en utfällbar panel efter ordinarie lektionsbild och navigering, int
 
 ## Kumulativ lösning enligt Jacobs återkoppling
 Uppgiften, givna storheter, startfiguren och alla redan visade lösningssteg ligger kvar. Nästa steg lägger till exakt ett nytt steg med MathML; om figuren ändras tillkommer en ny figur intill det steget, utan att tidigare figurer flyttas eller raderas. Oförändrade figurer dupliceras inte. Ingen automatisk scroll tillbaka till början. Test jämför föregående stegs innehåll före och efter varje klick. Ämnesinnehållet är oförändrat.
+
+## Figur och uträkning hör ihop
+Beräkningar grupperas med sin figur: två kolumner på större skärm (14 px mellan dem), en kompakt figur direkt ovanför beräkning på mobil. Samma figur delas av korta sammanhängande steg; vid längre avstånd eller ändrat figurstadium tillkommer en ny lokal figur, och på mobil visas en lokal referens inför ytterligare beräkning. Tidigare figurer och mellanled raderas inte. Diagram begränsas till läsbar storlek, matematik och uppgift oförändrade. QA mäter avstånd och verifierar tidigare steg.
