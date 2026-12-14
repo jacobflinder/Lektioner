@@ -3,7 +3,7 @@
   "lessons": {
     "fy1/kapitel-4/newtons-andra-lag/index.html": {
       "kind": "content",
-      "sourceDigest": "f7070d9a80e7ee411badf893cccf392f74dd96480742b6c11455c7cd12aa0676",
+      "sourceDigest": "55e1ce74c4263f2b22501daa4e080a42dbf86d1da8aa75cee1f7d13fa9736771",
       "cardIds": [
         "fy1-force-newton2-book",
         "fy1-force-newton2-model",
@@ -11,7 +11,7 @@
         "fy1-force-system-cart",
         "newton2"
       ],
-      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan. WebKit-regression åtgärdad: Fokus-kontrollen döljs tillfälligt under öppen Jafla, återställs vid stängning.",
+      "note": "Befintlig lektionskälla oförändrad. Statisk Jafla-pilot återanvänder v7 efter källkontroll mot publicerad undervisningskod; ny hjälp och övningsvarianter, inte ändrad ordinarie metod. Ingen lärarattest för AI-kort, inga nya godkännanden. Originalfilm och PDF inte åtkomliga för slutgranskning. Visuellt förbättrad efter första browseromgången: figur i aktuellt steg och fokusknappen på lektionssidan. WebKit-regression åtgärdad: Fokus-kontrollen döljs tillfälligt under öppen Jafla, återställs vid stängning. Layout enligt Jacob: Jafla i normal dokumentordning under lektionen; ingen ändring av ämnesinnehåll eller godkännande. Lösningsstegen och figurerna bevaras kumulativt enligt Jacobs uttryckliga beslut; ny figur enbart vid förändring, tidigare matematik ligger kvar. Figur och beräkning sammanförda i kompakta par, tidigare lösning bevaras; inget ändrat ämnesinnehåll.",
       "coverage": "Samtliga tio bilder mappade i JAFLA-PILOT.md: start och PhET, kraftlag, demon, krafter längs linje och vinkelrätt, systemval, bokarbete, slutavstämning utan facit. Befintliga fem kort bibehålls, nytt statiskt stöd använder samma metoder med nya exempel."
     }
   },

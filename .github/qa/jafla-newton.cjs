@@ -12,19 +12,25 @@ await page.goto('http://127.0.0.1:8123'+path);
 await page.locator('#jafla-launch').waitFor();
 assert.equal(await page.locator('#stage .slide').count(),10);
 assert.equal(await page.locator('#jafla-drawer').isVisible(),false);
+const stageWidth=await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width);
+assert.equal(await page.locator('#jafla-inline').evaluate(el=>el.previousElementSibling.classList.contains('end-controls')),true);
 const counts=await page.locator('#stage .slide').evaluateAll(s=>s.map(x=>x.querySelectorAll('.step').length));
 const title=async()=>page.locator('.slide.active .page-title').textContent();
 const open=async()=>{if(!await page.locator('#jafla-drawer').isVisible())await page.locator('#jafla-launch').click();};
 const close=async()=>{if(await page.locator('#jafla-drawer').isVisible())await page.locator('.jafla-close').click()};
 let f=page.frameLocator('#jafla-drawer iframe');
 for(let i=0;i<10;i++){
- if(width<1180)await close();
  await page.locator('#jump').selectOption(String(i));await open();
  await f.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av 10 · '+await title()}).waitFor();
  await f.locator('#help-menu').waitFor();
  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
  assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
- if(await page.locator('#pf-ui').count())assert.equal(await page.locator('#pf-ui').isVisible(),false);
+ assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2,'Lesson width unchanged');
+ assert.equal(await page.locator('.shell').evaluate(el=>el.inert),false);
+ assert.equal(await page.locator('#jafla-drawer').evaluate(el=>getComputedStyle(el).position),'relative');
+ const bounds=await page.evaluate(()=>({lesson:document.querySelector('#stage').getBoundingClientRect().bottom,nav:document.querySelector('.end-controls').getBoundingClientRect().bottom,help:document.querySelector('#jafla-drawer').getBoundingClientRect().top}));
+ assert.ok(bounds.help>=bounds.lesson&&bounds.help>=bounds.nav,'Help must sit below the lesson and navigation');
+ if(await page.locator('#pf-ui').count())assert.notEqual(await page.locator('#pf-ui').evaluate(el=>getComputedStyle(el).visibility),'hidden');
  await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
  await f.locator('.summary-point').first().waitFor();
  assert.equal(await f.locator('.summary-assignment').count(),i===8?1:0);
@@ -43,12 +49,34 @@ for(let i=0;i<10;i++){
     await f.locator('#hint').click();
     await f.locator('#new').click();
   }
-  let steps=0;while(await f.locator('#solution').isEnabled()){await f.locator('#solution').click();if(++steps>10)throw Error('step limit')}
+  let steps=0;const work=f.locator('#work-area');
+  while(await f.locator('#solution').isEnabled()){
+    const before=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    await f.locator('#solution').click();if(++steps>10)throw Error('step limit');
+    const after=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    assert.equal(after.given,before.given,'Initial figure must remain');
+    assert.deepEqual(after.steps.slice(0,-1),before.steps,'All earlier mathematics and figures must remain verbatim');
+    assert.equal(after.steps.length,before.steps.length+1,'Exactly one new step appended');
+  }
   assert.ok(steps>=2);
   assert.ok(await f.locator('#math math').count()>0);
   assert.equal(await f.locator('#math .solution-step').count(),steps);
-  assert.equal(await f.locator('#math .solution-step:last-child #figures svg').first().isVisible(),true);
-  assert.equal(await f.locator('#math .solution-step #figures').count(),1);
+  assert.equal(await f.locator('#figures svg').first().isVisible(),true);
+  assert.equal(await f.locator('#work-area #figures').count(),1);
+  const layout=await f.locator('#math').evaluate(el=>[...el.querySelectorAll('.solution-pair')].map(pair=>{
+    const figure=pair.querySelector(':scope > .figures'),steps=pair.querySelector('.pair-steps'),fr=figure.getBoundingClientRect(),sr=steps.getBoundingClientRect();
+    const mobile=matchMedia('(max-width:700px)').matches;
+    return {mobile,figureCount:figure.querySelectorAll('svg').length,stepCount:steps.querySelectorAll('.solution-step').length,gap:mobile?sr.top-fr.bottom:sr.left-fr.right,refs:[...steps.querySelectorAll('.solution-step')].map((s,i)=>({i,math:s.querySelectorAll('math[display="block"]').length,near:!!s.querySelector('.mobile-figure-reference'),shown:!!s.querySelector('.mobile-figure-reference')?.getClientRects().length}))};
+  }));
+  assert.ok(layout.length>0);
+  for(const row of layout){
+    assert.ok(row.figureCount>0,'Every calculation group has a figure');
+    assert.ok(row.gap>=-2&&row.gap<=18,'Figure and calculation must be adjacent: '+JSON.stringify(row));
+    for(const step of row.refs)if(step.i>0&&step.math){assert.equal(step.near,true);assert.equal(step.shown,row.mobile);}
+  }
+  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)>120);
+  const fit=await f.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
+  await page.waitForFunction(h=>Math.abs(Number.parseFloat(document.querySelector('#jafla-drawer iframe').style.height)-h)<=4,fit);
  }
  if(i===3){await f.locator('#figures svg [data-term]').first().hover();await f.locator('#local-term-tooltip').waitFor();await page.screenshot({path:'jafla-newton-qa/tooltip-'+width+'.png'});}
  await page.screenshot({path:'jafla-newton-qa/slide-'+(i+1)+'-'+width+'.png'});
@@ -66,10 +94,11 @@ assert.ok(child);assert.equal(await child.evaluate(()=>{try{void parent.document
 assert.equal(await child.evaluate(()=>{try{void localStorage.length;return false}catch{return true}}),true);
 assert.equal(await child.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'")),true);
 // A forged message from either page itself must not change the active view or close the drawer.
-await page.evaluate(()=>window.postMessage({type:'jafla:close'},location.origin));
+await page.evaluate(()=>{window.postMessage({type:'jafla:close'},location.origin);window.postMessage({type:'jafla:height',height:23000},location.origin)});
 await child.evaluate(()=>window.postMessage({type:'jafla:context',index:9},'*'));
 await child.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.equal(await page.locator('#jafla-drawer').isVisible(),true);
+assert.ok(await page.locator('#jafla-drawer iframe').evaluate(el=>parseFloat(el.style.height)<23000));
 assert.ok((await f.locator('#jafla-context').textContent()).includes('Bild 4 av 10'));
 assert.equal(await child.evaluate(async()=>{try{await fetch('http://127.0.0.1:8123/jafla-prohibited-test');return false}catch{return true}}),true);
 assert.ok(!requests.some(u=>u.includes('jafla-prohibited-test')));

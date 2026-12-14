@@ -7,31 +7,29 @@ const stage=document.getElementById('stage'),shell=document.querySelector('.shel
 if(!stage||!shell||!window.Fy1Lesson||window.Fy1Lesson.data.pages.map(p=>p.title).join('\u0000')!==titles.join('\u0000'))return;
 const launcher=document.createElement('button');launcher.type='button';launcher.id='jafla-launch';launcher.setAttribute('data-focus-exclude','');launcher.setAttribute('aria-controls','jafla-drawer');launcher.setAttribute('aria-expanded','false');
 const face=document.createElement('img');face.alt='';face.src=poses[0];const label=document.createElement('span');label.textContent='Jafla';launcher.append(face,label);
-const drawer=document.createElement('aside');drawer.id='jafla-drawer';drawer.hidden=true;drawer.setAttribute('data-focus-exclude','');drawer.setAttribute('role','dialog');drawer.setAttribute('aria-labelledby','jafla-drawer-title');
+const drawer=document.createElement('aside');drawer.id='jafla-drawer';drawer.hidden=true;drawer.setAttribute('data-focus-exclude','');drawer.setAttribute('role','region');drawer.setAttribute('aria-labelledby','jafla-drawer-title');
 const header=document.createElement('div');header.className='jafla-drawer-head';const heading=document.createElement('strong');heading.id='jafla-drawer-title';heading.textContent='Jafla – hjälp på den här bilden';
-const close=document.createElement('button');close.type='button';close.className='jafla-close';close.textContent='Stäng';close.setAttribute('aria-label','Stäng Jafla');header.append(heading,close);drawer.append(header);document.body.append(drawer);
+const close=document.createElement('button');close.type='button';close.className='jafla-close';close.textContent='Stäng';close.setAttribute('aria-label','Stäng Jafla');header.append(heading,close);drawer.append(header);const host=document.createElement('section');host.id='jafla-inline';host.setAttribute('data-focus-exclude','');host.setAttribute('aria-label','Jafla – frivillig hjälp');host.append(launcher,drawer);shell.append(host);
 let frame=null,index=-1,ready=false,open=false;
-const narrow=matchMedia('(max-width:1179px)');
-function accessibility(){drawer.setAttribute('aria-modal',String(open&&narrow.matches));shell.inert=open&&narrow.matches;}
 function send(reset=false){if(open&&ready&&index>=0&&frame?.contentWindow)frame.contentWindow.postMessage({type:'jafla:context',index,reset},'*')}
-function shut(focus=true){if(!open)return;open=false;drawer.hidden=true;document.body.classList.remove('jafla-open');launcher.setAttribute('aria-expanded','false');face.src=poses[0];accessibility();if(focus)launcher.focus({preventScroll:true});window.dispatchEvent(new Event('resize'))}
+function shut(focus=true){if(!open)return;open=false;drawer.hidden=true;launcher.setAttribute('aria-expanded','false');face.src=poses[0];if(focus){launcher.focus({preventScroll:true});launcher.scrollIntoView({block:'nearest',behavior:'instant'})}}
 function sync(){const current=stage.querySelector('.slide.active'),n=current?Number(current.id.replace(/^bild-/,''))-1:-1;const title=current?.querySelector('.page-title')?.textContent;
- if(!Number.isInteger(n)||n<0||n>=titles.length||title!==titles[n]){launcher.remove();index=-1;shut(false);return}
- const changed=n!==index;index=n;const head=current.querySelector('.page-head');if(head&&!head.contains(launcher))head.append(launcher);
+ if(!Number.isInteger(n)||n<0||n>=titles.length||title!==titles[n]){host.hidden=true;index=-1;shut(false);return}
+ const changed=n!==index;index=n;host.hidden=false;
  if(changed)send(true)
 }
-function show(){sync();if(index<0)return;if(open){shut();return}open=true;drawer.hidden=false;document.body.classList.add('jafla-open');launcher.setAttribute('aria-expanded','true');face.src=poses[1];accessibility();
+function show(){sync();if(index<0)return;if(open){shut();return}open=true;drawer.hidden=false;launcher.setAttribute('aria-expanded','true');face.src=poses[1];
  if(!frame){frame=document.createElement('iframe');frame.title='Jafla – hjälp för aktuell lektionsbild';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('referrerpolicy','no-referrer');drawer.append(frame);frame.src='jafla-panel.html';}
  else send();
- close.focus({preventScroll:true});window.dispatchEvent(new Event('resize'));
+ close.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});
 }
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!=='null')return;
  if(e.data?.type==='jafla:ready'){ready=true;send(true)}
  if(e.data?.type==='jafla:close')shut();
+ if(e.data?.type==='jafla:height'&&Number.isInteger(e.data.height)&&e.data.height>=120&&e.data.height<=24000){frame.style.height=e.data.height+'px';}
 });
 launcher.addEventListener('click',show);close.addEventListener('click',()=>shut());
 drawer.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()}});
-narrow.addEventListener('change',accessibility);
 new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
 stage.addEventListener('lesson:reset',e=>{if(e.target.id==='bild-'+(index+1))send(true)},true);
 sync();

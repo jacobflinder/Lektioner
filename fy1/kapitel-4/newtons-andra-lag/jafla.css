@@ -1,18 +1,12 @@
-#jafla-launch{display:inline-flex;align-items:center;gap:7px;flex:none;padding:4px 11px 4px 4px;min-height:46px;border:1px solid #b5cfd6;border-radius:999px;background:white;color:#173b48;font:650 15px/1.2 system-ui,sans-serif;cursor:pointer;margin:1px 0 8px}
-#jafla-launch img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 25%}
+/* Jafla sits below the original lesson and its navigation at every width. */
+#jafla-inline{margin:0 0 24px;padding:12px 0 0;border-top:1px solid #cddfe5;scroll-margin-top:12px}
+#jafla-inline[hidden],#jafla-drawer[hidden]{display:none!important}
+#jafla-launch{display:inline-flex;align-items:center;gap:10px;padding:6px 15px 6px 6px;min-height:54px;border:1px solid #b5cfd6;border-radius:999px;background:white;color:#173b48;font:650 16px/1.2 system-ui,sans-serif;cursor:pointer;margin:0 0 10px}
+#jafla-launch img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 25%}
 #jafla-launch:hover,#jafla-launch[aria-expanded=true]{background:#e8f6f8;border-color:#08788b}
 #jafla-launch:focus-visible,#jafla-drawer button:focus-visible{outline:3px solid #e1a04a;outline-offset:3px}
-#jafla-drawer[hidden]{display:none!important}
-#jafla-drawer{position:fixed;inset:0 0 0 auto;z-index:2147483100;width:var(--jafla-width);height:100dvh;background:#f4f7f8;display:flex;flex-direction:column;box-shadow:-8px 0 28px #173b4820;border-left:1px solid #b5cfd6}
-:root{--jafla-width:min(53vw,720px)}
-.jafla-drawer-head{flex:none;padding:9px 13px;display:flex;justify-content:space-between;align-items:center;gap:9px;background:#fff;border-bottom:1px solid #cbd9df;color:#173b48;font:650 15px/1.3 system-ui,sans-serif}
+#jafla-drawer{position:relative;width:100%;max-width:100%;background:#f4f7f8;border:1px solid #cddfe5;border-radius:14px;overflow:hidden}
+.jafla-drawer-head{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:9px;background:#fff;border-bottom:1px solid #cbd9df;color:#173b48;font:650 15px/1.3 system-ui,sans-serif}
 #jafla-drawer .jafla-close{min-height:44px;padding:8px 14px;font:650 15px system-ui,sans-serif}
-#jafla-drawer iframe{flex:1;min-height:0;width:100%;border:0;background:#f4f7f8}
-@media(min-width:1180px){body.jafla-open>.shell{width:calc(100% - var(--jafla-width));margin-left:0;margin-right:auto;padding-left:13px;padding-right:13px}body.jafla-open .stage{padding:20px}body.jafla-open .page-title{font-size:clamp(1.7rem,2.4vw,2.25rem)}}
-@media(min-width:1180px) and (max-width:1650px){body.jafla-open .layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1179px){#jafla-drawer{inset:0;width:100%;border:0}body.jafla-open{overflow:hidden}}
-@media print{#jafla-launch,#jafla-drawer{display:none!important}body.jafla-open>.shell{width:auto;margin:auto}}
-@media(prefers-reduced-motion:reduce){#jafla-launch,#jafla-drawer{transition:none!important}}
-
-/* Temporarily hide teacher focus controls while the pupil helper is open. The underlying focus mode remains unchanged. */
-body.jafla-open #pf-ui{visibility:hidden!important;pointer-events:none!important}
+#jafla-drawer iframe{display:block;width:100%;height:420px;min-height:120px;border:0;background:#f4f7f8}
+@media print{#jafla-inline{display:none!important}}
