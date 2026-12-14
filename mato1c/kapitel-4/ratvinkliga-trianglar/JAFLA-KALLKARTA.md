@@ -1,0 +1,20 @@
+# Jafla 1.0 – rätvinkliga trianglar, första utkast
+
+Baslinje 7c8ce6723a78a53a0b2326d3d2a7f9a48abc0048. Planerad 12 januari 2027. Original-PDF 240124/29 (båda sidor renderade och lästa) innehåller Ma1-repetition, länkar till två filmer, gemensam sammansatt uppgift och äldre NOKflex-intervall. Den tillgängliga transkriptionen behandlar framför allt exakta värden, som tillhör nästa webblektion. Den länkade äldre repetitionsfilmen är inte återöppnad. Den publicerade, tidigare källgranskade lektionen behålls exakt; aktuella boknummer från denna används, inte gamla NOKflex-numren. Ingen mindmap/Socrative läggs till. 
+
+| Bild | Innehåll i Jafla |
+|---|---|
+| 1 | Start och mål – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 2 | Sidorna och vinkeln – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 3 | Tre definitioner – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 4 | Motstående katet – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 5 | Närliggande katet – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 6 | Hypotenusan – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 7 | När vinkeln söks – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 8 | Beräkna en vinkel – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 9 | Två trianglar tillsammans – bildspecifik förklaring, metod, alternativa exempel och övningsval |
+| 10 | Bokarbete och mål – generell repetition och bokarbete; inget facit till slutkontrollen |
+
+Metod: sidroller före kvot; tan för motstående från närliggande, cos för närliggande från hypotenusan, sin för hypotenusan med full nämnaralgebra; arcus först efter vald kvot; två arctan och skillnad för deltrianglar. Exakta specialvinklar introduceras inte i hjälpen. Alla ursprungliga bilder, mål, länkar, interaktioner, bokuppgifter och lösningar oförändrade. Nya siffror i egna övningar; ingen kopierad bokuppgift. Minst två hela nivåer, 4101–4106 / 4107–4109 / 4110–4111.
+
+Utkast: 10 bildkopplingar, 108 konstruerade övningsposter i tre stödnivåer. Alternativens entydighet kontrollerad vid generering, ingen full ämnes-/variantgranskning. Figurerna behöver kontrolleras särskilt för långa etiketter, vinklar, mobil och sammansatt figur. Full källfingeravtrycksspärr, kontroll av varierad svårighetsgrad, symbolhjälp, före/efter-regression, säkerhet, visuell granskning och sampubliceringsattest återstår. Inga ändringar på main.
