@@ -1,0 +1,81 @@
+const { chromium,webkit }=require('playwright');
+const assert=require('node:assert/strict');
+const path='/fy1/kapitel-4/newtons-andra-lag/';
+(async()=>{
+const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||1280);
+const browser=await engine.launch({headless:true});
+const page=await browser.newPage({viewport:{width,height:900}});
+const errors=[],unexpected=[],requests=[];page.on('pageerror',e=>errors.push(String(e)));
+page.on('request',r=>requests.push(r.url()));
+await page.route('**/*',r=>{if(!r.request().url().startsWith('http://127.0.0.1:8123/')&&!r.request().url().startsWith('data:')){unexpected.push(r.request().url());return r.abort()}return r.continue()});
+await page.goto('http://127.0.0.1:8123'+path);
+await page.locator('#jafla-launch').waitFor();
+assert.equal(await page.locator('#stage .slide').count(),10);
+assert.equal(await page.locator('#jafla-drawer').isVisible(),false);
+const counts=await page.locator('#stage .slide').evaluateAll(s=>s.map(x=>x.querySelectorAll('.step').length));
+const title=async()=>page.locator('.slide.active .page-title').textContent();
+const open=async()=>{if(!await page.locator('#jafla-drawer').isVisible())await page.locator('#jafla-launch').click();};
+const close=async()=>{if(await page.locator('#jafla-drawer').isVisible())await page.locator('.jafla-close').click()};
+let f=page.frameLocator('#jafla-drawer iframe');
+for(let i=0;i<10;i++){
+ if(width<1180)await close();
+ await page.locator('#jump').selectOption(String(i));await open();
+ await f.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av 10 · '+await title()}).waitFor();
+ await f.locator('#help-menu').waitFor();
+ assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
+ assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
+ if(await page.locator('#pf-ui').count())assert.equal(await page.locator('#pf-ui').isVisible(),false);
+ await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
+ await f.locator('.summary-point').first().waitFor();
+ assert.equal(await f.locator('.summary-assignment').count(),i===8?1:0);
+ if(i===9){assert.equal(await f.locator('#followup button').count(),0);continue}
+ for(const text of ['Förklara varför','Vad behöver jag kunna?']){await f.getByRole('button',{name:text,exact:true}).click();assert.ok((await f.locator('#explain').textContent()).trim().length>20)}
+ await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
+ await f.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
+ await f.locator('#figures svg').first().waitFor();
+ await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
+ await f.locator('#figures svg').first().waitFor();
+ for(const text of ['Visa ett enklare exempel','Ge mig en uppgift','Testa om jag förstått','Utmana mig mer']){
+  await f.locator('#actions').getByRole('button',{name:text,exact:true}).click();
+  await f.locator('#figures svg').first().waitFor();
+  if(text!=='Visa ett enklare exempel'){
+    await f.locator('#choices button').first().click();await f.locator('#feedback').waitFor();
+    await f.locator('#hint').click();
+    await f.locator('#new').click();
+  }
+  let steps=0;while(await f.locator('#solution').isEnabled()){await f.locator('#solution').click();if(++steps>10)throw Error('step limit')}
+  assert.ok(steps>=2);
+  assert.ok(await f.locator('#math math').count()>0);
+  assert.equal(await f.locator('#math .solution-step').count(),steps);
+  assert.equal(await f.locator('#math .solution-step:last-child #figures svg').first().isVisible(),true);
+  assert.equal(await f.locator('#math .solution-step #figures').count(),1);
+ }
+ if(i===3){await f.locator('#figures svg [data-term]').first().hover();await f.locator('#local-term-tooltip').waitFor();await page.screenshot({path:'jafla-newton-qa/tooltip-'+width+'.png'});}
+ await page.screenshot({path:'jafla-newton-qa/slide-'+(i+1)+'-'+width+'.png'});
+}
+await close();
+assert.equal(await page.locator('#jafla-drawer').isVisible(),false);
+assert.deepEqual(await page.locator('#stage .slide').evaluateAll(s=>s.map(x=>x.querySelectorAll('.step').length)),counts);
+assert.equal(await page.locator('#jafla-launch').getAttribute('aria-expanded'),'false');
+if(await page.locator('#pf-ui').count())assert.notEqual(await page.locator('#pf-ui').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+await page.locator('#jump').selectOption('2');
+await page.locator('#next').click();assert.equal(await page.locator('#counter').textContent(),'4 / 10');
+await open();await f.locator('#jafla-context').filter({hasText:'Bild 4 av 10'}).waitFor();
+const child=page.frames().find(x=>x.url().endsWith('jafla-panel.html'));
+assert.ok(child);assert.equal(await child.evaluate(()=>{try{void parent.document;return false}catch{return true}}),true);
+assert.equal(await child.evaluate(()=>{try{void localStorage.length;return false}catch{return true}}),true);
+assert.equal(await child.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("connect-src 'none'")),true);
+// A forged message from either page itself must not change the active view or close the drawer.
+await page.evaluate(()=>window.postMessage({type:'jafla:close'},location.origin));
+await child.evaluate(()=>window.postMessage({type:'jafla:context',index:9},'*'));
+await child.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+assert.equal(await page.locator('#jafla-drawer').isVisible(),true);
+assert.ok((await f.locator('#jafla-context').textContent()).includes('Bild 4 av 10'));
+assert.equal(await child.evaluate(async()=>{try{await fetch('http://127.0.0.1:8123/jafla-prohibited-test');return false}catch{return true}}),true);
+assert.ok(!requests.some(u=>u.includes('jafla-prohibited-test')));
+await close();
+assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
+assert.equal(requests.filter(u=>u.includes('jafla-panel.html')).length,1);
+assert.ok(!requests.some(u=>u.includes('/v1/')||u.includes(':8000')||u.includes(':8787')));
+await browser.close();console.log('PASS 10 slides, all controls, MathML, tooltips, navigation and sandbox',width,process.env.ENGINE)
+})().catch(e=>{console.error(e);process.exit(1)});
