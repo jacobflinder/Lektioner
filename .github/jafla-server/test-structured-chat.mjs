@@ -38,6 +38,16 @@ try{
  r=await run(body,auth);check(r.ok&&r.visualization.interpretation.parameter.index===20,"parameter specification travels with server validated figure");
  output={...output,figure:{...output.figure,parameter:{...output.figure.parameter,index:12},curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"p"}}}]}};
  check(!(await run(body,auth)).ok,"reject pole elsewhere in the entire slider range");
+ const trig={version:1,kind:"trig-graph",unit:"deg",domain:[-180,180],curves:[{type:"tan",A:1,k:1,v:0,B:0}]};
+ output={...valid,figure:trig};r=await run(body,auth);
+ check(r.ok&&r.visualization.states.length===1&&r.visualization.states[0].summary.includes("asymptoter")&&(r.visualization.states[0].svg.match(/data-curve="f"/g)||[]).length===3,"trig graph through structured model adapter; no joining across poles");
+ output={...valid,figure:{...trig,unit:"unknown"}};check(!(await run(body,auth)).ok,"explicit angle unit required");
+ const decay={version:1,kind:"decay-graph",initial:3200,halfLife:12,timeUnit:"min",time:24,periods:4};
+ output={...valid,figure:decay};r=await run(body,auth);
+ check(r.ok&&r.visualization.states.length===3&&r.visualization.states[2].svg.includes('data-curve="N"')&&r.visualization.states[2].svg.includes('data-curve="A"'),"paired half-life and activity graphs");
+ check(r.visualization.states[0].math.every((m,i)=>m===r.visualization.states[2].math[i])&&r.visualization.states[2].summary.includes("Bq"),"decay prior steps and SI units retained");
+ output={...valid,figure:{...decay,timeUnit:"yr"}};check(!(await run(body,auth)).ok,"year convention required");
+ output={...valid,figure:{...decay,initial:-3200}};check(!(await run(body,auth)).ok,"invalid physical input rejected");
  output={...valid,outcome:"insufficient",answer:"",citations:[],steps:[],suggestions:[],figure:null};check((await run(body,auth)).outcome==="insufficient","valid abstention");
  console.log("PASS",count,"structured synthetic chat assertions with actual HTTP mock and renderer");
 }finally{memory.close();server.closeAllConnections();await new Promise(r=>server.close(r))}

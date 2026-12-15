@@ -44,3 +44,5 @@ Lärarens beslut: generella motorer, AI-styrda verktyg och egna källbundna meto
 
 ## Interaktiva generella grafer i chatt
 Modellen föreslår `expression-graph` med valfritt `parameter`-objekt. Rendererns intervallanalys omfattar nu hela p-intervallet och håller y-axelns skala konstant. En gemensam decimalGrid använder heltalsindex. Den autentiserade strukturerade lärarpiloten serverar exakt engine.mjs och expression.mjs; webbläsaren använder samma motor för direkt SVG och MathML vid reglageändring. Inga nya AI-anrop eller ändringar av tidigare kontrollerade lösningssteg. Ingen generell domänbevisning, Qwen-attest eller elevdrift. Automatisk regression och faktisk visuell kontroll krävs.
+
+Trig-graph och decay-graph ingår nu också i den fria strukturerade chattens figurkontrakt. De använder samma redan validerade renderer, explicita vinkel-/tidsenheter och kumulativa led. Detta är inte en ny metod, en lärarattest eller verifierad verklig modellrouting.
