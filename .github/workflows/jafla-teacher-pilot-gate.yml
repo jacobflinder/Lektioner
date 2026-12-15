@@ -39,6 +39,8 @@ jobs:
         run: node .github/jafla-server/test-dialogue-context.mjs
       - name: Check trusted revision and real approval state
         run: node .github/jafla-server/verified-library.mjs "$(git rev-parse HEAD)"
+      - name: Check read-only review packets against publication gate
+        run: node jafla/kunskap/test-review-packet.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -53,7 +53,7 @@ for(const a of approval.cards){
  seen.add(a.id);approvedIds.push(a.id);
 }
 const report={courses:registry.courses.map(c=>({course:c.id,registered:cat.lessons.filter(l=>l.course===c.id).length,withCards:new Set(k.cards.filter(x=>x.course===c.id).map(x=>owner(x.path,current)).filter(Boolean)).size,approvedCards:k.cards.filter(x=>x.course===c.id&&approvedIds.includes(x.id)).length})),added:current.filter(p=>!before.includes(p)),removed:before.filter(p=>!current.includes(p)),changed:scope.changed,errors:errors.length};
-if(process.env.GITHUB_STEP_SUMMARY){fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Jafla – kunskapssynk\n\n| Kurs | Registrerade lektioner | Med kort | Versionsgodkända kort |\n|---|---:|---:|---:|\n"+report.courses.map(c=>`| ${c.course} | ${c.registered} | ${c.withCards} | ${c.approvedCards} |`).join("\n")+"\n\nNya: "+report.added.length+" · Borttagna: "+report.removed.length+" · Ändrade: "+report.changed.length+" · Granskningsfel: "+report.errors+"\n");}
+if(!packet&&process.env.GITHUB_STEP_SUMMARY){fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Jafla – kunskapssynk\n\n| Kurs | Registrerade lektioner | Med kort | Versionsgodkända kort |\n|---|---:|---:|---:|\n"+report.courses.map(c=>`| ${c.course} | ${c.registered} | ${c.withCards} | ${c.approvedCards} |`).join("\n")+"\n\nNya: "+report.added.length+" · Borttagna: "+report.removed.length+" · Ändrade: "+report.changed.length+" · Granskningsfel: "+report.errors+"\n");}
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
 if(packet){
  const selection=process.argv[3]??"all";
@@ -61,7 +61,7 @@ if(packet){
  const revision=git("rev-parse","HEAD").trim();
  const trackedClean=git("status","--porcelain","--untracked-files=no").trim()==="";
  if(!trackedClean)throw Error("Granskningsunderlaget kräver en ren, versionslåst checkout.");
- const scopeReviews=read("../omfattning/reviews.json"),inventory=assess(cat,scopeReviews);
+ const scopeReviews=read("jafla/omfattning/reviews.json"),inventory=assess(cat,scopeReviews);
  const approvedSet=new Set(approvedIds),full=current.includes(selection);
  const lessons=cat.lessons.filter(l=>selection==="all"||l.course===selection||l.path===selection).map(l=>{
   const mapped=scopeReviews.lessonReviews.filter(r=>r.path===l.path);
