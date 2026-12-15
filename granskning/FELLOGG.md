@@ -12,12 +12,17 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### MA3C-004-104 – Rätvinkliga trianglar: regressionsfel vid ny stegvis visning
+- Upptäckt 2026-12-15 i PR #563, SHA e7693df271427ee1929e707b9fdeb6053111ad2c. Prioritet P2. Status: Åtgärdad (teständring sparad, omtest återstår).
+- Belägg: 49478744810 mätte ännu dolda MathML-element (bredd 0); 49478744841 öppnade lärarens lägesknapp i elevvyn. Äldre Jafla-test passerade i samma jobb.
+- Rättelse: endast medvetet dolda steg undantas från aktuell renderingsmätning; varje nytt steg öppnas och mäts därefter separat. Klassrumsprovet öppnar ?larare=1. Källjämförelsen bevarar samtliga andra bilder och tidigare kontrollkrav; avsiktlig metodrättelse på bild 9 jämförs separat. Sampubliceringsattest för nya bytes återstår.
+
 ### MA3C-004-101 – Rätvinkliga trianglar: metodkonflikt i sammansatt uppgift
-- Upptäckt: 2026-12-15. Status: Öppen (verifierad skillnad, metodbeslut saknas). Prioritet: P1.
+- Upptäckt: 2026-12-15. Status: Åtgärdad (originalmetod återförd, visuell verifiering återstår). Prioritet: P1.
 - Lektion/bild: Ma3c 4.1 bild 9, även Jafla. Källfil: `mato1c/kapitel-4/ratvinkliga-trianglar/index.html`, blob `04a4b23037ff4912127c83b54faede2128ef2799`.
 - Belägg: Original-PDF 240124/29, sida 2, återrenderad och detaljgranskad: uppgiften ber om vinklarna i BCD; lärarens synliga räkneled beräknar CB med Pythagoras och använder cos/arccos. Webblektionen frågar enbart efter DCB och använder två arctan. Båda arctan-räkningarna är matematiskt korrekta, men samma metod har inte verifierats i originalet. Den äldre transkriptionen behandlar främst exakta värden, inte sammansatt uppgift.
 - Konsekvens: en tidigare godkänd matematisk lösning är inte belagd som Jacobs metod. Jaflas kort beskriver webblösningen, inte originalets metod.
-- Åtgärd: begär avstämning av metod och uppgiftens omfattning; återför originalmetoden om ingen senare uttrycklig metodändring finns. Samordna webblektion, stegfigur och Jafla. STOPP för nytt godkännande/publicering. Inga konkurrerande metoder infogade.
+- Åtgärd 2026-12-15: originalets Pythagoras och arccos för stora triangeln är återförda med befintliga egna tal; samtliga tre BCD-vinklar beräknas. Den mindre triangeln med samma Pythagoras/cosinus och sista vinkeln via vinkelsumman är en dokumenterad metodtrogen komplettering eftersom originalets handskrift slutar efter stora triangeln. Samtliga 12 Jafla-varianter har samma metod. Ingen ny attest före full kontroll.
 
 ### MA3C-004-102 – Rätvinkliga trianglar: saknad dynamisk sidroll och likformighetsmodell
 - Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.

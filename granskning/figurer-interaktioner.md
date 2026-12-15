@@ -6,7 +6,7 @@ Krav: AGENTS.md och figurer-interaktioner-instruktion.md, PR #562. Den historisk
 
 | Kurs/lektion | Baslinje | Kravversion | Ny status | Belägg/åtgärd |
 | --- | --- | --- | --- | --- |
-| Ma3c Rätvinkliga trianglar | `da8c2f58faaece7806385648acf7ea2319b326bc` | 2026-12-15 | Åtgärdas / blockerad | MA3C-004-101–103: modell, sidroller, stegvis matematik och originalmetod. Se lektionskartan. Ingen ompublicering före full visuell kontroll och metodavstämning. |
+| Ma3c Rätvinkliga trianglar | `da8c2f58faaece7806385648acf7ea2319b326bc` | 2026-12-15 | Åtgärdas / blockerad | MA3C-004-101–103: modell, sidroller, stegvis matematik och originalmetod. Se lektionskartan. Originalmetod återförd; ingen ompublicering före full visuell kontroll och sampubliceringsattest. MA3C-004-104 testfel rättat i arbetsgren. |
 
 Övriga lektioner: tidigare status bevarad; **ej nygodkända enligt tillägget**. En lektion i taget. Kontroll av Jafla och fokusläge ingår i samma arbetsflöde. 
 
