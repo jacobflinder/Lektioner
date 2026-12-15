@@ -7,6 +7,9 @@ Lärarbeslut 2026-12-15 (Jacob). Nytt huvudspår. Utkast, ej elevgodkänd tjäns
 - Figurmotor högsta utvecklingsprioritet. Bildtolkning senare. Ingen ny server från grunden. Qwen3.6-35B-A3B-4bit via oMLX är huvudsaklig testmodell enligt lärarbeslut; ingen modelländring utan belägg.
 - Ingen riktig elevtrafik före huvudmannens säkerhets- och dataskyddsbedömning. Ingen direktanslutning till privat Mac, ingen permanent elevhistorik, betyg, individuella statistikprofiler eller skyddade bedömningar. Utgående hämtning ur godkänd mellanserverkö är önskad arkitektur. Kommunens godkända infrastruktur först; Eurobase/Supabase endast efter verifierade avtal och villkor. Felkod 53003 bevisar inte avsaknad av Azure. Endast lokala syntetiska tester nu.
 
+
+Pilotundantag (lärarbeslut 2026-12-15): Newtons andra lag samt de första två lektionerna efter jul är piloter. Arbetsantagande: de två första ordinarie genomgångarna i respektive kurs enligt aktuell vårterminsplanering (Ma5 från kursstart); bekräfta exakt urval mot planeringen före aktivering. Dessa avgränsade serverfria Jafla 1.0-piloter undantas från pausen i manuell produktion; ingen ytterligare massutrullning. Samtliga käll-, ämnes-, pedagogiska och tekniska granskningsgrindar kvarstår. Ingen generativ AI-elevtrafik eller automatisk övergång till 2.0 utan erforderliga godkännanden.
+
 ## Inventering 2026-12-15
 Basrevision main da8c2f58faaece7806385648acf7ea2319b326bc. Status kontrollerad via GitHub, inte antagen från tidigare chattar:
 | PR | Status | Samordning |
