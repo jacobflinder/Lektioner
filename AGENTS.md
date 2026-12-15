@@ -20,6 +20,9 @@ För första verkliga testversionen: M3 Max kör Jafla och Qwen; iPad/iPhone och
 ## Jafla – komplett chattbaserad handledare först (lärarbeslut 2026-12-15)
 Prioritera den verkliga 2.0 före nätverksdemonstration: hela kunskapsbiblioteket, generella motorer för ämneskorrekta bilder/figurer, grafer och fullständiga lösningar, fri chatt med relevanta frågeförslag och klickbar fördjupning av det specifika lösningssteget. Bevara metod, notation, progression, samma data för grafik och räkneled, säkerhets- och attestgrindar. Ingen färdigmarkering av syntetisk pilot eller demoskal. Se [utvecklingsplan](jafla/UTVECKLINGSPLAN.md).
 
+## Jafla – elevupplevelse och befintlig drift (lärarbeslut 2026-12-15)
+Bygg vidare på den lokala redan belastningstestade Mac-installationen. Jafla 2.0 ska vara mer kapabel och ha en sammanhängande snygg elevvy: chatt med relevanta frågeförslag, klickbar fördjupning per steg, kumulativ MathML, figurer/grafer nära matematiken, mobil/iPad/PC, teknisk lärarpanel separat. Ingen ny demonstrationsprodukt, inga påhittade AI-svar i runtime. Verklig modell-, kunskaps-, motor- och säkerhetsgranskning kvarstår.
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.

@@ -87,3 +87,6 @@ Hela kunskapsbiblioteket för samtliga fem kurser, källtrohet, generell graf-/f
 
 ## Nästa avgränsade motorintegration
 Generell exakt likhetskontroll för tal och polynom i fria lösningssteg, gemensamt för alla kurser, med MathML från samma kontrollerade uttryck. Följ upp med generella kontroller för ekvationsomformningar med lösningsmängd, derivata/integral/ODE, enheter och fysikaliska modellvillkor. Fri chatt får aldrig presenteras som fullständigt verifierad bara för att några likheter är korrekta.
+
+## Elevvy – fortsatta lärarbeslut
+Ett enda responsivt chattgränssnitt för de fem kurserna, samma backend och verktyg som den befintliga lokala Mac-installationen. Prioritera elevens fråga och svar, dynamiska frågeförslag, kumulativa räkneled, klickbar fördjupning intill det valda steget, lättläst matematik, figurer/grafer intill relevanta led, touch/mobil och dator. Tekniska tester separat från arbetsytan. Ingen separat demonstrationsprodukt. Befintlig modell/server har tidigare belastningstestats av Jacob motsvarande 30 samtidiga frågor; detta är inte bevis för prestanda eller elevgodkännande för nya 2.0-kedjan. Regressionstest efter integration. Ny opt-in verklig servervy först; all källtäckning, generell beräknings-/figurmotor, längre sammanhängande dialog och slutkontroll återstår.

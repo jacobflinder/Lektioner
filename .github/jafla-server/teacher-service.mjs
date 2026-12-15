@@ -15,6 +15,7 @@ import {createFixtureQuestionContext} from "./figure-question-context.mjs";
 import {createLocalQueue} from "./local-queue.mjs";
 import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
 import {createDriftProbe} from "./drift-probe.mjs";
+import {tutorPage} from "./tutor-page.mjs";
 import {openUsage,provisionUsage} from "./usage-store.mjs";
 const auth=Object.freeze({teacher:true,syntheticOnly:true});
 const courses=["Fy1","Fy2","Ma3c","Ma4","Ma5"];
@@ -104,7 +105,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
  const server=createUsagePanel({store,password,runtime:{snapshot:async()=>({...runtimeSnapshot(queue,local.model),...await drift.sample()}),setMode:m=>queue.setMode(m)},pilotRoute:async(req,res,{csrf,origin})=>{
   if(req.method==="GET"&&req.url==="/pilot"){
    res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
-   return send(res,200,page(csrf),"text/html; charset=utf-8");
+   return send(res,200,structuredChat?tutorPage({csrf,courses,fixtureQuestion,allowSyntheticImages}):page(csrf),"text/html; charset=utf-8");
   }
   if(req.method==="GET"&&req.url==="/pilot.js")return send(res,200,script,"text/javascript; charset=utf-8");
   if(req.method==="GET"&&req.url==="/api/status")return send(res,200,status());

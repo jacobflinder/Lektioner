@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const csrf=document.querySelector('meta[name="csrf"]').content;
 let lessons=[],review=null,busy=false,dialogueToken=null;
 let selectedStep=null,chatGeneration=0;
+const tutorView=document.body.classList.contains("tutor-v2");
 const reasons={
  "dialogue-context-unavailable":"Den tidigare dialogen har avslutats eller gäller en annan bild. Börja en ny dialog; ingen fråga skickades till modellen.",
  "no-approved-sources":"Det finns ännu inga lärargodkända källkort i denna revision. Ingen ämnesfråga skickades till modellen.",
@@ -102,6 +103,7 @@ function fill(){
 function context(){const slide=$("slide").value.trim();return {course:$("course").value,lesson:$("lesson").value,question:$("question").value,...(slide?{slide}:{})}}
 function clearDialogue(){
  const old=dialogueToken;dialogueToken=null;selectedStep=null;chatGeneration++;$("chat-history").replaceChildren();$("chat-tools").replaceChildren();
+ if(tutorView){$("welcome").hidden=false;$("result").textContent="";$("technical").textContent="";}
  $("dialogue-status").textContent="Ny dialog. Ange exakt lektionsbild för följdfrågor. Endast syntetiska testdata.";
  return old?api("/api/dialogue/reset",{dialogueToken:old}).then(r=>{if(!r.ok)throw Error("dialogue-reset-failed");return r}):Promise.resolve({ok:true});
 }
@@ -113,7 +115,7 @@ function task(fn){return async()=>{
  clearFigure();$("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
  try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false});$("figure-ask").disabled=!figureToken;}
 }}
-function changedContext(){clearDialogue().catch(()=>{$("dialogue-status").textContent="Tidigare dialog upphör lokalt; serverns korta tidsgräns gäller."});}
+function changedContext(){if(tutorView)$("question").value="";clearDialogue().catch(()=>{$("dialogue-status").textContent="Tidigare dialog upphör lokalt; serverns korta tidsgräns gäller."});}
 $("course").onchange=()=>{fill();changedContext()};
 $("lesson").onchange=changedContext;
 $("slide").oninput=changedContext;
@@ -121,6 +123,7 @@ $("new-dialogue").onclick=task(async()=>{await clearDialogue();$("question").val
 $("refresh").onclick=async()=>{try{await refresh()}catch{show("Driftstatus inte tillgänglig.")}};
 $("ask").onclick=task(async()=>{
  const body=context(),old=dialogueToken,stepIndex=selectedStep;dialogueToken=null;selectedStep=null;
+ if(!body.question.trim()){$("result").textContent="Skriv en fråga först.";dialogueToken=old;return;}
  $("dialogue-status").textContent="Ingen aktiv följdfrågekontext.";
  const r=await api("/api/answer",{...body,...(old?{dialogueToken:old,...(stepIndex===null?{}:{stepIndex})}:{})});
  if(typeof r.dialogueToken==="string"&&/^[a-f0-9]{48}$/.test(r.dialogueToken)){
@@ -128,8 +131,9 @@ $("ask").onclick=task(async()=>{
   $("question").value="";
  }else if(r.ok&&r.outcome==="answer")$("dialogue-status").textContent="Ingen sparad följdfrågekontext. Ange bild eller börja en ny dialog.";
  show(r);appendChat(body.question,r,stepIndex);
+ if(tutorView){$("result").textContent=r.ok?"":reasons[r.reason]??"Jafla kunde inte besvara frågan.";$("question").value="";}
 });
-function appendChat(question,r,stepIndex=null){
+function appendLegacyChat(question,r,stepIndex=null){
  const history=$("chat-history"),tools=$("chat-tools");
  const target=stepIndex===null?null:tools.querySelector('[data-solution-step="'+stepIndex+'"]');
  if(!target){tools.replaceChildren();chatGeneration++;}const generation=chatGeneration;
@@ -142,6 +146,76 @@ function appendChat(question,r,stepIndex=null){
  if(steps.length){let i=0;const section=document.createElement("section"),h=document.createElement("h3");h.textContent="Lösningssteg";section.append(h);const next=button("Visa nästa steg",()=>reveal());function reveal(){if(i>=steps.length)return;const index=i++,s=steps[index],block=document.createElement("article"),title=document.createElement("h4"),p=document.createElement("p");title.textContent="Steg "+(index+1)+": "+s.title;p.textContent=s.text;block.dataset.solutionStep=String(index);const explain=button("Förklara detta steg bättre",()=>{if(dialogueToken){propose("Kan du förklara detta steg bättre?",index);$("ask").click();}else $("dialogue-status").textContent="Dialogens tids-/steggräns har nåtts. Börja en ny dialog."});block.append(title,p);for(const m of r.equationChecks?.steps?.[index]??[]){const math=document.createElement("div");math.className="math-scroll";math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));block.append(math)}block.append(explain);section.insertBefore(block,next);next.disabled=i>=steps.length;next.textContent=next.disabled?"Alla steg visas":"Visa nästa steg";}if(r.equationChecks?.status==="match"){const note=document.createElement("p");note.textContent=r.equationChecks.scope;section.append(note)}section.append(next);tools.append(section);reveal();}
  if(r.visualization&&Array.isArray(r.visualization.states)&&r.visualization.states.length){try{const v=r.visualization,section=document.createElement("section"),note=document.createElement("p"),fig=document.createElement("figure"),math=document.createElement("div");math.className="math-scroll";note.textContent=v.scope;section.append(note,fig,math);let index=0,prior=0;const next=button("Visa nästa figursteg",()=>{index++;render()});function render(){const s=v.states[index];fig.replaceChildren(importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"));const cap=document.createElement("figcaption");cap.textContent=s.summary;fig.append(cap);for(const m of s.math.slice(prior))math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));prior=s.math.length;next.hidden=index>=v.states.length-1;}section.append(next);render();tools.append(section)}catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";tools.append(p)}}
  if(suggestions.length){const section=document.createElement("section"),h=document.createElement("h3");h.textContent="Förslag på följdfrågor";section.append(h);for(const s of suggestions)section.append(button(s,()=>propose(s)));tools.append(section)}
+}
+function appendChat(question,r,stepIndex=null){
+ if(!tutorView)return appendLegacyChat(question,r,stepIndex);
+ const history=$("chat-history"),tools=$("chat-tools");
+ $("welcome").hidden=true;
+ const target=stepIndex===null?null:tools.querySelector('[data-solution-step="'+stepIndex+'"]');
+ if(target){
+  const p=document.createElement("p");p.className="step-explanation";
+  p.textContent=r.ok&&r.outcome==="answer"?r.answer:reasons[r.reason]??"Förklaringen kunde inte hämtas.";
+  target.append(p);return;
+ }
+ // Archive the previous rendered solution in its own turn, preserving every
+ // visible equation and graphic. Only the current server token can deepen steps.
+ const last=history.lastElementChild;
+ if(last&&tools.childNodes.length){
+  const archived=document.createElement("div");archived.className="turn-tools past-tools";
+  archived.append(...tools.childNodes);last.append(archived);
+  for(const b of archived.querySelectorAll("button"))b.disabled=true;
+ }
+ tools.replaceChildren();chatGeneration++;const generation=chatGeneration;
+ const turn=document.createElement("article");turn.className="turn";
+ const user=document.createElement("div");user.className="user-message";
+ const uq=document.createElement("h3"),up=document.createElement("p");uq.textContent="Du";up.textContent=question;user.append(uq,up);
+ const assistant=document.createElement("div");assistant.className="assistant-message";
+ const ah=document.createElement("h3"),ap=document.createElement("p");ah.textContent="Jafla";ap.textContent=r.ok&&typeof r.answer==="string"?r.answer:reasons[r.reason]??"Jafla avstod från att svara.";assistant.append(ah,ap);turn.append(user,assistant);history.append(turn);
+ // Same short, RAM-only display limit as the existing synthetic dialogue.
+ while(history.children.length>3)history.firstElementChild.remove();
+ if(!r.ok||r.outcome!=="answer")return;
+ const steps=Array.isArray(r.steps)?r.steps:[],suggestions=Array.isArray(r.suggestions)?r.suggestions:[];
+ const v=r.visualization,hasFigure=!!(v&&Array.isArray(v.states)&&v.states.length);
+ const work=document.createElement("div");work.className="response-work"+(steps.length&&hasFigure?"":" single");
+ function button(label,fn,cls=""){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=cls;b.onclick=()=>{if(!busy&&generation===chatGeneration)fn()};return b;}
+ function propose(text,index=null){selectedStep=index;$("question").value=text;$("question").focus();$("dialogue-status").textContent=index===null?"Redigera frågan eller skicka den.":"Frågan gäller steg "+(index+1)+".";}
+ if(steps.length){
+  const section=document.createElement("section");section.className="solution-panel";
+  const h=document.createElement("h3");h.textContent="Lösningen, steg för steg";section.append(h);
+  if(r.equationChecks?.status==="match"){const note=document.createElement("p");note.className="verification-note";note.textContent=r.equationChecks.scope;section.append(note);}
+  let i=0;
+  const next=button("Visa nästa steg",()=>reveal());
+  function reveal(){
+   if(i>=steps.length)return;
+   const index=i++,s=steps[index],block=document.createElement("article"),title=document.createElement("h4"),p=document.createElement("p");
+   block.dataset.solutionStep=String(index);title.textContent=(index+1)+". "+s.title;p.textContent=s.text;block.append(title,p);
+   for(const m of r.equationChecks?.steps?.[index]??[]){const math=document.createElement("div");math.className="math-scroll";math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));block.append(math);}
+   block.append(button("Förklara detta steg bättre",()=>{if(dialogueToken){propose("Kan du förklara detta steg bättre?",index);$("ask").click();}else $("dialogue-status").textContent="Dialogens tids-/steggräns har nåtts. Börja en ny dialog.";},"explain-button"));
+   section.insertBefore(block,next);next.disabled=i>=steps.length;next.textContent=next.disabled?"Alla steg visas":"Visa nästa steg";
+  }
+  section.append(next);work.append(section);reveal();
+ }
+ if(hasFigure){
+  const section=document.createElement("section");section.className="visual-panel";
+  const h=document.createElement("h3"),note=document.createElement("p"),fig=document.createElement("figure"),math=document.createElement("div");
+  h.textContent=v.states[0].title??"Figur";note.className="verification-note";note.textContent=v.scope;math.className="math-scroll";section.append(h,fig,math,note);
+  let index=0,prior=0;
+  const next=button("Visa nästa figursteg",()=>{index++;render();});
+  function render(){
+   const s=v.states[index];fig.replaceChildren(importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"));
+   const cap=document.createElement("figcaption");cap.textContent=s.summary;fig.append(cap);
+   for(const m of s.math.slice(prior))math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));
+   prior=s.math.length;next.hidden=index>=v.states.length-1;
+  }
+  section.append(next);
+  try{render();work.append(section);}catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";work.append(p);}
+ }
+ if(work.childNodes.length)tools.append(work);
+ if(suggestions.length){const section=document.createElement("section");section.className="suggestions";const h=document.createElement("h3");h.textContent="Du kan också fråga";section.append(h);for(const s of suggestions)section.append(button(s,()=>propose(s)));tools.append(section);}
+}
+if(tutorView){
+ for(const b of document.querySelectorAll("[data-starter]"))b.addEventListener("click",()=>{if(!busy){selectedStep=null;$("question").value=b.dataset.starter;$("question").focus();}});
+ $("question").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&!busy){e.preventDefault();$("ask").click();}});
 }
 $("fixture").onclick=task(async()=>{await clearDialogue();show(await api("/api/fixture",{}));});
 if($("read"))$("read").onclick=task(async()=>{
