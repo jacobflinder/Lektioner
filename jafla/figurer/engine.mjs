@@ -7,9 +7,9 @@ export function figure(request, step=0) {
   const num=(v,lo,hi)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi)fail();return v;};
   if(!request||typeof request!=="object")fail();
   int(step,0,2);
-  const W=440,H=320;
+  const W=440,H=request.kind==="forces"?365:request.kind==="integral"?350:320;
   const line=(x,y,X,Y,color="#34495e",width=1.5,dash=false)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="5 4"':''}/>`;
-  const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="15">${t}</text>`;
+  const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="17">${t}</text>`;
   // Arrowhead geometry adapted from Newton's Jafla 1.0 svgArrow (PR #555/#556).
   const arrow=(x,y,dx,dy,color,width=2.8,dashed=false)=>{
     const l=Math.hypot(dx,dy);if(l<.01)return "";
@@ -42,49 +42,51 @@ export function figure(request, step=0) {
     const perpendicular=u.x*v.x+u.y*v.y===0;
     // Same-direction overlapping arrows are intentionally not supported yet.
     if(!perpendicular&&u.x*v.x+u.y*v.y>0)fail();
-    const x=u.x+v.x,y=u.y+v.y,net=Math.hypot(x,y),a=net/m,scale=92/Math.max(p,q,net);
-    const cx=220,cy=144;
+    const x=u.x+v.x,y=u.y+v.y,net=Math.hypot(x,y),signedNet=perpendicular?net:(u.x!==0?x:y),a=signedNet/m,scale=130/Math.max(p,q,net);
+    const cx=220,cy=151;
     title="Två krafter på samma kropp";
     body=rect(cx-15,cy-15,30,30,"#dce7ed")+dot(cx,cy);
     const forces=[u,v];
     forces.forEach((f,i)=>{
       const color=i?purple:orange,mag=i?q:p;
       body+=arrow(cx,cy,f.x*scale,-f.y*scale,color);
-      const tx=f.y?cx+20:cx+Math.sign(f.x)*135,ty=f.y?cy-f.y*scale+(f.y>0?-7:4):cy-14;
-      body+=label(tx,ty,`F${i?"₂":"₁"} = ${mag} N`,f.y?"start":"middle",color);
+      const vertSide=perpendicular&&x>0?-1:1;
+      const tx=f.y?cx+vertSide*21:cx+Math.sign(f.x)*139;
+      const ty=f.y?cy-Math.sign(f.y)*Math.max(34,Math.abs(f.y*scale)*.72):cy+(perpendicular&&y>0?24:-14);
+      body+=label(tx,ty,`F${i?"₂":"₁"} = ${mag} N`,f.y?(vertSide<0?"end":"start"):"middle",color);
     });
-    body+=label(220,292,`m = ${nfmt(m)} kg`)+label(220,312,step===2?`a ${approx(a)} ${nfmt(a)} m/s²`:"a = ?","middle",green);
+    body+=label(220,303,`m = ${nfmt(m)} kg`)+label(198,351,step===2?`a ${approx(a)} ${nfmt(a)} m/s²`:"a = ?","middle",green);
+    if(step===2&&net){body+=dot(356,344)+arrow(356,344,16*x/net,-16*y/net,green,2.4);}
+    if(step===2&&!net)body+=label(356,351,"ingen riktning","middle",green);
     if(step>=1&&net){
       if(perpendicular){body+=line(cx+u.x*scale,cy-u.y*scale,cx+x*scale,cy-y*scale,blue,1,true)+line(cx+v.x*scale,cy-v.y*scale,cx+x*scale,cy-y*scale,blue,1,true);}
       body+=arrow(cx,cy,x*scale,-y*scale,blue,2.4,true);
     }
     if(step>=1){
-      body+=label(220,266,`Fᵣₑₛ ${approx(net)} ${nfmt(net)} N`,"middle",blue);
+      body+=label(220,327,`Fᵣₑₛ ${approx(signedNet)} ${nfmt(signedNet)} N`,"middle",blue);
       const R=sub("F","res");
       if(perpendicular){
         add(R,mo("="),sqrt(row(sq(sub("F","1")),mo("+"),sq(sub("F","2")))));
-        add(R,mo("="),sqrt(row(sq(quantity(p,"N")),mo("+"),sq(quantity(q,"N")))),mo("="),row(sqrt(mn(p*p+q*q)),unit("N")));
+        add(R,mo("="),row(sqrt(row(sq(mn(p)),mo("+"),sq(mn(q)))),unit("N")),mo("="),row(sqrt(mn(p*p+q*q)),unit("N")));
         if(!Number.isInteger(net))add(R,mo("≈"),quantity(net,"N"));else add(R,mo("="),quantity(net,"N"));
       }else{
         // Magnitude, with explicit reference direction for signed subtraction.
         const signed=u.x||u.y, other=v.x||v.y, sum=signed+other;
-        const axis=u.x!==0?"x":"y";
         const positive=Math.max(signed,other),negative=Math.abs(Math.min(signed,other));
-        add(sub("F",axis),mo("="),quantity(positive,"N"),mo("−"),quantity(negative,"N"),mo("="),quantity(sum,"N"));
-        add(R,mo("="),quantity(net,"N"));
+        add(R,mo("="),quantity(positive,"N"),mo("−"),quantity(negative,"N"),mo("="),quantity(sum,"N"));
       }
       result={resultant:{x,y,magnitude:net}};
-    }else body+=label(220,266,"Fᵣₑₛ = ?","middle",blue);
+    }else body+=label(220,327,"Fᵣₑₛ = ?","middle",blue);
     if(step===2){
       const R=sub("F","res"),A=mi("a"),M=mi("m");
       add(R,mo("="),M,A);
       add(A,mo("="),frac(R,M));
-      const numerator=Number.isInteger(net)?quantity(net,"N"):row(sqrt(mn(p*p+q*q)),unit("N"));
-      add(A,mo("="),frac(numerator,quantity(m,"kg")),mo(approx(a)),mn(a),unit("m"),mo("/"),`<msup>${mi("s")}<mn>2</mn></msup>`);
-      result={...result,acceleration:{x:x/m,y:y/m,magnitude:a}};
+      const numerator=Number.isInteger(signedNet)?quantity(signedNet,"N"):row(sqrt(mn(p*p+q*q)),unit("N"));
+      add(A,mo("="),frac(numerator,quantity(m,"kg")),mo(approx(a)),mn(a),`<mspace width="0.22em"/>`,frac(mi("m"),`<msup>${mi("s")}<mn>2</mn></msup>`));
+      result={...result,acceleration:{x:x/m,y:y/m,magnitude:Math.abs(a),signed:perpendicular?null:a}};
     }
     summary=step===0?"Givna krafter och massa. Sök resultanten och accelerationen.":step===1?"Blå streckad pil är resultanten, inte en extra kraft.":net===0?"Resultanten och accelerationen är noll.":"Accelerationen har samma riktning som resultanten.";
-    if(!perpendicular)summary+=" Positiv riktning: "+(u.x!==0?"höger.":"uppåt.");
+    if(!perpendicular)summary+=" Positiv riktning: "+(u.x!==0?"höger.":"uppåt.")+(step===2&&a!==0?" Accelerationen är riktad "+(u.x!==0?(a>0?"åt höger.":"åt vänster."):(a>0?"uppåt.":"nedåt.")):"");
   }else if(request.kind==="graph"||request.kind==="integral"){
     const area=request.kind==="integral";
     shape(request,area?["version","kind","coefficients","domain","interval"]:["version","kind","coefficients","domain"]);
@@ -110,28 +112,32 @@ export function figure(request, step=0) {
       const [l,h]=interval;
       body+=`<polygon points="${X(l)},${Y(0)} ${curve(l,h)} ${X(h)},${Y(0)}" fill="#d2e8f4" stroke="none"/>`;
       body+=line(X(l),Y(0),X(l),Y(f(l)),blue,1,true)+line(X(h),Y(0),X(h),Y(f(h)),blue,1,true);
-      body+=label(X(l),296,"a")+label(X(h),X(h)-X(l)<24?314:296,"b");
+      body+=label(X(l),311,`a = ${l}`)+label(X(h),X(h)-X(l)<80?336:311,`b = ${h}`);
     }
     body+=`<polyline points="${curve(lo,hi)}" fill="none" stroke="${blue}" stroke-width="2.5"/>`;
     const polynomial=(terms)=>{let out=[];for(const [k,p,den] of terms){if(!k)continue;const magnitude=Math.abs(k),coeff=den===1?mn(magnitude):frac(mn(magnitude),mn(den));if(out.length||k<0)out.push(mo(k<0?"−":"+"));if(p===0||magnitude!==den)out.push(coeff);if(p)out.push(p===1?mi("x"):`<msup>${mi("x")}${mn(p)}</msup>`);}return row(...(out.length?out:[mn(0)]));};
     const fx=polynomial([[a,2,1],[b,1,1],[c,0,1]]);
     // Function definition is available at the start; no result is revealed then.
     add(mi("f"),mo("("),mi("x"),mo(")"),mo("="),fx);
+    if(area){add(mi("a"),mo("="),mn(interval[0]));add(mi("b"),mo("="),mn(interval[1]));}
     if(area&&step>=1){
       const [l,h]=interval,F=mi("F"),x=mi("x");
       const call=(name,t)=>row(name,mo("("),t,mo(")"));
       const bracket=`<msubsup>${row(mo("["),call(F,x),mo("]"))}${mn(l)}${mn(h)}</msubsup>`;
       const integ=row(`<msubsup><mo>∫</mo>${mn(l)}${mn(h)}</msubsup>`,call(mi("f"),x),mi("d"),x);
       const A=mi("a"),B=mi("b");
+      add(row(F,mo("′"),mo("("),x,mo(")")),mo("="),call(mi("f"),x));
       add(row(`<msubsup><mo>∫</mo>${A}${B}</msubsup>`,call(mi("f"),x),mi("d"),x),mo("="),`<msubsup>${row(mo("["),call(F,x),mo("]"))}${A}${B}</msubsup>`,mo("="),call(F,B),mo("−"),call(F,A));
       add(call(F,x),mo("="),polynomial([[a,3,3],[b,2,2],[c,1,1]]));
-      add(A,mo("="),mn(l));add(B,mo("="),mn(h));
       add(integ,mo("="),bracket,mo("="),call(F,mn(h)),mo("−"),call(F,mn(l)));
       if(step===2){
         const numerator=2*a*(h**3-l**3)+3*b*(h*h-l*l)+6*c*(h-l),value=numerator/6;
         const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x);const g=gcd(numerator,6);
         const exact=(n,d)=>{const k=gcd(n,d);return d/k===1?mn(n/k):frac(mn(n/k),mn(d/k));};
         const pn=t=>2*a*t**3+3*b*t*t+6*c*t;
+        const substituted=t=>{const out=[];for(const [k,p,d] of [[a,3,3],[b,2,2],[c,1,1]]){if(!k)continue;const abs=Math.abs(k);if(out.length||k<0)out.push(mo(k<0?"−":"+"));if(abs!==d)out.push(exact(abs,d),mo("⋅"));const base=row(mo("("),mn(t),mo(")"));out.push(p===1?base:`<msup>${base}${mn(p)}</msup>`);}return row(...(out.length?out:[mn(0)]));};
+        add(call(F,mn(h)),mo("="),substituted(h),mo("="),exact(pn(h),6));
+        add(call(F,mn(l)),mo("="),substituted(l),mo("="),exact(pn(l),6));
         add(integ,mo("="),exact(pn(h),6),mo("−"),mo("("),exact(pn(l),6),mo(")"),mo("="),exact(numerator,6));
         body+=label(220,16,`A ${approx(value)} ${nfmt(value)} a.e.`,"middle",blue);
         result={integral:{numerator:numerator/g,denominator:6/g}};
