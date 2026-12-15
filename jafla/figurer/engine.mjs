@@ -151,8 +151,11 @@ export function figure(request, step=0) {
         add(mo("="),integral(mn(l),mn(h),row(mo("("),mo("("),fx,mo(")"),mo("−"),mo("("),gx,mo(")"),mo(")"))));
         add(mo("="),integral(mn(l),mn(h),row(mo("("),difference,mo(")"))));
       }
-      add(call(F,x),mo("="),polynomial(primitive));
-      add(integ,mo("="),bracket,mo("="),call(F,mn(h)),mo("−"),call(F,mn(l)));
+      const prim=polynomial(primitive);
+      add(call(F,x),mo("="),prim,...(between?[mo("+"),mi("C")]:[]));
+      if(between)add(mi("C"),mo("−"),mi("C"),mo("="),mn(0));
+      if(between)add(integ,mo("="),'<msubsup>'+row(mo("["),prim,mo("]"))+mn(l)+mn(h)+'</msubsup>');
+      add(...(between?[mo("=")]:[integ,mo("=")]),bracket,mo("="),call(F,mn(h)),mo("−"),call(F,mn(l)));
       if(step===2){
         const numerator=2*a*(h**3-l**3)+3*b*(h*h-l*l)+6*c*(h-l),value=numerator/6;
         const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x);const g=gcd(numerator,6);
@@ -161,7 +164,7 @@ export function figure(request, step=0) {
         const substituted=t=>{const out=[];for(const [k,p,d] of primitive){if(!k)continue;const abs=Math.abs(k);if(out.length||k<0)out.push(mo(k<0?"−":"+"));if(abs!==d)out.push(exact(abs,d),mo("⋅"));const base=row(mo("("),mn(t),mo(")"));out.push(p===1?base:`<msup>${base}${mn(p)}</msup>`);}return row(...(out.length?out:[mn(0)]));};
         add(call(F,mn(h)),mo("="),substituted(h),mo("="),exact(pn(h),6));
         add(call(F,mn(l)),mo("="),substituted(l),mo("="),exact(pn(l),6));
-        add(integ,mo("="),exact(pn(h),6),mo("−"),mo("("),exact(pn(l),6),mo(")"),mo("="),exact(numerator,6));
+        add(...(between?[mi("A")]:[integ]),mo("="),exact(pn(h),6),mo("−"),mo("("),exact(pn(l),6),mo(")"),mo("="),exact(numerator,6),...(between?[unit("a.e.")]:[]));
         body+=label(220,16,`A ${approx(value)} ${nfmt(value)} a.e.`,"middle",blue);
         result={integral:{numerator:numerator/g,denominator:6/g}};
       }

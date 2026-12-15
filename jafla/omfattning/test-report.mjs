@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {assess} from './report.mjs';
 import fs from 'node:fs';
-const r=JSON.parse(fs.readFileSync(new URL('./reviews.json',import.meta.url)));
+const actual=JSON.parse(fs.readFileSync(new URL('./reviews.json',import.meta.url)));
+const r={...actual,lessonReviews:[]};
 const lesson={course:'Fy1',path:'fy1/kapitel-1/test/index.html'};
 const c={lessons:[lesson]};
 assert.equal(assess(c,r).open,r.areas.length);

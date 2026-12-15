@@ -11,5 +11,104 @@
     "interaction-presentation",
     "knowledge-maintenance"
   ],
-  "lessonReviews": []
+  "lessonReviews": [
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "graph-create",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-GRAPH-01",
+          "description": "Visa övre och undre funktionsgraf, båda gränserna och markerat område i samma koordinatsystem.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "graph-manipulate-interpret",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-INTERPRET-01",
+          "description": "Koppla höjdskillnaden f(x)−g(x), begränsningar och avläsning till den markerade arean.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-CALC-01",
+          "description": "Fundamentalsatsen före tillämpning, övre minus undre, förenkla integrand, primitiv funktion, klammer och fullständig övre minus undre insättning; C tar ut sig.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "interaction-presentation",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-VIEW-01",
+          "description": "Samma figur och kumulativa MathML-led, eleven försöker före facit, konsekventa gränser och värden.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "graph-create",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-GRAPH-01",
+          "description": "Rita N(t) och A(t) med respektive storhet, startvärde, enheter och markerade halveringstider; gemensam sönderfallsmodell.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "graph-manipulate-interpret",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-READ-01",
+          "description": "Tolka N₀, A₀, halveringstid och kvarvarande andel; skilj kvarvarande kärnor från sönderfall per sekund.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-CALC-01",
+          "description": "Förändringsfaktor före halveringsformeln, därefter e och λ=ln 2/T½, N(t), A=λN och A(t), rätt tidsenhet.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    }
+  ]
 }
