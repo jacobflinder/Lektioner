@@ -222,3 +222,6 @@ Inga av ovanstående fynd är stängda.
 
 ## JAFLA-FIG-005 – onödigt tomrum i horisontell kraftfigur
 - Upptäckt 2026-12-15 genom faktisk WebKit 1280-rendering av lokala lärarprototypen (CI 49491810721, artefakt 16856457344; #567 45c3d02e84aa5885ae822572954571505294f03a), även mobilfigur 16855968795. P2. Horisontell figur reserverar höjd för vertikala pilar och lämnar stort tomrum mellan kraftfigur och givna/resultat. Föreslagen åtgärd: anpassad geometri och kompakt värdeplacering, med faktisk kontroll av samtliga orienteringar, etiketter och mobil/dator; bevara proportioner och teckenkonvention. Status: öppen. Ingen ny elevgodkänd version.
+
+## JAFLA-TECH-011 – Följdfrågor saknade tidigare dialogkontext
+- Upptäckt 2026-12-15: elevvyn har eget frågefält, men serverns `api/answer` tog enbart aktuell fråga, kurs, lektion och bild. P2 för syntetisk pilot; risk att en följdfråga blir obegriplig eller besvaras med fel metod. Åtgärd i 385fb80fc39ed8d74ae5419c81b0fa0ef7b6c99d: kortlivad intern frågekontext med enbart exakt samma bild, engångstoken, ny godkännandekontroll, bevarad budget-/kontextgrind och separat avgränsning av bunden SymPy-kontroll. Ingen elevtrafik eller ändrad pedagogisk norm. Regressioner för återanvändning, förfalskning, källbrist, kontextgräns, utgångstid och avstående. Status: åtgärdad i utkast, CI och verklig modellkontroll återstår.

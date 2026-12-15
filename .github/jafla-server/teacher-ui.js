@@ -82,7 +82,7 @@ function context(){const slide=$("slide").value.trim();return {course:$("course"
 function clearDialogue(){
  const old=dialogueToken;dialogueToken=null;
  $("dialogue-status").textContent="Ny dialog. Ange exakt lektionsbild för följdfrågor. Endast syntetiska testdata.";
- return old?api("/api/dialogue/reset",{dialogueToken:old}):Promise.resolve({ok:true});
+ return old?api("/api/dialogue/reset",{dialogueToken:old}).then(r=>{if(!r.ok)throw Error("dialogue-reset-failed");return r}):Promise.resolve({ok:true});
 }
 function clearReview(){review=null;$("review").hidden=true;$("lines").replaceChildren();$("confirmCheck").checked=false}
 function task(fn){return async()=>{

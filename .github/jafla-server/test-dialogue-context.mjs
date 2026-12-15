@@ -13,7 +13,7 @@ const check=(v,m)=>{assert.ok(v,m);n++};
 const server=http.createServer(async(req,res)=>{
  let raw='';for await(const chunk of req)raw+=chunk;
  const request=JSON.parse(raw);calls.push({path:req.url,request});
- if(req.url==='/v1/tokenize')return res.end(JSON.stringify({count:mode==='long'?8000:100,max_model_len:8192}));
+ if(req.url==='/v1/tokenize'){const count=mode==='long'?8000:100;return res.end(JSON.stringify({count,max_model_len:8192,tokens:Array(count).fill(1)}));}
  const output=mode==='wrong-source'?{outcome:'answer',answer:'Fel källa',citations:['unauthorized']}:
   mode==='abstain'?{outcome:'insufficient',answer:'',citations:[]}:
   {outcome:'answer',answer:'Välj höger positivt. Krafterna har olika tecken.',citations:[card.id]};
