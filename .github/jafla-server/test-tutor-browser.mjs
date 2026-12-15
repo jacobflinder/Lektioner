@@ -40,12 +40,13 @@ try{
  await page.locator("#new-dialogue").click();
  await page.locator("#course").selectOption("Ma3c");
  await page.locator(".position summary").click();await page.locator("#slide").fill("bild-1");
- const f=figure({version:1,kind:"expression-graph",domain:[-2,2],curves:[{expression:{op:"pow",base:{op:"x"},exponent:2}}]},0);
+ const spec={version:1,kind:"expression-graph",domain:[-2,2],parameter:{min:"-2",max:"2",step:"0.1",index:20},curves:[{expression:{op:"pow",base:{op:"x"},exponent:2}},{expression:{op:"mul",left:{op:"p"},right:{op:"x"}}}]};
+ const f=figure(spec,0);
  const checked=await checkEqualities([{left:"2^2",right:"4"},{left:"(-2)^2",right:"4"}]);check(checked.status==="match","real SymPy for UI fixture");
  const sent=[];let calls=0;
  await page.route(origin+"/api/answer",async route=>{
   sent.push(route.request().postDataJSON());calls++;
-  const result=calls===1?{ok:true,outcome:"answer",answer:"Vi undersöker funktionen.",steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
+  const result=calls===1?{ok:true,outcome:"answer",answer:"Vi undersöker funktionen.",steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
   await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(result)});
  });
  await page.route(origin+"/api/dialogue/reset",r=>r.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'}));
@@ -54,6 +55,15 @@ try{
  check(await page.locator("#chat-tools .solution-panel math").count()===1&&await page.locator("#chat-tools svg").count()===1,"real MathML and SVG");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  const first=await page.locator("#chat-tools .solution-panel article").first().elementHandle();
+ const slider=page.locator(".graph-control input[type=range]");
+ await slider.waitFor();
+ const unchanged=await page.locator('.visual-panel [data-curve="f"]').getAttribute("points"),before=await page.locator('.visual-panel [data-curve="g"]').getAttribute("points");
+ await slider.evaluate(e=>{e.value="12";e.dispatchEvent(new Event("input",{bubbles:true}));});
+ check(await page.locator(".graph-value").textContent()==="p = −0,8","exact displayed decimal");
+ check(await page.locator('.visual-panel [data-curve="g"]').getAttribute("points")!==before&&await page.locator('.visual-panel [data-curve="f"]').getAttribute("points")===unchanged,"actual curve changes with stable axes");
+ check((await page.locator(".visual-panel math").last().textContent()).includes("0,8")&&calls===1,"math updates without AI call");
+ await page.getByRole("button",{name:"Återställ",exact:true}).click();
+ check(await page.locator(".graph-value").textContent()==="p = 0,0"&&await page.locator('.visual-panel [data-curve="g"]').getAttribute("points")===before,"reset graph and math");
  await page.getByRole("button",{name:"Visa nästa steg",exact:true}).click();
  check(await page.locator("#chat-tools .solution-panel math").count()===2&&await first.evaluate(e=>e.isConnected),"cumulative steps");
  const layout=await page.locator(".response-work").evaluate(e=>{const a=e.querySelector(".solution-panel").getBoundingClientRect(),b=e.querySelector(".visual-panel").getBoundingClientRect();return {a:a.toJSON(),b:b.toJSON()}});
@@ -69,6 +79,7 @@ try{
  check(await page.locator("#question").inputValue()==="Varför blir grafen symmetrisk?"&&calls===2,"suggestion editable and not submitted");
  await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector(".past-tools")!==null);
  check(await first.evaluate(e=>e.isConnected)&&await page.locator(".past-tools math").count()>=2,"prior visible solution retained on new turn");
+ check(await page.locator(".past-tools .graph-control input").isDisabled(),"old graph frozen with prior turn");
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no full-page overflow");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  await page.locator("#new-dialogue").click();await page.waitForFunction(()=>!document.querySelector("#welcome").hidden);

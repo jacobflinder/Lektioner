@@ -304,10 +304,10 @@ export function figure(request, step=0) {
       if(!Array.isArray(request.domain)||request.domain.length!==2)fail();
       const [lo,hi]=request.domain.map(v=>decimal(v,-10,10));if(hi-lo<.1)fail();
       if(!Array.isArray(request.curves)||request.curves.length<1||request.curves.length>3)fail();
-      let parameter;
-      if(generic&&Object.hasOwn(request,"parameter")){const q=request.parameter;shape(q,["min","max","step","index"]);parameter=decimalGrid({min:q.min,max:q.max,step:q.step}).at(q.index);}
+      let parameter,parameterRange;
+      if(generic&&Object.hasOwn(request,"parameter")){const q=request.parameter;shape(q,["min","max","step","index"]);const grid=decimalGrid({min:q.min,max:q.max,step:q.step});parameter=grid.at(q.index);parameterRange=[grid.at(0).value,grid.at(grid.count).value];}
       const curves=request.curves.map(c=>{
-        if(generic){shape(c,["expression"]);return compileExpression(c.expression,[lo,hi],parameter?.value);}
+        if(generic){shape(c,["expression"]);return compileExpression(c.expression,[lo,hi],parameter?.value,parameterRange);}
         if(c?.type==="base"){shape(c,["type","C","a"]);const C=decimal(c.C,-1000,1000),a=decimal(c.a,.1,10);return {evaluate:x=>baseEval(C,a,x),math:form(C,a,mi("x"))};}
         if(c?.type==="natural"){shape(c,["type","C","k"]);const C=decimal(c.C,-1000,1000),k=decimal(c.k,-5,5);return {evaluate:x=>expEval(C,k,x),math:natural(C,k,mi("x"))};}
         fail();
@@ -322,7 +322,7 @@ export function figure(request, step=0) {
       for(const y of ticks(low,high,4)){body+=line(82,Y(y),402,Y(y),"#e0e6ea",1)+line(77,Y(y),82,Y(y))+label(73,Y(y)+5,short(y),"end");}
       body+=line(82,Y(0),407,Y(0))+line(82,240,402,240)+line(lo<=0&&hi>=0?X(0):82,240,lo<=0&&hi>=0?X(0):82,34)+label(81,27,"y")+label(405,290,"x","end");
       const colors=[blue,orange,purple],names=["f","g","h"];
-      result={domain:[lo,hi],curves:[],...(parameter?{parameter}: {})};
+      result={domain:[lo,hi],curves:[],...(parameter?{parameter,yDomain:[low,high]}: {})};
       for(const [i,c] of curves.entries()){
         const name=names[i],color=colors[i],points=Array.from({length:241},(_,j)=>{const x=lo+(hi-lo)*j/240;return [X(x),Y(c.evaluate(x))];});
         body+=poly(points,color,name);
@@ -331,7 +331,7 @@ export function figure(request, step=0) {
         result.curves.push({name,samples:[lo,(lo+hi)/2,hi,...(lo<0&&hi>0?[0]:[])].map(x=>({x,y:c.evaluate(x)}))});
       }
       if(parameter)add(mi("p"),mo("="),exact(parameter.value));
-      summary=generic?"Funktionsgrafer från validerade uttryck på angivet intervall.":"Exponentialgrafer med gemensamma axlar. Startvärde vid x = 0 och förändringsfaktor eller naturlig bas.";
+      summary=generic?"Funktionsgrafer från validerade uttryck på angivet intervall."+(parameter?" Samma axelskala för hela reglagets intervall.":""):"Exponentialgrafer med gemensamma axlar. Startvärde vid x = 0 och förändringsfaktor eller naturlig bas.";
     }else{
       const year=request.timeUnit==="yr";
       shape(request,["version","kind","initial","halfLife","timeUnit","time","periods",...(year?["yearDays"]:[])]);int(request.version,1,1);

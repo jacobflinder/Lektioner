@@ -14,7 +14,7 @@ export function checkLAN(bind,peer,interfaces=networkInterfaces()){
  if(!privateIP(bind)||!privateIP(peer))return false;
  return Object.values(interfaces).flat().some(i=>i&&i.family==="IPv4"&&!i.internal&&i.address===bind&&isIPv4(i.netmask)&&i.netmask!=="0.0.0.0"&&(ipNum(bind)&ipNum(i.netmask))===(ipNum(peer)&ipNum(i.netmask)));
 }
-const getPaths=new Set(["/pilot","/pilot.js","/api/status","/api/lessons"]);
+const getPaths=new Set(["/pilot","/pilot.js","/api/status","/api/lessons","/tutor-graph/engine.mjs","/tutor-graph/expression.mjs"]);
 const postPaths=new Set(["/api/answer","/api/dialogue/reset","/api/fixture","/api/fixture/question"]);
 const strong=s=>typeof s==="string"&&s.length>=24&&s.length<=256&&!/[\r\n]/.test(s);
 const authorization=(user,password)=>Buffer.from("Basic "+Buffer.from(user+":"+password).toString("base64"));

@@ -163,7 +163,7 @@ function appendChat(question,r,stepIndex=null){
  if(last&&tools.childNodes.length){
   const archived=document.createElement("div");archived.className="turn-tools past-tools";
   archived.append(...tools.childNodes);last.append(archived);
-  for(const b of archived.querySelectorAll("button"))b.disabled=true;
+  for(const b of archived.querySelectorAll("button,input"))b.disabled=true;
  }
  tools.replaceChildren();chatGeneration++;const generation=chatGeneration;
  const turn=document.createElement("article");turn.className="turn";
@@ -208,10 +208,37 @@ function appendChat(question,r,stepIndex=null){
    prior=s.math.length;next.hidden=index>=v.states.length-1;
   }
   section.append(next);
-  try{render();work.append(section);}catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";work.append(p);}
+  try{
+   render();work.append(section);
+   if(v.kind==="expression-graph"&&v.interpretation?.parameter)attachGraphSlider(section,fig,math,v.interpretation,generation);
+  }catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";work.append(p);}
  }
  if(work.childNodes.length)tools.append(work);
  if(suggestions.length){const section=document.createElement("section");section.className="suggestions";const h=document.createElement("h3");h.textContent="Du kan också fråga";section.append(h);for(const s of suggestions)section.append(button(s,()=>propose(s)));tools.append(section);}
+}
+// Same validated deterministic engine as the server. No fetch per slider movement.
+async function attachGraphSlider(section,fig,math,spec,generation){
+ const control=document.createElement("div");control.className="graph-control";
+ const status=document.createElement("p");status.className="verification-note";status.textContent="Förbereder reglage…";control.append(status);section.append(control);
+ try{
+  const [{figure},{decimalGrid}]=await Promise.all([import("/tutor-graph/engine.mjs"),import("/tutor-graph/expression.mjs")]);
+  if(generation!==chatGeneration||!control.isConnected)return;
+  const {min,max,step,index}=spec.parameter,grid=decimalGrid({min,max,step});
+  const label=document.createElement("label"),range=document.createElement("input"),value=document.createElement("output"),bounds=document.createElement("div"),reset=document.createElement("button");
+  const id="graph-parameter-"+generation;range.id=id;range.type="range";range.min="0";range.max=String(grid.count);range.step="1";range.value=String(index);label.htmlFor=id;label.textContent="Ändra p";value.htmlFor=id;value.className="graph-value";bounds.className="graph-bounds";bounds.textContent="Från "+grid.at(0).text+" till "+grid.at(grid.count).text+" · steg "+step.replace(".",",");
+  reset.type="button";reset.textContent="Återställ";
+  const update=()=>{
+   if(generation!==chatGeneration||!control.isConnected)return;
+   try{
+    const i=Number(range.value),n=grid.at(i),s=figure({...spec,parameter:{...spec.parameter,index:i}},0);
+    // Construct all output before replacing the current graph. No stale math on failure.
+    const svg=importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"),rows=s.math.map(m=>importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math")),cap=document.createElement("figcaption");cap.textContent=s.summary;
+    fig.replaceChildren(svg,cap);math.replaceChildren(...rows);value.textContent="p = "+n.text;status.textContent="Samma axelskala. Grafen räknas om lokalt.";reset.disabled=i===index;
+   }catch{range.disabled=true;reset.disabled=true;status.textContent="Reglaget kunde inte beräknas säkert. Senaste giltiga graf visas.";}
+  };
+  range.addEventListener("input",update);reset.addEventListener("click",()=>{range.value=String(index);update()});
+  control.replaceChildren(label,value,range,bounds,reset,status);update();
+ }catch{status.textContent="Det interaktiva reglaget kunde inte laddas. Den ursprungliga grafen visas.";}
 }
 if(tutorView){
  for(const b of document.querySelectorAll("[data-starter]"))b.addEventListener("click",()=>{if(!busy){selectedStep=null;$("question").value=b.dataset.starter;$("question").focus();}});

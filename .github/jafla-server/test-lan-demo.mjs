@@ -51,5 +51,7 @@ try{
  check(calls.at(-1).headers.origin==="http://127.0.0.1:"+backend.address().port&&calls.at(-1).headers["x-jafla-csrf"]===csrf&&calls.at(-1).body==="{}","verified translation to unchanged loopback guard");
  check((await request("/api/answer",{method:"POST",headers:h,body:"x".repeat(20001)})).code===413,"body cap");
  check(calls.length===2,"only two allowed upstream calls");
+ for(const path of ["/tutor-graph/engine.mjs","/tutor-graph/expression.mjs"])check((await request(path)).code===200,"exact renderer module path");
+ check((await request("/tutor-graph/../teacher-service.mjs")).code===404&&calls.length===4,"no arbitrary module access");
  console.log("PASS",count,"private LAN policy and actual HTTPS mock-transport assertions");
 }finally{if(demo)await demo.stop();if(backend)await new Promise(ok=>backend.close(ok));rmSync(dir,{recursive:true,force:true});}

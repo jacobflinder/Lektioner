@@ -34,6 +34,10 @@ try{
  const before=calls.length;check((await make({...config,verifiedIds:[]})(body,auth)).reason==="no-approved-sources"&&calls.length===before,"approval gate unchanged");
  check((await run({...body,visibleStep:previous.visibleStep},auth)).reason==="invalid-request"&&calls.length===before,"client step content rejected");
  for(const bad of [{...valid,steps:[{title:"x",text:"<script>alert(1)</script>"}]},{...valid,figure:{...valid.figure,html:"<script>"}},{...valid,figure:{...valid.figure,curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"x"}}}]}},{...valid,citations:["unapproved"]},{...valid,suggestions:["https://bad.example"]},{...valid,outcome:"insufficient",answer:"",citations:[]}]){output=bad;check(!(await run(body,auth)).ok,"invalid structured output withheld");}
+ output={...valid,figure:{...valid.figure,parameter:{min:"-2",max:"2",step:"0.1",index:20},curves:[{expression:{op:"mul",left:{op:"p"},right:{op:"x"}}}]}};
+ r=await run(body,auth);check(r.ok&&r.visualization.interpretation.parameter.index===20,"parameter specification travels with server validated figure");
+ output={...output,figure:{...output.figure,parameter:{...output.figure.parameter,index:12},curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"p"}}}]}};
+ check(!(await run(body,auth)).ok,"reject pole elsewhere in the entire slider range");
  output={...valid,outcome:"insufficient",answer:"",citations:[],steps:[],suggestions:[],figure:null};check((await run(body,auth)).outcome==="insufficient","valid abstention");
  console.log("PASS",count,"structured synthetic chat assertions with actual HTTP mock and renderer");
 }finally{memory.close();server.closeAllConnections();await new Promise(r=>server.close(r))}

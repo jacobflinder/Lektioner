@@ -127,3 +127,11 @@ const genericRequest={version:1,kind:"expression-graph",domain:[-2,2],parameter:
 const generic=figure(genericRequest);expCheck(generic.result.parameter.text==="−0,8","decimal grid avoids float artefacts");expCheck(generic.result.curves[0].samples[0].y===4,"square");expCheck(close(generic.result.curves[1].samples[2].y,-.32),"composable expression");expCheck(generic.svg.includes('data-curve="f"')&&generic.svg.includes('data-curve="g"'),"common renderer");
 for(const r of [{...genericRequest,curves:[{expression:{op:"div",left:constant,right:variable}}]},{...genericRequest,parameter:{...genericRequest.parameter,step:"0.3"}},{...genericRequest,curves:[{expression:{op:"number",value:"<script>"}}]},{...genericRequest,curves:[{expression:{op:"sqrt",arg:variable}}]}]){let rejected=false;try{figure(r)}catch(e){rejected=e instanceof TypeError}expCheck(rejected,"reject unsafe or uncertain expression");}
 console.log("PASS generic expression graph and decimal parameter regression");
+
+const gridEnds=[0,12,20,40].map(index=>figure({...genericRequest,parameter:{...genericRequest.parameter,index}}));
+expCheck(gridEnds.every(f=>JSON.stringify(f.result.yDomain)===JSON.stringify(gridEnds[0].result.yDomain)),"fixed axes across all parameter values");
+expCheck(gridEnds[0].svg!==gridEnds[3].svg,"parameter changes graph");
+expCheck(gridEnds[0].svg.match(/<polyline data-curve="f"[^>]+>/)?.[0]===gridEnds[3].svg.match(/<polyline data-curve="f"[^>]+>/)?.[0],"unchanged comparison curve stays in place");
+const pole={...genericRequest,curves:[{expression:{op:"div",left:constant,right:param}}]};
+expCheck((()=>{try{figure(pole);return false}catch(e){return e instanceof TypeError}})(),"reject entire parameter interval containing a pole, even at valid initial value");
+console.log("PASS parameter range and fixed axes regression");

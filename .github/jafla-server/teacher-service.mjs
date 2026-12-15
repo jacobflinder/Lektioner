@@ -108,6 +108,10 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    return send(res,200,structuredChat?tutorPage({csrf,courses,fixtureQuestion,allowSyntheticImages}):page(csrf),"text/html; charset=utf-8");
   }
   if(req.method==="GET"&&req.url==="/pilot.js")return send(res,200,script,"text/javascript; charset=utf-8");
+  if(structuredChat&&req.method==="GET"&&(req.url==="/tutor-graph/engine.mjs"||req.url==="/tutor-graph/expression.mjs")){
+   const file=req.url.endsWith("/engine.mjs")?"engine.mjs":"expression.mjs";
+   return send(res,200,readFileSync(join(root,"jafla/figurer",file),"utf8"),"text/javascript; charset=utf-8");
+  }
   if(req.method==="GET"&&req.url==="/api/status")return send(res,200,status());
   if(req.method==="GET"&&req.url==="/api/lessons")return send(res,200,lessons);
   const routes=new Set(["/api/answer","/api/dialogue/reset","/api/fixture","/api/fixture/question","/api/image/read","/api/image/confirm","/api/image/correct","/api/image/discard"]);
