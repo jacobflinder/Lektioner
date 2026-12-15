@@ -82,10 +82,10 @@ if(packet){
     ...inventory.rows.filter(r=>r.path===l.path&&r.state!=="recorded-evidence"&&r.state!=="recorded-exclusion").map(r=>r.area+": "+r.state)
    ]};
  });
- console.log(JSON.stringify({kind:"jafla-review-packet-v1",revision,selection,readOnly:true,ready:false,
+ fs.writeFileSync(1,JSON.stringify({kind:"jafla-review-packet-v1",revision,selection,readOnly:true,ready:false,
   lessonsCount:lessons.length,cardCount:lessons.reduce((n,l)=>n+l.cards.length,0),
   approvedCardCount:lessons.reduce((n,l)=>n+l.cards.filter(c=>c.approved).length,0),
-  note:"Underlag för mänsklig kontroll, inte attester. Välj exakt lektionssökväg för fullständigt kortinnehåll. Samma käll- och kortdigest som publiceringsgrinden. Ändrar inga filer.",lessons},null,2));
+  note:"Underlag för mänsklig kontroll, inte attester. Välj exakt lektionssökväg för fullständigt kortinnehåll. Samma käll- och kortdigest som publiceringsgrinden. Ändrar inga filer.",lessons},null,2)+"\n");
  process.exit(0);
 }
 console.log(JSON.stringify({status:"PASS",checkedLessonChanges:scope.changed.length,checkedSharedChanges:scope.shared.length,checkedNavigationChanges:scope.unregistered.length,reviewedLessons:Object.keys(reviews.lessons).length,approvedCardIds:approvedIds},null,2));
