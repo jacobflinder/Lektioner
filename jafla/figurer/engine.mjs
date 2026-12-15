@@ -18,7 +18,7 @@ export function figure(request, step=0) {
   };
   const rect=(x,y,w,h,fill,stroke="#54717c")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" rx="4"/>`;
   const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#172b36"/>`;
-  const nfmt=v=>String(Number(v.toPrecision(5))).replace("-", "−").replace(".",",");
+  const nfmt=v=>String(Number.isInteger(v)?v:Number(v.toPrecision(5))).replace("-", "−").replace(".",",");
   const mn=v=>v<0?`<mrow><mo>−</mo><mn>${nfmt(-v)}</mn></mrow>`:`<mn>${nfmt(v)}</mn>`;
   const mi=v=>`<mi>${v}</mi>`, mo=v=>`<mo>${v}</mo>`, row=(...v)=>`<mrow>${v.join("")}</mrow>`;
   const sub=(a,b)=>`<msub>${mi(a)}${mi(b)}</msub>`;
@@ -85,7 +85,7 @@ export function figure(request, step=0) {
       add(A,mo("="),frac(numerator,quantity(m,"kg")),mo(approx(a)),mn(a),`<mspace width="0.22em"/>`,frac(mi("m"),`<msup>${mi("s")}<mn>2</mn></msup>`));
       result={...result,acceleration:{x:x/m,y:y/m,magnitude:Math.abs(a),signed:perpendicular?null:a}};
     }
-    summary=step===0?"Givna krafter och massa. Sök resultanten och accelerationen.":step===1?"Blå streckad pil är resultanten, inte en extra kraft.":net===0?"Resultanten och accelerationen är noll.":"Accelerationen har samma riktning som resultanten.";
+    summary=step===0?"Givna krafter och massa. Sök resultanten och accelerationen.":step===1?(net===0?"Kraftresultanten är noll.":"Blå streckad pil är resultanten, inte en extra kraft."):net===0?"Resultanten och accelerationen är noll.":"Accelerationen har samma riktning som resultanten.";
     if(!perpendicular)summary+=" Positiv riktning: "+(u.x!==0?"höger.":"uppåt.")+(step===2&&a!==0?" Accelerationen är riktad "+(u.x!==0?(a>0?"åt höger.":"åt vänster."):(a>0?"uppåt.":"nedåt.")):"");
   }else if(request.kind==="graph"||request.kind==="integral"){
     const area=request.kind==="integral";
