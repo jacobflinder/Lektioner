@@ -11,8 +11,9 @@
       <path d="M64 171L${topX} ${topY}" stroke="#08788b" stroke-width="4"/>
       <path d="M${topX-16} 171v-16h16" fill="none" stroke="#69868e" stroke-width="1.5"/>
       <rect x="-20" y="-25" width="40" height="24" rx="4" fill="#ad531c" transform="translate(${64+run/2} ${171-rise/2}) rotate(${-angle})"/>
-      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="89" y="160">α</text>
-      <text x="137" y="${147-rise/2}">${mass}</text><text x="238" y="${141-rise*.72}">${lengthMeters},0 m</text>
+      <path d="M${64+46*run/length} ${171-46*rise/length}A46 46 0 0 1 110 171" fill="none" stroke="#173b48" stroke-width="1.5"/>
+      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="116" y="166">α</text>
+      <text x="${64+run/2}" y="${125-rise/2}" text-anchor="middle">${mass}</text><text x="${64+run*.72}" y="${171-rise*.72+22}" text-anchor="middle">${lengthMeters},0 m</text>
       <text x="${topX+8}" y="${174-rise/2}">${label} m</text></g>
     </svg>`, 'Vinkeln α ligger mellan plankan och golvet.');
   }
@@ -77,7 +78,6 @@
       window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),middleX+48*Math.sin(angle/2)+3,middleY+48*Math.cos(angle/2)+2);
       panel.querySelector('#incline-components').setAttribute('d',
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
-      panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown);
       panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
       window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),70+60*Math.cos(angle/2),210-60*Math.sin(angle/2));
       arrows.along.toggleAttribute('hidden',!shown || degrees===0);
@@ -85,6 +85,7 @@
       panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown || degrees===0);
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
+      select.setAttribute('aria-valuetext',degrees+' grader');
       output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
     }
 
@@ -97,7 +98,7 @@
     function drawArrow(x,y,force){if(!force)return '';const dx=-Math.sqrt(3)/2*20*force,dy=.5*20*force,tipX=x+dx,tipY=y+dy,dir=Math.sign(force),ux=-Math.sqrt(3)/2*dir,uy=.5*dir;return `M${x} ${y}L${tipX} ${tipY}M${tipX-8*ux+4*uy} ${tipY-8*uy-4*ux}L${tipX} ${tipY}L${tipX-8*ux-4*uy} ${tipY-8*uy+4*ux}`;}
     function updateFriction(){
       const fr=Number(choice.value), net=5-fr;
-      model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(186,113,-fr));
+      model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(186.25,108.74,-fr));
       window.Fy1Force.setLabel(model.querySelector('#incline-ff-label'),'Friktion '+fr+' N');
       model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
       model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(190,230,net));
@@ -151,14 +152,14 @@
         label:'Tänk, jämför, dela',
         side: `<div class="panel chapter-model" id="incline-friction-model">
           <svg id="incline-friction-svg" viewBox="0 0 396 280" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto">
-            <defs><marker id="incline-friction-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4 0 8Z" fill="context-stroke"/></marker></defs>
+            
             <path d="M32 218H350V34.4Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
             <path d="M32 218L350 34.4" stroke="#08788b" stroke-width="4" fill="none"/>
             <path d="M75.3 193A50 50 0 0 1 82 218" stroke="#173b48" fill="none"/>
             <g font-family="system-ui,sans-serif" fill="#173b48" font-size="15" stroke-linecap="round" stroke-linejoin="round">
               <text x="87" y="210">30°</text>
               <rect x="-26" y="-35" width="52" height="35" rx="3" transform="translate(195 123.9) rotate(-30)" fill="#b9dae3" stroke="#08788b" stroke-width="1.5"/>
-              <path d="M186 113L99.4 163 M108.3 161.5L99.4 163L105.3 156" stroke="#08788b" stroke-width="3" fill="none"/>
+              <path d="M186.25 108.74L99.65 158.74 M108.55 157.24L99.65 158.74L105.55 151.74" stroke="#08788b" stroke-width="3" fill="none"/>
               <text x="48" y="143">Fₓ = 5 N</text>
               <path id="incline-ff-arrow" stroke="#ad531c" stroke-width="3" fill="none"/>
               <text id="incline-ff-label" x="258" y="100" text-anchor="middle" fill="#ad531c"></text>
