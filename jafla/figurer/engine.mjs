@@ -7,7 +7,7 @@ export function figure(request, step=0) {
   const num=(v,lo,hi)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi)fail();return v;};
   if(!request||typeof request!=="object")fail();
   int(step,0,2);
-  const W=440,H=request.kind==="forces"?365:request.kind==="area-between"?385:request.kind==="integral"?350:320;
+  const W=440,H=request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
   const line=(x,y,X,Y,color="#34495e",width=1.5,dash=false)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="5 4"':''}/>`;
   const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="17">${t}</text>`;
   // Arrowhead geometry adapted from Newton's Jafla 1.0 svgArrow (PR #555/#556).
@@ -279,6 +279,112 @@ export function figure(request, step=0) {
     if(curves.some(c=>c.type==="tan"))summary+=" Streckade lodräta linjer markerar asymptoter; tangens saknar värde där.";
     if(curves.length>1)summary+=" Kurvorna f, g och h (där de finns) hör till motsvarande funktionsuttryck.";
     result={angleUnit:degrees?"degrees":"radians",domain:request.domain.map(actual),curves:output};
+  }else if(request.kind==="exponential-graph"||request.kind==="decay-graph"){
+    // Shared numerical evaluator. No executable expressions or inferred time units.
+    const decay=request.kind==="decay-graph";
+    const decimal=(v,l,h)=>{num(v,l,h);if(Math.abs(v*1000-Math.round(v*1000))>1e-6)fail();return v;};
+    const power=(base,exponent)=>'<msup>'+base+exponent+'</msup>';
+    const exact=v=>v<0?row(mo("−"),exact(-v)):'<mn>'+String(v).replace(".",",")+'</mn>';
+    const sci=v=>{
+      if(v===0)return mn(0);
+      if(Math.abs(v)>=.001&&Math.abs(v)<100000)return mn(Number(v.toPrecision(5)));
+      const e=Math.floor(Math.log10(Math.abs(v))),m=Number((v/10**e).toPrecision(5));
+      return row(mn(m),mo("⋅"),power(mn(10),mn(e)));
+    };
+    const short=v=>{if(v===0)return "0";if(Math.abs(v)>=.001&&Math.abs(v)<100000)return nfmt(v);return v.toExponential(2).replace(".",",").replace("-","−");};
+    const fn=(name,x)=>row(mi(name),mo("("),x,mo(")"));
+    const baseEval=(C,a,x)=>C*Math.pow(a,x);
+    const expEval=(C,k,x)=>C*Math.exp(k*x);
+    const poly=(points,color,name)=>'<polyline data-curve="'+name+'" points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    const form=(C,a,x)=>row(exact(C),mo("⋅"),power(exact(a),x));
+    const natural=(C,k,x)=>row(exact(C),mo("⋅"),power(mi("e"),row(exact(k),x)));
+    if(!decay){
+      shape(request,["version","kind","domain","curves"]);int(request.version,1,1);
+      if(!Array.isArray(request.domain)||request.domain.length!==2)fail();
+      const [lo,hi]=request.domain.map(v=>decimal(v,-10,10));if(hi-lo<.1)fail();
+      if(!Array.isArray(request.curves)||request.curves.length<1||request.curves.length>3)fail();
+      const curves=request.curves.map(c=>{
+        if(c?.type==="base"){shape(c,["type","C","a"]);const C=decimal(c.C,-1000,1000),a=decimal(c.a,.1,10);return {evaluate:x=>baseEval(C,a,x),math:form(C,a,mi("x"))};}
+        if(c?.type==="natural"){shape(c,["type","C","k"]);const C=decimal(c.C,-1000,1000),k=decimal(c.k,-5,5);return {evaluate:x=>expEval(C,k,x),math:natural(C,k,mi("x"))};}
+        fail();
+      });
+      const ends=curves.flatMap(c=>[c.evaluate(lo),c.evaluate(hi)]);
+      if(ends.some(y=>!Number.isFinite(y)||Math.abs(y)>1e9))fail();
+      const low0=Math.min(0,...ends),high0=Math.max(0,...ends),pad=(high0-low0||1)*.07;
+      const low=low0-pad,high=high0+pad,X=x=>82+(x-lo)/(hi-lo)*320,Y=y=>240-(y-low)/(high-low)*198;
+      title="Exponentialfunktioner";
+      const ticks=(l,h,n)=>{const rough=(h-l)/n,p=10**Math.floor(Math.log10(rough)),d=([1,2,2.5,5,10].find(v=>v*p>=rough)||10)*p;return Array.from({length:Math.max(0,Math.floor(h/d+1e-10)-Math.ceil(l/d-1e-10)+1)},(_,i)=>(Math.ceil(l/d-1e-10)+i)*d);};
+      for(const x of ticks(lo,hi,4)){body+=line(X(x),42,X(x),240,"#e0e6ea",1)+line(X(x),240,X(x),246)+label(X(x),266,short(x));}
+      for(const y of ticks(low,high,4)){body+=line(82,Y(y),402,Y(y),"#e0e6ea",1)+line(77,Y(y),82,Y(y))+label(73,Y(y)+5,short(y),"end");}
+      body+=line(82,Y(0),407,Y(0))+line(82,240,402,240)+line(lo<=0&&hi>=0?X(0):82,240,lo<=0&&hi>=0?X(0):82,34)+label(81,27,"y")+label(405,290,"x","end");
+      const colors=[blue,orange,purple],names=["f","g","h"];
+      result={domain:[lo,hi],curves:[]};
+      for(const [i,c] of curves.entries()){
+        const name=names[i],color=colors[i],points=Array.from({length:241},(_,j)=>{const x=lo+(hi-lo)*j/240;return [X(x),Y(c.evaluate(x))];});
+        body+=poly(points,color,name);
+        add(curves.length===1?mi("y"):fn(name,mi("x")),mo("="),c.math);
+        if(curves.length>1)body+=line(82+i*95,305,102+i*95,305,color,3)+label(109+i*95,310,name,"start",color);
+        result.curves.push({name,samples:[lo,(lo+hi)/2,hi,...(lo<0&&hi>0?[0]:[])].map(x=>({x,y:c.evaluate(x)}))});
+      }
+      summary="Exponentialgrafer med gemensamma axlar. Startvärde vid x = 0 och förändringsfaktor eller naturlig bas.";
+    }else{
+      const year=request.timeUnit==="yr";
+      shape(request,["version","kind","initial","halfLife","timeUnit","time","periods",...(year?["yearDays"]:[])]);int(request.version,1,1);
+      const initial=int(request.initial,1,1e12),T=decimal(request.halfLife,.001,1e9),periods=int(request.periods,3,8);
+      const units={s:1,min:60,h:3600,d:86400};
+      if(year&&![365,365.25].includes(request.yearDays))fail();
+      const seconds=year?request.yearDays*86400:Object.hasOwn(units,request.timeUnit)?units[request.timeUnit]:fail();
+      const time=num(request.time,0,T*periods),u=year?"år":request.timeUnit;
+      if(Math.abs(time*1000-Math.round(time*1000))>1e-3)fail();
+      const lambda=Math.LN2/T,lambdaSeconds=lambda/seconds,A0=lambdaSeconds*initial;
+      const remaining=t=>baseEval(initial,.5,t/T),activity=t=>lambdaSeconds*remaining(t);
+      const Tm=sub("T","½"),N0=sub("N","0"),A0m=sub("A","0"),lm=mi("λ"),ls=sub("λ","s"),t=mi("t");
+      const invUnit=name=>row(power(unit(name),mn(-1)));
+      const ln2=row('<mi mathvariant="normal">ln</mi>',mn(2));
+      const X=t=>104+t/(T*periods)*296;
+      title="Aktivitet och halveringstid";
+      const panels=[{name:"N",top:47,bottom:211,start:initial,fn:remaining,color:blue,caption:"Antal moderkärnor",unit:""},{name:"A",top:307,bottom:471,start:A0,fn:activity,color:orange,caption:"Aktivitet (Bq)",unit:" Bq"}];
+      for(const p of panels){
+        const Y=y=>p.bottom-y/p.start*(p.bottom-p.top);
+        body+=label(16,p.top-27,p.caption,"start",p.color);
+        for(const [fracValue,txt] of [[1,p.name+"₀"],[.5,p.name+"₀/2"],[.25,p.name+"₀/4"],[.125,p.name+"₀/8"],[0,"0"]]){
+          const yy=Y(fracValue*p.start);body+=line(104,yy,400,yy,"#dbe3e7",1,fracValue>0)+label(95,yy+5,txt,"end");
+        }
+        body+=line(104,p.bottom,405,p.bottom)+line(104,p.bottom,104,p.top-7);
+        const shown=periods>4?[0,1,2,4,...(periods>=6?[6]:[]),...(periods%2===1||periods===8?[periods]:[])]:Array.from({length:periods+1},(_,i)=>i);
+        for(const i of [...new Set(shown)]){
+          const xx=X(i*T);body+=line(xx,p.top,xx,p.bottom,"#dbe3e7",1,true)+line(xx,p.bottom,xx,p.bottom+5)+label(xx,p.bottom+22,i===0?"0":(i===1?"":i)+"T½");
+        }
+        body+=label(410,p.bottom+43,"t ("+u+")","end");
+        body+=poly(Array.from({length:241},(_,j)=>{const tt=T*periods*j/240;return [X(tt),Y(p.fn(tt))];}),p.color,p.name);
+        body+=line(X(time),p.bottom,X(time),Y(p.fn(time)),p.color,1.8,true)+line(104,Y(p.fn(time)),X(time),Y(p.fn(time)),p.color,1.8,true)+dot(X(time),Y(p.fn(time)));
+        if(step===2)body+=label(411,p.top-8,p.name+" ≈ "+short(p.fn(time))+p.unit,"end",p.color);
+      }
+      add(N0,mo("="),exact(initial));add(Tm,mo("="),exact(T),unit(u));add(t,mo("="),exact(time),unit(u));
+      if(year)add(mn(1),unit("år"),mo("="),exact(request.yearDays),unit("dygn"));
+      if(step>=1){
+        // Original sequence: change factor, half-life, natural base, lambda, N and A.
+        add(mi("y"),mo("="),mi("C"),mo("⋅"),power(mi("a"),mi("x")));
+        add(fn("N",t),mo("="),N0,mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(t,Tm)));
+        add(lm,mo("="),frac(ln2,Tm));
+        add(fn("N",t),mo("="),N0,mo("⋅"),power(mi("e"),row(mo("−"),lm,t)));
+        add(fn("A",t),mo("="),ls,fn("N",t));
+        add(A0m,mo("="),ls,N0);
+        add(fn("A",t),mo("="),A0m,mo("⋅"),power(mi("e"),row(mo("−"),lm,t)));
+      }
+      if(step===2){
+        add(lm,mo("="),frac(ln2,row(exact(T),unit(u))),mo("≈"),sci(lambda),invUnit(u));
+        add(ls,mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("≈"),sci(lambdaSeconds),invUnit("s"));
+        add(fn("N",exact(time)),mo("="),exact(initial),mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(exact(time),exact(T))),mo("≈"),sci(remaining(time)));
+        add(A0m,mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("⋅"),exact(initial),mo("≈"),sci(A0),unit("Bq"));
+        add(fn("A",exact(time)),mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("⋅"),exact(initial),mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(exact(time),exact(T)));
+        add(mo("≈"),sci(activity(time)),unit("Bq"));
+        result={time,halfLife:T,timeUnit:request.timeUnit,secondsPerUnit:seconds,lambda,lambdaSeconds,initial,initialActivity:A0,remaining:remaining(time),activity:activity(time),samples:[0,1,2,3].map(n=>({time:n*T,remaining:remaining(n*T),activity:activity(n*T)}))};
+      }
+      summary="Antal kvarvarande moderkärnor och aktivitet har samma relativa avtagande form men olika enheter. Kurvorna beskriver förväntat antal och aktivitet, inte ett enskilt slumpmässigt sönderfall.";
+      if(step>=1)summary+=" λ i grafens tidsenhet; λₛ i s⁻¹ vid beräkning av Bq.";
+      if(year)summary+=" Här används "+request.yearDays.toString().replace(".",",")+" dygn per år.";
+    }
   }else if(request.kind==="right-triangle"){
     shape(request,["version","kind","legs"]);int(request.version,1,1);
     if(!Array.isArray(request.legs)||request.legs.length!==2)fail();

@@ -2,3 +2,5 @@
 .math-step+.math-step{border-top:1px solid #dce5e8;margin-top:16px;padding-top:14px}
 
 #trig-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}#trig-controls label{display:flex;align-items:center;gap:5px}#trig-controls[hidden],#parameter-controls[hidden]{display:none}
+
+#decay-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#decay-controls[hidden]{display:none}

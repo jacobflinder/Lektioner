@@ -72,6 +72,33 @@ try{
   await page.screenshot({path:'jafla-figures-qa/trig-'+unit+'-'+type+'.png',fullPage:true});
  }
  await page.selectOption('#kind','graph');assert(await page.locator('#trig-controls').isHidden());
+ await page.selectOption('#kind','exponential-graph');
+ assert(await page.locator('#next').isDisabled());
+ assert.equal(await page.locator('svg [data-curve="f"]').count(),1);
+ assert.equal(await page.locator('svg [data-curve="g"]').count(),1);
+ await page.screenshot({path:'jafla-figures-qa/exponential.png',fullPage:true});
+ await page.selectOption('#kind','decay-graph');
+ assert(await page.locator('#decay-controls').isVisible());
+ const first=await page.locator('.math-step').first().elementHandle();
+ await page.click('#next');await page.click('#next');
+ assert(await first.evaluate(e=>e.isConnected));
+ assert.equal(await page.locator('.math-step').count(),3);
+ for(const u of ['s','min','h','d']){
+  await page.selectOption('#decay-unit',u);
+  const old=await page.locator('figure').innerHTML();
+  await page.selectOption('#decay-half','4');await page.selectOption('#decay-half','20');
+  assert.notEqual(await page.locator('figure').innerHTML(),old);
+  for(const n of [1,8,4]){
+   await page.locator('#parameter').evaluate((e,p)=>{e.value=String(p);e.dispatchEvent(new Event('input',{bubbles:true}));},n);
+   assert.equal(await page.locator('svg [data-curve="N"]').count(),1);
+   assert.equal(await page.locator('svg [data-curve="A"]').count(),1);
+   assert.equal(await page.locator('.math-step').count(),3);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true);
+  }
+  await page.screenshot({path:'jafla-figures-qa/decay-'+u+'.png',fullPage:true});
+ }
+ await page.click('#reset');assert.equal(await page.locator('.math-step').count(),1);
+ await page.selectOption('#kind','graph');assert(await page.locator('#decay-controls').isHidden());
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS '+engine+' '+width+' five nontrig figure types, three slider states, cumulative steps, reset and layout');
 }finally{await browser.close();}

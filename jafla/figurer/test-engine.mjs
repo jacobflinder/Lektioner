@@ -93,3 +93,29 @@ for(const r of [{...areaRequest(2),coefficients:[2,1,-1]},{...areaRequest(2),int
  let rejected=false;try{figure(r)}catch(e){rejected=e instanceof TypeError}areaCheck(rejected,"invalid area data or crossing rejected");
 }
 console.log("PASS "+areaTests+" two-curve area assertions");
+
+let expTests=0;const expCheck=(v,m)=>{if(!v)throw Error(m);expTests++};
+const expRequest={version:1,kind:"exponential-graph",domain:[-2,4],curves:[{type:"base",C:5,a:2},{type:"natural",C:-3,k:.5}]};
+const ex=figure(expRequest);
+expCheck(ex.result.curves[0].samples[0].y===1.25&&ex.result.curves[0].samples[2].y===80,"exact powers");
+expCheck(ex.result.curves[1].samples[3].y===-3,"negative initial value");
+expCheck(ex.svg.includes('data-curve="f"')&&ex.svg.includes('data-curve="g"'),"comparison");
+const dec={version:1,kind:"decay-graph",initial:3200,halfLife:12,timeUnit:"min",time:24,periods:4};
+const close=(a,b)=>Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(a),Math.abs(b));
+for(const [timeUnit,seconds] of [["s",1],["min",60],["h",3600],["d",86400],["yr",365.25*86400]]){
+ for(const T of [.5,12,100]){
+  const request={...dec,timeUnit,halfLife:T,time:2*T,...(timeUnit==="yr"?{yearDays:365.25}:{})},a=figure(request,0),b=figure(request,1),c=figure(request,2),v=c.result;
+  expCheck(a.result===null&&b.result===null,"results hidden");
+  expCheck(a.math.every((m,i)=>m===b.math[i])&&b.math.every((m,i)=>m===c.math[i]),"prior math remains");
+  expCheck(v.remaining===800&&v.samples.map(s=>s.remaining).join(",")==="3200,1600,800,400","half-life sequence");
+  expCheck(close(v.lambda,Math.LN2/T)&&close(v.lambdaSeconds,Math.LN2/(T*seconds)),"unit conversion");
+  expCheck(close(v.activity,800*Math.LN2/(T*seconds))&&close(v.activity/v.initialActivity,.25),"A equals lambda N");
+  expCheck(!/NaN|Infinity/.test(c.svg+c.math.join("")),"finite geometry and math");
+  expCheck(c.svg.includes('data-curve="N"')&&c.svg.includes('data-curve="A"'),"two separate graphs");
+ }
+}
+for(const t of [0,6,12,48]){const r=figure({...dec,time:t},2).result;expCheck(close(r.remaining,3200*Math.exp(-Math.LN2*t/12)),"half-life and exp forms equivalent");}
+for(const request of [{...expRequest,curves:[{type:"base",C:2,a:0}]},{...expRequest,curves:[{type:"natural",C:1000,k:5}],domain:[0,10]},{...expRequest,domain:[4,4]},{...dec,initial:1.2},{...dec,time:-1},{...dec,time:49},{...dec,halfLife:0},{...dec,timeUnit:"yr"},{...dec,timeUnit:"yr",yearDays:366},{...dec,timeUnit:"constructor"},{...dec,html:"<script>"}]){
+ let rejected=false;try{figure(request)}catch(e){rejected=e instanceof TypeError}expCheck(rejected,"unsupported data rejected");
+}
+console.log("PASS "+expTests+" exponential and decay assertions, linked graphs and SI activity");
