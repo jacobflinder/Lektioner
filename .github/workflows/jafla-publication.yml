@@ -55,6 +55,7 @@ jobs:
           node jafla/kunskap/test-search.mjs
           node jafla/kunskap/test-publication.mjs
           node jafla/kunskap/test-course-registry.mjs
+          node jafla/kunskap/test-local-release.mjs
       - name: Check publication delta and approval versions
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -63,4 +64,14 @@ jobs:
             node jafla/kunskap/check-publication.mjs "$BASE"
           else
             node jafla/kunskap/check-publication.mjs
+          fi
+      - name: Verify the exact clean release for local use
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          REV="$(git rev-parse HEAD)"
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BASE:jafla/kunskap/catalog.json" 2>/dev/null; then
+            node jafla/kunskap/verify-local-release.mjs "$REV" "$BASE"
+          else
+            node jafla/kunskap/verify-local-release.mjs "$REV"
           fi
