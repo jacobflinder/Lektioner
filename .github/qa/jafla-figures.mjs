@@ -109,6 +109,17 @@ try{
  await page.locator('#parameter').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
  await page.selectOption('#kind','graph');assert(await page.locator('#decay-controls').isHidden());
  assert.equal(await page.locator('#parameter').inputValue(),'1');
+ await page.selectOption('#kind','expression-graph');
+ assert.equal(await page.locator('#parameter').getAttribute('max'),'40');
+ for(const [i,t] of [[12,'−0,8'],[20,'0,0'],[0,'−2,0'],[40,'2,0']]){
+  await page.locator('#parameter').evaluate((e,p)=>{e.value=String(p);e.dispatchEvent(new Event('input',{bubbles:true}));},i);
+  assert.equal(await page.locator('#value').textContent(),t);
+  assert.equal(await page.locator('svg [data-curve="f"]').count(),1);
+  assert.equal(await page.locator('svg [data-curve="g"]').count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true);
+ }
+ await page.screenshot({path:'jafla-figures-qa/expression.png',fullPage:true});
+ await page.selectOption('#kind','graph');assert.equal(await page.locator('#parameter').getAttribute('max'),'8');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS '+engine+' '+width+' five nontrig figure types, three slider states, cumulative steps, reset and layout');
 }finally{await browser.close();}

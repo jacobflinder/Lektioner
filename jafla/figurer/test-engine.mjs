@@ -119,3 +119,11 @@ for(const request of [{...expRequest,curves:[{type:"base",C:2,a:0}]},{...expRequ
  let rejected=false;try{figure(request)}catch(e){rejected=e instanceof TypeError}expCheck(rejected,"unsupported data rejected");
 }
 console.log("PASS "+expTests+" exponential and decay assertions, linked graphs and SI activity");
+
+// Generic expressions use the same graph renderer; no lesson-specific calculation template.
+const variable={op:"x"},param={op:"p"},square={op:"pow",base:variable,exponent:2},constant={op:"number",value:"1"};
+const rational={op:"div",left:{op:"mul",left:param,right:variable},right:{op:"add",left:constant,right:square}};
+const genericRequest={version:1,kind:"expression-graph",domain:[-2,2],parameter:{min:"-2",max:"2",step:"0.1",index:12},curves:[{expression:square},{expression:rational}]};
+const generic=figure(genericRequest);expCheck(generic.result.parameter.text==="−0,8","decimal grid avoids float artefacts");expCheck(generic.result.curves[0].samples[0].y===4,"square");expCheck(close(generic.result.curves[1].samples[2].y,-.32),"composable expression");expCheck(generic.svg.includes('data-curve="f"')&&generic.svg.includes('data-curve="g"'),"common renderer");
+for(const r of [{...genericRequest,curves:[{expression:{op:"div",left:constant,right:variable}}]},{...genericRequest,parameter:{...genericRequest.parameter,step:"0.3"}},{...genericRequest,curves:[{expression:{op:"number",value:"<script>"}}]},{...genericRequest,curves:[{expression:{op:"sqrt",arg:variable}}]}]){let rejected=false;try{figure(r)}catch(e){rejected=e instanceof TypeError}expCheck(rejected,"reject unsafe or uncertain expression");}
+console.log("PASS generic expression graph and decimal parameter regression");

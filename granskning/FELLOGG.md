@@ -1438,3 +1438,9 @@ Tidigare granskningar och verifieringshistorik från server-/figurutkast bevarad
 
 ## JAFLA-TECH-013 – Felaktigt ankare i elevförhandsvisningens byggare
 - CI 49507610026, fyra browserjobb underkända på samma Source insertion point changed för followup-elementet. Faktiskt versionslåst original använder class före id. Åtgärdat mot originalets exakta HTML, inte genom att slopa källversionsgrinden. Status: omtest krävs. Ingen ny elevpublicering.
+
+
+### JAFLA-FIG-DECIMAL-20261215 – reglageprecision och mobilöverbredd i figurpilot
+- Upptäckt 2026-12-15. P2. Status: Åtgärdad (ändring sparad, kontroll återstår). Gemensam Jafla 2.0-figurpilot, `jafla/figurer`, head 43a41da009e4aaa954b99576063d50efe0d216a3.
+- Belägg: 49536011996, jobb 152512359561, WebKit 390; sidans scrollWidth större än clientWidth + 1 i halveringstidsmodell vid rad 102 i QA. Exakt överbrett element ej isolerat. Separat lärarvisad chattillustration hade x = −0,7999999999999998 i stället för −0,8; inte bevis för samma fel i repo.
+- Åtgärd: begränsa MathML:s omslutande block utan klippning, dela långa räkneled vid ≈ med alla uttryck kvar, heltalsindexerad decimalgrid och svensk visning i ny generell graf. Ny browserregression. Omtest och visuell kontroll krävs före stängning. Ingen elevpublicering.

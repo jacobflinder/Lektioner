@@ -6,3 +6,6 @@
 #decay-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#decay-controls[hidden]{display:none}
 
 #exp-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#exp-controls[hidden],#decay-year-label[hidden]{display:none}
+
+/* Constrain the actual MathML wrapper, including intrinsic WebKit widths. Never crop an equation. */
+.math-step,.math-step>div{min-width:0;max-width:100%}.math-step>div{overflow-x:auto}#parameter-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#parameter-controls label{min-width:0}#parameter-controls input{flex:1 1 100px;min-width:0}#parameter-controls output{font-variant-numeric:tabular-nums;white-space:nowrap}main select{max-width:100%}
