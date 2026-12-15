@@ -27,6 +27,10 @@ try{
    assert.equal(await page.locator('#value').textContent(),String(param));
    assert.equal(await page.locator('article').count(),kind==='graph'?1:3);
    assert(await page.locator('article').first().innerHTML()!==old||param===4);
+   if(kind==='integral'){
+    const overlap=await page.locator('article').first().evaluate(a=>{const labels=[...a.querySelectorAll('svg text')];const bounds=labels.filter(t=>/^[ab] = /.test(t.textContent));return bounds.some(b=>labels.some(t=>t!==b&&(()=>{const A=b.getBBox(),B=t.getBBox();return A.x<B.x+B.width&&B.x<A.x+A.width&&A.y<B.y+B.height&&B.y<A.y+A.height;})()));});
+    assert(!overlap,'integral boundary labels must not intersect other labels');
+   }
    const layout=await page.locator('article').first().evaluate(a=>{
     const f=a.querySelector('figure').getBoundingClientRect(),c=a.querySelector('section').getBoundingClientRect();
     return {f:{x:f.x,y:f.y,right:f.right,bottom:f.bottom},c:{x:c.x,y:c.y,right:c.right},scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth};
