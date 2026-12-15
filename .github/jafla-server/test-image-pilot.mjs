@@ -1,0 +1,82 @@
+import assert from "node:assert/strict";
+import http from "node:http";
+import {execFileSync} from "node:child_process";
+import {createSyntheticImagePilot} from "./image-pilot.mjs";
+import {createLocalProvider} from "./local-provider.mjs";
+import {createPilotGate} from "./pilot-gate.mjs";
+import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
+import {createLocalQueue} from "./local-queue.mjs";
+const source=execFileSync("python3",["-B","-c","from PIL import Image, PngImagePlugin; import sys; im=Image.new('RGB',(16,16),'white'); meta=PngImagePlugin.PngInfo(); meta.add_text('test','PRIVATE_SYNTHETIC_METADATA'); im.save(sys.stdout.buffer,format='PNG',pnginfo=meta)"]);
+let requests=[],mode="uncertain";
+const lines=[{text:"f(x)=x³",uncertain:false},{text:"f'(x)=[?]x²",uncertain:true}];
+const server=http.createServer(async(req,res)=>{
+ let raw="";for await(const c of req)raw+=c;
+ const b=JSON.parse(raw);requests.push(b);
+ const isImage=Array.isArray(b.messages[1].content);
+ let content=isImage?{lines}: {outcome:"answer",answer:"Kontrollera derivatans koefficient.",citations:["synthetic"]};
+ if(isImage&&mode==="placeholder")content={lines:[{text:"[?]",uncertain:false}]};
+ if(isImage&&mode==="extra")content={lines,answer:"Inte tillåtet"};
+ if(isImage&&mode==="readable")content={lines:[{text:"f'(x)=3x²",uncertain:false}]};
+ if(isImage&&mode==="redirect"){res.writeHead(302,{Location:"https://example.invalid"});res.end();return}
+ const usage=mode==="overrun"?{prompt_tokens:5000,completion_tokens:10,total_tokens:5010}:{prompt_tokens:100,completion_tokens:30,total_tokens:130};
+ res.end(JSON.stringify({choices:[{finish_reason:mode==="length"?"length":"stop",message:{role:"assistant",content:JSON.stringify(content)}}],usage}));
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+let n=0;const check=(v,m)=>{assert.ok(v,m);n++};
+const auth={teacher:true,syntheticOnly:true},lesson="mato1c/kapitel-2/synthetic/";
+const req={course:"Ma3c",lesson,slide:"method",question:"Har jag räknat rätt?",image:source};
+const card={id:"synthetic",course:"Ma3c",kind:"knowledge",title:"Test",body:"Syntetisk derivatametod",blob:"a".repeat(40),url:lesson+"#method"};
+const provider=createLocalProvider({port:server.address().port,model:"synthetic-local",timeoutMs:1000,maxTokens:400});
+function make(options={},approved=true){
+ const gate=createPilotGate({revision:"a".repeat(40),knowledge:[card],verifiedIds:approved?[card.id]:[],selectIds:()=>[card.id],maxRequests:3,budgetUnits:6000,reserveUnits:2000,requireLesson:true});
+ const rawAnswer=createSimulatedPipeline({gate,provider,pedagogy:"Syntetisk pedagogik",timeoutMs:1500});
+ const queue=createLocalQueue({maxParallel:1,maxPending:4});
+ const enqueue=async work=>{const r=await queue.submit(work);return r.value??{ok:false,reason:r.reason}};
+ const answer=(body,auth)=>enqueue(()=>rawAnswer(body,auth));
+ return {gate,queue,answer,images:createSyntheticImagePilot({provider,answer,enqueue,reserveUnits:2000,...options})};
+}
+try{
+ let p=make(),before=requests.length;
+ check((await p.images.start(req,{teacher:true})).reason==="teacher-pilot-only","only trusted synthetic teacher");
+ check((await p.images.start({...req,lesson:"fy1/kapitel-2/test/"},auth)).reason==="invalid-image-request","course/lesson check before decode");
+ check((await p.images.start({...req,image:Buffer.from("bad")},auth)).reason==="image-rejected","invalid image denied");
+ check(requests.length===before&&p.images.status().reads===0,"no call or read counted for rejected input");
+ const first=await p.images.start(req,auth);
+ check(first.ok&&first.needsClarification&&first.lines[1].text===lines[1].text,"uncertainty preserved");
+ const payload=requests.at(-1),parts=payload.messages[1].content;
+ check(parts.length===2&&parts[1].type==="image_url"&&parts[1].image_url.url.startsWith("data:image/png;base64,"),"version-specific actual vision payload");
+ const sent=Buffer.from(parts[1].image_url.url.split(",")[1],"base64");
+ check(!sent.includes(Buffer.from("PRIVATE_SYNTHETIC_METADATA"))&&!sent.equals(source),"actual sanitized bytes, not original");
+ check(!JSON.stringify(payload).includes(req.question)&&!JSON.stringify(payload).includes(first.id)&&!Object.hasOwn(payload,"tools"),"no question, internal ID or tool access during transcription");
+ check((await p.images.start(req,auth)).reason==="image-review-active","one active review");
+ check(!(await p.images.correct({reviewId:first.id,revision:first.version},auth)).ok&&requests.length===before+1,"cannot correct before confirmation");
+ check(!p.images.confirm({reviewId:first.id,revision:first.version,confirmed:true},auth).ok,"uncertain symbols cannot pass");
+ check(!p.images.confirm({reviewId:first.id,revision:0,confirmed:true,correctedLines:[{text:"x",uncertain:false}]},auth).ok,"stale revision refused");
+ const fixed=[{text:"f(x)=x³",uncertain:false},{text:"f'(x)=2x²",uncertain:false}];
+ const confirmation=p.images.confirm({reviewId:first.id,revision:first.version,confirmed:true,correctedLines:fixed},auth);
+ check(confirmation.ok,"explicit corrected transcription");
+ check((await p.images.correct({reviewId:first.id,revision:first.version},auth)).reason==="invalid-stage-or-version","stale correction refused");
+ const corrected=await p.images.correct({reviewId:first.id,revision:confirmation.version},auth);
+ check(corrected.ok&&requests.length===before+2,"confirmed text uses existing answer pipeline");
+ const correction=JSON.parse(requests.at(-1).messages[1].content);
+ check(correction.transcription.join("\n")===fixed.map(x=>x.text).join("\n")&&correction.question===req.question&&correction.slide==="method","exact corrected text and source position");
+ check(!JSON.stringify(requests.at(-1)).includes("data:image")&&!JSON.stringify(requests.at(-1)).includes(first.id),"no photo or review ID in correction");
+ check(!(await p.images.correct({reviewId:first.id,revision:confirmation.version},auth)).ok,"review single use");
+ before=requests.length;
+ check((await p.answer({course:"Ma3c",lesson,slide:"method",question:"x",transcription:["x=2"]},auth)).reason==="invalid-confirmed-transcription"&&requests.length===before,"cannot submit unconfirmed transcription to answer gate");
+ for(const bad of ["placeholder","extra","length"]){mode=bad;p=make();check(!(await p.images.start(req,auth)).ok&&p.images.status().stage==="none","invalid model transcription rejected "+bad)}
+ mode="readable";p=make({reviewTtlMs:30});let a=await p.images.start(req,auth);
+ check(a.ok&&!a.needsClarification&&!(await p.images.correct({reviewId:a.id,revision:a.version},auth)).ok,"readable image still requires confirmation");
+ await new Promise(r=>setTimeout(r,60));
+ check(!p.images.confirm({reviewId:a.id,revision:a.version,confirmed:true},auth).ok&&p.images.status().stage==="none","expired state cleared");
+ p=make({maxReads:1});a=await p.images.start(req,auth);check(p.images.discard(auth).ok&&p.images.status().stage==="none","discard clears review");
+ check((await p.images.start(req,auth)).reason==="image-batch-limit","bounded synthetic image batch");
+ p=make({},false);a=await p.images.start(req,auth);
+ let c=p.images.confirm({reviewId:a.id,revision:a.version,confirmed:true},auth);before=requests.length;
+ check((await p.images.correct({reviewId:a.id,revision:c.version},auth)).reason==="no-approved-sources"&&requests.length===before,"image confirmation does not bypass approval gate");
+ mode="overrun";p=make();
+ check((await p.images.start(req,auth)).reason==="image-resource-unverified"&&p.queue.status().blocked&&p.images.status().locked,"overrun stops subsequent model jobs");
+ mode="redirect";p=make();
+ check((await p.images.start(req,auth)).reason==="image-provider-failed"&&p.queue.status().blocked,"redirect never followed; uncertain inference blocks queue");
+ console.log("PASS",n,"synthetic image integration assertions; mock HTTP only");
+}finally{server.closeAllConnections();await new Promise(r=>server.close(r))}

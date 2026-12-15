@@ -1,0 +1,69 @@
+import {figure} from './engine.mjs';
+function checks(figure){
+  let count=0;const check=(v,m)=>{if(!v)throw Error(m);count++};
+  const reject=r=>{let ok=false;try{figure(r)}catch(e){ok=e instanceof TypeError}check(ok,"invalid request must reject")};
+  const F=(x,y,X,Y,m=2)=>({version:1,kind:"forces",mass:m,forces:[{x,y},{x:X,y:Y}]});
+  for(const [x,y,X,Y] of [[3,0,0,4],[-3,0,0,-4],[4,0,-4,0],[2,0,-6,0],[0,9,0,-3]]){
+    const req=F(x,y,X,Y),a=figure(req,0),b=figure(req,1),c=figure(req,2);
+    check(a.result===null&&a.math.length===0,"initial result hidden");
+    check(b.result.resultant.x===x+X&&b.result.resultant.y===y+Y,"component sum");
+    check(Math.abs(c.result.acceleration.magnitude-Math.hypot(x+X,y+Y)/2)<1e-12,"acceleration");
+    check(b.math.every((v,i)=>c.math[i]===v),"cumulative mathematics");
+    check(!a.svg.includes("NaN")&&!c.svg.includes("NaN"),"finite svg");
+  }
+  check(figure(F(2,0,-6,0),2).result.acceleration.signed===-2,"signed horizontal acceleration");
+  check(figure(F(0,2,0,-6),2).result.acceleration.signed===-2,"signed vertical acceleration");
+  check(figure(F(4,0,-4,0),2).result.acceleration.signed===0,"zero signed acceleration");
+  check(figure(F(3,0,0,4),2).result.acceleration.signed===null,"perpendicular acceleration magnitude");
+  check(figure(F(999,0,0,998),1).math.some(m=>m.includes("<mn>1994005</mn>")),"exact large radicand is not rounded");
+  check(figure(F(4,0,-4,0),1).summary.includes("Kraftresultanten är noll"),"zero resultant summary does not invent an arrow");
+  const graph={version:1,kind:"graph",coefficients:[0,0,1],domain:[-2,2]};
+  check(figure(graph).math.length===1,"graph function definition");
+  const I={...graph,kind:"integral",interval:[0,2]};
+  const a=figure(I,0),b=figure(I,1),c=figure(I,2);
+  check(a.result===null&&b.result===null,"integral result hidden");
+  check(c.result.integral.numerator===8&&c.result.integral.denominator===3,"exact integral");
+  check(b.math.every((v,i)=>c.math[i]===v),"integral steps kept");
+  check(figure({...I,coefficients:[2,0,0]} ,2).result.integral.numerator===4,"constant integral");
+  check(figure({...I,coefficients:[0,0,0]} ,2).result.integral.numerator===0,"zero integral");
+  const T={version:1,kind:"right-triangle",legs:[3,4]};
+  check(figure(T,2).result.hypotenuse===5,"triangle 3-4-5");
+  check(figure({...T,legs:[1,1]},2).result.hypotenuse===Math.SQRT2,"triangle sqrt2");
+  check(figure(T,0).result===null,"triangle solution hidden");
+  for(const r of [null,{},F(0,0,0,4),F(1,1,0,3),F(1,0,2,0),F(1,0,0,3,0),F(1,0,0,3,Infinity),{...F(3,0,0,4),html:"<script>"},{...graph,coefficients:["alert(1)",0,1]},{...graph,domain:[2,-2]},{...I,interval:[-3,1]},{...I,coefficients:[-1,0,1]},{...I,coefficients:[1,-3,1],interval:[0,2]},{...T,legs:[0,2]},{...T,version:2},{version:1,kind:"circuit"}])reject(r);
+  return count;
+}
+console.log('PASS '+checks(figure)+' figure assertions');
+
+let count=0;const check=(v,m)=>{if(!v)throw Error(m);count++};
+const near=(a,b)=>Math.abs(a-b)<1e-10;
+const trig=(unit,type="sin",A=1,k=1,v=0,B=0)=>({version:1,kind:"trig-graph",unit,domain:unit==="deg"?[-180,360]:[-1,2],curves:[{type,A,k,v,B}]});
+for(const type of ["sin","cos","tan"]){
+ for(const [A,k,v,B] of [[1,1,0,0],[-2,1.5,30,2],[2,.5,-60,-2],[1,2,0,0]]){
+  const d=figure(trig("deg",type,A,k,v,B)),r=figure(trig("pi",type,A,k,v/180,B)),a=d.result.curves[0],b=r.result.curves[0];
+  check(near(a.period*Math.PI/180,b.period),"degree and radian period");
+  check(a.samples.every((s,i)=>s.y===null?b.samples[i].y===null:near(s.y,b.samples[i].y)),"same physical angles");
+  check(!/NaN|Infinity/.test(d.svg+r.svg),"finite geometry");
+  check(d.svg.includes("grader")&&r.svg.includes("rad"),"unit explicit");
+  check(a.asymptotes.length===b.asymptotes.length&&a.asymptotes.every((x,i)=>near(x*Math.PI/180,b.asymptotes[i])),"asymptote equivalence");
+  if(type==="tan")check(a.amplitude===null&&a.asymptotes.every(x=>Math.abs(Math.cos(k*(x+v)*Math.PI/180))<1e-10),"only true tangent poles");
+  else check(a.amplitude===Math.abs(A)&&a.midline===B,"amplitude and midline");
+ }
+}
+const tan=figure({...trig("deg","tan"),domain:[-180,180]});
+check(tan.result.curves[0].asymptotes.join(",")==="-90,90","exact degree asymptotes");
+const paths=[...tan.svg.matchAll(/<polyline data-curve="f" points="([^"]+)"/g)];
+check(paths.length===3,"three separate tangent branches");
+for(const p of paths){const xs=p[1].split(" ").map(v=>Number(v.split(",")[0]));check(![137.5,312.5].some(x=>Math.min(...xs)<x&&Math.max(...xs)>x),"no polyline crosses pole");}
+const rad=figure({...trig("pi","cos"),domain:[0,2],curves:[{type:"cos",A:1,k:1,v:-.25,B:0},{type:"constant",B:{numerator:1,denominator:2,radicand:2}}]});
+check(rad.result.curves.length===2&&rad.svg.includes("π/2"),"comparison line and exact pi ticks");
+check(rad.math.some(m=>m.includes("<mi>π</mi>")&&m.includes("<mfrac>")),"pi fraction math");
+check(rad.math.some(m=>m.includes("<msqrt><mn>2</mn></msqrt>"))&&near(rad.result.curves[1].value,Math.SQRT1_2),"exact radical comparison line");
+const exact=figure(trig("pi","sin",1,1.3));check(exact.math.some(m=>m.includes("<mn>20</mn><mi>π</mi>")&&m.includes("<mn>13</mn>")),"exact period for decimal factor");
+for(const request of [{...trig("deg"),unit:"auto"},{...trig("pi"),domain:[0,0]},{...trig("deg"),domain:[0,2161]},{...trig("deg"),curves:[{type:"sin",A:0,k:1,v:0,B:0}]},{...trig("deg"),curves:[{type:"sin",A:1,k:0,v:0,B:0}]},{...trig("deg"),curves:[{type:"sin",A:1,k:1,v:0,B:0,html:"<script>"}]},{...trig("deg"),curves:[{type:"alert(1)",A:1,k:1,v:0,B:0}]}]){
+ let rejected=false;try{figure(request)}catch(e){rejected=e instanceof TypeError}check(rejected,"unsupported trig data rejected");
+}
+console.log("PASS "+count+" trigonometric figure assertions: angle units, period, transformations, tangent discontinuities, comparison");
+
+const axisPair=[figure({...trig("deg"),domain:[0,360]}),figure({...trig("pi"),domain:[0,2]})];check(axisPair[1].svg.includes("π/2")&&axisPair[1].svg.includes("3π/2"),"standard quarter-turn radian axis");
+console.log("PASS quarter-turn radian axis regression");
