@@ -8,6 +8,10 @@ Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och
 Pilotundantag (förtydligat lärarbeslut 2026-12-15): exakt två nya Jafla 1.0-pilotlektioner totalt utöver befintliga Newtons andra lag. Enligt verifierad kursplanering: måndag 11 januari 2027, Fy1 9.4 Kärnreaktioner och massdefekt – fortsättning (`fy1/kapitel-9/karnreaktioner/`); tisdag 12 januari 2027, Ma3c/mato1c Trigonometri i rätvinkliga trianglar – repetition (`mato1c/kapitel-4/ratvinkliga-trianglar/`). Inte två per kurs. Dessa två avgränsade serverfria piloter undantas från pausen i manuell produktion; ingen ytterligare massutrullning. Samtliga käll-, ämnes-, pedagogiska och tekniska granskningsgrindar kvarstår. Ingen generativ AI-elevtrafik eller automatisk övergång till 2.0 utan erforderliga godkännanden.
 
 
+## Gemensam 26-punktschecklista (2026-12-15)
+
+Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.
+
 ## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
 
 Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.

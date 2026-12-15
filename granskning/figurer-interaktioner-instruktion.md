@@ -9,6 +9,10 @@ Denna version ersätter v2.2 av figurinstruktionen. Fysikprinciperna för homoge
 
 **SKA** = obligatoriskt godkännandekrav. **BÖR** = stark rekommendation med motivering om den inte följs. En lektion blir inte godkänd genom antal utförda ändringar, antal tester eller att alla automatiska tester är gröna: **eleven måste faktiskt kunna se, tolka och använda den förklarande representationen**.
 
+## Gemensam checklista (2026-12-15)
+
+Använd [K01–K26](gemensam-checklista.md) för per-lektionsprotokoll och slutstatus i alla fem kurser. Denna instruktion, inklusive tillägget 2026-12-15, är fortsatt bindande i detalj. Historiska v2.3-resultat bevaras separat.
+
 ## 1. Överordnat kvalitetsmål
 
 Varje lektion SKA hjälpa eleverna att förstå **vad som händer, varför det händer och hur det matematiskt eller fysikaliskt motiveras**. Eleven ska ha möjlighet att tänka själv, förutsäga, räkna på papper, pröva en modell, få återkoppling och utveckla självständighet. Figur och interaktion är stöd till matematiken och fysiken – aldrig en ersättning för dem.

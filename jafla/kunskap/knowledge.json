@@ -3088,10 +3088,10 @@
         "ramp"
       ],
       "path": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
-      "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
+      "blob": "701f14e377ac0e2daf9886de88a1ec5028187e4f",
       "location": "Vilken del av tyngden drar utför?; Dela upp tyngdkraften; Jämför krafterna längs planet",
       "url": "fy1/kapitel-4/lutande-plan/",
-      "body": "Rita tyngdkraften lodrätt nedåt. Välj x längs planet och y vinkelrätt. Tyngdkraftens komponenter är Fx=mg sin α utför och Fy=mg cos α in mot planet. Vid endast normalkraft och tyngd i normalled och ingen acceleration där: FN=mg cos α. Källans modell Fg=10 N, α=30° ger Fx=10 sin 30°=5 N och Fy=10 cos 30°≈8,7 N. För kloss som redan glider nedåt verkar friktionen uppför. Med utför plus: Fres=mg sin α−Ffr. Positiv resultant ökar farten utför, noll ger konstant hastighet, negativ bromsar. Vilofriktion kan hålla en stillastående kloss kvar.",
+      "body": "Rita tyngdkraften lodrätt nedåt. Välj x längs planet (positivt utför) och y vinkelrätt ut från planet. När planet vrids följer axlarna med, medan tyngdkraften alltid är lodrät. Vinkeln α vid planet är också vinkeln mellan tyngdkraften och dess vinkelräta komposant. Komposanterna är delar av tyngdkraften, inte ytterligare krafter. Vid α=0° sammanfaller den vinkelräta komposanten med tyngdkraften. Tyngdkraftens komponenter är Fx=mg sin α utför och Fy=mg cos α in mot planet. Vid endast normalkraft och tyngd i normalled och ingen acceleration där: FN=mg cos α. Källans modell Fg=10 N, α=30° ger Fx=10 sin 30°=5 N och Fy=10 cos 30°≈8,7 N. I friktionsmodellen på ett 30°-plan är Fx=5 N. För kloss som redan glider nedåt verkar friktionen uppför. Med utför plus: Fres=mg sin α−Ffr. Positiv resultant ökar farten utför, noll ger konstant hastighet, negativ bromsar. Vilofriktion kan hålla en stillastående kloss kvar.",
       "review": "source-reviewed pilot; teacher approval pending",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank"
     },
@@ -3108,7 +3108,7 @@
         "skjutkraft"
       ],
       "path": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
-      "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
+      "blob": "701f14e377ac0e2daf9886de88a1ec5028187e4f",
       "location": "En planka som höjs en halv meter; Klossen glider med konstant fart; Skjut en låda uppför rampen",
       "url": "fy1/kapitel-4/lutande-plan/",
       "body": "Metoder i genomgångens exempel 4.32–4.33, utan återgivning av bokexemplens värden/facit. För rampens längd L och höjd h: sin α=h/L. Vid stillastående kloss: Newtons första lag ger vilofriktionens belopp Ffr=mg sin α uppför planet, så länge maximal vilofriktion räcker. Vid konstant fart nedför och bara tyngd, normalkraft och friktion: Ffr=mg sin α, FN=mg cos α, Ffr=μFN, alltså μ=Ffr/FN=(mg sin α)/(mg cos α)=tan α. Vid skjutkraft parallellt uppför och konstant fart pekar både glidfriktion och tyngdens tangentiella komposant utför. Fskjut=mg sin α+μmg cos α. För annan acceleration skriv resultant med tecken och använd Fres=ma.",
@@ -3126,7 +3126,7 @@
         "475"
       ],
       "path": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
-      "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
+      "blob": "701f14e377ac0e2daf9886de88a1ec5028187e4f",
       "location": "Bokarbete",
       "url": "fy1/kapitel-4/lutande-plan/",
       "body": "Läs s. 131–135, gör alla uppgifter 466–475 på s. 135. Markera x längs planet och y vinkelrätt. Rita krafter, ange glidriktning och välj tecken innan beräkning. Gör klart resten hemma.",
@@ -15632,7 +15632,7 @@
       },
       {
         "path": "fy1/kapitel-4/lutande-plan/lutande-plan.js",
-        "blob": "5d2ca9a380ead7ef7c35031c0433b88d7467f1b6",
+        "blob": "701f14e377ac0e2daf9886de88a1ec5028187e4f",
         "locations": [
           {
             "title": "Vilken del av tyngden drar utför?",

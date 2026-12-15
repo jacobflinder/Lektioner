@@ -128,6 +128,18 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 Inga av ovanstående fynd är stängda.
 
+### FY1-004-INCLINE-001 – Lutande plan – friktionsbild och dynamisk geometri
+- Upptäckt: 2026-12-15; källa: Jacobs feedback och Worldwise-demofilm.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2 – didaktisk/visuell brist.
+- Lektion/bilder: Lutande plan, bild 2–3. Källfil: `fy1/kapitel-4/lutande-plan/lutande-plan.js` (tidigare blob `5d2ca9a380ead7ef7c35031c0433b88d7467f1b6`, rättelseblob `701f14e377ac0e2daf9886de88a1ec5028187e4f`).
+- Belägg: friktionsmodellen ritade en uttryckligen uträtad horisontell koordinataxel trots att klossen glider utför ett plan. Vinkelmodellen hade enbart tre val och saknade medroterande koordinataxlar och den andra α-vinkeln.
+- Konsekvens: sambandet mellan den verkliga geometrin, komposanterna och beräkningen blir svårare att se.
+- Åtgärd: faktisk 30°-ramp i friktionsmodellen, kontinuerligt vinkelreglage, samordnad kraft-/komposantgeometri, tydligt gränsläge och normalvillkor. [PR #561](https://github.com/jacobflinder/Lektioner/pull/561); [källkarta](fy1-lutande-plan-visualisering-20261215.md). Tidigare räkneexempel och uppgifter oförändrade.
+- Verifiering: kodkontroll genomförd, browser-/fokus-/livekontroll återstår; stäng först efter belägg.
+- Första rendering i Chromium/WebKit visade etikettkollisioner för friktion och komposanter. Dessa har korrigerats genom flyttning av etiketter och separat vinkellinje vid liten vinkel. Ny faktisk rendering krävs före stängning.
+- Andra rendering visade rättade friktionsetiketter och komposanter. Vinkelvärdet tonades dock ned i fokusläge och små vinklar behövde friare etikettplacering. Korrigerat med fokusundantag för reglagevärdet, vinkelledare vid små vinklar och kompakt projektorlayout. Ny regression för vinkelvärdets faktiska färg/opacity.
+- Slutlig etikettflytt: rampens α ska inte ligga på komposanttriangelns hjälplinje. Vid små lutningar används separat ledare. Fokusvärdet verifierat synligt i föregående WebKit-körning; ny exakt revisionskontroll krävs.
+
 ## JAFLA-FIG-001 – figurläsbarhet i första 2.0-pilot
 - Upptäckt 2026-12-15; alla kurser, teknisk syntetisk pilot, inte en ordinarie lektion. `jafla/figurer/engine.mjs` vid c2332add976e2b2eead9d1598e14247522f34e6a, Chromium 390-artefakt från körning 49481004006. Faktisk visuell inspektion: integralgränser a/b ligger för nära axelns ticktal, kraftpilar är små i förhållande till tom yta. P2. Konsekvens: risk för svårlästa givna storheter. Åtgärd i 70648b0c589518d8084b331baa4757b6985a943c: separat höjdyta för a/b med värden, större pilar/etiketter och separerad accelerationsriktning. Browserregression för gränsetiketter tillagd. Status: delverifierad i utkast – CI 49481457243, 9/9, och renderade parameter-4-vyer Chromium/WebKit 390 samt Chromium 1920 granskade; separata a/b-etiketter fungerar i dessa fall. Ny layoutrevision kräver slutomtest.
 
