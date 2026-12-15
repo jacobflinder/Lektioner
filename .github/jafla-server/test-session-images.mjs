@@ -10,7 +10,7 @@ let budget=0;
 const provider={readSyntheticImage:async()=>{reads++;if(hold){started?.();await new Promise(r=>release=r)}return {lines:[{text:"x=[?]",uncertain:true}],usageUnits:30}}};
 const enqueue=async(work,options)=>{const r=await q.submit(work,options);return r.value??{ok:false,reason:r.reason}};
 const answer=async(body,auth)=>{answers++;assert.equal(auth.imageConfirmed,true);assert.deepEqual(body.transcription,["x=2"]);return {ok:true,outcome:"answer",answer:"Kontrollera detta steg.",citations:[{id:"synthetic"}],steps:[{title:"Steg",text:"Syntetisk förklaring."}],suggestions:[],mathCheck:{status:"not-requested"},technical:{secret:"never-return"}}};
-const make=()=>createSyntheticImagePilot({provider,answer,enqueue,reserveUnits:100,claimRead:()=>budget<4&&!!++budget,returnConfirmedContext:true});
+const make=onReviewCleared=>createSyntheticImagePilot({provider,answer,enqueue,reserveUnits:100,claimRead:()=>budget<4&&!!++budget,returnConfirmedContext:true,onReviewCleared});
 const runtime=createSessionRuntime({answer:async()=>({ok:false,reason:"no-approved-sources"}),lessonAllowed:(c,l)=>c==="Ma3c"&&l==="mato1c/kapitel-2/test/",imageFactory:make});
 let n=0;const check=(v,m)=>{assert.ok(v,m);n++};
 try{

@@ -34,6 +34,7 @@ try{
  if(service.status().approvedCards===0){
   check((await post("ask",{question:"syntetisk fråga"},ca)).data.reason==="no-approved-sources"&&modelCalls===0,"actual verified model chain gate remains");
  }
+ check((await post("image/read",{},ca)).status===409,"image transport disabled by default");
  check((await post("admin",{action:"close"})).data.activeSessions===0&&!(await post("status",{},ca)).data.ok&&!(await post("status",{},cb)).data.ok,"close revokes both sessions");
  check((await post("logout",{},ca)).cookie.includes("Max-Age=0"),"cookie cleared");
  console.log("PASS",n,"authenticated synthetic student-session HTTP assertions");

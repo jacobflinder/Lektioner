@@ -11,11 +11,16 @@ import {openUsage,provisionUsage} from "./usage-store.mjs";
 const dir=mkdtempSync(join(tmpdir(),"jafla-session-browser-")),password="synthetic-browser-session-password";
 let browser,service,store,proxy,calls=0,n=0;
 const check=(v,m)=>{assert.ok(v,m);n++};
-const model=http.createServer((req,res)=>{calls++;res.end("{}")});
+const model=http.createServer(async(req,res)=>{
+ calls++;let raw="";for await(const chunk of req)raw+=chunk;
+ const b=JSON.parse(raw);
+ if(!Array.isArray(b.messages?.[1]?.content)){res.end("{}");return;}
+ res.end(JSON.stringify({choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify({lines:[{text:"x=[?]",uncertain:true}]})}}],usage:{prompt_tokens:100,completion_tokens:20,total_tokens:120}}));
+});
 await new Promise(r=>model.listen(0,"127.0.0.1",r));
 try{
  const db=join(dir,"usage.sqlite");provisionUsage(db);store=openUsage(db);
- service=createTeacherService({library:{expectedRevision:process.argv[2],maxRequests:100,budgetUnits:819200,reserveUnits:8192},local:{port:model.address().port,model:"synthetic-local",apiKey:"test",maxTokens:512,omlxContextTokens:8192,omlxReasoning:"off"},store,password,structuredChat:true,syntheticSessionTests:true});
+ service=createTeacherService({library:{expectedRevision:process.argv[2],maxRequests:100,budgetUnits:819200,reserveUnits:8192},local:{port:model.address().port,model:"synthetic-local",apiKey:"test",maxTokens:512,omlxContextTokens:8192,omlxReasoning:"off"},store,password,structuredChat:true,syntheticSessionTests:true,allowSyntheticImages:true});
  await new Promise(r=>service.server.listen(0,"127.0.0.1",r));
  // Test-only loopback TLS adapter: enables a real Secure cookie in every browser.
  // Never included in runtime, no certificate-trust changes on user devices.
@@ -57,6 +62,26 @@ try{
  if(service.status().approvedCards===0){
   await pa.waitForFunction(()=>document.querySelector("#result").textContent.includes("inga lärargodkända"));
   check(calls===0,"real source gate still prevents model call");
+ }
+ await pa.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ // Actual server route and sanitizer. Mock only local vision inference.
+ const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]);
+ const lesson=await pa.locator("#lesson option").nth(1).getAttribute("value");await pa.locator("#lesson").selectOption(lesson);
+ await pa.waitForFunction(()=>!document.querySelector("#read").disabled);
+ await pa.locator("#question").fill("Har jag räknat rätt?");
+ await pa.locator("#file").setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:png});
+ await pa.getByRole("button",{name:"Läs av bild",exact:true}).click();
+ await pa.locator("#review").waitFor();
+ await pa.waitForFunction(()=>!document.querySelector("#confirm").disabled);
+ check(await pa.locator("#lines textarea").inputValue()==="x=[?]"&&await pa.locator("#ask").isDisabled(),"uncertain image visible, text ask held");
+ check(await pb.locator("#review").isHidden(),"other browser sees no review");
+ await pa.locator("#confirmCheck").check();await pa.locator("#confirm").click();
+ await pa.waitForFunction(()=>document.querySelector("#result").textContent.includes("förtydligas"));
+ check(calls===1,"uncertain image not corrected");
+ await pa.locator("#lines textarea").fill("x=2");await pa.locator("#confirm").click();
+ if(service.status().approvedCards===0){
+  await pa.waitForFunction(()=>document.querySelector("#review").hidden&&document.querySelector("#result").textContent.includes("inga lärargodkända"));
+  check(calls===1,"confirmed image still subject to genuine course gate");
  }
  await ap.getByRole("button",{name:"Stäng och avsluta alla"}).click();await ap.waitForFunction(()=>document.querySelector("#access-status").textContent.includes("Stängt"));
  await pb.locator("#question").fill("En annan syntetisk fråga");await pb.locator("#ask").click();await pb.locator("#session-entry").waitFor();

@@ -35,7 +35,7 @@ export function createSessionRuntime({answer,lessonAllowed,accessOptions={},imag
   if(Object.hasOwn(b,"lesson")&&(typeof b.lesson!=="string"||!lessonAllowed(current.course,b.lesson)))return denied();
   if(Object.hasOwn(b,"slide")&&(!Object.hasOwn(b,"lesson")||typeof b.slide!=="string"||!/^[A-Za-z0-9_-]{1,100}$/.test(b.slide)))return denied();
   if(Object.hasOwn(b,"resource")&&(!b.resource||Object.getPrototypeOf(b.resource)!==Object.prototype))return denied();
-  const s=stateFor(secret);if(s.images?.status().stage!=="none"&&s.images||s.images?.status().busy)return {ok:false,reason:"image-review-active"};if(s.controller)return {ok:false,reason:"session-busy"};
+  const s=stateFor(secret);if(s.images&&(s.images.status().stage!=="none"||s.images.status().busy))return {ok:false,reason:"image-review-active"};if(s.controller)return {ok:false,reason:"session-busy"};
   const body={course:current.course,question:b.question,...(b.lesson?{lesson:b.lesson}:{}),...(b.slide?{slide:b.slide}:{})};
   if(!sameScope(s,body)){if(s.token)s.memory.discard(s.token);s.token=null;s.scope=JSON.stringify([body.course,body.lesson??null,body.slide??null]);}
   if(b.resource&&!s.token)return denied();
@@ -74,7 +74,7 @@ export function createSessionRuntime({answer,lessonAllowed,accessOptions={},imag
   if(!access.student.reserveQuestion(secret,b.question).ok)return denied();
   // Photo starts a new dialogue. Prior text or image state never silently mixes.
   if(s.token)s.memory.discard(s.token);s.token=null;s.scope=null;s.imageMeta=null;
-  s.images??=imageFactory();
+  s.images??=imageFactory(()=>{s.imageMeta=null});
   const request={...b,course:c.course};
   const lease=access.service.bind(secret);if(!lease.ok)return denied();
   const controller=new AbortController();s.controller=controller;

@@ -30,12 +30,12 @@ function sanitize(image,python,timeoutMs,signal){
   }catch{stop()}
  });
 }
-export function createSyntheticImagePilot({provider,answer,enqueue,python="python3",sanitizeTimeoutMs=10000,reviewTtlMs=600000,maxReads=15,reserveUnits=32000,claimRead=()=>true,returnConfirmedContext=false}={}){
- if(typeof claimRead!=="function"||typeof returnConfirmedContext!=="boolean")throw Error("Invalid image budget configuration");
+export function createSyntheticImagePilot({provider,answer,enqueue,python="python3",sanitizeTimeoutMs=10000,reviewTtlMs=600000,maxReads=15,reserveUnits=32000,claimRead=()=>true,returnConfirmedContext=false,onReviewCleared=()=>{}}={}){
+ if(typeof claimRead!=="function"||typeof onReviewCleared!=="function"||typeof returnConfirmedContext!=="boolean")throw Error("Invalid image budget configuration");
  if(typeof provider?.readSyntheticImage!=="function"||typeof answer!=="function"||typeof enqueue!=="function"||typeof python!=="string"||!python||!Number.isSafeInteger(sanitizeTimeoutMs)||sanitizeTimeoutMs<100||sanitizeTimeoutMs>30000||!Number.isSafeInteger(reviewTtlMs)||reviewTtlMs<20||reviewTtlMs>900000||!Number.isSafeInteger(maxReads)||maxReads<1||maxReads>30||!Number.isSafeInteger(reserveUnits)||reserveUnits<1||reserveUnits>100000)throw Error("Invalid synthetic image pilot configuration");
  let busy=false,locked=false,reads=0,review=null,context=null,timer=null,closed=false;
  const lifetime=new AbortController();
- const clear=()=>{clearTimeout(timer);timer=null;review?.discard();review=null;context=null};
+ const clear=()=>{clearTimeout(timer);timer=null;review?.discard();review=null;context=null;onReviewCleared()};
  const checkBody=b=>b&&typeof b==="object"&&!Array.isArray(b)&&["course,image,lesson,question","course,image,lesson,question,slide"].includes(Object.keys(b).sort().join(","))&&courses.has(b.course)&&typeof b.lesson==="string"&&b.lesson.length<=240&&new RegExp("^"+folders[b.course]+"/kapitel-[0-9]+/(?:[a-z0-9_-]+/)+$").test(b.lesson)&&(!Object.hasOwn(b,"slide")||(typeof b.slide==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(b.slide)))&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&Buffer.isBuffer(b.image)&&b.image.length>0&&b.image.length<=12*1024*1024;
  async function start(body,auth){
   if(!authOK(auth))return fail("teacher-pilot-only");

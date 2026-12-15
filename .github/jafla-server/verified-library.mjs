@@ -91,7 +91,7 @@ export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=n
   // One bounded image-read budget across all synthetic teacher/session readers.
   let imageReads=0;const imageLimit=image?.maxReads??15;
   const claimRead=()=>{if(imageReads>=imageLimit)return false;imageReads++;return true};
-  const imageFactory=image===null?null:()=>createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead,returnConfirmedContext:true});
+  const imageFactory=image===null?null:onReviewCleared=>createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead,returnConfirmedContext:true,onReviewCleared});
   const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead});
   return Object.freeze({answer,images,imageFactory,status:gate.status,queueStatus:queue.status,imageBudget:()=>({reads:imageReads,maxReads:imageLimit})});
 }
