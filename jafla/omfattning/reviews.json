@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "areas": [
+    "graph-create",
+    "graph-manipulate-interpret",
+    "figure-create",
+    "figure-manipulate-interpret",
+    "calculation-proof",
+    "image-interpret",
+    "pedagogical-dialogue",
+    "interaction-presentation",
+    "knowledge-maintenance"
+  ],
+  "lessonReviews": []
+}

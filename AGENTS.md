@@ -1,5 +1,13 @@
 # Publishing lesson changes
 
+## Jafla – lärarbeslut 2026-12-15 (överordnat äldre utrullningsbeslut)
+
+Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och möjligheten till serverfritt stöd; pausa omfattande manuell produktion av nya 1.0-installationer. Ingen automatisk versionsväxling. Gemensam figurmotor först, därefter verktygssamverkan och central integration. Återanvänd befintliga kunskapskort, server, testbank och Newtonpilot; starta inte en tredje kunskapsinhämtning. Följ [utvecklingsstatus](jafla/UTVECKLINGSPLAN.md). Alla käll-, metod-, sekretess-, kunskaps- och publiceringsgrindar gäller fortsatt; inga riktiga elevfrågor före huvudmannens säkerhets- och dataskyddsgodkännande. Samordna öppna PR:er #551–#554, #557 och #559; skriv inte över andra grenar.
+
+
+Pilotundantag (förtydligat lärarbeslut 2026-12-15): exakt två nya Jafla 1.0-pilotlektioner totalt utöver befintliga Newtons andra lag. Enligt verifierad kursplanering: måndag 11 januari 2027, Fy1 9.4 Kärnreaktioner och massdefekt – fortsättning (`fy1/kapitel-9/karnreaktioner/`); tisdag 12 januari 2027, Ma3c/mato1c Trigonometri i rätvinkliga trianglar – repetition (`mato1c/kapitel-4/ratvinkliga-trianglar/`). Inte två per kurs. Dessa två avgränsade serverfria piloter undantas från pausen i manuell produktion; ingen ytterligare massutrullning. Samtliga käll-, ämnes-, pedagogiska och tekniska granskningsgrindar kvarstår. Ingen generativ AI-elevtrafik eller automatisk övergång till 2.0 utan erforderliga godkännanden.
+
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.
@@ -119,3 +127,7 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 
 
 **Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.
+
+
+## Jafla – full funktionsomfattning (bindande lärarbeslut 2026-12-15)
+När Jacob säger att Jafla ska kunna en funktion avses alla relevanta delar av samtliga befintliga och framtida kurser, inte en avgränsad prototyp. Läs [bindande omfattning och färdiggrind](jafla/omfattning/KRAV.md). Utöka den lektionsvisa täckningsinventeringen vid ny/ändrad undervisning och utveckling av Jafla. Ingen funktion får beskrivas som klar på grund av enstaka syntetiska exempel, motor-QA eller en grön pilot. Ämnes-/källkarta, generell funktion, dialogintegration, verklig modell, relevanta visuella tester och uttrycklig lärarattest är separata krav. Tidigare integritets- och publiceringsgrindar kvarstår.
