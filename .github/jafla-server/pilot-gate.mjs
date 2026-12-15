@@ -42,7 +42,7 @@ export function createPilotGate(config) {
     if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
     if(!Array.isArray(previousQuestions)||previousQuestions.length>8||previousQuestions.some(q=>typeof q!=="string"||q.length>3000))return deny("invalid-dialogue-context");
-    const query=courseWide?[question,...previousQuestions.slice(-2)].join("\n"):question;
+    const query=courseWide?[question,...new Set([previousQuestions[0],...previousQuestions.slice(-2)].filter(Boolean))].join("\n"):question;
     let selected;
     try { selected = slide?exact:selectIds(transcription?query+"\n"+transcription.join("\n"):query, course, lesson); } catch { return deny("source-search-failed"); }
     if (!Array.isArray(selected)) return deny("source-search-failed");

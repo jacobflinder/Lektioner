@@ -126,19 +126,20 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    let b;try{b=await readJson(req,req.url==="/api/image/read"?5600000:20000)}catch{return send(res,400,failure("invalid-body"))}
    let r;
    if(req.url==="/api/answer"){
-    const structuredFields=structuredChat&&b&&typeof b==="object"&&!Array.isArray(b)&&Object.keys(b).every(k=>["course","lesson","question","slide","dialogueToken","stepIndex"].includes(k))&&courses.includes(b.course)&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&(!Object.hasOwn(b,"lesson")||validContext(b))&&(!Object.hasOwn(b,"slide")||Object.hasOwn(b,"lesson"))&&(!Object.hasOwn(b,"stepIndex")||Object.hasOwn(b,"dialogueToken")&&Number.isInteger(b.stepIndex)&&b.stepIndex>=0&&b.stepIndex<6);
+    const structuredFields=structuredChat&&b&&typeof b==="object"&&!Array.isArray(b)&&Object.keys(b).every(k=>["course","lesson","question","slide","dialogueToken","stepIndex","resource"].includes(k))&&courses.includes(b.course)&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&(!Object.hasOwn(b,"lesson")||validContext(b))&&(!Object.hasOwn(b,"slide")||Object.hasOwn(b,"lesson"))&&(!Object.hasOwn(b,"stepIndex")||Object.hasOwn(b,"dialogueToken")&&Number.isInteger(b.stepIndex)&&b.stepIndex>=0&&b.stepIndex<6)&&(!Object.hasOwn(b,"resource")||Object.hasOwn(b,"dialogueToken")&&!Object.hasOwn(b,"stepIndex")&&b.resource&&typeof b.resource==="object"&&!Array.isArray(b.resource));
     const legacyFields=!structuredChat&&(exact(b,"course,lesson,question")||exact(b,"course,lesson,question,slide")||exact(b,"course,dialogueToken,lesson,question,slide"))&&validContext(b);
     if(!structuredFields&&!legacyFields)return send(res,400,failure("invalid-request"));
-    const {dialogueToken,stepIndex,...body}=b;
-    let history=null,visibleStep=null,stepSet=null;
+    const {dialogueToken,stepIndex,resource,...body}=b;
+    let history=null,visibleStep=null,stepSet=null,anchors=[],resourceContext=null;
     if(Object.hasOwn(b,"dialogueToken")){
-     const previous=dialogue.take(dialogueToken,body,stepIndex??null);
+     const previous=dialogue.take(dialogueToken,body,stepIndex??null,resource??null);
      if(!previous.ok)return send(res,409,previous);
-     history=previous.history;visibleStep=previous.visibleStep??null;stepSet=previous.stepSet??null;
+     history=previous.history;visibleStep=previous.visibleStep??null;stepSet=previous.stepSet??null;anchors=previous.anchors??[];
+     if(previous.originalQuestion)resourceContext={originalQuestion:previous.originalQuestion,...(previous.visibleFigure?{visibleFigure:previous.visibleFigure}:{})};
     }
-    r=await measured(safeMeta(body.course,body.lesson??"Fri kursfråga",false),()=>gradeRequest(body.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[],technical:{providerInvoked:false,sourceIds:[],metrics:null}}:verified.answer(body,auth,history,visibleStep));
-    const next=dialogue.issue(body,history,r,stepSet);
-    if(next)r={...r,dialogueToken:next};
+    r=await measured(safeMeta(body.course,body.lesson??"Fri kursfråga",false),()=>gradeRequest(body.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[],technical:{providerInvoked:false,sourceIds:[],metrics:null}}:verified.answer(body,auth,history,visibleStep,resourceContext));
+    const next=dialogue.issue(body,history,r,stepSet,anchors);
+    if(next)r={...r,dialogueToken:next,...dialogue.references(next)};
    }else if(req.url==="/api/dialogue/reset"){
     if(!exact(b,"dialogueToken")||typeof b.dialogueToken!=="string"||!/^[a-f0-9]{48}$/.test(b.dialogueToken))return send(res,400,failure("invalid-request"));
     dialogue.discard(b.dialogueToken);r={ok:true};

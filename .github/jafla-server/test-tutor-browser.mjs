@@ -48,7 +48,7 @@ try{
  const sent=[];let calls=0;
  await page.route(origin+"/api/answer",async route=>{
   sent.push(route.request().postDataJSON());calls++;
-  const result=calls===1?{ok:true,outcome:"answer",answer:"Vi undersöker funktionen.",steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
+  const result=calls===1?{ok:true,outcome:"answer",answer:"Vi undersöker funktionen.",steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48),stepRefs:["1".repeat(32),"2".repeat(32)],figureRef:"3".repeat(32)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
   await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(result)});
  });
  await page.route(origin+"/api/dialogue/reset",r=>r.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'}));
@@ -72,7 +72,7 @@ try{
  check(width<=720?layout.b.top>=layout.a.bottom:layout.b.left>=layout.a.right,"responsive side by side or stacked");
  await page.getByRole("button",{name:"Förklara detta steg bättre",exact:true}).first().click();
  await page.locator(".step-explanation").waitFor();
- check(sent[1].stepIndex===0&&sent[1].dialogueToken==="a".repeat(48)&&!Object.hasOwn(sent[1],"slide")&&!Object.hasOwn(sent[1],"lesson"),"specific step clicked, server token without lesson or slide");
+ check(sent[1].resource.ref==="1".repeat(32)&&sent[1].dialogueToken==="a".repeat(48)&&!Object.hasOwn(sent[1],"slide")&&!Object.hasOwn(sent[1],"lesson"),"specific step clicked, server token without lesson or slide");
  check(await first.evaluate(e=>e.isConnected)&&await page.locator("#chat-tools .solution-panel math").count()===2,"inline explanation keeps solution");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  const output=join(process.env.RUNNER_TEMP||tmpdir(),"jafla-local-figure-qa");mkdirSync(output,{recursive:true});
@@ -82,6 +82,14 @@ try{
  await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector(".past-tools")!==null);
  check(await first.evaluate(e=>e.isConnected)&&await page.locator(".past-tools math").count()>=2,"prior visible solution retained on new turn");
  check(await page.locator(".past-tools .graph-control input").isDisabled(),"old graph frozen with prior turn");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ await page.locator(".past-tools .resource-explain").first().click();await page.waitForFunction(()=>document.querySelectorAll(".past-tools .step-explanation").length===2);
+ check(sent[3].resource.ref==="1".repeat(32),"older visible step clickable after another question");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ await page.locator(".past-tools").getByRole("button",{name:"Fråga om figuren",exact:true}).click();
+ check((await page.locator("#question").inputValue()).includes("figuren")&&calls===4,"figure question editable");
+ await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector(".past-tools .visual-panel .step-explanation")!==null);
+ check(sent[4].resource.ref==="3".repeat(32)&&sent[4].resource.step===0&&sent[4].resource.parameterIndex===20,"visible graph and parameter sent as reference only");
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no full-page overflow");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  await page.locator("#new-dialogue").click();await page.waitForFunction(()=>!document.querySelector("#welcome").hidden);
