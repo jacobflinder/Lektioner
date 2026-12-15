@@ -1,5 +1,9 @@
 # Publishing lesson changes
 
+## Gemensam 26-punktschecklista (2026-12-15)
+
+Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.
+
 ## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
 
 Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.
