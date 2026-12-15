@@ -52,6 +52,20 @@ try{
   assert.equal(await page.locator('.math-step').count(),1);
   assert.equal(await page.locator('figure').count(),1);
  }
+ await page.selectOption('#kind','trig-graph');
+ assert(await page.locator('#trig-controls').isVisible());
+ assert(await page.locator('#next').isDisabled());
+ for(const unit of ['deg','pi'])for(const type of ['sin','cos','tan']){
+  await page.selectOption('#angle-unit',unit);await page.selectOption('#trig-type',type);await page.selectOption('#trig-k','1.5');await page.selectOption('#trig-v','30');await page.selectOption('#trig-b','2');
+  assert.equal(await page.locator('figure svg').count(),1);
+  assert.match(await page.locator('figure figcaption').textContent(),unit==='deg'?/grader/:/radianer/);
+  assert.equal(await page.locator('figure svg polyline[data-curve="f"]').count()>0,true);
+  assert.equal(await page.locator('figure svg polyline[data-curve="g"]').count()>0,true);
+  assert.equal(await page.locator('.math-step').count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true);
+  await page.screenshot({path:'jafla-figures-qa/trig-'+unit+'-'+type+'.png',fullPage:true});
+ }
+ await page.selectOption('#kind','graph');assert(await page.locator('#trig-controls').isHidden());
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS '+engine+' '+width+' four figure types, three slider states, cumulative steps, reset and layout');
 }finally{await browser.close();}

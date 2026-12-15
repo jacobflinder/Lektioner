@@ -7,6 +7,7 @@ function request(){
  switch(kind){
  case 'forces':return {...base,mass:2,forces:[{x:3,y:0},{x:0,y:n}]};
  case 'graph':return {...base,coefficients:[0,n,1],domain:[-4,4]};
+ case 'trig-graph':{const unit=$('angle-unit').value,deg=unit==='deg',type=$('trig-type').value,curves=[{type,A:Number($('trig-a').value),k:Number($('trig-k').value),v:Number($('trig-v').value)/(deg?1:180),B:Number($('trig-b').value)}];if($('trig-compare').checked)curves.push({type,A:1,k:1,v:0,B:0});return {...base,unit,domain:deg?[-180,360]:[-1,2],curves};}
  case 'right-triangle':return {...base,legs:[3,n]};
  case 'integral':return {...base,coefficients:[0,0,1],domain:[0,8],interval:[0,n]};
  default:throw Error('Unsupported demo');
@@ -31,7 +32,7 @@ function render(preserve=false){
   const block=document.createElement('div');block.className='math-step';block.dataset.step=String(i);
   const title=document.createElement('h2');title.textContent=i===0?'Uppgift och givna värden':'Steg '+i;
   block.append(title);
-  if(i===0&&state.kind!=='graph'){
+  if(i===0&&!['graph','trig-graph'].includes(state.kind)){
    const prompt=document.createElement('p');prompt.textContent='Försök själv innan du öppnar nästa steg.';block.append(prompt);
   }
   const math=document.createElement('div');math.innerHTML=current.math.slice(prior).join('');block.append(math);
@@ -39,10 +40,11 @@ function render(preserve=false){
  }
  article.dataset.step=String(step);
 }
-function sync(){ $('value').textContent=$('parameter').value;$('next').disabled=step>=2||$('kind').value==='graph'; }
+function sync(){const trig=$('kind').value==='trig-graph';$('trig-controls').hidden=!trig;$('parameter-controls').hidden=trig; $('value').textContent=$('parameter').value;$('next').disabled=step>=2||['graph','trig-graph'].includes($('kind').value); }
 function rebuild(){render();sync();}
-$('next').addEventListener('click',()=>{if(step<2&&$('kind').value!=='graph'){step++;render(true);sync();}});
+$('next').addEventListener('click',()=>{if(step<2&&!['graph','trig-graph'].includes($('kind').value)){step++;render(true);sync();}});
 $('reset').addEventListener('click',()=>{step=0;rebuild();});
 $('parameter').addEventListener('input',rebuild);
 $('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x',integral:'Övre gräns', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
+for(const id of ['angle-unit','trig-type','trig-a','trig-k','trig-v','trig-b','trig-compare'])$(id).addEventListener('change',()=>{const rad=$('angle-unit').value==='pi';for(const o of $('trig-v').options){const d=Number(o.value);o.textContent=rad?({[-60]:'−π/3',[-30]:'−π/6',0:'0',30:'π/6',60:'π/3'})[d]:String(d).replace('-','−')+'°';}rebuild();});
 $('kind').dispatchEvent(new Event('change'));

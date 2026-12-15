@@ -144,6 +144,106 @@ export function figure(request, step=0) {
       }
     }
     summary=area?(step===2?"Det markerade området och integralen bygger på samma funktion och gränser.":"Bestäm arean av det markerade området. Grafen ligger ovanför eller på x-axeln där."):"Grafen bygger på de angivna koefficienterna och det visade intervallet.";
+  }else if(request.kind==="trig-graph"){
+    // unit=deg: domain and v in degrees; unit=pi: exact multiples of pi radians.
+    // No implicit angle mode, expression evaluation, arbitrary markup or unbounded sampling.
+    shape(request,["version","kind","unit","domain","curves"]);int(request.version,1,1);
+    const degrees=request.unit==="deg";if(!degrees&&request.unit!=="pi")fail();
+    const turn=degrees?360:2,angleFactor=degrees?Math.PI/180:Math.PI;
+    const bound=6*turn;
+    if(!Array.isArray(request.domain)||request.domain.length!==2)fail();
+    const [lo,hi]=request.domain.map(x=>num(x,-bound,bound));
+    if(hi-lo<turn/360||hi-lo>6*turn)fail();
+    if(!Array.isArray(request.curves)||request.curves.length<1||request.curves.length>3)fail();
+    const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+    const rational=x=>{for(let d=1;d<=360;d++){const n=Math.round(x*d);if(Math.abs(x-n/d)<1e-10){const g=gcd(n,d);return [n/g,d/g];}}return null;};
+    const piText=x=>{const r=rational(x);if(!r)return nfmt(x*Math.PI);const [n,d]=r;if(!n)return "0";return (n<0?"−":"")+(Math.abs(n)===1?"":Math.abs(n))+"π"+(d===1?"":"/"+d);};
+    const angleText=x=>degrees?nfmt(x)+"°":piText(x);
+    const angleMath=x=>{
+      if(degrees)return row(mn(x),mo("°"));
+      const r=rational(x);if(!r)return row(mn(x),mo("⋅"),mi("π"));
+      const [n,d]=r;if(n===0)return mn(0);
+      const top=row(...(Math.abs(n)===1?[]:[mn(Math.abs(n))]),mi("π"));
+      const q=d===1?top:frac(top,mn(d));return n<0?row(mo("−"),q):q;
+    };
+    const exactPeriod=(base,k)=>{
+      const r=rational(k);if(!r)fail();
+      const [n,d]=r;
+      if(!degrees)return angleMath(base*d/n);
+      const value=base*d/n,red=gcd(base*d,n);
+      return nfmt(value)===String(value).replace(".",",")?angleMath(value):frac(angleMath(base*d/red),mn(n/red));
+    };
+    const curves=request.curves.map(c=>{
+      if(c?.type==="constant"){shape(c,["type","B"]);return {type:c.type,B:num(c.B,-20,20)};}
+      shape(c,["type","A","k","v","B"]);
+      if(!["sin","cos","tan"].includes(c.type))fail();
+      const A=num(c.A,-10,10),k=num(c.k,.1,10),v=num(c.v,-bound,bound),B=num(c.B,-20,20);
+      if(!A||!rational(k)||(hi-lo)*k/(c.type==="tan"?turn/2:turn)>24)fail();
+      return {type:c.type,A,k,v,B,period:(c.type==="tan"?turn/2:turn)/k};
+    });
+    let low=0,high=0;
+    for(const c of curves){
+      const extent=c.type==="constant"?0:c.type==="tan"?Math.max(4,Math.abs(c.A)*3):Math.abs(c.A);
+      low=Math.min(low,c.B-extent);high=Math.max(high,c.B+extent);
+    }
+    const pad=Math.max(.5,(high-low)*.08);low-=pad;high+=pad;
+    const X=x=>50+(x-lo)/(hi-lo)*350,Y=y=>248-(y-low)/(high-low)*208;
+    const colors=[blue,orange,purple],names=["f","g","h"];
+    title="Trigonometriska grafer – "+(degrees?"grader":"radianer");
+    const tickChoices=degrees?[1,2,5,10,15,30,45,60,90,120,180,360,720]:[1/180,1/90,1/36,1/18,1/12,1/6,1/4,1/3,1/2,1,2,3,4];
+    const spacing=tickChoices.find(t=>(hi-lo)/t<=6)??turn*2;
+    for(let i=Math.ceil(lo/spacing-1e-10);i<=Math.floor(hi/spacing+1e-10);i++){
+      const x=i*spacing,xx=X(x);
+      body+=line(xx,40,xx,248,"#dbe3e7",1)+line(xx,248,xx,253)+label(xx,272,degrees?nfmt(x)+"°":piText(x));
+    }
+    for(let i=0;i<=4;i++){const y=low+(high-low)*i/4;if(Math.abs(y)<1e-9)continue;body+=line(50,Y(y),400,Y(y),"#dbe3e7",1);}
+    const yspan=high-low,ys=Math.pow(10,Math.floor(Math.log10(yspan/4)));
+    const ytick=[1,2,2.5,5,10].map(v=>v*ys).find(v=>yspan/v<=5)??10*ys;
+    for(let j=Math.ceil(low/ytick);j<=Math.floor(high/ytick);j++){
+      const y=j*ytick;body+=line(45,Y(y),50,Y(y))+label(42,Y(y)+5,nfmt(y),"end");
+    }
+    body+=line(50,Y(0),407,Y(0))+line(50,248,400,248)+line(lo<=0&&hi>=0?X(0):50,248,lo<=0&&hi>=0?X(0):50,33)+label(45,28,"y")+label(400,295,degrees?"x (grader)":"x (rad)","end");
+    const actual=x=>degrees?x:x*Math.PI;
+    const output=[];
+    const poly=(points,i)=>{if(points.length>1)body+='<polyline data-curve="'+names[i]+'" points="'+points.map(([x,y])=>X(x)+","+Y(y)).join(" ")+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.5" stroke-linejoin="round"/>';};
+    const signed=(v,render)=>v===0?[]:[mo(v<0?"−":"+"),render(Math.abs(v))];
+    for(const [i,c] of curves.entries()){
+      const color=colors[i],name=names[i],lhs=curves.length===1?[mi("y")]:[mi(name),mo("("),mi("x"),mo(")")];
+      if(c.type==="constant"){poly([[lo,c.B],[hi,c.B]],i);add(...lhs,mo("="),mn(c.B));output.push({name,type:c.type,value:c.B});}
+      else{
+        const angle=x=>c.k*(x+c.v)*angleFactor;
+        const evaluate=x=>{const a=angle(x);if(c.type==="tan"&&Math.abs(Math.cos(a))<1e-11)return null;return c.A*Math[c.type](a)+c.B;};
+        const arg=row(...(c.k===1?[]:[mn(c.k)]),...(c.v===0?[mi("x")]:[mo("("),mi("x"),...signed(c.v,angleMath),mo(")")]));
+        add(...lhs,mo("="),...(c.A===1?[]:c.A===-1?[mo("−")]:[mn(c.A)]),'<mi mathvariant="normal">'+c.type+'</mi>',mo("⁡"),mo("("),arg,mo(")"),...signed(c.B,mn));
+        const base=c.type==="tan"?turn/2:turn;
+        add(curves.length===1?mi("P"):sub("P",name),mo("="),frac(angleMath(base),mn(c.k)),mo("="),exactPeriod(base,c.k));
+        const poles=[];
+        if(c.type==="tan"){
+          // Analytic pole positions and clipped monotone branch endpoints; never connect across a pole.
+          const p=c.period;
+          for(let n=Math.ceil((lo+c.v)/p-.5-1e-10);n<=Math.floor((hi+c.v)/p-.5+1e-10);n++){
+            const x=(n+.5)*p-c.v;if(x<lo-1e-9||x>hi+1e-9)continue;poles.push(actual(x));body+=line(X(x),40,X(x),248,color,1,true);
+          }
+          for(let n=Math.floor((lo+c.v)/p-.5);n<=Math.ceil((hi+c.v)/p+.5);n++){
+            const center=n*p-c.v;
+            const a=center+Math.atan((low-c.B)/c.A)/(c.k*angleFactor),b=center+Math.atan((high-c.B)/c.A)/(c.k*angleFactor);
+            const l=Math.max(lo,Math.min(a,b)),h=Math.min(hi,Math.max(a,b));
+            if(h<=l)continue;
+            poly(Array.from({length:97},(_,j)=>{const x=l+(h-l)*j/96;return [x,Math.min(high,Math.max(low,evaluate(x)))];}),i);
+          }
+        }else{
+          const n=Math.max(160,Math.ceil(48*(hi-lo)/c.period));
+          poly(Array.from({length:n+1},(_,j)=>{const x=lo+(hi-lo)*j/n;return [x,evaluate(x)];}),i);
+          if(c.B!==0)body+=line(50,Y(c.B),400,Y(c.B),color,1,true);
+        }
+        output.push({name,type:c.type,period:actual(c.period),amplitude:c.type==="tan"?null:Math.abs(c.A),midline:c.B,asymptotes:poles,samples:[lo,(lo+hi)/2,hi].map(x=>({x:actual(x),y:evaluate(x)}))});
+      }
+      if(curves.length>1){body+=line(50+i*95,305,68+i*95,305,color,3)+label(76+i*95,310,name,"start",color);}
+    }
+    summary=degrees?"Vinklar i grader (DEG).":"Vinklar i radianer (RAD).";
+    if(curves.some(c=>c.type==="tan"))summary+=" Streckade lodräta linjer markerar asymptoter; tangens saknar värde där.";
+    if(curves.length>1)summary+=" Kurvorna f, g och h (där de finns) hör till motsvarande funktionsuttryck.";
+    result={angleUnit:degrees?"degrees":"radians",domain:request.domain.map(actual),curves:output};
   }else if(request.kind==="right-triangle"){
     shape(request,["version","kind","legs"]);int(request.version,1,1);
     if(!Array.isArray(request.legs)||request.legs.length!==2)fail();
