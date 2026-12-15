@@ -83,10 +83,10 @@ export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=n
   // Explicit synthetic image mode uses ONE serial queue for both inference stages
   // and ordinary text. No automatic retry of uncertain work.
   const queue=sharedQueue??createLocalQueue({maxParallel:1,maxPending:30});
-  const enqueue=async work=>{const r=await queue.submit(work);return {...(r.value??{ok:false,reason:r.reason??"queue-unavailable"}),queueMs:r.queueMs??null}};
-  const answer=(body,auth,history=null,visibleStep=null,resourceContext=null)=>{
+  const enqueue=async (work,options)=>{const r=await queue.submit(work,options);return {...(r.value??{ok:false,reason:r.reason??"queue-unavailable"}),queueMs:r.queueMs??null}};
+  const answer=(body,auth,history=null,visibleStep=null,resourceContext=null,options)=>{
     if(auth?.teacher!==true||auth?.syntheticOnly!==true)return Promise.resolve({ok:false,reason:"teacher-pilot-only"});
-    return enqueue(async()=>{const r=await rawAnswer(body,auth,history,visibleStep,resourceContext);return {...r,uncertain:!r.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(r.reason)}});
+    return enqueue(async()=>{const r=await rawAnswer(body,auth,history,visibleStep,resourceContext);return {...r,uncertain:!r.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(r.reason)}},options);
   };
   const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue});
   return Object.freeze({answer,images,status:gate.status,queueStatus:queue.status});

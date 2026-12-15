@@ -54,3 +54,17 @@ const q4=createLocalQueue({maxParallel:2,initialMode:"pause"});
 const hold=q4.submit(async()=>({ok:true}));q4.halt();
 check((await hold).reason==="queue-blocked"&&q4.status().active===0,"operator halt settles pending");
 console.log("PASS",n,"local queue assertions");
+
+const q5=createLocalQueue({maxParallel:1,maxPending:3});
+let finishActive,lateRuns=0;
+const live=new AbortController(),pendingCancel=new AbortController();
+const activeJob=q5.submit(()=>new Promise(r=>finishActive=r),{signal:live.signal});
+const pendingJob=q5.submit(async()=>{lateRuns++;return {ok:true}},{signal:pendingCancel.signal});
+await tick();pendingCancel.abort();
+check((await pendingJob).reason==="session-revoked"&&q5.status().queued===0,"revocation removes waiting work immediately");
+live.abort();finishActive({ok:true,answer:"PRIVATE_LATE"});const late=await activeJob;
+check(late.reason==="session-revoked"&&!JSON.stringify(late).includes("PRIVATE_LATE")&&lateRuns===0&&q5.status().failed===2,"revoked active result is withheld");
+const q6=createLocalQueue({maxParallel:1});const revoked=new AbortController();let finishUncertain;
+const unsafeRevoked=q6.submit(()=>new Promise(r=>finishUncertain=r),{signal:revoked.signal});await tick();revoked.abort();finishUncertain({ok:false,uncertain:true});await unsafeRevoked;
+check(q6.status().blocked,"revocation cannot hide uncertain provider workload");
+console.log("PASS",n,"local queue assertions including session revocation");

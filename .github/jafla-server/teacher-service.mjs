@@ -11,6 +11,7 @@ import {gradeRequest,neutralGradeReply} from "./grade-neutral.mjs";
 import {checkCalculation} from "./sympy-adapter.mjs";
 import {createBoundFigure} from "../../jafla/figurer/bound-calculation.mjs";
 import {createDialogueContext} from "./dialogue-context.mjs";
+import {createSessionRuntime,readSessionCookie,sessionCookie} from "./session-runtime.mjs";
 import {createFixtureQuestionContext} from "./figure-question-context.mjs";
 import {createLocalQueue} from "./local-queue.mjs";
 import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
@@ -42,8 +43,8 @@ function readJson(req,limit){
 }
 // Runtime is trusted local code. Only the authenticated route creates auth.
 // The fixed synthetic test card is isolated from verified lesson requests.
-export function createTeacherService({library,local,store,password,allowSyntheticImages=false,python="python3",maxBatch=100,structuredChat=false}){
- if(!store||typeof store.begin!=="function"||typeof allowSyntheticImages!=="boolean"||!Number.isSafeInteger(maxBatch)||maxBatch<1||maxBatch>200)throw Error("Invalid teacher service options");
+export function createTeacherService({library,local,store,password,allowSyntheticImages=false,python="python3",maxBatch=100,structuredChat=false,syntheticSessionTests=false}){
+ if(!store||typeof store.begin!=="function"||typeof syntheticSessionTests!=="boolean"||syntheticSessionTests&&!structuredChat||typeof allowSyntheticImages!=="boolean"||!Number.isSafeInteger(maxBatch)||maxBatch<1||maxBatch>200)throw Error("Invalid teacher service options");
  if(local.omlxContextTokens!==8192||local.maxTokens>4096||!local.apiKey)throw Error("Require authenticated oMLX and explicit 8192 context limit");
  const queue=createLocalQueue({maxParallel:1,maxPending:30});
  const dialogue=createDialogueContext({extended:structuredChat});
@@ -98,7 +99,8 @@ export function createTeacherService({library,local,store,password,allowSyntheti
   try{finish({accepted:r?.ok===true,latencyMs:Math.min(3600000,total-queueMs),queueMs:Math.min(3600000,queueMs),...(knownAI?{timing:{kind:"ai",ms:aiMs}}:directRejection?{timing:{kind:"direct-rejection",ms:Math.min(3600000,total-queueMs)}}:{})})}catch{telemetryFault=true;queue.halt();return failure("usage-unavailable")}
   return r;
  }
- const status=()=>({syntheticOnly:true,revision:library.expectedRevision,approvedCards:verified.status().approvedCards,queue:queue.status(),session:{attempts,maxBatch},imagesEnabled:allowSyntheticImages,imageState:verified.images?.status()??null,telemetryFault,model:local.model,reasoning:local.omlxReasoning,context:local.omlxContextTokens,maxTokens:local.maxTokens});
+ const sessionTest=syntheticSessionTests?createSessionRuntime({lessonAllowed:(course,lesson)=>lessonMap.get(lesson)?.course===course,answer:(body,history,visibleStep,resourceContext,options)=>measured(safeMeta(body.course,body.lesson??"Fri syntetisk kursfråga",false),()=>gradeRequest(body.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[]}:verified.answer(body,auth,history,visibleStep,resourceContext,options))}):null;
+ const status=()=>({syntheticOnly:true,...(sessionTest?{syntheticSessions:sessionTest.operator.status()}:{}),revision:library.expectedRevision,approvedCards:verified.status().approvedCards,queue:queue.status(),session:{attempts,maxBatch},imagesEnabled:allowSyntheticImages,imageState:verified.images?.status()??null,telemetryFault,model:local.model,reasoning:local.omlxReasoning,context:local.omlxContextTokens,maxTokens:local.maxTokens});
  const script=readFileSync(new URL("./teacher-ui.js",import.meta.url),"utf8");
  const page=csrf=>'<'+ '!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="'+esc(csrf)+'"><title>Jafla – lokal lärarpilot</title><style>body{font:16px system-ui;max-width:850px;margin:auto;padding:20px;line-height:1.5}label{display:block;margin:10px 0}select,input,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}textarea,select{width:100%}button{padding:10px;margin:6px 6px 6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;padding:14px}#chat-history article{border:1px solid #ccd7df;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}#chat-history h3{margin:0 0 6px;font-size:1rem}#chat-tools article{padding:10px;border-top:1px solid #ccd7df;overflow-wrap:anywhere}#chat-tools figure{margin:8px 0}#chat-tools svg{display:block;width:100%;height:auto;max-width:560px}#chat-tools math{display:block;max-width:100%;overflow:auto;margin:10px 0}#chat-tools .math-scroll{max-width:100%;overflow-x:auto}#result{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;border-radius:8px;padding:14px;min-height:2em}#status{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.6}fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box;margin:16px 0;padding:12px;overflow-wrap:anywhere}select,textarea,input[type=file]{min-inline-size:0;max-width:100%;width:100%}button{white-space:normal;overflow-wrap:anywhere}details{min-width:0}strong{color:inherit}#figure-pilot{margin:16px 0;padding:14px;border:1px solid #999;border-radius:8px}.figure-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.figure-layout figure{margin:0;min-width:0}.figure-layout svg{display:block;width:100%;height:auto}.figure-layout figcaption{font-size:.9em}.figure-math{min-width:0}.figure-math math{display:block;max-width:100%;overflow:auto;margin:12px 0}.figure-math article+article{border-top:1px solid #ddd;padding-top:10px;margin-top:10px}@media(max-width:700px){.figure-layout{grid-template-columns:minmax(0,1fr)}}</style><h1>Jafla – lokal lärarpilot</h1><p><strong>Endast påhittade testdata. Inga elevfrågor, elevbilder eller personuppgifter.</strong> Jafla hjälper till med uträkningen, inte betyg eller omdömen om elevens kunskapsnivå.</p><p><a href="/">Lärarpanel och paus</a></p><p id="status" role="status">Hämtar status…</p><button id="refresh">Uppdatera driftstatus</button><fieldset><legend>Fast syntetiskt SymPy-test</legend><p>'+esc(fixtureQuestion)+'</p><button id="fixture">Kör modell + oberoende kontroll</button></fieldset><fieldset><legend>Test mot verkliga versionsgodkända kurskort</legend><label>Kurs <select id="course">'+courses.map(c=>'<option>'+c+'</option>').join("")+'</select></label><label>Lektion <select id="lesson"></select></label><label>Valfri position i lektionen <input id="slide" maxlength="100"></label><label>Påhittad fråga <textarea id="question" maxlength="3000" rows="4"></textarea></label><button id="ask">Fråga Jafla</button><button id="new-dialogue" type="button">Börja ny dialog</button><p id="dialogue-status" role="status">Ange exakt lektionsbild för följdfrågor. Högst tre tidigare frågesvar i minnet, i fem minuter. Endast syntetiska testdata.</p>'+(allowSyntheticImages?'<div id="imageArea" hidden><label>Syntetisk PNG/JPEG (max 4 MiB) <input id="file" type="file" accept="image/png,image/jpeg"></label><button id="read">Läs av bild</button><div id="review" hidden><p>Kontrollera och korrigera varje rad. Ersätt [?] endast när du vet vad som står.</p><div id="lines"></div><label><input id="confirmCheck" type="checkbox"> Jag har läst och bekräftar alla rader</label><button id="confirm">Bekräfta och begär återkoppling</button></div><button id="discard">Kassera bildgranskning</button></div>':'<p>Textbaserad 1.0 – foto ingår inte.</p>')+'</fieldset><h2>Dialog</h2><div id="chat-history" aria-label="Tillfällig testdialog"></div><div id="chat-tools"></div><div id="result" role="status" aria-live="polite"></div><section id="figure-pilot" hidden aria-label="Syntetisk verifierad figur"><h2>Stegvis figur – endast lärartest</h2><p>Försök själv och öppna sedan ett steg i taget.</p><div class="figure-layout"><figure id="fixture-figure"></figure><div class="figure-math" id="fixture-math"></div></div><button id="figure-next" type="button">Visa nästa figursteg</button><div id="figure-question-area" hidden><label for="figure-question">Fråga om figuren eller det synliga steget</label><textarea id="figure-question" rows="2" maxlength="3000" placeholder="Varför gör vi så här?"></textarea><p id="figure-question-context"></p><button id="figure-ask" type="button">Fråga om detta steg</button><p id="figure-answer" role="status" aria-live="polite"></p></div></section><details><summary>Tekniska testdetaljer</summary><pre id="technical"></pre></details><script src="/pilot.js" defer></script></html>';
  const send=(res,code,data,type="application/json; charset=utf-8")=>{res.writeHead(code,{"Content-Type":type});res.end(type.startsWith("application/json")?JSON.stringify(data):data)};
@@ -115,7 +117,8 @@ export function createTeacherService({library,local,store,password,allowSyntheti
   if(req.method==="GET"&&req.url==="/api/status")return send(res,200,status());
   if(req.method==="GET"&&req.url==="/api/lessons")return send(res,200,lessons);
   const routes=new Set(["/api/answer","/api/dialogue/reset","/api/fixture","/api/fixture/question","/api/image/read","/api/image/confirm","/api/image/correct","/api/image/discard"]);
-  if(req.method!=="POST"||!routes.has(req.url))return send(res,404,failure("unknown-route"));
+  const testRoutes=new Set(["/api/student-test/admin","/api/student-test/enter","/api/student-test/course","/api/student-test/ask","/api/student-test/reset","/api/student-test/logout","/api/student-test/status"]);
+  if(req.method!=="POST"||!routes.has(req.url)&&!(sessionTest&&testRoutes.has(req.url)))return send(res,404,failure("unknown-route"));
   if(req.headers.origin!==origin||req.headers["x-jafla-csrf"]!==csrf)return send(res,403,failure("invalid-origin-or-csrf"));
   if(stopping)return send(res,503,failure("stopping"));
   const isImage=req.url.startsWith("/api/image/");
@@ -125,7 +128,30 @@ export function createTeacherService({library,local,store,password,allowSyntheti
   try{
    let b;try{b=await readJson(req,req.url==="/api/image/read"?5600000:20000)}catch{return send(res,400,failure("invalid-body"))}
    let r;
-   if(req.url==="/api/answer"){
+   if(sessionTest&&testRoutes.has(req.url)){
+    const secret=readSessionCookie(req.headers.cookie);
+    if(req.url==="/api/student-test/admin"){
+     if(!exact(b,"action")||!["rotate","open","close","revoke","status"].includes(b.action))return send(res,400,failure("invalid-request"));
+     // The outer local Basic + Host + Origin/CSRF gate already authenticated
+     // the synthetic teacher operator. The session cookie cannot authorize it.
+     if(b.action==="rotate")return send(res,200,{ok:true,code:sessionTest.operator.rotateCode()});
+     if(b.action==="open"){try{sessionTest.operator.open()}catch{return send(res,409,failure("no-active-code"))}}
+     if(b.action==="close")sessionTest.operator.close();
+     if(b.action==="revoke")sessionTest.operator.revokeAll();
+     r={ok:true,...sessionTest.operator.status()};
+    }else if(req.url==="/api/student-test/enter"){
+     const entered=sessionTest.enter(b);
+     if(entered.ok){if(secret)sessionTest.logout(secret);res.setHeader("Set-Cookie",sessionCookie(entered.session));}
+     r=entered.ok?{ok:true}:entered;
+    }else if(req.url==="/api/student-test/course")r=sessionTest.choose(secret,b);
+    else if(req.url==="/api/student-test/ask")r=await sessionTest.ask(secret,b);
+    else{
+     if(!exact(b,""))return send(res,400,failure("invalid-request"));
+     if(req.url==="/api/student-test/reset")r=sessionTest.reset(secret);
+     else if(req.url==="/api/student-test/status")r=sessionTest.status(secret);
+     else{r=sessionTest.logout(secret);res.setHeader("Set-Cookie",sessionCookie(null));}
+    }
+   }else if(req.url==="/api/answer"){
     const structuredFields=structuredChat&&b&&typeof b==="object"&&!Array.isArray(b)&&Object.keys(b).every(k=>["course","lesson","question","slide","dialogueToken","stepIndex","resource"].includes(k))&&courses.includes(b.course)&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&(!Object.hasOwn(b,"lesson")||validContext(b))&&(!Object.hasOwn(b,"slide")||Object.hasOwn(b,"lesson"))&&(!Object.hasOwn(b,"stepIndex")||Object.hasOwn(b,"dialogueToken")&&Number.isInteger(b.stepIndex)&&b.stepIndex>=0&&b.stepIndex<6)&&(!Object.hasOwn(b,"resource")||Object.hasOwn(b,"dialogueToken")&&!Object.hasOwn(b,"stepIndex")&&b.resource&&typeof b.resource==="object"&&!Array.isArray(b.resource));
     const legacyFields=!structuredChat&&(exact(b,"course,lesson,question")||exact(b,"course,lesson,question,slide")||exact(b,"course,dialogueToken,lesson,question,slide"))&&validContext(b);
     if(!structuredFields&&!legacyFields)return send(res,400,failure("invalid-request"));
@@ -190,7 +216,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
  }});
  server.maxConnections=64;
  // No automated restart or replay; an uncertain model workload requires manual reconciliation.
- function halt(){stopping=true;dialogue.close();figureContext.close();queue.halt();verified.images?.discard(auth)}
+ function halt(){stopping=true;sessionTest?.operator.dispose();dialogue.close();figureContext.close();queue.halt();verified.images?.discard(auth)}
  return {server,status,halt,isClean:()=>!telemetryFault&&!queue.status().active&&!active&&!queue.status().blocked,active:()=>active};
 }
 export function acquireRunMarker(directory){
@@ -215,7 +241,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    guard=acquireRunMarker(directory);
    store=openUsage(join(directory,"usage.sqlite"));
    const local={port:8000,model:process.env.JAFLA_LOCAL_MODEL,apiKey:process.env.JAFLA_LOCAL_API_KEY,omlxContextTokens:8192,maxTokens:Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),omlxReasoning:process.env.JAFLA_OMLX_REASONING??"off"};
-   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1"});
+   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1",syntheticSessionTests:process.env.JAFLA_SYNTHETIC_SESSION_TESTS==="1"});
    await new Promise((resolve,reject)=>{service.server.once("error",reject);service.server.listen(8787,"127.0.0.1",resolve)});
    console.log("Syntetisk lokal lärarpilot: http://127.0.0.1:8787/pilot (jacob)");
    let stopping=false;

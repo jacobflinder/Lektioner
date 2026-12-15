@@ -6,30 +6,38 @@ export function createLocalQueue({maxParallel=4,maxPending=30,initialMode="norma
  let mode=initialMode,blocked=false,active=0,finished=0,failed=0,received=0;
  const pending=[];
  function status(){return {mode,blocked,active,queued:pending.length,parallelLimit:blocked?0:limits[mode],maxParallel,maxPending,received,finished,failed}}
+ const detach=e=>e.signal?.removeEventListener("abort",e.onAbort);
+ const wait=e=>Math.max(0,Math.round(clock()-e.arrived));
  function halt(){
   blocked=true;
-  for(const entry of pending.splice(0)){finished++;failed++;entry.resolve({ok:false,reason:"queue-blocked",queueMs:Math.max(0,Math.round(clock()-entry.arrived))})}
+  for(const entry of pending.splice(0)){detach(entry);finished++;failed++;entry.resolve({ok:false,reason:"queue-blocked",queueMs:wait(entry)})}
  }
  function pump(){
   while(!blocked&&active<limits[mode]&&pending.length){
-   const entry=pending.shift(),queueMs=Math.max(0,Math.round(clock()-entry.arrived));active++;
-   Promise.resolve().then(()=>entry.work({queueMs})).then(value=>{
+   const entry=pending.shift(),queueMs=wait(entry);active++;
+   Promise.resolve().then(()=>entry.signal?.aborted?{ok:false,reason:"session-revoked"}:entry.work({queueMs})).then(value=>{
     // A provider timeout/uncertain settlement may leave work running in the
     // model engine. Never launch another job automatically in that case.
     if(value?.uncertain===true)halt();
-    if(value?.ok!==true)failed++;
-    finished++;active--;entry.resolve({ok:value?.ok===true,value,queueMs});pump();
+    detach(entry);const revoked=entry.signal?.aborted;
+    if(value?.ok!==true||revoked)failed++;
+    finished++;active--;entry.resolve(revoked?{ok:false,reason:"session-revoked",queueMs}:{ok:value?.ok===true,value,queueMs});pump();
    },()=>{
-    halt();finished++;failed++;active--;entry.resolve({ok:false,reason:"worker-failed",queueMs});pump();
+    detach(entry);halt();finished++;failed++;active--;entry.resolve({ok:false,reason:"worker-failed",queueMs});pump();
    });
   }
  }
- function submit(work){
-  if(typeof work!=="function")throw Error("Trusted work function required");
+ function submit(work,{signal}={}){
+  if(typeof work!=="function"||signal!==undefined&&!(signal instanceof AbortSignal))throw Error("Trusted work function required");
+  if(signal?.aborted)return Promise.resolve({ok:false,reason:"session-revoked"});
   if(blocked)return Promise.resolve({ok:false,reason:"queue-blocked"});
   if(pending.length>=maxPending)return Promise.resolve({ok:false,reason:"queue-full"});
   received++;
-  return new Promise(resolve=>{pending.push({work,resolve,arrived:clock()});pump()});
+  return new Promise(resolve=>{
+   const entry={work,resolve,arrived:clock(),signal,onAbort:null};
+   entry.onAbort=()=>{const i=pending.indexOf(entry);if(i<0)return;pending.splice(i,1);detach(entry);finished++;failed++;entry.resolve({ok:false,reason:"session-revoked",queueMs:wait(entry)});};
+   pending.push(entry);signal?.addEventListener("abort",entry.onAbort,{once:true});pump();
+  });
  }
  function setMode(next){
   if(!Object.hasOwn(limits,next))throw Error("Unknown operating mode");

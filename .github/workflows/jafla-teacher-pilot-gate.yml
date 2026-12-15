@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test per-session tutor binding and revocation
+        run: node .github/jafla-server/test-session-runtime.mjs
       - name: Test isolated synthetic student access capabilities
         run: node .github/jafla-server/test-student-access-pilot.mjs
       - name: Test restricted private HTTPS LAN demonstration
@@ -62,6 +64,8 @@ jobs:
         run: node .github/jafla-server/test-local-provider.mjs
       - name: Test synthetic usage statistics and authenticated local dashboard
         run: node .github/jafla-server/test-usage-panel.mjs
+      - name: Test authenticated synthetic student-session HTTP transport
+        run: node .github/jafla-server/test-session-http.mjs "$(git rev-parse HEAD)"
       - name: Test authenticated integrated local teacher service
         run: node .github/jafla-server/test-teacher-service.mjs "$(git rev-parse HEAD)"
       - name: Test actual pilot CLI startup and interruption
