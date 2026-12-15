@@ -17,3 +17,6 @@ Direkt kontrollerade original i lärarens tidigare uppladdningar (inte exportera
 
 ## Källstatus
 Originalfiler hittades i tidigare uppladdningar. Detta är belägg för de specifika delkraven, inte bevis för att alla original i alla kurser redan finns tillgängliga. Befintliga källkartor är användbara historiska belägg men ersätter inte direkt originalgranskning. Inventering av alla 218 adresser utifrån faktiska original, bok och webb fortsätter; ingen automatisk fullständig attest. Ingen begäran om nya original från Jacob innan befintligt bibliotek och tidigare uppladdningar inventerats.
+
+### Teknisk fortsättning: aktivitet
+Gemensam exponentiell evaluator och separata N(t)- och A(t)-grafer är implementerade i figurmotorutkastet. Formelordningen följer den återlästa genomgången, med uttrycklig enhetsomräkning till s⁻¹ som tekniskt/didaktiskt tillägg för Bq. Årskonvention anges som indata (365 eller 365,25 dygn), inte ett nytt beslut om lärarens norm. Numerisk kurva beskriver förväntat antal moderkärnor, inte ett exakt antal i en enskild slumpmässig realisering. Validering, dialog och fullständig källgranskning krävs fortfarande. Ma3c-exponentialgrafens generella tekniska stöd har inte jämförts mot Ma3c:s original i denna etapp.

@@ -85,8 +85,9 @@ try{
  assert.equal(await page.locator('.math-step').count(),3);
  for(const u of ['s','min','h','d']){
   await page.selectOption('#decay-unit',u);
+  await page.selectOption('#decay-half','4');
   const old=await page.locator('figure').innerHTML();
-  await page.selectOption('#decay-half','4');await page.selectOption('#decay-half','20');
+  await page.selectOption('#decay-half','20');
   assert.notEqual(await page.locator('figure').innerHTML(),old);
   for(const n of [1,8,4]){
    await page.locator('#parameter').evaluate((e,p)=>{e.value=String(p);e.dispatchEvent(new Event('input',{bubbles:true}));},n);

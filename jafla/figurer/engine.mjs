@@ -334,8 +334,9 @@ export function figure(request, step=0) {
       const units={s:1,min:60,h:3600,d:86400};
       if(year&&![365,365.25].includes(request.yearDays))fail();
       const seconds=year?request.yearDays*86400:Object.hasOwn(units,request.timeUnit)?units[request.timeUnit]:fail();
-      const time=num(request.time,0,T*periods),u=year?"år":request.timeUnit;
-      if(Math.abs(time*1000-Math.round(time*1000))>1e-3)fail();
+      const timeInput=num(request.time,0,T*periods),u=year?"år":request.timeUnit;
+      if(Math.abs(timeInput*1000-Math.round(timeInput*1000))>1e-3)fail();
+      const time=Math.round(timeInput*1000)/1000;
       const lambda=Math.LN2/T,lambdaSeconds=lambda/seconds,A0=lambdaSeconds*initial;
       const remaining=t=>baseEval(initial,.5,t/T),activity=t=>lambdaSeconds*remaining(t);
       const Tm=sub("T","½"),N0=sub("N","0"),A0m=sub("A","0"),lm=mi("λ"),ls=sub("λ","s"),t=mi("t");
@@ -366,8 +367,11 @@ export function figure(request, step=0) {
         // Original sequence: change factor, half-life, natural base, lambda, N and A.
         add(mi("y"),mo("="),mi("C"),mo("⋅"),power(mi("a"),mi("x")));
         add(fn("N",t),mo("="),N0,mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(t,Tm)));
+        add(mi("e"),mo("≈"),mn(2.718));
         add(lm,mo("="),frac(ln2,Tm));
         add(fn("N",t),mo("="),N0,mo("⋅"),power(mi("e"),row(mo("−"),lm,t)));
+        if(seconds!==1)add(mn(1),unit(u),mo("="),exact(seconds),unit("s"));
+        add(ls,mo("="),frac(lm,exact(seconds)));
         add(fn("A",t),mo("="),ls,fn("N",t));
         add(A0m,mo("="),ls,N0);
         add(fn("A",t),mo("="),A0m,mo("⋅"),power(mi("e"),row(mo("−"),lm,t)));
