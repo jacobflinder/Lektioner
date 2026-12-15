@@ -12,7 +12,7 @@
       <path d="M${topX-16} 171v-16h16" fill="none" stroke="#69868e" stroke-width="1.5"/>
       <rect x="-20" y="-25" width="40" height="24" rx="4" fill="#ad531c" transform="translate(${64+run/2} ${171-rise/2}) rotate(${-angle})"/>
       <path d="M${64+46*run/length} ${171-46*rise/length}A46 46 0 0 1 110 171" fill="none" stroke="#173b48" stroke-width="1.5"/>
-      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="116" y="166">α</text>
+      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="${64+82*Math.cos(angle*Math.PI/360)}" y="${175-82*Math.sin(angle*Math.PI/360)}" text-anchor="middle">α</text>
       <text x="${64+run/2}" y="${125-rise/2}" text-anchor="middle">${mass}</text><text x="${64+run*.72}" y="${171-rise*.72+22}" text-anchor="middle">${lengthMeters},0 m</text>
       <text x="${topX+8}" y="${174-rise/2}">${label} m</text></g>
     </svg>`, 'Vinkeln α ligger mellan plankan och golvet.');
@@ -27,7 +27,7 @@
       <g fill="none" stroke="#72848c" stroke-width="1.2" stroke-dasharray="5 4"><path id="incline-x-axis" marker-end="url(#incline-axis-tip)"/><path id="incline-y-axis" marker-end="url(#incline-axis-tip)"/></g>
       <text id="incline-x-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">x</text><text id="incline-y-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">y</text>
       <path id="ramp-angle" fill="none" stroke="#173b48" stroke-width="1.7"/>
-      <text id="ramp-angle-label" fill="#173b48" font-size="16" font-family="system-ui">α</text>
+      <text id="ramp-angle-label" x="0" y="0" text-anchor="middle" fill="#173b48" font-size="16" font-family="system-ui">α</text>
       <rect id="incline-block" transform="translate(200.40 171.06) rotate(-15)" x="-26" y="-30" width="52" height="30" rx="4" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>`,
     vectors:[
       {from:[192,120],to:[192,187],label:'mg',at:[204,189],name:'weight',kind:'opposing'},
@@ -36,9 +36,9 @@
       {from:[192,120],to:[218,173],label:'Fᵧ',at:[229,171],name:'across',kind:'resultant',hidden:true}
     ]
   });
-  const model = `<div id="incline-model" class="panel chapter-model">${modelFigure}
+  const model = `<div id="incline-model" class="panel chapter-model">${modelFigure.replace('<svg ','<svg style="max-height:min(38vh,360px)" ')}
     <label for="incline-angle">Lutningsvinkel</label>
-    <div><input id="incline-angle" type="range" min="0" max="45" step="1" value="15" aria-label="Lutningsvinkel"><span id="incline-angle-value" aria-hidden="true"></span></div>
+    <div><input id="incline-angle" type="range" min="0" max="45" step="1" value="15" aria-label="Lutningsvinkel"><span id="incline-angle-value" data-focus-exclude aria-hidden="true"></span></div>
     <button class="primary" type="button" aria-expanded="false">Visa tyngdkraftens komposanter</button>
     <output aria-live="polite"></output>
   </div>`;
@@ -78,12 +78,13 @@
       const arcX=middleX+38*sine,arcY=middleY+38*cosine;
       const smallAngle=degrees<15;
       const arc=`M${arcX} ${arcY}A38 38 0 0 1 ${middleX} ${middleY+38}`;
-      panel.querySelector('#incline-component-angle').setAttribute('d',arc+(smallAngle?` M${arcX} ${arcY}L${middleX+43} ${middleY+27}`:''));
-      window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),smallAngle?middleX+52:middleX+57*Math.sin(angle/2),smallAngle?middleY+25:middleY+57*Math.cos(angle/2)+4);
+      panel.querySelector('#incline-component-angle').setAttribute('d',arc+(smallAngle?` M${arcX} ${arcY}L${middleX+43} ${middleY+47}`:''));
+      window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),smallAngle?middleX+52:middleX+57*Math.sin(angle/2),smallAngle?middleY+53:middleY+57*Math.cos(angle/2)+4);
       panel.querySelector('#incline-components').setAttribute('d',
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
-      panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
-      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),70+60*Math.cos(angle/2),210-60*Math.sin(angle/2));
+      const rampArc=`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`;
+      panel.querySelector('#ramp-angle').setAttribute('d',rampArc+(smallAngle&&degrees>0?' M118 206L128 216':''));
+      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),smallAngle?132:70+82*Math.cos(angle/2),smallAngle?229:210-82*Math.sin(angle/2));
       panel.querySelector('#ramp-angle-label').toggleAttribute('hidden',degrees===0);
       arrows.along.toggleAttribute('hidden',!shown || degrees===0);
       arrows.across.toggleAttribute('hidden',!shown || degrees===0);
@@ -91,7 +92,7 @@
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
       select.setAttribute('aria-valuetext',degrees+' grader');
-      output.innerHTML = shown ? `<p>Tyngdkraft: ${forceValue(10)}. Längs planet: ${forceValue(10*sine)}. Vinkelrätt in mot planet: ${forceValue(10*cosine)}.</p><p>${degrees===0?'När planet är horisontellt sammanfaller den vinkelräta komposanten med tyngdkraften.':'Streckade blå pilar: delar av tyngdkraften, inte ytterligare krafter.'}</p><p>Utan andra krafter i y-led och utan acceleration där: ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}</p>` : '';
+      output.innerHTML = shown ? `<p style="margin:.35em 0">Tyngdkraft: ${forceValue(10)}. Längs planet: ${forceValue(10*sine)}. Vinkelrätt in mot planet: ${forceValue(10*cosine)}</p><p style="margin:.35em 0">${degrees===0?'När planet är horisontellt sammanfaller den vinkelräta komposanten med tyngdkraften.':'Streckade blå pilar: delar av tyngdkraften, inte ytterligare krafter.'}</p><p style="margin:.35em 0">Utan andra krafter i y-led och utan acceleration där: ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}</p>` : '';
     }
 
     select.addEventListener('input',update);
@@ -157,7 +158,7 @@
         title:'Jämför krafterna längs planet',
         label:'Tänk, jämför, dela',
         side: `<div class="panel chapter-model" id="incline-friction-model">
-          <svg id="incline-friction-svg" viewBox="0 0 396 300" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto">
+          <svg id="incline-friction-svg" viewBox="0 0 396 300" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto;max-height:min(38vh,360px)">
             
             <path d="M32 218H350V34.4Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
             <path d="M32 218L350 34.4" stroke="#08788b" stroke-width="4" fill="none"/>
