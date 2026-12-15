@@ -10,7 +10,7 @@ const svgEl=(tag,attrs={},text)=>{const e=document.createElementNS(S,tag);for(co
 const mathEl=(tag,text)=>{const e=document.createElementNS(M,tag);if(text!==undefined)e.textContent=text;return e};
 const refresh=()=>window.PedagogicalFocus?.refresh();
 const style=element('style',{'data-trig-visual-style':''});
-style.textContent='[data-trig-step][hidden],[data-trig-final][hidden],[data-trig-layer][hidden]{display:none!important}.trig-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.trig-tools .btn{flex:0 1 auto}.trig-tools output{font-size:.92em;min-width:5ch}.trig-scale{max-width:680px;margin:10px auto}.trig-scale svg{max-height:210px}.trig-tools input[type=range]{accent-color:#087d70;min-width:100px;max-width:100%;flex:1 1 150px}.trig-scale-result{margin:8px 0}.trig-tools label{font-weight:650}.trig-tools button:focus-visible,.trig-tools input:focus-visible{outline:3px solid #126c9a;outline-offset:3px}@media(min-width:791px){section[data-title="Två trianglar tillsammans"] .illustrated-solution{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#answer-two .math-line{padding:7px 8px;font-size:clamp(1.05rem,1.35vw,1.25rem)}#answer-two .math-line math+math{margin-top:5px}}@media(min-width:1250px){#answer-two .eq-chain{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;align-items:start;gap:8px}}@media(max-width:790px){.trig-tools{gap:6px}.trig-tools .btn{padding:7px 10px}.trig-scale svg{max-height:none}}';
+style.textContent='[data-trig-step][hidden],[data-trig-final][hidden],[data-trig-layer][hidden],.trig-tools[hidden],.trig-scale-result[hidden]{display:none!important}.trig-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.trig-tools .btn{flex:0 1 auto}.trig-tools output{font-size:.92em;min-width:5ch}.trig-scale{max-width:680px;margin:10px auto}.trig-scale svg{max-height:210px}.trig-tools input[type=range]{accent-color:#087d70;min-width:100px;max-width:100%;flex:1 1 150px}.trig-scale-result{margin:8px 0}#answer-two .math-line:has(math+math){display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px}#answer-two .math-line:has(math+math) math{min-height:1.6em;margin:0}.trig-tools label{font-weight:650}.trig-tools button:focus-visible,.trig-tools input:focus-visible{outline:3px solid #126c9a;outline-offset:3px}@media(min-width:791px){section[data-title="Två trianglar tillsammans"] .illustrated-solution{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#answer-two .math-line{padding:7px 8px;font-size:clamp(1.05rem,1.35vw,1.25rem)}}@media(min-width:1250px){#answer-two .eq-chain{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;align-items:start;gap:8px}}@media(max-width:790px){.trig-tools{gap:6px}.trig-tools .btn{padding:7px 10px}.trig-scale svg{max-height:none}}';
 document.head.append(style);
 function button(label,attrs={}){return element('button',{type:'button',class:'btn',...attrs},label)}
 function foMath(x,y,w,h,parts,color='#1d455c',size=18){
@@ -51,11 +51,11 @@ const scaledFraction=fraction('6','10');
 scaleRow.append(fraction('3','5'),mathEl('mo','='),scaledFraction,mathEl('mo','='),mathEl('mn','0,6'));scaleMath.append(scaleRow);scaleResult.append(scaleMath);
 const scalePrompt=element('p',{'data-focus-reveal':''},'Pröva en annan skalfaktor. Jämför sidornas längder, vinkeln och den aktuella kvoten.');
 const scaleExplanation=element('p',{'data-focus-reveal':''},'Startfrågan gäller skalfaktor 2. Återställ modellen för att återgå till de givna längderna.');
-recall.append(scalePrompt,scaleTools,scaleResult,scaleExplanation);
+scaleTools.hidden=true;scaleResult.hidden=true;scaleFig.append(scaleTools,scaleResult);recall.append(scalePrompt,scaleExplanation);
 function setScale(value){const k=Number(value);if(!Number.isFinite(k)||k<1||k>3)return;scaleRange.value=String(k);scaleSvg.querySelector('[data-trig-triangle="scaled"]')?.remove();scaleSvg.append(scaleTriangle(k,185,180,true));scaleOut.textContent=fmt(k);scaledFraction.children[0].textContent=fmt(3*k);scaledFraction.children[1].textContent=fmt(5*k);scaleCaption.textContent=k===2?'De två trianglarna i startfrågan.':'Modellen med en annan skalfaktor.';scaleSvg.setAttribute('aria-label','Rätvinkliga trianglar med sidorna 3, 4, 5 och '+[3*k,4*k,5*k].map(fmt).join(', ')+'.');refresh()}
 scaleRange.addEventListener('input',()=>setScale(scaleRange.value));
 scaleReset.addEventListener('click',()=>setScale(2));
-recall.addEventListener('toggle',()=>{if(!recall.open)setScale(2)});
+recall.addEventListener('toggle',()=>{scaleTools.hidden=!recall.open;scaleResult.hidden=!recall.open;if(!recall.open)setScale(2);refresh()});
 setScale(2);
 // Sidrollerna byts relativt vald vinkel; själva triangeln och c förblir identiska.
 const roleFigure=slides[1].querySelector('figure'),roleSvg=roleFigure.querySelector('svg'),roleQuestion=slides[1].querySelector('.question'),roleFeedback=slides[1].querySelector('details'),roleOriginal=roleQuestion.textContent;
@@ -108,9 +108,9 @@ acb.append(svgEl('path',{d:arc(80,60,106,Math.PI/2,Math.atan2(180,390),0),fill:'
 const atB=svgEl('g',{'data-trig-layer':'CBD',class:'after-case'});
 atB.append(svgEl('path',{d:arc(470,240,64,Math.PI,Math.PI+Math.atan2(180,390),1),fill:'none',stroke:'#a85918','stroke-width':3.5}),foMath(361,207,65,25,[['mo','∠'],['mi','CBD']],'#a85918',16));
 const atD=svgEl('g',{'data-trig-layer':'BDC',class:'after-case'});
-atD.append(svgEl('path',{d:arc(320,240,34,Math.atan2(-180,-240),0,1),fill:'none',stroke:'#087d70','stroke-width':3.5}),foMath(300,176,77,25,[['mo','≈'],['mn','143,1'],['mo','°']],'#08766b',16));
+atD.append(svgEl('path',{d:arc(320,240,34,Math.atan2(-180,-240),0,1),fill:'none',stroke:'#087d70','stroke-width':3.5}),foMath(276,178,70,25,[['mo','≈'],['mn','143,1'],['mo','°']],'#08766b',16));
 const final=svgEl('g',{'data-trig-layer':'DCB',class:'after-case'});
-final.append(foMath(178,109,88,26,[['mo','≈'],['mn','12,1'],['mo','°']],'#08766b',18));
+final.append(svgEl('path',{d:'M 150 102 L 184 78 L 205 78',fill:'none',stroke:'#08766b','stroke-width':1.4}),foMath(205,65,88,26,[['mo','≈'],['mn','12,1'],['mo','°']],'#08766b',18));
 twoSvg.append(acd,acb,atB,final,atD);
 const markTwo=n=>{acd.toggleAttribute('hidden',n<9);acb.toggleAttribute('hidden',n<4);atB.toggleAttribute('hidden',n<6);final.toggleAttribute('hidden',n<11);atD.toggleAttribute('hidden',n<12);questionLayer.toggleAttribute('hidden',n>=11)};
 for(const id of ['answer-tan','answer-cos','answer-hyp','answer-arc','answer-two']){
