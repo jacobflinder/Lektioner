@@ -20,7 +20,7 @@
 
   const modelFigure = diagram({
     id:'slope-diagram', title:'Kloss på ett lutande plan med tyngdkraft, normalkraft och tyngdens två komposanter',
-    origin:[-10,-10],height:300,
+    origin:[-10,-10],height:310,
     backdrop:`<defs><marker id="incline-axis-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#72848c"/></marker></defs><path id="incline-body" d="M70 206H311.48V141.30Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
       <path id="incline-edge" d="M70 206L311.48 141.30" fill="none" stroke="#08788b" stroke-width="4"/>
       <g id="incline-guides" hidden="hidden" fill="none" stroke="#314b88" stroke-width="1.7" stroke-dasharray="5 4"><path id="incline-components"/><path id="incline-component-angle" stroke-dasharray="none"/><text id="incline-component-angle-label" x="0" y="0" fill="#314b88" stroke="none" font-family="system-ui" font-size="15">α</text></g>
@@ -28,7 +28,7 @@
       <text id="incline-x-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">x</text><text id="incline-y-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">y</text>
       <path id="ramp-angle" fill="none" stroke="#173b48" stroke-width="1.7"/>
       <text id="ramp-angle-label" fill="#173b48" font-size="16" font-family="system-ui">α</text>
-      <rect id="incline-block" transform="translate(200.40 171.06) rotate(-15)" x="-26" y="-30" width="52" height="29" rx="4" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>`,
+      <rect id="incline-block" transform="translate(200.40 171.06) rotate(-15)" x="-26" y="-30" width="52" height="30" rx="4" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>`,
     vectors:[
       {from:[192,120],to:[192,187],label:'mg',at:[204,189],name:'weight',kind:'opposing'},
       {from:[192,120],to:[164,66],label:'Fₙ',at:[145,58],name:'normal',kind:'force'},
@@ -71,7 +71,7 @@
         if(key==='along'||key==='across')line.setAttribute('stroke-dasharray','5 3');
         window.Fy1Force.moveLabel(text,x1+dx+lx,y1+dy+ly);
       };
-      set('weight',middleX,middleY,0,length,-24,18);
+      set('weight',middleX,middleY,0,length,-32,23);
       set('normal',middleX,middleY,-length*cosine*sine,-length*cosine*cosine,9,-9);
       set('along',middleX,middleY,-length*sine*cosine,length*sine*sine,-25,25);
       set('across',middleX,middleY,length*cosine*sine,length*cosine*cosine,9,10);
@@ -88,7 +88,7 @@
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
       select.setAttribute('aria-valuetext',degrees+' grader');
-      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. De streckade blå pilarna är delar av tyngdkraften, inte ytterligare krafter. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
+      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. ${degrees===0?'Vid 0° sammanfaller den vinkelräta komposanten med tyngdkraften.':'De streckade blå pilarna är delar av tyngdkraften, inte ytterligare krafter.'} Vid kontakt utan andra krafter i y-led och utan acceleration där är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
     }
 
     select.addEventListener('input',update);
