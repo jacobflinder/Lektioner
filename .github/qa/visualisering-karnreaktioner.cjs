@@ -44,6 +44,7 @@ async function chain(p,tag){
   eq(await rs.evaluateAll(es=>es.filter(e=>e.classList.contains('open')).length),n,'original algebra prefix');
   eq(await root.getAttribute('data-nuclear-step'),String(n),'sync model and algebra');
   const a=layers.nth(n-1);await focusActive(a,'new figure layer at full focus '+n);
+  await focusActive(root.locator('[data-chain-base]'),'reference axis fully legible with step '+n);
   await check(p,tag+' chain '+n);await shot(p,tag+'-chain-'+n);
  }
  for(const [name,dx,points] of [['A',-400,9],['Z-alpha',-384,9],['Z-beta',144,7]]){
