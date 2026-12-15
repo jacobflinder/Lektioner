@@ -13269,7 +13269,7 @@
         "tangens"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "f48ef98343c464e9a4e75823817c884203db8852",
+      "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
       "location": "Sinus, cosinus och tangens",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "För vinkeln v: a motstående katet, b närliggande katet, c hypotenusa. sin v=a/c, cos v=b/c, tan v=a/b. Likformighet: ka/kc=a/c, kb/kc=b/c, ka/kb=a/b. Kvoterna beror på vinkeln, inte triangelns storlek.",
@@ -13308,7 +13308,7 @@
         "sinus"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "f48ef98343c464e9a4e75823817c884203db8852",
+      "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
       "location": "Bestäm hypotenusan",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "sin 35°=8,0/x ⇒x sin 35°=8,0 ⇒x=8,0/sin 35°≈13,9 dm. Hypotenusan är längsta sidan. Gradläge.",
@@ -13333,7 +13333,7 @@
         "vinkelberäkning"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "f48ef98343c464e9a4e75823817c884203db8852",
+      "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
       "location": "Arcusoperationerna",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "v=arcsin(a/c), v=arccos(b/c), v=arctan(a/b). Välj kvot efter kända sidor. Räknaren i DEG.",
@@ -13352,7 +13352,7 @@
       "id": "ma3c-trig-ratvinkliga-trianglar-subtriangles",
       "kind": "knowledge",
       "course": "Ma3c",
-      "title": "Beräkna vinkel med två deltrianglar",
+      "title": "Beräkna vinklar med två deltrianglar",
       "keywords": [
         "beräkna",
         "vinkel",
@@ -13361,18 +13361,27 @@
         "deltrianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "f48ef98343c464e9a4e75823817c884203db8852",
-      "location": "Två vinklar ger den sökta vinkeln",
+      "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
+      "location": "Bestäm vinklarna i triangeln BCD",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
-      "body": "Beräkna båda vinklarna från samma referenslinje med tangens och ta deras skillnad. ∠ACD=arctan(8/6)≈53,13°, ∠ACB=arctan(13/6)≈65,22°, ∠DCB≈12,1°.",
-      "review": "Källkonflikt 2026-12-15: beskriver befintlig webblektion, inte verifierad originalmetod; lärarbeslut krävs, ej godkänd för AI.",
+      "body": "AB=8+5=13 m. Pythagoras: CB=√205 m. cos ACB=6/√205, ACB≈65,22°. cos CBD=13/√205, CBD≈24,78°. CD=10 m, cos ACD=6/10, ACD≈53,13°. DCB=ACB−ACD≈12,09°. BDC=180°−CBD−DCB≈143,13°. Behåll orundade mellanvärden. Original-PDF visar Pythagoras och arccos i större triangeln; fullföljd mindre triangel och vinkelsumma är en metodtrogen komplettering.",
+      "review": "Original-PDF s.2 återläst 2026-12-15; metod återförd, visuell verifiering och lärarattest återstår.",
       "scope": "Lärarens publicerade undervisning; metodsammandrag, inte provfacit eller bokbank",
       "workedMath": [
-        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACD</mi><mo>=</mo><mfrac><mn>8</mn><mn>6</mn></mfrac></mrow></math>",
-        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACD</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>8</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>53,13°</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACB</mi><mo>=</mo><mfrac><mn>13</mn><mn>6</mn></mfrac></mrow></math>",
-        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACB</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>13</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>65,22°</mn></mrow></math>",
-        "<math display=\"block\"><mrow><mo>∠</mo><mi>DCB</mi><mo>=</mo><mn>65,22°</mn><mo>−</mo><mn>53,13°</mn><mo>≈</mo><mn>12,1°</mn></mrow></math>"
+        "<math display=\"block\"><mrow><mi>AB</mi><mo>=</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>13</mn><mtext> m</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><msup><mi>CB</mi><mn>2</mn></msup><mo>=</mo><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>13</mn><mn>2</mn></msup><mo>=</mo><mn>205</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>CB</mi><mo>=</mo><msqrt><mn>205</mn></msqrt><mo>≈</mo><mn>14,32</mn><mtext> m</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACB</mi><mo>=</mo><mfrac><mn>6</mn><msqrt><mn>205</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACB</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>6</mn><msqrt><mn>205</mn></msqrt></mfrac><mo>)</mo><mo>≈</mo><mn>65,22°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>CBD</mi><mo>=</mo><mfrac><mn>13</mn><msqrt><mn>205</mn></msqrt></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>CBD</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>13</mn><msqrt><mn>205</mn></msqrt></mfrac><mo>)</mo><mo>≈</mo><mn>24,78°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mi>CD</mi><mo>=</mo><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>10</mn><mtext> m</mtext></mrow></math>",
+        "<math display=\"block\"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACD</mi><mo>=</mo><mfrac><mn>6</mn><mn>10</mn></mfrac></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>ACD</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>6</mn><mn>10</mn></mfrac><mo>)</mo><mo>≈</mo><mn>53,13°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>DCB</mi><mo>=</mo><mo>∠</mo><mi>ACB</mi><mo>−</mo><mo>∠</mo><mi>ACD</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>DCB</mi><mo>≈</mo><mn>12,09°</mn></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>BDC</mi><mo>=</mo><mn>180°</mn><mo>−</mo><mo>∠</mo><mi>CBD</mi><mo>−</mo><mo>∠</mo><mi>DCB</mi></mrow></math>",
+        "<math display=\"block\"><mrow><mo>∠</mo><mi>BDC</mi><mo>≈</mo><mn>143,13°</mn></mrow></math>"
       ]
     },
     {
@@ -13386,7 +13395,7 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-      "blob": "f48ef98343c464e9a4e75823817c884203db8852",
+      "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
       "location": "Nu räknar du i boken",
       "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
       "body": "S.219–220. Nivå 1 4101–4106, nivå 2 4107–4109, nivå 3 4110–4111. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -21212,7 +21221,7 @@
     "lessons": [
       {
         "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
-        "blob": "f48ef98343c464e9a4e75823817c884203db8852",
+        "blob": "f120b3cae68b8ad7b40c03eb2c827678d7b2d63c",
         "locations": [
           {
             "title": "Sinus, cosinus och tangens",
