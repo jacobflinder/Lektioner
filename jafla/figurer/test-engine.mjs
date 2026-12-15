@@ -189,7 +189,7 @@ for(const [a,b] of [[2,1],[-2,1],[-2,-1],[2,-1],[0,3],[3,0],[0,0]]){
 }
 const polarCases=[
  [cp("multiply",{unit:"pi",base:pr(2,1,1,1,6),other:pr(3,1,1,1,3)}),6,"1/2",0,6],
- [cp("divide",{unit:"pi",base:pr(2,1,1,1,6),other:pr(3,1,1,1,1,3)}),2/3,"-1/6",Math.sqrt(3)/3,-1/3],
+ [cp("divide",{unit:"pi",base:pr(2,1,1,1,6),other:pr(3,1,1,1,3)}),2/3,"-1/6",Math.sqrt(3)/3,-1/3],
  [cp("power",{unit:"deg",base:pr(2,1,1,150),exponent:5}),32,"30",16*Math.sqrt(3),16],
  [cp("power",{unit:"pi",base:pr(3,1,1,5,6),exponent:4}),81,"4/3",-81/2,-81*Math.sqrt(3)/2],
  [cp("power",{unit:"pi",base:pr(1,1,2,1,4),exponent:3}),2*Math.sqrt(2),"3/4",-2,2],
