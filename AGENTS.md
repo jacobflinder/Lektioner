@@ -5,6 +5,9 @@
 Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och möjligheten till serverfritt stöd; pausa omfattande manuell produktion av nya 1.0-installationer. Ingen automatisk versionsväxling. Gemensam figurmotor först, därefter verktygssamverkan och central integration. Återanvänd befintliga kunskapskort, server, testbank och Newtonpilot; starta inte en tredje kunskapsinhämtning. Följ [utvecklingsstatus](jafla/UTVECKLINGSPLAN.md). Alla käll-, metod-, sekretess-, kunskaps- och publiceringsgrindar gäller fortsatt; inga riktiga elevfrågor före huvudmannens säkerhets- och dataskyddsgodkännande. Samordna öppna PR:er #551–#554, #557 och #559; skriv inte över andra grenar.
 
 
+**Pilotundantag:** Pilotundantag (lärarbeslut 2026-12-15): Newtons andra lag samt de första två lektionerna efter jul är piloter. Arbetsantagande: de två första ordinarie genomgångarna i respektive kurs enligt aktuell vårterminsplanering (Ma5 från kursstart); bekräfta exakt urval mot planeringen före aktivering. Dessa avgränsade serverfria Jafla 1.0-piloter undantas från pausen i manuell produktion; ingen ytterligare massutrullning. Samtliga käll-, ämnes-, pedagogiska och tekniska granskningsgrindar kvarstår. Ingen generativ AI-elevtrafik eller automatisk övergång till 2.0 utan erforderliga godkännanden.
+
+
 ## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
 
 Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.
