@@ -123,14 +123,14 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    if(req.url==="/api/answer"){
     if((!exact(b,"course,lesson,question")&&!exact(b,"course,lesson,question,slide")&&!exact(b,"course,dialogueToken,lesson,question,slide")&&!(structuredChat&&exact(b,"course,dialogueToken,lesson,question,slide,stepIndex")&&Number.isInteger(b.stepIndex)&&b.stepIndex>=0&&b.stepIndex<6))||!validContext(b))return send(res,400,failure("invalid-request"));
     const {dialogueToken,stepIndex,...body}=b;
-    let history=null,visibleStep=null;
+    let history=null,visibleStep=null,stepSet=null;
     if(Object.hasOwn(b,"dialogueToken")){
      const previous=dialogue.take(dialogueToken,body,stepIndex??null);
      if(!previous.ok)return send(res,409,previous);
-     history=previous.history;visibleStep=previous.visibleStep??null;
+     history=previous.history;visibleStep=previous.visibleStep??null;stepSet=previous.stepSet??null;
     }
     r=await measured(safeMeta(body.course,body.lesson,false),()=>gradeRequest(body.question)?{ok:true,outcome:"tutoring-boundary",answer:neutralGradeReply,citations:[],technical:{providerInvoked:false,sourceIds:[],metrics:null}}:verified.answer(body,auth,history,visibleStep));
-    const next=dialogue.issue(body,history,r);
+    const next=dialogue.issue(body,history,r,stepSet);
     if(next)r={...r,dialogueToken:next};
    }else if(req.url==="/api/dialogue/reset"){
     if(!exact(b,"dialogueToken")||typeof b.dialogueToken!=="string"||!/^[a-f0-9]{48}$/.test(b.dialogueToken))return send(res,400,failure("invalid-request"));

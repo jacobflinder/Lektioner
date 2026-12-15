@@ -19,9 +19,9 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16}={}
    if(closed||!e||!scope(body)||scope(body)!==e.scope)return {ok:false,reason:'dialogue-context-unavailable'};
    if(stepIndex!==null&&(!Number.isInteger(stepIndex)||stepIndex<0||stepIndex>=e.steps.length))return {ok:false,reason:'invalid-visible-step'};
    remove(token); // Single use: parallel/replayed requests cannot reuse history.
-   return {ok:true,history:structuredClone(e.history),...(stepIndex===null?{}:{visibleStep:structuredClone(e.steps[stepIndex])})};
+   return {ok:true,history:structuredClone(e.history),...(stepIndex===null?{}:{visibleStep:structuredClone(e.steps[stepIndex]),stepSet:structuredClone(e.steps)})};
   },
-  issue(body,history,result){
+  issue(body,history,result,retainSteps=null){
    sweep();if(closed||!scope(body)||entries.size>=maxSessions||result?.ok!==true||result.outcome!=='answer'||!Array.isArray(result.citations)||!result.citations.length||result.mathCheck?.status!=='not-requested')return null;
    if(history!==null&&!validDialogueHistory(history))return null;
    if(typeof body.question!=='string'||typeof result.answer!=='string')return null;
@@ -29,7 +29,8 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16}={}
    // Never silently truncate a question or answer. A fresh dialogue is needed at the limit.
    if(!validDialogueHistory(next))return null;
    const token=randomBytes(24).toString('hex'),timer=setTimeout(()=>remove(token),ttlMs);timer.unref?.();
-   const steps=Array.isArray(result.steps)&&result.steps.length<=6&&result.steps.every(validVisibleStep)?structuredClone(result.steps):[];
+   const candidate=retainSteps??result.steps;
+   const steps=Array.isArray(candidate)&&candidate.length<=6&&candidate.every(validVisibleStep)?structuredClone(candidate):[];
    entries.set(token,{scope:scope(body),history:structuredClone(next),steps,expires:now()+ttlMs,timer});
    return token;
   },

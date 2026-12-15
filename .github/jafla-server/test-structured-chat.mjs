@@ -27,6 +27,8 @@ try{
  output={...valid,steps:[],suggestions:[],figure:null};
  r=await run({...body,question:"Förklara detta steg bättre"},auth,previous.history,previous.visibleStep);
  check(r.ok,"step followup");
+ const next=memory.issue({...body,question:"Förklara detta steg bättre"},previous.history,r,previous.stepSet);check(!!next,"retain solution token");
+ const second=memory.take(next,body,1);check(second.ok&&second.visibleStep.title==="Beräkna","another original step remains addressable");
  const sent=JSON.parse(calls.at(-1).messages[1].content);check(sent.visibleStep.title==="Funktionsuttryck"&&!JSON.stringify(sent.visibleStep).includes("Kvadrera"),"selected step only");
  check(!JSON.stringify(sent).includes(token)&&calls.at(-1).tool_choice==="none","no tokens or executable tools");
  const before=calls.length;check((await make({...config,verifiedIds:[]})(body,auth)).reason==="no-approved-sources"&&calls.length===before,"approval gate unchanged");
