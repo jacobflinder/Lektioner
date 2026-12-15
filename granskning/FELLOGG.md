@@ -12,6 +12,13 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### FY1-009-101 – Kärnreaktioner: saknad visuell elektronmassbokföring
+- Upptäckt 2026-12-15 vid K12–K16. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 10, originaldata blob 6c1ed9f8d8ad3550a8fa08645f878ba8007faa89. Den tidigare tabellen förklarar formlerna men saknar visuell jämförelse av de två teckenriktiga bidragen. Ny reglerbar modell: β− (+1−1=0), β+ (−1−1=−2), elektroninfångning (−1+1=0) i elektronmassor. Grafik och MathML ändras samtidigt; ingen ny metod. Före/efter, fokus och faktisk rendering återstår.
+
+### FY1-009-102 – Kärnreaktioner: räkneordningen A före Z saknar figur
+- Upptäckt 2026-12-15 vid K12–K15. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 12, samma källblob. Ny modell visar separata proportionella talaxlar för A och Z, tre lager synkade med befintliga tre lösningssteg; 8·4=32, 92−8·2=76, 82−76=6. Uttryckligen bokföringsordning, inte verklig tidsordning. Inga svarslager före elevens försök, återställning med ordinarie knapp. Ny visuell och funktionell kontroll återstår.
+
+
 ### FY1-005-001 – Effekt och verkningsgrad
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
 - Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
