@@ -45,6 +45,6 @@ function rebuild(){render();sync();}
 $('next').addEventListener('click',()=>{if(step<2&&!['graph','trig-graph'].includes($('kind').value)){step++;render(true);sync();}});
 $('reset').addEventListener('click',()=>{step=0;rebuild();});
 $('parameter').addEventListener('input',rebuild);
-$('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x',integral:'Övre gräns', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
+$('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x','trig-graph':'Parametrar',integral:'Övre gräns', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
 for(const id of ['angle-unit','trig-type','trig-a','trig-k','trig-v','trig-b','trig-compare'])$(id).addEventListener('change',()=>{const rad=$('angle-unit').value==='pi';for(const o of $('trig-v').options){const d=Number(o.value);o.textContent=rad?({[-60]:'−π/3',[-30]:'−π/6',0:'0',30:'π/6',60:'π/3'})[d]:String(d).replace('-','−')+'°';}rebuild();});
 $('kind').dispatchEvent(new Event('change'));

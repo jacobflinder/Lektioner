@@ -166,19 +166,28 @@ export function figure(request, step=0) {
       const top=row(...(Math.abs(n)===1?[]:[mn(Math.abs(n))]),mi("π"));
       const q=d===1?top:frac(top,mn(d));return n<0?row(mo("−"),q):q;
     };
+    const decimal=v=>Math.abs(v-Math.round(v*1000)/1000)<1e-12;
     const exactPeriod=(base,k)=>{
-      const r=rational(k);if(!r)fail();
-      const [n,d]=r;
-      if(!degrees)return angleMath(base*d/n);
-      const value=base*d/n,red=gcd(base*d,n);
-      return nfmt(value)===String(value).replace(".",",")?angleMath(value):frac(angleMath(base*d/red),mn(n/red));
+      const r=rational(k)||[Math.round(k*1000),1000];
+      const [n,d]=r,g=gcd(base*d,n),p=base*d/g,q=n/g;
+      const top=degrees?angleMath(p):row(...(p===1?[]:[mn(p)]),mi("π"));
+      return q===1?top:frac(top,mn(q));
     };
     const curves=request.curves.map(c=>{
-      if(c?.type==="constant"){shape(c,["type","B"]);return {type:c.type,B:num(c.B,-20,20)};}
+      if(c?.type==="constant"){
+        shape(c,["type","B"]);
+        if(typeof c.B==="number"){const B=num(c.B,-20,20);if(!decimal(B))fail();return {type:c.type,B,BMath:mn(B)};}
+        shape(c.B,["numerator","denominator","radicand"]);
+        const n=int(c.B.numerator,-20,20),d=int(c.B.denominator,1,20),r=int(c.B.radicand,1,100);
+        const B=num(n*Math.sqrt(r)/d,-20,20);
+        const top=r===1?mn(Math.abs(n)):row(...(Math.abs(n)===1?[]:[mn(Math.abs(n))]),sqrt(mn(r)));
+        const expr=n===0?mn(0):d===1?top:frac(top,mn(d));
+        return {type:c.type,B,BMath:n<0?row(mo("−"),expr):expr};
+      }
       shape(c,["type","A","k","v","B"]);
       if(!["sin","cos","tan"].includes(c.type))fail();
       const A=num(c.A,-10,10),k=num(c.k,.1,10),v=num(c.v,-bound,bound),B=num(c.B,-20,20);
-      if(!A||!rational(k)||(hi-lo)*k/(c.type==="tan"?turn/2:turn)>24)fail();
+      if(!A||!decimal(A)||!decimal(B)||!decimal(k)||(degrees?!decimal(v):!rational(v))||(hi-lo)*k/(c.type==="tan"?turn/2:turn)>24)fail();
       return {type:c.type,A,k,v,B,period:(c.type==="tan"?turn/2:turn)/k};
     });
     let low=0,high=0;
@@ -209,7 +218,7 @@ export function figure(request, step=0) {
     const signed=(v,render)=>v===0?[]:[mo(v<0?"−":"+"),render(Math.abs(v))];
     for(const [i,c] of curves.entries()){
       const color=colors[i],name=names[i],lhs=curves.length===1?[mi("y")]:[mi(name),mo("("),mi("x"),mo(")")];
-      if(c.type==="constant"){poly([[lo,c.B],[hi,c.B]],i);add(...lhs,mo("="),mn(c.B));output.push({name,type:c.type,value:c.B});}
+      if(c.type==="constant"){poly([[lo,c.B],[hi,c.B]],i);add(...lhs,mo("="),c.BMath);output.push({name,type:c.type,value:c.B});}
       else{
         const angle=x=>c.k*(x+c.v)*angleFactor;
         const evaluate=x=>{const a=angle(x);if(c.type==="tan"&&Math.abs(Math.cos(a))<1e-11)return null;return c.A*Math[c.type](a)+c.B;};

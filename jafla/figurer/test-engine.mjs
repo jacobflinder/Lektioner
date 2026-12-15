@@ -55,9 +55,11 @@ check(tan.result.curves[0].asymptotes.join(",")==="-90,90","exact degree asympto
 const paths=[...tan.svg.matchAll(/<polyline data-curve="f" points="([^"]+)"/g)];
 check(paths.length===3,"three separate tangent branches");
 for(const p of paths){const xs=p[1].split(" ").map(v=>Number(v.split(",")[0]));check(![137.5,312.5].some(x=>Math.min(...xs)<x&&Math.max(...xs)>x),"no polyline crosses pole");}
-const rad=figure({...trig("pi","cos"),domain:[0,2],curves:[{type:"cos",A:1,k:1,v:-.25,B:0},{type:"constant",B:Math.SQRT1_2}]});
+const rad=figure({...trig("pi","cos"),domain:[0,2],curves:[{type:"cos",A:1,k:1,v:-.25,B:0},{type:"constant",B:{numerator:1,denominator:2,radicand:2}}]});
 check(rad.result.curves.length===2&&rad.svg.includes("π/2"),"comparison line and exact pi ticks");
 check(rad.math.some(m=>m.includes("<mi>π</mi>")&&m.includes("<mfrac>")),"pi fraction math");
+check(rad.math.some(m=>m.includes("<msqrt><mn>2</mn></msqrt>"))&&near(rad.result.curves[1].value,Math.SQRT1_2),"exact radical comparison line");
+const exact=figure(trig("pi","sin",1,1.3));check(exact.math.some(m=>m.includes("<mn>20</mn><mi>π</mi>")&&m.includes("<mn>13</mn>")),"exact period for decimal factor");
 for(const request of [{...trig("deg"),unit:"auto"},{...trig("pi"),domain:[0,0]},{...trig("deg"),domain:[0,2161]},{...trig("deg"),curves:[{type:"sin",A:0,k:1,v:0,B:0}]},{...trig("deg"),curves:[{type:"sin",A:1,k:0,v:0,B:0}]},{...trig("deg"),curves:[{type:"sin",A:1,k:1,v:0,B:0,html:"<script>"}]},{...trig("deg"),curves:[{type:"alert(1)",A:1,k:1,v:0,B:0}]}]){
  let rejected=false;try{figure(request)}catch(e){rejected=e instanceof TypeError}check(rejected,"unsupported trig data rejected");
 }
