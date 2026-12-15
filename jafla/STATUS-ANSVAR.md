@@ -25,3 +25,6 @@ Bas är #569:s aktuella lektionsrättelser och bibliotek; exakt senaste motor, o
 | Framtida Fy2 och Ma nivå 1/2 | Jacob: undervisningsbeslut och källor; utvecklingsarbetet: teknik | vid faktisk ny undervisningskälla sampublicera kort, krav och test; inte förutsätta att materialet redan finns |
 
 Jacob behöver inte göra lokala installationsåtgärder i detta utvecklingsskede. Han behöver inte specificera varje saknad graf/figur. Nästa återstående tekniska etapp: källinventering, en generell säker uttrycksmodell och graf/figur-API med faktisk verktygsrouting och oberoende kontroll. Förbered konkreta lärarfrågor, inte obegränsad manuell granskning. Se [full funktionsomfattning](omfattning/KRAV.md). Samordning av tidigare grenar innebär inte slutgranskning, full funktionalitet eller godkänd elevdrift.
+
+## Första källinventering
+`source-inventory.mjs` går igenom samtliga registrerade undervisningsadresser, deras primära och kompletterande kortkällor och närliggande publika JS-källor. Rapporten innehåller källblobbar, strukturella signaler och kandidatområden per lektion/kurs, inte rå källtext eller ämnesattester. Den ska användas för den manuella kravkartan; frånvaro av träff är aldrig ett undantag. Nya källor tas upp via katalogen. Faktisk CI-körning och källkartläggning återstår. Original-PDF/film och externa simuleringar har inte inventerats av skriptet.

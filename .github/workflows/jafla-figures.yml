@@ -19,6 +19,11 @@ jobs:
           node-version: '22'
       - run: node jafla/figurer/test-engine.mjs
       - run: node jafla/omfattning/test-report.mjs && node jafla/omfattning/report.mjs
+      - run: node jafla/omfattning/test-source-inventory.mjs && node jafla/omfattning/source-inventory.mjs "$RUNNER_TEMP/jafla-source-inventory.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jafla-source-inventory
+          path: ${{ runner.temp }}/jafla-source-inventory.json
   browser:
     strategy:
       fail-fast: false
