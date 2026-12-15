@@ -68,6 +68,7 @@
       const set = (key, x1, y1, dx, dy, lx, ly) => {
         const line = arrows[key].querySelector('line'), text = arrows[key].querySelector(window.Fy1Force.labelSelector);
         for (const [k,value] of Object.entries({x1,y1,x2:x1+dx,y2:y1+dy})) line.setAttribute(k,value);
+        if(key==='along'||key==='across')line.setAttribute('stroke-dasharray','5 3');
         window.Fy1Force.moveLabel(text,x1+dx+lx,y1+dy+ly);
       };
       set('weight',middleX,middleY,0,length,-24,18);
@@ -80,13 +81,14 @@
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
       panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
       window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),70+60*Math.cos(angle/2),210-60*Math.sin(angle/2));
+      panel.querySelector('#ramp-angle-label').toggleAttribute('hidden',degrees===0);
       arrows.along.toggleAttribute('hidden',!shown || degrees===0);
       arrows.across.toggleAttribute('hidden',!shown || degrees===0);
       panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown || degrees===0);
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
       select.setAttribute('aria-valuetext',degrees+' grader');
-      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
+      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. De streckade blå pilarna är delar av tyngdkraften, inte ytterligare krafter. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
     }
 
     select.addEventListener('input',update);
@@ -101,7 +103,7 @@
       model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(186.25,108.74,-fr));
       window.Fy1Force.setLabel(model.querySelector('#incline-ff-label'),'Friktion '+fr+' N');
       model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
-      model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(190,230,net));
+      model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(190,258,net));
       window.Fy1Force.setLabel(model.querySelector('#incline-result-label'),'Fᵣₑₛ = '+String(net).replace('-','−')+' N');
       result.textContent=visible?(net>0?'Farten ökar utför.':net===0?'Farten är konstant.':'Klossen bromsar medan den glider utför.'):'';
       show.setAttribute('aria-expanded',visible);show.textContent=visible?'Dölj resultanten':'Visa resultanten';
@@ -151,7 +153,7 @@
         title:'Jämför krafterna längs planet',
         label:'Tänk, jämför, dela',
         side: `<div class="panel chapter-model" id="incline-friction-model">
-          <svg id="incline-friction-svg" viewBox="0 0 396 280" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto">
+          <svg id="incline-friction-svg" viewBox="0 0 396 300" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto">
             
             <path d="M32 218H350V34.4Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
             <path d="M32 218L350 34.4" stroke="#08788b" stroke-width="4" fill="none"/>
@@ -166,9 +168,9 @@
               <path d="M153 43L105 70 M113 69L105 70L109 62" stroke="#173b48" stroke-width="2.5" fill="none"/>
               <text x="93" y="39" font-size="13">v utför</text>
               <g id="incline-result-group" hidden>
-                <path d="M129 265L251 195" stroke="#72848c" stroke-width="1" stroke-dasharray="4 4"/>
+                <path d="M138 288L242 228" stroke="#72848c" stroke-width="1" stroke-dasharray="4 4"/>
                 <path id="incline-result-arrow" stroke="#314b88" stroke-width="3" fill="none"/>
-                <text id="incline-result-label" x="305" y="259" text-anchor="middle"></text>
+                <text id="incline-result-label" x="305" y="270" text-anchor="middle"></text>
               </g>
             </g>
           </svg>
