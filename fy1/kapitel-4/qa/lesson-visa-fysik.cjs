@@ -75,7 +75,7 @@ async function checkModel(slug,number,page,slide,shot){
   assert(await result.isHidden());
   for(const force of [3,5,7]){
    await select.selectOption(String(force));assert(await result.isHidden());await button.click();assert(await result.isVisible());
-   const delta=async id=>{const d=await m.locator(id).getAttribute('d');const v=d.match(/^M([\\d.]+) ([\\d.]+)L([\\d.]+) ([\\d.]+)/);assert(v,d);return [Number(v[3])-Number(v[1]),Number(v[4])-Number(v[2])];};
+   const delta=async id=>{const d=await m.locator(id).getAttribute('d');const v=d.match(/^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/);assert(v,d);return [Number(v[3])-Number(v[1]),Number(v[4])-Number(v[2])];};
    const [fx,fy]=await delta('#incline-ff-arrow');await near(fx,Math.sqrt(3)*10*force);await near(fy,-10*force);
    if(force===5)assert.equal(await m.locator('#incline-result-arrow').getAttribute('d'),'');
    else {const [rx,ry]=await delta('#incline-result-arrow');await near(rx,-Math.sqrt(3)*10*(5-force));await near(ry,10*(5-force));}
