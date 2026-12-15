@@ -19,6 +19,31 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Upptäckt 2026-12-15 vid K12–K15. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 12, samma källblob. Ny modell visar separata proportionella talaxlar för A och Z, tre lager synkade med befintliga tre lösningssteg; 8·4=32, 92−8·2=76, 82−76=6. Uttryckligen bokföringsordning, inte verklig tidsordning. Inga svarslager före elevens försök, återställning med ordinarie knapp. Ny visuell och funktionell kontroll återstår.
 
 
+### MA3C-004-104 – Rätvinkliga trianglar: regressionsfel vid ny stegvis visning
+- Upptäckt 2026-12-15 i PR #563, SHA e7693df271427ee1929e707b9fdeb6053111ad2c. Prioritet P2. Status: Åtgärdad (teständring sparad, omtest återstår).
+- Belägg: 49478744810 mätte ännu dolda MathML-element (bredd 0); 49478744841 öppnade lärarens lägesknapp i elevvyn. Äldre Jafla-test passerade i samma jobb.
+- Rättelse: endast medvetet dolda steg undantas från aktuell renderingsmätning; varje nytt steg öppnas och mäts därefter separat. Klassrumsprovet öppnar ?larare=1. Källjämförelsen bevarar samtliga andra bilder och tidigare kontrollkrav; avsiktlig metodrättelse på bild 9 jämförs separat. Sampubliceringsattest för nya bytes återstår.
+
+### MA3C-004-101 – Rätvinkliga trianglar: metodkonflikt i sammansatt uppgift
+- Upptäckt: 2026-12-15. Status: Åtgärdad (originalmetod återförd, visuell verifiering återstår). Prioritet: P1.
+- Lektion/bild: Ma3c 4.1 bild 9, även Jafla. Källfil: `mato1c/kapitel-4/ratvinkliga-trianglar/index.html`, blob `04a4b23037ff4912127c83b54faede2128ef2799`.
+- Belägg: Original-PDF 240124/29, sida 2, återrenderad och detaljgranskad: uppgiften ber om vinklarna i BCD; lärarens synliga räkneled beräknar CB med Pythagoras och använder cos/arccos. Webblektionen frågar enbart efter DCB och använder två arctan. Båda arctan-räkningarna är matematiskt korrekta, men samma metod har inte verifierats i originalet. Den äldre transkriptionen behandlar främst exakta värden, inte sammansatt uppgift.
+- Konsekvens: en tidigare godkänd matematisk lösning är inte belagd som Jacobs metod. Jaflas kort beskriver webblösningen, inte originalets metod.
+- Åtgärd 2026-12-15: originalets Pythagoras och arccos för stora triangeln är återförda med befintliga egna tal; samtliga tre BCD-vinklar beräknas. Den mindre triangeln med samma Pythagoras/cosinus och sista vinkeln via vinkelsumman är en dokumenterad metodtrogen komplettering eftersom originalets handskrift slutar efter stora triangeln. Samtliga 12 Jafla-varianter har samma metod. Ingen ny attest före full kontroll.
+
+### MA3C-004-102 – Rätvinkliga trianglar: saknad dynamisk sidroll och likformighetsmodell
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 1–2. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Startfrågan saknar konkret jämförelsefigur; bild 2 förklarar rollbytet med text men visar endast vinkeln vid A.
+- Åtgärd: skalriktigt triangelpar före återblicken, styrbar skalfaktor 1–3 efter återblick, gemensam längdskala och synkroniserad MathML-kvot; val av vinkel vid A/B byter geometrisk markering, sidroller, aktuell fråga och döljer tidigare återkoppling. Återställning. Befintliga påståenden och räkneexempel kvar.
+- Kvar: faktisk före/efter-rendering, fokus- och interaktionstest i två motorer och fyra storlekar, båda lägen. Ej publicerad.
+
+### MA3C-004-103 – Rätvinkliga trianglar: återkoppling avslöjar hela lösningar samtidigt
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 3–9. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Tidigare knappar öppnar samtliga formler/led på en gång; deltriangelberäkningen saknar successiva markeringar av ACD och ACB.
+- Åtgärd: första steget, nästa steg, börja om, stäng; tidigare led kvar; två referensvinklar markeras först när respektive räkneled visas. Bevis/motiveringar och de tre definitionerna/arcusoperationerna byggs upp successivt. Inga räkneled borttagna.
+- Kvar: visuell och funktionell verifiering, inklusive fullständiga slutkedjor och fokusläge. Bild 9 har separat blockerande metodkonflikt MA3C-004-101.
+
+
 ### FY1-005-001 – Effekt och verkningsgrad
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
 - Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.

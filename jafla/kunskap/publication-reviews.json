@@ -16,7 +16,7 @@
     },
     "mato1c/kapitel-4/ratvinkliga-trianglar/index.html": {
       "kind": "content",
-      "sourceDigest": "771c034dcfac2b9c3de508877c5eac77ada230327442993500e9928fbae85af4",
+      "sourceDigest": "7c54376a578915931bbe2206122552d785e5248c7dd301476cfef9699d92041b",
       "cardIds": [
         "ma3c-trig-ratvinkliga-trianglar-arcus",
         "ma3c-trig-ratvinkliga-trianglar-book",
@@ -24,8 +24,8 @@
         "ma3c-trig-ratvinkliga-trianglar-side",
         "ma3c-trig-ratvinkliga-trianglar-subtriangles"
       ],
-      "note": "Granskning av den statiska Jafla-piloten mot befintlig publicerad webblektion, inte ny lärarattest för AI. Ordinarie HTML är byte för byte identisk efter borttagning av exakt två additiva Jafla-taggar; blob 443f29c650a6c7303571038af454e20ef7e4c02c före, 04a4b23037ff4912127c83b54faede2128ef2799 efter. De fem befintliga ämneskorten har källbindning till det nya HTML-blobbet. Alla 108 övningsposter genomgångna i föregående granskning och strukturkontrollerade efter ändring; 24 numeriska sid- och vinkelkontroller oberoende omräknade igen, 144 uppgiftsbyten utan omedelbar upprepning. Renderade utmanings-/avslutsvyer för alla 10 bilder granskade i Chromium 390 och 1280 (run 49333302093, artifacts 16783346762, 16784620857). Kvarvarande fast navigering är scrollbar, inte en avklippt formel. Original-PDF 240124/29 och transkription återlästa; äldre repetitionsvideo och nya bokens nivågränser inte nyverifierade. Stödet följer redan publicerad uppdelning och uppgiftsangivelser, inte en ändring av ordinarie lektion. Full webbläsarmatris och grön sampubliceringskontroll krävs innan merge; ingen ändring av approvals.json.",
-      "coverage": "JAFLA-KALLKARTA.md: alla 10 publicerade bilder. Likformighet, sidroller, tre kvotdefinitioner och tan=sin/cos; tre sidfall i etablerad ordning inklusive x i nämnaren; arcus före beräkning, gradläge; två rätvinkliga deltrianglar med två arctan och differens enligt webbens valda exempel; bokarbete enligt befintliga sidor och hela nivåer. Slutbild begränsad till repetition utan facit. Inga nya filmer, Socrative, bedömningsuppgifter eller AI-anslutningar."
+      "note": "2026-12-15, tidigare godkänd metodtrohet som baslinje enligt senare lärarbeslut. Konkret avvikelse bild 9 rättad mot original-PDF s.2: Pythagoras och arccos i stora triangeln, kompletterad med samma metod i lilla triangeln och vinkelsumma. Alla tre BCD-vinklar, tolv Jafla-varianter korrigerade; övriga nio bilder och övrigt Jafla-innehåll oförändrade. Fem kort källbundna till aktuell HTML. Elevkod 8340ddd7f6248e99f2c9babd01611b234ab0dd06. Specialmatris 49491404857 och 49507442048 gröna i båda lägen, Chromium/WebKit, 390/768/1280/1920. Faktiska skärmbilder inspekterade inklusive skalfaktor, sidroller, deltrianglar och öppnade slutled. Ma3c:s breda test justerat för avsiktligt dold skalkvot på bild 1; nu mäts kvoten vid tre skalvärden efter öppning. Ny full kursregression och sampubliceringskontroll krävs före merge. Ingen AI-attest, approvals.json oförändrad.",
+      "coverage": "JAFLA-KALLKARTA.md: samtliga 10 bilder, likformighet med skalmodell, sidroller, tre kvotdefinitioner och tan=sin/cos, tre sidfall, arcus, Pythagoras och arccos i två deltrianglar, differens och vinkelsumma för samtliga tre BCD-vinklar (bild 9), bokarbete alla uppgifter på minst två hela nivåer. Alla 108 Jafla-övningar bevarade till antal, bild 9:s tolv varianter korrigerade. Ingen ny aktivitet, film eller provfacit."
     },
     "fy1/kapitel-9/karnreaktioner/index.html": {
       "kind": "content",
@@ -66,6 +66,11 @@
       "sourceDigest": "56b347c58e799f9c43581d97fb568bc54721233352229d949404cb0aab3f6c17",
       "kind": "technical-only",
       "note": "Regressionsprov utanför elevkoden, uppdaterat för vinkelreglage och tvådimensionell friktionsgeometri. Ingen ämnespåverkan på andra lektioner."
+    },
+    "mato1c/kapitel-4/qa/chapter4-browser.cjs": {
+      "sourceDigest": "46a526edeeb9cbb7582c0635e5fd115f92030ac3632b664d25c55d7c1ec320f0",
+      "kind": "technical-only",
+      "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner."
     }
   },
   "exclusions": {}

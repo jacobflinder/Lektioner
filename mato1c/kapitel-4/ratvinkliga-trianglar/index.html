@@ -82,18 +82,24 @@
   <div class="math-line good"><math display="block"><mrow><mi>v</mi><mo>≈</mo><mn>53,1°</mn></mrow></math></div></div><p><strong>Svar:</strong> Vinkeln är ungefär 53°.</p></div></div></div>
 </section>
 
-<section class="slide" data-title="Två trianglar tillsammans" data-teacher="Original-PDF avslutas med gemensam uppgift med två inritade rätvinkliga trianglar. Här samma metod men nya tal. Viktigt: beräkna först två hela vinklar vid C och ta deras differens.">
- <div class="kicker">09 · Gemensam uppgift</div><h1>Två vinklar ger den sökta vinkeln</h1>
- <div class="illustrated-solution" data-figure-work><figure class="diagram"><svg viewBox="0 0 550 320" role="img" aria-label="Vertikal höjd AC 6 m, vågräta A-D-B 8 m och 5 m. Från C går sträckor till D och B. Vinkeln DCB söks.">
+<section class="slide" data-title="Två trianglar tillsammans" data-teacher="Originalet använder Pythagoras och arccos i den stora triangeln och efterfrågar alla vinklar i BCD. Samma givna nya tal; fullfölj med mindre triangeln, vinkelskillnad och vinkelsumma.">
+ <div class="kicker">09 · Gemensam uppgift</div><h1>Bestäm vinklarna i triangeln BCD</h1>
+ <div class="illustrated-solution" data-figure-work><figure class="diagram"><svg viewBox="0 0 550 320" role="img" aria-label="Vertikal höjd AC 6 m, vågräta A-D-B 8 m och 5 m. Från C går sträckor till D och B. Vinklarna i BCD söks.">
   <path class="triangle-outline" d="M 80 240 L 80 60 L 470 240 Z"/><path class="triangle-outline" d="M 80 60 L 320 240"/><path d="M 80 217 L 103 217 L 103 240" fill="none" stroke="#17384b" stroke-width="2.2"/>
-  <text x="65" y="253">A</text><text x="62" y="47">C</text><text x="317" y="263">D</text><text x="466" y="263">B</text><text x="28" y="156">6 m</text><text x="186" y="265">8 m</text><text x="380" y="265">5 m</text><path class="angle-mark" data-angle-dcb d="M 152.64 93.52 A 80 80 0 0 1 144.00 108.00"/><text x="182" y="128">?</text></svg><figcaption>Vi söker vinkeln DCB. Både ACD och ACB är rätvinkliga trianglar.</figcaption></figure>
-  <div><div class="question">Hur får vi fram vinkeln mellan CD och CB? Bestäm först de båda större vinklarna vid C.</div><button class="btn primary" type="button" data-reveal="answer-two">Visa beräkningen</button>
- <div class="answer" id="answer-two"><p>Vi räknar med tangens i de två rätvinkliga trianglarna och tar skillnaden.</p><div class="eq-chain equations">
-  <div class="math-line"><math display="block"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACD</mi><mo>=</mo><mfrac><mn>8</mn><mn>6</mn></mfrac></mrow></math></div>
-  <div class="math-line"><math display="block"><mrow><mo>∠</mo><mi>ACD</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>8</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>53,13°</mn></mrow></math></div>
-  <div class="math-line"><math display="block"><mrow><mi>tan</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACB</mi><mo>=</mo><mfrac><mn>13</mn><mn>6</mn></mfrac></mrow></math></div>
-  <div class="math-line"><math display="block"><mrow><mo>∠</mo><mi>ACB</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>13</mn><mn>6</mn></mfrac><mo>)</mo><mo>≈</mo><mn>65,22°</mn></mrow></math></div>
-  <div class="math-line good"><math display="block"><mrow><mo>∠</mo><mi>DCB</mi><mo>=</mo><mn>65,22°</mn><mo>−</mo><mn>53,13°</mn><mo>≈</mo><mn>12,1°</mn></mrow></math></div></div><p><strong>Svar:</strong> Vinkeln DCB är ungefär 12°.</p></div></div></div>
+  <text x="65" y="253">A</text><text x="62" y="47">C</text><text x="317" y="263">D</text><text x="466" y="263">B</text><text x="28" y="156">6 m</text><text x="186" y="265">8 m</text><text x="380" y="265">5 m</text><path class="angle-mark" data-angle-dcb d="M 152.64 93.52 A 80 80 0 0 1 144.00 108.00"/><text x="182" y="128">?</text></svg><figcaption>Bestäm alla vinklar i BCD. Både ACD och ACB är rätvinkliga trianglar.</figcaption></figure>
+  <div><div class="question">Börja i den stora rätvinkliga triangeln. Hur lång är CB? Vilka vinklar kan vi sedan bestämma med cosinus?</div><button class="btn primary" type="button" data-reveal="answer-two">Visa beräkningen</button>
+ <div class="answer" id="answer-two"><p>Vi börjar med Pythagoras sats och använder cosinus i de rätvinkliga trianglarna. Därefter tar vi vinkelskillnaden vid C och använder vinkelsumman i BCD.</p><div class="eq-chain equations"><div class="math-line"><math display="block"><mrow><mi>AB</mi><mo>=</mo><mn>8</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>13</mn><mtext> m</mtext></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><msup><mi>CB</mi><mn>2</mn></msup><mo>=</mo><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>13</mn><mn>2</mn></msup><mo>=</mo><mn>205</mn></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mi>CB</mi><mo>=</mo><msqrt><mn>205</mn></msqrt><mo>≈</mo><mn>14,32</mn><mtext> m</mtext></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACB</mi><mo>=</mo><mfrac><mn>6</mn><msqrt><mn>205</mn></msqrt></mfrac></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mo>∠</mo><mi>ACB</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>6</mn><msqrt><mn>205</mn></msqrt></mfrac><mo>)</mo><mo>≈</mo><mn>65,22°</mn></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>CBD</mi><mo>=</mo><mfrac><mn>13</mn><msqrt><mn>205</mn></msqrt></mfrac></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mo>∠</mo><mi>CBD</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>13</mn><msqrt><mn>205</mn></msqrt></mfrac><mo>)</mo><mo>≈</mo><mn>24,78°</mn></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mi>CD</mi><mo>=</mo><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>10</mn><mtext> m</mtext></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mi>cos</mi><mo>&#x2061;</mo><mo>∠</mo><mi>ACD</mi><mo>=</mo><mfrac><mn>6</mn><mn>10</mn></mfrac></mrow></math></div>
+<div class="math-line"><math display="block"><mrow><mo>∠</mo><mi>ACD</mi><mo>=</mo><mi>arccos</mi><mo>&#x2061;</mo><mo>(</mo><mfrac><mn>6</mn><mn>10</mn></mfrac><mo>)</mo><mo>≈</mo><mn>53,13°</mn></mrow></math></div>
+<div class="math-line good"><math display="block"><mrow><mo>∠</mo><mi>DCB</mi><mo>=</mo><mo>∠</mo><mi>ACB</mi><mo>−</mo><mo>∠</mo><mi>ACD</mi></mrow></math><math display="block"><mrow><mn>65,22°</mn><mo>−</mo><mn>53,13°</mn><mo>≈</mo><mn>12,09°</mn></mrow></math></div>
+<div class="math-line good"><math display="block"><mrow><mo>∠</mo><mi>BDC</mi><mo>=</mo><mn>180°</mn><mo>−</mo><mo>∠</mo><mi>CBD</mi><mo>−</mo><mo>∠</mo><mi>DCB</mi></mrow></math><math display="block"><mrow><mn>180°</mn><mo>−</mo><mn>24,78°</mn><mo>−</mo><mn>12,09°</mn><mo>≈</mo><mn>143,13°</mn></mrow></math></div></div><p><strong>Svar:</strong> Vinklarna vid B, C och D är ungefär 24,8°, 12,1° och 143,1°. Behåll orundade mellanvärden tills du räknat klart.</p></div></div></div>
 </section>
 
 <section class="slide" data-title="Bokarbete och mål" data-teacher="Nya boken s.219–220: nivå1 samtliga 4101–4106; nivå2 samtliga 4107–4109; nivå3 samtliga 4110–4111. Minst två HELA nivåer, alla deluppgifter. Ingen Socrative i originalet. Avslutningen använder redan gjorda boklösningar i stället för nya uppgifter.">
@@ -108,5 +114,6 @@
 <script src="../assets/lesson.js" defer></script>
 <script src="../assets/del14-math.js"></script>
 <script defer src="../../../gemensamt/fokuslage.js"></script>
+<script src="visualisering.js" defer></script>
 <script src="jafla.js" defer></script>
 </body></html>

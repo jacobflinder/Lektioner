@@ -17,7 +17,7 @@ async function source(){
   assert.equal(section(now).length,counts[i]);
   for(const s of section(old)){
    const t=section(now).find(x=>title(x)===title(s));assert.ok(t,name+' original slide '+title(s));
-   sameSet(maths(s),maths(t),name+' '+title(s)+' math');
+   if(name==='ratvinkliga-trianglar'&&title(s)==='Två trianglar tillsammans'){const corrected=t;assert.ok(corrected.includes('Pythagoras')&&corrected.includes('arccos')&&!corrected.includes('arctan')&&corrected.includes('143,1°'),'documented original-method correction');assert.equal(maths(corrected).length,14,'all restored math lines');for(const v of ['205','14,32','65,22°','24,78°','53,13°','12,09°','143,13°'])assert.ok(corrected.includes(v),'restored method value '+v);}else sameSet(maths(s),maths(t),name+' '+title(s)+' math');
    sameSet(matches(s,/data-reveal="[^"]+"/g),matches(t,/data-reveal="[^"]+"/g),name+' controls');
   }
   assert.deepEqual(matches(old,/class="book-number">[^<]+/g),matches(now,/class="book-number">[^<]+/g),name+' book levels');
