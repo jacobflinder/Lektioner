@@ -34,7 +34,8 @@ async function steps(p,host,label,render,expected){
   const current=await rows.evaluateAll(es=>es.map(e=>e.textContent));assert.deepEqual(current,original,label+' preserved previous steps');assertions++;
   const flags=await host.evaluate(e=>[...e.querySelectorAll('[data-pf-block]')].filter(b=>b.getClientRects().length&&!b.closest('[hidden]')).map(b=>b.getAttribute('data-pf-active')));
   if(await p.locator('html').getAttribute('data-pf-enabled')==='true'&&flags.length)ok(flags.every(x=>x==='true'),label+' newly visible steps fully focused');
-  await check(p,label+' '+k);if(render&&(k===1||k===n||label.includes('answer-two')&&k===3))await shot(p,label+'-step'+k);
+  if(label.includes('answer-two')){const expected={ACB:k>=4,CBD:k>=6,ACD:k>=9,DCB:k>=11,BDC:k>=12};for(const [layer,visible] of Object.entries(expected))equal(await shown(p.locator('.slide.active [data-trig-layer="'+layer+'"]')),visible,'geometry layer '+layer+' step '+k);}
+  await check(p,label+' '+k);if(render&&(k===1||k===n||label.includes('answer-two')&&[4,6,9,11].includes(k)))await shot(p,label+'-step'+k);
   if(k<n){await next.click();await pause(p)}
  }
  ok(await next.isDisabled(),label+' final disabled');await reset.click();await pause(p);equal(await rows.evaluateAll(es=>es.filter(e=>!e.hidden).length),1,label+' reset');
@@ -64,17 +65,17 @@ async function roleState(p,v){
 }
 (async()=>{
  const before=old(file),after=await fs.readFile(file,'utf8');
- equal(after.replace('<script src="visualisering.js" defer></script>\n',''),before,'original source bytes, exact additive tag only');
- equal(await fs.readFile(root+'jafla-panel.html','utf8'),old(root+'jafla-panel.html'),'existing Jafla exercises preserved');
+ const splitSections=x=>[...x.matchAll(/<section class="slide(?: active)?"[\s\S]*?<\/section>/g)].map(m=>m[0]);const a=splitSections(after),b=splitSections(before);equal(a.length,10,'ten slides');equal(b.length,10,'ten baseline slides');for(let i=0;i<10;i++)if(i!==8)equal(a[i],b[i],'unchanged original slide '+(i+1));ok(a[8].includes('Pythagoras')&&a[8].includes('arccos')&&!a[8].includes('arctan'),'documented source-method restoration');equal(after.replace(a[8],b[8]).replace('<script src="visualisering.js" defer></script>\n',''),before,'only documented section change and script tag');
+ const panelData=x=>JSON.parse(x.match(/const data=(.*);\nconst poses=/)[1]);const pd=panelData(await fs.readFile(root+'jafla-panel.html','utf8')),od=panelData(old(root+'jafla-panel.html'));for(let i=0;i<10;i++)if(i!==8)assert.deepEqual(pd[i],od[i],'unchanged Jafla slide '+i);for(const q of pd[8].problems.flat()){ok(q.steps.some(s=>s.body.includes('arccos'))&&!q.steps.some(s=>s.body.includes('arctan')),'source method in each Jafla variant');equal(q.options.filter(o=>o.correct).length,1,'unique answer');}
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
  for(const version of ['before','after'])for(const mode of ['repetition','classroom']){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
   if(version==='before'){
-   await p.route('**/'+root+'index.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:old(file)}));
+   await p.route('**/'+root+'index.html*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:old(file)}));
    await p.route('**/'+root+'jafla.js',r=>r.fulfill({contentType:'application/javascript; charset=utf-8',body:old(root+'jafla.js')}));
   }
-  await p.goto(origin+file);await p.locator('#pf-handle').waitFor();await p.locator('#jafla-launch').waitFor();await pause(p);
+  await p.goto(origin+file+(mode==='classroom'?'?larare=1':''));await p.locator('#pf-handle').waitFor();await p.locator('#jafla-launch').waitFor();await pause(p);
   if(mode==='classroom'){await p.locator('#mode').click();await pause(p);ok(await p.locator('body').evaluate(e=>e.classList.contains('classroom')),'classroom mode')}
   const tag=version+'-'+mode;
   for(let i=0;i<10;i++){
@@ -96,8 +97,8 @@ async function roleState(p,v){
     const opener=slide.locator('[data-reveal="'+id+'"]');if(!await opener.count())continue;
     const host=p.locator('#'+id);ok(!await host.isVisible(),tag+' closed '+id);await opener.click();await pause(p);
     if(version==='after'){
-     const n={'rat-definitions':3,'answer-tan':3,'answer-cos':3,'answer-hyp':4,'rat-arc-defs':3,'answer-arc':3,'answer-two':5}[id];
-     if(id==='answer-two'){ok(await shown(slide.locator('[data-trig-layer="ACD"]')),'first reference arc visible');ok(!await shown(slide.locator('[data-trig-layer="ACB"]')),'second reference arc hidden');ok(!await shown(slide.locator('[data-trig-layer="DCB"]')),'result angle hidden');}
+     const n={'rat-definitions':3,'answer-tan':3,'answer-cos':3,'answer-hyp':4,'rat-arc-defs':3,'answer-arc':3,'answer-two':12}[id];
+     if(id==='answer-two'){ok(!await shown(slide.locator('[data-trig-layer="ACD"]')),'smaller angle not yet shown');ok(!await shown(slide.locator('[data-trig-layer="ACB"]')),'second reference arc hidden');ok(!await shown(slide.locator('[data-trig-layer="DCB"]')),'result angle hidden');}
      await steps(p,host,tag+'-'+id,true,n);
      if(id==='answer-two'){ok(await shown(slide.locator('[data-trig-layer="ACD"]')),'first reference arc preserved');ok(await shown(slide.locator('[data-trig-layer="ACB"]')),'second reference arc visible');ok(await shown(slide.locator('[data-trig-layer="DCB"]')),'result visible');ok(!await shown(slide.locator('[data-trig-layer="question"]')),'question replaced only after result');}
     }else await shot(p,tag+'-'+id+'-open');

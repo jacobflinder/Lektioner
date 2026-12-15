@@ -50,6 +50,8 @@ async function inspectLayout(page,id,width,i){
    let p=el;
    while(p){
     if(p.classList?.contains('answer')&&!p.classList.contains('on'))return false;
+    if(p.hasAttribute?.('data-trig-step')&&p.hidden)return false;
+    if(p.hasAttribute?.('data-trig-final')&&p.hidden)return false;
     if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;
     p=p.parentElement;
    }
@@ -141,6 +143,7 @@ async function inspectLayout(page,id,width,i){
       assert.equal(await diagram.locator('.after-case .vertex:visible').count(),validVertices[id]);checks++;
      }
      assert(await target.isVisible(),`${lesson.id}: hidden answer missing ${id}`);checks++;
+     if(lesson.id==='ratvinkliga-trianglar'){const nextStep=target.locator('[data-trig-next]');if(await nextStep.count()){const rows=target.locator('[data-trig-step]'),n=await rows.count();for(let step=1;step<=n;step++){assert.equal(await rows.evaluateAll(es=>es.filter(e=>!e.hidden).length),step);checks++;await inspectLayout(page,lesson.id,width,i);if(step<n)await nextStep.click();}assert(await nextStep.isDisabled());checks++;}}
      if(id==='unit-series')assert.equal(await target.locator('.series-result:visible').count(),4,'Fyra vinkelserier avslöjas tillsammans');
      if(id==='sine-original')assert.equal(await page.locator('[data-reveal-label="sine-original"]').textContent(),'130°','Den tredje vinkeln visas först med beräkningen');checks++;
     }
