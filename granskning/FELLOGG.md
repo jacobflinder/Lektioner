@@ -124,6 +124,74 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg: SI-insättningens ljushastighetsfaktor och beta-plus-insättningens elektronmassa når utanför mobilens synliga panel.
 - Rättelse: 19 radbrutna MathML-uttryck, alla enheter och mellanled kvar; commit 1cad965c432895e1f24630afddf2bec3d1028b34. Lokal Chromium-fixture godkänd; test av faktiskt renderad panel kvar.
 
+### JAFLA-TECH-001 – Definitionsmängd vid symbolisk förenkling
+- Upptäckt: 2026-12-13; alla fem kurser, teknisk lärarpilot (särskilt Ma3c integraler).
+- Status: Serverpilotens rättelse tekniskt verifierad i CI; öppen i den tidigare lokala SymPy-piloten. Prioritet: P1 inför elevlansering.
+- Källfil: `jafla/rosttest/engine.py` (blob `0d3b63e5ece9c36693e08238c6fd33fcfbe62f27`), parse/read och compute/integral.
+- Belägg: AST-utvärderingen förenklar t/t till 1 före continuous_domain. Den ursprungliga definitionsluckan vid t=0 kan därmed försvinna.
+- Konsekvens: kontinuitetsvillkoret för den undervisade tillämpningen av fundamentalsatsen kan felaktigt framstå som kontrollerat. Symbolisk residualkontroll intygar inte heller fullständig definitionsmängd.
+- Åtgärd i PR #554: separat serveradapter begränsar integralgranskning till en syntaktiskt säker kontinuerlig delmängd (polynomoperationer, sin/cos/exp, icke-noll konstanta nämnare); t/t och andra ej verifierbara integrander avvisas före förenkling. Inga ordinarie lektioner eller metoder ändrade.
+- Kontroll: regression för t/t över [-1,1], singularitet, godtagna integrander och tydligt avgränsad residualkontroll. CI PASS 34 SymPy-kontroller (körning 49122945067, kodcommit 9c13ee9096af8c9fe51a116d5ac68073e7e5c5ba). Den lokala webbmotorens motsvarande begränsning behöver fortfarande åtgärdas och webbläsartestas.
+
+### JAFLA-TECH-002 – Beräkningspåstående och svarstext kan skilja sig
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot.
+- Status: Delrättelse implementerad för uttryckligt bundna syntetiska kontrollproblem; CI och generell bindning av fri elevfråga återstår. Prioritet: P1 inför elevlansering.
+- Källfil: `.github/jafla-server/simulated-pipeline.mjs`, valfri calculation-kontroll, PR #554.
+- Belägg: syntetiskt test där en korrekt strukturerad acceleration (2 m/s²) åtföljs av felaktig svarstext (99 m/s²). Beräkningskontrollen avser endast det strukturerade påståendet.
+- Konsekvens: en lyckad SymPy-delkontroll får inte framställas som godkänt AI-svar, verifierad metod, enhet eller fysikmodell.
+- Åtgärd: separat kontrollstatus med uttrycklig omfattning; vid fel eller utebliven föreslagen kontroll lämnas inget beräkningsverifierat svar. Före elevlansering krävs starkare bindning till faktiskt problem och renderade räkneled, samt pedagogiska och ämnesmässiga modelltester. Inga lärarattester.
+
+- Delrättelse 2026-12-13: obundna påståenden och fria modellsvar vid en bunden kontroll avvisas. Den nya calculationBindings-grinden jämför exakt oberoende tillhandahållen fråga, kurs, lektionsposition och indata; endast motorberäknade kontrollrader kan visas med match-status i ett separat calculation-check-utfall. Regression för 99 m/s² trots korrekt lösryckt påstående, annan massa, ändrad fråga/position, saknad claim samt sju explicit bundna syntetiska operationer. Ingen verifiering av fri AI-text, full lösningskedja, fysikmodell, villkor eller metod. Fortsatt blockerare för elevlansering; generell bindning/återkoppling och faktisk modelltest återstår.
+
+### JAFLA-TECH-003 – Test av lärarpanelens Host-kontroll
+- Upptäckt: 2026-12-13; alla fem kurser, lokal syntetisk lärarpanel, PR #554.
+- Status: Verifierad lokal regression, extern åtkomst inte godkänd. Prioritet: P1 inför extern åtkomst.
+- Källfil: `.github/jafla-server/test-usage-panel.mjs`, första versionens commit 8a83033b52a3029e4c67affb21de500f8cde6732; CI 49131861432.
+- Belägg: första CI-körningen underkände Host-rebinding-testet med fetch; kontrollera att testklienten verkligen skickar avvikande Host, inte normaliserar värdet. Ingen slutsats om verklig sårbarhet utan denna kontroll.
+- Åtgärd: skicka explicit avvikande Host med node:http i regressionen (commit e5249e107c398b43fa05a327770fd81bb729a13b); behåll serverns strikta loopback-/Host-grind. Bekräftat 403 med avvikande Host i CI 49131942184, offline-policy PASS 36 statistik-/panelkontroller. Panelen är inte avsedd för extern åtkomst.
+- Ingen elevdata eller publicering.
+
+### JAFLA-TECH-004 – Driftformulär i riktiga webbläsare
+- Upptäckt: 2026-12-13; alla fem kurser, lokal syntetisk livepanel, PR #554.
+- Status: Åtgärdad (ändring sparad, slutkontroll återstår). Prioritet: P1 inför drift.
+- Källfil: `.github/jafla-server/usage-panel.mjs`, commit ea70455c91a2c0c895f31da6dc28620ffdb4ed0c, samt `test-panel-browser.mjs`; CI 49133776736.
+- Belägg: lokal HTTP-regression passerade, men Chromium i 390 och 1280 px underkände återgång från verklig POST till vald period med startat modelljobb. Misstänkt orsak är Referrer-Policy no-referrer (kan ge Origin: null vid formulär-POST) eller otillräcklig väntan på navigation i testet.
+- Åtgärd: same-origin referrer-policy endast i livepanel, oförändrade exakta Origin- och CSRF-grindar; browserregression verifierar verklig POST 303 och navigering tillbaka till vald period. Kodcommit 384a286c5707513458d94c48a2f3d52a5ebf83ee och testcommit d6b1b5526a84fd89f6620d4de731df84cbb67ddd. Verifiera i Chromium och WebKit på mobil/dator.
+- Ingen elevdata eller publicering.
+
+### JAFLA-TECH-005 – Lektionsavgränsning saknas i metodhämtningen
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1 inför elevpilot.
+- Status: Rättelse implementerad, CI och verklig modellkontroll återstår.
+- Belägg: pilot-gate.mjs tog enbart course och question, och verified-library.mjs rangordnade hela kursens godkända kort. En metod från en annan lektion kan därför följa med, även om kursen är rätt (jfr dokumenterad konflikt om elektronens handregel i Fy2).
+- Åtgärd: exakt lektionsadress krävs i versionsverifierat biblioteksläge; dubbel filtrering före rangordning och före reservation, ingen fallback, separat lektions- och elevdata i HTTP-anropet. Systeminstruktion kräver tillämplig källmetod och avstående vid otillräckligt eller motstridigt metodunderlag. Syntetiskt HTTP-test täcker faktisk transport, fel kurs/lektion/ankare och ogodkända kort. Ingen attestation eller elevåtkomst. Semantisk metodgranskning, stöd för godkända förkunskapsrelationer och originalgranskning kvarstår.
+
+### JAFLA-TECH-006 – Verifierat bibliotek och lokal modelltransport var inte sammanbundna
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1.
+- Status: Intern brygga implementerad, CI och riktig modellprovning återstår.
+- Belägg: verified-library.mjs skapade godkännandegate medan local-benchmark.mjs använde separat syntetiskt bibliotek. Inget gemensamt anrop med den faktiska versionsverifierade kravspecifikationen och biblioteket.
+- Åtgärd: createVerifiedLocalPilot återanvänder kontrollerad checkout, godkännandegate, verklig pedagogisk kravspecifikation, svarspipeline och lokal transport. Null approvals blockerar innan nätanrop. Syntetiska testkort förblir separata, ingen lärarattest. Fortfarande ingen elevserver, verklig autentisering, SymPy-svarskoppling eller modellkörning.
+- Kvarvarande sökbegränsning: ren symbolfråga utan matchande ord kan avvisas trots rätt lektion; verifierad metod-/lektionsbildskontext behöver införas, ingen gissad standardmetod.
+
+### JAFLA-TECH-007 – Symbolfråga utan sökord saknar kontext
+- Upptäckt: 2026-12-13; alla fem kurser, serverpilot. Prioritet: P1.
+- Status: Delrättelse implementerad, CI återstår.
+- Åtgärd: exakt valfri källposition i lektionsadressen hämtar samtliga godkända kort där (max fyra, inga tysta storleksbortfall), utan att lita på klientstyrda godkännanden. Regression kontrollerar faktiskt HTTP-anrop, felaktig position, andra bilders kort, ogodkända kort och storleksgrind. Ingen fallback eller ny metod. 681 av 1132 kort i #551 saknar ankarlänk; fullständig metod- och källgranskning samt navigationsintegration återstår.
+
+### JAFLA-TECH-008 – Bildavläsning och rättningskedja var inte sammanbundna
+- Upptäckt: 2026-12-13; syntetisk serverpilot. Prioritet: P1.
+- Status: Intern integration och regression implementerade; CI och faktisk modelltest återstår.
+- Åtgärd: återanvänd sanering, lokal multimodal transport och versionsbunden granskning. Bekräftade rader skickas separat till befintlig källgrind, aldrig originalfoto eller internt ID. Osäkerhet, ogiltig output, övertrassering och uteblivet godkännande blockerar. En seriell kö i verifierat bildläge; inget publikt gränssnitt, inga riktiga elevdata. Testar syntetisk PNG och HTTP-mock; #553:s 15 bildfall och faktisk oMLX-modell återstår.
+
+### JAFLA-TECH-009 – Kontextreservation kontrollerades inte före textgenerering
+- Upptäckt: 2026-12-13 efter installationsöverlämning; prioritet P1.
+- Status: Delrättelse kodimplementerad, CI och riktig oMLX-körning återstår.
+- Åtgärd: operatörsvalt oMLX-kontexttak, verklig tokenizerförhandskontroll för text inklusive utdatareservation, ingen tyst förkortning, efterkontroll av rapporterad användning. Off/On kan provas med samma kontext. Versionens tokenizer avvisar bilddelar; exakt multimodal förhandskontroll saknas. Ingen elevgodkänd drift.
+
+### JAFLA-TECH-010 – Verkligt M3-prov: motstridigt check-only-format
+- Rapport 2026-12-14: PR #554 kommentar 7694601317, exakt math-check-free-text-not-allowed före verifier.
+- Åtgärd: separat en-fältskontrakt med oMLX strict json_schema, serverbundna givna värden, inga fria svar. Rå modellutdata ej observerade. CI och omprov på verklig modell krävs; inte stängt som verkligt driftfel ännu.
+
+
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.

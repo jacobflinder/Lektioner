@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import {createImageReview} from "./transcription-review.mjs";
+// Signature-only dummy data for state machine; decoding is tested separately.
+const bytes=Buffer.from([137,80,78,71,13,10,26,10,1,2,3]);
+const config={course:"Ma3c",cleanPng:bytes,teacherOnly:true,syntheticOnly:true};
+let count=0;
+function test(v,n){assert.ok(v,n);count++}
+function throws(fn,n){assert.throws(fn);count++}
+throws(()=>createImageReview({...config,teacherOnly:false}),"teacher gate");
+throws(()=>createImageReview({...config,syntheticOnly:false}),"synthetic gate");
+throws(()=>createImageReview({...config,course:"Ma7"}),"unknown course");
+throws(()=>createImageReview({...config,cleanPng:Buffer.from("not PNG")}),"invalid signature");
+let r=createImageReview(config);
+test(!r.takeForCorrection().ok,"cannot correct before reading");
+test(!r.acceptTranscription([{text:"",uncertain:false}]).ok,"empty transcription");
+test(!r.acceptTranscription([{text:"x",uncertain:false,answer:"2"}]).ok,"no extra fields");
+test(!r.acceptTranscription([{text:"x\ny",uncertain:false}]).ok,"one line per record");
+test(!r.acceptTranscription([{text:"x".repeat(501),uncertain:false}]).ok,"line limit");
+test(!r.acceptTranscription(Array.from({length:81},()=>({text:"x",uncertain:false}))).ok,"count limit");
+test(!r.acceptTranscription(Array.from({length:13},()=>({text:"x".repeat(500),uncertain:false}))).ok,"total limit");
+const raw=[{text:"f(x)=x^3",uncertain:false},{text:"f'(x)=[?]x²",uncertain:true}];
+const first=r.acceptTranscription(raw);
+test(first.ok&&first.needsClarification,"uncertainty exposed");
+raw[0].text="changed";first.lines[0].text="changed";
+test(!r.takeForCorrection().ok,"correction blocked while awaiting confirmation");
+test(!r.confirm({reviewId:first.id,revision:first.version,confirmed:true}).ok,"uncertain symbols cannot pass");
+test(!r.acceptTranscription([{text:"other",uncertain:false}]).ok,"no replacement by another untrusted OCR result");
+test(!r.confirm({reviewId:"wrong",revision:first.version,confirmed:true,correctedLines:[{text:"x",uncertain:false}]}).ok,"review ID bound");
+test(!r.confirm({reviewId:first.id,revision:0,confirmed:true}).ok,"stale revision blocked");
+test(!r.confirm({reviewId:first.id,revision:first.version,confirmed:false}).ok,"explicit confirmation");
+const confirmed=r.confirm({reviewId:first.id,revision:first.version,confirmed:true,correctedLines:[{text:"f(x)=x^3",uncertain:false},{text:"f'(x)=3x²",uncertain:false}]});
+test(confirmed.ok,"user resolves unreadable symbol");
+const q=r.takeForCorrection();
+test(q.ok&&q.transcription[1]==="f'(x)=3x²"&&q.source==="user-confirmed-transcription"&&!Object.hasOwn(q,"image")&&q.imageDigest.length===64,"correction receives confirmed text only");
+test(!r.takeForCorrection().ok,"cannot reuse consumed review");
+r=createImageReview(config);const good=r.acceptTranscription([{text:"F=ma",uncertain:false}]);
+test(!r.takeForCorrection().ok,"even readable text must be confirmed");
+test(r.confirm({reviewId:good.id,revision:good.version,confirmed:true}).ok,"readable confirmed");
+test(r.takeForCorrection().transcription[0]==="F=ma","no normalization of mathematical expression");
+r=createImageReview(config);r.acceptTranscription([{text:"y",uncertain:false}]);r.discard();
+test(r.status().stage==="discarded"&&!r.takeForCorrection().ok,"discard clears state");
+console.log("PASS",count,"transcription confirmation assertions; no model calls");
