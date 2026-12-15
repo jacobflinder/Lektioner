@@ -67,3 +67,6 @@ Utökat samma strukturerade equations-kontrakt till exakta reella lösningsmäng
 
 ## Befintliga trigonometriska och radioaktiva grafmotorer in i dialogen
 Samma strukturerade Qwen-kontrakt tillåter nu trig-graph och decay-graph. Explicit grader/radianer (multiplar av π), validerade trigonometriska parametrar, analytiska asymptoter samt separata N(t)- och A(t)-grafer med explicit tidsenhet, årskonvention, SI-aktivitet och kumulativa led. Inga nya källmetoder eller grafimplementationer; återanvänder befintliga motorer. Syntetisk HTTP-regression testar kontrakt, poler, räkneled och negativa fall; inga påståenden om oberoende SymPy-verifiering av graf eller verklig Qwen. Ny CI krävs.
+
+## J2-05 – generell verktygsomgång (samordnad huvudplan)
+Se HUVUDPLAN.md. Nytt data-only tool-loop-kontrakt till faktiska lokala strukturerade lärarpiloten. Qwen kan föreslå upp till tre validerade beräknings-/figurverktyg, få faktiska motorresultat före vanligt slutligt svar. Samma käll-/budget-/slutvalidering; endast återstående reservation till andra anrop, ingen godtycklig kod, figuren binds till tidigare spec. Befintliga verktygsgränser kvarstår. Syntetisk HTTP + verklig SymPy/regression, inga nya lärarattester, verklig Qwen eller elevdrift. Ingen färdigmarkering.

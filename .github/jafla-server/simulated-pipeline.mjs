@@ -50,6 +50,7 @@ export function createSimulatedPipeline({gate,pedagogy,provider,timeoutMs=1000,v
   if(settlement.locked)return deny("budget-locked");
   if(!Number.isSafeInteger(usage)||usage<0)return deny("usage-unverified");
   if(result?.blockedReason==="local-context-insufficient"&&usage===0&&result.output===null)return deny("local-context-insufficient");
+  if(result?.toolFailure&&["invalid-tool-request","tool-followup-budget","tool-computation-unavailable","tool-figure-unavailable","tool-followup-context-insufficient","tool-figure-data-changed"].includes(result.toolFailure))return deny(result.toolFailure);
   try{
    const map=new Map(evidence.map(c=>[c.id,c]));
    if(binding){

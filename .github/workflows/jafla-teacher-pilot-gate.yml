@@ -27,6 +27,8 @@ jobs:
         run: node .github/jafla-server/test-lan-demo.mjs
       - name: Test structured chat and deterministic visualization through local provider
         run: node .github/jafla-server/test-structured-chat.mjs
+      - name: Test bounded general tool round through actual local adapter
+        run: node .github/jafla-server/test-tool-loop.mjs
       - name: Test offline request gate
         run: node --input-type=module -e 'import {testPilotGate} from "./.github/jafla-server/pilot-gate.mjs"; console.log("PASS",testPilotGate(),"policy assertions")'
       - name: Test simulated provider and answer pipeline

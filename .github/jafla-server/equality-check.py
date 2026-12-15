@@ -161,12 +161,62 @@ def check_row(pair):
         return match,relation(row(tag("msubsup",children=(tag("mo","∫"),av,bv)),ev,tag("mi","d"),vi),rv)
     raise ValueError()
 
+def computed(request):
+    if not isinstance(request,dict):
+        raise ValueError()
+    kind=request.get("kind")
+    if kind in ("evaluate","expand") and set(request)=={"kind","expression"}:
+        value,_,_=parse(request["expression"])
+        if kind=="evaluate" and value.is_Rational is not True:
+            raise ValueError()
+        result=s.expand(value) if kind=="expand" else value
+        exact=s.sstr(result)
+        if len(exact)>1000:
+            raise ValueError()
+        return {"kind":kind,"exact":exact}
+    variable=SYMBOLS.get(request.get("variable"))
+    if variable not in (SYMBOLS["x"],SYMBOLS["t"]):
+        raise ValueError()
+    if kind in ("differentiate","antiderivative") and set(request)=={"kind","variable","expression"}:
+        value,_,_=parse(request["expression"])
+        expression_symbols(value,[variable])
+        result=s.diff(value,variable) if kind=="differentiate" else s.integrate(value,variable)
+        exact=s.sstr(result)
+        if len(exact)>1000:
+            raise ValueError()
+        return {"kind":kind,"exact":exact}
+    if kind=="integrate" and set(request)=={"kind","variable","expression","lower","upper"}:
+        value,_,_=parse(request["expression"])
+        expression_symbols(value,[variable])
+        a,_,_=parse(request["lower"])
+        b,_,_=parse(request["upper"])
+        if a.is_Rational is not True or b.is_Rational is not True:
+            raise ValueError()
+        result=s.integrate(value,(variable,a,b))
+        if result.is_Rational is not True or len(s.sstr(result))>1000:
+            raise ValueError()
+        return {"kind":kind,"exact":s.sstr(result)}
+    if kind=="solve-real" and set(request)=={"kind","variable","equation"}:
+        p,_=parsed_eq(request["equation"],variable)
+        if p.is_zero:
+            return {"kind":kind,"allReals":True,"roots":[]}
+        roots=[s.sstr(v) for v in dict.fromkeys(p.real_roots())] if p.degree()>0 else []
+        if len(roots)>6 or any(len(v)>300 for v in roots):
+            raise ValueError()
+        return {"kind":kind,"allReals":False,"roots":roots}
+    raise ValueError()
+
 def main():
     try:
         raw = sys.stdin.buffer.read(8193)
         if len(raw)>8192:
             raise ValueError()
         req=json.loads(raw)
+        if isinstance(req,dict):
+            if set(req)!={"mode","requests"} or req["mode"]!="compute" or not isinstance(req["requests"],list) or not 1<=len(req["requests"])<=3:
+                raise ValueError()
+            print(json.dumps({"status":"computed","results":[computed(q) for q in req["requests"]],"sympy":s.__version__}))
+            return
         if not isinstance(req,list) or not 1<=len(req)<=12:
             raise ValueError()
         results=[]
