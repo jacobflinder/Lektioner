@@ -127,3 +127,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
+
+### FY1-004-INCLINE-001 – Lutande plan – friktionsbild och dynamisk geometri
+- Upptäckt: 2026-12-15; källa: Jacobs feedback och Worldwise-demofilm.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2 – didaktisk/visuell brist.
+- Lektion/bilder: Lutande plan, bild 2–3. Källfil: `fy1/kapitel-4/lutande-plan/lutande-plan.js` (tidigare blob `5d2ca9a380ead7ef7c35031c0433b88d7467f1b6`, rättelseblob `b93606ad302983642ac0ceccf4cd5506877097fb`).
+- Belägg: friktionsmodellen ritade en uttryckligen uträtad horisontell koordinataxel trots att klossen glider utför ett plan. Vinkelmodellen hade enbart tre val och saknade medroterande koordinataxlar och den andra α-vinkeln.
+- Konsekvens: sambandet mellan den verkliga geometrin, komposanterna och beräkningen blir svårare att se.
+- Åtgärd: faktisk 30°-ramp i friktionsmodellen, kontinuerligt vinkelreglage, samordnad kraft-/komposantgeometri, tydligt gränsläge och normalvillkor. [PR #561](https://github.com/jacobflinder/Lektioner/pull/561); [källkarta](fy1-lutande-plan-visualisering-20261215.md). Tidigare räkneexempel och uppgifter oförändrade.
+- Verifiering: kodkontroll genomförd, browser-/fokus-/livekontroll återstår; stäng först efter belägg.
