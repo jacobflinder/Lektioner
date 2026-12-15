@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'jafla/figurer/**'
+      - 'jafla/omfattning/**'
       - '.github/qa/jafla-figures.mjs'
       - '.github/workflows/jafla-figures.yml'
   workflow_dispatch:
@@ -17,6 +18,7 @@ jobs:
         with:
           node-version: '22'
       - run: node jafla/figurer/test-engine.mjs
+      - run: node jafla/omfattning/test-report.mjs && node jafla/omfattning/report.mjs
   browser:
     strategy:
       fail-fast: false

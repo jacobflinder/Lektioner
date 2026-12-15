@@ -23,3 +23,6 @@ AI-arkitektur: billig modell som startpunkt, högre resonemang när det behövs;
 
 ## Kvalitetsgrind
 Separat från kodtest: ämnesriktighet, metodtrohet, bildavläsning, rimliga villkor, pedagogik, källhänvisning, sekretess och kostnad. Planera minst 100 lärartestfall (20 per kurs), inklusive korrekta och felaktiga foton, svåra bevis, enheter/tecken, okända uppgifter, provförsök och promptinjektion. Testa verklig modell och mät tokenkostnad, tid och fel. Ingen elevlansering innan godkänd lärargranskning, dataskydd och säkerhet. Redovisa blockerande luckor; publicering av en pilot betyder inte godkännande.
+
+## Full funktionsomfattning (lärarbeslut 2026-12-15)
+[Gemensam kravspecifikation](../omfattning/KRAV.md) gäller samtliga befintliga och framtida kurser. En teknisk prototyp i ett område är inte en klar funktion. Jafla ska täcka varje relevant situation i undervisningen, med källbunden metod och fullständiga kvalitetsgrindar. Ingen automatisk attest, ingen ändring av säkerhetsgrindar.

@@ -127,3 +127,7 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 
 
 **Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.
+
+
+## Jafla – full funktionsomfattning (bindande lärarbeslut 2026-12-15)
+När Jacob säger att Jafla ska kunna en funktion avses alla relevanta delar av samtliga befintliga och framtida kurser, inte en avgränsad prototyp. Läs [bindande omfattning och färdiggrind](jafla/omfattning/KRAV.md). Utöka den lektionsvisa täckningsinventeringen vid ny/ändrad undervisning och utveckling av Jafla. Ingen funktion får beskrivas som klar på grund av enstaka syntetiska exempel, motor-QA eller en grön pilot. Ämnes-/källkarta, generell funktion, dialogintegration, verklig modell, relevanta visuella tester och uttrycklig lärarattest är separata krav. Tidigare integritets- och publiceringsgrindar kvarstår.
