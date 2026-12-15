@@ -12,7 +12,7 @@
       <path d="M${topX-16} 171v-16h16" fill="none" stroke="#69868e" stroke-width="1.5"/>
       <rect x="-20" y="-25" width="40" height="24" rx="4" fill="#ad531c" transform="translate(${64+run/2} ${171-rise/2}) rotate(${-angle})"/>
       <path d="M${64+46*run/length} ${171-46*rise/length}A46 46 0 0 1 110 171" fill="none" stroke="#173b48" stroke-width="1.5"/>
-      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="${64+82*Math.cos(angle*Math.PI/360)}" y="${175-82*Math.sin(angle*Math.PI/360)}" text-anchor="middle">α</text>
+      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="${64+94*Math.cos(angle*Math.PI/360)}" y="${178-94*Math.sin(angle*Math.PI/360)}" text-anchor="middle">α</text>
       <text x="${64+run/2}" y="${125-rise/2}" text-anchor="middle">${mass}</text><text x="${64+run*.72}" y="${171-rise*.72+22}" text-anchor="middle">${lengthMeters},0 m</text>
       <text x="${topX+8}" y="${174-rise/2}">${label} m</text></g>
     </svg>`, 'Vinkeln α ligger mellan plankan och golvet.');
@@ -84,7 +84,7 @@
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
       const rampArc=`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`;
       panel.querySelector('#ramp-angle').setAttribute('d',rampArc+(smallAngle&&degrees>0?' M118 206L128 216':''));
-      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),smallAngle?132:70+82*Math.cos(angle/2),smallAngle?229:210-82*Math.sin(angle/2));
+      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),smallAngle?132:70+94*Math.cos(angle/2),smallAngle?229:213-94*Math.sin(angle/2));
       panel.querySelector('#ramp-angle-label').toggleAttribute('hidden',degrees===0);
       arrows.along.toggleAttribute('hidden',!shown || degrees===0);
       arrows.across.toggleAttribute('hidden',!shown || degrees===0);
