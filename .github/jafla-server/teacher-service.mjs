@@ -17,6 +17,7 @@ import {createLocalQueue} from "./local-queue.mjs";
 import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
 import {createDriftProbe} from "./drift-probe.mjs";
 import {tutorPage} from "./tutor-page.mjs";
+import {sessionAdminPage} from "./session-admin-page.mjs";
 import {openUsage,provisionUsage} from "./usage-store.mjs";
 const auth=Object.freeze({teacher:true,syntheticOnly:true});
 const courses=["Fy1","Fy2","Ma3c","Ma4","Ma5"];
@@ -109,6 +110,11 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
    return send(res,200,structuredChat?tutorPage({csrf,courses,fixtureQuestion,allowSyntheticImages}):page(csrf),"text/html; charset=utf-8");
   }
+  if(sessionTest&&req.method==="GET"&&(req.url==="/student-test"||req.url==="/session-admin")){
+   res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+   return send(res,200,req.url==="/student-test"?tutorPage({csrf,courses,fixtureQuestion,sessionView:true}):sessionAdminPage(csrf),"text/html; charset=utf-8");
+  }
+  if(sessionTest&&req.method==="GET"&&req.url==="/session-admin.js")return send(res,200,readFileSync(new URL("./session-admin.js",import.meta.url),"utf8"),"text/javascript; charset=utf-8");
   if(req.method==="GET"&&req.url==="/pilot.js")return send(res,200,script,"text/javascript; charset=utf-8");
   if(structuredChat&&req.method==="GET"&&(req.url==="/tutor-graph/engine.mjs"||req.url==="/tutor-graph/expression.mjs")){
    const file=req.url.endsWith("/engine.mjs")?"engine.mjs":"expression.mjs";

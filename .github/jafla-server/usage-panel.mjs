@@ -50,7 +50,7 @@ export function createUsagePanel({store,password,runtime=null,pilotRoute=null}){
   if(req.headers.host!=="127.0.0.1:"+server.address()?.port||req.socket.remoteAddress!=="127.0.0.1")return deny(403,"Lokal åtkomst krävs");
   const token=Buffer.from(req.headers.authorization||"");
   if(token.length!==expected.length||!timingSafeEqual(token,expected)){res.setHeader("WWW-Authenticate",'Basic realm="Jafla local teacher panel", charset="UTF-8"');return deny(401,"Lärarinloggning krävs")}
-  if(pilotRoute&&(req.url==="/pilot"||req.url==="/pilot.js"||req.url==="/tutor-graph/engine.mjs"||req.url==="/tutor-graph/expression.mjs"||req.url?.startsWith("/api/"))){
+  if(pilotRoute&&(req.url==="/pilot"||req.url==="/pilot.js"||req.url==="/student-test"||req.url==="/session-admin"||req.url==="/session-admin.js"||req.url==="/tutor-graph/engine.mjs"||req.url==="/tutor-graph/expression.mjs"||req.url?.startsWith("/api/"))){
    try{await pilotRoute(req,res,{csrf,origin:"http://127.0.0.1:"+server.address().port})}catch{if(!res.headersSent)deny(503,"Lokal testfunktion otillgänglig");else res.destroy()}
    return;
   }
