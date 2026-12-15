@@ -66,6 +66,8 @@ const ax=a=>100+(a-206)*12.5,zx=z=>80+(z-74)*24;
 base.append(fo(9,53,38,25,[['mi','A']]),line(70,80,540,80),fo(9,171,38,25,[['mi','Z']]),line(70,198,560,198));
 for(const [v,label] of [[206,'mål'],[238,'före']]){base.append(line(ax(v),75,ax(v),86),fo(ax(v)-30,89,60,25,[['mn',String(v)]]),txt(ax(v),127,label,{'text-anchor':'middle'}))}
 for(const [v,label] of [[82,'mål'],[92,'före']]){base.append(line(zx(v),193,zx(v),205),fo(zx(v)-25,207,50,24,[['mn',String(v)]]),txt(zx(v),244,label,{'text-anchor':'middle'}))}
+base.setAttribute('data-focus-reveal','');
+const baseTemplate=base.cloneNode(true);
 plotHost.append(base);
 const layers=[];
 function layer(id){const e=sv('svg',{viewBox:'0 0 600 250','aria-hidden':'true','data-chain-layer':id,'data-focus-reveal':'',hidden:''});plotHost.append(e);layers.push(e);return e}
@@ -84,6 +86,6 @@ b.append(fo(282,170,174,24,[['mn','82'],['mo','−'],['mn','76'],['mo','='],['mn
 chain.append(plotHost,node('p',{class:'small-context'},'Talaxlarna visar räkneordningen och ändringarnas storlek. De visar inte den verkliga tidsordningen i sönderfallskedjan.'));
 const layout=chainSlide.querySelector('.layout');layout.classList.remove('single');layout.classList.add('nuclear-chain-layout');const side=node('div',{class:'side'});side.append(chain);layout.append(side);
 const steps=[...chainSlide.querySelectorAll('.step[data-step]')];
-function syncChain(){const n=steps.filter(s=>s.classList.contains('open')).length;layers.forEach((g,i)=>g.toggleAttribute('hidden',n<=i));chain.dataset.nuclearStep=String(n);refresh()}
+function syncChain(){const n=steps.filter(s=>s.classList.contains('open')).length;const prior=Number(chain.dataset.nuclearStep||0);if(n!==prior){/* Refresh the reference axis as part of the newly revealed mathematical model, not as an unrelated dimmed object. */plotHost.querySelector('[data-chain-base]').replaceWith(baseTemplate.cloneNode(true));}layers.forEach((g,i)=>g.toggleAttribute('hidden',n<=i));chain.dataset.nuclearStep=String(n);refresh()}
 new MutationObserver(syncChain).observe(chainSlide,{attributes:true,subtree:true,attributeFilter:['class']});chainSlide.addEventListener('lesson:reset',syncChain);syncChain();
 })();
