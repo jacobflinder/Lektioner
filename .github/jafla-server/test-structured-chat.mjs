@@ -18,6 +18,11 @@ try{
  const make=(c=config)=>createSimulatedPipeline({gate:createPilotGate(c),pedagogy:"Syntetiskt test, ingen kursattest.",provider,structuredChat:true});
  const run=make();let r=await run(body,auth);
  check(r.ok&&r.steps.length===2&&r.suggestions.length===1,"structured response through HTTP");
+ const system=calls.at(-1).messages[0].content;
+ check(system.includes("exakt outcome, answer, citations, steps, suggestions och figure")&&!system.includes("exakt outcome, answer, citations."),"only the active response contract reaches the model");
+ check(system.includes('"kind":"derivative"')&&system.includes("storhetsnamn")&&system.includes("version:1"),"real-model format regressions have explicit instructions");
+ const format=calls.at(-1).response_format.json_schema;
+ check(format.strict&&format.schema.required.includes("figure")&&format.schema.additionalProperties===false,"strict shape requires nullable figure and forbids root equations");
  check(r.visualization.states.length===1&&r.visualization.states[0].svg.includes('data-curve="f"')&&r.visualization.states[0].math[0].includes("<msup>"),"actual deterministic renderer output");
  check(r.mathCheck.status==="not-requested"&&!Object.hasOwn(r.visualization.states[0],"result"),"no false verification");
  const token=memory.issue(body,null,r);check(!!token,"server token");
@@ -33,7 +38,7 @@ try{
  check(!JSON.stringify(sent).includes(token)&&calls.at(-1).tool_choice==="none","no tokens or executable tools");
  const before=calls.length;check((await make({...config,verifiedIds:[]})(body,auth)).reason==="no-approved-sources"&&calls.length===before,"approval gate unchanged");
  check((await run({...body,visibleStep:previous.visibleStep},auth)).reason==="invalid-request"&&calls.length===before,"client step content rejected");
- for(const bad of [{...valid,steps:[{title:"x",text:"<script>alert(1)</script>"}]},{...valid,figure:{...valid.figure,html:"<script>"}},{...valid,figure:{...valid.figure,curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"x"}}}]}},{...valid,citations:["unapproved"]},{...valid,suggestions:["https://bad.example"]},{...valid,outcome:"insufficient",answer:"",citations:[]}]){output=bad;check(!(await run(body,auth)).ok,"invalid structured output withheld");}
+ for(const bad of [{...valid,steps:[{title:"Kraft",text:"Sätt in värden.",equations:[{left:"a_c",right:"16/2"}]}]},{...valid,figure:{kind:"complex-plane",operation:"rotate-i",rect:[6,8]}},{...valid,steps:[{title:"x",text:"<script>alert(1)</script>"}]},{...valid,figure:{...valid.figure,html:"<script>"}},{...valid,figure:{...valid.figure,curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"x"}}}]}},{...valid,citations:["unapproved"]},{...valid,suggestions:["https://bad.example"]},{...valid,outcome:"insufficient",answer:"",citations:[]}]){output=bad;check(!(await run(body,auth)).ok,"invalid structured output withheld");}
  output={...valid,figure:{...valid.figure,parameter:{min:"-2",max:"2",step:"0.1",index:20},curves:[{expression:{op:"mul",left:{op:"p"},right:{op:"x"}}}]}};
  r=await run(body,auth);check(r.ok&&r.visualization.interpretation.parameter.index===20,"parameter specification travels with server validated figure");
  output={...output,figure:{...output.figure,parameter:{...output.figure.parameter,index:12},curves:[{expression:{op:"div",left:{op:"number",value:"1"},right:{op:"p"}}}]}};

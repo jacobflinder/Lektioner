@@ -3,6 +3,24 @@
 import http from "node:http";
 import {createHash} from "node:crypto";
 const positive=(v,max)=>Number.isSafeInteger(v)&&v>0&&v<=max;
+const textValue={type:"string"};
+const dataObject={type:"object"};
+const arrayOf=(items,maxItems,minItems=0)=>({type:"array",items,minItems,maxItems});
+const strictObject=(properties,required=Object.keys(properties))=>({type:"object",properties,required,additionalProperties:false});
+const strictFormat=(name,schema)=>({type:"json_schema",json_schema:{name,strict:true,schema}});
+// oMLX constrains the response envelope. The server still validates concrete
+// equations, tool requests, figure specs, citations and educational policy.
+const tutorSchema=strictObject({
+ outcome:{type:"string",enum:["answer","insufficient","assessment","out-of-scope"]},
+ answer:textValue,
+ citations:arrayOf(textValue,4),
+ steps:arrayOf(strictObject({title:textValue,text:textValue,equations:arrayOf(dataObject,3)},["title","text"]),6),
+ suggestions:arrayOf(textValue,3),
+ figure:{type:["object","null"]},
+});
+const tutorFormat=strictFormat("jafla_tutor_response",tutorSchema);
+const toolTurnFormat=strictFormat("jafla_tutor_tool_turn",{anyOf:[strictObject({requests:arrayOf(dataObject,3,1)}),tutorSchema]});
+const boundFormat=strictFormat("jafla_bound_value",strictObject({expected:{type:["string","null"]}}));
 export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null}={}){
  if(!["auto","off","on"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
  if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
@@ -82,7 +100,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const system=input.instructions+"\n"+contract;
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
   if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3","jafla-structured-chat-v4","jafla-tool-turn-v1"].includes(input.outputContract))throw Error("Invalid text output contract");
-  const schema=bound?{type:"json_schema",json_schema:{name:"jafla_bound_value",strict:true,schema:{type:"object",properties:{expected:{type:["string","null"]}},required:["expected"],additionalProperties:false}}}:undefined;
+  const schema=bound?boundFormat:toolTurn?toolTurnFormat:structured?tutorFormat:undefined;
   const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits},undefined,schema);
   if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
   if(bound){

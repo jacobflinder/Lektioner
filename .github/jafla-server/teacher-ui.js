@@ -81,6 +81,73 @@ function importTrustedMarkup(markup,namespace,tag){
  if(root.localName!==tag||root.namespaceURI!==namespace||doc.querySelector("parsererror"))throw Error("Invalid renderer output");
  return document.importNode(root,true);
 }
+// Render a bounded subset of explicit model math as DOM nodes. Unrecognized
+// notation stays visible as text. Display never confers a calculation check.
+function renderTutorFormula(expression){
+ if(expression.length>240)return null;
+ const source=expression.replace(/\\(?:left|right)(?=[()[\]|])/g, "");
+ const tokens=source.match(/\\[A-Za-z]+|\\[,;! ]|\d+(?:[.,]\d+)?|\s+|./gs)??[];
+ const parts=tokens.filter(token=>!/^\s+$/.test(token)&&!/^\\[,;! ]$/.test(token));
+ const signs={cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′"};
+ const letters={pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω"};
+ const node=(name,...children)=>{
+  const element=document.createElementNS("http://www.w3.org/1998/Math/MathML",name);
+  element.append(...children);
+  return element;
+ };
+ let position=0;
+ function sequence(end,depth){
+  if(depth>12)throw new SyntaxError();
+  const output=[];
+  while(position<parts.length&&parts[position]!==end){
+   const marker=parts[position];
+   if(marker==="^"||marker==="_"){
+    const base=output.pop();
+    if(!base)throw new SyntaxError();
+    position++;
+    output.push(node(marker==="^"?"msup":"msub",base,atom(depth+1)));
+   }else output.push(atom(depth+1));
+  }
+  if(end&&parts[position++]!==end)throw new SyntaxError();
+  if(!output.length)throw new SyntaxError();
+  return node("mrow",...output);
+ }
+ function atom(depth){
+  if(depth>12||position===parts.length)throw new SyntaxError();
+  const token=parts[position++];
+  if(token==="{")return sequence("}",depth);
+  if(token==="("||token==="["){
+   const end=token==="("?")":"]";
+   return node("mrow",node("mo",token),sequence(end,depth),node("mo",end));
+  }
+  if(token==="\\sqrt"||token==="\\frac"){
+   if(parts[position++]!=="{")throw new SyntaxError();
+   const first=sequence("}",depth);
+   if(token==="\\sqrt")return node("msqrt",first);
+   if(parts[position++]!=="{")throw new SyntaxError();
+   return node("mfrac",first,sequence("}",depth));
+  }
+  if(Object.hasOwn(signs,token.slice(1))&&token.startsWith("\\"))return node("mo",signs[token.slice(1)]);
+  if(Object.hasOwn(letters,token.slice(1))&&token.startsWith("\\"))return node("mi",letters[token.slice(1)]);
+  if(/^\d/.test(token))return node("mn",token);
+  if(/^\p{L}$/u.test(token))return node("mi",token);
+  if(/^[+\-−·×÷*/=≈<>≤≥±|,!′:ᵢ]$/.test(token))return node("mo",token==="-"?"−":token);
+  throw new SyntaxError();
+ }
+ try{return node("math",sequence(null,0));}catch(e){if(e instanceof SyntaxError)return null;throw e;}
+}
+function showTutorText(element,text){
+ const formulas=/\$\$([^$]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+ let offset=0;
+ for(const match of text.matchAll(formulas)){
+  const math=renderTutorFormula(match[1]??match[2]??match[3]??match[4]);
+  if(!math)continue;
+  if(match[1]!==undefined||match[4]!==undefined)math.setAttribute("display","block");
+  element.append(text.slice(offset,match.index),math);
+  offset=match.index+match[0].length;
+ }
+ if(offset<text.length)element.append(text.slice(offset));
+}
 function showFigureStep(){
  const state=figureStates[figureStep],before=figureStep===0?0:figureStates[figureStep-1].math.length;
  const svg=importTrustedMarkup(state.svg,"http://www.w3.org/2000/svg","svg");
@@ -207,13 +274,15 @@ function appendLegacyChat(question,r,stepIndex=null){
 }
 function appendChat(question,r,stepIndex=null,resource=null){
  if(!tutorView)return appendLegacyChat(question,r,stepIndex);
- avatarPose=r.ok&&r.outcome==="answer"?2:0;syncAvatar();
+ const hasSolution=Boolean(r.steps?.length||r.visualization);
+ avatarPose=r.ok&&r.outcome==="answer"?(hasSolution?2:3):0;
+ syncAvatar();
  const history=$("chat-history"),tools=$("chat-tools");
  $("welcome").hidden=true;
  const target=resource&&/^[a-f0-9]{32}$/.test(resource.ref)?document.querySelector('[data-resource-ref="'+resource.ref+'"]'):stepIndex===null?null:tools.querySelector('[data-solution-step="'+stepIndex+'"]');
  if(target){
   const p=document.createElement("p");p.className="step-explanation";
-  p.textContent=r.ok&&r.outcome==="answer"?r.answer:reasons[r.reason]??"Förklaringen kunde inte hämtas.";
+  showTutorText(p,r.ok&&r.outcome==="answer"?r.answer:reasons[r.reason]??"Förklaringen kunde inte hämtas.");
   target.append(p);return;
  }
  // Archive the previous rendered solution in its own turn, preserving every
@@ -229,7 +298,7 @@ function appendChat(question,r,stepIndex=null,resource=null){
  const user=document.createElement("div");user.className="user-message";
  const uq=document.createElement("h3"),up=document.createElement("p");uq.textContent="Du";up.textContent=question;user.append(uq,up);
  const assistant=document.createElement("div");assistant.className="assistant-message";
- const ah=document.createElement("h3"),ap=document.createElement("p");ah.textContent="Jafla";ap.textContent=r.ok&&typeof r.answer==="string"?r.answer:reasons[r.reason]??"Jafla avstod från att svara.";assistant.append(ah,ap);turn.append(user,assistant);history.append(turn);
+ const ah=document.createElement("h3"),ap=document.createElement("p");ah.textContent="Jafla";showTutorText(ap,r.ok&&typeof r.answer==="string"?r.answer:reasons[r.reason]??"Jafla avstod från att svara.");assistant.append(ah,ap);turn.append(user,assistant);history.append(turn);
  // Same short, RAM-only display limit as the existing synthetic dialogue.
  while(history.children.length>8)history.firstElementChild.remove();
  if(!r.ok||r.outcome!=="answer")return;
@@ -248,7 +317,7 @@ function appendChat(question,r,stepIndex=null,resource=null){
   function reveal(){
    if(i>=steps.length)return;
    const index=i++,s=steps[index],block=document.createElement("article"),title=document.createElement("h4"),p=document.createElement("p");
-   block.dataset.solutionStep=String(index);title.textContent=(index+1)+". "+s.title;p.textContent=s.text;block.append(title,p);
+   block.dataset.solutionStep=String(index);title.textContent=(index+1)+". "+s.title;showTutorText(p,s.text);block.append(title,p);
    for(const m of r.equationChecks?.steps?.[index]??[]){const math=document.createElement("div");math.className="math-scroll";math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));block.append(math);}
    const ref=r.stepRefs?.[index];
    if(typeof ref==="string"&&/^[a-f0-9]{32}$/.test(ref)){

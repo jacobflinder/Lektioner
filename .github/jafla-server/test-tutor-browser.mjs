@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import http from "node:http";
 import {mkdtempSync,rmSync,mkdirSync} from "node:fs";
@@ -26,7 +27,9 @@ try{
  await page.goto(origin+"/pilot");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Lärargodkända kurskort"));
  check(await page.getByRole("heading",{name:"Vad vill du förstå?"}).isVisible(),"real tutor page");
  await page.waitForFunction(()=>document.querySelector(".mark img:not([hidden])")?.naturalWidth>0&&document.body.dataset.avatarState==="ready");
- check(await page.locator(".mark img").count()===3,"three unmodified original portrait poses");
+ const portraits=await page.locator(".mark img").evaluateAll(images=>images.map(img=>img.getAttribute("src")));
+ const originalPortraits=(await readFile(new URL("../../jafla/rosttest/chat.html",import.meta.url),"utf8")).match(/const frames=\[(.*?)\];/s)[1].match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/g);
+ check(portraits.length===4&&portraits.every((src,i)=>src===originalPortraits[i]),"four original portrait poses, exact source bytes");
  check(await page.locator("#avatar-status").textContent()==="Redo","actual queue availability");
  const assets=await page.evaluate(async()=>Promise.all(["/tutor-graph/engine.mjs","/tutor-graph/expression.mjs","/tutor-graph/other.mjs"].map(async path=>{const r=await fetch(path);return [r.status,r.headers.get("content-type")]})));
  check(assets[0][0]===200&&assets[1][0]===200&&assets[0][1].includes("javascript")&&assets[2][0]===404,"exact graph module allowlist");
@@ -51,12 +54,14 @@ try{
  const sent=[];let calls=0;
  await page.route(origin+"/api/answer",async route=>{
   sent.push(route.request().postDataJSON());calls++;
-  const result=calls===1?{ok:true,outcome:"answer",answer:"Vi undersöker funktionen.",steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48),stepRefs:["1".repeat(32),"2".repeat(32)],figureRef:"3".repeat(32)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
+  const result=calls===1?{ok:true,outcome:"answer",answer:String.raw`Vi undersöker $x^2$. För $x=3$ får vi $\sqrt{9}=3$. Symbolen $\okänd{9}$ behålls som text.`,steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48),stepRefs:["1".repeat(32),"2".repeat(32)],figureRef:"3".repeat(32)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
   await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(result)});
  });
  await page.route(origin+"/api/dialogue/reset",r=>r.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'}));
  await page.locator("#question").fill("Visa grafen för x²");await page.locator("#ask").click();
  await page.locator("#chat-tools .solution-panel article").first().waitFor();
+ check(await page.locator(".assistant-message math msup").count()===1&&await page.locator(".assistant-message math msqrt").count()===1,"unverified formulas render as native MathML in the answer");
+ check((await page.locator(".assistant-message p").textContent()).includes(String.raw`$\okänd{9}$`),"unsupported model notation stays visible as text");
  check(await page.locator("#chat-tools .solution-panel math").count()===1&&await page.locator("#chat-tools svg").count()===1,"real MathML and SVG");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  const first=await page.locator("#chat-tools .solution-panel article").first().elementHandle();
@@ -75,6 +80,7 @@ try{
  check(width<=720?layout.b.top>=layout.a.bottom:layout.b.left>=layout.a.right,"responsive side by side or stacked");
  await page.getByRole("button",{name:"Förklara detta steg bättre",exact:true}).first().click();
  await page.locator(".step-explanation").waitFor();
+ await page.locator('.mark img[data-avatar-pose="3"]').waitFor({state:"visible"});
  check(sent[1].resource.ref==="1".repeat(32)&&sent[1].dialogueToken==="a".repeat(48)&&!Object.hasOwn(sent[1],"slide")&&!Object.hasOwn(sent[1],"lesson"),"specific step clicked, server token without lesson or slide");
  check(await first.evaluate(e=>e.isConnected)&&await page.locator("#chat-tools .solution-panel math").count()===2,"inline explanation keeps solution");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);

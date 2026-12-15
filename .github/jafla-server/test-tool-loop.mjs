@@ -38,6 +38,9 @@ try{
  check(r.ok&&r.chargedUnits===250&&calls.length===1,"no tools needed: single inference");
  replies=[requested,final];let before=calls.length;r=await run(body,auth);
  check(r.ok&&r.chargedUnits===500&&calls.length===before+2,"two inferences charged together");
+ const firstShape=calls[before].response_format.json_schema.schema;
+ const replyShape=calls[before+1].response_format.json_schema.schema;
+ check(firstShape.anyOf.length===2&&firstShape.anyOf[0].required.join(",")==="requests"&&replyShape.required.includes("steps")&&!replyShape.properties.requests,"tool selection and final answer have different schemas");
  const data=seen.at(-1);
  check(data.toolResults[0].result.exact==="2*x"&&data.toolResults[1].result.kind==="expression-graph","actual engine results returned to model");
  check(!JSON.stringify(data.toolResults).includes("<svg")&&data.evidence[0].id===card.id&&data.question===body.question,"same context and no raw markup");
