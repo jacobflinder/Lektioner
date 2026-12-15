@@ -83,8 +83,8 @@
       panel.querySelector('#incline-components').setAttribute('d',
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
       const rampArc=`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`;
-      panel.querySelector('#ramp-angle').setAttribute('d',rampArc+(smallAngle&&degrees>0?' M118 206L128 216':''));
-      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),smallAngle?132:70+94*Math.cos(angle/2),smallAngle?229:213-94*Math.sin(angle/2));
+      panel.querySelector('#ramp-angle').setAttribute('d',rampArc+(degrees<25&&degrees>0?' M118 206L128 216':''));
+      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),degrees<25?132:70+62*Math.cos(angle/2),degrees<25?229:210-62*Math.sin(angle/2));
       panel.querySelector('#ramp-angle-label').toggleAttribute('hidden',degrees===0);
       arrows.along.toggleAttribute('hidden',!shown || degrees===0);
       arrows.across.toggleAttribute('hidden',!shown || degrees===0);
