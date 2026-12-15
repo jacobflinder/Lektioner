@@ -2,7 +2,8 @@
 const {chromium}=require("playwright");
 const fs=require("node:fs"),path=require("node:path"),http=require("node:http"),crypto=require("node:crypto"),assert=require("node:assert/strict");
 const root=process.cwd(),catalog=JSON.parse(fs.readFileSync("jafla/kunskap/catalog.json","utf8")),course=process.env.COURSE;
-const lessonPattern=/^(fy1|fy2|mato1c|ma4|ma5)\/kapitel-\d+\/(?:[a-z0-9][a-z0-9-]*\/)+index\.html$/;
+const {registry}=require("./course-registry.cjs"),lessonPattern=registry.lessonPattern;
+assert.ok(registry.courses.some(c=>c.id===course),"Unknown course");
 const forbiddenPath=/prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift/i;
 const lessonPaths=catalog.lessons.filter(r=>r.course===course);
 assert.ok(lessonPaths.length,"Unknown course");
@@ -11,7 +12,7 @@ const mime={".html":"text/html; charset=utf-8",".js":"application/javascript; ch
 const server=http.createServer((req,res)=>{
  try{
  const u=new URL(req.url,"http://localhost"),p=path.resolve(root,"."+decodeURIComponent(u.pathname));
- if(!p.startsWith(root+path.sep)||!/^\/(?:fy1|fy2|mato1c|ma4|ma5|gemensamt)\//.test(u.pathname)||!mime[path.extname(p)]||forbiddenPath.test(u.pathname)){res.writeHead(403);return res.end();}
+ if(!p.startsWith(root+path.sep)||!registry.publicRoot(u.pathname.slice(1))||!mime[path.extname(p)]||forbiddenPath.test(u.pathname)){res.writeHead(403);return res.end();}
  if(!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}
  res.setHeader("Content-Type",mime[path.extname(p)]);res.end(fs.readFileSync(p));
  }catch{res.writeHead(400);res.end()}
@@ -29,7 +30,7 @@ const review=async()=>{
    const url=route.request().url();
    if(!url.startsWith(origin+"/"))return route.abort();
    const p=new URL(url).pathname.slice(1);
-   if(forbiddenPath.test(p)||!/^((fy1|fy2|mato1c|ma4|ma5|gemensamt)\/)/.test(p))return route.abort();
+   if(forbiddenPath.test(p)||!registry.publicRoot(p))return route.abort();
    if(!["document","script","stylesheet","image","font","other","fetch","xhr"].includes(route.request().resourceType()))return route.abort();
    return route.continue();
   });

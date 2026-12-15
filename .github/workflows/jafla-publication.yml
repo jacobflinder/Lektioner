@@ -2,6 +2,9 @@ name: Jafla publication sync
 on:
   pull_request:
     paths:
+      - '**/kapitel-*/**'
+      - '**/planering/**'
+      - '**/assets/**'
       - 'fy1/**'
       - 'fy2/**'
       - 'mato1c/**'
@@ -16,6 +19,9 @@ on:
   push:
     branches: [main]
     paths:
+      - '**/kapitel-*/**'
+      - '**/planering/**'
+      - '**/assets/**'
       - 'fy1/**'
       - 'fy2/**'
       - 'mato1c/**'
@@ -48,6 +54,7 @@ jobs:
         run: |
           node jafla/kunskap/test-search.mjs
           node jafla/kunskap/test-publication.mjs
+          node jafla/kunskap/test-course-registry.mjs
       - name: Check publication delta and approval versions
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}

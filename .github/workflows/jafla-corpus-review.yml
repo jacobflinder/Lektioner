@@ -3,17 +3,31 @@ on:
   pull_request:
     paths:
       - 'jafla/kunskap/prepare-corpus.cjs'
+      - 'jafla/kunskap/courses.json'
+      - 'jafla/kunskap/course-registry.cjs'
       - '.github/workflows/jafla-corpus-review.yml'
       - 'jafla/kunskap/catalog.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  courses:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.registry.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: registry
+        run: node -e 'const {registry}=require("./jafla/kunskap/course-registry.cjs"); const catalog=require("./jafla/kunskap/catalog.json"); const ids=registry.courses.filter(c=>catalog.lessons.some(l=>l.course===c.id)).map(c=>c.id); require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"matrix="+JSON.stringify(ids)+"\n")'
   extract:
+    needs: courses
     strategy:
       fail-fast: false
       matrix:
-        course: [Fy1, Fy2, Ma3c, Ma4, Ma5]
+        course: ${{ fromJSON(needs.courses.outputs.matrix) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
