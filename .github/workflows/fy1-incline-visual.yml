@@ -1,0 +1,47 @@
+name: Fy1 inclined plane visual QA
+on:
+  pull_request:
+    paths:
+      - 'fy1/kapitel-4/lutande-plan/**'
+      - '.github/qa/fy1-incline-visual.cjs'
+      - '.github/workflows/fy1-incline-visual.yml'
+      - 'fy1/kapitel-4/qa/lesson-lutande-plan.cjs'
+      - 'fy1/kapitel-4/qa/lesson-visa-fysik.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Serve lessons
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/fy1-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8123/fy1/kapitel-4/lutande-plan/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Inspect source fingerprint
+        run: node jafla/kunskap/check-publication.mjs --inspect fy1/kapitel-4/lutande-plan/index.html
+      - name: Targeted visual checks
+        env:
+          INCLINE_BROWSER: ${{ matrix.browser }}
+        run: node .github/qa/fy1-incline-visual.cjs
+      - name: Existing lesson regression
+        if: matrix.browser == 'chromium'
+        run: node fy1/kapitel-4/qa/lesson-lutande-plan.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fy1-incline-visual-${{ matrix.browser }}
+          path: fy1-qa-screenshots/lutande-plan*/
+          retention-days: 14
