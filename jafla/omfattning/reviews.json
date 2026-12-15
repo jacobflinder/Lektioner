@@ -109,6 +109,132 @@
           "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
         }
       ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "figure-create",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–4, 6–7 faktiskt visuellt lästa. Befintliga kort: fy1-electric-charge, fy1-electric-electroscope, fy1-electric-coulomb-law, fy1-electric-coulomb-proton.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-FIG-01",
+          "description": "Visa laddningsbokföring, elektroskopets schematiska läge samt två lika stora motriktade kraftpilar för attraktion/repulsion; konsekvent avstånds- och pilskala för jämförelser.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–4 faktiskt visuellt lästa. Befintliga kort: fy1-electric-electroscope, fy1-electric-coulomb-law.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-FIG-02",
+          "description": "Ändra en laddning eller avstånd i taget, tolka tecknet som växelverkan, inte x-komponent; elektroskoputslag anger inte ensamt laddningstecken.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 4–7 faktiskt visuellt lästa. Befintliga kort: fy1-electric-coulomb-law, fy1-electric-electron-number, fy1-electric-coulomb-proton.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-CALC-01",
+          "description": "Q−Ne=0 före elektronantal, F=kQ₁Q₂/r² med signerat F, SI-omvandling och tiopotenser, tolka attraktions-/repulsionstecken och belopp.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–3, 5, 8–9 faktiskt visuellt lästa. Befintliga kort: fy1-electric-charge, fy1-electric-electroscope, fy1-electric-coulomb-book.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-DIALOG-01",
+          "description": "Förutsäg före facit, skilj nettoladdning från elektronantal, hjälp med tecken och omvandlingar; lämna inte ut Socrative-/bedömningsfacit.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "figure-create",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–7, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-meter, fy1-electric-battery-series-parallel, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-FIG-01",
+          "description": "Rita samma idealiska batteri med serieresistorer, parallellgrenar, blandad krets, A/V i rätt topologi samt lika celler i serie och parallellt.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–7, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-meter.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-FIG-02",
+          "description": "Följ strömvägar, markera gemensamma noder och tolka lika ström/spänning, jämför före/efter omkoppling och mätarplacering i modell; undvik verklig kortslutning.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 3–5, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-parallel-derive, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-CALC-01",
+          "description": "Ren serie: Rers före I och spänningsfall. Ren parallell: U lika, grenströmmar, totalström, Rers=U/I, härledning med U≠0. Blandad: förenkla inre parallellgrupp, total I, återstående U, grenströmmar, kontroll.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–2, 6–10 faktiskt visuellt lästa. Befintliga kort: fy1-electric-meter, fy1-electric-battery-series-parallel, fy1-electric-series-book.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-DIALOG-01",
+          "description": "Förutsäg och rita före beräkning, följ strömvägar och kontrollera summor/enheter; skilj resistorkoppling och cellkoppling, inget Socrative-/exitfacit.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "interaction-presentation",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 2–6, 9, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel-derive, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-VIEW-01",
+          "description": "Gemensamt kretsträd för ritning, räkneled och kontroller. Visa inte lösning före eget försök; bevara tidigare led, hela topologin och enheterna.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
     }
   ]
 }

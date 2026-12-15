@@ -135,3 +135,32 @@ expCheck(gridEnds[0].svg.match(/<polyline data-curve="f"[^>]+>/)?.[0]===gridEnds
 const pole={...genericRequest,curves:[{expression:{op:"div",left:constant,right:param}}]};
 expCheck((()=>{try{figure(pole);return false}catch(e){return e instanceof TypeError}})(),"reject entire parameter interval containing a pole, even at valid initial value");
 console.log("PASS parameter range and fixed axes regression");
+
+const resistor=ohms=>({type:"resistor",ohms}),series=(...children)=>({type:"series",children}),parallel=(...children)=>({type:"parallel",children});
+const circuitSpec=(network,voltage="12")=>({version:1,kind:"resistor-network",voltage,network});
+let circuitTests=0;const cc=(v,m)=>{if(!v)throw Error(m);circuitTests++};
+const ser=circuitSpec(series(resistor(100),resistor(200)));
+const par=circuitSpec(parallel(resistor(100),resistor(200)));
+const mixed=circuitSpec(series(resistor(60),parallel(resistor(120),resistor(240))),"14");
+for(const [spec,resistance,current] of [[ser,"300","1/25"],[par,"200/3","9/50"],[mixed,"140","1/10"]]){
+ const [a,b,c]=[0,1,2].map(i=>figure(spec,i));
+ cc(a.result===null&&b.result===null&&a.math.length===0,"no hidden answer in initial view");
+ cc(c.result.exact.resistance===resistance&&c.result.exact.current===current,"exact equivalent resistance and source current");
+ cc(b.math.length>0&&b.math.every((m,i)=>m===c.math[i]),"cumulative exact rows");
+ cc(!/NaN|Infinity|undefined/.test(c.svg+c.math.join(""))&&c.svg.includes("transform="),"finite circuit geometry");
+ function verify(n){
+  cc(close(n.voltage,n.current*n.resistance),"Ohm's law");
+  if(n.children){
+   if(n.type==="series")cc(close(n.voltage,n.children.reduce((s,c)=>s+c.voltage,0))&&n.children.every(c=>close(c.current,n.current)),"series KVL");
+   else cc(close(n.current,n.children.reduce((s,c)=>s+c.current,0))&&n.children.every(c=>close(c.voltage,n.voltage)),"parallel KCL");
+   n.children.forEach(verify);
+  }
+ }verify(c.result);
+}
+const mix=figure(mixed,2).result;cc(mix.children[1].exact.voltage==="8"&&mix.children[1].children.map(c=>c.exact.current).join(",")==="1/15,1/30","source support topology with exact branch currents");
+const variants=[parallel(series(resistor(7),resistor(11)),resistor(13)),series(parallel(resistor(9),resistor(6)),parallel(resistor(10),resistor(15))),parallel(resistor(7),resistor(19),resistor(31),resistor(43))];
+for(const network of variants){const r=figure(circuitSpec(network,"3.125"),2).result;cc(close(r.voltage,3.125)&&r.resistance>0&&r.current>0,"new composed network");}
+for(const spec of [circuitSpec(resistor(5)),circuitSpec(series(resistor(0),resistor(5))),circuitSpec(parallel(resistor(-3),resistor(4))),circuitSpec(series(resistor(5),resistor(6)),"0"),circuitSpec(series(resistor(5),resistor(6)),"12e2"),circuitSpec(series(...Array(5).fill(resistor(5)))),circuitSpec(series(resistor(3),{type:"wire"})),{...mixed,svg:"<script>"}]){
+ let rejected=false;try{figure(spec,2)}catch(e){rejected=e instanceof TypeError}cc(rejected,"reject invalid circuit");
+}
+console.log("PASS "+circuitTests+" compositional resistor-network assertions");

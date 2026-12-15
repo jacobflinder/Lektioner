@@ -47,6 +47,13 @@ try{
  replies=[{requests:[{kind:"terminal",command:"ls"}]}];before=calls.length;r=await run(body,auth);check(!r.ok&&r.reason==="invalid-tool-request"&&calls.length===before+1,"unknown tool rejected");
  replies=[{requests:[{kind:"evaluate",expression:"x+1"}]}];before=calls.length;r=await run(body,auth);check(!r.ok&&r.reason==="tool-computation-unavailable"&&calls.length===before+1,"unsupported domain fails closed");
  replies=[requested,final];before=calls.length;r=await make({...config,reserveUnits:700})(body,auth);check(!r.ok&&r.reason==="tool-followup-context-insufficient"&&calls.length===before+1,"second preflight respects remaining reservation");
+ const circuitSpec={version:1,kind:"resistor-network",voltage:"9",network:{type:"series",children:[{type:"resistor",ohms:15},{type:"parallel",children:[{type:"resistor",ohms:30},{type:"resistor",ohms:60}]}]}};
+ const physicsCard={...card,id:"synthetic-circuit",course:"Fy1",url:"fy1/kapitel-8/synthetic-circuit/#bild-1",body:"Syntetisk krets: förenkla parallellgrenen före serie."};
+ const physicsBody={course:"Fy1",lesson:"fy1/kapitel-8/synthetic-circuit/",slide,question:"Syntetisk blandad krets, 9 V och resistorer 15, 30, 60 ohm."};
+ const physicsRun=make({...config,knowledge:[physicsCard],verifiedIds:[physicsCard.id],selectIds:()=>[physicsCard.id]});
+ replies=[{requests:[{kind:"figure",spec:circuitSpec}]},{...final,citations:[physicsCard.id],answer:"Förenkla en del i taget.",steps:[],suggestions:[],figure:circuitSpec}];
+ r=await physicsRun(physicsBody,auth);
+ check(r.ok&&r.visualization.states.length===3&&seen.at(-1).toolResults[0].result.values.exact.resistance==="35","same tool loop for a composed physics circuit");
  before=calls.length;r=await make({...config,verifiedIds:[]})(body,auth);check(!r.ok&&r.reason==="no-approved-sources"&&calls.length===before,"original approval gate unchanged");
  console.log("PASS",n,"bounded general tool-loop assertions, real SymPy, renderer and mock local HTTP");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}

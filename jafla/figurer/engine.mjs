@@ -8,7 +8,7 @@ export function figure(request, step=0) {
   const num=(v,lo,hi)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi)fail();return v;};
   if(!request||typeof request!=="object")fail();
   int(step,0,2);
-  const W=440,H=request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
+  const W=440,H=request.kind==="resistor-network"?400:request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
   const line=(x,y,X,Y,color="#34495e",width=1.5,dash=false)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="5 4"':''}/>`;
   const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="17">${t}</text>`;
   // Arrowhead geometry adapted from Newton's Jafla 1.0 svgArrow (PR #555/#556).
@@ -397,6 +397,155 @@ export function figure(request, step=0) {
       if(step>=1)summary+=" λ i grafens tidsenhet; λₛ i s⁻¹ vid beräkning av Bq.";
       if(year)summary+=" Här används "+request.yearDays.toString().replace(".",",")+" dygn per år.";
     }
+  }else if(request.kind==="resistor-network"){
+
+    // J2-04 / FY1-CIRCUIT: bounded compositional series/parallel network.
+    // The circuit tree is the source of topology, exact calculation and diagram.
+    shape(request,["version","kind","voltage","network"]);int(request.version,1,1);
+    const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a||1n};
+    const rat=(n,d=1n)=>{if(d<=0n||n<0n)fail();const g=gcd(n,d);return {n:n/g,d:d/g}};
+    const plus=(a,b)=>rat(a.n*b.d+b.n*a.d,a.d*b.d);
+    const times=(a,b)=>rat(a.n*b.n,a.d*b.d);
+    const divide=(a,b)=>rat(a.n*b.d,a.d*b.n);
+    const inv=a=>divide(rat(1n),a),sum=a=>a.reduce(plus,rat(0n));
+    const decimal=v=>{
+      if(typeof v!=="string"||!/^(?:0|[1-9]\d{0,2})(?:\.\d{1,3})?$/.test(v))fail();
+      const [a,b=""]=v.split("."),r=rat(BigInt(a+b),10n**BigInt(b.length));
+      if(r.n===0n||Number(r.n)/Number(r.d)>100)fail();
+      return r;
+    };
+    const number=r=>Number(r.n)/Number(r.d);
+    const exact=r=>r.n.toString()+(r.d===1n?"":"/"+r.d.toString());
+    const rmath=r=>r.d===1n?mn(Number(r.n)):frac(mn(Number(r.n)),mn(Number(r.d)));
+    const qm=(r,u)=>row(rmath(r),unit(u));
+    // Decimals for terminating rational values, otherwise exact fraction plus
+    // approximation. Never feed an approximation into a subsequent calculation.
+    const shown=(r,u)=>{const v=number(r),rounded=nfmt(v),normalized=rounded.replace("−","-").replace(",",".");const parts=normalized.split(".");
+      if(!/^\d+(?:\.\d+)?$/.test(normalized))return [qm(r,u),mo("≈"),quantity(v,u)];
+      const denominator=10n**BigInt((parts[1]??"").length);
+      return BigInt(parts.join(""))*r.d===r.n*denominator?[quantity(v,u)]:[qm(r,u),mo("≈"),quantity(v,u)];
+    };
+    const U=decimal(request.voltage);let leaves=0,groups=0,nodes=0;
+    function parse(node,depth=0){
+      if(!node||depth>3||++nodes>9)fail();
+      if(node.type==="resistor"){
+        shape(node,["type","ohms"]);const ohms=int(node.ohms,1,1000000);
+        if(++leaves>4)fail();
+        return {type:"resistor",id:""+leaves,R:rat(BigInt(ohms)),w:88,h:62};
+      }
+      shape(node,["type","children"]);if(!["series","parallel"].includes(node.type)||!Array.isArray(node.children)||node.children.length<2||node.children.length>4)fail();
+      const id=depth===0?"ers":String.fromCharCode(65+groups++),children=node.children.map(c=>parse(c,depth+1));
+      const R=node.type==="series"?sum(children.map(c=>c.R)):inv(sum(children.map(c=>inv(c.R))));
+      const w=node.type==="series"?children.reduce((n,c)=>n+c.w,0)+12*(children.length-1):Math.max(...children.map(c=>c.w))+38;
+      const h=node.type==="series"?Math.max(...children.map(c=>c.h)):children.reduce((n,c)=>n+c.h,0);
+      return {type:node.type,id,children,R,w,h};
+    }
+    const root=parse(request.network);if(root.type==="resistor"||leaves<2)fail();
+    const symbol=(s,n)=>n===root&&s!=="R"?mi(s):sub(s,n.id);
+    function assign(n,u){
+      n.U=u;n.I=divide(u,n.R);
+      if(n.children)n.children.forEach(c=>assign(c,n.type==="series"?times(n.I,c.R):u));
+    }
+    assign(root,U);
+    const all=[];function collect(n){all.push(n);n.children?.forEach(collect)}collect(root);
+    // Geometry is composed recursively, with parallel branches joined at the
+    // same two nodes; labels are generated exclusively from validated numbers.
+    const x0=34,x1=406,top=22,availableH=275;
+    const sc=Math.min((x1-x0)/root.w,availableH/root.h,1);
+    const cx=(x0+x1)/2,cy=top+availableH/2;
+    const draw=(n,x,y)=>{
+      if(n.type==="resistor"){
+        const l=x-n.w/2,r=x+n.w/2;
+        return line(l,y,x-17,y)+line(x+17,y,r,y)+rect(x-17,y-8,34,16,"#fff","#172b36")+label(x,y-15,"R"+n.id+" = "+nfmt(number(n.R))+" Ω");
+      }
+      if(n.type==="series"){
+        let left=x-n.w/2,s="";
+        for(let i=0;i<n.children.length;i++){
+          const c=n.children[i];if(i)s+=line(left-12,y,left,y);
+          s+=draw(c,left+c.w/2,y);left+=c.w+12;
+        }return s;
+      }
+      const l=x-n.w/2,r=x+n.w/2;let yy=y-n.h/2,s="",ys=[];
+      for(const c of n.children){const y1=yy+c.h/2;ys.push(y1);yy+=c.h;s+=line(l,y1,x-c.w/2,y1)+draw(c,x,y1)+line(x+c.w/2,y1,r,y1)+dot(l,y1)+dot(r,y1);}
+      return s+line(l,Math.min(y,ys[0]),l,Math.max(y,ys.at(-1)))+line(r,Math.min(y,ys[0]),r,Math.max(y,ys.at(-1)))+dot(l,y)+dot(r,y);
+    };
+    const L=cx-root.w*sc/2,R=cx+root.w*sc/2,by=333;
+    body+=line(L,cy,12,cy)+line(R,cy,428,cy)+line(12,cy,12,by)+line(428,cy,428,by)+line(12,by,214,by)+line(226,by,428,by)+line(214,by-17,214,by+17)+line(226,by-10,226,by+10);
+    body+=label(200,by-20,"+")+label(240,by-20,"−")+label(220,by+32,nfmt(number(U))+" V");
+    body+='<g transform="translate('+cx+' '+cy+') scale('+sc+')">'+draw(root,0,0)+'</g>';
+    title="Resistorer i serie och parallellt";
+    const pureParallel=root.type==="parallel"&&root.children.every(c=>c.type==="resistor");
+    const addSum=(lhs,parts,values,u,total)=>{
+      add(lhs,mo("="),row(...parts.flatMap((p,i)=>i?[mo("+"),p]:[p])));
+      add(lhs,mo("="),row(...values.flatMap((p,i)=>i?[mo("+"),qm(p,u)]:[qm(p,u)])));
+      add(lhs,mo("="),...shown(total,u));
+    };
+    function reduction(n){
+      if(!n.children)return;
+      n.children.forEach(reduction);
+      const Rn=symbol("R",n);
+      if(n.type==="series")addSum(Rn,n.children.map(c=>symbol("R",c)),n.children.map(c=>c.R),"Ω",n.R);
+      else{
+        const one=mn(1);
+        add(frac(one,Rn),mo("="),row(...n.children.flatMap((c,i)=>i?[mo("+"),frac(one,symbol("R",c))]:[frac(one,symbol("R",c))])));
+        add(frac(one,Rn),mo("="),row(...n.children.flatMap((c,i)=>i?[mo("+"),frac(one,qm(c.R,"Ω"))]:[frac(one,qm(c.R,"Ω"))])));
+        add(Rn,mo("="),...shown(n.R,"Ω"));
+      }
+    }
+    const ohmCurrent=n=>{
+      add(symbol("I",n),mo("="),frac(symbol("U",n),symbol("R",n)));
+      add(symbol("I",n),mo("="),frac(qm(n.U,"V"),qm(n.R,"Ω")));
+      add(symbol("I",n),mo("="),...shown(n.I,"A"));
+    };
+    const voltage=n=>{
+      add(symbol("U",n),mo("="),symbol("R",n),symbol("I",n));
+      add(symbol("U",n),mo("="),qm(n.R,"Ω"),mo("⋅"),qm(n.I,"A"));
+      add(symbol("U",n),mo("="),...shown(n.U,"V"));
+    };
+    if(step>=1){
+      if(pureParallel){
+        // Lesson 8.3 pp. 4–5: branch currents, total current, then R_ers.
+        add(mi("U"),mo("="),row(...root.children.flatMap((c,i)=>i?[mo("="),symbol("U",c)]:[symbol("U",c)])));
+        root.children.forEach(ohmCurrent);
+        addSum(mi("I"),root.children.map(c=>symbol("I",c)),root.children.map(c=>c.I),"A",root.I);
+      }else reduction(root);
+    }
+    if(step===2){
+      if(pureParallel){
+        add(symbol("R",root),mo("="),frac(mi("U"),mi("I")),mo("="),frac(qm(U,"V"),qm(root.I,"A")));
+        add(symbol("R",root),mo("="),...shown(root.R,"Ω"));
+        add(mi("I"),mo("="),row(...root.children.flatMap((c,i)=>i?[mo("+"),symbol("I",c)]:[symbol("I",c)])));
+        add(frac(mi("U"),symbol("R",root)),mo("="),row(...root.children.flatMap((c,i)=>i?[mo("+"),frac(mi("U"),symbol("R",c))]:[frac(mi("U"),symbol("R",c))])));
+        add(frac(mn(1),symbol("R",root)),mo("="),row(...root.children.flatMap((c,i)=>i?[mo("+"),frac(mn(1),symbol("R",c))]:[frac(mn(1),symbol("R",c))])));
+      }else{
+        ohmCurrent(root);
+        function distribute(n){
+          if(!n.children)return;
+          if(n.type==="series"){
+            // All elements share current. For a single parallel subgroup in
+            // series with resistors use the remaining voltage, as in p.11.
+            const ps=n.children.filter(c=>c.type==="parallel");
+            if(ps.length===1&&n.children.every(c=>c.type==="parallel"||c.type==="resistor")){
+              const p=ps[0],others=n.children.filter(c=>c!==p);
+              add(symbol("U",p),mo("="),symbol("U",n),...others.flatMap(c=>[mo("−"),row(symbol("R",c),symbol("I",n))]));
+              add(symbol("U",p),mo("="),qm(n.U,"V"),...others.flatMap(c=>[mo("−"),row(qm(c.R,"Ω"),mo("⋅"),qm(n.I,"A"))]));
+              add(symbol("U",p),mo("="),...shown(p.U,"V"));
+              others.forEach(voltage);
+            }else n.children.forEach(voltage);
+            addSum(symbol("U",n),n.children.map(c=>symbol("U",c)),n.children.map(c=>c.U),"V",n.U);
+          }else{
+            add(symbol("U",n),mo("="),row(...n.children.flatMap((c,i)=>i?[mo("="),symbol("U",c)]:[symbol("U",c)])));
+            n.children.forEach(ohmCurrent);
+            addSum(symbol("I",n),n.children.map(c=>symbol("I",c)),n.children.map(c=>c.I),"A",n.I);
+          }
+          n.children.forEach(distribute);
+        }
+        distribute(root);
+      }
+      const view=n=>({id:n.id,type:n.type,resistance:number(n.R),voltage:number(n.U),current:number(n.I),exact:{resistance:exact(n.R),voltage:exact(n.U),current:exact(n.I)},...(n.children?{children:n.children.map(view)}:{})});
+      result=view(root);
+    }
+    summary=step===0?"Idealiskt batteri och försumbart ledningsmotstånd. Identifiera först strömvägar och gemensamma anslutningspunkter.":step===1?(pureParallel?"Samma spänning över grenarna. Grenströmmarna summeras.":"Förenkla inifrån och ut. Serieresistanser summeras; för parallellgrenar summeras inverserna."):"Samma ström genom seriekopplade delar, samma spänning över parallellgrenar. Exakta rationella värden används i alla beräkningar. Idealiskt batteri; inga verkliga kopplingsråd.";
   }else if(request.kind==="right-triangle"){
     shape(request,["version","kind","legs"]);int(request.version,1,1);
     if(!Array.isArray(request.legs)||request.legs.length!==2)fail();
