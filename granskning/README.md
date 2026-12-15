@@ -2,6 +2,10 @@
 
 Startdatum: **13 november 2026**. Omfattning: **41 webblektioner i fyra kurser**. Granskningen skiljer strikt mellan att matematiken är rätt, att matematiktypsättningen är läsbar och att eleven kan följa **samtliga nödvändiga mellanled**. Alla tre krävs.
 
+## Aktuell gemensam standard (2026-12-15)
+
+**[26 obligatoriska granskningspunkter K01–K26](gemensam-checklista.md)** gäller nu samtliga fem kurser, även tidigare publicerade lektioner. Nedanstående sex kriterier och 41-poststatus är historiska belägg från det ursprungliga granskningsuppdraget, inte ett intyg om uppfyllelse av de nya kraven. Ny omgranskning dokumenteras separat med kravversion och belägg.
+
 ## Godkännandekriterier, varje lektion
 
 1. **Varje bild och dolt lösningssteg:** kontrollera elevfråga, insatta värden, lämpliga mellanled, förklaring, återkoppling och progression.
