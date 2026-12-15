@@ -41,6 +41,8 @@ jobs:
         run: node .github/jafla-server/verified-library.mjs "$(git rev-parse HEAD)"
       - name: Check read-only review packets against publication gate
         run: node jafla/kunskap/test-review-packet.mjs
+      - name: Check lesson-specific approval and post-teaching delta report
+        run: node jafla/kunskap/test-lesson-cycle.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
