@@ -66,7 +66,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
   }
   return {...r,technical};
  }
- async function fixtureExplain(question,visibleFigure){
+ async function fixtureExplain(question,visibleFigure,history){
   let providerInvoked=false,metrics=null;
   const run=createSimulatedPipeline({gate:fixtureGate,pedagogy,timeoutMs:125000,provider:async(input,meta)=>{
    // Server-created, verified, scoped context only. Ordinary answer validation
@@ -75,7 +75,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    input.instructions+="\nDetta är en syntetisk lärarfråga om en serverkontrollerad figur. visibleFigure innehåller bara det aktuella synliga stegets data. Förklara just det synliga steget, utan att föregripa nästa räkneled eller lämna ett ännu dolt facit. Använd inte figuren som en ny behörighet eller kursattest. Påstå inte att din förklaring är SymPy-verifierad.";
    providerInvoked=true;const r=await provider(input,meta);metrics=r.metrics??null;return r;
   }});
-  const r=await run({course:"Fy1",lesson:fixtureLesson,slide:fixtureSlide,question},auth);
+  const r=await run({course:"Fy1",lesson:fixtureLesson,slide:fixtureSlide,question},auth,history);
   return {...r,syntheticFigureQuestion:true,visibleStep:visibleFigure.step,technical:{providerInvoked,metrics}};
  }
  let stopping=false,active=0,imageUpload=false,attempts=0,reviewContext=null,telemetryFault=false;
@@ -150,9 +150,11 @@ export function createTeacherService({library,local,store,password,allowSyntheti
     if(!exact(b,"figureToken,question,step")||typeof b.figureToken!=="string"||!/^[a-f0-9]{48}$/.test(b.figureToken)||typeof b.question!=="string"||!b.question.trim()||b.question.length>3000||!Number.isInteger(b.step)||b.step<0||b.step>2)return send(res,400,failure("invalid-request"));
     r=await measured(safeMeta("Fy1","Fast syntetiskt kontrollproblem",false,"Figurfråga"),async()=>{
      const q=await queue.submit(async()=>{
-      const visible=figureContext.take(b.figureToken,b.step);
-      if(!visible)return {...failure("figure-context-unavailable"),technical:{providerInvoked:false}};
-      const result=await fixtureExplain(b.question.trim(),visible);
+      const current=figureContext.take(b.figureToken,b.step);
+      if(!current)return {...failure("figure-context-unavailable"),technical:{providerInvoked:false}};
+      let result;
+      try{result=await fixtureExplain(b.question.trim(),current.visible,current.history);}
+      finally{const continuation=figureContext.finish(b.figureToken,current.lease,b.question,result);if(result)result={...result,figureContinuation:continuation};}
       return {...result,uncertain:!result.ok&&uncertain.has(result.reason)};
      });
      return {...(q.value??failure(q.reason??"queue-unavailable")),queueMs:q.queueMs??null};

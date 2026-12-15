@@ -76,6 +76,12 @@ try{
  check(JSON.parse(calls.at(-1).b.messages[1].content).visibleFigure.step===2,"question sends visible step to server");
  await page.screenshot({path:join(evidence,engineName+"-"+width+"-figure-question.png"),fullPage:true});
  check(calls.length===4,"two additional loopback requests");
+ await page.waitForFunction(()=>!document.querySelector("#figure-ask").disabled);
+ await page.locator("#figure-question").fill("Varför då?");
+ await page.locator("#figure-ask").click();
+ await page.waitForFunction(()=>document.querySelector("#figure-answer").textContent.includes("Modellförklaring"));
+ check(JSON.parse(calls.at(-1).b.messages[1].content).previousTurns[0].question==="Varför gör vi så?","same-figure dialogue survives a follow-up");
+ check(await first.evaluate(e=>e.isConnected)&&calls.length===6,"follow-up preserves earlier math");
  if(imagesEnabled){
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]);
  await page.locator("#file").setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:png});
@@ -84,16 +90,16 @@ try{
  check((await page.locator("#lines textarea").count())===2&&(await page.locator("#lines textarea").nth(1).inputValue())==="a=[?]","actual image transcription and uncertainty rendered");
  await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
  await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("Bekräfta först"));
- check(calls.length===5,"no implicit correction");
+ check(calls.length===7,"no implicit correction");
  await page.locator("#confirmCheck").check();
  await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
  await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("behöver fortfarande"));
- check(calls.length===5,"cannot confirm unresolved symbol");
+ check(calls.length===7,"cannot confirm unresolved symbol");
  await page.locator("#lines textarea").nth(1).fill("a=2");
  if(service.status().approvedCards===0){
   await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
   await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("inga lärargodkända"));
-  check(calls.length===5,"image confirmation does not bypass source gate");
+  check(calls.length===7,"image confirmation does not bypass source gate");
   await page.locator("#review").waitFor({state:"hidden"});
  }else{
   await page.getByRole("button",{name:"Kassera bildgranskning"}).click();
@@ -102,7 +108,7 @@ try{
  }else{
   check(await page.locator('input[type="file"]').count()===0&&await page.getByText("Textbaserad 1.0 – foto ingår inte.").isVisible(),"1.0 no photo controls");
   const forbidden=await page.evaluate(async()=>{const csrf=document.querySelector('meta[name="csrf"]').content;const r=await fetch("/api/image/read",{method:"POST",headers:{"Content-Type":"application/json","X-Jafla-CSRF":csrf},body:"{}"});return {status:r.status,data:await r.json()}});
-  check(forbidden.status===409&&forbidden.data.reason==="synthetic-image-mode-disabled"&&calls.length===4,"photo API rejects before model");
+  check(forbidden.status===409&&forbidden.data.reason==="synthetic-image-mode-disabled"&&calls.length===6,"photo API rejects before model");
  }
  await page.locator("summary").click();
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no overflow with technical details");

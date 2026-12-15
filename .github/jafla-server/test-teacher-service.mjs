@@ -60,12 +60,16 @@ try{
  test((await post("/api/fixture/question",{figureToken:figureAccessToken,step:3,question:"Varför?"})).status===400&&calls.length===beforeFigure,"invalid step rejected");
  test((await post("/api/fixture/question",{figureToken:"a".repeat(48),step:0,question:"Varför?"})).data.reason==="figure-context-unavailable"&&calls.length===beforeFigure,"unknown figure rejected before model");
  for(let step=0;step<3;step++){
-  const result=await post("/api/fixture/question",{figureToken:figureAccessToken,step,question:"Varför?"});
+  const questionText=step===0?"Varför är krafterna motriktade?":step===1?"Varför då?":"Hur använder jag det här?";
+  const result=await post("/api/fixture/question",{figureToken:figureAccessToken,step,question:questionText});
   const data=JSON.parse(calls.at(-1).b.messages[1].content),v=data.visibleFigure;
   test(result.data.ok&&result.data.syntheticFigureQuestion&&result.data.visibleStep===step&&result.data.mathCheck.status==="not-requested","model explanation explicitly not verified");
   test(v.step===step&&v.givens.massKg==="4"&&v.givens.rightForceN==="12"&&v.givens.leftForceN==="4"&&v.lesson==="fy1/kapitel-1/synthetic-service-test/","server-owned exact givens and scope");
   test((step===0?!Object.hasOwn(v,"visibleResultantN"):v.visibleResultantN===8)&&(step<2?!Object.hasOwn(v,"visibleAccelerationMps2"):v.visibleAccelerationMps2===2),"only visible step results supplied");
-  test(!JSON.stringify(data).includes(figureAccessToken)&&!Object.hasOwn(v,"svg")&&!Object.hasOwn(v,"math"),"no figureAccessToken or markup in prompt");
+  test(!JSON.stringify(data).includes(figureAccessToken)&&!Object.hasOwn(v,"svg")&&!Object.hasOwn(v,"math"),"no figure token or markup in prompt");
+  test(step===0?!Object.hasOwn(data,"previousTurns"):data.previousTurns.length===step&&data.previousTurns[0].question==="Varför är krafterna motriktade?","same-figure prior dialogue accompanies subsequent questions");
+  test(result.data.figureContinuation===(step<2),"continuation availability follows limit");
+  if(step===1){const beforeRegression=calls.length;test((await post("/api/fixture/question",{figureToken:figureAccessToken,step:0,question:"Tillbaka"})).data.reason==="figure-context-unavailable"&&calls.length===beforeRegression,"no later dialogue leaks into earlier step");}
  }
  const used=calls.length;
  test((await post("/api/fixture/question",{figureToken:figureAccessToken,step:2,question:"En fråga till"})).data.reason==="figure-context-unavailable"&&calls.length===used,"bounded questions per fixture");

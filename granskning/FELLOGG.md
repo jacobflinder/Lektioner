@@ -228,3 +228,6 @@ Inga av ovanstående fynd är stängda.
 
 ## JAFLA-TECH-012 – Testfel i figurfrågans första integration
 - CI 49507349817, jobb 152412830537, revision a485aa66: den utökade tjänstregressionen kunde inte starta på grund av två lokala variabler med namnet token i samma block (SyntaxError). Övriga befintliga offlinekontroller före detta steg passerade; Chromium 390-lärarwebbtestet passerade. Åtgärd: särskilt namn för figurtoken och synkroniserad knappaktivering vid återstående statusuppdatering. Omtest krävs på senaste revision. Ingen elevpublicering.
+
+## JAFLA-TECH-013 – Felaktigt ankare i elevförhandsvisningens byggare
+- CI 49507610026, fyra browserjobb underkända på samma Source insertion point changed för followup-elementet. Faktiskt versionslåst original använder class före id. Åtgärdat mot originalets exakta HTML, inte genom att slopa källversionsgrinden. Status: omtest krävs. Ingen ny elevpublicering.

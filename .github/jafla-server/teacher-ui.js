@@ -82,7 +82,8 @@ $("figure-ask").onclick=async()=>{
  try{
   const r=await api("/api/fixture/question",{figureToken,step:figureStep,question});
   $("figure-answer").textContent=r.ok&&typeof r.answer==="string"?r.answer+"\n\nModellförklaring – inte en oberoende verifierad beräkning.":r.reason==="figure-context-unavailable"?"Figurkontexten är avslutad. Kör ett nytt syntetiskt kontrollproblem.":reasons[r.reason]??"Figurfrågan blockerades.";
-  if(r.reason==="figure-context-unavailable")figureToken=null;
+  if(r.reason==="figure-context-unavailable"||r.figureContinuation===false)figureToken=null;
+  if(r.ok&&r.outcome==="answer")$("figure-question").value="";
   await refresh();
  }catch{$("figure-answer").textContent="Testet misslyckades. Inget automatiskt nytt försök."}
  finally{busy=false;for(const [id,value] of disabled)if($(id))$(id).disabled=value;$("figure-ask").disabled=!figureToken;}
