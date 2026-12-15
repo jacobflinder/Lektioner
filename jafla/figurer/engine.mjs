@@ -35,7 +35,7 @@ export function figure(request, step=0) {
   const orange="#b74d0b",purple="#7949a1",blue="#175c9e",green="#187047";
   if(request.kind==="forces"){
     shape(request,["version","kind","mass","forces"]);int(request.version,1,1);
-    const m=num(request.mass,.1,1000);
+    const m=num(request.mass,.1,1000);if(!Number.isSafeInteger(m*10))fail();
     if(!Array.isArray(request.forces)||request.forces.length!==2)fail();
     const [u,v]=request.forces.map(f=>{shape(f,["x","y"]);const x=int(f.x,-1000,1000),y=int(f.y,-1000,1000);if((x===0)===(y===0))fail();return {x,y};});
     const p=Math.hypot(u.x,u.y),q=Math.hypot(v.x,v.y);
@@ -50,10 +50,10 @@ export function figure(request, step=0) {
     forces.forEach((f,i)=>{
       const color=i?purple:orange,mag=i?q:p;
       body+=arrow(cx,cy,f.x*scale,-f.y*scale,color);
-      const tx=cx+Math.sign(f.x)*135,ty=cy-Math.sign(f.y)*126;
-      body+=label(tx,ty+(f.y===0?-14:0),`F${i?"₂":"₁"} = ${mag} N`,"middle",color);
+      const tx=f.y?cx+20:cx+Math.sign(f.x)*135,ty=f.y?cy-f.y*scale+(f.y>0?-7:4):cy-14;
+      body+=label(tx,ty,`F${i?"₂":"₁"} = ${mag} N`,f.y?"start":"middle",color);
     });
-    body+=label(220,292,`m = ${nfmt(m)} kg`)+label(220,312,"a = "+(step===2?nfmt(a)+" m/s²":"?"),"middle",green);
+    body+=label(220,292,`m = ${nfmt(m)} kg`)+label(220,312,step===2?`a ${approx(a)} ${nfmt(a)} m/s²`:"a = ?","middle",green);
     if(step>=1&&net){
       if(perpendicular){body+=line(cx+u.x*scale,cy-u.y*scale,cx+x*scale,cy-y*scale,blue,1,true)+line(cx+v.x*scale,cy-v.y*scale,cx+x*scale,cy-y*scale,blue,1,true);}
       body+=arrow(cx,cy,x*scale,-y*scale,blue,2.4,true);
@@ -69,7 +69,8 @@ export function figure(request, step=0) {
         // Magnitude, with explicit reference direction for signed subtraction.
         const signed=u.x||u.y, other=v.x||v.y, sum=signed+other;
         const axis=u.x!==0?"x":"y";
-        add(sub("F",axis),mo("="),quantity(signed,"N"),mo("+"),quantity(other,"N"),mo("="),quantity(sum,"N"));
+        const positive=Math.max(signed,other),negative=Math.abs(Math.min(signed,other));
+        add(sub("F",axis),mo("="),quantity(positive,"N"),mo("−"),quantity(negative,"N"),mo("="),quantity(sum,"N"));
         add(R,mo("="),quantity(net,"N"));
       }
       result={resultant:{x,y,magnitude:net}};
@@ -92,7 +93,7 @@ export function figure(request, step=0) {
     if(!Array.isArray(request.coefficients)||request.coefficients.length!==3)fail();
     const [c,b,a]=request.coefficients.map(v=>int(v,-10,10));
     const [lo,hi]=pair(request.domain);
-    const f=x=>(a*x+b)*x+c, primitive=x=>a*x*x*x/3+b*x*x/2+c*x;
+    const f=x=>(a*x+b)*x+c;
     const extrem=(l,h)=>{const vals=[f(l),f(h)];if(a!==0){const t=-b/(2*a);if(t>l&&t<h)vals.push(f(t));}return vals;};
     let interval;
     if(area){interval=pair(request.interval);if(interval[0]<lo||interval[1]>hi||Math.min(...extrem(...interval))<0)fail();}
@@ -109,7 +110,7 @@ export function figure(request, step=0) {
       const [l,h]=interval;
       body+=`<polygon points="${X(l)},${Y(0)} ${curve(l,h)} ${X(h)},${Y(0)}" fill="#d2e8f4" stroke="none"/>`;
       body+=line(X(l),Y(0),X(l),Y(f(l)),blue,1,true)+line(X(h),Y(0),X(h),Y(f(h)),blue,1,true);
-      body+=label(X(l),305,`a = ${l}`)+label(X(h),305,`b = ${h}`);
+      body+=label(X(l),296,"a")+label(X(h),X(h)-X(l)<24?314:296,"b");
     }
     body+=`<polyline points="${curve(lo,hi)}" fill="none" stroke="${blue}" stroke-width="2.5"/>`;
     const polynomial=(terms)=>{let out=[];for(const [k,p,den] of terms){if(!k)continue;const magnitude=Math.abs(k),coeff=den===1?mn(magnitude):frac(mn(magnitude),mn(den));if(out.length||k<0)out.push(mo(k<0?"−":"+"));if(p===0||magnitude!==den)out.push(coeff);if(p)out.push(p===1?mi("x"):`<msup>${mi("x")}${mn(p)}</msup>`);}return row(...(out.length?out:[mn(0)]));};
@@ -121,10 +122,13 @@ export function figure(request, step=0) {
       const call=(name,t)=>row(name,mo("("),t,mo(")"));
       const bracket=`<msubsup>${row(mo("["),call(F,x),mo("]"))}${mn(l)}${mn(h)}</msubsup>`;
       const integ=row(`<msubsup><mo>∫</mo>${mn(l)}${mn(h)}</msubsup>`,call(mi("f"),x),mi("d"),x);
-      add(integ,mo("="),bracket,mo("="),call(F,mn(h)),mo("−"),call(F,mn(l)));
+      const A=mi("a"),B=mi("b");
+      add(row(`<msubsup><mo>∫</mo>${A}${B}</msubsup>`,call(mi("f"),x),mi("d"),x),mo("="),`<msubsup>${row(mo("["),call(F,x),mo("]"))}${A}${B}</msubsup>`,mo("="),call(F,B),mo("−"),call(F,A));
       add(call(F,x),mo("="),polynomial([[a,3,3],[b,2,2],[c,1,1]]));
+      add(A,mo("="),mn(l));add(B,mo("="),mn(h));
+      add(integ,mo("="),bracket,mo("="),call(F,mn(h)),mo("−"),call(F,mn(l)));
       if(step===2){
-        const value=primitive(h)-primitive(l), numerator=2*a*(h**3-l**3)+3*b*(h*h-l*l)+6*c*(h-l);
+        const numerator=2*a*(h**3-l**3)+3*b*(h*h-l*l)+6*c*(h-l),value=numerator/6;
         const gcd=(x,y)=>y?gcd(y,x%y):Math.abs(x);const g=gcd(numerator,6);
         const exact=(n,d)=>{const k=gcd(n,d);return d/k===1?mn(n/k):frac(mn(n/k),mn(d/k));};
         const pn=t=>2*a*t**3+3*b*t*t+6*c*t;
