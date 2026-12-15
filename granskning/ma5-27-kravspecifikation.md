@@ -265,3 +265,8 @@ Följ den bindande [ämnesgemensamma kravspecifikationen](fokuslage-kravspecifik
 ## Obligatorisk före/efter-jämförelse av befintliga lektioner (2026-12-07)
 
 Följ [gemensamma innehållskontrollen](innehall-fore-efter.md) för varje ändrad lektion. All matematik, varje lektionsbild, lösningsled, aktivitet, figur och dolt facit ska jämföras mot faktisk föreversion i kod och rendering. Alla befintliga 25 avsnitt kvarstår.
+
+
+## Tillägg 2026-12-15 – dynamiska visualiseringar och successiv uppbyggnad
+
+Den [gemensamma visualiseringsstandarden i AGENTS.md](../AGENTS.md#dynamiska-visualiseringar-och-successiv-uppbyggnad--alla-fem-kurser-lärarbeslut-2026-12-15) är bindande även för Ma5. Kompletterar särskilt avsnitt 9–11 och 19–23. Visa när motiverat hur ett matematiskt objekt, en graf, ett mönster, en konstruktion eller en algebraisk bevis-/lösningskedja förändras eller byggs upp. Låt eleven tänka före återkopplingen; behåll lärarens metod, fullständiga mellanled och bevisvillkor. Samordna reglage, grafik och matematik direkt; gör tidsstyrd rörelse lärarstyrd och paus-/steg-/repetitions-/återställningsbar, med successiv visning för algebra. Ingen animation ersätter ett allmänt bevis. Verifiera faktiskt renderade tillstånd och fokusläge på mobil, surfplatta, dator och projektor, inklusive ändlägen och mellanlägen. Bristande ämnesriktighet, synkronisering, läsbarhet eller nödvändig visuell kontroll blockerar publicering. Inga nya stoffkrav eller ändrade NOKflex-regler.

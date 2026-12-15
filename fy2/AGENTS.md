@@ -30,3 +30,8 @@ Arbeta område för område. Kontrollera original-till-webb-kartan, fullständig
 ## Inventering 2026-12-04 (lärarens korrigering, arbetsindex, inte provavgränsningar)
 
 Läraren har 2026-12-04 uttryckligen fastställt de enskilda Veckokollen: 2026 v45 (mekaniska vågor), v50 (elektromagnetism); 2027 v3 (induktion), v7 (elektromagnetiska vågor), v12 (fotoelektrisk effekt), samt Andra chansen v10 2027 för elektromagnetiska vågor. Det är fem ordinarie enskilda Veckokoll och ett Andra chansen-tillfälle. Övriga planerade koll (2026 v38, v40, v42, v48; 2027 v16) bevaras men är inte enskilda Veckokoll enligt lärarens korrigering. Exakt fem repetitionsblock, ett vid varje enskilt Veckokoll (första chansen). Andra chansen får inget eget repetitionsblock. Vecka 16 är obekräftad och ingår inte i repetitionsarbetet; inga övriga avgränsningar eller bedömningsformer antas. Aktuell publiceringsstatus för kapitel 1–2 framgår av kursplaneringen. Arbetsindexet innebär inte att något Veckokoll har slutgranskats.
+
+
+## Dynamiska visualiseringar (lärarbeslut 2026-12-15)
+
+Följ den [gemensamma bindande visualiseringsstandarden](../AGENTS.md#dynamiska-visualiseringar-och-successiv-uppbyggnad--alla-fem-kurser-lärarbeslut-2026-12-15). Gäller nyproduktion och omgranskning. Visa hur fenomen, modeller, geometri och matematiska värden förändras i samma tillstånd; ge eleverna en förutsägelse före återkoppling. Använd successiv uppbyggnad av figurer, krafter/fält, härledningar och algebra där den stärker förståelsen. Lärarstyrd tidsanimation med paus, steg, repetition och återställning; verifiera faktiskt renderad ämnesriktighet även under förändringen och med fokusläge. Bevara originalets stoff, metoder, demos, aktiviteter och beräkningsordning.
