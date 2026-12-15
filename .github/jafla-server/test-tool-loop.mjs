@@ -46,7 +46,7 @@ try{
  replies=[requested,{...final,figure:{...spec,domain:[-3,3]}}];r=await run(body,auth);check(!r.ok&&r.reason==="tool-figure-data-changed","model cannot alter figure data after tool result");
  replies=[{requests:[{kind:"terminal",command:"ls"}]}];before=calls.length;r=await run(body,auth);check(!r.ok&&r.reason==="invalid-tool-request"&&calls.length===before+1,"unknown tool rejected");
  replies=[{requests:[{kind:"evaluate",expression:"x+1"}]}];before=calls.length;r=await run(body,auth);check(!r.ok&&r.reason==="tool-computation-unavailable"&&calls.length===before+1,"unsupported domain fails closed");
- replies=[requested,final];before=calls.length;r=await make({...config,reserveUnits:600})(body,auth);check(!r.ok&&r.reason==="tool-followup-context-insufficient"&&calls.length===before+1,"second preflight respects remaining reservation");
+ replies=[requested,final];before=calls.length;r=await make({...config,reserveUnits:700})(body,auth);check(!r.ok&&r.reason==="tool-followup-context-insufficient"&&calls.length===before+1,"second preflight respects remaining reservation");
  before=calls.length;r=await make({...config,verifiedIds:[]})(body,auth);check(!r.ok&&r.reason==="no-approved-sources"&&calls.length===before,"original approval gate unchanged");
  console.log("PASS",n,"bounded general tool-loop assertions, real SymPy, renderer and mock local HTTP");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
