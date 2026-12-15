@@ -23,7 +23,7 @@
     origin:[-10,-10],height:310,
     backdrop:`<defs><marker id="incline-axis-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#72848c"/></marker></defs><path id="incline-body" d="M70 206H311.48V141.30Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
       <path id="incline-edge" d="M70 206L311.48 141.30" fill="none" stroke="#08788b" stroke-width="4"/>
-      <g id="incline-guides" hidden="hidden" fill="none" stroke="#314b88" stroke-width="1.7" stroke-dasharray="5 4"><path id="incline-components"/><path id="incline-component-angle" stroke-dasharray="none"/><text id="incline-component-angle-label" x="0" y="0" fill="#314b88" stroke="none" font-family="system-ui" font-size="15">α</text></g>
+      <g id="incline-guides" hidden="hidden" fill="none" stroke="#314b88" stroke-width="1.7" stroke-dasharray="5 4"><path id="incline-components"/><path id="incline-component-angle" stroke-dasharray="none"/><text id="incline-component-angle-label" x="0" y="0" text-anchor="middle" fill="#314b88" stroke="none" font-family="system-ui" font-size="14">α</text></g>
       <g fill="none" stroke="#72848c" stroke-width="1.2" stroke-dasharray="5 4"><path id="incline-x-axis" marker-end="url(#incline-axis-tip)"/><path id="incline-y-axis" marker-end="url(#incline-axis-tip)"/></g>
       <text id="incline-x-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">x</text><text id="incline-y-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">y</text>
       <path id="ramp-angle" fill="none" stroke="#173b48" stroke-width="1.7"/>
@@ -73,10 +73,13 @@
       };
       set('weight',middleX,middleY,0,length,-32,23);
       set('normal',middleX,middleY,-length*cosine*sine,-length*cosine*cosine,9,-9);
-      set('along',middleX,middleY,-length*sine*cosine,length*sine*sine,-25,25);
-      set('across',middleX,middleY,length*cosine*sine,length*cosine*cosine,9,10);
-      panel.querySelector('#incline-component-angle').setAttribute('d',`M${middleX+34*sine} ${middleY+34*cosine}A34 34 0 0 1 ${middleX} ${middleY+34}`);
-      window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),middleX+48*Math.sin(angle/2)+3,middleY+48*Math.cos(angle/2)+2);
+      set('along',middleX,middleY,-length*sine*cosine,length*sine*sine,degrees<15?-58:-37,degrees<15?-21:-16);
+      set('across',middleX,middleY,length*cosine*sine,length*cosine*cosine,15,9);
+      const arcX=middleX+38*sine,arcY=middleY+38*cosine;
+      const smallAngle=degrees<15;
+      const arc=`M${arcX} ${arcY}A38 38 0 0 1 ${middleX} ${middleY+38}`;
+      panel.querySelector('#incline-component-angle').setAttribute('d',arc+(smallAngle?` M${arcX} ${arcY}L${middleX+43} ${middleY+27}`:''));
+      window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),smallAngle?middleX+52:middleX+57*Math.sin(angle/2),smallAngle?middleY+25:middleY+57*Math.cos(angle/2)+4);
       panel.querySelector('#incline-components').setAttribute('d',
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
       panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
@@ -88,7 +91,7 @@
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
       select.setAttribute('aria-valuetext',degrees+' grader');
-      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. ${degrees===0?'Vid 0° sammanfaller den vinkelräta komposanten med tyngdkraften.':'De streckade blå pilarna är delar av tyngdkraften, inte ytterligare krafter.'} Vid kontakt utan andra krafter i y-led och utan acceleration där är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
+      output.innerHTML = shown ? `<p>Tyngdkraft: ${forceValue(10)}. Längs planet: ${forceValue(10*sine)}. Vinkelrätt in mot planet: ${forceValue(10*cosine)}.</p><p>${degrees===0?'När planet är horisontellt sammanfaller den vinkelräta komposanten med tyngdkraften.':'Streckade blå pilar: delar av tyngdkraften, inte ytterligare krafter.'}</p><p>Utan andra krafter i y-led och utan acceleration där: ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}</p>` : '';
     }
 
     select.addEventListener('input',update);
@@ -102,6 +105,7 @@
       const fr=Number(choice.value), net=5-fr;
       model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(186.25,108.74,-fr));
       window.Fy1Force.setLabel(model.querySelector('#incline-ff-label'),'Friktion '+fr+' N');
+      window.Fy1Force.moveLabel(model.querySelector('#incline-ff-label'),186.25+5*Math.sqrt(3)*fr-12,108.74-5*fr-25);
       model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
       model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(190,258,net));
       window.Fy1Force.setLabel(model.querySelector('#incline-result-label'),'Fᵣₑₛ = '+String(net).replace('-','−')+' N');
