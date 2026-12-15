@@ -127,3 +127,9 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 ## Stängda fynd
 
 Inga av ovanstående fynd är stängda.
+
+## JAFLA-FIG-001 – figurläsbarhet i första 2.0-pilot
+- Upptäckt 2026-12-15; alla kurser, teknisk syntetisk pilot, inte en ordinarie lektion. `jafla/figurer/engine.mjs` vid c2332add976e2b2eead9d1598e14247522f34e6a, Chromium 390-artefakt från körning 49481004006. Faktisk visuell inspektion: integralgränser a/b ligger för nära axelns ticktal, kraftpilar är små i förhållande till tom yta. P2. Konsekvens: risk för svårlästa givna storheter. Åtgärd i 70648b0c589518d8084b331baa4757b6985a943c: separat höjdyta för a/b med värden, större pilar/etiketter och separerad accelerationsriktning. Browserregression för gränsetiketter tillagd. Status: åtgärdad i utkast; ny renderingskontroll återstår innan stängning.
+
+## JAFLA-FIG-002 – teckenkonvention i första 2.0-pilot
+- Upptäckt 2026-12-15; Fy1 Newtons andra lag, syntetisk figurmotor, `jafla/figurer/engine.mjs` vid c2332add976e2b2eead9d1598e14247522f34e6a. P1 metodtrohet: resultanten och accelerationen längs vald positiv axel kunde återges som positiva belopp efter negativt tecken i föregående led. Newtonreferensen använder tecken i samma linje. Åtgärd i 70648b0c589518d8084b331baa4757b6985a943c: konsekvent tecken för F_res och a längs vald axel, separat positivt belopp i tekniskt resultat, explicit riktning; vinkelräta krafter fortsatt med Pythagoras. Regression för negativ horisontell/vertikal, noll och vinkelrät tillagd. Status: åtgärdad i utkast; verifiering och ämnesgranskning återstår, inget elevgodkännande.
