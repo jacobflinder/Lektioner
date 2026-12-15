@@ -26,7 +26,7 @@ async function exactSource(){for(const f of ledger){
   assert.equal(actual.split(tag).length,2,f.path+' exact visualisation integration');
   actual=actual.replace(tag,'');
   const sourcePath='fy1/kapitel-9/karnreaktioner/visualisering.js';
-  const visual=git('show','e4169fdd355f44a0db917643ce5c669dc7e267ac:'+sourcePath);
+  const visual=git('show','b4db03161f84bc3191c4ab010c377298cf69e8b3:'+sourcePath);
   assert.equal(await fs.readFile(sourcePath,'utf8'),visual,sourcePath+' pinned visualisation');
   assert.equal(originalHTML.split('</body>').length,2);
   focusBaseline=originalHTML.replace('</body>',tag+'</body>');
