@@ -15,6 +15,8 @@ function checks(figure){
   check(figure(F(0,2,0,-6),2).result.acceleration.signed===-2,"signed vertical acceleration");
   check(figure(F(4,0,-4,0),2).result.acceleration.signed===0,"zero signed acceleration");
   check(figure(F(3,0,0,4),2).result.acceleration.signed===null,"perpendicular acceleration magnitude");
+  check(figure(F(999,0,0,998),1).math.some(m=>m.includes("<mn>1994005</mn>")),"exact large radicand is not rounded");
+  check(figure(F(4,0,-4,0),1).summary.includes("Kraftresultanten är noll"),"zero resultant summary does not invent an arrow");
   const graph={version:1,kind:"graph",coefficients:[0,0,1],domain:[-2,2]};
   check(figure(graph).math.length===1,"graph function definition");
   const I={...graph,kind:"integral",interval:[0,2]};
