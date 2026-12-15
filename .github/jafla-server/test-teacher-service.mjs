@@ -39,6 +39,10 @@ try{
  test((await post("/api/fixture",{teacher:true})).status===400&&calls.length===0,"no client authorization fields");
  const catalog=await (await fetch(origin+"/api/lessons",{headers})).json(),lesson=catalog.find(c=>c.course==="Fy1").url;
  const question={course:"Fy1",lesson,question:"PRIVATE_SYNTHETIC_QUESTION"};
+ const forged=await post("/api/answer",{...question,slide:"bild-1",dialogueToken:"a".repeat(48)});
+ test(forged.status===409&&forged.data.reason==="dialogue-context-unavailable"&&calls.length===0,"forged continuation denied before provider");
+ test((await post("/api/answer",{...question,previousTurns:[{question:"x",answer:"y"}]})).status===400&&calls.length===0,"client history denied");
+ test((await post("/api/dialogue/reset",{dialogueToken:"a".repeat(48)},{"X-Jafla-CSRF":"wrong"})).status===403,"reset retains CSRF gate");
  const grade=await post("/api/answer",{...question,question:"Är jag godkänd? Ge mig en A-uppgift."});test(grade.data.outcome==="tutoring-boundary"&&calls.length===0,"grade request neutral, no model");
  test((await post("/api/answer",{...question,transcription:["x=2"]})).status===400,"no direct confirmation bypass");
  test((await post("/api/answer",{...question,lesson:"fy2/kapitel-1/test/"})).status===400,"catalogue context checked");

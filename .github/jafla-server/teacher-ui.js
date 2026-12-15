@@ -1,8 +1,9 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const csrf=document.querySelector('meta[name="csrf"]').content;
-let lessons=[],review=null,busy=false;
+let lessons=[],review=null,busy=false,dialogueToken=null;
 const reasons={
+ "dialogue-context-unavailable":"Den tidigare dialogen har avslutats eller gäller en annan bild. Börja en ny dialog; ingen fråga skickades till modellen.",
  "no-approved-sources":"Det finns ännu inga lärargodkända källkort i denna revision. Ingen ämnesfråga skickades till modellen.",
  "no-approved-matching-source":"Inget godkänt kort för denna fråga i vald lektion. Jafla avstår.",
  "no-approved-slide-context":"Inget godkänt kort vid den angivna lektionsbilden.",
@@ -48,7 +49,7 @@ $("figure-next").onclick=()=>{if(!figureStates||figureStep>=2)return;try{figureS
 function show(v){
  clearFigure();
  if(typeof v==="string")$("technical").textContent="";
- else {const {figureStates:_figureStates,...diagnostics}=v;$("technical").textContent=JSON.stringify(diagnostics,null,2);}
+ else {const {figureStates:_figureStates,dialogueToken:_dialogueToken,...diagnostics}=v;$("technical").textContent=JSON.stringify(diagnostics,null,2);}
 
  if(typeof v==="string"){$("result").textContent=v;return}
  if(!v.ok){$("result").textContent=reasons[v.reason]??("Testet blockerades: "+(v.reason??"okänd orsak"));return}
@@ -78,18 +79,36 @@ function fill(){
  $("lesson").replaceChildren(...lessons.filter(l=>l.course===$("course").value).map(l=>{const o=document.createElement("option");o.value=l.url;o.textContent=l.title;return o}));
 }
 function context(){const slide=$("slide").value.trim();return {course:$("course").value,lesson:$("lesson").value,question:$("question").value,...(slide?{slide}:{})}}
+function clearDialogue(){
+ const old=dialogueToken;dialogueToken=null;
+ $("dialogue-status").textContent="Ny dialog. Ange exakt lektionsbild för följdfrågor. Endast syntetiska testdata.";
+ return old?api("/api/dialogue/reset",{dialogueToken:old}):Promise.resolve({ok:true});
+}
 function clearReview(){review=null;$("review").hidden=true;$("lines").replaceChildren();$("confirmCheck").checked=false}
 function task(fn){return async()=>{
  if(busy)return;busy=true;
- const buttons=["ask","fixture","read","confirm","discard","refresh"];
+ const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question"];
  buttons.forEach(id=>{if($(id))$(id).disabled=true});
  clearFigure();$("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
  try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false})}
 }}
-$("course").onchange=fill;
+function changedContext(){clearDialogue().catch(()=>{$("dialogue-status").textContent="Tidigare dialog upphör lokalt; serverns korta tidsgräns gäller."});}
+$("course").onchange=()=>{fill();changedContext()};
+$("lesson").onchange=changedContext;
+$("slide").oninput=changedContext;
+$("new-dialogue").onclick=task(async()=>{await clearDialogue();$("question").value="";show("Ny dialog. Skriv en ny syntetisk fråga.");});
 $("refresh").onclick=async()=>{try{await refresh()}catch{show("Driftstatus inte tillgänglig.")}};
-$("ask").onclick=task(async()=>show(await api("/api/answer",context())));
-$("fixture").onclick=task(async()=>show(await api("/api/fixture",{})));
+$("ask").onclick=task(async()=>{
+ const body=context(),old=dialogueToken;dialogueToken=null;
+ $("dialogue-status").textContent="Ingen aktiv följdfrågekontext.";
+ const r=await api("/api/answer",{...body,...(old?{dialogueToken:old}:{})});
+ if(typeof r.dialogueToken==="string"&&/^[a-f0-9]{48}$/.test(r.dialogueToken)){
+  dialogueToken=r.dialogueToken;$("dialogue-status").textContent="Du kan ställa en följdfråga inom samma bild. Tidigare dialog är inte en godkänd källa.";
+  $("question").value="";
+ }else if(r.ok&&r.outcome==="answer")$("dialogue-status").textContent="Ingen sparad följdfrågekontext. Ange bild eller börja en ny dialog.";
+ show(r);
+});
+$("fixture").onclick=task(async()=>{await clearDialogue();show(await api("/api/fixture",{}));});
 if($("read"))$("read").onclick=task(async()=>{
  const f=$("file").files[0];if(!f||f.size>4*1024*1024){show("Välj en syntetisk PNG/JPEG under 4 MiB.");return}
  const bytes=new Uint8Array(await f.arrayBuffer());let binary="";

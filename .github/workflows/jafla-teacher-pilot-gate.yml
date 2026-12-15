@@ -24,6 +24,8 @@ jobs:
         run: node --input-type=module -e 'import {testPilotGate} from "./.github/jafla-server/pilot-gate.mjs"; console.log("PASS",testPilotGate(),"policy assertions")'
       - name: Test simulated provider and answer pipeline
         run: node --input-type=module -e 'import {testSimulatedPipeline} from "./.github/jafla-server/simulated-pipeline.mjs"; console.log("PASS",await testSimulatedPipeline(),"pipeline assertions")'
+      - name: Test bounded synthetic dialogue through local HTTP adapter
+        run: node .github/jafla-server/test-dialogue-context.mjs
       - name: Check trusted revision and real approval state
         run: node .github/jafla-server/verified-library.mjs "$(git rev-parse HEAD)"
       - uses: actions/setup-python@v5
