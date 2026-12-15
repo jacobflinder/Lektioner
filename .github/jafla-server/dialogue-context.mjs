@@ -1,5 +1,6 @@
 // In-memory, single-operator synthetic teacher dialogue only. No student sessions.
 import {randomBytes} from 'node:crypto';
+import {validVisibleStep} from './structured-chat.mjs';
 const LIMIT=3,MAX_CHARS=12000,TTL=5*60*1000;
 const exact=(v,k)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===k;
 const tokenValid=t=>typeof t==='string'&&/^[a-f0-9]{48}$/.test(t);
@@ -13,11 +14,12 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16}={}
  const remove=token=>{const e=entries.get(token);if(!e)return;clearTimeout(e.timer);entries.delete(token);};
  function sweep(){for(const [token,e] of entries)if(e.expires<=now())remove(token)}
  return Object.freeze({
-  take(token,body){
+  take(token,body,stepIndex=null){
    sweep();const e=tokenValid(token)?entries.get(token):null;
    if(closed||!e||!scope(body)||scope(body)!==e.scope)return {ok:false,reason:'dialogue-context-unavailable'};
+   if(stepIndex!==null&&(!Number.isInteger(stepIndex)||stepIndex<0||stepIndex>=e.steps.length))return {ok:false,reason:'invalid-visible-step'};
    remove(token); // Single use: parallel/replayed requests cannot reuse history.
-   return {ok:true,history:structuredClone(e.history)};
+   return {ok:true,history:structuredClone(e.history),...(stepIndex===null?{}:{visibleStep:structuredClone(e.steps[stepIndex])})};
   },
   issue(body,history,result){
    sweep();if(closed||!scope(body)||entries.size>=maxSessions||result?.ok!==true||result.outcome!=='answer'||!Array.isArray(result.citations)||!result.citations.length||result.mathCheck?.status!=='not-requested')return null;
@@ -27,7 +29,8 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16}={}
    // Never silently truncate a question or answer. A fresh dialogue is needed at the limit.
    if(!validDialogueHistory(next))return null;
    const token=randomBytes(24).toString('hex'),timer=setTimeout(()=>remove(token),ttlMs);timer.unref?.();
-   entries.set(token,{scope:scope(body),history:structuredClone(next),expires:now()+ttlMs,timer});
+   const steps=Array.isArray(result.steps)&&result.steps.length<=6&&result.steps.every(validVisibleStep)?structuredClone(result.steps):[];
+   entries.set(token,{scope:scope(body),history:structuredClone(next),steps,expires:now()+ttlMs,timer});
    return token;
   },
   discard(token){if(tokenValid(token))remove(token)},

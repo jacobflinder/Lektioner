@@ -81,3 +81,6 @@ Se [KRAV.md](omfattning/KRAV.md). Pilotstöd är inte slutlig funktionsomfattnin
 
 ## Samlad utvecklingsgren
 Se [samlad status och ansvar](STATUS-ANSVAR.md). Tidigare delrapporter är historiska; ny samlad revision måste verifieras. #568/#569:s kursregister och versionskontroll samt #564:s trigonometriska motor och breddkrav ingår tillsammans med #567:s server/preview. Inga andra grenar skrivs över.
+
+## Huvudprioritet: komplett Jafla 2.0 före nätverksdemonstration (lärarbeslut 15 december)
+Hela kunskapsbiblioteket för samtliga fem kurser, källtrohet, generell graf-/figur-/bild- och lösningsmotor, fri sammanhängande chatt, relevanta frågeförslag och klick för att förklara ett specifikt lösningssteg bättre. Visa figurer nära kumulativa räkneled. Nätverkstest är sekundärt. Bildgenerering avser ämneskorrekt dynamisk grafik, inte fri AI-raster som ersätter fysikalisk/matematisk kontroll. Första strukturerade dialogkontraktet v4 använder samma befintliga källgrind, lokal adapter, figurengine och kortlivade lärartoken; opt-in JAFLA_STRUCTURED_CHAT=1. Inga nya kursattester. Modellen föreslår strukturerade data, aldrig kod. Motorberäknad figur är inte oberoende SymPy-verifiering; koppla generella beräkningsled och verifiering fortsatt, inklusive indata mot ursprungsfrågan. Ingen färdigmarkering före full täckning och verklig modelltest.

@@ -7,6 +7,7 @@ import {execFileSync} from "node:child_process";
 import {randomBytes} from "node:crypto";
 import http from "node:http";
 import https from "node:https";
+import {checkServerIdentity as httpsCheck} from "node:tls";
 import {checkLAN,createLANDemo} from "./lan-demo.mjs";
 const fake={en0:[{family:"IPv4",internal:false,address:"192.168.3.2",netmask:"255.255.255.0"}]};
 let count=0;const check=(v,m)=>{assert.ok(v,m);count++;};
@@ -32,7 +33,7 @@ try{
  demo=createLANDemo({bind:ip,peer:ip,port,cert:pem,key:readFileSync(key),demoPassword:secret,teacherPassword:password,backendPort:backend.address().port});
  await demo.start();
  const request=(path,{method="GET",headers={},body=""}={})=>new Promise((ok,fail)=>{
-  const r=https.request({hostname:ip,port,path,method,ca:pem,headers:{Authorization:auth,...headers,...(body?{"Content-Length":Buffer.byteLength(body)}:{})},agent:false},res=>{res.resume();res.on("end",()=>ok({code:res.statusCode,headers:res.headers}));});
+  const r=https.request({hostname:ip,port,path,method,ca:pem,checkServerIdentity:(_host,cert)=>httpsCheck(ip,cert),headers:{Authorization:auth,...headers,...(body?{"Content-Length":Buffer.byteLength(body)}:{})},agent:false},res=>{res.resume();res.on("end",()=>ok({code:res.statusCode,headers:res.headers}));});
   r.on("error",fail);r.end(body);
  });
  check((await request("/pilot",{headers:{Authorization:"wrong"}})).code===401,"authentication");

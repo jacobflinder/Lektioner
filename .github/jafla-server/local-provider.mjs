@@ -75,13 +75,13 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
  async function localProvider(input,{signal,reservationUnits}={}){
   if(!input||input.simulation!==true||!Array.isArray(input.tools)||input.tools.length!==0||typeof input.instructions!=="string"||!input.data||!positive(reservationUnits,100000))throw Error("Invalid synthetic pilot input");
   const user=JSON.stringify(input.data);
-  const bound=input.outputContract==="jafla-bound-calculation-v3";
+  const bound=input.outputContract==="jafla-bound-calculation-v3",structured=input.outputContract==="jafla-structured-chat-v4";
   const contract=bound? "Return only the JSON object with the single key expected (string or null). No answer, calculation, citations or other properties.":input.outputContract==="jafla-response-with-optional-calculation-v2"
    ?"Return a JSON object with outcome, answer, citations and optionally calculation. calculation must be {kind,values,expected}. Do not add any other fields."
-   :"Return a JSON object with exactly outcome, answer, citations.";
+   :structured?"Return exactly outcome, answer, citations, steps, suggestions, figure, following the structured tutoring contract.": "Return a JSON object with exactly outcome, answer, citations.";
   const system=input.instructions+"\n"+contract;
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
-  if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3"].includes(input.outputContract))throw Error("Invalid text output contract");
+  if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3","jafla-structured-chat-v4"].includes(input.outputContract))throw Error("Invalid text output contract");
   const schema=bound?{type:"json_schema",json_schema:{name:"jafla_bound_value",strict:true,schema:{type:"object",properties:{expected:{type:["string","null"]}},required:["expected"],additionalProperties:false}}}:undefined;
   const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits},undefined,schema);
   if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
@@ -94,6 +94,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   const invalid=()=>({output:null,usageUnits,metrics});
   if(!parsed)return invalid();
   const keys=Object.keys(parsed).sort().join(",");
+  if(structured)return keys==="answer,citations,figure,outcome,steps,suggestions"?{output:parsed,usageUnits,metrics}:invalid();
   const canCheck=input.outputContract==="jafla-response-with-optional-calculation-v2";
   if(keys!=="answer,citations,outcome"&&!(canCheck&&keys==="answer,calculation,citations,outcome"))return invalid();
   const {outcome,answer,citations,calculation}=parsed;
