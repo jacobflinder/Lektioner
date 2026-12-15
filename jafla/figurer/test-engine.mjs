@@ -11,6 +11,10 @@ function checks(figure){
     check(b.math.every((v,i)=>c.math[i]===v),"cumulative mathematics");
     check(!a.svg.includes("NaN")&&!c.svg.includes("NaN"),"finite svg");
   }
+  check(figure(F(2,0,-6,0),2).result.acceleration.signed===-2,"signed horizontal acceleration");
+  check(figure(F(0,2,0,-6),2).result.acceleration.signed===-2,"signed vertical acceleration");
+  check(figure(F(4,0,-4,0),2).result.acceleration.signed===0,"zero signed acceleration");
+  check(figure(F(3,0,0,4),2).result.acceleration.signed===null,"perpendicular acceleration magnitude");
   const graph={version:1,kind:"graph",coefficients:[0,0,1],domain:[-2,2]};
   check(figure(graph).math.length===1,"graph function definition");
   const I={...graph,kind:"integral",interval:[0,2]};
