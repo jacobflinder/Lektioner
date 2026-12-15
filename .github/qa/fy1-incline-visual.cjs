@@ -53,11 +53,15 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
       }
      }
      await page.locator('#reset').click();assert.equal(await range.inputValue(),'15');assert(await along.isHidden());
+     const readout=model.locator('#incline-angle-value math');
+     const angleColor=await readout.evaluate(e=>getComputedStyle(e).color);
      // Focus mode: controls remain usable, while deliberate reveal and change retain visibility.
      await page.locator('#pf-handle').click();await page.locator('#pf-toggle').click();await page.locator('#pf-close').click();
      assert.equal(await page.locator('html').getAttribute('data-pf-enabled'),'true');
      await range.fill('30');await show.click();assert(await along.isVisible());assert(await show.isEnabled());
      assert.equal(await range.evaluate(e=>getComputedStyle(e).opacity),'1');
+     assert.equal(await readout.evaluate(e=>getComputedStyle(e).color),angleColor);
+     assert.equal(await readout.evaluate(e=>getComputedStyle(e).opacity),'1');
      await range.fill('45');assert(await along.isVisible());await fit();await shot('fokus-komposanter');if(viewport.width===390){const jpeg=await model.screenshot({type:'jpeg',quality:55,scale:'css'});console.log('VISUAL '+name+' '+viewport.width+' focus '+jpeg.toString('base64'));}
      await page.locator('#pf-handle').click();await page.locator('#pf-toggle').click();await page.locator('#pf-close').click();
      await go(3);
