@@ -47,7 +47,7 @@ function showFigureStep(){
  $("figure-next").disabled=figureStep>=2;
  if(figureStep===2)$("figure-next").textContent="Hela lösningen visas";
 }
-$("figure-next").onclick=()=>{if(busy||!figureStates||figureStep>=2)return;try{figureStep++;showFigureStep()}catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas. Inget nytt försök gjordes."}};
+$("figure-next").onclick=()=>{if(!figureStates||figureStep>=2)return;try{figureStep++;showFigureStep()}catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas. Inget nytt försök gjordes."}};
 function show(v){
  clearFigure();
  if(typeof v==="string")$("technical").textContent="";
@@ -60,7 +60,7 @@ function show(v){
   const rows=v.mathCheck?.rows??[];
   if(v.syntheticFixture===true&&Array.isArray(v.figureStates)&&v.figureStates.length===3&&v.figureStates.every((s,i)=>s.step===i&&s.kind==="forces"&&s.figureId===v.figureStates[0].figureId&&Array.isArray(s.math))){
    try{
-    figureStates=v.figureStates;figureToken=typeof v.figureToken==="string"&&/^[a-f0-9]{48}$/.test(v.figureToken)?v.figureToken:null;$("figure-next").textContent="Visa nästa figursteg";showFigureStep();$("figure-pilot").hidden=false;$("figure-question-area").hidden=!figureToken;
+    figureStates=v.figureStates;figureToken=typeof v.figureToken==="string"&&/^[a-f0-9]{48}$/.test(v.figureToken)?v.figureToken:null;$("figure-next").textContent="Visa nästa figursteg";showFigureStep();$("figure-pilot").hidden=false;$("figure-question-area").hidden=!figureToken;$("figure-ask").disabled=busy||!figureToken;
     $("result").textContent="Syntetisk oberoende beräkningskontroll stämmer. Öppna figurstegen nedan. Inte en fullständig ämnesgranskning eller lärarattest.";
     return;
    }catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas.";return}
@@ -107,7 +107,7 @@ function task(fn){return async()=>{
  const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question"];
  buttons.forEach(id=>{if($(id))$(id).disabled=true});
  clearFigure();$("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
- try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false})}
+ try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false});$("figure-ask").disabled=!figureToken;}
 }}
 function changedContext(){clearDialogue().catch(()=>{$("dialogue-status").textContent="Tidigare dialog upphör lokalt; serverns korta tidsgräns gäller."});}
 $("course").onchange=()=>{fill();changedContext()};

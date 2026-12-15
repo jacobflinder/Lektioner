@@ -68,6 +68,7 @@ try{
  const evidence=join(process.env.RUNNER_TEMP||tmpdir(),"jafla-local-figure-qa");mkdirSync(evidence,{recursive:true});
  await page.screenshot({path:join(evidence,engineName+"-"+width+"-final.png"),fullPage:true});
  check(calls.length===2,"browser invokes tokenization and generation, no external browser call");
+ await page.waitForFunction(()=>!document.querySelector("#figure-ask").disabled);
  await page.locator("#figure-question").fill("Varför gör vi så?");
  await page.locator("#figure-ask").click();
  await page.waitForFunction(()=>document.querySelector("#figure-answer").textContent.includes("Modellförklaring"));

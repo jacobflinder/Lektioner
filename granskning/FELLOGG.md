@@ -225,3 +225,6 @@ Inga av ovanstående fynd är stängda.
 
 ## JAFLA-TECH-011 – Följdfrågor saknade tidigare dialogkontext
 - Upptäckt 2026-12-15: elevvyn har eget frågefält, men serverns `api/answer` tog enbart aktuell fråga, kurs, lektion och bild. P2 för syntetisk pilot; risk att en följdfråga blir obegriplig eller besvaras med fel metod. Åtgärd i 385fb80fc39ed8d74ae5419c81b0fa0ef7b6c99d: kortlivad intern frågekontext med enbart exakt samma bild, engångstoken, ny godkännandekontroll, bevarad budget-/kontextgrind och separat avgränsning av bunden SymPy-kontroll. Ingen elevtrafik eller ändrad pedagogisk norm. Regressioner för återanvändning, förfalskning, källbrist, kontextgräns, utgångstid och avstående. Status: åtgärdad i utkast, CI och verklig modellkontroll återstår.
+
+## JAFLA-TECH-012 – Testfel i figurfrågans första integration
+- CI 49507349817, jobb 152412830537, revision a485aa66: den utökade tjänstregressionen kunde inte starta på grund av två lokala variabler med namnet token i samma block (SyntaxError). Övriga befintliga offlinekontroller före detta steg passerade; Chromium 390-lärarwebbtestet passerade. Åtgärd: särskilt namn för figurtoken och synkroniserad knappaktivering vid återstående statusuppdatering. Omtest krävs på senaste revision. Ingen elevpublicering.
