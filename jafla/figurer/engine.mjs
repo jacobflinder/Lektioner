@@ -381,7 +381,7 @@ export function figure(request, step=0) {
         add(ls,mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("≈"),sci(lambdaSeconds),invUnit("s"));
         add(fn("N",exact(time)),mo("="),exact(initial),mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(exact(time),exact(T))),mo("≈"),sci(remaining(time)));
         add(A0m,mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("⋅"),exact(initial),mo("≈"),sci(A0),unit("Bq"));
-        add(fn("A",exact(time)),mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("⋅"),exact(initial),mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(exact(time),exact(T)));
+        add(fn("A",exact(time)),mo("="),frac(ln2,row(exact(T),mo("⋅"),exact(seconds),unit("s"))),mo("⋅"),exact(initial),mo("⋅"),power(row(mo("("),frac(mn(1),mn(2)),mo(")")),frac(exact(time),exact(T))));
         add(mo("≈"),sci(activity(time)),unit("Bq"));
         result={time,halfLife:T,timeUnit:request.timeUnit,secondsPerUnit:seconds,lambda,lambdaSeconds,initial,initialActivity:A0,remaining:remaining(time),activity:activity(time),samples:[0,1,2,3].map(n=>({time:n*T,remaining:remaining(n*T),activity:activity(n*T)}))};
       }
