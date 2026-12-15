@@ -39,3 +39,6 @@ Den interna bildpiloten har nu en lokal transport för nykodad PNG och separat b
 
 ## Sammanhängande syntetisk lärarserver
 Lokal HTTP Basic endast 127.0.0.1, exakt Host och Origin, CSRF för ändringar; inte godkänd fjärr-/elevautentisering. Ingen CORS, inget publikt API eller tunnel. Statistik sparar enbart aggregat för kända kataloglektioner, okänt ämne när underlag saknas, teststeg, tider och antal. Bild och text i RAM under anrop/granskning; webbläsaren visar testresultat utan persistent historik. Detta är inte bevis om OS-swap, oMLX-cache/loggar, webbläsarminne eller GDPR. Privat markör innehåller ingen begäran; ingen återspelning av kön. Endast syntetiska testdata tills skolans beslut och dataskyddskontroller genomförts.
+
+## Ny överordnad åtkomst- och säkerhetskravspecifikation
+Se [ACCESS-SECURITY.md](ACCESS-SECURITY.md). Den kompletterar detta historiska bild-/dataskyddsunderlag och skiljer testkomponenter från verifierad elevdrift. Ingen ny extern behandling eller ändrat källgodkännande.

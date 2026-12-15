@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test isolated synthetic student access capabilities
+        run: node .github/jafla-server/test-student-access-pilot.mjs
       - name: Test offline request gate
         run: node --input-type=module -e 'import {testPilotGate} from "./.github/jafla-server/pilot-gate.mjs"; console.log("PASS",testPilotGate(),"policy assertions")'
       - name: Test simulated provider and answer pipeline

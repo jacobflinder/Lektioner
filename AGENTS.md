@@ -11,6 +11,9 @@ Pilotundantag (förtydligat lärarbeslut 2026-12-15): exakt två nya Jafla 1.0-p
 ## Jafla – generella verktyg och metodstyrning (lärarbeslut 2026-12-15)
 Bygg generella validerade motorer som AI-modellen kan använda och kombinera, inte en separat programmerad lösning för varje uppgift. Källbundna undervisningsmetoder, notation och progression styr AI:ns val. Verktygen äger beräkning/figurdata och presentation, inklusive validerat intervall, steglängd, exakt notation där möjligt, svensk decimalvisning och inga synliga flyttalsartefakter. Den fulla funktionsomfattningen och samtliga tidigare granskningsgrindar kvarstår. Ingen fri AI-kod eller ny elevåtkomst.
 
+## Jafla – åtkomst, GDPR och informationssäkerhet (lärarbeslut 2026-12-15)
+Följ [bindande åtkomst- och säkerhetskrav](.github/jafla-server/ACCESS-SECURITY.md). Gemensam återkallbar elevkod till separata tillfälliga sessioner, inga elevkonton eller permanent elevhistorik; separerad administratör med MFA vid fjärråtkomst, godkänd utgående mellanserverarkitektur och isolerad privat Mac. Alla relevanta godkända kurskort tillgängliga internt, aktiv kurs styr metod och nivå. Ingen ny extern elevdatatjänst eller elevdrift före huvudmannens godkännande. Säkerhetsarbete får inte ersätta pedagogik eller kringgå källgrindar.
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.

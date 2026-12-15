@@ -1444,3 +1444,11 @@ Tidigare granskningar och verifieringshistorik från server-/figurutkast bevarad
 - Upptäckt 2026-12-15. P2. Status: Åtgärdad (ändring sparad, kontroll återstår). Gemensam Jafla 2.0-figurpilot, `jafla/figurer`, head 43a41da009e4aaa954b99576063d50efe0d216a3.
 - Belägg: 49536011996, jobb 152512359561, WebKit 390; sidans scrollWidth större än clientWidth + 1 i halveringstidsmodell vid rad 102 i QA. Exakt överbrett element ej isolerat. Separat lärarvisad chattillustration hade x = −0,7999999999999998 i stället för −0,8; inte bevis för samma fel i repo.
 - Åtgärd: begränsa MathML:s omslutande block utan klippning, dela långa räkneled vid ≈ med alla uttryck kvar, heltalsindexerad decimalgrid och svensk visning i ny generell graf. Ny browserregression. Omtest och visuell kontroll krävs före stängning. Ingen elevpublicering.
+
+
+### JAFLA-SEC-20261215-01 – ingen fleranvändarisolering i befintlig lärarpilot
+- Upptäckt 2026-12-15, P1 inför elevdrift, status Öppen (verifierat). Bas a6da7324fc77c3e881a05e4963820e8e2f969a39: dialogue-context.mjs knyter token till kurs/lektion/bild, inte elevsession; teacher-service.mjs använder en lokal lärarbehörighet, bildgranskning en aktiv granskning. Ingen elevåtkomst aktiv, alltså inte påstående om konstaterad elevläcka.
+- Åtgärd: ny avstängd fristående access-komponent med slumpkod, sessionsägarskap för resurs-handle, rotation och gränser; offline regressioner. Riktig HTTP/session/kö/dialog/bild/figur/admin-routing, rensning och faktiska fleranvändar-/nätverksprov återstår. Dokumenterat i ACCESS-SECURITY.md; STOPP för elevdrift.
+
+### JAFLA-SEC-20261215-02 – faktisk Mac-isolering, promptcache och gallring ej verifierade
+- Upptäckt 2026-12-15, P1 inför elevdrift, status Utreds. Bas a6da7324fc77c3e881a05e4963820e8e2f969a39: local-provider.mjs loopback, usage-store.mjs syntetiskt aggregat, sympy-adapter.mjs allowlist och timeout. Inga belägg för isolerat macOS-konto, skrivskyddat källbibliotek, oMLX-cache/loggar, swap/backup eller genomförd GDPR/AI-förordningsbedömning. Ingen skarp elevtrafik. Åtgärd och tester specificerade i ACCESS-SECURITY.md. STOPP tills verifierat och godkänt.
