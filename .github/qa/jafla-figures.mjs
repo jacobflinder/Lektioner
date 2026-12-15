@@ -14,19 +14,27 @@ try{
  for(const kind of ['forces','graph','right-triangle','integral']){
   await page.selectOption('#kind',kind);
   assert.equal(await page.locator('article').count(),1);
-  const old=await page.locator('article').first().innerHTML();
+  const old=await page.locator('.math-step').first().innerHTML();
+  const oldFigure=await page.locator('figure').innerHTML();
+  const firstStep=await page.locator('.math-step').first().elementHandle();
   if(kind!=='graph'){
    await page.click('#next');await page.click('#next');
-   assert.equal(await page.locator('article').count(),3);
-   assert.equal(await page.locator('article').first().innerHTML(),old);
+   assert.equal(await page.locator('article').count(),1);
+   assert.equal(await page.locator('figure').count(),1);
+   assert.equal(await page.locator('.math-step').count(),3);
+   assert.equal(await page.locator('.math-step').first().innerHTML(),old);
+   assert(await firstStep.evaluate(e=>e.isConnected),'previous mathematics kept in the DOM');
+   assert.notEqual(await page.locator('figure').innerHTML(),oldFigure,'one figure updates to the revealed step');
    assert(await page.locator('math').count()>0);
    assert(await page.locator('#next').isDisabled());
   }
   for(const param of [1,8,4]){
    await page.locator('#parameter').evaluate((e,p)=>{e.value=String(p);e.dispatchEvent(new Event('input',{bubbles:true}));},param);
    assert.equal(await page.locator('#value').textContent(),String(param));
-   assert.equal(await page.locator('article').count(),kind==='graph'?1:3);
-   assert(await page.locator('article').first().innerHTML()!==old||param===4);
+   assert.equal(await page.locator('article').count(),1);
+   assert.equal(await page.locator('figure').count(),1);
+   assert.equal(await page.locator('.math-step').count(),kind==='graph'?1:3);
+   assert(await page.locator('figure').innerHTML()!==oldFigure||param===4);
    if(kind==='integral'){
     const overlap=await page.locator('article').first().evaluate(a=>{const labels=[...a.querySelectorAll('svg text')];const bounds=labels.filter(t=>/^[ab] = /.test(t.textContent));return bounds.some(b=>labels.some(t=>t!==b&&(()=>{const A=b.getBBox(),B=t.getBBox();return A.x<B.x+B.width&&B.x<A.x+A.width&&A.y<B.y+B.height&&B.y<A.y+A.height;})()));});
     assert(!overlap,'integral boundary labels must not intersect other labels');
@@ -41,6 +49,8 @@ try{
    await page.screenshot({path:'jafla-figures-qa/'+kind+'-'+param+'.png',fullPage:true});
   }
   await page.click('#reset');assert.equal(await page.locator('article').count(),1);
+  assert.equal(await page.locator('.math-step').count(),1);
+  assert.equal(await page.locator('figure').count(),1);
  }
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS '+engine+' '+width+' four figure types, three slider states, cumulative steps, reset and layout');
