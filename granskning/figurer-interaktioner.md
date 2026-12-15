@@ -1,5 +1,7 @@
 # Figur- och interaktionsgranskning – 41 webblektioner
 
+> **Retroaktiv omgranskning 2026-12-15 (K01–K26):** Fy1 Kärnreaktioner, baslinje `a3ef6731bdcd2a10cf4c6455ccfb5c5ea500ad32`, påbörjad enligt nya gemensamma krav. FY1-009-101–102: nya elektronmass- och A/Z-modeller i arbetsgren. Originalets 14 bilder och alla räkneled bevarade. Ny visuell verifiering och sampublicering återstår; ingen ny färdigstatus. Historiska poster bevaras.
+
 ## Retroaktiv kvalitetsgranskning – lärarbeslut 2026-12-15 (alla fem kurser)
 
 Krav: AGENTS.md och figurer-interaktioner-instruktion.md, PR #562. Den historiska 41-listan och dess tidigare verifieringar kvarstår längre ned; de är inte ett bevis för den nya standarden. Nytt omgranskningsspår: **0 fullständigt omverifierade enligt tillägget**, **1 påbörjad**, inga nya färdigmarkeringar. Den aktuella Jafla-katalogen innehåller 218 lektionsposter (Fy1 59, Fy2 28, Ma3c 49, Ma4 49, Ma5 33); detta är en inventeringsbas, inte en certifierad fullständig lista över alla publicerade elevresurser.
