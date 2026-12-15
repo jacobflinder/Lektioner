@@ -1,5 +1,13 @@
 # Publishing lesson changes
 
+## Jafla 1.0 – obligatorisk konstruktörsstandard (lärarbeslut 2026-12-14)
+
+Läs [Jafla 1.0 – gemensam konstruktörsstandard](jafla/pedagogik/JAFLA-1.0.md) före arbete med någon av de fem kursernas Jafla-stöd. Den serverfria elevversionen är nu huvudspåret; äldre instruktioner om generativ AI, fritext, foton och serverdrift gäller endast separata framtida piloter. Referens är Newtons andra lag med hjälp under lektionen, automatisk bildkoppling, originalavatar, MathML, figur intill uträkning, kumulativ lösning och förklaring vid muspekaren. Utrullning från jullovet 2026/27, Ma5 från kursstart, enligt lärarens mandat och fullständig lektionsgranskning.
+
+**Sampublicering:** När en lektion ändras ska berörd Jafla-hjälp, bildkoppling, sammanfattning, övningar, kort och källkarta ändras i samma PR. Även ändrade gemensamma resurser, planering, mål eller uppgifter ska granskas för påverkan. Vid rent teknisk ändring dokumenteras verifierad oförändrad hjälp. En ny hash är inte en innehållsgranskning. Inaktuell hjälp blockerar färdigpublicering; följ [standardens §7–8](jafla/pedagogik/JAFLA-1.0.md#7-obligatorisk-sampublicering-lektion-och-jafla-är-ett-innehåll) och befintlig publication sync. Ingen bred aktivering, ändring av Mac eller ny bedömning genom denna dokumentation.
+
+
+
 ## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
 
 Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.

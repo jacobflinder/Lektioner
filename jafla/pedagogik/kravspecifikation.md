@@ -1,5 +1,7 @@
 # Jafla – pedagogisk kravspecifikation 1.0
 
+> **Uppdatering 2026-12-14:** Den aktuella elevversionen styrs av [Jafla 1.0 – gemensam konstruktörsstandard](JAFLA-1.0.md). Följ fortsatt de relevanta pedagogiska och källbundna principerna nedan. Fritext, foto, AI-server, modelltest och kostnads-/budgetkrav nedan gäller en separat framtida generativ tjänst, inte serverfria Jafla 1.0. Senare lärarbeslut om enbart klickval, ingen server och synkroniserad statisk hjälp har företräde.
+
 2026-12-13 · Lärarpilot, inte godkänd elevtjänst.
 
 ## Uppdrag och källhierarki
