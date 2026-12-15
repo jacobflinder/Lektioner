@@ -30,6 +30,7 @@ try{
  check((await post("course",{course:"Fy1"},ca,{Origin:"https://bad.invalid"})).status===403,"origin guard preserved");
  check((await post("course",{course:"Fy1"},ca)).data.ok&&(await post("course",{course:"Ma5"},cb)).data.ok,"choose course in isolated HTTP sessions");
  check((await post("status",{},ca)).data.course==="Fy1"&&(await post("status",{},cb)).data.course==="Ma5","isolated current course");
+ check((await post("status",{},ca)).data.availability==="ready","session sees only bounded availability status");
  check(!(await post("ask",{question:"syntetisk fråga",course:"Ma5"},ca)).data.ok,"no client course injection");
  if(service.status().approvedCards===0){
   check((await post("ask",{question:"syntetisk fråga"},ca)).data.reason==="no-approved-sources"&&modelCalls===0,"actual verified model chain gate remains");

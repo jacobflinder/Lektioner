@@ -27,7 +27,7 @@ export function createLANDemo({bind,peer,port=8443,key,cert,demoPassword,teacher
   const reply=(status,message)=>{if(!res.headersSent){res.writeHead(status,{"Content-Type":"text/plain; charset=utf-8"});res.end(message)}else res.destroy();};
   res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Referrer-Policy","same-origin");res.setHeader("X-Frame-Options","DENY");
-  res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const actualPort=server.address()?.port,host=bind+":"+actualPort,origin="https://"+host;
   if(stopped||!checkLAN(bind,peer)||req.socket.remoteAddress!==peer||req.headers.host!==host)return reply(403,"Privat testanslutning krävs.");
   const now=Date.now();failures=failures.filter(t=>t>now-60000);

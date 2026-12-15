@@ -5,17 +5,32 @@ let lessons=[],review=null,busy=false,dialogueToken=null;
 let selectedStep=null,selectedResource=null,chatGeneration=0;
 const tutorView=document.body.classList.contains("tutor-v2"),sessionView=document.body.classList.contains("session-test");
 let sessionReady=false,sessionContinuation=false;
+// Presentation state from the real server queue, never model-generated.
+let avatarAvailability="offline",avatarPose=0,avatarWorking=false;
+function syncAvatar(){
+ if(!tutorView)return;
+ const state=avatarAvailability!=="ready"?avatarAvailability:avatarWorking?"working":"ready";
+ document.body.dataset.avatarState=state;
+ const labels={ready:"Redo",working:"Arbetar med din fråga",paused:"Pausad av läraren",blocked:"Tillfälligt spärrad",offline:"Ingen anslutning"};
+ const label=$("avatar-status");if(label.textContent!==labels[state])label.textContent=labels[state];
+ const pose=state==="ready"?avatarPose:state==="working"?1:0;
+ for(const img of document.querySelectorAll("[data-avatar-pose]"))img.hidden=Number(img.dataset.avatarPose)!==pose;
+ for(const badge of document.querySelectorAll(".avatar-pause"))badge.hidden=state!=="paused";
+ for(const id of ["ask","fixture","read","confirm","figure-ask"]){const el=$(id);if(!el)continue;el.disabled=busy||avatarAvailability!=="ready"||sessionView&&(!sessionReady||!$("course").value)||id==="ask"&&sessionView&&!!review||id==="figure-ask"&&!figureToken;}
+}
+function acceptAvailability(s){avatarAvailability=["ready","paused","blocked"].includes(s?.availability)?s.availability:"offline";syncAvatar();}
+function permitModel(){if(!tutorView||avatarAvailability==="ready")return true;$("result").textContent=avatarAvailability==="paused"?"Jafla är pausad av läraren. Du kan läsa tidigare lösningar och skriva din fråga under tiden.":"Jafla är tillfälligt otillgänglig. Ingen ny fråga skickades.";return false;}
 const sessionApi=(action,body={})=>api("/api/student-test/"+action,body);
 function sessionVisibility(active,message=""){
  sessionReady=active;sessionContinuation=false;
  $("session-entry").hidden=active;$("session-work").hidden=!active;$("session-logout").hidden=!active;$("new-dialogue").hidden=!active;
  $("session-message").textContent=message;
- if(!active){$("session-code").value="";$("question").value="";$("course").value="";fill();clearLocalDialogue();clearReview();}
+ if(!active){avatarAvailability="offline";$("session-code").value="";$("question").value="";$("course").value="";fill();clearLocalDialogue();clearReview();}syncAvatar();
 }
 function clearLocalDialogue(){
- dialogueToken=null;sessionContinuation=false;selectedStep=null;selectedResource=null;chatGeneration++;
+ dialogueToken=null;sessionContinuation=false;selectedStep=null;selectedResource=null;chatGeneration++;avatarPose=0;
  $("chat-history").replaceChildren();$("chat-tools").replaceChildren();
- if(tutorView){$("welcome").hidden=false;$("result").textContent="";if($("technical"))$("technical").textContent="";}
+ if(tutorView){$("welcome").hidden=false;$("result").textContent="";if($("technical"))$("technical").textContent="";}syncAvatar();
 }
 const continuationAvailable=()=>sessionView?sessionContinuation:!!dialogueToken;
 const reasons={
@@ -107,10 +122,10 @@ function show(v){
  $("result").textContent="Teststeget genomfört.";
 }
 if($("figure-ask"))$("figure-ask").onclick=async()=>{
- if(busy||!figureToken||!figureStates)return;
+ if(busy||!figureToken||!figureStates||!permitModel())return;
  const question=$("figure-question").value.trim();
  if(!question){$("figure-answer").textContent="Skriv en fråga.";return;}
- busy=true;const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question","figure-ask","figure-next","figure-question"];
+ busy=true;avatarWorking=true;syncAvatar();const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question","figure-ask","figure-next","figure-question"];
  const disabled=buttons.map(id=>[id,$(id)?.disabled]);for(const [id] of disabled)if($(id))$(id).disabled=true;
  $("figure-answer").textContent="Lokalt syntetiskt test pågår…";
  try{
@@ -120,11 +135,11 @@ if($("figure-ask"))$("figure-ask").onclick=async()=>{
   if(r.ok&&r.outcome==="answer")$("figure-question").value="";
   await refresh();
  }catch{$("figure-answer").textContent="Testet misslyckades. Inget automatiskt nytt försök."}
- finally{busy=false;for(const [id,value] of disabled)if($(id))$(id).disabled=value;$("figure-ask").disabled=!figureToken;}
+ finally{busy=false;avatarWorking=false;for(const [id,value] of disabled)if($(id))$(id).disabled=value;$("figure-ask").disabled=!figureToken;syncAvatar();}
 };
 async function refresh(){
  if(sessionView)return;
- const s=await api("/api/status");
+ const s=await api("/api/status");acceptAvailability(s);
  $("status").textContent="Modell: "+s.model+" (konfigurerad)\nResonemang: "+s.reasoning+" · Kontext: "+s.context+" · Reserverat svar: "+s.maxTokens+"\nLärargodkända kurskort: "+s.approvedCards+"\nKö: "+s.queue.queued+" · Aktiva jobb: "+s.queue.active+" · Driftläge: "+(s.queue.blocked?"spärrat":s.queue.mode)+"\nSyntetiska testanrop: "+s.session.attempts+" / "+s.session.maxBatch+(s.telemetryFault?" · Statistikfel":"");
  if($("imageArea"))$("imageArea").hidden=!s.imagesEnabled;
 }
@@ -143,20 +158,20 @@ function clearDialogue(){
 }
 function clearReview(){review=null;if($("review")){$("review").hidden=true;$("lines").replaceChildren();$("confirmCheck").checked=false;$("file").value="";}}
 const imageApi=(action,body)=>sessionView?sessionApi("image/"+action,body):api("/api/image/"+action,body);
-function task(fn){return async()=>{
- if(busy)return;busy=true;
+function task(fn,modelRequest=false){return async()=>{
+ if(busy||modelRequest&&!permitModel())return;busy=true;avatarWorking=modelRequest;syncAvatar();
  const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question","session-enter","session-code","session-logout"];
  buttons.forEach(id=>{if($(id))$(id).disabled=true});
  clearFigure();$("result").textContent="Lokalt testanrop pågår…";if($("technical"))$("technical").textContent="";
- try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false});if($("figure-ask"))$("figure-ask").disabled=!figureToken;if(sessionView)$("ask").disabled=!sessionReady||!$("course").value||!!review;}
+ try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;avatarWorking=false;buttons.forEach(id=>{if($(id))$(id).disabled=false});if($("figure-ask"))$("figure-ask").disabled=!figureToken;if(sessionView)$("ask").disabled=!sessionReady||!$("course").value||!!review;syncAvatar();}
 }}
 function changedContext(){
  if(tutorView)$("question").value="";
  if(sessionView){if(busy)return;busy=true;const controls=["course","lesson","slide","ask","read","confirm","discard","new-dialogue","session-logout"];controls.forEach(id=>{if($(id))$(id).disabled=true});
-  clearDialogue().catch(()=>sessionVisibility(false,"Det gick inte att återställa dialogen. Öppna en ny session.")).finally(()=>{busy=false;controls.forEach(id=>{if($(id))$(id).disabled=false});$("ask").disabled=!sessionReady||!$("course").value;});
+  clearDialogue().catch(()=>sessionVisibility(false,"Det gick inte att återställa dialogen. Öppna en ny session.")).finally(()=>{busy=false;controls.forEach(id=>{if($(id))$(id).disabled=false});$("ask").disabled=!sessionReady||!$("course").value;syncAvatar();});
  }else clearDialogue().catch(()=>{$("dialogue-status").textContent="Tidigare dialog upphör lokalt; serverns korta tidsgräns gäller.";});
 }
-$("course").onchange=()=>{fill();if(sessionView){clearLocalDialogue();clearReview();$("question").value="";$("ask").disabled=true;const c=$("course").value;if(!c)return;busy=true;$("course").disabled=true;sessionApi("course",{course:c}).then(r=>{if(!r.ok)sessionVisibility(false,reasons[r.reason]??"Kursvalet avvisades.");}).catch(()=>sessionVisibility(false,"Kursvalet misslyckades.")).finally(()=>{busy=false;$("course").disabled=false;$("ask").disabled=!sessionReady||!$("course").value;});}else changedContext()};
+$("course").onchange=()=>{fill();if(sessionView){clearLocalDialogue();clearReview();$("question").value="";$("ask").disabled=true;const c=$("course").value;if(!c)return;busy=true;$("course").disabled=true;sessionApi("course",{course:c}).then(r=>{if(!r.ok)sessionVisibility(false,reasons[r.reason]??"Kursvalet avvisades.");}).catch(()=>sessionVisibility(false,"Kursvalet misslyckades.")).finally(()=>{busy=false;$("course").disabled=false;$("ask").disabled=!sessionReady||!$("course").value;syncAvatar();});}else changedContext()};
 $("lesson").onchange=()=>{if(tutorView){$("slide").value="";document.querySelector(".position").hidden=!$("lesson").value;}changedContext()};
 if(sessionView)$("slide").onchange=changedContext;else $("slide").oninput=changedContext;
 $("new-dialogue").onclick=task(async()=>{await clearDialogue();$("question").value="";show("Ny dialog. Skriv en ny syntetisk fråga.");});
@@ -175,7 +190,7 @@ $("ask").onclick=task(async()=>{
  }else if(!sessionContinuation&&r.ok&&r.outcome==="answer")$("dialogue-status").textContent=tutorView?"Dialogens minnesgräns har nåtts. Börja en ny dialog vid behov.":"Ingen sparad följdfrågekontext. Ange bild eller börja en ny dialog.";
  show(r);appendChat(body.question,r,stepIndex,resource);
  if(tutorView){$("result").textContent=r.ok?"":reasons[r.reason]??"Jafla kunde inte besvara frågan.";$("question").value="";}
-});
+},true);
 function appendLegacyChat(question,r,stepIndex=null){
  const history=$("chat-history"),tools=$("chat-tools");
  const target=stepIndex===null?null:tools.querySelector('[data-solution-step="'+stepIndex+'"]');
@@ -192,6 +207,7 @@ function appendLegacyChat(question,r,stepIndex=null){
 }
 function appendChat(question,r,stepIndex=null,resource=null){
  if(!tutorView)return appendLegacyChat(question,r,stepIndex);
+ avatarPose=r.ok&&r.outcome==="answer"?2:0;syncAvatar();
  const history=$("chat-history"),tools=$("chat-tools");
  $("welcome").hidden=true;
  const target=resource&&/^[a-f0-9]{32}$/.test(resource.ref)?document.querySelector('[data-resource-ref="'+resource.ref+'"]'):stepIndex===null?null:tools.querySelector('[data-solution-step="'+stepIndex+'"]');
@@ -296,7 +312,7 @@ if(tutorView){
  for(const b of document.querySelectorAll("[data-starter]"))b.addEventListener("click",()=>{if(!busy){selectedStep=null;selectedResource=null;$("question").value=b.dataset.starter;$("question").focus();}});
  $("question").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&!busy){e.preventDefault();$("ask").click();}});
 }
-if($("fixture"))$("fixture").onclick=task(async()=>{await clearDialogue();show(await api("/api/fixture",{}));});
+if($("fixture"))$("fixture").onclick=task(async()=>{await clearDialogue();show(await api("/api/fixture",{}));},true);
 if($("read"))$("read").onclick=task(async()=>{
  if(sessionView&&(!sessionReady||!$("course").value)){show("Välj kurs först.");return;}
  if(tutorView&&!$("lesson").value){show("Välj lektion för syntetisk bildgranskning.");return;}
@@ -309,8 +325,8 @@ if($("read"))$("read").onclick=task(async()=>{
  show(r);
  if(!r.ok){if(sessionView&&r.reason==="access-denied"&&!(await sessionApi("status")).ok)sessionVisibility(false,reasons[r.reason]);return;}review={...r,question:ctx.question};$("lines").replaceChildren();
  for(const l of r.lines){const label=document.createElement("label"),a=document.createElement("textarea");a.rows=2;a.maxLength=500;a.value=l.text;label.textContent=l.uncertain?"Osäker rad – kontrollera":"Kontrollera rad";label.append(a);$("lines").append(label)}
- $("confirmCheck").checked=false;$("review").hidden=false;
-});
+ $("confirmCheck").checked=false;$("review").hidden=false;avatarPose=1;
+},true);
 if($("confirm"))$("confirm").onclick=task(async()=>{
  if(!review||!$("confirmCheck").checked){show("Bekräfta först alla rader.");return}
  const correctedLines=[...$("lines").querySelectorAll("textarea")].map(a=>({text:a.value,uncertain:a.value.includes("[?]")}));
@@ -323,7 +339,7 @@ if($("confirm"))$("confirm").onclick=task(async()=>{
   sessionContinuation=answer.continuation===true;appendChat(question,answer);$("question").value="";
   if(answer.ok)$("result").textContent="";
  }
-});
+},true);
 if($("discard"))$("discard").onclick=task(async()=>{const r=await imageApi("discard",{});show(r);if(r.ok)clearReview();else if(sessionView&&r.reason==="access-denied"&&!(await sessionApi("status")).ok)sessionVisibility(false,reasons[r.reason])});
 if(sessionView){
  $("session-enter").onclick=async()=>{
@@ -331,15 +347,30 @@ if(sessionView){
   const code=$("session-code").value.trim();$("session-code").value="";
   try{const r=await sessionApi("enter",{code});if(!r.ok){sessionVisibility(false,"Ogiltig kod eller stängt test.");return;}
    const s=await sessionApi("status");if(!s.ok){sessionVisibility(false,"Säker sessionscookie kunde inte etableras.");return;}
-   sessionVisibility(true);$("course").value=s.course??"";fill();$("ask").disabled=!$("course").value;$("course").focus();
-  }catch{sessionVisibility(false,"Testanslutningen misslyckades.");}finally{busy=false;$("session-enter").disabled=false;}
+   sessionVisibility(true);$("course").value=s.course??"";fill();acceptAvailability(s);$("course").focus();
+  }catch{sessionVisibility(false,"Testanslutningen misslyckades.");}finally{busy=false;$("session-enter").disabled=false;syncAvatar();}
  };
  $("session-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("session-enter").click()});
  $("session-logout").onclick=async()=>{if(busy)return;busy=true;try{const r=await sessionApi("logout");sessionVisibility(false,r.ok?"Du är utloggad.":"Lokal vy rensad; serverns tidsgräns gäller.");}catch{sessionVisibility(false,"Lokal vy rensad; utloggning kunde inte bekräftas.");}finally{busy=false;}};
  // Status inspection never extends the session idle timeout.
- let checking=false;
- setInterval(async()=>{if(!sessionReady||busy||checking)return;checking=true;try{const r=await sessionApi("status");if(!r.ok)sessionVisibility(false,"Testsessionen har avslutats.");}catch{sessionVisibility(false,"Testanslutningen är inte tillgänglig.");}finally{checking=false;}},10000);
  window.addEventListener("pagehide",()=>{clearLocalDialogue();clearReview();$("question").value="";$("session-code").value="";});
  window.addEventListener("pageshow",e=>{if(e.persisted)sessionVisibility(false,"Öppna en ny testsession.");});
 }
-(async()=>{try{lessons=await api("/api/lessons");fill();if(sessionView){const s=await sessionApi("status");if(s.ok&&(await sessionApi("reset")).ok){sessionVisibility(true);$("course").value=s.course??"";fill();$("ask").disabled=!$("course").value;}else sessionVisibility(false);}else await refresh()}catch{if(sessionView)sessionVisibility(false,"Lokal testvy ej tillgänglig.");else show("Lokal pilot ej tillgänglig.")}finally{if(sessionView)$("session-enter").disabled=false}})();
+(async()=>{try{lessons=await api("/api/lessons");fill();if(sessionView){const s=await sessionApi("status");if(s.ok&&(await sessionApi("reset")).ok){sessionVisibility(true);$("course").value=s.course??"";fill();acceptAvailability(s);}else sessionVisibility(false);}else await refresh()}catch{if(sessionView)sessionVisibility(false,"Lokal testvy ej tillgänglig.");else show("Lokal pilot ej tillgänglig.")}finally{if(sessionView)$("session-enter").disabled=false}})();
+
+if(tutorView){
+ let checkingStatus=false;
+ // Check real pause/blocked mode even while an already submitted request waits.
+ // Revoked sessions are cleared after pending UI work settles.
+ const pollAvailability=async()=>{
+  if(checkingStatus||sessionView&&!sessionReady)return;checkingStatus=true;
+  try{
+   if(sessionView){const s=await sessionApi("status");
+    if(!s.ok){acceptAvailability(null);if(!busy&&sessionReady)sessionVisibility(false,"Testsessionen har avslutats.");}
+    else if(sessionReady)acceptAvailability(s);
+   }else{const s=await api("/api/status");acceptAvailability(s);}
+  }catch{acceptAvailability(null);if(sessionView&&!busy&&sessionReady)sessionVisibility(false,"Testanslutningen är inte tillgänglig.");}
+  finally{checkingStatus=false;}
+ };
+ setInterval(pollAvailability,5000);
+}

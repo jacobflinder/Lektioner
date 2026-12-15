@@ -25,6 +25,9 @@ try{
  await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
  await page.goto(origin+"/pilot");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Lärargodkända kurskort"));
  check(await page.getByRole("heading",{name:"Vad vill du förstå?"}).isVisible(),"real tutor page");
+ await page.waitForFunction(()=>document.querySelector(".mark img:not([hidden])")?.naturalWidth>0&&document.body.dataset.avatarState==="ready");
+ check(await page.locator(".mark img").count()===3,"three unmodified original portrait poses");
+ check(await page.locator("#avatar-status").textContent()==="Redo","actual queue availability");
  const assets=await page.evaluate(async()=>Promise.all(["/tutor-graph/engine.mjs","/tutor-graph/expression.mjs","/tutor-graph/other.mjs"].map(async path=>{const r=await fetch(path);return [r.status,r.headers.get("content-type")]})));
  check(assets[0][0]===200&&assets[1][0]===200&&assets[0][1].includes("javascript")&&assets[2][0]===404,"exact graph module allowlist");
  check(await page.locator(".diagnostics").evaluate(e=>!e.open),"diagnostics collapsed");
@@ -122,7 +125,24 @@ try{
  check(await page.locator("#chat-tools .visual-panel math").count()===complexStates[2].math.length,"complex polar steps rendered");
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"complex plane no full-page overflow");
  await page.screenshot({path:join(output,"tutor-"+engineName+"-"+width+"-complex.png"),fullPage:true});
- check(errors.length===0&&network.every(u=>u.startsWith(origin+"/")),"no errors or external resources");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ // Actual teacher control route, not a fake paused response.
+ const changeMode=mode=>page.evaluate(async mode=>{
+  const csrf=document.querySelector('meta[name="csrf"]').content;
+  return (await fetch("/mode",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf,mode,period:"today"})})).status;
+ },mode);
+ const preserved=await page.locator("#chat-tools .visual-panel math").count();
+ await page.locator("#question").fill("Min sparade fråga");
+ check(await changeMode("pause")===200,"teacher pauses actual queue");
+ await page.waitForFunction(()=>document.body.dataset.avatarState==="paused");
+ check(await page.locator("#ask").isDisabled()&&await page.locator("#avatar-status").textContent()==="Pausad av läraren","paused portrait and send guard");
+ check(await page.locator(".mark .avatar-pause").isVisible()&&await page.locator(".mark img:not([hidden])").evaluate(e=>getComputedStyle(e).filter.includes("grayscale")),"grayscale original plus pause mark");
+ check(await page.locator("#chat-tools .visual-panel math").count()===preserved&&await page.locator("#question").inputValue()==="Min sparade fråga","previous solution and draft stay visible during pause");
+ await page.screenshot({path:join(output,"tutor-"+engineName+"-"+width+"-paused.png"),fullPage:true});
+ check(await changeMode("normal")===200,"teacher resumes actual queue");
+ await page.waitForFunction(()=>document.body.dataset.avatarState==="ready"&&!document.querySelector("#ask").disabled);
+ check(await page.locator(".mark .avatar-pause").isHidden()&&await page.locator("#question").inputValue()==="Min sparade fråga","same portrait resumes, no draft loss");
+ check(errors.length===0&&network.every(u=>u.startsWith(origin+"/")||u.startsWith("data:image/jpeg;base64,")),"no errors or external resources");
  console.log("PASS",n,"real structured tutor page and explicitly synthetic UI-response assertions",engineName,width);
  await context.close();
 }finally{service?.halt();await browser?.close();service?.server.closeAllConnections();if(service)await new Promise(r=>service.server.close(r));model.closeAllConnections();await new Promise(r=>model.close(r));store?.close();rmSync(dir,{recursive:true,force:true})}

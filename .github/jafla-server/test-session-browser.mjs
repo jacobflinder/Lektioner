@@ -53,7 +53,15 @@ try{
   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"responsive session view");
  }
  await pa.locator("#course").selectOption("Fy1");await pb.locator("#course").selectOption("Ma5");
- for(const p of [pa,pb])await p.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ for(const p of [pa,pb])await p.waitForFunction(()=>!document.querySelector("#ask").disabled&&document.body.dataset.avatarState==="ready");
+ const setMode=mode=>pa.evaluate(async mode=>{
+  const csrf=document.querySelector('meta[name="csrf"]').content;
+  return (await fetch("/mode",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf,mode,period:"today"})})).status;
+ },mode);
+ check(await setMode("pause")===200,"actual local test teacher pauses");
+ for(const p of [pa,pb]){await p.waitForFunction(()=>document.body.dataset.avatarState==="paused");check(await p.locator("#ask").isDisabled()&&await p.locator(".mark .avatar-pause").isVisible(),"session pause state");}
+ check(await setMode("normal")===200,"actual local test teacher resumes");
+ for(const p of [pa,pb])await p.waitForFunction(()=>document.body.dataset.avatarState==="ready"&&!document.querySelector("#ask").disabled);
  const [ca,cb]=await Promise.all([a.cookies(),b.cookies()]);
  const ac=ca.find(c=>c.name==="jafla_test_session"),bc=cb.find(c=>c.name==="jafla_test_session");
  check(ac&&bc&&ac.value!==bc.value&&ac.secure&&ac.httpOnly&&ac.sameSite==="Strict","real isolated secure cookies");
