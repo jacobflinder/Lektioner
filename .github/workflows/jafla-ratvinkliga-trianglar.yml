@@ -4,6 +4,7 @@ on:
     paths:
       - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
       - '.github/qa/jafla-ratvinkliga-trianglar.cjs'
+      - '.github/qa/visualisering-ratvinkliga-trianglar.cjs'
       - '.github/workflows/jafla-ratvinkliga-trianglar.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -28,6 +31,10 @@ jobs:
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla-ratvinkliga-trianglar.log 2>&1 &
           curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/mato1c/kapitel-4/ratvinkliga-trianglar/ >/dev/null
       - run: node .github/qa/jafla-ratvinkliga-trianglar.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - run: node .github/qa/visualisering-ratvinkliga-trianglar.cjs
         env:
           ENGINE: ${{ matrix.engine }}
           WIDTH: ${{ matrix.width }}
