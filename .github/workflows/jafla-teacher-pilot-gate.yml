@@ -2,6 +2,7 @@ name: Jafla teacher pilot gate
 on:
   pull_request:
     paths:
+      - '.github/qa/jafla-install-playwright.sh'
       - '.github/jafla-server/**'
       - '.github/workflows/jafla-teacher-pilot-gate.yml'
       - 'jafla/kunskap/**'
@@ -84,12 +85,7 @@ jobs:
           node-version: '22'
       - name: Install browser and OS dependencies (retry transient repository errors)
         run: |
-          npm install --no-save playwright@1.56.1
-          for attempt in 1 2 3; do
-            if npx playwright install --with-deps ${{ matrix.engine }}; then exit 0; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            sleep 5
-          done
+          bash .github/qa/jafla-install-playwright.sh ${{ matrix.engine }}
       - run: node .github/jafla-server/test-image-preview.mjs
         env:
           ENGINE: ${{ matrix.engine }}

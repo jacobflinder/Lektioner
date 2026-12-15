@@ -2,6 +2,7 @@ name: Jafla student preview QA
 on:
   pull_request:
     paths:
+      - '.github/qa/jafla-install-playwright.sh'
       - 'jafla/preview/**'
       - 'jafla/figurer/engine.mjs'
       - 'jafla/figurer/expression.mjs'
@@ -28,12 +29,7 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          npm install --no-save playwright@1.56.1
-          for attempt in 1 2 3; do
-            if npx playwright install --with-deps ${{ matrix.engine }}; then exit 0; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            sleep 5
-          done
+          bash .github/qa/jafla-install-playwright.sh ${{ matrix.engine }}
       - run: |
           mkdir -p "$RUNNER_TEMP/jafla-student-preview"
           node jafla/preview/build-student-preview.mjs "$RUNNER_TEMP/jafla-student-preview/preview.html"

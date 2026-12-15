@@ -1,5 +1,8 @@
 # Publishing lesson changes
 
+## Jafla – en gemensam arbetskö (2026-12-15)
+Alla Jafla 2.0-arbeten börjar med [jafla/HUVUDPLAN.md](jafla/HUVUDPLAN.md) och senaste samlade revision i PR #570. Skilj källbaserad undervisningskunskap, generella verktyg och orkestrering/elevupplevelse. Figurmotor är ett arbetspaket, inte hela produkten. Uppdatera respektive stabilt J2-ID, faktiska belägg och nästa steg i samma arbetsändring; bevara alla tidigare krav, andra grenars arbete och befintlig 1.0. HUVUDPLAN är enda övergripande arbetskö, äldre statusdokument är historik och belägg. Inga nya lärarattester, elevåtkomst eller metodändringar utan uttryckligt beslut.
+
 ## Jafla – lärarbeslut 2026-12-15 (överordnat äldre utrullningsbeslut)
 
 Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och möjligheten till serverfritt stöd; pausa omfattande manuell produktion av nya 1.0-installationer. Ingen automatisk versionsväxling. Gemensam figurmotor först, därefter verktygssamverkan och central integration. Återanvänd befintliga kunskapskort, server, testbank och Newtonpilot; starta inte en tredje kunskapsinhämtning. Följ [utvecklingsstatus](jafla/UTVECKLINGSPLAN.md). Alla käll-, metod-, sekretess-, kunskaps- och publiceringsgrindar gäller fortsatt; inga riktiga elevfrågor före huvudmannens säkerhets- och dataskyddsgodkännande. Samordna öppna PR:er #551–#554, #557 och #559; skriv inte över andra grenar.

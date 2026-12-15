@@ -1,4 +1,6 @@
 # JAFLA 2.0 – gemensam utvecklingsstatus
+
+**Aktuell arbetsordning och samordning: [HUVUDPLAN.md](HUVUDPLAN.md).** Detta dokument bevarar tidigare beslut, historik och belägg; dess äldre arbetsköer ska inte följas parallellt med huvudplanen. Inga ämnes-, käll- eller säkerhetskrav upphävs.
 Lärarbeslut 2026-12-15 (Jacob). Nytt huvudspår. Utkast, ej elevgodkänd tjänst.
 
 ## Beslut och gränser

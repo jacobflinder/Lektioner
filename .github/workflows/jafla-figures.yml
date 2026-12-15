@@ -2,6 +2,7 @@ name: Jafla 2 figure pilot QA
 on:
   pull_request:
     paths:
+      - '.github/qa/jafla-install-playwright.sh'
       - 'jafla/figurer/**'
       - 'jafla/omfattning/**'
       - '.github/qa/jafla-figures.mjs'
@@ -37,7 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: bash .github/qa/jafla-install-playwright.sh ${{ matrix.engine }}
       - run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla-figures.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8123/jafla/figurer/demo.html >/dev/null && break; sleep 1; done

@@ -1,5 +1,7 @@
 # Jafla 2.0 – samlad status och ansvar, 2026-12-15
 
+**Aktuell arbetsordning och samordning: [HUVUDPLAN.md](HUVUDPLAN.md).** Detta dokument bevarar tidigare beslut, historik och belägg; dess äldre arbetsköer ska inte följas parallellt med huvudplanen. Inga ämnes-, käll- eller säkerhetskrav upphävs.
+
 ## Verifierade delrevisioner
 | Del | Revision | Teststatus före samordning |
 |---|---|---|

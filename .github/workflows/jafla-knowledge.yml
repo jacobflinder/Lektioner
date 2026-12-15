@@ -2,6 +2,7 @@ name: Jafla knowledge QA
 on:
   pull_request:
     paths:
+      - '.github/qa/jafla-install-playwright.sh'
       - 'jafla/kunskap/**'
       - '.github/workflows/jafla-knowledge.yml'
       - 'jafla/pedagogik/**'
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: bash .github/qa/jafla-install-playwright.sh ${{ matrix.engine }}
       - run: node .github/qa/jafla-knowledge.cjs
         env:
           ENGINE: ${{ matrix.engine }}

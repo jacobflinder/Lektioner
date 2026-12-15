@@ -1460,3 +1460,7 @@ Tidigare granskningar och verifieringshistorik från server-/figurutkast bevarad
 
 ### JAFLA-CHAT-GRAPH-20261215 – yttre routning för reglagemoduler
 P2, åtgärd sparad/omtest krävs. d56895ea, run 49574163099, Chromium 390 jobb 152647503828: väntan på reglage timeout. teacher-service hade två specifika modulvägar, usage-panel släppte inte igenom dem. Lägg till exakt dessa två vägar efter samma lokala autentisering; inga fria filvägar. Browser-QA verifierar modulernas HTTP-status, typ och avvisad annan modul innan reglaget testas.
+
+
+### JAFLA-CI-20261215 – orelaterad Microsoft-paketkälla stoppar browserinstallation
+Teknisk testinfrastruktur, P2, åtgärd sparad/omtest krävs. Bas 3c48d0aa, teacher pilot 49574997300 jobb 152650494087 (WebKit 1280) och knowledge 49574997372 jobb 152650494740 (Chromium 1280): HTTP 403 från packages.microsoft.com/ubuntu/24.04/prod, apt exit 100 före innehållstest. Tre omförsök räckte inte. Gemensamt CI-skript använder pinnad Playwright, isolerar endast separat verifierad orelaterad Microsoft-prod-källa på tillfällig Ubuntu-runner, återställer vid exit. Inga apt-signaturkontroller avstängda, inga ändringar på Mac eller skol-PC, alla innehållstester kvarstår. Ny komplett CI krävs.
