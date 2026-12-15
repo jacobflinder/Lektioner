@@ -11,6 +11,7 @@ import sys
 import xml.etree.ElementTree as ET
 import sympy as s
 import symbolic_operations as symbolic
+from figure_checks import check as check_figure
 
 SYMBOLS = {name: s.Symbol(name, real=True) for name in ("x", "t", "a", "b", "c", "m", "v", "F", "C")}
 def tag(name, text=None, children=()):
@@ -218,6 +219,9 @@ def main():
             raise ValueError()
         req=json.loads(raw)
         if isinstance(req,dict):
+            if set(req)=={"mode","spec","result"} and req["mode"]=="figure":
+                print(json.dumps({"status":check_figure(req["spec"],req["result"]),"sympy":s.__version__}))
+                return
             if set(req)!={"mode","requests"} or req["mode"]!="compute" or not isinstance(req["requests"],list) or not 1<=len(req["requests"])<=3:
                 raise ValueError()
             print(json.dumps({"status":"computed","results":[computed(q) for q in req["requests"]],"sympy":s.__version__}))

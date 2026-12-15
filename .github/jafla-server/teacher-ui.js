@@ -20,6 +20,8 @@ function clearLocalDialogue(){
 const continuationAvailable=()=>sessionView?sessionContinuation:!!dialogueToken;
 const reasons={
  "access-denied":"Testsessionen saknas, är stängd eller har återkallats.",
+ "figure-result-mismatch":"Den oberoende kontrollen av figurens resultat stämde inte. Svaret visas inte.",
+ "figure-result-unavailable":"Den oberoende kontrollen av figurens resultat kunde inte utföras. Svaret visas inte.",
  "session-busy":"En fråga eller bildgranskning pågår redan i denna session.",
  "image-review-active":"Slutför eller kassera den pågående bildgranskningen först.",
  "image-batch-limit":"Den lokala bildtestgränsen har nåtts.",

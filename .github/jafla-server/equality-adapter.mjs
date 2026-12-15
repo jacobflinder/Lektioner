@@ -124,3 +124,9 @@ export function computePolynomial(requests,options={}){
   return {status:"computed",results:r.results,sympy:r.sympy};
  },options);
 }
+
+export function checkFigureResult(spec,result,options={}){
+ const payload={mode:"figure",spec,result};
+ if(!spec||!result||!["integral","area-between","resistor-network","complex-plane"].includes(spec.kind)||Buffer.byteLength(JSON.stringify(payload))>8192)return Promise.resolve(unavailable());
+ return runPython(payload,r=>r.status==="match"&&typeof r.sympy==="string"?{status:"match",sympy:r.sympy}:r.status==="mismatch"?{status:"mismatch"}:unavailable(),options);
+}

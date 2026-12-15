@@ -3,6 +3,7 @@
 // The original pipeline still validates the final answer and its citations.
 import {computePolynomial,validComputation} from "./equality-adapter.mjs";
 import {validFigureProposal} from "./structured-chat.mjs";
+import {verifyFigure} from "./figure-verifier.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
 import {isDeepStrictEqual} from "node:util";
 const shape=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")===k;
@@ -33,7 +34,9 @@ export function createToolLoop(provider,{python="python3"}={}){
     if(figureRequest(q)){
      const rendered=figure(q.spec,2);
      if(JSON.stringify(rendered.result??null).length>12000)throw Error("figure-result-too-large");
-     results.push({request:q,result:{kind:rendered.kind,summary:rendered.summary,values:rendered.result??null}});
+     const checked=await verifyFigure(q.spec,{python,signal});
+     if(checked.status==="mismatch"||checked.status==="unavailable")return failed("tool-figure-unavailable");
+     results.push({request:q,result:{kind:rendered.kind,summary:rendered.summary,values:rendered.result??null,...(checked.status==="match"?{resultCheck:checked}:{})}});
     }else results.push({request:q,result:computed.results[index++]});
    }
   }catch{return failed("tool-figure-unavailable")}
