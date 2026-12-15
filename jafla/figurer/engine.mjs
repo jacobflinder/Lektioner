@@ -199,7 +199,7 @@ export function figure(request, step=0) {
     const X=x=>50+(x-lo)/(hi-lo)*350,Y=y=>248-(y-low)/(high-low)*208;
     const colors=[blue,orange,purple],names=["f","g","h"];
     title="Trigonometriska grafer – "+(degrees?"grader":"radianer");
-    const tickChoices=degrees?[1,2,5,10,15,30,45,60,90,120,180,360,720]:[1/180,1/90,1/36,1/18,1/12,1/6,1/4,1/3,1/2,1,2,3,4];
+    const tickChoices=degrees?[1,2,5,10,15,30,45,60,90,120,180,360,720]:[1/180,1/90,1/36,1/18,1/12,1/6,1/4,1/2,1,2,3,4];
     const spacing=tickChoices.find(t=>(hi-lo)/t<=6)??turn*2;
     for(let i=Math.ceil(lo/spacing-1e-10);i<=Math.floor(hi/spacing+1e-10);i++){
       const x=i*spacing,xx=X(x);

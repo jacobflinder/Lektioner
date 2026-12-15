@@ -64,3 +64,6 @@ for(const request of [{...trig("deg"),unit:"auto"},{...trig("pi"),domain:[0,0]},
  let rejected=false;try{figure(request)}catch(e){rejected=e instanceof TypeError}check(rejected,"unsupported trig data rejected");
 }
 console.log("PASS "+count+" trigonometric figure assertions: angle units, period, transformations, tangent discontinuities, comparison");
+
+const axisPair=[figure({...trig("deg"),domain:[0,360]}),figure({...trig("pi"),domain:[0,2]})];check(axisPair[1].svg.includes("π/2")&&axisPair[1].svg.includes("3π/2"),"standard quarter-turn radian axis");
+console.log("PASS quarter-turn radian axis regression");
