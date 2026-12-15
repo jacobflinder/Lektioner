@@ -1,0 +1,27 @@
+# Jafla 2.0 – samlad status och ansvar, 2026-12-15
+
+## Verifierade delrevisioner
+| Del | Revision | Teststatus före samordning |
+|---|---|---|
+| Figurmotor, trigonometriska grafer, breddkrav (#564) | 0678412edc8ae69174a4fb7a1bb3b045e777044b | 10/10 figurjobb, kunskap, synk och lektionsstandard gröna |
+| Lokal lärartjänst, elevpreview, dialog (#567) | 1c66aafd83c1444fdff5da5c9f1dc9ac49ebd88a | fyra gröna sviter; endast syntetiska/avgränsade funktioner |
+| Kursregister (#568) | d015a639fa5b75937a47484ac808e13ee3986607 | fyra gröna sviter inklusive fem kursutdrag |
+| Fullbibliotek och lokal versionskontroll (#569) | 272c436be93c6efc58b5e4bb29f388d8faa83aa8 | två gröna sviter, 1132 kort, 218 adresser, 0 nya attester |
+
+## Samlad testversion
+Bas är #569:s aktuella lektionsrättelser och bibliotek; exakt senaste motor, omfattningsregister och server/preview hämtade från respektive gren, med deras Git-historik som föräldrar. Root AGENTS bevarar både framtida kursregister och lärarens bredd-/pilotbeslut. Pedagogik bevarar handledare-icke-examinator och full bredd. Fellogg bevarar huvudversionens och kunskapsarbetets historia plus 18 tekniska poster från servergrenen. Ingen ändring av ordinarie elevlektioner, ingen publicering och ingen elevtrafik. Ny gemensam CI krävs. En grön delgren räknas inte som gemensam verifiering. Inga påhittade lärargodkännanden. Alla 218 adresser × 9 funktionsområden kräver inventering; de 1962 kombinationerna är inte 1962 konstaterade brister utan inventeringsposter.
+
+## Återstående arbete – ansvar
+| Område | Ansvar | Återstår |
+|---|---|---|
+| Kursvis källkartläggning av grafer/figurer/beräkningar/tolkning | utvecklingsarbetet | inventera faktiska representationer och metoder, prioritera generella motorer, testmatris, redovisa källa som saknas |
+| Generell graf- och figurhantering, domäner, enheter, algebra, SymPy, Qwen-verktygsrouting | utvecklingsarbetet | bygg, testa, anslut till samma dialog och elevvy, verifiera representativa och svåra fall |
+| Bildtolkning | utvecklingsarbetet | verklig graf/figur/handstilsavläsning, bekräftelse, kontroll, säker hantering |
+| Kunskapsunderhåll och ny kurs | utvecklingsarbetet | versionssynk, kursregistrering, automatiska ändringsrapporter, lokal uppdatering, testfall |
+| Original och bok | Jacob endast när underlag saknas | tillhandahåll faktisk saknad original-PDF/film/bok, metodbeslut vid verklig konflikt. Inte läsa om allt åt utvecklaren |
+| Mac | Jacob med lokal Codex | först när samlad revision är stabil: hämta exakt revision, kör lokal testguide, verklig Qwen/oMLX/SymPy, resurser och samtidighet 1/5/10/20/30; ingen elevtrafik |
+| Pedagogisk/ämnesmässig attest | Jacob | granska förberedda konkreta exempel, jämförelser och öppna metodfrågor; uttrycklig versionsbunden attest, inte varje kodtest |
+| Dataskydd, minderåriga, drift och infrastruktur | Jacob + huvudman/IT | godkänd lösning, säkerhets- och dataskyddsbedömning; ingen direkt elevanslutning till privat Mac |
+| Framtida Fy2 och Ma nivå 1/2 | Jacob: undervisningsbeslut och källor; utvecklingsarbetet: teknik | vid faktisk ny undervisningskälla sampublicera kort, krav och test; inte förutsätta att materialet redan finns |
+
+Jacob behöver inte göra lokala installationsåtgärder i detta utvecklingsskede. Han behöver inte specificera varje saknad graf/figur. Nästa återstående tekniska etapp: källinventering, en generell säker uttrycksmodell och graf/figur-API med faktisk verktygsrouting och oberoende kontroll. Förbered konkreta lärarfrågor, inte obegränsad manuell granskning. Se [full funktionsomfattning](omfattning/KRAV.md). Samordning av tidigare grenar innebär inte slutgranskning, full funktionalitet eller godkänd elevdrift.
