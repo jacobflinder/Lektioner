@@ -548,6 +548,136 @@ export function figure(request, step=0) {
       result=view(root);
     }
     summary=step===0?"Idealiskt batteri och försumbart ledningsmotstånd. Identifiera först strömvägar och gemensamma anslutningspunkter.":step===1?(pureParallel?"Samma spänning över grenarna. Grenströmmarna summeras.":"Förenkla inifrån och ut. Serieresistanser summeras; för parallellgrenar summeras inverserna."):"Samma ström genom seriekopplade delar, samma spänning över parallellgrenar. Exakta rationella värden används i alla beräkningar. Idealiskt batteri; inga verkliga kopplingsråd.";
+  }else if(request.kind==="complex-plane"){
+    // Exact polar magnitudes c√d (positive rational c), exact angles in
+    // degrees or multiples of π. Geometry alone uses floating point.
+    const op=request.operation,rotation=op==="rotate-i",power=op==="power";
+    if(!["rotate-i","multiply","divide","power"].includes(op))fail();
+    shape(request,rotation?["version","kind","operation","rect"]:power?["version","kind","operation","unit","base","exponent"]:["version","kind","operation","unit","base","other"]);
+    int(request.version,1,1);
+    const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a||1n};
+    const R=(a,b=1n)=>{if(!b)fail();if(b<0n){a=-a;b=-b;}const g=gcd(a,b);a/=g;b/=g;if(a>1000000000000n||a< -1000000000000n||b>1000000000000n)fail();return [a,b]};
+    const sum=(a,b,k=1n)=>R(a[0]*b[1]+k*b[0]*a[1],a[1]*b[1]);
+    const mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]);
+    const rn=a=>Number(a[0])/Number(a[1]),rs=a=>a[1]===1n?String(a[0]):String(a[0])+"/"+String(a[1]);
+    const big=n=>n<0n?row(mo("−"),"<mn>"+String(-n)+"</mn>"):"<mn>"+String(n)+"</mn>";
+    const rm=a=>a[1]===1n?big(a[0]):a[0]<0n?row(mo("−"),frac(big(-a[0]),big(a[1]))):frac(big(a[0]),big(a[1]));
+    const parseR=(a,min,max,den=360)=>{if(!Array.isArray(a)||a.length!==2)fail();return R(BigInt(int(a[0],min,max)),BigInt(int(a[1],1,den)))};
+    // Radicand stays squarefree, so c√d can be displayed exactly.
+    const radical=(c,d)=>{if(!Number.isSafeInteger(d)||d<1||d>1000000)fail();for(let j=2;j*j<=d;j++)while(d%(j*j)===0){d/=j*j;c=mul(c,R(BigInt(j)))}return {c,d}};
+    const radmul=(a,b)=>radical(mul(a.c,b.c),a.d*b.d);
+    const radinv=a=>radical(div(R(1n),mul(a.c,R(BigInt(a.d)))),a.d);
+    const radpow=(a,n)=>{let b={c:R(1n),d:1},v=n<0?radinv(a):a;for(let i=0;i<Math.abs(n);i++)b=radmul(b,v);return b};
+    const radn=a=>rn(a.c)*Math.sqrt(a.d);
+    const radm=a=>a.d===1?rm(a.c):a.c[0]===0n?mn(0):row(...(a.c[0]<0n?[mo("−")]:[]),...(a.c[0]===a.c[1]||-a.c[0]===a.c[1]?[]:[rm(R(a.c[0]<0n?-a.c[0]:a.c[0],a.c[1]))]),sqrt(big(BigInt(a.d))));
+    const radtext=a=>rs(a.c)+(a.d===1?"":"√"+a.d);
+    const unitName=rotation?"deg":request.unit;
+    if(!["deg","pi"].includes(unitName))fail();
+    const turn=R(unitName==="deg"?360n:2n);
+    const radians=a=>rn(a)*(unitName==="deg"?Math.PI/180:Math.PI);
+    const am=a=>{
+      if(unitName==="deg")return row(rm(a),mo("°"));
+      if(a[0]===0n)return mn(0);
+      const n=a[0]<0n?-a[0]:a[0],top=row(...(n===1n?[]:[big(n)]),mi("π"));
+      return row(...(a[0]<0n?[mo("−")]:[]),a[1]===1n?top:frac(top,big(a[1])));
+    };
+    const polar=(r,a)=>row(radm(r),mo("("),mi("cos"),mo("("),am(a),mo(")"),mo("+"),mi("i"),mi("sin"),mo("("),am(a),mo(")"),mo(")"));
+    const p=(a)=>{shape(a,["radius","angle"]);shape(a.radius,["coefficient","radicand"]);return {r:radical(parseR(a.radius.coefficient,1,100,100),int(a.radius.radicand,1,100)),a:parseR(a.angle,-720,720)}};
+    const tidy=x=>Math.abs(x)<1e-12?0:x;
+    const point=(r,a)=>({x:tidy(radn(r)*Math.cos(radians(a))),y:tidy(radn(r)*Math.sin(radians(a))),radius:radn(r)});
+    const view=(r,a)=>({...point(r,a),radiusExact:{coefficient:rs(r.c),radicand:r.d},angleExact:rs(a),unit:unitName});
+    // Exact rectangular conversion for standard special angles only. No
+    // approximate coordinates are ever presented as an exact equality.
+    const table={0:[[1,1,1],[0,1,1]],2:[[1,2,3],[1,2,1]],3:[[1,2,2],[1,2,2]],4:[[1,2,1],[1,2,3]],6:[[0,1,1],[1,1,1]],8:[[-1,2,1],[1,2,3]],9:[[-1,2,2],[1,2,2]],10:[[-1,2,3],[1,2,1]],12:[[-1,1,1],[0,1,1]],14:[[-1,2,3],[-1,2,1]],15:[[-1,2,2],[-1,2,2]],16:[[-1,2,1],[-1,2,3]],18:[[0,1,1],[-1,1,1]],20:[[1,2,1],[-1,2,3]],21:[[1,2,2],[-1,2,2]],22:[[1,2,3],[-1,2,1]]};
+    const rectMath=(a,b)=>{
+      const out=[];
+      if(a.c[0])out.push(radm(a));
+      if(b.c[0]){
+        if(b.c[0]<0n)out.push(mo("−"));else if(out.length)out.push(mo("+"));
+        const mag={c:R(b.c[0]<0n?-b.c[0]:b.c[0],b.c[1]),d:b.d};
+        if(!(mag.c[0]===mag.c[1]&&mag.d===1))out.push(radm(mag));
+        out.push(mi("i"));
+      }
+      return row(...(out.length?out:[mn(0)]));
+    };
+    const exactRect=(r,a)=>{
+      const t=mul(a,R(12n,unitName==="deg"?180n:1n));if(t[1]!==1n)return null;
+      const pair=table[Number((t[0]%24n+24n)%24n)];if(!pair)return null;
+      return pair.map(([n,d,k])=>radmul(r,radical(R(BigInt(n),BigInt(d)),k)));
+    };
+    const signed=(x,y)=>rectMath({c:R(BigInt(x)),d:1},{c:R(BigInt(y)),d:1});
+    let vectors=[],scaled=null,output=null,circleRadius=null;
+    const colors=[blue,green,purple,orange];
+    const z=mi("z"),r1=sub("r","1"),r2=sub("r","2"),v1=sub("v","1"),v2=sub("v","2"),z1=sub("z","1"),z2=sub("z","2");
+    if(rotation){
+      if(!Array.isArray(request.rect)||request.rect.length!==2)fail();
+      const [a,b]=request.rect.map(v=>int(v,-100,100)),r=Math.hypot(a,b);
+      const original={x:a,y:b,radius:r},left={x:-b,y:a,radius:r},right={x:b,y:-a,radius:r};
+      vectors=[{...original,name:"z",color:blue}];title="Multiplicera och dividera med i";
+      add(z,mo("="),signed(a,b));
+      if(step>=1){
+        vectors.push({...left,name:"iz",color:green});
+        add(mi("i"),z,mo("="),mi("i"),mo("("),signed(a,b),mo(")"),mo("="),row(mn(a),mi("i")),mo(b<0?"−":"+"),row(mn(Math.abs(b)),sq(mi("i"))),mo("="),signed(-b,a));
+        if(r!==0)add(mi("v"),mo("→"),mi("v"),mo("+"),frac(mi("π"),mn(2)));
+        output={original,rotatedCCW:left};
+      }
+      if(step===2){
+        vectors.push({...right,name:"z/i",color:orange});circleRadius=r;
+        add(frac(mn(1),mi("i")),mo("="),frac(row(mo("−"),mi("i")),row(mi("i"),mo("("),mo("−"),mi("i"),mo(")"))),mo("="),mo("−"),mi("i"));
+        add(frac(z,mi("i")),mo("="),mo("−"),mi("i"),mo("("),signed(a,b),mo(")"),mo("="),signed(b,-a));
+        if(r!==0)add(mi("v"),mo("→"),mi("v"),mo("−"),frac(mi("π"),mn(2)));
+        add(row(mo("|"),mi("i"),z,mo("|")),mo("="),row(mo("|"),frac(z,mi("i")),mo("|")),mo("="),row(mo("|"),z,mo("|")),mo("="),sqrt(big(BigInt(a*a+b*b))));
+        output={...output,rotatedCW:right};
+      }
+      summary=r===0?"Noll har beloppet noll men inget argument.":step===0?"Utgå från z. Förutsäg var multiplikation och division med i hamnar.":step===1?"Multiplikation med i roterar 90° moturs utan att ändra absolutbeloppet.":"Division med i roterar 90° medurs. Alla tre tal har samma absolutbelopp.";
+    }else{
+      const a=p(request.base),b=power?null:p(request.other),n=power?int(request.exponent,-8,8):null;
+      const newR=power?radpow(a.r,n):radmul(a.r,op==="divide"?radinv(b.r):b.r);
+      const raw=power?mul(a.a,R(BigInt(n))):sum(a.a,b.a,op==="divide"?-1n:1n);
+      const turns=div(raw,turn),whole=turns[0]/turns[1],reduced=sum(raw,mul(turn,R(whole)),-1n);
+      const resultPoint=point(newR,reduced),initial=point(a.r,a.a);
+      if(!Number.isFinite(resultPoint.radius)||resultPoint.radius<1e-8||resultPoint.radius>1e8)fail();
+      vectors=[{...initial,name:power?"z":"z₁",color:blue},...(b?[{...point(b.r,b.a),name:"z₂",color:green}]:[])];
+      title=power?"De Moivres formel":op==="multiply"?"Multiplikation i polär form":"Division i polär form";
+      add(power?z:z1,mo("="),polar(a.r,a.a));if(b)add(z2,mo("="),polar(b.r,b.a));
+      const bracket=(...a)=>row(mo("("),...a,mo(")"));
+      const pow=(a,n)=>"<msup>"+a+n+"</msup>";
+      const cossin=v=>row(mi("cos"),v,mo("+"),mi("i"),mi("sin"),v);
+      const target=power?pow(z,mi("n")):op==="multiply"?row(z1,z2):frac(z1,z2);
+      const calcTarget=power?pow(z,mn(n)):target;
+      if(step>=1){
+        const scaleR=power?pow(mi("r"),mi("n")):op==="multiply"?row(r1,r2):frac(r1,r2),scaleV=power?row(mi("n"),mi("v")):bracket(v1,mo(op==="divide"?"−":"+"),v2);
+        add(target,mo("="),scaleR,bracket(cossin(power?bracket(scaleV):scaleV)));
+        const numericR=power?pow(bracket(radm(a.r)),mn(n)):op==="multiply"?row(radm(a.r),mo("⋅"),radm(b.r)):frac(radm(a.r),radm(b.r));
+        add(mi("r"),mo("="),numericR,mo("="),radm(newR));
+        scaled=point(newR,a.a);vectors.push({...scaled,name:"Skalad",color:purple,dashed:true});
+        output={original:view(a.r,a.a),...(b?{other:view(b.r,b.a)}:{}),scaled:view(newR,a.a)};
+      }
+      if(step===2){
+        const numericV=power?row(mn(n),mo("⋅"),am(a.a)):row(am(a.a),mo(op==="divide"?"−":"+"),am(b.a));
+        add(mi("v"),mo("="),numericV,mo("="),am(raw));
+        if(whole!==0n)add(mi("v"),mo("="),am(raw),mo(whole<0n?"+":"−"),big(whole<0n?-whole:whole),mo("⋅"),am(turn),mo("="),am(reduced));
+        add(calcTarget,mo("="),polar(newR,reduced));
+        const exact=exactRect(newR,reduced);
+        if(exact)add(calcTarget,mo("="),rectMath(...exact));
+        vectors.push({...resultPoint,name:power?"zⁿ":"Resultat",color:orange});
+        circleRadius=resultPoint.radius;output={...output,result:view(newR,reduced),rawAngle:rs(raw),exactRect:exact?exact.map(a=>({coefficient:rs(a.c),radicand:a.d})):null};
+      }
+      // Preserve source sequence: scale first, then rotate. One fixed scale
+      // over the three states. A tiny arrow remains at its true coordinate.
+      summary=step===0?"Givna komplexa tal. Förutsäg belopp och riktning.":step===1?power?"Upphöj beloppet till exponenten. Den lila pilen har fortfarande ursprunglig riktning.":"Beräkna det nya beloppet. Den lila pilen är skalad men ännu inte roterad.":power?"Multiplicera argumentet med exponenten. Kontrollera belopp och kvadrant.":"Addera eller subtrahera argumenten. Kontrollera belopp och riktning.";
+    }
+    const maxRadius=rotation?Math.hypot(...request.rect):Math.max(...vectors.map(v=>v.radius),radn((()=>{const a=p(request.base);return power?radpow(a.r,request.exponent):radmul(a.r,op==="divide"?radinv(p(request.other).r):p(request.other).r)})()));
+    const scale=110/Math.max(maxRadius,1e-8),cx=220,cy=143;
+    body+=line(58,cy,382,cy)+line(cx,271,cx,15)+label(400,cy+5,"Re")+label(cx+18,20,"Im","start")+label(cx-9,cy+18,"0","end");
+    if(circleRadius>0)body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+circleRadius*scale+'" fill="none" stroke="#bccbd2" stroke-width="1.2"/>';
+    vectors.forEach((v,i)=>{
+      const dx=v.x*scale,dy=-v.y*scale;
+      body+='<g data-vector="'+i+'">'+arrow(cx,cy,dx,dy,v.color,2.7,!!v.dashed)+'<circle cx="'+(cx+dx)+'" cy="'+(cy+dy)+'" r="2.7" fill="'+v.color+'"/></g>';
+      const xx=25+i*108;body+=line(xx,298,xx+19,298,v.color,3,!!v.dashed)+label(xx+23,303,v.name,"start",v.color);
+    });
+    if(maxRadius>0)body+=label(220,280,"Samma skala på Re- och Im-axlarna");
+    result=output;
   }else if(request.kind==="right-triangle"){
     shape(request,["version","kind","legs"]);int(request.version,1,1);
     if(!Array.isArray(request.legs)||request.legs.length!==2)fail();

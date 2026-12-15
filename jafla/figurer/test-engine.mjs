@@ -176,3 +176,39 @@ expCheck(sine.svg.includes('data-curve="f"')&&sine.math.join("").includes("sin")
 const tanSpec={...sineSpec,domain:[-1,1],curves:[{expression:{op:"tan",arg:{op:"x"}}}]};
 expCheck(figure(tanSpec,0).svg.includes('data-curve="f"'),"tangent within one branch");
 expCheck((()=>{try{figure({...tanSpec,domain:[-2,2]},0);return false}catch(e){return e instanceof TypeError}})(),"reject interval spanning tangent pole");
+
+const cp=(operation,more)=>({version:1,kind:"complex-plane",operation,...more});
+const pr=(c,d=1,k=1,a=0,b=1)=>({radius:{coefficient:[c,d],radicand:k},angle:[a,b]});
+let complexTests=0;const cxCheck=(v,m)=>{if(!v)throw Error(m);complexTests++};
+for(const [a,b] of [[2,1],[-2,1],[-2,-1],[2,-1],[0,3],[3,0],[0,0]]){
+ const q=cp("rotate-i",{rect:[a,b]}),f=[0,1,2].map(i=>figure(q,i));
+ cxCheck(f[0].result===null&&f[1].result.rotatedCCW.x===-b&&f[1].result.rotatedCCW.y===a&&f[2].result.rotatedCW.x===b&&f[2].result.rotatedCW.y===-a,"i rotation coordinates");
+ cxCheck(f[0].math.every((m,i)=>m===f[1].math[i])&&f[1].math.every((m,i)=>m===f[2].math[i]),"cumulative exact rows");
+ cxCheck(!/NaN|Infinity|undefined/.test(f[2].svg+f[2].math.join("")),"finite geometry");
+ if(a===0&&b===0)cxCheck(f[2].summary.includes("inget argument")&&!f[2].math.join("").includes("<mi>v</mi>"),"zero has no argument");
+}
+const polarCases=[
+ [cp("multiply",{unit:"pi",base:pr(2,1,1,1,6),other:pr(3,1,1,1,3)}),6,"1/2",0,6],
+ [cp("divide",{unit:"pi",base:pr(2,1,1,1,6),other:pr(3,1,1,1,1,3)}),2/3,"-1/6",Math.sqrt(3)/3,-1/3],
+ [cp("power",{unit:"deg",base:pr(2,1,1,150),exponent:5}),32,"30",16*Math.sqrt(3),16],
+ [cp("power",{unit:"pi",base:pr(3,1,1,5,6),exponent:4}),81,"4/3",-81/2,-81*Math.sqrt(3)/2],
+ [cp("power",{unit:"pi",base:pr(1,1,2,1,4),exponent:3}),2*Math.sqrt(2),"3/4",-2,2],
+ [cp("power",{unit:"pi",base:pr(1,2,1,1,2),exponent:3}),1/8,"3/2",0,-1/8],
+ [cp("power",{unit:"deg",base:pr(1,1,2,45),exponent:-2}),1/2,"-90",0,-.5],
+ [cp("power",{unit:"deg",base:pr(2,1,1,-45),exponent:0}),1,"0",1,0]
+];
+for(const [q,r,a,x,y] of polarCases){
+ const f=[0,1,2].map(i=>figure(q,i)),v=f[2].result.result;
+ cxCheck(f[0].result===null&&!Object.hasOwn(f[1].result,"result"),"rotation withheld until final");
+ cxCheck(Math.abs(v.radius-r)<1e-9&&v.angleExact===a&&Math.abs(v.x-x)<1e-9&&Math.abs(v.y-y)<1e-9,"exact source polar operation");
+ cxCheck(f[0].math.every((m,i)=>m===f[1].math[i])&&f[1].math.every((m,i)=>m===f[2].math[i]),"cumulative polar method");
+ cxCheck(f[2].result.exactRect!==null&&!/NaN|Infinity|undefined/.test(f[2].svg+f[2].math.join("")),"exact special angle conversion");
+ // The same original vector pixels at every step: no rescaling during reveal.
+ cxCheck(f.every(s=>s.svg.match(/<g data-vector="0">.*?<\/g>/)?.[0]===f[0].svg.match(/<g data-vector="0">.*?<\/g>/)?.[0]),"fixed geometric scale");
+}
+const unknown=figure(cp("power",{unit:"deg",base:pr(2,1,1,17),exponent:3}),2);
+cxCheck(unknown.result.exactRect===null&&unknown.result.result.angleExact==="51","unsupported special angle stays exact polar");
+for(const q of [cp("power",{unit:"rad",base:pr(2),exponent:2}),cp("power",{unit:"pi",base:pr(0),exponent:0}),cp("divide",{unit:"deg",base:pr(2),other:pr(0)}),cp("power",{unit:"deg",base:pr(2),exponent:9}),cp("rotate-i",{rect:[1.2,3]}),cp("rotate-i",{rect:[2,3],markup:"<script>"})]){
+ let rejected=false;try{figure(q)}catch(e){rejected=e instanceof TypeError}cxCheck(rejected,"invalid complex data denied");
+}
+console.log("PASS",complexTests,"general exact polar operations and rotation geometry");

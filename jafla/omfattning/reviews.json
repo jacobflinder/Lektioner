@@ -319,6 +319,76 @@
           "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
         }
       ]
+    },
+    {
+      "path": "ma4/kapitel-4/polar-multiplikation-division/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 4.2 Komplexa tal i polär form Multiplikation och division i polär form Na24.pdf s.1, kort -2/-3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-POLAR-CALC-01",
+          "description": "Belopp multipliceras/divideras; argument adderas/subtraheras; polär metod, grader/radianer, rektangulärt svar där det efterfrågas.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/polar-multiplikation-division/index.html",
+      "area": "figure-create",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1, befintligt geometriskt kort -4",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-POLAR-FIG-01",
+          "description": "Skala vektorn först och rotera därefter, lika skala i huvudfigur, tydlig riktning.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261106 4.3 Potenser och komplexa tal de Moivres formel.pdf s.3–9,11–14; kort -3/-4/-6/-8",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-CALC-01",
+          "description": "Belopp upphöjs, argument multipliceras, heltalsvillkor, reducera hela varv och exakt rektangulär form; dubbelvinkelformler motiveras genom att jämföra real- och imaginärdel.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "figure-create",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1–3,8–9; kort -2",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-FIG-01",
+          "description": "Talplan, upprepade rotationer och beloppsändring; bevara lika skala och ange om detalj använder annan skala.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1–2,4–6,8–9,11–15",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-DIALOGUE-01",
+          "description": "Förutsäg före beräkning; skilj längd och vinkel, rätta fel med i²; ingen hjälp under enskilt avslut.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
     }
   ]
 }

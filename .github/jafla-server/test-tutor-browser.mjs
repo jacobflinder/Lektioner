@@ -110,6 +110,18 @@ try{
  check(await page.locator(".visual-panel math").count()===circuitStates[2].math.length&&await firstCircuitRow.evaluate(e=>e.isConnected),"circuit MathML stays cumulative");
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"circuit no full-page overflow");
  await page.screenshot({path:join(output,"tutor-"+engineName+"-"+width+"-circuit.png"),fullPage:true});
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ await page.unroute(origin+"/api/answer");
+ const complex={version:1,kind:"complex-plane",operation:"power",unit:"deg",base:{radius:{coefficient:[2,1],radicand:1},angle:[150,1]},exponent:5};
+ const complexStates=[0,1,2].map(i=>{const {kind,step,title,summary,svg,math}=figure(complex,i);return {kind,step,title,summary,svg,math}});
+ await page.route(origin+"/api/answer",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,outcome:"answer",answer:"Syntetisk potens.",steps:[],suggestions:[],visualization:{kind:complex.kind,interpretation:complex,states:complexStates,scope:"Motorberäknad, ej oberoende verifierad."}})}));
+ await page.locator("#question").fill("Visa en syntetisk komplex potens");await page.locator("#ask").click();
+ await page.locator("#chat-tools .visual-panel svg").waitFor();
+ const cpNext=page.locator("#chat-tools").getByRole("button",{name:"Visa nästa figursteg",exact:true});
+ await cpNext.click();await cpNext.click();
+ check(await page.locator("#chat-tools .visual-panel math").count()===complexStates[2].math.length,"complex polar steps rendered");
+ check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"complex plane no full-page overflow");
+ await page.screenshot({path:join(output,"tutor-"+engineName+"-"+width+"-complex.png"),fullPage:true});
  check(errors.length===0&&network.every(u=>u.startsWith(origin+"/")),"no errors or external resources");
  console.log("PASS",n,"real structured tutor page and explicitly synthetic UI-response assertions",engineName,width);
  await context.close();
