@@ -21,7 +21,9 @@ const server=http.createServer(async(req,res)=>{
  if(mode==="redirect"){res.writeHead(302,{Location:"https://example.invalid"});res.end();return}
  if(mode==="huge"){res.end("x".repeat(260000));return}
  if(mode==="bad-json"){res.end("{");return}
+ if(mode==="structured-benchmark"&&req.url==="/v1/tokenize")return res.end(JSON.stringify({count:90,max_model_len:8192,tokens:Array(90).fill(1)}));
  const r=envelope();
+ if(mode==="structured-benchmark"){const d=JSON.parse(last.body.messages[1].content);r.choices[0].message.content=JSON.stringify(d.toolResults?{outcome:"answer",answer:"Syntetisk transportmock, ej ämnessvar.",citations:[d.evidence[0].id],steps:[{title:"Transportkontroll",text:"Syntetiskt kontrolluttryck.",equations:[{left:"2+3",right:"5"}]}],suggestions:[],figure:null}:{requests:[{kind:"evaluate",expression:"2+3"}]});}
  if(mode==="benchmark"){const data=JSON.parse(last.body.messages[1].content);r.choices[0].message.content=JSON.stringify({...good,citations:[data.evidence[0].id]});}
  if(mode==="no-usage")delete r.usage;
  if(mode==="bad-usage")r.usage.total_tokens=1;
@@ -151,8 +153,8 @@ try{
  
  mode="benchmark";
  const script=fileURLToPath(new URL("./local-benchmark.mjs",import.meta.url));
- const exec=args=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_OMLX_REASONING:"auto",JAFLA_BENCHMARK_MAX_TOKENS:"768",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"0",JAFLA_BENCHMARK_START_PAUSED:"0",JAFLA_BENCHMARK_PANEL_PORT:"8788"}});
+ const exec=(args,patch={})=>new Promise((resolve,reject)=>{
+  const child=spawn(process.execPath,[script,...args],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_OMLX_REASONING:"auto",JAFLA_BENCHMARK_MAX_TOKENS:"768",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"0",JAFLA_BENCHMARK_START_PAUSED:"0",JAFLA_BENCHMARK_PANEL_PORT:"8788",...patch}});
   let stdout="",stderr="";
   child.stdout.on("data",b=>stdout+=b);child.stderr.on("data",b=>stderr+=b);
   child.on("error",reject);child.on("close",code=>resolve({code,stdout,stderr}));
@@ -172,6 +174,14 @@ try{
   test(usage.total.received===30&&usage.total.finished===30&&usage.total.accepted===30&&usage.total.images===0,"benchmark records actual 30 arrivals and results");
   test(usage.courses.every(c=>c.received===6)&&usage.total.meanLatencyMs!==null,"all five course counters and measured latency");
  }finally{store.close()}
+ mode="structured-benchmark";
+ const structuredEnv={JAFLA_SYNTHETIC_USAGE_DB:"",JAFLA_LOCAL_API_KEY:"synthetic-api-key",JAFLA_OMLX_CONTEXT_TOKENS:"8192",JAFLA_BENCHMARK_MAX_TOKENS:"512"};
+ const structured=await exec(["--run-local-structured-synthetic",String(port),config.model,"5","1"],structuredEnv);
+ const sr=JSON.parse(structured.stdout);
+ test(structured.code===0&&sr.structuredChat&&sr.actualAnswers===5&&sr.toolRounds===5&&sr.checkedEquations===5&&sr.reservationPerQuestion===16384,"five courses through actual structured benchmark and SymPy with HTTP mock");
+ test(sr.results.every(x=>x.metrics.totalTokens===240)&&sr.p95ArrivalToCompletionMs>=sr.p95Ms,"both model calls accounted and queue included");
+ const refused=await exec(["--run-local-structured-synthetic",String(port),config.model,"5","1"],{...structuredEnv,JAFLA_LOCAL_API_KEY:""});test(refused.code!==0,"structured test requires authenticated local engine");
+ mode="benchmark";
  const livePassword="synthetic-benchmark-panel-password";
  const beforeLive=calls;
  const live=spawn(process.execPath,[script,"--run-local-synthetic",String(port),config.model,"5","2"],{stdio:["ignore","pipe","pipe"],env:{...process.env,JAFLA_LOCAL_API_KEY:"",JAFLA_SYNTHETIC_USAGE_DB:usagePath,JAFLA_BENCHMARK_PANEL:"1",JAFLA_BENCHMARK_START_PAUSED:"1",JAFLA_BENCHMARK_PANEL_PORT:"0",JAFLA_PANEL_PASSWORD:livePassword}});

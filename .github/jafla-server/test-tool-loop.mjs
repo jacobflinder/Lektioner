@@ -60,6 +60,8 @@ try{
  replies=[{requests:[cosRequest]},cosFinal];r=await run({...body,question:"Derivera cos(x)."},auth);
  check(r.ok&&r.equationChecks.status==="match"&&seen.at(-1).toolResults[0].result.exact==="-sin(x)","symbolic operation through actual local HTTP adapter and final verification");
  before=calls.length;r=await make({...config,verifiedIds:[]})(body,auth);check(!r.ok&&r.reason==="no-approved-sources"&&calls.length===before,"original approval gate unchanged");
+ const unavailablePython=createSimulatedPipeline({gate:createPilotGate(config),pedagogy:"Syntetiskt test",provider:wrapped,structuredChat:true,python:"/nonexistent-jafla-python"});
+ replies=[final];r=await unavailablePython(body,auth);check(!r.ok&&r.reason==="structured-equation-unavailable","configured Python used in final equality check");
  console.log("PASS",n,"bounded general tool-loop assertions, real SymPy, renderer and mock local HTTP");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
 

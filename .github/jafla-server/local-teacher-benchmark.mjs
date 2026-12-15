@@ -133,8 +133,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    const contextById=contextPath?readJson(contextPath,64*1024).data:{};
    const local={port:Number(p),model,maxTokens,omlxReasoning:reasoning,omlxContextTokens:process.env.JAFLA_OMLX_CONTEXT_TOKENS===undefined?null:Number(process.env.JAFLA_OMLX_CONTEXT_TOKENS),apiKey:process.env.JAFLA_LOCAL_API_KEY??""};
    if(structuredChat){if(!local.apiKey||local.omlxContextTokens!==8192)throw Error("Structured bank requires authenticated oMLX and explicit 8192 context");}
-   const reserveUnits=structuredChat?8192:32000,maxRequests=structuredChat?170:85;
-   const pilot=createVerifiedLocalPilot({library:{expectedRevision,maxRequests,budgetUnits:maxRequests*reserveUnits,reserveUnits},local,reportTechnicalMetadata:true,structuredChat});
+   const reserveUnits=structuredChat?16384:32000,maxRequests=structuredChat?170:85;
+   const pilot=createVerifiedLocalPilot({library:{expectedRevision,maxRequests,budgetUnits:maxRequests*reserveUnits,reserveUnits},local,reportTechnicalMetadata:true,structuredChat,python:process.env.JAFLA_PYTHON??"python3"});
    const imageProvider=fixtureDirectory!==null?createLocalProvider(local):null;
    const report=await runTeacherBenchmark({bankPath,contextById,pilot,modelLabel:model,maxTokens,reasoning,fixtureDirectory,imageProvider,structuredChat});
    console.log(JSON.stringify(report,null,2));

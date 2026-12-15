@@ -35,7 +35,7 @@ function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserv
   const assertCheckout = () => {
     if (realpathSync(git("rev-parse","--show-toplevel")) !== root ||
         git("rev-parse","HEAD") !== expectedRevision ||
-        git("status","--porcelain","--untracked-files=no") !== "") throw Error("Untrusted or modified tracked checkout");
+        git("status","--porcelain","--untracked-files=no") !== "" || git("ls-files","-v","-z").split("\0").some(s=>s&&(/^[a-z]/.test(s)||s.startsWith("S ")))) throw Error("Untrusted or modified tracked checkout");
   };
   assertCheckout();
   // Existing publication checker independently validates card/source digests and
@@ -62,17 +62,17 @@ export function loadVerifiedPilot(config){return loadVerifiedContext(config).gat
 // approvals and pedagogy. Explicitly still a teacher-only synthetic pilot.
 // No HTTP listener, no operator auth from user input, no automatic public access.
 // Existing batch reservation is measured in local tokens, not economic quotas.
-export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false,sharedQueue=null,structuredChat=false}){
+export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false,sharedQueue=null,structuredChat=false,python="python3"}){
   if(typeof reportTechnicalMetadata!=="boolean")throw Error("Invalid synthetic report option");
   const {gate,pedagogy}=loadVerifiedContext({...library,courseWide:structuredChat});
   const provider=createLocalProvider(local);
-  const tutorProvider=structuredChat?createToolLoop(provider):provider;
-  const standardAnswer=createSimulatedPipeline({gate,pedagogy,provider:tutorProvider,timeoutMs,structuredChat});
+  const tutorProvider=structuredChat?createToolLoop(provider,{python}):provider;
+  const standardAnswer=createSimulatedPipeline({gate,pedagogy,provider:tutorProvider,timeoutMs,structuredChat,python});
   // Only for the explicit internal synthetic benchmark. Report the exact source
   // IDs actually sent to the provider, not a model's citation claims.
   const rawAnswer=reportTechnicalMetadata?async(body,auth,history=null,visibleStep=null,resourceContext=null)=>{
     let providerInvoked=false,sourceIds=[],metrics=null;
-    const run=createSimulatedPipeline({gate,pedagogy,timeoutMs,structuredChat,provider:async(input,meta)=>{
+    const run=createSimulatedPipeline({gate,pedagogy,timeoutMs,structuredChat,python,provider:async(input,meta)=>{
       providerInvoked=true;sourceIds=input.data.evidence.map(c=>c.id);
       const response=await tutorProvider(input,meta);metrics=response.metrics??null;return response;
     }});

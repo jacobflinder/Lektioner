@@ -8,6 +8,9 @@ import {createUsagePanel,runtimeSnapshot} from "./usage-panel.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
+import {createToolLoop} from "./tool-loop.mjs";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
 
 const specs=[
  ["Fy1","fy1","Resultantkraft","Vid konstant massa gäller F_res = m a. I den syntetiska situationen verkar två motriktade krafter, positiv riktning åt höger."],
@@ -32,20 +35,26 @@ const makeCase=i=>{
  return {id:"local-case-"+(i+1),course:c.course,question,expected,card:c};
 };
 const args=process.argv.slice(2);
-if(args[0]!=="--run-local-synthetic"||args.length!==5){
- console.error("Usage: node .github/jafla-server/local-benchmark.mjs --run-local-synthetic PORT MODEL QUESTIONS CONCURRENCY");
+const structuredChat=args[0]==="--run-local-structured-synthetic";
+if(!["--run-local-synthetic","--run-local-structured-synthetic"].includes(args[0])||args.length!==5){
+ console.error("Usage: node .github/jafla-server/local-benchmark.mjs --run-local-synthetic|--run-local-structured-synthetic PORT MODEL QUESTIONS CONCURRENCY");
  console.error("QUESTIONS 1..30; CONCURRENCY 1..8. Verify model is fully local, offline and logging is disabled before running.");
  process.exit(2);
 }
 const [port,model,questions,concurrency]=[Number(args[1]),args[2],Number(args[3]),Number(args[4])];
 if(!Number.isSafeInteger(questions)||questions<1||questions>30||!Number.isSafeInteger(concurrency)||concurrency<1||concurrency>8||concurrency>questions)throw Error("Invalid benchmark limits");
 const omlxReasoning=process.env.JAFLA_OMLX_REASONING??"auto";
-const maxTokens=Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??768);
+const maxTokens=Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??(structuredChat?2048:768));
 const omlxContextTokens=process.env.JAFLA_OMLX_CONTEXT_TOKENS===undefined?null:Number(process.env.JAFLA_OMLX_CONTEXT_TOKENS);
 const provider=createLocalProvider({port,model,omlxContextTokens,apiKey:process.env.JAFLA_LOCAL_API_KEY||"",maxTokens,omlxReasoning,timeoutMs:120000});
 const pedagogy=readFileSync(new URL("../../jafla/pedagogik/kravspecifikation.md",import.meta.url),"utf8");
-const reserveUnits=32000;
-const gate=createPilotGate({revision:"a".repeat(40),knowledge:cards,verifiedIds:cards.map(c=>c.id),selectIds:(_q,course)=>cards.filter(c=>c.course===course).map(c=>c.id),maxRequests:questions,budgetUnits:questions*reserveUnits,reserveUnits});
+const python=process.env.JAFLA_PYTHON??"python3";
+if(structuredChat&&(!process.env.JAFLA_LOCAL_API_KEY||omlxContextTokens!==8192))throw Error("Structured synthetic test requires authenticated oMLX and explicit 8192 context");
+const root=fileURLToPath(new URL("../../",import.meta.url));
+const revision=structuredChat?execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim():"a".repeat(40);
+const tutor=structuredChat?createToolLoop(provider,{python}):provider;
+const reserveUnits=structuredChat?16384:32000;
+const gate=createPilotGate({revision,courseWide:structuredChat,knowledge:cards,verifiedIds:cards.map(c=>c.id),selectIds:(_q,course)=>cards.filter(c=>c.course===course).map(c=>c.id),maxRequests:questions,budgetUnits:questions*reserveUnits,reserveUnits});
 const auth={teacher:true,syntheticOnly:true};
 const started=performance.now(),results=new Array(questions);
 const usage=process.env.JAFLA_SYNTHETIC_USAGE_DB?openUsage(process.env.JAFLA_SYNTHETIC_USAGE_DB):null;
@@ -59,7 +68,7 @@ async function worker(i,{queueMs}){
  const c=makeCase(i),t=performance.now();
  const finishUsage=tickets[i];
  let metrics=null;
- const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await provider(input,meta);metrics=r.metrics;return r},timeoutMs:125000});
+ const run=createSimulatedPipeline({gate,pedagogy,provider:async(input,meta)=>{const r=await tutor(input,meta);metrics=r.metrics;return r},timeoutMs:125000,structuredChat,python});
  const response=await run({course:c.course,question:c.question},auth);
  results[i]={id:c.id,course:c.course,question:c.question,expectedForTeacher:c.expected,queueMs,latencyMs:Math.round(performance.now()-t),completedAtMs:Math.round(performance.now()-started),metrics,response};
  finishUsage?.({accepted:response.ok,latencyMs:results[i].latencyMs,queueMs});
@@ -83,5 +92,8 @@ const elapsedMs=Math.round(performance.now()-started),completed=results.filter(B
 const latencies=completed.map(x=>x.latencyMs).sort((a,b)=>a-b);
 const percentile=p=>latencies.length?latencies[Math.min(latencies.length-1,Math.ceil(latencies.length*p)-1)]:null;
 const tokens=completed.reduce((sum,x)=>sum+(x.metrics?.completionTokens||0),0);
-console.log(JSON.stringify({kind:"local-synthetic-benchmark",model,omlxReasoningRequested:omlxReasoning,omlxContextTokens,maxTokens,temperature:0,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,truncated:completed.filter(x=>x.metrics?.finishReason==="length").length,reasoningTokenReports:completed.filter(x=>x.metrics?.reasoningTokens!==null&&x.metrics?.reasoningTokens!==undefined).length,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),queue:queue.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
-if(completed.length!==questions||completed.some(x=>!x.response.ok))process.exitCode=1;
+const answers=completed.filter(x=>x.response.ok&&x.response.outcome==="answer");
+const endToEnd=completed.map(x=>x.completedAtMs).sort((a,b)=>a-b);
+const e2e=p=>endToEnd.length?endToEnd[Math.min(endToEnd.length-1,Math.ceil(endToEnd.length*p)-1)]:null;
+console.log(JSON.stringify({kind:"local-synthetic-benchmark",structuredChat,revision:structuredChat?revision:null,reservationPerQuestion:reserveUnits,model,omlxReasoningRequested:omlxReasoning,omlxContextTokens,maxTokens,temperature:0,questions,concurrency,completed:completed.length,acceptedByTechnicalGate:completed.filter(x=>x.response.ok).length,actualAnswers:answers.length,abstentions:completed.filter(x=>x.response.ok&&x.response.outcome!=="answer").length,toolRounds:completed.filter(x=>x.metrics?.toolRound?.calls===2).length,checkedEquations:answers.filter(x=>x.response.equationChecks?.status==="match").length,p50ArrivalToCompletionMs:e2e(.5),p95ArrivalToCompletionMs:e2e(.95),unstarted:questions-completed.length,elapsedMs,p50Ms:percentile(.5),p95Ms:percentile(.95),generatedTokens:tokens,truncated:completed.filter(x=>x.metrics?.finishReason==="length").length,reasoningTokenReports:completed.filter(x=>x.metrics?.reasoningTokens!==null&&x.metrics?.reasoningTokens!==undefined).length,aggregateTokensPerSecond:elapsedMs?Math.round(tokens*1000/elapsedMs*10)/10:null,gate:gate.status(),queue:queue.status(),warning:"Not pedagogically graded. Synthetic cards only; no approval of any real course content. Gate success is not correctness. Includes queue and model startup. No TTFT or memory telemetry measured.",results:completed},null,2));
+if(completed.length!==questions||completed.some(x=>!x.response.ok)||structuredChat&&answers.length!==questions)process.exitCode=1;

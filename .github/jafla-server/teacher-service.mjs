@@ -50,7 +50,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
  const queue=createLocalQueue({maxParallel:1,maxPending:30});
  const dialogue=createDialogueContext({extended:structuredChat});
  const figureContext=createFixtureQuestionContext({revision:library.expectedRevision,boundFigure:fixtureFigure});
- const verified=createVerifiedLocalPilot({library,local,sharedQueue:queue,image:allowSyntheticImages?{python,maxReads:15,reserveUnits:8192}:null,reportTechnicalMetadata:true,structuredChat});
+ const verified=createVerifiedLocalPilot({library,local,sharedQueue:queue,image:allowSyntheticImages?{python,maxReads:15,reserveUnits:8192}:null,reportTechnicalMetadata:true,structuredChat,python});
  const catalog=JSON.parse(readFileSync(join(root,"jafla/kunskap/catalog.json"),"utf8"));
  const lessons=catalog.lessons.filter(c=>c.kind==="lesson"&&courses.includes(c.course)).map(c=>({course:c.course,url:c.url,title:c.title}));
  const lessonMap=new Map(lessons.map(c=>[c.url,c]));
@@ -255,7 +255,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    guard=acquireRunMarker(directory);
    store=openUsage(join(directory,"usage.sqlite"));
    const local={port:8000,model:process.env.JAFLA_LOCAL_MODEL,apiKey:process.env.JAFLA_LOCAL_API_KEY,omlxContextTokens:8192,maxTokens:Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),omlxReasoning:process.env.JAFLA_OMLX_REASONING??"off"};
-   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*8192,reserveUnits:8192},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1",syntheticSessionTests:process.env.JAFLA_SYNTHETIC_SESSION_TESTS==="1"});
+   const structuredChat=process.env.JAFLA_STRUCTURED_CHAT==="1",reserveUnits=structuredChat?16384:8192;
+   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*reserveUnits,reserveUnits},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1",syntheticSessionTests:process.env.JAFLA_SYNTHETIC_SESSION_TESTS==="1"});
    await new Promise((resolve,reject)=>{service.server.once("error",reject);service.server.listen(8787,"127.0.0.1",resolve)});
    console.log("Syntetisk lokal lärarpilot: http://127.0.0.1:8787/pilot (jacob)");
    let stopping=false;
