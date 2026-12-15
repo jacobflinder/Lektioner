@@ -50,8 +50,8 @@ async function inspectLayout(page,id,width,i){
    let p=el;
    while(p){
     if(p.classList?.contains('answer')&&!p.classList.contains('on'))return false;
-    if(p.hasAttribute?.('data-trig-step')&&p.hidden)return false;
-    if(p.hasAttribute?.('data-trig-final')&&p.hidden)return false;
+    // Explicitly hidden new controls/results are checked after reveal, not as zero-width formulae.
+    if(p.hidden&&(p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
     if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;
     p=p.parentElement;
    }
@@ -115,6 +115,18 @@ async function inspectLayout(page,id,width,i){
     assert(!/Originalets|originallektionen|Jacobs?|samma webblektion|Ingen information skickas|Sidan skickar|tavla-till-webb/i.test(studentText),`${lesson.id} slide ${i+1}: teknisk/lärarorienterad text i elevvyn`);checks++;
     if([twoCaseLesson,'cosinussatsen',applicationLesson].includes(lesson.id)){
      await page.screenshot({path:path.join(screenshotDir,`${lesson.id}-${width}-${i+1}-before.png`),fullPage:true});
+    }
+    if(lesson.id==='ratvinkliga-trianglar'&&i===0){
+     const result=page.locator('[data-trig-scale-result]'),recall=page.locator('[data-start-recall]');
+     assert.equal(await result.isVisible(),false,'Scale formula hidden before recall');checks++;
+     await recall.locator('summary').click();
+     await result.waitFor({state:'visible'});
+     for(const k of ['1','2','3']){
+      await page.locator('#trig-scale-k').evaluate((e,k)=>{e.value=k;e.dispatchEvent(new Event('input',{bubbles:true}))},k);
+      await inspectLayout(page,lesson.id,width,i);
+     }
+     await recall.locator('summary').click();
+     await result.waitFor({state:'hidden'});
     }
     const buttons=page.locator('.slide.active [data-reveal]');
     for(let j=0;j<await buttons.count();j++){
