@@ -9,11 +9,13 @@ const folders={Fy1:"fy1",Fy2:"fy2",Ma3c:"mato1c",Ma4:"ma4",Ma5:"ma5"};
 const authOK=a=>a?.teacher===true&&a?.syntheticOnly===true;
 const fail=reason=>({ok:false,reason});
 const pngSignature=Buffer.from([137,80,78,71,13,10,26,10]);
-function sanitize(image,python,timeoutMs){
+function sanitize(image,python,timeoutMs,signal){
  return new Promise(resolve=>{
   let child,timer,done=false,size=0;const chunks=[];
-  const finish=value=>{if(done)return;done=true;clearTimeout(timer);resolve(value)};
+  const finish=value=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",stop);resolve(value)};
   const stop=()=>{child?.kill("SIGKILL");finish(null)};
+  if(signal?.aborted)return finish(null);
+  signal?.addEventListener("abort",stop,{once:true});
   try{
    child=spawn(python,["-B",script],{stdio:["pipe","pipe","ignore"],shell:false,env:{PATH:process.env.PATH??"/usr/bin:/bin",PYTHONNOUSERSITE:"1",PYTHONDONTWRITEBYTECODE:"1"}});
    timer=setTimeout(stop,timeoutMs);
@@ -28,13 +30,16 @@ function sanitize(image,python,timeoutMs){
   }catch{stop()}
  });
 }
-export function createSyntheticImagePilot({provider,answer,enqueue,python="python3",sanitizeTimeoutMs=10000,reviewTtlMs=600000,maxReads=15,reserveUnits=32000}={}){
+export function createSyntheticImagePilot({provider,answer,enqueue,python="python3",sanitizeTimeoutMs=10000,reviewTtlMs=600000,maxReads=15,reserveUnits=32000,claimRead=()=>true,returnConfirmedContext=false}={}){
+ if(typeof claimRead!=="function"||typeof returnConfirmedContext!=="boolean")throw Error("Invalid image budget configuration");
  if(typeof provider?.readSyntheticImage!=="function"||typeof answer!=="function"||typeof enqueue!=="function"||typeof python!=="string"||!python||!Number.isSafeInteger(sanitizeTimeoutMs)||sanitizeTimeoutMs<100||sanitizeTimeoutMs>30000||!Number.isSafeInteger(reviewTtlMs)||reviewTtlMs<20||reviewTtlMs>900000||!Number.isSafeInteger(maxReads)||maxReads<1||maxReads>30||!Number.isSafeInteger(reserveUnits)||reserveUnits<1||reserveUnits>100000)throw Error("Invalid synthetic image pilot configuration");
- let busy=false,locked=false,reads=0,review=null,context=null,timer=null;
+ let busy=false,locked=false,reads=0,review=null,context=null,timer=null,closed=false;
+ const lifetime=new AbortController();
  const clear=()=>{clearTimeout(timer);timer=null;review?.discard();review=null;context=null};
  const checkBody=b=>b&&typeof b==="object"&&!Array.isArray(b)&&["course,image,lesson,question","course,image,lesson,question,slide"].includes(Object.keys(b).sort().join(","))&&courses.has(b.course)&&typeof b.lesson==="string"&&b.lesson.length<=240&&new RegExp("^"+folders[b.course]+"/kapitel-[0-9]+/(?:[a-z0-9_-]+/)+$").test(b.lesson)&&(!Object.hasOwn(b,"slide")||(typeof b.slide==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(b.slide)))&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&Buffer.isBuffer(b.image)&&b.image.length>0&&b.image.length<=12*1024*1024;
  async function start(body,auth){
   if(!authOK(auth))return fail("teacher-pilot-only");
+  if(closed)return fail("session-revoked");
   if(locked)return fail("image-pilot-locked");
   if(busy||review)return fail("image-review-active");
   if(reads>=maxReads)return fail("image-batch-limit");
@@ -43,10 +48,13 @@ export function createSyntheticImagePilot({provider,answer,enqueue,python="pytho
   const {course,lesson,question}=body,slide=body.slide;
   const bytes=Buffer.from(body.image);
   try{
-   const cleanPng=await sanitize(bytes,python,sanitizeTimeoutMs);
+   const cleanPng=await sanitize(bytes,python,sanitizeTimeoutMs,lifetime.signal);
+   if(closed)return fail("session-revoked");
    if(!cleanPng)return fail("image-rejected");
    const next=createImageReview({course,cleanPng,teacherOnly:true,syntheticOnly:true});
    const received=await enqueue(async()=>{
+    if(closed)return fail("session-revoked");
+    if(!claimRead())return fail("image-batch-limit");
     reads++;
     try{
      const r=await provider.readSyntheticImage({cleanPng,teacherOnly:true,syntheticOnly:true},{reservationUnits:reserveUnits});
@@ -55,7 +63,8 @@ export function createSyntheticImagePilot({provider,answer,enqueue,python="pytho
      }
      return {ok:true,lines:r.lines,metrics:r.metrics};
     }catch{locked=true;return {...fail("image-provider-failed"),uncertain:true}}
-   });
+   },{signal:lifetime.signal});
+   if(closed){next.discard();return fail("session-revoked")}
    if(!received?.ok){next.discard();return {...fail(received?.reason??"image-read-unavailable"),queueMs:received?.queueMs??null}}
    const initial=next.acceptTranscription(received.lines);
    if(!initial.ok){next.discard();return {...initial,queueMs:received.queueMs??null}}
@@ -66,18 +75,25 @@ export function createSyntheticImagePilot({provider,answer,enqueue,python="pytho
  }
  function confirm(body,auth){
   if(!authOK(auth))return fail("teacher-pilot-only");
+  if(closed)return fail("session-revoked");
   return review?review.confirm(body):fail("no-active-image-review");
  }
  async function correct(body,auth){
   if(!authOK(auth))return fail("teacher-pilot-only");
+  if(closed)return fail("session-revoked");
   if(busy||!review||!context||body?.reviewId!==review.status().id||body?.revision!==review.status().version)return fail("invalid-stage-or-version");
   const taken=review.takeForCorrection();
   if(!taken.ok)return taken;
   const request={...context,transcription:taken.transcription};
   clear();busy=true;
-  try{return await answer(request,{teacher:true,syntheticOnly:true,imageConfirmed:true})}
+  try{
+   const r=await answer(request,{teacher:true,syntheticOnly:true,imageConfirmed:true},null,null,null,{signal:lifetime.signal});
+   if(closed)return fail("session-revoked");
+   return returnConfirmedContext&&r?.ok?{...r,confirmedContext:request}:r;
+  }
   finally{busy=false}
  }
  function discard(auth){if(!authOK(auth))return fail("teacher-pilot-only");if(busy)return fail("image-review-active");clear();return {ok:true}}
- return {start,confirm,correct,discard,status:()=>({busy,locked,reads,maxReads,stage:review?.status().stage??"none"})};
+ function close(){closed=true;lifetime.abort();clear();}
+ return {start,confirm,correct,discard,close,status:()=>({busy,locked,reads,maxReads,stage:review?.status().stage??"none"})};
 }

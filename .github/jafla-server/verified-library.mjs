@@ -88,8 +88,12 @@ export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=n
     if(auth?.teacher!==true||auth?.syntheticOnly!==true)return Promise.resolve({ok:false,reason:"teacher-pilot-only"});
     return enqueue(async()=>{const r=await rawAnswer(body,auth,history,visibleStep,resourceContext);return {...r,uncertain:!r.ok&&["provider-failed-or-timeout","budget-locked","usage-unverified","locked"].includes(r.reason)}},options);
   };
-  const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue});
-  return Object.freeze({answer,images,status:gate.status,queueStatus:queue.status});
+  // One bounded image-read budget across all synthetic teacher/session readers.
+  let imageReads=0;const imageLimit=image?.maxReads??15;
+  const claimRead=()=>{if(imageReads>=imageLimit)return false;imageReads++;return true};
+  const imageFactory=image===null?null:()=>createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead,returnConfirmedContext:true});
+  const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead});
+  return Object.freeze({answer,images,imageFactory,status:gate.status,queueStatus:queue.status,imageBudget:()=>({reads:imageReads,maxReads:imageLimit})});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
