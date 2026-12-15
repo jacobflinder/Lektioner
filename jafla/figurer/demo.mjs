@@ -8,8 +8,8 @@ function request(){
  case 'forces':return {...base,mass:2,forces:[{x:3,y:0},{x:0,y:n}]};
  case 'graph':return {...base,coefficients:[0,n,1],domain:[-4,4]};
  case 'trig-graph':{const unit=$('angle-unit').value,deg=unit==='deg',type=$('trig-type').value,curves=[{type,A:Number($('trig-a').value),k:Number($('trig-k').value),v:Number($('trig-v').value)/(deg?1:180),B:Number($('trig-b').value)}];if($('trig-compare').checked)curves.push({type,A:1,k:1,v:0,B:0});return {...base,unit,domain:deg?[-180,360]:[-1,2],curves};}
- case 'exponential-graph':return {...base,domain:[-2,4],curves:[{type:'base',C:n,a:1.5},{type:'natural',C:n,k:-.5}]};
- case 'decay-graph':{const halfLife=Number($('decay-half').value);return {...base,initial:3200,halfLife,timeUnit:$('decay-unit').value,time:n*halfLife/2,periods:4};}
+ case 'exponential-graph':return {...base,domain:[-2,4],curves:[{type:'base',C:n,a:Number($('exp-base').value)},{type:'natural',C:n,k:Number($('exp-k').value)}]};
+ case 'decay-graph':{const halfLife=Number($('decay-half').value),timeUnit=$('decay-unit').value;return {...base,initial:Number($('decay-initial').value),halfLife,timeUnit,time:n*halfLife/2,periods:4,...(timeUnit==='yr'?{yearDays:Number($('decay-year-days').value)}:{})};}
  case 'right-triangle':return {...base,legs:[3,n]};
  case 'integral':return {...base,coefficients:[0,0,1],domain:[0,8],interval:[0,n]};
  case 'area-between':return {...base,coefficients:[2,n+1,-1],lowerCoefficients:[2,1,0],domain:[0,n+1],interval:[0,n]};
@@ -43,12 +43,12 @@ function render(preserve=false){
  }
  article.dataset.step=String(step);
 }
-function sync(){const trig=$('kind').value==='trig-graph';$('trig-controls').hidden=!trig;$('decay-controls').hidden=$('kind').value!=='decay-graph';$('parameter-controls').hidden=trig; $('value').textContent=$('parameter').value;$('next').disabled=step>=2||['graph','trig-graph','exponential-graph'].includes($('kind').value); }
+function sync(){const trig=$('kind').value==='trig-graph';$('trig-controls').hidden=!trig;const decay=$('kind').value==='decay-graph';$('decay-controls').hidden=!decay;$('exp-controls').hidden=$('kind').value!=='exponential-graph';$('decay-year-label').hidden=$('decay-unit').value!=='yr';$('parameter-controls').hidden=trig; const r=request();$('value').textContent=decay?String(r.time).replace('.',',')+' '+(r.timeUnit==='yr'?'år':r.timeUnit):$('parameter').value;$('next').disabled=step>=2||['graph','trig-graph','exponential-graph'].includes($('kind').value); }
 function rebuild(){render();sync();}
 $('next').addEventListener('click',()=>{if(step<2&&!['graph','trig-graph','exponential-graph'].includes($('kind').value)){step++;render(true);sync();}});
 $('reset').addEventListener('click',()=>{step=0;rebuild();});
 $('parameter').addEventListener('input',rebuild);
-$('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x','trig-graph':'Parametrar','exponential-graph':'Startvärde C','decay-graph':'Antal halva halveringstider',integral:'Övre gräns','area-between':'Höger gräns och kurva', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
+$('kind').addEventListener('change',()=>{step=0;const decay=$('kind').value==='decay-graph';$('parameter').min=decay?'0':'1';if(!decay&&Number($('parameter').value)<1)$('parameter').value='1';$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x','trig-graph':'Parametrar','exponential-graph':'Startvärde C','decay-graph':'Tid t',integral:'Övre gräns','area-between':'Höger gräns och kurva', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
 for(const id of ['angle-unit','trig-type','trig-a','trig-k','trig-v','trig-b','trig-compare'])$(id).addEventListener('change',()=>{const rad=$('angle-unit').value==='pi';for(const o of $('trig-v').options){const d=Number(o.value);o.textContent=rad?({[-60]:'−π/3',[-30]:'−π/6',0:'0',30:'π/6',60:'π/3'})[d]:String(d).replace('-','−')+'°';}rebuild();});
-for(const id of ['decay-half','decay-unit'])$(id).addEventListener('change',rebuild);
+for(const id of ['decay-half','decay-unit','decay-initial','decay-year-days','exp-base','exp-k'])$(id).addEventListener('change',rebuild);
 $('kind').dispatchEvent(new Event('change'));

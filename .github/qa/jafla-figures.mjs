@@ -76,6 +76,10 @@ try{
  assert(await page.locator('#next').isDisabled());
  assert.equal(await page.locator('svg [data-curve="f"]').count(),1);
  assert.equal(await page.locator('svg [data-curve="g"]').count(),1);
+ const beforeExp=await page.locator('figure').innerHTML();
+ await page.selectOption('#exp-base','0.97');await page.selectOption('#exp-k','1');
+ assert.notEqual(await page.locator('figure').innerHTML(),beforeExp);
+ assert(await page.locator('#exp-controls').isVisible());
  await page.screenshot({path:'jafla-figures-qa/exponential.png',fullPage:true});
  await page.selectOption('#kind','decay-graph');
  assert(await page.locator('#decay-controls').isVisible());
@@ -83,14 +87,15 @@ try{
  await page.click('#next');await page.click('#next');
  assert(await first.evaluate(e=>e.isConnected));
  assert.equal(await page.locator('.math-step').count(),3);
- for(const u of ['s','min','h','d']){
+ for(const u of ['s','min','h','d','yr']){
   await page.selectOption('#decay-unit',u);
   await page.selectOption('#decay-half','4');
   const old=await page.locator('figure').innerHTML();
   await page.selectOption('#decay-half','20');
   assert.notEqual(await page.locator('figure').innerHTML(),old);
-  for(const n of [1,8,4]){
+  for(const n of [0,1,8,4]){
    await page.locator('#parameter').evaluate((e,p)=>{e.value=String(p);e.dispatchEvent(new Event('input',{bubbles:true}));},n);
+   assert.equal(await page.locator('#value').textContent(),String(n*10)+' '+(u==='yr'?'år':u));
    assert.equal(await page.locator('svg [data-curve="N"]').count(),1);
    assert.equal(await page.locator('svg [data-curve="A"]').count(),1);
    assert.equal(await page.locator('.math-step').count(),3);
@@ -98,8 +103,12 @@ try{
   }
   await page.screenshot({path:'jafla-figures-qa/decay-'+u+'.png',fullPage:true});
  }
+ await page.selectOption('#decay-year-days','365.25');await page.selectOption('#decay-initial','12800');
+ assert(await page.locator('#decay-year-label').isVisible());
  await page.click('#reset');assert.equal(await page.locator('.math-step').count(),1);
+ await page.locator('#parameter').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
  await page.selectOption('#kind','graph');assert(await page.locator('#decay-controls').isHidden());
+ assert.equal(await page.locator('#parameter').inputValue(),'1');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS '+engine+' '+width+' five nontrig figure types, three slider states, cumulative steps, reset and layout');
 }finally{await browser.close();}

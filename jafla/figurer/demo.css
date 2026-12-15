@@ -4,3 +4,5 @@
 #trig-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}#trig-controls label{display:flex;align-items:center;gap:5px}#trig-controls[hidden],#parameter-controls[hidden]{display:none}
 
 #decay-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#decay-controls[hidden]{display:none}
+
+#exp-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#exp-controls[hidden],#decay-year-label[hidden]{display:none}

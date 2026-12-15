@@ -356,7 +356,7 @@ export function figure(request, step=0) {
         for(const i of [...new Set(shown)]){
           const xx=X(i*T);body+=line(xx,p.top,xx,p.bottom,"#dbe3e7",1,true)+line(xx,p.bottom,xx,p.bottom+5)+label(xx,p.bottom+22,i===0?"0":(i===1?"":i)+"T½");
         }
-        body+=label(410,p.bottom+43,"t ("+u+")","end");
+        body+=label(104,p.bottom+43,"T½ = "+short(T)+" "+u,"start",p.color)+label(410,p.bottom+43,"t ("+u+")","end");
         body+=poly(Array.from({length:241},(_,j)=>{const tt=T*periods*j/240;return [X(tt),Y(p.fn(tt))];}),p.color,p.name);
         body+=line(X(time),p.bottom,X(time),Y(p.fn(time)),p.color,1.8,true)+line(104,Y(p.fn(time)),X(time),Y(p.fn(time)),p.color,1.8,true)+dot(X(time),Y(p.fn(time)));
         if(step===2)body+=label(411,p.top-8,p.name+" ≈ "+short(p.fn(time))+p.unit,"end",p.color);
