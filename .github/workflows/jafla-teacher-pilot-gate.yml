@@ -5,6 +5,7 @@ on:
       - '.github/jafla-server/**'
       - '.github/workflows/jafla-teacher-pilot-gate.yml'
       - 'jafla/kunskap/**'
+      - 'jafla/figurer/**'
 permissions:
   contents: read
 jobs:
@@ -96,6 +97,12 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla-local-figure-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/jafla-local-figure-qa/
+          if-no-files-found: warn
 
   synthetic-image-fixtures:
     runs-on: ubuntu-latest

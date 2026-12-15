@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import {execFileSync} from "node:child_process";
-import {mkdtempSync,rmSync} from "node:fs";
+import {mkdtempSync,rmSync,mkdirSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {chromium,webkit} from "playwright";
@@ -65,6 +65,8 @@ try{
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"figure does not overflow");
  const layout=await page.locator(".figure-layout").evaluate(e=>{const a=e.querySelector("figure").getBoundingClientRect(),b=e.querySelector(".figure-math").getBoundingClientRect();return {figureBottom:a.bottom,figureRight:a.right,mathTop:b.top,mathLeft:b.left}});
  check(width<=700?layout.mathTop>=layout.figureBottom:layout.mathLeft>=layout.figureRight,"responsive figure layout");
+ const evidence=join(process.env.RUNNER_TEMP||tmpdir(),"jafla-local-figure-qa");mkdirSync(evidence,{recursive:true});
+ await page.screenshot({path:join(evidence,engineName+"-"+width+"-final.png"),fullPage:true});
  check(calls.length===2,"browser invokes tokenization and generation, no external browser call");
  if(imagesEnabled){
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]);
