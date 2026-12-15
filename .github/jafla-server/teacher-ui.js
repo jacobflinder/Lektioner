@@ -22,9 +22,9 @@ async function api(path,body){
  const res=await fetch(path,body===undefined?{cache:"no-store"}:{method:"POST",headers:{"Content-Type":"application/json","X-Jafla-CSRF":csrf},body:JSON.stringify(body),cache:"no-store"});
  return res.json();
 }
-let figureStates=null,figureStep=0;
+let figureStates=null,figureStep=0,figureToken=null;
 function clearFigure(){
- figureStates=null;figureStep=0;$("figure-pilot").hidden=true;$("fixture-figure").replaceChildren();$("fixture-math").replaceChildren();$("figure-next").disabled=true;
+ figureStates=null;figureStep=0;figureToken=null;$("figure-question-area").hidden=true;$("figure-question").value="";$("figure-answer").textContent="";$("figure-pilot").hidden=true;$("fixture-figure").replaceChildren();$("fixture-math").replaceChildren();$("figure-next").disabled=true;
 }
 function importTrustedMarkup(markup,namespace,tag){
  // Only fixed renderer output from the authenticated synthetic fixture; never model text.
@@ -42,14 +42,16 @@ function showFigureStep(){
   for(const math of state.math.slice(before))block.append(importTrustedMarkup(math,"http://www.w3.org/1998/Math/MathML","math"));
   $("fixture-math").append(block);
  }
+ $("figure-question-context").textContent=figureStep===0?"Givna värden – ingen lösning öppnad.":"Frågan gäller visat steg "+figureStep+" av 2.";
+ $("figure-answer").textContent="";
  $("figure-next").disabled=figureStep>=2;
  if(figureStep===2)$("figure-next").textContent="Hela lösningen visas";
 }
-$("figure-next").onclick=()=>{if(!figureStates||figureStep>=2)return;try{figureStep++;showFigureStep()}catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas. Inget nytt försök gjordes."}};
+$("figure-next").onclick=()=>{if(busy||!figureStates||figureStep>=2)return;try{figureStep++;showFigureStep()}catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas. Inget nytt försök gjordes."}};
 function show(v){
  clearFigure();
  if(typeof v==="string")$("technical").textContent="";
- else {const {figureStates:_figureStates,dialogueToken:_dialogueToken,...diagnostics}=v;$("technical").textContent=JSON.stringify(diagnostics,null,2);}
+ else {const {figureStates:_figureStates,dialogueToken:_dialogueToken,figureToken:_figureToken,...diagnostics}=v;$("technical").textContent=JSON.stringify(diagnostics,null,2);}
 
  if(typeof v==="string"){$("result").textContent=v;return}
  if(!v.ok){$("result").textContent=reasons[v.reason]??("Testet blockerades: "+(v.reason??"okänd orsak"));return}
@@ -58,7 +60,7 @@ function show(v){
   const rows=v.mathCheck?.rows??[];
   if(v.syntheticFixture===true&&Array.isArray(v.figureStates)&&v.figureStates.length===3&&v.figureStates.every((s,i)=>s.step===i&&s.kind==="forces"&&s.figureId===v.figureStates[0].figureId&&Array.isArray(s.math))){
    try{
-    figureStates=v.figureStates;$("figure-next").textContent="Visa nästa figursteg";showFigureStep();$("figure-pilot").hidden=false;
+    figureStates=v.figureStates;figureToken=typeof v.figureToken==="string"&&/^[a-f0-9]{48}$/.test(v.figureToken)?v.figureToken:null;$("figure-next").textContent="Visa nästa figursteg";showFigureStep();$("figure-pilot").hidden=false;$("figure-question-area").hidden=!figureToken;
     $("result").textContent="Syntetisk oberoende beräkningskontroll stämmer. Öppna figurstegen nedan. Inte en fullständig ämnesgranskning eller lärarattest.";
     return;
    }catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas.";return}
@@ -70,6 +72,21 @@ function show(v){
  }
  $("result").textContent="Teststeget genomfört.";
 }
+$("figure-ask").onclick=async()=>{
+ if(busy||!figureToken||!figureStates)return;
+ const question=$("figure-question").value.trim();
+ if(!question){$("figure-answer").textContent="Skriv en fråga.";return;}
+ busy=true;const buttons=["ask","fixture","read","confirm","discard","refresh","new-dialogue","course","lesson","slide","question","figure-ask","figure-next","figure-question"];
+ const disabled=buttons.map(id=>[id,$(id)?.disabled]);for(const [id] of disabled)if($(id))$(id).disabled=true;
+ $("figure-answer").textContent="Lokalt syntetiskt test pågår…";
+ try{
+  const r=await api("/api/fixture/question",{figureToken,step:figureStep,question});
+  $("figure-answer").textContent=r.ok&&typeof r.answer==="string"?r.answer+"\n\nModellförklaring – inte en oberoende verifierad beräkning.":r.reason==="figure-context-unavailable"?"Figurkontexten är avslutad. Kör ett nytt syntetiskt kontrollproblem.":reasons[r.reason]??"Figurfrågan blockerades.";
+  if(r.reason==="figure-context-unavailable")figureToken=null;
+  await refresh();
+ }catch{$("figure-answer").textContent="Testet misslyckades. Inget automatiskt nytt försök."}
+ finally{busy=false;for(const [id,value] of disabled)if($(id))$(id).disabled=value;$("figure-ask").disabled=!figureToken;}
+};
 async function refresh(){
  const s=await api("/api/status");
  $("status").textContent="Modell: "+s.model+" (konfigurerad)\nResonemang: "+s.reasoning+" · Kontext: "+s.context+" · Reserverat svar: "+s.maxTokens+"\nLärargodkända kurskort: "+s.approvedCards+"\nKö: "+s.queue.queued+" · Aktiva jobb: "+s.queue.active+" · Driftläge: "+(s.queue.blocked?"spärrat":s.queue.mode)+"\nSyntetiska testanrop: "+s.session.attempts+" / "+s.session.maxBatch+(s.telemetryFault?" · Statistikfel":"");

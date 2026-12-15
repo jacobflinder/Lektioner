@@ -18,7 +18,7 @@ const engine=http.createServer(async(req,res)=>{
  const b=JSON.parse(raw);calls.push({path:req.url,b});
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  const image=Array.isArray(b.messages[1].content),data=image?null:JSON.parse(b.messages[1].content);
- const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:{expected:"2"};
+ const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:data.visibleFigure?{outcome:"answer",answer:"Krafterna har motsatta riktningar.",citations:[data.evidence[0].id]}:{expected:"2"};
  res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify(content)}}]}));
 });
 await new Promise(r=>engine.listen(0,"127.0.0.1",r));
@@ -68,6 +68,13 @@ try{
  const evidence=join(process.env.RUNNER_TEMP||tmpdir(),"jafla-local-figure-qa");mkdirSync(evidence,{recursive:true});
  await page.screenshot({path:join(evidence,engineName+"-"+width+"-final.png"),fullPage:true});
  check(calls.length===2,"browser invokes tokenization and generation, no external browser call");
+ await page.locator("#figure-question").fill("Varför gör vi så?");
+ await page.locator("#figure-ask").click();
+ await page.waitForFunction(()=>document.querySelector("#figure-answer").textContent.includes("Modellförklaring"));
+ check(await page.locator("#fixture-figure svg").count()===1&&await first.evaluate(e=>e.isConnected),"question preserves figure and cumulative math");
+ check(JSON.parse(calls.at(-1).b.messages[1].content).visibleFigure.step===2,"question sends visible step to server");
+ await page.screenshot({path:join(evidence,engineName+"-"+width+"-figure-question.png"),fullPage:true});
+ check(calls.length===4,"two additional loopback requests");
  if(imagesEnabled){
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]);
  await page.locator("#file").setInputFiles({name:"synthetic.png",mimeType:"image/png",buffer:png});
@@ -76,16 +83,16 @@ try{
  check((await page.locator("#lines textarea").count())===2&&(await page.locator("#lines textarea").nth(1).inputValue())==="a=[?]","actual image transcription and uncertainty rendered");
  await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
  await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("Bekräfta först"));
- check(calls.length===3,"no implicit correction");
+ check(calls.length===5,"no implicit correction");
  await page.locator("#confirmCheck").check();
  await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
  await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("behöver fortfarande"));
- check(calls.length===3,"cannot confirm unresolved symbol");
+ check(calls.length===5,"cannot confirm unresolved symbol");
  await page.locator("#lines textarea").nth(1).fill("a=2");
  if(service.status().approvedCards===0){
   await page.getByRole("button",{name:"Bekräfta och begär återkoppling"}).click();
   await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("inga lärargodkända"));
-  check(calls.length===3,"image confirmation does not bypass source gate");
+  check(calls.length===5,"image confirmation does not bypass source gate");
   await page.locator("#review").waitFor({state:"hidden"});
  }else{
   await page.getByRole("button",{name:"Kassera bildgranskning"}).click();
@@ -94,7 +101,7 @@ try{
  }else{
   check(await page.locator('input[type="file"]').count()===0&&await page.getByText("Textbaserad 1.0 – foto ingår inte.").isVisible(),"1.0 no photo controls");
   const forbidden=await page.evaluate(async()=>{const csrf=document.querySelector('meta[name="csrf"]').content;const r=await fetch("/api/image/read",{method:"POST",headers:{"Content-Type":"application/json","X-Jafla-CSRF":csrf},body:"{}"});return {status:r.status,data:await r.json()}});
-  check(forbidden.status===409&&forbidden.data.reason==="synthetic-image-mode-disabled"&&calls.length===2,"photo API rejects before model");
+  check(forbidden.status===409&&forbidden.data.reason==="synthetic-image-mode-disabled"&&calls.length===4,"photo API rejects before model");
  }
  await page.locator("summary").click();
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no overflow with technical details");

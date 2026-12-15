@@ -18,7 +18,7 @@ const engine=http.createServer(async(req,res)=>{
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  const image=Array.isArray(b.messages[1].content);
  const data=image?null:JSON.parse(b.messages[1].content);
- const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:{expected:mode==="wrong"?"99":"2"};
+ const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:data.visibleFigure?{outcome:"answer",answer:"Krafterna har motsatta riktningar.",citations:[data.evidence[0].id]}:{expected:mode==="wrong"?"99":"2"};
  res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify(content)}}]}));
 });
 await new Promise(r=>engine.listen(0,"127.0.0.1",r));
@@ -53,7 +53,23 @@ try{
  test(r.data.ok&&r.data.outcome==="calculation-check"&&r.data.mathCheck.rows[1].text==="2"&&r.data.syntheticFixture,"end-to-end real SymPy + model mock");
  test(r.data.figureStates?.length===3&&r.data.figureStates[0].result===null&&r.data.figureStates[0].math.length===0&&r.data.figureStates[2].result.acceleration.signed===2,"server-bound figure states match actual SymPy control");
  test(calls.length===2&&calls.every(c=>c.authorization==="Bearer local-test-key")&&calls[1].b.response_format.type==="json_schema"&&calls[1].b.response_format.json_schema.strict===true&&calls[1].b.tool_choice==="none","authenticated strict bound schema and no tools");
- mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer&&!r.data.figureStates,"wrong calculation withheld");
+ const token=r.data.figureToken;
+ test(typeof token==="string"&&token.length===48,"opaque figure token issued after independent control");
+ const beforeFigure=calls.length;
+ test((await post("/api/fixture/question",{figureToken:token,step:0,question:"Varför?",givens:{mass:99}})).status===400&&calls.length===beforeFigure,"client givens rejected");
+ test((await post("/api/fixture/question",{figureToken:token,step:3,question:"Varför?"})).status===400&&calls.length===beforeFigure,"invalid step rejected");
+ test((await post("/api/fixture/question",{figureToken:"a".repeat(48),step:0,question:"Varför?"})).data.reason==="figure-context-unavailable"&&calls.length===beforeFigure,"unknown figure rejected before model");
+ for(let step=0;step<3;step++){
+  const result=await post("/api/fixture/question",{figureToken:token,step,question:"Varför?"});
+  const data=JSON.parse(calls.at(-1).b.messages[1].content),v=data.visibleFigure;
+  test(result.data.ok&&result.data.syntheticFigureQuestion&&result.data.visibleStep===step&&result.data.mathCheck.status==="not-requested","model explanation explicitly not verified");
+  test(v.step===step&&v.givens.massKg==="4"&&v.givens.rightForceN==="12"&&v.givens.leftForceN==="4"&&v.lesson==="fy1/kapitel-1/synthetic-service-test/","server-owned exact givens and scope");
+  test((step===0?!Object.hasOwn(v,"visibleResultantN"):v.visibleResultantN===8)&&(step<2?!Object.hasOwn(v,"visibleAccelerationMps2"):v.visibleAccelerationMps2===2),"only visible step results supplied");
+  test(!JSON.stringify(data).includes(token)&&!Object.hasOwn(v,"svg")&&!Object.hasOwn(v,"math"),"no token or markup in prompt");
+ }
+ const used=calls.length;
+ test((await post("/api/fixture/question",{figureToken:token,step:2,question:"En fråga till"})).data.reason==="figure-context-unavailable"&&calls.length===used,"bounded questions per fixture");
+ mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer&&!r.data.figureStates&&!r.data.figureToken,"wrong calculation withheld");
  mode="normal";
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]).toString("base64");
  r=await post("/api/image/read",{...question,imageBase64:png});
