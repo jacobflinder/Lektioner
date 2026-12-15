@@ -4,6 +4,7 @@ on:
     paths:
       - 'jafla/preview/**'
       - 'jafla/figurer/engine.mjs'
+      - 'jafla/figurer/expression.mjs'
       - 'fy1/kapitel-4/newtons-andra-lag/jafla-panel.html'
       - 'fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js'
       - '.github/qa/jafla-student-preview.mjs'

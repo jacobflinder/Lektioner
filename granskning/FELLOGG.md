@@ -1452,3 +1452,7 @@ Tidigare granskningar och verifieringshistorik från server-/figurutkast bevarad
 
 ### JAFLA-SEC-20261215-02 – faktisk Mac-isolering, promptcache och gallring ej verifierade
 - Upptäckt 2026-12-15, P1 inför elevdrift, status Utreds. Bas a6da7324fc77c3e881a05e4963820e8e2f969a39: local-provider.mjs loopback, usage-store.mjs syntetiskt aggregat, sympy-adapter.mjs allowlist och timeout. Inga belägg för isolerat macOS-konto, skrivskyddat källbibliotek, oMLX-cache/loggar, swap/backup eller genomförd GDPR/AI-förordningsbedömning. Ingen skarp elevtrafik. Åtgärd och tester specificerade i ACCESS-SECURITY.md. STOPP tills verifierat och godkänt.
+
+
+### JAFLA-PREVIEW-20261215-02 – uttrycksmotorns import i klassiskt skript
+- Upptäckt 2026-12-15. P2. Status Åtgärdad (omtest återstår). Bas ac9c6fae246ddde81945b2cfd49d4e8983008b24, student preview QA 49554674776, alla fyra jobb underkända; genererad HTML men kontextbild 5 saknas. Inspektion visar att byggaren bäddar in engine.mjs som klassiskt skript och endast tar bort export för figure; ny statisk import av expression.mjs kvarstår. Åtgärd: versionsbunden inbäddning av exakt hjälpmotor, tar bort kända import/export och avvisar obundlade moduldeklarationer. Inga originallektioner ändrade. Ny browser-QA krävs.

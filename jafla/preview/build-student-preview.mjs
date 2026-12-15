@@ -11,7 +11,12 @@ const gitBlob=s=>createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').up
 const original=read('fy1/kapitel-4/newtons-andra-lag/jafla-panel.html');
 const lesson=read('fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js');
 if(gitBlob(original)!=='d72c022f1a77695b6ca7966d267d782d028e2e90'||gitBlob(lesson)!=='ea5ee47871142cd74cf82bffdff52b95b1d4ed80')throw Error('Source changed: review lesson context before generating preview');
-const engine=read('jafla/figurer/engine.mjs').replace('export function figure(', 'function jafla2Figure(');
+const helpers=read('jafla/figurer/expression.mjs').replace('export function decimalGrid(', 'function decimalGrid(').replace('export function compileExpression(', 'function compileExpression(');
+const source=read('jafla/figurer/engine.mjs');
+const dependency="import {compileExpression,decimalGrid} from './expression.mjs';";
+if(source.split(dependency).length!==2||!helpers.includes('function decimalGrid(')||!helpers.includes('function compileExpression(')||/^\s*(?:import|export)\s/m.test(helpers))throw Error('Unexpected expression dependency');
+const engine=helpers+'\n'+source.replace(dependency,'').replace('export function figure(', 'function jafla2Figure(');
+if(/^\s*(?:import|export)\s/m.test(engine))throw Error('Unbundled preview module');
 if(!engine.includes('function jafla2Figure(')||/<\/script/i.test(engine))throw Error('Unexpected engine source');
 const inject=`
 ${engine}

@@ -14,6 +14,9 @@ Bygg generella validerade motorer som AI-modellen kan använda och kombinera, in
 ## Jafla – åtkomst, GDPR och informationssäkerhet (lärarbeslut 2026-12-15)
 Följ [bindande åtkomst- och säkerhetskrav](.github/jafla-server/ACCESS-SECURITY.md). Gemensam återkallbar elevkod till separata tillfälliga sessioner, inga elevkonton eller permanent elevhistorik; separerad administratör med MFA vid fjärråtkomst, godkänd utgående mellanserverarkitektur och isolerad privat Mac. Alla relevanta godkända kurskort tillgängliga internt, aktiv kurs styr metod och nivå. Ingen ny extern elevdatatjänst eller elevdrift före huvudmannens godkännande. Säkerhetsarbete får inte ersätta pedagogik eller kringgå källgrindar.
 
+## Jafla – lokalt demonstrationstest via Pocket WiFi (lärarbeslut 2026-12-15)
+För första verkliga testversionen: M3 Max kör Jafla och Qwen; iPad/iPhone och jobb-PC (endast om IT tillåter) använder webbläsare via gemensamt privat Pocket WiFi. Ingen mellanserver eller publik exponering i denna etapp. Endast syntetiska lärartester, separat krypterad begränsad åtkomst; oMLX och admin förblir på loopback. Följ [LAN-DEMO.md](.github/jafla-server/LAN-DEMO.md). Framtida elevdrift och alla övriga pedagogiska/säkerhetsgrindar oförändrade.
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.

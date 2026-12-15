@@ -58,3 +58,6 @@ Art 5, 6, 11, 13, 25, 28 vid biträde, 32, 33–35 GDPR. Huvudmannen beslutar ä
 
 ## Nästa tekniska tester
 HTTP syntetisk tvåsessionstest: 401/403 för elev på admin, främmande job/dialog/bild/figur-ID inklusive samtidighet och replay, logout, rotation, TTL, rate limit och sen resultatrouting, CSRF/Origin, Secure/HttpOnly/SameSite-cookie över TLS, ingen session i URL/logg. Verifiera stängning även vid omstart och förlust av kontakt; operatörs-MFA, arbetaridentitet och ACL testas på godkänd miljö. Canary test med påhittad text/bild i alla temporära lager, inklusive oMLX cache/OS/proxy, inspektera logg och disk, verifiera gallring. Mac-isoleringsprov med syntetiska privata filmarkörer; ingen läsning/shell, rättigheter och utgående trafik. Test 1/5/10/20/30 samtidiga. Ingen riktig elevdata eller extern publicering förrän allt godkänt.
+
+## Avgränsat lokalt lärartest – beslut 15 december
+Se [LAN-DEMO.md](LAN-DEMO.md). Pocket WiFi mellan Mac och en privat testenhet (jobb-PC endast om IT tillåter) ersätter mellanservern för enbart syntetisk lokal lärardemonstration. Separat explicit privat HTTPS-ingång, en tillåten klient-IP och separat demolösenord; ingen publik port, inga admin- eller bildvägar, ingen elevtrafik. Den framtida godkända elevarkitekturen och kraven på Mac-isolering, certifikattillit, GDPR och elevsessioner ändras inte.

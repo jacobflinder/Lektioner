@@ -30,3 +30,6 @@ Se [M3-testresultaten](M3-TESTRESULTAT-20261213.md). oMLX 0.8.5 och Qwen3.6-35B-
 
 ## Överlämning från installationschatten
 Se https://github.com/jacobflinder/Lektioner/pull/554#issuecomment-7679982157 för faktisk Mac-konfiguration, uppmätta manuella svarstider och metodobservationer. Off först vid kontrollerad jämförelse, inte antagen vinnare. Kontexttak 8192 gäller också systeminstruktion, kort och generering. Lokal textförhandskontroll i adapter; bilders exakta kontextförhandskontroll och faktisk Mac-verifiering kvarstår. Ingen elevtrafik/merge. Rapportera endast faktiskt provad revision, mockresultat separat och exakt kommando när sammanhängande testversion finns.
+
+## Beslut 15 december: första riktiga testversionen via Pocket WiFi
+M3 Max kör alla AI-beräkningar; iPad/iPhone och om tillåtet jobb-PC använder webbläsaren på samma privata nät. Ingen mellanserver i denna etapp. AirPlay fungerar enligt Jacob, HTTPS-test återstår. Se [LAN-DEMO.md](LAN-DEMO.md); avgränsad syntetisk läraråtkomst, inte elevdrift.
