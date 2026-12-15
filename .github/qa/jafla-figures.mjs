@@ -11,7 +11,7 @@ try{
  await page.goto('http://127.0.0.1:8123/jafla/figurer/demo.html');
  await page.locator('article').first().waitFor();
  await mkdir('jafla-figures-qa',{recursive:true});
- for(const kind of ['forces','graph','right-triangle','integral']){
+ for(const kind of ['forces','graph','right-triangle','integral','area-between']){
   await page.selectOption('#kind',kind);
   assert.equal(await page.locator('article').count(),1);
   const old=await page.locator('.math-step').first().innerHTML();
@@ -35,7 +35,13 @@ try{
    assert.equal(await page.locator('figure').count(),1);
    assert.equal(await page.locator('.math-step').count(),kind==='graph'?1:3);
    assert(await page.locator('figure').innerHTML()!==oldFigure||param===4);
-   if(kind==='integral'){
+   if(kind==='area-between'){
+    assert.equal(await page.locator('svg [data-curve="f"]').count(),1);
+    assert.equal(await page.locator('svg [data-curve="g"]').count(),1);
+    assert.equal(await page.locator('svg [data-area="true"]').count(),1);
+    assert.equal(await page.locator('.math-step').count(),3);
+   }
+   if(kind==='integral'||kind==='area-between'){
     const overlap=await page.locator('article').first().evaluate(a=>{const labels=[...a.querySelectorAll('svg text')];const bounds=labels.filter(t=>/^[ab] = /.test(t.textContent));return bounds.some(b=>labels.some(t=>t!==b&&(()=>{const A=b.getBBox(),B=t.getBBox();return A.x<B.x+B.width&&B.x<A.x+A.width&&A.y<B.y+B.height&&B.y<A.y+A.height;})()));});
     assert(!overlap,'integral boundary labels must not intersect other labels');
    }
@@ -67,5 +73,5 @@ try{
  }
  await page.selectOption('#kind','graph');assert(await page.locator('#trig-controls').isHidden());
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('PASS '+engine+' '+width+' four figure types, three slider states, cumulative steps, reset and layout');
+ console.log('PASS '+engine+' '+width+' five nontrig figure types, three slider states, cumulative steps, reset and layout');
 }finally{await browser.close();}

@@ -67,3 +67,29 @@ console.log("PASS "+count+" trigonometric figure assertions: angle units, period
 
 const axisPair=[figure({...trig("deg"),domain:[0,360]}),figure({...trig("pi"),domain:[0,2]})];check(axisPair[1].svg.includes("π/2")&&axisPair[1].svg.includes("3π/2"),"standard quarter-turn radian axis");
 console.log("PASS quarter-turn radian axis regression");
+
+let areaTests=0;const areaCheck=(v,m)=>{if(!v)throw Error(m);areaTests++};
+const areaRequest=(n)=>({version:1,kind:"area-between",coefficients:[2,n+1,-1],lowerCoefficients:[2,1,0],domain:[0,n+1],interval:[0,n]});
+for(let n=1;n<=8;n++){
+ const request=areaRequest(n),s0=figure(request,0),s1=figure(request,1),s2=figure(request,2);
+ areaCheck(s0.result===null&&s1.result===null,"area hidden until step 2");
+ areaCheck(s0.math.length===4&&s0.math.every((v,i)=>s1.math[i]===v)&&s1.math.every((v,i)=>s2.math[i]===v),"cumulative full math");
+ areaCheck(s2.result.integral.numerator*6===n**3*s2.result.integral.denominator,"exact area n^3/6");
+ areaCheck(s0.svg.includes('data-curve="f"')&&s0.svg.includes('data-curve="g"')&&s0.svg.includes('data-area="true"'),"two curves and region");
+ const polygon=s0.svg.match(/data-area="true" points="([^"]+)"/)[1].split(' ');
+ const upper=s0.svg.match(/data-curve="f" points="([^"]+)"/)[1].split(' ');
+ const lower=s0.svg.match(/data-curve="g" points="([^"]+)"/)[1].split(' ');
+ areaCheck(polygon[0]===upper[0]&&polygon.at(-1)===lower[0],"both area boundaries share exact rendered endpoint coordinates");
+ areaCheck(s1.math.some(m=>m.includes("<msubsup>")&&m.includes("<mi>F</mi>")&&m.includes("<mo>−</mo>")),"fundamental theorem with upper minus lower bounds");
+ areaCheck(!/NaN|Infinity/.test(s2.svg),"finite geometry");
+}
+const zero={...areaRequest(2),coefficients:[2,1,0]};
+areaCheck(figure(zero,2).result.integral.numerator===0,"coincident curves zero area");
+const below={...areaRequest(2),coefficients:[-4,3,-1],lowerCoefficients:[-4,1,0]};
+areaCheck(figure(below,2).result.integral.numerator===4&&figure(below,2).result.integral.denominator===3,"difference unchanged by common vertical translation below axis");
+const touching={...areaRequest(2),coefficients:[3,-1,1],lowerCoefficients:[2,1,0]};
+areaCheck(figure(touching,2).result.integral.numerator===2&&figure(touching,2).result.integral.denominator===3,"exact nonnegative vertex touching zero");
+for(const r of [{...areaRequest(2),coefficients:[2,1,-1]},{...areaRequest(2),interval:[0,3]},{...areaRequest(2),lowerCoefficients:[2,1,"0"]},{...areaRequest(2),html:"<script>"},{...areaRequest(2),coefficients:[2,-1,1],lowerCoefficients:[2,1,0]}]){
+ let rejected=false;try{figure(r)}catch(e){rejected=e instanceof TypeError}areaCheck(rejected,"invalid area data or crossing rejected");
+}
+console.log("PASS "+areaTests+" two-curve area assertions");

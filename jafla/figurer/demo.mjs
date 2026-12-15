@@ -10,6 +10,7 @@ function request(){
  case 'trig-graph':{const unit=$('angle-unit').value,deg=unit==='deg',type=$('trig-type').value,curves=[{type,A:Number($('trig-a').value),k:Number($('trig-k').value),v:Number($('trig-v').value)/(deg?1:180),B:Number($('trig-b').value)}];if($('trig-compare').checked)curves.push({type,A:1,k:1,v:0,B:0});return {...base,unit,domain:deg?[-180,360]:[-1,2],curves};}
  case 'right-triangle':return {...base,legs:[3,n]};
  case 'integral':return {...base,coefficients:[0,0,1],domain:[0,8],interval:[0,n]};
+ case 'area-between':return {...base,coefficients:[2,n+1,-1],lowerCoefficients:[2,1,0],domain:[0,n+1],interval:[0,n]};
  default:throw Error('Unsupported demo');
  }
 }
@@ -45,6 +46,6 @@ function rebuild(){render();sync();}
 $('next').addEventListener('click',()=>{if(step<2&&!['graph','trig-graph'].includes($('kind').value)){step++;render(true);sync();}});
 $('reset').addEventListener('click',()=>{step=0;rebuild();});
 $('parameter').addEventListener('input',rebuild);
-$('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x','trig-graph':'Parametrar',integral:'Övre gräns', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
+$('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x','trig-graph':'Parametrar',integral:'Övre gräns','area-between':'Höger gräns och kurva', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
 for(const id of ['angle-unit','trig-type','trig-a','trig-k','trig-v','trig-b','trig-compare'])$(id).addEventListener('change',()=>{const rad=$('angle-unit').value==='pi';for(const o of $('trig-v').options){const d=Number(o.value);o.textContent=rad?({[-60]:'−π/3',[-30]:'−π/6',0:'0',30:'π/6',60:'π/3'})[d]:String(d).replace('-','−')+'°';}rebuild();});
 $('kind').dispatchEvent(new Event('change'));
