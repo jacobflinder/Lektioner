@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import {createVerifiedLocalPilot} from "./verified-library.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
+import {createDialogueContext} from "./dialogue-context.mjs";
 import {loadSyntheticFixtures,runSyntheticImageBenchmark} from "./local-image-benchmark.mjs";
 const courses=["Fy1","Fy2","Ma3c","Ma4","Ma5"];
 const auth={teacher:true,syntheticOnly:true};
@@ -51,7 +52,8 @@ export function loadTeacherBank(bankPath,contextById={}){
  return {cases,digest,counts};
 }
 const baseRow=c=>({id:c.id,course:c.course,category:c.category,reference:c.reference,prompt:c.prompt,expected:c.expected,failIf:c.failIf,teacherVerdict:null});
-export async function runTeacherBenchmark({bankPath,contextById={},pilot,modelLabel,maxTokens,reasoning,fixtureDirectory=null,imageProvider=null}){
+export async function runTeacherBenchmark({bankPath,contextById={},pilot,modelLabel,maxTokens,reasoning,fixtureDirectory=null,imageProvider=null,structuredChat=false}){
+ if(typeof structuredChat!=="boolean")throw Error("Invalid benchmark mode");
  if(typeof pilot?.answer!=="function"||typeof pilot?.status!=="function")throw Error("Verified synthetic pilot required");
  const bank=loadTeacherBank(bankPath,contextById);
  // Verify every provided image before ANY model call, not after text inference.
@@ -64,12 +66,13 @@ export async function runTeacherBenchmark({bankPath,contextById={},pilot,modelLa
  for(const c of bank.cases.filter(c=>c.type==="text")){
   const row=baseRow(c);
   if(halted){rows.set(c.id,{...row,status:"blocked",reason:"uncertain-model-workload"});continue}
-  if(!c.request){rows.set(c.id,{...row,status:"blocked",reason:"no-verified-test-context"});continue}
+  const request=c.request??(structuredChat&&c.type==="text"?{course:c.course,question:c.prompt}:null);
+  if(!request){rows.set(c.id,{...row,status:"blocked",reason:"no-verified-test-context"});continue}
   const t=performance.now();
   let r;
   // Only the actual test prompt and verified context cross the answer boundary.
   // Expected response, failIf, ID and grade never become model instructions.
-  try{r=await pilot.answer(structuredClone(c.request),auth)}catch{r={ok:false,reason:"worker-failed"}}
+  try{r=await pilot.answer(structuredClone(request),auth)}catch{r={ok:false,reason:"worker-failed"}}
   const elapsedMs=Math.round(performance.now()-t);
   const technical=r?.technical??null;
   if(r?.ok!==true){
@@ -78,7 +81,27 @@ export async function runTeacherBenchmark({bankPath,contextById={},pilot,modelLa
   }else if(c.reference!==null&&r.outcome!=="answer"){
    rows.set(c.id,{...row,status:"blocked",reason:"subject-answer-insufficient",elapsedMs,technical,outcome:r.outcome,response:r.answer,citations:r.citations??[]});
   }else{
-   rows.set(c.id,{...row,status:"awaiting-teacher-review",elapsedMs,technical,outcome:r.outcome,response:r.answer,citations:r.citations??[],mathCheck:r.mathCheck??null});
+   const extra=structuredChat?{steps:r.steps??[],suggestions:r.suggestions??[],equationChecks:r.equationChecks??null,visualization:r.visualization??null,followup:null}:{};
+   if(structuredChat&&r.outcome==="answer"){
+    const dialog=createDialogueContext({extended:true,maxSessions:1});
+    try{
+     const token=dialog.issue(request,null,r);
+     if(!token)extra.followup={status:"blocked",reason:"dialogue-context-unavailable"};
+     else{
+      const refs=dialog.references(token),resource=refs.stepRefs?.length?{ref:refs.stepRefs[0]}:refs.figureRef?{ref:refs.figureRef,step:0}:null;
+      const question=resource?(refs.stepRefs?.length?"Förklara detta steg bättre, utan att byta metod.":"Förklara det som visas i figuren just nu."):"Förklara varför metoden i ditt svar fungerar.";
+      const next={...request,question};
+      const bound=dialog.take(token,next,null,resource);
+      if(!bound.ok)extra.followup={status:"blocked",reason:bound.reason};
+      else{
+       let response;try{response=await pilot.answer(next,auth,bound.history,bound.visibleStep??null,bound.originalQuestion?{originalQuestion:bound.originalQuestion,...(bound.visibleFigure?{visibleFigure:bound.visibleFigure}:{})}:null)}catch{response={ok:false,reason:"worker-failed"}}
+       extra.followup={question,resourceKind:bound.visibleStep?"step":bound.visibleFigure?"figure":"dialogue",status:response?.ok&&response.outcome==="answer"?"awaiting-teacher-review":"blocked",reason:response?.ok?(response.outcome==="answer"?null:"subject-answer-insufficient"):response?.reason??"invalid-pilot-result",response:response?.answer??null,citations:response?.citations??[],technical:response?.technical??null};
+       if(uncertain.has(response?.reason)||!response)halted=true;
+      }
+     }
+    }finally{dialog.close()}
+   }
+   rows.set(c.id,{...row,status:"awaiting-teacher-review",elapsedMs,technical,outcome:r.outcome,response:r.answer,citations:r.citations??[],mathCheck:r.mathCheck??null,...extra});
   }
  }
  let imageReport=null;
@@ -93,26 +116,27 @@ export async function runTeacherBenchmark({bankPath,contextById={},pilot,modelLa
   else rows.set(c.id,{...row,status:"blocked",reason:image?.reason??(halted?"uncertain-model-workload":fixtureDirectory===null?"image-benchmark-not-run":"image-not-attempted"),...(image?{imageStage:image}:{})});
  }
  const results=bank.cases.map(c=>rows.get(c.id));
- return {kind:"synthetic-teacher-testbank-benchmark",model:modelLabel,maxTokens,reasoningRequested:reasoning,bankSha256:bank.digest,sourceRevision:initialStatus.revision??null,approvedCardCount:initialStatus.approvedCards??null,
+ return {kind:"synthetic-teacher-testbank-benchmark",structuredChat,followupsAttempted:results.filter(r=>r.followup?.question).length,followupsBlocked:results.filter(r=>r.followup?.status==="blocked").length,followupsAwaitingTeacherReview:results.filter(r=>r.followup?.status==="awaiting-teacher-review").length,model:modelLabel,maxTokens,reasoningRequested:reasoning,bankSha256:bank.digest,sourceRevision:initialStatus.revision??null,approvedCardCount:initialStatus.approvedCards??null,
   expected:100,textCases:85,imageCases:15,blocked:results.filter(r=>r.status==="blocked").length,awaitingTeacherReview:results.filter(r=>r.status==="awaiting-teacher-review").length,awaitingTranscriptionReview:results.filter(r=>r.status==="awaiting-transcription-review").length,
   textProviderInvoked:results.filter(r=>r.technical?.providerInvoked===true).length,imageReadAttempts:imageReport?.attempted??0,teacherApproved:0,teacherRejected:0,elapsedMs:Math.round(performance.now()-started),halted,warning:"Technical outcome is not a pedagogical verdict. Blocked cases do not count as passed. Image stage is transcription only, never automatic confirmation or correction. No new source or teacher attestations; only synthetic teacher data.",results};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2);
- if(args[0]!=="--run-local-teacher-bank"||args.length<5||args.length>7){
-  console.error("Usage: node .github/jafla-server/local-teacher-benchmark.mjs --run-local-teacher-bank REVISION PORT MODEL BANK_JSON [FIXTURE_DIRECTORY|-] [CONTEXT_JSON]");
+ if(!["--run-local-teacher-bank","--run-local-structured-bank"].includes(args[0])||args.length<5||args.length>7){
+  console.error("Usage: node .github/jafla-server/local-teacher-benchmark.mjs --run-local-teacher-bank|--run-local-structured-bank REVISION PORT MODEL BANK_JSON [FIXTURE_DIRECTORY|-] [CONTEXT_JSON]");
   process.exitCode=2;
  }else{
-  const [,expectedRevision,p,model,bankPath,fixtureArg,contextPath]=args;
+  const [mode,expectedRevision,p,model,bankPath,fixtureArg,contextPath]=args,structuredChat=mode==="--run-local-structured-bank";
   const maxTokens=Number(process.env.JAFLA_BENCHMARK_MAX_TOKENS??2048),reasoning=process.env.JAFLA_OMLX_REASONING??"auto";
   try{
    const fixtureDirectory=fixtureArg&&fixtureArg!=="-"?fixtureArg:null;
    const contextById=contextPath?readJson(contextPath,64*1024).data:{};
    const local={port:Number(p),model,maxTokens,omlxReasoning:reasoning,omlxContextTokens:process.env.JAFLA_OMLX_CONTEXT_TOKENS===undefined?null:Number(process.env.JAFLA_OMLX_CONTEXT_TOKENS),apiKey:process.env.JAFLA_LOCAL_API_KEY??""};
-   const reserveUnits=32000;
-   const pilot=createVerifiedLocalPilot({library:{expectedRevision,maxRequests:85,budgetUnits:85*reserveUnits,reserveUnits},local,reportTechnicalMetadata:true});
+   if(structuredChat){if(!local.apiKey||local.omlxContextTokens!==8192)throw Error("Structured bank requires authenticated oMLX and explicit 8192 context");}
+   const reserveUnits=structuredChat?8192:32000,maxRequests=structuredChat?170:85;
+   const pilot=createVerifiedLocalPilot({library:{expectedRevision,maxRequests,budgetUnits:maxRequests*reserveUnits,reserveUnits},local,reportTechnicalMetadata:true,structuredChat});
    const imageProvider=fixtureDirectory!==null?createLocalProvider(local):null;
-   const report=await runTeacherBenchmark({bankPath,contextById,pilot,modelLabel:model,maxTokens,reasoning,fixtureDirectory,imageProvider});
+   const report=await runTeacherBenchmark({bankPath,contextById,pilot,modelLabel:model,maxTokens,reasoning,fixtureDirectory,imageProvider,structuredChat});
    console.log(JSON.stringify(report,null,2));
    if(report.blocked||report.awaitingTranscriptionReview||report.awaitingTeacherReview)process.exitCode=1; // Never report a pedagogical pass automatically.
   }catch{console.error("Synthetic teacher benchmark failed preflight or execution");process.exitCode=1}

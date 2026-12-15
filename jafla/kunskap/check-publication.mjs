@@ -1,6 +1,7 @@
 import fs from "node:fs";import crypto from "node:crypto";import assert from "node:assert/strict";import {execFileSync} from "node:child_process";
 import {lessonPattern,forbiddenPath,publicAsset,owner,changedScope,reviewErrors} from "./publication-rules.mjs";
 import courseRegistry from "./course-registry.cjs";
+import {assess} from "../omfattning/report.mjs";
 const {registry}=courseRegistry;
 const root="jafla/kunskap/",read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
 const cat=read(root+"catalog.json"),k=read(root+"knowledge.json"),reviews=read(root+"publication-reviews.json"),approval=read(root+"approvals.json");
@@ -27,7 +28,8 @@ if(process.argv[2]==="--inspect"){
 assert.equal(reviews.schema,1);assert.equal(approval.schema,1);
 for(const key of ["lessons","shared","exclusions"])assert.ok(reviews[key]&&typeof reviews[key]==="object"&&!Array.isArray(reviews[key]));
 let before=current,changed=[];
-const base=process.argv[2];
+const packet=process.argv[2]==="--review-packet";
+const base=packet?undefined:process.argv[2];
 if(base){
  assert.match(base,/^[0-9a-f]{40}$/,"Base must be exact Git commit");
  const old=JSON.parse(git("show",base+":"+root+"catalog.json"));before=old.lessons.map(r=>r.path);
@@ -53,5 +55,38 @@ for(const a of approval.cards){
 const report={courses:registry.courses.map(c=>({course:c.id,registered:cat.lessons.filter(l=>l.course===c.id).length,withCards:new Set(k.cards.filter(x=>x.course===c.id).map(x=>owner(x.path,current)).filter(Boolean)).size,approvedCards:k.cards.filter(x=>x.course===c.id&&approvedIds.includes(x.id)).length})),added:current.filter(p=>!before.includes(p)),removed:before.filter(p=>!current.includes(p)),changed:scope.changed,errors:errors.length};
 if(process.env.GITHUB_STEP_SUMMARY){fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Jafla – kunskapssynk\n\n| Kurs | Registrerade lektioner | Med kort | Versionsgodkända kort |\n|---|---:|---:|---:|\n"+report.courses.map(c=>`| ${c.course} | ${c.registered} | ${c.withCards} | ${c.approvedCards} |`).join("\n")+"\n\nNya: "+report.added.length+" · Borttagna: "+report.removed.length+" · Ändrade: "+report.changed.length+" · Granskningsfel: "+report.errors+"\n");}
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
+if(packet){
+ const selection=process.argv[3]??"all";
+ if(process.argv.length>4||selection!=="all"&&!registry.courses.some(c=>c.id===selection)&&!current.includes(selection))throw Error("Välj all, registrerad kurs eller exakt lektionssökväg");
+ const revision=git("rev-parse","HEAD").trim();
+ const trackedClean=git("status","--porcelain","--untracked-files=no").trim()==="";
+ if(!trackedClean)throw Error("Granskningsunderlaget kräver en ren, versionslåst checkout.");
+ const scopeReviews=read("../omfattning/reviews.json"),inventory=assess(cat,scopeReviews);
+ const approvedSet=new Set(approvedIds),full=current.includes(selection);
+ const lessons=cat.lessons.filter(l=>selection==="all"||l.course===selection||l.path===selection).map(l=>{
+  const mapped=scopeReviews.lessonReviews.filter(r=>r.path===l.path);
+  const review=reviews.lessons[l.path]??null;
+  const cards=k.cards.filter(c=>owner(c.path,current)===l.path).map(c=>({
+   id:c.id,title:c.title,location:c.location??null,blob:c.blob,
+   cardDigest:hash(JSON.stringify(c)),approved:approvedSet.has(c.id),
+   ...(full?{content:c}:{})
+  }));
+  return {path:l.path,course:l.course,title:l.title,sourceDigest:digests[l.path]??digestLesson(l.path),
+   publicationReview:review,sourceMaps:mapped,
+   areaStatus:inventory.rows.filter(r=>r.path===l.path).map(({area,state})=>({area,state})),
+   cards,openChecks:[
+    ...(!review||review.kind!=="content"?["Versionsbunden innehållsgranskning av undervisningskällan saknas"]:[]),
+    ...(!mapped.length?["Ingen registrerad originalkarta"]:["Originalkartans belägg måste granskas, delkartor är inte helhetsattester"]),
+    ...(!cards.length?["Kunskapskort saknas"]:[]),
+    ...(cards.some(c=>!c.approved)?["Explicit lärarbeslut saknas för ett eller flera kort"]:[]),
+    ...inventory.rows.filter(r=>r.path===l.path&&r.state!=="recorded-evidence"&&r.state!=="recorded-exclusion").map(r=>r.area+": "+r.state)
+   ]};
+ });
+ console.log(JSON.stringify({kind:"jafla-review-packet-v1",revision,selection,readOnly:true,ready:false,
+  lessonsCount:lessons.length,cardCount:lessons.reduce((n,l)=>n+l.cards.length,0),
+  approvedCardCount:lessons.reduce((n,l)=>n+l.cards.filter(c=>c.approved).length,0),
+  note:"Underlag för mänsklig kontroll, inte attester. Välj exakt lektionssökväg för fullständigt kortinnehåll. Samma käll- och kortdigest som publiceringsgrinden. Ändrar inga filer.",lessons},null,2));
+ process.exit(0);
+}
 console.log(JSON.stringify({status:"PASS",checkedLessonChanges:scope.changed.length,checkedSharedChanges:scope.shared.length,checkedNavigationChanges:scope.unregistered.length,reviewedLessons:Object.keys(reviews.lessons).length,approvedCardIds:approvedIds},null,2));
 // This is a prepublication check, not authorization for a deployed backend.

@@ -54,6 +54,10 @@ try{
  replies=[{requests:[{kind:"figure",spec:circuitSpec}]},{...final,citations:[physicsCard.id],answer:"Förenkla en del i taget.",steps:[],suggestions:[],figure:circuitSpec}];
  r=await physicsRun(physicsBody,auth);
  check(r.ok&&r.visualization.states.length===3&&seen.at(-1).toolResults[0].result.values.exact.resistance==="35","same tool loop for a composed physics circuit");
+ const cosRequest={kind:"symbolic-compute",operation:"differentiate",domain:"real",variable:"x",expression:{op:"cos",arg:{op:"x"}}};
+ const cosFinal={...final,figure:null,steps:[{title:"Derivera",text:"Använd derivatan av cosinus.",equations:[{kind:"symbolic",operation:"derivative",domain:"real",variable:"x",expression:{op:"cos",arg:{op:"x"}},result:{op:"mul",left:{op:"number",value:"-1"},right:{op:"sin",arg:{op:"x"}}}}]}]};
+ replies=[{requests:[cosRequest]},cosFinal];r=await run({...body,question:"Derivera cos(x)."},auth);
+ check(r.ok&&r.equationChecks.status==="match"&&seen.at(-1).toolResults[0].result.exact==="-sin(x)","symbolic operation through actual local HTTP adapter and final verification");
  before=calls.length;r=await make({...config,verifiedIds:[]})(body,auth);check(!r.ok&&r.reason==="no-approved-sources"&&calls.length===before,"original approval gate unchanged");
  console.log("PASS",n,"bounded general tool-loop assertions, real SymPy, renderer and mock local HTTP");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
