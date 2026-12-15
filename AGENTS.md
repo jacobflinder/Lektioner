@@ -1,5 +1,10 @@
 # Publishing lesson changes
 
+## Jafla – lärarbeslut 2026-12-15 (överordnat äldre utrullningsbeslut)
+
+Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och möjligheten till serverfritt stöd; pausa omfattande manuell produktion av nya 1.0-installationer. Ingen automatisk versionsväxling. Gemensam figurmotor först, därefter verktygssamverkan och central integration. Återanvänd befintliga kunskapskort, server, testbank och Newtonpilot; starta inte en tredje kunskapsinhämtning. Följ [utvecklingsstatus](jafla/UTVECKLINGSPLAN.md). Alla käll-, metod-, sekretess-, kunskaps- och publiceringsgrindar gäller fortsatt; inga riktiga elevfrågor före huvudmannens säkerhets- och dataskyddsgodkännande. Samordna öppna PR:er #551–#554, #557 och #559; skriv inte över andra grenar.
+
+
 ## Gemensam fellogg – obligatorisk vid all granskning (lärarbeslut 2026-12-13)
 
 Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLOGG.md](granskning/FELLOGG.md), även under Jaflas kunskapsinhämtning. Följ loggens fält och statusrutin. Behåll källversion, belägg, föreslagen åtgärd och rättelsehistorik. Läs öppna poster inför ny granskning; stäng först efter verifierad rättelse. Uppskjutna rättelser får inte kringgå STOPP-regeln, publiceringskraven eller AI:s godkännandegrind.
