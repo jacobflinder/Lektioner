@@ -12,8 +12,15 @@ const dir=mkdtempSync(join(tmpdir(),"jafla-session-browser-")),password="synthet
 let browser,service,store,proxy,calls=0,n=0;
 const check=(v,m)=>{assert.ok(v,m);n++};
 const model=http.createServer(async(req,res)=>{
+ // The pause control renders the real drift panel, which probes GET /api/status.
+ // Telemetry is not inference, and its empty request body is not JSON.
+ if(req.method==="GET"&&req.url==="/api/status"){
+  res.setHeader("Content-Type","application/json");
+  res.end(JSON.stringify({status:"ok",version:"0.8.5",loaded_models:["synthetic-local"],model_memory_used:0}));return;
+ }
+ if(req.method!=="POST"||req.url!=="/v1/chat/completions"){res.writeHead(404);res.end("{}");return;}
  calls++;let raw="";for await(const chunk of req)raw+=chunk;
- const b=JSON.parse(raw);
+ let b;try{b=JSON.parse(raw)}catch{res.writeHead(400);res.end("{}");return;}
  if(!Array.isArray(b.messages?.[1]?.content)){res.end("{}");return;}
  res.end(JSON.stringify({choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify({lines:[{text:"x=[?]",uncertain:true}]})}}],usage:{prompt_tokens:100,completion_tokens:20,total_tokens:120}}));
 });
