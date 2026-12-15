@@ -12,28 +12,36 @@ function request(){
  default:throw Error('Unsupported demo');
  }
 }
-function append(i){
- const state=figure(request(),i);
- const prior=i===0?0:figure(request(),i-1).math.length;
- const article=document.createElement('article');
- article.dataset.step=String(i);
- const fig=document.createElement('figure');
- // The strings below originate solely in the trusted deterministic renderer;
- // no raw model/visitor markup is ever passed to this function.
+function render(preserve=false){
+ const r=request(),state=figure(r,step),work=$('work');
+ let article=work.querySelector('article');
+ if(!preserve||!article){
+  article=document.createElement('article');
+  article.append(document.createElement('figure'),document.createElement('section'));
+  work.replaceChildren(article);
+ }
+ const fig=article.querySelector('figure'),calc=article.querySelector('section');
+ // Trusted deterministic renderer only; no raw model or visitor markup.
  fig.innerHTML=state.svg;
  const caption=document.createElement('figcaption');caption.textContent=state.summary;fig.append(caption);
- const calc=document.createElement('section'),title=document.createElement('h2');
- title.textContent=i===0?'Uppgift och givna värden':'Steg '+i;
- calc.append(title);
- if(i===0&&state.kind!=='graph'){
-  const prompt=document.createElement('p');prompt.textContent='Försök själv innan du öppnar nästa steg.';calc.append(prompt);
+ const start=preserve?calc.children.length:0;
+ if(!preserve)calc.replaceChildren();
+ for(let i=start;i<=step;i++){
+  const current=figure(r,i),prior=i===0?0:figure(r,i-1).math.length;
+  const block=document.createElement('div');block.className='math-step';block.dataset.step=String(i);
+  const title=document.createElement('h2');title.textContent=i===0?'Uppgift och givna värden':'Steg '+i;
+  block.append(title);
+  if(i===0&&state.kind!=='graph'){
+   const prompt=document.createElement('p');prompt.textContent='Försök själv innan du öppnar nästa steg.';block.append(prompt);
+  }
+  const math=document.createElement('div');math.innerHTML=current.math.slice(prior).join('');block.append(math);
+  calc.append(block);
  }
- const math=document.createElement('div');math.innerHTML=state.math.slice(prior).join('');calc.append(math);
- article.append(fig,calc);$('work').append(article);
+ article.dataset.step=String(step);
 }
 function sync(){ $('value').textContent=$('parameter').value;$('next').disabled=step>=2||$('kind').value==='graph'; }
-function rebuild(){ $('work').replaceChildren();for(let i=0;i<=step;i++)append(i);sync(); }
-$('next').addEventListener('click',()=>{if(step<2&&$('kind').value!=='graph'){append(++step);sync();}});
+function rebuild(){render();sync();}
+$('next').addEventListener('click',()=>{if(step<2&&$('kind').value!=='graph'){step++;render(true);sync();}});
 $('reset').addEventListener('click',()=>{step=0;rebuild();});
 $('parameter').addEventListener('input',rebuild);
 $('kind').addEventListener('change',()=>{step=0;$('parameter-label').textContent=({forces:'F₂ (N)',graph:'Koefficient för x',integral:'Övre gräns', 'right-triangle':'Katet b'})[$('kind').value];rebuild();});
