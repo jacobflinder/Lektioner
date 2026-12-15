@@ -26,7 +26,7 @@ lesson({
       near(nx,-cx);near(ny,-cy);near(dx*cx+dy*cy,0);
       near(Math.hypot(dx,dy),82*sin);near(Math.hypot(cx,cy),82*cos);
       const edge=await model.locator('#incline-edge').getAttribute('d');
-      const [run,rise]=edge.match(/l([\\d.e+-]+) ([-\\d.e+]+)/).slice(1).map(Number);
+      const [run,rise]=edge.split('l')[1].trim().split(/\s+/).map(Number);
       near(run,250*cos);near(rise,-250*sin);
       assert.equal(await along.isHidden(),d===0);
       assert.equal(await across.isHidden(),d===0);
