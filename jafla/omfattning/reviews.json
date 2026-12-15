@@ -235,6 +235,90 @@
           "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
         }
       ]
+    },
+    {
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 260331 Differentialekvationer och primitiva funktioner NaTe23.pdf s.1,3; 240415 Differentialekvationer och primitiva funktioner Ma5 2401.txt samtliga 121 rader",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-PRIM-01",
+          "description": "Integrera y′ respektive y″ i ett eller två steg med C,D, trigonometrisk primitiv med kedjefaktor och använd begynnelsevillkor; skilj en verifierad kandidat från allmän lösning.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "area": "graph-create",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1 och hela transkriptet",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-PRIM-GRAPH-01",
+          "description": "Kurvskara med godtyckliga konstanter, vald kurva som uppfyller begynnelsevillkor; koppla funktion och derivata.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 260420 Den inhomogena ekvationen av andra ordningen NaTe23.pdf s.1–2 och 240424 Den inhomogena ekvationen av andra ordningen Ma5 2401.txt samtliga 93 rader",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-INH-02",
+          "description": "Ansätt partikulärlösning av högerledets typ; derivera och sätt in; karakteristisk ekvation med pq; addera y_h+y_p. Källan tillåter båda ordningarna men börjar normalt med y_p. Verifiera VL=HL och angivna villkor; inte automatiskt bevis för alla lösningar.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "figure-create",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261105 4.2 Komplexa tal i polär form Multiplicera och dividera med i Na24.pdf s.1",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-01",
+          "description": "Re/Im-plan, z, iz och z/i från origo, lika längd, +90° respektive −90°, cirkel och rotation.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1; befintliga kort ma4-komplex-multiplicera-dividera-med-i-2 och -3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-02",
+          "description": "Tolka rotationsriktning och invarians i belopp för nya komplexa tal, jämför med konjugering bara där befintligt källkort stödjer det.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1 och befintliga kort -2 och -3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-03",
+          "description": "Algebraisk kontroll av multiplikation/division med i, bevarat absolutbelopp; argument ±π/2 för z≠0.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
     }
   ]
 }

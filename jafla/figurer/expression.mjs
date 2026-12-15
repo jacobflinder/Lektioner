@@ -46,6 +46,17 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
         if(!Number.isInteger(k)||k<1||k>8)fail();
         return interval([a.lo**k,a.hi**k,...(a.lo<=0&&a.hi>=0?[0]:[])],x=>a.evaluate(x)**k,`<msup>${wrap(a.math)}${num(k)}</msup>`);
       }
+      case "constant":{
+        shape(n,["op","name"]);if(!["pi","e"].includes(n.name))fail();
+        const value=n.name==="pi"?Math.PI:Math.E;return span(value,value,()=>value,tag("mi",n.name==="pi"?"π":"e"));
+      }
+      case "sin":case "cos":case "tan":{
+        shape(n,["op","arg"]);const a=rec(n.arg,depth+1),f=n.op==="sin"?Math.sin:n.op==="cos"?Math.cos:Math.tan;
+        const math="<mrow><mi mathvariant=\"normal\">"+n.op+"</mi>"+wrap(a.math)+"</mrow>";
+        if(n.op!=="tan")return span(-1,1,x=>f(a.evaluate(x)),math);
+        if(Math.floor((a.lo+Math.PI/2)/Math.PI)!==Math.floor((a.hi+Math.PI/2)/Math.PI)||Math.abs(Math.cos(a.lo))<1e-10||Math.abs(Math.cos(a.hi))<1e-10)fail();
+        return span(f(a.lo),f(a.hi),x=>f(a.evaluate(x)),math);
+      }
       case "sqrt":case "ln":case "exp":{
         shape(n,["op","arg"]);const a=rec(n.arg,depth+1);
         if(n.op==="sqrt"&&a.lo<0||n.op==="ln"&&a.lo<=1e-12)fail();

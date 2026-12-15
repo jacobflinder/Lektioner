@@ -57,3 +57,9 @@ try{
  before=calls.length;r=await make({...config,verifiedIds:[]})(body,auth);check(!r.ok&&r.reason==="no-approved-sources"&&calls.length===before,"original approval gate unchanged");
  console.log("PASS",n,"bounded general tool-loop assertions, real SymPy, renderer and mock local HTTP");
 }finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
+
+const astNumber=value=>({op:"number",value:String(value)}),astX={op:"x"},astCos={op:"cos",arg:astX};
+const symbolic=await computePolynomial([{kind:"symbolic-compute",operation:"differentiate",domain:"real",variable:"x",expression:astCos},{kind:"symbolic-compute",operation:"evaluate",domain:"complex",expression:{op:"pow",base:{op:"constant",name:"i"},exponent:2}},{kind:"symbolic-compute",operation:"ode-residual",domain:"real",variable:"x",coefficients:[astNumber(-2),astNumber(1)],rhs:astNumber(0),candidate:{op:"exp",arg:{op:"mul",left:astNumber(2),right:astX}}}]);
+assert.equal(symbolic.status,"computed");
+assert.deepEqual(symbolic.results.map(r=>r.exact),["-sin(x)","-1","0"]);
+console.log("PASS symbolic tool operations with actual SymPy");

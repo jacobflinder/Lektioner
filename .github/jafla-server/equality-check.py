@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent exact equality checks for a restricted polynomial language.
+"""Independent exact equality checks for restricted polynomial and structured symbolic languages.
 Includes bounded univariate polynomial real-solution-set and calculus checks.
 Not a proof of an entire solution or validation of the question.
-No eval, sympify, arbitrary functions, or variable denominators.
+No eval, sympify or arbitrary functions. Symbolic denominators require a proven nonzero value.
 """
 import ast
 import json
@@ -10,6 +10,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 import sympy as s
+import symbolic_operations as symbolic
 
 SYMBOLS = {name: s.Symbol(name, real=True) for name in ("x", "t", "a", "b", "c", "m", "v", "F", "C")}
 def tag(name, text=None, children=()):
@@ -102,6 +103,8 @@ def real_count(p):
 def check_row(pair):
     if not isinstance(pair, dict):
         raise ValueError()
+    if pair.get("kind")=="symbolic":
+        return symbolic.check(pair)
     if set(pair) == {"left", "right"}:
         l, lv, _ = parse(pair["left"])
         r, rv, _ = parse(pair["right"])
@@ -165,6 +168,8 @@ def computed(request):
     if not isinstance(request,dict):
         raise ValueError()
     kind=request.get("kind")
+    if kind=="symbolic-compute":
+        return symbolic.compute(request)
     if kind in ("evaluate","expand") and set(request)=={"kind","expression"}:
         value,_,_=parse(request["expression"])
         if kind=="evaluate" and value.is_Rational is not True:

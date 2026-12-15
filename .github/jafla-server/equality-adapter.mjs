@@ -5,7 +5,46 @@ const script=fileURLToPath(new URL("./equality-check.py",import.meta.url));
 const shape=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")===k;
 const expression=x=>typeof x==="string"&&x.trim().length>0&&x.length<=120&&/^[A-Za-z0-9+*/(). ,×·−^ \-]+$/.test(x);
 const pair=v=>shape(v,"left,right")&&expression(v.left)&&expression(v.right);
+export function validSymbolicExpression(root){
+ let nodes=0;
+ function rec(n,d){
+  if(!n||++nodes>80||d>12)return false;
+  if(n.op==="x"||n.op==="p")return shape(n,"op");
+  if(n.op==="symbol")return shape(n,"name,op")&&["x","t","a","b","c","m","v","F","C","D","r","p","y"].includes(n.name);
+  if(n.op==="constant")return shape(n,"name,op")&&["pi","e","i"].includes(n.name);
+  if(n.op==="number")return shape(n,"op,value")&&typeof n.value==="string"&&/^-?(?:0|[1-9]\d{0,7})(?:\.\d{1,8})?$/.test(n.value);
+  if(["add","sub","mul","div"].includes(n.op))return shape(n,"left,op,right")&&rec(n.left,d+1)&&rec(n.right,d+1);
+  if(n.op==="pow")return shape(n,"base,exponent,op")&&Number.isInteger(n.exponent)&&n.exponent>=-40&&n.exponent<=40&&rec(n.base,d+1);
+  return ["sqrt","ln","exp","sin","cos","tan","conjugate","abs"].includes(n.op)&&shape(n,"arg,op")&&rec(n.arg,d+1);
+ }
+ return rec(root,0);
+}
+const ast=validSymbolicExpression;
+const symbolicDomain=v=>v&&["real","complex"].includes(v.domain);
+const symbolicVariable=v=>["x","t","r"].includes(v.variable);
+const ode=v=>Array.isArray(v.coefficients)&&[2,3].includes(v.coefficients.length)&&v.coefficients.every(ast)&&ast(v.rhs)&&ast(v.candidate);
+function symbolicCheck(v){
+ if(!symbolicDomain(v))return false;
+ if(v.operation==="identity")return shape(v,"domain,kind,left,operation,right")&&ast(v.left)&&ast(v.right);
+ if(!symbolicVariable(v))return false;
+ if(v.operation==="roots")return shape(v,"domain,kind,left,operation,right,roots,variable")&&ast(v.left)&&ast(v.right)&&Array.isArray(v.roots)&&v.roots.length<=6&&v.roots.every(ast);
+ if(v.domain!=="real")return false;
+ if(v.operation==="derivative"||v.operation==="primitive")return shape(v,"domain,expression,kind,operation,result,variable")&&ast(v.expression)&&ast(v.result);
+ if(v.operation==="integral")return shape(v,"domain,expression,kind,lower,operation,result,upper,variable")&&[v.expression,v.lower,v.upper,v.result].every(ast);
+ if(v.operation==="ode")return shape(v,"candidate,coefficients,conditions,domain,kind,operation,rhs,variable")&&ode(v)&&Array.isArray(v.conditions)&&v.conditions.length<=2&&v.conditions.every(c=>shape(c,"at,order,value")&&Number.isInteger(c.order)&&c.order>=0&&c.order<v.coefficients.length-1&&ast(c.at)&&ast(c.value));
+ return false;
+}
+function symbolicCompute(v){
+ if(!symbolicDomain(v))return false;
+ if(v.operation==="evaluate")return shape(v,"domain,expression,kind,operation")&&ast(v.expression);
+ if(v.domain!=="real"||!symbolicVariable(v))return false;
+ if(v.operation==="ode-residual")return shape(v,"candidate,coefficients,domain,kind,operation,rhs,variable")&&ode(v);
+ if(v.operation==="differentiate"||v.operation==="antiderivative")return shape(v,"domain,expression,kind,operation,variable")&&ast(v.expression);
+ if(v.operation==="integrate")return shape(v,"domain,expression,kind,lower,operation,upper,variable")&&[v.expression,v.lower,v.upper].every(ast);
+ return false;
+}
 export function validEquality(v){
+ if(v?.kind==="symbolic")return symbolicCheck(v);
  if(pair(v))return true;
  if(!v||!["x","t"].includes(v.variable))return false;
  if(v.kind==="equivalent")return shape(v,"after,before,kind,variable")&&pair(v.before)&&pair(v.after);
@@ -15,6 +54,7 @@ export function validEquality(v){
  return false;
 }
 export function validComputation(v){
+ if(v?.kind==="symbolic-compute")return symbolicCompute(v);
  if(!v)return false;
  if(v.kind==="evaluate"||v.kind==="expand")return shape(v,"expression,kind")&&expression(v.expression);
  if(!["x","t"].includes(v.variable))return false;
@@ -47,7 +87,7 @@ function runPython(payload,decode,{python="python3",timeoutMs=5000,signal}={}){
 }
 
 export function checkEqualities(pairs,options={}){
- if(!Array.isArray(pairs)||!pairs.length||pairs.length>12||!pairs.every(validEquality))return Promise.resolve(unavailable());
+ if(!Array.isArray(pairs)||!pairs.length||pairs.length>12||!pairs.every(validEquality)||Buffer.byteLength(JSON.stringify(pairs))>8192)return Promise.resolve(unavailable());
  return runPython(pairs,r=>{
   if(r.status==="mismatch")return {status:"mismatch"};
   if(r.status!=="match"||!Array.isArray(r.rows)||r.rows.length!==pairs.length||r.rows.some(s=>typeof s!=="string"||!s.startsWith("<math ")||s.length>4000)||typeof r.sympy!=="string")return unavailable();
@@ -55,7 +95,7 @@ export function checkEqualities(pairs,options={}){
  },options);
 }
 export function computePolynomial(requests,options={}){
- if(!Array.isArray(requests)||!requests.length||requests.length>3||!requests.every(validComputation))return Promise.resolve(unavailable());
+ if(!Array.isArray(requests)||!requests.length||requests.length>3||!requests.every(validComputation)||Buffer.byteLength(JSON.stringify({mode:"compute",requests}))>8192)return Promise.resolve(unavailable());
  return runPython({mode:"compute",requests},r=>{
   if(r.status!=="computed"||typeof r.sympy!=="string"||!Array.isArray(r.results)||r.results.length!==requests.length)return unavailable();
   for(let i=0;i<requests.length;i++){

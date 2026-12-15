@@ -65,3 +65,41 @@ check(r.ok&&r.equationChecks.steps[0][0].includes("⇔"),"equivalent equation re
 pair=equivalence(eq("x^2","4"),eq("x","2"));r=await run(body,auth);
 check(!r.ok&&r.reason==="structured-equation-mismatch","lost root blocks chat");
 console.log("PASS",n,"general equality and polynomial solution controls, actual SymPy and tutoring integration");
+
+const N=v=>({op:"number",value:String(v)}),S=name=>({op:"symbol",name}),K=name=>({op:"constant",name}),X={op:"x"};
+const B=(op,left,right)=>({op,left,right}),A=(op,arg)=>({op,arg}),P=(base,exponent)=>({op:"pow",base,exponent});
+const plus=(a,b)=>B("add",a,b),mul=(a,b)=>B("mul",a,b),sub=(a,b)=>B("sub",a,b),div=(a,b)=>B("div",a,b);
+const general=(operation,fields,domain="real")=>({kind:"symbolic",operation,domain,...fields});
+const trig=A("cos",mul(N(3),X)),primitive=div(A("sin",mul(N(3),X)),N(3));
+const candidate=plus(plus(mul(S("C"),A("exp",mul(N(2),X))),mul(S("D"),A("exp",mul(N(-3),X)))),N(4));
+const ode={variable:"x",coefficients:[N(-6),N(1),N(1)],rhs:N(-24),candidate,conditions:[]};
+const algebraicRoot=A("sqrt",N(3));
+const identity=(left,right,domain="real")=>general("identity",{left,right},domain);
+const g=[
+ identity(P(K("i"),2),N(-1),"complex"),
+ identity(mul(K("i"),plus(N(3),mul(N(2),K("i")))),plus(N(-2),mul(N(3),K("i"))),"complex"),
+ identity(div(plus(N(3),mul(N(2),K("i"))),K("i")),sub(N(2),mul(N(3),K("i"))),"complex"),
+ identity(plus(P(A("sin",X),2),P(A("cos",X),2)),N(1)),
+ identity(A("ln",A("exp",X)),X),
+ identity(P(N(10),-19),div(N(1),P(N(10),19))),
+ general("primitive",{variable:"x",expression:trig,result:plus(primitive,S("C"))}),
+ general("derivative",{variable:"x",expression:A("exp",mul(N(2),X)),result:mul(N(2),A("exp",mul(N(2),X)))}),
+ general("integral",{variable:"x",expression:A("cos",X),lower:N(0),upper:div(K("pi"),N(2)),result:N(1)}),
+ general("roots",{variable:"x",left:P(X,2),right:N(3),roots:[algebraicRoot,mul(N(-1),algebraicRoot)]}),
+ general("roots",{variable:"x",left:plus(P(X,2),N(1)),right:N(0),roots:[K("i"),mul(N(-1),K("i"))]},"complex"),
+ general("ode",ode)
+];
+for(let i=0;i<g.length;i+=4){const r=await checkEqualities(g.slice(i,i+4));check(r.status==="match"&&r.rows.length===4,"symbolic batch "+i);}
+for(const claim of [
+ identity(mul(K("i"),K("i")),N(1),"complex"),
+ general("roots",{variable:"x",left:P(X,2),right:N(3),roots:[algebraicRoot]}),
+ general("roots",{variable:"x",left:plus(P(X,2),N(1)),right:N(0),roots:[K("i"),K("i")]},"complex"),
+ general("ode",{...ode,candidate:sub(candidate,N(1))}),
+ general("ode",{variable:"x",coefficients:[N(-2),N(1)],rhs:N(0),candidate:mul(N(3),A("exp",mul(N(2),X))),conditions:[{order:0,at:N(0),value:N(2)}]}),
+ general("primitive",{variable:"x",expression:trig,result:A("sin",mul(N(3),X))})
+])check((await checkEqualities([claim])).status==="mismatch","general wrong mathematical claim "+claim.operation);
+for(const claim of [identity(div(X,X),N(1)),identity(A("ln",X),X),identity(A("sqrt",P(X,2)),X),identity(A("tan",X),X),identity(K("i"),N(0)),identity({op:"call",name:"__import__"},N(0)),identity(P(N(0),0),N(1))])
+ check((await checkEqualities([claim])).status==="unavailable","reject unsupported domain or grammar");
+const iv=general("ode",{variable:"x",coefficients:[N(-2),N(1)],rhs:N(0),candidate:mul(N(3),A("exp",mul(N(2),X))),conditions:[{order:0,at:N(0),value:N(3)}]});
+const ivr=await checkEqualities([iv]);check(ivr.status==="match"&&ivr.rows[0].includes("<mtable>"),"initial condition checked exactly");
+console.log("PASS",n,"exact symbolic and polynomial controls with actual SymPy");

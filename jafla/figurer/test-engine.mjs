@@ -169,3 +169,10 @@ const largeCircuit=circuitSpec(parallel(resistor(999983),resistor(999979),resist
 const largeResult=figure(largeCircuit,2);
 const [largeN,largeD]=largeResult.result.exact.resistance.split("/");
 cc(largeN.length>16&&largeResult.math.some(m=>m.includes("<mn>"+largeN+"</mn>"))&&largeResult.math.some(m=>m.includes("<mn>"+largeD+"</mn>")),"exact large rational in displayed MathML, no Number rounding");
+
+const sineSpec={version:1,kind:"expression-graph",domain:[-4,4],curves:[{expression:{op:"sin",arg:{op:"x"}}}]};
+const sine=figure(sineSpec,0);
+expCheck(sine.svg.includes('data-curve="f"')&&sine.math.join("").includes("sin"),"shared AST trigonometry");
+const tanSpec={...sineSpec,domain:[-1,1],curves:[{expression:{op:"tan",arg:{op:"x"}}}]};
+expCheck(figure(tanSpec,0).svg.includes('data-curve="f"'),"tangent within one branch");
+expCheck((()=>{try{figure({...tanSpec,domain:[-2,2]},0);return false}catch(e){return e instanceof TypeError}})(),"reject interval spanning tangent pole");

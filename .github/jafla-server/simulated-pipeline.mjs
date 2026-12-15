@@ -98,7 +98,7 @@ export function createSimulatedPipeline({gate,pedagogy,provider,timeoutMs=1000,v
      const checked=await checkEqualities(pairs);
      if(checked.status!=="match")return deny(checked.status==="mismatch"?"structured-equation-mismatch":"structured-equation-unavailable");
      let index=0;
-     equationChecks={status:"match",sympy:checked.sympy,steps:extras.steps.map(s=>checked.rows.slice(index,index+=s.equations?.length??0)),scope:"SymPy har kontrollerat de markerade påståendena inom den stödda polynomdomänen: identiteter, talberäkningar, reella lösningsmängder, derivator och integraler. Frågetolkning, metod, enheter och övrig text är inte verifierade."};
+     equationChecks={status:"match",sympy:checked.sympy,steps:extras.steps.map(s=>checked.rows.slice(index,index+=s.equations?.length??0)),scope:"SymPy har kontrollerat de markerade påståendena inom det stödda exakta uttrycksspråket: identiteter, talberäkningar, polynomrötter, derivator, integraler och vid angiven kandidat differentialekvationsresidual och begynnelsevillkor. En verifierad kandidat är inte ett bevis för alla lösningar. Frågetolkning, metod, enheter och övrig text är inte verifierade."};
     }
    }
    if(!out.answer.trim()||out.answer.length>12000||!out.citations.length||/https?:\/\/|www\.|<\s*\/?\s*[a-z][a-z0-9-]*(?:\s+[^<>]*?)?\s*\/?>/i.test(out.answer))return deny("invalid-answer");
