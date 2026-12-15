@@ -17,7 +17,7 @@ const inject=`
 ${engine}
 // All original 1.0 help actions are kept. Only the simple example on image 5
 // uses the new deterministic renderer; the rest still use 1.0.
-const previewBaseChoose=choose,previewBaseClear=clear,previewBaseReveal=revealNext;
+const previewBaseChoose=choose,previewBaseClear=clear,previewBaseReveal=revealNext,previewBaseTopic=renderTopic;
 const previewExamples=[
  {version:1,kind:'forces',mass:4,forces:[{x:12,y:0},{x:-4,y:0}]},
  {version:1,kind:'forces',mass:2,forces:[{x:8,y:0},{x:-2,y:0}]},
@@ -63,6 +63,45 @@ choose=function(label,key){
  previewRender();
 };
 revealNext=function(){if(!previewRequest)return previewBaseReveal();if(previewStep<2){previewStep++;previewRender();}};
+// Suggestions follow the exact source-pinned Newton lesson order.
+// They are questions, not answers, and never submit automatically.
+const previewQuestions=[
+ ['Varför står lådan still trots att jag trycker?','Hur fungerar vilofriktion?','Vad händer när krafterna tar ut varandra?'],
+ ['Vilken kraftpil ska jag titta på först?','Hur påverkar friktionen accelerationen?','Varför spelar massan roll?'],
+ ['Vad menas med kraftresultanten?','Hur använder jag kraftlagen?','Vad är skillnaden mellan hastighet och acceleration?'],
+ ['Vilken riktning ska jag välja som positiv?','Hur räknar jag ut kraftresultanten?','Vilken massa ska jag sätta in?'],
+ ['Varför subtraherar vi krafterna?','Hur väljer jag positiv riktning?','Hur får jag fram accelerationen?'],
+ ['Hur ritar jag parallellogrammet?','Varför använder vi Pythagoras?','Vilken riktning har kraftresultanten?'],
+ ['Varför ligger resultanten mitt emellan krafterna?','Varför ska jag vänta med att avrunda?','Hur räknar jag vidare med rotuttrycket?'],
+ ['Hur väljer jag vilket system jag ska räkna på?','Varför använder vi båda massorna?','Hur bestämmer jag spännkraften?'],
+ ['Hur börjar jag med en kraftfigur?','När behöver jag använda Pythagoras?','Hur kontrollerar jag mitt svar?']
+];
+function previewTextRequest(question,index){
+ if(typeof question!=='string'||!question.trim()||question.length>3000||!Number.isInteger(index)||index<0||index>=previewQuestions.length)return null;
+ return {course:'Fy1',lesson:'fy1/kapitel-4/newtons-andra-lag/',slide:'bild-'+(index+1),question:question.trim()};
+}
+function previewQuestionIndex(){return embeddedIndex===-1?Number(context.value):embeddedIndex;}
+function previewUpdateQuestions(){
+ const index=previewQuestionIndex(),form=$('student-question-form'),field=$('student-question'),suggestions=$('student-question-suggestions');
+ field.value='';$('student-question-status').textContent='';suggestions.replaceChildren();
+ const questions=previewQuestions[index];
+ form.hidden=!questions;
+ if(!questions)return;
+ for(const question of questions){
+  const button=document.createElement('button');button.type='button';button.className='question-suggestion';button.textContent=question;
+  button.addEventListener('click',()=>{field.value=question;$('student-question-status').textContent='';field.focus();});
+  suggestions.append(button);
+ }
+}
+renderTopic=function(){previewBaseTopic();previewUpdateQuestions();};
+$('student-question-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const draft=previewTextRequest($('student-question').value,previewQuestionIndex());
+ $('student-question-status').textContent=draft?
+  'Frågan har rätt lektionskontext. Förhandsvisningen är offline – ingen fråga har skickats och inget AI-svar har skapats.':
+  'Skriv en fråga (högst 3 000 tecken). Fri dialog är inte tillgänglig vid den individuella avstämningen.';
+});
+$('student-question').addEventListener('input',()=>{$('student-question-status').textContent='';});
 `;
 const css=`
 body.embedded #work-area.jafla2-preview-work{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:14px;align-items:start}
@@ -72,6 +111,10 @@ body.embedded .jafla2-preview-work #figures{min-width:0;display:block}
 body.embedded .jafla2-preview-work #figures .force-figure{max-width:100%;margin:0 auto}
 body.embedded .jafla2-preview-work #math{min-width:0}
 #preview-banner{font-size:13px;margin:6px 10px 12px;color:#405e68;font-weight:650}
+.student-question-form{display:grid;gap:8px;margin:12px 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.student-question-form h3{margin:0;font-size:16px}.question-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.question-suggestions .question-suggestion{font-size:14px;text-align:left;background:var(--soft);border-color:var(--line);padding:8px 10px;min-height:44px;max-width:100%;overflow-wrap:anywhere}.question-suggestions .question-suggestion:hover{border-color:var(--accent)}
+.student-question-form label{font-size:16px}.student-question-form textarea{display:block;width:100%;min-width:0;resize:vertical;min-height:84px;font:inherit;color:var(--ink);background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:8px}.student-question-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.student-question-form button[type=submit]{justify-self:end;background:var(--accent);color:white;min-height:44px;font-weight:650}.student-question-form .note{margin:0}.student-question-form [role=status]{margin:0;overflow-wrap:anywhere}.student-question-form [role=status]:empty{display:none}
+@media(max-width:520px){.student-question-form button[type=submit]{width:100%}.question-suggestions{display:grid;grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){body.embedded #work-area.jafla2-preview-work{grid-template-columns:minmax(0,1fr)}}
 `;
 const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Source insertion point changed: '+a.slice(0,80));return s.replace(a,b)};
@@ -83,6 +126,7 @@ if(parent===window){
  toggleMenu(true);
 }`);
 html=replace(html,'</style>',css+'</style>');
+html=replace(html,'<div class="actions" id="actions"></div>','<form id="student-question-form" class="student-question-form" novalidate><h3 id="question-suggestions-heading">Vanliga frågor om den här bilden</h3><div id="student-question-suggestions" class="question-suggestions" role="group" aria-labelledby="question-suggestions-heading"></div><label for="student-question">Ställ en egen fråga till Jafla</label><textarea id="student-question" rows="3" maxlength="3000" autocomplete="off" placeholder="Skriv din fråga eller visa hur du har räknat …" aria-describedby="student-question-note"></textarea><p id="student-question-note" class="note">Förhandsvisning: ingen text skickas. Skriv inte personuppgifter.</p><button type="submit">Skicka fråga</button><p id="student-question-status" class="note" role="status" aria-live="polite"></p></form><div class="actions" id="actions"></div>');
 html=replace(html,'<main>','<main><p id="preview-banner">Jafla 2.0 · Förhandsvisning för lärare · Ingen AI eller elevdrift</p>');
 html=replace(html,'<title>Jafla – Newtons andra lag</title>','<title>Jafla 2.0 – elevvy, förhandsvisning</title>');
 // Prevent accidental use as a second public panel: output is an explicit review file.

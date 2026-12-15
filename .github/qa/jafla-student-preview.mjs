@@ -12,6 +12,32 @@ try{
  assert.match(await page.locator('#jafla-context').textContent(),/Bild 5 av 10/);
  assert.equal(await page.locator('#actions button').count(),8);
  const original=await page.locator('#face').getAttribute('src');assert(original.startsWith('data:image/'));
+ const question=page.getByLabel('Ställ en egen fråga till Jafla');
+ const suggestions=page.locator('#student-question-suggestions button');
+ assert.equal(await suggestions.count(),3);
+ assert.match(await suggestions.first().textContent(),/subtraherar/);
+ assert.equal(await question.inputValue(),'');
+ assert.equal(await page.locator('#student-question-status').textContent(),'');
+ await suggestions.first().click();
+ assert.equal(await question.inputValue(),'Varför subtraherar vi krafterna?');
+ assert.equal(await page.locator('#student-question-status').textContent(),'');
+ assert.equal(await question.evaluate(el=>document.activeElement===el),true);
+ await question.fill('');
+ await page.getByRole('button',{name:'Skicka fråga',exact:true}).click();
+ assert.match(await page.locator('#student-question-status').textContent(),/Skriv en fråga/);
+ const sample='Jag fick a = 4 m/s². Vad gör jag för fel?';
+ await question.fill(sample);
+ assert.deepEqual(await page.evaluate(q=>previewTextRequest(q,4),sample),{course:'Fy1',lesson:'fy1/kapitel-4/newtons-andra-lag/',slide:'bild-5',question:sample});
+ assert.equal(await page.evaluate(()=>previewTextRequest('x',9)),null);
+ assert.equal(await page.evaluate(()=>previewTextRequest('a'.repeat(3001),4)),null);
+ await page.getByRole('button',{name:'Skicka fråga',exact:true}).click();
+ assert.match(await page.locator('#student-question-status').textContent(),/ingen fråga har skickats/);
+ assert.equal(await question.inputValue(),sample);
+ await page.screenshot({path:resolve(dirname(filename),name+'-'+width+'-question.png'),fullPage:true});
+ await question.fill('<img src=x onerror=alert(1)>');
+ await page.getByRole('button',{name:'Skicka fråga',exact:true}).click();
+ assert.equal(await page.locator('#student-question-status img').count(),0);
+ await question.fill('');
  await page.getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
  assert.equal(await page.locator('#figures svg').count(),1);
  assert.equal(await page.locator('#math math').count(),0);
@@ -36,6 +62,13 @@ try{
  await page.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
  assert.match(await page.locator('#explain').textContent(),/positiv riktning/i);
  assert.equal(await page.locator('.jafla2-preview-work').count(),0);
+ // Context transitions: verify the source-specific suggestions and assessment guard.
+ await page.evaluate(()=>{context.selectedIndex=5;renderTopic();toggleMenu(true)});
+ assert.match(await suggestions.first().textContent(),/parallellogrammet/);
+ assert.equal(await question.inputValue(),'');
+ await page.evaluate(()=>{embeddedIndex=9;renderTopic();toggleMenu(true)});
+ assert.equal(await page.locator('#student-question-form').isHidden(),true);
+ assert.equal(await suggestions.count(),0);
  assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
  console.log('PASS source-pinned student preview '+name+' '+width);
 }finally{await browser.close()}
