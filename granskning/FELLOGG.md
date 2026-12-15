@@ -1456,3 +1456,7 @@ Tidigare granskningar och verifieringshistorik från server-/figurutkast bevarad
 
 ### JAFLA-PREVIEW-20261215-02 – uttrycksmotorns import i klassiskt skript
 - Upptäckt 2026-12-15. P2. Status Åtgärdad (omtest återstår). Bas ac9c6fae246ddde81945b2cfd49d4e8983008b24, student preview QA 49554674776, alla fyra jobb underkända; genererad HTML men kontextbild 5 saknas. Inspektion visar att byggaren bäddar in engine.mjs som klassiskt skript och endast tar bort export för figure; ny statisk import av expression.mjs kvarstår. Åtgärd: versionsbunden inbäddning av exakt hjälpmotor, tar bort kända import/export och avvisar obundlade moduldeklarationer. Inga originallektioner ändrade. Ny browser-QA krävs.
+
+
+### JAFLA-CHAT-GRAPH-20261215 – yttre routning för reglagemoduler
+P2, åtgärd sparad/omtest krävs. d56895ea, run 49574163099, Chromium 390 jobb 152647503828: väntan på reglage timeout. teacher-service hade två specifika modulvägar, usage-panel släppte inte igenom dem. Lägg till exakt dessa två vägar efter samma lokala autentisering; inga fria filvägar. Browser-QA verifierar modulernas HTTP-status, typ och avvisad annan modul innan reglaget testas.

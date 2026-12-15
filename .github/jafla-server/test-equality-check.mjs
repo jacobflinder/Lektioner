@@ -19,4 +19,49 @@ let r=await run(body,auth);
 check(r.ok&&r.equationChecks.status==="match"&&r.equationChecks.steps[0].length===1&&r.equationChecks.steps[1].length===0&&r.mathCheck.status==="not-requested","specific rows checked, no blanket math verification");
 pair={left:"x+1",right:"x+2"};r=await run(body,auth);check(!r.ok&&r.reason==="structured-equation-mismatch","incorrect proposed solution withheld");
 pair={left:"x/x",right:"1"};r=await run(body,auth);check(!r.ok&&r.reason==="structured-equation-unavailable","domain-uncertain solution withheld");
-console.log("PASS",n,"general equality controls, actual SymPy and tutoring integration");
+const eq=(left,right)=>({left,right});
+const equivalence=(before,after)=>({kind:"equivalent",variable:"x",before,after});
+const roots=(equation,roots)=>({kind:"solutions",variable:"x",equation,roots});
+const calc=(kind,expression,result)=>({kind,variable:"x",expression,result});
+const integral=(lower,upper,result)=>({kind:"definite-integral",variable:"x",expression:"x^2",lower,upper,result});
+const goodOps=[
+ equivalence(eq("2*x+4","10"),eq("x","3")),
+ equivalence(eq("x^2-4","0"),eq("(x-2)*(x+2)","0")),
+ equivalence(eq("(x-1)^2","0"),eq("x","1")),
+ equivalence(eq("x^2+1","0"),eq("1","0")),
+ equivalence(eq("x","x"),eq("0","0")),
+ roots(eq("x^2","4"),["-2","2"]),
+ roots(eq("x^2+1","0"),[]),
+ calc("derivative","3*x^4-2*x","12*x^3-2"),
+ calc("primitive","2*x","x^2+C"),
+ integral("0","2","8/3"),
+ integral("2","0","-8/3")
+];
+const batch=await checkEqualities(goodOps);
+check(batch.status==="match"&&batch.rows.length===goodOps.length&&batch.rows[0].includes("⇔")&&batch.rows[9].includes("<msubsup>"),"exact general polynomial operations, same displayed markup");
+for(const op of [
+ equivalence(eq("x^2","4"),eq("x","2")),
+ equivalence(eq("x","x"),eq("x","0")),
+ equivalence(eq("x","0"),eq("x^2","1")),
+ roots(eq("x^2","4"),["2"]),
+ roots(eq("x^2","4"),["2","2"]),
+ roots(eq("x^2","4"),["2","3"]),
+ calc("derivative","x^3","2*x"),
+ calc("primitive","x","x^2"),
+ integral("0","2","4")
+])check((await checkEqualities([op])).status==="mismatch","wrong or incomplete mathematical claim "+op.kind);
+for(const op of [
+ equivalence(eq("x/x","1"),eq("x","x")),
+ equivalence(eq("x^6*x","1"),eq("x","1")),
+ roots(eq("x","x"),[]),
+ roots(eq("x^2","2"),["sqrt(2)","-sqrt(2)"]),
+ calc("derivative","x*t","t"),
+ calc("primitive","x","x^2/2+a"),
+ integral("0","x","1"),
+ {...integral("0","2","8/3"),variable:"C"}
+])check((await checkEqualities([op])).status==="unavailable","unsupported domain/shape "+op.kind);
+pair=equivalence(eq("2*x+4","10"),eq("x","3"));r=await run(body,auth);
+check(r.ok&&r.equationChecks.steps[0][0].includes("⇔"),"equivalent equation reaches actual tutoring pipeline");
+pair=equivalence(eq("x^2","4"),eq("x","2"));r=await run(body,auth);
+check(!r.ok&&r.reason==="structured-equation-mismatch","lost root blocks chat");
+console.log("PASS",n,"general equality and polynomial solution controls, actual SymPy and tutoring integration");

@@ -2,7 +2,18 @@
 import {spawn} from "node:child_process";
 import {fileURLToPath} from "node:url";
 const script=fileURLToPath(new URL("./equality-check.py",import.meta.url));
-export function validEquality(v){return v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")==="left,right"&&[v.left,v.right].every(x=>typeof x==="string"&&x.trim().length>0&&x.length<=120&&/^[A-Za-z0-9+*/(). ,×·−^ \-]+$/.test(x))}
+const shape=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")===k;
+const expression=x=>typeof x==="string"&&x.trim().length>0&&x.length<=120&&/^[A-Za-z0-9+*/(). ,×·−^ \-]+$/.test(x);
+const pair=v=>shape(v,"left,right")&&expression(v.left)&&expression(v.right);
+export function validEquality(v){
+ if(pair(v))return true;
+ if(!v||!["x","t"].includes(v.variable))return false;
+ if(v.kind==="equivalent")return shape(v,"after,before,kind,variable")&&pair(v.before)&&pair(v.after);
+ if(v.kind==="solutions")return shape(v,"equation,kind,roots,variable")&&pair(v.equation)&&Array.isArray(v.roots)&&v.roots.length<=6&&v.roots.every(expression);
+ if(v.kind==="derivative"||v.kind==="primitive")return shape(v,"expression,kind,result,variable")&&expression(v.expression)&&expression(v.result);
+ if(v.kind==="definite-integral")return shape(v,"expression,kind,lower,result,upper,variable")&&[v.expression,v.lower,v.upper,v.result].every(expression);
+ return false;
+}
 export function checkEqualities(pairs,{python="python3",timeoutMs=5000}={}){
  if(!Array.isArray(pairs)||!pairs.length||pairs.length>12||!pairs.every(validEquality)||!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>10000)return Promise.resolve({status:"unavailable"});
  return new Promise(resolve=>{

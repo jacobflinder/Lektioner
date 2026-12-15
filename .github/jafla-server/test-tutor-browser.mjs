@@ -25,6 +25,8 @@ try{
  await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():route.abort());
  await page.goto(origin+"/pilot");await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Lärargodkända kurskort"));
  check(await page.getByRole("heading",{name:"Vad vill du förstå?"}).isVisible(),"real tutor page");
+ const assets=await page.evaluate(async()=>Promise.all(["/tutor-graph/engine.mjs","/tutor-graph/expression.mjs","/tutor-graph/other.mjs"].map(async path=>{const r=await fetch(path);return [r.status,r.headers.get("content-type")]})));
+ check(assets[0][0]===200&&assets[1][0]===200&&assets[0][1].includes("javascript")&&assets[2][0]===404,"exact graph module allowlist");
  check(await page.locator(".diagnostics").evaluate(e=>!e.open),"diagnostics collapsed");
  check(await page.locator("#course option").count()===5,"all courses");
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"initial responsive layout");
@@ -56,7 +58,7 @@ try{
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  const first=await page.locator("#chat-tools .solution-panel article").first().elementHandle();
  const slider=page.locator(".graph-control input[type=range]");
- await slider.waitFor();
+ await slider.waitFor({timeout:10000}).catch(async e=>{throw Error("Graph slider unavailable: "+await page.locator(".graph-control").textContent()+"; "+String(e))});
  const unchanged=await page.locator('.visual-panel [data-curve="f"]').getAttribute("points"),before=await page.locator('.visual-panel [data-curve="g"]').getAttribute("points");
  await slider.evaluate(e=>{e.value="12";e.dispatchEvent(new Event("input",{bubbles:true}));});
  check(await page.locator(".graph-value").textContent()==="p = −0,8","exact displayed decimal");

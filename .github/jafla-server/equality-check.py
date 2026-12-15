@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent exact equality checks for a restricted polynomial language.
-Not equation solving, a proof of an entire solution, or validation of the question.
+Includes bounded univariate polynomial real-solution-set and calculus checks.
+Not a proof of an entire solution or validation of the question.
 No eval, sympify, arbitrary functions, or variable denominators.
 """
 import ast
@@ -71,6 +72,95 @@ def parse(raw):
             raise ValueError()
         return value, visual, degree
     return read(tree.body)
+def expression_symbols(v, allowed):
+    if not v.free_symbols.issubset(set(allowed)):
+        raise ValueError()
+
+def relation(left, right):
+    return row(left, tag("mo", "="), right)
+
+def parsed_eq(pair, variable):
+    if not isinstance(pair, dict) or set(pair) != {"left", "right"}:
+        raise ValueError()
+    l, lv, _ = parse(pair["left"])
+    r, rv, _ = parse(pair["right"])
+    expression_symbols(l, [variable])
+    expression_symbols(r, [variable])
+    p = s.Poly(l-r, variable, domain=s.QQ)
+    if not p.is_zero and p.degree() > 6:
+        raise ValueError()
+    return p, relation(lv, rv)
+
+def real_count(p):
+    # Exact Sturm count via SymPy, distinct real roots, including repeated-root cases.
+    if p.is_zero:
+        return None
+    if p.degree() == 0:
+        return 0
+    return int(p.sqf_part().count_roots(-s.oo, s.oo))
+
+def check_row(pair):
+    if not isinstance(pair, dict):
+        raise ValueError()
+    if set(pair) == {"left", "right"}:
+        l, lv, _ = parse(pair["left"])
+        r, rv, _ = parse(pair["right"])
+        return s.Poly(l-r,*SYMBOLS.values()).is_zero, relation(lv,rv)
+    kind = pair.get("kind")
+    variable = SYMBOLS.get(pair.get("variable"))
+    if variable not in (SYMBOLS["x"],SYMBOLS["t"]):
+        raise ValueError()
+    vi = tag("mi",str(variable))
+    if kind == "equivalent" and set(pair) == {"kind","variable","before","after"}:
+        p, pv = parsed_eq(pair["before"],variable)
+        q, qv = parsed_eq(pair["after"],variable)
+        np,nq=real_count(p),real_count(q)
+        # Equality of solution sets over the reals, not just numerical samples.
+        match = (np is None and nq is None) or (np is not None and nq is not None and np == nq == real_count(s.gcd(p,q)))
+        return match, row(pv,tag("mo","⇔"),qv)
+    if kind == "solutions" and set(pair) == {"kind","variable","equation","roots"}:
+        p,pv=parsed_eq(pair["equation"],variable)
+        if p.is_zero or not isinstance(pair["roots"],list) or len(pair["roots"])>6:
+            raise ValueError()
+        roots=[]
+        visuals=[]
+        for raw in pair["roots"]:
+            v,m,_=parse(raw)
+            if v.is_Rational is not True:
+                raise ValueError()
+            roots.append(v)
+            visuals.append(m)
+        match=len(set(roots))==len(roots)==real_count(p) and all(p.eval(v)==0 for v in roots)
+        children=[]
+        for i,m in enumerate(visuals):
+            if i:
+                children.append(tag("mo",","))
+            children.append(m)
+        return match,row(pv,tag("mo","⇔"),vi,tag("mo","∈"),tag("mo","{"),*children,tag("mo","}"))
+    if kind in ("derivative","primitive") and set(pair)=={"kind","variable","expression","result"}:
+        e,ev,_=parse(pair["expression"])
+        r,rv,_=parse(pair["result"])
+        expression_symbols(e,[variable])
+        expression_symbols(r,[variable,SYMBOLS["C"]] if kind=="primitive" else [variable])
+        if kind=="derivative":
+            match=s.Poly(s.diff(e,variable)-r,*SYMBOLS.values()).is_zero
+            return match,relation(row(tag("mfrac",children=(tag("mi","d"),row(tag("mi","d"),vi))),parens(ev)),rv)
+        match=s.Poly(s.diff(r,variable)-e,*SYMBOLS.values()).is_zero
+        # A primitive is checked by differentiation; do not imply that +C was proved
+        # necessary or present in a specific teacher's chosen notation.
+        return match,relation(row(tag("mfrac",children=(tag("mi","d"),row(tag("mi","d"),vi))),parens(rv)),ev)
+    if kind=="definite-integral" and set(pair)=={"kind","variable","expression","lower","upper","result"}:
+        e,ev,_=parse(pair["expression"])
+        a,av,_=parse(pair["lower"])
+        b,bv,_=parse(pair["upper"])
+        r,rv,_=parse(pair["result"])
+        expression_symbols(e,[variable])
+        if any(v.is_Rational is not True for v in (a,b,r)):
+            raise ValueError()
+        match=s.integrate(e,(variable,a,b))==r
+        return match,relation(row(tag("msubsup",children=(tag("mo","∫"),av,bv)),ev,tag("mi","d"),vi),rv)
+    raise ValueError()
+
 def main():
     try:
         raw = sys.stdin.buffer.read(8193)
@@ -81,14 +171,11 @@ def main():
             raise ValueError()
         results=[]
         for pair in req:
-            if not isinstance(pair,dict) or set(pair)!={"left","right"}:
-                raise ValueError()
-            l,lv,_=parse(pair["left"]);r,rv,_=parse(pair["right"])
-            delta=s.Poly(l-r,*SYMBOLS.values())
-            if not delta.is_zero:
+            match,visual=check_row(pair)
+            if not match:
                 print(json.dumps({"status":"mismatch"}))
                 return
-            math=tag("math",children=(row(lv,tag("mo","="),rv),))
+            math=tag("math",children=(visual,))
             math.set("xmlns","http://www.w3.org/1998/Math/MathML")
             math.set("display","block")
             results.append(ET.tostring(math,encoding="unicode"))
