@@ -45,7 +45,7 @@
       "coverage": "JAFLA-KALLKARTA.md: alla 14 bilder i ordinarie webblektion, nuklidnotation, stabilitet, alfa/beta/gamma/elektroninfångning, emission, A/Z-balans, massdefekt, full SI-kedja på bild 9, neutral atommassa på bild 10 med kortare omvandling först efter SI, bindningsenergi per nukleon, sönderfallskedja med A före Z, bokarbete 930–939 och slutbild endast generell repetition. Originalets metoder, bokuppgifter och aktiviteter oförändrade; inga kopior av bokuppgift 937 och inga bedömningsfacit."
     },
     "fy1/kapitel-4/lutande-plan/index.html": {
-      "sourceDigest": "ae6cdebf6418168c8b5afec45322d3b4ffa8db330d290344e97ac355e065ceec",
+      "sourceDigest": "4064066116fc077bc4a763a1b07ffe8435db972918b455b9f80498f400b40ad2",
       "kind": "content",
       "note": "Omgranskat tre befintliga källkort mot den ändrade elevkoden. Begrepp, räkneexempel, notation, mål, kontrollfrågor och bokarbete bevarade; förtydligad geometri, koordinataxlar, komposanter och villkor för normalkraft. Ingen ny lärarattest. Den tidigare originalkartan är underlag för visuell revision, inte ny direkt originalgranskning.",
       "cardIds": [
@@ -58,12 +58,12 @@
   },
   "shared": {
     "fy1/kapitel-4/qa/lesson-lutande-plan.cjs": {
-      "sourceDigest": "f9f8fe4464f6e809a7d3ae66d4dbb0e725c1b7c841069752657410cf53a5a753",
+      "sourceDigest": "5b7f88fe811e07d39ed5ef902b9af9c5169ec9d6c0ef1388bf1904391d169e06",
       "kind": "technical-only",
       "note": "Regressionsprov utanför elevkoden, uppdaterat för vinkelreglage och tvådimensionell friktionsgeometri. Ingen ämnespåverkan på andra lektioner."
     },
     "fy1/kapitel-4/qa/lesson-visa-fysik.cjs": {
-      "sourceDigest": "5a12aa81e4a8cbab5662eea5c7063dccd316b6c67bbd717d6dad2741c13bb6fb",
+      "sourceDigest": "56b347c58e799f9c43581d97fb568bc54721233352229d949404cb0aab3f6c17",
       "kind": "technical-only",
       "note": "Regressionsprov utanför elevkoden, uppdaterat för vinkelreglage och tvådimensionell friktionsgeometri. Ingen ämnespåverkan på andra lektioner."
     }

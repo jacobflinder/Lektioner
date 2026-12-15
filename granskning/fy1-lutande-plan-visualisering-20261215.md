@@ -18,3 +18,5 @@ Kontroll på källkod: målblock, samtliga tre räkneexempel, bokarbete och slut
 Jafla: tre tidigare kort om komposanter, metoder och bokarbete omgranskade mot skriptet; komposantkortet förtydligar den nya representationen, övriga metodtexter bevarade. Ny källblob och versionspost, ingen lärarattest eller elev-AI.
 
 Fortsatt verifiering: riktad Chromium/WebKit-QA på 390, 768, 1280, 1920 px, samtliga åtta bilder, faktiska reglage- och friktionslägen, fokusläge/repetition, och tidigare regressionssviter. Faktiskt renderade skärmbilder ska granskas innan merge. Stäng inte felloggen förrän rättelse och livevisning är verifierade.
+
+Första faktiska browserkörningen 49479789263: riktade kontroller passerade i Chromium/WebKit vid 390, 768, 1280 och 1920 px. Faktiska bildutdrag inspekterades på mobil/dator i båda motorerna. Upptäckta etikettkollisioner korrigerades; den äldre 46-vinkelregressionens felaktigt dubbel-escapade regexp rättades utan att ta bort geometrikontroller. Ny revision ska testas separat. Ingen färdigstatus på grundval av första körningen.
