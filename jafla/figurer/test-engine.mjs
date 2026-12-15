@@ -164,3 +164,8 @@ for(const spec of [circuitSpec(resistor(5)),circuitSpec(series(resistor(0),resis
  let rejected=false;try{figure(spec,2)}catch(e){rejected=e instanceof TypeError}cc(rejected,"reject invalid circuit");
 }
 console.log("PASS "+circuitTests+" compositional resistor-network assertions");
+
+const largeCircuit=circuitSpec(parallel(resistor(999983),resistor(999979),resistor(999961),resistor(999959)),"99.999");
+const largeResult=figure(largeCircuit,2);
+const [largeN,largeD]=largeResult.result.exact.resistance.split("/");
+cc(largeN.length>16&&largeResult.math.some(m=>m.includes("<mn>"+largeN+"</mn>"))&&largeResult.math.some(m=>m.includes("<mn>"+largeD+"</mn>")),"exact large rational in displayed MathML, no Number rounding");

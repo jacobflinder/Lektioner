@@ -416,12 +416,13 @@ export function figure(request, step=0) {
     };
     const number=r=>Number(r.n)/Number(r.d);
     const exact=r=>r.n.toString()+(r.d===1n?"":"/"+r.d.toString());
-    const rmath=r=>r.d===1n?mn(Number(r.n)):frac(mn(Number(r.n)),mn(Number(r.d)));
+    const bigintMath=n=>"<mn>"+n.toString()+"</mn>";
+    const rmath=r=>r.d===1n?bigintMath(r.n):frac(bigintMath(r.n),bigintMath(r.d));
     const qm=(r,u)=>row(rmath(r),unit(u));
     // Decimals for terminating rational values, otherwise exact fraction plus
     // approximation. Never feed an approximation into a subsequent calculation.
     const shown=(r,u)=>{const v=number(r),rounded=nfmt(v),normalized=rounded.replace("−","-").replace(",",".");const parts=normalized.split(".");
-      if(!/^\d+(?:\.\d+)?$/.test(normalized))return [qm(r,u),mo("≈"),quantity(v,u)];
+      if(!/^\d+(?:\.\d+)?$/.test(normalized))return [qm(r,u)];
       const denominator=10n**BigInt((parts[1]??"").length);
       return BigInt(parts.join(""))*r.d===r.n*denominator?[quantity(v,u)]:[qm(r,u),mo("≈"),quantity(v,u)];
     };
@@ -456,7 +457,7 @@ export function figure(request, step=0) {
     const draw=(n,x,y)=>{
       if(n.type==="resistor"){
         const l=x-n.w/2,r=x+n.w/2;
-        return line(l,y,x-17,y)+line(x+17,y,r,y)+rect(x-17,y-8,34,16,"#fff","#172b36")+label(x,y-15,"R"+n.id+" = "+nfmt(number(n.R))+" Ω");
+        return line(l,y,x-17,y)+line(x+17,y,r,y)+rect(x-17,y-8,34,16,"#fff","#172b36")+label(x,y-15,"R"+n.id)+label(x,y+24,nfmt(number(n.R))+" Ω");
       }
       if(n.type==="series"){
         let left=x-n.w/2,s="";
@@ -522,6 +523,7 @@ export function figure(request, step=0) {
         function distribute(n){
           if(!n.children)return;
           if(n.type==="series"){
+            add(symbol("I",n),mo("="),row(...n.children.flatMap((c,i)=>i?[mo("="),symbol("I",c)]:[symbol("I",c)])));
             // All elements share current. For a single parallel subgroup in
             // series with resistors use the remaining voltage, as in p.11.
             const ps=n.children.filter(c=>c.type==="parallel");
