@@ -25,6 +25,13 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
      const shot=async label=>{await page.screenshot({path:path.join(out,name+'-'+viewport.width+'-'+label+'.png'),fullPage:true,animations:'disabled'});};
      const fit=async()=>{const bad=await slide.evaluate(s=>[...s.querySelectorAll('svg,math,input,button,select')].filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.height&&(r.left<-1||r.right>innerWidth+1);}).map(el=>el.id||el.tagName));assert.deepEqual(bad,[]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));};
      for(let i=1;i<=8;i++){await go(i);await fit();await shot('bild-'+i+'-start');for(let j=0;j<await slide.locator('.step').count();j++)await page.locator('#step').click();await fit();if(await slide.locator('.step').count())await shot('bild-'+i+'-svar');}
+     if(viewport.width===390||viewport.width===1280){
+      for(const i of [1,4,5,6]){
+       await go(i);
+       const jpeg=await slide.locator('.side svg').first().screenshot({type:'jpeg',quality:55,scale:'css'});
+       console.log('VISUAL '+name+' '+viewport.width+' plank-'+i+' '+jpeg.toString('base64'));
+      }
+     }
      await go(2);
      const model=slide.locator('#incline-model'), range=model.locator('input'), show=model.locator('button'), along=model.locator('#slope-diagram-along'), across=model.locator('#slope-diagram-across');
      const vector=id=>model.locator('#slope-diagram-'+id+' line').evaluate(el=>({x:Number(el.getAttribute('x1')),y:Number(el.getAttribute('y1')),dx:Number(el.getAttribute('x2'))-Number(el.getAttribute('x1')),dy:Number(el.getAttribute('y2'))-Number(el.getAttribute('y1'))}));
@@ -40,9 +47,9 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
       assert.equal(await along.isHidden(),deg===0);assert.equal(await across.isHidden(),deg===0);
       assert(await model.locator('output math').count()===4);
       await fit();await shot('komposanter-'+deg);
-      if(deg===30&&[390,1280].includes(viewport.width)){
+      if(deg===30||(viewport.width===390&&[0,1,15,45].includes(deg))){
        const jpeg=await model.screenshot({type:'jpeg',quality:55,scale:'css'});
-       console.log('VISUAL '+name+' '+viewport.width+' component '+jpeg.toString('base64'));
+       console.log('VISUAL '+name+' '+viewport.width+' component-'+deg+' '+jpeg.toString('base64'));
       }
      }
      await page.locator('#reset').click();assert.equal(await range.inputValue(),'15');assert(await along.isHidden());
@@ -51,7 +58,7 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
      assert.equal(await page.locator('html').getAttribute('data-pf-enabled'),'true');
      await range.fill('30');await show.click();assert(await along.isVisible());assert(await show.isEnabled());
      assert.equal(await range.evaluate(e=>getComputedStyle(e).opacity),'1');
-     await range.fill('45');assert(await along.isVisible());await fit();await shot('fokus-komposanter');
+     await range.fill('45');assert(await along.isVisible());await fit();await shot('fokus-komposanter');if(viewport.width===390){const jpeg=await model.screenshot({type:'jpeg',quality:55,scale:'css'});console.log('VISUAL '+name+' '+viewport.width+' focus '+jpeg.toString('base64'));}
      await page.locator('#pf-handle').click();await page.locator('#pf-toggle').click();await page.locator('#pf-close').click();
      await go(3);
      const friction=slide.locator('#incline-friction-model'),choice=friction.locator('select'),button=friction.locator('button'),result=friction.locator('#incline-result-group');
@@ -63,9 +70,9 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
       else {const [rx,ry]=await delta('#incline-result-arrow');near(rx,-Math.sqrt(3)*10*(5-f));near(ry,10*(5-f));}
       assert.match(await friction.locator('output').innerText(),f===3?/ökar/:f===5?/konstant/:/bromsar/);
       await fit();await shot('friktion-'+f);
-      if(f===7&&[390,1280].includes(viewport.width)){
+      if(f===7||(viewport.width===390&&[3,5].includes(f))){
        const jpeg=await friction.screenshot({type:'jpeg',quality:55,scale:'css'});
-       console.log('VISUAL '+name+' '+viewport.width+' friction '+jpeg.toString('base64'));
+       console.log('VISUAL '+name+' '+viewport.width+' friction-'+f+' '+jpeg.toString('base64'));
       }
      }
      await page.locator('#reset').click();assert.equal(await choice.inputValue(),'3');assert(await result.isHidden());
