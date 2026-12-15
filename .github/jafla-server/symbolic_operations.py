@@ -114,10 +114,118 @@ def ode_terms(p,domain,v):
         if terms: terms.append(tag("mo","+"))
         terms.extend((parens(cv),tag("mi","y"+"′"*j)))
     return residual,y,yv,eq(row(*terms),rhsv)
+
+# Exact SI scale and dimensional vector (kg,m,s,A,K,mol,cd). Unit symbols are
+# data from a closed dictionary; no implicit offset-temperature conversion.
+_UNIT_BASE={
+    "kg":(1,(1,0,0,0,0,0,0)),
+    "m":(1,(0,1,0,0,0,0,0)),
+    "s":(1,(0,0,1,0,0,0,0)),
+    "A":(1,(0,0,0,1,0,0,0)),
+    "K":(1,(0,0,0,0,1,0,0)),
+    "mol":(1,(0,0,0,0,0,1,0)),
+    "cd":(1,(0,0,0,0,0,0,1)),
+    "N":(1,(1,1,-2,0,0,0,0)),
+    "J":(1,(1,2,-2,0,0,0,0)),
+    "W":(1,(1,2,-3,0,0,0,0)),
+    "Pa":(1,(1,-1,-2,0,0,0,0)),
+    "Hz":(1,(0,0,-1,0,0,0,0)),
+    "Bq":(1,(0,0,-1,0,0,0,0)),
+    "C":(1,(0,0,1,1,0,0,0)),
+    "V":(1,(1,2,-3,-1,0,0,0)),
+    "Ω":(1,(1,2,-3,-2,0,0,0)),
+    "T":(1,(1,0,-2,-1,0,0,0)),
+    "F":(1,(-1,-2,4,2,0,0,0)),
+    "Wb":(1,(1,2,-2,-1,0,0,0)),
+    "H":(1,(1,2,-2,-2,0,0,0)),
+    "g":(s.Rational(1,1000),(1,0,0,0,0,0,0)),
+    "min":(60,(0,0,1,0,0,0,0)),
+    "h":(3600,(0,0,1,0,0,0,0)),
+    "d":(86400,(0,0,1,0,0,0,0)),
+    "L":(s.Rational(1,1000),(0,3,0,0,0,0,0)),
+    "eV":(s.Rational(1602176634,10**28),(1,2,-2,0,0,0,0))
+}
+_UNIT_PREFIX={"p":-12,"n":-9,"µ":-6,"m":-3,"c":-2,"d":-1,"k":3,"M":6,"G":9}
+_UNIT_PREFIXABLE=("g","m","s","A","N","J","W","Pa","Hz","Bq","C","V","Ω","T","F","Wb","H","L","eV")
+_ZERO_DIM=(0,)*7
+def unit(u):
+    if not isinstance(u,str): raise ValueError()
+    if u in _UNIT_BASE:
+        factor,dims=_UNIT_BASE[u]
+        return s.Rational(factor),dims
+    for prefix,power in _UNIT_PREFIX.items():
+        if u.startswith(prefix) and u[len(prefix):] in _UNIT_PREFIXABLE:
+            factor,dims=_UNIT_BASE[u[len(prefix):]]
+            return s.Rational(factor)*s.Integer(10)**power,dims
+    raise ValueError()
+def dim_add(a,b,k=1):
+    result=tuple(x+k*y for x,y in zip(a,b))
+    if any(abs(x)>30 for x in result): raise ValueError()
+    return result
+def unit_product(units):
+    if not isinstance(units,list) or len(units)>6: raise ValueError()
+    factor=s.Integer(1); dims=_ZERO_DIM; num=[]; den=[]; seen=set()
+    for entry in units:
+        if not isinstance(entry,dict) or set(entry)!={"unit","power"}: raise ValueError()
+        name,p=entry["unit"],entry["power"]
+        if type(p) is not int or p==0 or abs(p)>6 or name in seen: raise ValueError()
+        seen.add(name)
+        f,d=unit(name); factor*=f**p; dims=dim_add(dims,d,p)
+        symbol=tag("mi",name); symbol.set("mathvariant","normal")
+        visual=symbol if abs(p)==1 else tag("msup",children=(symbol,tag("mn",str(abs(p)))))
+        side=num if p>0 else den
+        if side: side.append(tag("mo","⋅"))
+        side.append(visual)
+    visual=row(*num) if not den else tag("mfrac",children=(row(*num) if num else tag("mn","1"),row(*den)))
+    return factor,dims,visual
+def read_quantity(root):
+    nodes=0
+    def read(q,depth=0):
+        nonlocal nodes
+        nodes+=1
+        if not isinstance(q,dict) or nodes>32 or depth>8: raise ValueError()
+        op=q.get("op")
+        if op=="quantity" and set(q)=={"op","value","units"}:
+            v,vis=parse(q["value"],"real")
+            # Numeric quantities only; symbolic physical variables and
+            # uncertainty/rounding are separate requirements.
+            if v.free_symbols or v.is_Rational is not True: raise ValueError()
+            factor,dims,uv=unit_product(q["units"])
+            value=v*factor
+            visual=row(vis,tag("mspace"),uv) if q["units"] else vis
+        elif op in ("add","sub","mul","div") and set(q)=={"op","left","right"}:
+            a,d,av=read(q["left"],depth+1); b,e,bv=read(q["right"],depth+1)
+            if op in ("add","sub"):
+                if d!=e: raise ValueError()
+                value=a+b if op=="add" else a-b
+                dims=d
+                visual=row(parens(av),tag("mo","+" if op=="add" else "−"),parens(bv))
+            elif op=="mul":
+                value=a*b; dims=dim_add(d,e); visual=row(parens(av),tag("mo","⋅"),parens(bv))
+            else:
+                if b.is_zero is not False: raise ValueError()
+                value=a/b; dims=dim_add(d,e,-1); visual=tag("mfrac",children=(av,bv))
+        elif op=="pow" and set(q)=={"op","base","exponent"}:
+            a,d,av=read(q["base"],depth+1); k=q["exponent"]
+            if type(k) is not int or not -6<=k<=6 or k<=0 and a.is_zero is not False: raise ValueError()
+            if a.is_Rational and (abs(a.p).bit_length()+a.q.bit_length())*abs(k)>512: raise ValueError()
+            value=a**k; dims=dim_add(_ZERO_DIM,d,k)
+            visual=tag("msup",children=(parens(av),tag("mn",str(k).replace("-","−"))))
+        elif op=="sqrt" and set(q)=={"op","arg"}:
+            a,d,av=read(q["arg"],depth+1)
+            if a.is_nonnegative is not True or any(x%2 for x in d): raise ValueError()
+            value=s.sqrt(a); dims=tuple(x//2 for x in d); visual=tag("msqrt",children=(av,))
+        else: raise ValueError()
+        if value.is_finite is not True or value.is_real is not True or s.count_ops(value)>100 or any(abs(r.p).bit_length()+r.q.bit_length()>512 for r in value.atoms(s.Rational)): raise ValueError()
+        return value,dims,visual
+    return read(root)
 def check(p):
     d,o=p.get("domain"),p.get("operation")
     if d not in ("real","complex"): raise ValueError()
     base={"kind","operation","domain"}
+    if o=="quantity-equality" and d=="real" and set(p)==base|{"left","right"}:
+        a,ad,av=read_quantity(p["left"]); b,bd,bv=read_quantity(p["right"])
+        return ad==bd and zero(a-b),eq(av,bv)
     if o=="identity" and set(p)==base|{"left","right"}:
         a,av=parse(p["left"],d); b,bv=parse(p["right"],d)
         return zero(a-b),eq(av,bv)
@@ -168,7 +276,12 @@ def compute(p):
     d,o=p.get("domain"),p.get("operation")
     if d not in ("real","complex"): raise ValueError()
     base={"kind","operation","domain"}
-    if o=="evaluate" and set(p)==base|{"expression"}:
+    if o=="quantity-convert" and d=="real" and set(p)==base|{"expression","units"}:
+        value,dims,_=read_quantity(p["expression"])
+        factor,target,_=unit_product(p["units"])
+        if dims!=target: raise ValueError()
+        result=s.simplify(value/factor)
+    elif o=="evaluate" and set(p)==base|{"expression"}:
         val,_=parse(p["expression"],d)
         if val.free_symbols: raise ValueError()
         result=s.simplify(val)

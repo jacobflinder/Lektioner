@@ -103,3 +103,23 @@ for(const claim of [identity(div(X,X),N(1)),identity(A("ln",X),X),identity(A("sq
 const iv=general("ode",{variable:"x",coefficients:[N(-2),N(1)],rhs:N(0),candidate:mul(N(3),A("exp",mul(N(2),X))),conditions:[{order:0,at:N(0),value:N(3)}]});
 const ivr=await checkEqualities([iv]);check(ivr.status==="match"&&ivr.rows[0].includes("<mtable>"),"initial condition checked exactly");
 console.log("PASS",n,"exact symbolic and polynomial controls with actual SymPy");
+
+const Q=(v,units=[])=>({op:"quantity",value:typeof v==="object"?v:N(v),units:units.map(([unit,power=1])=>({unit,power}))});
+const quantity=(left,right)=>general("quantity-equality",{left,right});
+const qgood=[
+ quantity(Q(72,[["km"],["h",-1]]),Q(20,[["m"],["s",-1]])),
+ quantity(mul(Q(4,[["kg"]]),Q(3,[["m"],["s",-2]])),Q(12,[["N"]])),
+ quantity(div(Q(12,[["V"]]),Q(3000,[["Ω"]])),Q(4,[["mA"]])),
+ quantity(Q(1,[["cm",3]]),Q(1,[["mL"]])),
+ quantity(Q(1,[["eV"]]),Q(mul(N("1.602176634".slice(0,10)),P(N(10),-19)),[["J"]])),
+ quantity(Q(3,[["kJ"]]),Q(3000,[["N"],["m"]])),
+ quantity(A("sqrt",Q(9,[["m",2],["s",-2]])),Q(3,[["m"],["s",-1]])),
+ quantity(plus(Q(1,[["m"]]),Q(25,[["cm"]])),Q("1.25",[["m"]]))
+];
+// Exact eV coefficient has nine decimals; express it with allowed integer AST.
+qgood[4]=quantity(Q(1,[["eV"]]),Q(mul(plus(N(16021766),div(N(34),N(100))),P(N(10),-26)),[["J"]]));
+for(let i=0;i<qgood.length;i+=4){const qr=await checkEqualities(qgood.slice(i,i+4));check(qr.status==="match"&&qr.rows.length===4,"exact SI scaling and dimensional equality "+i);}
+for(const c of [quantity(Q(12,[["N"]]),Q(12,[["J"]])),quantity(Q(1,[["m"]]),Q(1,[["cm"]])),quantity(Q(0,[["kg"]]),Q(0,[["s"]]))])check((await checkEqualities([c])).status==="mismatch","wrong dimension or scale blocks equality");
+for(const c of [quantity(Q(1,[["degC"]]),Q(1,[["K"]])),quantity(plus(Q(2,[["m"]]),Q(2,[["s"]])),Q(4,[["m"]])),quantity(Q(X,[["m"]]),Q(1,[["m"]])),quantity(A("sqrt",Q(4,[["m"]])),Q(2,[["m"]])),quantity(Q(1,[["m"],["m"]]),Q(1,[["m",2]]))])check((await checkEqualities([c])).status==="unavailable","reject unsupported unit or operation");
+pair=quantity(Q(12,[["V"]]),Q(12,[["A"]]));r=await run(body,auth);check(!r.ok&&r.reason==="structured-equation-mismatch","wrong physical dimension withheld by actual pipeline");
+console.log("PASS",n,"exact symbolic and unit controls");

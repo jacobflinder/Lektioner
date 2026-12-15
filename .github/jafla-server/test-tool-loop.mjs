@@ -67,3 +67,9 @@ const symbolic=await computePolynomial([{kind:"symbolic-compute",operation:"diff
 assert.equal(symbolic.status,"computed");
 assert.deepEqual(symbolic.results.map(r=>r.exact),["-sin(x)","-1","0"]);
 console.log("PASS symbolic tool operations with actual SymPy");
+
+const q=(v,units)=>({op:"quantity",value:{op:"number",value:String(v)},units:units.map(([unit,power=1])=>({unit,power}))});
+const conversions=await computePolynomial([{kind:"symbolic-compute",operation:"quantity-convert",domain:"real",expression:q(90,[["km"],["h",-1]]),units:[{unit:"m",power:1},{unit:"s",power:-1}]},{kind:"symbolic-compute",operation:"quantity-convert",domain:"real",expression:q(2,[["kΩ"]]),units:[{unit:"Ω",power:1}]}]);
+assert.equal(conversions.status,"computed");assert.deepEqual(conversions.results.map(r=>r.exact),["25","2000"]);
+assert.equal((await computePolynomial([{kind:"symbolic-compute",operation:"quantity-convert",domain:"real",expression:q(2,[["N"]]),units:[{unit:"J",power:1}]}])).status,"unavailable");
+console.log("PASS exact unit conversion with shared calculation tool");

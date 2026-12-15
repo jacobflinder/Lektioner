@@ -20,11 +20,26 @@ export function validSymbolicExpression(root){
  return rec(root,0);
 }
 const ast=validSymbolicExpression;
+// All values remain exact data; the independent Python engine validates
+// unit symbols, SI scaling and dimension vectors before rendering.
+const units=u=>Array.isArray(u)&&u.length<=6&&u.every(x=>shape(x,"power,unit")&&typeof x.unit==="string"&&/^[A-Za-zµΩ]{1,4}$/.test(x.unit)&&Number.isInteger(x.power)&&x.power!==0&&Math.abs(x.power)<=6)&&new Set(u.map(x=>x.unit)).size===u.length;
+function quantityExpression(root){
+ let nodes=0;
+ function rec(n,d){
+  if(!n||++nodes>32||d>8)return false;
+  if(n.op==="quantity")return shape(n,"op,units,value")&&ast(n.value)&&units(n.units);
+  if(["add","sub","mul","div"].includes(n.op))return shape(n,"left,op,right")&&rec(n.left,d+1)&&rec(n.right,d+1);
+  if(n.op==="pow")return shape(n,"base,exponent,op")&&Number.isInteger(n.exponent)&&Math.abs(n.exponent)<=6&&rec(n.base,d+1);
+  return n.op==="sqrt"&&shape(n,"arg,op")&&rec(n.arg,d+1);
+ }
+ return rec(root,0);
+}
 const symbolicDomain=v=>v&&["real","complex"].includes(v.domain);
 const symbolicVariable=v=>["x","t","r"].includes(v.variable);
 const ode=v=>Array.isArray(v.coefficients)&&[2,3].includes(v.coefficients.length)&&v.coefficients.every(ast)&&ast(v.rhs)&&ast(v.candidate);
 function symbolicCheck(v){
  if(!symbolicDomain(v))return false;
+ if(v.operation==="quantity-equality")return v.domain==="real"&&shape(v,"domain,kind,left,operation,right")&&quantityExpression(v.left)&&quantityExpression(v.right);
  if(v.operation==="identity")return shape(v,"domain,kind,left,operation,right")&&ast(v.left)&&ast(v.right);
  if(!symbolicVariable(v))return false;
  if(v.operation==="roots")return shape(v,"domain,kind,left,operation,right,roots,variable")&&ast(v.left)&&ast(v.right)&&Array.isArray(v.roots)&&v.roots.length<=6&&v.roots.every(ast);
@@ -36,6 +51,7 @@ function symbolicCheck(v){
 }
 function symbolicCompute(v){
  if(!symbolicDomain(v))return false;
+ if(v.operation==="quantity-convert")return v.domain==="real"&&shape(v,"domain,expression,kind,operation,units")&&quantityExpression(v.expression)&&units(v.units);
  if(v.operation==="evaluate")return shape(v,"domain,expression,kind,operation")&&ast(v.expression);
  if(v.domain!=="real"||!symbolicVariable(v))return false;
  if(v.operation==="ode-residual")return shape(v,"candidate,coefficients,domain,kind,operation,rhs,variable")&&ode(v);
