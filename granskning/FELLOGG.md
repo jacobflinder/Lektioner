@@ -219,3 +219,6 @@ Inga av ovanstående fynd är stängda.
 
 ## JAFLA-FIG-004 – exakta heltal och nollresultant
 - Upptäckt 2026-12-15 vid källgranskning av `figurer/engine.mjs`. P1: fem signifikanta siffror kan avrunda exakt radikand, t.ex. 999² + 998² = 1994005; P2: nollresultantens steg 1 hänvisade till frånvarande pil. Åtgärd f5a99783, regression 4304c422: exakta heltal bevaras, rätt bildtext vid noll. Status: åtgärdad i utkast, omtest krävs.
+
+## JAFLA-FIG-005 – onödigt tomrum i horisontell kraftfigur
+- Upptäckt 2026-12-15 genom faktisk WebKit 1280-rendering av lokala lärarprototypen (CI 49491810721, artefakt 16856457344; #567 45c3d02e84aa5885ae822572954571505294f03a), även mobilfigur 16855968795. P2. Horisontell figur reserverar höjd för vertikala pilar och lämnar stort tomrum mellan kraftfigur och givna/resultat. Föreslagen åtgärd: anpassad geometri och kompakt värdeplacering, med faktisk kontroll av samtliga orienteringar, etiketter och mobil/dator; bevara proportioner och teckenkonvention. Status: öppen. Ingen ny elevgodkänd version.
