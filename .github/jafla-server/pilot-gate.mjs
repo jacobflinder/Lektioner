@@ -3,12 +3,12 @@
 // An optional trusted durable ledger handles accounting. Without one, this is
 // only an in-memory simulation, NOT a production cost limit.
 export function createPilotGate(config) {
-  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits, budgetLedger=null, requireLesson=false} = config;
+  const {revision, knowledge, verifiedIds, selectIds, maxRequests, budgetUnits, reserveUnits, budgetLedger=null, requireLesson=false, courseWide=false} = config;
   const positive = n => Number.isSafeInteger(n) && n > 0;
   if (!/^[0-9a-f]{40}$/.test(revision) || !Array.isArray(knowledge) || !Array.isArray(verifiedIds) || typeof selectIds !== "function" || ![maxRequests,budgetUnits,reserveUnits].every(positive) || reserveUnits > budgetUnits) throw Error("Invalid trusted pilot configuration");
   if (budgetLedger!==null && (typeof budgetLedger.reserve!=="function" || typeof budgetLedger.finish!=="function" || typeof budgetLedger.status!=="function")) throw Error("Invalid durable ledger");
   const courses = new Set(["Fy1","Fy2","Ma3c","Ma4","Ma5"]);
-  if(typeof requireLesson!=="boolean") throw Error("Invalid lesson policy");
+  if(typeof requireLesson!=="boolean"||typeof courseWide!=="boolean"||courseWide&&requireLesson) throw Error("Invalid lesson policy");
   const folders={Fy1:"fy1",Fy2:"fy2",Ma3c:"mato1c",Ma4:"ma4",Ma5:"ma5"};
   const lessonOf=c=>c.url.split("#",1)[0];
   const allowedFields = ["id","course","title","body","url","blob","location","theoremMath","motivation","motivationMath","exercise","hint","workedMath","interpretation","optional","sourceFormulae"];
@@ -23,7 +23,7 @@ export function createPilotGate(config) {
   if (allowed.size !== verifiedIds.length || cards.size !== allowed.size) throw Error("Unresolved or duplicate verified approval");
   let remaining = budgetUnits, accepted = 0, pending = 0, locked = false;
   const deny = reason => ({ok:false,reason});
-  function begin(body, auth) {
+  function begin(body, auth, {previousQuestions=[]}={}) {
     // auth must originate from a trusted server adapter; never pass client claims.
     if (auth?.teacher !== true || auth?.syntheticOnly !== true) return deny("teacher-pilot-only");
     if (locked) return deny("locked");
@@ -41,18 +41,25 @@ export function createPilotGate(config) {
     if(exact&&(!exact.length||exact.length>4))return deny("no-approved-slide-context");
     if (!budgetLedger && (accepted >= maxRequests || remaining < reserveUnits)) return deny("budget-exhausted");
     const question = body.question.trim(), course = body.course;
+    if(!Array.isArray(previousQuestions)||previousQuestions.length>8||previousQuestions.some(q=>typeof q!=="string"||q.length>3000))return deny("invalid-dialogue-context");
+    const query=courseWide?[question,...previousQuestions.slice(-2)].join("\n"):question;
     let selected;
-    try { selected = slide?exact:selectIds(transcription?question+"\n"+transcription.join("\n"):question, course, lesson); } catch { return deny("source-search-failed"); }
+    try { selected = slide?exact:selectIds(transcription?query+"\n"+transcription.join("\n"):query, course, lesson); } catch { return deny("source-search-failed"); }
     if (!Array.isArray(selected)) return deny("source-search-failed");
     const evidence = [];
     let chars = 0;
-    for (const id of [...new Set(selected)].slice(0,30)) {
-      if (!cards.has(id)) continue;
-      const encoded = cards.get(id), card = JSON.parse(encoded);
-      if (card.course !== course || (lesson && lessonOf(card)!==lesson) || encoded.length > 24000 || chars + encoded.length > 48000) continue;
-      evidence.push(card); chars += encoded.length;
-      if (evidence.length === 4) break;
-    }
+    const candidates=[...new Set(selected)].slice(0,30).filter(id=>cards.has(id)).map(id=>({encoded:cards.get(id),card:JSON.parse(cards.get(id))}));
+    const primary=candidates.filter(({card})=>card.course===course&&(!lesson||lessonOf(card)===lesson));
+    const supplementary=courseWide&&!slide?candidates.filter(({card})=>card.course!==course):[];
+    // A selected course always supplies the primary method. A foreign-course
+    // card cannot replace it, even when retrieval ranks that card first.
+    const add=({encoded,card})=>{
+      if(encoded.length>24000||chars+encoded.length>48000||evidence.length>=4)return;
+      evidence.push(card);chars+=encoded.length;
+    };
+    for(const entry of primary.slice(0,supplementary.length?3:4))add(entry);
+    if(evidence.length&&supplementary.length)add(supplementary[0]);
+    if(evidence.length<4)for(const entry of primary.slice(supplementary.length?3:4))add(entry);
     if (exact&&evidence.length!==exact.length)return deny("slide-context-too-large");
     if (!evidence.length) return deny("no-approved-matching-source");
     // Reserve synchronously before handing the request to any provider adapter.
@@ -63,7 +70,7 @@ export function createPilotGate(config) {
     }else{remaining -= reserveUnits; accepted++; pending++;}
     let closed = false;
     return {
-      ok:true, revision, course, question, ...(lesson?{lesson}:{}), ...(slide?{slide}:{}), ...(transcription?{transcription:[...transcription]}:{}), evidence, reservationUnits:reserveUnits,
+      ok:true, revision, course, question, courseWide, ...(lesson?{lesson}:{}), ...(slide?{slide}:{}), ...(transcription?{transcription:[...transcription]}:{}), evidence, reservationUnits:reserveUnits,
       finish(actualUnits) {
         if (closed) throw Error("Reservation already closed");
         closed = true;

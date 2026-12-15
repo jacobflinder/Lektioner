@@ -41,7 +41,7 @@ try{
  // transport boundary. This fixture is never served by the runtime.
  await page.locator("#new-dialogue").click();
  await page.locator("#course").selectOption("Ma3c");
- await page.locator(".position summary").click();await page.locator("#slide").fill("bild-1");
+ check(await page.locator("#lesson").inputValue()===""&&await page.locator(".position").isHidden(),"free course question needs no image ID");
  const spec={version:1,kind:"expression-graph",domain:[-2,2],parameter:{min:"-2",max:"2",step:"0.1",index:20},curves:[{expression:{op:"pow",base:{op:"x"},exponent:2}},{expression:{op:"mul",left:{op:"p"},right:{op:"x"}}}]};
  const f=figure(spec,0);
  const checked=await checkEqualities([{left:"2^2",right:"4"},{left:"(-2)^2",right:"4"}]);check(checked.status==="match","real SymPy for UI fixture");
@@ -72,7 +72,7 @@ try{
  check(width<=720?layout.b.top>=layout.a.bottom:layout.b.left>=layout.a.right,"responsive side by side or stacked");
  await page.getByRole("button",{name:"Förklara detta steg bättre",exact:true}).first().click();
  await page.locator(".step-explanation").waitFor();
- check(sent[1].stepIndex===0&&sent[1].dialogueToken==="a".repeat(48),"specific step clicked, server token");
+ check(sent[1].stepIndex===0&&sent[1].dialogueToken==="a".repeat(48)&&!Object.hasOwn(sent[1],"slide")&&!Object.hasOwn(sent[1],"lesson"),"specific step clicked, server token without lesson or slide");
  check(await first.evaluate(e=>e.isConnected)&&await page.locator("#chat-tools .solution-panel math").count()===2,"inline explanation keeps solution");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  const output=join(process.env.RUNNER_TEMP||tmpdir(),"jafla-local-figure-qa");mkdirSync(output,{recursive:true});
