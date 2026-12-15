@@ -1,0 +1,43 @@
+name: Jafla student preview QA
+on:
+  pull_request:
+    paths:
+      - 'jafla/preview/**'
+      - 'jafla/figurer/engine.mjs'
+      - 'fy1/kapitel-4/newtons-andra-lag/jafla-panel.html'
+      - 'fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js'
+      - '.github/qa/jafla-student-preview.mjs'
+      - '.github/workflows/jafla-student-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 1280]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          mkdir -p "$RUNNER_TEMP/jafla-student-preview"
+          node jafla/preview/build-student-preview.mjs "$RUNNER_TEMP/jafla-student-preview/preview.html"
+          node .github/qa/jafla-student-preview.mjs "$RUNNER_TEMP/jafla-student-preview/preview.html"
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: student-preview-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/jafla-student-preview/

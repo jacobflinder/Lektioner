@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+import {resolve,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const filename=process.argv[2],width=Number(process.env.WIDTH||390),name=process.env.ENGINE||'chromium';
+const browser=await ({chromium,webkit})[name].launch();
+try{
+ const page=await browser.newPage({viewport:{width,height:900}}),errors=[],network=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
+ await page.goto(pathToFileURL(resolve(filename)).href);
+ assert.match(await page.locator('#jafla-context').textContent(),/Bild 5 av 10/);
+ assert.equal(await page.locator('#actions button').count(),8);
+ const original=await page.locator('#face').getAttribute('src');assert(original.startsWith('data:image/'));
+ await page.getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
+ assert.equal(await page.locator('#figures svg').count(),1);
+ assert.equal(await page.locator('#math math').count(),0);
+ assert(!(await page.locator('#figures').textContent()).includes('Fᵣₑₛ = 8'));
+ await page.screenshot({path:resolve(dirname(filename),name+'-'+width+'-start.png'),fullPage:true});
+ await page.locator('#solution').click();
+ assert.equal(await page.locator('#math article').count(),1);
+ const first=await page.locator('#math article').first().elementHandle(),content=await first.innerHTML();
+ await page.locator('#solution').click();
+ assert.equal(await page.locator('#math article').count(),2);
+ assert.equal(await page.locator('#figures svg').count(),1);
+ assert(await first.evaluate(el=>el.isConnected));assert.equal(await first.innerHTML(),content);
+ assert(await page.locator('#solution').isDisabled());
+ const layout=await page.locator('#work-area').evaluate(el=>{const f=el.querySelector('#figures').getBoundingClientRect(),m=el.querySelector('#math').getBoundingClientRect();return {f:f.toJSON(),m:m.toJSON(),scroll:document.documentElement.scrollWidth,width:innerWidth};});
+ assert(layout.scroll<=layout.width+1);
+ if(width<=760)assert(layout.m.top>=layout.f.bottom);else assert(layout.m.left>=layout.f.right);
+ await page.screenshot({path:resolve(dirname(filename),name+'-'+width+'-solution.png'),fullPage:true});
+ await page.locator('#new').click();
+ assert.equal(await page.locator('#math article').count(),0);
+ assert.match(await page.locator('#figures').textContent(),/F₁ = 8 N/);
+ // Original menu remains functional and resets preview state.
+ await page.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
+ assert.match(await page.locator('#explain').textContent(),/positiv riktning/i);
+ assert.equal(await page.locator('.jafla2-preview-work').count(),0);
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ console.log('PASS source-pinned student preview '+name+' '+width);
+}finally{await browser.close()}
