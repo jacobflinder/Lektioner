@@ -35,3 +35,21 @@ Samtliga 108 poster: prompt, korrekt svar och sista lösningsled genomgångna; s
 - Läste samtliga tio befintliga lektionsbilder (index.html blob 04a4b23037ff4912127c83b54faede2128ef2799). Definitioner före beräkningar, x i nämnare, arcus, två arctan och differens samt alla deluppgifter på minst två hela nivåer bevaras. Exakta trigonometriska värden hör till nästa lektion enligt befintlig uppdelning.
 - Rättat förutsägbar svarsalternativordning och identiskt exempel/självtest. Svar blandas lokalt; uppgiftsval jämför prompt och figur för att undvika omedelbar repetition. Figurerna på startbilden avslöjar inte längre den efterfrågade slutsatsen om vinklarna. Ingen elevdata lagras.
 - Ny regression för byte mellan exempel, uppgift och självtest samt respons på alla tre svarsknappar. Ändringar sparade i 0c31dd0431d9bcc3913ac86271428d0fa4ee59d2 och testet i 91785fc176011ca882692b7c19ce6a89628a2fca. Ny browserkörning, slutlig visuell kontroll och sampubliceringspost krävs fortfarande. Ingen lärarattest.
+
+## Retroaktiv granskning 2026-12-15 – PR #562
+Baslinje `da8c2f58faaece7806385648acf7ea2319b326bc`. Original-PDF båda sidor renderade och återlästa; sida 2 detaljrenderad. Transkript återläst; äldre repetitionsvideo inte återöppnad. Jafla-panelens 108 övningar och ordinarie text/math/uppgifter bevaras i detta utkast. **Originalmetodkonflikt**: se MA3C-004-101 i felloggen. Ny publicering blockeras till metodavstämning.
+
+| Bild | Visuellt elevbehov | Före | Ändring i utkast |
+|---|---|---|---|
+| 1 | Jämför samma form och olika längd | Enbart text före återblick | Skalriktiga 3-4-5 och 6-8-10; styr skalfaktor efter återblick och följ aktuell kvot, reset |
+| 2 | Förstå att sidroller beror på vinkel | Fast v vid A | Välj A/B, rätt vinkelbåge och samtidiga etiketter/fråga |
+| 3 | Koppla kvotdefinitioner till figur och visa varför | Tre definitioner samt två klickbara fulla motiveringar | Samma definitioner, figurer och motiveringar, led för led |
+| 4 | Motstående katet | Fast rätt triangel, hela svaret på en gång | Samma figur och räkneled, stegvis |
+| 5 | Närliggande katet | Fast triangel, hela svaret | Stegvis, samma matematik |
+| 6 | x i nämnaren | Fast triangel, hela svaret | Alla fyra bärande led stegvis, slutsats sist |
+| 7 | Välj omvänd operation | Samma figur, tre operationer samtidigt | Operationerna stegvis |
+| 8 | Vinkel från kända sidor | Fast triangel, hela svaret | Samma arccos-beräkning stegvis |
+| 9 | Två referensvinklar och skillnad | Frågeteckenbåge, hela kedjan | Två referensbågar successivt i samma figur; befintlig kedja kvar i väntan på metodbeslut |
+| 10 | Självständigt bokarbete och överföring från text | Tre hela nivåer och exit | Ingen ytterligare figur införs i exit; eleven ska själv välja representation. Innehåll oförändrat |
+
+Ändringar är avgränsade till ny lokal visualisering och presentation av befintliga DOM-led. Käll-HTML förutom exakt en ny scriptreferens oförändrad. Fem kunskapskort källbinds om till `f48ef98343c464e9a4e75823817c884203db8852`; kortet om deltrianglar markeras som metodkonflikt, inte godkänt. Jaflas källspärr binder även visualiseringens blob `857cc465f50ddacaf0dd82e07beb8c0844954e66`. approvals.json oförändrad. Sampubliceringsposten för tidigare publicerad version behålls historiskt; ny granskningspost först efter verifierad rättelse och visuell kontroll. Full faktisk rendering i båda lägen och motorer, fokus, ändlägen, före/efter och publiceringskontroll återstår.

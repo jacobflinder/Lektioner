@@ -1,5 +1,16 @@
 # Figur- och interaktionsgranskning – 41 webblektioner
 
+## Retroaktiv kvalitetsgranskning – lärarbeslut 2026-12-15 (alla fem kurser)
+
+Krav: AGENTS.md och figurer-interaktioner-instruktion.md, PR #562. Den historiska 41-listan och dess tidigare verifieringar kvarstår längre ned; de är inte ett bevis för den nya standarden. Nytt omgranskningsspår: **0 fullständigt omverifierade enligt tillägget**, **1 påbörjad**, inga nya färdigmarkeringar. Den aktuella Jafla-katalogen innehåller 218 lektionsposter (Fy1 59, Fy2 28, Ma3c 49, Ma4 49, Ma5 33); detta är en inventeringsbas, inte en certifierad fullständig lista över alla publicerade elevresurser.
+
+| Kurs/lektion | Baslinje | Kravversion | Ny status | Belägg/åtgärd |
+| --- | --- | --- | --- | --- |
+| Ma3c Rätvinkliga trianglar | `da8c2f58faaece7806385648acf7ea2319b326bc` | 2026-12-15 | Åtgärdas / blockerad | MA3C-004-101–103: modell, sidroller, stegvis matematik och originalmetod. Se lektionskartan. Ingen ompublicering före full visuell kontroll och metodavstämning. |
+
+Övriga lektioner: tidigare status bevarad; **ej nygodkända enligt tillägget**. En lektion i taget. Kontroll av Jafla och fokusläge ingår i samma arbetsflöde. 
+
+
 > **Metodrättelse – Ma4 Polynomdivision, registerpost #23, 24 november 2026.** Lärarens två originalfilmer från maj 2023 har visat att den använda metoden är **liggande stolen** med kvoten ovanför polynomet, divisorn till höger och multiplikation/subtraktion uppställda under varandra. Äldre v2.3-granskning hade accepterat en gradkolumnstabell som metodbild. Den matematiskt korrekta tabellen var **inte metodtrogen**, vilket nu är rättat i [PR #201](https://github.com/jacobflinder/Lektioner/pull/201). Uppgiften är begränsad till denna lektion. Den äldre KLAR-statusen nedan är ersatt för denna metodfråga; **nytt gren-QA och skärmbildsgranskning har passerat, men main-/Pages-verifiering återstår tills PR:en är publicerad.**
 >
 > **Innehållskarta för denna rättelse, original → elevwebb:** (01) Ursprunglig fråga om högsta term och kort enskilt–par → bild 1 **bevarad**. (02) Metodens välj–multiplicera hela divisorn–subtrahera hela produkten–fortsätt → bild 2 och alla sju motorer **bevarad**, tre mätbara mål **förtydligade**. (03) Originalfilm Lek2: heltalsdivision **261 ÷ 3**, samma positionslogik → bild 3 **återinförd** före (P=DQ+R); tidigare restexemplet 17 = 5·3 + 2 **bevarat**. (04) Liggande stolens kvot över polynomet, divisor till höger, tecken och faktiska produkter/rester under varandra → bild 4, 7, 8 och frivilliga A–D **metodrättat** utan byte av polynom. (05) Kontroll (P=DQ+R) och koefficientvis återbyggnad → bild 5 **bevarad**. (06) Subtraktionsfällan vid negativ term → bild 6 **bevarad**. (07) Stöttad lösning, nollterm (0x^2), självständig lösning → bild 7–8 **bevarad**. (08) NOKflex 4421–4430 och metodstöd → bild 9 **bevarat**; frivilliga A–D → bild 10 **bevarade**. (09) Individuell utcheckning och läxa med kontroll → bild 11 **bevarad**. Ingen ny matematisk metod, uppgift eller aktivitet har tillkommit utöver filmens heltalsbrygga.

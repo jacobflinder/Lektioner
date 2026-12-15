@@ -12,6 +12,26 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### MA3C-004-101 – Rätvinkliga trianglar: metodkonflikt i sammansatt uppgift
+- Upptäckt: 2026-12-15. Status: Öppen (verifierad skillnad, metodbeslut saknas). Prioritet: P1.
+- Lektion/bild: Ma3c 4.1 bild 9, även Jafla. Källfil: `mato1c/kapitel-4/ratvinkliga-trianglar/index.html`, blob `04a4b23037ff4912127c83b54faede2128ef2799`.
+- Belägg: Original-PDF 240124/29, sida 2, återrenderad och detaljgranskad: uppgiften ber om vinklarna i BCD; lärarens synliga räkneled beräknar CB med Pythagoras och använder cos/arccos. Webblektionen frågar enbart efter DCB och använder två arctan. Båda arctan-räkningarna är matematiskt korrekta, men samma metod har inte verifierats i originalet. Den äldre transkriptionen behandlar främst exakta värden, inte sammansatt uppgift.
+- Konsekvens: en tidigare godkänd matematisk lösning är inte belagd som Jacobs metod. Jaflas kort beskriver webblösningen, inte originalets metod.
+- Åtgärd: begär avstämning av metod och uppgiftens omfattning; återför originalmetoden om ingen senare uttrycklig metodändring finns. Samordna webblektion, stegfigur och Jafla. STOPP för nytt godkännande/publicering. Inga konkurrerande metoder infogade.
+
+### MA3C-004-102 – Rätvinkliga trianglar: saknad dynamisk sidroll och likformighetsmodell
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 1–2. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Startfrågan saknar konkret jämförelsefigur; bild 2 förklarar rollbytet med text men visar endast vinkeln vid A.
+- Åtgärd: skalriktigt triangelpar före återblicken, styrbar skalfaktor 1–3 efter återblick, gemensam längdskala och synkroniserad MathML-kvot; val av vinkel vid A/B byter geometrisk markering, sidroller, aktuell fråga och döljer tidigare återkoppling. Återställning. Befintliga påståenden och räkneexempel kvar.
+- Kvar: faktisk före/efter-rendering, fokus- och interaktionstest i två motorer och fyra storlekar, båda lägen. Ej publicerad.
+
+### MA3C-004-103 – Rätvinkliga trianglar: återkoppling avslöjar hela lösningar samtidigt
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 3–9. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Tidigare knappar öppnar samtliga formler/led på en gång; deltriangelberäkningen saknar successiva markeringar av ACD och ACB.
+- Åtgärd: första steget, nästa steg, börja om, stäng; tidigare led kvar; två referensvinklar markeras först när respektive räkneled visas. Bevis/motiveringar och de tre definitionerna/arcusoperationerna byggs upp successivt. Inga räkneled borttagna.
+- Kvar: visuell och funktionell verifiering, inklusive fullständiga slutkedjor och fokusläge. Bild 9 har separat blockerande metodkonflikt MA3C-004-101.
+
+
 ### FY1-005-001 – Effekt och verkningsgrad
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
 - Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
