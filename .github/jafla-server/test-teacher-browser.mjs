@@ -53,8 +53,18 @@ try{
   check(calls.length===0,"actual browser question denied before model");
  }
  await page.getByRole("button",{name:"Kör modell + oberoende kontroll"}).click();
- await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("a (m/s²) = 2"));
- check((await page.locator("#result").innerText()).includes("Inte en fullständig lösning eller lärarattest"),"actual independent rows and non-attestation");
+ await page.locator("#figure-pilot").waitFor({state:"visible"});
+ check((await page.locator("#result").innerText()).includes("Inte en fullständig ämnesgranskning eller lärarattest"),"actual control and non-attestation");
+ check(await page.locator("#fixture-figure svg").count()===1&&await page.locator("#fixture-math math").count()===0,"initial figure only");
+ await page.locator("#figure-next").click();
+ const first=await page.locator("#fixture-math article").first().elementHandle();
+ check(await page.locator("#fixture-math math").count()>0,"first calculation revealed");
+ await page.locator("#figure-next").click();
+ check(await page.locator("#fixture-figure svg").count()===1&&await page.locator("#fixture-math article").count()===2&&await first.evaluate(e=>e.isConnected),"single evolving figure and prior math preserved");
+ check(await page.locator("#figure-next").isDisabled()&&await page.locator("#fixture-math").textContent().then(s=>s.includes("2")),"last step rendered");
+ check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"figure does not overflow");
+ const layout=await page.locator(".figure-layout").evaluate(e=>{const a=e.querySelector("figure").getBoundingClientRect(),b=e.querySelector(".figure-math").getBoundingClientRect();return {figureBottom:a.bottom,figureRight:a.right,mathTop:b.top,mathLeft:b.left}});
+ check(width<=700?layout.mathTop>=layout.figureBottom:layout.mathLeft>=layout.figureRight,"responsive figure layout");
  check(calls.length===2,"browser invokes tokenization and generation, no external browser call");
  if(imagesEnabled){
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]);

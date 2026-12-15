@@ -47,8 +47,9 @@ try{
  }
  let r=await post("/api/fixture",{});
  test(r.data.ok&&r.data.outcome==="calculation-check"&&r.data.mathCheck.rows[1].text==="2"&&r.data.syntheticFixture,"end-to-end real SymPy + model mock");
+ test(r.data.figureStates?.length===3&&r.data.figureStates[0].result===null&&r.data.figureStates[0].math.length===0&&r.data.figureStates[2].result.acceleration.signed===2,"server-bound figure states match actual SymPy control");
  test(calls.length===2&&calls.every(c=>c.authorization==="Bearer local-test-key")&&calls[1].b.response_format.type==="json_schema"&&calls[1].b.response_format.json_schema.strict===true&&calls[1].b.tool_choice==="none","authenticated strict bound schema and no tools");
- mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer,"wrong calculation withheld");
+ mode="wrong";r=await post("/api/fixture",{});test(r.data.reason==="math-check-mismatch"&&!r.data.answer&&!r.data.figureStates,"wrong calculation withheld");
  mode="normal";
  const png=execFileSync("python3",["-B","-c","from PIL import Image; import sys; Image.new('RGB',(16,16),'white').save(sys.stdout.buffer,format='PNG')"]).toString("base64");
  r=await post("/api/image/read",{...question,imageBase64:png});

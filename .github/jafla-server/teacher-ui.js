@@ -21,13 +21,47 @@ async function api(path,body){
  const res=await fetch(path,body===undefined?{cache:"no-store"}:{method:"POST",headers:{"Content-Type":"application/json","X-Jafla-CSRF":csrf},body:JSON.stringify(body),cache:"no-store"});
  return res.json();
 }
+let figureStates=null,figureStep=0;
+function clearFigure(){
+ figureStates=null;figureStep=0;$("figure-pilot").hidden=true;$("fixture-figure").replaceChildren();$("fixture-math").replaceChildren();$("figure-next").disabled=true;
+}
+function importTrustedMarkup(markup,namespace,tag){
+ // Only fixed renderer output from the authenticated synthetic fixture; never model text.
+ const doc=new DOMParser().parseFromString(markup,"application/xml"),root=doc.documentElement;
+ if(root.localName!==tag||root.namespaceURI!==namespace||doc.querySelector("parsererror"))throw Error("Invalid renderer output");
+ return document.importNode(root,true);
+}
+function showFigureStep(){
+ const state=figureStates[figureStep],before=figureStep===0?0:figureStates[figureStep-1].math.length;
+ const svg=importTrustedMarkup(state.svg,"http://www.w3.org/2000/svg","svg");
+ const caption=document.createElement("figcaption");caption.textContent=state.summary;
+ $("fixture-figure").replaceChildren(svg,caption);
+ if(figureStep>0){
+  const block=document.createElement("article"),title=document.createElement("h3");title.textContent="Steg "+figureStep;block.append(title);
+  for(const math of state.math.slice(before))block.append(importTrustedMarkup(math,"http://www.w3.org/1998/Math/MathML","math"));
+  $("fixture-math").append(block);
+ }
+ $("figure-next").disabled=figureStep>=2;
+ if(figureStep===2)$("figure-next").textContent="Hela lösningen visas";
+}
+$("figure-next").onclick=()=>{if(!figureStates||figureStep>=2)return;try{figureStep++;showFigureStep()}catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas. Inget nytt försök gjordes."}};
 function show(v){
- $("technical").textContent=typeof v==="string"?"":JSON.stringify(v,null,2);
+ clearFigure();
+ if(typeof v==="string")$("technical").textContent="";
+ else {const {figureStates:_figureStates,...diagnostics}=v;$("technical").textContent=JSON.stringify(diagnostics,null,2);}
+
  if(typeof v==="string"){$("result").textContent=v;return}
  if(!v.ok){$("result").textContent=reasons[v.reason]??("Testet blockerades: "+(v.reason??"okänd orsak"));return}
  if(Array.isArray(v.lines)){$("result").textContent="Bild avläst. Kontrollera alla rader innan rättning. "+(v.needsClarification?"Minst en rad är osäker.":"Även läsbara rader måste bekräftas.");return}
  if(v.outcome==="calculation-check"){
   const rows=v.mathCheck?.rows??[];
+  if(v.syntheticFixture===true&&Array.isArray(v.figureStates)&&v.figureStates.length===3&&v.figureStates.every((s,i)=>s.step===i&&s.kind==="forces"&&s.figureId===v.figureStates[0].figureId&&Array.isArray(s.math))){
+   try{
+    figureStates=v.figureStates;$("figure-next").textContent="Visa nästa figursteg";showFigureStep();$("figure-pilot").hidden=false;
+    $("result").textContent="Syntetisk oberoende beräkningskontroll stämmer. Öppna figurstegen nedan. Inte en fullständig ämnesgranskning eller lärarattest.";
+    return;
+   }catch{clearFigure();$("result").textContent="Figurkontrollen kunde inte visas.";return}
+  }
   $("result").textContent="Syntetisk oberoende beräkningskontroll\n\n"+rows.map(r=>r.label+" = "+r.text).join("\n")+"\n\n"+(v.mathCheck?.scope??"")+"\n\nInte en fullständig lösning eller lärarattest.";return
  }
  if(typeof v.answer==="string"){
@@ -49,7 +83,7 @@ function task(fn){return async()=>{
  if(busy)return;busy=true;
  const buttons=["ask","fixture","read","confirm","discard","refresh"];
  buttons.forEach(id=>{if($(id))$(id).disabled=true});
- $("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
+ clearFigure();$("result").textContent="Lokalt testanrop pågår…";$("technical").textContent="";
  try{await fn();await refresh()}catch{$("result").textContent="Lokalt testanrop misslyckades. Kontrollera panelen; inget automatiskt nytt försök."}finally{busy=false;buttons.forEach(id=>{if($(id))$(id).disabled=false})}
 }}
 $("course").onchange=fill;
