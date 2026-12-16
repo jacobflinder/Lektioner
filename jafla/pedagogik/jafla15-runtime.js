@@ -17,7 +17,7 @@ function norm(n,d=1n,r=1,denRoot=false){
 function parseTree(raw){
  let s=String(raw).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/³/g,'^3');
  if(!s||s.length>120)throw Error('syntax');
- const ts=[];const re=/\s*(sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^-])/gy;
+ const ts=[];const re=/\s*(sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?|[()+*/^-])/gy;
  let pos=0;while(pos<s.length){re.lastIndex=pos;const m=re.exec(s);if(!m){if(!s.slice(pos).trim())break;throw Error('syntax')}ts.push(m[1]);pos=re.lastIndex;if(ts.length>80)throw Error('range')}
  let i=0,depth=0;
  const number=t=>t&&/^(?:\d|\.)/.test(t);
