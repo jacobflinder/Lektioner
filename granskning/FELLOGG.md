@@ -79,12 +79,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY2-003-001 – Induktion och räknestuga – handregel för elektronen
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
-- Status: Utreds (metodkonflikt). Prioritet: P1.
+- Status: Delvis rättad i utkast, kvarstående verifiering och räknestuga. Prioritet: P1.
 - Lektion/bild: Kraften på elektronen.
 - Källfil: `fy2/kapitel-3/induktion/index.html` (blob `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`).
 - Belägg och konsekvens: Lektionen instruerar först handregel för positiv laddning och sedan vändning av kraften. Laddade partiklar i magnetfält föreskriver i stället att tummen följer konventionell ström (motsatt elektronens v) och att ingen extra vändning ska göras. Fysikaliskt samma resultat, men olika arbetsgång. Samma konflikt återkommer i räknestuga-kraft-jordfalt/index.html, Återkalla innan boken och Utcheckning.
 - Föreslagen åtgärd: Kontrollera mot Jacobs original. Samordna instruktionerna med beslutad metod utan att ändra fysiken; kontrollera handfigur och återkoppling. Jafla återger den uttryckliga handregeln i huvudlektionen, inte konkurrerande instruktion.
-- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+- Rättelse 2026-12-16: original-PDF 270112 Induktion (1).pdf s.2 och Fy2_Magnetisk_kraft.pdf s.11 verifierar konventionell ström som tumriktning, kraft direkt från långfingret. Induktionslektionens text och Jafla-panel rättade på arbetsgrenen i PR #571, ej publicerade. Ny interaktion tränar båda riktningsbesluten. Statisk kontroll passerad; browser/visuell verifiering och räknestuga-kraft-jordfalt återstår. Fyndet stängs inte.
 
 ### FY2-004-001 – Interferens i spalt och gitter – färgbeteckning
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
