@@ -204,13 +204,13 @@ function make(kind,i,serial=0,level=1){
  }else if(id==='exact45'||id==='exact3060'||id==='tan30'||id==='end'){
  let f='sin',angle=45,expected='sqrt(2)/2',num=root(2),den=mn(2),h='Välj rätt katet i förhållande till den markerade vinkeln.',fig='';
  if(id==='exact45'){f=j%2?'cos':'sin';fig=triangle(45,'√2','1','1')}
- if(id==='exact3060'){angle=j%2?60:30;f=j%4<2?'sin':'cos';let half=(f==='sin'&&angle===30)||(f==='cos'&&angle===60);expected=half?'1/2':'sqrt(3)/2';num=half?mn(1):root(3);fig=triangle(30,'2','1','√3','Den andra spetsiga vinkeln är 60°.')}
- if(id==='tan30'){angle=[30,45,60][j%3];f='tan';expected=angle===30?'sqrt(3)/3':angle===45?'1':'sqrt(3)';num=angle===45?mn(1):root(3);den=angle===30?mn(3):mn(1);fig=angle===45?triangle(45,'√2','1','1'):triangle(30,'2','1','√3','Den andra spetsiga vinkeln är 60°.');h='Dividera sinus med cosinus och förenkla kvoten.'}
+ if(id==='exact3060'){angle=j%2?60:30;f=j%4<2?'sin':'cos';let half=(f==='sin'&&angle===30)||(f==='cos'&&angle===60);expected=half?'1/2':'sqrt(3)/2';num=half?mn(1):root(3);fig=triangle(angle,'2',angle===60?'√3':'1',angle===60?'1':'√3','Referensvinkeln är '+angle+'°.')}
+ if(id==='tan30'){angle=[30,45,60][j%3];f='tan';expected=angle===30?'sqrt(3)/3':angle===45?'1':'sqrt(3)';num=angle===45?mn(1):root(3);den=angle===30?mn(3):mn(1);fig=angle===45?triangle(45,'√2','1','1'):triangle(angle,'2',angle===60?'√3':'1',angle===60?'1':'√3','Referensvinkeln är '+angle+'°.');h='Dividera sinus med cosinus och förenkla kvoten.'}
  if(id==='end'){angle=j%2?90:0;f=j%4<2?'sin':'cos';let e=(f==='sin'&&angle===90)||(f==='cos'&&angle===0)?1:0;expected=String(e);num=mn(e);den=mn(1);fig=circle(angle);h='Läs punktens koordinater vid ändläget.'}
  let final=den===mn(1)?num:fr(num,den),steps;
  if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng',m(fr(mn(1),root(2)),eq,fr(root(2),mn(2))))];
  else if(id==='tan30'){const sn=angle===30?mn(1):angle===45?root(2):root(3),cn=angle===30?root(3):angle===45?root(2):mn(1);steps=[step('Sätt in sinus och cosinus',m(fn('tan',angle),eq,fr(fr(sn,mn(2)),fr(cn,mn(2))))),step('Dividera och förenkla',m(fr(sn,cn),eq,final))];}
- else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':(expected==='1/2'?'Den korta kateten är 1 och hypotenusan är 2.':'Den långa kateten är roten ur tre och hypotenusan är 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
+ else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':((f==='sin'?'Motstående':'Närliggande')+' katet till '+angle+'° har längden '+(expected==='1/2'?'1':'√3')+'. Hypotenusan har längden 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
  set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?'sqrt(3)':id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
  }else if(id==='rational'){
  const r=j%2?2:3,num=k+hard*2;
