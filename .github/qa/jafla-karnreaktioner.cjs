@@ -46,7 +46,7 @@ for(const [i,t] of data.entries()){
  for(let i=0;i<14;i++){
    await page.locator('#jump').selectOption(String(i));
    await f.locator('#context').filter({hasText:'Bild '+(i+1)+' av 14 · '+data[i].title}).waitFor();
-   assert.equal(await f.locator('#actions button').count(),i===13?2:8);
+   assert.equal(await f.locator('#actions button').count(),i===13?2:8+([0,2,7,10,11].includes(i)?1:0));
    assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2);
    assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
    await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
