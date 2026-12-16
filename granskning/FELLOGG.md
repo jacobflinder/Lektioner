@@ -171,3 +171,14 @@ Inga av ovanstående fynd är stängda.
 - Första rendering i Chromium/WebKit visade etikettkollisioner för friktion och komposanter. Dessa har korrigerats genom flyttning av etiketter och separat vinkellinje vid liten vinkel. Ny faktisk rendering krävs före stängning.
 - Andra rendering visade rättade friktionsetiketter och komposanter. Vinkelvärdet tonades dock ned i fokusläge och små vinklar behövde friare etikettplacering. Korrigerat med fokusundantag för reglagevärdet, vinkelledare vid små vinklar och kompakt projektorlayout. Ny regression för vinkelvärdets faktiska färg/opacity.
 - Slutlig etikettflytt: rampens α ska inte ligga på komposanttriangelns hjälplinje. Vid små lutningar används separat ledare. Fokusvärdet verifierat synligt i föregående WebKit-körning; ny exakt revisionskontroll krävs.
+
+
+## 2026-12-16 – Jafla 1.0, vecka 2 (endast arbetsutkast)
+
+| ID | Fynd | Åtgärd/status |
+|---|---|---|
+| MA3C-004-JAFLA-V2-001 | Inledande utkast till triangelbilder hade otillräcklig proportionstrohet och otydligt h i den liksidiga triangeln. | Geometri och märkning rättade i utkast, senast a3e6c6cf63bc409834fb4d5803e5409bacabdcea. Visuell kontroll återstår. |
+| FY1-009-JAFLA-V2-001 | Inledande utkast hade inkonsekvent avrundning i aktivitetsberäkning. | Rättad i utkast 9016ff33e723d51f93e9cd7cbf67cd244398c9f0. Oberoende slutkontroll återstår. |
+| FY2-003-JAFLA-V2-001 | Inledande utkast använde en formel före dess plats i lektionsordningen. | Rättad i utkast 17c3c6167e4f73c32bad703aa31a7950e4a83c3f. Full metodkontroll återstår. Befintligt fynd FY2-003-001 är fortsatt öppet; ingen ny metod beslutad. |
+
+Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade. Se granskning/jafla-v2027-02-utkast.md.
