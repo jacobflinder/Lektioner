@@ -147,3 +147,10 @@ try{
  check((await run(body,auth,oldStep.history,oldStep.visibleStep,{originalQuestion:oldStep.originalQuestion})).reason==="invalid-visible-resource-answer","no replacement solution during explanation");
  console.log("PASS",n,"course-scoped retrieval, extended dialogue and historical resource assertions");
 }finally{memory.close()}
+const inlineSteps={outcome:"answer",answer:"Vi undersöker krafter.\nSteg 1: Välj positiv riktning.\nSteg 2: Summera krafterna.",citations:["a"],steps:[],suggestions:[],figure:null};
+const labelled=createSimulatedPipeline({gate:createPilotGate(base),pedagogy:"Syntetiskt underlag",provider:async()=>({output:inlineSteps,usageUnits:10}),structuredChat:true});
+const lifted=await labelled({...body,question:"Förklara kraftresultant steg för steg."},auth);
+assert.equal(lifted.steps.length,2);
+assert.equal(lifted.steps[1].text,"Summera krafterna.");
+assert.equal(lifted.answer,"Vi undersöker krafter.");
+assert.equal((await labelled(body,auth)).steps.length,0);
