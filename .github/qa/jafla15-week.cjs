@@ -21,7 +21,9 @@ const exact=E.make('exact',2,0,1);
 status(exact,'√2/2','correct');status(exact,'1/√2','form');status(exact,'0,707','form');status(exact,'√2','wrong');status(exact,'x','unsupported');
 status(E.make('nuclear',0,0,1),'6','correct');
 status(E.make('nuclear',2,0,1),'234','correct');
-status(E.make('triangle',3,0,1),'6','correct');
+status(E.make('triangle',3,0,1),'6,93','correct');
+status(E.make('triangle',5,0,1),'10','correct');
+status(E.make('triangle',7,0,1),'36,87','correct');
 status(E.make('exact',1,0,1),'2√2','correct');
 status(E.make('circle',2,0,1),'1','correct');
 status(E.make('decay',3,0,1),'160','correct');
@@ -53,6 +55,16 @@ for(const i of [9,10,13])for(let j=0;j<12;j++)for(const level of [0,1,2]){
  }
 }
 
+// Independent method-specific oracles: confirm the given side pair, not just the generator's own answer.
+for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const k=2+j%5,h=8+2*k+(level>=2?4:0),angle=[30,35,40,45,50,55][j%6],rad=angle*Math.PI/180;
+ const op=E.make('triangle',3,j,level),adj=E.make('triangle',4,j,level),hyp=E.make('triangle',5,j,level),v=E.make('triangle',7,j,level);
+ const [a,b,c]=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[12,35,37]][j%6];
+ status(op,(h*Math.tan(rad)).toFixed(2),'correct');assert.match(op.prompt,/närliggande katet/);assert.match(op.steps[0].body,/>tan</);assert.equal(E.diagnose(op,'triangle',3,j,level)[0].correct,2);
+ status(adj,(h*Math.cos(rad)).toFixed(2),'correct');
+ status(hyp,((3+k)/Math.sin(rad)).toFixed(2),'correct');assert.equal(hyp.steps.length,4);
+ status(v,(Math.acos(b/c)*180/Math.PI).toFixed(2),'correct');assert.match(v.steps[1].body,/>arccos</);assert.ok(!/>[\d.]+°<\/text>/.test(v.figure));assert.equal(E.diagnose(v,'triangle',7,j,level)[0].correct,1);
+}
 let cases=0;
 
 let checkpointCount=0,diagnosticCases=0;
@@ -132,7 +144,7 @@ expectCheck('newton',4,0,1,2,'0,060');
 expectCheck('newton',5,0,1,1,'25');
 expectCheck('newton',7,0,1,1,'0,35');
 expectCheck('nuclear',0,1,1,1,'11');
-expectCheck('triangle',7,0,1,1,'3/4');
+expectCheck('triangle',7,0,1,1,'4/5');
 expectCheck('exact',1,0,1,1,'8');
 expectCheck('circle',2,0,1,0,'0,36');
 expectCheck('decay',5,1,1,1,'200');
@@ -141,7 +153,7 @@ expectCheck('flux',18,0,1,0,'0,004');
 assert.equal(diagnosticCases,1584);assert.equal(checkpointCount,4688);
 assert.ok(roundedWrongCount>0);assert.equal(roundedWrongCount,roundedHandledCount);
 assert.ok(ambiguousCount>0);
-assert.equal(E.assess(E.make('triangle',3,0,1),'10,39').known,true);
+assert.equal(E.assess(E.make('triangle',3,0,1),'20,78').known,true);
 assert.equal(E.assess(E.make('flux',18,2,1),'0').status,'correct');
 console.log('PASS '+roundedHandledCount+' rounded wrong answers and '+ambiguousCount+' ambiguous authored matches');
 console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
