@@ -7,6 +7,7 @@ import {mentionedCourses} from "./course-question.mjs";
 import {readInputFigure} from "./input-figure.mjs";
 import {courseNotation} from "./course-notation.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
+import {createToolLoop} from "./tool-loop.mjs";
 const makeCard=(id,course,url,title,body)=>({id,course,url,title,body,kind:"knowledge",blob:"a".repeat(40)});
 const lesson="fy1/kapitel-4/force/";
 const a=makeCard("a","Fy1",lesson,"Kraftresultant","Kraftresultant: välj positiv riktning och summera krafter med tecken.");
@@ -34,6 +35,13 @@ try{
  assert.equal(figure(comparisonDiagram,0).result.captions[1].label,"Hastigheten förändras");
  assert.match(figure(comparisonDiagram,0).svg,/Accelerationen är noll/);
  assert.throws(()=>figure({...comparisonDiagram,layout:"flow"},0));
+ const fallbackProvider=createToolLoop(async input=>({usageUnits:35,output:{
+  outcome:"answer",answer:"Två exempel från samma princip.",citations:["a"],steps:[],suggestions:[],
+  figure:input.diagramOnly?{layout:"compare",items:[{title:"Jämvikt",caption:"F_res = 0 ger konstant hastighet"},{title:"Resultantkraft",caption:"F_res åt höger ger acceleration åt höger"}]}:{kind:"unavailable"},
+ }}));
+ const fallback=await fallbackProvider({outputContract:"jafla-structured-chat-v4",figureRequired:true,instructions:"Syntetisk instruktion.",data:{question:"Visa två exempel."}},{reservationUnits:6000});
+ assert.equal(fallback.usageUnits,70);
+ assert.match(figure(fallback.output.figure,0).svg,/<tspan baseline-shift="sub" font-size="9">res<\/tspan>/);
  let r=await run(body,auth);check(r.ok&&calls[0].data.evidence[0].course==="Fy1"&&calls[0].data.evidence.some(x=>x.id==="b")&&!JSON.stringify(calls[0]).includes("UNAPPROVED"),"active course primary, cross course complement, only approved");
  const diagram={version:1,kind:"diagram",layout:"flow",nodes:["Kraftresultant","Accelerationen ändras"],links:[{from:0,to:1,label:"påverkar"}]};
  output={outcome:"answer",answer:"Ett förklarande samband.",citations:["a"],steps:[],suggestions:[],figure:{version:1,kind:"figure-set",figures:[{title:"Exempel ett",figure:diagram},{title:"Exempel två",figure:{...diagram,layout:"compare"}}]}};
@@ -65,6 +73,9 @@ try{
  const prior=memory.take(token,body,0);check(prior.ok&&prior.visibleStep.title==="Steg","server selected step without slide");
  output={outcome:"answer",answer:"Syntetisk förklaring.",citations:["a"],steps:[],suggestions:[],figure:null};
  r=await run({...body,question:"Varför då?"},auth,prior.history,prior.visibleStep);check(r.ok&&calls.at(-1).data.evidence.some(x=>x.id==="a")&&calls.at(-1).data.question==="Varför då?","prior question retrieves approved context, current question unchanged");
+ assert.equal(calls.at(-1).data.originalQuestion,body.question);
+ assert.equal(calls.at(-1).data.visibleStep.title,prior.visibleStep.title);
+ assert.ok(!Object.hasOwn(calls.at(-1).data,"previousTurns"));
  output={outcome:"answer",answer:"Fel norm",citations:["b"],steps:[],suggestions:[],figure:null};check((await run(body,auth)).reason==="invalid-source-citation","other course cannot be sole citation");
  output=undefined;
  const g=createPilotGate({...base,selectIds:()=>["b","u"]});check(g.begin(body,auth).reason==="no-approved-matching-source","foreign or unapproved cannot replace active course");

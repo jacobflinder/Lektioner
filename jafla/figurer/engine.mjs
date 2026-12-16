@@ -687,6 +687,8 @@ export function figure(request, step=0) {
       return s.trim();
     };
     const xml=s=>s.replace(/&/gu,"&amp;");
+    const diagramText=s=>xml(s).replace(/(?<![\p{L}\d_])(\p{L})_([\p{L}\d]{1,8})(?![\p{L}\d_])/gu,
+      '$1<tspan baseline-shift="sub" font-size="9">$2</tspan>');
     const nodes=request.nodes.map(n=>text(n,50)),flow=request.layout==="flow",cycle=request.layout==="cycle";
     if(new Set(nodes).size!==nodes.length)fail();
     const width=flow?205:cycle?128:150,height=55;
@@ -699,8 +701,9 @@ export function figure(request, step=0) {
     const seen=new Set(),relations=[],captions=new Map();
     for(const edge of request.links){
       shape(edge,["from","to","label"]);
-      const from=int(edge.from,0,nodes.length-1),to=int(edge.to,0,nodes.length-1),relation=text(edge.label,30,true),
-        key=[Math.min(from,to),Math.max(from,to)].join(":");
+      const from=int(edge.from,0,nodes.length-1),to=int(edge.to,0,nodes.length-1);
+      const relation=text(edge.label,from===to&&request.layout==="compare"?72:30,true);
+      const key=[Math.min(from,to),Math.max(from,to)].join(":");
       if(seen.has(key))fail();
       seen.add(key);
       if(from===to){
@@ -714,7 +717,7 @@ export function figure(request, step=0) {
       body+=arrow(x+dx*trim,y+dy*trim,dx*(1-2*trim),dy*(1-2*trim),blue,2.1);
       if(relation){
         const tx=(x+X)/2+(flow?10:0),ty=(y+Y)/2+(flow?5:-8);
-        body+=label(tx,ty,xml(relation),flow?"start":"middle",blue).replace('font-size="17"','font-size="12"');
+        body+=label(tx,ty,diagramText(relation),flow?"start":"middle",blue).replace('font-size="17"','font-size="12"');
       }
       relations.push({from:nodes[from],to:nodes[to],label:relation});
     }
@@ -722,9 +725,9 @@ export function figure(request, step=0) {
     nodes.forEach((value,i)=>{
       const [x,y]=points[i], chunks=wrap(value);
       body+=rect(x-width/2,y-height/2,width,height,"#edf5fa");
-      chunks.forEach((chunk,j)=>{body+=label(x,y+5+(j-(chunks.length-1)/2)*15,xml(chunk)).replace('font-size="17"','font-size="12"');});
+      chunks.forEach((chunk,j)=>{body+=label(x,y+5+(j-(chunks.length-1)/2)*15,diagramText(chunk)).replace('font-size="17"','font-size="12"');});
       if(captions.has(i))wrap(captions.get(i)).forEach((chunk,j)=>{
-        body+=label(x,y+height/2+17+j*15,xml(chunk),"middle",blue).replace('font-size="17"','font-size="12"');
+        body+=label(x,y+height/2+17+j*15,diagramText(chunk),"middle",blue).replace('font-size="17"','font-size="12"');
       });
     });
     title=request.layout==="compare"?"Jämför samband":"Sambandsdiagram";

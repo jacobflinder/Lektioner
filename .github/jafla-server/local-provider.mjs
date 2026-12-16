@@ -25,14 +25,11 @@ const visualFormat=strictFormat("jafla_visual_answer",{anyOf:[
  strictObject({...tutorSchema.properties,outcome:{type:"string",enum:["insufficient","assessment","out-of-scope"]},figure:{type:"null"}}),
 ]});
 const diagramSchema=strictObject({
- version:{type:"integer",enum:[1]},
- kind:{type:"string",enum:["diagram"]},
- layout:{type:"string",enum:["flow","compare","cycle"]},
- nodes:arrayOf(textValue,5,2),
- links:arrayOf(strictObject({from:{type:"integer",minimum:0,maximum:4},to:{type:"integer",minimum:0,maximum:4},label:textValue}),7,1),
+ layout:{type:"string",enum:["flow","compare"]},
+ items:arrayOf(strictObject({title:{type:"string",maxLength:50},caption:{type:"string",maxLength:72}}),5,2),
 });
 const diagramFormat=strictFormat("jafla_course_diagram",strictObject({...tutorSchema.properties,
- steps:arrayOf(dataObject,0),figure:{anyOf:[diagramSchema,{type:"null"}]}}));
+ steps:arrayOf(dataObject,0),suggestions:arrayOf(textValue,0),figure:{anyOf:[diagramSchema,{type:"null"}]}}));
 const toolTurnFormat=strictFormat("jafla_tutor_tool_turn",{anyOf:[strictObject({requests:arrayOf(dataObject,3,1)}),tutorSchema]});
 const boundFormat=strictFormat("jafla_bound_value",strictObject({expected:{type:["string","null"]}}));
 export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null,minOutputTokens=maxTokens}={}){

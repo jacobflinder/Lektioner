@@ -2,7 +2,7 @@
 // No native model tools, shell, file access or new network destination.
 // The original pipeline still validates the final answer and its citations.
 import {computePolynomial,validComputation} from "./equality-adapter.mjs";
-import {validFigureProposal,validateChatExtras} from "./structured-chat.mjs";
+import {structuredInstruction,validFigureProposal,validateChatExtras} from "./structured-chat.mjs";
 import {verifyFigure} from "./figure-verifier.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
 import {isDeepStrictEqual} from "node:util";
@@ -30,10 +30,23 @@ export function createToolLoop(provider,{python="python3"}={}){
    const {previousTurns,...data}=input.data;
    const priorQuestion=previousTurns?.[0]?.question;
    const second=await provider({...input,diagramOnly:true,data:{...data,...(priorQuestion?{priorQuestion}:{})},
-    instructions:input.instructions+"\nFör detta försök använd exakt ett diagram. Ange figure med version 1, kind diagram, layout flow eller compare, nodes som 2–5 korta etiketter och links som {from,to,label}. Index från noll får bara peka på befintliga etiketter. Om flera exempel önskas, visa olika fall för samma princip med layout compare. Varje fall kan ha en egen kort bildtext med from och to satta till fallets index. Skriv ett kort svar med käll-ID. Returnera steps tom. Använd de godkända källorna; avstå om de saknar stöd."},{...meta,reservationUnits:reservationUnits-first.usageUnits});
+    instructions:input.instructions.replace(structuredInstruction,"")+"\nSätt matematik i $...$. Svara med ett kort svar och dess käll-ID. Returnera steps och suggestions som tomma listor. figure ska vara {layout,items} med två till fem olika objekt {title,caption}. Titeln får ha 50 tecken och bildtexten 72. Välj flow för en följd där titlarna står i rätt ordning, eller compare för olika fall med varsin kort bildtext. Om eleven ber om flera exempel ska fallen visa samma efterfrågade princip och ha olika förutsättningar. Om relevanta källor saknas, avstå och sätt figure till null."},{...meta,reservationUnits:reservationUnits-first.usageUnits});
    const total=usage(second?.usageUnits)?first.usageUnits+second.usageUnits:undefined;
    if(second?.blockedReason)return {output:null,usageUnits:total,metrics:second.metrics,toolFailure:"figure-unavailable"};
-   return {...second,usageUnits:total,metrics:{...second?.metrics,totalTokens:total,elapsedMs:Math.round(performance.now()-started),
+   let output=second?.output;
+   if(output?.outcome==="answer"){
+    const {layout,items}=output.figure??{};
+    if(!["flow","compare"].includes(layout)||!Array.isArray(items)||items.length<2||items.length>5||
+       !items.every(item=>shape(item,"caption,title")&&typeof item.title==="string"&&item.title.trim()&&typeof item.caption==="string")){
+     return {output:null,usageUnits:total,metrics:second?.metrics,toolFailure:"figure-unavailable"};
+    }
+    const nodes=items.map(item=>item.title);
+    const links=layout==="flow"?items.slice(1).map((_,i)=>({from:i,to:i+1,label:""})):
+      items.map(({caption},i)=>({from:i,to:i,label:caption}));
+    output={...output,figure:{version:1,kind:"diagram",layout,nodes,links}};
+    try{validateChatExtras(output);}catch{return {output:null,usageUnits:total,metrics:second?.metrics,toolFailure:"figure-unavailable"};}
+   }
+   return {...second,output,usageUnits:total,metrics:{...second?.metrics,totalTokens:total,elapsedMs:Math.round(performance.now()-started),
     inferenceMs:(first.metrics?.inferenceMs??0)+(second.metrics?.inferenceMs??0),figureSecondPass:true}};
   }
   const drawing=asksToDraw(input.data.question)&&!input.data.visibleFigure&&!input.data.visibleStep;

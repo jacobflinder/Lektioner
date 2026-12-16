@@ -157,7 +157,7 @@ function renderTutorFormula(expression){
    for(const identifier of group.querySelectorAll("mi"))identifier.setAttribute("mathvariant","normal");
    return group;
   }
- if(token.startsWith("\\text{"))return node("mtext",token.slice(6,-1));
+  if(token.startsWith("\\text{"))return node("mtext",token.slice(6,-1));
   if(/^\\[,; ]$/.test(token)){
    const space=node("mspace");space.setAttribute("width",token==="\\,"?"thinmathspace":"mediummathspace");return space;
   }
@@ -176,7 +176,7 @@ const delimitedTutorFormula=/\$\$([^$]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\
 // Older model replies omit math delimiters. Require both integral bounds and
 // a differential before treating ordinary text as a formula.
 const legacyTutorIntegral=/∫(?:[_^](?:\{[^{}\n]{1,24}\}|[\p{L}\d∞])){2}[ \t]*[A-Za-z0-9π()+*\/.^_{} \t−·×²³-]{1,80}?\bd[a-z](?!\p{L})(?:[ \t]*=[ \t]*[A-Za-z]\([\da-z]+\)[ \t]*[−-][ \t]*[A-Za-z]\([\da-z]+\))?/u;
-const standaloneTutorMath=/(?<![\p{L}\d_])(?:m\/s(?:²|\^2)|[\p{L}][⁰¹²³⁴⁵⁶⁷⁸⁹]+)(?![\p{L}\d_])/u;
+const standaloneTutorMath=/(?<![\p{L}\d_])(?:m\/s(?:²|\^2)|[\p{L}][⁰¹²³⁴⁵⁶⁷⁸⁹]+|\p{L}_[\p{L}\d]{1,8})(?![\p{L}\d_])/u;
 function showTutorText(element,text){
  const formulas=new RegExp(delimitedTutorFormula.source+"|("+legacyTutorIntegral.source+")|("+standaloneTutorMath.source+")|\\*\\*([^*\\n]{1,240})\\*\\*","gu");
  let offset=0;
@@ -187,7 +187,8 @@ function showTutorText(element,text){
    offset=match.index+match[0].length;continue;
   }
   const expression=match[1]??match[2]??match[3]??match[4]??match[5]??match[6];
-  const math=renderTutorFormula(match[6]?.startsWith("m/s")?"\\mathrm{m}/\\mathrm{s}^2":expression);
+  const math=renderTutorFormula(match[6]?.startsWith("m/s")?"\\mathrm{m}/\\mathrm{s}^2":
+   match[6]?.includes("_")?expression.replace(/_([\p{L}\d]+)$/u,"_{$1}"):expression);
   if(!math)continue;
   element.append(text.slice(offset,match.index));
   if(match[1]!==undefined||match[4]!==undefined){
