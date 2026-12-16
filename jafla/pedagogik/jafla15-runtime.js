@@ -99,7 +99,7 @@ function make(kind,i,serial=0,level=1){
  const known=3+k;let ans=round(known/s);
  set('Den motstående kateten är '+known+' cm och vinkeln är '+ang+'°. Bestäm hypotenusan c. Avrunda till två decimaler.',fmt(ans),'cm','Sinus är motstående katet delad med hypotenusan.',[step('Samband',m(fn('sin',ang),eq,fr(mn(known),c))),step('Lös ut',m(c,eq,fr(mn(known),fn('sin',ang)))),step('Beräkna',m(c,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,fmt(ans)+' cm',known+' cm',''))],[er(known*s,'Hypotenusan måste vara längre än kateten. Lös ut nämnaren.')],{figure:triangle(ang,'c',known+' cm',''),exact:false,tolerance:.00500001});
  }else{
- const opp0=3*k,adj0=4*k,ang0=Math.atan(opp0/adj0)*180/Math.PI,answer=round(ang0);
+ const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6],opp0=pair[0]*k,adj0=pair[1]*k,ang0=Math.atan(opp0/adj0)*180/Math.PI,answer=round(ang0);
  set('Motstående katet är '+opp0+' cm och närliggande '+adj0+' cm. Bestäm vinkeln v i grader, avrundad till två decimaler.',fmt(answer),'°','Tangens använder båda kateterna. Använd arctan i gradläge.',[step('Samband',m(mi('tan'),v,eq,fr(mn(opp0),mn(adj0)))),step('Lös ut',m(v,eq,mi('arctan'),mo('('),fr(mn(opp0),mn(adj0)),mo(')'))),step('Svar',m(v,mo('≈'),mn(fmt(answer)),mo('°')))],[er(opp0/adj0,'Det är tangensvärdet. Använd arctan för att få vinkeln.')],{exact:false,tolerance:.00500001});
  }
  }else if(id==='diag'){
@@ -109,11 +109,11 @@ function make(kind,i,serial=0,level=1){
  let f='sin',angle=45,expected='sqrt(2)/2',num=root(2),den=mn(2),h='Välj rätt katet i förhållande till den markerade vinkeln.',fig='';
  if(id==='exact45'){f=j%2?'cos':'sin';fig=triangle(45,'√2','1','1')}
  if(id==='exact3060'){angle=j%2?60:30;f=j%4<2?'sin':'cos';let half=(f==='sin'&&angle===30)||(f==='cos'&&angle===60);expected=half?'1/2':'sqrt(3)/2';num=half?mn(1):root(3);fig=triangle(30,'2','1','√3','Den andra spetsiga vinkeln är 60°.')}
- if(id==='tan30'){angle=30;f='tan';expected='sqrt(3)/3';num=root(3);den=mn(3);fig=triangle(30,'2','1','√3');h='Dividera sinus med cosinus och förläng med roten ur tre.'}
+ if(id==='tan30'){angle=[30,45,60][j%3];f='tan';expected=angle===30?'sqrt(3)/3':angle===45?'1':'sqrt(3)';num=angle===45?mn(1):root(3);den=angle===30?mn(3):mn(1);fig=angle===45?triangle(45,'√2','1','1'):triangle(30,'2','1','√3','Den andra spetsiga vinkeln är 60°.');h='Dividera sinus med cosinus och förenkla kvoten.'}
  if(id==='end'){angle=j%2?90:0;f=j%4<2?'sin':'cos';let e=(f==='sin'&&angle===90)||(f==='cos'&&angle===0)?1:0;expected=String(e);num=mn(e);den=mn(1);fig=circle(angle);h='Läs punktens koordinater vid ändläget.'}
  let final=den===mn(1)?num:fr(num,den),steps;
  if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng',m(fr(mn(1),root(2)),eq,fr(root(2),mn(2))))];
- else if(id==='tan30')steps=[step('Sätt in sinus och cosinus',m(fn('tan',30),eq,fr(fr(mn(1),mn(2)),fr(root(3),mn(2))))),step('Dividera och förläng',m(fr(mn(1),root(3)),eq,fr(root(3),mn(3))))];
+ else if(id==='tan30'){const sn=angle===30?mn(1):angle===45?root(2):root(3),cn=angle===30?root(3):angle===45?root(2):mn(1);steps=[step('Sätt in sinus och cosinus',m(fn('tan',angle),eq,fr(fr(sn,mn(2)),fr(cn,mn(2))))),step('Dividera och förenkla',m(fr(sn,cn),eq,final))];}
  else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':(expected==='1/2'?'Den korta kateten är 1 och hypotenusan är 2.':'Den långa kateten är roten ur tre och hypotenusan är 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
  set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?'sqrt(3)':id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
  }else if(id==='rational'){
@@ -146,6 +146,14 @@ function make(kind,i,serial=0,level=1){
  }else if(id==='flux'){
  const delta=[4,-4,0,2,-2,6,-6,8,-8,3,-3,0][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2),answer=-turns*delta*.001/dt;
  set('Med lektionens valda positiva orientering ändras flödet genom varje varv med '+fmt(delta)+' mWb på '+fmt(dt)+' s. Spolen har '+turns+' varv. Bestäm medelspänningen med tecken.',fmt(answer),'V','Omvandla mWb till Wb. Minustecknet i induktionslagen anger polariteten.',[step('Flödesändringen',m(mi('ΔΦ'),eq,mn(fmt(delta)),mul,sup(mn(10),row(minus,mn(3))),eq,mn(fmt(delta*.001)),unit('Wb')),graphFlux(delta,dt,true,turns)),step('Induktionslagen',m(U,eq,minus,N,mul,fr(mi('ΔΦ'),mi('Δt')))),step('Sätt in',m(U,eq,minus,mn(turns),mul,fr(mn(fmt(delta*.001)),mn(fmt(dt))),eq,mn(fmt(answer)),unit('V')))],[er(-answer,'Kontrollera minustecknet i induktionslagen.'),er(answer*1000,'Kom ihåg att en milliwéber är en tusendels weber.')],{figure:graphFlux(delta,dt,false,turns)});
+ }
+ if(id==='half'&&i===3){
+ const halves=hard?4:1+j%3,n0=16*(20+5*j);
+ q.steps=Array.from({length:halves},(_,t)=>step('Halvering '+(t+1),m(mn(n0/2**t),mul,fr(mn(1),mn(2)),eq,mn(n0/2**(t+1))),t===halves-1?graphDecay(n0,halves,true):undefined));
+ }
+ if(id==='activity'){
+ const T=10*(2+j%5),n0=1600+400*j;
+ q.steps.splice(1,0,step('Startaktiviteten',m(sub('A',0),eq,mi('λ'),sub('N',0),eq,fr(mi('ln')+mn(2),mn(T)),mul,mn(n0),mo('≈'),mn(fmt(Math.round(Math.LN2/T*n0*100)/100)),unit('Bq'))));
  }
  if(!q.expected)throw Error('missing task');parse(q.expected);return q;
 }
