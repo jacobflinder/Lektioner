@@ -1,0 +1,99 @@
+# Jafla 1.0 – vecka 2, 11–15 januari 2027
+
+**UTKAST – STOPP för sammanslagning/publicering.** Fyra separata, ej integrerade förhandsutkast. De två befintliga piloterna ingår inte i ändringarna. Inga elevlektioner, planeringsfiler, källkort eller godkännanden har ändrats. Bildinventeringen nedan är inte en fullständig original-till-webb-karta. Aktuell webbversion är baslinje, inte ersättning för original eller bok. En uppgiftsvariant per bild; fler varianter, progression och full pedagogisk kontroll återstår. Ingen fullständig webbläsarkontroll, mobilkontroll, regression, visuell kontroll eller sampubliceringskontroll genomförd. K01–K26 måste granskas individuellt i varje lektion innan publicering; ingen punkt markeras PASS i detta utkast. Fy2 har dessutom den öppna metodkonflikten FY2-003-001 (handregeln för elektroner); utkastet följer tills vidare befintlig induktionslektion, utan beslut om norm. Originalkällor och aktuell bok måste verifieras före slutgodkännande.
+
+## Ma3c – Exakta trigonometriska värden
+
+Webbkällans blob: `b33acc01801815770804eac5243e6bd6d3f72755`. Utkast: `mato1c/kapitel-4/exakta-trigonometriska-varden/jafla-v2-veckostart-utkast.html`. 11 bildkopplingar, 25 lösningssteg. JS-syntax och uppgiftsstruktur kontrollerade; inte körda i webbläsare.
+
+| Bild | Rubrik i webblektion | Ny uppgift | Lösningssteg |
+|---|---|---|---:|
+| 1 | Start och mål | En likbent rätvinklig triangel har en katet 3 cm. Vad är den andra kateten? | 2 |
+| 2 | Den halva kvadraten | Båda kateterna är 4. Vilket samband ska du börja med? | 3 |
+| 3 | Värden för 45° | Kateterna är 2 och hypotenusan är 2√2. Vilken kvot ger sinus 45°? | 2 |
+| 4 | Den halva liksidiga triangeln | En liksidig triangel har sidan 6. Vilket samband ger höjden h? | 3 |
+| 5 | Värden för 30° och 60° | I en 30°–60°–90°-triangel: vilket värde är lika med sin 60°? | 2 |
+| 6 | Tangens ur sinus och cosinus | Vilken kvot ger tan 60°? | 2 |
+| 7 | Fyll din exakta tabell | Varför saknar tan 90° ett definierat värde? | 3 |
+| 8 | Förläng bråk med rot | Hur förlänger du 2/√3 för att få heltal i nämnaren? | 2 |
+| 9 | Exakt triangelberäkning | Hypotenusan är 16 cm och vinkeln 30°. Vilken formel ger motstående katet a? | 3 |
+| 10 | Extra: minnesstöd | Vilket par är korrekt för 60°? | 2 |
+| 11 | Bokarbete och mål | Vilket svar är exakt? | 1 |
+
+## Ma3c – Enhetscirkeln
+
+Webbkällans blob: `a370a67fcf693f401acdbcb5fbca489fc7194496`. Utkast: `mato1c/kapitel-4/enhetscirkeln/jafla-v2-veckostart-utkast.html`. 15 bildkopplingar, 31 lösningssteg. JS-syntax och uppgiftsstruktur kontrollerade; inte körda i webbläsare.
+
+| Bild | Rubrik i webblektion | Ny uppgift | Lösningssteg |
+|---|---|---|---:|
+| 1 | Start och mål | En punkt ligger på en cirkel med centrum i origo och radie 2. Vilket samband gäller? | 2 |
+| 2 | Från Pythagoras till en cirkel | Centrum är (2, −1) och radien 3. Vilken ekvation är rätt? | 2 |
+| 3 | Enhetscirkeln från radien 1 | Ligger (0,8; 0,6) på enhetscirkeln? | 2 |
+| 4 | Från triangeln till koordinater | P = (0,6; 0,8). Vilken koordinat ger cos v? | 2 |
+| 5 | Flytta punkten runt hela cirkeln | Vilka tecken har cos och sin vid 220°? | 2 |
+| 6 | Läs sin, cos och tan från en punkt | P = (0,8; −0,6). Vilket värde har tan v? | 2 |
+| 7 | Symmetri i y-axeln | Vilken vinkel har samma sinus som 25° inom 0°–180°, förutom 25°? | 2 |
+| 8 | Symmetri i x-axeln | Vilket samband gäller för −70°? | 2 |
+| 9 | Vinklar som ger samma punkt | Vilken positiv vinkel under 360° motsvarar −65°? | 2 |
+| 10 | Sinusekvationen: sin v = 0,4 | Lös sin v = 0,5 för 0°&lt;v&lt;360°. Vad gör du efter arcsin? | 3 |
+| 11 | Cosinusekvationen: cos v = −0,2 | Lös cos v = −0,5 för 0°&lt;v&lt;360°. Vilken är andra lösningen om arccos ger 120°? | 3 |
+| 12 | Socrative 326 och bokarbete | Vilken axel läser du av sinus på? | 1 |
+| 13 | Ett helt varv ger samma punkt | Vilken vinkel har samma punkt som 50°? | 2 |
+| 14 | Samma lösningar efter flera varv | Sinusekvationen har lösningarna 30° och 150° inom ett varv. Vilken är nästa lösning efter 360°? | 3 |
+| 15 | Socrative 329, bokens nivåer och mål | Vad bevaras efter ett helt varv? | 1 |
+
+## Fy1 – Aktivitet och halveringstid
+
+Webbkällans blob: `6d383e848dec0bea24d61e5efc3ce387d9666a3e`. Utkast: `fy1/kapitel-9/aktivitet-och-halveringstid/jafla-v2-veckostart-utkast.html`. 14 bildkopplingar, 33 lösningssteg. JS-syntax och uppgiftsstruktur kontrollerade; inte körda i webbläsare.
+
+| Bild | Rubrik i webblektion | Ny uppgift | Lösningssteg |
+|---|---|---|---:|
+| 1 | Vilken tärning sönderfaller först? | 40 tärningar kastas, jämna utfall tas bort. Hur många väntas finnas kvar? | 2 |
+| 2 | Låt 20 tärningar vara 20 atomkärnor | Efter första kastet finns 14 tärningar kvar. Hur många väntas finnas kvar efter nästa? | 2 |
+| 3 | En kärna eller många? Se det i PhET | Kan en enskild kärnas exakta sönderfallstid förutsägas från halveringstiden? | 1 |
+| 4 | Antalet moderkärnor minskar | Ett prov har 640 moderkärnor. Vilket antal förväntas efter tre halveringstider? | 3 |
+| 5 | Aktivitet: hur många sönderfall per sekund? | En källa har aktiviteten 125 Bq. Vad betyder det? | 2 |
+| 6 | Ett samband från halvering till halvering | N₀ = 960, T½ = 5 min och t = 20 min. Vad blir exponenten? | 3 |
+| 7 | Sönderfallskonstanten och talet e | T½ = 30 s. Vilken enhet får λ? | 2 |
+| 8 | Från N till aktivitet: räkna hela vägen | N₀ = 8000, T½ = 20 s, t = 40 s. Vilken storhet ska du först räkna ut? | 6 |
+| 9 | När söker vi tiden i stället? | A₀ = 120 kBq, A = 15 kBq, T½ = 3 h. Vilket förhållande logaritmeras? | 4 |
+| 10 | Kol-14: varför kan ett fynd dateras? | En träbit har ungefär en åttondel av ursprunglig kol-14-halt kvar. Hur många halveringstider motsvarar det? | 2 |
+| 11 | Kalium–argon: datera berg | Ett slutet mineral utan ursprungligt argon har 2180 bildade argonatomer. Hur många kaliumatomer har sönderfallit? | 2 |
+| 12 | Socrative: läs av vad kurvan säger | Vad visar N-kurvan i denna lektion? | 1 |
+| 13 | Bokarbete: alla 940–950 | Om N är känt och aktiviteten söks, vilket samband använder du? | 1 |
+| 14 | Avslut: visa vad du kan | Vad halveras under en halveringstid för en och samma isotop? | 2 |
+
+## Fy2 – Induktion
+
+Webbkällans blob: `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`. Utkast: `fy2/kapitel-3/induktion/jafla-v2-veckostart-utkast.html`. 24 bildkopplingar, 53 lösningssteg. JS-syntax och uppgiftsstruktur kontrollerade; inte körda i webbläsare.
+
+| Bild | Rubrik i webblektion | Ny uppgift | Lösningssteg |
+|---|---|---|---:|
+| 1 | Åt vilket håll påverkas elektronen? | Elektronen rör sig åt vänster i ett fält in i bilden. Åt vilket håll verkar magnetkraften? | 2 |
+| 2 | Kraften på elektronen | Om fältet vänds men elektronens hastighet är oförändrad, vad händer med magnetkraften? | 2 |
+| 3 | Från mekanik till spänning | Kan en rörlig ledarstav få en spänning även när kretsen är öppen? | 2 |
+| 4 | Demo – svetsen | Vad behövs för att ett magnetiskt flöde ska inducera spänning? | 1 |
+| 5 | Vilken ände blir negativ? | Staven i figuren rör sig åt höger. Vilken ände blir negativ? | 2 |
+| 6 | Följ hur spänningen byggs upp | Vad händer med polariteten i ny jämvikt om rörelsen vänds? | 2 |
+| 7 | Laddningsseparationen når jämvikt | Vilket samband följer när v, B och L är parvis vinkelräta? | 3 |
+| 8 | Hur stor blir spänningen? | B = 0,50 T, L = 30 cm, v = 2,0 m/s. Vilken längd ska du sätta in? | 3 |
+| 9 | 0,24 V – övre änden positiv | Om endast farten fördubblas, hur ändras spänningens belopp? | 2 |
+| 10 | PhET – när visar voltmetern utslag? | Vad visar en ideal voltmeter när magneten hålls stilla inne i en stilla spole? | 2 |
+| 11 | Det är förändringen som avgör | Samma flödesändring sker på halva tiden. Hur ändras medelspänningens belopp? | 2 |
+| 12 | Magnetiskt flöde genom en yta | B = 0,20 T, A = 0,10 m² och θ = 60°. Vilken faktor används för vinkeln? | 3 |
+| 13 | Vad händer när arean växer? | En slinga har positivt flöde och växande area i konstant B. Vad händer med Φ? | 2 |
+| 14 | Rörelse, flödesändring, spänning | En slinga med ett varv rör sig ut ur fältområdet; positivt flöde minskar. Vilket tecken får U? | 2 |
+| 15 | Tre sätt att ändra flödet | B och A är konstanta men normalen vrids så cos θ minskar. Kan spänning induceras? | 2 |
+| 16 | Lenz lag och energin | Ett yttre flöde in i bilden minskar. Vilken riktning får den inducerade strömmens fält? | 3 |
+| 17 | Demo – ringen | Varför är det viktigt att skilja tillslag från konstant ström i demonstrationsspolen? | 2 |
+| 18 | Demo – röret | Varifrån kommer den bromsande kraften? | 2 |
+| 19 | Hur stor blir medelspänningen? | N = 100, flödet ökar från 5 till 25 mWb under 0,50 s. Vad är ΔΦ i Wb? | 3 |
+| 20 | Flödesändring ger spänning | N = 50 och ΔΦ = −0,012 Wb under 0,20 s. Vilket tecken får U? | 3 |
+| 21 | Läs lutningen – rita spänningen | En spole med 200 varv har en flödesökning med 4 mWb under 0,40 s. Vad ska du dividera med? | 3 |
+| 22 | Olika lutningar | Flödet är konstant på 8 mWb. Vilken spänning induceras i 300 varv? | 2 |
+| 23 | På en böjd graf – tangenten | Vid ett maximum i en deriverbar flödeskurva är tangenten horisontell. Vad är då U? | 2 |
+| 24 | Visa vad du kan – nästa demo | Vad motverkar den inducerade strömmens magnetiska verkan? | 1 |
+
+## Omfattning
+
+64 bildkopplade övningsutkast, 142 lösningssteg. Noll nya publicerade Jafla-lektioner.
