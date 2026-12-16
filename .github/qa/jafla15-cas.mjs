@@ -20,9 +20,22 @@ for(const [a,b] of [['1/0','0'],['0*(1/0)','0'],['0^0','1'],['sqrt(-1)','1'],
  ['1/3','0,333333333333333333333333333333'],['x+1','2'],['alert(1)','0']])
  assert.notEqual(compare(a,b),'equal',a+' must not be approved');
 const values=new Set();
-for(const [kind,mapping] of Object.entries(E.map))for(const i of Object.keys(mapping))for(let j=0;j<12;j++)for(const level of [0,1,2])values.add(E.make(kind,+i,j,level).expected);
+// The CAS adapter accepts one arithmetic expression. A solution set is checked
+// by the lesson's dedicated pair validator, not sent to the scalar CAS parser.
+let pairs=0;
+for(const [kind,mapping] of Object.entries(E.map))for(const i of Object.keys(mapping))for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const q=E.make(kind,+i,j,level);
+ if(q.pairAngles){
+  const parts=q.expected.split(';');
+  assert.equal(parts.length,2);
+  assert.equal(E.assess(q,parts.slice().reverse().join(';')).status,'correct');
+  assert.equal(E.assess(q,parts[0]).status,'wrong');
+  assert.equal(compare(q.expected,q.expected),'unsupported');
+  parts.forEach(x=>values.add(x.trim()));pairs++;
+ }else values.add(q.expected);
+}
 for(const a of values){
  assert.equal(compare(a,'('+a+')+0'),'equal','generator compatibility: '+a);
  assert.notEqual(compare(a,'('+a+')+1'),'equal','false equality: '+a);
 }
-console.log(JSON.stringify({status:'PASS',distinctExpectedValues:values.size,scope:'Compatibility of bounded arithmetic and exact equivalence; not independent verification of all pedagogical answers.'},null,2));
+console.log(JSON.stringify({status:'PASS',distinctExpectedValues:values.size,solutionPairsCheckedSeparately:pairs,scope:'Compatibility of bounded arithmetic and exact equivalence; not independent verification of all pedagogical answers.'},null,2));
