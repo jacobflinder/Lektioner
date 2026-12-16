@@ -1,8 +1,17 @@
-# Jafla – vecka 2, 11–15 januari 2027
+# Jafla 1.5 – vecka 2 och tredje piloten
 
-**UTKAST – STOPP för sammanslagning/publicering.** Gemensamt paket för alla sex lektioner. Fyra nya paneler är kodmässigt anslutna; de två befintliga piloterna ingår nu också. Jafla 1.5 har tillförts på valda bilder i samtliga sex paneler. Ingen ny elevpublicering. Källgranskning, metodtrohet, K01–K26, mobil- och webbläsarkontroll, och sampublicering återstår. FY2-003-001 är fortfarande öppen. Källkort/godkännanden har inte uppdaterats.
+**UTKAST – STOPP för sammanslagning/publicering.** Gemensamt paket för sju lektioner: vecka 2 (sex) och Newtons andra lag (tredje piloten). Fyra nya paneler är kodmässigt anslutna; de två befintliga piloterna ingår nu också. Jafla 1.5 har tillförts på valda bilder i samtliga sex paneler. Ingen ny elevpublicering. Källgranskning, metodtrohet, K01–K26, mobil- och webbläsarkontroll, och sampublicering återstår. FY2-003-001 är fortfarande öppen. Källkort/godkännanden har inte uppdaterats.
 
-## Jafla 1.5, första implementationen
+## Beslut 2026-12-16: lektionsspecifik handledning först
+
+Utveckla avgränsade, lektionsanknutna moduler med gemensam matematikmotor, inmatning, återkoppling och säkerhetsmodell. Utvärdera självständiga färdigheter inom varje område, inte förmågan att få rätt svar med stöd. Kunskapsbiblioteket och Jafla 2.0 behålls som separata framtida utvecklingsspår. Inga nya fria AI-frågor eller serverberoenden i 1.5. Ingen elevpublicering före gemensam granskning.
+
+### Newtons andra lag
+Webbkällan `fy1/kapitel-4/newtons-andra-lag/newtons-andra-lag.js` blob `ea5ee47871142cd74cf82bffdff52b95b1d4ed80`. Befintlig pilotpanel behålls; tillägg på bilder 1–8: vilofriktion, resultanten i demofallen, kraftlagen, tryck/friktion, krafter längs linje med gram→kg, vinkelräta olika/lika krafter, hela vagnsystemet och sedan vagnen ensam. Egna svar, matematikförhandsvisning, symbolknappar, ledtrådar, lokala uppgiftsvarianter och kumulativa lösningssteg med kraftfigurer. Lektionsmålens avstämning har inte öppnats för lösningshjälp. 288 generatorfall kontrollerade, samt nio fasta räknefall. Original-PDF/film kunde inte återfinnas i aktuell filåtkomst; befintlig webblektion och pilot utgör arbetsbaslinje, inte nytt källgodkännande. Fullständig ämnesgranskning och visuell kontroll kvarstår.
+
+Totalt 41 bildkopplingar med egna svar i sju moduler; 1476 generatorfall (inte unika uppgifter). CortexJS är fortfarande en kandidat för kontrollerad bygggranskning, inte inkopplad i elevpanelen.
+
+## Jafla 1.5, första implementationen (sex januarilektioner)
 
 | Lektion | Bilder med egna svar | Antal |
 |---|---|---:|
