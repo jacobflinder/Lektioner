@@ -1,0 +1,44 @@
+name: Jafla 1.5 vecka 2 – granskningspaket
+on:
+  pull_request:
+    paths:
+      - 'jafla/pedagogik/jafla15-runtime.js'
+      - '.github/qa/jafla15-week.cjs'
+      - '.github/workflows/jafla15-week.yml'
+      - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
+      - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
+      - 'mato1c/kapitel-4/enhetscirkeln/**'
+      - 'fy1/kapitel-9/karnreaktioner/**'
+      - 'fy1/kapitel-9/aktivitet-och-halveringstid/**'
+      - 'fy2/kapitel-3/induktion/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/qa/jafla15-week.cjs --static
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla15.log 2>&1 &
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
+      - run: node .github/qa/jafla15-week.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla15-${{ matrix.engine }}-${{ matrix.width }}
+          path: jafla15-qa/
