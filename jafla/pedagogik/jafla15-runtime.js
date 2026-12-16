@@ -350,3 +350,72 @@ function assess(q,answer){
 }
 return {parse,parseTree,mathJSON,preview,val,same,assess,make,map,diagnose,checkCheckpoint};
 }
+
+
+/* Shared UI for the bounded diagnostic dialogue. No learner data leaves the panel.
+ * A completed question is evidence only about that question, not inferred thinking.
+ */
+function mountJ15Diagnosis(engine,q,checks,host,onHelp){
+ const box=document.createElement('section');box.className='j15-diagnosis';box.hidden=true;
+ box.style.cssText='padding:12px;border:1px solid var(--line,#c8dce0);border-radius:10px;margin:10px 0;min-width:0;background:var(--panel,#fff);color:var(--ink,#18323c)';
+ box.setAttribute('aria-label','Undersök ditt mellanled');
+ host.append(box);
+ let pos=0,active=false,finished=false,hadSupport=false;
+ const title=document.createElement('h3');title.textContent='Vi undersöker ditt resonemang';
+ const intro=document.createElement('p');intro.textContent='Svara på en fråga i taget. Då kan vi se vilket mellanled som behöver mer träning.';
+ const area=document.createElement('div'),history=document.createElement('div');history.style.cssText='display:grid;gap:8px;min-width:0';
+ box.append(title,intro,history,area);
+ function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-height:44px;white-space:normal;overflow-wrap:anywhere';b.addEventListener('click',fn);return b}
+ function p(text){const e=document.createElement('p');e.textContent=text;return e}
+ function show(){
+  area.replaceChildren();
+  if(pos>=checks.length){finished=true;active=false;area.append(p(hadSupport?'Du har gått igenom mellanleden med stöd. Gå tillbaka till ursprungsuppgiften och räkna själv.':'Dina svar på kontrollfrågorna stämmer. Det visar att dessa mellanled fungerar. Kontrollera nu insättning, räknesätt och slutsvar.'),btn('Tillbaka till mitt svar',()=>{box.hidden=true;host.querySelector('input')?.focus()}));return;}
+  const cp=checks[pos],head=document.createElement('h4');head.textContent='Mellanled '+(pos+1)+' av '+checks.length;
+  const question=p(cp.prompt);area.append(head,question);
+  const choices=document.createElement('div');choices.style.cssText='display:grid;gap:7px;min-width:0';
+  const feedback=p('');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');feedback.hidden=true;
+  const explanation=document.createElement('div');explanation.hidden=true;
+  const controls=document.createElement('div');controls.style.cssText='display:flex;flex-wrap:wrap;gap:7px;margin-top:8px';
+  let done=false,assisted=false;
+  function help(){
+   if(done)return;
+   assisted=true;hadSupport=true;explanation.hidden=false;explanation.replaceChildren(p(cp.explain));
+   const fig=cp.stepIndex===null?null:q.steps[cp.stepIndex]?.figure;
+   // Only the figure attached to the checkpoint is shown; never the full final answer.
+   if(fig){const el=document.createElement('div');el.style.minWidth='0';el.innerHTML=fig;explanation.append(el);}
+  }
+  function record(label){
+   done=true;const item=document.createElement('div');item.style.cssText='border-top:1px solid var(--line,#c8dce0);padding-top:7px;overflow-wrap:anywhere';
+   const strong=document.createElement('strong');strong.textContent='Mellanled '+(pos+1)+' · '+label;item.append(strong,p(cp.prompt),p(cp.explain));history.append(item);pos++;show();
+  }
+  function attempt(value){
+   if(done)return;const state=engine.checkCheckpoint(cp,value);feedback.hidden=false;
+   if(state==='unsupported'){feedback.textContent='Jag kan inte tolka det skrivsättet. Prova ett tal, bråk eller rotuttryck utan enhet. Det bedöms inte som fel.';return;}
+   if(state==='wrong'){feedback.textContent='Det mellanledet behöver vi titta närmare på. Läs förklaringen och försök igen.';help();return;}
+   feedback.textContent=assisted?'Rätt med stöd.':'Rätt för detta mellanled.';done=true;
+   // Preserve the actual outcome before moving on.
+   for(const e of choices.querySelectorAll('button,input'))e.disabled=true;
+   explanation.hidden=false;explanation.replaceChildren(p(cp.explain));
+   controls.replaceChildren(btn('Nästa kontrollfråga',()=>{done=false;record(assisted?'Rätt med stöd':'Rätt vid eget försök')}));
+  }
+  if(cp.type==='choice'){
+   // Rotate options deterministically between checkpoints, without exposing correctness in markup.
+   const order=cp.choices.map((_,i)=>i),shift=pos%order.length;
+   for(const idx of order.slice(shift).concat(order.slice(0,shift)))choices.append(btn(cp.choices[idx],()=>attempt(idx)));
+  }else{
+   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;align-items:end;gap:8px';
+   const label=document.createElement('label');label.style.cssText='display:grid;gap:4px;flex:1 1 150px;min-width:0';label.append(document.createTextNode('Ditt mellanled'+(cp.unit?' ('+cp.unit+')':'')));
+   const input=document.createElement('input');input.type='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.style.cssText='width:100%;min-height:44px;padding:8px;font:inherit;border:1px solid var(--line,#aac3c9);border-radius:8px';label.append(input);
+   const submit=document.createElement('button');submit.type='submit';submit.textContent='Kontrollera mellanled';form.append(label,submit);
+   form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())attempt(input.value)});choices.append(form);
+   const fmt=p('Skriv till exempel 3/4 eller sqrt(2).');fmt.style.fontSize='14px';choices.append(fmt);
+  }
+  controls.append(btn('Ge mig hjälp med mellanledet',help),btn('Jag vet inte – gå vidare med stöd',()=>{hadSupport=true;assisted=true;record('Inte kontrollerat självständigt')}));
+  area.append(choices,feedback,explanation,controls);
+ }
+ return {
+  start(){onHelp();box.hidden=false;if(!active&&!finished){active=true;show()}},
+  hide(){box.hidden=true},
+  get active(){return active&&!box.hidden}
+ };
+}
