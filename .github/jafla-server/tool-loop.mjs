@@ -6,6 +6,7 @@ import {validFigureProposal} from "./structured-chat.mjs";
 import {verifyFigure} from "./figure-verifier.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
 import {isDeepStrictEqual} from "node:util";
+import {asksToDraw} from "./course-question.mjs";
 const shape=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")===k;
 const usage=v=>Number.isSafeInteger(v)&&v>=0;
 const figureRequest=q=>shape(q,"kind,spec")&&q.kind==="figure"&&validFigureProposal(q.spec);
@@ -16,7 +17,9 @@ export function createToolLoop(provider,{python="python3"}={}){
   if(input.outputContract!=="jafla-structured-chat-v4")return provider(input,meta);
   const {signal,reservationUnits}=meta;
   const started=performance.now();
-  const first=await provider({...input,outputContract:"jafla-tool-turn-v1",instructions:input.instructions+"\n"+instruction},meta);
+  const drawing=asksToDraw(input.data.question)&&!input.data.visibleFigure&&!input.data.visibleStep;
+  const firstInstructions=input.instructions+"\n"+instruction+(drawing?"\nFör en uttryckligen efterfrågad figur, använd först en ensam figure-begäran i requests om en stödd figurtyp passar och givna värden räcker. Returnera själva figurens datamodell, utan beräknade koordinatlistor.":"");
+  const first=await provider({...input,outputContract:"jafla-tool-turn-v1",instructions:firstInstructions},meta);
   if(!Object.hasOwn(first??{},"toolRequests"))return first;
   if(!usage(first.usageUnits)||first.usageUnits>reservationUnits)return {output:null,usageUnits:first.usageUnits,metrics:first.metrics};
   const failed=(reason,total=first.usageUnits)=>({output:null,usageUnits:total,toolFailure:reason,metrics:{...first.metrics,toolRound:{calls:1,requests:0}}});

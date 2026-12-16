@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {nextAssessment} from "../../jafla/kunskap/search.mjs";
+import {asksForNationalPractice} from "./course-question.mjs";
 
 const publicSite = "https://jacobflinder.github.io/Lektioner/";
 const dateFormatter = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Stockholm", year:"numeric", month:"2-digit", day:"2-digit"});
@@ -53,12 +54,13 @@ export function createPlanningAnswer({root, catalog, courseList, published, now 
   }]));
 
   return function answerPlanning(question, course) {
+    const nationalPractice = asksForNationalPractice(question);
     const [first = "", ...followups] = question.normalize("NFKC").split(/[?.!]+/u)
       .map(sentence => sentence.trim().replace(/\s+/gu, " ")).filter(Boolean);
     const request = first.replace(/^(?:nör|nar)(?= (?:är|har vi|skriver vi)\b)/iu, "när");
     const sinceLast = sinceLastExam.test(request);
-    if ((!asksForAssessment.test(request) && !asksForOverview.test(request) && !sinceLast) ||
-        followups.some(sentence => !summaryFollowup.test(sentence))) return null;
+    if (!nationalPractice && ((!asksForAssessment.test(request) && !asksForOverview.test(request) && !sinceLast) ||
+        followups.some(sentence => !summaryFollowup.test(sentence)))) return null;
     const plan = plans.get(course);
     if (!plan) return null;
     const planLink = {label:"Kursplaneringen", url:new URL(plan.url, publicSite).href};
@@ -69,6 +71,15 @@ export function createPlanningAnswer({root, catalog, courseList, published, now 
       ok:true, outcome:"planning", answer, planningLinks, citations:[],
       technical:{providerInvoked:false, sourceIds:[], metrics:null},
     });
+    if(nationalPractice){
+      const overview = plan.html?.split('id="np-overview"')[1]?.split('id="np-combined"')[0] ?? "";
+      const topics = [...overview.matchAll(/<details\b[^>]*\bdata-np-source="[^"]+"[^>]*>\s*<summary>\s*<span>\s*<strong>([^<>]{1,120})<\/strong>/giu)]
+        .map(([,title])=>title.trim()).slice(0,12);
+      if(!topics.length) return result("Vi kan ta en övningsuppgift i taget. Välj ett område i kursplaneringen så börjar vi där.", [planLink]);
+      return result("Vi kan ta en övningsuppgift i taget och gå igenom hur du tänker. Kursens NP-repetition tar upp:\n"+
+        topics.map(title=>"• "+title).join("\n")+"\n\nVilket område vill du börja med?",
+        [{label:"Öppna kursens NP-repetition",url:new URL(plan.url+"#np-repetition",publicSite).href}]);
+    }
     if (!plan.html) return result(`Öppna kursplaneringen för aktuella besked om nästa ${kind}.`, [planLink]);
 
     const date = dateFormatter.format(now());

@@ -11,6 +11,13 @@ const date = new Date("2026-12-15T12:00:00Z");
 const config = {root, catalog:read("catalog.json"), courseList:read("courses.json").courses,
   published:read("published-planning.json"), now:() => date};
 const answer = createPlanningAnswer(config);
+const np = answer("Kolla vad jag kan inför NP Ma4", "Ma4");
+assert.equal(np.outcome,"planning");
+assert.equal(np.technical.providerInvoked,false);
+assert.match(np.answer,/Trigonometriska ekvationer och formler/);
+assert.match(np.answer,/Komplexa tal/);
+assert.equal(new URL(np.planningLinks[0].url).hash,"#np-repetition");
+assert.equal(answer("Hjälp mig öva inför NP Ma4 och ge mig facit", "Ma4"),null);
 const r = answer("Vad kommer på nästa prov?", "Ma3c");
 assert.equal(r.outcome,"planning");
 assert.equal(r.technical.providerInvoked,false);

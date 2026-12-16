@@ -5,6 +5,7 @@ import {resolve,join,isAbsolute} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createVerifiedLocalPilot} from "./verified-library.mjs";
 import {createPlanningAnswer} from "./planning-answer.mjs";
+import {mentionedCourses} from "./course-question.mjs";
 import {createLocalProvider} from "./local-provider.mjs";
 import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
@@ -182,6 +183,13 @@ export function createTeacherService({library,local,store,password,allowSyntheti
     const legacyFields=!structuredChat&&(exact(b,"course,lesson,question")||exact(b,"course,lesson,question,slide")||exact(b,"course,dialogueToken,lesson,question,slide"))&&validContext(b);
     if(!structuredFields&&!legacyFields)return send(res,400,failure("invalid-request"));
     const {dialogueToken,stepIndex,resource,...body}=b;
+    if(structuredChat&&stepIndex===undefined&&resource===undefined&&!gradeRequest(body.question)){
+     const named=mentionedCourses(body.question);
+     if(named.length&&!named.includes(body.course)){
+      const answer=named.length===1?"Du frågar om "+named[0]+". Vill du byta till den kursen?":"Vilken av kurserna i frågan vill du utgå från?";
+      return send(res,200,{ok:true,outcome:"course-switch",answer,courseOptions:named,technical:{providerInvoked:false}});
+     }
+    }
     let history=null,visibleStep=null,stepSet=null,anchors=[],resourceContext=null;
     if(Object.hasOwn(b,"dialogueToken")){
      const previous=dialogue.take(dialogueToken,body,stepIndex??null,resource??null);

@@ -55,6 +55,21 @@ try{
  const planningLink=page.locator('.assistant-message a[href^="https://jacobflinder.github.io/Lektioner/mato1c/planering/"]');
  await planningLink.first().waitFor();
  check(modelCalls===0,"planning link visible without an inference");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ await page.locator("#course").selectOption("Fy1");
+ const practice="Kolla vad jag kan inför NP Ma4";
+ await page.locator("#question").fill(practice);
+ await page.locator("#ask").click();
+ const switchCourse=page.getByRole("button",{name:"Byt till Matematik 4",exact:true});
+ await switchCourse.waitFor();
+ check(await page.locator("#course").inputValue()==="Fy1"&&modelCalls===0,"different named course requires confirmation before model use");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
+ await switchCourse.click();
+ check(await page.locator("#course").inputValue()==="Ma4"&&await page.locator("#question").inputValue()===practice,"course switch retains the exact draft");
+ await page.locator("#ask").click();
+ await page.getByRole("link",{name:"Öppna kursens NP-repetition"}).waitFor();
+ check((await page.locator(".assistant-message p").textContent()).includes("Komplexa tal")&&modelCalls===0,"Ma4 practice uses its published NP overview");
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  // Only for the following presentation test, intercept a response at the browser
  // transport boundary. This fixture is never served by the runtime.
  await page.locator("#new-dialogue").click();
@@ -66,7 +81,7 @@ try{
  const sent=[];let calls=0;
  await page.route(origin+"/api/answer",async route=>{
   sent.push(route.request().postDataJSON());calls++;
-  const result=calls===1?{ok:true,outcome:"answer",answer:String.raw`Vi undersöker $x^2$. För $x=3$ får vi $\sqrt{9}=3$. Symbolen $\okänd{9}$ behålls som text. Integralsatsen är ∫_a^b f(x) dx = F(b) − F(a). $$\int^{1}_{0} f(x)\,\mathrm{d}x=\frac{1}{2}$$`,steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48),stepRefs:["1".repeat(32),"2".repeat(32)],figureRef:"3".repeat(32)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
+  const result=calls===1?{ok:true,outcome:"answer",answer:String.raw`Vi undersöker $x^2$. För $x=3$ får vi $\sqrt{9}=3$. Symbolen $\okänd{9}$ behålls som text. Integralsatsen är ∫_a^b f(x) dx = F(b) − F(a). $$\int^{1}_{0} f(x)\,\mathrm{d}x=\frac{1}{2}$$ Kraftens enhet visas i $12\text{ N}$.`,steps:[{title:"Sätt in värdet",text:"Kvadrera två.",equations:[{left:"2^2",right:"4"}]},{title:"Negativt x",text:"Kvadrera minus två.",equations:[{left:"(-2)^2",right:"4"}]}],suggestions:["Varför blir grafen symmetrisk?"],visualization:{kind:f.kind,interpretation:spec,states:[{kind:f.kind,step:f.step,title:f.title,summary:f.summary,svg:f.svg,math:f.math}],scope:"Motorberäknad figur, inte oberoende verifierad."},equationChecks:{status:"match",scope:"SymPy kontrollerade just dessa likheter.",steps:[[checked.rows[0]],[checked.rows[1]]]},dialogueToken:"a".repeat(48),stepRefs:["1".repeat(32),"2".repeat(32)],figureRef:"3".repeat(32)}:calls===2?{ok:true,outcome:"answer",answer:"En kvadrat är produkten av två lika faktorer.",steps:[],suggestions:[],visualization:null,dialogueToken:"b".repeat(48)}:{ok:true,outcome:"answer",answer:"Det är därför grafen är symmetrisk.",steps:[],suggestions:[],visualization:null,dialogueToken:"c".repeat(48)};
   await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(result)});
  });
  await page.route(origin+"/api/dialogue/reset",r=>r.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'}));
@@ -77,6 +92,7 @@ try{
  const integrals=await page.locator(".assistant-message math msubsup").evaluateAll(nodes=>nodes.map(node=>Array.from(node.children,child=>child.textContent)));
  check(JSON.stringify(integrals)===JSON.stringify([["∫","a","b"],["∫","0","1"]]),"legacy and delimited integrals put lower and upper bounds on the same integral");
  check(await page.locator(".assistant-message .tutor-display-math math[display=block] mfrac").count()===1,"display equation and stacked fraction");
+ check((await page.locator(".assistant-message math mtext").textContent()).trim()==="N","unit text inside displayed MathML");
  check(!(await page.locator(".assistant-message p").textContent()).includes("∫_a^b"),"legacy integral code is replaced by visible math");
  check(await page.locator("#chat-tools .solution-panel math").count()===1&&await page.locator("#chat-tools svg").count()===1,"real MathML and SVG");
  await page.waitForFunction(()=>!document.querySelector("#ask").disabled);

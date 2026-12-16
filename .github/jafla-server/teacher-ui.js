@@ -45,6 +45,7 @@ const reasons={
  "dialogue-context-unavailable":"Den tidigare dialogen har avslutats eller gäller en annan bild. Börja en ny dialog; ingen fråga skickades till modellen.",
  "no-approved-sources":"Det finns ännu inga lärargodkända källkort i denna revision. Ingen ämnesfråga skickades till modellen.",
  "no-approved-matching-source":"Inget godkänt kort för denna fråga i vald kurs eller lektion. Jafla avstår.",
+ "missing-comparison-source":"Jag hittar inte tillräckligt underlag för båda kurserna i den här jämförelsen. Ange gärna vilket moment du vill jämföra.",
  "invalid-visible-resource":"Det tidigare steget eller figurläget är inte längre tillgängligt.",
  "invalid-visible-resource-answer":"Förklaringen höll sig inte till det valda steget. Den visades inte.",
  "no-approved-slide-context":"Inget godkänt kort vid den angivna lektionsbilden.",
@@ -90,7 +91,7 @@ function renderTutorFormula(expression){
  const source=expression.replace(/\\(?:left|right)(?=[()[\]|])/g,"")
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g,text=>"^{"+scriptValue(text,superscript)+"}")
   .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋]+/g,text=>"_{"+scriptValue(text,subscript)+"}");
- const tokens=source.match(/\\[A-Za-z]+|\\[,;! ]|\d+(?:[.,]\d+)?|\s+|./gs)??[];
+ const tokens=source.match(/\\text\{[\p{L}\d +−°.,-]{1,48}\}|\\[A-Za-z]+|\\[,;! ]|\d+(?:[.,]\d+)?|\s+|./gsu)??[];
  const parts=tokens.filter(token=>!/^\s+$/.test(token)&&token!=="\\!");
  const signs={cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′",int:"∫",sum:"∑",prod:"∏",to:"→"};
  const letters={pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω",infty:"∞"};
@@ -145,6 +146,7 @@ function renderTutorFormula(expression){
    if(!name||parts[position++]!=="}")throw new SyntaxError();
    const identifier=node("mi",name);identifier.setAttribute("mathvariant","normal");return identifier;
   }
+  if(token.startsWith("\\text{"))return node("mtext",token.slice(6,-1));
   if(/^\\[,; ]$/.test(token)){
    const space=node("mspace");space.setAttribute("width",token==="\\,"?"thinmathspace":"mediummathspace");return space;
   }
@@ -280,6 +282,7 @@ $("ask").onclick=task(async()=>{
  if(sessionView&&(!sessionReady||!body.course)){$("result").textContent="Välj kurs först.";return;}
  const {course,...questionBody}=body;
  const r=sessionView?await sessionApi("ask",{...questionBody,...(resource?{resource}:{})}):await api("/api/answer",{...body,...(old?{dialogueToken:old,...(resource?{resource}:stepIndex===null?{}:{stepIndex})}:{})});
+ if(r.outcome==="course-switch")dialogueToken=old;
  if(sessionView){sessionContinuation=r.continuation===true;if(!r.ok&&r.reason==="access-denied"){const status=await sessionApi("status");if(!status.ok){sessionVisibility(false,reasons[r.reason]);return;}}if(sessionContinuation)$("dialogue-status").textContent="Ställ en följdfråga eller klicka på ett lösningssteg.";}
  if(typeof r.dialogueToken==="string"&&/^[a-f0-9]{48}$/.test(r.dialogueToken)){
   dialogueToken=r.dialogueToken;$("dialogue-status").textContent=tutorView?"Ställ en följdfråga eller klicka på ett lösningssteg. Tidigare dialog är inte en godkänd källa.":"Du kan ställa en följdfråga inom samma bild. Tidigare dialog är inte en godkänd källa.";
@@ -331,6 +334,23 @@ function appendChat(question,r,stepIndex=null,resource=null){
  const ah=document.createElement("h3"),ap=document.createElement("p");ah.textContent="Jafla";showTutorText(ap,r.ok&&typeof r.answer==="string"?r.answer:reasons[r.reason]??"Jafla avstod från att svara.");assistant.append(ah,ap);turn.append(user,assistant);history.append(turn);
  // Same short, RAM-only display limit as the existing synthetic dialogue.
  while(history.children.length>8)history.firstElementChild.remove();
+ if(r.ok&&r.outcome==="course-switch"&&!sessionView){
+  const actions=document.createElement("div");actions.className="suggestions";
+  for(const candidate of r.courseOptions??[]){
+   const option=[...$("course").options].find(o=>o.value===candidate&&candidate!==$("course").value);
+   if(!option)continue;
+   const change=document.createElement("button");change.type="button";change.textContent="Byt till "+option.textContent;
+   change.onclick=()=>{
+    if(busy||generation!==chatGeneration)return;
+    $("course").value=option.value;$("course").dispatchEvent(new Event("change"));
+    $("question").value=question;$("question").focus();
+    $("dialogue-status").textContent="Kursen är bytt. Frågan ligger kvar och kan skickas.";
+   };
+   actions.append(change);
+  }
+  if(actions.childNodes.length)assistant.append(actions);
+  return;
+ }
  if(r.ok&&r.outcome==="planning"){
   const references=document.createElement("ul");
   for(const entry of r.planningLinks??[]){

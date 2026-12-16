@@ -7,14 +7,21 @@ const tokens=s=>fold(s).split(" ").filter(t=>t.length>=2&&!/^\d+$/.test(t)&&!sto
 // Small, transparent vocabulary bridges. They add search terms, never new mathematical facts or permissions.
 const aliases=[
  [/\bkraft\b.*\b(hoger|vanster|massa)\b|\b(massan|massa)\b.*\bkraft\b/,"kraftresultant newtons andra lag"],
+ [/\b(?:kraftdiagram\w*|resultantkraft\w*)\b/,"kraftfigur kraftresultant kraftsumma kraftlagen newtons andra lag"],
  [/\b(intensiv\w*|intensitet\w*)\b.*\b(elektron\w*|fotoelektrisk)\b/,"troskelfrekvens uttradesarbete"],
  [/\bdivider\w*\b.*\b(trigonometrisk\w*|sin|cos|tan)\b/,"division nollfall nollprodukt"],
  [/\bintegral\w*\b.*\b(hastighet|strack\w*)\b/,"forflyttning riktning vag stracka"],
  [/\bannuitet\w*\b/,"annuitetslan betalning slutvarde ranteperiod"]
 ];
+const functionNames={sin:"sinus",cos:"cosinus",tan:"tangens"};
 const matches=(q,a,ra)=>a.includes(q)||ra.includes(root(q))||(q.length>=5&&a.some(t=>t.length>=5&&(t.startsWith(root(q))||root(q).startsWith(root(t)))&&Math.min(root(q).length,root(t).length)>=5));
 export function searchLibrary(catalog,knowledge,query,course="alla",limit=12){
- const phrase=fold(query),q=[...new Set(tokens(query+" "+aliases.filter(([re])=>re.test(phrase)).map(([,s])=>s).join(" ")))];
+ const phrase=fold(query);
+ const notation=[...String(query).matchAll(/(?<![\p{L}\d_])(sin|cos|tan)\s*\(/giu)]
+  .map(([,name])=>functionNames[name.toLowerCase()]);
+ const graph=notation.length>0&&/\b(?:graf\w*|kurv\w*)\b/.test(phrase);
+ const forces=/\b(?:kraftdiagram\w*|resultantkraft\w*)\b/.test(phrase);
+ const q=[...new Set(tokens([query,...notation,...(notation.length?["trigonometriska funktioner"]:[]),...aliases.filter(([re])=>re.test(phrase)).map(([,s])=>s)].join(" ")))];
  if(!q.length)return [];
  const pool=[...knowledge.cards,...catalog.lessons,...catalog.planning].filter(r=>course==="alla"||r.course===course).map(r=>{
   const ts=tokens(r.title),ks=tokens((r.keywords||[]).join(" ")),bs=tokens(r.kind==="knowledge"?r.body:"");
@@ -25,6 +32,8 @@ export function searchLibrary(catalog,knowledge,query,course="alla",limit=12){
   const title=fold(a.r.title);
   let score=q.reduce((n,t)=>n+(matches(t,a.ts,a.rt)?5:0)*weights.get(t)+(matches(t,a.ks,a.rk)?4:0)*weights.get(t)+(matches(t,a.bs,a.rb)?1:0)*weights.get(t),0);
   if(score&&a.r.kind==="knowledge")score+=2;
+  if(graph&&score&&notation.some(name=>fold(a.r.url).includes(name))&&/\b(?:graf\w*|kurv\w*)\b/.test(title))score+=12;
+  if(forces&&score&&/\b(?:kraftresultant|kraftlagen|rita krafter|newtons andra lag)\b/.test(title))score+=12;
   if(score&&phrase&&title===phrase)score+=30;
   else if(score&&q.length>1&&title.includes(q.join(" ")))score+=10;
   return {...a.r,score};

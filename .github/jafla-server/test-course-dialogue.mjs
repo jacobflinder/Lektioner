@@ -3,6 +3,7 @@ import {createPilotGate} from "./pilot-gate.mjs";
 import {createSimulatedPipeline} from "./simulated-pipeline.mjs";
 import {selectApprovedCourseIds} from "./verified-library.mjs";
 import {createDialogueContext} from "./dialogue-context.mjs";
+import {mentionedCourses} from "./course-question.mjs";
 const makeCard=(id,course,url,title,body)=>({id,course,url,title,body,kind:"knowledge",blob:"a".repeat(40)});
 const lesson="fy1/kapitel-4/force/";
 const a=makeCard("a","Fy1",lesson,"Kraftresultant","Kraftresultant: välj positiv riktning och summera krafter med tecken.");
@@ -20,6 +21,15 @@ const run=createSimulatedPipeline({gate:createPilotGate(base),pedagogy:"Syntetis
 const memory=createDialogueContext({extended:true});
 try{
  let r=await run(body,auth);check(r.ok&&calls[0].data.evidence[0].course==="Fy1"&&calls[0].data.evidence.some(x=>x.id==="b")&&!JSON.stringify(calls[0]).includes("UNAPPROVED"),"active course primary, cross course complement, only approved");
+ check(mentionedCourses("Jämför Matematik – fortsättning nivå 2 med Ma3c").join()==="Ma3c,Ma4"&&mentionedCourses("Om ma45 och fy12").length===0,"course aliases require whole names");
+ const compare={...body,question:"Jämför kraftresultant i Fy1 och Ma3c"};
+ output={outcome:"answer",answer:"Jämförelse med godkänt underlag i båda kurserna.",citations:["a","b"],steps:[],suggestions:[],figure:null};
+ const comparison=await run(compare,auth);
+ check(comparison.ok&&calls.at(-1).data.evidence.slice(0,2).map(card=>card.id).join()==="a,b","explicit comparison prioritizes both requested courses");
+ output={...output,citations:["a"]};
+ check((await run(compare,auth)).reason==="missing-comparison-source","claims for both courses require citations from both");
+ check((await run({...body,question:"Jämför kraftresultant i Fy1 och Ma5"},auth)).reason==="missing-comparison-source","an unrelated course cannot supply the comparison");
+ output=undefined;
  let token=memory.issue(body,null,r);check(!!token,"course-only token");
  check(!memory.take(token,{...body,course:"Ma3c"}).ok&&!memory.take(token,{...body,lesson}).ok,"scope course and lesson");
  const prior=memory.take(token,body,0);check(prior.ok&&prior.visibleStep.title==="Steg","server selected step without slide");

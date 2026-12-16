@@ -12,6 +12,7 @@ import { createLocalQueue } from "./local-queue.mjs";
 import { createSyntheticImagePilot } from "./image-pilot.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
 import { baselineApprovedIds } from "./private-teacher-baseline.mjs";
+import { comparisonCourse } from "./course-question.mjs";
 
 // Receives ONLY the server-filtered approval set, never raw request data.
 export function selectApprovedLessonIds(approvedKnowledge,question,course,lesson) {
@@ -26,7 +27,8 @@ export function selectApprovedCourseIds(approvedKnowledge,question,course,lesson
  const primary=approvedKnowledge.cards.filter(c=>c.course===course&&(!lesson||c.url.split("#",1)[0]===lesson));
  const a=searchLibrary(empty,{cards:primary},question,course,20);
  if(!a.length)return [];
- const b=searchLibrary(empty,{cards:approvedKnowledge.cards.filter(c=>c.course!==course)},question,"alla",3);
+ const compared=comparisonCourse(question,course);
+ const b=searchLibrary(empty,{cards:approvedKnowledge.cards.filter(c=>compared?c.course===compared:c.course!==course)},question,compared??"alla",3);
  return [...a.map(c=>c.id),...b.map(c=>c.id)];
 }
 function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null,courseWide=false,privateTeacherBaseline=null}) {
