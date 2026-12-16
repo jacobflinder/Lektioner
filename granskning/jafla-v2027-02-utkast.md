@@ -1,6 +1,23 @@
-# Jafla 1.0 – vecka 2, 11–15 januari 2027
+# Jafla – vecka 2, 11–15 januari 2027
 
-**UTKAST – STOPP för sammanslagning/publicering.** Fyra separata, ej integrerade förhandsutkast. De två befintliga piloterna ingår inte i ändringarna. Inga elevlektioner, planeringsfiler, källkort eller godkännanden har ändrats. Bildinventeringen nedan är inte en fullständig original-till-webb-karta. Aktuell webbversion är baslinje, inte ersättning för original eller bok. En uppgiftsvariant per bild; fler varianter, progression och full pedagogisk kontroll återstår. Ingen fullständig webbläsarkontroll, mobilkontroll, regression, visuell kontroll eller sampubliceringskontroll genomförd. K01–K26 måste granskas individuellt i varje lektion innan publicering; ingen punkt markeras PASS i detta utkast. Fy2 har dessutom den öppna metodkonflikten FY2-003-001 (handregeln för elektroner); utkastet följer tills vidare befintlig induktionslektion, utan beslut om norm. Originalkällor och aktuell bok måste verifieras före slutgodkännande.
+**UTKAST – STOPP för sammanslagning/publicering.** Gemensamt paket för alla sex lektioner. Fyra nya paneler är kodmässigt anslutna; de två befintliga piloterna ingår nu också. Jafla 1.5 har tillförts på valda bilder i samtliga sex paneler. Ingen ny elevpublicering. Källgranskning, metodtrohet, K01–K26, mobil- och webbläsarkontroll, och sampublicering återstår. FY2-003-001 är fortfarande öppen. Källkort/godkännanden har inte uppdaterats.
+
+## Jafla 1.5, första implementationen
+
+| Lektion | Bilder med egna svar | Antal |
+|---|---|---:|
+| nuclear | 1, 3, 8, 11, 12 | 5 |
+| triangle | 4, 5, 6, 8 | 4 |
+| exact | 2, 3, 5, 6, 7, 8, 9 | 7 |
+| circle | 3, 4, 6, 7, 8, 9, 13 | 7 |
+| decay | 4, 6, 7, 8, 10 | 5 |
+| flux | 8, 19, 20, 21, 22 | 5 |
+
+Totalt 33 bildkopplingar. Motorn hanterar rationella tal och enskilda rationella rotuttryck med begränsad grammatik; inte ett allmänt CAS eller fri texttolkning. Svenska decimaltecken, exakta värden, rationalisering, avgränsade numeriska svar och kända felsvar stöds. Inga elevsvar skickas eller lagras. Svårighetsgrad justeras i vissa generatorer; andra varierar främst uppgifternas parametrar. Hjälp, omtag och stegvis lösning finns, men detta är inte en fullständig kartläggning av elevens kunskap. Källa: `jafla/pedagogik/jafla15-runtime.js`; originalimplementation, inte kopierad från Gash. Inline-kopior i sandboxade paneler. Ingen generell algebraisk ekvivalenskontroll eller bildtolkning.
+
+Maskinell kontroll i utvecklingsmiljön: 1188 genererade fall (12 index × 3 nivåer × 33 bildkopplingar, inte lika många unika uppgifter) med svarstest; parser- och aritmetikstickprov; alla sex panelskript syntaxkontrollerade. Samma runtime-källa verifierad i alla sex. Oberoende fullständig ämnesgranskning återstår. GitHub-workflow `jafla15-week.yml` är skapad men inget godkänt browserresultat hävdas. Äldre övningsbanker och modeller behöver fortfarande granskas, inklusive fler varianter på de fyra nya lektionernas övriga bilder.
+
+## Tidigare bildinventering – historiskt underlag, ej slutgodkännande
 
 ## Ma3c – Exakta trigonometriska värden
 
