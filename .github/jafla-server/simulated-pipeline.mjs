@@ -171,7 +171,7 @@ export function createSimulatedPipeline({gate,pedagogy,provider,timeoutMs=1000,v
     catch(error){
      // Keep a valid tutoring answer when the model adds an unsolicited
      // figure that the renderer rejects. Requested figures remain required.
-     if(drawing||visibleStep||resourceContext?.visibleFigure||out.figure===null||out.outcome!=="answer")throw error;
+     if(!r.courseWide||r.slide||drawing||visibleStep||resourceContext?.visibleFigure||out.figure===null||out.outcome!=="answer")throw error;
      extras=validateChatExtras({...out,figure:null});
     }
    }
