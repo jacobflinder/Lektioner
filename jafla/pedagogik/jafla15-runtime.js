@@ -1,0 +1,164 @@
+/* Jafla 1.5: bounded, local mathematics practice. No eval, network, storage or learner records.
+ * Original implementation; no third-party parser code incorporated.
+ * Supports a single rational radical, not a general CAS. Unsupported forms are not marked wrong.
+ */
+function createJafla15(){
+'use strict';
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a||1n};
+function norm(n,d=1n,r=1,denRoot=false){
+ if(!d||!Number.isInteger(r)||r<1||r>1000000)throw Error('range');
+ if(d<0n){n=-n;d=-d}if(!n)return {n:0n,d:1n,r:1,denRoot};
+ for(let k=2;k*k<=r;k++)while(r%(k*k)===0){r/=k*k;n*=BigInt(k)}
+ const g=gcd(n,d);n/=g;d/=g;if(n.toString().length>40||d.toString().length>40)throw Error('range');
+ return {n,d,r,denRoot};
+}
+function parse(raw){
+ let s=String(raw).trim().replace(/[−–]/g,'-').replace(/[,]/g,'.').replace(/[·×]/g,'*').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/\s+/g,'');
+ if(!s||s.length>100)throw Error('syntax');
+ const ts=s.match(/sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^-]/g)||[];
+ if(ts.join('')!==s||ts.length>65)throw Error('syntax');
+ let i=0,depth=0;
+ const num=t=>{let [m,e='0']=t.toLowerCase().split('e'),k=Number(e);if(!Number.isInteger(k)||Math.abs(k)>20)throw Error('range');let [w,f='']=m.split('.');let n=BigInt((w||'0')+f),d=10n**BigInt(f.length);if(k>=0)n*=10n**BigInt(k);else d*=10n**BigInt(-k);return norm(n,d)};
+ const times=(a,b)=>norm(a.n*b.n,a.d*b.d,a.r*b.r,a.denRoot||b.denRoot);
+ const div=(a,b)=>{if(!b.n)throw Error('zero');return norm(a.n*b.d,a.d*b.n*BigInt(b.r),a.r*b.r,a.denRoot||b.denRoot||b.r!==1)};
+ function atom(){if(++depth>16)throw Error('depth');let t=ts[i++],a;
+ if(t==='('){a=expr();if(ts[i++]!==')')throw Error('syntax')}
+ else if(t==='sqrt'){if(ts[i++]!=='(')throw Error('syntax');const v=expr();if(ts[i++]!==')'||v.r!==1||v.d!==1n||v.n<0n||v.n>1000000n)throw Error('range');a=v.n===0n?norm(0n):norm(1n,1n,Number(v.n),v.denRoot)}
+ else if(t&&/^(?:\d|\.)/.test(t))a=num(t);else throw Error('syntax');
+ depth--;return a}
+ function power(){let a=atom();if(ts[i]==='^'){i++;let t=ts[i++];if(!/^[0-6]$/.test(t||''))throw Error('range');let b=norm(1n);if(t==='0'&&!a.n)throw Error('zero');for(let j=0;j<Number(t);j++)b=times(b,a);a=b}return a}
+ function unary(){let sign=1n;while(ts[i]==='+'||ts[i]==='-'){if(ts[i++]==='-')sign=-sign}let a=power();return norm(a.n*sign,a.d,a.r,a.denRoot)}
+ function term(){let a=unary();while(i<ts.length){let t=ts[i];if(t==='*'||t==='/'){i++;let b=unary();a=t==='*'?times(a,b):div(a,b)}
+ else if(t==='sqrt'||t==='('){a=times(a,power())}else break}return a}
+ function expr(){let a=term();while(ts[i]==='+'||ts[i]==='-'){let sign=ts[i++]==='+'?1n:-1n,b=term();if(a.r!==b.r&&a.n&&b.n)throw Error('mixed roots');a=norm(a.n*b.d+sign*b.n*a.d,a.d*b.d,a.n?a.r:b.r,a.denRoot||b.denRoot)}return a}
+ const a=expr();if(i!==ts.length)throw Error('syntax');return a;
+}
+const val=a=>Number(a.n)/Number(a.d)*Math.sqrt(a.r);
+const same=(a,b)=>a.n===b.n&&a.d===b.d&&a.r===b.r;
+const fmt=n=>String(Number(n.toFixed(8))).replace('.',',').replace('-','−');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mn=x=>'<mn>'+esc(x)+'</mn>',mi=x=>'<mi>'+esc(x)+'</mi>',mo=x=>'<mo>'+esc(x)+'</mo>',row=(...x)=>'<mrow>'+x.join('')+'</mrow>',fr=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',root=x=>'<msqrt>'+mn(x)+'</msqrt>',sup=(a,b)=>'<msup>'+row(a)+row(b)+'</msup>',sub=(a,b)=>'<msub>'+mi(a)+mn(b)+'</msub>',m=(...x)=>'<math display="block">'+row(...x)+'</math>',eq=mo('='),mul=mo('·'),minus=mo('−'),unit=x=>'<mspace width=".2em"/><mi mathvariant="normal">'+esc(x)+'</mi>',fn=(f,v)=>mi(f)+mo('⁡')+mn(v)+mo('°');
+const p=x=>'<p>'+esc(x)+'</p>';
+const step=(title,body,figure)=>({title,body:body.startsWith('<')?body:p(body),figure});
+const figure=(svg,label)=>'<figure class="scheme"><svg viewBox="0 0 360 245" role="img" aria-label="'+esc(label)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto"><g font-family="system-ui,sans-serif" font-size="15" fill="#18323c">'+svg+'</g></svg><figcaption>'+esc(label)+'</figcaption></figure>';
+function triangle(v,hyp,op,adj,mark=''){
+ const a=v*Math.PI/180,scale=Math.min(242/Math.cos(a),154/Math.sin(a)),x=44+scale*Math.cos(a),y=202-scale*Math.sin(a);
+ return figure('<path d="M44 202H'+x+'V'+y+'Z" fill="#e1f3f0" stroke="#176778" stroke-width="2"/><path d="M'+(x-12)+' 202v-12h12" fill="none" stroke="#176778"/><path d="M64 202 A20 20 0 0 0 '+(44+20*Math.cos(a))+' '+(202-20*Math.sin(a))+'" fill="none" stroke="#ae591b" stroke-width="2"/><text x="70" y="194">'+v+'°</text><text x="'+((44+x)/2-18)+'" y="225">'+esc(adj)+'</text><text x="'+(x+6)+'" y="'+((y+202)/2)+'">'+esc(op)+'</text><text x="'+((44+x)/2-22)+'" y="'+((y+202)/2-13)+'">'+esc(hyp)+'</text>',mark||'Utgå från den markerade vinkeln.');
+}
+function circle(v,proj=true){
+ const a=v*Math.PI/180,x=180+80*Math.cos(a),y=120-80*Math.sin(a);
+ return figure('<path d="M64 120H302 M180 15V230" fill="none" stroke="#8098a1"/><circle cx="180" cy="120" r="80" fill="none" stroke="#176778" stroke-width="2"/>'+(proj?'<path d="M'+x+' '+y+'V120" stroke="#137c96" stroke-dasharray="4 4"/><path d="M'+x+' '+y+'H180" stroke="#b65d18" stroke-dasharray="4 4"/><path d="M180 120H'+x+'" stroke="#137c96" stroke-width="3"/><path d="M180 120V'+y+'" stroke="#b65d18" stroke-width="3"/>':'')+'<path d="M180 120L'+x+' '+y+'" stroke="#18323c" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#18323c"/><text x="'+(x+(x<180?-20:8))+'" y="'+(y-8)+'">P</text><text x="306" y="116">x</text><text x="186" y="20">y</text><text x="266" y="137">1</text><text x="88" y="137">−1</text><text x="185" y="42">1</text><text x="185" y="203">−1</text>', 'Punkt P på enhetscirkeln.');
+}
+function graphDecay(N,k,show){
+ const x=t=>48+68*t,y=n=>199-166*n/N,rem=N/2**k;
+ let body='<path d="M48 22V199H330" stroke="#8098a1" fill="none"/><text x="12" y="18">N</text><text x="295" y="239">t / T½</text>';
+ for(let i=0;i<=4;i++)body+='<text x="'+(x(i)-4)+'" y="218">'+i+'</text>';
+ body+='<text x="8" y="37">'+N+'</text><path d="'+Array.from({length:81},(_,i)=>(i?'L':'M')+x(i/20)+' '+y(N*2**(-i/20))).join(' ')+'" stroke="#176778" stroke-width="2.5" fill="none"/><path d="M'+x(k)+' 199V'+y(rem)+'" stroke="#b65d18" stroke-dasharray="4 4"/>';
+ if(show)body+='<path d="M48 '+y(rem)+'H'+x(k)+'" stroke="#b65d18" stroke-dasharray="4 4"/><circle cx="'+x(k)+'" cy="'+y(rem)+'" r="4" fill="#b65d18"/><text x="8" y="'+(y(rem)-4)+'">'+rem+'</text>';
+ return figure(body,'Förväntad sönderfallskurva, vald tid '+k+' halveringstider.');
+}
+function graphFlux(d,dt,show,N){
+ const x=48+270*dt/.8,y=v=>199-165*v/16,start=8,end=start+d;
+ let body='<path d="M48 23V199H333" fill="none" stroke="#8098a1"/><text x="6" y="17">Φ / mWb</text><text x="302" y="238">t / s</text>';
+ for(let i=0;i<=4;i++){let t=i*.2;body+='<text x="'+(48+270*t/.8-7)+'" y="218">'+fmt(t)+'</text>'}
+ for(let i=0;i<=16;i+=4)body+='<text x="22" y="'+(y(i)+4)+'">'+i+'</text><path d="M43 '+y(i)+'H48" stroke="#8098a1"/>';
+ body+='<path d="M48 '+y(start)+'L'+x+' '+y(end)+'" fill="none" stroke="#176778" stroke-width="3"/>';
+ if(show)body+='<path d="M48 '+y(start)+'H'+x+'V'+y(end)+'" stroke="#b65d18" fill="none" stroke-dasharray="4 4"/>';
+ return figure(body,'Flödet ändras från '+start+' till '+end+' mWb på '+fmt(dt)+' s. Spolen har '+N+' varv.');
+}
+const map={nuclear:{0:'neutron',2:'alpha',7:'mass',10:'binding',11:'chain'},triangle:{3:'op',4:'adj',5:'hyp',7:'angle'},exact:{1:'diag',2:'exact45',4:'exact3060',5:'tan30',6:'end',7:'rational',8:'exactside'},circle:{2:'circlecheck',3:'coordinate',5:'tantwo',6:'symy',7:'symx',8:'turn',12:'turn'},decay:{3:'half',5:'half',6:'lambda',7:'activity',9:'carbon'},flux:{7:'rod',18:'flux',19:'flux',20:'flux',21:'flux'}};
+function make(kind,i,serial=0,level=1){
+ const id=map[kind]?.[i];if(!id)return null;
+ const j=serial%12,k=2+j%5,l=1+j%4,hard=level>=2;
+ let q={id,figure:'',steps:[],errors:[],unit:'',exact:true,rational:false,tolerance:0,expected:'',prompt:'',hint:'',follow:''};
+ const set=(prompt,expected,unit,hint,steps,errors=[],extra={})=>Object.assign(q,{prompt,expected:String(expected),unit,hint,steps,errors,...extra});
+ const X=mi('x'),A=mi('A'),Z=mi('Z'),N=mi('N'),U=mi('U'),c=mi('c'),a=mi('a'),b=mi('b'),v=mi('v');
+ const er=(value,feedback)=>({value:String(value),feedback});
+ if(id==='neutron'){
+ const pair=[[12,6],[23,11],[27,13],[35,17],[56,26],[63,29],[90,38],[127,53],[197,79],[208,82],[235,92],[238,92]][j];let [a0,z]=pair;
+ set('En atomkärna har masstalet '+a0+' och atomnumret '+z+'. Hur många neutroner har kärnan?',a0-z,'','Masstalet är summan av protoner och neutroner.',[step('Samband',m(A,eq,Z,mo('+'),N)),step('Lös ut N',m(N,eq,A,minus,Z,eq,mn(a0),minus,mn(z),eq,mn(a0-z)))],[er(a0,'Det är masstalet. Dra bort antalet protoner.'),er(z,'Det är protonantalet, inte neutronantalet.')]);
+ }else if(id==='alpha'){
+ const [a0,z]=[[238,92],[226,88],[222,86],[210,84],[212,84],[232,90]][j%6],askZ=hard||j%2===1;
+ set('En kärna med A = '+a0+' och Z = '+z+' avger en alfapartikel. Bestäm dotterkärnans '+(askZ?'atomnummer.':'masstal.'),askZ?z-2:a0-4,'','Alfapartikeln innehåller två protoner och två neutroner.',[step('Bevara masstalet',m(sub('A',1),eq,mn(a0),minus,mn(4),eq,mn(a0-4))),step('Bevara laddningen',m(sub('Z',1),eq,mn(z),minus,mn(2),eq,mn(z-2)))],[er(askZ?z-4:a0-2,'Skilj mellan de två protonerna och alla fyra nukleonerna.')]);
+ }else if(id==='mass'){
+ const free=(200+j*20)/100,delta=(2+j%7)/1000,bound=Number((free-delta).toFixed(3));
+ set('Konstruerade övningsvärden: fria nukleoner har tillsammans massan '+fmt(free)+' u. Den bundna kärnan har massan '+fmt(bound)+' u. Bestäm massdefekten.',fmt(delta),'u','Massdefekten är fri massa minus bunden massa.',[step('Samband',m(mi('Δm'),eq,mi('m')+'<mtext> fria</mtext>',minus,mi('m')+'<mtext> kärna</mtext>')),step('Beräkna',m(mi('Δm'),eq,mn(fmt(free)),minus,mn(fmt(bound)),eq,mn(fmt(delta)),unit('u')))],[er(-delta,'Massdefekten i denna bindningsberäkning är positiv. Byt ordning på massorna.')]);
+ }else if(id==='binding'){
+ const count=4*(k+1),total=count*(hard?8.5:7+j%3);
+ set('Konstruerad kärna: A = '+count+' och total bindningsenergi '+fmt(total)+' MeV. Bestäm bindningsenergin per nukleon.',fmt(total/count),'MeV/nukleon','Dividera total bindningsenergi med antalet nukleoner.',[step('Samband',m(fr(mi('E'),A),eq,fr(mn(fmt(total)),mn(count)))),step('Svar',m(fr(mi('E'),A),eq,mn(fmt(total/count)),unit('MeV/nukleon')))],[er(total,'Det är den totala energin. Vi söker energi per nukleon.')]);
+ }else if(id==='chain'){
+ const a0=238,count=l+2,a1=a0-4*count;
+ set('Masstalet minskar från '+a0+' till '+a1+' i en tänkt kedja med alfa- och beta-minus-sönderfall. Hur många alfasteg krävs?',count,'','Beta-minus ändrar inte masstalet. Varje alfa minskar A med fyra.',[step('Förändringen',m(mi('ΔA'),eq,mn(a0),minus,mn(a1),eq,mn(4*count))),step('Antal alfasteg',m(N,eq,fr(mn(4*count),mn(4)),eq,mn(count)))],[er(4*count,'Du har hittat minskningen av masstalet. Varje alfasteg minskar det med fyra.')]);
+ }else if(['op','adj','hyp','angle'].includes(id)){
+ const ang=[30,35,40,45,50,55][j%6],h=8+2*k+(hard?4:0),s=Math.sin(ang*Math.PI/180),co=Math.cos(ang*Math.PI/180),round=n=>Math.round(n*100)/100;
+ const opp=h*s,adj=h*co;
+ if(id==='op'||id==='adj'){
+ const f=id==='op'?'sin':'cos',z=id==='op'?s:co,ans=round(h*z),fig=triangle(ang,h+' cm',id==='op'?'x':'',id==='adj'?'x':'');
+ set('Bestäm '+(id==='op'?'motstående':'närliggande')+' katet x. Avrunda till två decimaler i cm.',fmt(ans),'cm','Välj '+(id==='op'?'sinus':'cosinus')+' eftersom hypotenusan är känd.',[step('Välj kvot',m(fn(f,ang),eq,fr(X,mn(h)))),step('Lös ut',m(X,eq,mn(h),mul,fn(f,ang))),step('Beräkna i gradläge',m(X,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,h+' cm',id==='op'?fmt(ans)+' cm':'',id==='adj'?fmt(ans)+' cm':'','Beräknad katet.'))],[er(h/z,'Du kan ha dividerat i stället för att multiplicera. En katet är kortare än hypotenusan.'),er(h*(id==='op'?co:s),'Det kan vara den andra kateten. Kontrollera sidrollen.')],{figure:fig,exact:false,tolerance:.00500001});
+ }else if(id==='hyp'){
+ const known=3+k;let ans=round(known/s);
+ set('Den motstående kateten är '+known+' cm och vinkeln är '+ang+'°. Bestäm hypotenusan c. Avrunda till två decimaler.',fmt(ans),'cm','Sinus är motstående katet delad med hypotenusan.',[step('Samband',m(fn('sin',ang),eq,fr(mn(known),c))),step('Lös ut',m(c,eq,fr(mn(known),fn('sin',ang)))),step('Beräkna',m(c,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,fmt(ans)+' cm',known+' cm',''))],[er(known*s,'Hypotenusan måste vara längre än kateten. Lös ut nämnaren.')],{figure:triangle(ang,'c',known+' cm',''),exact:false,tolerance:.00500001});
+ }else{
+ const opp0=3*k,adj0=4*k,ang0=Math.atan(opp0/adj0)*180/Math.PI,answer=round(ang0);
+ set('Motstående katet är '+opp0+' cm och närliggande '+adj0+' cm. Bestäm vinkeln v i grader, avrundad till två decimaler.',fmt(answer),'°','Tangens använder båda kateterna. Använd arctan i gradläge.',[step('Samband',m(mi('tan'),v,eq,fr(mn(opp0),mn(adj0)))),step('Lös ut',m(v,eq,mi('arctan'),mo('('),fr(mn(opp0),mn(adj0)),mo(')'))),step('Svar',m(v,mo('≈'),mn(fmt(answer)),mo('°')))],[er(opp0/adj0,'Det är tangensvärdet. Använd arctan för att få vinkeln.')],{exact:false,tolerance:.00500001});
+ }
+ }else if(id==='diag'){
+ const side=k+hard*3;
+ set('En kvadrat har sidan '+side+' cm. Bestäm diagonalens exakta längd.',side+'*sqrt(2)','cm','Använd Pythagoras sats med två lika långa kateter.',[step('Pythagoras',m(sup(c,mn(2)),eq,sup(mn(side),mn(2)),mo('+'),sup(mn(side),mn(2)),eq,mn(2*side*side))),step('Positiv rot',m(c,eq,root(2*side*side),eq,mn(side),root(2),unit('cm')),triangle(45,side+'√2 cm',side+' cm',side+' cm'))],[er(2*side,'Diagonalen är inte summan av kateterna.')],{figure:triangle(45,'c',side+' cm',side+' cm')});
+ }else if(id==='exact45'||id==='exact3060'||id==='tan30'||id==='end'){
+ let f='sin',angle=45,expected='sqrt(2)/2',num=root(2),den=mn(2),h='Välj rätt katet i förhållande till den markerade vinkeln.',fig='';
+ if(id==='exact45'){f=j%2?'cos':'sin';fig=triangle(45,'√2','1','1')}
+ if(id==='exact3060'){angle=j%2?60:30;f=j%4<2?'sin':'cos';let half=(f==='sin'&&angle===30)||(f==='cos'&&angle===60);expected=half?'1/2':'sqrt(3)/2';num=half?mn(1):root(3);fig=triangle(30,'2','1','√3','Den andra spetsiga vinkeln är 60°.')}
+ if(id==='tan30'){angle=30;f='tan';expected='sqrt(3)/3';num=root(3);den=mn(3);fig=triangle(30,'2','1','√3');h='Dividera sinus med cosinus och förläng med roten ur tre.'}
+ if(id==='end'){angle=j%2?90:0;f=j%4<2?'sin':'cos';let e=(f==='sin'&&angle===90)||(f==='cos'&&angle===0)?1:0;expected=String(e);num=mn(e);den=mn(1);fig=circle(angle);h='Läs punktens koordinater vid ändläget.'}
+ let final=den===mn(1)?num:fr(num,den),steps;
+ if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng',m(fr(mn(1),root(2)),eq,fr(root(2),mn(2))))];
+ else if(id==='tan30')steps=[step('Sätt in sinus och cosinus',m(fn('tan',30),eq,fr(fr(mn(1),mn(2)),fr(root(3),mn(2))))),step('Dividera och förläng',m(fr(mn(1),root(3)),eq,fr(root(3),mn(3))))];
+ else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':(expected==='1/2'?'Den korta kateten är 1 och hypotenusan är 2.':'Den långa kateten är roten ur tre och hypotenusan är 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
+ set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?'sqrt(3)':id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
+ }else if(id==='rational'){
+ const r=j%2?2:3,num=k+hard*2;
+ set('Skriv '+num+'/√'+r+' exakt med heltal i nämnaren.',num+'*sqrt('+r+')/'+r,'','Förläng med samma rot i täljare och nämnare.',[step('Förläng',m(fr(mn(num),root(r)),eq,fr(mn(num)+mul+root(r),root(r)+mul+root(r)))),step('Förenkla',m(eq,fr(mn(num)+root(r),mn(r))))],[er(num+'/'+r,'Även täljaren ska multipliceras med roten.')],{rational:true});
+ }else if(id==='exactside'){
+ const h=2*k+4;
+ set('Hypotenusan är '+h+' cm och vinkeln är 45°. Bestäm motstående katet exakt.',k+2+'*sqrt(2)','cm','Sinus för 45° är roten ur två delad med två.',[step('Samband',m(fn('sin',45),eq,fr(X,mn(h)))),step('Sätt in och lös ut',m(X,eq,mn(h),mul,fr(root(2),mn(2)))),step('Svar',m(X,eq,mn(h/2),root(2),unit('cm')),triangle(45,h+' cm',h/2+'√2 cm',''))],[er(h/2,'En halv hypotenusa gäller vid 30°, inte 45°.')],{figure:triangle(45,h+' cm','x','')});
+ }else if(id==='circlecheck'){
+ const xx=[.6,.8,-.6,-.8][j%4],yy=(hard?.6:.8)*(j%2?-1:1),res=Number((xx*xx+yy*yy).toFixed(2));
+ set('För punkten ('+fmt(xx)+'; '+fmt(yy)+'), beräkna x² + y² för att kontrollera enhetscirkeln.',fmt(res),'','Kvadrera båda koordinaterna före addition.',[step('Kvadrera',m(sup(row(mo('('),mn(fmt(xx)),mo(')')),mn(2)),mo('+'),sup(row(mo('('),mn(fmt(yy)),mo(')')),mn(2)),eq,mn(fmt(res)))),step('Tolka',res===1?'Summan är ett. Punkten ligger på enhetscirkeln.':res<1?'Summan är mindre än ett. Punkten ligger innanför enhetscirkeln.':'Summan är större än ett. Punkten ligger utanför enhetscirkeln.')],[er(xx+yy,'Koordinaterna ska kvadreras före addition.')]);
+ }else if(id==='coordinate'||id==='tantwo'){
+ let xx=(j%2?-.8:.6),yy=(j%4<2?1:-1)*Math.sqrt(1-xx*xx);yy=Number(yy.toFixed(1));const angle=Math.atan2(yy,xx)*180/Math.PI,f=j%2?'cos':'sin',answer=id==='tantwo'?fmt(yy)+'/'+fmt(xx):fmt(f==='cos'?xx:yy);
+ set('P = ('+fmt(xx)+'; '+fmt(yy)+'). Bestäm '+(id==='tantwo'?'tangens exakt.':f+' v.'),answer,'',id==='tantwo'?'Tangens är y delat med x.':'Cosinus är x-koordinaten och sinus y-koordinaten.',[step('Läs koordinaterna',m(mi('cos'),v,eq,mn(fmt(xx)),mo(','),mi('sin'),v,eq,mn(fmt(yy)))),step('Svar',id==='tantwo'?m(mi('tan'),v,eq,fr(mn(fmt(yy)),mn(fmt(xx)))):m(mi(f),v,eq,mn(answer)))],[er(id==='tantwo'?fmt(xx)+'/'+fmt(yy):fmt(f==='cos'?yy:xx),'Du kan ha bytt plats på koordinaterna.')],{figure:circle(angle)});
+ }else if(id==='symy'||id==='symx'||id==='turn'){
+ const v0=20+5*j,other=id==='symy'?180-v0:id==='symx'?360-v0:v0+(hard?2:1)*360;
+ set(id==='symy'?'Vilken annan vinkel i första halvvarvet har samma sinus som '+v0+'°?':id==='symx'?'Spegla punkten för '+v0+'° i x-axeln. Ange motsvarande vinkel mellan 0° och 360°.':'Lägg till '+(hard?'två hela varv':'ett helt varv')+' till '+v0+'°.',other,'°',id==='symy'?'Spegla i y-axeln. Höjden bevaras.':id==='symx'?'Spegla i x-axeln. Vinkeln byter tecken; välj sedan rätt intervall.':'Ett varv är 360°.',[step('Beräkna',id==='symy'?m(mn(180),minus,mn(v0),eq,mn(other),mo('°')):id==='symx'?m(mn(360),minus,mn(v0),eq,mn(other),mo('°')):m(mn(v0),mo('+'),mn(hard?2:1),mul,mn(360),eq,mn(other),mo('°'))),step('Tolka',id==='symy'?'Båda punkterna har samma y-koordinat.':id==='symx'?'x-koordinaten är oförändrad och y-koordinaten byter tecken.':'Punkten är densamma efter hela varv.',circle(other))],[er(id==='symy'?360-v0:id==='symx'?180-v0:v0,'Kontrollera speglingsaxeln eller antalet hela varv.')],{figure:circle(v0)});
+ }else if(id==='half'){
+ const halves=hard?4:1+j%3,n0=16*(20+5*j),answer=n0/2**halves;
+ set('Ett prov har '+n0+' moderkärnor. Hur många återstår i den statistiska modellen efter '+halves+' halveringstider?',answer,'','Varje halveringstid återstår hälften av föregående antal.',[step('Halveringslagen',m(N,eq,sub('N',0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mi('t/T½')))),step('Sätt in',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(answer)),graphDecay(n0,halves,true))],[er(n0/2,'Det är resultatet efter en halveringstid. Upprepa för varje halvering.')],{figure:graphDecay(n0,halves,false)});
+ }else if(id==='lambda'||id==='activity'){
+ const T=10*(2+j%5),n0=1600+400*j,halves=hard?3:2,lambda=Math.LN2/T,n=n0/2**halves,answer=id==='lambda'?Number(lambda.toFixed(4)):Number((lambda*n).toFixed(2));
+ set(id==='lambda'?'Halveringstiden är '+T+' s. Beräkna sönderfallskonstanten med fyra decimaler.':'N₀ = '+n0+' kärnor, halveringstiden '+T+' s. Bestäm aktiviteten efter '+(T*halves)+' s, med två decimaler.',fmt(answer),id==='lambda'?'s⁻¹':'Bq','Sönderfallskonstanten är ln 2 delat med halveringstiden i sekunder.',[step('Sönderfallskonstanten',m(mi('λ'),eq,fr(mi('ln')+mn(2),mn(T)),unit('s⁻¹'))),...(id==='lambda'?[step('Svar',m(mi('λ'),mo('≈'),mn(fmt(answer)),unit('s⁻¹')))]:[step('Antal kvar',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(n))),step('Aktiviteten',m(A,eq,mi('λ'),N,eq,fr(mi('ln')+mn(2),mn(T)),mul,mn(n)),graphDecay(n0,halves,true)),step('Svar',m(A,mo('≈'),mn(fmt(answer)),unit('Bq'))+p('Behåll det oavrundade värdet på sönderfallskonstanten i mellanleden.'))])],id==='activity'?[er(lambda*n0,'Du har räknat startaktiviteten. Använd antalet moderkärnor som återstår.')]:[],{exact:false,tolerance:id==='lambda'?.0000500001:.00500001});
+ }else if(id==='carbon'){
+ const h=1+j%4;
+ set('Ett fynd har kvar 1/'+2**h+' av den ursprungliga kol-14-halten. Uppskatta åldern med halveringstiden 5730 år.',h*5730,'år','Bestäm först antalet halveringstider.',[step('Andelen',m(sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(h)),eq,fr(mn(1),mn(2**h)))),step('Ålder',m(mi('t'),eq,mn(h),mul,mn(5730),eq,mn(h*5730),unit('år')))],[]);
+ }else if(id==='rod'){
+ const B=(2+j%5)/10,L=20+10*(j%4),speed=hard?4:2,answer=B*L/100*speed;
+ set('Staven, farten och magnetfältet är parvis vinkelräta. B = '+fmt(B)+' T, L = '+L+' cm, v = '+speed+' m/s. Beräkna spänningens belopp.',fmt(answer),'V','Omvandla längden från centimeter till meter först.',[step('Längden',m(mi('L'),eq,mn(L),unit('cm'),eq,mn(fmt(L/100)),unit('m'))),step('Samband',m(U,eq,mi('B'),mi('L'),mi('v'))),step('Beräkna',m(U,eq,mn(fmt(B)),mul,mn(fmt(L/100)),mul,mn(speed),eq,mn(fmt(answer)),unit('V')))],[er(answer*100,'Du verkar ha satt in centimeter i stället för meter.')]);
+ }else if(id==='flux'){
+ const delta=[4,-4,0,2,-2,6,-6,8,-8,3,-3,0][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2),answer=-turns*delta*.001/dt;
+ set('Med lektionens valda positiva orientering ändras flödet genom varje varv med '+fmt(delta)+' mWb på '+fmt(dt)+' s. Spolen har '+turns+' varv. Bestäm medelspänningen med tecken.',fmt(answer),'V','Omvandla mWb till Wb. Minustecknet i induktionslagen anger polariteten.',[step('Flödesändringen',m(mi('ΔΦ'),eq,mn(fmt(delta)),mul,sup(mn(10),row(minus,mn(3))),eq,mn(fmt(delta*.001)),unit('Wb')),graphFlux(delta,dt,true,turns)),step('Induktionslagen',m(U,eq,minus,N,mul,fr(mi('ΔΦ'),mi('Δt')))),step('Sätt in',m(U,eq,minus,mn(turns),mul,fr(mn(fmt(delta*.001)),mn(fmt(dt))),eq,mn(fmt(answer)),unit('V')))],[er(-answer,'Kontrollera minustecknet i induktionslagen.'),er(answer*1000,'Kom ihåg att en milliwéber är en tusendels weber.')],{figure:graphFlux(delta,dt,false,turns)});
+ }
+ if(!q.expected)throw Error('missing task');parse(q.expected);return q;
+}
+function assess(q,answer){
+ let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka det skrivsättet i den här övningen. Prova tal, bråk, sqrt(2), √2 eller parenteser. Skriv endast talet utan enhet.'}}
+ const x=val(a),y=val(b);
+ if(same(a,b)||(!q.exact&&Math.abs(x-y)<=q.tolerance)){
+ if(q.rational&&a.denRoot)return {status:'form',text:'Rätt värde! Uppgiften ber om heltal i nämnaren. Förläng eller förenkla uttrycket.'};
+ return {status:'correct',text:'Rätt! '+(q.follow||'Förklara gärna för dig själv varför sambandet fungerar innan du går vidare.')};
+ }
+ if(q.exact&&Math.abs(x-y)<.005&&b.r!==1)return {status:'form',text:'Det är nära värdet, men här söker vi ett exakt uttryck. Behåll roten i svaret.'};
+ for(const e of q.errors){try{const z=val(parse(e.value));if(Math.abs(x-z)<Math.max(.0000001,Math.abs(z)*.0001))return {status:'wrong',text:e.feedback}}catch{}}
+ return {status:'wrong',text:'Inte riktigt. '+q.hint};
+}
+return {parse,val,same,assess,make,map};
+}
