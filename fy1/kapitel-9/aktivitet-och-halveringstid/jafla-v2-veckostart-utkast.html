@@ -677,7 +677,43 @@ function ownAnswer(){
  next();
 }
 
-function context(i){index=i;variant=0;lastExercise='';clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){$('actions').append(button(label,()=>choose(key,label)))}if([5].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("decay")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
+function context(i){index=i;variant=0;lastExercise='';clear();$('result').hidden=true;$('face').src=poses[0];$('context').textContent='Bild '+(i+1)+' av '+data.length+' · '+data[i].title;$('actions').replaceChildren();for(const [label,key] of buttons){$('actions').append(button(label,()=>choose(key,label)))}if([0,1,2,3].includes(i))$('actions').append(button('Gör ett tärningsförsök',exploreDice));if([5].includes(i))$('actions').append(button('Undersök sambandet',()=>exploreModel("decay")));if(J15.map[J15Kind]?.[i])$('actions').append(button('Träna med eget svar',ownAnswer));}
+
+
+function exploreDice(){
+ clear();$('heading').textContent='Gör ett tärningsförsök';$('result').hidden=false;$('face').src=poses[2];
+ const box=document.createElement('div');box.className='scheme';$('figure').append(box);
+ const lead=document.createElement('p');lead.textContent='Varje tärning motsvarar en moderkärna. Jämnt utfall (2, 4, 6) betyder sönderfall. Bara kvarvarande tärningar kastas igen.';box.append(lead);
+ const controls=document.createElement('div');controls.className='nav';box.append(controls);
+ const label=document.createElement('label');label.textContent='Startantal ';const select=document.createElement('select');select.style.cssText='font:inherit;padding:8px';for(const n of [20,100]){const opt=document.createElement('option');opt.value=String(n);opt.textContent=n+' tärningar';select.append(opt)}label.append(select);controls.append(label);
+ const prompt=document.createElement('p'),answers=document.createElement('div'),response=document.createElement('p'),tiles=document.createElement('div'),graph=document.createElement('div'),table=document.createElement('div');answers.className='nav';response.setAttribute('role','status');tiles.style.cssText='display:flex;flex-wrap:wrap;gap:4px;max-width:100%';
+ box.append(prompt,answers,response,tiles,graph,table);
+ let n0=20,history=[20],rolled=[],predicted=false;
+ const fmt=v=>String(Number(v.toFixed(2))).replace('.',',');
+ const reset=()=>{n0=Number(select.value);history=[n0];rolled=[];predicted=false;render()};
+ select.addEventListener('change',reset);
+ controls.append(button('Börja om',reset));
+ function render(){
+  const round=history.length-1,now=history[round];
+  answers.replaceChildren();tiles.replaceChildren();response.textContent='';
+  prompt.textContent=round===0?'Förutsäg: måste exakt hälften finnas kvar efter varje kast?':now===0?'Alla tärningar har sönderfallit. Börja om för att jämföra ett nytt försök.':round===8?'Jämför försöket med modellens förväntade värden. Börja sedan om med ett annat startantal.':'Omgång '+round+': '+now+' moderkärnor finns kvar. Hur många väntar du dig efter nästa kast?';
+  if(!predicted){for(const [answer,ok] of [['Ja, exakt hälften',false],['Nej, i genomsnitt hälften',true]])answers.append(button(answer,()=>{if(ok){predicted=true;render();response.textContent='Rätt! Varje tärning har samma sannolikhet 1/2 att försvinna, men ett försök kan avvika från medelvärdet.'}else response.textContent='En tärning har lika många jämna och udda sidor. Det bestämmer sannolikheten, inte hur många av ett visst antal kast som faktiskt blir jämna. Försök igen.'}));}
+  else if(now>0&&round<8)answers.append(button('Kasta kvarvarande tärningar',()=>{rolled=Array.from({length:history.at(-1)},()=>1+Math.floor(Math.random()*6));history.push(rolled.filter(v=>v%2===1).length);render();response.textContent='Efter kastet försvann '+(rolled.length-history.at(-1))+' tärningar. '+history.at(-1)+' återstår. Förväntat efter denna omgång: '+fmt(n0/2**(history.length-1))+'.'}));
+  if(rolled.length){const tag=document.createElement('p');tag.textContent='Senaste kastet: jämna (överstrukna) tas bort; udda kastas nästa gång.';tiles.append(tag);tag.style.flexBasis='100%';
+   for(const v of rolled){const die=document.createElement('span');die.textContent=String(v);die.setAttribute('aria-label','Tärning '+v+(v%2?' kvar':' sönderfallen'));die.style.cssText='display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid #aac3c9;border-radius:4px;font-weight:650;'+(v%2?'background:#e3f3f0;color:#155d66':'background:#f3e8df;color:#8e471b;text-decoration:line-through');tiles.append(die)}}
+  const x=k=>46+k*34,y=N=>200-162*N/n0;
+  let g='<path d="M46 30V200H332" fill="none" stroke="#607780" stroke-width="1.5"/><text x="12" y="19">N</text><text x="285" y="239">Omgång</text>';
+  for(let k=0;k<=8;k++)g+='<text x="'+(x(k)-4)+'" y="219">'+k+'</text>';
+  for(let k=0;k<=4;k++){const v=n0*k/4;g+='<text x="12" y="'+(y(v)+4)+'">'+fmt(v)+'</text><path d="M40 '+y(v)+'H46" stroke="#829aa3"/>'}
+  if(predicted){const expected=Array.from({length:161},(_,i)=>{const k=i/20;return (i?'L':'M')+x(k)+' '+y(n0*2**(-k))}).join(' ');g+='<path d="'+expected+'" stroke="#b65d18" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';}
+  g+='<path d="'+history.map((v,k)=>(k?'L':'M')+x(k)+' '+y(v)).join(' ')+'" stroke="#176778" stroke-width="2.5" fill="none"/>';
+  history.forEach((v,k)=>g+='<circle data-observed="'+v+'" data-round="'+k+'" cx="'+x(k)+'" cy="'+y(v)+'" r="4.3" fill="#176778"/>');
+  graph.innerHTML='<svg viewBox="0 0 360 245" role="img" aria-label="Observerat antal efter '+round+' kast, '+now+' kvar'+(predicted?', jämfört med förväntad sönderfallskurva':'')+'" style="width:100%;height:auto;max-width:550px;display:block;margin:auto"><g font-family="system-ui,sans-serif" font-size="12" fill="#18323c">'+g+'</g></svg><p style="font-size:14px">Blå punkter: observerat. '+(predicted?'Streckad kurva: förväntat antal.':'')+'</p>';
+  table.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px;text-align:left"><thead><tr><th>Omgång</th><th>Observerat</th><th>Förväntat</th></tr></thead><tbody>'+history.map((v,k)=>'<tr><td>'+k+'</td><td>'+v+'</td><td>'+(predicted?fmt(n0/2**k):'–')+'</td></tr>').join('')+'</tbody></table>';
+  if(predicted){const expl=document.createElement('p');expl.textContent='Förväntat värde efter n kast: N = N₀ · (1/2)ⁿ. Enskilda utfall behöver inte ligga exakt på kurvan. Med många kärnor är andelen vanligtvis närmare hälften.';table.append(expl)}
+ }
+ render();
+}
 
 function exploreModel(kind){
  clear();$('heading').textContent='Undersök sambandet';$('result').hidden=false;$('face').src=poses[1];
