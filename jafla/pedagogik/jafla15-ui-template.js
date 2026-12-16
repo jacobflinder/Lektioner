@@ -13,7 +13,7 @@ function ownAnswer(){
   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:end;min-width:0';
   const label=document.createElement('label');label.style.cssText='flex:1 1 160px;min-width:0;display:grid;gap:5px';
   const cap=document.createElement('span');cap.textContent=(q.pairAngles?'Båda vinklarna, med semikolon mellan':'Ditt svar')+(q.unit?' ('+q.unit+')':'');const input=document.createElement('input');input.type='text';input.inputMode='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.placeholder=q.pairAngles?'t.ex. 12,34; 56,78':'Skriv tal eller uttryck';input.style.cssText='font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid #aac3c9;border-radius:8px';
-  label.append(cap,input);const check=document.createElement('button');check.type='submit';check.textContent='Kontrollera';form.append(label,check);$('choices').append(form);
+  label.append(cap,input);const check=document.createElement('button');check.type='button';check.textContent='Kontrollera';form.append(label,check);$('choices').append(form);
 
   // Native MathML preview displays the entered structure, never the evaluated answer.
   const tools=document.createElement('div');tools.className='j15-keyboard';tools.setAttribute('role','group');tools.setAttribute('aria-label','Matematiska tecken');
@@ -47,8 +47,8 @@ function ownAnswer(){
   const feedback=(s)=>{$('feedback').setAttribute('role','status');$('feedback').setAttribute('aria-live','polite');$('feedback').textContent=s;$('feedback').hidden=false};
   const diagnosis=mountJ15Diagnosis(J15,q,J15.diagnose(q,J15Kind,slide,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});
   const diagnoseButton=button('Undersök mina mellanled',()=>diagnosis.start());
-  form.addEventListener('submit',e=>{
-   e.preventDefault();if(correct||!input.value.trim())return;
+  bindJ15Answer(form,input,check,()=>{
+   if(correct||!input.value.trim())return;
    const a=J15.assess(q,input.value);
    feedback(a.text);
    if(a.status==='unsupported')return;
