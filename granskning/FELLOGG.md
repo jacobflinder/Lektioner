@@ -12,6 +12,12 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### JAFLA15-BASE-001 – Fyra referensmoduler har tunnare 1.0-grund än piloterna
+- Upptäckt 2026-12-16 vid jämförelse av samtliga sju panelers faktiska kod, revision `e3f50466efe42d5ed1a8da197a00a1a302ae493a`. Prioritet P2. Status: Öppen (verifierat i källkod).
+- Berör exakta trigonometriska värden (11 bilder), enhetscirkeln (15), aktivitet och halveringstid (14) och induktion (24), respektive `jafla-v2-veckostart-utkast.html`. Samtliga 64 bildposter har basic/alt/why/prereq/summary och en fast övning i mellannivån (bank [0,1,0]). Menyerna har sex grundval, inte piloternas separata enklare exempel, egna övningar och utmaning. De fyra använder alltid level=1 i äldre uppgiftsvägen; 1.5-generering tillkommer på 26 av dessa 64 bilder (7+9+5+5). Resterande 38 bildposter har endast fast övning, även om några har särskilda modeller. Kärnreaktioner och rätvinkliga trianglar har däremot 4 varianter per nivå på respektive 13 och 9 ordinarie bilder; Newton har separata lägen och uppgiftsgenerering. Ingen jämförelse av kodvolym är i sig en kvalitetsattest.
+- Konsekvens: 1.5 har tillförts innan en likvärdig pedagogisk 1.0-grund är säkerställd; ett visat exempel kan återkomma som kontrollfråga på bilder utan ny variant. Den befintliga återkopplingen anger ärligt om det är samma fråga, men det ger inte ett oberoende självtest.
+- Åtgärdsinriktning: kartlägg varje bilds behov mot original och J15-01–04, J15-14, J15-19–20. Bygg ut förklaringar, verkligt enklare exempel, självständiga nya uppgifter och utmaningar där ämnet motiverar det, använd befintliga generatorer där lämpligt; ingen mekanisk kvot eller extra menytext, inget lösningsstöd på skyddad slutkontroll. Integrera 1.5 ovanpå denna grund; verifiera samtliga relevanta vägar i webbläsare. Samordna med Codex. Ingen ny publiceringsattest.
+ 
 ### JAFLA15-UI-001 – Upprepade inmatningsinstruktioner
 - Upptäckt 2026-12-16. Prioritet P2. Status: Åtgärdad (kodändring sparad, webbläsarkontroll återstår).
 - Position: egen svarsträning i sex gemensamma paneler; källmall `jafla/pedagogik/jafla15-ui-template.js`, blob `49434697d0630fdaa016f9eff503aaec76a3ae58`. Den generella instruktionen låg alltid synlig och tvåvinkelformatet upprepades.
