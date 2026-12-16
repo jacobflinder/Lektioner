@@ -26,6 +26,23 @@ Totalt 33 bildkopplingar. Motorn hanterar rationella tal och enskilda rationella
 
 Maskinell kontroll i utvecklingsmiljön: 1188 genererade fall (12 index × 3 nivåer × 33 bildkopplingar, inte lika många unika uppgifter) med svarstest; parser- och aritmetikstickprov; alla sex panelskript syntaxkontrollerade. Samma runtime-källa verifierad i alla sex. Oberoende fullständig ämnesgranskning återstår. GitHub-workflow `jafla15-week.yml` är skapad men inget godkänt browserresultat hävdas. Äldre övningsbanker och modeller behöver fortfarande granskas, inklusive fler varianter på de fyra nya lektionernas övriga bilder.
 
+## Diagnostisk kvalitet – gemensam granskning 2026-12-16
+
+Alla sju Jafla 1.5-paneler är synkroniserade med gemensam runtime. Samtliga 41 bildkopplingar med egna svar får lektions- och variantspecifika följdfrågor vid fel. Okända felsvar leder till kontroll av mellanled; kända felsvar behandlas som hypoteser, inte som en säker slutsats om elevens tänkande. Vid tvetydiga träffar ställs kontrollfrågor i stället för att välja ett enskilt tankefel. Korrekt svar har företräde framför överlappande felsvar. Numeriska felsvar matchas med uppgiftens uttryckliga avrundningstolerans. Otolkbart svar räknas inte som matematikfel.
+
+Eleven får paus/återgång till oförändrat originalsvar, eget försök på varje mellanled, förkunskapsstöd separat från det arbetade mellanledet, hjälp med relevant matematik/figur där den är kopplad till steget, samt ny uppgift. Slutsvaret visas inte via den diagnostiska stegbilden; uttrycklig visning av lösningen finns separat. Hjälp och överhoppade mellanled markeras som stöd, inte som självständigt visad kunskap. Ingen språkmodell eller elevdatainsamling har tillkommit.
+
+### Verifierat
+- 1476 generatorfall i sju moduler; 4220 diagnostiska kontrollfrågeinstanser. Detta är inte antalet unika frågor.
+- 768 avrundade felsvarsinstanser (som efter avrundning fortfarande var fel) hanterades med känd eller tvetydig återkoppling. 12 tvetydiga träffar i de oavrundade felsvarsfallen; 108 överlapp med rätt värde eller formfel fick korrekt bedömning i stället för felsvarsetikett.
+- Utökade statiska regressionskontroller i `.github/qa/jafla15-week.cjs` körda i V8 med motsvarande assertioner på hämtade filer: 28 844 godkända assertioner, inklusive syntax och fastställda räknefall. Inte en körning av Node/Playwright.
+- Samtliga sju paneler byggda om med samma runtime. QA-commit `c82bc83a99d90adef74cf082744eb36c5555d753`.
+
+### Kvar före godkännande
+- Faktisk webbläsar- och bildkontroll (Chromium/WebKit i fyra bredder) inklusive paus, förkunskapsstöd, figurer och återgång. Ingen PASS för den kontrollen ännu.
+- Oberoende ämnes- och källgranskning, vanliga fel utöver den aktuella uppgiftsbanken, metodtrohet, K01–K26 och sampublicering. FY2-003-001 kvarstår. Ingen ny elevpublicering eller AI-attest.
+- Diagnostiken omfattar 41 valda bilder med egna svar; övriga bilders förklaringar och äldre uppgiftsbanker ska granskas separat. En statisk frågekedja kan inte tolka godtyckliga elevlösningar eller garantera att en missuppfattning är identifierad.
+
 ## Tidigare bildinventering – historiskt underlag, ej slutgodkännande
 
 ## Ma3c – Exakta trigonometriska värden
