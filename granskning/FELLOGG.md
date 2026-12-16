@@ -12,6 +12,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### JAFLA15-UI-001 – Upprepade inmatningsinstruktioner
+- Upptäckt 2026-12-16. Prioritet P2. Status: Åtgärdad (kodändring sparad, webbläsarkontroll återstår).
+- Position: egen svarsträning i sex gemensamma paneler; källmall `jafla/pedagogik/jafla15-ui-template.js`, blob `49434697d0630fdaa016f9eff503aaec76a3ae58`. Den generella instruktionen låg alltid synlig och tvåvinkelformatet upprepades.
+- Rättelse: kort nödvändig uppgiftsspecifik etikett; frivillig öppningsbar inmatningshjälp intill svarsfältet. Uppgiftstext, figurer, svarsmotor, matematik och lösningsled oförändrade. Newtons adapter saknar den upprepade brödtexten och ändras inte. Samtliga sex kopior synkade; webbläsar-QA kompletterad med öppna/stäng-test. Faktisk rendering och slutgranskning återstår. PR #571.
+
 ### FY1-009-101 – Kärnreaktioner: saknad visuell elektronmassbokföring
 - Upptäckt 2026-12-15 vid K12–K16. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 10, originaldata blob 6c1ed9f8d8ad3550a8fa08645f878ba8007faa89. Den tidigare tabellen förklarar formlerna men saknar visuell jämförelse av de två teckenriktiga bidragen. Ny reglerbar modell: β− (+1−1=0), β+ (−1−1=−2), elektroninfångning (−1+1=0) i elektronmassor. Grafik och MathML ändras samtidigt; ingen ny metod. Före/efter, fokus och faktisk rendering återstår.
 

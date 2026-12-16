@@ -248,6 +248,13 @@ async function verifyDialogue(frame,input,checks){
    assert.ok((await frame.locator('#explain').textContent()).includes(q.prompt));
    const input=frame.locator('#choices > form input');
    const preview=frame.locator('.j15-preview');
+   const formatHelp=frame.locator('.j15-input-help');
+   assert.equal(await formatHelp.count(),1);
+   assert.equal(await formatHelp.evaluate(e=>e.open),false);
+   await formatHelp.locator('summary').click();
+   assert.equal(await formatHelp.evaluate(e=>e.open),true);
+   await formatHelp.locator('summary').click();
+   assert.equal(await formatHelp.evaluate(e=>e.open),false);
    assert.equal(await frame.locator('.j15-keyboard button').count(),q.pairAngles?9:8);
    await frame.getByRole('button',{name:'Infoga kvadratrot',exact:true}).click();
    assert.equal(await input.inputValue(),'√()');

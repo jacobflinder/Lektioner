@@ -12,7 +12,7 @@ function ownAnswer(){
   $('figure').innerHTML=q.figure;
   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:end;min-width:0';
   const label=document.createElement('label');label.style.cssText='flex:1 1 160px;min-width:0;display:grid;gap:5px';
-  const cap=document.createElement('span');cap.textContent=(q.pairAngles?'Båda vinklarna, med semikolon mellan':'Ditt svar')+(q.unit?' ('+q.unit+')':'');const input=document.createElement('input');input.type='text';input.inputMode='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.placeholder=q.pairAngles?'t.ex. 12,34; 56,78':'Skriv tal eller uttryck';input.style.cssText='font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid #aac3c9;border-radius:8px';
+  const cap=document.createElement('span');cap.textContent=(q.pairAngles?'Båda vinklarna – skilj med ;':'Ditt svar')+(q.unit?' ('+q.unit+')':'');const input=document.createElement('input');input.type='text';input.inputMode='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.placeholder=q.pairAngles?'t.ex. 12,34; 56,78':'Skriv tal eller uttryck';input.style.cssText='font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid #aac3c9;border-radius:8px';
   label.append(cap,input);const check=document.createElement('button');check.type='button';check.textContent='Kontrollera';form.append(label,check);$('choices').append(form);
 
   // Native MathML preview displays the entered structure, never the evaluated answer.
@@ -42,7 +42,7 @@ function ownAnswer(){
   input.addEventListener('input',refresh);
   $('choices').append(tools,preview);
 
-  const format=document.createElement('p');format.style.cssText='font-size:14px;color:#405962';format.textContent=q.pairAngles?'Skriv två vinklar i grader utan gradtecken. Använd semikolon mellan vinklarna och kommatecken som decimaltecken. Ordningen spelar ingen roll.':'Skriv svaret i den angivna enheten. Använd tangentbordet eller de matematiska knapparna. Förhandsvisningen visar hur uttrycket läses, inte om svaret är rätt.';$('explain').append(format);
+  const format=document.createElement('details');format.className='j15-input-help';format.style.cssText='font-size:14px;color:#405962;min-width:0';const summary=document.createElement('summary');summary.textContent='Hjälp med att skriva svaret';const info=document.createElement('p');info.textContent=q.pairAngles?'Skriv två vinklar i grader utan gradtecken, med semikolon mellan. Ordningen spelar ingen roll.':'Skriv talet eller uttrycket i den angivna enheten. Använd tangentbordet eller symbolknapparna.';format.append(summary,info);$('choices').append(format);
   let attempts=0,wrongAttempts=0,usedHelp=false,correct=false,revealed=0,lowered=false;
   const feedback=(s)=>{$('feedback').setAttribute('role','status');$('feedback').setAttribute('aria-live','polite');$('feedback').textContent=s;$('feedback').hidden=false};
   const diagnosis=mountJ15Diagnosis(J15,q,J15.diagnose(q,J15Kind,slide,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});
