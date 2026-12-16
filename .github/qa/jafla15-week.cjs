@@ -28,13 +28,36 @@ status(E.make('decay',3,0,1),'160','correct');
 status(E.make('flux',18,0,1),'-2','correct');
 status(E.make('flux',18,2,1),'0','correct');
 let cases=0;
+
+let checkpointCount=0,diagnosticCases=0;
+function verifyDiagnosis(kind,i,j,level,q){
+ const checks=E.diagnose(q,kind,i,j,level);
+ assert.ok(checks.length>=2,kind+'/'+i);
+ const unusual='987654321';
+ const result=E.assess(q,unusual);assert.equal(result.status,'wrong');assert.equal(result.known,false);
+ for(const cp of checks){
+  assert.ok(cp.prompt&&cp.explain);
+  if(cp.type==='choice'){
+   assert.equal(E.checkCheckpoint(cp,cp.correct),'correct');
+   assert.equal(E.checkCheckpoint(cp,(cp.correct+1)%cp.choices.length),'wrong');
+  }else{
+   assert.equal(E.checkCheckpoint(cp,cp.expected),'correct');
+   assert.equal(E.checkCheckpoint(cp,unusual),'wrong');
+   assert.equal(E.checkCheckpoint(cp,'x'),'unsupported');
+  }
+  if(cp.stepIndex!==null)assert.ok(cp.stepIndex>=0&&cp.stepIndex<q.steps.length);
+  checkpointCount++;
+ }
+ diagnosticCases++;
+}
+
 for(const [dir,kind,file] of lessons){
  const html=fs.readFileSync(dir+'/'+file,'utf8');
  assert.ok(html.includes(source),'runtime copy differs: '+kind);
  assert.ok(html.includes('const J15Kind="'+kind+'";'));
  new vm.Script(html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>')));
  for(const i of Object.keys(E.map[kind]))for(let j=0;j<12;j++)for(const level of [0,1,2]){
-  const q=E.make(kind,+i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);cases++;
+  const q=E.make(kind,+i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);verifyDiagnosis(kind,+i,j,level,q);cases++;
  }
 }
 
@@ -45,7 +68,7 @@ const newtonHTML=fs.readFileSync(newtonDir+'/jafla-panel.html','utf8');
 assert.ok(newtonHTML.includes(source)&&newtonHTML.includes(newtonSource));
 new vm.Script(newtonHTML.slice(newtonHTML.indexOf('<script>')+8,newtonHTML.lastIndexOf('</script>')));
 for(const i of N.supported)for(let j=0;j<12;j++)for(const level of [0,1,2]){
- const q=N.make(i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);cases++;
+ const q=N.make(i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);verifyDiagnosis('newton',i,j,level,q);cases++;
 }
 status(N.make(0,0,1),'20','correct');status(N.make(0,0,1),'0','wrong');
 status(N.make(1,0,1),'50','correct');
@@ -58,8 +81,46 @@ status(N.make(7,0,1),'1,4','correct');
 status(N.make(7,1,2),'0,61','correct');
 
 console.log('PASS local parser, fixed arithmetic cases, '+cases+' generated answer round trips');
+assert.equal(diagnosticCases,1476);assert.equal(checkpointCount,4220);
+console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
 if(process.argv.includes('--static'))process.exit(0);
 const {chromium,webkit}=require('playwright');
+
+async function verifyDialogue(frame,input,checks){
+ const box=frame.locator('.j15-diagnosis'),unusual='987654321';
+ await input.fill(unusual);
+ await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+ await box.waitFor({state:'visible'});
+ assert.equal(await input.inputValue(),unusual);
+ assert.equal(await frame.locator('.solution-step').count(),0);
+ for(const cp of checks){
+  assert.ok((await box.textContent()).includes(cp.prompt));
+  if(cp.type==='choice'){
+   const wrong=cp.choices[(cp.correct+1)%cp.choices.length];
+   await box.getByRole('button',{name:wrong,exact:true}).click();
+   assert.match(await box.locator('[role=status]').textContent(),/behöver vi titta närmare/);
+   assert.ok((await box.textContent()).includes(cp.explain));
+   await box.getByRole('button',{name:cp.choices[cp.correct],exact:true}).click();
+  }else{
+   const intermediate=box.locator('input');
+   await intermediate.fill('x');
+   await box.getByRole('button',{name:'Kontrollera mellanled',exact:true}).click();
+   assert.match(await box.locator('[role=status]').textContent(),/bedöms inte som fel/);
+   await intermediate.fill(unusual);
+   await box.getByRole('button',{name:'Kontrollera mellanled',exact:true}).click();
+   assert.match(await box.locator('[role=status]').textContent(),/behöver vi titta närmare/);
+   assert.ok((await box.textContent()).includes(cp.explain));
+   await intermediate.fill(cp.expected);
+   await box.getByRole('button',{name:'Kontrollera mellanled',exact:true}).click();
+  }
+  assert.match(await box.locator('[role=status]').textContent(),/Rätt med stöd/);
+  await box.getByRole('button',{name:'Nästa kontrollfråga',exact:true}).click();
+ }
+ assert.match(await box.textContent(),/Gå tillbaka till ursprungsuppgiften/);
+ await box.getByRole('button',{name:'Tillbaka till mitt svar',exact:true}).click();
+ assert.equal(await box.isVisible(),false);assert.equal(await input.inputValue(),unusual);
+}
+
 (async()=>{
  const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||390);
  const browser=await engine.launch({headless:true}),page=await browser.newPage({viewport:{width,height:900}});
@@ -78,7 +139,7 @@ const {chromium,webkit}=require('playwright');
    await frame.locator('#context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
    await frame.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
    assert.ok((await frame.locator('#explain').textContent()).includes(q.prompt));
-   const input=frame.locator('#choices input');
+   const input=frame.locator('#choices > form input');
    const preview=frame.locator('.j15-preview');
    assert.equal(await frame.locator('.j15-keyboard button').count(),8);
    await frame.getByRole('button',{name:'Infoga kvadratrot',exact:true}).click();
@@ -93,6 +154,8 @@ const {chromium,webkit}=require('playwright');
    assert.equal(await preview.isVisible(),false);
    await input.fill('x');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.match(await frame.locator('#feedback').textContent(),/kan inte tolka/);
+   assert.equal(await frame.locator('.j15-diagnosis').isVisible(),false);
+   await verifyDialogue(frame,input,E.diagnose(q,kind,i,0,1));
    await input.fill(q.expected);await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
    for(let j=0;j<q.steps.length;j++){
@@ -124,6 +187,8 @@ const {chromium,webkit}=require('playwright');
   const input=nf.locator('.j15-form input'),feedback=nf.locator('#choices .feedback');
   await input.fill('x');await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/kan inte tolka/);
+  assert.equal(await nf.locator('.j15-diagnosis').isVisible(),false);
+  await verifyDialogue(nf,input,E.diagnose(q,'newton',i,0,1));
   await input.fill(q.expected);await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
   for(let j=0;j<q.steps.length;j++){
