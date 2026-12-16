@@ -12,6 +12,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+
+### FY1-009-JAFLA-003 – Ofullständiga svar i kärnstabilitet
+- Upptäckt 2026-12-16 via lärarens skärmbild av Jafla, bild 2, Visa ett ännu enklare exempel. Prioritet P2. Status: Åtgärdad (kontroll och sampublicering återstår).
+- Källfil: `fy1/kapitel-9/karnreaktioner/jafla-panel.html`, blob `7c28e87b3a9e0b6dc3edea4d89894b609c78b100`. Slutsvaret slutade i källan med en ensam svarsetikett (Neutronen, Starka kärnkraften eller Nej); alltså inte en klippt renderad text. 10 av 12 instanser hade denna brist.
+- Rättelse: samtliga 12 instanser av de fyra frågetyperna på bild 2 har fullständigt motiverade avslut. Ingen annan lektionsbild eller ordinarie lektionsdata ändrades. Commit `7c3fcb0919f30d11a69f0b2d6e0cec904fadbec5`.
+- Kontroll: syntax och 438 lösningssteg i 156 övningsinstanser på 14 bilder kontrollerade maskinellt avseende det specifika fragmentmönstret; noll återstående träffar. Motsvarande mönster kontrollerat i pilotlektionen Rätvinkliga trianglar, noll träffar. Detta bevisar inte fullständig ämnesgranskning eller allmän textfullständighet. Regression `bf91fb187c1400e3c6af0ec38f6876876794b84b` kontrollerar alla tolv instanser även i renderad vy; körning och bildinspektion återstår.
+- STOPP: verifiera båda piloterna enligt K01–K26 och uppdatera sampubliceringsunderlag mot nya bytes före merge; inga AI-godkännanden förnyade.
+
 ### FY1-009-101 – Kärnreaktioner: saknad visuell elektronmassbokföring
 - Upptäckt 2026-12-15 vid K12–K16. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 10, originaldata blob 6c1ed9f8d8ad3550a8fa08645f878ba8007faa89. Den tidigare tabellen förklarar formlerna men saknar visuell jämförelse av de två teckenriktiga bidragen. Ny reglerbar modell: β− (+1−1=0), β+ (−1−1=−2), elektroninfångning (−1+1=0) i elektronmassor. Grafik och MathML ändras samtidigt; ingen ny metod. Före/efter, fokus och faktisk rendering återstår.
 
