@@ -24,6 +24,10 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
   const num=n=>n<0?`<mrow><mo>−</mo><mn>${String(-n).replace(".",",")}</mn></mrow>`:tag("mn",String(n).replace(".",","));
   const span=(lo,hi,evaluate,math)=>{if(!bounded(lo)||!bounded(hi)||lo>hi)fail();return {lo,hi,evaluate,math};};
   const interval=(arr,evaluate,math)=>span(Math.min(...arr),Math.max(...arr),evaluate,math);
+  // Group only where flattening changes the reading of the expression.
+  const sum=n=>n.op==="add"||n.op==="sub";
+  const negative=n=>n.op==="number"&&Number(n.value)<0;
+  const atomic=n=>["x","p","constant","number"].includes(n.op)&&!negative(n);
   const rec=(n,depth)=>{
     if(!n||typeof n!=="object"||++nodes>80||depth>12)fail();
     switch(n.op){
@@ -33,7 +37,13 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
       case "add":case "sub":case "mul":case "div":{
         shape(n,["op","left","right"]);const a=rec(n.left,depth+1),b=rec(n.right,depth+1),f=a.evaluate,g=b.evaluate;
         const pairs=(fn)=>[fn(a.lo,b.lo),fn(a.lo,b.hi),fn(a.hi,b.lo),fn(a.hi,b.hi)];
-        const infix=s=>`<mrow>${wrap(a.math)}<mo>${s}</mo>${wrap(b.math)}</mrow>`;
+        const infix=s=>{
+          const left=n.op==="mul"&&sum(n.left)?wrap(a.math):a.math;
+          const right=(n.op!=="add"&&sum(n.right))||negative(n.right)?wrap(b.math):b.math;
+          const coefficient=n.op==="mul"&&n.left.op==="number"&&
+            (n.right.op==="x"||n.right.op==="pow"&&n.right.base.op==="x");
+          return tag("mrow",left+(coefficient?"":tag("mo",s))+right);
+        };
         if(n.op==="add")return span(a.lo+b.lo,a.hi+b.hi,x=>f(x)+g(x),infix("+"));
         if(n.op==="sub")return span(a.lo-b.hi,a.hi-b.lo,x=>f(x)-g(x),infix("−"));
         if(n.op==="mul")return interval(pairs((v,w)=>v*w),x=>f(x)*g(x),infix("⋅"));
@@ -44,7 +54,7 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
       case "pow": {
         shape(n,["op","base","exponent"]);const a=rec(n.base,depth+1),k=n.exponent;
         if(!Number.isInteger(k)||k<1||k>8)fail();
-        return interval([a.lo**k,a.hi**k,...(a.lo<=0&&a.hi>=0?[0]:[])],x=>a.evaluate(x)**k,`<msup>${wrap(a.math)}${num(k)}</msup>`);
+        return interval([a.lo**k,a.hi**k,...(a.lo<=0&&a.hi>=0?[0]:[])],x=>a.evaluate(x)**k,`<msup>${atomic(n.base)?a.math:wrap(a.math)}${num(k)}</msup>`);
       }
       case "constant":{
         shape(n,["op","name"]);if(!["pi","e"].includes(n.name))fail();
@@ -61,7 +71,7 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
         shape(n,["op","arg"]);const a=rec(n.arg,depth+1);
         if(n.op==="sqrt"&&a.lo<0||n.op==="ln"&&a.lo<=1e-12)fail();
         const fn=n.op==="sqrt"?Math.sqrt:n.op==="ln"?Math.log:Math.exp;
-        const math=n.op==="sqrt"?tag("msqrt",a.math):n.op==="exp"?`<msup><mi>e</mi>${wrap(a.math)}</msup>`:`<mrow><mi mathvariant="normal">ln</mi>${wrap(a.math)}</mrow>`;
+        const math=n.op==="sqrt"?tag("msqrt",a.math):n.op==="exp"?`<msup><mi>e</mi>${a.math}</msup>`:`<mrow><mi mathvariant="normal">ln</mi>${wrap(a.math)}</mrow>`;
         return span(fn(a.lo),fn(a.hi),x=>fn(a.evaluate(x)),math);
       }
       default:fail();

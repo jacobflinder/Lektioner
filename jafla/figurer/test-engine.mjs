@@ -218,3 +218,12 @@ expCheck(compactDiagram.svg.includes('viewBox="0 0 440 180"'),"no empty rows ben
 const correlated=figure({...sineSpec,domain:[0,100],curves:[{expression:{op:"add",left:{op:"sub",left:{op:"x"},right:{op:"x"}},right:{op:"number",value:"1"}}}]});
 const firstY=Number(correlated.svg.match(/data-curve="f"[^>]*points="[^,]+,([^ ]+)/)[1]);
 expCheck(firstY>42&&firstY<65,"correlated variables do not compress a constant curve to the middle");
+const variableNode={op:"x"};
+const numberNode=value=>({op:"number",value:String(value)});
+const mathFor=expression=>figure({...sineSpec,curves:[{expression}]}).math.join("");
+const simpleProduct=mathFor({op:"mul",left:numberNode(2),right:variableNode});
+expCheck(simpleProduct.includes("<mn>2</mn><mi>x</mi>")&&!simpleProduct.includes("<mo>(</mo>"),"conventional coefficient notation");
+const difference={op:"sub",left:variableNode,right:numberNode(1)};
+for(const expression of [{op:"pow",base:difference,exponent:2},{op:"pow",base:numberNode(-2),exponent:2},{op:"sub",left:variableNode,right:difference},{op:"mul",left:difference,right:variableNode}]){
+  expCheck(mathFor(expression).includes("<mo>(</mo>"),"preserve necessary grouping");
+}
