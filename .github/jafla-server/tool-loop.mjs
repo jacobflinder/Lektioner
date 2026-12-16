@@ -21,7 +21,15 @@ export function createToolLoop(provider,{python="python3"}={}){
   if(input.data.visibleStep||input.data.visibleFigure)return provider(input,meta);
   if(input.figureRequired===true){
    const graph=asksForGraph(input.data.question);
-   const first=await provider(input,meta);
+   const question=input.data.question;
+   const pair=/jämför|skillnad|olika (?:fall|exempel)|två exempel/iu.test(question);
+   const forceView=!graph&&["Fy1","Fy2"].includes(input.data.course)&&
+    /kraft(?:er|diagram|resultant|pil)|\d\s*N\s+(?:åt )?(?:höger|vänster|uppåt|nedåt)/iu.test(question)&&
+    !/lutande|vinkel|tre krafter|komposant|fält|elektr|magnet|central|moment/iu.test(question)&&
+    (/(?:balanserade|jämvikt|motriktade|motverkande)/iu.test(question)||question.match(/\d\s*N\s+(?:åt )?(?:höger|vänster|uppåt|nedåt)/gu)?.length===2);
+   const forceHint="Rita två axelparallella krafter på samma kropp. Höger och uppåt är positiva. Varje kraft har en enda komponent skild från noll, i newton. Pilarna ska vara motriktade eller vinkelräta. Använd frågans värden. Vid ren begreppsjämförelse får du ange egna tydligt märkta exempelvärden. Förklara pilarnas längder, riktningar och vad summan betyder. Sätt matematik i $...$. Ange käll-ID. steps och suggestions är tomma. Vid otillräckligt underlag, avstå med figure null. "+(pair?"Använd figure-set med två namngivna kraftfigurer.":"Använd forces med mass i kg och forces som två {x,y}.");
+   const first=await provider(forceView?{...input,forceView:pair?"pair":"single",
+    instructions:input.instructions.replace(structuredInstruction,"")+"\n"+forceHint}:input,meta);
    if(first?.blockedReason||signal?.aborted||!usage(first?.usageUnits)||first.usageUnits===0||reservationUnits-first.usageUnits<1024)return first;
    if(["assessment","out-of-scope"].includes(first.output?.outcome))return first;
    if(first.output?.outcome==="answer"){
@@ -57,9 +65,11 @@ export function createToolLoop(provider,{python="python3"}={}){
      return {output:null,usageUnits:total,metrics:second?.metrics,toolFailure:"figure-unavailable"};
     }
     const nodes=items.map(item=>item.title);
+    const captions=items.map(item=>item.caption.trim());
+    if(captions.some(c=>!c||c.length>72))return {output:null,usageUnits:total,metrics:second?.metrics,toolFailure:"figure-unavailable"};
     const links=layout==="flow"?items.slice(1).map((_,i)=>({from:i,to:i+1,label:""})):
       items.map(({caption},i)=>({from:i,to:i,label:caption}));
-    output={...output,figure:{version:1,kind:"diagram",layout,nodes,links}};
+    output={...output,figure:{version:1,kind:"diagram",layout,nodes,links,...(layout==="flow"?{captions}:{})}};
     try{validateChatExtras(output);}catch{return {output:null,usageUnits:total,metrics:second?.metrics,toolFailure:"figure-unavailable"};}
    }
    return {...second,output,usageUnits:total,metrics:{...second?.metrics,totalTokens:total,elapsedMs:Math.round(performance.now()-started),

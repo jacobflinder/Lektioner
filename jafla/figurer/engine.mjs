@@ -8,7 +8,7 @@ export function figure(request, step=0) {
   const num=(v,lo,hi)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi)fail();return v;};
   if(!request||typeof request!=="object")fail();
   int(step,0,2);
-  const W=440,H=request.kind==="diagram"?460:request.kind==="resistor-network"?400:request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
+  const W=440;let H=request.kind==="diagram"?460:request.kind==="resistor-network"?400:request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
   const line=(x,y,X,Y,color="#34495e",width=1.5,dash=false)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="5 4"':''}/>`;
   const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="17">${t}</text>`;
   // Arrowhead geometry adapted from Newton's Jafla 1.0 svgArrow (PR #555/#556).
@@ -318,14 +318,20 @@ export function figure(request, step=0) {
         }
       }else if(Object.hasOwn(request,"axes"))fail();
       const xSymbol=axes?.x.symbol??"x",ySymbol=axes?.y.symbol??"y";
-      const axisLabel=(symbol,unit)=>unit?symbol+" ("+unit+")":symbol;
+      const axisLabel=(symbol,unit)=>unit?symbol+" ("+unit.replace(/\^([23])/g,(_,n)=>n==="2"?"²":"³")+")":symbol;
       const curves=request.curves.map(c=>{
         if(generic){shape(c,["expression"]);return compileExpression(c.expression,[lo,hi],parameter?.value,parameterRange,xSymbol);}
         if(c?.type==="base"){shape(c,["type","C","a"]);const C=decimal(c.C,-1000,1000),a=decimal(c.a,.1,10);return {evaluate:x=>baseEval(C,a,x),math:form(C,a,mi("x"))};}
         if(c?.type==="natural"){shape(c,["type","C","k"]);const C=decimal(c.C,-1000,1000),k=decimal(c.k,-5,5);return {evaluate:x=>expEval(C,k,x),math:natural(C,k,mi("x"))};}
         fail();
       });
-      const ends=curves.flatMap(c=>generic?c.range:[c.evaluate(lo),c.evaluate(hi)]);
+      // Scale to the actual plotted vertices. Interval bounds are conservative
+      // (x - x spans a whole interval). Sliders still need one fixed scale.
+      const vertices=curves.map(c=>Array.from({length:241},(_,j)=>{
+        const x=j===240?hi:lo+(hi-lo)*j/240;
+        return [x,c.evaluate(x)];
+      }));
+      const ends=parameter?curves.flatMap(c=>c.range):vertices.flatMap(points=>points.map(([,y])=>y));
       if(ends.some(y=>!Number.isFinite(y)||Math.abs(y)>1e9))fail();
       const low0=Math.min(0,...ends),high0=Math.max(0,...ends),pad=(high0-low0||1)*.07;
       const low=low0-pad,high=high0+pad,X=x=>82+(x-lo)/(hi-lo)*320,Y=y=>240-(y-low)/(high-low)*198;
@@ -334,11 +340,11 @@ export function figure(request, step=0) {
       for(const x of ticks(lo,hi,4)){body+=line(X(x),42,X(x),240,"#e0e6ea",1)+line(X(x),240,X(x),246)+label(X(x),266,short(x));}
       for(const y of ticks(low,high,4)){body+=line(82,Y(y),402,Y(y),"#e0e6ea",1)+line(77,Y(y),82,Y(y))+label(73,Y(y)+5,short(y),"end");}
       body+=line(82,Y(0),407,Y(0))+line(82,240,402,240)+line(lo<=0&&hi>=0?X(0):82,240,lo<=0&&hi>=0?X(0):82,34)+
-        label(81,27,axisLabel(ySymbol,axes?.y.unit))+label(405,290,axisLabel(xSymbol,axes?.x.unit),"end");
+        label(18,27,axisLabel(ySymbol,axes?.y.unit),"start")+label(405,290,axisLabel(xSymbol,axes?.x.unit),"end");
       const colors=[blue,orange,purple],names=["f","g","h"];
       result={domain:[lo,hi],curves:[],...(axes?{axes:{x:{...axes.x},y:{...axes.y}}}:{}),...(parameter?{parameter,yDomain:[low,high]}:{})};
       for(const [i,c] of curves.entries()){
-        const name=names[i],color=colors[i],points=Array.from({length:241},(_,j)=>{const x=lo+(hi-lo)*j/240;return [X(x),Y(c.evaluate(x))];});
+        const name=names[i],color=colors[i],points=vertices[i].map(([x,y])=>[X(x),Y(y)]);
         body+=poly(points,color,name);
         add(curves.length===1?mi(ySymbol):fn(name,mi(xSymbol)),mo("="),c.math);
         if(curves.length>1)body+=line(82+i*95,305,102+i*95,305,color,3)+label(109+i*95,310,name,"start",color);
@@ -695,7 +701,8 @@ export function figure(request, step=0) {
     if(maxRadius>0)body+=label(220,280,"Samma skala på Re- och Im-axlarna");
     result=output;
   }else if(request.kind==="diagram"){
-    shape(request,["version","kind","layout","nodes","links"]);int(request.version,1,1);
+    const detailed=request.layout==="flow"&&Object.hasOwn(request,"captions");
+    shape(request,["version","kind","layout","nodes","links",...(detailed?["captions"]:[])]);int(request.version,1,1);
     if(!["flow","compare","cycle"].includes(request.layout)||!Array.isArray(request.nodes)||request.nodes.length<2||request.nodes.length>5||
        !Array.isArray(request.links)||request.links.length<1||request.links.length>7)fail();
     const text=(s,max,optional=false)=>{
@@ -707,14 +714,41 @@ export function figure(request, step=0) {
       '$1<tspan baseline-shift="sub" font-size="9">$2</tspan>');
     const nodes=request.nodes.map(n=>text(n,50)),flow=request.layout==="flow",cycle=request.layout==="cycle";
     if(new Set(nodes).size!==nodes.length)fail();
-    const width=flow?205:cycle?128:150,height=55;
+    const width=flow?336:cycle?128:180,height=cycle?90:72;
+    const stride=detailed?172:flow?118:180;
+    H=cycle?460:flow?nodes.length*stride-18:Math.ceil(nodes.length/2)*stride;
+    // Keep words together and reserve space for wide glyphs. Each line also
+    // has a hard SVG width cap for unusual fonts and long identifiers.
+    const weight=c=>/[WMÅÄÖ@]/u.test(c)?1:/[ iljtfr.,]/u.test(c)?.35:.64;
+    const measure=s=>Array.from(s).reduce((n,c)=>n+weight(c),0);
+    const wrap=(s,max,size)=>{
+      const lines=[];let current="";
+      for(const word of s.split(/\s+/u)){
+        if(current&&measure(current+" "+word)*size>max){lines.push(current);current="";}
+        if(current)current+=" ";
+        for(const c of word){
+          if(current&&measure(current+c)*size>max){lines.push(current);current="";}
+          current+=c;
+        }
+      }
+      if(current)lines.push(current);
+      return lines;
+    };
+    const caption=(x,y,value,max,size,color="#172b36")=>{
+      const fit=measure(value)*size>max*.92?' textLength="'+max+'" lengthAdjust="spacingAndGlyphs"':"";
+      return label(x,y,diagramText(value),"middle",color).replace('font-size="17"','font-size="'+size+'"'+fit);
+    };
     const points=nodes.map((_,i)=>{
-      if(flow)return [190,45+i*90];
-      if(!cycle)return [i%2?334:106,60+Math.floor(i/2)*148];
+      if(flow)return [220,52+i*stride];
+      if(!cycle)return [i%2?330:110,52+Math.floor(i/2)*stride];
       const a=i*2*Math.PI/nodes.length-Math.PI/2;
       return [220+132*Math.cos(a),228+158*Math.sin(a)];
     });
-    const seen=new Set(),relations=[],captions=new Map();
+    const seen=new Set(),relations=[],captions=new Map(),legend=[];
+    if(detailed){
+      if(!Array.isArray(request.captions)||request.captions.length!==nodes.length)fail();
+      request.captions.forEach((value,i)=>captions.set(i,text(value,72)));
+    }
     for(const edge of request.links){
       shape(edge,["from","to","label"]);
       const from=int(edge.from,0,nodes.length-1),to=int(edge.to,0,nodes.length-1);
@@ -730,22 +764,34 @@ export function figure(request, step=0) {
       const [x,y]=points[from],[X,Y]=points[to],dx=X-x,dy=Y-y;
       const trim=Math.min(dx?width/2/Math.abs(dx):Infinity,dy?height/2/Math.abs(dy):Infinity);
       if(trim>=.48)fail();
-      body+=arrow(x+dx*trim,y+dy*trim,dx*(1-2*trim),dy*(1-2*trim),blue,2.1);
-      if(relation){
-        const tx=(x+X)/2+(flow?10:0),ty=(y+Y)/2+(flow?5:-8);
-        body+=label(tx,ty,diagramText(relation),flow?"start":"middle",blue).replace('font-size="17"','font-size="12"');
-      }
+      if(detailed){
+        if(to!==from+1||relation)fail();
+        body+=arrow(x,y+height/2+74,0,dy-height-74,blue,2.1);
+      }else body+=arrow(x+dx*trim,y+dy*trim,dx*(1-2*trim),dy*(1-2*trim),blue,2.1);
+      if(relation&&flow&&Math.abs(from-to)===1){
+        body+=caption(325,(y+Y)/2+4,relation,185,12,blue);
+      }else if(relation)legend.push((from+1)+" → "+(to+1)+"   "+relation);
       relations.push({from:nodes[from],to:nodes[to],label:relation});
     }
-    const wrap=s=>s.match(/.{1,24}(?:\s|$)|.{1,24}/gu).map(part=>part.trim()).filter(Boolean);
     nodes.forEach((value,i)=>{
-      const [x,y]=points[i], chunks=wrap(value);
+      const [x,y]=points[i],max=width-18;
+      const lines=(value,cy,limit,size,color)=>{
+        let chunks=wrap(value,max,size);
+        while(chunks.length>limit&&size>10)chunks=wrap(value,max,--size);
+        if(chunks.length>limit){
+          const chars=Array.from(value),n=Math.ceil(chars.length/limit);
+          chunks=Array.from({length:limit},(_,j)=>chars.slice(j*n,(j+1)*n).join(""));
+        }
+        chunks.forEach((chunk,j)=>{body+=caption(x,cy+size*.35+(j-(chunks.length-1)/2)*(size+3),chunk,max,size,color);});
+      };
       body+=rect(x-width/2,y-height/2,width,height,"#edf5fa");
-      chunks.forEach((chunk,j)=>{body+=label(x,y+5+(j-(chunks.length-1)/2)*15,diagramText(chunk)).replace('font-size="17"','font-size="12"');});
-      if(captions.has(i))wrap(captions.get(i)).forEach((chunk,j)=>{
-        body+=label(x,y+height/2+17+j*15,diagramText(chunk),"middle",blue).replace('font-size="17"','font-size="12"');
-      });
+      lines(legend.length?(i+1)+". "+value:value,y,cycle?5:3,cycle?13:15);
+      if(captions.has(i))lines(captions.get(i),y+height/2+(detailed?34:42),detailed?4:5,13,blue);
     });
+    for(const entry of legend){
+      body+=caption(220,H+15,entry,400,14,blue);
+      H+=26;
+    }
     title=request.layout==="compare"?"Jämför samband":"Sambandsdiagram";
     summary=[...relations.map(r=>r.from+" → "+r.to+(r.label?" ("+r.label+")":"")),
       ...[...captions].map(([i,caption])=>nodes[i]+": "+caption)].join(". ")+".";

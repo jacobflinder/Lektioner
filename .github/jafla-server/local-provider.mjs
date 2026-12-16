@@ -24,6 +24,16 @@ const visualFormat=strictFormat("jafla_visual_answer",{anyOf:[
  strictObject({...tutorSchema.properties,outcome:{type:"string",enum:["answer"]},figure:{type:"object"}}),
  strictObject({...tutorSchema.properties,outcome:{type:"string",enum:["insufficient","assessment","out-of-scope"]},figure:{type:"null"}}),
 ]});
+const forceSpec=strictObject({
+ version:{type:"integer",enum:[1]},kind:{type:"string",enum:["forces"]},
+ mass:{type:"number",minimum:0.1,maximum:1000},
+ forces:arrayOf(strictObject({x:{type:"integer"},y:{type:"integer"}}),2,2)
+});
+const forceResponse=spec=>strictFormat("jafla_force_visual",strictObject({...tutorSchema.properties,
+ steps:arrayOf(dataObject,0),suggestions:arrayOf(textValue,0),figure:{anyOf:[spec,{type:"null"}]}}));
+const forceFormat=forceResponse(forceSpec);
+const forceComparison=forceResponse(strictObject({version:{type:"integer",enum:[1]},kind:{type:"string",enum:["figure-set"]},
+ figures:arrayOf(strictObject({title:textValue,figure:forceSpec}),2,2)}));
 const diagramSchema=strictObject({
  layout:{type:"string",enum:["flow","compare"]},
  items:arrayOf(strictObject({title:{type:"string",maxLength:50},caption:{type:"string",maxLength:72}}),5,2),
@@ -123,7 +133,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
   if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3","jafla-structured-chat-v4","jafla-tool-turn-v1"].includes(input.outputContract))throw Error("Invalid text output contract");
   const schema=bound?boundFormat:toolTurn?toolTurnFormat:structured?
-   input.graphOnly?graphFormat:input.diagramOnly?diagramFormat:input.figureRequired?visualFormat:input.data.visibleStep||input.data.visibleFigure?explainedFormat:tutorFormat:undefined;
+   input.forceView==="pair"?forceComparison:input.forceView==="single"?forceFormat:input.graphOnly?graphFormat:input.diagramOnly?diagramFormat:input.figureRequired?visualFormat:input.data.visibleStep||input.data.visibleFigure?explainedFormat:tutorFormat:undefined;
   const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits},undefined,schema);
   if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
   if(bound){

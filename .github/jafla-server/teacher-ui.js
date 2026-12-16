@@ -91,17 +91,24 @@ function importTrustedMarkup(markup,namespace,tag){
 // Render a bounded subset of model math as DOM nodes. Unrecognized
 // notation stays visible as text. Display never confers a calculation check.
 function renderTutorFormula(expression){
- if(expression.length>240)return null;
+ if(expression.length>768)return null;
  const superscript="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻",subscript="₀₁₂₃₄₅₆₇₈₉₊₋";
  const scriptValue=(text,alphabet)=>Array.from(text,c=>"0123456789+−"[alphabet.indexOf(c)]).join("");
- const source=expression.replace(/\\(?:left|right)(?=[()[\]|])/g,"")
+ const source=expression
+  .replace(/\\(?:dfrac|tfrac)\b/g,"\\frac")
+  .replace(/\\(?:displaystyle|textstyle|limits)\b/g,"")
+  .replace(/\\(?:quad|qquad|thinspace)\b|\\:/g,"\\;")
+  .replace(/\\(?:operatorname|mathit|mathbf)\{/g,"\\mathrm{")
+  .replace(/\\%/g,"%").replace(/\{,\}/g,",")
+  .replace(/\^\{?\\circ\}?/g,"°")
+  .replace(/\\(?:left|right)(?=[()[\]|])/g,"")
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g,text=>"^{"+scriptValue(text,superscript)+"}")
   .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋]+/g,text=>"_{"+scriptValue(text,subscript)+"}");
  const tokens=source.match(/\\text\{[\p{L}\d +−°.,/·-]{1,48}\}|\\[A-Za-z]+|\\[,;! ]|\d+(?:[.,]\d+)?|\s+|./gsu)??[];
  const parts=tokens.filter(token=>!/^\s+$/.test(token)&&token!=="\\!");
- const signs={cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′",int:"∫",sum:"∑",prod:"∏",to:"→"};
- const letters={pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω",infty:"∞"};
- const uprightNames=new Set(["sin","cos","tan","ln","log","exp","lim"]);
+ const signs={leq:"≤",geq:"≥",ne:"≠",equiv:"≡",propto:"∝",rightarrow:"→",Rightarrow:"⇒",Leftrightarrow:"⇔",mp:"∓",partial:"∂",angle:"∠",perp:"⊥",parallel:"∥",in:"∈",ldots:"…",cdots:"⋯",cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′",int:"∫",sum:"∑",prod:"∏",to:"→"};
+ const letters={gamma:"γ",delta:"δ",epsilon:"ε",varepsilon:"ϵ",eta:"η",kappa:"κ",mu:"μ",nu:"ν",xi:"ξ",rho:"ρ",sigma:"σ",tau:"τ",phi:"ϕ",varphi:"φ",chi:"χ",psi:"ψ",omega:"ω",Gamma:"Γ",Phi:"Φ",Sigma:"Σ",Theta:"Θ",Psi:"Ψ",pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω",infty:"∞"};
+ const uprightNames=new Set(["sin","cos","tan","ln","log","exp","lim","arcsin","arccos","arctan","max","min","cot"]);
  const node=(name,...children)=>{
   const element=document.createElementNS("http://www.w3.org/1998/Math/MathML",name);
   element.append(...children);
@@ -138,6 +145,14 @@ function renderTutorFormula(expression){
    const end=token==="("?")":"]";
    return node("mrow",node("mo",token),sequence(end,depth),node("mo",end));
   }
+  if(["\\vec","\\bar","\\overline","\\hat","\\dot","\\ddot"].includes(token)){
+   const mark={"\\vec":"→","\\hat":"^","\\dot":"˙","\\ddot":"¨"}[token]??"¯";
+   return node("mover",atom(depth+1),node("mo",mark));
+  }
+  if(token==="\\sqrt"&&parts[position]==="["){
+   position++;const index=sequence("]",depth+1);
+   return node("mroot",atom(depth+1),index);
+  }
   if(token==="\\sqrt"||token==="\\frac"){
    if(parts[position++]!=="{")throw new SyntaxError();
    const first=sequence("}",depth);
@@ -167,18 +182,35 @@ function renderTutorFormula(expression){
   if(/^\d/.test(token))return node("mn",token);
   if(/^[\p{L}∞]$/u.test(token))return node("mi",token);
   if(token==="'")return node("mo","′");
-  if(/^[+\-−·×÷*/=≈<>≤≥±|,!′″:∫∑∏→]$/.test(token))return node("mo",token==="-"?"−":token);
+  if(/^[+\-−·×÷*/=≈<>≤≥±|,!′″:°%∞∝⇒⇔∈∠∂≠∓…∫∑∏→]$/.test(token))return node("mo",token==="-"?"−":token==="*"?"·":token);
   throw new SyntaxError();
  }
- try{return node("math",sequence(null,0));}catch(e){if(e instanceof SyntaxError)return null;throw e;}
+ try{
+  // Preserve the model's grouping. Promote only simple, unambiguous quotients.
+  const row=sequence(null,0);
+  const items=Array.from(row.children);
+  const slash=items.findIndex(el=>el.localName==="mo"&&el.textContent==="/");
+  const simple=el=>el&&["mi","mn","msub","msup","mrow"].includes(el.localName)&&!el.querySelector('[mathvariant="normal"]')&&!el.hasAttribute("mathvariant");
+  if(expression!=="m/s"&&expression!=="m/s^2"&&simple(items[slash-1])&&simple(items[slash+1])&&
+     (slash===1||items[slash-2]?.textContent==="=")&&slash===items.length-2){
+   items[slash].replaceWith(node("mfrac",items[slash-1],items[slash+1]));
+  }
+  return node("math",row);
+ }catch(e){if(e instanceof SyntaxError)return null;throw e;}
 }
 const delimitedTutorFormula=/\$\$([^$]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/;
 // Older model replies omit math delimiters. Require both integral bounds and
 // a differential before treating ordinary text as a formula.
 const legacyTutorIntegral=/∫(?:[_^](?:\{[^{}\n]{1,24}\}|[\p{L}\d∞])){2}[ \t]*[A-Za-z0-9π()+*\/.^_{} \t−·×²³-]{1,80}?\bd[a-z](?!\p{L})(?:[ \t]*=[ \t]*[A-Za-z]\([\da-z]+\)[ \t]*[−-][ \t]*[A-Za-z]\([\da-z]+\))?/u;
+// Bare school notation from older replies and user questions. Keep prose outside.
+const bareTutorAtom=/(?:\d+(?:[.,]\d+)?[a-zA-Zα-ωΑ-Ω]?|[a-zA-Zα-ωΑ-Ω](?:_[a-zA-Zåäö0-9]{1,6})?)/u;
+const bareTutorMath=new RegExp(
+ "(?<![\\p{L}\\d_])"+String.raw`(?:[a-zA-Zα-ωΑ-Ω](?:_[a-zA-Zåäö0-9]{1,6})?(?:['′]?\([a-zA-Z]\))?[ \t]*=[ \t]*)?`+
+ bareTutorAtom.source+String.raw`(?:\^(?:\{[-+\d\p{L}]+\}|-?\d+)|[ \t]*(?:[·*/+−-]|\\cdot\b)[ \t]*`+
+ bareTutorAtom.source+"){1,12}(?![\\p{L}\\d_^²³])","u");
 const standaloneTutorMath=/(?<![\p{L}\d_])(?:m\/s(?:²|\^2)|[\p{L}][⁰¹²³⁴⁵⁶⁷⁸⁹]+|\p{L}_[\p{L}\d]{1,8})(?![\p{L}\d_])/u;
 function showTutorText(element,text){
- const formulas=new RegExp(delimitedTutorFormula.source+"|("+legacyTutorIntegral.source+")|("+standaloneTutorMath.source+")|\\*\\*([^*\\n]{1,240})\\*\\*","gu");
+ const formulas=new RegExp(delimitedTutorFormula.source+"|("+legacyTutorIntegral.source+")|("+bareTutorMath.source+"|"+standaloneTutorMath.source+")|\\*\\*([^*\\n]{1,240})\\*\\*","gu");
  let offset=0;
  for(const match of text.matchAll(formulas)){
   if(match[7]!==undefined){
@@ -187,8 +219,10 @@ function showTutorText(element,text){
    offset=match.index+match[0].length;continue;
   }
   const expression=match[1]??match[2]??match[3]??match[4]??match[5]??match[6];
-  const math=renderTutorFormula(match[6]?.startsWith("m/s")?"\\mathrm{m}/\\mathrm{s}^2":
-   match[6]?.includes("_")?expression.replace(/_([\p{L}\d]+)$/u,"_{$1}"):expression);
+  if(match[6]&&/^[0-9., /-]+$/.test(expression))continue;
+  if(match[6]&&expression==="m/s"){element.append(text.slice(offset,match.index),renderTutorFormula("\\mathrm{m}/\\mathrm{s}"));offset=match.index+match[0].length;continue;}
+  const math=renderTutorFormula(/^m\/s(?:²|\^2)$/.test(match[6])?"\\mathrm{m}/\\mathrm{s}^2":
+   match[6]?.includes("_")?expression.replace(/_([\p{L}\d]+)/gu,"_{$1}"):expression);
   if(!math)continue;
   element.append(text.slice(offset,match.index));
   if(match[1]!==undefined||match[4]!==undefined){
@@ -325,7 +359,7 @@ function appendLegacyChat(question,r,stepIndex=null){
  function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{if(!busy&&generation===chatGeneration)fn()};return b}
  function propose(text,index=null){selectedStep=index;$("question").value=text;$("question").focus();$("dialogue-status").textContent=index===null?"Redigera frågan eller skicka den.":"Frågan gäller steg "+(index+1)+". Redigera eller skicka."}
  if(steps.length){let i=0;const section=document.createElement("section"),h=document.createElement("h3");h.textContent="Lösningssteg";section.append(h);const next=button("Visa nästa steg",()=>reveal());function reveal(){if(i>=steps.length)return;const index=i++,s=steps[index],block=document.createElement("article"),title=document.createElement("h4"),p=document.createElement("p");title.textContent="Steg "+(index+1)+": "+s.title;p.textContent=s.text;block.dataset.solutionStep=String(index);const explain=button("Förklara detta steg bättre",()=>{if(dialogueToken){propose("Kan du förklara detta steg bättre?",index);$("ask").click();}else $("dialogue-status").textContent="Dialogens tids-/steggräns har nåtts. Börja en ny dialog."});block.append(title,p);for(const m of r.equationChecks?.steps?.[index]??[]){const math=document.createElement("div");math.className="math-scroll";math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));block.append(math)}block.append(explain);section.insertBefore(block,next);next.disabled=i>=steps.length;next.textContent=next.disabled?"Alla steg visas":"Visa nästa steg";}if(r.equationChecks?.status==="match"){const note=document.createElement("p");note.textContent=r.equationChecks.scope;section.append(note)}section.append(next);tools.append(section);reveal();}
- if(r.visualization&&Array.isArray(r.visualization.states)&&r.visualization.states.length){try{const v=r.visualization,section=document.createElement("section"),note=document.createElement("p"),fig=document.createElement("figure"),math=document.createElement("div");math.className="math-scroll";note.textContent=v.scope;section.append(note,fig,math);let index=0,prior=0;const next=button("Visa nästa figursteg",()=>{index++;render()});function render(){const s=v.states[index];fig.replaceChildren(importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"));const cap=document.createElement("figcaption");cap.textContent=s.summary;fig.append(cap);for(const m of s.math.slice(prior))math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));prior=s.math.length;next.hidden=index>=v.states.length-1;}section.append(next);render();tools.append(section)}catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";tools.append(p)}}
+ if(r.visualization&&Array.isArray(r.visualization.states)&&r.visualization.states.length){try{const v=r.visualization,section=document.createElement("section"),note=document.createElement("p"),fig=document.createElement("figure"),math=document.createElement("div");math.className="math-scroll";note.textContent=v.scope;section.append(note,fig,math);let index=0,prior=0;const next=button("Visa nästa figursteg",()=>{index++;render()});function render(){const s=v.states[index];fig.replaceChildren(importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"));const cap=document.createElement("figcaption");showTutorText(cap,s.summary);fig.append(cap);for(const m of s.math.slice(prior))math.append(importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math"));prior=s.math.length;next.hidden=index>=v.states.length-1;}section.append(next);render();tools.append(section)}catch{const p=document.createElement("p");p.textContent="Figuren kunde inte visas.";tools.append(p)}}
  if(suggestions.length){const section=document.createElement("section"),h=document.createElement("h3");h.textContent="Förslag på följdfrågor";section.append(h);for(const s of suggestions)section.append(button(s,()=>propose(s)));tools.append(section)}
 }
 function appendChat(question,r,stepIndex=null,resource=null){
@@ -454,7 +488,7 @@ async function attachGraphSlider(section,fig,math,spec,generation){
    try{
     const i=Number(range.value),n=grid.at(i),s=figure({...spec,parameter:{...spec.parameter,index:i}},0);
     // Construct all output before replacing the current graph. No stale math on failure.
-    const svg=importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"),rows=s.math.map(m=>importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math")),cap=document.createElement("figcaption");cap.textContent=s.summary;
+    const svg=importTrustedMarkup(s.svg,"http://www.w3.org/2000/svg","svg"),rows=s.math.map(m=>importTrustedMarkup(m,"http://www.w3.org/1998/Math/MathML","math")),cap=document.createElement("figcaption");showTutorText(cap,s.summary);
     fig.replaceChildren(svg,cap);math.replaceChildren(...rows);value.textContent="p = "+n.text;status.textContent="Samma axelskala. Grafen räknas om lokalt.";reset.disabled=i===index;
    }catch{range.disabled=true;reset.disabled=true;status.textContent="Reglaget kunde inte beräknas säkert. Senaste giltiga graf visas.";}
   };

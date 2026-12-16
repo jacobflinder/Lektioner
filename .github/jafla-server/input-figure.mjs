@@ -110,5 +110,6 @@ function expressionGraph(question) {
 
 export function readInputFigure(question) {
   const text=question.replace(/[¹²³⁴⁵⁶⁷⁸]/gu,digit=>"^"+digit.normalize("NFKC")).normalize("NFKC").replace(/−/gu,"-").trim().replace(/[?.!]+$/u,"");
-  return trigGraph(text)??expressionGraph(text)??forceDiagram(text);
+  const graph=text.replace(/(?:,? och|\.?) förklara (?:den|grafen|kurvan)(?: kort)?$/iu,"");
+  return trigGraph(graph)??expressionGraph(graph)??forceDiagram(text);
 }

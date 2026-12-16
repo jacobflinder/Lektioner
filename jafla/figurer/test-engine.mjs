@@ -212,3 +212,9 @@ for(const q of [cp("power",{unit:"rad",base:pr(2),exponent:2}),cp("power",{unit:
  let rejected=false;try{figure(q)}catch(e){rejected=e instanceof TypeError}cxCheck(rejected,"invalid complex data denied");
 }
 console.log("PASS",complexTests,"general exact polar operations and rotation geometry");
+
+const compactDiagram=figure({kind:"diagram",version:1,layout:"compare",nodes:["Balanserade krafter","Obalanserade krafter"],links:[{from:0,to:0,label:"Accelerationen är noll"},{from:1,to:1,label:"Hastigheten förändras"}]});
+expCheck(compactDiagram.svg.includes('viewBox="0 0 440 180"'),"no empty rows beneath two comparisons");
+const correlated=figure({...sineSpec,domain:[0,100],curves:[{expression:{op:"add",left:{op:"sub",left:{op:"x"},right:{op:"x"}},right:{op:"number",value:"1"}}}]});
+const firstY=Number(correlated.svg.match(/data-curve="f"[^>]*points="[^,]+,([^ ]+)/)[1]);
+expCheck(firstY>42&&firstY<65,"correlated variables do not compress a constant curve to the middle");

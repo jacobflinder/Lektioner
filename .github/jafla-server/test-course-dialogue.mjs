@@ -45,6 +45,13 @@ try{
  const fallback=await fallbackProvider({outputContract:"jafla-structured-chat-v4",figureRequired:true,instructions:"Syntetisk instruktion.",data:{question:"Visa två exempel."}},{reservationUnits:6000});
  assert.equal(fallback.usageUnits,70);
  assert.match(figure(fallback.output.figure,0).svg,/<tspan baseline-shift="sub" font-size="9">res<\/tspan>/);
+ const flowProvider=createToolLoop(async input=>({usageUnits:35,output:{
+  outcome:"answer",answer:"Ett samband.",citations:["a"],steps:[],suggestions:[],
+  figure:input.diagramOnly?{layout:"flow",items:[{title:"Orsak",caption:"Kraften ändras"},{title:"Följd",caption:"Accelerationen ändras"}]}:{kind:"unavailable"},
+ }}));
+ const flow=await flowProvider({outputContract:"jafla-structured-chat-v4",figureRequired:true,instructions:"",data:{question:"Visa förloppet."}},{reservationUnits:6000});
+ assert.match(figure(flow.output.figure).svg,/Kraften ändras/);
+ assert.equal(readInputFigure("Rita grafen för y=x^3-2x+1 från -2 till 3 och förklara den.")?.kind,"expression-graph");
  const attempts=[];
  const retry=createSimulatedPipeline({gate:createPilotGate({...base,reserveUnits:10000}),pedagogy:"Syntetiskt underlag",structuredChat:true,fitEvidence:true,
   provider:async (input,meta)=>{
