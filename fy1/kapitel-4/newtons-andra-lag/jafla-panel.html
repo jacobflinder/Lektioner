@@ -516,6 +516,9 @@ function make(kind,i,serial=0,level=1){
  const T=10*(2+j%5),n0=1600+400*j;
  q.steps.splice(1,0,step('Startaktiviteten',m(sub('A',0),eq,mi('λ'),sub('N',0),eq,fr(mi('ln')+mn(2),mn(T)),mul,mn(n0),mo('≈'),mn(fmt(Math.round(Math.LN2/T*n0*100)/100)),unit('Bq'))));
  }
+ if(id==='lambda'){const T=10*(2+j%5);q.errors.push(er(1/T,'Det kan vara inversen av halveringstiden. Sönderfallskonstanten innehåller också ln 2.'),er(T/Math.LN2,'Sönderfallskonstanten har enheten invers tid. Kontrollera vilken storhet som står i nämnaren.'));}
+ if(id==='carbon'){const h=1+j%4;q.errors.push(er(h,'Det kan vara antalet halveringstider. Vi söker åldern i år.'),er(5730/2**h,'Den återstående andelen är inte samma sak som en andel av halveringstiden. Följ halveringarna.'));}
+ if(id==='angle'){const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6],ratio=pair[0]/pair[1];q.errors.push(er(Math.atan(ratio),'Det kan vara vinkeln i radianer. Kontrollera att räknaren står i gradläge.'),er(Math.atan(1/ratio)*180/Math.PI,'Det kan vara den andra spetsiga vinkeln. Kontrollera vilken katet som står i täljaren.'));}
  if(!q.expected)throw Error('missing task');parse(q.expected);return q;
 }
 
@@ -571,7 +574,7 @@ function diagnose(q,kind,i,serial=0,level=1){
  let f=id==='tan30'?'tan':id==='exact45'?(j%2?'cos':'sin'):j%4<2?'sin':'cos';
  if(id==='end'){axis(f);c('Var finns punkten i det givna ändläget?',['På positiva x-axeln','På positiva y-axeln'],j%2?1:0,'0° ligger på positiva x-axeln, 90° på positiva y-axeln. Läs koordinaterna.');}
  else{
- role(f);
+ if(id==='tan30')c('Vilken kvot ger tangens från sinus och cosinus?',['sin v / cos v','cos v / sin v'],0,'Tangens är sinus genom cosinus. Använd de exakta bråken innan du förenklar.');else role(f);
  if(id==='exact45')n('Om kateterna är 1, vad är hypotenusan exakt?','sqrt(2)','','Pythagoras: hypotenusan är roten ur summan 1² + 1².');
  else if(id==='exact3060'||id==='tan30'){let angle=id==='tan30'?[30,45,60][j%3]:j%2?60:30;if(angle===45)n('Vad är hypotenusan om båda kateterna är 1?','sqrt(2)','','Använd Pythagoras på den halva kvadraten.');else n('I den halva liksidiga triangeln är korta kateten 1 och hypotenusan 2. Hur lång är långa kateten?','sqrt(3)','','Pythagoras ger roten ur 4 − 1.');}
  c('Hur får du ett exakt svar?',['Behåll bråk och rotuttryck','Avrunda alltid till tre decimaler'],0,'Ett avrundat decimaltal är inte ett exakt rotuttryck. Förläng vid behov med samma rot i täljare och nämnare.');
@@ -643,6 +646,53 @@ function diagnose(q,kind,i,serial=0,level=1){
  n('Vad är den drivande tyngdkraftens belopp?',fmt(mb*9.82),'N','Endast den hängande viktens tyngdkraft driver det friktionsfria systemet längs rörelsen.');
  if(hard||j%2===1)c('Vilket system väljer du när spännkraften ska beräknas?',['Vagnen ensam','Hela systemet'],0,'Spännkraften är den horisontella resultanten på vagnen ensam. Använd vagnens massa gånger systemets acceleration.');
  }}
+
+ // Short worked prerequisite examples: different numbers than the main problem
+ // where possible. These do not replace the original problem or give a mastery verdict.
+ const foundations={
+ neutron:['I en kärna med 8 protoner och 9 neutroner är atomnumret 8 och masstalet 17.','Atomnumret är alltid protonantalet. En kärna med Z = 5 har fem protoner.','Om 17 nukleoner innehåller 8 protoner återstår 17 − 8 = 9 neutroner.'],
+ alpha:['En heliumkärna har två protoner. Alfapartikeln är just en heliumkärna.','Två protoner och två neutroner bildar tillsammans fyra nukleoner.','Vid alfa måste både masstal och laddning bevaras totalt: exempelvis 210 − 4 = 206 för A och 84 − 2 = 82 för Z.'],
+ mass:['Bindning innebär att energi frigörs. Massan för det bundna systemet är lägre än för de fria delarna.','Exempel med påhittade massor: 5,010 u − 5,000 u = 0,010 u. Skriv den större massan först.'],
+ binding:['Masstalet 12 betyder tolv nukleoner sammanlagt.','Om en total energi på 60 MeV fördelas på 10 nukleoner blir det 6 MeV per nukleon.'],
+ chain:['Om A går från 220 till 208 har A minskat med 12.','En alfapartikel tar med fyra nukleoner. En beta-minus-partikel ändrar inte antalet nukleoner.','En minskning med 12 motsvarar tre grupper om fyra: 12/4 = 3.'],
+ op:['Identifiera sidan mitt emot den markerade vinkeln först. Hypotenusan ligger mitt emot 90° och är längst.','Om 0,5 = x/10 kan båda leden multipliceras med 10: x = 5.','I en triangel med hypotenusan 10 cm kan ingen katet vara 12 cm.'],
+ adj:['Den närliggande kateten ligger intill referensvinkeln, men är inte hypotenusan.','Om 0,8 = x/10 blir x = 0,8 · 10.','Hypotenusan är alltid längre än vardera kateten.'],
+ hyp:['Sinus jämför motstående katet med hypotenusan. Identifiera vilken av dem som är okänd.','Om 0,5 = 3/c får du först 0,5c = 3 och sedan c = 3/0,5.','Om kateten är 3 cm måste hypotenusan vara längre än 3 cm.'],
+ angle:['Tangens jämför motstående med närliggande katet, utan hypotenusan.','En kvot som 6/8 kan förkortas med 2 till 3/4.','Om tan v = 1 ger arctan(1) vinkeln 45° i gradläge.'],
+ diag:['En kvadrats diagonal delar kvadraten i två rätvinkliga trianglar.','Kateter 3 och 4 ger hypotenusans kvadrat 9 + 16 = 25.','Om c² = 25 och c är en längd, väljer vi c = 5, inte −5.'],
+ exact45:['Båda kateterna i en halv kvadrat är lika långa. Sinus och cosinus blir därför samma kvot.','Med två kateter som båda är 1 får hypotenusan kvadraten 1 + 1.','Roten ur två är inte exakt samma som 1,414. Behåll roten vid exakt beräkning.'],
+ exact3060:['En höjd i en liksidig triangel halverar basen och spetsvinkeln. Välj referensvinkel innan du namnger kateterna.','Om hypotenusan är 2 och korta kateten 1, är den långa katetens kvadrat 2² − 1².','Ett bråk kan förlängas med samma faktor i täljare och nämnare utan att värdet ändras.'],
+ tan30:['Dividera bråk genom att multiplicera med det andra bråkets invers: (1/2)/(3/4) = (1/2)·(4/3).','Pythagoras: använd kateternas kvadrater eller dra av den kända katetens kvadrat från hypotenusans kvadrat.','Förenkla utan avrundning. Exempel: 1/√5 = √5/5.'],
+ end:['På enhetscirkeln avläses cosinus längs x-axeln och sinus längs y-axeln.','Vinkeln mäts från positiva x-axeln. Ett kvarts varv moturs är 90°.'],
+ rational:['Om du multiplicerar både täljare och nämnare med exempelvis √5 ändras inte bråkets värde.','Produkten √5·√5 är 5. Det är därför nämnaren blir ett rationellt heltal i denna typ av uppgift.'],
+ exactside:['När motstående katet och hypotenusa jämförs används sinus.','En halv kvadrat ger två lika kateter och hypotenusan √2 när kateterna är 1.','Om k = x/10 multiplicerar du båda leden med 10 för att få x = 10k.'],
+ circlecheck:['Kvadrera ett negativt tal med parentes: (−0,3)² = 0,09.','Exempel: (−0,4)² = 0,16.','Avståndet till origo är hypotenusan. För radie 1 gäller x² + y² = 1.'],
+ coordinate:['Punkten (0,3; 0,4) har x = 0,3 och y = 0,4.','Till vänster om y-axeln är x negativt. Under x-axeln är y negativt.'],
+ tantwo:['En punkts första koordinat är x, vilket motsvarar cosinus på enhetscirkeln.','En punkts andra koordinat är y, vilket motsvarar sinus på enhetscirkeln.','Två negativa tal i en kvot ger ett positivt tal: (−2)/(−3) = 2/3.'],
+ symy:['Spegla punkten (2; 3) i y-axeln: den blir (−2; 3). Höjden ändras inte.','På övre halvvarvet är vinklarna till de speglade radierna tillsammans 180°.'],
+ symx:['Spegla punkten (2; 3) i x-axeln: den blir (2; −3).','En vinkel på 20° speglad i x-axeln blir −20°, vilket också är 340° efter ett helt varv.'],
+ turn:['Ett halvt varv är 180° och två halva varv är 360°.','Exempel: 10° plus två hela varv är 10° + 2·360° = 730°. Slutpunkten är densamma.'],
+ half:['Exempel: 80 → 40 → 20. Det är hälften av föregående antal som återstår varje gång.','En halvering av 120 ger 60. Nästa halvering utgår från 60, inte 120.','Tre halveringstider betyder faktorn (1/2)³.'],
+ lambda:['Halveringstiden mäter en tid; sönderfallskonstanten mäter sönderfall per tidsenhet. En längre halveringstid ger en mindre konstant.','Om en dimensionslös storhet delas med tiden i sekunder får den enheten s⁻¹.'],
+ activity:['Sambandet mellan halveringstid och sönderfallskonstant är λT½ = ln 2. Lös ut λ.','Exempel: T½ = 10 s ger λ = ln 2 / 10 s ≈ 0,06931 s⁻¹. Använd oavrundat värde vidare.','Om 15 minuter har gått och halveringstiden är 5 minuter har tre halveringstider gått.','Exempel: 800 kärnor efter två halveringstider ger 800/4 = 200.','A = λN. När antalet moderkärnor halveras för samma isotop halveras också aktiviteten.'],
+ carbon:['Andelen 1/4 betyder två halveringar eftersom (1/2)·(1/2) = 1/4.','Om en annan isotop har halveringstiden 10 år, är tre halveringstider 30 år. Samma räknesätt gäller för kol-14.'],
+ rod:['100 cm = 1 m. Exempel: 45 cm = 0,45 m.','Vid kraftjämvikt i den ideala staven är |q|vB = |q|U/L. Laddningens belopp förkortas och U löses ut.'],
+ flux:['Milli betyder en tusendel. Exempel: −5 mWb = −0,005 Wb.','Grafens lutning beräknas som ändring i y-led delad med ändring i x-led.','Exempel: 0,006 Wb på 0,3 s ger lutningen 0,02 Wb/s.','I vald orientering ger en positiv lutning negativ spänning. Om lutningen är noll blir spänningen noll.']
+ };
+ const newtonFoundations={
+ 0:['En kropp med konstant hastighet har ingen acceleration. Nettokraften är då noll, även om enskilda krafter verkar.','En låda som trycks åt höger och står kvar har en lika stor vilofriktion åt vänster.'],
+ 1:['Om höger är plus får en vänsterriktad kraft negativt tecken. Exempel: 12 N åt höger och 5 N åt vänster ger +7 N.','Tecknet plus betyder den valda positiva riktningen, inte att kraften är större än en annan.'],
+ 2:['Kraftlagen är Fres = ma. Vid samma massa ger dubbelt så stor resultant dubbelt så stor acceleration.','Om 12 = 3a dividerar du båda leden med 3. Om 12 = 4m dividerar du båda leden med 4.'],
+ 3:['Två motriktade krafter får olika tecken när en riktning är vald som plus.','Exempel: 12 N åt höger och 5 N åt vänster ger +7 N.','Om 12 N är resultanten för 3 kg, ger kraftlagen a = 12/3 = 4 m/s².'],
+ 4:['När två krafter pekar åt samma håll adderas deras belopp. När de är motriktade får de olika tecken.','Exempel: 12 N åt höger och 5 N åt vänster ger +7 N.','Exempel: 80 g = 80/1000 kg = 0,080 kg.','Kraftlagen löses ut: a = Fres/m. Använd resultantens tecken och massan i kg.'],
+ 5:['Två vinkelräta pilar bildar sidorna i en rektangel. Dra diagonalen från gemensam startpunkt.','Pythagoras: 3² + 4² = 25; resultanten är 5, inte 7.','Exempel: 80 g = 0,080 kg.','Sätt in det exakta rotuttrycket i kraftlagen och avrunda accelerationen sist.'],
+ 6:['Två lika stora vinkelräta pilar bildar en kvadrat. Resultanten är diagonalen.','Två vinkelräta krafter på 2 N vardera ger resultantens kvadrat 2² + 2² = 8 N².','Exempel: 80 g = 0,080 kg.','Sätt in rotuttrycket i kraftlagen utan att avrunda mellanledet.'],
+ 7:['Om tråden är ideal har de båda kropparna samma accelerationsbelopp. Hela systemet måste accelereras.','Två massor på 0,2 kg och 0,1 kg har tillsammans massan 0,3 kg.','Tyngdkraften är mg. För 0,2 kg blir den 0,2·9,82 = 1,964 N.','När systemet är enbart vagnen är trådens spännkraft dess horisontella resultant.']
+ };
+ let support=id==='newton'?newtonFoundations[i]:foundations[id];
+ if(id==='half'&&out.length===2)support=[support[0],support[2]];
+ out.forEach((cp,k)=>{cp.foundation=support?.[k]||cp.explain});
+
  if(!out.length)throw Error('Missing diagnostic '+kind+'/'+i);
  return out;
 }
@@ -697,6 +747,8 @@ function mountJ15Diagnosis(engine,q,checks,host,onHelp){
    const fig=cp.stepIndex===null?null:q.steps[cp.stepIndex]?.figure;
    // Only the figure attached to the checkpoint is shown; never the full final answer.
    if(fig){const el=document.createElement('div');el.style.minWidth='0';el.innerHTML=fig;explanation.append(el);}
+   const worked=cp.stepIndex===null?null:q.steps[cp.stepIndex]?.body;
+   if(worked){const el=document.createElement('div');el.style.minWidth='0';el.innerHTML=worked;explanation.append(el);}
   }
   function record(label){
    done=true;const item=document.createElement('div');item.style.cssText='border-top:1px solid var(--line,#c8dce0);padding-top:7px;overflow-wrap:anywhere';
@@ -724,11 +776,11 @@ function mountJ15Diagnosis(engine,q,checks,host,onHelp){
    form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())attempt(input.value)});choices.append(form);
    const fmt=p('Skriv till exempel 3/4 eller sqrt(2).');fmt.style.fontSize='14px';choices.append(fmt);
   }
-  controls.append(btn('Ge mig hjälp med mellanledet',help),btn('Jag vet inte – gå vidare med stöd',()=>{hadSupport=true;assisted=true;record('Inte kontrollerat självständigt')}));
+  controls.append(btn('Ge mig hjälp med mellanledet',help),btn('Backa till förkunskapen',()=>{help();const prior=document.createElement('div');prior.style.cssText='border-top:1px solid var(--line,#c8dce0);padding-top:8px';const h=document.createElement('strong');h.textContent='En enklare förklaring';prior.append(h,p(cp.foundation));explanation.append(prior)}),btn('Jag vet inte – visa hjälp',()=>{help();feedback.hidden=false;feedback.textContent='Läs förklaringen. Prova mellanledet eller gå vidare med stöd.';if(!controls.querySelector('[data-j15-skip]')){const skip=btn('Gå vidare med stöd',()=>record('Inte kontrollerat självständigt'));skip.dataset.j15Skip='';controls.append(skip)}}));
   area.append(choices,feedback,explanation,controls);
  }
  return {
-  start(){onHelp();box.hidden=false;if(!active&&!finished){active=true;show()}},
+  start(){onHelp();box.hidden=false;if(finished){pos=0;finished=false;hadSupport=false;history.replaceChildren()}if(!active){active=true;show()}},
   hide(){box.hidden=true},
   get active(){return active&&!box.hidden}
  };
@@ -810,6 +862,7 @@ function createNewtonPractice(engine){
    if(askT)steps.push(step('Byt system till vagnen ensam',m(Fs,eq,m1,A,eq,mn(fmt(ma)),mul,fr(mn(fmt(net)),mn(fmt(total))),ap,mn(fmt(ans)),u('N')),cart(ma,mb,2)));
    set('En friktionsfri vagn har massan '+fmt(ma)+' kg och den hängande vikten '+fmt(mb)+' kg. Försumma tråd och trissa; g = 9,82 m/s². Bestäm '+(askT?'trådens spännkraft i N':'accelerationen i m/s²')+', avrundad till två decimaler.',fmt(ans),askT?'N':unitA,'Börja med hela systemet. Båda massorna accelereras. '+(askT?'Byt därefter till vagnen ensam.':''),steps,[error(9.82,'Båda massorna accelereras, inte bara den hängande vikten.'),error(askT?net:net/ma,'Använd summan av massorna för att bestämma accelerationen. Spännkraften beräknas för vagnen ensam.')],{figure:cart(ma,mb,0),exact:false,tolerance:.005000001});
   }
+  if(i===2){const mass=k+(hard?3:0),acc0=1+j%4,net=mass*acc0,ask=hard?'mass':j%3===0?'force':'acc';const vals=ask==='force'?[[mass/acc0,'Multiplicera massan med accelerationen för att få kraftresultanten.']]:ask==='mass'?[[net*acc0,'Lös ut massan genom division med accelerationen.']]:[[net*mass,'Lös ut accelerationen genom division med massan.']];for(const [v,t] of vals)q.errors.push(error(v,t));}
   engine.parse(q.expected);return q;
  }
  return {supported,make};
