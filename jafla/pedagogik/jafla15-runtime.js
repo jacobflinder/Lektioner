@@ -186,17 +186,17 @@ function make(kind,i,serial=0,level=1){
  const a0=238,count=l+2,a1=a0-4*count;
  set('Masstalet minskar från '+a0+' till '+a1+' i en tänkt kedja med alfa- och beta-minus-sönderfall. Hur många alfasteg krävs?',count,'','Beta-minus ändrar inte masstalet. Varje alfa minskar A med fyra.',[step('Förändringen',m(mi('ΔA'),eq,mn(a0),minus,mn(a1),eq,mn(4*count))),step('Antal alfasteg',m(N,eq,fr(mn(4*count),mn(4)),eq,mn(count)))],[er(4*count,'Du har hittat minskningen av masstalet. Varje alfasteg minskar det med fyra.')]);
  }else if(['op','adj','hyp','angle'].includes(id)){
- const ang=[30,35,40,45,50,55][j%6],h=8+2*k+(hard?4:0),s=Math.sin(ang*Math.PI/180),co=Math.cos(ang*Math.PI/180),round=n=>Math.round(n*100)/100;
- const opp=h*s,adj=h*co;
+ const ang=[30,35,40,45,50,55][j%6],known=8+2*k+(hard?4:0),sin=Math.sin(ang*Math.PI/180),cos=Math.cos(ang*Math.PI/180),tan=Math.tan(ang*Math.PI/180),round=n=>Math.round(n*100)/100;
  if(id==='op'||id==='adj'){
- const f=id==='op'?'sin':'cos',z=id==='op'?s:co,ans=round(h*z),fig=triangle(ang,h+' cm',id==='op'?'x':'',id==='adj'?'x':'');
- set('Bestäm '+(id==='op'?'motstående':'närliggande')+' katet x. Avrunda till två decimaler i cm.',fmt(ans),'cm','Välj '+(id==='op'?'sinus':'cosinus')+' eftersom hypotenusan är känd.',[step('Välj kvot',m(fn(f,ang),eq,fr(X,mn(h)))),step('Lös ut',m(X,eq,mn(h),mul,fn(f,ang))),step('Beräkna i gradläge',m(X,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,h+' cm',id==='op'?fmt(ans)+' cm':'',id==='adj'?fmt(ans)+' cm':'','Beräknad katet.'))],[er(h/z,'Du kan ha dividerat i stället för att multiplicera. En katet är kortare än hypotenusan.'),er(h*(id==='op'?co:s),'Det kan vara den andra kateten. Kontrollera sidrollen.')],{figure:fig,exact:false,tolerance:.00500001});
+ const f=id==='op'?'tan':'cos',z=id==='op'?tan:cos,ans=round(known*z),fig=id==='op'?triangle(ang,'','x',known+' cm'):triangle(ang,known+' cm','','x');
+ set('Vinkeln är '+ang+'° och '+(id==='op'?'närliggande katet':'hypotenusan')+' är '+known+' cm. Bestäm '+(id==='op'?'motstående':'närliggande')+' katet x. Avrunda till två decimaler i cm.',fmt(ans),'cm',id==='op'?'Tangens jämför motstående och närliggande katet.':'Cosinus jämför närliggande katet och hypotenusa.',[step('Välj kvot',m(fn(f,ang),eq,fr(X,mn(known)))),step('Multiplicera båda leden med den kända längden',m(X,eq,mn(known),mul,fn(f,ang))),step('Beräkna i gradläge',m(X,mo('≈'),mn(fmt(ans)),unit('cm')),id==='op'?triangle(ang,'',fmt(ans)+' cm',known+' cm','Beräknad katet.'):triangle(ang,known+' cm','',fmt(ans)+' cm','Beräknad katet.'))],[er(known/z,'Du kan ha dividerat i stället för att multiplicera. Kontrollera var x står i kvoten.'),er(known*(id==='op'?sin:sin),'Sinus jämför motstående katet och hypotenusa. Kontrollera vilka sidor som faktiskt är givna.'),...(id==='op'?[er(known*cos,'Cosinus jämför närliggande katet med hypotenusan. Vi känner inte hypotenusan här.')]:[])],{figure:fig,exact:false,tolerance:.00500001});
  }else if(id==='hyp'){
- const known=3+k;let ans=round(known/s);
- set('Den motstående kateten är '+known+' cm och vinkeln är '+ang+'°. Bestäm hypotenusan c. Avrunda till två decimaler.',fmt(ans),'cm','Sinus är motstående katet delad med hypotenusan.',[step('Samband',m(fn('sin',ang),eq,fr(mn(known),c))),step('Lös ut',m(c,eq,fr(mn(known),fn('sin',ang)))),step('Beräkna',m(c,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,fmt(ans)+' cm',known+' cm',''))],[er(known*s,'Hypotenusan måste vara längre än kateten. Lös ut nämnaren.')],{figure:triangle(ang,'c',known+' cm',''),exact:false,tolerance:.00500001});
+ const known=3+k;let ans=round(known/sin);
+ set('Den motstående kateten är '+known+' cm och vinkeln är '+ang+'°. Bestäm hypotenusan c. Avrunda till två decimaler.',fmt(ans),'cm','Sinus är motstående katet delad med hypotenusan.',[step('Samband',m(fn('sin',ang),eq,fr(mn(known),c))),step('Multiplicera båda leden med c',m(c,mul,fn('sin',ang),eq,mn(known))),step('Dividera båda leden med sinusvärdet',m(c,eq,fr(mn(known),fn('sin',ang)))),step('Beräkna',m(c,mo('≈'),mn(fmt(ans)),unit('cm')),triangle(ang,fmt(ans)+' cm',known+' cm',''))],[er(known*sin,'Hypotenusan måste vara längre än kateten. Lös ut nämnaren.')],{figure:triangle(ang,'c',known+' cm',''),exact:false,tolerance:.00500001});
  }else{
- const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6],opp0=pair[0]*k,adj0=pair[1]*k,ang0=Math.atan(opp0/adj0)*180/Math.PI,answer=round(ang0);
- set('Motstående katet är '+opp0+' cm och närliggande '+adj0+' cm. Bestäm vinkeln v i grader, avrundad till två decimaler.',fmt(answer),'°','Tangens använder båda kateterna. Använd arctan i gradläge.',[step('Samband',m(mi('tan'),v,eq,fr(mn(opp0),mn(adj0)))),step('Lös ut',m(v,eq,mi('arctan'),mo('('),fr(mn(opp0),mn(adj0)),mo(')'))),step('Svar',m(v,mo('≈'),mn(fmt(answer)),mo('°')))],[er(opp0/adj0,'Det är tangensvärdet. Använd arctan för att få vinkeln.')],{exact:false,tolerance:.00500001});
+ const pair=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[12,35,37]][j%6],adj0=pair[1]*k,hyp0=pair[2]*k,ang0=Math.acos(adj0/hyp0)*180/Math.PI,answer=round(ang0);
+ const fig=triangle(ang0,hyp0+' cm','',adj0+' cm').replace(/>\d+(?:\.\d+)?°<\/text>/,'>v</text>').replace(/aria-label="[^"]*"/,'aria-label="Rätvinklig triangel med okänd vinkel v"');
+ set('Närliggande katet är '+adj0+' cm och hypotenusan '+hyp0+' cm. Bestäm vinkeln v i grader, avrundad till två decimaler.',fmt(answer),'°','Cosinus använder närliggande katet och hypotenusa. Använd arccos i gradläge.',[step('Skriv cosinusekvationen',m(mi('cos'),v,eq,fr(mn(adj0),mn(hyp0)))),step('Använd arccos',m(v,eq,mi('arccos'),mo('('),fr(mn(adj0),mn(hyp0)),mo(')'))),step('Beräkna i grader',m(v,mo('≈'),mn(fmt(answer)),mo('°')),triangle(ang0,hyp0+' cm','',adj0+' cm').replace(/>\d+(?:\.\d+)?°<\/text>/,'>'+fmt(answer)+'°</text>'))],[er(adj0/hyp0,'Det är cosinusvärdet. Använd arccos för att få vinkeln.'),er(ang0*Math.PI/180,'Det kan vara vinkeln i radianer. Kontrollera gradläget.'),er(90-ang0,'Det kan vara den andra spetsiga vinkeln. Kontrollera referensvinkeln.')],{figure:fig,exact:false,tolerance:.00500001});
  }
  }else if(id==='diag'){
  const side=k+hard*3;
@@ -276,7 +276,6 @@ function make(kind,i,serial=0,level=1){
  }
  if(id==='lambda'){const T=10*(2+j%5);q.errors.push(er(1/T,'Det kan vara inversen av halveringstiden. Sönderfallskonstanten innehåller också ln 2.'),er(T/Math.LN2,'Sönderfallskonstanten har enheten invers tid. Kontrollera vilken storhet som står i nämnaren.'));}
  if(id==='carbon'){const h=1+j%4;q.errors.push(er(h,'Det kan vara antalet halveringstider. Vi söker åldern i år.'),er(5730/2**h,'Den återstående andelen är inte samma sak som en andel av halveringstiden. Följ halveringarna.'));}
- if(id==='angle'){const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6],ratio=pair[0]/pair[1];q.errors.push(er(Math.atan(ratio),'Det kan vara vinkeln i radianer. Kontrollera att räknaren står i gradläge.'),er(Math.atan(1/ratio)*180/Math.PI,'Det kan vara den andra spetsiga vinkeln. Kontrollera vilken katet som står i täljaren.'));}
  if(!q.expected)throw Error('missing task');if(q.pairAngles)q.expected.split(';').forEach(parse);else parse(q.expected);return q;
 }
 
@@ -313,14 +312,13 @@ function diagnose(q,kind,i,serial=0,level=1){
  n('Hur mycket minskar A vid ett alfasteg?',4,'','Alfa för bort fyra nukleoner. Beta-minus ändrar inte A.');
  c('Hur får du antalet alfasteg?',['Dividera minskningen med fyra','Multiplicera minskningen med fyra'],0,'Varje steg står för fyra av de nukleoner som försvunnit från moderkärnan.');
  }else if(['op','adj','hyp','angle'].includes(id)){
- const ang=[30,35,40,45,50,55][j%6],h=8+2*k+(hard?4:0);
  if(id==='angle'){
- const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6];
- role('tan');n('Vad är kvoten mellan motstående och närliggande katet? Ange som bråk.',pair[0]+'/'+pair[1],'','Förkorta gärna kvoten. Den är tangensvärdet, inte vinkeln.',0);
- c('Hur får du vinkeln ur tangensvärdet?',['tan','arctan','arcsin'],1,'Använd inversfunktionen arctan i gradläge.');
+ const pair=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,40,41],[12,35,37]][j%6];
+ role('cos');n('Vad är kvoten mellan närliggande katet och hypotenusa? Ange som bråk.',pair[1]+'/'+pair[2],'','Förkorta gärna kvoten. Den är cosinusvärdet, inte vinkeln.',0);
+ c('Hur får du vinkeln ur cosinusvärdet?',['cos','arccos','arcsin'],1,'Använd inversfunktionen arccos i gradläge.');
  }else{
- role(id==='adj'?'cos':'sin');
- c('Hur löser du ut den sökta längden?',['Multiplicera den kända längden med trigonometriska värdet','Dividera den kända längden med trigonometriska värdet'],id==='hyp'?1:0,id==='hyp'?'Hypotenusan står i nämnaren. Multiplicera först med hypotenusan och dividera därefter med sinus.':'Den sökta kateten står i täljaren. Multiplicera båda led med hypotenusan.',1);
+ role(id==='op'?'tan':id==='adj'?'cos':'sin');
+ c('Hur löser du ut den sökta längden?',['Multiplicera den kända längden med trigonometriska värdet','Dividera den kända längden med trigonometriska värdet'],id==='hyp'?1:0,id==='hyp'?'Hypotenusan står i nämnaren. Multiplicera först med hypotenusan och dividera därefter med sinus.':'Den sökta kateten står i täljaren. Multiplicera båda led med den kända längden.',id==='hyp'?2:1);
  c('Vilket rimlighetsvillkor gäller?',['Hypotenusan är kortare än kateten','Hypotenusan är längre än kateten'],1,'Hypotenusan ligger mitt emot den räta vinkeln och är triangelns längsta sida.');
  }
  }else if(id==='diag'){
@@ -429,10 +427,10 @@ function diagnose(q,kind,i,serial=0,level=1){
  mass:['Bindning innebär att energi frigörs. Massan för det bundna systemet är lägre än för de fria delarna.','Exempel med påhittade massor: 5,010 u − 5,000 u = 0,010 u. Skriv den större massan först.'],
  binding:['Masstalet 12 betyder tolv nukleoner sammanlagt.','Om en total energi på 60 MeV fördelas på 10 nukleoner blir det 6 MeV per nukleon.'],
  chain:['Om A går från 220 till 208 har A minskat med 12.','En alfapartikel tar med fyra nukleoner. En beta-minus-partikel ändrar inte antalet nukleoner.','En minskning med 12 motsvarar tre grupper om fyra: 12/4 = 3.'],
- op:['Identifiera sidan mitt emot den markerade vinkeln först. Hypotenusan ligger mitt emot 90° och är längst.','Om 0,5 = x/10 kan båda leden multipliceras med 10: x = 5.','I en triangel med hypotenusan 10 cm kan ingen katet vara 12 cm.'],
+ op:['Tangens jämför de två kateterna. Den motstående ligger mitt emot referensvinkeln och den närliggande ligger intill.','Om 0,5 = x/10 kan båda leden multipliceras med 10: x = 5.','I en triangel med hypotenusan 10 cm kan ingen katet vara 12 cm.'],
  adj:['Den närliggande kateten ligger intill referensvinkeln, men är inte hypotenusan.','Om 0,8 = x/10 blir x = 0,8 · 10.','Hypotenusan är alltid längre än vardera kateten.'],
  hyp:['Sinus jämför motstående katet med hypotenusan. Identifiera vilken av dem som är okänd.','Om 0,5 = 3/c får du först 0,5c = 3 och sedan c = 3/0,5.','Om kateten är 3 cm måste hypotenusan vara längre än 3 cm.'],
- angle:['Tangens jämför motstående med närliggande katet, utan hypotenusan.','En kvot som 6/8 kan förkortas med 2 till 3/4.','Om tan v = 1 ger arctan(1) vinkeln 45° i gradläge.'],
+ angle:['Cosinus jämför närliggande katet med hypotenusan.','En kvot som 12/15 kan förkortas med 3 till 4/5.','Om cos v = 0,5 ger arccos(0,5) vinkeln 60° i gradläge.'],
  diag:['En kvadrats diagonal delar kvadraten i två rätvinkliga trianglar.','Kateter 3 och 4 ger hypotenusans kvadrat 9 + 16 = 25.','Om c² = 25 och c är en längd, väljer vi c = 5, inte −5.'],
  exact45:['Båda kateterna i en halv kvadrat är lika långa. Sinus och cosinus blir därför samma kvot.','Med två kateter som båda är 1 får hypotenusan kvadraten 1 + 1.','Roten ur två är inte exakt samma som 1,414. Behåll roten vid exakt beräkning.'],
  exact3060:['En höjd i en liksidig triangel halverar basen och spetsvinkeln. Välj referensvinkel innan du namnger kateterna.','Om hypotenusan är 2 och korta kateten 1, är den långa katetens kvadrat 2² − 1².','Ett bråk kan förlängas med samma faktor i täljare och nämnare utan att värdet ändras.'],
