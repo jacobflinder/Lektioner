@@ -1,4 +1,4 @@
-name: Jafla 1.5 vecka 2 – granskningspaket
+name: Jafla 1.5 – sju lektionsmoduler
 on:
   pull_request:
     paths:
@@ -11,6 +11,7 @@ on:
       - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
       - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
       - 'mato1c/kapitel-4/enhetscirkeln/**'
+      - 'fy1/kapitel-4/newtons-andra-lag/**'
       - 'fy1/kapitel-9/karnreaktioner/**'
       - 'fy1/kapitel-9/aktivitet-och-halveringstid/**'
       - 'fy2/kapitel-3/induktion/**'
