@@ -178,6 +178,45 @@ assert.equal(E.assess(E.make('triangle',3,0,1),'20,78').known,true);
 assert.equal(E.assess(E.make('flux',18,2,1),'0').status,'correct');
 console.log('PASS '+roundedHandledCount+' rounded wrong answers and '+ambiguousCount+' ambiguous authored matches');
 console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
+
+ // Four newer panels retain their original worked example and now have a real
+ // easier/example/practice/challenge bank. Administrative slides are not padded.
+ const baseExpected={exact:[11,10,3,44],circle:[15,13,3,57],decay:[14,11,6,53],flux:[24,23,18,111]};
+ const legacyBanks={};
+ for(const [dir,kind,file] of lessons){
+  if(!baseExpected[kind])continue;
+  const html=fs.readFileSync(dir+'/'+file,'utf8');
+  const bank=JSON.parse(html.match(/const data=(\[[^\n]*\]);/)[1]);
+  legacyBanks[kind]=bank;
+  let expanded=0,independent=0,count=0;
+  for(let i=0;i<bank.length;i++){
+   const slide=bank[i],all=slide.problems.flat();
+   assert.equal(new Set(all.map(q=>q.prompt)).size,all.length,kind+' duplicate prompt '+i);
+   if(slide.problems[0].length){
+    expanded++;assert.equal(slide.problems[0].length,1);assert.equal(slide.problems[2].length,1);
+    assert.ok(slide.problems[1].length>=2);
+    if(!E.map[kind]?.[i]){independent++;assert.ok(slide.problems[1].length>=3);}
+   }else assert.deepEqual(slide.problems.map(x=>x.length),[0,1,0]);
+   for(const q of all){
+    assert.ok(q.prompt&&q.hint&&q.steps.length);
+    assert.equal(q.options.filter(a=>a.correct).length,1);
+    assert.equal(new Set(q.options.map(a=>a.text)).size,q.options.length);
+    for(const s of q.steps)assert.ok(s.title&&s.body);
+    count++;
+   }
+  }
+  assert.deepEqual([bank.length,expanded,independent,count],baseExpected[kind]);
+ }
+ const correctLegacy=(kind,i,l,j)=>legacyBanks[kind][i].problems[l][j].options.find(a=>a.correct).text;
+ // Independent worked-example checkpoints, not a proof of all authored arithmetic.
+ assert.equal(correctLegacy('exact',3,1,2),'4√3 cm');
+ assert.equal(correctLegacy('circle',0,1,2),String(Math.sqrt(5*5+12*12)));
+ assert.equal(correctLegacy('decay',8,1,2),String(Math.round(-Math.log(16/64)/(Math.log(2)/5)))+' h');
+ assert.equal(correctLegacy('decay',10,1,2),String(Math.round(545/.109)));
+ assert.equal(correctLegacy('flux',8,1,2),'0,50 V');
+ assert.equal(correctLegacy('flux',22,1,2),'−3,0 V');
+ console.log('PASS 265 legacy tasks on 64 slides; 57 expanded banks, 30 non-generator independent paths (structural checks)');
+
 if(process.argv.includes('--static'))process.exit(0);
 const {chromium,webkit}=require('playwright');
 
@@ -240,6 +279,43 @@ async function verifyDialogue(frame,input,checks){
   await page.locator('#jafla-launch').click();
   const frame=page.frameLocator('#jafla-drawer iframe');
   assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
+
+  if(baseExpected[kind]){
+   // Exercise all older support paths on the first non-generator teaching slide.
+   await page.locator('#jump').selectOption('0');
+   await frame.locator('#context').filter({hasText:'Bild 1 av '}).waitFor();
+   const action=name=>frame.locator('#actions').getByRole('button',{name,exact:true});
+   const prompt=()=>frame.locator('#explain > p').first().textContent();
+   const revealLegacy=async()=>{
+    assert.equal(await frame.locator('.solution-step').count(),0);
+    let previous=[];
+    for(let n=0;n<12;n++){
+     const next=frame.locator('#nav').getByRole('button',{name:'Visa nästa steg',exact:true});
+     if(!await next.count())break;
+     await next.click();
+     const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+     assert.equal(after.length,n+1);
+     assert.deepEqual(after.slice(0,-1),previous);previous=after;
+    }
+    assert.ok(await frame.locator('#nav').getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
+   };
+   await action('Visa ett exempel steg för steg').click();
+   const worked=await prompt();await revealLegacy();
+   await frame.locator('#follow').getByRole('button',{name:'Visa ett enklare exempel',exact:true}).click();
+   const easy=await prompt();assert.notEqual(easy,worked);await revealLegacy();
+   await action('Ge mig en uppgift').click();
+   const first=await prompt();assert.notEqual(first,worked);assert.notEqual(first,easy);
+   const options=frame.locator('#choices > button');assert.equal(await options.count(),2);
+   const feedback=[];for(let i=0;i<2;i++){await options.nth(i).click();feedback.push(await frame.locator('#feedback').textContent());}
+   assert.ok(feedback.some(t=>t.startsWith('Rätt.')));assert.ok(feedback.some(t=>t.startsWith('Kontrollera igen.')));
+   await action('Testa om jag förstått').click();
+   const second=await prompt();assert.notEqual(second,first);assert.notEqual(second,worked);assert.notEqual(second,easy);
+   await frame.locator('#nav').getByRole('button',{name:'Försök igen med samma fråga',exact:true}).click();
+   assert.equal(await prompt(),second);assert.match(await frame.locator('#explain').textContent(),/redan sett/);await revealLegacy();
+   await action('Utmana mig mer').click();assert.notEqual(await prompt(),second);await revealLegacy();
+   await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-base-'+width+'.png'});
+  }
+
   for(const key of Object.keys(E.map[kind])){
    const i=+key,q=E.make(kind,i,0,1);
    await page.locator('#jump').selectOption(String(i));

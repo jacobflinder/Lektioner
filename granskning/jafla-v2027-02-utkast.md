@@ -160,3 +160,21 @@ Modern bibliotekskandidat: CortexJS Compute Engine 0.224.0 (MIT enligt projektet
 Se [erfarenhetsutbyte v2/v3](JAFLA-1.5-OVERLAMNING-V2-V3.md). Gemensam lokal svarshantering rättad för sandbox; alla sju kopior synkade. Flerlösningskontroll separerad från skalär CAS-kandidat. Självtest leder till egen uppgift där generator finns; fasta uppgifter märks korrekt. Rätvinklig trigonometri: tangent för motstående katet, arccos för vinkel, fullständigare hypotenusberäkning. Exakta trigonometriska värden: rätt markerad referensvinkel och sidroll. Halveringstid: slumpförsök med kvarvarande tärningar (20/100). Induktion: återställd originalmetod på bild 1–2 och i Jafla, tvåstegsmodell för elektronens riktning, samordnad flödes-/spänningsgraf. Källstöd 270112 Induktion (1).pdf s.2 och Fy2_Magnetisk_kraft.pdf s.11. Induktionskällans nya blob utan Jafla-tillägg: 1842a44228fa5865ae0734ba104528bd37492ae6. Fullständig ämnesgranskning och publiceringsattest inte klar.
 
 Aktuell kodrevision 40daf91090c5faeace57028eb9b34c6c582b00f7: 32 249 statiska kontroller godkända i V8, inklusive 1 584 genererade svarskontrollfall och 4 688 diagnostiska frågeinstanser. Detta är inte browser-QA. 44 bildkopplingar med egen genererad träning. Fortsatt STOPP: webbläsarverifiering, fullständig käll-/metodkarta, visuella krav och publiceringsgrindar. 0/7 slutgodkända. Ingen publicering.
+
+
+## Utbyggnad av 1.0-grunden före 1.5 – 2026-12-16
+Källrevision för genomförda kodkontroller: e0447c86bd933904280dbd1b3db10d67742b16f0. Fellogg JAFLA15-BASE-001.
+
+| Modul | Utbyggda undervisningsbilder | Nya uppgifter | Total äldre bank | Bilder utan generator med två nya oberoende kontrollfrågor |
+|---|---:|---:|---:|---:|
+| Exakta trigonometriska värden | 10 | 33 | 44 | 3 |
+| Enhetscirkeln | 13 | 42 | 57 | 3 |
+| Aktivitet och halveringstid | 11 | 39 | 53 | 6 |
+| Induktion | 23 | 87 | 111 | 18 |
+| Totalt | 57 | 201 | 265 | 30 |
+
+Varje utbyggd bild: ett nytt enklare exempel, minst en ny egenövning och en ämnesspecifik utmaning. För bilder utan generator finns två nya kontrollfrågor. 7 bok-/Socrative-/avslutningsbilder får inte mekaniskt nya uppgifter; tidigare stöd kvar. Ingen faktisk Socrative-/bedömningsuppgift har tillförts. Ursprungligt genomräknat exempel behålls separat från egenövning; självtest använder 1.5-generator när sådan finns. Annars väljs en ännu inte visad kontrollfråga inom bildens aktuella visning. En redan visad fråga märks som sådan; omförsök behåller samma fråga. Enklare exempel nås efter exempel/fördjupningsval; inte ytterligare huvudmenyval. Lösningsled läggs kumulativt till och figuren utvecklas på samma plats. Beräkningar och figurer har egna värden; originalens metoder bevaras i de kontrollerade fallen. Ingen konkurrerande fokusfunktion.
+
+**Genomfört:** samtliga 64 tidigare exempel samt bildförklaringarna är objektmässigt identiska med basrevision 799729be5b352ab2f5e344b069663d6aea857e84; den inbäddade 1.5-runtime/UI är också identisk. V8-syntaxkontroll av fyra faktiska panelskript, strukturkontroll av 265 uppgifter, körning av faktisk choose-kod i mockad DOM på alla 57 utbyggda bilder. 258 kumulativa kedjor, 30 oberoende egenövnings-/självtestpar och omförsök, väg till 1.5 på övriga 27. Kompletterad QA för faktiska browser-vägar i fyra paneler. Detta är inte browser-PASS. Originalmetodkontroll för Ma3c: PDF 240124/29 s.1 (två speciella trianglar, exakta värden, förlängning), PDF 240130/31 s.1–2 (cirkel, symmetri, ekvationer), motsvarande transkriptioner (sin/cos före tan, arcsin/arccos, andra lösning, perioder). Induktionslagens formella introduktion på webblektionens bild 15 bevarad; tidigare demo- och modellfrågor kvalitativa. |q|-notation i kraftbalansen. Fy1- och Fy2-original saknas i aktuell projektåtkomst; webbkällan är inte en ersättning för originalattest. Variationen på de fyra modulernas nivåer är inte samma antal som piloternas 4×3; kvalitet och nivåskillnad behöver fortsatt ämnes- och elevgranskning.
+
+**STOPP kvar:** oberoende full ämnesgranskning, faktisk visuell och webbläsarverifiering, fokusläge, originalunderlag och sampublicering. Ingen merge eller ny elevpublicering. Inga kunskapskort har attesterats på ny revision. 0/7 slutgodkända.
