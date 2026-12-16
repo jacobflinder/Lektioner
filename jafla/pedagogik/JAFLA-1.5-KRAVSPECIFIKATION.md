@@ -43,13 +43,14 @@ Varje krav ska redovisas per lektion med konkret belägg på aktuell revision. I
 
 ## Elevens läsbelastning – förtydligande 2026-12-16
 
-Lärarens uttryckliga önskemål: eleverna ska inte drunkna i text. Tillämpa detta inom J15-03, J15-11–15, J15-16 och J15-23.
+Lärarens uttryckliga förtydligande: eleverna ska läsa mindre på rätt sätt. Det är den onödiga informationsmängden, inte textlängden i sig, som ska minska. En uppgift kan behöva mer text för att få ett meningsfullt sammanhang, tydliga villkor och matematiskt djup. Tillämpa detta inom J15-03, J15-11–15, J15-16 och J15-23 samt fokuskraven K18.
 
-- Första vyn visar uppgiften, relevant figur/matematik och nästa möjliga elevhandling.
-- Vid felsvar: kort återkoppling och en diagnostisk fråga åt gången. Följdfrågan upprepar inte återkopplingen. Längre motivering och förkunskapsstöd öppnas vid behov.
-- Matematik och figurer bär information där de är tydligare än löptext. Undvik upprepning utan didaktisk anledning.
-- Bevara komplett lösningskedja och motiveringar när eleven väljer att visa lösningen. Tidigare mellanled finns kvar.
-- Föreslaget granskningskriterium, inte en fast ordgräns: eleven ska omedelbart kunna se nästa handling på mobil och dator. Granska första vyn, felsvar, ledtråd, diagnos, förkunskap och full lösning separat.
+- Granska text efter funktion. Bevara och vid behov utveckla uppgiftstext, ämnesförklaringar, resonemang, villkor, notation och fullständiga lösningar. Ingen mekanisk ordgräns eller förkortning som gör uppgiften mindre begriplig eller mindre utmanande.
+- Första vyn visar den fullständiga uppgiften, relevant figur/matematik och nästa möjliga elevhandling. Minska framför allt upprepade inmatningsinstruktioner, generella metakommentarer, överflödiga rubriker och annan information som inte hjälper eleven i det aktuella läget.
+- Vid felsvar: riktad återkoppling och en diagnostisk fråga åt gången. Följdfrågan upprepar inte återkopplingen. Längre motivering och förkunskapsstöd finns tillgängliga vid behov.
+- Matematik och figurer bär information där de är tydligare än löptext. Undvik upprepning utan didaktisk anledning. Bevara komplett lösningskedja och motiveringar; tidigare mellanled finns kvar.
+- Använd befintligt fokusläge enligt K18 där tillämpligt: 20 % synlighet som standard för inaktiva innehållsblock, justerbart reglage, klickbar växling; text, matematik och grafik omfattas. Relevant innehåll får finnas kvar även när det inte står i fokus. Ingen ny konkurrerande fokusfunktion. Kontrollera hur fokus fungerar i respektive elevvy och panel; påstå inte att iframe-stöd finns förrän det verifierats.
+- Föreslaget granskningskriterium: eleven ska lätt kunna identifiera nästa handling utan att missa nödvändiga uppgiftsvillkor. Granska första vyn, felsvar, ledtråd, diagnos, förkunskap och full lösning separat på mobil och dator, med och utan fokus där tillämpligt.
 
 Första kodgranskningsfynd: `jafla15-ui-template.js` visar en längre generell inmatningsinstruktion före första svaret; semikoloninstruktionen för två vinklar upprepas i etikett, platshållare och brödtext. Föreslagen åtgärd: kort instruktion nära svarsfältet; detaljer på begäran. Granska gemensamma och Newton-specifika UI-varianter samt synkade paneler. Fyndet är ännu inte visuellt verifierat eller åtgärdat. Samordna UI-ändringar med Codex före synk.
 
