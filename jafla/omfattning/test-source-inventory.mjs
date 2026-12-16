@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {signals,collect} from './source-inventory.mjs';
+assert.deepEqual(signals('<svg><polyline/></svg><p>Tangens och radianer</p>').candidateFamilies,['coordinates-graphs','trigonometry-angle-units']);
+assert.ok(signals('<input type="range"><math></math>').structural.includes('controls'));
+assert.ok(signals('<canvas></canvas><p>mätdata</p>').candidateFamilies.includes('measurement-data'));
+const path='fy1/kapitel-1/synthetic/index.html',js='fy1/kapitel-1/synthetic/content.js',excluded='fy1/kapitel-1/synthetic/jafla-panel.html';
+const catalog={lessons:[{course:'Fy1',path,title:'synthetic'}]},knowledge={cards:[{id:'one',path:js}]},tracked=[path,js,excluded];
+const r=collect({catalog,knowledge,tracked,readSource:p=>Buffer.from(p===path?'<svg/>':'<p>Kraftresultant</p>')});
+assert.equal(r.lessons.length,1);assert.equal(r.lessons[0].sources.length,2);
+assert.equal(r.lessons[0].status,'requires-source-review');
+assert.ok(r.lessons[0].candidateFamilies.includes('forces-motion-energy'));
+assert.throws(()=>collect({catalog,knowledge:{cards:[{id:'bad',path:excluded}]},tracked,readSource:()=>Buffer.from('')}));
+console.log('PASS source inventory fixtures, candidate signals, no automatic approval');

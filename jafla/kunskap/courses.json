@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "courses": [
+    {
+      "id": "Fy1",
+      "folder": "fy1",
+      "planningFormat": "articles"
+    },
+    {
+      "id": "Fy2",
+      "folder": "fy2",
+      "planningFormat": "articles"
+    },
+    {
+      "id": "Ma3c",
+      "folder": "mato1c",
+      "planningFormat": "articles"
+    },
+    {
+      "id": "Ma4",
+      "folder": "ma4",
+      "planningFormat": "weeks"
+    },
+    {
+      "id": "Ma5",
+      "folder": "ma5",
+      "planningFormat": "articles"
+    }
+  ]
+}

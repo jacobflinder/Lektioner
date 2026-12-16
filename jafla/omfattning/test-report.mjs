@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {assess} from './report.mjs';
+import fs from 'node:fs';
+const actual=JSON.parse(fs.readFileSync(new URL('./reviews.json',import.meta.url)));
+const r={...actual,lessonReviews:[]};
+const lesson={course:'Fy1',path:'fy1/kapitel-1/test/index.html'};
+const c={lessons:[lesson]};
+assert.equal(assess(c,r).open,r.areas.length);
+assert.equal(assess({lessons:[lesson,{course:'FutureMath',path:'future/kapitel-1/test/index.html'}]},r).open,2*r.areas.length);
+const entry={path:lesson.path,area:r.areas[0],sourceRevision:'a'.repeat(40),sourceMap:'Synthetic source map for fixture only',applicability:'applicable',requirements:[{id:'one',description:'Synthetic requirement'}]};
+assert.equal(assess(c,{...r,lessonReviews:[entry]}).open,r.areas.length);
+assert.throws(()=>assess(c,{...r,lessonReviews:[{...entry,requirements:[{...entry.requirements[0],engineTested:true}]}]}));
+assert.throws(()=>assess(c,{...r,lessonReviews:[{...entry,applicability:'not-applicable',requirements:[]}]}));
+assert.throws(()=>assess(c,{...r,lessonReviews:[entry,entry]}));
+assert.equal(assess(c,r).ready,false);
+console.log('PASS 7 course-wide coverage inventory assertions; no automatic completion');

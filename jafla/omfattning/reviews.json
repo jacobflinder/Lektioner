@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "areas": [
+    "graph-create",
+    "graph-manipulate-interpret",
+    "figure-create",
+    "figure-manipulate-interpret",
+    "calculation-proof",
+    "image-interpret",
+    "pedagogical-dialogue",
+    "interaction-presentation",
+    "knowledge-maintenance"
+  ],
+  "lessonReviews": [
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "graph-create",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-GRAPH-01",
+          "description": "Visa övre och undre funktionsgraf, båda gränserna och markerat område i samma koordinatsystem.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "graph-manipulate-interpret",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-INTERPRET-01",
+          "description": "Koppla höjdskillnaden f(x)−g(x), begränsningar och avläsning till den markerade arean.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-CALC-01",
+          "description": "Fundamentalsatsen före tillämpning, övre minus undre, förenkla integrand, primitiv funktion, klammer och fullständig övre minus undre insättning; C tar ut sig.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "area": "interaction-presentation",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – integralberäkning, PDF s. 2–4 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA3C-INT-VIEW-01",
+          "description": "Samma figur och kumulativa MathML-led, eleven försöker före facit, konsekventa gränser och värden.",
+          "sourceMapped": "Original-PDF s. 2–4 faktiskt renderade; hela originaltranskriptionen faktiskt läst. Delkarta, inte full lektionsgranskning."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "graph-create",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-GRAPH-01",
+          "description": "Rita N(t) och A(t) med respektive storhet, startvärde, enheter och markerade halveringstider; gemensam sönderfallsmodell.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "graph-manipulate-interpret",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-READ-01",
+          "description": "Tolka N₀, A₀, halveringstid och kvarvarande andel; skilj kvarvarande kärnor från sönderfall per sekund.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "4a79d716f62a8b8d366e5917207e6dccb3f1b087",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – aktivitet, original-PDF s. 1–2 och hela transkriptet, lästa 15 december.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-DECAY-CALC-01",
+          "description": "Förändringsfaktor före halveringsformeln, därefter e och λ=ln 2/T½, N(t), A=λN och A(t), rätt tidsenhet.",
+          "sourceMapped": "Original-PDF s. 1–2 (text respektive bild) och hela transkriptet lästa, delkarta; originalfilm ej återläst, inga nya attester."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "figure-create",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–4, 6–7 faktiskt visuellt lästa. Befintliga kort: fy1-electric-charge, fy1-electric-electroscope, fy1-electric-coulomb-law, fy1-electric-coulomb-proton.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-FIG-01",
+          "description": "Visa laddningsbokföring, elektroskopets schematiska läge samt två lika stora motriktade kraftpilar för attraktion/repulsion; konsekvent avstånds- och pilskala för jämförelser.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–4 faktiskt visuellt lästa. Befintliga kort: fy1-electric-electroscope, fy1-electric-coulomb-law.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-FIG-02",
+          "description": "Ändra en laddning eller avstånd i taget, tolka tecknet som växelverkan, inte x-komponent; elektroskoputslag anger inte ensamt laddningstecken.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 4–7 faktiskt visuellt lästa. Befintliga kort: fy1-electric-coulomb-law, fy1-electric-electron-number, fy1-electric-coulomb-proton.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-CALC-01",
+          "description": "Q−Ne=0 före elektronantal, F=kQ₁Q₂/r² med signerat F, SI-omvandling och tiopotenser, tolka attraktions-/repulsionstecken och belopp.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 Coulombs lag Fy1.pdf, PDF s. 1–3, 5, 8–9 faktiskt visuellt lästa. Befintliga kort: fy1-electric-charge, fy1-electric-electroscope, fy1-electric-coulomb-book.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-COULOMB-DIALOG-01",
+          "description": "Förutsäg före facit, skilj nettoladdning från elektronantal, hjälp med tecken och omvandlingar; lämna inte ut Socrative-/bedömningsfacit.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "figure-create",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–7, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-meter, fy1-electric-battery-series-parallel, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-FIG-01",
+          "description": "Rita samma idealiska batteri med serieresistorer, parallellgrenar, blandad krets, A/V i rätt topologi samt lika celler i serie och parallellt.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–7, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-meter.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-FIG-02",
+          "description": "Följ strömvägar, markera gemensamma noder och tolka lika ström/spänning, jämför före/efter omkoppling och mätarplacering i modell; undvik verklig kortslutning.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 3–5, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel, fy1-electric-parallel-derive, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-CALC-01",
+          "description": "Ren serie: Rers före I och spänningsfall. Ren parallell: U lika, grenströmmar, totalström, Rers=U/I, härledning med U≠0. Blandad: förenkla inre parallellgrupp, total I, återstående U, grenströmmar, kontroll.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 1–2, 6–10 faktiskt visuellt lästa. Befintliga kort: fy1-electric-meter, fy1-electric-battery-series-parallel, fy1-electric-series-book.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-DIALOG-01",
+          "description": "Förutsäg och rita före beräkning, följ strömvägar och kontrollera summor/enheter; skilj resistorkoppling och cellkoppling, inget Socrative-/exitfacit.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "area": "interaction-presentation",
+      "sourceRevision": "92dd668d9012559b45839220391428eacf3f68b6",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261116 8.3 Seriekoppling och parallellkoppling.pdf, PDF s. 2–6, 9, 11 faktiskt visuellt lästa. Befintliga kort: fy1-electric-series, fy1-electric-parallel-derive, fy1-electric-mixed-circuit.",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "FY1-CIRCUIT-VIEW-01",
+          "description": "Gemensamt kretsträd för ritning, räkneled och kontroller. Visa inte lösning före eget försök; bevara tidigare led, hela topologin och enheterna.",
+          "sourceMapped": "Delkarta utifrån direkt läst lektions-PDF och jämförelse med befintliga kort. Film/transkript och aktuell bok ej öppnade i denna etapp. Ingen fullständig originalgranskning eller attest."
+        }
+      ]
+    },
+    {
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 260331 Differentialekvationer och primitiva funktioner NaTe23.pdf s.1,3; 240415 Differentialekvationer och primitiva funktioner Ma5 2401.txt samtliga 121 rader",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-PRIM-01",
+          "description": "Integrera y′ respektive y″ i ett eller två steg med C,D, trigonometrisk primitiv med kedjefaktor och använd begynnelsevillkor; skilj en verifierad kandidat från allmän lösning.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "area": "graph-create",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1 och hela transkriptet",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-PRIM-GRAPH-01",
+          "description": "Kurvskara med godtyckliga konstanter, vald kurva som uppfyller begynnelsevillkor; koppla funktion och derivata.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 260420 Den inhomogena ekvationen av andra ordningen NaTe23.pdf s.1–2 och 240424 Den inhomogena ekvationen av andra ordningen Ma5 2401.txt samtliga 93 rader",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA5-DIFF-INH-02",
+          "description": "Ansätt partikulärlösning av högerledets typ; derivera och sätt in; karakteristisk ekvation med pq; addera y_h+y_p. Källan tillåter båda ordningarna men börjar normalt med y_p. Verifiera VL=HL och angivna villkor; inte automatiskt bevis för alla lösningar.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "figure-create",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261105 4.2 Komplexa tal i polär form Multiplicera och dividera med i Na24.pdf s.1",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-01",
+          "description": "Re/Im-plan, z, iz och z/i från origo, lika längd, +90° respektive −90°, cirkel och rotation.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "figure-manipulate-interpret",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1; befintliga kort ma4-komplex-multiplicera-dividera-med-i-2 och -3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-02",
+          "description": "Tolka rotationsriktning och invarians i belopp för nya komplexa tal, jämför med konjugering bara där befintligt källkort stödjer det.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "dbb2b1d2b90734949c4cf4f74346be4193f702cc",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1 och befintliga kort -2 och -3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-CPLX-ROT-03",
+          "description": "Algebraisk kontroll av multiplikation/division med i, bevarat absolutbelopp; argument ±π/2 för z≠0.",
+          "sourceMapped": "Delkarta efter direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Bokens uppgifter och originalfilm ej återlästa; ingen fullständig attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/polar-multiplikation-division/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261102 4.2 Komplexa tal i polär form Multiplikation och division i polär form Na24.pdf s.1, kort -2/-3",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-POLAR-CALC-01",
+          "description": "Belopp multipliceras/divideras; argument adderas/subtraheras; polär metod, grader/radianer, rektangulärt svar där det efterfrågas.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/polar-multiplikation-division/index.html",
+      "area": "figure-create",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1, befintligt geometriskt kort -4",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-POLAR-FIG-01",
+          "description": "Skala vektorn först och rotera därefter, lika skala i huvudfigur, tydlig riktning.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "calculation-proof",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – 261106 4.3 Potenser och komplexa tal de Moivres formel.pdf s.3–9,11–14; kort -3/-4/-6/-8",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-CALC-01",
+          "description": "Belopp upphöjs, argument multipliceras, heltalsvillkor, reducera hela varv och exakt rektangulär form; dubbelvinkelformler motiveras genom att jämföra real- och imaginärdel.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "figure-create",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1–3,8–9; kort -2",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-FIG-01",
+          "description": "Talplan, upprepade rotationer och beloppsändring; bevara lika skala och ange om detalj använder annan skala.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    },
+    {
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "area": "pedagogical-dialogue",
+      "sourceRevision": "f2722585fe54af1780d1e26a18814e3bf18b5d29",
+      "sourceMap": "jafla/omfattning/originalkarta-20261215.md – PDF s.1–2,4–6,8–9,11–15",
+      "applicability": "applicable",
+      "requirements": [
+        {
+          "id": "MA4-MOIVRE-DIALOGUE-01",
+          "description": "Förutsäg före beräkning; skilj längd och vinkel, rätta fel med i²; ingen hjälp under enskilt avslut.",
+          "sourceMapped": "Direkt visuell PDF-läsning och jämförelse med befintliga kunskapskort. Originalfilm och aktuell bok ännu ej återlästa; delkarta, inte attest."
+        }
+      ]
+    }
+  ]
+}

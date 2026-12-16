@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import {createStudentAccessPilot} from "./student-access-pilot.mjs";
+let now=0,count=0;
+const check=(condition,label)=>{assert.ok(condition,label);count++;};
+const {student,service,operator}=createStudentAccessPilot({clock:()=>now,idleMs:1000,absoluteMs:3000,maxSessions:2,questionsPerMinute:2,globalQuestionsPerMinute:4});
+try{
+ const code=operator.rotateCode();
+ check(!student.enter(code).ok,"closed by default");
+ operator.open();
+ check(!student.enter("wrong").ok,"reject bad code");
+ const a=student.enter(code),b=student.enter(code);
+ check(a.ok&&b.ok&&a.session!==b.session,"separate high entropy sessions");
+ check(!student.enter(code).ok,"session cap");
+ check(operator.status().activeSessions===2,"aggregate count");
+ check(!student.reserveQuestion(a.session,"synthetic").ok,"course required");
+ check(!student.selectCourse(a.session,"admin").ok,"no arbitrary course");
+ check(student.selectCourse(a.session,"Fy1").ok&&student.selectCourse(b.session,"Fy1").ok,"same course independent");
+ const resource=service.bind(a.session);
+ check(resource.ok&&service.owns(a.session,resource.handle),"owner access");
+ check(!service.owns(b.session,resource.handle),"cross-session denied");
+ check(!service.discard(b.session,resource.handle)&&service.owns(a.session,resource.handle),"cross-session deletion denied");
+ check(!service.owns(code,resource.handle),"shared code not session");
+ check(!student.reserveQuestion(a.session,"x".repeat(3001)).ok,"length cap");
+ check(student.reserveQuestion(a.session,"synthetic").ok&&student.reserveQuestion(a.session,"synthetic 2").ok,"allowed questions");
+ check(!student.reserveQuestion(a.session,"synthetic 3").ok,"session rate cap");
+ check(student.reserveQuestion(b.session,"synthetic").ok&&student.reserveQuestion(b.session,"synthetic 2").ok,"second session rate independent");
+ check(student.selectCourse(a.session,"Ma4").ok&&!service.owns(a.session,resource.handle),"course switch invalidates old handles");
+ check(!("open" in student)&&!("rotateCode" in student)&&!("operator" in student)&&!("status" in student)&&!("bind" in student),"student has no admin or service methods");
+ now=1000;
+ check(!student.selectCourse(a.session,"Fy1").ok&&!service.owns(b.session,resource.handle),"idle expiry");
+ const c=student.enter(code);
+ check(c.ok&&student.selectCourse(c.session,"Fy2").ok,"new session");
+ check(!student.reserveQuestion(c.session,"synthetic").ok,"global cap persists across session creation");
+ const next=operator.rotateCode();
+ check(next!==code&&!student.enter(code).ok&&!student.selectCourse(c.session,"Fy2").ok,"rotation revokes old code and sessions");
+ const d=student.enter(next);
+ check(d.ok&&student.selectCourse(d.session,"Ma5").ok,"new code");
+ for(now=1750;now<4000;now+=750)check(student.selectCourse(d.session,"Ma5").ok,"keep alive before absolute TTL");
+ check(!student.selectCourse(d.session,"Ma5").ok,"absolute expiry");
+ const e=student.enter(next);check(e.ok,"new session after expiry");
+ student.logout(e.session);check(!student.selectCourse(e.session,"Fy1").ok,"logout revokes");
+ const f=student.enter(next);operator.revokeAll();check(f.ok&&!student.selectCourse(f.session,"Fy1").ok,"revoke all");
+ operator.close();check(!student.enter(next).ok&&operator.status().activeSessions===0,"incident stop");
+}finally{operator.dispose();}
+const second=createStudentAccessPilot({clock:()=>now,attemptsPerMinute:2});
+try{
+ const code=second.operator.rotateCode();second.operator.open();
+ check(!second.student.enter("bad1").ok&&!second.student.enter("bad2").ok&&!second.student.enter(code).ok,"global login throttle");
+ now+=60001;check(second.student.enter(code).ok,"throttle window expires");
+}finally{second.operator.dispose();}
+console.log("PASS",count,"synthetic access-core assertions; no HTTP or real student data");

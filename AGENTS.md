@@ -1,5 +1,31 @@
 # Publishing lesson changes
 
+## Jafla – en gemensam arbetskö (2026-12-15)
+Alla Jafla 2.0-arbeten börjar med [jafla/HUVUDPLAN.md](jafla/HUVUDPLAN.md) och senaste samlade revision i PR #570. Skilj källbaserad undervisningskunskap, generella verktyg och orkestrering/elevupplevelse. Figurmotor är ett arbetspaket, inte hela produkten. Uppdatera respektive stabilt J2-ID, faktiska belägg och nästa steg i samma arbetsändring; bevara alla tidigare krav, andra grenars arbete och befintlig 1.0. HUVUDPLAN är enda övergripande arbetskö, äldre statusdokument är historik och belägg. Inga nya lärarattester, elevåtkomst eller metodändringar utan uttryckligt beslut.
+
+## Jafla – lärarbeslut 2026-12-15 (överordnat äldre utrullningsbeslut)
+
+Jafla 2.0 är huvudspåret för alla fem kurser. Bevara fungerande Jafla 1.0 och möjligheten till serverfritt stöd; pausa omfattande manuell produktion av nya 1.0-installationer. Ingen automatisk versionsväxling. Gemensam figurmotor först, därefter verktygssamverkan och central integration. Återanvänd befintliga kunskapskort, server, testbank och Newtonpilot; starta inte en tredje kunskapsinhämtning. Följ [utvecklingsstatus](jafla/UTVECKLINGSPLAN.md). Alla käll-, metod-, sekretess-, kunskaps- och publiceringsgrindar gäller fortsatt; inga riktiga elevfrågor före huvudmannens säkerhets- och dataskyddsgodkännande. Samordna öppna PR:er #551–#554, #557 och #559; skriv inte över andra grenar.
+
+
+Pilotundantag (förtydligat lärarbeslut 2026-12-15): exakt två nya Jafla 1.0-pilotlektioner totalt utöver befintliga Newtons andra lag. Enligt verifierad kursplanering: måndag 11 januari 2027, Fy1 9.4 Kärnreaktioner och massdefekt – fortsättning (`fy1/kapitel-9/karnreaktioner/`); tisdag 12 januari 2027, Ma3c/mato1c Trigonometri i rätvinkliga trianglar – repetition (`mato1c/kapitel-4/ratvinkliga-trianglar/`). Inte två per kurs. Dessa två avgränsade serverfria piloter undantas från pausen i manuell produktion; ingen ytterligare massutrullning. Samtliga käll-, ämnes-, pedagogiska och tekniska granskningsgrindar kvarstår. Ingen generativ AI-elevtrafik eller automatisk övergång till 2.0 utan erforderliga godkännanden.
+
+
+## Jafla – generella verktyg och metodstyrning (lärarbeslut 2026-12-15)
+Bygg generella validerade motorer som AI-modellen kan använda och kombinera, inte en separat programmerad lösning för varje uppgift. Källbundna undervisningsmetoder, notation och progression styr AI:ns val. Verktygen äger beräkning/figurdata och presentation, inklusive validerat intervall, steglängd, exakt notation där möjligt, svensk decimalvisning och inga synliga flyttalsartefakter. Den fulla funktionsomfattningen och samtliga tidigare granskningsgrindar kvarstår. Ingen fri AI-kod eller ny elevåtkomst.
+
+## Jafla – åtkomst, GDPR och informationssäkerhet (lärarbeslut 2026-12-15)
+Följ [bindande åtkomst- och säkerhetskrav](.github/jafla-server/ACCESS-SECURITY.md). Gemensam återkallbar elevkod till separata tillfälliga sessioner, inga elevkonton eller permanent elevhistorik; separerad administratör med MFA vid fjärråtkomst, godkänd utgående mellanserverarkitektur och isolerad privat Mac. Alla relevanta godkända kurskort tillgängliga internt, aktiv kurs styr metod och nivå. Ingen ny extern elevdatatjänst eller elevdrift före huvudmannens godkännande. Säkerhetsarbete får inte ersätta pedagogik eller kringgå källgrindar.
+
+## Jafla – lokalt demonstrationstest via Pocket WiFi (lärarbeslut 2026-12-15)
+För första verkliga testversionen: M3 Max kör Jafla och Qwen; iPad/iPhone och jobb-PC (endast om IT tillåter) använder webbläsare via gemensamt privat Pocket WiFi. Ingen mellanserver eller publik exponering i denna etapp. Endast syntetiska lärartester, separat krypterad begränsad åtkomst; oMLX och admin förblir på loopback. Följ [LAN-DEMO.md](.github/jafla-server/LAN-DEMO.md). Framtida elevdrift och alla övriga pedagogiska/säkerhetsgrindar oförändrade.
+
+## Jafla – komplett chattbaserad handledare först (lärarbeslut 2026-12-15)
+Prioritera den verkliga 2.0 före nätverksdemonstration: hela kunskapsbiblioteket, generella motorer för ämneskorrekta bilder/figurer, grafer och fullständiga lösningar, fri chatt med relevanta frågeförslag och klickbar fördjupning av det specifika lösningssteget. Bevara metod, notation, progression, samma data för grafik och räkneled, säkerhets- och attestgrindar. Ingen färdigmarkering av syntetisk pilot eller demoskal. Se [utvecklingsplan](jafla/UTVECKLINGSPLAN.md).
+
+## Jafla – elevupplevelse och befintlig drift (lärarbeslut 2026-12-15)
+Bygg vidare på den lokala redan belastningstestade Mac-installationen. Jafla 2.0 ska vara mer kapabel och ha en sammanhängande snygg elevvy: chatt med relevanta frågeförslag, klickbar fördjupning per steg, kumulativ MathML, figurer/grafer nära matematiken, mobil/iPad/PC, teknisk lärarpanel separat. Ingen ny demonstrationsprodukt, inga påhittade AI-svar i runtime. Verklig modell-, kunskaps-, motor- och säkerhetsgranskning kvarstår.
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.
@@ -10,7 +36,7 @@ Registrera varje upptäckt fel eller misstänkt brist direkt i [granskning/FELLO
 
 ## Jafla – obligatorisk kunskapssynk vid lektionsproduktion (lärarbeslut 2026-12-13)
 
-Gäller Fy1, Fy2, Ma3c/mato1c, Ma4 och Ma5. Se [Jaflas pedagogiska krav](jafla/pedagogik/kravspecifikation.md) och [publiceringsflödet](jafla/kunskap/PUBLICERING.md). Kunskapsbiblioteket är ett härlett, versionsbundet stöd för samma undervisning, inte en parallell lärobok.
+Gäller Fy1, Fy2, Ma3c/mato1c, Ma4 och Ma5 samt framtida kurser som registreras uttryckligen i [Jaflas kursregister](jafla/kunskap/courses.json). Matematik nivå 1 och 2 ska följa samma sampublicering från första undervisningslektionen; registrera verklig kursidentitet, mapp och planeringsformat när källorna finns. Ingen automatisk AI-behörighet eller lärarattest. Se [Jaflas pedagogiska krav](jafla/pedagogik/kravspecifikation.md) och [publiceringsflödet](jafla/kunskap/PUBLICERING.md). Kunskapsbiblioteket är ett härlett, versionsbundet stöd för samma undervisning, inte en parallell lärobok.
 
 - Vid **ny ordinarie lektion**: registrera den i det befintliga lektionsregistret och elevnavigationen. Skapa samtidigt Jaflas källförankrade ämneskort och en täckningskarta över alla betydelsebärande idéer, definitioner, satser, bevis/härledningar, metoder, figurer, fullständiga exempel och återkopplingar. Använd elevgodkänt innehåll, exakta källplatser och källversioner. Bevara metod och MathML. Kopiera inte lärobok, prov, Veckokoll, bedömningsfacit eller lärarstöd.
 - Vid **ändrad lektion**: granska berörda kort mot den nya källan; ersätt eller ta bort föråldrat material. En rent teknisk ändring får dokumenteras som sådan efter faktisk kontroll. Vid ändring av delade resurser ska påverkan på lektionsinnehållet uttryckligen bedömas. Ofullständig original-/metodgranskning får aldrig döljas med en ny hash.
@@ -119,3 +145,13 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 
 
 **Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.
+
+
+## Jafla – full funktionsomfattning (bindande lärarbeslut 2026-12-15)
+När Jacob säger att Jafla ska kunna en funktion avses alla relevanta delar av samtliga befintliga och framtida kurser, inte en avgränsad prototyp. Läs [bindande omfattning och färdiggrind](jafla/omfattning/KRAV.md). Utöka den lektionsvisa täckningsinventeringen vid ny/ändrad undervisning och utveckling av Jafla. Ingen funktion får beskrivas som klar på grund av enstaka syntetiska exempel, motor-QA eller en grön pilot. Ämnes-/källkarta, generell funktion, dialogintegration, verklig modell, relevanta visuella tester och uttrycklig lärarattest är separata krav. Tidigare integritets- och publiceringsgrindar kvarstår.
+
+### Lektionsvis lärargodkännande och efterarbete (uttryckligt lärarbeslut 2026-12-15)
+Jacob lärargodkänner Jaflas kunskapskort i samband med sin ordinarie förberedelse och genomgång av just den aktuella lektionen, inte som en separat förhandsattest av hela biblioteket. Gäller alla nuvarande och framtida kurser. Förbered exakt lektionspaket med källkarta, kortinnehåll, öppna metodfrågor och versionsfingeravtryck. Registrera endast de kort/versioner som Jacob faktiskt godkänt. Efter genomförd lektion: utgå från Jacobs ändringar, förklaringar och återkoppling (inga elevuppgifter eller identifierbara elevdata); uppdatera berörda lektionskällor och befintliga kort, jämför mot förberedelsens revision, omgranska och dokumentera eventuella nya metodbeslut. Oförändrade kort med oförändrad bunden källversion behåller sin attest; ändrade kort eller inaktuella källfingeravtryck spärras tills berörd version uttryckligen godkänts. Publicera lektion/kort/attester i samma verifierade ändringspaket och synka Jaflas lokala bibliotek till den exakta betrodda revisionen med kontrollerat versionsbyte; ingen tyst automatisk attest eller användning av gamla/stale kort. Ingen träningskörning av Qwen krävs för en biblioteksuppdatering. Utvecklings- och syntetiska lärartester fortsätter oberoende av att alla kurskort ännu inte är lärargodkända; det innebär inte rätt att använda obestyrkta kort för elevsvar. Följ jafla/kunskap/PUBLICERING.md. 
+
+### Jaflas avatar (lärarbeslut 2026-12-15)
+Återanvänd de faktiska befintliga originalbilderna från Jafla 1.0, inklusive samtliga fyra ursprungliga ansiktsuttryck när de lokaliserats. Skapa inte en ny figur. Vid kontroll fanns tre unika JPEG i publicerade paneler; fjärde originalet är öppet krav, ingen fabricerad ersättning. Mimik stöder dialogen, inte betygsbedömning. Paus från verkligt lärarstyrt köläge: gråskala på originalporträttet, tydlig paussymbol och text; tidigare svar och elevens utkast bevaras, återställ normalt utseende vid återaktivering. Skilj paus från spärr/anslutningsfel. Inga ändrade nätverksbehörigheter, inga elevdata i test.
