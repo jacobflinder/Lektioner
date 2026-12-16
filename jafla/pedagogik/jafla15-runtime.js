@@ -12,26 +12,73 @@ function norm(n,d=1n,r=1,denRoot=false){
  const g=gcd(n,d);n/=g;d/=g;if(n.toString().length>40||d.toString().length>40)throw Error('range');
  return {n,d,r,denRoot};
 }
-function parse(raw){
- let s=String(raw).trim().replace(/[−–]/g,'-').replace(/[,]/g,'.').replace(/[·×]/g,'*').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/\s+/g,'');
- if(!s||s.length>100)throw Error('syntax');
- const ts=s.match(/sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^-]/g)||[];
- if(ts.join('')!==s||ts.length>65)throw Error('syntax');
+// Separate the restricted input syntax, exact arithmetic and presentation.
+// A tree contains only whitelisted number literals and arithmetic operators.
+function parseTree(raw){
+ let s=String(raw).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/√\s*(\d+)/g,'sqrt($1)').replace(/√\s*\(/g,'sqrt(').replace(/²/g,'^2').replace(/³/g,'^3');
+ if(!s||s.length>120)throw Error('syntax');
+ const ts=[];const re=/\s*(sqrt|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[()+*/^-])/gy;
+ let pos=0;while(pos<s.length){re.lastIndex=pos;const m=re.exec(s);if(!m){if(!s.slice(pos).trim())break;throw Error('syntax')}ts.push(m[1]);pos=re.lastIndex;if(ts.length>80)throw Error('range')}
  let i=0,depth=0;
- const num=t=>{let [m,e='0']=t.toLowerCase().split('e'),k=Number(e);if(!Number.isInteger(k)||Math.abs(k)>20)throw Error('range');let [w,f='']=m.split('.');let n=BigInt((w||'0')+f),d=10n**BigInt(f.length);if(k>=0)n*=10n**BigInt(k);else d*=10n**BigInt(-k);return norm(n,d)};
+ const number=t=>t&&/^(?:\d|\.)/.test(t);
+ function atom(){
+ if(++depth>16)throw Error('depth');let t=ts[i++],a;
+ if(t==='('){a=['group',expr()];if(ts[i++]!==')')throw Error('syntax')}
+ else if(t==='sqrt'){if(ts[i++]!=='(')throw Error('syntax');a=['sqrt',expr()];if(ts[i++]!==')')throw Error('syntax')}
+ else if(number(t)){const [mant,exp='0']=t.toLowerCase().split('e');if(mant.length>30||!Number.isInteger(Number(exp))||Math.abs(Number(exp))>20)throw Error('range');a=['num',t]}
+ else throw Error('syntax');
+ depth--;return a;
+ }
+ function power(){let a=atom();if(ts[i]==='^'){i++;let grouped=ts[i]==='(';if(grouped)i++;let sign=1;if(ts[i]==='-'||ts[i]==='+')sign=ts[i++]==='-'?-1:1;let t=ts[i++];if(!/^[0-6]$/.test(t||''))throw Error('range');if(grouped&&ts[i++]!==')')throw Error('syntax');a=['pow',a,sign*Number(t)]}return a}
+ function unary(){let sign=1;while(ts[i]==='+'||ts[i]==='-')if(ts[i++]==='-')sign=-sign;let a=power();return sign===-1?['neg',a]:a}
+ function term(){let a=unary(),division=false;
+ while(i<ts.length){let t=ts[i];if(t==='*'||t==='/'){i++;let b=unary();a=[t==='*'?'mul':'div',a,b];if(t==='/')division=true}
+ else if(t==='sqrt'||t==='('){if(division)throw Error('ambiguous multiplication after division');a=['implicit',a,power()]}
+ else break}return a}
+ function expr(){let a=term();while(ts[i]==='+'||ts[i]==='-'){let op=ts[i++];a=[op==='+'?'add':'sub',a,term()]}return a}
+ const a=expr();if(i!==ts.length)throw Error('syntax');return a;
+}
+function exactTree(tree){
+ const num=t=>{let [m,e='0']=t.toLowerCase().split('e'),k=Number(e);let [w,f='']=m.split('.');let n=BigInt((w||'0')+f),d=10n**BigInt(f.length);if(k>=0)n*=10n**BigInt(k);else d*=10n**BigInt(-k);return norm(n,d)};
  const times=(a,b)=>norm(a.n*b.n,a.d*b.d,a.r*b.r,a.denRoot||b.denRoot);
  const div=(a,b)=>{if(!b.n)throw Error('zero');return norm(a.n*b.d,a.d*b.n*BigInt(b.r),a.r*b.r,a.denRoot||b.denRoot||b.r!==1)};
- function atom(){if(++depth>16)throw Error('depth');let t=ts[i++],a;
- if(t==='('){a=expr();if(ts[i++]!==')')throw Error('syntax')}
- else if(t==='sqrt'){if(ts[i++]!=='(')throw Error('syntax');const v=expr();if(ts[i++]!==')'||v.r!==1||v.d!==1n||v.n<0n||v.n>1000000n)throw Error('range');a=v.n===0n?norm(0n):norm(1n,1n,Number(v.n),v.denRoot)}
- else if(t&&/^(?:\d|\.)/.test(t))a=num(t);else throw Error('syntax');
- depth--;return a}
- function power(){let a=atom();if(ts[i]==='^'){i++;let t=ts[i++];if(!/^[0-6]$/.test(t||''))throw Error('range');let b=norm(1n);if(t==='0'&&!a.n)throw Error('zero');for(let j=0;j<Number(t);j++)b=times(b,a);a=b}return a}
- function unary(){let sign=1n;while(ts[i]==='+'||ts[i]==='-'){if(ts[i++]==='-')sign=-sign}let a=power();return norm(a.n*sign,a.d,a.r,a.denRoot)}
- function term(){let a=unary();while(i<ts.length){let t=ts[i];if(t==='*'||t==='/'){i++;let b=unary();a=t==='*'?times(a,b):div(a,b)}
- else if(t==='sqrt'||t==='('){a=times(a,power())}else break}return a}
- function expr(){let a=term();while(ts[i]==='+'||ts[i]==='-'){let sign=ts[i++]==='+'?1n:-1n,b=term();if(a.r!==b.r&&a.n&&b.n)throw Error('mixed roots');a=norm(a.n*b.d+sign*b.n*a.d,a.d*b.d,a.n?a.r:b.r,a.denRoot||b.denRoot)}return a}
- const a=expr();if(i!==ts.length)throw Error('syntax');return a;
+ function ev(t){
+ const [op,l,r]=t;if(op==='num')return num(l);const a=ev(l);
+ if(op==='group')return a;
+ if(op==='neg')return norm(-a.n,a.d,a.r,a.denRoot);
+ if(op==='sqrt'){if(a.r!==1||a.n<0n||a.n*a.d>1000000n)throw Error('range');return a.n===0n?norm(0n):norm(1n,a.d,Number(a.n*a.d),a.denRoot)}
+ if(op==='pow'){if(!a.n&&r<=0)throw Error('zero');let b=norm(1n);for(let j=0;j<Math.abs(r);j++)b=times(b,a);return r<0?div(norm(1n),b):b}
+ const b=ev(r);
+ if(op==='mul'||op==='implicit')return times(a,b);
+ if(op==='div')return div(a,b);
+ if(op==='add'||op==='sub'){if(a.r!==b.r&&a.n&&b.n)throw Error('mixed roots');return norm(a.n*b.d+(op==='add'?1n:-1n)*b.n*a.d,a.d*b.d,a.n?a.r:b.r,a.denRoot||b.denRoot)}
+ throw Error('syntax');
+ }
+ return ev(tree);
+}
+function parse(raw){return exactTree(parseTree(raw))}
+function mathJSON(t){
+ const [op,a,b]=t;
+ if(op==='num'){const v=exactTree(t);return v.d===1n?{num:String(v.n)}:['Rational',{num:String(v.n)},{num:String(v.d)}]}
+ if(op==='group')return mathJSON(a);
+ if(op==='sqrt')return ['Sqrt',mathJSON(a)];
+ if(op==='neg')return ['Negate',mathJSON(a)];
+ if(op==='pow')return ['Power',mathJSON(a),b];
+ const heads={add:'Add',sub:'Subtract',mul:'Multiply',implicit:'Multiply',div:'Divide'};
+ if(!heads[op])throw Error('syntax');return [heads[op],mathJSON(a),mathJSON(b)];
+}
+function preview(raw){
+ function draw(t){const [op,a,b]=t;
+ if(op==='num'){const [mant,e]=a.toLowerCase().split('e');return e===undefined?mn(mant.replace('.',',')):mn(mant.replace('.',','))+mo('·')+sup(mn(10),mn(e.replace('-','−')))}
+ if(op==='group')return row(mo('('),draw(a),mo(')'));
+ if(op==='sqrt')return '<msqrt>'+row(draw(a))+'</msqrt>';
+ if(op==='neg')return row(mo('−'),draw(a));
+ if(op==='pow')return sup(draw(a),mn(String(b).replace('-','−')));
+ if(op==='div')return fr(draw(a),draw(b));
+ if(op==='implicit')return row(draw(a),mo('⁢'),draw(b));
+ return row(draw(a),mo({add:'+',sub:'−',mul:'·'}[op]),draw(b));
+ }
+ return m(draw(parseTree(raw)));
 }
 const val=a=>Number(a.n)/Number(a.d)*Math.sqrt(a.r);
 const same=(a,b)=>a.n===b.n&&a.d===b.d&&a.r===b.r;
@@ -158,7 +205,7 @@ function make(kind,i,serial=0,level=1){
  if(!q.expected)throw Error('missing task');parse(q.expected);return q;
 }
 function assess(q,answer){
- let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka det skrivsättet i den här övningen. Prova tal, bråk, sqrt(2), √2 eller parenteser. Skriv endast talet utan enhet.'}}
+ let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka eller kontrollera det uttrycket säkert. Kontrollera parenteser, division och rottecken. Skriv bara talet eller uttrycket i den angivna enheten; ditt svar bedöms inte som fel.'}}
  const x=val(a),y=val(b);
  if(same(a,b)||(!q.exact&&Math.abs(x-y)<=q.tolerance)){
  if(q.rational&&a.denRoot)return {status:'form',text:'Rätt värde! Uppgiften ber om heltal i nämnaren. Förläng eller förenkla uttrycket.'};
@@ -168,5 +215,5 @@ function assess(q,answer){
  for(const e of q.errors){try{const z=val(parse(e.value));if(Math.abs(x-z)<Math.max(.0000001,Math.abs(z)*.0001))return {status:'wrong',text:e.feedback}}catch{}}
  return {status:'wrong',text:'Inte riktigt. '+q.hint};
 }
-return {parse,val,same,assess,make,map};
+return {parse,parseTree,mathJSON,preview,val,same,assess,make,map};
 }
