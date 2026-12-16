@@ -5,8 +5,8 @@ function ownAnswer(){
  let serial=0,level=1,streak=0,previous='';
  function next(){
   clear();$('heading').textContent='Träna med eget svar';$('result').hidden=false;$('face').src=poses[2];
-  let q=J15.make(J15Kind,slide,serial++,level);
-  for(let tries=0;tries<11&&q.prompt===previous;tries++)q=J15.make(J15Kind,slide,serial++,level);
+  const taskLevel=level;let taskSerial=serial++;let q=J15.make(J15Kind,slide,taskSerial,taskLevel);
+  for(let tries=0;tries<11&&q.prompt===previous;tries++){taskSerial=serial++;q=J15.make(J15Kind,slide,taskSerial,taskLevel)}
   previous=q.prompt;
   const explanation=document.createElement('p');explanation.textContent=q.prompt;$('explain').append(explanation);
   $('figure').innerHTML=q.figure;
@@ -44,6 +44,8 @@ function ownAnswer(){
   const format=document.createElement('p');format.style.cssText='font-size:14px;color:#405962';format.textContent='Skriv svaret i den angivna enheten. Använd tangentbordet eller de matematiska knapparna. Förhandsvisningen visar hur uttrycket läses, inte om svaret är rätt.';$('explain').append(format);
   let attempts=0,wrongAttempts=0,usedHelp=false,correct=false,revealed=0,lowered=false;
   const feedback=(s)=>{$('feedback').setAttribute('role','status');$('feedback').setAttribute('aria-live','polite');$('feedback').textContent=s;$('feedback').hidden=false};
+  const diagnosis=mountJ15Diagnosis(J15,q,J15.diagnose(q,J15Kind,slide,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});
+  const diagnoseButton=button('Undersök mina mellanled',()=>diagnosis.start());
   form.addEventListener('submit',e=>{
    e.preventDefault();if(correct||!input.value.trim())return;
    const a=J15.assess(q,input.value);
@@ -51,11 +53,11 @@ function ownAnswer(){
    if(a.status==='unsupported')return;
    attempts++;
    if(a.status==='correct'){
-    correct=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
+    correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
     if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Du har klarat två uppgifter utan ledtråd. Prova nu en ny uppgift på egen hand.')}}else{streak=0;feedback(a.text+' Prova en ny uppgift utan ledtråd för att se om du kan själv.');}
    }else{
-    streak=0;if(a.status==='wrong')wrongAttempts++;
-    if(wrongAttempts>=2&&!lowered){level=Math.max(0,level-1);lowered=true;feedback(a.text+' Du kan visa ett lösningssteg och sedan prova en ny uppgift.')}
+    streak=0;if(a.status==='wrong'){wrongAttempts++;diagnosis.start()}
+    if(wrongAttempts>=2&&!lowered){level=Math.max(0,level-1);lowered=true;}
    }
   });
   const hint=button('Ge mig en ledtråd',()=>{usedHelp=true;streak=0;feedback(q.hint)});
@@ -67,7 +69,7 @@ function ownAnswer(){
    const article=document.createElement('article');article.className='solution-step';const title=document.createElement('h3');title.textContent='Steg '+(revealed+1)+' · '+s.title;article.append(title);const content=document.createElement('div');content.innerHTML=s.body;article.append(content);pair.lastElementChild.append(article);
    revealed++;if(revealed===q.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}
   });
-  $('nav').append(hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('basic','Jag fattar inte')));
+  $('nav').append(diagnoseButton,hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('basic','Jag fattar inte')));
  }
  next();
 }
