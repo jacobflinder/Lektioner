@@ -144,7 +144,7 @@ function circleEquationFigure(d,reveal){
 }
 function assessPair(q,answer){
  const raw=String(answer).trim(),parts=raw.split(';').map(x=>x.trim());
- let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parse(x)))}catch{return {status:'unsupported',text:'Skriv vinklarna som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
+ let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parse(x)))}catch{return {status:'unsupported',text:'Jag kan inte tolka vinklarna. Skriv dem som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
  const expected=q.pairAngles,tol=q.exact?1e-10:.0050000001,close=(a,b)=>Math.abs(a-b)<=tol;
  const match=(a)=>expected.some(b=>close(a,b));
  if(nums.length===2&&((close(nums[0],expected[0])&&close(nums[1],expected[1]))||(close(nums[0],expected[1])&&close(nums[1],expected[0]))))return {status:'correct',text:'Rätt! Du har hittat båda olika vinklarna i det angivna intervallet.'};
@@ -554,8 +554,8 @@ function mountJ15Diagnosis(engine,q,checks,host,onHelp){
    const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;align-items:end;gap:8px';
    const label=document.createElement('label');label.style.cssText='display:grid;gap:4px;flex:1 1 150px;min-width:0';label.append(document.createTextNode('Ditt mellanled'+(cp.unit?' ('+cp.unit+')':'')));
    const input=document.createElement('input');input.type='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.style.cssText='width:100%;min-height:44px;padding:8px;font:inherit;border:1px solid var(--line,#aac3c9);border-radius:8px';label.append(input);
-   const submit=document.createElement('button');submit.type='submit';submit.textContent='Kontrollera mellanled';form.append(label,submit);
-   form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())attempt(input.value)});choices.append(form);
+   const submit=document.createElement('button');submit.type='button';submit.textContent='Kontrollera mellanled';form.append(label,submit);
+   bindJ15Answer(form,input,submit,()=>{if(input.value.trim())attempt(input.value)});choices.append(form);
    const fmt=p('Skriv till exempel 3/4 eller sqrt(2).');fmt.style.fontSize='14px';choices.append(fmt);
   }
   controls.append(btn('Ge mig hjälp med mellanledet',help),btn('Backa till förkunskapen',()=>{assisted=true;hadSupport=true;explanation.hidden=false;explanation.replaceChildren();const prior=document.createElement('div');prior.style.cssText='border-top:1px solid var(--line,#c8dce0);padding-top:8px';const h=document.createElement('strong');h.textContent='En enklare förklaring';prior.append(h,p(cp.foundation));explanation.append(prior)}),btn('Jag vet inte – visa hjälp',()=>{help();feedback.hidden=false;feedback.textContent='Läs förklaringen. Prova mellanledet eller gå vidare med stöd.';if(!controls.querySelector('[data-j15-skip]')){const skip=btn('Gå vidare med stöd',()=>record('Inte kontrollerat självständigt'));skip.dataset.j15Skip='';controls.append(skip)}}));
@@ -566,4 +566,13 @@ function mountJ15Diagnosis(engine,q,checks,host,onHelp){
   hide(){box.hidden=true},
   get active(){return active&&!box.hidden}
  };
+}
+
+/* A sandbox with allow-scripts alone blocks native form submission. Use local events, not allow-forms. */
+function bindJ15Answer(form,input,button,check){
+ button.type='button';
+ const run=()=>{if(!button.disabled)check()};
+ button.addEventListener('click',run);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
+ form.addEventListener('submit',e=>e.preventDefault());
 }
