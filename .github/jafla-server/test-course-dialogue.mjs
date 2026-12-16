@@ -42,7 +42,23 @@ try{
  const fallback=await fallbackProvider({outputContract:"jafla-structured-chat-v4",figureRequired:true,instructions:"Syntetisk instruktion.",data:{question:"Visa två exempel."}},{reservationUnits:6000});
  assert.equal(fallback.usageUnits,70);
  assert.match(figure(fallback.output.figure,0).svg,/<tspan baseline-shift="sub" font-size="9">res<\/tspan>/);
+ const attempts=[];
+ const retry=createSimulatedPipeline({gate:createPilotGate({...base,reserveUnits:10000}),pedagogy:"Syntetiskt underlag",structuredChat:true,fitEvidence:true,
+  provider:async (input,meta)=>{
+   attempts.push({input,meta});
+   return input.skipToolRound?{output:{outcome:"answer",answer:"Kort svar.",citations:["a"],steps:[],suggestions:[],figure:null},usageUnits:800}:
+    {output:null,usageUnits:5000,metrics:{finishReason:"length"}};
+  }});
+ const retried=await retry(body,auth);
+ assert.ok(retried.ok);
+ assert.equal(retried.chargedUnits,5800);
+ assert.equal(attempts[1].meta.reservationUnits,5000);
+ assert.deepEqual(attempts[0].input.data.evidence,attempts[1].input.data.evidence);
  let r=await run(body,auth);check(r.ok&&calls[0].data.evidence[0].course==="Fy1"&&calls[0].data.evidence.some(x=>x.id==="b")&&!JSON.stringify(calls[0]).includes("UNAPPROVED"),"active course primary, cross course complement, only approved");
+ output={outcome:"answer",answer:"Förklaring med steg.",citations:["a"],steps:[{title:"Steg",text:"Syntetiskt steg."}],suggestions:[],figure:{kind:"unsupported"}};
+ const optionalFigure=await run(body,auth);
+ assert.ok(optionalFigure.ok&&optionalFigure.steps.length===1&&optionalFigure.visualization===null);
+ assert.ok(!(await run({...body,question:"Visa kraftresultanten med en figur."},auth)).ok);
  const diagram={version:1,kind:"diagram",layout:"flow",nodes:["Kraftresultant","Accelerationen ändras"],links:[{from:0,to:1,label:"påverkar"}]};
  output={outcome:"answer",answer:"Ett förklarande samband.",citations:["a"],steps:[],suggestions:[],figure:{version:1,kind:"figure-set",figures:[{title:"Exempel ett",figure:diagram},{title:"Exempel två",figure:{...diagram,layout:"compare"}}]}};
  const examples=await run(body,auth,null,null,null);

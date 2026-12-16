@@ -14,7 +14,7 @@ const instruction="Detta är första omgången. När en beräkning eller kontrol
 export function createToolLoop(provider,{python="python3"}={}){
  if(typeof provider!=="function")throw Error("Invalid tool provider");
  return async (input,meta={})=>{
-  if(input.outputContract!=="jafla-structured-chat-v4")return provider(input,meta);
+  if(input.outputContract!=="jafla-structured-chat-v4"||input.skipToolRound===true)return provider(input,meta);
   const {signal,reservationUnits}=meta;
   const started=performance.now();
   if(input.data.visibleStep||input.data.visibleFigure)return provider(input,meta);
