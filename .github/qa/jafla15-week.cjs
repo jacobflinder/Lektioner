@@ -37,6 +37,26 @@ for(const [dir,kind,file] of lessons){
   const q=E.make(kind,+i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);cases++;
  }
 }
+
+const newtonDir='fy1/kapitel-4/newtons-andra-lag';
+const newtonSource=fs.readFileSync('jafla/pedagogik/jafla15-newton.js','utf8');
+const N=vm.runInNewContext(newtonSource+'\ncreateNewtonPractice')(E);
+const newtonHTML=fs.readFileSync(newtonDir+'/jafla-panel.html','utf8');
+assert.ok(newtonHTML.includes(source)&&newtonHTML.includes(newtonSource));
+new vm.Script(newtonHTML.slice(newtonHTML.indexOf('<script>')+8,newtonHTML.lastIndexOf('</script>')));
+for(const i of N.supported)for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const q=N.make(i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);cases++;
+}
+status(N.make(0,0,1),'20','correct');status(N.make(0,0,1),'0','wrong');
+status(N.make(1,0,1),'50','correct');
+status(N.make(2,0,1),'2','correct');
+status(N.make(3,0,1),'1/3','correct');
+status(N.make(4,0,1),'116,67','correct');
+status(N.make(5,0,1),'83,33','correct');
+status(N.make(6,0,1),'47,14','correct');
+status(N.make(7,0,1),'1,4','correct');
+status(N.make(7,1,2),'0,61','correct');
+
 console.log('PASS local parser, fixed arithmetic cases, '+cases+' generated answer round trips');
 if(process.argv.includes('--static'))process.exit(0);
 const {chromium,webkit}=require('playwright');
@@ -89,6 +109,39 @@ const {chromium,webkit}=require('playwright');
   }
   await page.locator('.jafla-close').click();
  }
+
+ await page.goto('http://127.0.0.1:8123/'+newtonDir+'/');
+ await page.locator('#jafla-launch').waitFor();
+ await page.locator('#jafla-launch').click();
+ const nf=page.frameLocator('#jafla-drawer iframe');
+ assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
+ for(const i of N.supported){
+  const q=N.make(i,0,1);
+  await page.locator('#jump').selectOption(String(i));
+  await nf.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
+  await nf.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
+  assert.ok((await nf.locator('#explain').textContent()).includes(q.prompt));
+  const input=nf.locator('.j15-form input'),feedback=nf.locator('#choices .feedback');
+  await input.fill('x');await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  assert.match(await feedback.textContent(),/kan inte tolka/);
+  await input.fill(q.expected);await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  assert.match(await feedback.textContent(),/^Rätt!/);
+  for(let j=0;j<q.steps.length;j++){
+   const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+   await nf.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
+   const after=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+   assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
+  }
+  assert.ok(await nf.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
+  await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/newton-'+(i+1)+'-'+width+'.png'});
+  await nf.getByRole('button',{name:'Ny uppgift',exact:true}).click();
+  assert.equal(await input.inputValue(),'');
+ }
+ await page.locator('#jump').selectOption('9');
+ await nf.locator('#jafla-context').filter({hasText:'Bild 10 av '}).waitFor();
+ assert.equal(await nf.getByRole('button',{name:'Träna med eget svar',exact:true}).isVisible(),false);
+ await page.locator('.jafla-close').click();
+
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- await browser.close();console.log('PASS all six integrated lesson panels',process.env.ENGINE,width);
+ await browser.close();console.log('PASS all seven integrated lesson panels',process.env.ENGINE,width);
 })().catch(e=>{console.error(e);process.exit(1)});
