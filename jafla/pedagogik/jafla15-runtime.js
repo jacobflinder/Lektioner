@@ -113,7 +113,56 @@ function graphFlux(d,dt,show,N){
  if(show)body+='<path d="M48 '+y(start)+'H'+x+'V'+y(end)+'" stroke="#b65d18" fill="none" stroke-dasharray="4 4"/>';
  return figure(body,'Flödet ändras från '+start+' till '+end+' mWb på '+fmt(dt)+' s. Spolen har '+N+' varv.');
 }
-const map={nuclear:{0:'neutron',2:'alpha',7:'mass',10:'binding',11:'chain'},triangle:{3:'op',4:'adj',5:'hyp',7:'angle'},exact:{1:'diag',2:'exact45',4:'exact3060',5:'tan30',6:'end',7:'rational',8:'exactside'},circle:{2:'circlecheck',3:'coordinate',5:'tantwo',6:'symy',7:'symx',8:'turn',12:'turn'},decay:{3:'half',5:'half',6:'lambda',7:'activity',9:'carbon'},flux:{7:'rod',18:'flux',19:'flux',20:'flux',21:'flux'}};
+
+// Two-angle tasks use a bounded, unordered pair of numeric answers, not symbolic equation solving.
+// Original lesson method: arcsin then 180°−v; ±arccos then +360°;
+// both solution families receive n·360°. Only the two-root cases taught on these slides.
+function circleEquationData(id,j,hard){
+ const cos=id==='cosEq';
+ if(id==='periodPair'){
+  const pairs=[[30,150],[45,135],[60,120],[120,240],[135,225],[150,210],[30,150],[45,135],[60,120],[120,240],[135,225],[150,210]];
+  const base=pairs[j],turns=(hard?2:1)+(j%2);
+  return {base,turns,angles:base.map(a=>a+360*turns),low:360*turns,high:360*(turns+1),f:j%6<3?'sin':'cos',exact:true};
+ }
+ const value=(cos?-1:1)*([.2,.3,.4,.5,.6,.7,.8,.25,.35,.45,.65,.75][j]);
+ const first=(cos?Math.acos(value):Math.asin(value))*180/Math.PI;
+ return {value,first,second:(cos?360:180)-first,angles:[first,(cos?360:180)-first],f:cos?'cos':'sin',low:0,high:360,exact:false};
+}
+function circleEquationFigure(d,reveal){
+ const cx=180,cy=121,r=79,point=v=>[cx+r*Math.cos(v*Math.PI/180),cy-r*Math.sin(v*Math.PI/180)];
+ let body='<path d="M56 121H306 M180 15V229" fill="none" stroke="#829aa3" stroke-width="1.5"/><circle cx="180" cy="121" r="79" fill="none" stroke="#176778" stroke-width="2"/><text x="309" y="117">x</text><text x="187" y="20">y</text><text x="264" y="138">1</text><text x="91" y="138">−1</text><text x="186" y="42">1</text><text x="185" y="204">−1</text>';
+ const base=d.base||d.angles;
+ if(!d.base){
+  const x=cx+r*d.value,y=cy-r*d.value;
+  body+=d.f==='sin'?'<path d="M65 '+y+'H297" fill="none" stroke="#b65d18" stroke-width="2" stroke-dasharray="5 4"/><text x="65" y="'+(y-7)+'">y = '+fmt(d.value)+'</text>':'<path d="M'+x+' 27V216" fill="none" stroke="#137c96" stroke-width="2" stroke-dasharray="5 4"/><text x="'+Math.max(14,x-40)+'" y="234">x = '+fmt(d.value)+'</text>';
+ }
+ for(let i=0;i<reveal;i++){
+  const [x,y]=point(base[i]),color=i?'#b65d18':'#176778';
+  body+='<path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="'+color+'" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+color+'"/><text x="'+(x+(x<cx?-20:8))+'" y="'+(y+(y<cy?-8:17))+'" fill="'+color+'">P'+(i+1)+'</text>';
+ }
+ return figure(body,d.base?'De två lösningspunkterna är oförändrade efter hela varv.':reveal===0?'Läs den givna koordinaten. Vilka radier kan sluta på linjen?':reveal===1?'Den första arcusvinkeln är markerad. Hitta den andra punkten med symmetrin.':'Båda punkterna har den givna '+(d.f==='sin'?'y-koordinaten.':'x-koordinaten.'));
+}
+function assessPair(q,answer){
+ const raw=String(answer).trim(),parts=raw.split(';').map(x=>x.trim());
+ let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parse(x)))}catch{return {status:'unsupported',text:'Skriv vinklarna som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
+ const expected=q.pairAngles,tol=q.exact?1e-10:.0050000001,close=(a,b)=>Math.abs(a-b)<=tol;
+ const match=(a)=>expected.some(b=>close(a,b));
+ if(nums.length===2&&((close(nums[0],expected[0])&&close(nums[1],expected[1]))||(close(nums[0],expected[1])&&close(nums[1],expected[0]))))return {status:'correct',text:'Rätt! Du har hittat båda olika vinklarna i det angivna intervallet.'};
+ if(nums.length===1&&match(nums[0]))return {status:'wrong',known:true,text:'Den vinkeln stämmer. Det finns också en andra lösning. Använd cirkelns symmetri och skriv båda med semikolon mellan.'};
+ if(nums.length===2&&close(nums[0],nums[1])&&match(nums[0]))return {status:'wrong',known:true,text:'Du har skrivit samma lösning två gånger. Vi söker två olika punkter.'};
+ if(nums.length!==2)return {status:'wrong',known:false,text:'Skriv precis två olika vinklar i intervallet. Vi undersöker vilka mellanled som behövs.'};
+ if(nums.some(x=>x<=q.pairLow||x>=q.pairHigh))return {status:'wrong',known:true,text:'Minst en vinkel ligger utanför intervallet. Använd symmetrin och lägg till eller dra ifrån hela varv enligt uppgiften.'};
+ if(nums.some(match))return {status:'wrong',known:true,text:'En av vinklarna stämmer. Kontrollera hur du hittar den andra punkten på enhetscirkeln.'};
+ return {status:'wrong',known:false,text:'Vi undersöker båda vinklarna ett mellanled i taget.'};
+}
+function previewAnswer(q,raw){
+ if(!q.pairAngles)return preview(raw);
+ const parts=String(raw).split(';');
+ if(parts.length>2||parts.some(x=>!x.trim()))throw Error('pair syntax');
+ return parts.map((p,i)=>'<div aria-label="Vinkel '+(i+1)+'">'+preview(p)+'</div>').join('');
+}
+
+const map={nuclear:{0:'neutron',2:'alpha',7:'mass',10:'binding',11:'chain'},triangle:{3:'op',4:'adj',5:'hyp',7:'angle'},exact:{1:'diag',2:'exact45',4:'exact3060',5:'tan30',6:'end',7:'rational',8:'exactside'},circle:{2:'circlecheck',3:'coordinate',5:'tantwo',6:'symy',7:'symx',8:'turn',9:'sinEq',10:'cosEq',12:'turn',13:'periodPair'},decay:{3:'half',5:'half',6:'lambda',7:'activity',9:'carbon'},flux:{7:'rod',18:'flux',19:'flux',20:'flux',21:'flux'}};
 function make(kind,i,serial=0,level=1){
  const id=map[kind]?.[i];if(!id)return null;
  const j=serial%12,k=2+j%5,l=1+j%4,hard=level>=2;
@@ -178,6 +227,29 @@ function make(kind,i,serial=0,level=1){
  }else if(id==='symy'||id==='symx'||id==='turn'){
  const v0=20+5*j,other=id==='symy'?180-v0:id==='symx'?360-v0:v0+(hard?2:1)*360;
  set(id==='symy'?'Vilken annan vinkel i första halvvarvet har samma sinus som '+v0+'°?':id==='symx'?'Spegla punkten för '+v0+'° i x-axeln. Ange motsvarande vinkel mellan 0° och 360°.':'Lägg till '+(hard?'två hela varv':'ett helt varv')+' till '+v0+'°.',other,'°',id==='symy'?'Spegla i y-axeln. Höjden bevaras.':id==='symx'?'Spegla i x-axeln. Vinkeln byter tecken; välj sedan rätt intervall.':'Ett varv är 360°.',[step('Beräkna',id==='symy'?m(mn(180),minus,mn(v0),eq,mn(other),mo('°')):id==='symx'?m(mn(360),minus,mn(v0),eq,mn(other),mo('°')):m(mn(v0),mo('+'),mn(hard?2:1),mul,mn(360),eq,mn(other),mo('°'))),step('Tolka',id==='symy'?'Båda punkterna har samma y-koordinat.':id==='symx'?'x-koordinaten är oförändrad och y-koordinaten byter tecken.':'Punkten är densamma efter hela varv.',circle(other))],[er(id==='symy'?360-v0:id==='symx'?180-v0:v0,'Kontrollera speglingsaxeln eller antalet hela varv.')],{figure:circle(v0)});
+ }else if(['sinEq','cosEq','periodPair'].includes(id)){
+ const d=circleEquationData(id,j,hard),first=d.angles[0],second=d.angles[1],a1=fmt(Math.round(first*100)/100),a2=fmt(Math.round(second*100)/100),v1=sub('v',1),v2=sub('v',2),degree=x=>mn(x)+mo('°');
+ let steps,prompt,hint;
+ if(d.base){
+  prompt='De två lösningarna inom ett varv är '+d.base[0]+'° och '+d.base[1]+'°. Bestäm båda motsvarande lösningarna i intervallet '+d.low+'° < v < '+d.high+'°. Skriv två vinklar med semikolon mellan.';
+  hint='Lägg samma heltalsmultipel av 360° till var och en av de två lösningarna.';
+  steps=[step('Båda lösningsserierna',m(v,eq,degree(d.base[0]),mo('+'),mi('n'),mul,degree(360))+m(v,eq,degree(d.base[1]),mo('+'),mi('n'),mul,degree(360))+p('n är ett heltal.'),circleEquationFigure(d,2)),step('Välj antal hela varv',m(mi('n'),eq,mn(d.turns))),step('Sätt in i båda serierna',m(v1,eq,degree(d.base[0]),mo('+'),mn(d.turns),mul,degree(360),eq,degree(a1))+m(v2,eq,degree(d.base[1]),mo('+'),mn(d.turns),mul,degree(360),eq,degree(a2))),step('Kontrollera intervallet',m(degree(d.low),mo('<'),degree(a1),mo('<'),degree(a2),mo('<'),degree(d.high))+p('Båda vinklarna ligger i intervallet. Varje punkt återkommer en gång per helt varv.'),circleEquationFigure(d,2))];
+ }else{
+  prompt='Lös '+d.f+' v = '+fmt(d.value)+' för 0° < v < 360°. Ange båda vinklarna i grader, avrundade till två decimaler. Skilj dem åt med semikolon.';
+  hint=d.f==='sin'?'Använd arcsin i gradläge och hitta den andra vinkeln genom 180° − v₁.':'Använd ±arccos i gradläge. Flytta den negativa vinkeln till intervallet genom att lägga till 360°.';
+  const arc=mi(d.f==='sin'?'arcsin':'arccos')+mo('(')+mn(fmt(d.value))+mo(')');
+  steps=d.f==='sin'?[
+   step('Första vinkeln',m(v1,eq,arc,mo('≈'),degree(a1)),circleEquationFigure(d,1)),
+   step('Spegla i y-axeln',m(v2,eq,degree(180),minus,v1,mo('≈'),degree(180),minus,degree(a1)),circleEquationFigure(d,2)),
+   step('Svar',m(v1,mo('≈'),degree(a1))+m(v2,mo('≈'),degree(a2))+p('Båda punkterna har samma y-koordinat. Avrunda först i slutsvaren.'),circleEquationFigure(d,2))
+  ]:[
+   step('Arcus och två tecken',m(v,eq,mo('±'),arc,mo('≈'),mo('±'),degree(a1)),circleEquationFigure(d,1)),
+   step('Första positiva vinkeln',m(v1,mo('≈'),degree(a1))),
+   step('Flytta den negativa vinkeln ett varv',m(v2,eq,minus,arc,mo('+'),degree(360),mo('≈'),minus,degree(a1),mo('+'),degree(360)),circleEquationFigure(d,2)),
+   step('Svar',m(v1,mo('≈'),degree(a1))+m(v2,mo('≈'),degree(a2))+p('Båda punkterna har samma x-koordinat och vinklarna ligger i intervallet. Avrunda först i slutsvaren.'),circleEquationFigure(d,2))
+  ];
+ }
+ set(prompt,a1+'; '+a2,'°',hint,steps,[],{pairAngles:d.angles,pairLow:d.low,pairHigh:d.high,exact:d.exact,tolerance:d.exact?0:.0050000001,figure:circleEquationFigure(d,d.base?2:0)});
  }else if(id==='half'){
  const halves=hard?4:1+j%3,n0=16*(20+5*j),answer=n0/2**halves;
  set('Ett prov har '+n0+' moderkärnor. Hur många återstår i den statistiska modellen efter '+halves+' halveringstider?',answer,'','Varje halveringstid återstår hälften av föregående antal.',[step('Halveringslagen',m(N,eq,sub('N',0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mi('t/T½')))),step('Sätt in',m(N,eq,mn(n0),mul,sup(row(mo('('),fr(mn(1),mn(2)),mo(')')),mn(halves)),eq,mn(answer)),graphDecay(n0,halves,true))],[er(n0/2,'Det är resultatet efter en halveringstid. Upprepa för varje halvering.')],{figure:graphDecay(n0,halves,false)});
@@ -205,7 +277,7 @@ function make(kind,i,serial=0,level=1){
  if(id==='lambda'){const T=10*(2+j%5);q.errors.push(er(1/T,'Det kan vara inversen av halveringstiden. Sönderfallskonstanten innehåller också ln 2.'),er(T/Math.LN2,'Sönderfallskonstanten har enheten invers tid. Kontrollera vilken storhet som står i nämnaren.'));}
  if(id==='carbon'){const h=1+j%4;q.errors.push(er(h,'Det kan vara antalet halveringstider. Vi söker åldern i år.'),er(5730/2**h,'Den återstående andelen är inte samma sak som en andel av halveringstiden. Följ halveringarna.'));}
  if(id==='angle'){const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6],ratio=pair[0]/pair[1];q.errors.push(er(Math.atan(ratio),'Det kan vara vinkeln i radianer. Kontrollera att räknaren står i gradläge.'),er(Math.atan(1/ratio)*180/Math.PI,'Det kan vara den andra spetsiga vinkeln. Kontrollera vilken katet som står i täljaren.'));}
- if(!q.expected)throw Error('missing task');parse(q.expected);return q;
+ if(!q.expected)throw Error('missing task');if(q.pairAngles)q.expected.split(';').forEach(parse);else parse(q.expected);return q;
 }
 
 /* Checkpoints are authored by lesson and task type, not inferred from a student's final answer.
@@ -286,6 +358,19 @@ function diagnose(q,kind,i,serial=0,level=1){
  if(id==='turn'){n('Hur många grader är ett helt varv?',360,'°','Ett helt varv är 360°.');n('Hur många grader ska läggas till totalt?',hard?720:360,'°','Multiplicera antalet hela varv med 360.');}
  else{c('Vilken koordinat bevaras vid den aktuella speglingen?',['x','y'],id==='symy'?1:0,'Vid spegling i y-axeln bevaras höjden y. Vid spegling i x-axeln bevaras x.');
  c('Vilket vinkeluttryck ger den efterfrågade punkten?',['180° − v','360° − v'],id==='symy'?0:1,id==='symy'?'Spegling i y-axeln ger supplementvinkeln.':'Spegling i x-axeln ger −v, och ett helt varv läggs till för rätt intervall.');}
+ }else if(['sinEq','cosEq','periodPair'].includes(id)){
+ const d=circleEquationData(id,j,hard);
+ if(d.base){
+  c('Hur många lösningsserier måste vi behålla?',['En','Två'],1,'De två punkterna ger var sin lösningsserie.');
+  n('Hur många hela varv ska läggas till för att komma in i intervallet?',d.turns,'','Varje helt varv är 360°. Jämför intervallets nedre gräns med 0°.');
+  c('Till vilka grundvinklar ska hela varv läggas?',['Endast den mindre vinkeln','Båda vinklarna'],1,'Lägg n·360° till var och en. Kontrollera sedan intervallet.');
+ }else{
+  axis(d.f);
+  c('Vilken inversfunktion använder du först?',['arcsin','arccos'],d.f==='sin'?0:1,'Använd inversfunktionen som hör till ekvationen, i gradläge.');
+  n('Ange den positiva arcusvinkeln, avrundad till två decimaler.',fmt(d.first),'°','Använd '+(d.f==='sin'?'arcsin':'arccos')+' på det givna värdet i gradläge. Behåll oavrundat värde för den andra vinkeln.',null,.00500001);
+  c('Vilken symmetri ger den andra punkten?',['Spegling i y-axeln','Spegling i x-axeln'],d.f==='sin'?0:1,d.f==='sin'?'Samma sinus betyder samma y-koordinat.':'Samma cosinus betyder samma x-koordinat.');
+  c('Hur får du den andra vinkeln i intervallet?',['180° − v₁','−v₁ + 360°'],d.f==='sin'?0:1,d.f==='sin'?'Speglingen i y-axeln ger supplementvinkeln.':'Den negativa arcusvinkeln har rätt cosinus. Lägg till 360° för att få den inom intervallet.');
+ }
  }else if(id==='half'){
  const halves=hard?4:1+j%3,n0=16*(20+5*j);
  c('Vad återstår efter varje halveringstid?',['Hälften av det föregående antalet','Hälften av startantalet subtraheras varje gång'],0,'Det är en andel av det aktuella antalet som försvinner, inte ett fast antal.');
@@ -336,6 +421,9 @@ function diagnose(q,kind,i,serial=0,level=1){
  // Short worked prerequisite examples: different numbers than the main problem
  // where possible. These do not replace the original problem or give a mastery verdict.
  const foundations={
+ sinEq:['Sinus är punktens höjd, alltså y-koordinaten.','Arcsin ger en vinkel från ett sinusvärde.','Kontrollera gradläge. En halv sinus ger 30° med arcsin.','Speglingen (x;y) till (−x;y) behåller höjden.','Om den första vinkeln är 30° får den andra vinkeln 180°−30° = 150°.'],
+ cosEq:['Cosinus är punktens x-koordinat.','Arccos ger en vinkel från ett cosinusvärde.','Kontrollera gradläge. Arccos(−0,5) ger 120°.','Speglingen (x;y) till (x;−y) behåller x-koordinaten.','Exempel: −120° + 360° = 240°. Punkten ligger kvar men vinkeln blir positiv.'],
+ periodPair:['Varje punkt på cirkeln återkommer efter 360°. Två punkter ger två serier.','Intervallet 720° till 1080° ligger två hela varv efter grundintervallet 0° till 360°.','Exempel: 30° och 150° blir 390° och 510° efter ett helt varv.'],
  neutron:['I en kärna med 8 protoner och 9 neutroner är atomnumret 8 och masstalet 17.','Atomnumret är alltid protonantalet. En kärna med Z = 5 har fem protoner.','Om 17 nukleoner innehåller 8 protoner återstår 17 − 8 = 9 neutroner.'],
  alpha:['En heliumkärna har två protoner. Alfapartikeln är just en heliumkärna.','Två protoner och två neutroner bildar tillsammans fyra nukleoner.','Vid alfa måste både masstal och laddning bevaras totalt: exempelvis 210 − 4 = 206 för A och 84 − 2 = 82 för Z.'],
  mass:['Bindning innebär att energi frigörs. Massan för det bundna systemet är lägre än för de fria delarna.','Exempel med påhittade massor: 5,010 u − 5,000 u = 0,010 u. Skriv den större massan först.'],
@@ -388,6 +476,7 @@ function checkCheckpoint(check,answer){
 }
 
 function assess(q,answer){
+ if(q.pairAngles)return assessPair(q,answer);
  let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka eller kontrollera det uttrycket säkert. Kontrollera parenteser, division och rottecken. Skriv bara talet eller uttrycket i den angivna enheten; ditt svar bedöms inte som fel.'}}
  const x=val(a),y=val(b);
  if(same(a,b)||(!q.exact&&Math.abs(x-y)<=q.tolerance)){
@@ -406,7 +495,7 @@ function assess(q,answer){
  if(possible.size>1)return {status:'wrong',known:false,ambiguous:true,text:'Flera olika räknesätt kan ge det här svaret. Vi undersöker dina mellanled innan vi drar någon slutsats.'};
  return {status:'wrong',known:false,text:'Svaret stämmer inte. Vi undersöker ett mellanled i taget.'};
 }
-return {parse,parseTree,mathJSON,preview,val,same,assess,make,map,diagnose,checkCheckpoint};
+return {parse,parseTree,mathJSON,preview,previewAnswer,val,same,assess,make,map,diagnose,checkCheckpoint};
 }
 
 
