@@ -36,7 +36,7 @@ function verifyDiagnosis(kind,i,j,level,q){
  const unusual='987654321';
  const result=E.assess(q,unusual);assert.equal(result.status,'wrong');assert.equal(result.known,false);
  for(const cp of checks){
-  assert.ok(cp.prompt&&cp.explain);
+  assert.ok(cp.prompt&&cp.explain&&cp.foundation);
   if(cp.type==='choice'){
    assert.equal(E.checkCheckpoint(cp,cp.correct),'correct');
    assert.equal(E.checkCheckpoint(cp,(cp.correct+1)%cp.choices.length),'wrong');
@@ -81,6 +81,22 @@ status(N.make(7,0,1),'1,4','correct');
 status(N.make(7,1,2),'0,61','correct');
 
 console.log('PASS local parser, fixed arithmetic cases, '+cases+' generated answer round trips');
+
+function expectCheck(kind,i,j,level,index,answer){
+ const q=kind==='newton'?N.make(i,j,level):E.make(kind,i,j,level);
+ assert.equal(E.checkCheckpoint(E.diagnose(q,kind,i,j,level)[index],answer),'correct');
+}
+expectCheck('newton',3,0,1,1,'10');
+expectCheck('newton',4,0,1,2,'0,060');
+expectCheck('newton',5,0,1,1,'25');
+expectCheck('newton',7,0,1,1,'0,35');
+expectCheck('nuclear',0,1,1,1,'11');
+expectCheck('triangle',7,0,1,1,'3/4');
+expectCheck('exact',1,0,1,1,'8');
+expectCheck('circle',2,0,1,0,'0,36');
+expectCheck('decay',5,1,1,1,'200');
+expectCheck('flux',18,0,1,0,'0,004');
+
 assert.equal(diagnosticCases,1476);assert.equal(checkpointCount,4220);
 console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
 if(process.argv.includes('--static'))process.exit(0);
@@ -95,6 +111,8 @@ async function verifyDialogue(frame,input,checks){
  assert.equal(await frame.locator('.solution-step').count(),0);
  for(const cp of checks){
   assert.ok((await box.textContent()).includes(cp.prompt));
+  await box.getByRole('button',{name:'Backa till förkunskapen',exact:true}).click();
+  assert.ok((await box.textContent()).includes(cp.foundation));
   if(cp.type==='choice'){
    const wrong=cp.choices[(cp.correct+1)%cp.choices.length];
    await box.getByRole('button',{name:wrong,exact:true}).click();
@@ -119,6 +137,12 @@ async function verifyDialogue(frame,input,checks){
  assert.match(await box.textContent(),/Gå tillbaka till ursprungsuppgiften/);
  await box.getByRole('button',{name:'Tillbaka till mitt svar',exact:true}).click();
  assert.equal(await box.isVisible(),false);assert.equal(await input.inputValue(),unusual);
+ await frame.getByRole('button',{name:'Undersök mina mellanled',exact:true}).click();
+ await box.getByRole('button',{name:'Jag vet inte – visa hjälp',exact:true}).click();
+ assert.ok((await box.textContent()).includes(checks[0].explain));
+ await box.getByRole('button',{name:'Gå vidare med stöd',exact:true}).click();
+ assert.match(await box.textContent(),/Inte kontrollerat självständigt/);
+ assert.equal(await input.inputValue(),unusual);
 }
 
 (async()=>{
