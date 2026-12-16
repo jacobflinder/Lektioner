@@ -16,12 +16,36 @@ assert.equal(r.outcome,"planning");
 assert.equal(r.technical.providerInvoked,false);
 assert.match(r.answer,/torsdag 17 december 2026.*Prov – integraler/);
 assert.deepEqual(r.planningLinks.map(l=>new URL(l.url).hash),["#pass-2026-51-2","#pass-2026-51-1"]);
+const overview = answer("Vad kommer på nästa prov? Kan du sammanfatta?", "Ma3c");
+assert.deepEqual(overview,r);
+assert.match(overview.answer,/Sedan förra provet den 27 november/);
+assert.equal(overview.answer.split("\n").filter(line=>line.startsWith("• ")).length,6);
+assert.match(overview.answer,/Primitiv funktion med villkor – Bestäm C/);
+assert.match(overview.answer,/Area mellan två kurvor/);
+assert.match(overview.answer,/Integralvärde och geometrisk area/);
+assert.match(overview.answer,/Vilket moment vill du öva på först/);
+assert.doesNotMatch(overview.answer,/Största och minsta värde|3382/);
+assert.equal(answer("Vad är nytt i planeringen sedan förra provet?", "Ma3c").answer, overview.answer);
+assert.doesNotMatch(answer("När är nästa prov?", "Ma3c").answer,/• /);
+const tentative = answer("Nör är nästa prov?", "Fy1");
+assert.equal(tentative.technical.providerInvoked,false);
+assert.match(tentative.answer,/eventuellt prov måndag 8 februari 2027.*preliminärt/);
+assert.equal(new URL(tentative.planningLinks[0].url).hash,"#koll-2027-02-08");
+assert.equal(answer("När är nästa prov?", "Fy1").answer, tentative.answer);
+for(const {id,folder} of config.courseList){
+  const plan = answer("När är nästa prov?", id);
+  assert.equal(plan.outcome,"planning");
+  assert.equal(plan.technical.providerInvoked,false);
+  assert.ok(plan.planningLinks.every(l=>new URL(l.url).pathname.endsWith("/"+folder+"/planering/")));
+}
 assert.equal(answer("Vad blir primitiva funktionen?", "Ma3c"),null);
 assert.equal(answer("Ge mig facit till nästa prov", "Ma3c"),null);
+assert.equal(answer("Vad kommer på nästa prov? Ge mig facit.", "Ma3c"),null);
 assert.equal(answer("Vad kommer på nästa prov?", "annan kurs"),null);
 assert.doesNotMatch(answer("Vad kommer på nästa prov?", "Ma4").answer,/Prov – integraler/);
 const stale = createPlanningAnswer({...config,published:{sources:{}}});
 assert.doesNotMatch(stale("Vad kommer på nästa prov?", "Ma3c").answer,/2026|integraler/);
+assert.doesNotMatch(stale("Nör är nästa prov?", "Fy1").answer,/2027|februari/);
 const later = createPlanningAnswer({...config,now:()=>new Date("2026-12-18T12:00:00Z")});
 assert.match(later("När är nästa prov?", "Ma3c").answer,/5 februari 2027.*trigonometri/);
 

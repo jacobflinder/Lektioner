@@ -44,8 +44,13 @@ try{
   check(modelCalls===0,"real server gate unchanged");
   check(await page.locator("#result").textContent()==="","a rejected question is presented only in its chat turn");
  }
+ await page.locator("#course").selectOption("Fy1");
+ await page.locator("#question").fill("Nör är nästa prov?");
+ await page.locator("#ask").click();
+ await page.locator('.assistant-message a[href^="https://jacobflinder.github.io/Lektioner/fy1/planering/"]').first().waitFor();
+ await page.waitForFunction(()=>!document.querySelector("#ask").disabled);
  await page.locator("#course").selectOption("Ma3c");
- await page.locator("#question").fill("Vad kommer på nästa prov?");
+ await page.locator("#question").fill("Vad kommer på nästa prov? Kan du sammanfatta?");
  await page.locator("#ask").click();
  const planningLink=page.locator('.assistant-message a[href^="https://jacobflinder.github.io/Lektioner/mato1c/planering/"]');
  await planningLink.first().waitFor();
