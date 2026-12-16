@@ -518,6 +518,139 @@ function make(kind,i,serial=0,level=1){
  }
  if(!q.expected)throw Error('missing task');parse(q.expected);return q;
 }
+
+/* Checkpoints are authored by lesson and task type, not inferred from a student's final answer.
+ * A wrong answer is evidence about this checkpoint only; it is not a diagnosis of the learner.
+ * Numeric checkpoints use the same bounded exact parser. Concept choices are explicit.
+ */
+function diagnose(q,kind,i,serial=0,level=1){
+ const j=serial%12,k=2+j%5,l=1+j%4,hard=level>=2,id=kind==='newton'?'newton':map[kind]?.[i],out=[];
+ const c=(prompt,choices,correct,explain,stepIndex=null)=>out.push({type:'choice',prompt,choices,correct,explain,stepIndex});
+ const n=(prompt,expected,unit,explain,stepIndex=null,tolerance=0)=>out.push({type:'number',prompt,expected:String(expected),unit,explain,stepIndex,tolerance});
+ const role=(f)=>c('Vilken kvot använder du?', ['Motstående katet / hypotenusa','Närliggande katet / hypotenusa','Motstående katet / närliggande katet'],f==='sin'?0:f==='cos'?1:2,'Sinus använder motstående katet och hypotenusa, cosinus närliggande katet och hypotenusa, tangens båda kateterna. Utgå från referensvinkeln.');
+ const axis=(f)=>c('Vilken koordinat behöver du läsa?', ['x-koordinaten','y-koordinaten'],f==='cos'?0:1,'På enhetscirkeln är cosinus x-koordinaten och sinus y-koordinaten.');
+ const kg=(mass,st)=>n('Skriv massan i kilogram.',fmt(mass),'kg','Ett kilogram är 1000 gram. Dividera gramvärdet med 1000.',st);
+ const signs=(dir)=>c('Hur ska de två krafterna räknas samman när höger är positivt?', ['Addera beloppen','Första kraften minus den andra'],dir===1?0:1,'Krafter med samma riktning har samma tecken. En kraft åt vänster får minustecken när höger valts positivt.');
+ if(id==='neutron'){
+ const [A,Z]=[[12,6],[23,11],[27,13],[35,17],[56,26],[63,29],[90,38],[127,53],[197,79],[208,82],[235,92],[238,92]][j];
+ c('Vad anger masstalet A?',['Antalet protoner','Antalet protoner och neutroner tillsammans','Antalet neutroner'],1,'Masstalet räknar alla nukleoner. Atomnumret räknar protonerna.');
+ n('Hur många protoner finns i kärnan?',Z,'','Atomnumret Z är protonantalet.');
+ c('Hur får du neutronantalet?',['A + Z','Z − A','A − Z'],2,'Dra bort protonerna från det totala antalet nukleoner.');
+ }else if(id==='alpha'){
+ const askZ=hard||j%2===1;
+ n('Hur många protoner innehåller en alfapartikel?',2,'','Alfapartikeln är en heliumkärna med två protoner och två neutroner.');
+ n('Hur många nukleoner innehåller alfapartikeln?',4,'','Två protoner plus två neutroner ger fyra nukleoner.');
+ c('Vilken förändring ska du använda för den sökta storheten?',['A minskar med fyra','Z minskar med två','Båda ökar'],askZ?1:0,'Masstal och atomnummer bevaras totalt i reaktionen: dotterkärnan förlorar fyra nukleoner, varav två protoner.');
+ }else if(id==='mass'){
+ c('Vilken massa är större i denna bindningsmodell?',['De fria nukleonernas sammanlagda massa','Den bundna kärnans massa'],0,'En bunden kärna har mindre massa än de fria nukleonerna tillsammans.');
+ c('Vilken differens ger positiv massdefekt?',['Bunden massa − fri massa','Fri massa − bunden massa'],1,'Massdefekten är den fria massan minus den bundna massan. Behåll enheten u tills differensen är beräknad.');
+ }else if(id==='binding'){
+ n('Hur många nukleoner ska energin fördelas på?',4*(k+1),'','Masstalet A är antalet nukleoner.');
+ c('Vilken operation ger bindningsenergi per nukleon?',['Multiplicera energin med A','Dividera energin med A'],1,'Energi per nukleon betyder total energi delad med antal nukleoner.');
+ }else if(id==='chain'){
+ n('Hur mycket minskar masstalet totalt?',4*(l+2),'','Beräkna startmasstalet minus slutmasstalet.');
+ n('Hur mycket minskar A vid ett alfasteg?',4,'','Alfa för bort fyra nukleoner. Beta-minus ändrar inte A.');
+ c('Hur får du antalet alfasteg?',['Dividera minskningen med fyra','Multiplicera minskningen med fyra'],0,'Varje steg står för fyra av de nukleoner som försvunnit från moderkärnan.');
+ }else if(['op','adj','hyp','angle'].includes(id)){
+ const ang=[30,35,40,45,50,55][j%6],h=8+2*k+(hard?4:0);
+ if(id==='angle'){
+ const pair=[[3,4],[5,12],[8,15],[7,24],[9,40],[12,35]][j%6];
+ role('tan');n('Vad är kvoten mellan motstående och närliggande katet? Ange som bråk.',pair[0]+'/'+pair[1],'','Förkorta gärna kvoten. Den är tangensvärdet, inte vinkeln.',0);
+ c('Hur får du vinkeln ur tangensvärdet?',['tan','arctan','arcsin'],1,'Använd inversfunktionen arctan i gradläge.');
+ }else{
+ role(id==='adj'?'cos':'sin');
+ c('Hur löser du ut den sökta längden?',['Multiplicera den kända längden med trigonometriska värdet','Dividera den kända längden med trigonometriska värdet'],id==='hyp'?1:0,id==='hyp'?'Hypotenusan står i nämnaren. Multiplicera först med hypotenusan och dividera därefter med sinus.':'Den sökta kateten står i täljaren. Multiplicera båda led med hypotenusan.',1);
+ c('Vilket rimlighetsvillkor gäller?',['Hypotenusan är kortare än kateten','Hypotenusan är längre än kateten'],1,'Hypotenusan ligger mitt emot den räta vinkeln och är triangelns längsta sida.');
+ }
+ }else if(id==='diag'){
+ const side=k+hard*3;
+ c('Vilket samband använder du för diagonalen?',['c = a + b','c² = a² + b²','c² = a² − b²'],1,'Diagonalen är hypotenusan i en rätvinklig triangel.');
+ n('Vad är diagonalens kvadrat i cm²?',2*side*side,'cm²','Kvadrera båda lika långa kateterna och addera.',0);
+ c('Vilken rot väljer du för en längd?',['Den positiva kvadratroten','Den negativa kvadratroten'],0,'En längd är positiv. Behåll rotuttrycket exakt.');
+ }else if(['exact45','exact3060','tan30','end'].includes(id)){
+ let f=id==='tan30'?'tan':id==='exact45'?(j%2?'cos':'sin'):j%4<2?'sin':'cos';
+ if(id==='end'){axis(f);c('Var finns punkten i det givna ändläget?',['På positiva x-axeln','På positiva y-axeln'],j%2?1:0,'0° ligger på positiva x-axeln, 90° på positiva y-axeln. Läs koordinaterna.');}
+ else{
+ role(f);
+ if(id==='exact45')n('Om kateterna är 1, vad är hypotenusan exakt?','sqrt(2)','','Pythagoras: hypotenusan är roten ur summan 1² + 1².');
+ else if(id==='exact3060'||id==='tan30'){let angle=id==='tan30'?[30,45,60][j%3]:j%2?60:30;if(angle===45)n('Vad är hypotenusan om båda kateterna är 1?','sqrt(2)','','Använd Pythagoras på den halva kvadraten.');else n('I den halva liksidiga triangeln är korta kateten 1 och hypotenusan 2. Hur lång är långa kateten?','sqrt(3)','','Pythagoras ger roten ur 4 − 1.');}
+ c('Hur får du ett exakt svar?',['Behåll bråk och rotuttryck','Avrunda alltid till tre decimaler'],0,'Ett avrundat decimaltal är inte ett exakt rotuttryck. Förläng vid behov med samma rot i täljare och nämnare.');
+ }
+ }else if(id==='rational'){
+ const r=j%2?2:3;
+ n('Vilken faktor ska du förlänga både täljare och nämnare med?','sqrt('+r+')','','Multiplicera båda med samma rot. Bråkets värde ändras inte.');
+ n('Vad blir nämnaren efter förlängningen?',r,'','Roten multiplicerad med sig själv ger talet under rottecknet.');
+ }else if(id==='exactside'){
+ role('sin');n('Vad är sinus för 45° exakt?','sqrt(2)/2','','De lika långa kateterna ger kvoten 1/√2, som kan förlängas.');
+ c('Vad gör du med hypotenusans längd för att lösa ut kateten?',['Multiplicerar med sinusvärdet','Dividerar med sinusvärdet'],0,'Multiplicera båda led med hypotenusan så blir kateten ensam.');
+ }else if(id==='circlecheck'){
+ const xx=[.6,.8,-.6,-.8][j%4],yy=(hard?.6:.8)*(j%2?-1:1);
+ n('Vad blir x²?',fmt(xx*xx),'','Kvadrera hela x-koordinaten, inklusive eventuellt minustecken.');
+ n('Vad blir y²?',fmt(yy*yy),'','Kvadraten av ett negativt tal är positiv.');
+ c('Vilket villkor gäller för en punkt på enhetscirkeln?',['x + y = 1','x² + y² = 1'],1,'Radien är 1. Pythagoras ger summan av koordinaternas kvadrater.');
+ }else if(id==='coordinate'||id==='tantwo'){
+ const xx=j%2?-.8:.6,yy=Number(((j%4<2?1:-1)*Math.sqrt(1-xx*xx)).toFixed(1));
+ if(id==='coordinate'){axis(j%2?'cos':'sin');c('Vilket tecken har den sökta koordinaten?',['Positivt','Negativt'],(j%2?xx:yy)>0?0:1,'Läs punktens läge: vänster och nedåt är negativa koordinater.');}
+ else{n('Ange cosinus, alltså x-koordinaten.',fmt(xx),'','Cosinus läses längs x-axeln.');n('Ange sinus, alltså y-koordinaten.',fmt(yy),'','Sinus läses längs y-axeln.');c('Vilken division ger tangens?',['x/y','y/x'],1,'Tangens är sinus genom cosinus. Behåll koordinaternas tecken.');}
+ }else if(id==='symy'||id==='symx'||id==='turn'){
+ const v0=20+5*j;
+ if(id==='turn'){n('Hur många grader är ett helt varv?',360,'°','Ett helt varv är 360°.');n('Hur många grader ska läggas till totalt?',hard?720:360,'°','Multiplicera antalet hela varv med 360.');}
+ else{c('Vilken koordinat bevaras vid den aktuella speglingen?',['x','y'],id==='symy'?1:0,'Vid spegling i y-axeln bevaras höjden y. Vid spegling i x-axeln bevaras x.');
+ c('Vilket vinkeluttryck ger den efterfrågade punkten?',['180° − v','360° − v'],id==='symy'?0:1,id==='symy'?'Spegling i y-axeln ger supplementvinkeln.':'Spegling i x-axeln ger −v, och ett helt varv läggs till för rätt intervall.');}
+ }else if(id==='half'){
+ const halves=hard?4:1+j%3,n0=16*(20+5*j);
+ c('Vad återstår efter varje halveringstid?',['Hälften av det föregående antalet','Hälften av startantalet subtraheras varje gång'],0,'Det är en andel av det aktuella antalet som försvinner, inte ett fast antal.');
+ if(halves>1)n('Hur många återstår efter den första halveringstiden?',n0/2,'','Dela startantalet med två. Fortsätt därefter från det nya antalet.');
+ n('Hur många halveringsfaktorer ska användas?',halves,'','Antalet halveringstider anger hur många gånger faktorn 1/2 ska användas.');
+ }else if(id==='lambda'||id==='activity'){
+ const T=10*(2+j%5),n0=1600+400*j,halves=hard?3:2;
+ c('Vilken formel ger sönderfallskonstanten?',['T½ / ln 2','ln 2 / T½','1 / T½'],1,'Efter T½ återstår hälften. Därför är sönderfallskonstanten ln 2 delat med halveringstiden.');
+ if(id==='lambda')c('Vilken enhet får konstanten när tiden anges i sekunder?',['s','s⁻¹','Bq·s'],1,'Logaritmen är dimensionslös. Division med sekunder ger inversa sekunder.');
+ else{n('Beräkna sönderfallskonstanten i s⁻¹ (minst fyra decimaler).',fmt(Math.LN2/T),'s⁻¹','Dividera ln 2 med halveringstiden i sekunder. Använd oavrundat värde vidare.',0,.000050001);
+ n('Hur många halveringstider har gått?',halves,'','Dividera tiden med halveringstiden.');
+ n('Hur många moderkärnor återstår?',n0/2**halves,'','Halvera startantalet så många gånger som tiden anger.',2);
+ c('Vilket antal används för den aktuella aktiviteten?',['Startantalet','Det återstående antalet'],1,'Aktivitet vid tiden t är sönderfallskonstanten gånger antalet kvarvarande moderkärnor.');}
+ }else if(id==='carbon'){
+ n('Hur många halveringstider motsvarar den återstående andelen?',1+j%4,'','Följ andelarna 1/2, 1/4, 1/8, 1/16 tills du når den givna andelen.');
+ c('Hur får du åldern i år?',['Dividera antalet halveringstider med 5730','Multiplicera antalet halveringstider med 5730'],1,'Varje halveringstid för kol-14 motsvarar 5730 år i modellen.');
+ }else if(id==='rod'){
+ const L=20+10*(j%4);
+ n('Skriv stavens längd i meter.',fmt(L/100),'m','En centimeter är en hundradels meter.',0);
+ c('Vilket samband gäller för beloppet när B, L och v är parvis vinkelräta?',['U = BLv','U = Bv/L','U = BL/v'],0,'Sätt magnetkraftens och den elektriska kraftens belopp lika och lös ut U.');
+ }else if(id==='flux'){
+ const delta=[4,-4,0,2,-2,6,-6,8,-8,3,-3,0][j],dt=[.2,.4,.5,.8][j%4],turns=100*(hard?3:1+j%2);
+ n('Omvandla flödesändringen till weber, med tecken.',fmt(delta*.001),'Wb','Prefixet milli betyder 10⁻³. Behåll förändringens tecken.',0);
+ c('Vad är flödesgrafens lutning?',['Flödets höjd','Flödesändring / tidsintervall'],1,'Lutningen beror på förändring per tid, inte flödets höjd.');
+ n('Beräkna lutningen i Wb/s (minst fyra decimaler).',fmt(delta*.001/dt),'Wb/s','Dividera flödesändringen i weber med tidsintervallet i sekunder.',null,.000050001);
+ c('Vilket tecken får medelspänningen i uppgiftens orientering?',['Positivt','Negativt','Noll'],delta<0?0:delta>0?1:2,'Induktionslagens minustecken vänder förändringens tecken. Konstant flöde ger noll.');
+ }else if(id==='newton'){
+ if(i===0){c('Vad betyder det att lådan står still hela tiden?',['Alla krafter är noll','Kraftresultanten är noll'],1,'Hastigheten ändras inte, alltså är accelerationen och resultanten noll. Enskilda krafter kan finnas.');c('Åt vilket håll verkar vilofriktionen här?',['Åt höger','Åt vänster'],1,'Vilofriktionen motverkar tendensen till glidning åt höger.');}
+ else if(i===1||i===3||i===4){
+ let mass=i===4?(40+10*k)/1000:10*(k+1),f1=i===4?3+j%5:10*(k+3),f2=i===4?2+(j+2)%5:10*(2+(j+2)%5),dir=i===4&&j%3===0?1:-1;
+ if(i===1){mass=50;f1=[150,200,250][j%3];f2=100;dir=-1;}
+ signs(dir);
+ if(i!==1){n('Vilken kraftresultant får du, med tecken?',f1+dir*f2,'N','Räkna med krafttecknen, inte bara beloppen.',1);if(i===4)kg(mass,2);c('Hur beräknas accelerationen när resultanten är känd?',['Resultant × massa','Resultant / massa'],1,'Lös ut a ur kraftlagen. Massan ska vara i kilogram.');}
+ else c('Vad betyder en positiv kraftresultant här?',['Riktad åt höger','Riktad åt vänster'],0,'Höger valdes som positiv riktning.');
+ }else if(i===2){let ask=hard?'mass':j%3===0?'force':'acc';c('Vilket är kraftlagens samband?',['Fres = m/a','Fres = ma','Fres = a/m'],1,'Kraftresultanten är massan gånger accelerationen.');c('Vilken operation löser ut den sökta storheten?',['m gånger a','Fres delat med a','Fres delat med m'],ask==='force'?0:ask==='mass'?1:2,'Isolera den sökta storheten genom samma operation i båda led.');}
+ else if(i===5||i===6){const pair=[[3,4],[5,12],[8,15],[7,24],[9,12],[6,8]][j%6],f1=i===6?k:pair[0],f2=i===6?k:pair[1],mass=(40+10*k)/1000;
+ c('Var går resultanten i parallellogrammet?',['Längs diagonalen från gemensam startpunkt','Längs en av de två kraftpilarna'],0,'Rita parallellogrammet från krafternas gemensamma startpunkt. Diagonalen visar resultanten.',0);
+ n('Vad är resultantens kvadrat i N²?',f1*f1+f2*f2,'N²','Använd Pythagoras: addera kvadraterna av de vinkelräta krafternas belopp.');kg(mass,2);
+ c('När ska rotuttrycket avrundas?',['Innan kraftlagen används','Först i slutsvaret'],1,'Behåll den oavrundade resultanten så att du inte förlorar precision.');
+ }else if(i===7){
+ const ma=(200+50*k)/1000,mb=(50+25*(j%4))/1000;
+ c('Vilket system väljer du först?',['Bara vagnen','Både vagnen och den hängande vikten'],1,'Båda massorna accelereras. Trådkrafterna är interna i det hela systemet.',0);
+ n('Vad är den totala massan?',fmt(ma+mb),'kg','Addera vagnens massa och den hängande viktens massa.');
+ n('Vad är den drivande tyngdkraftens belopp?',fmt(mb*9.82),'N','Endast den hängande viktens tyngdkraft driver det friktionsfria systemet längs rörelsen.');
+ if(hard||j%2===1)c('Vilket system väljer du när spännkraften ska beräknas?',['Vagnen ensam','Hela systemet'],0,'Spännkraften är den horisontella resultanten på vagnen ensam. Använd vagnens massa gånger systemets acceleration.');
+ }}
+ if(!out.length)throw Error('Missing diagnostic '+kind+'/'+i);
+ return out;
+}
+function checkCheckpoint(check,answer){
+ if(check.type==='choice')return Number.isInteger(answer)?(answer===check.correct?'correct':'wrong'):'unsupported';
+ try{const a=parse(answer),b=parse(check.expected);return same(a,b)||(check.tolerance>0&&Math.abs(val(a)-val(b))<=check.tolerance)?'correct':'wrong'}catch{return 'unsupported'}
+}
+
 function assess(q,answer){
  let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka eller kontrollera det uttrycket säkert. Kontrollera parenteser, division och rottecken. Skriv bara talet eller uttrycket i den angivna enheten; ditt svar bedöms inte som fel.'}}
  const x=val(a),y=val(b);
@@ -526,10 +659,79 @@ function assess(q,answer){
  return {status:'correct',text:'Rätt! '+(q.follow||'Förklara gärna för dig själv varför sambandet fungerar innan du går vidare.')};
  }
  if(q.exact&&Math.abs(x-y)<.005&&b.r!==1)return {status:'form',text:'Det är nära värdet, men här söker vi ett exakt uttryck. Behåll roten i svaret.'};
- for(const e of q.errors){try{const z=val(parse(e.value));if(Math.abs(x-z)<Math.max(.0000001,Math.abs(z)*.0001))return {status:'wrong',text:e.feedback}}catch{}}
- return {status:'wrong',text:'Inte riktigt. '+q.hint};
+ for(const e of q.errors){try{const z=val(parse(e.value));if(Math.abs(x-z)<Math.max(.0000001,Math.abs(z)*.0001))return {status:'wrong',known:true,text:'Ett möjligt tankefel: '+e.feedback}}catch{}}
+ return {status:'wrong',known:false,text:'Svaret stämmer inte. Vi undersöker ett mellanled i taget.'};
 }
-return {parse,parseTree,mathJSON,preview,val,same,assess,make,map};
+return {parse,parseTree,mathJSON,preview,val,same,assess,make,map,diagnose,checkCheckpoint};
+}
+
+
+/* Shared UI for the bounded diagnostic dialogue. No learner data leaves the panel.
+ * A completed question is evidence only about that question, not inferred thinking.
+ */
+function mountJ15Diagnosis(engine,q,checks,host,onHelp){
+ const box=document.createElement('section');box.className='j15-diagnosis';box.hidden=true;
+ box.style.cssText='padding:12px;border:1px solid var(--line,#c8dce0);border-radius:10px;margin:10px 0;min-width:0;background:var(--panel,#fff);color:var(--ink,#18323c)';
+ box.setAttribute('aria-label','Undersök ditt mellanled');
+ host.append(box);
+ let pos=0,active=false,finished=false,hadSupport=false;
+ const title=document.createElement('h3');title.textContent='Vi undersöker ditt resonemang';
+ const intro=document.createElement('p');intro.textContent='Svara på en fråga i taget. Då kan vi se vilket mellanled som behöver mer träning.';
+ const area=document.createElement('div'),history=document.createElement('div');history.style.cssText='display:grid;gap:8px;min-width:0';
+ box.append(title,intro,history,area);
+ function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-height:44px;white-space:normal;overflow-wrap:anywhere';b.addEventListener('click',fn);return b}
+ function p(text){const e=document.createElement('p');e.textContent=text;return e}
+ function show(){
+  area.replaceChildren();
+  if(pos>=checks.length){finished=true;active=false;area.append(p(hadSupport?'Du har gått igenom mellanleden med stöd. Gå tillbaka till ursprungsuppgiften och räkna själv.':'Dina svar på kontrollfrågorna stämmer. Det visar att dessa mellanled fungerar. Kontrollera nu insättning, räknesätt och slutsvar.'),btn('Tillbaka till mitt svar',()=>{box.hidden=true;host.querySelector('input')?.focus()}));return;}
+  const cp=checks[pos],head=document.createElement('h4');head.textContent='Mellanled '+(pos+1)+' av '+checks.length;
+  const question=p(cp.prompt);area.append(head,question);
+  const choices=document.createElement('div');choices.style.cssText='display:grid;gap:7px;min-width:0';
+  const feedback=p('');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');feedback.hidden=true;
+  const explanation=document.createElement('div');explanation.hidden=true;
+  const controls=document.createElement('div');controls.style.cssText='display:flex;flex-wrap:wrap;gap:7px;margin-top:8px';
+  let done=false,assisted=false;
+  function help(){
+   if(done)return;
+   assisted=true;hadSupport=true;explanation.hidden=false;explanation.replaceChildren(p(cp.explain));
+   const fig=cp.stepIndex===null?null:q.steps[cp.stepIndex]?.figure;
+   // Only the figure attached to the checkpoint is shown; never the full final answer.
+   if(fig){const el=document.createElement('div');el.style.minWidth='0';el.innerHTML=fig;explanation.append(el);}
+  }
+  function record(label){
+   done=true;const item=document.createElement('div');item.style.cssText='border-top:1px solid var(--line,#c8dce0);padding-top:7px;overflow-wrap:anywhere';
+   const strong=document.createElement('strong');strong.textContent='Mellanled '+(pos+1)+' · '+label;item.append(strong,p(cp.prompt),p(cp.explain));history.append(item);pos++;show();
+  }
+  function attempt(value){
+   if(done)return;const state=engine.checkCheckpoint(cp,value);feedback.hidden=false;
+   if(state==='unsupported'){feedback.textContent='Jag kan inte tolka det skrivsättet. Prova ett tal, bråk eller rotuttryck utan enhet. Det bedöms inte som fel.';return;}
+   if(state==='wrong'){feedback.textContent='Det mellanledet behöver vi titta närmare på. Läs förklaringen och försök igen.';help();return;}
+   feedback.textContent=assisted?'Rätt med stöd.':'Rätt för detta mellanled.';done=true;
+   // Preserve the actual outcome before moving on.
+   for(const e of choices.querySelectorAll('button,input'))e.disabled=true;
+   explanation.hidden=false;explanation.replaceChildren(p(cp.explain));
+   controls.replaceChildren(btn('Nästa kontrollfråga',()=>{done=false;record(assisted?'Rätt med stöd':'Rätt vid eget försök')}));
+  }
+  if(cp.type==='choice'){
+   // Rotate options deterministically between checkpoints, without exposing correctness in markup.
+   const order=cp.choices.map((_,i)=>i),shift=pos%order.length;
+   for(const idx of order.slice(shift).concat(order.slice(0,shift)))choices.append(btn(cp.choices[idx],()=>attempt(idx)));
+  }else{
+   const form=document.createElement('form');form.style.cssText='display:flex;flex-wrap:wrap;align-items:end;gap:8px';
+   const label=document.createElement('label');label.style.cssText='display:grid;gap:4px;flex:1 1 150px;min-width:0';label.append(document.createTextNode('Ditt mellanled'+(cp.unit?' ('+cp.unit+')':'')));
+   const input=document.createElement('input');input.type='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.style.cssText='width:100%;min-height:44px;padding:8px;font:inherit;border:1px solid var(--line,#aac3c9);border-radius:8px';label.append(input);
+   const submit=document.createElement('button');submit.type='submit';submit.textContent='Kontrollera mellanled';form.append(label,submit);
+   form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())attempt(input.value)});choices.append(form);
+   const fmt=p('Skriv till exempel 3/4 eller sqrt(2).');fmt.style.fontSize='14px';choices.append(fmt);
+  }
+  controls.append(btn('Ge mig hjälp med mellanledet',help),btn('Jag vet inte – gå vidare med stöd',()=>{hadSupport=true;assisted=true;record('Inte kontrollerat självständigt')}));
+  area.append(choices,feedback,explanation,controls);
+ }
+ return {
+  start(){onHelp();box.hidden=false;if(!active&&!finished){active=true;show()}},
+  hide(){box.hidden=true},
+  get active(){return active&&!box.hidden}
+ };
 }
 
 /* Newton's second law: source-aligned Jafla 1.5 module. No API or storage.
@@ -623,11 +825,11 @@ new MutationObserver(refreshOwn).observe($('topic'),{childList:true});
 window.addEventListener('message',e=>{if(e.source===parent&&e.origin===new URL(location.href).origin&&e.data?.type==='jafla:context')refreshOwn()});
 function ownAnswer(){
  const i=Number(context.value);if(!practice.supported.includes(i)||embeddedIndex===9)return;
- let serial=0,level=1,streak=0;
+ let serial=0,level=1,streak=0,previous='';
  function next(){
   clear();$('result').hidden=false;$('heading').textContent='Träna med eget svar';setPose(2,'Pröva själv!');
   for(const b of $('actions').children)b.setAttribute('aria-pressed',String(b===own));
-  const q=practice.make(i,serial++,level);$('explain').textContent=q.prompt;
+  const taskLevel=level;let taskSerial=serial++,q=practice.make(i,taskSerial,taskLevel);for(let tries=0;tries<11&&q.prompt===previous;tries++){taskSerial=serial++;q=practice.make(i,taskSerial,taskLevel)}previous=q.prompt;$('explain').textContent=q.prompt;
   $('figures').innerHTML=q.figure;$('work-area').hidden=false;$('math').hidden=false;
   const form=document.createElement('form');form.className='j15-form';
   const label=document.createElement('label');label.textContent='Ditt svar ('+q.unit+')';
@@ -643,11 +845,14 @@ function ownAnswer(){
   const feedback=document.createElement('p');feedback.className='feedback';feedback.setAttribute('role','status');feedback.hidden=true;
   const say=s=>{feedback.textContent=s;feedback.hidden=false};
   let usedHelp=false,correct=false,attempts=0,wrong=0,stepIndex=0;
-  form.addEventListener('submit',e=>{e.preventDefault();if(correct||!input.value.trim())return;const a=engine.assess(q,input.value);say(a.text);if(a.status==='unsupported')return;attempts++;if(a.status==='correct'){correct=true;input.readOnly=true;check.disabled=true;keys.querySelectorAll('button').forEach(b=>b.disabled=true);if(attempts===1&&!usedHelp){if(++streak>=2){level=Math.min(2,level+1);streak=0;say(a.text+' Du har klarat två uppgifter utan hjälp. Prova nästa på egen hand.')}}else{streak=0;say(a.text+' Prova en ny uppgift utan ledtråd.')}}else{streak=0;if(a.status==='wrong'&&++wrong===2){level=Math.max(0,level-1);say(a.text+' Ta hjälp av ett lösningssteg och försök sedan igen.')}}});
+  $('choices').append(form,keys,preview,feedback);
+  const diagnosis=mountJ15Diagnosis(engine,q,engine.diagnose(q,'newton',i,taskSerial,taskLevel),$('choices'),()=>{usedHelp=true;streak=0});
+  const diagnoseButton=button('Undersök mina mellanled',()=>diagnosis.start());
+  form.addEventListener('submit',e=>{e.preventDefault();if(correct||!input.value.trim())return;const a=engine.assess(q,input.value);say(a.text);if(a.status==='unsupported')return;attempts++;if(a.status==='correct'){correct=true;diagnosis.hide();diagnoseButton.disabled=true;input.readOnly=true;check.disabled=true;keys.querySelectorAll('button').forEach(b=>b.disabled=true);if(attempts===1&&!usedHelp){if(++streak>=2){level=Math.min(2,level+1);streak=0;say(a.text+' Du har klarat två uppgifter utan hjälp. Prova nästa på egen hand.')}}else{streak=0;say(a.text+' Prova en ny uppgift utan ledtråd.')}}else{streak=0;if(a.status==='wrong'){diagnosis.start();if(++wrong===2)level=Math.max(0,level-1)}}});
   const hint=button('Ge mig en ledtråd',()=>{usedHelp=true;streak=0;say(q.hint)});
   const reveal=button('Visa nästa steg',()=>{if(stepIndex>=q.steps.length)return;usedHelp=true;streak=0;let s=q.steps[stepIndex++];if(s.figure)$('figures').innerHTML=s.figure;const article=document.createElement('article');article.className='solution-step';const title=document.createElement('h3');title.textContent='Steg '+stepIndex+' · '+s.title;const body=document.createElement('div');body.innerHTML=s.body;article.append(title,body);$('math').append(article);annotateMath(article);if(stepIndex===q.steps.length){reveal.disabled=true;reveal.textContent='Hela lösningen visas'}});
-  controls.append(hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('Jag fattar inte','basic')));
-  $('choices').append(form,keys,preview,feedback,controls);
+  controls.append(diagnoseButton,hint,reveal,button('Ny uppgift',()=>{if(!correct)streak=0;next()}),button('Till förklaringen',()=>choose('Jag fattar inte','basic')));
+  $('choices').append(controls);
  }
  next();
 }
