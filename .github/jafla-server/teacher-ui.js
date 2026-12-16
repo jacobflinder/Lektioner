@@ -81,15 +81,20 @@ function importTrustedMarkup(markup,namespace,tag){
  if(root.localName!==tag||root.namespaceURI!==namespace||doc.querySelector("parsererror"))throw Error("Invalid renderer output");
  return document.importNode(root,true);
 }
-// Render a bounded subset of explicit model math as DOM nodes. Unrecognized
+// Render a bounded subset of model math as DOM nodes. Unrecognized
 // notation stays visible as text. Display never confers a calculation check.
 function renderTutorFormula(expression){
  if(expression.length>240)return null;
- const source=expression.replace(/\\(?:left|right)(?=[()[\]|])/g, "");
+ const superscript="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻",subscript="₀₁₂₃₄₅₆₇₈₉₊₋";
+ const scriptValue=(text,alphabet)=>Array.from(text,c=>"0123456789+−"[alphabet.indexOf(c)]).join("");
+ const source=expression.replace(/\\(?:left|right)(?=[()[\]|])/g,"")
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g,text=>"^{"+scriptValue(text,superscript)+"}")
+  .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋]+/g,text=>"_{"+scriptValue(text,subscript)+"}");
  const tokens=source.match(/\\[A-Za-z]+|\\[,;! ]|\d+(?:[.,]\d+)?|\s+|./gs)??[];
- const parts=tokens.filter(token=>!/^\s+$/.test(token)&&!/^\\[,;! ]$/.test(token));
- const signs={cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′"};
- const letters={pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω"};
+ const parts=tokens.filter(token=>!/^\s+$/.test(token)&&token!=="\\!");
+ const signs={cdot:"·",times:"×",div:"÷",pm:"±",approx:"≈",le:"≤",ge:"≥",neq:"≠",prime:"′",int:"∫",sum:"∑",prod:"∏",to:"→"};
+ const letters={pi:"π",theta:"θ",alpha:"α",beta:"β",Delta:"Δ",lambda:"λ",Omega:"Ω",infty:"∞"};
+ const uprightNames=new Set(["sin","cos","tan","ln","log","exp","lim"]);
  const node=(name,...children)=>{
   const element=document.createElementNS("http://www.w3.org/1998/Math/MathML",name);
   element.append(...children);
@@ -100,13 +105,19 @@ function renderTutorFormula(expression){
   if(depth>12)throw new SyntaxError();
   const output=[];
   while(position<parts.length&&parts[position]!==end){
-   const marker=parts[position];
-   if(marker==="^"||marker==="_"){
-    const base=output.pop();
-    if(!base)throw new SyntaxError();
-    position++;
-    output.push(node(marker==="^"?"msup":"msub",base,atom(depth+1)));
-   }else output.push(atom(depth+1));
+   const base=atom(depth+1);
+   let lower=null,upper=null;
+   while(parts[position]==="_"||parts[position]==="^"){
+    const marker=parts[position++];
+    if(marker==="_"){
+     if(lower)throw new SyntaxError();
+     lower=atom(depth+1);
+    }else{
+     if(upper)throw new SyntaxError();
+     upper=atom(depth+1);
+    }
+   }
+   output.push(lower&&upper?node("msubsup",base,lower,upper):lower?node("msub",base,lower):upper?node("msup",base,upper):base);
   }
   if(end&&parts[position++]!==end)throw new SyntaxError();
   if(!output.length)throw new SyntaxError();
@@ -127,23 +138,42 @@ function renderTutorFormula(expression){
    if(parts[position++]!=="{")throw new SyntaxError();
    return node("mfrac",first,sequence("}",depth));
   }
+  if(token==="\\mathrm"){
+   if(parts[position++]!=="{")throw new SyntaxError();
+   let name="";
+   while(/^\p{L}$/u.test(parts[position]??""))name+=parts[position++];
+   if(!name||parts[position++]!=="}")throw new SyntaxError();
+   const identifier=node("mi",name);identifier.setAttribute("mathvariant","normal");return identifier;
+  }
+  if(/^\\[,; ]$/.test(token)){
+   const space=node("mspace");space.setAttribute("width",token==="\\,"?"thinmathspace":"mediummathspace");return space;
+  }
+  if(token.startsWith("\\")&&uprightNames.has(token.slice(1)))return node("mi",token.slice(1));
   if(Object.hasOwn(signs,token.slice(1))&&token.startsWith("\\"))return node("mo",signs[token.slice(1)]);
   if(Object.hasOwn(letters,token.slice(1))&&token.startsWith("\\"))return node("mi",letters[token.slice(1)]);
   if(/^\d/.test(token))return node("mn",token);
-  if(/^\p{L}$/u.test(token))return node("mi",token);
-  if(/^[+\-−·×÷*/=≈<>≤≥±|,!′:ᵢ]$/.test(token))return node("mo",token==="-"?"−":token);
+  if(/^[\p{L}∞]$/u.test(token))return node("mi",token);
+  if(token==="'")return node("mo","′");
+  if(/^[+\-−·×÷*/=≈<>≤≥±|,!′″:∫∑∏→]$/.test(token))return node("mo",token==="-"?"−":token);
   throw new SyntaxError();
  }
  try{return node("math",sequence(null,0));}catch(e){if(e instanceof SyntaxError)return null;throw e;}
 }
+const delimitedTutorFormula=/\$\$([^$]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/;
+// Older model replies omit math delimiters. Require both integral bounds and
+// a differential before treating ordinary text as a formula.
+const legacyTutorIntegral=/∫(?:[_^](?:\{[^{}\n]{1,24}\}|[\p{L}\d∞])){2}[ \t]*[A-Za-z0-9π()+*\/.^_{} \t−·×²³-]{1,80}?\bd[a-z](?!\p{L})(?:[ \t]*=[ \t]*[A-Za-z]\([\da-z]+\)[ \t]*[−-][ \t]*[A-Za-z]\([\da-z]+\))?/u;
 function showTutorText(element,text){
- const formulas=/\$\$([^$]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+ const formulas=new RegExp(delimitedTutorFormula.source+"|("+legacyTutorIntegral.source+")","gu");
  let offset=0;
  for(const match of text.matchAll(formulas)){
-  const math=renderTutorFormula(match[1]??match[2]??match[3]??match[4]);
+  const math=renderTutorFormula(match[1]??match[2]??match[3]??match[4]??match[5]);
   if(!math)continue;
-  if(match[1]!==undefined||match[4]!==undefined)math.setAttribute("display","block");
-  element.append(text.slice(offset,match.index),math);
+  element.append(text.slice(offset,match.index));
+  if(match[1]!==undefined||match[4]!==undefined){
+   const wrapper=document.createElement("span");wrapper.className="math-scroll tutor-display-math";
+   math.setAttribute("display","block");wrapper.append(math);element.append(wrapper);
+  }else element.append(math);
   offset=match.index+match[0].length;
  }
  if(offset<text.length)element.append(text.slice(offset));
