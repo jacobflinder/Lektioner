@@ -61,7 +61,7 @@ export function createSessionRuntime({answer,lessonAllowed,accessOptions={},imag
   finally{access.service.discard(secret,lease.handle);if(states.get(hash(secret))===s)s.controller=null;}
  }
  function publicAnswer(r,s,next){
-  const fields=["ok","outcome","answer","steps","suggestions","visualization","equationChecks","citations","mathCheck"];
+  const fields=["ok","outcome","answer","steps","suggestions","visualization","equationChecks","citations","mathCheck","planningLinks"];
   return {...Object.fromEntries(fields.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),continuation:!!next,...(next?s.memory.references(next):{})};
  }
  const imageUnavailable=()=>({ok:false,reason:"synthetic-image-mode-disabled"});

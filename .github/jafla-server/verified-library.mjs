@@ -11,6 +11,7 @@ import { createSimulatedPipeline } from "./simulated-pipeline.mjs";
 import { createLocalQueue } from "./local-queue.mjs";
 import { createSyntheticImagePilot } from "./image-pilot.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
+import { baselineApprovedIds } from "./private-teacher-baseline.mjs";
 
 // Receives ONLY the server-filtered approval set, never raw request data.
 export function selectApprovedLessonIds(approvedKnowledge,question,course,lesson) {
@@ -28,7 +29,7 @@ export function selectApprovedCourseIds(approvedKnowledge,question,course,lesson
  const b=searchLibrary(empty,{cards:approvedKnowledge.cards.filter(c=>c.course!==course)},question,"alla",3);
  return [...a.map(c=>c.id),...b.map(c=>c.id)];
 }
-function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null,courseWide=false}) {
+function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserveUnits, budgetLedger=null,courseWide=false,privateTeacherBaseline=null}) {
   if (!/^[0-9a-f]{40}$/.test(expectedRevision)) throw Error("Expected an exact trusted revision");
   const root = realpathSync(fileURLToPath(new URL("../../", import.meta.url)));
   const git = (...args) => execFileSync("git", args, {cwd:root,encoding:"utf8",timeout:30000,maxBuffer:8*1024*1024}).trim();
@@ -46,12 +47,23 @@ function loadVerifiedContext({expectedRevision, maxRequests, budgetUnits, reserv
   if (result.status !== "PASS" || !Array.isArray(result.approvedCardIds)) throw Error("Publication verification failed");
   const data = JSON.parse(readFileSync(resolve(root,"jafla/kunskap/knowledge.json"),"utf8"));
   const pedagogy=readFileSync(resolve(root,"jafla/pedagogik/kravspecifikation.md"),"utf8");
-  assertCheckout();
   const allowed = new Set(result.approvedCardIds);
+  if (privateTeacherBaseline !== null) {
+    if (!/^[0-9a-f]{40}$/.test(privateTeacherBaseline.revision ?? "")) throw Error("Invalid private teacher baseline revision");
+    git("merge-base", "--is-ancestor", privateTeacherBaseline.revision, expectedRevision);
+    // Reuse publication's exact lesson digests and validate all primary and
+    // supplementary source blobs before using the private decision.
+    execFileSync(process.execPath, ["jafla/kunskap/build-catalog.mjs"],
+      {cwd:root,timeout:120000,maxBuffer:8*1024*1024});
+    const packet=JSON.parse(execFileSync(process.execPath, ["jafla/kunskap/check-publication.mjs", "--review-packet", "all"],
+      {cwd:root,encoding:"utf8",timeout:120000,maxBuffer:8*1024*1024}));
+    for (const id of baselineApprovedIds(privateTeacherBaseline, packet)) allowed.add(id);
+  }
+  assertCheckout();
   const approvedKnowledge = {cards:data.cards.filter(c=>allowed.has(c.id))};
   // Search only approved cards; metadata/other lesson text cannot become evidence.
   const selectIds = (question,course,lesson) => (courseWide?selectApprovedCourseIds:selectApprovedLessonIds)(approvedKnowledge,question,course,lesson);
-  const gate=createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:result.approvedCardIds,
+  const gate=createPilotGate({revision:expectedRevision,knowledge:data.cards,verifiedIds:[...allowed],
     selectIds,maxRequests,budgetUnits,reserveUnits,budgetLedger,requireLesson:!courseWide,courseWide});
   return {gate,pedagogy};
 }
@@ -64,15 +76,17 @@ export function loadVerifiedPilot(config){return loadVerifiedContext(config).gat
 // Existing batch reservation is measured in local tokens, not economic quotas.
 export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false,sharedQueue=null,structuredChat=false,python="python3"}){
   if(typeof reportTechnicalMetadata!=="boolean")throw Error("Invalid synthetic report option");
+  if(library.privateTeacherBaseline&&(!structuredChat||image!==null))throw Error("Private teacher cards require structured text mode");
   const {gate,pedagogy}=loadVerifiedContext({...library,courseWide:structuredChat});
-  const provider=createLocalProvider(local);
+  const fitEvidence=Boolean(library.privateTeacherBaseline);
+  const provider=createLocalProvider(fitEvidence?{...local,minOutputTokens:Math.min(768,local.maxTokens??768),maxPromptBytes:80000}:local);
   const tutorProvider=structuredChat?createToolLoop(provider,{python}):provider;
-  const standardAnswer=createSimulatedPipeline({gate,pedagogy,provider:tutorProvider,timeoutMs,structuredChat,python});
+  const standardAnswer=createSimulatedPipeline({gate,pedagogy,provider:tutorProvider,timeoutMs,structuredChat,python,fitEvidence});
   // Only for the explicit internal synthetic benchmark. Report the exact source
   // IDs actually sent to the provider, not a model's citation claims.
   const rawAnswer=reportTechnicalMetadata?async(body,auth,history=null,visibleStep=null,resourceContext=null)=>{
     let providerInvoked=false,sourceIds=[],metrics=null;
-    const run=createSimulatedPipeline({gate,pedagogy,timeoutMs,structuredChat,python,provider:async(input,meta)=>{
+    const run=createSimulatedPipeline({gate,pedagogy,timeoutMs,structuredChat,python,fitEvidence,provider:async(input,meta)=>{
       providerInvoked=true;sourceIds=input.data.evidence.map(c=>c.id);
       const response=await tutorProvider(input,meta);metrics=response.metrics??null;return response;
     }});

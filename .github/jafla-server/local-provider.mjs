@@ -21,9 +21,10 @@ const tutorSchema=strictObject({
 const tutorFormat=strictFormat("jafla_tutor_response",tutorSchema);
 const toolTurnFormat=strictFormat("jafla_tutor_tool_turn",{anyOf:[strictObject({requests:arrayOf(dataObject,3,1)}),tutorSchema]});
 const boundFormat=strictFormat("jafla_bound_value",strictObject({expected:{type:["string","null"]}}));
-export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null}={}){
+export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null,minOutputTokens=maxTokens}={}){
  if(!["auto","off","on"].includes(omlxReasoning))throw Error("Invalid operator oMLX reasoning mode");
  if(!positive(port,65535)||typeof model!=="string"||! /^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/.test(model)||/cloud|https?:|\.\./i.test(model)||typeof apiKey!=="string"||/[\r\n]/.test(apiKey)||!positive(maxTokens,4096)||!positive(maxPromptBytes,80000)||!positive(timeoutMs,180000))throw Error("Invalid local model configuration");
+ if(!positive(minOutputTokens,maxTokens))throw Error("Invalid minimum output reservation");
  if(omlxContextTokens!==null&&(!positive(omlxContextTokens,32768)||maxTokens>=omlxContextTokens))throw Error("Invalid operator oMLX context reservation");
  const request=(body,signal,requestLimit=maxPromptBytes+4096,path="/v1/chat/completions",captureHeaders=false)=>new Promise((resolve,reject)=>{
   let completed=false,timer,req;
@@ -49,7 +50,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   if(!positive(reservationUnits,100000))throw Error("Invalid local reservation");
   const started=performance.now();
   const thinking=omlxReasoning==="auto"?{}:{chat_template_kwargs:{enable_thinking:omlxReasoning==="on"}};
-  let preflight=null;
+  let preflight=null,outputTokens=maxTokens;
   const isImage=messages.some(m=>Array.isArray(m.content));
   // v0.8.5 tokenizer rejects media parts. Do not equate base64 bytes or
   // the text-only token count with the full vision prompt.
@@ -57,14 +58,15 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
    const counted=await request({model,messages,...thinking,return_token_strs:false},signal,requestLimit,"/v1/tokenize");
    if(!positive(counted?.count,1000000)||!positive(counted?.max_model_len,1000000)||!Array.isArray(counted.tokens)||counted.tokens.length!==counted.count||!counted.tokens.every(t=>Number.isSafeInteger(t)&&t>=0))throw Error("local-tokenization-unverified");
    const limit=Math.min(omlxContextTokens,counted.max_model_len,reservationUnits);
-   preflight={promptTokens:counted.count,contextLimit:limit,outputReserved:maxTokens};
-   if(counted.count+maxTokens>limit)return {parsed:null,usageUnits:0,blockedReason:"local-context-insufficient",metrics:{elapsedMs:Math.round(performance.now()-started),omlxReasoningRequested:omlxReasoning,contextPreflight:preflight,finishReason:null,promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")}};
+   outputTokens=Math.min(maxTokens,Math.max(minOutputTokens,limit-counted.count));
+   preflight={promptTokens:counted.count,contextLimit:limit,outputReserved:outputTokens};
+   if(counted.count+outputTokens>limit)return {parsed:null,usageUnits:0,blockedReason:"local-context-insufficient",metrics:{elapsedMs:Math.round(performance.now()-started),omlxReasoningRequested:omlxReasoning,contextPreflight:preflight,finishReason:null,promptSha256:createHash("sha256").update(JSON.stringify(messages)).digest("hex")}};
   }
   // oMLX v0.8.5 ChatCompletionRequest normalizes enable_thinking into the template.
   // Auto deliberately leaves the parameter absent. Do not send reasoning_effort=none.
   // Model/profile forced settings may override a request, so this is requested mode only.
   const inferenceStarted=performance.now();
-  const {json:r,formatWarning}=await request({model,messages,stream:false,temperature:0,max_tokens:maxTokens,response_format:responseFormat,tool_choice:"none",...thinking},signal,requestLimit,"/v1/chat/completions",true);
+  const {json:r,formatWarning}=await request({model,messages,stream:false,temperature:0,max_tokens:outputTokens,response_format:responseFormat,tool_choice:"none",...thinking},signal,requestLimit,"/v1/chat/completions",true);
   const inferenceMs=Math.round(performance.now()-inferenceStarted);
   const usage=r?.usage;
   // Local accounting uses total reported tokens, NOT money. No zero-cost bypass
@@ -81,7 +83,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   // Keep reported usage even if output is malformed, truncated or tool-like.
   const invalid=()=>({parsed:null,usageUnits:units,metrics});
   if(omlxContextTokens!==null&&(units>omlxContextTokens||(preflight&&(usage.prompt_tokens!==preflight.promptTokens||units>preflight.contextLimit))))return {parsed:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
-  if(usage.completion_tokens>maxTokens)return {parsed:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
+  if(usage.completion_tokens>outputTokens)return {parsed:null,usageUnits:Math.max(units,reservationUnits+1),metrics};
   if(omlxReasoning==="off"&&((metrics.reasoningTokens??0)>0||metrics.reasoningContentPresent===true))return invalid();
   if(!Array.isArray(r.choices)||r.choices.length!==1)return invalid();
   const choice=r.choices[0],m=choice?.message;

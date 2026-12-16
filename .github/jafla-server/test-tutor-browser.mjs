@@ -40,9 +40,16 @@ try{
  check((await page.locator("#question").inputValue()).includes("enklare exempel"),"starter fills, no automatic send");
  if(service.status().approvedCards===0){
   await page.locator("#question").fill("Syntetisk fråga");
-  await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector("#result").textContent.includes("inga lärargodkända"));
+  await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector(".assistant-message p")?.textContent.includes("inga lärargodkända"));
   check(modelCalls===0,"real server gate unchanged");
+  check(await page.locator("#result").textContent()==="","a rejected question is presented only in its chat turn");
  }
+ await page.locator("#course").selectOption("Ma3c");
+ await page.locator("#question").fill("Vad kommer på nästa prov?");
+ await page.locator("#ask").click();
+ const planningLink=page.locator('.assistant-message a[href^="https://jacobflinder.github.io/Lektioner/mato1c/planering/"]');
+ await planningLink.first().waitFor();
+ check(modelCalls===0,"planning link visible without an inference");
  // Only for the following presentation test, intercept a response at the browser
  // transport boundary. This fixture is never served by the runtime.
  await page.locator("#new-dialogue").click();

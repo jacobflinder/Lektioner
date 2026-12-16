@@ -219,7 +219,7 @@ function fill(){
 function context(){const lesson=$("lesson").value,slide=$("slide").value.trim();return {course:$("course").value,...(lesson||!tutorView?{lesson}:{}),question:$("question").value,...(slide&&lesson?{slide}:{})}}
 function clearDialogue(){
  const old=dialogueToken;clearLocalDialogue();if(sessionView)clearReview();
- $("dialogue-status").textContent=tutorView?"Ny dialog. Välj kurs och ställ en fråga. Endast syntetiska testdata.":"Ny dialog. Ange exakt lektionsbild för följdfrågor. Endast syntetiska testdata.";
+ $("dialogue-status").textContent=tutorView?"Ny dialog. Välj kurs och ställ en fråga.":"Ny dialog. Ange exakt lektionsbild för följdfrågor. Endast syntetiska testdata.";
  if(sessionView)return sessionReady?sessionApi("reset").then(r=>{if(!r.ok)sessionVisibility(false,reasons[r.reason]??"Sessionen upphörde.");return r}):Promise.resolve({ok:true});
  return old?api("/api/dialogue/reset",{dialogueToken:old}).then(r=>{if(!r.ok)throw Error("dialogue-reset-failed");return r}):Promise.resolve({ok:true});
 }
@@ -256,7 +256,7 @@ $("ask").onclick=task(async()=>{
   $("question").value="";
  }else if(!sessionContinuation&&r.ok&&r.outcome==="answer")$("dialogue-status").textContent=tutorView?"Dialogens minnesgräns har nåtts. Börja en ny dialog vid behov.":"Ingen sparad följdfrågekontext. Ange bild eller börja en ny dialog.";
  show(r);appendChat(body.question,r,stepIndex,resource);
- if(tutorView){$("result").textContent=r.ok?"":reasons[r.reason]??"Jafla kunde inte besvara frågan.";$("question").value="";}
+ if(tutorView){$("result").textContent="";$("question").value="";}
 },true);
 function appendLegacyChat(question,r,stepIndex=null){
  const history=$("chat-history"),tools=$("chat-tools");
@@ -301,6 +301,17 @@ function appendChat(question,r,stepIndex=null,resource=null){
  const ah=document.createElement("h3"),ap=document.createElement("p");ah.textContent="Jafla";showTutorText(ap,r.ok&&typeof r.answer==="string"?r.answer:reasons[r.reason]??"Jafla avstod från att svara.");assistant.append(ah,ap);turn.append(user,assistant);history.append(turn);
  // Same short, RAM-only display limit as the existing synthetic dialogue.
  while(history.children.length>8)history.firstElementChild.remove();
+ if(r.ok&&r.outcome==="planning"){
+  const references=document.createElement("ul");
+  for(const entry of r.planningLinks??[]){
+   if(typeof entry.label!=="string"||typeof entry.url!=="string"||!/^https:\/\/jacobflinder\.github\.io\/Lektioner\/[a-z0-9]+\/planering\/(?:#[\w-]+)?$/.test(entry.url))continue;
+   const item=document.createElement("li"),link=document.createElement("a");
+   link.textContent=entry.label;link.href=entry.url;link.target="_blank";link.rel="noopener noreferrer";
+   item.append(link);references.append(item);
+  }
+  if(references.childNodes.length)assistant.append(references);
+  return;
+ }
  if(!r.ok||r.outcome!=="answer")return;
  const steps=Array.isArray(r.steps)?r.steps:[],suggestions=Array.isArray(r.suggestions)?r.suggestions:[];
  const v=r.visualization,hasFigure=!!(v&&Array.isArray(v.states)&&v.states.length);

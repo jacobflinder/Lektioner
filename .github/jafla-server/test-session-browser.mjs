@@ -75,7 +75,7 @@ try{
  check(!(await pa.evaluate(()=>document.cookie)).includes("jafla_test_session"),"session cookie inaccessible to page JS");
  await pa.locator("#question").fill("En syntetisk fråga");await pa.locator("#ask").click();
  if(service.status().approvedCards===0){
-  await pa.waitForFunction(()=>document.querySelector("#result").textContent.includes("inga lärargodkända"));
+  await pa.waitForFunction(()=>document.querySelector(".assistant-message p")?.textContent.includes("inga lärargodkända"));
   check(calls===0,"real source gate still prevents model call");
  }
  await pa.waitForFunction(()=>!document.querySelector("#ask").disabled);
