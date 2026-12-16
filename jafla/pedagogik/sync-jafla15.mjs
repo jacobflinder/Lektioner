@@ -14,4 +14,13 @@ for(const [path,kind] of panels){
  if(process.argv.includes('--check')){if(out!==html)throw Error('Outdated Jafla inline copy: '+path)}
  else if(out!==html)fs.writeFileSync(path,out);
 }
-console.log('PASS six inline runtime/UI copies');
+const newtonPath='fy1/kapitel-4/newtons-andra-lag/jafla-panel.html';
+const newtonModule=fs.readFileSync('jafla/pedagogik/jafla15-newton.js','utf8');
+const newtonUI=fs.readFileSync('jafla/pedagogik/jafla15-newton-ui.js','utf8');
+const newtonHTML=fs.readFileSync(newtonPath,'utf8');
+const start=newtonHTML.indexOf('/* Jafla 1.5:'),end=newtonHTML.lastIndexOf('</script>');
+if(start<0||end<=start)throw Error('Missing Newton integration');
+const out=newtonHTML.slice(0,start)+runtime+'\n'+newtonModule+'\n'+newtonUI+'\n'+newtonHTML.slice(end);
+if(process.argv.includes('--check')){if(out!==newtonHTML)throw Error('Outdated Newton inline copy')}
+else if(out!==newtonHTML)fs.writeFileSync(newtonPath,out);
+console.log('PASS seven inline runtime/UI copies');
