@@ -27,6 +27,32 @@ status(E.make('circle',2,0,1),'1','correct');
 status(E.make('decay',3,0,1),'160','correct');
 status(E.make('flux',18,0,1),'-2','correct');
 status(E.make('flux',18,2,1),'0','correct');
+
+const sinPair=E.make('circle',9,2,1),cosPair=E.make('circle',10,0,1),periodPair=E.make('circle',13,0,1);
+status(sinPair,'23,58; 156,42','correct');
+status(sinPair,'156,42; 23,58','correct');
+status(sinPair,'23,58','wrong');assert.equal(E.assess(sinPair,'23,58').known,true);
+status(sinPair,'23,58; 23,58','wrong');
+status(sinPair,'23,58; 336,42','wrong');
+status(sinPair,'23,58; 156,42; 516,42','wrong');
+status(sinPair,'23,58; x','unsupported');
+status(cosPair,'101,54; 258,46','correct');
+status(cosPair,'101,54; -101,54','wrong');
+status(periodPair,'390; 510','correct');
+status(periodPair,'30; 150','wrong');
+assert.match(E.previewAnswer(sinPair,'23,58; 156,42'),/Vinkel 2/);
+assert.throws(()=>E.previewAnswer(sinPair,'23,58; <img onerror=alert(1)>'));
+for(const i of [9,10,13])for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const q=E.make('circle',i,j,level),a=q.expected.split(';');
+ status(q,a.reverse().join(';'),'correct');
+ status(q,a[0],'wrong');status(q,a[0]+';'+a[0],'wrong');
+ assert.ok(q.pairAngles.every(x=>x>q.pairLow&&x<q.pairHigh));
+ if(i!==13){
+  const value=Number(q.prompt.match(/= ([−\d,]+)/)[1].replace('−','-').replace(',','.'));
+  for(const angle of q.pairAngles)assert.ok(Math.abs((i===9?Math.sin:Math.cos)(angle*Math.PI/180)-value)<1e-10);
+ }
+}
+
 let cases=0;
 
 let checkpointCount=0,diagnosticCases=0;
@@ -112,7 +138,7 @@ expectCheck('circle',2,0,1,0,'0,36');
 expectCheck('decay',5,1,1,1,'200');
 expectCheck('flux',18,0,1,0,'0,004');
 
-assert.equal(diagnosticCases,1476);assert.equal(checkpointCount,4220);
+assert.equal(diagnosticCases,1584);assert.equal(checkpointCount,4688);
 assert.ok(roundedWrongCount>0);assert.equal(roundedWrongCount,roundedHandledCount);
 assert.ok(ambiguousCount>0);
 assert.equal(E.assess(E.make('triangle',3,0,1),'10,39').known,true);
@@ -189,7 +215,7 @@ async function verifyDialogue(frame,input,checks){
    assert.ok((await frame.locator('#explain').textContent()).includes(q.prompt));
    const input=frame.locator('#choices > form input');
    const preview=frame.locator('.j15-preview');
-   assert.equal(await frame.locator('.j15-keyboard button').count(),8);
+   assert.equal(await frame.locator('.j15-keyboard button').count(),q.pairAngles?9:8);
    await frame.getByRole('button',{name:'Infoga kvadratrot',exact:true}).click();
    assert.equal(await input.inputValue(),'√()');
    await input.fill('√2/2');
@@ -204,7 +230,13 @@ async function verifyDialogue(frame,input,checks){
    assert.match(await frame.locator('#feedback').textContent(),/kan inte tolka/);
    assert.equal(await frame.locator('.j15-diagnosis').isVisible(),false);
    await verifyDialogue(frame,input,E.diagnose(q,kind,i,0,1));
-   await input.fill(q.expected);await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+   if(q.pairAngles){
+    await input.fill(q.expected.split(';')[0]);await frame.getByRole('button',{name:'Skilj vinklarna åt',exact:true}).click();
+    assert.match(await input.inputValue(),/;\s*$/);
+    await input.fill(q.expected.split(';').reverse().join(';'));
+    await preview.locator('[aria-label="Vinkel 2"] math').waitFor();
+   }else await input.fill(q.expected);
+   await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
    for(let j=0;j<q.steps.length;j++){
     const before=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
