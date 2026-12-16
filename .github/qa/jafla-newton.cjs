@@ -24,7 +24,8 @@ for(let i=0;i<10;i++){
  await f.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av 10 · '+await title()}).waitFor();
  await f.locator('#help-menu').waitFor();
  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
- assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
+ assert.equal(await f.locator('#actions button:visible').count(),i===9?2:i<8?9:8);
+ assert.equal(await f.getByRole('button',{name:'Träna med eget svar',exact:true}).isVisible(),i<8,'Own-answer support only on images 1–8');
  assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2,'Lesson width unchanged');
  assert.equal(await page.locator('.shell').evaluate(el=>el.inert),false);
  assert.equal(await page.locator('#jafla-drawer').evaluate(el=>getComputedStyle(el).position),'relative');
