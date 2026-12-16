@@ -6,10 +6,11 @@ import {structuredInstruction,validFigureProposal,validateChatExtras} from "./st
 import {verifyFigure} from "./figure-verifier.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
 import {isDeepStrictEqual} from "node:util";
-import {asksToDraw} from "./course-question.mjs";
+import {asksForGraph,asksToDraw} from "./course-question.mjs";
 const shape=(v,k)=>v&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).sort().join(",")===k;
 const usage=v=>Number.isSafeInteger(v)&&v>=0;
 const figureRequest=q=>shape(q,"kind,spec")&&q.kind==="figure"&&validFigureProposal(q.spec);
+const curveKinds=new Set(["graph","expression-graph","trig-graph","exponential-graph","decay-graph","area-between","integral"]);
 const instruction="Detta är första omgången. När en beräkning eller kontroll kan göras med verktygen nedan, använd frågans givna data och returnera endast {requests:[...]}. Vänta på verktygets resultat före slutsvaret. En ren ledtråd ska inte avslöja facit. requests är data för en avgränsad serverberäkning, inte fri kod eller behörighet. Använd {requests:[...]} med 1–3 objekt: {kind:'evaluate'|'expand',expression:'...'}, {kind:'differentiate'|'antiderivative',variable:'x' eller 't',expression:'...'}, {kind:'integrate',variable:'x',expression:'...',lower:'...',upper:'...'}, {kind:'solve-real',variable:'x',equation:{left:'...',right:'...'}}, {kind:'figure',spec:figurdata enligt kontraktet}. Max en figur. Dessutom {kind:'symbolic-compute',operation,domain:'real'|'complex',...} med samma AST som equations: evaluate:expression; differentiate/antiderivative:variable,expression; integrate:variable,expression,lower,upper; ode-residual:variable,coefficients,rhs,candidate; quantity-convert (domain real):expression som kvantitetsträd enligt equations, units som mål. Resultatet är exakta talet i begärd enhet, inte en automatiskt korrekt fysikalisk tolkning. Primitivens beräknade resultat saknar integrationskonstant; följ källans +C. ODE-residual noll verifierar kandidaten, inte fullständighet. Samma begränsade säkra domän som equations. Verktyget räknar och kontrollerar data; det bestämmer inte metod. Begär endast relevanta beräkningar och använd frågans givna data. Verktygsresultatet är inte belägg för att din tolkning av frågan är rätt. Om inget verktyg behövs, returnera direkt det vanliga sexfältssvaret. Inga andra svarstyper.";
 export function createToolLoop(provider,{python="python3"}={}){
  if(typeof provider!=="function")throw Error("Invalid tool provider");
@@ -19,16 +20,31 @@ export function createToolLoop(provider,{python="python3"}={}){
   const started=performance.now();
   if(input.data.visibleStep||input.data.visibleFigure)return provider(input,meta);
   if(input.figureRequired===true){
+   const graph=asksForGraph(input.data.question);
    const first=await provider(input,meta);
    if(first?.blockedReason||signal?.aborted||!usage(first?.usageUnits)||first.usageUnits===0||reservationUnits-first.usageUnits<1024)return first;
    if(["assessment","out-of-scope"].includes(first.output?.outcome))return first;
    if(first.output?.outcome==="answer"){
-    try{const parsed=validateChatExtras(first.output);if(parsed.visualization||parsed.visualizations)return first;}catch{}
+    try{
+     const parsed=validateChatExtras(first.output);
+     const visuals=parsed.visualizations??(parsed.visualization?[parsed.visualization]:[]);
+     const physics=input.data.course==="Fy1"||input.data.course==="Fy2";
+     if(visuals.some(visual=>!graph||curveKinds.has(visual.kind)&&
+       (!physics||visual.kind!=="graph"&&(visual.kind!=="expression-graph"||visual.interpretation.axes))))return first;
+    }catch{}
    }
    // The first request completed and its cost is known. Try a simpler
    // schematic from the same authorized sources, within the same reservation.
    const {previousTurns,...data}=input.data;
    const priorQuestion=previousTurns?.[0]?.question;
+   if(graph){
+    const graphInstruction="Rita en faktisk graf på ett koordinatsystem med en eller flera relevanta kurvor. Använd exakt funktion och intervall om de står i frågan. Vid begreppsfråga kan du välja enkla tydligt märkta övningsvärden och förklara vad grafen visar. Märk axlarna med storhet och enhet från källan. Returnera figure som {version:1,kind:'expression-graph',domain:[min,max],curves:[{expression}],axes:{x:{symbol,unit},y:{symbol,unit}}}. Den vågräta variabeln har AST {op:'x'}. En konstant har {op:'number',value:'2'}. add/sub/mul/div använder left och right, pow använder base och heltalsexponent, sin/cos/tan/sqrt/ln/exp använder arg. Sätt matematik i $...$. Ange käll-ID och lämna steps och suggestions tomma. Välj ett intervall utan poler. Avstå om givna villkor inte kan visas.";
+    const second=await provider({...input,graphOnly:true,data:{...data,...(priorQuestion?{priorQuestion}:{})},
+     instructions:input.instructions.replace(structuredInstruction,"")+"\n"+graphInstruction},{...meta,reservationUnits:reservationUnits-first.usageUnits});
+    const total=usage(second?.usageUnits)?first.usageUnits+second.usageUnits:undefined;
+    if(second?.blockedReason)return {output:null,usageUnits:total,metrics:second.metrics,toolFailure:"figure-unavailable"};
+    return {...second,usageUnits:total};
+   }
    const second=await provider({...input,diagramOnly:true,data:{...data,...(priorQuestion?{priorQuestion}:{})},
     instructions:input.instructions.replace(structuredInstruction,"")+"\nSätt matematik i $...$. Svara med ett kort svar och dess käll-ID. Returnera steps och suggestions som tomma listor. figure ska vara {layout,items} med två till fem olika objekt {title,caption}. Titeln får ha 50 tecken och bildtexten 72. Välj flow för en följd där titlarna står i rätt ordning, eller compare för olika fall med varsin kort bildtext. Om eleven ber om flera exempel ska fallen visa samma efterfrågade princip och ha olika förutsättningar. Om relevanta källor saknas, avstå och sätt figure till null."},{...meta,reservationUnits:reservationUnits-first.usageUnits});
    const total=usage(second?.usageUnits)?first.usageUnits+second.usageUnits:undefined;

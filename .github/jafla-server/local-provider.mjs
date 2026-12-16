@@ -30,6 +30,15 @@ const diagramSchema=strictObject({
 });
 const diagramFormat=strictFormat("jafla_course_diagram",strictObject({...tutorSchema.properties,
  steps:arrayOf(dataObject,0),suggestions:arrayOf(textValue,0),figure:{anyOf:[diagramSchema,{type:"null"}]}}));
+const axisSchema=strictObject({symbol:textValue,unit:textValue});
+const graphSchema=strictObject({
+ version:{type:"integer",enum:[1]},kind:{type:"string",enum:["expression-graph"]},
+ domain:arrayOf({type:"number",minimum:-1000,maximum:1000},2,2),
+ curves:arrayOf(strictObject({expression:dataObject}),3,1),
+ axes:strictObject({x:axisSchema,y:axisSchema}),
+},["version","kind","domain","curves"]);
+const graphFormat=strictFormat("jafla_curve",strictObject({...tutorSchema.properties,
+ steps:arrayOf(dataObject,0),suggestions:arrayOf(textValue,0),figure:{anyOf:[graphSchema,{type:"null"}]}}));
 const toolTurnFormat=strictFormat("jafla_tutor_tool_turn",{anyOf:[strictObject({requests:arrayOf(dataObject,3,1)}),tutorSchema]});
 const boundFormat=strictFormat("jafla_bound_value",strictObject({expected:{type:["string","null"]}}));
 export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromptBytes=40000,timeoutMs=120000,omlxReasoning="auto",omlxContextTokens=null,minOutputTokens=maxTokens}={}){
@@ -114,7 +123,7 @@ export function createLocalProvider({port,model,apiKey="",maxTokens=768,maxPromp
   if(Buffer.byteLength(system)+Buffer.byteLength(user)>maxPromptBytes)throw Error("local-prompt-too-large");
   if(!["jafla-response-v1","jafla-response-with-optional-calculation-v2","jafla-bound-calculation-v3","jafla-structured-chat-v4","jafla-tool-turn-v1"].includes(input.outputContract))throw Error("Invalid text output contract");
   const schema=bound?boundFormat:toolTurn?toolTurnFormat:structured?
-   input.diagramOnly?diagramFormat:input.figureRequired?visualFormat:input.data.visibleStep||input.data.visibleFigure?explainedFormat:tutorFormat:undefined;
+   input.graphOnly?graphFormat:input.diagramOnly?diagramFormat:input.figureRequired?visualFormat:input.data.visibleStep||input.data.visibleFigure?explainedFormat:tutorFormat:undefined;
   const {parsed,usageUnits,metrics,blockedReason}=await complete([{role:"system",content:system},{role:"user",content:user}],{signal,reservationUnits},undefined,schema);
   if(blockedReason)return {output:null,usageUnits,metrics,blockedReason};
   if(bound){

@@ -29,6 +29,12 @@ export function asksForNationalPractice(question) {
 }
 
 export function asksToDraw(question) {
-  return /\b(?:rita|visa|skissa|plotta|illustrera|gör|skapa|förklara|ge)\b[^.!?\n]{0,100}\b(?:graf|figur|bild|kraftdiagram|kretsschema|diagram|visuell)\p{L}*/iu.test(question)||
+  return asksForGraph(question)||/\b(?:rita|visa|skissa|plotta|illustrera|gör|skapa|förklara|ge)\b[^.!?\n]{0,100}\b(?:figur|bild|kraftdiagram|kretsschema|diagram|visuell)\p{L}*/iu.test(question)||
     /^(?:kan jag få |med )?(?:en |några |flera )?(?:graf|figur|bild|kraftdiagram|kretsschema|diagram)\p{L}*(?:\s+också)?[?.!]*$/iu.test(question.trim());
+}
+
+export function asksForGraph(question) {
+  return /\b(?:rita|visa|skissa|plotta|gör|skapa|ge|med)\s+(?:(?:mig|oss|en|två|några|flera)\s+)*(?:graf(?:en|er|erna)?|kurva(?:n|r|rna)?)\b/iu.test(question)||
+    /\bhur ser (?:grafen|kurvan)\b/iu.test(question)||
+    /^(?:kan jag få |med )?(?:en |några |flera )?(?:graf(?:en|er|erna)?|kurva(?:n|r|rna)?)(?:\s+också)?[?.!]*$/iu.test(question.trim());
 }

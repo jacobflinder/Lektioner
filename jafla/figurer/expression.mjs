@@ -12,11 +12,11 @@ export function decimalGrid(spec) {
   return {count,at(index){if(!Number.isInteger(index)||index<0||index>count)fail();const n=lo+step*index,a=Math.abs(n),w=Math.floor(a/scale),f=places?","+String(a%scale).padStart(places,"0"):"";return {value:n/scale,text:(n<0?"−":"")+w+f};}};
 }
 
-export function compileExpression(root,domain,p=undefined,parameterRange=undefined) {
+export function compileExpression(root,domain,p=undefined,parameterRange=undefined,variable="x") {
   const fail=()=>{throw new TypeError("Uttrycket eller definitionsintervallet stöds inte");};
   const shape=(obj,keys)=>{if(!obj||Object.getPrototypeOf(obj)!==Object.prototype||Object.keys(obj).length!==keys.length||keys.some(k=>!Object.hasOwn(obj,k)))fail();};
   const bounded=v=>Number.isFinite(v)&&Math.abs(v)<=1e9;
-  if(!Array.isArray(domain)||domain.length!==2||!domain.every(bounded)||domain[0]>=domain[1]||(p!==undefined&&!bounded(p)))fail();
+  if(typeof variable!=="string"||!/^\p{L}$/u.test(variable)||!Array.isArray(domain)||domain.length!==2||!domain.every(bounded)||domain[0]>=domain[1]||(p!==undefined&&!bounded(p)))fail();
   if(parameterRange!==undefined&&(!Array.isArray(parameterRange)||parameterRange.length!==2||!parameterRange.every(bounded)||parameterRange[0]>parameterRange[1]||p===undefined||p<parameterRange[0]||p>parameterRange[1]))fail();
   let nodes=0;
   const wrap=s=>`<mrow><mo>(</mo>${s}<mo>)</mo></mrow>`;
@@ -27,7 +27,7 @@ export function compileExpression(root,domain,p=undefined,parameterRange=undefin
   const rec=(n,depth)=>{
     if(!n||typeof n!=="object"||++nodes>80||depth>12)fail();
     switch(n.op){
-      case "x":shape(n,["op"]);return span(...domain,x=>x,"<mi>x</mi>");
+      case "x":shape(n,["op"]);return span(...domain,x=>x,tag("mi",variable));
       case "p":shape(n,["op"]);if(p===undefined)fail();return span(parameterRange?.[0]??p,parameterRange?.[1]??p,()=>p,"<mi>p</mi>");
       case "number":shape(n,["op","value"]);if(typeof n.value!=="string"||!(/^-?(?:0|[1-9]\d{0,5})(?:\.\d{1,6})?$/).test(n.value))fail();{const v=Number(n.value);return span(v,v,()=>v,num(v));}
       case "add":case "sub":case "mul":case "div":{
