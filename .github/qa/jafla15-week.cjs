@@ -30,7 +30,22 @@ status(E.make('flux',18,2,1),'0','correct');
 let cases=0;
 
 let checkpointCount=0,diagnosticCases=0;
+let roundedWrongCount=0,roundedHandledCount=0,ambiguousCount=0;
 function verifyDiagnosis(kind,i,j,level,q){
+ // A coinciding correct answer takes priority over any authored error.
+ assert.equal(E.assess(q,q.expected).status,'correct');
+ for(const e of q.errors){
+  const actual=E.assess(q,e.value);
+  if(actual.status==='correct'||actual.status==='form')continue;
+  assert.equal(actual.status,'wrong');
+  assert.ok(actual.known||actual.ambiguous,kind+'/'+i+' authored error');
+  if(actual.ambiguous){assert.equal(actual.known,false);ambiguousCount++;}
+  if(!q.exact){
+   const value=E.val(E.parse(e.value)),rounded=value.toFixed(q.tolerance<.001?4:2);
+   const result=E.assess(q,rounded);
+   if(result.status==='wrong'){roundedWrongCount++;assert.ok(result.known||result.ambiguous,kind+'/'+i+' rounded error');roundedHandledCount++;}
+  }
+ }
  const checks=E.diagnose(q,kind,i,j,level);
  assert.ok(checks.length>=2,kind+'/'+i);
  const unusual='987654321';
@@ -98,6 +113,11 @@ expectCheck('decay',5,1,1,1,'200');
 expectCheck('flux',18,0,1,0,'0,004');
 
 assert.equal(diagnosticCases,1476);assert.equal(checkpointCount,4220);
+assert.ok(roundedWrongCount>0);assert.equal(roundedWrongCount,roundedHandledCount);
+assert.ok(ambiguousCount>0);
+assert.equal(E.assess(E.make('triangle',3,0,1),'10,39').known,true);
+assert.equal(E.assess(E.make('flux',18,2,1),'0').status,'correct');
+console.log('PASS '+roundedHandledCount+' rounded wrong answers and '+ambiguousCount+' ambiguous authored matches');
 console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' checkpoint evaluations');
 if(process.argv.includes('--static'))process.exit(0);
 const {chromium,webkit}=require('playwright');
@@ -109,6 +129,10 @@ async function verifyDialogue(frame,input,checks){
  await box.waitFor({state:'visible'});
  assert.equal(await input.inputValue(),unusual);
  assert.equal(await frame.locator('.solution-step').count(),0);
+ await box.getByRole('button',{name:'Pausa kontrollfrågorna',exact:true}).click();
+ assert.equal(await box.isVisible(),false);assert.equal(await input.inputValue(),unusual);
+ await frame.getByRole('button',{name:'Undersök mina mellanled',exact:true}).click();
+ assert.ok((await box.textContent()).includes(checks[0].prompt));
  for(const cp of checks){
   assert.ok((await box.textContent()).includes(cp.prompt));
   await box.getByRole('button',{name:'Backa till förkunskapen',exact:true}).click();
