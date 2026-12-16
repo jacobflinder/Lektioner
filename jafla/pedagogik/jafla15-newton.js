@@ -74,6 +74,7 @@ function createNewtonPractice(engine){
    if(askT)steps.push(step('Byt system till vagnen ensam',m(Fs,eq,m1,A,eq,mn(fmt(ma)),mul,fr(mn(fmt(net)),mn(fmt(total))),ap,mn(fmt(ans)),u('N')),cart(ma,mb,2)));
    set('En friktionsfri vagn har massan '+fmt(ma)+' kg och den hängande vikten '+fmt(mb)+' kg. Försumma tråd och trissa; g = 9,82 m/s². Bestäm '+(askT?'trådens spännkraft i N':'accelerationen i m/s²')+', avrundad till två decimaler.',fmt(ans),askT?'N':unitA,'Börja med hela systemet. Båda massorna accelereras. '+(askT?'Byt därefter till vagnen ensam.':''),steps,[error(9.82,'Båda massorna accelereras, inte bara den hängande vikten.'),error(askT?net:net/ma,'Använd summan av massorna för att bestämma accelerationen. Spännkraften beräknas för vagnen ensam.')],{figure:cart(ma,mb,0),exact:false,tolerance:.005000001});
   }
+  if(i===2){const mass=k+(hard?3:0),acc0=1+j%4,net=mass*acc0,ask=hard?'mass':j%3===0?'force':'acc';const vals=ask==='force'?[[mass/acc0,'Multiplicera massan med accelerationen för att få kraftresultanten.']]:ask==='mass'?[[net*acc0,'Lös ut massan genom division med accelerationen.']]:[[net*mass,'Lös ut accelerationen genom division med massan.']];for(const [v,t] of vals)q.errors.push(error(v,t));}
   engine.parse(q.expected);return q;
  }
  return {supported,make};
