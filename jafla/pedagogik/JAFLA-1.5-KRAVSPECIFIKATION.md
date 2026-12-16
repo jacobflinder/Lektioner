@@ -41,6 +41,18 @@ Varje krav ska redovisas per lektion med konkret belägg på aktuell revision. I
 | J15-23 | Faktisk webbläsarfunktion och visuell läsbarhet: Chromium/WebKit, 390/768/1280/1920 px, relevanta klassrums- och repetitionsvyer. Fokusläge enligt K18 där tillämpligt. | Körd testmatris, inspekterade skärmbilder, alla relevanta tillstånd, tangentbord, mobil och återställning. |
 | J15-24 | Gemensam felrättning, fullständig ämnesgranskning, regression, versionsbunden sampublicering och slutrapport. Elevprövning och självständig kunskap mäts separat från användning/nöjdhet. | Fellogg, K01–K26 och J15-protokoll, publicerad revision och lärarens beslut om ny standard. |
 
+## Elevens läsbelastning – förtydligande 2026-12-16
+
+Lärarens uttryckliga önskemål: eleverna ska inte drunkna i text. Tillämpa detta inom J15-03, J15-11–15, J15-16 och J15-23.
+
+- Första vyn visar uppgiften, relevant figur/matematik och nästa möjliga elevhandling.
+- Vid felsvar: kort återkoppling och en diagnostisk fråga åt gången. Följdfrågan upprepar inte återkopplingen. Längre motivering och förkunskapsstöd öppnas vid behov.
+- Matematik och figurer bär information där de är tydligare än löptext. Undvik upprepning utan didaktisk anledning.
+- Bevara komplett lösningskedja och motiveringar när eleven väljer att visa lösningen. Tidigare mellanled finns kvar.
+- Föreslaget granskningskriterium, inte en fast ordgräns: eleven ska omedelbart kunna se nästa handling på mobil och dator. Granska första vyn, felsvar, ledtråd, diagnos, förkunskap och full lösning separat.
+
+Första kodgranskningsfynd: `jafla15-ui-template.js` visar en längre generell inmatningsinstruktion före första svaret; semikoloninstruktionen för två vinklar upprepas i etikett, platshållare och brödtext. Föreslagen åtgärd: kort instruktion nära svarsfältet; detaljer på begäran. Granska gemensamma och Newton-specifika UI-varianter samt synkade paneler. Fyndet är ännu inte visuellt verifierat eller åtgärdat. Samordna UI-ändringar med Codex före synk.
+
 ## Granskningsrutin och stoppregler
 
 1. Källkarta och bildinventering först. För varje bild: vilket stöd behövs, vilka beslut ska eleven kunna fatta, vilka missuppfattningar kan uppstå, vilken representation hjälper? Markera motiverad ej tillämplighet; egna svar eller animation krävs inte mekaniskt på samtliga bilder.
