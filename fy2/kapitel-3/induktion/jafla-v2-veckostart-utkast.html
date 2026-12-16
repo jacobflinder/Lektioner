@@ -763,12 +763,23 @@ function exploreModel(kind){
  }else if(kind==='flux'){
    prompt.textContent='Ändra flödesförändringen eller tidsintervallet. Förutsäg spänningens tecken och hur dess belopp ändras innan du visar beräkningen.';
    const change=field('Flödesändring i mWb',-4,4,1,3),duration=field('Tidsintervall i s',0.2,0.8,0.1,0.4),turns=field('Antal varv',100,300,100,200);
-   render=()=>{const delta=Number(change.value),dt=Number(duration.value),N=Number(turns.value),px=t=>47+280*t/.8,py=v=>200-166*v/8,voltage=-N*delta*.001/dt;
-   let body=axes('t / s','Φ / mWb');for(let i=0;i<=8;i+=2)body+='<text x="'+(px(i/10)-7)+'" y="218">'+fmt(i/10)+'</text>';for(let i=0;i<=8;i+=2)body+='<text x="25" y="'+(py(i)+4)+'">'+i+'</text><path d="M42 '+py(i)+'H47" stroke="#829aa3"/>';
+   const prediction=document.createElement('div');prediction.className='nav';box.insertBefore(prediction,graph);
+   const message=document.createElement('p');message.setAttribute('role','status');box.insertBefore(message,graph);
+   render=()=>{const delta=Number(change.value),dt=Number(duration.value),N=Number(turns.value),px=t=>47+280*t/.8,py=v=>155-116*v/8,uy=v=>240-36*v/6,voltage=-N*delta*.001/dt;
+   const sign=delta===0?0:delta>0?-1:1;
+   let body='<text x="12" y="18">Φ / mWb</text><path d="M47 24V155H335" fill="none" stroke="#607780" stroke-width="1.5"/>';
+   for(let i=0;i<=8;i+=2){const x=px(i/10);body+='<path d="M'+x+' 155V282" stroke="#d8e4e6" stroke-dasharray="3 4"/><text x="'+(x-8)+'" y="301">'+fmt(i/10)+'</text>';}
+   for(let i=0;i<=8;i+=2)body+='<text x="25" y="'+(py(i)+4)+'">'+i+'</text><path d="M42 '+py(i)+'H47" stroke="#829aa3"/>';
    body+='<path d="M47 '+py(4)+' L'+px(dt)+' '+py(4+delta)+'" stroke="#176778" stroke-width="3"/><circle cx="47" cy="'+py(4)+'" r="4" fill="#176778"/><circle cx="'+px(dt)+'" cy="'+py(4+delta)+'" r="4" fill="#176778"/>';
+   if(dt<.799999)body+='<path d="M'+px(dt)+' '+py(4+delta)+'H'+px(.8)+'" fill="none" stroke="#176778" stroke-width="3"/>';
    if(revealed)body+='<path d="M47 '+py(4)+'H'+px(dt)+'V'+py(4+delta)+'" stroke="#b65d18" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
-   graph.innerHTML=svg(body,'Flödesgraf med startvärde 4 mWb och ändring '+fmt(delta)+' mWb under '+fmt(dt)+' sekunder.');
-   if(revealed){result.innerHTML='<p>Den inducerade medelspänningen är minus antalet varv gånger flödesgrafens lutning. Om flödet är konstant blir spänningen noll.</p>'+m(mi('U')+mo('=')+mo('−')+mi('N')+mo('·')+fr(mi('ΔΦ'),mi('Δt')))+m(mi('U')+mo('=')+mo('−')+mn(N)+mo('·')+fr(mn(fmt(delta))+mo('·')+'<msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup>'+mi('Wb'),mn(fmt(dt))+mi('s')))+m(mi('U')+mo('≈')+mn(fmt(voltage))+mi('V'));result.hidden=false}
+   body+='<text x="12" y="183">U / V</text><path d="M47 193V282 M47 240H335" fill="none" stroke="#607780" stroke-width="1.5"/><text x="20" y="244">0</text><text x="18" y="'+(uy(6)+4)+'">6</text><text x="12" y="'+(uy(-6)+4)+'">−6</text><text x="295" y="320">t / s</text>';
+   if(revealed){body+='<path data-flux-voltage="'+fmt(voltage)+'" d="M47 '+uy(voltage)+'H'+px(dt)+'" fill="none" stroke="#a4521a" stroke-width="3"/>';if(dt<.799999)body+='<path d="M'+px(dt)+' 240H'+px(.8)+'" fill="none" stroke="#a4521a" stroke-width="3"/><path d="M'+px(dt)+' '+uy(voltage)+'V240" stroke="#a4521a" stroke-dasharray="3 4" fill="none"/>';}
+   else body+='<text x="180" y="222" text-anchor="middle" fill="#607780">Förutsäg spänningen</text>';
+   graph.innerHTML='<svg viewBox="0 0 360 328" role="img" aria-label="Flödesgraf med ändring '+fmt(delta)+' mWb under '+fmt(dt)+' sekunder'+(revealed?', spänningsgraf med '+fmt(voltage)+' volt under förändringen':'')+'" style="display:block;width:100%;height:auto;max-width:540px;margin:auto" xmlns="http://www.w3.org/2000/svg"><g font-family="system-ui,sans-serif" font-size="12" fill="#18323c">'+body+'</g></svg>';
+   prediction.replaceChildren();message.textContent='';
+   if(!revealed){for(const [v,t] of [[-1,'Negativ'],[0,'Noll'],[1,'Positiv']])prediction.append(button(t,()=>{if(v===sign){revealed=true;render();message.textContent='Rätt! Jämför nu de två graferna.'}else message.textContent='Titta på flödets lutning. Induktionslagens minustecken vänder lutningens tecken; en horisontell flödesgraf ger noll.'}));}
+   if(revealed){result.innerHTML='<p>Under den linjära förändringen är spänningen konstant. Därefter är flödet konstant och spänningen noll. Graferna har samma tidsaxel. Den valda orienteringen avgör spänningens tecken.</p>'+m(mi('U')+mo('=')+mo('−')+mi('N')+mo('·')+fr(mi('ΔΦ'),mi('Δt')))+m(mi('U')+mo('=')+mo('−')+mn(N)+mo('·')+fr(mn(fmt(delta))+mo('·')+'<msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup>'+mi('Wb'),mn(fmt(dt))+mi('s')))+m(mi('U')+mo('≈')+mn(fmt(voltage))+mi('V'));result.hidden=false}
    };
  }
  $('nav').append(button('Visa förklaringen',()=>{revealed=true;render()}),button('Börja om',()=>exploreModel(kind)));render();
