@@ -2,7 +2,7 @@
 // No native model tools, shell, file access or new network destination.
 // The original pipeline still validates the final answer and its citations.
 import {computePolynomial,validComputation} from "./equality-adapter.mjs";
-import {validFigureProposal} from "./structured-chat.mjs";
+import {validFigureProposal,validateChatExtras} from "./structured-chat.mjs";
 import {verifyFigure} from "./figure-verifier.mjs";
 import {figure} from "../../jafla/figurer/engine.mjs";
 import {isDeepStrictEqual} from "node:util";
@@ -17,9 +17,31 @@ export function createToolLoop(provider,{python="python3"}={}){
   if(input.outputContract!=="jafla-structured-chat-v4")return provider(input,meta);
   const {signal,reservationUnits}=meta;
   const started=performance.now();
+  if(input.data.visibleStep||input.data.visibleFigure)return provider(input,meta);
+  if(input.figureRequired===true){
+   const first=await provider(input,meta);
+   if(first?.blockedReason||signal?.aborted||!usage(first?.usageUnits)||first.usageUnits===0||reservationUnits-first.usageUnits<1024)return first;
+   if(["assessment","out-of-scope"].includes(first.output?.outcome))return first;
+   if(first.output?.outcome==="answer"){
+    try{const parsed=validateChatExtras(first.output);if(parsed.visualization||parsed.visualizations)return first;}catch{}
+   }
+   // The first request completed and its cost is known. Try a simpler
+   // schematic from the same authorized sources, within the same reservation.
+   const {previousTurns,...data}=input.data;
+   const priorQuestion=previousTurns?.[0]?.question;
+   const second=await provider({...input,diagramOnly:true,data:{...data,...(priorQuestion?{priorQuestion}:{})},
+    instructions:input.instructions+"\nFör detta försök använd exakt ett diagram. Ange figure med version 1, kind diagram, layout flow eller compare, nodes som 2–5 korta etiketter och links som {from,to,label}. Index från noll får bara peka på befintliga etiketter. Om flera exempel önskas, visa olika fall för samma princip med layout compare. Varje fall kan ha en egen kort bildtext med from och to satta till fallets index. Skriv ett kort svar med käll-ID. Returnera steps tom. Använd de godkända källorna; avstå om de saknar stöd."},{...meta,reservationUnits:reservationUnits-first.usageUnits});
+   const total=usage(second?.usageUnits)?first.usageUnits+second.usageUnits:undefined;
+   if(second?.blockedReason)return {output:null,usageUnits:total,metrics:second.metrics,toolFailure:"figure-unavailable"};
+   return {...second,usageUnits:total,metrics:{...second?.metrics,totalTokens:total,elapsedMs:Math.round(performance.now()-started),
+    inferenceMs:(first.metrics?.inferenceMs??0)+(second.metrics?.inferenceMs??0),figureSecondPass:true}};
+  }
   const drawing=asksToDraw(input.data.question)&&!input.data.visibleFigure&&!input.data.visibleStep;
   const firstInstructions=input.instructions+"\n"+instruction+(drawing?"\nFör en uttryckligen efterfrågad figur, använd först en ensam figure-begäran i requests om en stödd figurtyp passar och givna värden räcker. Returnera själva figurens datamodell, utan beräknade koordinatlistor.":"");
   const first=await provider({...input,outputContract:"jafla-tool-turn-v1",instructions:firstInstructions},meta);
+  if(first?.blockedReason==="local-context-insufficient"&&first.usageUnits===0&&!signal?.aborted){
+   return provider(input,meta);
+  }
   if(!Object.hasOwn(first??{},"toolRequests"))return first;
   if(!usage(first.usageUnits)||first.usageUnits>reservationUnits)return {output:null,usageUnits:first.usageUnits,metrics:first.metrics};
   const failed=(reason,total=first.usageUnits)=>({output:null,usageUnits:total,toolFailure:reason,metrics:{...first.metrics,toolRound:{calls:1,requests:0}}});

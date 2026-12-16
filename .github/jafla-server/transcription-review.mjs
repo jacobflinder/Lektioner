@@ -14,8 +14,8 @@ function validLines(lines){
  }
  return size<=MAX_TOTAL;
 }
-export function createImageReview({course,cleanPng,teacherOnly,syntheticOnly}){
- if(teacherOnly!==true||syntheticOnly!==true||!allowed.has(course)||!Buffer.isBuffer(cleanPng)||cleanPng.length<8||cleanPng.length>4*1024*1024||!cleanPng.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))throw Error("Invalid offline pilot input");
+export function createImageReview({course,cleanPng,teacherOnly,syntheticOnly,privateTeacherPhoto=false}){
+ if(teacherOnly!==true||typeof privateTeacherPhoto!=="boolean"||(syntheticOnly===true)===privateTeacherPhoto||!allowed.has(course)||!Buffer.isBuffer(cleanPng)||cleanPng.length<8||cleanPng.length>4*1024*1024||!cleanPng.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))throw Error("Invalid offline pilot input");
  // The caller must pass bytes from the trusted sanitizer; this signature check is
  // not a decoder or a claim that the image contains no personal information.
  const id=randomUUID(),imageDigest=digest(cleanPng);

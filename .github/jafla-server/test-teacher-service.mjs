@@ -18,11 +18,13 @@ const engine=http.createServer(async(req,res)=>{
  if(req.url==="/v1/tokenize")return res.end(JSON.stringify({count:100,max_model_len:8192,tokens:Array(100).fill(1)}));
  const image=Array.isArray(b.messages[1].content);
  const data=image?null:JSON.parse(b.messages[1].content);
- const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:data.visibleFigure?{outcome:"answer",answer:"Krafterna har motsatta riktningar.",citations:[data.evidence[0].id]}:{expected:mode==="wrong"?"99":"2"};
+ const content=image?{lines:[{text:"m=4 kg",uncertain:false},{text:"a=[?]",uncertain:true}]}:
+  mode==="private"?{outcome:"answer",answer:"Använd kraftresultanten och massan.",citations:[data.evidence[0].id],steps:[],suggestions:[],figure:null}:
+  data.visibleFigure?{outcome:"answer",answer:"Krafterna har motsatta riktningar.",citations:[data.evidence[0].id]}:{expected:mode==="wrong"?"99":"2"};
  res.end(JSON.stringify({usage:{prompt_tokens:100,completion_tokens:30,total_tokens:130},choices:[{finish_reason:"stop",message:{role:"assistant",content:JSON.stringify(content)}}]}));
 });
 await new Promise(r=>engine.listen(0,"127.0.0.1",r));
-let service,store;
+let service,privateService,store;
 try{
  const marker=acquireRunMarker(directory);assert.throws(()=>acquireRunMarker(directory));n++;marker.release();acquireRunMarker(directory).release();
  provisionUsage(db);store=openUsage(db);
@@ -98,5 +100,29 @@ try{
  const waiting=post("/api/fixture",{});await new Promise(r=>setTimeout(r,40));test(service.status().queue.queued===1,"real queued request paused");
  await fetch(origin+"/mode",{method:"POST",redirect:"manual",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({csrf:token,period:"today",mode:"normal"})});
  test((await waiting).data.ok&&service.status().queue.queued===0,"resume releases actual request");
+ const packet=JSON.parse(execFileSync(process.execPath,["jafla/kunskap/check-publication.mjs","--review-packet","all"],{maxBuffer:8*1024*1024}));
+ const source=packet.lessons.find(p=>p.cards.some(card=>card.id==="newton2"));
+ const decision={schema:1,scope:"private-teacher",revision,teacherDecision:"Isolerat syntetiskt HTTP-prov.",lessons:[{
+  path:source.path,sourceDigest:source.sourceDigest,cards:source.cards.filter(c=>c.id==="newton2")} ]};
+ privateService=createTeacherService({library:{expectedRevision:revision,maxRequests:100,budgetUnits:1638400,reserveUnits:16384,privateTeacherBaseline:decision},
+  local:{port:engine.address().port,model:"synthetic-local",apiKey:"local-test-key",maxTokens:2048,omlxContextTokens:8192,omlxReasoning:"off"},store,password,structuredChat:true,allowPrivatePhotos:true});
+ await new Promise(resolve=>privateService.server.listen(0,"127.0.0.1",resolve));
+ const localOrigin="http://127.0.0.1:"+privateService.server.address().port;
+ const privatePage=await(await fetch(localOrigin+"/pilot",{headers})).text();
+ const privateCsrf=privatePage.match(/name="csrf" content="([a-f0-9]{64})"/)[1];
+ const photoPost=async(path,b)=>{const res=await fetch(localOrigin+path,{method:"POST",headers:{...headers,Origin:localOrigin,"X-Jafla-CSRF":privateCsrf,"Content-Type":"application/json"},body:JSON.stringify(b)});return {status:res.status,data:await res.json()};};
+ test(privatePage.includes("Bifoga bild")&&privateService.status().imagesEnabled,"photo control appears in the private chat");
+ test((await photoPost("/api/student-test/image/read",{})).status===404,"enabling private photo leaves student routes closed");
+ mode="private";
+ const photo=await photoPost("/api/image/read",{course:"Fy1",imageKind:"problem",question:"Hur använder jag kraftresultanten?",imageBase64:png});
+ test(photo.data.ok&&calls.at(-1).b.messages[0].content.includes("synliga i eventuella figurer"),"private course-wide problem photo uses the visual-reading prompt");
+ const imageKey={reviewId:photo.data.id,revision:photo.data.version};
+ const beforeReview=calls.length;
+ test(!(await photoPost("/api/image/correct",imageKey)).data.ok&&calls.length===beforeReview,"private photo cannot skip confirmation");
+ const confirmation=await photoPost("/api/image/confirm",{...imageKey,confirmed:true,correctedLines:[{text:"m=4 kg",uncertain:false},{text:"a=2",uncertain:false}]});
+ const feedback=await photoPost("/api/image/correct",{...imageKey,revision:confirmation.data.version});
+ test(feedback.data.outcome==="answer"&&feedback.data.citations[0].id==="newton2"&&typeof feedback.data.dialogueToken==="string"&&!Object.hasOwn(feedback.data,"confirmedContext"),"confirmed course-wide photo uses approved sources and a temporary follow-up");
+ const sentPhotoText=JSON.parse(calls.at(-1).b.messages[1].content);
+ test(sentPhotoText.transcription.join()==="m=4 kg,a=2"&&!JSON.stringify(sentPhotoText).includes("base64"),"only reviewed text reaches the answer model");
  console.log("PASS",n,"authenticated synthetic teacher service assertions; actual SymPy and image sanitation; model mock only");
-}finally{service?.halt();service?.server.closeAllConnections();if(service)await new Promise(r=>service.server.close(r));engine.closeAllConnections();await new Promise(r=>engine.close(r));store?.close();rmSync(directory,{recursive:true,force:true})}
+}finally{for(const running of [privateService,service].filter(Boolean)){running.halt();running.server.closeAllConnections();await new Promise(r=>running.server.close(r));}engine.closeAllConnections();await new Promise(r=>engine.close(r));store?.close();rmSync(directory,{recursive:true,force:true})}

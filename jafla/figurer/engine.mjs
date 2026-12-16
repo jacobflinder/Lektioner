@@ -8,7 +8,7 @@ export function figure(request, step=0) {
   const num=(v,lo,hi)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<lo||v>hi)fail();return v;};
   if(!request||typeof request!=="object")fail();
   int(step,0,2);
-  const W=440,H=request.kind==="resistor-network"?400:request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
+  const W=440,H=request.kind==="diagram"?460:request.kind==="resistor-network"?400:request.kind==="forces"?365:request.kind==="decay-graph"?525:request.kind==="area-between"?385:request.kind==="integral"?350:320;
   const line=(x,y,X,Y,color="#34495e",width=1.5,dash=false)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}"${dash?' stroke-dasharray="5 4"':''}/>`;
   const label=(x,y,t,anchor="middle",color="#172b36")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="system-ui,sans-serif" font-size="17">${t}</text>`;
   // Arrowhead geometry adapted from Newton's Jafla 1.0 svgArrow (PR #555/#556).
@@ -678,6 +678,59 @@ export function figure(request, step=0) {
     });
     if(maxRadius>0)body+=label(220,280,"Samma skala på Re- och Im-axlarna");
     result=output;
+  }else if(request.kind==="diagram"){
+    shape(request,["version","kind","layout","nodes","links"]);int(request.version,1,1);
+    if(!["flow","compare","cycle"].includes(request.layout)||!Array.isArray(request.nodes)||request.nodes.length<2||request.nodes.length>5||
+       !Array.isArray(request.links)||request.links.length<1||request.links.length>7)fail();
+    const text=(s,max,optional=false)=>{
+      if(typeof s!=="string"||(!s.trim()&&!optional)||s.length>max||/[<>\u0000-\u001f\u007f]/u.test(s))fail();
+      return s.trim();
+    };
+    const xml=s=>s.replace(/&/gu,"&amp;");
+    const nodes=request.nodes.map(n=>text(n,50)),flow=request.layout==="flow",cycle=request.layout==="cycle";
+    if(new Set(nodes).size!==nodes.length)fail();
+    const width=flow?205:cycle?128:150,height=55;
+    const points=nodes.map((_,i)=>{
+      if(flow)return [190,45+i*90];
+      if(!cycle)return [i%2?334:106,60+Math.floor(i/2)*148];
+      const a=i*2*Math.PI/nodes.length-Math.PI/2;
+      return [220+132*Math.cos(a),228+158*Math.sin(a)];
+    });
+    const seen=new Set(),relations=[],captions=new Map();
+    for(const edge of request.links){
+      shape(edge,["from","to","label"]);
+      const from=int(edge.from,0,nodes.length-1),to=int(edge.to,0,nodes.length-1),relation=text(edge.label,30,true),
+        key=[Math.min(from,to),Math.max(from,to)].join(":");
+      if(seen.has(key))fail();
+      seen.add(key);
+      if(from===to){
+        if(request.layout!=="compare"||!relation)fail();
+        captions.set(from,relation);
+        continue;
+      }
+      const [x,y]=points[from],[X,Y]=points[to],dx=X-x,dy=Y-y;
+      const trim=Math.min(dx?width/2/Math.abs(dx):Infinity,dy?height/2/Math.abs(dy):Infinity);
+      if(trim>=.48)fail();
+      body+=arrow(x+dx*trim,y+dy*trim,dx*(1-2*trim),dy*(1-2*trim),blue,2.1);
+      if(relation){
+        const tx=(x+X)/2+(flow?10:0),ty=(y+Y)/2+(flow?5:-8);
+        body+=label(tx,ty,xml(relation),flow?"start":"middle",blue).replace('font-size="17"','font-size="12"');
+      }
+      relations.push({from:nodes[from],to:nodes[to],label:relation});
+    }
+    const wrap=s=>s.match(/.{1,24}(?:\s|$)|.{1,24}/gu).map(part=>part.trim()).filter(Boolean);
+    nodes.forEach((value,i)=>{
+      const [x,y]=points[i], chunks=wrap(value);
+      body+=rect(x-width/2,y-height/2,width,height,"#edf5fa");
+      chunks.forEach((chunk,j)=>{body+=label(x,y+5+(j-(chunks.length-1)/2)*15,xml(chunk)).replace('font-size="17"','font-size="12"');});
+      if(captions.has(i))wrap(captions.get(i)).forEach((chunk,j)=>{
+        body+=label(x,y+height/2+17+j*15,xml(chunk),"middle",blue).replace('font-size="17"','font-size="12"');
+      });
+    });
+    title=request.layout==="compare"?"Jämför samband":"Sambandsdiagram";
+    summary=[...relations.map(r=>r.from+" → "+r.to+(r.label?" ("+r.label+")":"")),
+      ...[...captions].map(([i,caption])=>nodes[i]+": "+caption)].join(". ")+".";
+    result={nodes,relations,...(captions.size?{captions:[...captions].map(([i,label])=>({node:nodes[i],label}))}:{})};
   }else if(request.kind==="right-triangle"){
     shape(request,["version","kind","legs"]);int(request.version,1,1);
     if(!Array.isArray(request.legs)||request.legs.length!==2)fail();

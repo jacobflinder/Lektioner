@@ -13,6 +13,7 @@ import { createSyntheticImagePilot } from "./image-pilot.mjs";
 import { searchLibrary } from "../../jafla/kunskap/search.mjs";
 import { baselineApprovedIds } from "./private-teacher-baseline.mjs";
 import { comparisonCourse } from "./course-question.mjs";
+import { courseNotation } from "./course-notation.mjs";
 
 // Receives ONLY the server-filtered approval set, never raw request data.
 export function selectApprovedLessonIds(approvedKnowledge,question,course,lesson) {
@@ -25,6 +26,14 @@ export function selectApprovedLessonIds(approvedKnowledge,question,course,lesson
 export function selectApprovedCourseIds(approvedKnowledge,question,course,lesson=null){
  const empty={lessons:[],planning:[]};
  const primary=approvedKnowledge.cards.filter(c=>c.course===course&&(!lesson||c.url.split("#",1)[0]===lesson));
+ const firstQuestion=question.split("\n",1)[0].toLocaleLowerCase("sv-SE");
+ const overview=lesson&&/\b(?:(?:denna|den här|den) lektion(?:en)?|lektionens innehåll)\b/u.test(firstQuestion)&&
+   /\b(?:förklara|fattar|förstår|handlar|sammanfatta|hjälp|gå igenom|visa)\b/u.test(firstQuestion);
+ if(overview){
+  const content=primary.filter(card=>!/^bokarbete\b/iu.test(card.title));
+  const examples=content.filter(card=>courseNotation([card],course).length>0);
+  return [...new Set([examples[0],...content,...primary].filter(Boolean).map(card=>card.id))];
+ }
  const a=searchLibrary(empty,{cards:primary},question,course,20);
  if(!a.length)return [];
  const compared=comparisonCourse(question,course);
@@ -78,7 +87,8 @@ export function loadVerifiedPilot(config){return loadVerifiedContext(config).gat
 // Existing batch reservation is measured in local tokens, not economic quotas.
 export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=null,reportTechnicalMetadata=false,sharedQueue=null,structuredChat=false,python="python3"}){
   if(typeof reportTechnicalMetadata!=="boolean")throw Error("Invalid synthetic report option");
-  if(library.privateTeacherBaseline&&(!structuredChat||image!==null))throw Error("Private teacher cards require structured text mode");
+  if(library.privateTeacherBaseline&&(!structuredChat||image!==null&&image.privatePhotoMode!==true)||
+     image?.privatePhotoMode===true&&!library.privateTeacherBaseline)throw Error("Private photos require the private structured teacher runtime");
   const {gate,pedagogy}=loadVerifiedContext({...library,courseWide:structuredChat});
   const fitEvidence=Boolean(library.privateTeacherBaseline);
   const provider=createLocalProvider(fitEvidence?{...local,minOutputTokens:Math.min(768,local.maxTokens??768),maxPromptBytes:80000}:local);
@@ -108,7 +118,7 @@ export function createVerifiedLocalPilot({library,local,timeoutMs=125000,image=n
   let imageReads=0;const imageLimit=image?.maxReads??15;
   const claimRead=()=>{if(imageReads>=imageLimit)return false;imageReads++;return true};
   const imageFactory=image===null?null:onReviewCleared=>createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead,returnConfirmedContext:true,onReviewCleared});
-  const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead});
+  const images=image===null?null:createSyntheticImagePilot({...image,provider,answer,enqueue,claimRead,returnConfirmedContext:image.privatePhotoMode===true});
   return Object.freeze({answer,images,imageFactory,status:gate.status,queueStatus:queue.status,imageBudget:()=>({reads:imageReads,maxReads:imageLimit})});
 }
 

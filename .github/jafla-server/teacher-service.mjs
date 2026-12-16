@@ -46,15 +46,17 @@ function readJson(req,limit){
 }
 // Runtime is trusted local code. Only the authenticated route creates auth.
 // The fixed synthetic test card is isolated from verified lesson requests.
-export function createTeacherService({library,local,store,password,allowSyntheticImages=false,python="python3",maxBatch=100,structuredChat=false,syntheticSessionTests=false}){
- if(!store||typeof store.begin!=="function"||typeof syntheticSessionTests!=="boolean"||syntheticSessionTests&&!structuredChat||typeof allowSyntheticImages!=="boolean"||!Number.isSafeInteger(maxBatch)||maxBatch<1||maxBatch>200)throw Error("Invalid teacher service options");
+export function createTeacherService({library,local,store,password,allowSyntheticImages=false,allowPrivatePhotos=false,python="python3",maxBatch=100,structuredChat=false,syntheticSessionTests=false}){
+ if(!store||typeof store.begin!=="function"||typeof syntheticSessionTests!=="boolean"||syntheticSessionTests&&!structuredChat||typeof allowSyntheticImages!=="boolean"||typeof allowPrivatePhotos!=="boolean"||!Number.isSafeInteger(maxBatch)||maxBatch<1||maxBatch>200)throw Error("Invalid teacher service options");
  if(local.omlxContextTokens!==8192||local.maxTokens>4096||!local.apiKey)throw Error("Require authenticated oMLX and explicit 8192 context limit");
  const privateTeacherUse=library.privateTeacherBaseline!=null;
  if(privateTeacherUse&&(!structuredChat||syntheticSessionTests||allowSyntheticImages))throw Error("Private teacher text must be separate from student session and image tests");
+ if(allowPrivatePhotos&&!privateTeacherUse)throw Error("Private photo access requires the private teacher library");
  const queue=createLocalQueue({maxParallel:1,maxPending:30});
  const dialogue=createDialogueContext({extended:structuredChat});
  const figureContext=createFixtureQuestionContext({revision:library.expectedRevision,boundFigure:fixtureFigure});
- const verified=createVerifiedLocalPilot({library,local,sharedQueue:queue,image:allowSyntheticImages?{python,maxReads:15,reserveUnits:8192}:null,reportTechnicalMetadata:true,structuredChat,python});
+ const imageOptions=allowPrivatePhotos?{python,maxReads:maxBatch,reserveUnits:8192,privatePhotoMode:true}:allowSyntheticImages?{python,maxReads:15,reserveUnits:8192}:null;
+ const verified=createVerifiedLocalPilot({library,local,sharedQueue:queue,image:imageOptions,reportTechnicalMetadata:true,structuredChat,python});
  const catalog=JSON.parse(readFileSync(join(root,"jafla/kunskap/catalog.json"),"utf8"));
  const lessons=catalog.lessons.filter(c=>c.kind==="lesson"&&courses.includes(c.course)).map(c=>({course:c.course,url:c.url,title:c.title}));
  const lessonMap=new Map(lessons.map(c=>[c.url,c]));
@@ -114,14 +116,14 @@ export function createTeacherService({library,local,store,password,allowSyntheti
  }
  const sessionTest=syntheticSessionTests?createSessionRuntime({imageFactory:verified.imageFactory,measureImage:(meta,work)=>measured(safeMeta(meta.course,meta.lesson,meta.image),work),lessonAllowed:(course,lesson)=>lessonMap.get(lesson)?.course===course,answer:(body,history,visibleStep,resourceContext,options)=>measured(safeMeta(body.course,body.lesson??"Fri syntetisk kursfråga",false),()=>answerText(body,history,visibleStep,resourceContext,options))}):null;
  const availability=()=>{const q=queue.status();return q.blocked?"blocked":q.mode==="pause"?"paused":"ready";};
- const status=()=>({availability:availability(),syntheticOnly:true,...(sessionTest?{syntheticSessions:sessionTest.operator.status()}:{}),revision:library.expectedRevision,approvedCards:verified.status().approvedCards,queue:queue.status(),session:{attempts,maxBatch},imagesEnabled:allowSyntheticImages,imageState:verified.images?.status()??null,telemetryFault,model:local.model,reasoning:local.omlxReasoning,context:local.omlxContextTokens,maxTokens:local.maxTokens});
+ const status=()=>({availability:availability(),syntheticOnly:true,...(sessionTest?{syntheticSessions:sessionTest.operator.status()}:{}),revision:library.expectedRevision,approvedCards:verified.status().approvedCards,queue:queue.status(),session:{attempts,maxBatch},imagesEnabled:!!imageOptions,imageState:verified.images?.status()??null,telemetryFault,model:local.model,reasoning:local.omlxReasoning,context:local.omlxContextTokens,maxTokens:local.maxTokens});
  const script=readFileSync(new URL("./teacher-ui.js",import.meta.url),"utf8");
  const page=csrf=>'<'+ '!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="'+esc(csrf)+'"><title>Jafla – lokal lärarpilot</title><style>body{font:16px system-ui;max-width:850px;margin:auto;padding:20px;line-height:1.5}label{display:block;margin:10px 0}select,input,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}textarea,select{width:100%}button{padding:10px;margin:6px 6px 6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;padding:14px}#chat-history article{border:1px solid #ccd7df;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}#chat-history h3{margin:0 0 6px;font-size:1rem}#chat-tools article{padding:10px;border-top:1px solid #ccd7df;overflow-wrap:anywhere}#chat-tools figure{margin:8px 0}#chat-tools svg{display:block;width:100%;height:auto;max-width:560px}#chat-tools math{display:block;max-width:100%;overflow:auto;margin:10px 0}#chat-tools .math-scroll{max-width:100%;overflow-x:auto}#result{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #999;border-radius:8px;padding:14px;min-height:2em}#status{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.6}fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box;margin:16px 0;padding:12px;overflow-wrap:anywhere}select,textarea,input[type=file]{min-inline-size:0;max-width:100%;width:100%}button{white-space:normal;overflow-wrap:anywhere}details{min-width:0}strong{color:inherit}#figure-pilot{margin:16px 0;padding:14px;border:1px solid #999;border-radius:8px}.figure-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.figure-layout figure{margin:0;min-width:0}.figure-layout svg{display:block;width:100%;height:auto}.figure-layout figcaption{font-size:.9em}.figure-math{min-width:0}.figure-math math{display:block;max-width:100%;overflow:auto;margin:12px 0}.figure-math article+article{border-top:1px solid #ddd;padding-top:10px;margin-top:10px}@media(max-width:700px){.figure-layout{grid-template-columns:minmax(0,1fr)}}</style><h1>Jafla – lokal lärarpilot</h1><p><strong>Endast påhittade testdata. Inga elevfrågor, elevbilder eller personuppgifter.</strong> Jafla hjälper till med uträkningen, inte betyg eller omdömen om elevens kunskapsnivå.</p><p><a href="/">Lärarpanel och paus</a></p><p id="status" role="status">Hämtar status…</p><button id="refresh">Uppdatera driftstatus</button><fieldset><legend>Fast syntetiskt SymPy-test</legend><p>'+esc(fixtureQuestion)+'</p><button id="fixture">Kör modell + oberoende kontroll</button></fieldset><fieldset><legend>Test mot verkliga versionsgodkända kurskort</legend><label>Kurs <select id="course">'+courses.map(c=>'<option>'+c+'</option>').join("")+'</select></label><label>Lektion <select id="lesson"></select></label><label>Valfri position i lektionen <input id="slide" maxlength="100"></label><label>Påhittad fråga <textarea id="question" maxlength="3000" rows="4"></textarea></label><button id="ask">Fråga Jafla</button><button id="new-dialogue" type="button">Börja ny dialog</button><p id="dialogue-status" role="status">Ange exakt lektionsbild för följdfrågor. Högst tre tidigare frågesvar i minnet, i fem minuter. Endast syntetiska testdata.</p>'+(allowSyntheticImages?'<div id="imageArea" hidden><label>Syntetisk PNG/JPEG (max 4 MiB) <input id="file" type="file" accept="image/png,image/jpeg"></label><button id="read">Läs av bild</button><div id="review" hidden><p>Kontrollera och korrigera varje rad. Ersätt [?] endast när du vet vad som står.</p><div id="lines"></div><label><input id="confirmCheck" type="checkbox"> Jag har läst och bekräftar alla rader</label><button id="confirm">Bekräfta och begär återkoppling</button></div><button id="discard">Kassera bildgranskning</button></div>':'<p>Textbaserad 1.0 – foto ingår inte.</p>')+'</fieldset><h2>Dialog</h2><div id="chat-history" aria-label="Tillfällig testdialog"></div><div id="chat-tools"></div><div id="result" role="status" aria-live="polite"></div><section id="figure-pilot" hidden aria-label="Syntetisk verifierad figur"><h2>Stegvis figur – endast lärartest</h2><p>Försök själv och öppna sedan ett steg i taget.</p><div class="figure-layout"><figure id="fixture-figure"></figure><div class="figure-math" id="fixture-math"></div></div><button id="figure-next" type="button">Visa nästa figursteg</button><div id="figure-question-area" hidden><label for="figure-question">Fråga om figuren eller det synliga steget</label><textarea id="figure-question" rows="2" maxlength="3000" placeholder="Varför gör vi så här?"></textarea><p id="figure-question-context"></p><button id="figure-ask" type="button">Fråga om detta steg</button><p id="figure-answer" role="status" aria-live="polite"></p></div></section><details><summary>Tekniska testdetaljer</summary><pre id="technical"></pre></details><script src="/pilot.js" defer></script></html>';
  const send=(res,code,data,type="application/json; charset=utf-8")=>{res.writeHead(code,{"Content-Type":type});res.end(type.startsWith("application/json")?JSON.stringify(data):data)};
  const server=createUsagePanel({store,password,runtime:{snapshot:async()=>({...runtimeSnapshot(queue,local.model),...await drift.sample()}),setMode:m=>queue.setMode(m)},pilotRoute:async(req,res,{csrf,origin})=>{
   if(req.method==="GET"&&req.url==="/pilot"){
    res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
-   return send(res,200,structuredChat?tutorPage({csrf,courses,fixtureQuestion,allowSyntheticImages,privateTeacherUse}):page(csrf),"text/html; charset=utf-8");
+   return send(res,200,structuredChat?tutorPage({csrf,courses,fixtureQuestion,allowSyntheticImages,allowPrivatePhotos,privateTeacherUse}):page(csrf),"text/html; charset=utf-8");
   }
   if(sessionTest&&req.method==="GET"&&(req.url==="/student-test"||req.url==="/session-admin")){
    res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
@@ -141,7 +143,7 @@ export function createTeacherService({library,local,store,password,allowSyntheti
   if(req.headers.origin!==origin||req.headers["x-jafla-csrf"]!==csrf)return send(res,403,failure("invalid-origin-or-csrf"));
   if(stopping)return send(res,503,failure("stopping"));
   const isImage=req.url.startsWith("/api/image/")||req.url.startsWith("/api/student-test/image/"),isRead=req.url==="/api/image/read"||req.url==="/api/student-test/image/read";
-  if(isImage&&!allowSyntheticImages)return send(res,409,failure("synthetic-image-mode-disabled"));
+  if(isImage&&!imageOptions)return send(res,409,failure("synthetic-image-mode-disabled"));
   if(active>=32||(isRead&&imageUpload))return send(res,429,failure("local-incoming-limit"));
   active++;if(isRead)imageUpload=true;
   try{
@@ -190,15 +192,15 @@ export function createTeacherService({library,local,store,password,allowSyntheti
       return send(res,200,{ok:true,outcome:"course-switch",answer,courseOptions:named,technical:{providerInvoked:false}});
      }
     }
-    let history=null,visibleStep=null,stepSet=null,anchors=[],resourceContext=null;
+    let history=null,visibleStep=null,stepSet=null,anchors=[],resourceContext=null,resume=null;
     if(Object.hasOwn(b,"dialogueToken")){
      const previous=dialogue.take(dialogueToken,body,stepIndex??null,resource??null);
      if(!previous.ok)return send(res,409,previous);
-     history=previous.history;visibleStep=previous.visibleStep??null;stepSet=previous.stepSet??null;anchors=previous.anchors??[];
+     history=previous.history;visibleStep=previous.visibleStep??null;stepSet=previous.stepSet??null;anchors=previous.anchors??[];resume=previous.resume;
      if(previous.originalQuestion)resourceContext={originalQuestion:previous.originalQuestion,...(previous.visibleFigure?{visibleFigure:previous.visibleFigure}:{})};
     }
     r=await measured(safeMeta(body.course,body.lesson??"Fri kursfråga",false),()=>answerText(body,history,visibleStep,resourceContext));
-    const next=dialogue.issue(body,history,r,stepSet,anchors);
+    const next=dialogue.issue(body,history,r,stepSet,anchors)??((!r.ok||r.outcome!=="answer")?resume?.():null);
     if(next)r={...r,dialogueToken:next,...dialogue.references(next)};
    }else if(req.url==="/api/dialogue/reset"){
     if(!exact(b,"dialogueToken")||typeof b.dialogueToken!=="string"||!/^[a-f0-9]{48}$/.test(b.dialogueToken))return send(res,400,failure("invalid-request"));
@@ -228,10 +230,15 @@ export function createTeacherService({library,local,store,password,allowSyntheti
      return {...(q.value??failure(q.reason??"queue-unavailable")),queueMs:q.queueMs??null};
     });
    }else if(req.url==="/api/image/read"){
-    if((!exact(b,"course,imageBase64,lesson,question")&&!exact(b,"course,imageBase64,lesson,question,slide"))||!validContext(b)||typeof b.imageBase64!=="string"||b.imageBase64.length>5592408||!/^[A-Za-z0-9+/]+={0,2}$/.test(b.imageBase64)||b.imageBase64.length%4!==0)return send(res,400,failure("invalid-image-request"));
+    const validPhoto=allowPrivatePhotos?
+     ["course,imageBase64,imageKind,question","course,imageBase64,imageKind,lesson,question","course,imageBase64,imageKind,lesson,question,slide"].some(keys=>exact(b,keys))&&
+       ["problem","solution"].includes(b.imageKind)&&courses.includes(b.course)&&typeof b.question==="string"&&!!b.question.trim()&&b.question.length<=3000&&
+       (!Object.hasOwn(b,"lesson")||validContext(b)):
+     (exact(b,"course,imageBase64,lesson,question")||exact(b,"course,imageBase64,lesson,question,slide"))&&validContext(b);
+    if(!validPhoto||typeof b.imageBase64!=="string"||b.imageBase64.length>5592408||!/^[A-Za-z0-9+/]+={0,2}$/.test(b.imageBase64)||b.imageBase64.length%4!==0)return send(res,400,failure("invalid-image-request"));
     const {imageBase64,...context}=b,image=Buffer.from(imageBase64,"base64");
     if(image.length>4*1024*1024||image.toString("base64")!==imageBase64)return send(res,400,failure("invalid-image-encoding"));
-    r=await measured(safeMeta(b.course,b.lesson,true),()=>verified.images.start({...context,image},auth));
+    r=await measured(safeMeta(b.course,b.lesson??"Fri kursfråga",true),()=>verified.images.start({...context,image},auth));
     if(r.ok)reviewContext={course:b.course,lesson:b.lesson,id:r.id};
    }else if(req.url==="/api/image/confirm"){
     if(!exact(b,"confirmed,correctedLines,reviewId,revision")||!reviewContext||b.reviewId!==reviewContext.id)return send(res,400,failure("invalid-review"));
@@ -239,7 +246,14 @@ export function createTeacherService({library,local,store,password,allowSyntheti
    }else if(req.url==="/api/image/correct"){
     if(!exact(b,"reviewId,revision")||!reviewContext||b.reviewId!==reviewContext.id)return send(res,400,failure("invalid-review"));
     const meta=reviewContext;
-    r=await measured(safeMeta(meta.course,meta.lesson,false),()=>verified.images.correct(b,auth));
+    r=await measured(safeMeta(meta.course,meta.lesson??"Fri kursfråga",false),()=>verified.images.correct(b,auth));
+    if(allowPrivatePhotos&&r.confirmedContext){
+     const {confirmedContext,...response}=r;
+     const {transcription,...body}=confirmedContext;
+     const question=body.question+"\nBekräftad avläsning:\n"+transcription.join("\n");
+     const next=question.length<=3000?dialogue.issue({...body,question},null,response):null;
+     r=next?{...response,dialogueToken:next,...dialogue.references(next)}:response;
+    }
     if(verified.images.status().stage==="none")reviewContext=null;
    }else{
     if(!exact(b,""))return send(res,400,failure("invalid-request"));
@@ -282,7 +296,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     if(!stat.isFile()||stat.isSymbolicLink()||(stat.mode&0o077)!==0||(typeof process.getuid==="function"&&stat.uid!==process.getuid()))throw Error("Private owned teacher decision required");
     privateTeacherBaseline=JSON.parse(readFileSync(path,"utf8"));
    }
-   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*reserveUnits,reserveUnits,privateTeacherBaseline},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowSyntheticImages:false,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1",syntheticSessionTests:process.env.JAFLA_SYNTHETIC_SESSION_TESTS==="1"});
+   const allowPrivatePhotos=args[0]==="serve-private-teacher"&&process.env.JAFLA_PRIVATE_PHOTOS==="1";
+   service=createTeacherService({library:{expectedRevision,maxRequests:100,budgetUnits:100*reserveUnits,reserveUnits,privateTeacherBaseline},local,store,password:process.env.JAFLA_PANEL_PASSWORD,allowPrivatePhotos,python:process.env.JAFLA_PYTHON??"python3",structuredChat:process.env.JAFLA_STRUCTURED_CHAT==="1",syntheticSessionTests:process.env.JAFLA_SYNTHETIC_SESSION_TESTS==="1"});
    await new Promise((resolve,reject)=>{service.server.once("error",reject);service.server.listen(8787,"127.0.0.1",resolve)});
    console.log((privateTeacherBaseline?"Privat lärarvy":"Syntetisk lokal lärarpilot")+": http://127.0.0.1:8787/pilot (jacob)");
    let stopping=false;

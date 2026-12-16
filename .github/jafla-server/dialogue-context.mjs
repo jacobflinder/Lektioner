@@ -48,7 +48,15 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16,ext
     }
    }else if(stepIndex!==null)selected={visibleStep:structuredClone(e.steps[stepIndex]),stepSet:structuredClone(e.steps)};
    remove(token); // Single use: parallel/replayed requests cannot reuse history.
-   return {ok:true,history:structuredClone(e.history),...selected,...(extended?{anchors:structuredClone(e.anchors)}:{})};
+   let resumed=false;
+   const resume=()=>{
+    const remaining=e.expires-now();
+    if(resumed||closed||remaining<=0||entries.size>=maxSessions)return null;
+    resumed=true;
+    const next=randomBytes(24).toString('hex'),timer=setTimeout(()=>remove(next),remaining);timer.unref?.();
+    entries.set(next,{...e,timer});return next;
+   };
+   return {ok:true,history:structuredClone(e.history),resume,...selected,...(extended?{anchors:structuredClone(e.anchors)}:{})};
   },
   issue(body,history,result,retainSteps=null,retainedAnchors=[]){
    sweep();if(closed||!scopeOf(body)||entries.size>=maxSessions||result?.ok!==true||result.outcome!=='answer'||!Array.isArray(result.citations)||!result.citations.length||result.mathCheck?.status!=='not-requested')return null;
@@ -63,9 +71,11 @@ export function createDialogueContext({now=Date.now,ttlMs=TTL,maxSessions=16,ext
    const anchors=extended?structuredClone(retainedAnchors):[],newRefs={stepRefs:[]};
    if(extended&&retainSteps===null){
     for(const s of steps){const ref=randomBytes(16).toString('hex');anchors.push({kind:'step',ref,step:s,question:body.question});newRefs.stepRefs.push(ref);}
-    const v=result.visualization;
-    if(v&&validFigureProposal(v.interpretation)&&Array.isArray(v.states)&&v.states.length>=1&&v.states.length<=3){
-     const ref=randomBytes(16).toString('hex');anchors.push({kind:'figure',ref,spec:structuredClone(v.interpretation),stateCount:v.states.length,question:body.question});newRefs.figureRef=ref;
+    const visuals=result.visualizations??(result.visualization?[result.visualization]:[]);
+    if(visuals.length<=3)for(const v of visuals){
+     if(!v||!validFigureProposal(v.interpretation)||!Array.isArray(v.states)||v.states.length<1||v.states.length>3)continue;
+     const ref=randomBytes(16).toString('hex');anchors.push({kind:'figure',ref,spec:structuredClone(v.interpretation),stateCount:v.states.length,question:body.question});
+     if(result.visualizations)(newRefs.figureRefs??=[]).push(ref);else newRefs.figureRef=ref;
     }
    }
    if(anchors.length>56||JSON.stringify(anchors).length>48000){clearTimeout(timer);return null;}

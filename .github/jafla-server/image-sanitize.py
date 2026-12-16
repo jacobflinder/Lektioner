@@ -18,7 +18,7 @@ ImageFile.LOAD_TRUNCATED_IMAGES = False
 class ImageRejected(ValueError):
     pass
 
-def sanitize(data, crop=None):
+def sanitize(data, crop=None, private_photo=False):
     if not isinstance(data, bytes) or not 1 <= len(data) <= MAX_INPUT:
         raise ImageRejected("invalid-input-size")
     # Never trust a browser-supplied filename or MIME type.
@@ -48,7 +48,9 @@ def sanitize(data, crop=None):
                     if not (0<=x1<x2<=oriented.width and 0<=y1<y2<=oriented.height):
                         raise ImageRejected("invalid-crop")
                     oriented=oriented.crop(crop)
-                if max(oriented.size)>3000 or oriented.width*oriented.height>6_000_000:
+                if private_photo:
+                    oriented.thumbnail((1280, 1280), Image.Resampling.LANCZOS)
+                elif max(oriented.size)>3000 or oriented.width*oriented.height>6_000_000:
                     raise ImageRejected("crop-required")
                 # Reconstruct pixels on a new opaque RGB image. Never copy .info,
                 # ICC profiles, EXIF, XMP, text chunks, or trailing original bytes.
@@ -68,7 +70,9 @@ def sanitize(data, crop=None):
 
 if __name__=="__main__":
     try:
-        result=sanitize(sys.stdin.buffer.read(MAX_INPUT+1))
+        if sys.argv[1:] not in ([], ["--private-photo"]):
+            raise ImageRejected("invalid-mode")
+        result=sanitize(sys.stdin.buffer.read(MAX_INPUT+1), private_photo=bool(sys.argv[1:]))
         sys.stdout.buffer.write(result)
     except ImageRejected as exc:
         # Fixed category only; never echo file contents, names or metadata.

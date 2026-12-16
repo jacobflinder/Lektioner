@@ -29,5 +29,6 @@ export function asksForNationalPractice(question) {
 }
 
 export function asksToDraw(question) {
-  return /\b(?:rita|visa|skissa|plotta|illustrera|gör|skapa)\b[^.!?\n]{0,80}\b(?:graf|figur|bild|kraftdiagram|kretsschema|diagram)\p{L}*/iu.test(question);
+  return /\b(?:rita|visa|skissa|plotta|illustrera|gör|skapa|förklara|ge)\b[^.!?\n]{0,100}\b(?:graf|figur|bild|kraftdiagram|kretsschema|diagram|visuell)\p{L}*/iu.test(question)||
+    /^(?:kan jag få |med )?(?:en |några |flera )?(?:graf|figur|bild|kraftdiagram|kretsschema|diagram)\p{L}*(?:\s+också)?[?.!]*$/iu.test(question.trim());
 }
