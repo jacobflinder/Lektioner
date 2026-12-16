@@ -65,6 +65,27 @@ for(let j=0;j<12;j++)for(const level of [0,1,2]){
  status(hyp,((3+k)/Math.sin(rad)).toFixed(2),'correct');assert.equal(hyp.steps.length,4);
  status(v,(Math.acos(b/c)*180/Math.PI).toFixed(2),'correct');assert.match(v.steps[1].body,/>arccos</);assert.ok(!/>[\d.]+°<\/text>/.test(v.figure));assert.equal(E.diagnose(v,'triangle',7,j,level)[0].correct,1);
 }
+// Exakta värden: både geometrin och referensvinkeln måste svara mot frågan.
+for(const i of [4,5])for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const q=E.make('exact',i,j,level),angle=Number(q.prompt.match(/\d+(?=°)/)[0]),rad=angle*Math.PI/180;
+ const val=q.prompt.includes(' sin ')?Math.sin(rad):q.prompt.includes(' cos ')?Math.cos(rad):Math.tan(rad);
+ assert.ok(Math.abs(E.val(E.parse(q.expected))-val)<1e-10);
+ assert.ok(q.figure.includes('>'+angle+'°</text>'),'Wrong marked reference angle: '+q.prompt);
+}
+// The sandbox must never need allow-forms. Check click, Enter, and disabled guards
+// independently of the real browser tests below.
+{
+ const listeners=()=>{const events={};return {events,addEventListener:(name,fn)=>events[name]=fn}};
+ const form=listeners(),input=listeners(),button=listeners();let calls=0;
+ vm.runInNewContext(source+'\nbindJ15Answer(form,input,button,check)',{form,input,button,check:()=>calls++});
+ assert.equal(button.type,'button');
+ button.events.click();assert.equal(calls,1);
+ let stopped=false;input.events.keydown({key:'Enter',isComposing:false,preventDefault:()=>stopped=true});
+ assert.ok(stopped);assert.equal(calls,2);
+ input.events.keydown({key:'Enter',isComposing:true,preventDefault:()=>{throw Error('IME intercepted')}});
+ button.disabled=true;button.events.click();assert.equal(calls,2);
+}
+
 let cases=0;
 
 let checkpointCount=0,diagnosticCases=0;
@@ -238,7 +259,8 @@ async function verifyDialogue(frame,input,checks){
    assert.match(await preview.textContent(),/inte fullständigt eller entydigt/);
    await input.fill('');
    assert.equal(await preview.isVisible(),false);
-   await input.fill('x');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+   await input.fill('x');await input.press('Enter');
+   await frame.locator('#feedback').waitFor({state:'visible'});
    assert.match(await frame.locator('#feedback').textContent(),/kan inte tolka/);
    assert.equal(await frame.locator('.j15-diagnosis').isVisible(),false);
    await verifyDialogue(frame,input,E.diagnose(q,kind,i,0,1));
@@ -262,6 +284,60 @@ async function verifyDialogue(frame,input,checks){
    assert.equal(await frame.locator('.solution-step').count(),0);
    assert.equal(await input.inputValue(),'');
   }
+
+  // Every model is exercised inside the same restricted iframe as the student's work.
+  if(kind==='decay'){
+   await page.locator('#jump').selectOption('1');
+   await frame.getByRole('button',{name:'Gör ett tärningsförsök',exact:true}).click();
+   await frame.getByRole('button',{name:'Ja, exakt hälften',exact:true}).click();
+   assert.match(await frame.locator('#figure [role=status]').textContent(),/sannolikheten/);
+   await frame.getByRole('button',{name:'Nej, i genomsnitt hälften',exact:true}).click();
+   for(let round=0;round<3;round++){
+    const roll=frame.getByRole('button',{name:'Kasta kvarvarande tärningar',exact:true});
+    if(!await roll.count())break;
+    const before=Number(await frame.locator('#figure [data-observed]').last().getAttribute('data-observed'));
+    await roll.click();
+    const vals=await frame.locator('#figure [aria-label^="Tärning "]').allTextContents();
+    assert.equal(vals.length,before);
+    const after=Number(await frame.locator('#figure [data-observed]').last().getAttribute('data-observed'));
+    assert.equal(after,vals.filter(v=>Number(v)%2===1).length);
+    assert.ok(after<=before);
+   }
+   await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/dice-'+width+'.png'});
+   await frame.locator('#figure select').selectOption('100');
+   assert.equal(await frame.locator('#figure [data-observed]').count(),1);
+   assert.equal(await frame.locator('#figure [data-observed]').getAttribute('data-observed'),'100');
+  }
+  if(kind==='flux'){
+   await page.locator('#jump').selectOption('0');
+   await frame.getByRole('button',{name:'Undersök elektronens kraft',exact:true}).click();
+   for(const motion of [1,-1])for(const field of [1,-1]){
+    await frame.locator('#figure select').nth(0).selectOption(String(motion));
+    await frame.locator('#figure select').nth(1).selectOption(String(field));
+    const graph=frame.locator('#figure svg');
+    assert.ok(!(await graph.getAttribute('aria-label')).includes('magnetkraft'));
+    await frame.locator('#figure').getByRole('button',{name:motion===1?'Åt höger':'Åt vänster',exact:true}).click();
+    assert.match(await frame.locator('#figure [role=status]').textContent(),/motsatt/);
+    await frame.locator('#figure').getByRole('button',{name:motion===1?'Åt vänster':'Åt höger',exact:true}).click();
+    const up=-motion*field===1;
+    await frame.locator('#figure').getByRole('button',{name:up?'Nedåt':'Uppåt',exact:true}).click();
+    assert.match(await frame.locator('#figure [role=status]').textContent(),/Vänd inte/);
+    await frame.locator('#figure').getByRole('button',{name:up?'Uppåt':'Nedåt',exact:true}).click();
+    assert.match(await graph.getAttribute('aria-label'),new RegExp('magnetkraft '+(up?'uppåt':'nedåt')));
+    await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/electron-'+motion+'-'+field+'-'+width+'.png'});
+   }
+   await page.locator('#jump').selectOption('20');
+   await frame.getByRole('button',{name:'Undersök sambandet',exact:true}).click();
+   for(const delta of [-4,0,4]){
+    await frame.locator('#figure input[type=range]').first().fill(String(delta));
+    assert.equal(await frame.locator('[data-flux-voltage]').count(),0);
+    await frame.locator('#figure').getByRole('button',{name:delta===0?'Noll':delta<0?'Positiv':'Negativ',exact:true}).click();
+    const actual=Number((await frame.locator('[data-flux-voltage]').getAttribute('data-flux-voltage')).replace('−','-').replace(',','.'));
+    assert.ok(Math.abs(actual-(-200*delta*.001/.4))<.001);
+    await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/flux-'+delta+'-'+width+'.png'});
+   }
+  }
+
   await page.locator('.jafla-close').click();
  }
 
