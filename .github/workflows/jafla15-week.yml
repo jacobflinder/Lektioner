@@ -5,6 +5,8 @@ on:
       - 'jafla/pedagogik/jafla15-*.js'
       - 'jafla/pedagogik/jafla15-*.mjs'
       - 'jafla/pedagogik/sync-jafla15.mjs'
+      - 'gemensamt/fokuslage.js'
+      - 'gemensamt/fokuslage.css'
       - '.github/qa/jafla15-cas.mjs'
       - '.github/qa/jafla15-week.cjs'
       - '.github/workflows/jafla15-week.yml'

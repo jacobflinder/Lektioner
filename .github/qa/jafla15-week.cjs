@@ -267,6 +267,49 @@ async function verifyDialogue(frame,input,checks){
  assert.equal(await input.inputValue(),unusual);
 }
 
+
+async function verifySharedFocus(page,frame,kind,width){
+ const html=frame.locator('html'), panel=page.locator('#pf-panel');
+ const openFocus=async()=>{if(!await panel.isVisible())await page.locator('#pf-handle').click();};
+ const until=async(fn,label)=>{
+  for(let i=0;i<100;i++){if(await fn())return;await page.waitForTimeout(30);}
+  throw Error(kind+': '+label);
+ };
+ await openFocus();
+ if(await page.locator('#pf-toggle').getAttribute('aria-pressed')==='true'){
+  await page.locator('#pf-toggle').click();
+  await until(async()=>await html.getAttribute('data-pf-enabled')!=='true','disable inherited focus');
+ }
+ await page.locator('#pf-toggle').click();
+ await until(async()=>await html.getAttribute('data-pf-enabled')==='true','focus state did not reach iframe');
+ assert.equal(await frame.locator('#pf-ui').isVisible(),false,'duplicate focus control');
+ const first=frame.locator('.solution-step[data-pf-block]').first();
+ await first.waitFor({state:'visible'});
+ assert.equal(await first.getAttribute('data-pf-active'),'false');
+ assert.ok(await first.locator('[data-pf-math-ink]').count()>0||await first.locator('[data-pf-ink]').count()>0,'step missing focus ink');
+ await first.click();
+ await until(async()=>await first.getAttribute('data-pf-active')==='true','click did not activate solution step');
+ await first.click();
+ await until(async()=>await first.getAttribute('data-pf-active')==='false','second click did not deactivate solution step');
+ await openFocus();
+ await page.locator('#pf-default').click();
+ await until(async()=>await html.evaluate(el=>el.style.getPropertyValue('--pf-factor'))==='0.2','20% not propagated');
+ await page.locator('#pf-range').evaluate(el=>{el.value='35';el.dispatchEvent(new Event('input',{bubbles:true}));});
+ await until(async()=>await html.evaluate(el=>el.style.getPropertyValue('--pf-factor'))==='0.35','slider not propagated');
+ await page.locator('#pf-all').click();
+ await until(async()=>await first.getAttribute('data-pf-active')==='true','show-all not propagated');
+ await page.locator('#pf-none').click();
+ await until(async()=>await first.getAttribute('data-pf-active')==='false','dim-all not propagated');
+ await page.locator('#pf-default').click();
+ await page.locator('#pf-close').click();
+ await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-focus-'+width+'.png'});
+ await openFocus();
+ await page.locator('#pf-toggle').click();
+ await until(async()=>await html.getAttribute('data-pf-enabled')!=='true','focus not removed');
+ assert.equal(await frame.locator('[data-pf-block]').count(),0,'disabled focus left block attributes');
+ await page.locator('#pf-close').click();
+}
+
 (async()=>{
  const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||390);
  const browser=await engine.launch({headless:true}),page=await browser.newPage({viewport:{width,height:900}});
@@ -362,6 +405,7 @@ async function verifyDialogue(frame,input,checks){
     assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
    }
    assert.ok(await frame.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
+   if(i===Number(Object.keys(E.map[kind])[0]))await verifySharedFocus(page,frame,kind,width);
    await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-'+(i+1)+'-'+width+'.png'});
    await frame.getByRole('button',{name:'Ny uppgift',exact:true}).click();
    assert.equal(await frame.locator('.solution-step').count(),0);
@@ -449,6 +493,7 @@ async function verifyDialogue(frame,input,checks){
    assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
   }
   assert.ok(await nf.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
+  if(i===N.supported[0])await verifySharedFocus(page,nf,'newton',width);
   await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/newton-'+(i+1)+'-'+width+'.png'});
   await nf.getByRole('button',{name:'Ny uppgift',exact:true}).click();
   assert.equal(await input.inputValue(),'');
