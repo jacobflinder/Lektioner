@@ -1,0 +1,78 @@
+/* Unit + browser regression for Jafla 1.5, week 2. Run with local HTTP server. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
+const E=vm.runInNewContext(source+'\ncreateJafla15()');
+const lessons=[
+ ['fy1/kapitel-9/karnreaktioner','nuclear','jafla-panel.html'],
+ ['mato1c/kapitel-4/ratvinkliga-trianglar','triangle','jafla-panel.html'],
+ ['mato1c/kapitel-4/exakta-trigonometriska-varden','exact','jafla-v2-veckostart-utkast.html'],
+ ['mato1c/kapitel-4/enhetscirkeln','circle','jafla-v2-veckostart-utkast.html'],
+ ['fy1/kapitel-9/aktivitet-och-halveringstid','decay','jafla-v2-veckostart-utkast.html'],
+ ['fy2/kapitel-3/induktion','flux','jafla-v2-veckostart-utkast.html']
+];
+const status=(q,a,s)=>assert.equal(E.assess(q,a).status,s);
+for(const [a,b] of [['1/√2','√2/2'],['2(3+4)','14'],['-0,8/-0,6','4/3'],['sqrt(8)','2sqrt(2)'],['2e-3','0,002'],['-2^2','-4'],['(-2)^2','4']])assert.ok(E.same(E.parse(a),E.parse(b)),a);
+for(const a of ['1/0','sqrt(-1)','alert(1)','x+1','1+sqrt(2)','2^100',''])assert.throws(()=>E.parse(a));
+const exact=E.make('exact',2,0,1);
+status(exact,'√2/2','correct');status(exact,'1/√2','form');status(exact,'0,707','form');status(exact,'√2','wrong');status(exact,'x','unsupported');
+status(E.make('nuclear',0,0,1),'6','correct');
+status(E.make('nuclear',2,0,1),'234','correct');
+status(E.make('triangle',3,0,1),'6','correct');
+status(E.make('exact',1,0,1),'2√2','correct');
+status(E.make('circle',2,0,1),'1','correct');
+status(E.make('decay',3,0,1),'160','correct');
+status(E.make('flux',18,0,1),'-2','correct');
+status(E.make('flux',18,2,1),'0','correct');
+let cases=0;
+for(const [dir,kind,file] of lessons){
+ const html=fs.readFileSync(dir+'/'+file,'utf8');
+ assert.ok(html.includes(source),'runtime copy differs: '+kind);
+ assert.ok(html.includes('const J15Kind="'+kind+'";'));
+ new vm.Script(html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>')));
+ for(const i of Object.keys(E.map[kind]))for(let j=0;j<12;j++)for(const level of [0,1,2]){
+  const q=E.make(kind,+i,j,level);status(q,q.expected,'correct');assert.ok(q.steps.length>0&&q.hint&&q.prompt);cases++;
+ }
+}
+console.log('PASS local parser, fixed arithmetic cases, '+cases+' generated answer round trips');
+if(process.argv.includes('--static'))process.exit(0);
+const {chromium,webkit}=require('playwright');
+(async()=>{
+ const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||390);
+ const browser=await engine.launch({headless:true}),page=await browser.newPage({viewport:{width,height:900}});
+ const errors=[],outside=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.route('**/*',r=>{if(!r.request().url().startsWith('http://127.0.0.1:8123/')&&!r.request().url().startsWith('data:')){outside.push(r.request().url());return r.abort()}return r.continue()});
+ fs.mkdirSync('jafla15-qa',{recursive:true});
+ for(const [dir,kind,file] of lessons){
+  await page.goto('http://127.0.0.1:8123/'+dir+'/');
+  await page.locator('#jafla-launch').waitFor();
+  await page.locator('#jafla-launch').click();
+  const frame=page.frameLocator('#jafla-drawer iframe');
+  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
+  for(const key of Object.keys(E.map[kind])){
+   const i=+key,q=E.make(kind,i,0,1);
+   await page.locator('#jump').selectOption(String(i));
+   await frame.locator('#context').filter({hasText:'Bild '+(i+1)+' av '}).waitFor();
+   await frame.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
+   assert.ok((await frame.locator('#explain').textContent()).includes(q.prompt));
+   const input=frame.locator('#choices input');
+   await input.fill('x');await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+   assert.match(await frame.locator('#feedback').textContent(),/kan inte tolka/);
+   await input.fill(q.expected);await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
+   assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
+   for(let j=0;j<q.steps.length;j++){
+    const before=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+    await frame.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
+    const after=await frame.locator('.solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));
+    assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
+   }
+   assert.ok(await frame.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
+   await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-'+(i+1)+'-'+width+'.png'});
+   await frame.getByRole('button',{name:'Ny uppgift',exact:true}).click();
+   assert.equal(await frame.locator('.solution-step').count(),0);
+   assert.equal(await input.inputValue(),'');
+  }
+  await page.locator('.jafla-close').click();
+ }
+ assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
+ await browser.close();console.log('PASS all six integrated lesson panels',process.env.ENGINE,width);
+})().catch(e=>{console.error(e);process.exit(1)});
