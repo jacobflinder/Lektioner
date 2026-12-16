@@ -43,6 +43,14 @@ Eleven får paus/återgång till oförändrat originalsvar, eget försök på va
 - Oberoende ämnes- och källgranskning, vanliga fel utöver den aktuella uppgiftsbanken, metodtrohet, K01–K26 och sampublicering. FY2-003-001 kvarstår. Ingen ny elevpublicering eller AI-attest.
 - Diagnostiken omfattar 41 valda bilder med egna svar; övriga bilders förklaringar och äldre uppgiftsbanker ska granskas separat. En statisk frågekedja kan inte tolka godtyckliga elevlösningar eller garantera att en missuppfattning är identifierad.
 
+## Enhetscirkeln – utökad egen träning 2026-12-16
+
+Tre ytterligare bildkopplingar (10, 11, 14) har lagts till. Källa: originaltranskription 240130, rader 343–415 (arcsin, 180°−v, ±arccos, −v+360°) samt 240131, rader 23–49 (n·360° för båda lösningsserierna). Aktuell webblektions motsvarande tre bilder kontrollerade. Samma lösningsordning som originalet, nya övningsvärden och inga ändringar i själva genomgångens exempel eller bedömningsuppgifter.
+
+Eleven anger båda vinklarna med semikolon mellan; svensk decimalnotation stöds. Båda ordningsföljder godtas, en saknad eller dubblerad lösning och vinklar utanför intervallet ger särskild återkoppling. Okända fel leder till diagnostik av koordinat, arcus, symmetri och varv. Figurerna utvecklas stegvis från koordinatlinje till första och andra radien. För periodövningen är grundvinklarna givna och båda serierna bevaras. Förhandsvisningen återger enbart elevens inmatning. Ingen extern AI-tjänst.
+
+Totalt nu 44 bildkopplingar med egna svar och diagnostik i sju moduler. 1584 generatorfall, 4688 diagnostiska frågeinstanser, 31594 godkända assertioner vid V8-körning av statiska regressionen på hämtade filer (QA-commit 90e9a9bbc6a7193c10769b141628650f4eff6698). Båda vinklarnas numeriska giltighet och intervall kontrollerade separat. Samtliga sju paneler synkroniserade. Detta ersätter tidigare totalsiffror 41/1476/4220, som gäller historiska versioner. Inte en verklig webbläsarkörning eller fullständig ämnesgranskning. Kvarstående publiceringsstopp, inklusive FY2-003-001, gäller fortfarande.
+
 ## Tidigare bildinventering – historiskt underlag, ej slutgodkännande
 
 ## Ma3c – Exakta trigonometriska värden
