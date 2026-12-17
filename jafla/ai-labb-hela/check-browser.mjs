@@ -28,6 +28,7 @@ try{
   const calls=await page.evaluate(()=>window.__calls);assert.equal(calls.filter(c=>c.type==="ask").length,1);const input=calls.find(c=>c.type==="ask").messages.at(-1).content;for(let i=1;i<=count;i++)assert.ok(input.includes("[L"+i+"]"));
   assert.ok(input.includes("[P"+count+"]")&&input.includes("[K"+cards+"]"));
   assert.ok(input.includes("fullständig lösning"));
+  const system=calls.find(c=>c.type==="ask").messages[0].content;assert.ok(system.includes("Förmedla hela den valda webblektionens innehåll så att eleven lär sig"));assert.ok(system.includes("din förstahandsmetod; byt inte metod på eget initiativ"));assert.ok(system.includes("Vid konflikt: följ webblektionens metod"));
   await page.evaluate(()=>window.__outputs.push('{"requests":[{"kind":"evaluate","expression":{"op":"number","value":"5"}}]}','{"answer":"Jag fick fem.","steps":[],"suggestions":[],"figure":null}'));
   // next call uses loaded model and numeric tool round
   await page.locator("#question").fill("Beräkna fem");await page.locator("#ask").click();await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Testsvaret är klart")&&document.querySelector("#history").textContent.includes("Jag fick fem."));
