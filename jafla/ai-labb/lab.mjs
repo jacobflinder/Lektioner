@@ -1,5 +1,5 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath,preparedHelp} from './context.mjs?v=20261217-8';
-import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-8';
+import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath,preparedHelp} from './context.mjs?v=20261217-9';
+import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-9';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
@@ -21,7 +21,7 @@ function refresh(){try{
  current=next;
  if(next.allowed)visited.set(next.index,{title:next.title,text:next.text});else if(Number.isInteger(next.index))visited.delete(next.index);
  $('slide').textContent=next.index>=0?'Bild '+(next.index+1)+' · '+next.title:'Ingen verifierad bild';
- $('scope').textContent=next.allowed?'Synlig teori och tidigare besökta tillåtna teoribilder. Ingen dold lösning.':next.reason;
+ $('scope').textContent=next.allowed?'Utgår från synlig teori och tidigare lästa teoribilder. Relevanta vardagsexempel och förkunskaper är tillåtna. Ingen dold lösning.':next.reason;
  $('context').textContent=next.allowed?contextText():'Inget lektionsinnehåll skickas.';
  if(!navigator.gpu)status('WebGPU saknas. Prova Chrome/Edge på en kompatibel dator.');
  buttons();
@@ -55,7 +55,7 @@ $('stop').onclick=abort;
 function startModel(){
  refresh();if(!current?.allowed||!navigator.gpu||busy||ready)return;
  busy=true;buttons();const start=performance.now();
- try{worker=new Worker(new URL('worker.mjs?v=20261217-8',location.href),{type:'module'})}catch(e){modelError(e.message);return}
+ try{worker=new Worker(new URL('worker.mjs?v=20261217-9',location.href),{type:'module'})}catch(e){modelError(e.message);return}
  const activeWorker=worker;
  worker.onerror=e=>{if(worker!==activeWorker)return;modelError(e.message)};
  worker.onmessage=e=>{if(worker!==activeWorker)return;const d=e.data;
