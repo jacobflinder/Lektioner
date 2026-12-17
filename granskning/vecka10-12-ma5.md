@@ -28,3 +28,6 @@ Status: utkast, inte publicerat eller slutgodkänt. Ny kontroll i Chromium/WebKi
 
 ## Regression efter återupptagen körning
 - 50153308327 på 599c013c: äldre planeringstest stannade vid 7 i stället för 1 eftersom förklarande inline-MathML nu också ingår i repetitionspunkterna. Avgränsning till de faktiska blockformlerna i både planering och lektion. Oförändrade förväntade 1/4/1/5 ekvationsled och exakt jämförelse av innehållet; dessutom separat kontroll att villkoret k≠1 finns med samma matematiska innehåll i båda. Ingen elevkod ändrad i denna rättelse. Ny körning krävs.
+
+## 2026-12-17 – full regression, Hanoi
+Riktad påskmatris 50161311111: 8/8 konfigurationer godkända på 8d26c75d. Ordinarie talföljdstest 50161310692 passerade repetitionsstödets korrigerade formelkontroll och inledning 390/768. Nytt verkligt fynd: Hanoi-modellen hamnar under 800 px i klassrumsläge på 1280 px. Startbilden får två spalter i brett klassrumsläge: återblick och mål till vänster, uppgift och spel till höger. Samtliga texter, kontroller, matematik och länkar oförändrade; vanlig läsordning på mobil. Exakt journal kompletterad. Ny faktisk rendering krävs.

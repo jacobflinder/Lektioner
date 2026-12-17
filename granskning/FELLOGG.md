@@ -301,3 +301,9 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 
 ### MA5-002-204 – Äldre talföljdstest blandar förklarande inline-matematik med ekvationsled
 - 2026-12-17, körning 50153308327, revision 599c013c, rad 95 i ma5/kapitel-2/talfoljder/qa/browser.cjs. Förväntat 1, faktiskt 7 (en blockformel och sex inline-MathML i förklaringen). Prioritet P2. Status Åtgärdad (omtest återstår). Avgränsa ekvationsjämförelsen till blockformler; tidigare antal och exakta matematikinnehåll bevaras, separat verifiering av k≠1 i planering och lektion. Även summaformlernas gamla räkning av alla math i seq-math avgränsas till ekvationsled. Ingen ändring av elevkod eller kunskapskrav.
+
+### MA5-002-205 – Hanoi-figuren under synlig klassrumsyta
+- 2026-12-17, 50161310692, 8d26c75d, inledning 1280×800 klassrum, startbild. Prioritet P2. Status Åtgärdad (omtest återstår). Tvåspaltslayout med befintligt innehåll och spel bevarat. Exakt journal. Äldre fullständiga assertioner kvar.
+
+### MA4-004-201 – Två polära uttryck för breda på mobil
+- 2026-12-17, 50161311012, 8d26c75d, deep-review-ma4-07.cjs, självständigt arbete i polär multiplikation/division, 390 px. Prioritet P2. Status Åtgärdad (omtest återstår). w₁-rad 320/295 px och u₁-rad 312/298 px. Lokal mobilanpassning av just bildens marginaler och ekvationsblock, 16 px matematik. Inga uttryck, beräkningar eller interaktioner ändrade. Samma fullMath-krav och tidigare regressionskontroller kvar. Separat från påsklektionernas ämnesändringar.
