@@ -38,7 +38,7 @@ function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer=''}){
  busy=false;clearEvidence();
  let answer;
  if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – AI:s källkontroll och formatkontroll passerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
- else{answer=refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
+ else{answer=reason==='solution'&&selected.length?'Jag hittar en koppling till '+selected[0].title.toLowerCase()+'. '+refusal.solution:refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
  $('metrics').textContent='Svarstid: '+(last.ms/1000).toFixed(2)+' s · '+last.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';
  last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};results.push(last);$('save').disabled=false;$('export').disabled=false;buttons();
 }
@@ -60,7 +60,7 @@ $('load').onclick=()=>{
  if(d.type==='error'){if(d.request!==undefined&&d.request!==request)return;status('Modellfel: '+d.error);busy=false;$('progress').hidden=true;if(!ready){worker?.terminate();worker=null}buttons()}
  if(d.type==='answer'&&d.request===request){
   refresh();if(worker!==activeWorker||!current?.allowed||!last||last.index!==current.index||last.context!==contextText()){busy=false;clearDialog();buttons();return}
-  last.ms+=Number(d.ms)||0;last.tokens+=Number(d.tokens)||0;
+  last.ms+=Number(d.ms)||0;last.tokens+=Number(d.tokens)||0;last.timings.push({stage:last.stage,ms:Number(d.ms)||0,tokens:Number(d.tokens)||0});
   const raw=String(d.answer??'').trim();
   if(last.stage==='link'){
    last.rawLink=raw;const decision=parseLinkDecision(raw,last.blocks);
@@ -99,11 +99,11 @@ $('ask').onclick=()=>{
  if(!snapshot.blocks.length){status('Inget tillåtet lektionsunderlag.');return}
  if(!ready){clearDialog();pendingQuestion={q,index:current.index,context};$('answer').textContent='Jag försöker gärna koppla frågan till lektionen. Klicka på Ladda AI-modellen. Din fråga finns kvar.';status('AI-modellen behöver laddas för att pröva kopplingen.');return}
  pendingQuestion=null;clearEvidence();$('metrics').textContent='';$('rating').value='';busy=true;request++;$('save').disabled=true;
- last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,blocks:snapshot.blocks,formulas:snapshot.formulas,solutionRequest:isSolutionRequest(q,questionBlocked(q)),stage:'link',ms:0,tokens:0,at:new Date().toISOString()};
+ last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,blocks:snapshot.blocks,formulas:snapshot.formulas,solutionRequest:isSolutionRequest(q,questionBlocked(q)),stage:'link',ms:0,tokens:0,timings:[],at:new Date().toISOString()};
  $('answer').textContent='Modellen arbetar …';status('AI:n försöker koppla frågan till lektionen …');
  worker.postMessage({type:'ask',request,messages:buildLinkMessages(lesson.title,context,q,history),maxNewTokens:48});buttons()
 };
 $('save').onclick=()=>{if(last){last.rating=$('rating').value;status('Bedömningen sparad i denna flik.')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-1',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-2',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.addEventListener('pagehide',()=>worker?.terminate());
 buttons();
