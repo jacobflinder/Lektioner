@@ -27,13 +27,24 @@ export function inspectAnswer(id,raw,context,formulas=[]){
  let s=String(raw??'').trim();
  if(!s||outside(s,context))return {ok:false,reason:'ungrounded'};
  // Enkla dollaruttryck får endast återges om de motsvarar en faktiskt synlig källformel.
- const canonical=x=>normalize(x).replace(/[\s\u2061]/gu,'').replace(/\\(?:cdot|times)/gu,'·').replace(/\\(sin|cos|arcsin|arccos)/gu,'$1').replace(/\\Phi/gu,'φ').replace(/\\theta/gu,'θ').replace(/−/gu,'-');
+ const canonical=x=>String(x??'').normalize('NFKC').replace(/[\s\u2061]/gu,'').replace(/\\(?:cdot|times)/gu,'·').replace(/\\(sin|cos|arcsin|arccos)/gu,'$1').replace(/\\Phi/gu,'Φ').replace(/\\theta/gu,'θ').replace(/−/gu,'-');
  let unknown=false;
  s=s.replace(/\$\$([^$\n]+)\$\$|\$([^$\n]+)\$|\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/gu,(_,a,b,c,d)=>{
   const expr=a??b??c??d,idx=formulas.findIndex(f=>canonical(f.text)===canonical(expr));
   if(idx<0){unknown=true;return ''}return '[M'+(idx+1)+']';
  });
  if(unknown||/[$\\{}^_<>]/u.test(s))return {ok:false,reason:'format'};
+
+ // Endast ordagranna källformler får renderas. Inga nya beräkningar.
+ const expressions=formulas.map((f,i)=>({i,expr:String(f.text).replace(/[\s\u2061]/gu,'')}))
+  .filter(f=>f.expr.length>=3&&/[=+·×÷±−*/]/u.test(f.expr)).sort((a,b)=>b.expr.length-a.expr.length);
+ const esc=c=>'.*+?^$()|[]{}\\'.includes(c)?'\\'+c:c;
+ for(const {i,expr} of expressions){
+  const pattern=new RegExp('(?<![\\p{L}\\p{N}])'+Array.from(expr).map(esc).join('\\s*')+'(?![\\p{L}\\p{N}])','gu');
+  s=s.split(/(\[M\d+\])/gu).map(p=>/^\[M\d+\]$/u.test(p)?p:p.replace(pattern,'[M'+(i+1)+']')).join('');
+ }
+ if(/[\p{L}\p{N})]\s*[=+·×÷±−*/]\s*[\p{L}\p{N}(]/u.test(s.replace(/\[M\d+\]/gu,'')))return {ok:false,reason:'format'};
+
  const parts=[];let last=0;
  for(const m of s.matchAll(/\[M(\d+)\]/gu)){
   const i=Number(m[1])-1;if(i<0||i>=formulas.length)return {ok:false,reason:'format'};
