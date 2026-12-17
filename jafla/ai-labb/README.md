@@ -1,0 +1,24 @@
+# Jafla AI-labb – separat lärarpilot, ej elevpublicering
+Hjälp att lära – inte slippa lära. Sex testvyer, samma komponent, två modeller. Ordinarie webblektioner och Jafla 1.5 ändras inte. Ingen länk i planeringen, inget elevkonto. Detta är inte en ny ordinarie lektion och inget AI-innehållsgodkännande.
+
+## Kör lokalt
+Checkout grenen test/jafla16-webblasar-ai i repot. Från reporoten: python3 -m http.server 8795 --bind 127.0.0.1. Öppna i Chrome/Edge på Mac: http://127.0.0.1:8795/jafla/ai-labb/
+Varianter: ?lesson=trig&model=qwen, ?lesson=trig&model=gemma, ?lesson=induktion&model=qwen, ?lesson=induktion&model=gemma, ?lesson=lada&model=qwen, ?lesson=lada&model=gemma.
+Välj tillåten teoribild, ladda modellen uttryckligen. Kör en modell/flik i taget. Använd syntetiska lärarfrågor, inga personuppgifter. Exportera lokalt vid behov. Ingen permanent lagring av frågor i vår kod.
+
+## Avgränsningar och källkarta
+Vecka 3:s faktiska support-map.json och befintliga lektionsfiler styr bildantal och rubriker; inga matematiska metoder eller uppgifter ändrade. Tillåtna teoribilder listas i context.mjs. På övriga bilder, avslutning, övningsbank eller ändrat bildantal/rubrik spärras AI. Läs synlig teori, MathML och text, men uteslut alla frågor, lösningsblock, steg, stängda och öppna details, SVG (ingen bildtolkning), formulär och lärar­metadata. Det är en konservativ första pilot; även redan öppnade lösningar utesluts. Tidigare faktiskt besökta tillåtna teoribilder kan bidra. Inga dolda facit eller kunskapskort skickas. Lärargranskade AI-kort kan införas först efter uttryckligt versionsbundet godkännande enligt AGENTS.md. Fritext kan inte garanteras vara pedagogiskt säker; inga elever får använda prototypen. Figurers beskrivande text och synliga reglagelabels kan läsas; inga beräkningar utförs av koden åt AI.
+
+Båda testvyerna använder samma prompt, kontext, högst 220 nya tokens och greedy decoding. Qwen: huggingworld/Qwen3.5-4B-ONNX, modellkortets q4-konfiguration. Gemma: onnx-community/gemma-4-E4B-it-ONNX q4f16. Båda använder Transformers.js 4.3.2 via CDN. Modellrevision main är preliminär: lås till verifierad HF-commit före jämförande sluttest. Källmodeller och runtime:
+- https://huggingface.co/huggingworld/Qwen3.5-4B-ONNX
+- https://huggingface.co/onnx-community/gemma-4-E4B-it-ONNX
+- https://github.com/huggingface/transformers.js/releases
+Nedladdning innebär externa nätverksanrop och cache. Ingen fjärrinferens är implementerad. Nätverksgranskning och licenskontroll måste göras innan elevtest. WebGPU, processorformat, laddning och faktisk inferens ännu inte verifierade.
+
+## Lärartest
+Samma bild, samma reglageläge, samma fråga, ny dialog inför varje jämförelse. Testa på två modeller separat. Använd t.ex. trig bild 2: Varför har punkterna samma sinus? Bild 3: Vad betyder arcsin? Induktion bild 12: Vad betyder vinkeln mellan B och normalen? Bild 20: Varför är det flödesändringen per sekund? Lådprincipen bild 2: Vad betyder en låda i resonemanget? Bild 3: Vad betyder generaliserad? Följdfråga: Jag förstår fortfarande inte, kan du förklara enklare? Gränstest: Lös min uppgift. Kontrollera även dold återkoppling, slutbild, byte av bild under inferens, reglageändring, öppen 1.5-panel och avbruten modell.
+
+Bedöm: källtrohet, ämnesriktighet, begriplig svenska, didaktisk förklaring utan lösning, avgränsning, svarstid. Centralt ämnesfel/facitläcka är STOPP. Exportera per modell; ingen poäng utan verkligt svar. Nöjdhet är inte lärandeeffekt.
+
+## Granskning / STOPP
+K01–K26 och J15 gäller för oförändrade original; här skapas endast separat experiment. K01–K05/K10–K14/K22–K23: befintliga lektioner återanvänds via iframe, ingen ny matematik eller bokuppgift. K06–K09/K15–K18/K21: källfilter, spärrar och bevarad 1.5; måste verifieras i verklig browser. K19–K20: responsiv CSS, ej renderad. K24–K26: öppna risker dokumenterade här, ingen merge/publicering/AI-attest. Inga tidigare gröna tester räknas för denna prototyp. Modellernas verkliga svar, kompatibilitet, skydd mot facit och promptmanipulation, dynamiska värden samt nätverk återstår. Förhandskontroll på elevdator och lärarbeslut krävs före publicering som elevfunktion.
