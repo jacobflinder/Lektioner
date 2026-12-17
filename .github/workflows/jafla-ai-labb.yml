@@ -1,7 +1,7 @@
 name: Jafla AI-labb – lärartest
 on:
   push:
-    branches: ['test/jafla16-webblasar-ai', 'fix/jafla16-sidgrans-mathml', 'fix/jafla16-naturliga-elevfragor', 'fix/jafla16-semantisk-sidkoppling', 'fix/jafla16-en-klick']
+    branches: ['test/jafla16-webblasar-ai', 'fix/jafla16-sidgrans-mathml', 'fix/jafla16-naturliga-elevfragor', 'fix/jafla16-semantisk-sidkoppling', 'fix/jafla16-en-klick', 'fix/jafla16-robust-modellsvar']
     paths: ['jafla/ai-labb/**', '.github/workflows/jafla-ai-labb.yml']
 permissions:
   contents: read
