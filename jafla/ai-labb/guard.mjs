@@ -3,7 +3,7 @@ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\u200
 // Frågeord styr aldrig ämneskopplingen. Modellen får pröva varje fråga.
 // En enkel lokal kontroll av uttryckliga facit-/lösningskrav används endast
 // EFTER modellens kopplingsbeslut, som ett extra skydd för elevens arbete.
-const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften))/u;
+const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|^(?:(?:kan du|vill du|skulle du kunna)\s+)?(?:lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften)))/u;
 export function isSolutionRequest(q,blocked=false){return blocked||calculation.test(normalize(q))}
 export function sourceBlocks(text){
  const chunks=[];let chunk='';
@@ -103,7 +103,7 @@ export function inspectAnswer(id,raw,context,formulas=[]){
 export function completedSentences(value){
  const s=String(value??'').trim();
  // Kräver sluttecken före blanksteg eller slut. Decimaler delas inte.
- const end=[...s.matchAll(/[.!?](?=\s|$)/gu)].at(-1);
+ const end=[...s.matchAll(/[.!?](?=\s|$)/gu)].filter(m=>!/(?:\bt\.ex|\bbl\.a|\bdvs|\bm\.fl|\bm\.m)\.$/iu.test(s.slice(0,m.index+1))).at(-1);
  return end?s.slice(0,end.index+1).trim():'';
 }
 export function previewAnswer(raw,blocks,formulas,lessonId,context){
