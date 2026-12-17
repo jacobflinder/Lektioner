@@ -155,6 +155,11 @@
       "kind": "technical-only",
       "sourceDigest": "7273f466da65bc898c0273e8aa3a7bf0359749215cd140275673680d651d492f",
       "note": "Enbart regressionstest. Den tidigare positiva testladdningen med efterföljande kraftvändning ersätts av kontroll av den redan beslutade konventionella strömriktningen, samtliga finger-/fältriktningar och ingen andra vändning. SVG-kontrollen av faktisk kraftpil nedåt, övriga fysik- och layoutkrav bevaras. Lokalt PASS 672 kontroller, 67 skärmbilder i installerad Chrome med lokal favicon-hantering; inga elevresurser ändras av testfilen."
+    },
+    "fy2/kapitel-3/qa/browser-smoke.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "6fab8a655371132bd9810961597ddca6bef5aac816a42a4a6f184db23105ca14",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen."
     }
   },
   "exclusions": {}
