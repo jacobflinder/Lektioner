@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const site = process.env.MA4_QA_SITE || 'http://127.0.0.1:8123';
 const evidence = process.env.MA4_ETTAN_QA_SCREENSHOTS || '/tmp/ma4-ettan-qa';
 const sizes = [[390, 844], [768, 900], [1280, 800], [1920, 1080]];
-const route = ['start', 'tecken', 'vansterled', 'kvot', 'forenkla', 'tva-led', 'din-tur', 'bokarbete', 'mal', 'namnare', 'konjugat'];
+const route = ['start', 'tecken', 'vansterled', 'kvot', 'forenkla', 'tva-led', 'din-tur', 'bokarbete', 'namnare', 'konjugat', 'mal'];
 const choices = {
   start: ['1', '2', /adderar kateternas/, /radien i kvadrat/],
   tecken: ['1', '2', /horisontella koordinaten/, /till vänster om y-axeln/],
@@ -139,9 +139,11 @@ async function main() {
         } else {
           await save(id);
         }
-        if (id !== 'konjugat') await page.locator('#next').click();
+        if (id !== 'mal') await page.locator('#next').click();
+        else assert.equal(await page.locator('#next').isDisabled(), true);
       }
       const book = page.locator('#bokarbete');
+      await jump.selectOption('konjugat');
       await page.locator('#konjugat [data-slide-link]').click();
       assert.equal(await jump.inputValue(), 'bokarbete');
       const tasks = await book.innerText();
@@ -154,6 +156,10 @@ async function main() {
       await book.getByRole('button', { name: 'Förkorta och faktorisera' }).click();
       assert.equal(await jump.inputValue(), 'konjugat');
       assert.match(await semanticText(page.locator('#konjugat .task').first()), /1\/tan x med sinus och cosinus/);
+      await page.locator('#konjugat [data-slide-link]').click();
+      await book.locator('a[href="#mal"]').click();
+      await page.waitForFunction(() => document.getElementById('jump').value === 'mal');
+      assert.equal(await page.locator('#mal').isVisible(), true);
       await jump.selectOption('tecken');
       assert.equal(await page.locator('#tecken select').inputValue(), '');
       assert.equal(await page.locator('#tecken .figure-reveal').isVisible(), false);

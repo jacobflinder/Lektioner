@@ -12,7 +12,7 @@
   <script src="../trigonometri-och-trianglar/lesson.js" defer></script>
   <script src="../assets/practice.js" defer></script>
 <link rel="stylesheet" href="../../../gemensamt/fokuslage.css">
-</head>
+<style id="spring-goals-layout">.goal-exit ol{display:grid;gap:12px;padding-left:1.6em}.goal-exit li{font-weight:600}.goal-exit [data-goal-exercise]{margin:6px 0 0;font-weight:400}.goal-exit [data-goal-exercise] h2{font-size:1em;margin:0 0 .25em}.goal-exit [data-goal-exercise] p{margin:0}.classroom .goal-exit [data-goal-exercise]{padding:10px 14px}.slide>[data-start-question]{margin-bottom:12px}</style></head>
 <body>
 <header class="lesson-header">
   <div class="wrap">
@@ -43,7 +43,7 @@
   </svg>
 </figure>
 <div class="work">
-<p>Sinus är höjden och cosinus är den vågräta koordinaten på enhetscirkeln. Båda ligger mellan −1 och 1.</p><p class="task">Vilken ekvation saknar lösning? Använd enhetscirkeln och motivera med en koordinat eller kvot.</p><form class="practice" novalidate><div class="practice-fields"><label>Ekvation<select data-answer="1" data-hint="Jämför sinusens höjd med den högsta punkten på cirkeln."><option value="">Välj</option><option value="1">sin x = 1,2</option><option value="2">cos x = −0,4</option><option value="3">tan x = 2</option></select></label></div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer"><summary>Visa varför</summary><div class="answer-body"><p>Sinus är y-koordinaten och ligger mellan −1 och 1. Linjen y = 1,2 går ovanför cirkeln. Samma gränser gäller för cosinus på x-axeln.</p></div></details><h2>Efter lektionen ska du kunna</h2><ol><li>Lösa grundekvationer med arcus och enhetscirkeln.</li><li>Få med alla lösningar genom att välja rätt period.</li><li>Frilägga den okända vinkeln och välja lösningar i ett intervall.</li></ol>
+<p>Sinus är höjden och cosinus är den vågräta koordinaten på enhetscirkeln. Båda ligger mellan −1 och 1.</p><div data-start-question><p class="task">Tänk tillbaka på enhetscirkelns koordinater. Vilken ekvation saknar lösning? Använd enhetscirkeln och motivera med en koordinat eller kvot.</p><form class="practice" novalidate><div class="practice-fields"><label>Ekvation<select data-answer="1" data-hint="Jämför sinusens höjd med den högsta punkten på cirkeln."><option value="">Välj</option><option value="1">sin x = 1,2</option><option value="2">cos x = −0,4</option><option value="3">tan x = 2</option></select></label></div><button type="submit">Kontrollera</button><p class="practice-status" role="status"></p></form><details class="answer" data-start-recall><summary>Visa varför</summary><div class="answer-body"><p>Sinus är y-koordinaten och ligger mellan −1 och 1. Linjen y = 1,2 går ovanför cirkeln. Samma gränser gäller för cosinus på x-axeln.</p></div></details></div><h2>Efter lektionen ska du kunna</h2><ol data-lesson-goals><li>Lösa grundekvationer med arcus och enhetscirkeln.</li><li>Få med alla lösningar genom att välja rätt period.</li><li>Frilägga den okända vinkeln och välja lösningar i ett intervall.</li></ol>
 </div>
 </div>
 </section>
@@ -71,7 +71,7 @@
 </div><p><i>n</i> är ett heltal. När k = 1 eller k = −1 möts de två fallen i samma lösningsfamilj.</p></div></details>
 </div>
 </div>
-</section>
+<details class="answer" data-spring-added id="motivering-sinus" data-reasoning="motivation"><summary>Visa motiveringen – alla lösningar</summary><div class="answer-body"><p>En vågrät linje på höjden k skär enhetscirkeln i två speglade punkter när −1 &lt; k &lt; 1. De har samma sinusvärde. Första vinkeln är v₁, den andra är 180° − v₁. Alla övriga lösningar fås genom hela varv.</p><math display="block"><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math><math display="block"><mrow><mi>x</mi><mo>=</mo><mn>180°</mn><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math><p>n är ett heltal. Vid k = ±1 sammanfaller familjerna; utanför intervallet finns inga reella lösningar.</p></div></details></section>
 <section class="slide" id="cosinus" aria-labelledby="cosinus-title" data-menu-title="Cosinus och spegling">
   <h1 id="cosinus-title" tabindex="-1">Cosinus · två punkter på samma lodräta linje</h1>
 <div class="split">
@@ -96,7 +96,7 @@
 </div><p><i>n</i> är ett heltal. Vid k = 1 eller k = −1 sammanfaller fallen.</p></div></details>
 </div>
 </div>
-</section>
+<details class="answer" data-spring-added id="motivering-cosinus" data-reasoning="motivation"><summary>Visa motiveringen – alla lösningar</summary><div class="answer-body"><p>En lodrät linje vid x-koordinaten k skär cirkeln i punkter som speglas i x-axeln. Om första vinkeln är v₁ får den andra vinkeln motsatt tecken. Samma punkter återkommer efter hela varv.</p><math display="block"><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math><math display="block"><mrow><mi>x</mi><mo>=</mo><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><mn>360°</mn></mrow></math><p>n är ett heltal. Samma gränsvillkor för k som för sinus gäller.</p></div></details></section>
 <section class="slide" id="tangens" aria-labelledby="tangens-title" data-menu-title="Tangens och period">
   <h1 id="tangens-title" tabindex="-1">Tangens · hitta nästa lösning</h1>
 <div class="split">
@@ -118,7 +118,7 @@
 </div><p><i>n</i> är ett heltal. Motsatta punkter ger samma kvot eftersom båda koordinaterna byter tecken.</p></div></details>
 </div>
 </div>
-</section>
+<details class="answer" data-spring-added id="motivering-tangens" data-reasoning="motivation"><summary>Visa motiveringen – alla lösningar</summary><div class="answer-body"><p>En given tangenskvot bestämmer en linje genom origo. Vid den motsatta punkten byter båda koordinater tecken och kvoten är oförändrad.</p><math display="block"><mrow><mfrac><mrow><mo>−</mo><mi>y</mi></mrow><mrow><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><mn>180°</mn></mrow></math><p>n är ett heltal; kvoten kräver att nämnaren inte är noll.</p></div></details></section>
 <section class="slide" id="halva" aria-labelledby="halva-title">
   <h1 id="halva-title" tabindex="-1">Lös sinus när vinkeln är x/2</h1>
 <div class="split">
@@ -219,11 +219,7 @@
   <h1 id="mal-title" tabindex="-1">Stäm av målen med dina lösningar</h1>
 
   <p class="lead">Välj lösningar du redan har arbetat med. Visa och förklara dina mellanled.</p>
-  <div class="cards goals">
-    <article class="card"><h2>Grundekvationer</h2><p>Visa hur du fick fram första vinkeln i exempelvis 1129, 1139 eller 1145.</p></article>
-    <article class="card"><h2>Alla lösningar</h2><p>Förklara hur du fick med rätt vinkel eller vinklar under ett varv och valde period. Använd exempelvis 1131, 1140 eller 1144.</p></article>
-    <article class="card"><h2>Sammansatt vinkel</h2><p>Visa hur periodtermen följde med när du löste för den okända vinkeln i exempelvis 1135–1138 eller 1142. Motivera ditt val av heltal i en intervalluppgift.</p></article>
-  </div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Kontrollera arcussteget, cirkelns punkter, periodtermen och alla algebraiska led. Om ett intervall är givet, jämför även lösningarna närmast utanför gränserna.</p></div></details>
+  <div class="goal-exit" aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Dina tre mål och uppgifter</h2><ol><li>Lösa grundekvationer med arcus och enhetscirkeln.<div class="card" data-goal-exercise><h2>Grundekvationer</h2><p>Visa hur du fick fram första vinkeln i exempelvis 1129, 1139 eller 1145.</p></div></li><li>Få med alla lösningar genom att välja rätt period.<div class="card" data-goal-exercise><h2>Alla lösningar</h2><p>Förklara hur du fick med rätt vinkel eller vinklar under ett varv och valde period. Använd exempelvis 1131, 1140 eller 1144.</p></div></li><li>Frilägga den okända vinkeln och välja lösningar i ett intervall.<div class="card" data-goal-exercise><h2>Sammansatt vinkel</h2><p>Visa hur periodtermen följde med när du löste för den okända vinkeln i exempelvis 1135–1138 eller 1142. Motivera ditt val av heltal i en intervalluppgift.</p></div></li></ol></div><details class="answer"><summary>Visa vad du kan kontrollera</summary><div class="answer-body"><p>Kontrollera arcussteget, cirkelns punkter, periodtermen och alla algebraiska led. Om ett intervall är givet, jämför även lösningarna närmast utanför gränserna.</p></div></details>
 </section>
 </main>
 

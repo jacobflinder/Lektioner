@@ -136,18 +136,18 @@ async function main() {
         if (feedback[id]) {
           const test = feedback[id];
           assert.equal(await section.locator('.figure-reveal').isVisible(), false);
-          assert.equal(await section.locator('.answer-body').isVisible(), false);
+          assert.equal(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible(), false);
           await submit(section, id === 'intervall' ? ['90', '3'] : test.wrong, test.hint);
           await submit(section, test.right, /Det stämmer/);
           await save(`${id}-fore`);
-          await section.locator('summary').press('Enter');
+          await section.locator('details:not([data-spring-added]) > summary').press('Enter');
           assert.equal(await section.locator('.figure-reveal').isVisible(), true);
-          assert.equal(await section.locator('.answer-body').isVisible(), true);
+          assert.equal(await section.locator('details:not([data-spring-added]) > .answer-body').isVisible(), true);
           if (id === 'start') {
-            assert.match(await semanticText(section.locator('.answer-body')), /ovanför cirkeln/);
+            assert.match(await semanticText(section.locator('details:not([data-spring-added]) > .answer-body')), /ovanför cirkeln/);
           } else {
             await checkFigure(section, id);
-            const answer = o(await semanticText(section.locator('.answer-body')));
+            const answer = o(await semanticText(section.locator('details:not([data-spring-added]) > .answer-body')));
             for (const value of expected[id]) assert.ok(answer.includes(value), `${id}: saknar ${value}`);
           }
           await checkLayout(page, id, width, height, true);
@@ -157,9 +157,9 @@ async function main() {
       const bookSlide = page.locator('#bokarbete');
       const book = await bookSlide.textContent();
       await page.locator('#jump').selectOption('bokarbete');
-      assert.equal(await bookSlide.locator('.answer-body').isVisible(), false);
-      await bookSlide.locator('summary').press('Enter');
-      assert.match(await semanticText(bookSlide.locator('.answer-body')), /Sinus och cosinus har perioden 360°. Tangens har perioden 180°/);
+      assert.equal(await bookSlide.locator('details:not([data-spring-added]) > .answer-body').isVisible(), false);
+      await bookSlide.locator('details:not([data-spring-added]) > summary').press('Enter');
+      assert.match(await semanticText(bookSlide.locator('details:not([data-spring-added]) > .answer-body')), /Sinus och cosinus har perioden 360°. Tangens har perioden 180°/);
       await checkLayout(page, 'bokarbete', width, height, true);
       await page.locator('#jump').selectOption('mal');
       for (const value of ['1125–1128', '1129–1138', '1139–1142', '1143–1145']) assert.ok(book.includes(value));

@@ -91,7 +91,7 @@ async function testModels(page,slug){
     await topics.nth(i).locator('summary').click();
     assert(await links.nth(i).isVisible());
     assert.equal(await topics.locator('a:visible').count(),1);
-    const inlineMath=await topics.nth(i).locator('.assessment-explanation math:visible').evaluateAll(ms=>ms.map(m=>m.textContent));
+    const inlineMath=await topics.nth(i).locator('.assessment-explanation .seq-math math[display="block"]:visible').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.equal(inlineMath.length,[1,4,1,5][i]);
     assert.equal(await topics.locator('.assessment-explanation:visible').count(),1);
     assert(await topics.nth(i).locator('.assessment-explanation p').first().isVisible());
@@ -103,9 +103,9 @@ async function testModels(page,slug){
     const proof=link.includes('motivering-summa');
     assert.equal(await page.locator('.slide:visible').getAttribute('id'),proof?'summa':'formel');
     if(proof)assert(await page.locator('#motivering-summa .answer-body').isVisible());
-    const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math':'#formel > .seq-math math').evaluateAll(ms=>ms.map(m=>m.textContent));
+    const lessonMath=await page.locator(proof?'#motivering-summa .seq-math math[display="block"]':'#formel > .seq-math math[display="block"]').evaluateAll(ms=>ms.map(m=>m.textContent));
     assert.deepEqual(inlineMath,proof?lessonMath:[lessonMath[1]]);
-    if(i===3)assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);
+    if(i===3){assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').count(),1);const plan=await browser.newPage({viewport:{width:w,height:h}});try{await plan.goto(planUrl+'#v2027-11');const condition=plan.locator('#pass-2027-11-4 .assessment-topic').nth(3).locator('math[aria-label="k ≠ 1"]');assert.equal(await condition.count(),1);assert.equal(await condition.textContent(),'k≠1');assert.equal(await page.locator('#motivering-summa math[data-del20-notation][aria-label="k ≠ 1"]').textContent(),await condition.textContent());}finally{await plan.close()}}
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false);
    }
    assert.deepEqual(errors,[]);await page.close();
@@ -128,7 +128,7 @@ async function testModels(page,slug){
     const proof=await choose(page,'summa');const rationale=proof.locator('#motivering-summa');assert.equal(await rationale.count(),1);
     assert.equal(await rationale.locator('.answer-body').isVisible(),false);
     await rationale.locator('summary').click();assert(await rationale.locator('.answer-body').isVisible());
-    assert.equal(await rationale.locator('.seq-math math').count(),slug==='aritmetiska'?4:5);
+    assert.equal(await rationale.locator('.seq-math math[display="block"]').count(),slug==='aritmetiska'?4:5);
     const review=await choose(page,'eget-arbete');await review.locator('summary').click();
     await review.locator('a[href="#motivering-summa"]').click();
     assert.equal(await page.locator('#jump').inputValue(),'summa');

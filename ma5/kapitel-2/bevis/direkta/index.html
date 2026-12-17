@@ -24,12 +24,12 @@
     </nav>
 <section class="slide" id="start" aria-labelledby="start-title">
 <h1 id="start-title" tabindex="-1">Direkta bevis</h1>
-<p class="task">Är summan av ett udda och ett jämnt heltal alltid udda? Testa ett exempel med ett negativt tal. Vad visar ditt exempel?</p>
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<div data-start-question><p class="task">Är summan av ett udda och ett jämnt heltal alltid udda? Testa ett exempel med ett negativt tal. Vad visar ditt exempel?</p>
+<details class="answer" data-start-recall><summary>Visa lösningen</summary><div class="answer-body">
 <p>Till exempel är <math><mrow><mo>−</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>5</mn></mrow></math>. Det visar att påståendet stämmer för det valda talparet. För att visa att det alltid gäller behövs ett resonemang för godtyckliga heltal.</p>
-</div></details>
+</div></details></div>
 <h2>Mål</h2>
-<ol>
+<ol data-lesson-goals>
 <li>Dela upp ett påstående i förutsättning och slutsats.</li>
 <li>Skriv godtyckliga jämna och udda heltal med heltalsparametrar.</li>
 <li>Genomför och avsluta ett direkt bevis.</li>
@@ -70,7 +70,7 @@
 <h1 id="summan-title" tabindex="-1">Exempel 1 – summan av ett jämnt och ett udda tal</h1>
 <p class="task">Visa att summan av ett jämnt och ett udda heltal är udda. Skriv båda talen i allmän form och förenkla summan.</p>
 
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-summan" data-reasoning="proof"><summary>Visa det direkta beviset</summary><div class="answer-body">
 <p>Låt <math><mrow><mn>2</mn><mi>k</mi></mrow></math> vara jämnt och <math><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> vara udda, där <math><mrow><mi>k</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
 <math display="block"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>
 <math display="block"><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo>(</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo>)</mo><mo>+</mo><mn>1</mn></mrow></math>
@@ -83,7 +83,7 @@
 <h1 id="produkten-title" tabindex="-1">Exempel 2 – produkten av två udda heltal</h1>
 <p class="task">Visa att produkten av två udda heltal är udda. Skriv talen med två olika heltalsparametrar.</p>
 
-<details class="answer"><summary>Visa lösningen</summary><div class="answer-body">
+<details class="answer" id="motivering-produkten" data-reasoning="proof"><summary>Visa det direkta beviset</summary><div class="answer-body">
 <p>Låt <math><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> och <math><mrow><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>, där <math><mrow><mi>k</mi><mo>,</mo><mi>m</mi><mo>∈</mo><mi>ℤ</mi></mrow></math>.</p><div class="proof-math">
 <math display="block"><mrow><msub><mi>u</mi><mrow><mn>1</mn></mrow></msub><msub><mi>u</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mo>(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math>
 <math display="block"><mrow><mo>=</mo><mn>4</mn><mi>k</mi><mi>m</mi><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></math>
@@ -119,11 +119,7 @@
 <section class="slide" id="avslutning" aria-labelledby="avslutning-title">
 <h1 id="avslutning-title" tabindex="-1">Avslutning</h1>
 <p>Svara enskilt på papper och jämför sedan med återkopplingen.</p>
-<ol>
-<li>Vad är förutsättningen och slutsatsen i ”om två heltal är jämna, så är summan jämn”?</li>
-<li>Hur skriver du två godtyckliga jämna heltal?</li>
-<li>Avsluta beviset genom att faktorisera summan och motivera slutsatsen.</li>
-</ol>
+<div aria-labelledby="goals-and-exercises"><h2 id="goals-and-exercises">Stäm av målen</h2><ol><li>Dela upp ett påstående i förutsättning och slutsats.<div data-goal-exercise><p>Vad är förutsättningen och slutsatsen i ”om två heltal är jämna, så är summan jämn”?</p><p><a href="#metod">Vad gör ett bevis direkt?</a></p></div></li><li>Skriv godtyckliga jämna och udda heltal med heltalsparametrar.<div data-goal-exercise><p>Hur skriver du två godtyckliga jämna heltal?</p><p><a href="#heltal">Jämna och udda heltal.</a></p></div></li><li>Genomför och avsluta ett direkt bevis.<div data-goal-exercise><p>Avsluta beviset genom att faktorisera summan och motivera slutsatsen.</p><p><a href="#summan">Exempel 1 och 2: direkta bevis.</a></p></div></li></ol><p>Arbeta med samtliga uppgifter 2301–2311 på minst tre av fem nivåer.</p></div>
 <details class="answer"><summary>Visa återkoppling</summary><div class="answer-body">
 <ol>
 <li>Förutsättningen är att båda heltalen är jämna. Slutsatsen är att summan är jämn.</li>

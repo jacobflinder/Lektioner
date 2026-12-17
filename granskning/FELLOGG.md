@@ -12,6 +12,26 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
+- Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
+
+- Komplettering i PR #536: energibalansbildens återkoppling preciseras, den sparade modellrättelsen får en exakt separat ändringsjournal, och historiska fokusregressioner återaktiveras före merge. Nya oberoende webbläsarprov för Wien, fotoeffekt och Compton. Omtest återstår.
+
+### MA4-001-201 – Additionsformler: instabil bevispanel och otydlig vinkelmotivering
+- Upptäckt 2026-12-17, bild 1 och bevisbild, PR #536, ursprunglig revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0. P2. Bred klassrumsvy ändrar synliga syskonpaneler; dynamiska testindex pekade fel. Stabil DOM-ordning ersätter dynamiskt synlighetsindex utan borttagna assertions. Ordet komplement till 360° i den nya bevisförklaringen ersätts med att cosinus är jämn och periodisk. Samma beviskedja. Status: Åtgärdad (ny webbläsar- och publiceringskontroll återstår).
+
+### MA4-001-202 – Trigonometriska ettan: äldre navigationstest besökte inte sista målbilden
+- Upptäckt 2026-12-17, målbild och bokarbete, PR #536, revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0. P2. Testet följer nu hela verkliga ordningen, verifierar sista Nästa-knappen, befintliga frivilliga stödvägar och direktlänk till mål. Elevkod bevarad. Status: Åtgärdad (ny körning och livekontroll återstår).
+
+### MA5-002-201 – Geometriska talföljder: för bred härledning i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 5, PR #536, revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0, körning 48998576894. P2. WebKit 390: högerkant 396,22 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
+### MA5-002-202 – Talföljdstillämpningar: för bred matematik i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 3, samma PR, revision och körning som MA5-002-201. P2. WebKit 390: högerkant 430,19 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
+### MA5-002-203 – Induktionsbevis: för bred matematik i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 5, samma PR, revision och körning som MA5-002-201. P2. WebKit 390: högerkant 392,20 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
 ### JAFLA15-BASE-002 – Ämnesnotation, enheter och explicita villkor i nya basövningar
 - Upptäckt vid genomläsning av de 201 nya uppgifternas frågor, facitalternativ och avslutande lösningsled. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
 - Ändrad revision cee30b93d2c0185944a993ca2b235ff6faf05bf2: 47 uppgifter fördelade på exakta värden (13), enhetscirkeln (5), halveringstid (7), induktion (22). Längdsvar har cm; cos/sin-jämförelsen besvarar både storlek och skillnad; tan 30° rationaliseras; tydligare algebra vid omvänd höjdberäkning. Logaritmlösningar har tidsenhet i insättningen, sönderfallsindex renderas som text. Kraftbalansen använder laddningsbelopp |q| också i MathML, stavens tre vinkelräta riktningar anges, riktad normal skiljs från enbart parallellitet; positiv omloppsriktning och modellvillkor för Lenz lag anges. Oberoende beräkning av nya medelspänningsuppgifter (inte bara kontroll mot eget facit). Tidigare fasta exempel och 1.5-motor oförändrade. Ämnesgranskning av samtliga mellanled och faktiska figurer kvarstår.
@@ -269,3 +289,21 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 ### JAF-AILABB-010 – För lång väntan och avhuggen slutmening
 - 2026-12-17, Pilot 10, Induktion bild 7: snabbtest 34,95 s, 112 tokens, relevant dynamoexempel men missvisande formulering och avhuggen slutmening. Jämförelseläget 110,22 s, 138 tokens, tre inferenser och felaktig facitspärr. Modellnamn saknas; ej kontrollerad jämförelse. Status åtgärdsförsök i lärarpilot, ej verifierad fysisk GPU.
 - Rättelse: kort naturlig snabbprompt, mindre historik, meningsvis strömning med TextStreamer, avhuggen slutmening tas bort när taket nås, mätning av första token och första läsbara mening, mallsond för thinking=false. Direkta facitkrav och skyddade bilder kvar; ingen separat AI-granskning i snabbtest. Test med mockad strömning och bildbyte; verklig prestanda och ämnesriktighet återstår. Ingen elevpublicering.
+
+### FY2-004-202 – Ljusbanan vid solen saknar rätt anslutning och fyllning
+- Upptäckt 2026-12-17 i faktiska Chromium 1920- och WebKit 390-skärmbilder, körning 48998576606, artefakt 16627721744, Compton/parbildning/annihilation bild 9. Källrevision c95848e1dc900178d30523fad8f02aa46b4bf385. Prioritet P2. Status: Åtgärdad (kontroll återstår). Tidigare kurva börjar ovanför stjärnan och har oavsiktlig svart fyllning; jordetiketten överlappar jorden. Ny schematisk bana ansluter stjärna och jord, böjs mot solen, har ingen fyllning och separerade etiketter. Exakt journal och särskilt geometriprov. Lokal isolerad Chromium-kontroll, full lektionsrendering återstår.
+
+### FY2-004-203 – Små figuretiketter i mobilens reglagefigurer
+- Upptäckt 2026-12-17 i WebKit 390-skärmbilder från körning 48998576606, temperaturstrålning bild 8, fotoeffekt bild 7 och Compton bild 6. Prioritet P2. Status: Åtgärdad (kontroll återstår). SVG-text skalades ned till ungefär 7 CSS-px. Lokala mediaregler ökar texten och justerar placeringen så att den inte klipps eller ligger ovanpå närliggande etiketter. Ingen ändring av modellmatematik. Ny QA för mobil etikettstorlek och gränser vid representativa värden. Lokal isolerad Chromium-kontroll; full WebKit/Chromium-kontroll återstår.
+
+### FY2-004-204 – Öppnad härledning tränger undan huvudbilden i projektorvy
+- Upptäckt 2026-12-17 i äldre Chromium 1920-artefakt 16627925723, körning 48998576606. Berör tio motiverings-/härledningspaneler i temperaturstrålning, fotoeffekt och Compton. Prioritet P2. Status: Åtgärdad (kontroll återstår). Parbildning bild 7: fullsidesskärmbild 1542 px hög på 1080 px projektor. Lokal tvåspaltsvy när panel är öppen på bred skärm; samma huvudbild, samma samtliga led, stängd vy och mobilens ordning oförändrade. Lokalt isolerat Chromium-prov med faktisk parbildningsmarkup ryms i 1080 px respektive 800 px. Full kursmatris återstår.
+
+### MA5-002-204 – Äldre talföljdstest blandar förklarande inline-matematik med ekvationsled
+- 2026-12-17, körning 50153308327, revision 599c013c, rad 95 i ma5/kapitel-2/talfoljder/qa/browser.cjs. Förväntat 1, faktiskt 7 (en blockformel och sex inline-MathML i förklaringen). Prioritet P2. Status Åtgärdad (omtest återstår). Avgränsa ekvationsjämförelsen till blockformler; tidigare antal och exakta matematikinnehåll bevaras, separat verifiering av k≠1 i planering och lektion. Även summaformlernas gamla räkning av alla math i seq-math avgränsas till ekvationsled. Ingen ändring av elevkod eller kunskapskrav.
+
+### MA5-002-205 – Hanoi-figuren under synlig klassrumsyta
+- 2026-12-17, 50161310692, 8d26c75d, inledning 1280×800 klassrum, startbild. Prioritet P2. Status Åtgärdad (omtest återstår). Tvåspaltslayout med befintligt innehåll och spel bevarat. Exakt journal. Äldre fullständiga assertioner kvar.
+
+### MA4-004-201 – Två polära uttryck för breda på mobil
+- 2026-12-17, 50161311012, 8d26c75d, deep-review-ma4-07.cjs, självständigt arbete i polär multiplikation/division, 390 px. Prioritet P2. Status Åtgärdad (omtest återstår). w₁-rad 320/295 px och u₁-rad 312/298 px. Lokal mobilanpassning av just bildens marginaler och ekvationsblock, 16 px matematik. Inga uttryck, beräkningar eller interaktioner ändrade. Samma fullMath-krav och tidigare regressionskontroller kvar. Separat från påsklektionernas ämnesändringar.
