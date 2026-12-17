@@ -15,3 +15,8 @@
 ### JAF-V4-004 – Symboldefinitioner och funktionsnotation i Ma5-stödet
 - Upptäckt 2026-12-17. Prioritet P2. Källa: nya vecka 4-modeller för permutation, kombination och repetition utan ordning. De generella formelpanelerna behövde uttryckliga n/k-definitioner och heltalsvillkor. Permutationsfunktionen använde dessutom semikolon där lektionskällan skriver komma.
 - Rättelse: definiera antal tillgängliga/typer och antal val/roller före formeln, skilj repetitionens domän från urval utan återläggning och använd lektionskällans P(n,k). Tvåvinkelsvar behåller semikolon som svarsskiljare. Status: Åtgärdad lokalt; publicerad kontroll återstår.
+
+### JAF-V4-005 – Ny knapp påverkar projektorhöjd och historiska källtester
+- Upptäckt 2026-12-18 i PR #586, GitHub-körning 50181554414: avslutningsbilden för elektromagnetiska vågor överskred projektorhöjden. Före/efter på Mac visade också att tilläggets knapp höjde huvudet. Äldre exakta källtester kände inte igen den nya laddningstaggen. Prioritet P2.
+- Rättelse: 44 px pekyta med mindre avatar och marginal inom befintligt huvud; laddningsstatus tar ingen layouthöjd. `check-projector.mjs` jämför verklig kod med samma bevarade lektion utan hjälpen. En strikt, sökvägsbunden kontroll accepterar exakt en V4-tagg, men fångar fortsatt ändrad undervisning, dubbletter och andra skript. De historiska fokusjämförelserna körs utan hjälpens nya huvudkontroll; full integration granskas separat av V4-proven. Ingen ursprunglig undervisning ändras.
+- På Mac noterades dessutom 1082 px för intensitetsbilden även utan Jafla vid 1920×1080; detta är en befintlig plattformsskillnad, ingen ny fullständig projektorattest av originallektionen. Status: lokal rättelse verifieras; GitHub- och publicerad kontroll återstår.

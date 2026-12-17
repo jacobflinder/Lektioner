@@ -1,4 +1,5 @@
 'use strict';
+const {teachingHTML,focusOnly}=require('./jafla-v4-compat.cjs');
 const fs=require('node:fs/promises'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{chromium,webkit}=require('playwright');
 const ledger=require('../../granskning/mathml-del-22g7-ledger.json');
 const baseline='fcfe41f890edf19ec885e8bd851a97c34bfd03f3';
@@ -14,7 +15,7 @@ async function exactSource(){for(const f of ledger){
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
  const approvedHTML=f.approvedSources?.[f.path];
  if(approvedHTML){originalHTML=git('show',approvedHTML+':'+f.path).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');}
- let actual=(await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');
+ let actual=teachingHTML(await fs.readFile(f.path,'utf8'),f.path).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');
  // The helper is an additive sibling after navigation; assert exactly the two documented integration tags, then verify every byte of the original lesson.
  for(const addition of f.jaflaAdditions||[]){assert.equal(actual.split(addition).length,2,f.path+' exact Jafla addition');actual=actual.replace(addition,'');}
  // The 2026-12-15 additive visualisation is verified separately against the
@@ -61,7 +62,7 @@ async function level(p,v){if(await p.locator('#pf-panel').isHidden())await p.loc
 
 
 
-(async()=>{await exactSource();await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),old=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const results=[];
+(async()=>{await exactSource();await fs.mkdir(out,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'}),old=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const results=[];await focusOnly(ctx);await focusOnly(old);
 for(const c of [ctx,old])await c.addInitScript(()=>{let seed=123456789;Math.random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}});
 try{for(const f of ledger){const slug=f.model,url=f.path.replace(/index.html$/,''),p=await ctx.newPage(),a=await old.newPage(),errors=[];p.setDefaultTimeout(12000);a.setDefaultTimeout(12000);for(const q of [p,a]){await q.route('https://www.youtube-nocookie.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Media fixture</title>'}));q.on('pageerror',e=>errors.push(e.message));q.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});}const s=p.locator('.slide.active'),os=a.locator('.slide.active');let visits=0,steps=0,raw=[];
 const both=async(sel)=>{await p.locator(sel).click();await a.locator(sel).click();await Promise.all([pause(p),pause(a)]);steps++};

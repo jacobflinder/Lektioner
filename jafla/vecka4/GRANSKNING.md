@@ -46,9 +46,11 @@ AI har öppnat och visuellt granskat verkliga skärmbilder: höjd och etiketter 
 | K12–K17; J15-16–18 | Käll-SVG, egna geometrier, faktiska skärmbilder och mätningar. Källdemons ordinarie interaktion bevaras. Canvas/externa demos och alla animationsögonblick är inte nygranskade av kopieringsfunktionen. |
 | K18–K21; J15-09–12, 19–20, 23 | Fyra bredder/två motorer, relevant feldiagnos, mellanled och fokusåtergång. Täcker kända uppgiftstyper; inte alla tänkbara resonemangsfel eller lärandeeffekt. |
 | K22; J15-21–22 | Fryst befintlig grundmotor, separat bounded-parser, endast lokal kod, inga elevsvar lagras/skickas till tjänst. Källkontroll gör lokala GET-anrop utan elevsvar. Fokusinställningar är visningspreferenser. |
-| K23–K24; J15-24 | Versionssynk och [V4-fellogg JAF-V4-001–004](FELLOGG.md). Ingen förnyad AI-attest. |
+| K23–K24; J15-24 | Versionssynk och [V4-fellogg JAF-V4-001–005](FELLOGG.md). Ingen förnyad AI-attest. |
 | K25–K26 | Lärarens publiceringsbeslut 2026-12-17. Reproducerbart CI-jobb finns; Actions, Pages och publicerad SHA kontrolleras i publiceringssteget före slutrapport. |
 
 Ma5-specifikationens 25 avsnitt tillämpas på tillägget genom källkarta, metodbevaring, egna tydligt avgränsade uppgifter, n/k-villkor, fullständiga MathML-led, tänketid och granskade vyer. Denna tekniska utvidgning ersätter inte den separata original-/bok-/klassrumsgranskning som krävs för en ny fullständig kursattest.
 
 Läraren beställde publicering 2026-12-17 efter den lokala leveransen. Actions och samma revision på Pages ska verifieras före slutrapport. Lärar-/klassrumsprövning är ännu inte genomförd. Ingen ändring av Jafla 2.0-servern eller den lokala vecka 3-jämförelsen.
+
+Publiceringsgranskning 2026-12-18: historiska fokus-/källtester har en uttrycklig kompatibilitetskontroll för exakt V4-tagg. Mutationsprov verifierar att undervisningsändringar och främmande skript fortfarande upptäcks. `check-projector.mjs` mäter tilläggets verkliga höjdpåverkan; Jafla får inte öka sidans eller lektionsinnehållets höjd. Den separata fullständiga Jafla-integrationen behåller alla tester. Se V4-fellogg 005 för befintlig Mac-avvikelse på 2 px i originalet.

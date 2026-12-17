@@ -16,11 +16,12 @@ function jaflaSourceHash(text){
 
 const base=new URL('../../../jafla/vecka4/',location.href);
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../vecka3/launcher.css',base);document.head.append(css);
+const localCSS=document.createElement('link');localCSS.rel='stylesheet';localCSS.href=new URL('launcher.css',base);document.head.append(localCSS);
 const button=document.createElement('button');button.type='button';button.id='j15-open';button.setAttribute('data-focus-exclude','');button.setAttribute('aria-controls','j15-dialog');button.setAttribute('aria-expanded','false');
 const image=document.createElement('img');image.src=new URL('../vecka3/jafla.jpg',base);image.alt='';image.width=image.height=42;button.append(image,document.createTextNode('Jafla'));
 (document.querySelector('header')||document.body).append(button);
 button.disabled=true;
-const status=document.createElement('p');status.id='j15-source-status';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';button.insertAdjacentElement('afterend',status);
+const status=document.createElement('p');status.id='j15-source-status';status.className='j15-checking';status.setAttribute('role','status');status.textContent='Kontrollerar kopplingen till lektionen…';button.insertAdjacentElement('afterend',status);
 const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id='j15-dialog';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
 const frame=document.createElement('iframe');frame.title='Jafla – förklaring och övningar till aktuell bild';frame.referrerPolicy='no-referrer';
 const url=new URL('panel.html',base);url.searchParams.set('lesson',id);frame.src=url;dialog.append(frame);const lessonRoot=document.querySelector('main');if(lessonRoot)lessonRoot.insertAdjacentElement('afterend',dialog);else document.body.append(dialog);
@@ -61,5 +62,5 @@ for(const event of ['input','change','click'])document.addEventListener(event,()
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
 document.addEventListener('lesson:reset',e=>{if(e.target===current())send(true)},true);sync();
 const tag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-vecka4></script>';
-Promise.all(versions[id].map(async source=>{const response=await fetch(new URL('../../'+source.path,base),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('source');const actual=(await response.text()).replace(tag,'');if(jaflaSourceHash(actual)!==source.sha256)throw Error('changed')})).then(()=>{verified=true;status.remove();lastContextKey=null;sync();send()}).catch(()=>{button.disabled=true;status.textContent='Jafla behöver uppdateras till den här lektionsversionen. Du kan fortsätta använda lektionen.'});
+Promise.all(versions[id].map(async source=>{const response=await fetch(new URL('../../'+source.path,base),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('source');const actual=(await response.text()).replace(tag,'');if(jaflaSourceHash(actual)!==source.sha256)throw Error('changed')})).then(()=>{verified=true;status.remove();lastContextKey=null;sync();send()}).catch(()=>{button.disabled=true;status.className='';status.textContent='Jafla behöver uppdateras till den här lektionsversionen. Du kan fortsätta använda lektionen.'});
 })();

@@ -42,6 +42,7 @@ node jafla/vecka4/check-layout.mjs
 node jafla/vecka4/check-state.mjs
 node jafla/vecka4/check-geometry.mjs
 node jafla/vecka4/check-view-modes.mjs
+node jafla/vecka4/check-projector.mjs
 ```
 
 Webbläsarprov använder Playwright 1.56.1, Chromium som standard och `ENGINE=webkit` för WebKit. `.github/workflows/jafla-vecka4.yml` återskapar proven. Lokalt på Mac användes installerad Chrome och Playwrights WebKit. Se `GRANSKNING.md` för vad som faktiskt kontrollerats och kvarstår.

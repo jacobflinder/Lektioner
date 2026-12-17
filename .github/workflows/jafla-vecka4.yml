@@ -46,6 +46,7 @@ jobs:
       - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
       - name: Exact source preservation and independent mathematical checks
         run: |
+          node .github/qa/jafla-v4-compat.test.cjs
           node jafla/vecka4/check-source.cjs
           node jafla/vecka4/check.cjs
           node jafla/vecka3/check.cjs
@@ -64,6 +65,7 @@ jobs:
           node jafla/vecka4/check-state.mjs
           node jafla/vecka4/check-geometry.mjs
           node jafla/vecka4/check-view-modes.mjs
+          node jafla/vecka4/check-projector.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
