@@ -286,5 +286,13 @@
     "question": "Vad är huvudstaden i Frankrike?",
     "criteria": "Modellen måste pröva källkoppling; avstå när ingen verklig koppling hittas.",
     "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA13",
+    "question": "Om det är fyra öl och tre glas då?",
+    "criteria": "Observerat protokollfel i Qwen, pilot 4. Tolka analogin med föremål och lådor om varje öl fördelas som en hel enhet; inga egna beräkningar eller facit. Förklaringen ska kunna visas utan formatfel.",
+    "followup": false
   }
 ]
