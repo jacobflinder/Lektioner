@@ -8358,7 +8358,7 @@
         "stav"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
       "location": "Laddningsseparationen når jämvikt",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Stav, v och B parvis vinkelräta. Magnetkraft på elektron separerar laddningar tills elektrisk kraft balanserar. |q|vB=|q|U/L ⇒ vB=U/L ⇒ U=BLv (belopp). Stav åt höger och B inåt: övre änden positiv. Vänd v: polaritet vänds. Spänning kan finnas utan sluten krets.",
@@ -8377,7 +8377,7 @@
         "induktionslag"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
       "location": "Magnetiskt flöde genom en yta",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Φ=BA cos θ relativt vald normal. U_med=−NΔΦ/Δt, momentant u=−N dΦ/dt. Flödets ändringstakt avgör spänningen, inte dess storlek. Konstant flöde ger noll. Omvandla mWb till Wb. Tecken relativt vald positiv omloppsriktning.",
@@ -8396,7 +8396,7 @@
         "energiprincipen"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
       "location": "Lenz lag och energin",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Inducerad ströms magnetiska verkan motverkar förändringen i flöde, inte alltid själva fältet. När flödet inåt ökar ger strömmen fält utåt (moturs). I rörlig stav uppstår bromsande kraft; tillfört mekaniskt arbete blir elektrisk energi/värme.",
@@ -8416,7 +8416,7 @@
         "spänning"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
       "location": "På en böjd graf – tangenten",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Bestäm ΔΦ/Δt över rätlinjigt intervall, multiplicera med −N. För böjd graf använd tangentens lutning dΦ/dt. Positiv lutning ger negativ u med vald orientering. Flödesmaximum ger momentan nollspänning. Grafmodellen är inte uppmätt signal.",
@@ -8433,7 +8433,7 @@
         "induktion"
       ],
       "path": "fy2/kapitel-3/induktion/index.html",
-      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
       "location": "Visa vad du kan – nästa demo",
       "url": "fy2/kapitel-3/induktion/",
       "body": "Läs 171–182; uppgifter 358–366 under denna och nästa lektion. Förbered demo med fallande magnet genom spole. Inga exitfrågor eller facit.",
@@ -13651,7 +13651,7 @@
         "cosinusekvation"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
       "location": "Först en vinkel – sedan den andra",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "Sinus: arcsin ger första kandidat, spegla i y-axeln v₂=180°−v₁. Cosinus: arccos ger kandidat, spegla i x-axeln v₂=−v₁. Lägg till hela varv vid behov, kontrollera intervallet. Räkna i grader.",
@@ -13679,7 +13679,7 @@
         "kvadranter"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
       "location": "Alla fyra kvadranterna hör ihop",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "sin(180°−v)=sin v, sin(180°+v)=−sin v, sin(360°−v)=−sin v. cos(180°−v)=−cos v, cos(180°+v)=−cos v, cos(360°−v)=cos v. Tecknen följer enhetscirkelns koordinater.",
@@ -13706,7 +13706,7 @@
         "vinkelintervall"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
       "location": "Hitta alla vinklar i intervallet",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "sin v=0,5, 400°≤v≤900°. v₁=30°, v₂=150°. Lösningsserier 30°+360°n och 150°+360°n. n=1 ger 390° (uteslutet),510°; n=2 ger 750°,870°. n≤0 för lågt, n≥3 för högt. Svar 510°,750°,870°.",
@@ -13737,7 +13737,7 @@
         "ekvationer"
       ],
       "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
       "location": "Bokuppgifter och mål",
       "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
       "body": "S.230. Nivå 1 4218–4223, nivå 2 4224–4227, nivå 3 4228. Alla uppgifter och deluppgifter på minst två hela nivåer.",
@@ -13754,7 +13754,7 @@
         "areasatsen"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
       "location": "Areasatsen",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "T=ch/2. h=b sin A=a sin B. Sätt in: T=cb sin A/2=ca sin B/2=ab sin C/2. Vinkeln ligger mellan sidorna. Vid trubbig A används supplementvinkeln: sin(180°−A)=sin A, samma höjd.",
@@ -13795,7 +13795,7 @@
         "vinkel"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
       "location": "Vi känner två sidor och vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "T=ab sin C/2. Likbent triangel med sidor 12 m och C=110°: T=12·12·sin 110°/2≈68 m². Gradläge, areaenhet.",
@@ -13820,7 +13820,7 @@
         "area"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
       "location": "Arean är känd – bestäm vinkeln",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "Areasatsen för de sidor b,c som möts vid A: T=bc sin A/2 ⇒ sin A=2T/(bc). Källans T=18 cm², sidor 6 och 10 cm ger sin A=0,6, A₁≈36,87°, A₂=180°−A₁≈143,13°. Båda ger samma area.",
@@ -13843,7 +13843,7 @@
         "areasatsen"
       ],
       "path": "mato1c/kapitel-4/areasatsen/index.html",
-      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
       "location": "Areasatsen – s. 233",
       "url": "mato1c/kapitel-4/areasatsen/",
       "body": "S.233. Nivå 1 4303–4307, nivå 2 4308–4311, nivå 3 4312–4313. Samtliga uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
@@ -19266,7 +19266,7 @@
       },
       {
         "path": "fy2/kapitel-3/induktion/index.html",
-        "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+        "blob": "14b549b603843b2ae1d6d93000f701c7974d9191",
         "locations": [
           {
             "title": "Laddningsseparationen når jämvikt",
@@ -21346,7 +21346,7 @@
       },
       {
         "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
-        "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+        "blob": "2876e4db62af110b440860dc629a5d0489042d3d",
         "locations": [
           {
             "title": "Först en vinkel – sedan den andra",
@@ -21383,7 +21383,7 @@
       },
       {
         "path": "mato1c/kapitel-4/areasatsen/index.html",
-        "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+        "blob": "6afda66f9d3bd022c1ab3b24c3ddefb08f3cf08a",
         "locations": [
           {
             "title": "Areasatsen",

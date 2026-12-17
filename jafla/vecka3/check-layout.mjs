@@ -1,0 +1,30 @@
+const origin=process.env.JAFLA_V3_ORIGIN||'http://127.0.0.1:8790';
+import {chromium,webkit} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';
+const b=await (process.env.ENGINE==='webkit'?webkit:chromium).launch();const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));const cases={materia:7,dos:4,trig:3,area:3,induktion:22,intro:2,lada:2,val:2};
+try{let count=0;for(const width of [390,768,1280,1920]){
+ await p.setViewportSize({width,height:900});
+ for(const l of Object.entries(JSON.parse(fs.readFileSync(new URL('./support-map.json',import.meta.url)))).map(([id,slides])=>({id,path:slides[0].sourcePath,slides}))){
+  await p.goto(origin+'/'+l.path);await p.locator('#jump').selectOption({index:cases[l.id]});await p.locator('#j15-open').click();
+  const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild '+(cases[l.id]+1)+' ·'}).waitFor();
+  for(const mode of ['difficult','summary','prior','explain','example','practice','test','challenge']){
+   await panel.locator('[data-mode='+mode+']').click();
+   if(['example','practice','test'].includes(mode)){
+    const child=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');
+    if(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count()){
+     await child.locator('#prompt').waitFor();assert.ok(await child.locator('#prompt').textContent());
+     assert.equal(await child.locator('#steps section').count(),0);
+     if(mode==='test')assert.ok(!await child.locator('#hint').isVisible());
+     const src=await panel.locator('#practice-host .practice-view:not([hidden]) iframe').getAttribute('src');assert.ok(new URL(src).searchParams.has('topic'));
+     assert.ok(await child.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'practice width '+l.id+width);
+    }else assert.ok(await panel.locator('#practice-host .practice-view:not([hidden]) textarea').count());
+   }
+  }
+  await panel.locator('[data-mode=explain]').click();await p.waitForTimeout(100);
+  assert.ok(await panel.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'help width '+l.id+width);
+  const dialog=await p.locator('#j15-dialog').boundingBox();assert.ok(dialog.x>=0&&dialog.x+dialog.width<=width+1);
+  if(width===390||width===1280)await p.screenshot({path:'/tmp/jafla-v3-whole-'+l.id+'-'+width+'.png'});
+  if(l.id==='area'&&width===1280){await panel.locator('[data-mode=practice]').click();const child=panel.frameLocator('#practice-host .practice-view:not([hidden]) iframe');await child.locator('#prompt').waitFor();await child.locator('#answer').fill('12');await p.locator('#jump').selectOption({index:4});await panel.locator('#context').filter({hasText:'Bild 5 ·'}).waitFor();assert.equal(await panel.locator('#practice-host .practice-view:not([hidden]) iframe').count(),0)}
+  count++;
+ }
+}assert.deepEqual(errors,[]);console.log('PASS',count,'lesson/viewports, all eight modes, practice sizing, source figures and no stale exercises');
+}finally{await b.close()}

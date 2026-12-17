@@ -1,0 +1,5 @@
+const origin=process.env.JAFLA_V3_ORIGIN||'http://127.0.0.1:8790';
+import {chromium,webkit} from 'playwright';import assert from 'node:assert/strict';
+const b=await (process.env.ENGINE==='webkit'?webkit:chromium).launch();const p=await b.newPage();
+try{await p.goto(origin+'/mato1c/kapitel-4/areasatsen/');await p.locator('#j15-open').click();const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('[data-mode=explain]').click();const title=await p.locator('.slide.active h1').textContent();await p.locator('.slide.active h1').evaluate(el=>el.textContent='En ny och annan lektionsbild');await panel.locator('#context').filter({hasText:'behöver uppdateras'}).waitFor();assert.ok(await panel.locator('[data-mode=explain]').isDisabled());assert.equal(await panel.locator('#practice-host iframe').count(),0);await p.locator('.slide.active h1').evaluate((el,title)=>el.textContent=title,title);await panel.locator('#context').filter({hasText:'Bild 1 ·'}).waitFor();assert.ok(await panel.locator('[data-mode=explain]').isEnabled());console.log('PASS changed source heading disables stale help and restoration rebinds the correct slide')}
+finally{await b.close()}
