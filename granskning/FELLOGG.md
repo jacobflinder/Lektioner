@@ -182,3 +182,8 @@ Inga av ovanstående fynd är stängda.
 - Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.
 
 - Fortsatt kontroll på c84e43e6. Linux/WebKit rapporterar dokumentbredd 431 px vid 390 px, medan samtliga elementrektanglar håller sig inom vyn. Felbild 17101268697 visar en tom sidmarginal och en redan avkortad native-select med den längsta lektionsrubriken. Flexkrympning ensam räckte inte. Väljarens etikett begränsar nu anonym horisontell överlöpning med overflow-x clip; ingen matematikkontainer klipps. Fokusramen flyttas in i själva väljaren så att tangentbordsfokus förblir synligt. Ny Linux-kontroll krävs.
+
+
+### JAF-V3-002 – Äldre regressionsregister saknade godkänd Jafla-integration
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, CI-omkontroll återstår. På 67d3cebb passerar Jaflas båda webbläsarmotorer och 13 av 15 arbetsflöden. Fy2 browser-smoke avvisar de två nya lokala resursfilerna; Fy1 del22g7 hittar den avsiktligt tillagda laddningstaggen i stråldoser och strålning möter materia.
+- Rättelse Fy2 kontrollerar exakt två specifika Jafla-resurser och avvisar övriga. Fy1:s redan befintliga jaflaAdditions-fält anger de två exakta förekomsterna. Källjämförelsens bytekrav, ämneskontroller och browserkontroller behålls. Ingen elevkod ändras i rättelsen.
