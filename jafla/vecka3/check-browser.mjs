@@ -24,7 +24,9 @@ try{
     while(!await page.locator('#step').isDisabled())await page.locator('#step').click();
     assert.ok(await page.locator('#steps section').count()>0);
     if(data.checkpoint){await page.locator('#diagnose').click();await page.locator('#cp-answer').fill(data.checkpoint.expected);await page.locator('#cp-form button').click();assert.match(await page.locator('#cp-feedback').textContent(),/Rätt/);await page.locator('#cp-back').click();assert.equal(await page.locator('#answer').inputValue(),data.expected)}
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no page overflow '+id+topic+' '+width);checks++;
+    const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>({tag:e.tagName,id:e.id,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,100)}))}));
+    if(overflow.scroll>overflow.width)await page.screenshot({path:'/tmp/jafla-v3-overflow-'+id+'-'+topic+'-'+width+'.png',fullPage:true});
+    assert.ok(overflow.scroll<=overflow.width,'no page overflow '+id+topic+' '+width+' '+JSON.stringify(overflow));checks++;
    }
    await page.locator('#transfer').click();assert.ok(!await page.locator('#hint').isVisible());assert.equal(await page.locator('#answer').inputValue(),'');
    if(width===390){await page.locator('#topic').selectOption('0');await page.screenshot({path:'/tmp/jafla-v3-'+id+'.png',fullPage:true})}

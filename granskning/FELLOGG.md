@@ -174,3 +174,9 @@ Inga av ovanstående fynd är stängda.
 - Första rendering i Chromium/WebKit visade etikettkollisioner för friktion och komposanter. Dessa har korrigerats genom flyttning av etiketter och separat vinkellinje vid liten vinkel. Ny faktisk rendering krävs före stängning.
 - Andra rendering visade rättade friktionsetiketter och komposanter. Vinkelvärdet tonades dock ned i fokusläge och små vinklar behövde friare etikettplacering. Korrigerat med fokusundantag för reglagevärdet, vinkelledare vid små vinklar och kompakt projektorlayout. Ny regression för vinkelvärdets faktiska färg/opacity.
 - Slutlig etikettflytt: rampens α ska inte ligga på komposanttriangelns hjälplinje. Vid små lutningar används separat ledare. Fokusvärdet verifierat synligt i föregående WebKit-körning; ny exakt revisionskontroll krävs.
+
+
+### JAF-V3-001 – WebKit, mobilbredd i övningsbanken
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, omkontroll återstår. Källa Jafla vecka 3 på 7e9a96cb, GitHub-jobb 154205065022.
+- Belägg WebKit/Linux gav horisontell överlöpning på multiplikationsprincipens första uppgift vid 390 px. Samma ordinarie prov passerade Chrome/Mac.
+- Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.

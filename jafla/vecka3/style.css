@@ -5,3 +5,7 @@
 #symbols button{flex:0 0 auto;min-width:44px}#symbols{gap:6px}
 
 html.embedded header,html.embedded footer,html.embedded main>nav,html.embedded #title{display:none}html.embedded main{padding:8px}html.embedded body{background:white}html.embedded main>details{display:none}
+
+/* Native selects must shrink inside a flex row in WebKit as well. */
+nav>label{flex:1 1 16rem;min-width:0;max-width:100%}nav select{width:100%;min-width:0}
+h1,h2,h3,p,button{overflow-wrap:break-word}
