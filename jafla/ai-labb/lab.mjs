@@ -1,12 +1,12 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-6';
-import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-6';
+import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-7';
+import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-7';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
 let worker=null,ready=false,busy=false,current=null,loadTime=0,last=null,request=0,sourceDocument=null,observer=null,scanTimer=null,pendingQuestion=null;
 const status=t=>$('status').textContent=t;
 for(const [id,l] of Object.entries(lessons))for(const [mid,m] of Object.entries(models)){const a=document.createElement('a');a.href='?lesson='+id+'&model='+mid;a.textContent=l.title+' – '+m.label;$('links').append(a)}
-if(!lesson||!model){status('Okänd testvariant. Välj en av de sex testvyerna.');throw Error('Okänd variant')}
+if(!lesson||!model){status('Okänd testvariant. Välj en av de nio testvyerna.');throw Error('Okänd variant')}
 $('variant').textContent=model.label+' · lärartest';$('lesson-title').textContent=lesson.title;
 function buttons(){const ok=Boolean(current?.allowed);$('load').disabled=!ok||ready||busy||!navigator.gpu;$('ask').disabled=!ok||busy||!navigator.gpu||!$('question').value.trim();$('question').disabled=!ok||busy;$('stop').disabled=!worker;document.querySelectorAll('[data-question]').forEach(x=>x.disabled=!ok||busy)}
 function clearEvidence(){$('connection').hidden=true;$('evidence').textContent=''}
@@ -52,7 +52,7 @@ $('stop').onclick=abort;
 function startModel(){
  refresh();if(!current?.allowed||!navigator.gpu||busy||ready)return;
  busy=true;buttons();const start=performance.now();
- try{worker=new Worker(new URL('worker.mjs?v=20261217-6',location.href),{type:'module'})}catch(e){modelError(e.message);return}
+ try{worker=new Worker(new URL('worker.mjs?v=20261217-7',location.href),{type:'module'})}catch(e){modelError(e.message);return}
  const activeWorker=worker;
  worker.onerror=e=>{if(worker!==activeWorker)return;modelError(e.message)};
  worker.onmessage=e=>{if(worker!==activeWorker)return;const d=e.data;

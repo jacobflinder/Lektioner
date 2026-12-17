@@ -6,7 +6,8 @@ export const lessons={
 };
 export const models={
  qwen:{label:'Qwen3.5 4B',id:'huggingworld/Qwen3.5-4B-ONNX',dtype:{embed_tokens:'q4',vision_encoder:'fp16',decoder_model_merged:'q4'},revision:'main'},
- gemma:{label:'Gemma 4 E4B',id:'onnx-community/gemma-4-E4B-it-ONNX',dtype:'q4f16',revision:'main'}
+ gemma:{label:'Gemma 4 E4B',id:'onnx-community/gemma-4-E4B-it-ONNX',dtype:'q4f16',revision:'main'},
+ qwen08:{label:'Qwen3.5 0.8B',id:'huggingworld/Qwen3.5-0.8B-ONNX',dtype:{embed_tokens:'q4',vision_encoder:'fp16',decoder_model_merged:'q4'},revision:'main'}
 };
 const norm=s=>String(s??'').replace(/\s+/g,' ').trim();
 const banned='script,style,template,noscript,iframe,object,form,input,textarea,select,button,.question,.task,.start-prompt,.practice,.practice-status,.practice-fields,.answer,.answer-body,.step,.solution,.feedback,.exercise,.eq-chain,[data-answer],[data-solution],[data-teacher-only],details,[aria-hidden="true"],[hidden],.kicker,.extra-label,.case-actions,.controls,.navigation,#box-model';

@@ -5,6 +5,10 @@ import {sourceBlocks,parseLinkDecision,parseConnection,candidateAnswer,parseVeri
 const origin=process.env.JAFLA_LAB_ORIGIN||'http://127.0.0.1:8795';
 const engine=process.env.ENGINE==='webkit'?webkit:chromium;
 let count=0;
+assert.equal(Object.keys(lessons).length,3);
+assert.equal(Object.keys(models).length,3);
+assert.equal(models.qwen08.id,'huggingworld/Qwen3.5-0.8B-ONNX');
+assert.deepEqual(models.qwen08.dtype,models.qwen.dtype);
 const source='Lådprincipen: Om n + 1 föremål placeras i n lådor måste minst en låda innehålla två eller fler föremål.';
 const blocks=sourceBlocks(source),formulas=[{text:'n + 1'}];
 assert.equal(blocks[0].id,'K1');
@@ -47,7 +51,7 @@ try{
    window.Worker=class{
     postMessage(d){
      const phase=d.type==='load'?'load':d.stage;
-     window.__workerCalls.push({phase,messages:d.messages||[],retry:d.retry||false});
+     window.__workerCalls.push({phase,messages:d.messages||[],retry:d.retry||false,model:d.model,dtype:d.dtype,revision:d.revision});
      const answer=phase==='link'?window.__mockLink:phase==='verify'?window.__mockVerify:(d.retry&&window.__retryExplain!==undefined?window.__retryExplain:window.__mockExplain);
      const deliver=()=>this.onmessage?.({data:d.type==='load'?(window.__mockLoadError?{type:'error',error:'Test av laddningsfel'}:{type:'ready'}):{type:'answer',request:d.request,answer,ms:20,tokens:10}});if(d.type==='load'&&window.__holdLoad)window.__releaseLoad=deliver;else queueMicrotask(deliver);
     }
@@ -56,6 +60,8 @@ try{
   });
   await page.goto(origin+'/jafla/ai-labb/?lesson='+lid+'&model='+mid);
   await page.waitForFunction(()=>document.querySelector('#slide')?.textContent?.startsWith('Bild 1 ·'),{},{timeout:20000});
+  assert.equal(await page.locator('#links a').count(),9);
+  assert.ok(await page.locator('#links a[href="?lesson='+lid+'&model=qwen08"]').count());
   const f=page.frameLocator('#lesson'),index=Number(Object.keys(l.allowed)[0]);
   await f.locator('#jump').selectOption({index});
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),index);
@@ -90,6 +96,9 @@ try{
   assert.match(await page.locator('#answer').textContent(),/Jag kan inte koppla din fråga/);
   assert.deepEqual(await phases(),['load','explain']);
   const calls=await page.evaluate(()=>window.__workerCalls);
+  assert.equal(calls[0].model,models[mid].id);
+  assert.deepEqual(calls[0].dtype,models[mid].dtype);
+  assert.equal(calls[0].revision,models[mid].revision);
   assert.ok(calls[1].messages.at(-1).content.includes('Kan du förklara derivatans definition'));
   for(const s of ['JAFLA_DOLD_TEST','JAFLA_FRÅGA_TEST','JAFLA_FACIT_TEST','JAFLA_DETAILS_TEST'])assert.ok(!JSON.stringify(calls).includes(s),s);
   // Välj en faktisk MathML-teoribild.
