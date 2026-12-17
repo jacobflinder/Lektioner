@@ -1,12 +1,12 @@
 // Kör med riktig installerad Chrome, ingen mock och ingen fjärrinferens.
-// node jafla/ai-labb/run-model-test.mjs qwen [trig|induktion|lada]
+// node jafla/ai-labb/run-model-test.mjs qwen|gemma|qwen08 [trig|induktion|lada]
 // Server: python3 -m http.server 8795 --bind 127.0.0.1
 import {chromium} from 'playwright';
 import fs from 'node:fs/promises';
 import {lessons,models} from './context.mjs';
 const cases=JSON.parse(await fs.readFile(new URL('./benchmark-cases.json',import.meta.url),'utf8'));
 const model=process.argv[2],only=process.argv[3];
-if(!Object.hasOwn(models,model)||only&&!Object.hasOwn(lessons,only))throw Error('Ange qwen eller gemma; valfri lektion trig, induktion, lada.');
+if(!Object.hasOwn(models,model)||only&&!Object.hasOwn(lessons,only))throw Error('Ange qwen, gemma eller qwen08; valfri lektion trig, induktion, lada.');
 const origin=process.env.JAFLA_LAB_ORIGIN||'http://127.0.0.1:8795';
 const file='jafla-benchmark-'+model+'-'+new Date().toISOString().replaceAll(':','-')+'.json';
 const out={format:'Jafla-lärarbenchmark-2',model:models[model],started:new Date().toISOString(),results:[]};
