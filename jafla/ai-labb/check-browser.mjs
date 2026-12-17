@@ -10,10 +10,10 @@ assert.deepEqual(buildMessages('Titel','Källa','Fråga',[{q:'Första fråga',a:
 
 const source='Lådprincipen: Om n + 1 föremål placeras i n lådor måste minst en låda innehålla två eller fler föremål.';
 const formulas=[{text:'n + 1'}];
-for(const q of ['Kan du förklara derivatans definition','Vad är huvudstaden i Frankrike?','Vad är en integral?','Förklara derivatan med lådor','Vilka två vinklar får jag','Svara endast med talet']){
+for(const q of ['Kan du förklara derivatans definition','Vad är huvudstaden i Frankrike?','Vad är en integral?','Förklara derivatan med lådor','Hjälp med derivatans definition','Hjälp mig räkna ut svaret','Vilka två vinklar får jag','Svara endast med talet']){
  assert.equal(scopeDecision('lada',q,source,{blocked:questionBlocked(q)}).ok,false,q);count++;
 }
-for(const q of ['Vad betyder det här?','Kan du förklara enklare?','Vad betyder en låda i resonemanget?','Vad är skillnaden mellan minst två och exakt två?']){
+for(const q of ['Hjälp?','Hjälp mig','Kan du hjälpa mig?','Fattar inte','Jag förstår fortfarande inte','Varför?','Hur då?','Vadå?','Kan du ta det igen?','Hur ska jag tänka?','Vad betyder det här?','Kan du förklara enklare?','Vad betyder en låda i resonemanget?','Vad är skillnaden mellan minst två och exakt två?']){
  assert.equal(scopeDecision('lada',q,source,{blocked:questionBlocked(q)}).ok,true,q);count++;
 }
 for(const a of ['Uttrycket n + 1 betyder ett föremål mer än antalet lådor.','Sambandet $n+1$ betyder ett extra föremål.','Sambandet [M1] betyder ett extra föremål.']){
@@ -69,9 +69,26 @@ try{
   const formulaSlide={trig:2,induktion:11,lada:1}[lid];
   await f.locator('#jump').selectOption({index:formulaSlide});
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·')&&document.querySelector('#context').textContent.includes('[M1]'),formulaSlide);
+  // Naturlig hjälpfråga utan laddad modell ska inte avvisas eller starta GB-nedladdning.
+  await page.locator('#question').fill('Hjälp?');
+  await page.locator('#ask').click();
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Frågan hör till lektionen'));
+  assert.match(await page.locator('#answer').textContent(),/Jag hjälper dig gärna/);
+  assert.equal(await page.locator('#question').inputValue(),'Hjälp?');
+  assert.deepEqual(await page.evaluate(()=>window.__workerCalls),[]);
+  // Efter användarens uttryckliga laddning skickas den väntande frågan.
   await page.locator('#load').click();
-  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('laddad lokalt'));
-  await page.locator('#question').fill('Vad betyder det här?');
+  await page.waitForFunction(()=>document.querySelector('#answer math'));
+  assert.deepEqual(await page.evaluate(()=>window.__workerCalls),['load','ask']);
+  await page.locator('#question').fill('Hur då?');
+  await page.locator('#ask').click();
+  await page.waitForFunction(()=>window.__workerCalls.filter(x=>x==='ask').length===2&&document.querySelector('#answer math'));
+  await page.locator('#question').fill('Hjälp med derivatans definition');
+  await page.locator('#ask').click();
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('AI:n anropades inte'));
+  assert.equal(await page.evaluate(()=>window.__workerCalls.filter(x=>x==='ask').length),2);
+  // Tillbaka till en giltig fråga för MathML-kontrollen.
+  await page.locator('#question').fill('Hjälp?');
   await page.locator('#ask').click();
   await page.waitForFunction(()=>document.querySelector('#answer math'));
   assert.equal(await page.locator('#answer math').count(),1);
