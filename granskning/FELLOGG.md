@@ -233,3 +233,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-009 – Långsam kontroll stoppar legitim förklaringsfråga
 - 2026-12-17, Pilot 9, Induktion bild 7: ”Hur påverkar detta min vardag” gav facitspärr efter 118,62 s/186 tokens; laddning 2,5 s. Ingen explicit facitbegäran. Råsvar och modellnamn saknas. Status åtgärdsförsök i lärarpilot, ej verifierad modellkvalitet.
 - Rättelse: en inferens som standard, kortare prompt, inga automatiska omförsök i snabbtestet, extra AI-granskning separat valbar för jämförelse. Synliga härledningar får förklaras. Giltigt käll-ID och formatkontroll är inte garanti för ämnesriktighet. Explicit facitspärr och skyddade bilder kvar. Ingen elevpublicering; faktiska svar och latens återstår att mäta.
+
+
+### JAF-AILABB-010 – För lång väntan och avhuggen slutmening
+- 2026-12-17, Pilot 10, Induktion bild 7: snabbtest 34,95 s, 112 tokens, relevant dynamoexempel men missvisande formulering och avhuggen slutmening. Jämförelseläget 110,22 s, 138 tokens, tre inferenser och felaktig facitspärr. Modellnamn saknas; ej kontrollerad jämförelse. Status åtgärdsförsök i lärarpilot, ej verifierad fysisk GPU.
+- Rättelse: kort naturlig snabbprompt, mindre historik, meningsvis strömning med TextStreamer, avhuggen slutmening tas bort när taket nås, mätning av första token och första läsbara mening, mallsond för thinking=false. Direkta facitkrav och skyddade bilder kvar; ingen separat AI-granskning i snabbtest. Test med mockad strömning och bildbyte; verklig prestanda och ämnesriktighet återstår. Ingen elevpublicering.
