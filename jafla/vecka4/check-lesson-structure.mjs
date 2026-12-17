@@ -1,0 +1,6 @@
+import {chromium,webkit} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import {spawnSync} from 'node:child_process';
+const origin=process.env.JAFLA_V4_ORIGIN||'http://127.0.0.1:8874',b=await(process.env.ENGINE==='webkit'?webkit:chromium).launch(),p=await b.newPage();const map=JSON.parse(fs.readFileSync(new URL('./support-map.json',import.meta.url))),docs=[];
+try{for(const rows of Object.values(map)){const path=rows[0].sourcePath;await p.goto(origin+'/'+path);await p.locator('.slide').first().waitFor({state:'attached'});docs.push([path,await p.content()])}
+ const script=`import importlib.util,json,sys\nspec=importlib.util.spec_from_file_location('lesson_standard','.github/qa/lesson-standard.py')\nmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nfailures=[]\nfor path,html in json.load(sys.stdin):\n for error in module.check_lesson(html):failures.append(path+': '+error)\nprint('\\n'.join(failures) if failures else 'PASS shared lesson-standard check on all 10 actual rendered lessons (including JS-built Fy1)')\nsys.exit(bool(failures))`;
+ const result=spawnSync('python3',['-B','-c',script],{input:JSON.stringify(docs),encoding:'utf8'});console.log(result.stdout);if(result.stderr)console.error(result.stderr);assert.equal(result.status,0);
+}finally{await b.close()}

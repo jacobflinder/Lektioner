@@ -1,0 +1,72 @@
+name: Jafla week 4
+on:
+  pull_request:
+    paths:
+      - 'jafla/vecka4/**'
+      - '.github/workflows/jafla-vecka4.yml'
+      - 'gemensamt/fokuslage.*'
+      - 'jafla/vecka3/math.js'
+      - 'jafla/vecka3/style.css'
+      - 'jafla/vecka3/panel.css'
+      - 'jafla/vecka3/launcher.css'
+      - 'fy1/kapitel-9/fusion-och-fission/**'
+      - 'fy1/kapitel-9/medicinska-metoder/**'
+      - 'fy2/kapitel-3/avslutning-elektromagnetism/**'
+      - 'fy2/kapitel-4/elektromagnetiska-vagor/**'
+      - 'mato1c/kapitel-4/sinussatsen/**'
+      - 'mato1c/kapitel-4/sinussatsens-tva-fall/**'
+      - 'mato1c/kapitel-4/cosinussatsen/**'
+      - 'ma5/kapitel-1/permutationer/**'
+      - 'ma5/kapitel-1/kombinationer/**'
+      - 'ma5/kapitel-1/kombinatorik-och-sannolikhetslara/**'
+  push:
+    branches: [main]
+    paths: ['jafla/vecka4/**', '.github/workflows/jafla-vecka4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact source preservation and independent mathematical checks
+        run: |
+          node jafla/vecka4/check-source.cjs
+          node jafla/vecka4/check.cjs
+          node jafla/vecka3/check.cjs
+      - name: Serve lessons
+        run: |
+          python3 -m http.server 8874 --bind 127.0.0.1 >/tmp/jafla-v4-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8874/jafla/vecka4/ >/dev/null && break; sleep 1; done
+      - name: Actual browsers, mathematics, figures, layouts and state
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          node jafla/vecka4/check-lesson-structure.mjs
+          node jafla/vecka4/check-integrated.mjs
+          node jafla/vecka4/check-browser.mjs
+          node jafla/vecka4/check-layout.mjs
+          node jafla/vecka4/check-state.mjs
+          node jafla/vecka4/check-geometry.mjs
+          node jafla/vecka4/check-view-modes.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla-week4-${{ matrix.engine }}
+          path: /tmp/jafla-v4-*.png
+          if-no-files-found: ignore
