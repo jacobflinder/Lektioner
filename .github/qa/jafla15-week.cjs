@@ -75,6 +75,20 @@ for(const i of [4,5])for(let j=0;j<12;j++)for(const level of [0,1,2]){
  assert.ok(Math.abs(E.val(E.parse(q.expected))-val)<1e-10);
  assert.ok(q.figure.includes('>'+angle+'°</text>'),'Wrong marked reference angle: '+q.prompt);
 }
+// The generated example follows the original rationalisation, including the expansion factor.
+for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const q=E.make('exact',2,j,level);
+ assert.match(q.steps[1].body,/<mo>·<\/mo>/);
+ assert.match(q.steps[1].body,/<msqrt>/);
+ for(const i of [18,19,20,21]){
+  const f=E.make('flux',i,j,level);
+  const d=Number(f.prompt.match(/med ([−\d,]+) mWb/)[1].replace('−','-').replace(',','.'));
+  const dt=Number(f.prompt.match(/på ([\d,]+) s/)[1].replace(',','.'));
+  assert.ok(f.figure.includes('(Φ − Φ₀) / mWb'));
+  assert.ok(f.figure.includes('M48 111L'+(48+270*dt/.8)+' '+(111-10.5*d)));
+  assert.ok(f.steps[0].figure.includes('(Φ − Φ₀) / mWb'));
+ }
+}
 // The sandbox must never need allow-forms. Check click, Enter, and disabled guards
 // independently of the real browser tests below.
 {

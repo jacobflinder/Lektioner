@@ -480,13 +480,13 @@ function graphDecay(N,k,show){
  return figure(body,'Förväntad sönderfallskurva, vald tid '+k+' halveringstider.');
 }
 function graphFlux(d,dt,show,N){
- const x=48+270*dt/.8,y=v=>199-165*v/16,start=8,end=start+d;
- let body='<path d="M48 23V199H333" fill="none" stroke="#8098a1"/><text x="6" y="17">Φ / mWb</text><text x="302" y="238">t / s</text>';
+ const x=48+270*dt/.8,y=v=>111-10.5*v;
+ let body='<path d="M48 23V199 M48 111H333" fill="none" stroke="#8098a1"/><text x="6" y="17">(Φ − Φ₀) / mWb</text><text x="302" y="238">t / s</text>';
  for(let i=0;i<=4;i++){let t=i*.2;body+='<text x="'+(48+270*t/.8-7)+'" y="218">'+fmt(t)+'</text>'}
- for(let i=0;i<=16;i+=4)body+='<text x="22" y="'+(y(i)+4)+'">'+i+'</text><path d="M43 '+y(i)+'H48" stroke="#8098a1"/>';
- body+='<path d="M48 '+y(start)+'L'+x+' '+y(end)+'" fill="none" stroke="#176778" stroke-width="3"/>';
- if(show)body+='<path d="M48 '+y(start)+'H'+x+'V'+y(end)+'" stroke="#b65d18" fill="none" stroke-dasharray="4 4"/>';
- return figure(body,'Flödet ändras från '+start+' till '+end+' mWb på '+fmt(dt)+' s. Spolen har '+N+' varv.');
+ for(let i=-8;i<=8;i+=4)body+='<text x="39" y="'+(y(i)+4)+'" text-anchor="end">'+fmt(i)+'</text><path d="M43 '+y(i)+'H48" stroke="#8098a1"/>';
+ body+='<path d="M48 '+y(0)+'L'+x+' '+y(d)+'" fill="none" stroke="#176778" stroke-width="3"/>';
+ if(show&&d!==0)body+='<path d="M48 '+y(0)+'H'+x+'V'+y(d)+'" stroke="#b65d18" fill="none" stroke-dasharray="4 4"/>';
+ return figure(body,'Flödesändringen är '+fmt(d)+' mWb på '+fmt(dt)+' s. Spolen har '+N+' varv.');
 }
 
 // Two-angle tasks use a bounded, unordered pair of numeric answers, not symbolic equation solving.
@@ -583,7 +583,7 @@ function make(kind,i,serial=0,level=1){
  if(id==='tan30'){angle=[30,45,60][j%3];f='tan';expected=angle===30?'sqrt(3)/3':angle===45?'1':'sqrt(3)';num=angle===45?mn(1):root(3);den=angle===30?mn(3):mn(1);fig=angle===45?triangle(45,'√2','1','1'):triangle(angle,'2',angle===60?'√3':'1',angle===60?'1':'√3','Referensvinkeln är '+angle+'°.');h='Dividera sinus med cosinus och förenkla kvoten.'}
  if(id==='end'){angle=j%2?90:0;f=j%4<2?'sin':'cos';let e=(f==='sin'&&angle===90)||(f==='cos'&&angle===0)?1:0;expected=String(e);num=mn(e);den=mn(1);fig=circle(angle);h='Läs punktens koordinater vid ändläget.'}
  let final=den===mn(1)?num:fr(num,den),steps;
- if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng',m(fr(mn(1),root(2)),eq,fr(root(2),mn(2))))];
+ if(id==='exact45')steps=[step('Välj kvot',m(fn(f,45),eq,fr(mn(1),root(2)))),step('Förläng med √2',m(fr(mn(1),root(2)),eq,fr(mn(1)+mul+root(2),root(2)+mul+root(2)),eq,fr(root(2),mn(2))))];
  else if(id==='tan30'){const sn=angle===30?mn(1):angle===45?root(2):root(3),cn=angle===30?root(3):angle===45?root(2):mn(1);steps=[step('Sätt in sinus och cosinus',m(fn('tan',angle),eq,fr(fr(sn,mn(2)),fr(cn,mn(2))))),step('Dividera och förenkla',m(fr(sn,cn),eq,final))];}
  else steps=[step('Välj koordinat eller sidroll',id==='end'?'Sinus är höjden och cosinus är den vågräta koordinaten.':((f==='sin'?'Motstående':'Närliggande')+' katet till '+angle+'° har längden '+(expected==='1/2'?'1':'√3')+'. Hypotenusan har längden 2.')),step('Exakt värde',m(fn(f,angle),eq,final))];
  set('Bestäm '+f+' '+angle+'° exakt'+(id==='end'?'.':' med heltal i nämnaren.'),expected,'',h,steps,[er(id==='tan30'?'sqrt(3)':id==='exact45'?'sqrt(2)':id==='end'?String(1-Number(expected)):expected==='1/2'?'sqrt(3)/2':'1/2','Kontrollera vilken kvot eller koordinat som hör till vinkeln.')],{figure:fig,rational:id!=='end'});
