@@ -100,12 +100,14 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ### FY2-003-001 – Induktion och räknestuga – handregel för elektronen
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
-- Status: Delvis rättad i utkast, kvarstående verifiering och räknestuga. Prioritet: P1.
+- Status: Delvis rättad i induktion på huvudgrenen; kvarstående verifiering och räknestuga. Prioritet: P1.
 - Lektion/bild: Kraften på elektronen.
 - Källfil: `fy2/kapitel-3/induktion/index.html` (blob `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`).
 - Belägg och konsekvens: Lektionen instruerar först handregel för positiv laddning och sedan vändning av kraften. Laddade partiklar i magnetfält föreskriver i stället att tummen följer konventionell ström (motsatt elektronens v) och att ingen extra vändning ska göras. Fysikaliskt samma resultat, men olika arbetsgång. Samma konflikt återkommer i räknestuga-kraft-jordfalt/index.html, Återkalla innan boken och Utcheckning.
 - Föreslagen åtgärd: Kontrollera mot Jacobs original. Samordna instruktionerna med beslutad metod utan att ändra fysiken; kontrollera handfigur och återkoppling. Jafla återger den uttryckliga handregeln i huvudlektionen, inte konkurrerande instruktion.
 - Rättelse 2026-12-16: original-PDF 270112 Induktion (1).pdf s.2 och Fy2_Magnetisk_kraft.pdf s.11 verifierar konventionell ström som tumriktning, kraft direkt från långfingret. Induktionslektionens text och Jafla-panel rättade på arbetsgrenen i PR #571, ej publicerade. Ny interaktion tränar båda riktningsbesluten. Statisk kontroll passerad; browser/visuell verifiering och räknestuga-kraft-jordfalt återstår. Fyndet stängs inte.
+- 2026-12-17, vecka 3-paketet. Induktionsbild 1–2 använder nu samma beslutade konventionella strömriktning som PR571 c0903d55. Återgivna texter finns i jafla/vecka3/reviewed-induction-start.json. Övriga 22 bilder, diagram och motor är bevarade enligt check-source.cjs. Jaflas fokusförklaring samordnad. Räknestugan ligger utanför detta paket och posten hålls öppen för den. Publicerad kontroll återstår.
+- 2026-12-17, PR #571: båda grenarnas ordinarie induktionsinnehåll är identiskt. Induktionsrättelsen finns på huvudgrenen; räknestugans avvikelse och slutlig verifiering kvarstår. Denna post stängs inte.
 
 ### FY2-004-001 – Interferens i spalt och gitter – färgbeteckning
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
@@ -203,3 +205,16 @@ Inga av ovanstående fynd är stängda.
 | FY2-003-JAFLA-V2-001 | Inledande utkast använde en formel före dess plats i lektionsordningen. | Rättad i utkast 17c3c6167e4f73c32bad703aa31a7950e4a83c3f. Full metodkontroll återstår. Befintligt fynd FY2-003-001 är fortsatt öppet; ingen ny metod beslutad. |
 
 Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade. Se granskning/jafla-v2027-02-utkast.md.
+
+
+### JAF-V3-001 – WebKit, mobilbredd i övningsbanken
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, omkontroll återstår. Källa Jafla vecka 3 på 7e9a96cb, GitHub-jobb 154205065022.
+- Belägg WebKit/Linux gav horisontell överlöpning på multiplikationsprincipens första uppgift vid 390 px. Samma ordinarie prov passerade Chrome/Mac.
+- Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.
+
+- Fortsatt kontroll på c84e43e6. Linux/WebKit rapporterar dokumentbredd 431 px vid 390 px, medan samtliga elementrektanglar håller sig inom vyn. Felbild 17101268697 visar en tom sidmarginal och en redan avkortad native-select med den längsta lektionsrubriken. Flexkrympning ensam räckte inte. Väljarens etikett begränsar nu anonym horisontell överlöpning med overflow-x clip; ingen matematikkontainer klipps. Fokusramen flyttas in i själva väljaren så att tangentbordsfokus förblir synligt. Ny Linux-kontroll krävs.
+
+
+### JAF-V3-002 – Äldre regressionsregister saknade godkänd Jafla-integration
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, CI-omkontroll återstår. På 67d3cebb passerar Jaflas båda webbläsarmotorer och 13 av 15 arbetsflöden. Fy2 browser-smoke avvisar de två nya lokala resursfilerna; Fy1 del22g7 hittar den avsiktligt tillagda laddningstaggen i stråldoser och strålning möter materia.
+- Rättelse Fy2 kontrollerar exakt två specifika Jafla-resurser och avvisar övriga. Fy1:s redan befintliga jaflaAdditions-fält anger de två exakta förekomsterna. Källjämförelsens bytekrav, ämneskontroller och browserkontroller behålls. Ingen elevkod ändras i rättelsen.

@@ -1,0 +1,46 @@
+{
+  "base": "9b5e92c522bd2805af687ac0cbe2c9874d59e25f",
+  "mathRuntimeFrom": "PR571 899fa17b71b57af33e95ef9bda7ab3952360ad02",
+  "sources": [
+    {
+      "path": "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js",
+      "blob": "0db43ff6236c40664d49befd9a1a4c96834733d6",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/straldoser/straldoser.js",
+      "blob": "6c98d8d80a35f52ba922116aa53957c4da4d3ee9",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "blob": "6428c6338a8f2c75ba9bbdfad602ede54a333253",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "blob": "a6b215b2ac23237a866f3cc001bd74a30495ac5b",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "blob": "f70fba4c2d8493a0d6ece12cc52f95bf2710238b",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "blob": "cdd812c7d8d84636436d4b22b0d53e361fa8bcbf",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "blob": "79c8e94f2b5940d5d6bb7f3d1ac0516f1eb628c0",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "blob": "424658b5beada4fcf0eab76ad27d5d4a66b73568",
+      "status": "Webbversion läst. Original-PDF/film inte nygranskade."
+    }
+  ]
+}

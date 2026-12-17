@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "c0903d55ed30fad1245ffcdd3cd02afdc5f999e8",
+  "sourceBlob": "7afed4c64bd15065d8f1e55a1929ddc9c296e8b2",
+  "pages": [
+    [
+      "Åt vilket håll påverkas elektronen?",
+      "<span class=\"kicker\">01 · Startfråga</span><h1>Åt vilket håll påverkas elektronen?</h1><div class=\"grid\"><div class=\"panel\"><p>En elektron rör sig åt höger. Magnetfältet går <b>in i bilden</b>.</p><div data-start-question><div class=\"question\"><p>Åt vilket håll verkar magnetkraften på elektronen? Rita och motivera med högerhandsregeln och den negativa laddningen.</p></div><details data-start-recall><summary>Visa återblicken</summary><p>Elektronen rör sig åt höger. Tummen följer den motsvarande konventionella strömriktningen åt vänster. Pekfingret följer magnetfältet in i bilden. Läs själv av kraftens riktning med långfingret.</p></details></div><p class=\"small\">Visa din förutsägelse innan vi jämför.</p></div><div id=\"ind-electron-start\" class=\"diagram\"></div></div><div class=\"panel\"><h2>Efter genomgången ska du kunna</h2><ol data-lesson-goals><li>Förklara laddningsseparation och använda <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><mi>U</mi><mo>=</mo><mi>B</mi><mi>L</mi><mi>v</mi></math>.</li><li>Använda flödesändring och graflutning för att beräkna spänning.</li><li>Använda Lenz lag för att förklara strömriktning och bromsande kraft.</li></ol></div>"
+    ],
+    [
+      "Kraften på elektronen",
+      "<span class=\"kicker\">02 · Återkoppling</span><h1>Kraften på elektronen är riktad nedåt</h1><div class=\"grid\"><div class=\"panel\"><p>Elektronens rörelse är åt höger. Den motsvarande konventionella strömriktningen är åt vänster.</p><p><b>Tummen följer strömmen åt vänster.</b> Pekfingret följer magnetfältet in i bilden. Långfingret visar kraftens riktning direkt: <b>nedåt</b>. Vänd inte kraftpilen en gång till.</p></div><div id=\"ind-electron-answer\" class=\"diagram\"></div></div>"
+    ]
+  ]
+}
