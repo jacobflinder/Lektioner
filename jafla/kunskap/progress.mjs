@@ -1,6 +1,6 @@
 // Progress is source coverage, never proof of approval or completeness.
-export function coverageReport(catalog,knowledge,approvals={cards:[]}){
- const rows=["Fy1","Fy2","Ma3c","Ma4","Ma5"].map(course=>{
+export function coverageReport(catalog,knowledge,approvals={cards:[]},courseIds=[...new Set([...catalog.lessons,...catalog.planning].map(r=>r.course))].sort((a,b)=>a.localeCompare(b,"sv"))){
+ const rows=courseIds.map(course=>{
  const lessons=catalog.lessons.filter(r=>r.course===course);
  const own=c=>lessons.filter(l=>c.path.startsWith(l.path.slice(0,-"index.html".length))).sort((a,b)=>b.path.length-a.path.length)[0]?.path;
  const cards=knowledge.cards.filter(c=>c.course===course&&own(c));

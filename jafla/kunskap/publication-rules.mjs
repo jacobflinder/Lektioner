@@ -1,18 +1,19 @@
 // Pure policy helpers; no network or access to protected materials.
-export const lessonPattern=/^(fy1|fy2|mato1c|ma4|ma5)\/kapitel-\d+\/(?:[a-z0-9][a-z0-9-]*\/)+index\.html$/;
+import courseRegistry from "./course-registry.cjs";
+export const lessonPattern=courseRegistry.registry.lessonPattern;
 export const forbiddenPath=/(?:^|\/)[^/]*(?:prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift)[^/]*\//i;
 export const publicAsset=/\.(?:html?|js|mjs|cjs|css|json|svg|png|jpe?g|webp|gif|avif|mp4|webm|woff2?|wasm)$/i;
 export function owner(file,lessons){return [...lessons].filter(p=>file.startsWith(p.slice(0,-"index.html".length))).sort((a,b)=>b.length-a.length)[0]||null;}
-export function changedScope(files,before,after){
+export function changedScope(files,before,after,registry=courseRegistry.registry){
  const all=[...new Set([...before,...after])];
  const changed=new Set(),unregistered=new Set(),shared=new Set();
  for(const file of files){
   if(forbiddenPath.test(file)||!publicAsset.test(file))continue;
-  if(lessonPattern.test(file)&&!all.includes(file)){unregistered.add(file);continue;}
+  if(registry.lessonPattern.test(file)&&!all.includes(file)){unregistered.add(file);continue;}
   const lesson=owner(file,all);
   if(lesson){changed.add(lesson);continue}
-  if(lessonPattern.test(file)){unregistered.add(file);continue}
-  if(/^(?:fy1|fy2|mato1c|ma4|ma5)\/(?:kapitel-\d+\/|assets\/)|^gemensamt\//.test(file)&&!file.endsWith("/index.html"))shared.add(file);
+  if(registry.lessonPattern.test(file)){unregistered.add(file);continue}
+  if(registry.sharedPattern.test(file)&&!file.endsWith("/index.html"))shared.add(file);
  }
  return {changed:[...changed].sort(),unregistered:[...unregistered].sort(),shared:[...shared].sort()};
 }

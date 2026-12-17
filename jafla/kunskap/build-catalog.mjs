@@ -1,11 +1,12 @@
 import fs from "node:fs";import crypto from "node:crypto";import assert from "node:assert/strict";
-const courses={"fy1":"Fy1","fy2":"Fy2","mato1c":"Ma3c","ma4":"Ma4","ma5":"Ma5"};
-const paths=["granskning/fokuslage-register.md","fy1/planering/index.html","fy2/planering/index.html","mato1c/planering/index.html","ma4/planering/index.html","ma5/planering/index.html"];
+import courseRegistry from "./course-registry.cjs";
+const {registry}=courseRegistry,courses=registry.byFolder;
+const paths=["granskning/fokuslage-register.md",...registry.planningPaths];
 function buildCatalog(docs,courses,commit){
  const decode=s=>s.replace(/<[^>]*>/g," ").replace(/&shy;/g,"").replace(/&(?:nbsp|#160);/g," ").replace(/&amp;/g,"&").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g," ").trim();
  const attr=(s,k)=>s.match(new RegExp("\\b"+k+'=["\\\']([^"\\\']+)["\\\']',"i"))?.[1]||"";
  const reg="granskning/fokuslage-register.md";
- const pathPattern=/^(fy1|fy2|mato1c|ma4|ma5)\/kapitel-\d+\/(?:[a-z0-9][a-z0-9-]*\/)+index\.html$/;
+ const pathPattern=registry.lessonPattern;
  const sensitivePath=/(?:^|\/)[^/]*(?:prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift)[^/]*\//i;
  const sensitiveTitle=/provfråg|provfacit|bedömningsmatris|diagnosfacit|lärarstöd|lärarversion|skyddad|hemlig/i;
  const records=new Map(),events=[],excluded=new Set();
@@ -27,7 +28,7 @@ function buildCatalog(docs,courses,commit){
  for(const [p,{html}] of Object.entries(docs)){
   if(p===reg)continue;const c=p.split("/")[0];
   const base=p.replace(/index\.html$/,"");
-  if(c!=="ma4"){
+  if(registry.planFormats[c]==="articles"){
    for(const m of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)){
     const title=decode(m[2].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1]||"");
     const id=attr(m[1],"id"),d=attr(m[1],"data-date")||m[2].match(/<time\b[^>]*datetime="(\d{4}-\d\d-\d\d)"/)?.[1]||"";
@@ -50,7 +51,7 @@ function buildCatalog(docs,courses,commit){
    }
   }
  }
- return {schema:1,sourceCommit:commit,scope:"Navigation metadata from technical register and five plans; no lesson or assessment bodies.",sources:Object.fromEntries(Object.entries(docs).map(([p,d])=>[p,d.sha])),registerCount:registerPaths.size,excludedAssessmentPaths:excluded.size,lessons:[...records.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0),planning:events};
+ return {schema:1,sourceCommit:commit,scope:"Navigation metadata from technical register and "+(registry.courses.length===5?"five":registry.courses.length)+" plans; no lesson or assessment bodies.",sources:Object.fromEntries(Object.entries(docs).map(([p,d])=>[p,d.sha])),registerCount:registerPaths.size,excludedAssessmentPaths:excluded.size,lessons:[...records.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0),planning:events};
 }
 const docs=Object.fromEntries(paths.map(p=>{const bytes=fs.readFileSync(p);return [p,{html:bytes.toString("utf8"),sha:crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")}]}));
 const baseline=JSON.parse(fs.readFileSync("jafla/kunskap/catalog.json","utf8"));
