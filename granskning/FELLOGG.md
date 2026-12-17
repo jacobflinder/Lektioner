@@ -187,3 +187,13 @@ Inga av ovanstående fynd är stängda.
 ### JAF-V3-002 – Äldre regressionsregister saknade godkänd Jafla-integration
 - Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, CI-omkontroll återstår. På 67d3cebb passerar Jaflas båda webbläsarmotorer och 13 av 15 arbetsflöden. Fy2 browser-smoke avvisar de två nya lokala resursfilerna; Fy1 del22g7 hittar den avsiktligt tillagda laddningstaggen i stråldoser och strålning möter materia.
 - Rättelse Fy2 kontrollerar exakt två specifika Jafla-resurser och avvisar övriga. Fy1:s redan befintliga jaflaAdditions-fält anger de två exakta förekomsterna. Källjämförelsens bytekrav, ämneskontroller och browserkontroller behålls. Ingen elevkod ändras i rättelsen.
+
+
+### JAF-AILABB-001 – Fel ämnesområde i fri AI-fråga
+- Upptäckt 2026-12-17, Ma5 kapitel 1 Lådprincipen bild 2, faktisk lärarprovning av PR #574. Prioritet P1 för elevanvändning. Status Åtgärdad (omkontroll återstår). Gemensam AI-komponent `jafla/ai-labb/context.mjs`, `lab.mjs` på bde05835.
+- Belägg: frågan om derivatans definition fick en derivataförklaring trots lektionsgränsen. Svarstid 59,11 s. Modellnamnet framgår inte av skärmbilden. Enbart prompt räckte inte.
+- Rättelse: lokal konservativ ämneskontroll före inferens och kontroll av svarets ämnesanknytning efter inferens; regressionsprov för båda modellerna på alla tre lektioner. Ingen elevpublicering. Semantisk avgränsning är inte garanterad; nya riktiga modellsvar och ytterligare gränsprov krävs före elevanvändning.
+
+### JAF-AILABB-002 – Rå LaTeX i AI-panelen
+- Upptäckt 2026-12-17 i samma lärarprovning, Ma5 Lådprincipen bild 2. Prioritet P2. Status Åtgärdad (omkontroll återstår). `jafla/ai-labb/lab.mjs` på bde05835 visade modelltext via textContent, inklusive råa LaTeX-kommandon.
+- Rättelse: hämta synliga MathML-källformler, tillåt källreferenser samt exakt matchande enkla uttryck, rendera med begränsad MathML-DOM utan modellgenererad HTML. Okända formler spärras. Testa verklig MathML-rendering med kontrollerade modellsvar och blockera rå LaTeX. Ingen ändring av ordinarie lektionsmatematik. Se `jafla/ai-labb/README.md`.
