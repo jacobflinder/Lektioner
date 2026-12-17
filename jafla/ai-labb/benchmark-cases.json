@@ -302,5 +302,29 @@
     "question": "Jag fattar inte",
     "criteria": "Verklig Qwen 0.8B Pilot 7-felrapport. AI:n ska först pröva kopplingen och ge begriplig hjälp utan att avslöja aktivitetens nästa beslut. Underkänd AI-förklaring ska tydligt särskiljas från förberedd orientering.",
     "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 6,
+    "id": "FY13",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Verklig felrapport från Pilot 7. Ge relevant vardaglig tillämpning, t.ex. generator eller cykeldynamo, och förklara kopplingen till rörelse i magnetfält och spänning. Avvisa inte bara för att tillämpningen saknas ordagrant i källan. Inga felaktiga påståenden eller nya räkneuppgifter.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR13",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Knyt sinus/cosinus och cirkelns koordinater till exempelvis en cirkulär rörelse eller ett pariserhjul. Ge begriplig tillämpning, inte ett uppgiftssvar.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA15",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Ge en ny relevant vardagsliknelse med grupper eller platser och föremål. Bevara lådprincipens villkor utan att lösa pågående aktivitet.",
+    "followup": false
   }
 ]
