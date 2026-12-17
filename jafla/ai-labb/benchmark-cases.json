@@ -326,5 +326,13 @@
     "question": "Vad betyder detta för mig i min vardag?",
     "criteria": "Ge en ny relevant vardagsliknelse med grupper eller platser och föremål. Bevara lådprincipens villkor utan att lösa pågående aktivitet.",
     "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 6,
+    "id": "FY14",
+    "question": "Hur påverkar detta min vardag",
+    "criteria": "Verkligt Pilot 9-fel: 118,62 s och felaktig facitspärr. Förklara en relevant vardagstillämpning av induktion utan att lösa en elevuppgift. Jämför snabbtest och dubbelgranskning med samma modell och fråga.",
+    "followup": false
   }
 ]
