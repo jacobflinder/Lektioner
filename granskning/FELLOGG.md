@@ -298,3 +298,6 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 
 ### FY2-004-204 – Öppnad härledning tränger undan huvudbilden i projektorvy
 - Upptäckt 2026-12-17 i äldre Chromium 1920-artefakt 16627925723, körning 48998576606. Berör tio motiverings-/härledningspaneler i temperaturstrålning, fotoeffekt och Compton. Prioritet P2. Status: Åtgärdad (kontroll återstår). Parbildning bild 7: fullsidesskärmbild 1542 px hög på 1080 px projektor. Lokal tvåspaltsvy när panel är öppen på bred skärm; samma huvudbild, samma samtliga led, stängd vy och mobilens ordning oförändrade. Lokalt isolerat Chromium-prov med faktisk parbildningsmarkup ryms i 1080 px respektive 800 px. Full kursmatris återstår.
+
+### MA5-002-204 – Äldre talföljdstest blandar förklarande inline-matematik med ekvationsled
+- 2026-12-17, körning 50153308327, revision 599c013c, rad 95 i ma5/kapitel-2/talfoljder/qa/browser.cjs. Förväntat 1, faktiskt 7 (en blockformel och sex inline-MathML i förklaringen). Prioritet P2. Status Åtgärdad (omtest återstår). Avgränsa ekvationsjämförelsen till blockformler; tidigare antal och exakta matematikinnehåll bevaras, separat verifiering av k≠1 i planering och lektion. Även summaformlernas gamla räkning av alla math i seq-math avgränsas till ekvationsled. Ingen ändring av elevkod eller kunskapskrav.
