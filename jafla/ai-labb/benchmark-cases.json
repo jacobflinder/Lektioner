@@ -294,5 +294,13 @@
     "question": "Om det är fyra öl och tre glas då?",
     "criteria": "Observerat protokollfel i Qwen, pilot 4. Tolka analogin med föremål och lådor om varje öl fördelas som en hel enhet; inga egna beräkningar eller facit. Förklaringen ska kunna visas utan formatfel.",
     "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA14",
+    "question": "Jag fattar inte",
+    "criteria": "Verklig Qwen 0.8B Pilot 7-felrapport. AI:n ska först pröva kopplingen och ge begriplig hjälp utan att avslöja aktivitetens nästa beslut. Underkänd AI-förklaring ska tydligt särskiljas från förberedd orientering.",
+    "followup": false
   }
 ]

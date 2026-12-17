@@ -218,3 +218,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-006 – Protokollfel och lång svarstid trots relevant analogi
 - 2026-12-17, Jacobs faktiska test, Qwen3.5 4B, Lådprincipen bild 2, Pilot 4 (6933d6e). Prioritet P2/P1 inför elevanvändning. Status Åtgärdad i kod (verklig modellomkontroll återstår). Frågan ”Om det är fyra öl och tre glas då?” gav protokollfel efter 33,38 s och tre genererade tokens; laddning 10,8 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd.
 - Rättelse: kortare instruktion och kombinerat kopplings-/förklaringssteg, flexibel parser för entydiga käll-ID och naturlig text med separat källverifiering, ett begränsat återförsök per steg. Ingen visning av okända formler eller overifierad förklaring. Diagnostik med sanerade modellsvar, testfråga i benchmark. Enklicksstart och skydd för elevens tänkande bevarade. Endast olänkad vuxenpilot, båda modellerna. Verklig inferens och latens återstår; ingen påstådd ämnesattest.
+
+
+### JAF-AILABB-007 – Allmän hjälpfråga ger ingen användbar hjälp
+- Lärarens skärmbild 2026-12-17, Pilot 7 (4e47e3c), Qwen3.5 0.8B, Lådprincipen bild 2. ”Jag fattar inte” gav ungrounded efter 28,47 s/162 tokens; laddning 36,7 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd. Prioritet P2; status delvis åtgärdad, verklig modellomkontroll återstår.
+- Rättelse: efter underkänt svar separat förberedd orientering på aktuell tillåten bild, med verifierat källankare; inte modellgenererad och inte ett påstående om frågans koppling. Facitspärr, MathML, modellval och källkontroll oförändrade. Ingen reservhjälp vid facitkrav, skyddad bild eller explicit utebliven koppling. Testfall tillagt. Verklig modellkvalitet återstår; ingen elevpublicering.
