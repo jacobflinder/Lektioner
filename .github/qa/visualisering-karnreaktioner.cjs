@@ -56,7 +56,16 @@ async function chain(p,tag){
 }
 (async()=>{
  eq((await fs.readFile(file,'utf8')).replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact additive HTML change only');
- for(const name of ['karnreaktioner.js','beta-modell.js','jafla-panel.html','jafla.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ for(const name of ['karnreaktioner.js','beta-modell.js','jafla.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ // The separate support panel has an intentionally revised runtime and twelve
+ // reviewed completions of truncated explanations on slide 2.
+ const panel=await fs.readFile(root+'jafla-panel.html','utf8');
+ eq(panel,execFileSync('git',['show','f3ac74966f349c21901c5135c651bde4ebd64c98:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024}),'reviewed Jafla panel revision');
+ const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
+ const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
+ const endings={"Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?":"<p>Både protoner och neutroner deltar i den starka kärnkraften. Neutronen är elektriskt neutral och tillför därför ingen elektrisk repulsion mellan nukleonerna. Svaret är neutronen.</p>","Vilken kraft håller samman nukleoner på mycket kort avstånd?":"<p>På mycket korta avstånd mellan nukleonerna är det den starka kärnkraften som håller samman kärnan. Den elektriska kraften mellan protonerna är däremot repellerande.</p>","Varför kan fler neutroner bidra till bindningen?":"<p>Neutroner deltar i den starka kärnkraften utan att tillföra elektrisk repulsion. Därför kan fler neutroner bidra till bindningen. Det betyder inte att ett godtyckligt stort antal neutroner gör kärnan stabil.</p>","Kan man avgöra stabiliteten enbart från masstalet?":"<p>Nej. Masstalet anger bara det totala antalet protoner och neutroner. Fördelningen mellan dem spelar roll för stabiliteten. Använd kärnkartan för att avgöra om en bestämd nuklid är stabil.</p>"};
+ for(const q of before[1].problems.flat()){ok(endings[q.prompt],'known reviewed explanation');q.steps[1].body=endings[q.prompt];}
+ assert.deepEqual(after,before,'original support bank except twelve explicit completions');
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
  for(const version of ['before','after'])for(const mode of ['classroom','repetition']){

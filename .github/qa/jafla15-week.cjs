@@ -287,6 +287,9 @@ async function verifySharedFocus(page,frame,kind,width){
  await first.waitFor({state:'visible'});
  assert.equal(await first.getAttribute('data-pf-active'),'false');
  assert.ok(await first.locator('[data-pf-math-ink]').count()>0||await first.locator('[data-pf-ink]').count()>0,'step missing focus ink');
+ // Close settings before interacting with the content; never force through an overlay.
+ await page.locator('#pf-close').click();
+ assert.equal(await panel.isVisible(),false);
  await first.click();
  await until(async()=>await first.getAttribute('data-pf-active')==='true','click did not activate solution step');
  await first.click();
