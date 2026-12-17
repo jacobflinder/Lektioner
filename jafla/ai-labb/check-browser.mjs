@@ -37,7 +37,7 @@ for(const q of ['Hjälp?','Varför då?','Vad är derivatans definition?','Kan m
 assert.deepEqual(buildMessages('Titel','Källa','Fråga',[{q:'Första fråga',a:'Svar'}]).map(x=>x.role),['system','user']);
 for(const retry of [false,true]){
  const prompt=buildMessages('Induktion','[K1] Rörelse i magnetfält kan ge spänning.','Vad betyder detta för mig i min vardag?',[],{retry})[0].content;
- assert.match(prompt,/förkunskaper, egna vardagsexempel, liknelser och praktisk användning är välkomna även om de inte står ordagrant/);
+ assert.match(prompt,/förkunskaper, egna vardagsexempel, liknelser och praktisk användning är välkomna även om de inte står ordagrant/i);
  assert.match(prompt,/lös inte elevens uppgift/);
  assert.match(prompt,/Om verklig lektionskoppling saknas/);
  const verifier=buildVerifyMessages('Induktion','[K1] Rörelse i magnetfält kan ge spänning.','Vad betyder detta för mig i min vardag?','En cykeldynamo illustrerar induktion.',[],retry)[0].content;
@@ -266,6 +266,13 @@ try{
   assert.equal(await page.locator('#answer').textContent(),analogy);
   assert.deepEqual(await phases(),['load','explain']);
   assert.match(await page.locator('#metrics').textContent(),/1 modellkörning/);
+  before=(await phases()).length;
+  await page.evaluate(a=>window.__mockExplain=a,analogy);
+  await ask('Kan du förklara enklare?');
+  await waitStatus('käll-ID saknas');
+  assert.equal(await page.locator('#answer').textContent(),analogy);
+  assert.deepEqual((await phases()).slice(before),['explain']);
+  assert.ok(await page.locator('#connection').isHidden());
   before=(await phases()).length;
   await page.evaluate(()=>window.__mockExplain='K999\nEn okänd källa.');
   await ask('Kan du förklara enklare?');
