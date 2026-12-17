@@ -1,5 +1,5 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,renderMath} from './context.mjs';
-import {scopeDecision,inspectAnswer,refusal} from './guard.mjs';
+import {lessons,models,selectContext,questionBlocked,buildMessages,renderMath} from './context.mjs?v=20261217-2';
+import {scopeDecision,inspectAnswer,refusal} from './guard.mjs?v=20261217-2';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
