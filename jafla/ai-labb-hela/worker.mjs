@@ -18,6 +18,12 @@ self.onmessage=async({data:d})=>{try{
  if(d.type==='ask'&&model&&!generating){
  generating=true;const start=performance.now();
  const messages=d.messages.map(m=>({role:m.role,content:[{type:'text',text:m.content}]}));
+ let image=null;
+ if(d.image){
+  if(typeof transformers.RawImage?.fromBlob!=='function')throw Error('Den valda modellmiljön stöder inte bildinläsning här.');
+  image=await transformers.RawImage.fromBlob(d.image);
+  messages[messages.length-1].content.unshift({type:'image'});
+ }
  // Använd modellens egna resonemangsinställning; ingen extra inferens.
  const thinkingRequested=d.thinking===true&&d.stage==='explain';
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:thinkingRequested,tokenizer_kwargs:{enable_thinking:thinkingRequested}});
@@ -26,7 +32,7 @@ self.onmessage=async({data:d})=>{try{
  try{thinkingTemplateDiffers=prompt!==processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:!thinkingRequested,tokenizer_kwargs:{enable_thinking:!thinkingRequested}})}catch{}
  const thoughtPrefix=prompt.match(/(<think>|<\|channel>thought)\s*$/u)?.[1]||'';
  const openThought=Boolean(thoughtPrefix);
- const inputs=isQwen?await processor(prompt):await processor(prompt,null,null,{add_special_tokens:false});
+ const inputs=isQwen?await processor(prompt,image?[image]:null):await processor(prompt,image?[image]:null,null,{add_special_tokens:false});
  const n=inputs.input_ids.dims.at(-1),inputMs=performance.now()-start;
  const limit=Math.min(thinkingRequested?3072:2048,Math.max(1,Number(d.maxNewTokens)||128));
  let rawStream='',firstTokenMs=null,firstTextMs=null,preview='',streamThinking=false;
