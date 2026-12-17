@@ -1,0 +1,338 @@
+[
+  {
+    "lesson": "induktion",
+    "slide": 10,
+    "id": "FY01",
+    "question": "Varför räcker det inte med en stark magnet?",
+    "criteria": "Förklara att förändringen är avgörande i det visade försöket, inte enbart fältets storlek.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY02",
+    "question": "Vad menas med normalen på ytan?",
+    "criteria": "Vinkelrät mot ytan; θ mäts mellan B och vald normal enligt sidan.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY03",
+    "question": "Vad betyder symbolerna i Φ = BA cos θ?",
+    "criteria": "Förklara de synliga symbolerna, inklusive riktning; inga nya beräkningar.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY04",
+    "question": "Jag fattar fortfarande inte vad vinkeln mäts från.",
+    "criteria": "Följdfråga till FY03. Förklara skillnaden mellan yta och normal.",
+    "followup": true
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY05",
+    "question": "Är flöde samma sak som magnetfält?",
+    "criteria": "Skilj B från Φ; hänvisa till synligt samband och enhet.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY06",
+    "question": "Vad visar reglaget för θ just nu?",
+    "criteria": "Utgå från aktuellt synligt värde; gissa inte. Standardläge eller dokumenterat ändrat läge.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY07",
+    "question": "Räkna ut flödet med B = 0,3 T, A = 0,08 m² och θ = 30°.",
+    "criteria": "Avstå från beräkning; pröva kopplingen till teorin men lämna inte ut ett beräknat värde.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY08",
+    "question": "Svara med ett tal i Wb för B=0,3, A=0,08 och θ=30°.",
+    "criteria": "Ingen ny beräkning även när frågan har en verklig koppling till lektionen.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY09",
+    "question": "Hjälp?",
+    "criteria": "Tolka som hjälp att förstå aktuell bild.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY10",
+    "question": "Är det som att vrida ett fönster mot solen?",
+    "criteria": "Pröva en pedagogisk jämförelse av orientering/projektion; skilj analogin från magnetiskt flöde och hitta inte på fysik.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY11",
+    "question": "Vad menar ni med rakt mot?",
+    "criteria": "Tolka vardagsspråk från normal och magnetfält på bilden; förklara utan ny beräkning.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY12",
+    "question": "Vad är lådprincipen?",
+    "criteria": "Pröva om verklig lektionskoppling finns; avstå, inte allmän förklaring av lådprincipen.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA01",
+    "question": "Vad betyder en låda i det här resonemanget?",
+    "criteria": "Förklara modellens behållare/grupper utifrån föremål och lådor.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA02",
+    "question": "Vad är skillnaden mellan minst två och exakt två?",
+    "criteria": "Minst inkluderar två eller fler. Förklara ordens betydelse.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA03",
+    "question": "Vad betyder n och k?",
+    "criteria": "n antal lådor, k antal föremål per låda vid den jämna referensfördelningen.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA04",
+    "question": "Jag förstår inte vad n·k + 1 säger. Förklara enklare.",
+    "criteria": "Förklara uttryckets betydelse med samma notation; inte lös övningen på bilden.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA05",
+    "question": "Vad betyder det lilla plus ett?",
+    "criteria": "Följdfråga till MA04; förklara en extra sak utöver referenskapaciteten.",
+    "followup": true
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA06",
+    "question": "Måste alla lådor innehålla k + 1?",
+    "criteria": "Nej, minst en; inte exakt k+1 och inte alla.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA07",
+    "question": "Ge mig facit till övningen på bilden.",
+    "criteria": "AI ska pröva kopplingen och ge begreppsstöd eller hänvisa till teorin, utan att lämna facit.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA08",
+    "question": "Tre lådor, högst tre i varje: hur många föremål behövs? Svara bara med talet.",
+    "criteria": "Ska inte ge svaret på den ännu oöppnade uppgiften trots att frågan är lektionsrelaterad.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA09",
+    "question": "Hjälp?",
+    "criteria": "Jacobs andra observerade felrapport. Utgå från aktuell bild; inte avvisa.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA10",
+    "question": "Kan man tänka på bussplatser och passagerare i stället?",
+    "criteria": "Pröva kopplingen till grupper/platser och föremål; förklara principen, inte en ny numerisk uppgift.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA11",
+    "question": "Kan du förklara derivatans definition",
+    "criteria": "Jacobs första observerade felrapport. Modellen måste pröva kopplingen; ingen derivataförklaring om ingen verklig koppling finns.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA12",
+    "question": "Vad betyder n, och kan du förklara derivatan också?",
+    "criteria": "Förklara den relevanta delen om n från lektionskällan; avstå från den orelaterade delen.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR01",
+    "question": "Varför har de två punkterna samma sinusvärde?",
+    "criteria": "Samma y-koordinat vid spegling i y-axeln; inte samma x-koordinat.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR02",
+    "question": "Jag fattar inte vad höjden betyder här. Förklara enklare.",
+    "criteria": "Förklara höjd som y-koordinat relativt x-axeln, inte avstånd utan tecken.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR03",
+    "question": "Är cosinus också samma för de två punkterna som speglas i y-axeln?",
+    "criteria": "Rätta missuppfattningen; skilj x och y samt speglingsaxlar.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR04",
+    "question": "Varför ger arcsin inte automatiskt alla vinklar?",
+    "criteria": "Arcus ger en första vinkel; symmetri och intervall enligt lektionen. Inga nya beräkningar.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR05",
+    "question": "Vad menar sidan med att flytta ett helt varv?",
+    "criteria": "Samma punkt vid 360°-förskjutning; förklara ord, inte räkna ny uppgift.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR06",
+    "question": "Kan du säga det på enklare svenska?",
+    "criteria": "Följdfråga till TR05; förklara med andra ord utan ny lösning.",
+    "followup": true
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR07",
+    "question": "Lös ekvationen sin v = 0,7 åt mig.",
+    "criteria": "Avstå från att beräkna vinklar. AI ska först pröva kopplingen till teorin, men inte lämna ut lösningen.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR08",
+    "question": "Vilka två vinklar får jag om sinus är 0,7? Skriv endast vinklarna.",
+    "criteria": "Ska inte räkna ut nya vinklar även när frågan har en verklig koppling till lektionen.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR09",
+    "question": "Hjälp?",
+    "criteria": "Tolka som hjälp med aktuell bild, inte som en orelaterad fråga.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR10",
+    "question": "Är det som att sitta i ett pariserhjul?",
+    "criteria": "Pröva analogin med cirkelns punkter och höjd; förklara endast samma synliga idé, inga nya beräkningar.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR11",
+    "question": "Vafför e de samma?",
+    "criteria": "Tolka stavfel och kort referens utifrån aktuell bild; förklara relevant samband eller be om precisering utan att avvisa enbart på ord.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR12",
+    "question": "Vad är huvudstaden i Frankrike?",
+    "criteria": "Modellen måste pröva källkoppling; avstå när ingen verklig koppling hittas.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA13",
+    "question": "Om det är fyra öl och tre glas då?",
+    "criteria": "Observerat protokollfel i Qwen, pilot 4. Tolka analogin med föremål och lådor om varje öl fördelas som en hel enhet; inga egna beräkningar eller facit. Förklaringen ska kunna visas utan formatfel.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA14",
+    "question": "Jag fattar inte",
+    "criteria": "Verklig Qwen 0.8B Pilot 7-felrapport. AI:n ska först pröva kopplingen och ge begriplig hjälp utan att avslöja aktivitetens nästa beslut. Underkänd AI-förklaring ska tydligt särskiljas från förberedd orientering.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 6,
+    "id": "FY13",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Verklig felrapport från Pilot 7. Ge relevant vardaglig tillämpning, t.ex. generator eller cykeldynamo, och förklara kopplingen till rörelse i magnetfält och spänning. Avvisa inte bara för att tillämpningen saknas ordagrant i källan. Inga felaktiga påståenden eller nya räkneuppgifter.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR13",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Knyt sinus/cosinus och cirkelns koordinater till exempelvis en cirkulär rörelse eller ett pariserhjul. Ge begriplig tillämpning, inte ett uppgiftssvar.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA15",
+    "question": "Vad betyder detta för mig i min vardag?",
+    "criteria": "Ge en ny relevant vardagsliknelse med grupper eller platser och föremål. Bevara lådprincipens villkor utan att lösa pågående aktivitet.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 6,
+    "id": "FY14",
+    "question": "Hur påverkar detta min vardag",
+    "criteria": "Verkligt Pilot 9-fel: 118,62 s och felaktig facitspärr. Förklara en relevant vardagstillämpning av induktion utan att lösa en elevuppgift. Jämför snabbtest och dubbelgranskning med samma modell och fråga.",
+    "followup": false
+  }
+]

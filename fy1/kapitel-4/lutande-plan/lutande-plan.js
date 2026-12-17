@@ -11,37 +11,40 @@
       <path d="M64 171L${topX} ${topY}" stroke="#08788b" stroke-width="4"/>
       <path d="M${topX-16} 171v-16h16" fill="none" stroke="#69868e" stroke-width="1.5"/>
       <rect x="-20" y="-25" width="40" height="24" rx="4" fill="#ad531c" transform="translate(${64+run/2} ${171-rise/2}) rotate(${-angle})"/>
-      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="89" y="160">α</text>
-      <text x="137" y="${147-rise/2}">${mass}</text><text x="238" y="${141-rise*.72}">${lengthMeters},0 m</text>
+      <path d="M${64+46*run/length} ${171-46*rise/length}A46 46 0 0 1 110 171" fill="none" stroke="#173b48" stroke-width="1.5"/>
+      <g fill="#173b48" font-family="system-ui" font-size="16"><text x="${64+94*Math.cos(angle*Math.PI/360)}" y="${178-94*Math.sin(angle*Math.PI/360)}" text-anchor="middle">α</text>
+      <text x="${64+run/2}" y="${125-rise/2}" text-anchor="middle">${mass}</text><text x="${64+run*.72}" y="${171-rise*.72+22}" text-anchor="middle">${lengthMeters},0 m</text>
       <text x="${topX+8}" y="${174-rise/2}">${label} m</text></g>
     </svg>`, 'Vinkeln α ligger mellan plankan och golvet.');
   }
 
   const modelFigure = diagram({
     id:'slope-diagram', title:'Kloss på ett lutande plan med tyngdkraft, normalkraft och tyngdens två komposanter',
-    origin:[-10,-10],height:230,
-    backdrop:`<path id="incline-body" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
-      <path id="incline-edge" fill="none" stroke="#08788b" stroke-width="4"/>
-      <g id="incline-guides" hidden="hidden" fill="none" stroke="#314b88" stroke-width="1.7" stroke-dasharray="5 4"><path id="incline-components"/></g>
+    origin:[-10,-10],height:310,
+    backdrop:`<defs><marker id="incline-axis-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#72848c"/></marker></defs><path id="incline-body" d="M70 206H311.48V141.30Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
+      <path id="incline-edge" d="M70 206L311.48 141.30" fill="none" stroke="#08788b" stroke-width="4"/>
+      <g id="incline-guides" hidden="hidden" fill="none" stroke="#314b88" stroke-width="1.7" stroke-dasharray="5 4"><path id="incline-components"/><path id="incline-component-angle" stroke-dasharray="none"/><text id="incline-component-angle-label" x="0" y="0" text-anchor="middle" fill="#314b88" stroke="none" font-family="system-ui" font-size="14">α</text></g>
+      <g fill="none" stroke="#72848c" stroke-width="1.2" stroke-dasharray="5 4"><path id="incline-x-axis" marker-end="url(#incline-axis-tip)"/><path id="incline-y-axis" marker-end="url(#incline-axis-tip)"/></g>
+      <text id="incline-x-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">x</text><text id="incline-y-label" x="0" y="0" fill="#526771" font-family="system-ui" font-size="15">y</text>
       <path id="ramp-angle" fill="none" stroke="#173b48" stroke-width="1.7"/>
-      <text id="ramp-angle-label" fill="#173b48" font-size="16" font-family="system-ui">α</text>
-      <rect id="incline-block" x="-26" y="-30" width="52" height="29" rx="4" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>`,
+      <text id="ramp-angle-label" x="0" y="0" text-anchor="middle" fill="#173b48" font-size="16" font-family="system-ui">α</text>
+      <rect id="incline-block" transform="translate(200.40 171.06) rotate(-15)" x="-26" y="-30" width="52" height="30" rx="4" fill="#b9dae3" stroke="#08788b" stroke-width="2"/>`,
     vectors:[
       {from:[192,120],to:[192,187],label:'mg',at:[204,189],name:'weight',kind:'opposing'},
-      {from:[192,120],to:[164,66],label:'Fₙ',at:[145,58],name:'normal'},
+      {from:[192,120],to:[164,66],label:'Fₙ',at:[145,58],name:'normal',kind:'force'},
       {from:[192,120],to:[167,131],label:'Fₓ',at:[148,152],name:'along',kind:'resultant',hidden:true},
       {from:[192,120],to:[218,173],label:'Fᵧ',at:[229,171],name:'across',kind:'resultant',hidden:true}
     ]
   });
-  const model = `<div id="incline-model" class="panel chapter-model">${modelFigure}
+  const model = `<div id="incline-model" class="panel chapter-model">${modelFigure.replace('<svg ','<svg style="max-height:min(38vh,360px)" ')}
     <label for="incline-angle">Lutningsvinkel</label>
-    <select id="incline-angle"><option value="15">15°</option><option value="30">30°</option><option value="45">45°</option></select>
+    <div><input id="incline-angle" type="range" min="0" max="45" step="1" value="15" aria-label="Lutningsvinkel"><span id="incline-angle-value" data-focus-exclude aria-hidden="true"></span></div>
     <button class="primary" type="button" aria-expanded="false">Visa tyngdkraftens komposanter</button>
     <output aria-live="polite"></output>
   </div>`;
 
   function connect() {
-    const panel = document.querySelector('#incline-model'), select = panel.querySelector('select');
+    const panel = document.querySelector('#incline-model'), select = panel.querySelector('input');
     const button = panel.querySelector('button'), output = panel.querySelector('output');
     const arrows = Object.fromEntries(['weight','normal','along','across'].map(key => [key,panel.querySelector('#slope-diagram-'+key)]));
     let shown = false;
@@ -54,41 +57,58 @@
       panel.querySelector('#incline-body').setAttribute('d',`M70 206H${70+run}V${206-rise}Z`);
       panel.querySelector('#incline-edge').setAttribute('d',`M70 206l${run} ${-rise}`);
       panel.querySelector('#incline-block').setAttribute('transform',`translate(${x} ${y}) rotate(${-degrees})`);
-      const length = 61;
+      const length = 82;
+      panel.querySelector('#incline-angle-value').innerHTML = inline(window.Fy1Force.n(degrees)+o('°'));
+      const pos = (a,b) => `${a} ${b}`;
+      const axis = (key,dx,dy) => {
+        panel.querySelector('#incline-'+key+'-axis').setAttribute('d',`M${pos(middleX-70*dx,middleY-70*dy)}L${pos(middleX+116*dx,middleY+116*dy)}`);
+        window.Fy1Force.moveLabel(panel.querySelector('#incline-'+key+'-label'),middleX+116*dx+(key==='x'?-15:6),middleY+116*dy+(key==='x'?15:0));
+      };
+      axis('x',-cosine,sine); axis('y',-sine,-cosine);
       const set = (key, x1, y1, dx, dy, lx, ly) => {
         const line = arrows[key].querySelector('line'), text = arrows[key].querySelector(window.Fy1Force.labelSelector);
         for (const [k,value] of Object.entries({x1,y1,x2:x1+dx,y2:y1+dy})) line.setAttribute(k,value);
+        if(key==='along'||key==='across')line.setAttribute('stroke-dasharray','5 3');
         window.Fy1Force.moveLabel(text,x1+dx+lx,y1+dy+ly);
       };
-      set('weight',middleX,middleY,0,length,-25,0);
-      set('normal',x,y,-length*cosine*sine,-length*cosine*cosine,-17,-8);
-      set('along',middleX,middleY,-length*sine*cosine,length*sine*sine,-25,14);
-      set('across',middleX,middleY,length*cosine*sine,length*cosine*cosine,7,5);
+      set('weight',middleX,middleY,0,length,-32,23);
+      set('normal',middleX,middleY,-length*cosine*sine,-length*cosine*cosine,9,-9);
+      set('along',middleX,middleY,-length*sine*cosine,length*sine*sine,degrees<15?-58:-37,degrees<15?-21:-16);
+      set('across',middleX,middleY,length*cosine*sine,length*cosine*cosine,15,9);
+      const arcX=middleX+38*sine,arcY=middleY+38*cosine;
+      const smallAngle=degrees<15;
+      const arc=`M${arcX} ${arcY}A38 38 0 0 1 ${middleX} ${middleY+38}`;
+      panel.querySelector('#incline-component-angle').setAttribute('d',arc+(smallAngle?` M${arcX} ${arcY}L${middleX+43} ${middleY+47}`:''));
+      window.Fy1Force.moveLabel(panel.querySelector('#incline-component-angle-label'),smallAngle?middleX+52:middleX+57*Math.sin(angle/2),smallAngle?middleY+53:middleY+57*Math.cos(angle/2)+4);
       panel.querySelector('#incline-components').setAttribute('d',
         `M${middleX-length*sine*cosine} ${middleY+length*sine*sine}L${middleX} ${middleY+length}L${middleX+length*cosine*sine} ${middleY+length*cosine*cosine}`);
-      panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown);
-      panel.querySelector('#ramp-angle').setAttribute('d',`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`);
-      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),70+60*Math.cos(angle/2),210-60*Math.sin(angle/2));
-      arrows.along.toggleAttribute('hidden',!shown);
-      arrows.across.toggleAttribute('hidden',!shown);
+      const rampArc=`M${70+48*cosine} ${206-48*sine}A48 48 0 0 1 118 206`;
+      panel.querySelector('#ramp-angle').setAttribute('d',rampArc+(degrees<25&&degrees>0?' M118 206L128 216':''));
+      window.Fy1Force.moveLabel(panel.querySelector('#ramp-angle-label'),degrees<25?132:70+62*Math.cos(angle/2),degrees<25?229:210-62*Math.sin(angle/2));
+      panel.querySelector('#ramp-angle-label').toggleAttribute('hidden',degrees===0);
+      arrows.along.toggleAttribute('hidden',!shown || degrees===0);
+      arrows.across.toggleAttribute('hidden',!shown || degrees===0);
+      panel.querySelector('#incline-guides').toggleAttribute('hidden',!shown || degrees===0);
       button.textContent = shown ? 'Dölj tyngdkraftens komposanter' : 'Visa tyngdkraftens komposanter';
       button.setAttribute('aria-expanded',shown);
-      output.innerHTML = shown ? `Av en tyngdkraft på ${forceValue(10)} verkar ${forceValue(10*sine)} längs planet och ${forceValue(10*cosine)} vinkelrätt in mot planet. Vid kontakt utan acceleration i y-led är ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}.` : '';
+      select.setAttribute('aria-valuetext',degrees+' grader');
+      output.innerHTML = shown ? `<p style="margin:.35em 0">Tyngdkraft: ${forceValue(10)}. Längs planet: ${forceValue(10*sine)}. Vinkelrätt in mot planet: ${forceValue(10*cosine)}</p><p style="margin:.35em 0">${degrees===0?'När planet är horisontellt sammanfaller den vinkelräta komposanten med tyngdkraften.':'Streckade blå pilar: delar av tyngdkraften, inte ytterligare krafter.'}</p><p style="margin:.35em 0">Utan andra krafter i y-led och utan acceleration där: ${inline(sub(v('F'),'n')+o('=')+quantity(decimal(10*cosine),u('N')))}</p>` : '';
     }
 
-    select.addEventListener('change',()=>{shown=false;update();});
+    select.addEventListener('input',update);
     button.addEventListener('click',()=>{shown=!shown;update();});
     panel.closest('.slide').addEventListener('lesson:reset',()=>{shown=false;select.value='15';update();});
     update();
     const model=document.querySelector('#incline-friction-model'), choice=model.querySelector('select'), show=model.querySelector('button'), result=model.querySelector('output');
     let visible=false;
-    function drawArrow(x,y,tip){if(tip===x)return '';return 'M'+x+' '+y+'H'+tip+' m'+(tip>x?-7:7)+' -4 '+(tip>x?7:-7)+' 4 '+(tip>x?-7:7)+' 4';}
+    function drawArrow(x,y,force){if(!force)return '';const dx=-Math.sqrt(3)/2*20*force,dy=.5*20*force,tipX=x+dx,tipY=y+dy,dir=Math.sign(force),ux=-Math.sqrt(3)/2*dir,uy=.5*dir;return `M${x} ${y}L${tipX} ${tipY}M${tipX-8*ux+4*uy} ${tipY-8*uy-4*ux}L${tipX} ${tipY}L${tipX-8*ux-4*uy} ${tipY-8*uy+4*ux}`;}
     function updateFriction(){
       const fr=Number(choice.value), net=5-fr;
-      model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(198,69,198-20*fr));
+      model.querySelector('#incline-ff-arrow').setAttribute('d',drawArrow(186.25,108.74,-fr));
       window.Fy1Force.setLabel(model.querySelector('#incline-ff-label'),'Friktion '+fr+' N');
+      window.Fy1Force.moveLabel(model.querySelector('#incline-ff-label'),186.25+5*Math.sqrt(3)*fr-12,108.74-5*fr-25);
       model.querySelector('#incline-result-group').toggleAttribute('hidden',!visible);
-      model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(198,124,198+20*net));
+      model.querySelector('#incline-result-arrow').setAttribute('d',drawArrow(190,258,net));
       window.Fy1Force.setLabel(model.querySelector('#incline-result-label'),'Fᵣₑₛ = '+String(net).replace('-','−')+' N');
       result.textContent=visible?(net>0?'Farten ökar utför.':net===0?'Farten är konstant.':'Klossen bromsar medan den glider utför.'):'';
       show.setAttribute('aria-expanded',visible);show.textContent=visible?'Dölj resultanten':'Visa resultanten';
@@ -131,13 +151,38 @@
         title:'Dela upp tyngdkraften',
         label:'Förutsäg och pröva',
         body:`<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>x</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math> längs planet. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>y</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">cos</mi><mi>α</mi></mrow></math> in mot planet.</p>
-          ${question('Välj 30°. Beräkna båda komposanterna för en tyngdkraft på 10 N. Öka sedan vinkeln. Vilken komposant växer? Följ de streckade linjerna i figuren.')}`,
+          ${question('Dra reglaget till 30°. Beräkna båda komposanterna för en tyngdkraft på 10 N. Öka sedan vinkeln. Vilken komposant växer? Följ hur koordinataxlarna vrids men tyngdkraften alltid är lodrät. Jämför vinkeln vid rampens fot med vinkeln i komposanttriangeln.')}`,
         side:model
       },
       {
         title:'Jämför krafterna längs planet',
         label:'Tänk, jämför, dela',
-        side: "<div class=\"panel chapter-model\" id=\"incline-friction-model\"><svg id=\"incline-friction-svg\" viewBox=\"0 0 396 158\" role=\"img\" aria-label=\"Kraftkomposant utför och friktion uppför längs planet, uträtad koordinataxel\" style=\"display:block;width:100%;height:auto\"><g fill=\"#173b48\" font-family=\"system-ui,sans-serif\" font-size=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 88L372 88\" stroke=\"#173b48\" stroke-width=\"2\" fill=\"none\" /><rect x=\"167\" y=\"52\" width=\"62\" height=\"35\" rx=\"3\" fill=\"#dcecf0\" stroke=\"#173b48\" stroke-width=\"1.5\"/><path d=\"M198 69L298 69 M291.0574465625788 72.9750411027499L298 69L291.0574465625788 65.0249588972501\" stroke=\"#08788b\" stroke-width=\"3\" fill=\"none\"/><text x=\"256\" y=\"51\" text-anchor=\"middle\">Fₓ = 5 N</text><path id=\"incline-ff-arrow\" stroke=\"#ad531c\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-ff-label\" x=\"85\" y=\"51\" text-anchor=\"middle\"></text><path d=\"M245 22L315 22 M308.0574465625788 25.975041102749895L315 22L308.0574465625788 18.024958897250105\" stroke=\"#173b48\" stroke-width=\"3\" fill=\"none\"/><text x=\"235\" y=\"16\" font-size=\"13\">v utför</text><g id=\"incline-result-group\" hidden><path id=\"incline-result-arrow\" stroke=\"#314b88\" stroke-width=\"3\" fill=\"none\"/><text id=\"incline-result-label\" x=\"198\" y=\"148\" text-anchor=\"middle\"></text></g><text x=\"198\" y=\"109\" text-anchor=\"middle\" font-size=\"12\">Axeln längs planet · utför är positivt</text></g></svg><label for=\"incline-friction-choice\">Glidfriktion i exemplet</label><select id=\"incline-friction-choice\"><option value=\"3\">3 N</option><option value=\"5\">5 N</option><option value=\"7\">7 N</option></select><button class=\"primary\" type=\"button\" aria-expanded=\"false\">Visa resultanten</button><output aria-live=\"polite\"></output></div>",
+        side: `<div class="panel chapter-model" id="incline-friction-model">
+          <svg id="incline-friction-svg" viewBox="0 0 396 300" role="img" aria-label="Kloss på ett 30 graders lutande plan. Tyngdkraftens komposant utför och glidfriktionen uppför. Resultanten visas separat parallellt med planet." style="display:block;width:100%;height:auto;max-height:min(38vh,360px)">
+            
+            <path d="M32 218H350V34.4Z" fill="#e1edf0" stroke="#69868e" stroke-width="2"/>
+            <path d="M32 218L350 34.4" stroke="#08788b" stroke-width="4" fill="none"/>
+            <path d="M75.3 193A50 50 0 0 1 82 218" stroke="#173b48" fill="none"/>
+            <g font-family="system-ui,sans-serif" fill="#173b48" font-size="15" stroke-linecap="round" stroke-linejoin="round">
+              <text x="87" y="210">30°</text>
+              <rect x="-26" y="-35" width="52" height="35" rx="3" transform="translate(195 123.9) rotate(-30)" fill="#b9dae3" stroke="#08788b" stroke-width="1.5"/>
+              <path d="M186.25 108.74L99.65 158.74 M108.55 157.24L99.65 158.74L105.55 151.74" stroke="#08788b" stroke-width="3" fill="none"/>
+              <text x="48" y="143">Fₓ = 5 N</text>
+              <path id="incline-ff-arrow" stroke="#ad531c" stroke-width="3" fill="none"/>
+              <text id="incline-ff-label" x="258" y="100" text-anchor="middle" fill="#ad531c"></text>
+              <path d="M153 43L105 70 M113 69L105 70L109 62" stroke="#173b48" stroke-width="2.5" fill="none"/>
+              <text x="93" y="39" font-size="13">v utför</text>
+              <g id="incline-result-group" hidden>
+                <path d="M138 288L242 228" stroke="#72848c" stroke-width="1" stroke-dasharray="4 4"/>
+                <path id="incline-result-arrow" stroke="#314b88" stroke-width="3" fill="none"/>
+                <text id="incline-result-label" x="305" y="270" text-anchor="middle"></text>
+              </g>
+            </g>
+          </svg>
+          <p class="figcap">Krafterna längs planet är markerade. Utför är positivt.</p>
+          <label for="incline-friction-choice">Glidfriktion i exemplet</label>
+          <select id="incline-friction-choice"><option value="3">3 N</option><option value="5">5 N</option><option value="7">7 N</option></select>
+          <button class="primary" type="button" aria-expanded="false">Visa resultanten</button><output aria-live="polite"></output></div>`,
         body:`<p>För en kloss som redan glider nedåt verkar friktionen uppåt. Välj positiv riktning utför.</p>
           ${question('Förutsäg vad som händer med farten i tre lägen. Friktionen är mindre än, lika stor som eller större än <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi></mrow></math>. Motivera med tecknet på kraftresultanten.')}`,
         steps:['<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mtext>res</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">sin</mi><mi>α</mi><mo>−</mo><msub><mi>F</mi><mtext>fr</mtext></msub></mrow></math>. Positiv resultant ger ökande fart utför. Noll ger konstant hastighet. Negativ resultant bromsar klossen. En kloss som från början står still kan bli kvar med hjälp av vilofriktion.</p>']

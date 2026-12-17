@@ -1,0 +1,5 @@
+const origin=process.env.JAFLA_V3_ORIGIN||'http://127.0.0.1:8790';
+import {chromium,webkit} from 'playwright';import assert from 'node:assert/strict';
+const b=await (process.env.ENGINE==='webkit'?webkit:chromium).launch();const p=await b.newPage();
+try{for(const width of [1100,1280,1920])for(const lesson of ['areasatsen','trigonometriska-ekvationer']){await p.setViewportSize({width,height:900});await p.goto(origin+'/mato1c/kapitel-4/'+lesson+'/');await p.locator('#j15-open').click();const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1 ·'}).waitFor();await p.locator('#next').click({timeout:3000});await panel.locator('#context').filter({hasText:'Bild 2 ·'}).waitFor();assert.ok(await p.evaluate(()=>document.querySelector('#j15-dialog').getBoundingClientRect().top>=document.querySelector('main').getBoundingClientRect().bottom-2));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}console.log('PASS next-slide button remains clickable with help below the lesson at 1100,1280,1920px')}
+finally{await b.close()}

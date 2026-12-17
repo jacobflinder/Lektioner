@@ -1,0 +1,5986 @@
+{
+  "schema": 1,
+  "sourceCommit": "de20a615cc5d943f630f95b66f863d57b9eda4a5",
+  "scope": "Navigation metadata from technical register and five plans; no lesson or assessment bodies.",
+  "sources": {
+    "granskning/fokuslage-register.md": "481ea38c87b05f7836311239020ba92dbe5a3540",
+    "fy1/planering/index.html": "1a36b22843c441748f6ff117219eb815da1d0df4",
+    "fy2/planering/index.html": "e1b94beb1d6b4e944dbefe2912492adaf94494db",
+    "mato1c/planering/index.html": "7a7aea9abd208481c5e89463a73bf0599730589d",
+    "ma4/planering/index.html": "0a762d4a8b389932a683daf6c463404555e532cb",
+    "ma5/planering/index.html": "ef4b5269e0e5438a71629d3448e6b3382ef64ab2"
+  },
+  "registerCount": 224,
+  "excludedAssessmentPaths": 6,
+  "lessons": [
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Densitet",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-2/densitet/index.html",
+      "url": "fy1/kapitel-2/densitet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Mätnoggrannhet och värdesiffror",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-2/matnoggrannhet/index.html",
+      "url": "fy1/kapitel-2/matnoggrannhet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "SI-systemet",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-2/si-systemet/index.html",
+      "url": "fy1/kapitel-2/si-systemet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Storheter och enheter",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-2/storheter-och-enheter/index.html",
+      "url": "fy1/kapitel-2/storheter-och-enheter/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Acceleration och tyngdacceleration",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/acceleration/index.html",
+      "url": "fy1/kapitel-3/acceleration/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Hastighet",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/hastighet/index.html",
+      "url": "fy1/kapitel-3/hastighet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Hastigheten för en vagn – laboration",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/hastigheten-for-en-vagn/index.html",
+      "url": "fy1/kapitel-3/hastigheten-for-en-vagn/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Konstant acceleration",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/konstant-acceleration/index.html",
+      "url": "fy1/kapitel-3/konstant-acceleration/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "s–t-graf",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/s-t-graf/index.html",
+      "url": "fy1/kapitel-3/s-t-graf/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "v–t-graf och a–t-graf",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-3/v-t-och-a-t-grafer/index.html",
+      "url": "fy1/kapitel-3/v-t-och-a-t-grafer/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – kraftkapitlet",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/extra-ovning-kraftkapitlet/index.html",
+      "url": "fy1/kapitel-4/extra-ovning-kraftkapitlet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – Newtons första och andra lag",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/extra-ovning-newtons-lagar/index.html",
+      "url": "fy1/kapitel-4/extra-ovning-newtons-lagar/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Friktion",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/friktion/index.html",
+      "url": "fy1/kapitel-4/friktion/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Diverse krafter – Hookes lag och gravitationslagen",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/index.html",
+      "url": "fy1/kapitel-4/hookes-lag-och-gravitationslagen/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Kraftmoment och tyngdpunkt",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/index.html",
+      "url": "fy1/kapitel-4/kraftmoment-och-tyngdpunkt/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Lutande plan",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/lutande-plan/index.html",
+      "url": "fy1/kapitel-4/lutande-plan/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Newtons andra lag",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/newtons-andra-lag/index.html",
+      "url": "fy1/kapitel-4/newtons-andra-lag/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Krafter och Newtons första lag",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/newtons-forsta-lag/index.html",
+      "url": "fy1/kapitel-4/newtons-forsta-lag/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Newtons tredje lag",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/newtons-tredje-lag/index.html",
+      "url": "fy1/kapitel-4/newtons-tredje-lag/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Laboration – olika krafter",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/olika-krafter/index.html",
+      "url": "fy1/kapitel-4/olika-krafter/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Laboration 13 – PhET",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/phet-newtons-andra-lag/index.html",
+      "url": "fy1/kapitel-4/phet-newtons-andra-lag/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Tyngdkraft och normalkraft",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/tyngdkraft-och-normalkraft/index.html",
+      "url": "fy1/kapitel-4/tyngdkraft-och-normalkraft/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Försök med vagn och vikt",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-4/vagn-och-vikt/index.html",
+      "url": "fy1/kapitel-4/vagn-och-vikt/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Arbete och energi",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/arbete-och-energi/index.html",
+      "url": "fy1/kapitel-5/arbete-och-energi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Bokarbete, Socrative och fotad uppgift",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/bokarbete-arbete-och-energi/index.html",
+      "url": "fy1/kapitel-5/bokarbete-arbete-och-energi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Effekt och verkningsgrad",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/effekt-och-verkningsgrad/index.html",
+      "url": "fy1/kapitel-5/effekt-och-verkningsgrad/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Elastiska och oelastiska stötar",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/index.html",
+      "url": "fy1/kapitel-5/elastiska-och-oelastiska-stotar/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – arbete, energi och effekt",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/extra-ovning-energi/index.html",
+      "url": "fy1/kapitel-5/extra-ovning-energi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – vagnens energi",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/extra-vagnens-energi/index.html",
+      "url": "fy1/kapitel-5/extra-vagnens-energi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – vinschens effekt",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/extra-vinschens-effekt/index.html",
+      "url": "fy1/kapitel-5/extra-vinschens-effekt/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Läs laborationen",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/index.html",
+      "url": "fy1/kapitel-5/laboration-impuls-och-rorelsemangd/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Läges- och rörelseenergi",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/lage-och-rorelseenergi/index.html",
+      "url": "fy1/kapitel-5/lage-och-rorelseenergi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Repetition 5.1–5.3 – arbete och mekanisk energi",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/repetition-arbete-och-energi/index.html",
+      "url": "fy1/kapitel-5/repetition-arbete-och-energi/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Repetition 5.1–5.3 – effekt och verkningsgrad",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/index.html",
+      "url": "fy1/kapitel-5/repetition-effekt-och-verkningsgrad/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Rörelsemängd och impuls",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-5/rorelsemangd-och-impuls/index.html",
+      "url": "fy1/kapitel-5/rorelsemangd-och-impuls/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Arkimedes princip",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-6/arkimedes-princip/index.html",
+      "url": "fy1/kapitel-6/arkimedes-princip/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Extra övning – tryck och gaser",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-6/extra-tryck-och-gaser/index.html",
+      "url": "fy1/kapitel-6/extra-tryck-och-gaser/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Ideala gaslagen",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-6/ideala-gaslagen/index.html",
+      "url": "fy1/kapitel-6/ideala-gaslagen/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Tryck",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-6/tryck/index.html",
+      "url": "fy1/kapitel-6/tryck/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Laboration – specifik värmekapacitet",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-7/laboration-specifik-varmekapacitet/index.html",
+      "url": "fy1/kapitel-7/laboration-specifik-varmekapacitet/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Repetition – tryck och värme",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-7/repetition-tryck-och-varme/index.html",
+      "url": "fy1/kapitel-7/repetition-tryck-och-varme/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Smälta och stelna",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-7/smalta-och-stelna/index.html",
+      "url": "fy1/kapitel-7/smalta-och-stelna/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Uppgifter och labbrapport",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-7/uppgifter-och-labbrapport/index.html",
+      "url": "fy1/kapitel-7/uppgifter-och-labbrapport/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "Värme och temperatur 1",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-7/varme-och-temperatur/index.html",
+      "url": "fy1/kapitel-7/varme-och-temperatur/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.1 Coulombs lag",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/coulombs-lag/index.html",
+      "url": "fy1/kapitel-8/coulombs-lag/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.4 Elektrisk effekt",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/effekt/index.html",
+      "url": "fy1/kapitel-8/effekt/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.5 Elektriska fält",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/elektriska-falt/index.html",
+      "url": "fy1/kapitel-8/elektriska-falt/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.2 Elektriska kretsar",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/elektriska-kretsar/index.html",
+      "url": "fy1/kapitel-8/elektriska-kretsar/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.6 Potential",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/potential/index.html",
+      "url": "fy1/kapitel-8/potential/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "8.3 Serie- och parallellkoppling",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-8/serie-parallell/index.html",
+      "url": "fy1/kapitel-8/serie-parallell/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.5 Aktivitet och halveringstid",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+      "url": "fy1/kapitel-9/aktivitet-och-halveringstid/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.2 Elektromagnetisk strålning",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/elektromagnetisk-stralning/index.html",
+      "url": "fy1/kapitel-9/elektromagnetisk-stralning/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.8 Fusion och fission",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/fusion-och-fission/index.html",
+      "url": "fy1/kapitel-9/fusion-och-fission/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.3 Isotoper och nuklider",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/isotoper-och-nuklider/index.html",
+      "url": "fy1/kapitel-9/isotoper-och-nuklider/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.4 Kärnreaktioner",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/karnreaktioner/index.html",
+      "url": "fy1/kapitel-9/karnreaktioner/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.9 Medicinska metoder",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/medicinska-metoder/index.html",
+      "url": "fy1/kapitel-9/medicinska-metoder/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.1 Standardmodellen",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/standardmodellen/index.html",
+      "url": "fy1/kapitel-9/standardmodellen/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.7 Stråldoser",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/straldoser/index.html",
+      "url": "fy1/kapitel-9/straldoser/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy1",
+      "title": "9.6 Strålning möter materia",
+      "titleStatus": "planering",
+      "path": "fy1/kapitel-9/stralning-moter-materia/index.html",
+      "url": "fy1/kapitel-9/stralning-moter-materia/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Cirkulär centralrörelse",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/cirkular-centralrorelse/index.html",
+      "url": "fy2/kapitel-1/cirkular-centralrorelse/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Cirkulär centralrörelse fortsätter – Nisse-blad",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/index.html",
+      "url": "fy2/kapitel-1/fortsatt-cirkular-centralrorelse/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Grundton overtoner klang",
+      "titleStatus": "filnamn/sökord",
+      "path": "fy2/kapitel-2/grundton-overtoner-klang/index.html",
+      "url": "fy2/kapitel-2/grundton-overtoner-klang/",
+      "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Växelström och effektivvärde",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Demonstrationer elektromagnetism",
+      "titleStatus": "filnamn/sökord",
+      "path": "fy2/kapitel-3/demonstrationer-elektromagnetism/index.html",
+      "url": "fy2/kapitel-3/demonstrationer-elektromagnetism/",
+      "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Elektriska fält och kaströrelse i fält",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/elektriska-falt/index.html",
+      "url": "fy2/kapitel-3/elektriska-falt/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Induktionslagen fortsätter",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/induktion/index.html",
+      "url": "fy2/kapitel-3/induktion/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Jordens magnetfält",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/jordens-magnetfalt/index.html",
+      "url": "fy2/kapitel-3/jordens-magnetfalt/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Laddade partiklar i magnetfält",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/laddade-partiklar/index.html",
+      "url": "fy2/kapitel-3/laddade-partiklar/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Magnetism: magnetiskt flöde och flödestäthet",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/magnetism/index.html",
+      "url": "fy2/kapitel-3/magnetism/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Räknestugor måndag och tisdag",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/raknestuga-kraft-jordfalt/index.html",
+      "url": "fy2/kapitel-3/raknestuga-kraft-jordfalt/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Raknestuga",
+      "titleStatus": "filnamn/sökord",
+      "path": "fy2/kapitel-3/raknestuga/index.html",
+      "url": "fy2/kapitel-3/raknestuga/",
+      "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Spolar",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/spolar-och-solenoider/index.html",
+      "url": "fy2/kapitel-3/spolar-och-solenoider/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Ström ger magnetfält och lång rak ledare",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-3/strom-ger-magnetfalt/index.html",
+      "url": "fy2/kapitel-3/strom-ger-magnetfalt/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Atomens elektronstruktur och spektrum",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/atomens-elektronstruktur/index.html",
+      "url": "fy2/kapitel-4/atomens-elektronstruktur/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Brytningslagen för ljus",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/brytningslagen/index.html",
+      "url": "fy2/kapitel-4/brytningslagen/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Gemensam laboration med CD och DVD",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/cd-laboration/index.html",
+      "url": "fy2/kapitel-4/cd-laboration/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Comptoneffekt, parbildning och annihilation",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/compton-parbildning-annihilation/index.html",
+      "url": "fy2/kapitel-4/compton-parbildning-annihilation/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Diffraktion",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/diffraktion/index.html",
+      "url": "fy2/kapitel-4/diffraktion/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Elektromagnetiska vågor",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Fotoelektrisk effekt",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/fotoelektrisk-effekt/index.html",
+      "url": "fy2/kapitel-4/fotoelektrisk-effekt/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Interferens i spalt och gitter",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/interferens-spalt-gitter/index.html",
+      "url": "fy2/kapitel-4/interferens-spalt-gitter/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Kvanttal och Pauliprincipen",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/kvanttal-pauliprincipen/index.html",
+      "url": "fy2/kapitel-4/kvanttal-pauliprincipen/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Partiklars vågegenskaper och de Broglie",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/partiklars-vagegenskaper/index.html",
+      "url": "fy2/kapitel-4/partiklars-vagegenskaper/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Räknestuga",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/raknestuga-v7-v8/index.html",
+      "url": "fy2/kapitel-4/raknestuga-v7-v8/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Röntgenstrålning",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/rontgen/index.html",
+      "url": "fy2/kapitel-4/rontgen/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Temperaturstrålning och ljus som partikel",
+      "titleStatus": "planering",
+      "path": "fy2/kapitel-4/temperaturstralning/index.html",
+      "url": "fy2/kapitel-4/temperaturstralning/",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Fy2",
+      "title": "Grupparbete",
+      "titleStatus": "filnamn/sökord",
+      "path": "fy2/kapitel-5/grupparbete/index.html",
+      "url": "fy2/kapitel-5/grupparbete/",
+      "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Additions- och subtraktionsformler",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/additions-och-subtraktionsformler/index.html",
+      "url": "ma4/kapitel-1/additions-och-subtraktionsformler/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Ekvationer och formler",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/ekvationer-och-formler/index.html",
+      "url": "ma4/kapitel-1/ekvationer-och-formler/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Enhetscirkeln – symmetrier och exakta värden",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/enhetscirkeln-symmetrier/index.html",
+      "url": "ma4/kapitel-1/enhetscirkeln-symmetrier/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Enhetscirkeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/enhetscirkeln/index.html",
+      "url": "ma4/kapitel-1/enhetscirkeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Formler för dubbla vinkeln, fortsättning",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html",
+      "url": "ma4/kapitel-1/formler-for-dubbla-vinkeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Förskjutna kurvor och ekvationen för en sinusformad kurva",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/forskjutna-kurvor/index.html",
+      "url": "ma4/kapitel-1/forskjutna-kurvor/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Radianer och trigonometriska ekvationer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/index.html",
+      "url": "ma4/kapitel-1/radianer-och-trigonometriska-ekvationer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Sinus- och cosinusfunktioner",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/sinus-och-cosinusfunktioner/index.html",
+      "url": "ma4/kapitel-1/sinus-och-cosinusfunktioner/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Kurvan y = a sin x + b cos x",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/summan-av-sinus-och-cosinus/index.html",
+      "url": "ma4/kapitel-1/summan-av-sinus-och-cosinus/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Tangensfunktioner",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/tangensfunktioner/index.html",
+      "url": "ma4/kapitel-1/tangensfunktioner/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Trigonometri och trianglar",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/index.html",
+      "url": "ma4/kapitel-1/trigonometri-och-trianglar/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer och digitala verktyg",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/index.html",
+      "url": "ma4/kapitel-1/trigonometriska-ekvationer-och-digitala-verktyg/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/trigonometriska-ekvationer/index.html",
+      "url": "ma4/kapitel-1/trigonometriska-ekvationer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Trigonometriska ettan",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/trigonometriska-ettan/index.html",
+      "url": "ma4/kapitel-1/trigonometriska-ettan/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Trigonometriska modeller",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-1/trigonometriska-modeller/index.html",
+      "url": "ma4/kapitel-1/trigonometriska-modeller/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Asymptoter",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/asymptoter/index.html",
+      "url": "ma4/kapitel-2/asymptoter/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Derivatan av exponential- och logaritmfunktioner",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/index.html",
+      "url": "ma4/kapitel-2/derivatan-av-exponential-och-logaritmfunktioner/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Derivatan av sinus och cosinus",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/index.html",
+      "url": "ma4/kapitel-2/derivatan-av-sinus-och-cosinus/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Derivator och grafer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/derivator-och-grafer/index.html",
+      "url": "ma4/kapitel-2/derivator-och-grafer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Derivator och tillämpningar",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/derivator-och-tillampningar/index.html",
+      "url": "ma4/kapitel-2/derivator-och-tillampningar/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Deriveringsregler I – repetition",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/deriveringsregler-repetition/index.html",
+      "url": "ma4/kapitel-2/deriveringsregler-repetition/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Kedjeregeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/kedjeregeln/index.html",
+      "url": "ma4/kapitel-2/kedjeregeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Kvotregeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/kvotregeln/index.html",
+      "url": "ma4/kapitel-2/kvotregeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Olika typer av grafer och dominerande term",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/index.html",
+      "url": "ma4/kapitel-2/olika-typer-av-grafer-och-dominerande-term/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Produktregeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/produktregeln/index.html",
+      "url": "ma4/kapitel-2/produktregeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Skissa grafer med hjälp av derivata och asymptoter",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/index.html",
+      "url": "ma4/kapitel-2/skissa-grafer-med-derivata-och-asymptoter/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Tillämpningar med kedjeregeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-2/tillampningar-med-kedjeregeln/index.html",
+      "url": "ma4/kapitel-2/tillampningar-med-kedjeregeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Area under x-axeln",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/area-under-x-axeln/index.html",
+      "url": "ma4/kapitel-3/area-under-x-axeln/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Arean mellan två kurvor",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/arean-mellan-tva-kurvor/index.html",
+      "url": "ma4/kapitel-3/arean-mellan-tva-kurvor/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Integralberäkningar",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/integralberakningar/index.html",
+      "url": "ma4/kapitel-3/integralberakningar/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Integraler och storheter",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/integraler-och-storheter/index.html",
+      "url": "ma4/kapitel-3/integraler-och-storheter/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Primitiva funktioner",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/primitiva-funktioner/index.html",
+      "url": "ma4/kapitel-3/primitiva-funktioner/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Rotationsvolymer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/rotationsvolymer/index.html",
+      "url": "ma4/kapitel-3/rotationsvolymer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Sannolikhetsfördelning",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-3/sannolikhetsfordelning/index.html",
+      "url": "ma4/kapitel-3/sannolikhetsfordelning/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Andragradsekvationer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/andragradsekvationer/index.html",
+      "url": "ma4/kapitel-4/andragradsekvationer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "de Moivres formel",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/de-moivre/index.html",
+      "url": "ma4/kapitel-4/de-moivre/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Ekvationen z n = a",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/ekvationen-zn-a/index.html",
+      "url": "ma4/kapitel-4/ekvationen-zn-a/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Enhetscirkeln",
+      "titleStatus": "filnamn/sökord",
+      "path": "ma4/kapitel-4/enhetscirkeln/index.html",
+      "url": "ma4/kapitel-4/enhetscirkeln/",
+      "source": "granskning/fokuslage-register.md"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Eulers formel",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/eulers-formel/index.html",
+      "url": "ma4/kapitel-4/eulers-formel/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Faktorsatsen",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/faktorsatsen/index.html",
+      "url": "ma4/kapitel-4/faktorsatsen/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Polynomekvationer av högre grad",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/hogre-grad/index.html",
+      "url": "ma4/kapitel-4/hogre-grad/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Komplexa tal och imaginära enheten i",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/komplexa-tal-och-i/index.html",
+      "url": "ma4/kapitel-4/komplexa-tal-och-i/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Komplexa tal som vektorer",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/komplexa-tal-som-vektorer/index.html",
+      "url": "ma4/kapitel-4/komplexa-tal-som-vektorer/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Beräkningar, konjugat och absolutbelopp",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/konjugat-och-absolutbelopp/index.html",
+      "url": "ma4/kapitel-4/konjugat-och-absolutbelopp/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Multiplicera och dividera med i",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/multiplicera-dividera-med-i/index.html",
+      "url": "ma4/kapitel-4/multiplicera-dividera-med-i/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Multiplikation och division med komplexa tal",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/multiplikation-division-komplexa/index.html",
+      "url": "ma4/kapitel-4/multiplikation-division-komplexa/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Polär form",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/polar-form/index.html",
+      "url": "ma4/kapitel-4/polar-form/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Multiplikation och division i polär form",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/polar-multiplikation-division/index.html",
+      "url": "ma4/kapitel-4/polar-multiplikation-division/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma4",
+      "title": "Polynomdivision",
+      "titleStatus": "planering",
+      "path": "ma4/kapitel-4/polynomdivision/index.html",
+      "url": "ma4/kapitel-4/polynomdivision/",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Binomialsatsen",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/binomialsatsen/index.html",
+      "url": "ma5/kapitel-1/binomialsatsen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Introduktion Ma5",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/introduktion/index.html",
+      "url": "ma5/kapitel-1/introduktion/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Kombinationer",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "url": "ma5/kapitel-1/kombinationer/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Kombinatorik och sannolikhetslära",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "url": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Lådprincipen",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/ladprincipen/index.html",
+      "url": "ma5/kapitel-1/ladprincipen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Mängder – grundbegrepp",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/mangder-grundbegrepp/index.html",
+      "url": "ma5/kapitel-1/mangder-grundbegrepp/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Mängdoperatorer",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/mangdoperatorer/index.html",
+      "url": "ma5/kapitel-1/mangdoperatorer/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Multiplikations- och additionsprincipen",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+      "url": "ma5/kapitel-1/multiplikations-och-additionsprincipen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Permutationer",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "url": "ma5/kapitel-1/permutationer/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Venndiagram",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-1/venndiagram/index.html",
+      "url": "ma5/kapitel-1/venndiagram/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Direkta bevis",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/bevis/direkta/index.html",
+      "url": "ma5/kapitel-2/bevis/direkta/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Indirekta bevis",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/bevis/indirekta/index.html",
+      "url": "ma5/kapitel-2/bevis/indirekta/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Fler exempel med lösningar",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/bevis/induktion/exempel/index.html",
+      "url": "ma5/kapitel-2/bevis/induktion/exempel/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Induktionsbevis",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/bevis/induktion/index.html",
+      "url": "ma5/kapitel-2/bevis/induktion/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Delbarhet och primtal",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/delbarhet-och-primtal/index.html",
+      "url": "ma5/kapitel-2/delbarhet-och-primtal/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Gemensamma och icke gemensamma faktorer",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/index.html",
+      "url": "ma5/kapitel-2/gemensamma-och-icke-gemensamma-faktorer/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Kongruens och moduloräkning",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/kongruens-och-modulorakning/index.html",
+      "url": "ma5/kapitel-2/kongruens-och-modulorakning/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Aritmetiska talföljder",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talfoljder/aritmetiska/index.html",
+      "url": "ma5/kapitel-2/talfoljder/aritmetiska/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Geometriska talföljder",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talfoljder/geometriska/index.html",
+      "url": "ma5/kapitel-2/talfoljder/geometriska/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Talföljder – inledning",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talfoljder/inledning/index.html",
+      "url": "ma5/kapitel-2/talfoljder/inledning/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Rekursionsformler",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talfoljder/rekursionsformler/index.html",
+      "url": "ma5/kapitel-2/talfoljder/rekursionsformler/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Ekonomiska, natur- och samhällsvetenskapliga tillämpningar",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talfoljder/tillampningar/index.html",
+      "url": "ma5/kapitel-2/talfoljder/tillampningar/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Talsystem med olika baser",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-2/talsystem-med-olika-baser/index.html",
+      "url": "ma5/kapitel-2/talsystem-med-olika-baser/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Implicit derivering",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-3/implicit-derivering/index.html",
+      "url": "ma5/kapitel-3/implicit-derivering/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Partiell integration",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-3/partiell-integration/index.html",
+      "url": "ma5/kapitel-3/partiell-integration/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Repetition av derivator",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-3/repetition/index.html",
+      "url": "ma5/kapitel-3/repetition/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Integrering med substitution",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-3/substitution/index.html",
+      "url": "ma5/kapitel-3/substitution/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Andra ordningens differentialekvation",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/homogena-andra-ordningen/index.html",
+      "url": "ma5/kapitel-4/homogena-andra-ordningen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Differentialekvationer y ′ + a y = 0",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/homogena-forsta-ordningen/index.html",
+      "url": "ma5/kapitel-4/homogena-forsta-ordningen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Den inhomogena ekvationen – andra ordningen",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/inhomogena-andra-ordningen/index.html",
+      "url": "ma5/kapitel-4/inhomogena-andra-ordningen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Den inhomogena ekvationen – första ordningen",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/inhomogena-forsta-ordningen/index.html",
+      "url": "ma5/kapitel-4/inhomogena-forsta-ordningen/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Differentialekvationer och primitiva funktioner",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/primitiva-funktioner/index.html",
+      "url": "ma5/kapitel-4/primitiva-funktioner/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma5",
+      "title": "Verifiering av en lösning",
+      "titleStatus": "planering",
+      "path": "ma5/kapitel-4/verifiering/index.html",
+      "url": "ma5/kapitel-4/verifiering/",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Absolutbelopp",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/absolutbelopp/index.html",
+      "url": "mato1c/kapitel-1/absolutbelopp/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Ekvationer – andra passet",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/ekvationer-och-faktorisering/index.html",
+      "url": "mato1c/kapitel-1/ekvationer-och-faktorisering/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Ekvationer och rationella uttryck",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/index.html",
+      "url": "mato1c/kapitel-1/ekvationer-och-rationella-uttryck/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Ekvationer – första passet",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/ekvationer/index.html",
+      "url": "mato1c/kapitel-1/ekvationer/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Förkorta rationella uttryck",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/forkorta-rationella-uttryck/index.html",
+      "url": "mato1c/kapitel-1/forkorta-rationella-uttryck/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Funktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/funktioner/index.html",
+      "url": "mato1c/kapitel-1/funktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Gränsvärde",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/gransvarde/index.html",
+      "url": "mato1c/kapitel-1/gransvarde/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Introduktion",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/introduktion/index.html",
+      "url": "mato1c/kapitel-1/introduktion/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Kontinuerliga funktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/kontinuerliga-funktioner/index.html",
+      "url": "mato1c/kapitel-1/kontinuerliga-funktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Multiplicera och dividera",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/index.html",
+      "url": "mato1c/kapitel-1/multiplicera-och-dividera-rationella-uttryck/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Polynom och räkneregler",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/polynom-och-rakneregler/index.html",
+      "url": "mato1c/kapitel-1/polynom-och-rakneregler/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Polynomfunktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/polynomfunktioner/index.html",
+      "url": "mato1c/kapitel-1/polynomfunktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Rationella uttryck",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/rationella-uttryck/index.html",
+      "url": "mato1c/kapitel-1/rationella-uttryck/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Tangent, sekant och gränsvärde",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-1/tangent-och-sekant/index.html",
+      "url": "mato1c/kapitel-1/tangent-och-sekant/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Ändringskvoter",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/andringskvoter/index.html",
+      "url": "mato1c/kapitel-2/andringskvoter/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Begreppet derivata",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/begreppet-derivata/index.html",
+      "url": "mato1c/kapitel-2/begreppet-derivata/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Derivatans definition",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/derivatans-definition/index.html",
+      "url": "mato1c/kapitel-2/derivatans-definition/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Deriveringsregler",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/deriveringsregler/index.html",
+      "url": "mato1c/kapitel-2/deriveringsregler/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Exponentialfunktioner och naturliga logaritmer",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/index.html",
+      "url": "mato1c/kapitel-2/exponentialfunktioner-och-logaritmer/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Mer om derivatan av polynomfunktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/mer-om-polynom/index.html",
+      "url": "mato1c/kapitel-2/mer-om-polynom/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Numerisk derivering och digitala verktyg",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/numerisk-derivering/index.html",
+      "url": "mato1c/kapitel-2/numerisk-derivering/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Derivatan av potensfunktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/potensfunktioner/index.html",
+      "url": "mato1c/kapitel-2/potensfunktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Tangenter och derivata",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/tangenter-och-derivata/index.html",
+      "url": "mato1c/kapitel-2/tangenter-och-derivata/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Tillämpningar",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-2/tillampningar/index.html",
+      "url": "mato1c/kapitel-2/tillampningar/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Andraderivatan",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/andraderivatan/index.html",
+      "url": "mato1c/kapitel-3/andraderivatan/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Andraderivatan och funktionens graf",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/index.html",
+      "url": "mato1c/kapitel-3/andraderivatans-roll-for-grafen/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Blandade problem",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/blandade-problem/index.html",
+      "url": "mato1c/kapitel-3/blandade-problem/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Deriverbarhet",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/deriverbarhet/index.html",
+      "url": "mato1c/kapitel-3/deriverbarhet/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Extrempunkter och terrasspunkter",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html",
+      "url": "mato1c/kapitel-3/extrempunkter-och-terrasspunkter/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Extremvärdesproblem med polynomfunktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/index.html",
+      "url": "mato1c/kapitel-3/extremvardesproblem-polynomfunktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Funktionens graf och derivatornas grafer",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/index.html",
+      "url": "mato1c/kapitel-3/funktionens-graf-och-derivatornas-grafer/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Integralberäkning med primitiv funktion",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/index.html",
+      "url": "mato1c/kapitel-3/integralberakning-med-primitiv-funktion/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Integral och area",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/integraler-och-area/index.html",
+      "url": "mato1c/kapitel-3/integraler-och-area/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Mer om integraler",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/mer-om-integraler/index.html",
+      "url": "mato1c/kapitel-3/mer-om-integraler/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Extremvärdesproblem med modellering och fler extremvärdesproblem",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/index.html",
+      "url": "mato1c/kapitel-3/modellering-och-fler-extremvardesproblem/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner med villkor",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/index.html",
+      "url": "mato1c/kapitel-3/primitiva-funktioner-med-villkor/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/primitiva-funktioner/index.html",
+      "url": "mato1c/kapitel-3/primitiva-funktioner/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Största och minsta värde",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/storsta-och-minsta-varde/index.html",
+      "url": "mato1c/kapitel-3/storsta-och-minsta-varde/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Tillämpningar och problemlösning",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/tillampningar-av-integraler/index.html",
+      "url": "mato1c/kapitel-3/tillampningar-av-integraler/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Växande och avtagande",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-3/vaxande-och-avtagande/index.html",
+      "url": "mato1c/kapitel-3/vaxande-och-avtagande/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Areasatsen",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/areasatsen/index.html",
+      "url": "mato1c/kapitel-4/areasatsen/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Cosinussatsen",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "url": "mato1c/kapitel-4/cosinussatsen/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Enhetscirkeln",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/enhetscirkeln/index.html",
+      "url": "mato1c/kapitel-4/enhetscirkeln/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Några exakta trigonometriska värden",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+      "url": "mato1c/kapitel-4/exakta-trigonometriska-varden/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Trigonometri i rätvinkliga trianglar – repetition",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+      "url": "mato1c/kapitel-4/ratvinkliga-trianglar/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Sinussatsen",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/sinussatsen/index.html",
+      "url": "mato1c/kapitel-4/sinussatsen/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "När ger sinussatsen två fall?",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Tillämpningar och problemlösning",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/tillampningar-och-problemlosning/index.html",
+      "url": "mato1c/kapitel-4/tillampningar-och-problemlosning/",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "lesson",
+      "course": "Ma3c",
+      "title": "Trigonometriska ekvationer",
+      "titleStatus": "planering",
+      "path": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+      "url": "mato1c/kapitel-4/trigonometriska-ekvationer/",
+      "source": "mato1c/planering/index.html"
+    }
+  ],
+  "planning": [
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition 5.1–5.3 – arbete och mekanisk energi",
+      "date": "2026-08-19",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition 5.1–5.3 – effekt och verkningsgrad",
+      "date": "2026-08-24",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "5.4 Rörelsemängd och impuls",
+      "date": "2026-08-26",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Elastiska och oelastiska stötar",
+      "date": "2026-08-31",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration – impuls och rörelsemängd",
+      "date": "2026-09-02",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll – rörelsemängd",
+      "date": "2026-09-07",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "6. Tryck",
+      "date": "2026-09-09",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Arkimedes princip",
+      "date": "2026-09-14",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Ideala gaslagen",
+      "date": "2026-09-16",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Studiedag",
+      "date": "2026-09-21",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – tryck och gaser",
+      "date": "2026-09-23",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll – tryck",
+      "date": "2026-09-28",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Värme och temperatur 1",
+      "date": "2026-09-30",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Smälta och stelna – Värme och temperatur 3",
+      "date": "2026-10-05",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration – specifik värmekapacitet",
+      "date": "2026-10-07",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration – specifik värmekapacitet",
+      "date": "2026-10-12",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Jobba med uppgifter och labbrapport",
+      "date": "2026-10-14",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Jobba med uppgifter",
+      "date": "2026-10-19",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll – tryck och värme",
+      "date": "2026-10-21",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "8.1 Coulombs lag",
+      "date": "2026-11-02",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "8.2 Elektriska kretsar",
+      "date": "2026-11-04",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration – elektriska kretsar",
+      "date": "2026-11-09",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll",
+      "date": "2026-11-11",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "8.3 Serie- och parallellkoppling",
+      "date": "2026-11-16",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "8.4 Elektrisk effekt",
+      "date": "2026-11-18",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll",
+      "date": "2026-11-23",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra",
+      "date": "2026-11-25",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "8.5 Elektriska fält och 8.6 Potential",
+      "date": "2026-11-30",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll elektricitet",
+      "date": "2026-12-02",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.1 Standardmodellen",
+      "date": "2026-12-07",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.2 Elektromagnetisk strålning",
+      "date": "2026-12-09",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.3 Isotoper och nuklider",
+      "date": "2026-12-14",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.4 Kärnreaktioner och massdefekt",
+      "date": "2026-12-16",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.4 Kärnreaktioner och massdefekt – fortsättning",
+      "date": "2027-01-11",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.5 Aktivitet, halveringstid och kol-14",
+      "date": "2027-01-13",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.6 Strålning möter materia",
+      "date": "2027-01-18",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.7 Stråldoser",
+      "date": "2027-01-20",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.8 Fusion och fission",
+      "date": "2027-01-25",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "9.9 Medicinska metoder",
+      "date": "2027-01-27",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Studiedag – ingen lektion",
+      "date": "2027-02-01",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Frågestund och repetition",
+      "date": "2027-02-03",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Eventuellt prov",
+      "date": "2027-02-08",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra/repetition",
+      "date": "2027-02-10",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 9",
+      "date": "2027-02-15",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Repetition",
+      "date": "2027-02-17",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 3",
+      "date": "2027-02-22",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 4",
+      "date": "2027-03-10",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 5",
+      "date": "2027-03-24",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 6–7",
+      "date": "2027-04-21",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Andra chansen – kapitel 8",
+      "date": "2027-05-10",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Kursavslut",
+      "date": "2027-06-09",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "2. SI-systemet",
+      "date": "2026-01-20",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Densitet",
+      "date": "2026-01-23",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Mätnoggrannhet och värdesiffror",
+      "date": "2026-01-27",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Konsten att lösa uppgifter – storheter och enheter",
+      "date": "2026-01-30",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "3. Hastighet",
+      "date": "2026-02-03",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "s–t-graf",
+      "date": "2026-02-06",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Acceleration och tyngdacceleration",
+      "date": "2026-02-10",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "v–t-graf och a–t-graf",
+      "date": "2026-02-13",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Hastigheten för en vagn – fortsättning",
+      "date": "2026-02-17",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Konstant acceleration",
+      "date": "2026-02-20",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll – parvis",
+      "date": "2026-03-03",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "4. Krafter och Newtons första lag",
+      "date": "2026-03-06",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Newtons andra lag",
+      "date": "2026-03-10",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration – olika krafter, eller räknestuga vid behov",
+      "date": "2026-03-13",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Försök med vagn och vikt",
+      "date": "2026-03-17",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – Newtons första och andra lag",
+      "date": "2026-03-20",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll",
+      "date": "2026-03-24",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Newtons tredje lag",
+      "date": "2026-03-27",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Tyngdkraft och normalkraft",
+      "date": "2026-03-31",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Långfredag",
+      "date": "2026-04-03",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Laboration 13 – PhET",
+      "date": "2026-04-14",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll – parvis",
+      "date": "2026-04-17",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Diverse krafter – Hookes lag och gravitationslagen",
+      "date": "2026-04-21",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Friktion",
+      "date": "2026-04-24",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Lutande plan",
+      "date": "2026-04-28",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Första maj",
+      "date": "2026-05-01",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Kraftmoment och tyngdpunkt",
+      "date": "2026-05-05",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – kraftkapitlet",
+      "date": "2026-05-08",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Veckokoll",
+      "date": "2026-05-12",
+      "week": null,
+      "assessment": true,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Ledigt efter Kristi himmelsfärdsdag",
+      "date": "2026-05-15",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "5. Arbete och energi",
+      "date": "2026-05-19",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Bokarbete, Socrative och fotad uppgift",
+      "date": "2026-05-22",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Läges- och rörelseenergi",
+      "date": "2026-05-26",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Effekt och verkningsgrad",
+      "date": "2026-05-29",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – arbete, energi och effekt",
+      "date": "2026-06-02",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Lov",
+      "date": "2026-06-05",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – vagnens energi",
+      "date": "2026-06-09",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy1",
+      "title": "Extra övning – vinschens effekt",
+      "date": "2026-06-12",
+      "week": null,
+      "assessment": false,
+      "url": "fy1/planering/",
+      "source": "fy1/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Planen anger ännu inga lektionsmoment",
+      "date": null,
+      "week": "2026-W33",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-33-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Kraftmoment och vad väger påsen?",
+      "date": null,
+      "week": "2026-W34",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-34-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Tyngdpunkt och laboration om moment",
+      "date": null,
+      "week": "2026-W34",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-34-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Cirkulär centralrörelse",
+      "date": null,
+      "week": "2026-W35",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-35-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Cirkulär centralrörelse fortsätter – Nisse-blad",
+      "date": null,
+      "week": "2026-W35",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-35-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Gravitation och Keplers lagar",
+      "date": null,
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-36-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Gravitation och Keplers lagar fortsätter",
+      "date": null,
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-36-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Vertikalt och horisontellt kast",
+      "date": null,
+      "week": "2026-W37",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-37-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Snett kast",
+      "date": null,
+      "week": "2026-W37",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-37-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Gemensam laboration",
+      "date": null,
+      "week": "2026-W38",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-38-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll – kast",
+      "date": null,
+      "week": "2026-W38",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-38-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Hookes lag",
+      "date": null,
+      "week": "2026-W39",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-39-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Harmoniska svängningar – introduktion",
+      "date": null,
+      "week": "2026-W39",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-39-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Harmoniska svängningar fortsätter",
+      "date": null,
+      "week": "2026-W40",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-40-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Stationslaboration: pendlar och resonans",
+      "date": null,
+      "week": "2026-W40",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-40-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll",
+      "date": null,
+      "week": "2026-W40",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-40-3",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Vågrörelser och stående våg i sträng",
+      "date": null,
+      "week": "2026-W41",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-41-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Ljudvågor och stående våg i pipa",
+      "date": null,
+      "week": "2026-W41",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-41-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Räknestugor måndag och torsdag",
+      "date": null,
+      "week": "2026-W42",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-42-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll",
+      "date": null,
+      "week": "2026-W42",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-42-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Ljud och hörsel; brytningslagen och Huygens princip",
+      "date": null,
+      "week": "2026-W43",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-43-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Vågor och interferens",
+      "date": null,
+      "week": "2026-W43",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-43-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2026-W44",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-44-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Vågor och återkoppling på veckokollen",
+      "date": null,
+      "week": "2026-W45",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-45-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll 1 – mekaniska vågor",
+      "date": null,
+      "week": "2026-W45",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-45-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Elektriska fält och kaströrelse i fält",
+      "date": null,
+      "week": "2026-W46",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-46-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Magnetism: magnetiskt flöde och flödestäthet",
+      "date": null,
+      "week": "2026-W46",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-46-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Ström ger magnetfält och lång rak ledare",
+      "date": null,
+      "week": "2026-W47",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-47-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Extra tid",
+      "date": null,
+      "week": "2026-W47",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-47-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Spolar",
+      "date": null,
+      "week": "2026-W48",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-48-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll",
+      "date": null,
+      "week": "2026-W48",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-48-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Jordens magnetfält",
+      "date": null,
+      "week": "2026-W49",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-49-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Laddade partiklar i magnetfält",
+      "date": null,
+      "week": "2026-W49",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-49-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Räknestugor måndag och tisdag",
+      "date": null,
+      "week": "2026-W50",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-50-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll 2 – elektromagnetism (onsdag)",
+      "date": null,
+      "week": "2026-W50",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2026-50-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Extratid för eventuell anpassning till nationellt prov i Ma4",
+      "date": null,
+      "week": "2026-W51",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-51-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Avslutningsdag torsdag",
+      "date": null,
+      "week": "2026-W51",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-51-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Jullov",
+      "date": null,
+      "week": "2026-W52",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2026-52-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Extra tid för gymnasiearbetet",
+      "date": null,
+      "week": "2027-W02",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-2-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Induktion: induktionslagen på två sätt",
+      "date": null,
+      "week": "2027-W02",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-2-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Induktionslagen fortsätter",
+      "date": null,
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-3-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll 3 – induktion",
+      "date": null,
+      "week": "2027-W03",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-3-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Växelström och effektivvärde",
+      "date": null,
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-4-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Elektromagnetiska vågor",
+      "date": null,
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-4-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Interferens i spalt och gitter",
+      "date": null,
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-5-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Diffraktion",
+      "date": null,
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-5-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Studiedag måndag",
+      "date": null,
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-6-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Gemensam laboration med CD och DVD",
+      "date": null,
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-6-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Brytningslagen för ljus",
+      "date": null,
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-6-3",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Räknestuga",
+      "date": null,
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-7-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll 4 – elektromagnetiska vågor",
+      "date": null,
+      "week": "2027-W07",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-7-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Förberedelse inför Andra chansen – elektromagnetiska vågor",
+      "date": null,
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-8-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Fortsatt förberedelse inför Andra chansen",
+      "date": null,
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-8-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Sportlov",
+      "date": null,
+      "week": "2027-W09",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-9-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Förberedelse inför Andra chansen",
+      "date": null,
+      "week": "2027-W10",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-10-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Andra chansen",
+      "date": null,
+      "week": "2027-W10",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-10-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Temperaturstrålning och ljus som partikel",
+      "date": null,
+      "week": "2027-W11",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-11-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Fotoelektrisk effekt",
+      "date": null,
+      "week": "2027-W11",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-11-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Comptoneffekt, parbildning och annihilation",
+      "date": null,
+      "week": "2027-W12",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-12-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll 5 – fotoelektrisk effekt",
+      "date": null,
+      "week": "2027-W12",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-12-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Påsklov",
+      "date": null,
+      "week": "2027-W13",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-13-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Röntgenstrålning",
+      "date": null,
+      "week": "2027-W14",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-14-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Partiklars vågegenskaper och de Broglie",
+      "date": null,
+      "week": "2027-W14",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-14-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Atomens elektronstruktur och spektrum",
+      "date": null,
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-15-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Kvanttal och Pauliprincipen",
+      "date": null,
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-15-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Veckokoll",
+      "date": null,
+      "week": "2027-W16",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-16-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Andra chansen-förberedelse och grupparbete startar",
+      "date": null,
+      "week": "2027-W16",
+      "assessment": true,
+      "url": "fy2/planering/#pass-2027-16-2",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2027-W17",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-17-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2027-W18",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-18-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2027-W19",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-19-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2027-W20",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-20-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Fy2",
+      "title": "Inga lektionsdetaljer angivna i källplanen",
+      "date": null,
+      "week": "2027-W21",
+      "assessment": false,
+      "url": "fy2/planering/#pass-2027-21-1",
+      "source": "fy2/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Introduktion",
+      "date": "2026-08-18",
+      "week": "2026-W34",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-34-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Polynom och räkneregler",
+      "date": "2026-08-20",
+      "week": "2026-W34",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-34-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2026-08-21",
+      "week": "2026-W34",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-34-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Ekvationer – första passet",
+      "date": "2026-08-25",
+      "week": "2026-W35",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-35-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Ekvationer – andra passet",
+      "date": "2026-08-27",
+      "week": "2026-W35",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-35-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Absolutbelopp",
+      "date": "2026-08-28",
+      "week": "2026-W35",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-35-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": null,
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-36-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Funktioner",
+      "date": null,
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-36-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Polynomfunktioner",
+      "date": "2026-09-01",
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-36-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Rationella uttryck",
+      "date": "2026-09-03",
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-36-4",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Förkorta rationella uttryck",
+      "date": "2026-09-04",
+      "week": "2026-W36",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-36-5",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Ekvationer och rationella uttryck · Multiplicera och dividera rationella uttryck",
+      "date": "2026-09-08",
+      "week": "2026-W37",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-37-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Tangent, sekant och gränsvärde",
+      "date": "2026-09-10",
+      "week": "2026-W37",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-37-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Gränsvärde",
+      "date": "2026-09-11",
+      "week": "2026-W37",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-37-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Kontinuerliga funktioner",
+      "date": "2026-09-15",
+      "week": "2026-W38",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-38-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Studiedag enligt tidigare veckoplan",
+      "date": null,
+      "week": "2026-W38",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-38-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Repetition inför gruppkoll",
+      "date": "2026-09-17",
+      "week": "2026-W38",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-38-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Gruppkoll",
+      "date": "2026-09-18",
+      "week": "2026-W38",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-38-4",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Ändringskvoter",
+      "date": "2026-09-24",
+      "week": "2026-W39",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-39-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Begreppet derivata",
+      "date": "2026-09-25",
+      "week": "2026-W39",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-39-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Numerisk derivering och digitala verktyg",
+      "date": "2026-09-29",
+      "week": "2026-W40",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-40-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Derivatans definition",
+      "date": "2026-10-01",
+      "week": "2026-W40",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-40-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Deriveringsregler",
+      "date": "2026-10-02",
+      "week": "2026-W40",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-40-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Mer om derivatan av polynomfunktioner",
+      "date": "2026-10-06",
+      "week": "2026-W41",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-41-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Derivatan av potensfunktioner",
+      "date": "2026-10-08",
+      "week": "2026-W41",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-41-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Tangenter och derivata",
+      "date": "2026-10-09",
+      "week": "2026-W41",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-41-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Exponentialfunktioner och naturliga logaritmer",
+      "date": "2026-10-13",
+      "week": "2026-W42",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-42-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2026-10-16",
+      "week": "2026-W42",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-42-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Tillämpningar",
+      "date": "2026-10-20",
+      "week": "2026-W43",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-43-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2026-10-22",
+      "week": "2026-W43",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-43-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Prov – derivata",
+      "date": "2026-10-23",
+      "week": "2026-W43",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2026-43-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Höstlov",
+      "date": null,
+      "week": "2026-W44",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-44-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Växande och avtagande",
+      "date": "2026-11-03",
+      "week": "2026-W45",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-45-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extrempunkter och terrasspunkter",
+      "date": "2026-11-05",
+      "week": "2026-W45",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-45-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Andraderivatan",
+      "date": "2026-11-06",
+      "week": "2026-W45",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-45-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Andraderivatan och funktionens graf",
+      "date": "2026-11-10",
+      "week": "2026-W46",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-46-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Funktionens graf och derivatornas grafer",
+      "date": "2026-11-12",
+      "week": "2026-W46",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-46-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Största och minsta värde",
+      "date": "2026-11-13",
+      "week": "2026-W46",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-46-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extremvärdesproblem med polynomfunktioner",
+      "date": "2026-11-17",
+      "week": "2026-W47",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-47-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extremvärdesproblem med modellering och fler extremvärdesproblem",
+      "date": "2026-11-19",
+      "week": "2026-W47",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-47-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Blandade problem",
+      "date": "2026-11-20",
+      "week": "2026-W47",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-47-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Deriverbarhet",
+      "date": "2026-11-24",
+      "week": "2026-W48",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-48-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2026-11-26",
+      "week": "2026-W48",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-48-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Prov – derivatans tillämpningar",
+      "date": "2026-11-27",
+      "week": "2026-W48",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2026-48-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner",
+      "date": "2026-12-01",
+      "week": "2026-W49",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-49-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Primitiva funktioner med villkor",
+      "date": "2026-12-03",
+      "week": "2026-W49",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-49-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Integral och area",
+      "date": "2026-12-04",
+      "week": "2026-W49",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-49-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Integralberäkning med primitiv funktion",
+      "date": "2026-12-08",
+      "week": "2026-W50",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-50-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Mer om integraler",
+      "date": "2026-12-10",
+      "week": "2026-W50",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-50-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Tillämpningar och problemlösning",
+      "date": "2026-12-11",
+      "week": "2026-W50",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-50-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid / repetition",
+      "date": "2026-12-15",
+      "week": "2026-W51",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2026-51-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Prov – integraler",
+      "date": "2026-12-17",
+      "week": "2026-W51",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2026-51-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Trigonometri i rätvinkliga trianglar – repetition",
+      "date": "2027-01-12",
+      "week": "2027-W02",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-2-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Några exakta trigonometriska värden",
+      "date": "2027-01-14",
+      "week": "2027-W02",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-2-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Enhetscirkeln",
+      "date": "2027-01-15",
+      "week": "2027-W02",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-2-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Trigonometriska ekvationer",
+      "date": "2027-01-19",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-3-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2027-01-21",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-3-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Areasatsen",
+      "date": "2027-01-22",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-3-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Sinussatsen",
+      "date": "2027-01-26",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-4-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "När ger sinussatsen två fall?",
+      "date": "2027-01-28",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-4-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Cosinussatsen",
+      "date": "2027-01-29",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-4-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Tillämpningar och problemlösning",
+      "date": "2027-02-02",
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-5-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Extra tid",
+      "date": "2027-02-04",
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-5-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Prov – trigonometri",
+      "date": "2027-02-05",
+      "week": "2027-W05",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2027-5-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-09",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-6-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-11",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-6-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Andra chansen – trigonometri",
+      "date": "2027-02-12",
+      "week": "2027-W06",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2027-6-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-16",
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-7-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-18",
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-7-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Andra chansen – integraler",
+      "date": "2027-02-19",
+      "week": "2027-W07",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2027-7-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-23",
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-8-1",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Innehåll meddelas",
+      "date": "2027-02-25",
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "mato1c/planering/#pass-2027-8-2",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma3c",
+      "title": "Andra chansen – derivata",
+      "date": "2027-02-26",
+      "week": "2027-W08",
+      "assessment": true,
+      "url": "mato1c/planering/#pass-2027-8-3",
+      "source": "mato1c/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Introdag",
+      "date": null,
+      "week": "34",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v34",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Produktregeln",
+      "date": null,
+      "week": "34",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v34",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Kvotregeln",
+      "date": null,
+      "week": "34",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v34",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Derivatan av exponential- och logaritmfunktioner",
+      "date": null,
+      "week": "35",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v35",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Derivator och grafer",
+      "date": null,
+      "week": "35",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v35",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Derivator och tillämpningar",
+      "date": null,
+      "week": "35",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v35",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Tillämpningar med kedjeregeln",
+      "date": null,
+      "week": "36",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v36",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Parprov",
+      "date": null,
+      "week": "36",
+      "day": "Torsdag",
+      "assessment": true,
+      "url": "ma4/planering/#v36",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Extra räknestuga",
+      "date": "2026-09-03",
+      "week": "36",
+      "day": "Torsdag 3/9",
+      "assessment": false,
+      "url": "ma4/planering/#v36",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Olika typer av grafer och dominerande term",
+      "date": null,
+      "week": "36",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v36",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Asymptoter",
+      "date": null,
+      "week": "37",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v37",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Skissa grafer med hjälp av derivata och asymptoter",
+      "date": null,
+      "week": "37",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v37",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition av kapitel 2",
+      "date": null,
+      "week": "37",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v37",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Extra räknestuga inför provet i kapitel 2",
+      "date": "2026-09-14",
+      "week": "38",
+      "day": "Måndag 14/9",
+      "assessment": false,
+      "url": "ma4/planering/#v38",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Prov – kapitel 2",
+      "date": null,
+      "week": "38",
+      "day": "Torsdag",
+      "assessment": true,
+      "url": "ma4/planering/#v38",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Primitiva funktioner",
+      "date": null,
+      "week": "38",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v38",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Studiedag",
+      "date": null,
+      "week": "39",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v39",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Integralberäkningar",
+      "date": null,
+      "week": "39",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v39",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Area under x-axeln",
+      "date": null,
+      "week": "39",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v39",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Arean mellan två kurvor",
+      "date": null,
+      "week": "40",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v40",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Integraler och storheter",
+      "date": null,
+      "week": "40",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v40",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Sannolikhetsfördelning",
+      "date": null,
+      "week": "40",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v40",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Rotationsvolymer",
+      "date": null,
+      "week": "41",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v41",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Tillämpningar och problemlösning",
+      "date": null,
+      "week": "41",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v41",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition av kapitel 3",
+      "date": null,
+      "week": "41",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v41",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Prov – kapitel 3",
+      "date": null,
+      "week": "42",
+      "day": "Måndag",
+      "assessment": true,
+      "url": "ma4/planering/#v42",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Komplexa tal och imaginära enheten i",
+      "date": null,
+      "week": "42",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v42",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Beräkningar, konjugat och absolutbelopp",
+      "date": null,
+      "week": "42",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v42",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Multiplikation och division med komplexa tal",
+      "date": null,
+      "week": "43",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v43",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Komplexa tal som vektorer",
+      "date": null,
+      "week": "43",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v43",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Polär form",
+      "date": null,
+      "week": "43",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v43",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Höstlov",
+      "date": null,
+      "week": "44",
+      "day": "",
+      "assessment": false,
+      "url": "ma4/planering/#v44",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Multiplikation och division i polär form",
+      "date": null,
+      "week": "45",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v45",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Multiplicera och dividera med i",
+      "date": null,
+      "week": "45",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v45",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "de Moivres formel",
+      "date": null,
+      "week": "45",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v45",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Ekvationen z n = a",
+      "date": null,
+      "week": "46",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v46",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Eulers formel",
+      "date": null,
+      "week": "46",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v46",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Andragradsekvationer",
+      "date": null,
+      "week": "46",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v46",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Polynomdivision",
+      "date": null,
+      "week": "47",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v47",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Faktorsatsen",
+      "date": null,
+      "week": "47",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v47",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Polynomekvationer av högre grad",
+      "date": null,
+      "week": "47",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v47",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition av kapitel 4",
+      "date": null,
+      "week": "48",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v48",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Tillbakablick på Ma4 och parprov i kapitel 4",
+      "date": null,
+      "week": "48",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v48",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "48",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v48",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "49",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v49",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "49",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v49",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "49",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v49",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "50",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v50",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "50",
+      "day": "Torsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v50",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "50",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v50",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför nationella provet",
+      "date": null,
+      "week": "51",
+      "day": "Måndag",
+      "assessment": false,
+      "url": "ma4/planering/#v51",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Nationellt prov",
+      "date": "2026-12-16",
+      "week": "51",
+      "day": "Onsdag 16/12",
+      "assessment": false,
+      "url": "ma4/planering/#v51",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Trigonometri och trianglar",
+      "date": null,
+      "week": "10",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v10",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Enhetscirkeln",
+      "date": null,
+      "week": "10",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v10",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer",
+      "date": null,
+      "week": "10",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v10",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Enhetscirkeln – symmetrier och exakta värden",
+      "date": null,
+      "week": "11",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v11",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Trigonometriska ettan",
+      "date": null,
+      "week": "11",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v11",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Additions- och subtraktionsformler",
+      "date": null,
+      "week": "11",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v11",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Formler för dubbla vinkeln",
+      "date": null,
+      "week": "12",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v12",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Formler för dubbla vinkeln, fortsättning",
+      "date": null,
+      "week": "12",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v12",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Ekvationer och formler",
+      "date": null,
+      "week": "12",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v12",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Extra pass",
+      "date": null,
+      "week": "13",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v13",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Räknestuga inför parprovet",
+      "date": null,
+      "week": "13",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v13",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Parprov – trigonometriska ekvationer",
+      "date": null,
+      "week": "13",
+      "day": "Fredag",
+      "assessment": true,
+      "url": "ma4/planering/#v13",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Sinus- och cosinusfunktioner",
+      "date": null,
+      "week": "14",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v14",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Trigonometriska ekvationer och digitala verktyg",
+      "date": null,
+      "week": "14",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v14",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Långfredag",
+      "date": null,
+      "week": "14",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v14",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Påsklov",
+      "date": null,
+      "week": "15",
+      "day": "",
+      "assessment": false,
+      "url": "ma4/planering/#v15",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Förskjutna kurvor och ekvationen för en sinusformad kurva",
+      "date": null,
+      "week": "16",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v16",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Kurvan y = a sin x + b cos x",
+      "date": null,
+      "week": "16",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v16",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Tangensfunktioner",
+      "date": null,
+      "week": "17",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v17",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Radianer och trigonometriska ekvationer",
+      "date": null,
+      "week": "17",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v17",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Trigonometriska modeller",
+      "date": null,
+      "week": "18",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v18",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Deriveringsregler I – repetition",
+      "date": null,
+      "week": "18",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v18",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Första maj",
+      "date": null,
+      "week": "18",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v18",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Reservpass vid nationella prov i andra ämnen",
+      "date": null,
+      "week": "19",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v19",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Derivatan av sinus och cosinus",
+      "date": null,
+      "week": "19",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v19",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Kedjeregeln",
+      "date": null,
+      "week": "20",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v20",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Klämdag",
+      "date": null,
+      "week": "20",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v20",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Problemlösning i trigonometri",
+      "date": null,
+      "week": "21",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v21",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Repetition inför terminskollen",
+      "date": null,
+      "week": "21",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v21",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Terminskoll – trigonometri och deriveringsregler I",
+      "date": null,
+      "week": "21",
+      "day": "Fredag",
+      "assessment": true,
+      "url": "ma4/planering/#v21",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Produktregeln",
+      "date": null,
+      "week": "22",
+      "day": "Tisdag",
+      "assessment": false,
+      "url": "ma4/planering/#v22",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Kvotregeln",
+      "date": null,
+      "week": "22",
+      "day": "Onsdag",
+      "assessment": false,
+      "url": "ma4/planering/#v22",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma4",
+      "title": "Derivatan av exponential- och logaritmfunktioner",
+      "date": null,
+      "week": "22",
+      "day": "Fredag",
+      "assessment": false,
+      "url": "ma4/planering/#v22",
+      "source": "ma4/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Introduktion Ma5",
+      "date": "2027-01-18",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-3-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Lådprincipen",
+      "date": "2027-01-19",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-3-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Ingen lektion pga Svenska 3",
+      "date": "2027-01-21",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-3-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Multiplikations- och additionsprincipen",
+      "date": "2027-01-22",
+      "week": "2027-W03",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-3-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Permutationer",
+      "date": "2027-01-25",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-4-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kombinationer",
+      "date": "2027-01-26",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-4-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kommer du ihåg sannolikhetsläran?",
+      "date": "2027-01-28",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-4-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kombinatorik och sannolikhetslära",
+      "date": "2027-01-29",
+      "week": "2027-W04",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-4-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Studiedag",
+      "date": "2027-02-01",
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-5-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Binomialsatsen",
+      "date": "2027-02-02",
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-5-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-02-04",
+      "week": "2027-W05",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-5-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – kombinatorik",
+      "date": "2027-02-05",
+      "week": "2027-W05",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-5-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Mängder – grundbegrepp",
+      "date": "2027-02-08",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-6-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Mängdoperatorer",
+      "date": "2027-02-09",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-6-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Venndiagram",
+      "date": "2027-02-11",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-6-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-02-12",
+      "week": "2027-W06",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-6-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – mängdlära",
+      "date": "2027-02-15",
+      "week": "2027-W07",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-7-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Delbarhet och primtal",
+      "date": "2027-02-16",
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-7-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Gemensamma och icke gemensamma faktorer",
+      "date": "2027-02-18",
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-7-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kongruens och moduloräkning",
+      "date": "2027-02-19",
+      "week": "2027-W07",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-7-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Talsystem med olika baser",
+      "date": "2027-02-22",
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-8-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-02-23",
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-8-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – talteori",
+      "date": "2027-02-25",
+      "week": "2027-W08",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-8-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Extra tid",
+      "date": "2027-02-26",
+      "week": "2027-W08",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-8-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Sportlov",
+      "date": "2027-03-01",
+      "week": "2027-W09",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-9-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Talföljder – inledning",
+      "date": "2027-03-08",
+      "week": "2027-W10",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-10-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Rekursionsformler",
+      "date": "2027-03-09",
+      "week": "2027-W10",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-10-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Aritmetiska talföljder",
+      "date": "2027-03-11",
+      "week": "2027-W10",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-10-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Geometriska talföljder",
+      "date": "2027-03-12",
+      "week": "2027-W10",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-10-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Ekonomiska, natur- och samhällsvetenskapliga tillämpningar",
+      "date": "2027-03-15",
+      "week": "2027-W11",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-11-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Extra tid inför NP",
+      "date": "2027-03-16",
+      "week": "2027-W11",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-11-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Nationellt prov – Svenska 3/SVA 3",
+      "date": "2027-03-18",
+      "week": "2027-W11",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-11-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – talföljder",
+      "date": "2027-03-19",
+      "week": "2027-W11",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-11-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Direkta bevis",
+      "date": "2027-03-22",
+      "week": "2027-W12",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-12-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Indirekta bevis",
+      "date": "2027-03-23",
+      "week": "2027-W12",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-12-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Induktionsbevis",
+      "date": "2027-03-25",
+      "week": "2027-W12",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-12-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Långfredag",
+      "date": "2027-03-26",
+      "week": "2027-W12",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-12-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Påsklov",
+      "date": "2027-03-29",
+      "week": "2027-W13",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-13-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-04-05",
+      "week": "2027-W14",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-14-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-04-06",
+      "week": "2027-W14",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-14-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – bevis och induktionsbevis",
+      "date": "2027-04-08",
+      "week": "2027-W14",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-14-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Extra tid",
+      "date": "2027-04-09",
+      "week": "2027-W14",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-14-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Repetition av derivator",
+      "date": "2027-04-12",
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-15-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Implicit derivering",
+      "date": "2027-04-13",
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-15-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Partiell integration",
+      "date": "2027-04-15",
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-15-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Integrering med substitution",
+      "date": "2027-04-16",
+      "week": "2027-W15",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-15-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga",
+      "date": "2027-04-19",
+      "week": "2027-W16",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-16-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – derivator och integraler (par)",
+      "date": "2027-04-20",
+      "week": "2027-W16",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-16-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Differentialekvationer och primitiva funktioner",
+      "date": "2027-04-22",
+      "week": "2027-W16",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-16-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Verifiering av en lösning",
+      "date": "2027-04-23",
+      "week": "2027-W16",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-16-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Differentialekvationer y ′ + a y = 0",
+      "date": "2027-04-26",
+      "week": "2027-W17",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-17-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Den inhomogena ekvationen – första ordningen",
+      "date": "2027-04-27",
+      "week": "2027-W17",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-17-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Andra ordningens differentialekvation",
+      "date": "2027-04-29",
+      "week": "2027-W17",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-17-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Den inhomogena ekvationen – andra ordningen",
+      "date": "2027-04-30",
+      "week": "2027-W17",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-17-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Räknestuga – differentialekvationer",
+      "date": "2027-05-03",
+      "week": "2027-W18",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-18-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Veckokoll – differentialekvationer (vid behov)",
+      "date": "2027-05-04",
+      "week": "2027-W18",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-18-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kristi himmelsfärdsdag",
+      "date": "2027-05-06",
+      "week": "2027-W18",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-18-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Klämdag",
+      "date": "2027-05-07",
+      "week": "2027-W18",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-18-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – introduktion och förberedelser",
+      "date": "2027-05-10",
+      "week": "2027-W19",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-19-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Andra chansen 1",
+      "date": "2027-05-11",
+      "week": "2027-W19",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-19-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen",
+      "date": "2027-05-13",
+      "week": "2027-W19",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-19-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Andra chansen 2",
+      "date": "2027-05-14",
+      "week": "2027-W19",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-19-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning",
+      "date": "2027-05-17",
+      "week": "2027-W20",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-20-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning / NP-reserv",
+      "date": "2027-05-18",
+      "week": "2027-W20",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-20-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning / NP-reserv",
+      "date": "2027-05-20",
+      "week": "2027-W20",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-20-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning / NP-reserv",
+      "date": "2027-05-21",
+      "week": "2027-W20",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-20-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen",
+      "date": "2027-05-24",
+      "week": "2027-W21",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-21-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Andra chansen 3",
+      "date": "2027-05-25",
+      "week": "2027-W21",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-21-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Grupparbete – fördjupad problemlösning och förberedelser inför Andra chansen",
+      "date": "2027-05-27",
+      "week": "2027-W21",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-21-3",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Andra chansen 4",
+      "date": "2027-05-28",
+      "week": "2027-W21",
+      "assessment": true,
+      "url": "ma5/planering/#pass-2027-21-4",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Kompletteringsdag",
+      "date": "2027-05-31",
+      "week": "2027-W22",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-22-1",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Eventuell Tredje chansen",
+      "date": "2027-06-01",
+      "week": "2027-W22",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-22-2",
+      "source": "ma5/planering/index.html"
+    },
+    {
+      "kind": "plan",
+      "course": "Ma5",
+      "title": "Avslutning av grupparbetet",
+      "date": "2027-06-03",
+      "week": "2027-W22",
+      "assessment": false,
+      "url": "ma5/planering/#pass-2027-22-3",
+      "source": "ma5/planering/index.html"
+    }
+  ]
+}

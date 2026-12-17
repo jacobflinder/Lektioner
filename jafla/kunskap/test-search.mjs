@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";import fs from "node:fs";import {searchLibrary,nextAssessment,grounding} from "./search.mjs";
+const cat=JSON.parse(fs.readFileSync("jafla/kunskap/catalog.json")),k=JSON.parse(fs.readFileSync("jafla/kunskap/knowledge.json"));
+for(const [q,course,id] of [["integralkalkylens fundamentalsats","Ma3c","integral-fundamental"],["fiskar startvärde","Ma3c","integral-start"],["centripetalacceleration","Fy2","circle"],["konjugat","Ma4","complex"],["newtons andra lag","Fy1","newton2"],["homogen differentialekvation","Ma5","ode"],["kombinationer utan repetition","Ma5","choose"]]){const hits=searchLibrary(cat,k,q,course);assert.equal(hits[0]?.id,id,q);assert.ok(hits.every(x=>x.course===course));assert.equal(grounding(hits,k,[id])[0].id,id);assert.deepEqual(grounding(hits,k),[])}
+const planFixture={planning:[{kind:"plan",course:"Ma3c",title:"Prov – integraler",date:"2026-12-17",assessment:true},{kind:"plan",course:"Ma3c",title:"Prov – trigonometri",date:"2027-02-05",assessment:true}]};assert.equal(nextAssessment(planFixture,"Ma3c","2026-12-13")?.date,"2026-12-17");planFixture.planning[0].date="2026-12-18";assert.equal(nextAssessment(planFixture,"Ma3c","2026-12-13")?.date,"2026-12-18");planFixture.planning.shift();assert.equal(nextAssessment(planFixture,"Ma3c","2026-12-13")?.date,"2027-02-05");assert.equal(grounding(searchLibrary(cat,k,"prov","Ma3c"),k).length,0);assert.deepEqual(searchLibrary(cat,k,"qzxyz123","alla"),[]);
+for(const r of [...cat.lessons,...cat.planning,...k.cards]){assert.match(r.url,/^(fy1|fy2|mato1c|ma4|ma5)\//);assert.ok(!r.url.includes(".."));assert.ok(!r.url.includes("http"))}
+for(const r of cat.planning)assert.ok(!("body" in r)&&!("answers" in r)&&!("tasks" in r));
+for(const r of cat.lessons)assert.ok(!/prov|veckokoll|andra-chansen|tredje-chansen|facit|bedom|diagnos|lararstod|lararversion|np-uppgift/.test(r.path),"assessment link "+r.path);
+console.log("PASS retrieval, course boundaries, exact dated exam, no assessment body, local URLs, no hit, explicit approval gate");
+
+assert.equal(k.coverage.sections.length,12);assert.ok(k.coverage.sections.every(s=>s.cardIds.length));for(const c of k.cards){for(const m of [...(c.theoremMath?[c.theoremMath]:[]),...(c.motivationMath||[]),...(c.workedMath||[])])assert.match(m,/^<math\b[\s\S]*<\/math>$/);}
+const fish=k.cards.find(c=>c.id==="integral-start");assert.equal(fish.workedMath.length,4);assert.match(fish.workedMath[3],/117/);assert.equal(grounding([fish],k,[fish.id])[0].workedMath.length,4);
+console.log("PASS all 12 pilot slide locations and preserved worked MathML in approved grounding");
+
+assert.equal(k.integralBackfill.lessons.length,5);
+for(const [q,id] of [["potensregeln baklänges","primitive-power"],["beräkna konstanten med ett funktionsvärde","condition-worked"],["bevis för fundamentalsatsen i det första areafallet","integral-proof"],["negativ integral och positiv geometrisk area","signed-integral-negative"]]){
+ const hits=searchLibrary(cat,k,q,"Ma3c",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);
+ assert.deepEqual(grounding(hits,k,[]),[]);
+}
+const condition=k.cards.find(c=>c.id==="condition-worked");assert.ok(condition.sourceFormulae.some(f=>f.value==="35=36/2+12+C"));assert.ok(grounding([condition],k,[condition.id])[0].sourceFormulae.length>5);
+assert.ok(k.cards.find(c=>c.id==="integral-proof").motivationMath.length>=10);
+console.log("PASS integral learning cards, proof, source formula preservation and approval gate");
+
+for(const [q,course,id] of [["enhetscirkelns koordinater","Ma4","unit-circle-coordinates"],["radianer från båglängd","Ma4","unit-circle-radians"],["härled exakta trigonometriska värden","Ma4","unit-circle-exact-values"],["grundton och deltoner på en sträng","Fy2","harmonics-fixed-string"],["tonhöjd klang relativa amplituder","Fy2","harmonics-timbre"]]){const hits=searchLibrary(cat,k,q,course,30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+console.log("PASS unit-circle and harmonics source cards");
+
+for(const [q,id] of [["densitet som grafens lutning","fy1-density-slope"],["största minsta densitet fotboll","fy1-precision-football"],["konsten att lösa fysikuppgifter","fy1-solve-method"],["SI-systemets sju grundenheter","fy1-si-base"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.equal(k.fy1Chapter2Backfill.lessons.length,4);console.log("PASS Fy1 chapter 2 source-linked method cards");
+
+for(const [q,id] of [["sträcka och förflyttning","fy1-motion-displacement"],["sekant tangent s-t-graf","fy1-motion-tangent"],["vagnlaborationen mätintervall","fy1-motion-cart-precision"],["härledning sambandet 2as","fy1-motion-no-time-proof"],["area a-t-graf hastighetsändring","fy1-motion-at-area"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+assert.equal(k.fy1Chapter3Backfill.lessons.length,6);
+for(const l of k.fy1Chapter3Backfill.lessons)for(const m of l.locations){assert.ok(m.cardIds.length);for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol, a+" != "+b);
+near(Math.hypot(3,4),5);near((1.4-.4)/2,.5);near((.6-1.4)/4,-.2);near((15-3)/4,3);
+near((340/3.6)**2/(2*1000),4.459876543209877);near(-9.82*2,-19.64);near(-9.82*2**2/2,-19.64);
+near((3+15)/2*4,36);near(3*4+(15-3)*4/2,36);near(3*4+3*4**2/2,36);near((15**2-3**2)/(2*3),36);
+near(5*2-4*3/2,4);near(3*2+3*2**2/2,12);
+console.log("PASS Fy1 chapter 3 source maps, retrieval and independent numeric examples");
+
+import {coverageReport} from "./progress.mjs";
+const approvalData=JSON.parse(fs.readFileSync("jafla/kunskap/approvals.json","utf8"));
+const report=coverageReport(cat,k,approvalData);
+assert.equal(report.total.total,cat.lessons.length);
+assert.equal(report.total.cards,k.cards.length);
+assert.equal(report.total.approvedCards,k.cards.filter(c=>approvalData.cards.some(a=>a.id===c.id)).length);
+assert.equal(coverageReport(cat,k,{cards:[]}).total.approvedCards,0);
+const firstCard=k.cards[0];assert.equal(coverageReport(cat,k,{cards:[{id:firstCard.id}]}).total.approvedCards,1);
+assert.equal(coverageReport(cat,{cards:[firstCard,{...firstCard,id:"duplicate-fixture"}]}).total.covered,1);
+assert.ok(report.rows.find(x=>x.course==="Fy1").covered>=18);
+for(const [q,id] of [["sned dragkraft pulka","fy1-force-friction-oblique"],["kraftmoment momentarm","fy1-force-torque"],["spännkraft två bilar","fy1-force-two-cars"],["fjädrar serie parallell","fy1-force-spring-combinations"],["gravitationslagen tyngdacceleration härled","fy1-force-gravity-g"]]){assert.ok(searchLibrary(cat,k,q,"Fy1",30).some(h=>h.id===id),"Missing "+id);}
+for(const l of k.fy1Chapter4Backfill.lessons)for(const m of l.locations){if(m.status==="excluded-activity")continue;assert.ok(m.cardIds.length);for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+near(106/130,0.8153846153846154);near(.1*9.82/.4,2.455);near(.3*2.455,.7365);near(.2*9.82/2,.982);
+assert.equal((2*Math.cos(40*Math.PI/180)/(1.5*9.82-2*Math.sin(40*Math.PI/180))).toFixed(2),"0.11");
+near(.8*.3/.5,.48);near(2/50,.04);near(2/100,.02);
+console.log("PASS force methods and coverage",JSON.stringify(report));
+
+assert.ok(searchLibrary(cat,k,"Newtons första lag","Fy1",12).some(h=>h.id==="fy1-force-inertia"));assert.equal(searchLibrary(cat,k,"Newtons andra lag","Fy1",12)[0].id,"newton2");
+
+assert.equal(k.fy1Chapter4Backfill.lessons.length,13);
+const forcePaths=cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-4/"));
+assert.equal(forcePaths.length,13);
+for(const l of forcePaths)assert.ok(k.cards.some(c=>c.path.startsWith(l.path.replace(/index\.html$/,""))),"Missing force lesson "+l.path);
+for(const [q,id] of [["kraftdiagram mätprotokoll dynamometer","fy1-force-lab-force-protocol"],["vagn och vikt gemensam acceleration","fy1-force-cart-acceleration"],["PhET två sätt bestämma accelerationen","fy1-force-phet-force-compare"],["massa och tyngd på jorden och månen","fy1-force-review-mass-weight"],["två kälkar kraftlagen systembyte","fy1-force-review-sleds"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+for(const l of k.fy1Chapter4Backfill.lessons)for(const id of l.bookCards||[])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+const lab=k.fy1Chapter4Backfill.lessons.find(l=>l.path.includes("/olika-krafter/"));
+assert.deepEqual(lab.locations.find(m=>m.title==="Kontrollera modellen med ett flygplan").cardIds,[]);
+near(.05*9.82,.491);near(.491/.3,1.6366666666666667);near(.25*1.6,.4);near((.439-.119)/(1.30-1.10),1.6);
+near((20-6-4)/(3+2),2);
+near((15-5)/(6-2),2.5);near(100/40,2.5);
+console.log("PASS all 13 force lesson paths, remaining lesson retrieval, lab source maps, book references and numeric checks");
+
+assert.equal(k.fy1Chapter5Backfill.lessons.length,12);
+for(const l of k.fy1Chapter5Backfill.lessons){assert.ok(cat.lessons.some(p=>p.path===l.path.replace(/[^/]+\.js$/,"index.html")));for(const m of l.locations)for(const id of m.cardIds)assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));for(const id of l.bookCards||[])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+for(const [q,id] of [["arbete när dragkraften är sned","fy1-energy-work-oblique"],["härledning av rörelseenergin från arbete","fy1-energy-kinetic-derivation"],["omvandling mellan joule och kilowattimme","fy1-energy-power-kwh"],["från newtons andra lag till impulslagen","fy1-energy-impulse-derivation"],["elastisk stöt två samband och relativfart","fy1-energy-collision-elastic"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.equal(k.fy1Chapter5Backfill.sourceIssues.length,3);assert.match(k.fy1Chapter5Backfill.sourceIssues[0].description,/quantity\(15,joule\)/);
+assert.ok(k.cards.find(c=>c.id==="fy1-energy-power-lift-method").body.includes("höjd i meter"));
+for(const l of k.fy1Chapter5Backfill.lessons)for(const m of l.locations.filter(m=>m.title.startsWith("502.")||m.title.startsWith("504.")||m.title==="Pröva resonemanget i par"))assert.equal(m.cardIds.length,0);
+near(30*Math.cos(Math.PI/6)*5,129.9038105676658);near(1000*(90/3.6)**2/2,312500);near(342*.3048,104.2416);assert.equal(Math.round(Math.sqrt(2*9.8*104.2416)),45);near(1000*3600,3600000);near((1*5-2*5)/(1+2),-5/3);
+console.log("PASS energy and momentum: source maps, retrieval, exclusions, source issue, numeric examples");
+
+assert.deepEqual(k.fy1Chapter5Backfill.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-5/")).map(l=>l.path).sort());
+for(const [q,id] of [["bokarbete redovisning s 167","fy1-energy-book-photo"],["fjäderarbete dubblerad förlängning","fy1-energy-extra-spring"],["vagnens energi nettokraftens arbete från graf","fy1-energy-cart-work-energy"],["vinsch nyttig effekt lyfttid tillförd energi","fy1-energy-winch-power-time"],["laboration bestäm påsens massa bevarad rörelsemängd","fy1-energy-lab-bag-mass"],["boll före studsen energiprincipen","fy1-energy-repeat-bounce-fall"],["repetition energi Wh kWh kronor","fy1-energy-repeat-cost"]]){const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+near(120/4,30);near(.1*10/2,.5);near(.2*20/2,2);near(Math.sqrt(2*16/2),4);near(16/(2*9.82),.8146639511201629);near((.272*.362/.255)-.272,.11413333333333331);near(Math.sqrt(2*9.82*2),6.267375846396959);near(20*9.82*2,392.8);near(392.8/.75,523.7333333333333);
+console.log("PASS chapter 5 all 12 source paths, 7 new lesson retrieval checks, independent arithmetic");
+
+for(const ch of [6,7]){
+ const b=k["fy1Chapter"+ch+"Backfill"];
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of b.lessons)for(const id of [...l.locations.flatMap(m=>m.cardIds),...l.bookCards])assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["härledning av vätsketryck","fy1-thermal-hydrostatic"],["härled lyftkraft från tryckskillnaden","fy1-thermal-buoyancy-derivation"],["gaslagen under vatten totaltryck volym lyftkraft","fy1-thermal-gas-pressure-volume"],["densitet från tryckgrafens lutning","fy1-thermal-pressure-slope"],["specifik värmekapacitet och temperaturändring","fy1-thermal-heat-capacity"],["energibalans varm vätska kall is sluttemperatur","fy1-thermal-phase-balance"],["härled specifik värmekapacitet från lutningen","fy1-thermal-calorimetry-derive"],["labbrapport beräkna c egna värden","fy1-thermal-report-calc"],["repetition värmekurva konstant effekt","fy1-thermal-repeat-heating-curve"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(80*400/2,16000);near(7856/9.82,800);near(84/(.5*.04),4200);near((100970-100951)/(9.82*.91),2.126183388912513);
+assert.equal((2090/498).toFixed(2),"4.20");assert.equal((313.15/293.15).toFixed(2),"1.07");
+console.log("PASS pressure and heat: all nine lessons, source maps, retrieval, exclusions and independent calculations");
+
+
+for(const [ch,count] of [[8,6],[9,9]]){
+ const b=k["fy1Chapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);
+ assert.deepEqual(b.lessons.map(l=>l.path.replace(/[^/]+\.js$/,"index.html")).sort(),cat.lessons.filter(l=>l.path.startsWith("fy1/kapitel-"+ch+"/")).map(l=>l.path).sort());
+ for(const l of [...b.lessons,...(b.supplements||[])])for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));
+}
+for(const [q,id] of [["coulombs lag med Jacobs teckenkonvention","fy1-electric-coulomb-law"],["potentialvandring i en hel slinga","fy1-electric-potential-walk"],["batteriets inre resistans och polspänning","fy1-electric-internal-resistance"],["deuterium massdefekt med full SI-kedja","fy1-nuclear-deuterium"],["lös ut tiden ur aktivitetsformeln","fy1-nuclear-decay-time"],["UV vattenrening skilj elenergi från bestrålning","fy1-nuclear-uv-method"]]){
+ const hits=searchLibrary(cat,k,q,"Fy1",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+near(1.007276+1.008665-(2.014102-.00054858),.00238758);assert.equal((.00238758*931.49).toFixed(2),"2.22");
+near(2400*.5**(18/6),300);near(10000*.5**2,2500);
+assert.ok(cat.lessons.filter(l=>l.course==="Fy1").every(l=>k.cards.some(c=>c.course==="Fy1"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+console.log("PASS chapter 8–9 source maps and full registered Fy1 lesson coverage");
+
+
+assert.equal(k.fy2Backfill.lessons.length,26);
+for(const [q,id] of [["kloss roterande skiva","fy2-friction"],["avböjning elektriskt fält sex steg","fy2-edeflect"],["magnetkraftens tre riktningar","fy2-lorentz-hand"],["härled rörelseinduktion i en stav","fy2-motional"],["härled effektivvärdet för sinus","fy2-rms"],["härledning av gitterekvationen","fy2-grating-proof"],["härled mörka minima","fy2-diffraction-minima"],["härled brytningslagen Huygens","fy2-snell-proof"],["bromsspänningens graf","fy2-stopping"],["balmer nivåskillnad våglängd","fy2-balmer"],["fyra kvanttal underskal","fy2-quantum-numbers"]]){const hits=searchLibrary(cat,k,q,"Fy2",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.ok(cat.lessons.filter(l=>l.course==="Fy2").every(l=>k.cards.some(c=>c.course==="Fy2"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+near(4*Math.PI*1e-7*6/(2*Math.PI*.04),30e-6);near(.4*.2*3,.24);near(.25*3*.08,.06);near(.00096/.0024,.4);
+assert.equal((230*Math.sqrt(2)).toFixed(0),"325");near(1/50,.02);
+assert.equal((6.626e-34*2.998e8/(1.602e-19*33000)*1e9).toFixed(4),"0.0376");
+assert.equal((42*Math.cos(73*Math.PI/180)).toFixed(1),"12.3");
+console.log("PASS Fy2 selected method sources, full registered address coverage, search and numerical examples");
+
+for(const [ch,count] of [[1,14],[2,10]]){const b=k["ma3cChapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);assert.deepEqual(b.lessons.map(l=>l.path).sort(),cat.lessons.filter(l=>l.path.startsWith("mato1c/kapitel-"+ch+"/")).map(l=>l.path).sort());for(const l of b.lessons)for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+for(const [q,id] of [["faktorisera med pq formeln","ma3c-algebra-factor-pq"],["central differenskvot ur tabell","ma3c-deriv-numerisk-derivering-2"],["härledning av kvadratrotens derivata","ma3c-deriv-potensfunktioner-1"],["tangent till funktion med rot","ma3c-deriv-tangenter-och-derivata-2"]]){const hits=searchLibrary(cat,k,q,"Ma3c",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);}
+assert.match(k.cards.find(c=>c.id==="ma3c-algebra-factor2-book").body,/alla tre nivåerna/);
+near((392-320)/(2020-2008),6);near((6.9-5.7)/(.2),6);near((3.01**2-9)/.01,6.01);near(800*Math.log(1.03)*1.03**2,25.08714959495259,0.01);
+console.log("PASS Ma3c chapter 1–2 retrieval, source maps, book scope and sample arithmetic");
+
+
+for(const [ch,count] of [[3,10],[4,9]]){
+ const b=k["ma3cChapter"+ch+"Backfill"];assert.equal(b.lessons.length,count);
+ for(const l of b.lessons){assert.ok(cat.lessons.some(p=>p.path===l.path));for(const id of l.locations.flatMap(m=>m.cardIds))assert.ok(k.cards.some(c=>c.id===id&&c.path===l.path&&c.blob===l.blob));}
+}
+for(const [q,id] of [["andraderivatatest stationär punkt","ma3c-extrema-andraderivatans-roll-for-grafen-test"],["mjuk skarv samma höjd samma lutning","ma3c-extrema-deriverbarhet-join"],["sinussatsens två fall geometrisk höjd","ma3c-trig-sinussatsens-tva-fall-height"],["bevis trubbig vinkel Pythagoras","ma3c-trig-cosinussatsen-obtuse-proof"],["hitta alla lösningar vinkelintervall","ma3c-trig-trigonometriska-ekvationer-interval"]]){
+ const hits=searchLibrary(cat,k,q,"Ma3c",30);assert.ok(hits.some(h=>h.id===id),"Missing "+id);assert.deepEqual(grounding(hits,k,[]),[]);
+}
+assert.ok(cat.lessons.filter(l=>l.course==="Ma3c").every(l=>k.cards.some(c=>c.course==="Ma3c"&&c.path.startsWith(l.path.replace(/index\.html$/,"")))));
+near((6-2*1),4);near(3*(-2)**2-3,9);near((1-1)**2+2,2);
+assert.equal((8/Math.sin(35*Math.PI/180)).toFixed(1),"13.9");
+assert.equal(Math.sqrt(109).toFixed(2),"10.44");assert.equal((Math.acos(-1/7)*180/Math.PI).toFixed(1),"98.2");
+assert.equal((Math.asin(15*Math.sin(37*Math.PI/180)/10)*180/Math.PI).toFixed(2),"64.52");
+assert.equal((12*12*Math.sin(110*Math.PI/180)/2).toFixed(0),"68");
+console.log("PASS Ma3c chapter 3–4 source maps, retrieval, sample arithmetic, complete address coverage");

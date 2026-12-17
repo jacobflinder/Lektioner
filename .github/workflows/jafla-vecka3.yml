@@ -1,0 +1,64 @@
+name: Jafla week 3
+on:
+  pull_request:
+    paths:
+      - 'jafla/vecka3/**'
+      - '.github/workflows/jafla-vecka3.yml'
+      - 'fy1/kapitel-9/straldoser/**'
+      - 'fy1/kapitel-9/stralning-moter-materia/**'
+      - 'fy2/kapitel-3/induktion/**'
+      - 'mato1c/kapitel-4/areasatsen/**'
+      - 'mato1c/kapitel-4/trigonometriska-ekvationer/**'
+      - 'ma5/kapitel-1/**'
+  push:
+    branches: [main]
+    paths: ['jafla/vecka3/**', '.github/workflows/jafla-vecka3.yml']
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Static source and independent answer checks
+        run: |
+          node jafla/vecka3/check-source.cjs
+          node jafla/vecka3/check.cjs
+      - name: Serve lessons
+        run: |
+          python3 -m http.server 8790 --bind 127.0.0.1 >/tmp/jafla-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8790/jafla/vecka3/ >/dev/null && break; sleep 1; done
+      - name: Help, practice, layouts and state
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          node jafla/vecka3/check-browser.mjs
+          node jafla/vecka3/check-integrated.mjs
+          node jafla/vecka3/check-layout.mjs
+          node jafla/vecka3/check-inline-layout.mjs
+          node jafla/vecka3/check-navigation.mjs
+          node jafla/vecka3/check-navigation-layout.mjs
+          node jafla/vecka3/check-state.mjs
+          node jafla/vecka3/check-dynamic.mjs
+          node jafla/vecka3/check-context-guard.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla-week3-${{ matrix.engine }}
+          path: /tmp/jafla-v3-*.png
+          if-no-files-found: ignore

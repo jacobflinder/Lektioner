@@ -1,0 +1,271 @@
+# Gemensam fellogg – alla fem kurser
+
+Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas så att de kan åtgärdas senare. Gäller även Jaflas kunskapsinhämtning, inte enbart lektionsproduktion.
+
+## Arbetsrutin
+- Registrera fyndet direkt, innan granskningen går vidare. Sök efter tidigare poster och komplettera dem i stället för att dubblera.
+- Spara stabilt ID, upptäcktsdatum, kurs, kapitel, lektion, exakt bild/position, källfil och version, belägg, konsekvens, föreslagen åtgärd, prioritet och status. Ange om felet finns i originalet, webblektionen, Jaflas kort eller extraktionen.
+- Skilj verifierade fel från misstänkta brister och metodkonflikter. Gissa inte en rättelse när källorna är oklara. För aldrig in provuppgifter, bedömningsfacit, elevdata eller skyddade uppgiftstexter i felloggen.
+- Status: Öppen (verifierat), Utreds (ej verifierat), Åtgärdad (ändring sparad, kontroll återstår), Verifierad och stängd (rättelse kontrollerad i relevant renderad vy och, vid publicering, på publicerad adress). Behåll historiken och länka rättelse-PR/commit samt kontrollbelägg.
+- Prioritet P1: ämnesfel, centrala metodavvikelser, säkerhets-/sekretessrisker; P2: didaktiska eller funktionella brister; P3: mindre typografi/layout. Vid allvarlig avvikelse gäller befintlig STOPP-regel. Felaktiga/obekräftade kort får inte godkännas för AI. En loggpost ersätter inte rättelse före ny publicering när publiceringskraven kräver det.
+- Använd samma gemensamma logg för Fy1, Fy2, Ma3c, Ma4 och Ma5. Vid ny granskning läs öppna poster och komplettera dem. Radera inte stängda poster.
+
+## Öppna fynd
+
+### JAFLA15-BASE-002 – Ämnesnotation, enheter och explicita villkor i nya basövningar
+- Upptäckt vid genomläsning av de 201 nya uppgifternas frågor, facitalternativ och avslutande lösningsled. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
+- Ändrad revision cee30b93d2c0185944a993ca2b235ff6faf05bf2: 47 uppgifter fördelade på exakta värden (13), enhetscirkeln (5), halveringstid (7), induktion (22). Längdsvar har cm; cos/sin-jämförelsen besvarar både storlek och skillnad; tan 30° rationaliseras; tydligare algebra vid omvänd höjdberäkning. Logaritmlösningar har tidsenhet i insättningen, sönderfallsindex renderas som text. Kraftbalansen använder laddningsbelopp |q| också i MathML, stavens tre vinkelräta riktningar anges, riktad normal skiljs från enbart parallellitet; positiv omloppsriktning och modellvillkor för Lenz lag anges. Oberoende beräkning av nya medelspänningsuppgifter (inte bara kontroll mot eget facit). Tidigare fasta exempel och 1.5-motor oförändrade. Ämnesgranskning av samtliga mellanled och faktiska figurer kvarstår.
+ 
+### JAFLA15-FOCUS-001 – Gemensamt fokusläge når inte isolerad Jafla-panel
+- Upptäckt vid kodgranskning. Prioritet P2. Status: Åtgärdad i kod (webbläsar- och visuell verifiering återstår).
+- Tidigare uteslöts Jafla-drawern från lektionsfokus; iframe har sandbox allow-scripts och saknar åtkomst till värddokumentets fokusmotor. Ändring f3ac74966f349c21901c5135c651bde4ebd64c98: befintlig gemensam motor och CSS återanvänds i sju paneler via reproducerbar inline-synk, särskild opt-in för naturliga Jafla-innehållsblock. Lärarens befintliga fokusknapp och reglage styr panelens av/på, synlighet, visa alla/tona ned alla. Klick växlar block i panelen; nya lösningsled kan aktiveras med gemensam reveal-logik. Ingen separat synlig fokusknapp i inbäddad panel, inga ändrade sandbox-/CSP-villkor, inga elevsvar överförs, ingen lagring i isolerad panel. Meddelanden kontrolleras mot aktuell iframe respektive föräldrafönstrets ursprung. Syntax och synk kontrollerade; browser-QA tillagd för alla sju och befintliga storlekar. Ej verifierad faktisk rendering eller beröringsinteraktion. Samordna den gemensamma fokusfilen med parallellt Codex-arbete innan merge.
+ 
+### JAFLA15-BASE-001 – Fyra referensmoduler har tunnare 1.0-grund än piloterna
+- Upptäckt 2026-12-16 vid jämförelse av samtliga sju panelers faktiska kod, revision `e3f50466efe42d5ed1a8da197a00a1a302ae493a`. Prioritet P2. Status: Åtgärdad (ändring sparad, kontroll återstår).
+- Berör exakta trigonometriska värden (11 bilder), enhetscirkeln (15), aktivitet och halveringstid (14) och induktion (24), respektive `jafla-v2-veckostart-utkast.html`. Samtliga 64 bildposter har basic/alt/why/prereq/summary och en fast övning i mellannivån (bank [0,1,0]). Menyerna har sex grundval, inte piloternas separata enklare exempel, egna övningar och utmaning. De fyra använder alltid level=1 i äldre uppgiftsvägen; 1.5-generering tillkommer på 26 av dessa 64 bilder (7+9+5+5). Resterande 38 bildposter har endast fast övning, även om några har särskilda modeller. Kärnreaktioner och rätvinkliga trianglar har däremot 4 varianter per nivå på respektive 13 och 9 ordinarie bilder; Newton har separata lägen och uppgiftsgenerering. Ingen jämförelse av kodvolym är i sig en kvalitetsattest.
+- Konsekvens: 1.5 har tillförts innan en likvärdig pedagogisk 1.0-grund är säkerställd; ett visat exempel kan återkomma som kontrollfråga på bilder utan ny variant. Den befintliga återkopplingen anger ärligt om det är samma fråga, men det ger inte ett oberoende självtest.
+- Åtgärdsinriktning: kartlägg varje bilds behov mot original och J15-01–04, J15-14, J15-19–20. Bygg ut förklaringar, verkligt enklare exempel, självständiga nya uppgifter och utmaningar där ämnet motiverar det, använd befintliga generatorer där lämpligt; ingen mekanisk kvot eller extra menytext, inget lösningsstöd på skyddad slutkontroll. Integrera 1.5 ovanpå denna grund; verifiera samtliga relevanta vägar i webbläsare. Samordna med Codex. Ingen ny publiceringsattest.
+- Rättelse 2026-12-16: fyra moduler utbyggda på 57 undervisningsbilder, 201 nya uppgifter (33+42+39+87). 7 administrativa/avslutande bilders tidigare material lämnat oförändrat. Alla 64 tidigare exempel och fem förklaringsfält per bild bevarade byte-/objektmässigt; 1.5-runtime/UI oförändrad. De 30 utbyggda bilder som saknar 1.5-generator har två nya fristående kontrollfrågor utöver det äldre exemplet. V8: syntaxkompilering av fyra hela panelskript, strukturkontroll av 265 uppgifter, bevarandekontroll, samt körning av faktiska äldre choose-funktioner med mockad DOM: 57 bilder, 258 kumulativa lösningskedjor, 30 olika egenövnings-/självtestvägar, samma uppgift vid omförsök. Inte en verklig webbläsarkörning. Ma3c:s original-PDF 240124/29 s.1, 240130/31 s.1–2 och transkriptioner har kontrollerats avseende de aktuella metoderna. Fy1/Fy2: ordning jämförd mot befintlig webblektion, originalattest kvarstår. Ingen fullständig ämnes-, visuell eller publiceringsattest. Korrigering av tidigare inventering: 27 av de 64 bilderna har 1.5-generator, inte 26. PR #571. Status: Åtgärdad i kod; full kontroll återstår.
+
+
+### JAFLA15-UI-001 – Upprepade inmatningsinstruktioner
+- Upptäckt 2026-12-16. Prioritet P2. Status: Åtgärdad (kodändring sparad, webbläsarkontroll återstår).
+- Position: egen svarsträning i sex gemensamma paneler; källmall `jafla/pedagogik/jafla15-ui-template.js`, blob `49434697d0630fdaa016f9eff503aaec76a3ae58`. Den generella instruktionen låg alltid synlig och tvåvinkelformatet upprepades.
+- Rättelse: kort nödvändig uppgiftsspecifik etikett; frivillig öppningsbar inmatningshjälp intill svarsfältet. Uppgiftstext, figurer, svarsmotor, matematik och lösningsled oförändrade. Newtons adapter saknar den upprepade brödtexten och ändras inte. Samtliga sex kopior synkade; webbläsar-QA kompletterad med öppna/stäng-test. Faktisk rendering och slutgranskning återstår. PR #571.
+
+### FY1-009-101 – Kärnreaktioner: saknad visuell elektronmassbokföring
+- Upptäckt 2026-12-15 vid K12–K16. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 10, originaldata blob 6c1ed9f8d8ad3550a8fa08645f878ba8007faa89. Den tidigare tabellen förklarar formlerna men saknar visuell jämförelse av de två teckenriktiga bidragen. Ny reglerbar modell: β− (+1−1=0), β+ (−1−1=−2), elektroninfångning (−1+1=0) i elektronmassor. Grafik och MathML ändras samtidigt; ingen ny metod. Före/efter, fokus och faktisk rendering återstår.
+
+### FY1-009-102 – Kärnreaktioner: räkneordningen A före Z saknar figur
+- Upptäckt 2026-12-15 vid K12–K15. Prioritet P2. Status: Åtgärdad (kontroll återstår). Bild 12, samma källblob. Ny modell visar separata proportionella talaxlar för A och Z, tre lager synkade med befintliga tre lösningssteg; 8·4=32, 92−8·2=76, 82−76=6. Uttryckligen bokföringsordning, inte verklig tidsordning. Inga svarslager före elevens försök, återställning med ordinarie knapp. Ny visuell och funktionell kontroll återstår.
+
+
+### MA3C-004-104 – Rätvinkliga trianglar: regressionsfel vid ny stegvis visning
+- Upptäckt 2026-12-15 i PR #563, SHA e7693df271427ee1929e707b9fdeb6053111ad2c. Prioritet P2. Status: Åtgärdad (teständring sparad, omtest återstår).
+- Belägg: 49478744810 mätte ännu dolda MathML-element (bredd 0); 49478744841 öppnade lärarens lägesknapp i elevvyn. Äldre Jafla-test passerade i samma jobb.
+- Rättelse: endast medvetet dolda steg undantas från aktuell renderingsmätning; varje nytt steg öppnas och mäts därefter separat. Klassrumsprovet öppnar ?larare=1. Källjämförelsen bevarar samtliga andra bilder och tidigare kontrollkrav; avsiktlig metodrättelse på bild 9 jämförs separat. Sampubliceringsattest för nya bytes återstår.
+
+### MA3C-004-101 – Rätvinkliga trianglar: metodkonflikt i sammansatt uppgift
+- Upptäckt: 2026-12-15. Status: Åtgärdad (originalmetod återförd, visuell verifiering återstår). Prioritet: P1.
+- Lektion/bild: Ma3c 4.1 bild 9, även Jafla. Källfil: `mato1c/kapitel-4/ratvinkliga-trianglar/index.html`, blob `04a4b23037ff4912127c83b54faede2128ef2799`.
+- Belägg: Original-PDF 240124/29, sida 2, återrenderad och detaljgranskad: uppgiften ber om vinklarna i BCD; lärarens synliga räkneled beräknar CB med Pythagoras och använder cos/arccos. Webblektionen frågar enbart efter DCB och använder två arctan. Båda arctan-räkningarna är matematiskt korrekta, men samma metod har inte verifierats i originalet. Den äldre transkriptionen behandlar främst exakta värden, inte sammansatt uppgift.
+- Konsekvens: en tidigare godkänd matematisk lösning är inte belagd som Jacobs metod. Jaflas kort beskriver webblösningen, inte originalets metod.
+- Åtgärd 2026-12-15: originalets Pythagoras och arccos för stora triangeln är återförda med befintliga egna tal; samtliga tre BCD-vinklar beräknas. Den mindre triangeln med samma Pythagoras/cosinus och sista vinkeln via vinkelsumman är en dokumenterad metodtrogen komplettering eftersom originalets handskrift slutar efter stora triangeln. Samtliga 12 Jafla-varianter har samma metod. Ingen ny attest före full kontroll.
+
+### MA3C-004-102 – Rätvinkliga trianglar: saknad dynamisk sidroll och likformighetsmodell
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 1–2. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Startfrågan saknar konkret jämförelsefigur; bild 2 förklarar rollbytet med text men visar endast vinkeln vid A.
+- Åtgärd: skalriktigt triangelpar före återblicken, styrbar skalfaktor 1–3 efter återblick, gemensam längdskala och synkroniserad MathML-kvot; val av vinkel vid A/B byter geometrisk markering, sidroller, aktuell fråga och döljer tidigare återkoppling. Återställning. Befintliga påståenden och räkneexempel kvar.
+- Kvar: faktisk före/efter-rendering, fokus- och interaktionstest i två motorer och fyra storlekar, båda lägen. Ej publicerad.
+
+### MA3C-004-103 – Rätvinkliga trianglar: återkoppling avslöjar hela lösningar samtidigt
+- Upptäckt: 2026-12-15. Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: 3–9. Källversion: `da8c2f58faaece7806385648acf7ea2319b326bc`. Tidigare knappar öppnar samtliga formler/led på en gång; deltriangelberäkningen saknar successiva markeringar av ACD och ACB.
+- Åtgärd: första steget, nästa steg, börja om, stäng; tidigare led kvar; två referensvinklar markeras först när respektive räkneled visas. Bevis/motiveringar och de tre definitionerna/arcusoperationerna byggs upp successivt. Inga räkneled borttagna.
+- Kvar: visuell och funktionell verifiering, inklusive fullständiga slutkedjor och fokusläge. Bild 9 har separat blockerande metodkonflikt MA3C-004-101.
+
+
+### FY1-005-001 – Effekt och verkningsgrad
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
+- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Lektion/bild: Effekt och verkningsgrad – Beräkna hissens verkningsgrad.
+- Källfil: `fy1/kapitel-5/effekt-och-verkningsgrad/effekt-och-verkningsgrad.js` (blob `f3b1d49fb23aab2df1e6c557112f9475d5188657`).
+- Belägg: Höjdfaktorn anges som 15 J i räkneledet för lägesenergi, medan figuren anger 15 m.
+- Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
+- Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.
+- Jafla: det felaktiga ledet har utelämnats; generell metod med höjd i meter återges. Ingen lärarattest. Källavvikelsen finns även i knowledge.json/fy1Chapter5Backfill.sourceIssues.
+- Rättelse och verifiering: återstår. Ingen ordinarie lektion har ändrats.
+
+### FY1-005-002 – Extra övning – energi
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
+- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Lektion/bild: Extra övning – energi – Från motor till lyft.
+- Källfil: `fy1/kapitel-5/extra-ovning-energi/extra-ovning-energi.js` (blob `1403aac5f045dae5d094b3c369d3887cec548519`).
+- Belägg: Höjdfaktorn anges som 2,0 J i räkneledet för lägesenergi, medan figuren anger 2,0 m.
+- Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
+- Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.
+- Jafla: det felaktiga ledet har utelämnats; generell metod med höjd i meter återges. Ingen lärarattest. Källavvikelsen finns även i knowledge.json/fy1Chapter5Backfill.sourceIssues.
+- Rättelse och verifiering: återstår. Ingen ordinarie lektion har ändrats.
+
+### FY1-005-003 – Extra övning – vinschens effekt
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy1 kapitel 5.
+- Status: Öppen (verifierat). Prioritet: P1 – felaktig fysikalisk enhet i webblektionens räkneled.
+- Lektion/bild: Extra övning – vinschens effekt – Samma last, samma höjd.
+- Källfil: `fy1/kapitel-5/extra-vinschens-effekt/extra-vinschens-effekt.js` (blob `1e7076e4f8097363c2345c5a137976b7394d78ac`).
+- Belägg: Höjdfaktorn anges som 2,0 J i räkneledet för lägesenergi, medan figuren anger 2,0 m.
+- Konsekvens: enhetskedjan i mgh blir dimensionsfelaktig och kan befästa en missuppfattning.
+- Föreslagen åtgärd: byt höjdfaktorns enhet från J till m; kontrollera samtliga enheter i räkneledet och den renderade MathML-visningen. Kontrollera att värden och metod i övrigt är oförändrade.
+- Jafla: det felaktiga ledet har utelämnats; generell metod med höjd i meter återges. Ingen lärarattest. Källavvikelsen finns även i knowledge.json/fy1Chapter5Backfill.sourceIssues.
+- Rättelse och verifiering: återstår. Ingen ordinarie lektion har ändrats.
+
+### FY2-003-001 – Induktion och räknestuga – handregel för elektronen
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Delvis rättad i induktion på huvudgrenen; kvarstående verifiering och räknestuga. Prioritet: P1.
+- Lektion/bild: Kraften på elektronen.
+- Källfil: `fy2/kapitel-3/induktion/index.html` (blob `f70fba4c2d8493a0d6ece12cc52f95bf2710238b`).
+- Belägg och konsekvens: Lektionen instruerar först handregel för positiv laddning och sedan vändning av kraften. Laddade partiklar i magnetfält föreskriver i stället att tummen följer konventionell ström (motsatt elektronens v) och att ingen extra vändning ska göras. Fysikaliskt samma resultat, men olika arbetsgång. Samma konflikt återkommer i räknestuga-kraft-jordfalt/index.html, Återkalla innan boken och Utcheckning.
+- Föreslagen åtgärd: Kontrollera mot Jacobs original. Samordna instruktionerna med beslutad metod utan att ändra fysiken; kontrollera handfigur och återkoppling. Jafla återger den uttryckliga handregeln i huvudlektionen, inte konkurrerande instruktion.
+- Rättelse 2026-12-16: original-PDF 270112 Induktion (1).pdf s.2 och Fy2_Magnetisk_kraft.pdf s.11 verifierar konventionell ström som tumriktning, kraft direkt från långfingret. Induktionslektionens text och Jafla-panel rättade på arbetsgrenen i PR #571, ej publicerade. Ny interaktion tränar båda riktningsbesluten. Statisk kontroll passerad; browser/visuell verifiering och räknestuga-kraft-jordfalt återstår. Fyndet stängs inte.
+- 2026-12-17, vecka 3-paketet. Induktionsbild 1–2 använder nu samma beslutade konventionella strömriktning som PR571 c0903d55. Återgivna texter finns i jafla/vecka3/reviewed-induction-start.json. Övriga 22 bilder, diagram och motor är bevarade enligt check-source.cjs. Jaflas fokusförklaring samordnad. Räknestugan ligger utanför detta paket och posten hålls öppen för den. Publicerad kontroll återstår.
+- 2026-12-17, PR #571: båda grenarnas ordinarie induktionsinnehåll är identiskt. Induktionsrättelsen finns på huvudgrenen; räknestugans avvikelse och slutlig verifiering kvarstår. Denna post stängs inte.
+
+### FY2-004-001 – Interferens i spalt och gitter – färgbeteckning
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Öppen (verifierat). Prioritet: P2.
+- Lektion/bild: Vilken våglängd har det violetta ljuset?.
+- Källfil: `fy2/kapitel-4/interferens-spalt-gitter/index.html` (blob `78f54737f758be66180770662c4c24bc95040224`).
+- Belägg och konsekvens: Det beräknade värdet är cirka 470 nm, vilket ligger i det blå området snarare än violett. Räknevägen och resultatet kan vara korrekta även om färgbeteckningen är missvisande.
+- Föreslagen åtgärd: Kontrollera originalets färgbeteckning, givna värden och avrundning. Ändra inte givna värden utan källkontroll. Färgexemplets tal/facit importeras inte.
+- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+
+### FY2-004-002 – CD-laboration – våglängd vid spårdjup
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
+- Status: Utreds (modellvillkor). Prioritet: P2.
+- Lektion/bild: Hur djupt är fördjupningen?.
+- Källfil: `fy2/kapitel-4/cd-laboration/index.html` (blob `14a12303612adc1a20e771b876fdfc8211c3abf3`).
+- Belägg och konsekvens: Källans förenklade modell använder angiven laservåglängd direkt i h=λ/4. För verklig avläsning genom material behöver våglängd i mediet och reflektionsfas kontrolleras; källan anger redan förenkling och samma reflektionsfas. Inte ett konstaterat fel i den uttalade idealmodellen.
+- Föreslagen åtgärd: Verifiera om originalets 790 nm avser våglängden i material eller vakuum och om idealiseringen ska behållas. Jafla anger endast modellen och villkoret; ingen faktisk konstruktionsdimension.
+- Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+
+### MA3C-003-001 – Växande och avtagande: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Arbeta vidare och visa ditt tänkande.
+- Källfil: `mato1c/kapitel-3/vaxande-och-avtagande/index.html` (blob `804ea726ad7af15054854d25dde8c06a1f302e88`).
+- Belägg och konsekvens: Nivå 1 listar 3103, 3105, 3106; 3111 extra. Sammanfattningen säger urval på minst två nivåer. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
+### MA3C-003-002 – Extrempunkter och terrasspunkter: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Öva, förklara och kontrollera.
+- Källfil: `mato1c/kapitel-3/extrempunkter-och-terrasspunkter/index.html` (blob `300c4fc10848d6796d476b94400fcf79440879d9`).
+- Belägg och konsekvens: Spåren listar vissa uppgifter, medan 3116 och 3121 anges som extra träning. Det framgår inte att samtliga uppgifter på två hela nivåer ingår. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
+### MA3C-003-003 – Andraderivatan: hela uppgiftsnivåer
+- Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
+- Status: Utreds (bokunderlag behövs). Prioritet: P1.
+- Lektion/bild: Arbeta vidare i boken.
+- Källfil: `mato1c/kapitel-3/andraderivatan/index.html` (blob `30a7f53f84121288701d4726080d3ba5e89a4b32`).
+- Belägg och konsekvens: Spåren anger delurval; 3128–3129 ligger separat som mer träning. Fullständig nivåindelning framgår inte. Projektregeln kräver alla uppgifter och deluppgifter på minst två hela nivåer.
+- Föreslagen åtgärd: Kontrollera faktiska nivågränser i aktuell bok och förtydliga elevinstruktionen; lägg inte till gissade uppgiftsnummer. Jafla bevarar källans angivna nummer men markerar att nivåfördelningen är obekräftad.
+- Rättelse och verifiering: återstår; ingen elevlektion ändrad.
+
+### JAFLA-001-001 – Självtest och svarsalternativ i två pilotlektioner
+- Upptäckt: 2026-12-14; källa: ny granskning av PR #558 och #560.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Fy1 Kärnreaktioner, bild 1–13; Ma3c Rätvinkliga trianglar, bild 1–9.
+- Källfiler: respektive jafla-panel.html (ursprungliga blobbar f255d10d937a7c50cf1c154d5004b46d96bdf465 respektive 3c376ab9e5b3875167c8256466bf7ffddccc65ab).
+- Belägg: samtliga korrekta svar hade första positionen i databanken; öppning av ny bild gav variant 0 och korrekt alternativ först. Exempel, ordinarie uppgift och självtest kunde visa samma prompt och figur.
+- Konsekvens: svarsmönster och upprepning kan ersätta matematiskt/fysikaliskt tänkande.
+- Rättelse: lokal blandning av svar, jämförelse av prompt och figur för att byta variant, regressionskontroll av exempel → uppgift → självtest och samtliga svarsknappar. PR #558 commit 39d74b98d2950d26fbf7df22016e449cffdbcfd8; PR #560 commit 0c31dd0431d9bcc3913ac86271428d0fa4ee59d2. Webbläsarverifiering och publiceringskontroll återstår.
+
+### JAFLA-001-002 – Stödnivåer och figurens ledtråd
+- Upptäckt: 2026-12-14; källa: samma granskning.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Fy1 Kärnreaktioner, bild 7–11; Ma3c Rätvinkliga trianglar, bild 1.
+- Källfiler: samma jafla-panel.html och blobbar som JAFLA-001-001.
+- Belägg: enklaste fysikstödets uppgift låg för nära ordinarie träning. Triangelfigurens bildtext gav direkt slutsatsen som efterfrågades.
+- Rättelse: enklaste fysikstödet inleds med delsteg, slutsatsen tas bort från triangelfigurens bildtext. Ordinarie lektionsinnehåll oförändrat. Samma rättelsecommits som JAFLA-001-001. Renderad verifiering återstår.
+
+### JAFLA-001-003 – Långa fysikekvationer i mobilvyn
+- Upptäckt: 2026-12-14; PR #558, run 49333311201, artifact 16783640963.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2.
+- Lektion/bild: Kärnreaktioner, bild 9–10 samt återanvända övningar på bild 13.
+- Källfil: jafla-panel.html, blob ed6c2e074f2146b7f4a2abfe49f91d63cd7e7b1e.
+- Belägg: SI-insättningens ljushastighetsfaktor och beta-plus-insättningens elektronmassa når utanför mobilens synliga panel.
+- Rättelse: 19 radbrutna MathML-uttryck, alla enheter och mellanled kvar; commit 1cad965c432895e1f24630afddf2bec3d1028b34. Lokal Chromium-fixture godkänd; test av faktiskt renderad panel kvar.
+
+## Stängda fynd
+
+Inga av ovanstående fynd är stängda.
+
+### FY1-004-INCLINE-001 – Lutande plan – friktionsbild och dynamisk geometri
+- Upptäckt: 2026-12-15; källa: Jacobs feedback och Worldwise-demofilm.
+- Status: Åtgärdad (ändring sparad, kontroll återstår). Prioritet: P2 – didaktisk/visuell brist.
+- Lektion/bilder: Lutande plan, bild 2–3. Källfil: `fy1/kapitel-4/lutande-plan/lutande-plan.js` (tidigare blob `5d2ca9a380ead7ef7c35031c0433b88d7467f1b6`, rättelseblob `701f14e377ac0e2daf9886de88a1ec5028187e4f`).
+- Belägg: friktionsmodellen ritade en uttryckligen uträtad horisontell koordinataxel trots att klossen glider utför ett plan. Vinkelmodellen hade enbart tre val och saknade medroterande koordinataxlar och den andra α-vinkeln.
+- Konsekvens: sambandet mellan den verkliga geometrin, komposanterna och beräkningen blir svårare att se.
+- Åtgärd: faktisk 30°-ramp i friktionsmodellen, kontinuerligt vinkelreglage, samordnad kraft-/komposantgeometri, tydligt gränsläge och normalvillkor. [PR #561](https://github.com/jacobflinder/Lektioner/pull/561); [källkarta](fy1-lutande-plan-visualisering-20261215.md). Tidigare räkneexempel och uppgifter oförändrade.
+- Verifiering: kodkontroll genomförd, browser-/fokus-/livekontroll återstår; stäng först efter belägg.
+- Första rendering i Chromium/WebKit visade etikettkollisioner för friktion och komposanter. Dessa har korrigerats genom flyttning av etiketter och separat vinkellinje vid liten vinkel. Ny faktisk rendering krävs före stängning.
+- Andra rendering visade rättade friktionsetiketter och komposanter. Vinkelvärdet tonades dock ned i fokusläge och små vinklar behövde friare etikettplacering. Korrigerat med fokusundantag för reglagevärdet, vinkelledare vid små vinklar och kompakt projektorlayout. Ny regression för vinkelvärdets faktiska färg/opacity.
+- Slutlig etikettflytt: rampens α ska inte ligga på komposanttriangelns hjälplinje. Vid små lutningar används separat ledare. Fokusvärdet verifierat synligt i föregående WebKit-körning; ny exakt revisionskontroll krävs.
+
+
+## 2026-12-16 – Jafla 1.0, vecka 2 (endast arbetsutkast)
+
+| ID | Fynd | Åtgärd/status |
+|---|---|---|
+| MA3C-004-JAFLA-V2-001 | Inledande utkast till triangelbilder hade otillräcklig proportionstrohet och otydligt h i den liksidiga triangeln. | Geometri och märkning rättade i utkast, senast a3e6c6cf63bc409834fb4d5803e5409bacabdcea. Visuell kontroll återstår. |
+| FY1-009-JAFLA-V2-001 | Inledande utkast hade inkonsekvent avrundning i aktivitetsberäkning. | Rättad i utkast 9016ff33e723d51f93e9cd7cbf67cd244398c9f0. Oberoende slutkontroll återstår. |
+| FY2-003-JAFLA-V2-001 | Inledande utkast använde en formel före dess plats i lektionsordningen. | Rättad i utkast 17c3c6167e4f73c32bad703aa31a7950e4a83c3f. Full metodkontroll återstår. Befintligt fynd FY2-003-001 är fortsatt öppet; ingen ny metod beslutad. |
+
+Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade. Se granskning/jafla-v2027-02-utkast.md.
+
+
+### JAF-V3-001 – WebKit, mobilbredd i övningsbanken
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, omkontroll återstår. Källa Jafla vecka 3 på 7e9a96cb, GitHub-jobb 154205065022.
+- Belägg WebKit/Linux gav horisontell överlöpning på multiplikationsprincipens första uppgift vid 390 px. Samma ordinarie prov passerade Chrome/Mac.
+- Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.
+
+- Fortsatt kontroll på c84e43e6. Linux/WebKit rapporterar dokumentbredd 431 px vid 390 px, medan samtliga elementrektanglar håller sig inom vyn. Felbild 17101268697 visar en tom sidmarginal och en redan avkortad native-select med den längsta lektionsrubriken. Flexkrympning ensam räckte inte. Väljarens etikett begränsar nu anonym horisontell överlöpning med overflow-x clip; ingen matematikkontainer klipps. Fokusramen flyttas in i själva väljaren så att tangentbordsfokus förblir synligt. Ny Linux-kontroll krävs.
+
+
+### JAF-V3-002 – Äldre regressionsregister saknade godkänd Jafla-integration
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, CI-omkontroll återstår. På 67d3cebb passerar Jaflas båda webbläsarmotorer och 13 av 15 arbetsflöden. Fy2 browser-smoke avvisar de två nya lokala resursfilerna; Fy1 del22g7 hittar den avsiktligt tillagda laddningstaggen i stråldoser och strålning möter materia.
+- Rättelse Fy2 kontrollerar exakt två specifika Jafla-resurser och avvisar övriga. Fy1:s redan befintliga jaflaAdditions-fält anger de två exakta förekomsterna. Källjämförelsens bytekrav, ämneskontroller och browserkontroller behålls. Ingen elevkod ändras i rättelsen.
+
+
+### JAF-AILABB-001 – Fel ämnesområde i fri AI-fråga
+- Upptäckt 2026-12-17, Ma5 kapitel 1 Lådprincipen bild 2, faktisk lärarprovning av PR #574. Prioritet P1 för elevanvändning. Status Åtgärdad (omkontroll återstår). Gemensam AI-komponent `jafla/ai-labb/context.mjs`, `lab.mjs` på bde05835.
+- Belägg: frågan om derivatans definition fick en derivataförklaring trots lektionsgränsen. Svarstid 59,11 s. Modellnamnet framgår inte av skärmbilden. Enbart prompt räckte inte.
+- Rättelse: lokal konservativ ämneskontroll före inferens och kontroll av svarets ämnesanknytning efter inferens; regressionsprov för båda modellerna på alla tre lektioner. Ingen elevpublicering. Semantisk avgränsning är inte garanterad; nya riktiga modellsvar och ytterligare gränsprov krävs före elevanvändning.
+
+### JAF-AILABB-002 – Rå LaTeX i AI-panelen
+- Upptäckt 2026-12-17 i samma lärarprovning, Ma5 Lådprincipen bild 2. Prioritet P2. Status Åtgärdad (omkontroll återstår). `jafla/ai-labb/lab.mjs` på bde05835 visade modelltext via textContent, inklusive råa LaTeX-kommandon.
+- Rättelse: hämta synliga MathML-källformler, tillåt källreferenser samt exakt matchande enkla uttryck, rendera med begränsad MathML-DOM utan modellgenererad HTML. Okända formler spärras. Testa verklig MathML-rendering med kontrollerade modellsvar och blockera rå LaTeX. Ingen ändring av ordinarie lektionsmatematik. Se `jafla/ai-labb/README.md`.
+
+
+### JAF-AILABB-003 – Naturliga hjälpfrågor felaktigt nekade i pilot 2
+- Upptäckt 2026-12-17 i Jacobs faktiska test av Ma5 Lådprincipen bild 2, pilot 2 på 1737ae77. Prioritet P2. Status Åtgärdad (omkontroll återstår). Belägg: skärmbilden visar frågan ”Hjälp?” och besked om att frågan inte hör till lektionen. Modellen var inte laddad.
+- Orsak: den lokala ämnesgränsen krävde ämnesord eller en för snäv lista med generiska formuleringar. En saknad ordträff betyder inte att frågan är orelaterad.
+- Åtgärd: tillåt korta hjälpfrågor och följdfrågor på aktuell bild; oklara frågor får en förtydligandefråga, medan uttryckliga ämnesavvikelser och facitfrågor fortfarande spärras. Vid oladdad modell bekräftas frågan, ingen automatisk nedladdning; explicit laddningsklick fortsätter samma fråga om kontexten är oförändrad. Regression i alla sex testvyer, båda skärmbredder och motorer. Ingen ändring av ordinarie lektioner. Verkliga modellsvar återstår att granska.
+
+
+### JAF-AILABB-004 – Ämnesordsfilter är inte lektionsförståelse
+- 2026-12-17, lärarbeslut efter pilot 3: alla frågor ska först prövas av AI mot lektionsinnehållet; först när verklig koppling inte hittas ska detta sägas. Källor: JAF-AILABB-001 och JAF-AILABB-003, pilot 3 på 8d4fd86f. Prioritet P2 (P1 vid elevanvändning om facitläcka). Status Åtgärdad (kontroll återstår).
+- Rättelse: ta bort nyckelordsbaserad förhandsklassning av ämnesrelevans; modell väljer faktiska käll-ID:n eller anger ingen koppling, förklarar från valda källavsnitt och granskar förklaringen separat. MathML och skydd för elevens arbete bibehålls. Explicit facitkrav prövas men lämnar inte ut lösning. Tekniskt kontrollfel skiljs från negativt kopplingsbeslut. 36 lärarfrågor per modell, råsvar/källor/tid loggas lokalt. Ingen elevpublicering. Faktiska modeller och liveadress återstår att kontrollera; källreferens och självgranskning är ingen semantisk garanti.
+
+
+### JAF-AILABB-005 – Fråga Jafla kräver separat modellstart
+- 2026-12-17, lärarens två skärmbilder från Pilot 4, Qwen3.5 4B, Lådprincipen bild 2. Klick på Fråga Jafla ger bara instruktion att ladda modellen. Prioritet P2. Status Åtgärdad (kontroll återstår).
+- Rättelse: Fråga Jafla startar modellen direkt vid behov, med förhandsinformation om nedladdning; frågan fortsätter automatiskt efter laddning. Frivillig förladdning flyttas till lärarprotokoll. Laddningsfel och avbrott medger nytt försök utan att tappa frågan. Vid bildbyte skickas ingen gammal fråga. Gemensam komponent för alla sex testvyer; ordinarie lektioner orörda. Browserregression med mockad modell; verklig inferens återstår.
+
+
+### JAF-AILABB-006 – Protokollfel och lång svarstid trots relevant analogi
+- 2026-12-17, Jacobs faktiska test, Qwen3.5 4B, Lådprincipen bild 2, Pilot 4 (6933d6e). Prioritet P2/P1 inför elevanvändning. Status Åtgärdad i kod (verklig modellomkontroll återstår). Frågan ”Om det är fyra öl och tre glas då?” gav protokollfel efter 33,38 s och tre genererade tokens; laddning 10,8 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd.
+- Rättelse: kortare instruktion och kombinerat kopplings-/förklaringssteg, flexibel parser för entydiga käll-ID och naturlig text med separat källverifiering, ett begränsat återförsök per steg. Ingen visning av okända formler eller overifierad förklaring. Diagnostik med sanerade modellsvar, testfråga i benchmark. Enklicksstart och skydd för elevens tänkande bevarade. Endast olänkad vuxenpilot, båda modellerna. Verklig inferens och latens återstår; ingen påstådd ämnesattest.
+
+
+### JAF-AILABB-007 – Allmän hjälpfråga ger ingen användbar hjälp
+- Lärarens skärmbild 2026-12-17, Pilot 7 (4e47e3c), Qwen3.5 0.8B, Lådprincipen bild 2. ”Jag fattar inte” gav ungrounded efter 28,47 s/162 tokens; laddning 36,7 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd. Prioritet P2; status delvis åtgärdad, verklig modellomkontroll återstår.
+- Rättelse: efter underkänt svar separat förberedd orientering på aktuell tillåten bild, med verifierat källankare; inte modellgenererad och inte ett påstående om frågans koppling. Facitspärr, MathML, modellval och källkontroll oförändrade. Ingen reservhjälp vid facitkrav, skyddad bild eller explicit utebliven koppling. Testfall tillagt. Verklig modellkvalitet återstår; ingen elevpublicering.
+
+
+### JAF-AILABB-008 – Vardagsrelevans underkänns av för snävt källkrav
+- 2026-12-17, lärarens test av Pilot 7, Fy2 Induktion bild 7: ”Vad betyder detta för mig i min vardag?” gav ungrounded efter 65,75 s/113 tokens; laddning 2,3 s. Modellnamn och råsvar ej synliga. Exakt grundorsak ej fastställd; tidigare prompt förbjöd nya ämnesfakta. Status åtgärdad i instruktion (verklig modellomkontroll återstår).
+- Rättelse enligt lärarbeslut: tillåt relevanta egna exempel, förkunskaper och vardagliga tillämpningar i både förklaring och verifiering. Käll-ID förankrar lektionsidén. Ämnesriktighet, metodtrohet, MathML och facitskydd kvar. Samtliga nio olänkade lärarvyer; ordinarie lektioner oförändrade. Verklig modellkvalitet ej verifierad.
+
+
+### JAF-AILABB-009 – Långsam kontroll stoppar legitim förklaringsfråga
+- 2026-12-17, Pilot 9, Induktion bild 7: ”Hur påverkar detta min vardag” gav facitspärr efter 118,62 s/186 tokens; laddning 2,5 s. Ingen explicit facitbegäran. Råsvar och modellnamn saknas. Status åtgärdsförsök i lärarpilot, ej verifierad modellkvalitet.
+- Rättelse: en inferens som standard, kortare prompt, inga automatiska omförsök i snabbtestet, extra AI-granskning separat valbar för jämförelse. Synliga härledningar får förklaras. Giltigt käll-ID och formatkontroll är inte garanti för ämnesriktighet. Explicit facitspärr och skyddade bilder kvar. Ingen elevpublicering; faktiska svar och latens återstår att mäta.
+
+
+### JAF-AILABB-010 – För lång väntan och avhuggen slutmening
+- 2026-12-17, Pilot 10, Induktion bild 7: snabbtest 34,95 s, 112 tokens, relevant dynamoexempel men missvisande formulering och avhuggen slutmening. Jämförelseläget 110,22 s, 138 tokens, tre inferenser och felaktig facitspärr. Modellnamn saknas; ej kontrollerad jämförelse. Status åtgärdsförsök i lärarpilot, ej verifierad fysisk GPU.
+- Rättelse: kort naturlig snabbprompt, mindre historik, meningsvis strömning med TextStreamer, avhuggen slutmening tas bort när taket nås, mätning av första token och första läsbara mening, mallsond för thinking=false. Direkta facitkrav och skyddade bilder kvar; ingen separat AI-granskning i snabbtest. Test med mockad strömning och bildbyte; verklig prestanda och ämnesriktighet återstår. Ingen elevpublicering.

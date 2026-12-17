@@ -14,8 +14,26 @@ async function exactSource(){for(const f of ledger){
  for(const edit of f.htmlRepairs||[]){assert.equal(originalHTML.split(edit.before).length,2);originalHTML=originalHTML.replace(edit.before,()=>edit.after)}
  const approvedHTML=f.approvedSources?.[f.path];
  if(approvedHTML){originalHTML=git('show',approvedHTML+':'+f.path).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');}
- assert.equal((await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,''),originalHTML,f.path);
- if(approvedHTML||f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,originalHTML);
+ let actual=(await fs.readFile(f.path,'utf8')).replace(' data-focus-pedagogical="fy1-kap9"','').replace(addon,'');
+ // The helper is an additive sibling after navigation; assert exactly the two documented integration tags, then verify every byte of the original lesson.
+ for(const addition of f.jaflaAdditions||[]){assert.equal(actual.split(addition).length,2,f.path+' exact Jafla addition');actual=actual.replace(addition,'');}
+ // The 2026-12-15 additive visualisation is verified separately against the
+ // previous published lesson by visualisering-karnreaktioner.cjs. For this
+ // focus-only comparison use identical lesson content on both sides.
+ let focusBaseline=originalHTML;
+ if(f.model==='karnreaktioner'){
+  const tag='  <script src="visualisering.js"></script>\n';
+  assert.equal(actual.split(tag).length,2,f.path+' exact visualisation integration');
+  actual=actual.replace(tag,'');
+  const sourcePath='fy1/kapitel-9/karnreaktioner/visualisering.js';
+  const visual=git('show','b4db03161f84bc3191c4ab010c377298cf69e8b3:'+sourcePath);
+  assert.equal(await fs.readFile(sourcePath,'utf8'),visual,sourcePath+' pinned visualisation');
+  assert.equal(originalHTML.split('</body>').length,2);
+  focusBaseline=originalHTML.replace('</body>',tag+'</body>');
+  await fs.writeFile('/tmp/before/'+sourcePath,visual);
+ }
+ assert.equal(actual,originalHTML,f.path);
+ if(approvedHTML||f.htmlRepairs?.length)await fs.writeFile('/tmp/before/'+f.path,focusBaseline);
  for(const path of f.files){const approved=f.approvedSources?.[path];let original=git('show',(approved||baseline)+':'+path);const repairs=approved?[]:(f.dependencyRepairs?.[path]||[]);for(const edit of repairs){assert.equal(original.split(edit.before).length,2);original=original.replace(edit.before,()=>edit.after)}const appended=f.approvedAppends?.[path];if(appended)original+=appended;assert.equal(await fs.readFile(path,'utf8'),original,path);if(approved||repairs.length||appended)await fs.writeFile('/tmp/before/'+path,original);}
 }}
 async function snapshot(p){return p.evaluate(()=>{

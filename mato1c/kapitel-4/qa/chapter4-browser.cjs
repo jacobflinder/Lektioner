@@ -50,6 +50,8 @@ async function inspectLayout(page,id,width,i){
    let p=el;
    while(p){
     if(p.classList?.contains('answer')&&!p.classList.contains('on'))return false;
+    // Explicitly hidden new controls/results are checked after reveal, not as zero-width formulae.
+    if(p.hidden&&(p.hasAttribute?.('data-trig-step')||p.hasAttribute?.('data-trig-final')||p.hasAttribute?.('data-trig-scale-result')))return false;
     if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector(':scope > summary')?.contains(el))return false;
     p=p.parentElement;
    }
@@ -114,6 +116,18 @@ async function inspectLayout(page,id,width,i){
     if([twoCaseLesson,'cosinussatsen',applicationLesson].includes(lesson.id)){
      await page.screenshot({path:path.join(screenshotDir,`${lesson.id}-${width}-${i+1}-before.png`),fullPage:true});
     }
+    if(lesson.id==='ratvinkliga-trianglar'&&i===0){
+     const result=page.locator('[data-trig-scale-result]'),recall=page.locator('[data-start-recall]');
+     assert.equal(await result.isVisible(),false,'Scale formula hidden before recall');checks++;
+     await recall.locator('summary').click();
+     await result.waitFor({state:'visible'});
+     for(const k of ['1','2','3']){
+      await page.locator('#trig-scale-k').evaluate((e,k)=>{e.value=k;e.dispatchEvent(new Event('input',{bubbles:true}))},k);
+      await inspectLayout(page,lesson.id,width,i);
+     }
+     await recall.locator('summary').click();
+     await result.waitFor({state:'hidden'});
+    }
     const buttons=page.locator('.slide.active [data-reveal]');
     for(let j=0;j<await buttons.count();j++){
      const button=buttons.nth(j),id=await button.getAttribute('data-reveal');
@@ -141,6 +155,7 @@ async function inspectLayout(page,id,width,i){
       assert.equal(await diagram.locator('.after-case .vertex:visible').count(),validVertices[id]);checks++;
      }
      assert(await target.isVisible(),`${lesson.id}: hidden answer missing ${id}`);checks++;
+     if(lesson.id==='ratvinkliga-trianglar'){const nextStep=target.locator('[data-trig-next]');if(await nextStep.count()){const rows=target.locator('[data-trig-step]'),n=await rows.count();for(let step=1;step<=n;step++){assert.equal(await rows.evaluateAll(es=>es.filter(e=>!e.hidden).length),step);checks++;await inspectLayout(page,lesson.id,width,i);if(step<n)await nextStep.click();}assert(await nextStep.isDisabled());checks++;}}
      if(id==='unit-series')assert.equal(await target.locator('.series-result:visible').count(),4,'Fyra vinkelserier avslöjas tillsammans');
      if(id==='sine-original')assert.equal(await page.locator('[data-reveal-label="sine-original"]').textContent(),'130°','Den tredje vinkeln visas först med beräkningen');checks++;
     }

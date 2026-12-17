@@ -23,8 +23,10 @@ async function check(p,label){
  const before=execFileSync('git',['show',baseline+':'+file],{encoding:'utf8'});
  const after=await fs.readFile(file,'utf8');
  const maths=x=>[...x.matchAll(/<math\b[\s\S]*?<\/math>/g)].map(m=>m[0]);
- const newMath=maths(after);let at=0;
- for(const expr of maths(before)){const i=newMath.indexOf(expr,at);assert.ok(i>=at,'original expression lost: '+expr);at=i+1}
+ const withoutCorrectedSlide=x=>x.replace(/<section class="slide" data-title="Två trianglar tillsammans"[\s\S]*?<\/section>/,'');
+ const newMath=maths(withoutCorrectedSlide(after));let at=0;
+ const corrected=after.match(/<section class="slide" data-title="Två trianglar tillsammans"[\s\S]*?<\/section>/)[0];assert.ok(corrected.includes('Pythagoras')&&corrected.includes('arccos')&&!corrected.includes('arctan')&&corrected.includes('143,1°'),'documented original-method correction');assert.equal(maths(corrected).length,14,'all restored math lines');for(const v of ['205','14,32','65,22°','24,78°','53,13°','12,09°','143,13°'])assert.ok(corrected.includes(v),'restored method value '+v);
+ for(const expr of maths(withoutCorrectedSlide(before))){const i=newMath.indexOf(expr,at);assert.ok(i>=at,'original expression lost: '+expr);at=i+1}
  assert.equal((before.match(/<section class="slide/g)||[]).length,(after.match(/<section class="slide/g)||[]).length);
  await fs.mkdir(dir,{recursive:true});
  const browser=await ({chromium,webkit}[engine]).launch();const ctx=await browser.newContext({viewport:{width,height},hasTouch:width===390,reducedMotion:'reduce'});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));

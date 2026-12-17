@@ -79,3 +79,7 @@ De sex länkarna har därför inte lagts till i elevbilderna. **Källkontroll ut
 - [x] Samtliga GitHub Actions-tester godkända. Skärmbilder av nya principfigurer, mobiltabell, energikurva och hela deuterium- respektive uranlösningen granskade.
 
 **Kvalitetsstatus:** Slutgranskad och godkänd för publicering. [GitHub Actions-körning 45205193791](https://github.com/jacobflinder/Lektioner/actions/runs/45205193791) passerade den 23 november 2026. Ändringen av denna statusrad påverkar inte elevlektionens kod eller utseende. Ingen obestämd metodavvikelse kvarstår.
+
+
+## Retroaktiv visualiseringsgranskning 2026-12-15 – K01–K26
+Baslinje a3ef6731bdcd2a10cf4c6455ccfb5c5ea500ad32. Den tidigare originalkartan ovan har återlästs; den ursprungliga Fy1-PDF:en/filmen har inte kunnat öppnas i det aktuella Ma3c-projektet. Hela befintliga lektionsdatan, de 14 bilderna, originalets SI-kedja, A före Z, bokarbete, Jaflas 156 övningsposter och källfingeravtrycket lämnas oförändrade. Nya visuella stöd använder endast redan behandlad fysik. Bild 10: val mellan β−, β+ och elektroninfångning visar två teckenriktiga bidrag till elektronmassans korrigering, gemensam skala och synkroniserad MathML. Bild 12: separata A/Z-talaxlar med tre lösningslager kopplade till befintligt Visa nästa steg; inga tal avslöjas före aktuellt räkneled; figuren är uttryckligen räkneordning, inte verklig sönderfallsordning. Inga nya centrala metoder, reglage eller uppgifter. Ny rendering, fokus, före/efter och sampubliceringsattest återstår.
