@@ -114,3 +114,15 @@ export function previewAnswer(raw,blocks,formulas,lessonId,context){
  const v=inspectAnswer(lessonId,completed,context,formulas);
  return v.ok?{parts:v.parts,answer:completed}:null;
 }
+
+
+// Gemma/Qwen: håll modellens tankekanal skild från svaret.
+// I aktivt resonemangsläge krävs en igenkänd avslutning innan text får visas.
+export function visibleModelText(raw,{requireBoundary=false}={}){
+ let text=String(raw??'');
+ const thinking=/<think>|<\/think>|<\|channel>thought/u.test(text);
+ const boundary=/<\/think>|<\|channel>thought[\s\S]*?<channel\|>|<\|channel>final<channel\|>/u.test(text);
+ text=text.replace(/[\s\S]*?<\/think>/u,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/gu,'').replace(/<\|channel>final<channel\|>/gu,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>|<turn\|>|<\|turn>model|<\|think\|>/gu,'').trim();
+ const pending=/<think>|<\|channel>thought/u.test(text)||(requireBoundary&&!boundary);
+ return {text:pending?'':text,thinking,pending,boundary};
+}
