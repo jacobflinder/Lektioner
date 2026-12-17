@@ -1,7 +1,7 @@
 name: Jafla AI-labb – lärartest
 on:
   push:
-    branches: ['test/jafla16-webblasar-ai']
+    branches: ['test/jafla16-webblasar-ai', 'fix/jafla16-sidgrans-mathml']
     paths: ['jafla/ai-labb/**', '.github/workflows/jafla-ai-labb.yml']
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: |
+          node --check jafla/ai-labb/guard.mjs
           node --check jafla/ai-labb/context.mjs
           node --check jafla/ai-labb/lab.mjs
           node --check jafla/ai-labb/worker.mjs
