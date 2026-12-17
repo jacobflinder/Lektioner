@@ -562,9 +562,31 @@ async function verifySharedFocus(page,frame,kind,width){
   await nf.getByRole('button',{name:'Träna med eget svar',exact:true}).click();
   assert.ok((await nf.locator('#explain').textContent()).includes(q.prompt));
   const input=nf.locator('.j15-form input'),feedback=nf.locator('#choices .feedback');
-  await input.fill('x');await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
-  assert.match(await feedback.textContent(),/kan inte tolka/);
-  assert.equal(await nf.locator('.j15-diagnosis').isVisible(),false);
+  // Wait for the input preview and its asynchronously resized iframe before a
+  // single real pointer click; do not retry an activation that is lost.
+  await input.fill('x');
+  await nf.locator('.j15-preview').waitFor({state:'visible'});
+  const checkButton=nf.getByRole('button',{name:'Kontrollera',exact:true});
+  await checkButton.evaluate(b=>{
+   const trace=[];
+   const target=e=>({type:e.type,target:e.target?.tagName,role:e.target?.getAttribute('role'),onCheck:e.composedPath().includes(b),x:e.clientX,y:e.clientY});
+   for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,e=>{if(trace.length<24)trace.push(target(e));},{capture:true,once:true});
+   b.__qaPointerTrace=trace;
+  });
+  // The actual answer must not be evaluated before activation.
+  assert.equal(await feedback.isVisible(),false);
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  try{
+   await checkButton.click();
+   await feedback.waitFor({state:'visible',timeout:8000});
+   assert.match(await feedback.textContent(),/kan inte tolka/);
+   assert.equal(await input.inputValue(),'x');
+   assert.equal(await nf.locator('.j15-diagnosis').isVisible(),false);
+  }catch(error){
+   console.error('NEWTON_INVALID_ANSWER_DIAGNOSTIC',JSON.stringify({slide:i+1,width,engine:process.env.ENGINE,feedback:await feedback.textContent().catch(()=>null),input:await input.inputValue().catch(()=>null),button:await checkButton.evaluate(b=>({trace:b.__qaPointerTrace,rect:b.getBoundingClientRect().toJSON(),active:document.activeElement?.tagName,disabled:b.disabled,innerHeight})).catch(()=>null),frame:await page.locator('#jafla-drawer iframe').boundingBox().catch(()=>null)}));
+   await page.screenshot({path:'jafla15-qa/newton-invalid-failure-'+(i+1)+'-'+width+'.png',fullPage:true}).catch(()=>{});
+   throw error;
+  }
   await verifyDialogue(nf,input,E.diagnose(q,'newton',i,0,1));
   await input.fill(q.expected);await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
