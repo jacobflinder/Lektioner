@@ -40,3 +40,5 @@ Layoutändring den 17 december efter användarens önskemål. Panelen ligger nu 
 
 
 Publiceringsbeslut 17 december. Jacob beställer publicering av det sammanförda vecka 3-paketet. Publiceringsgranskning och avgränsningar finns i PUBLICERINGSGRANSKNING.md. Källkortens och täckningskartornas blobbar uppdaterade efter verifierad innehållsjämförelse. Induktionsbild 1–2 har samordnats med den redan beslutade handregeln i PR571 c0903d55; övriga 22 bilder är bevarade. Sök- och publiceringskontroller PASS. Chromium/WebKit har ett separat GitHub-jobb för aktuell revision före merge. Tidigare lokala statusnoteringar ovan är historik.
+
+Ordinarie deep-review-fy2-28.cjs samordnad med handregelbeslutet utan borttagna SVG-/ämneskontroller. PASS 672 kontroller och 67 skärmbilder i installerad Chrome. Den första lokala körningen gav enbart saknad favicon.ico; omkörning med lokal server som svarar 204 för ikonförfrågan gav inga fel eller externa anrop. Publiceringssynkens första omgång på det ändrade testet krävde en explicit teknisk granskningspost för QA-filen. Posten är tillagd och den fullständiga synken omkörd.
