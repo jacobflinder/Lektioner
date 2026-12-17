@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {figure} from "./engine.mjs";
+import {evaluateAST,nuclearBalance,parseOutput,rankExamples,localCompute} from "./core.mjs";
+const n=value=>({op:"number",value:String(value)});
+assert.ok(Math.abs(evaluateAST({op:"sinDeg",arg:n(30)})-.5)<1e-12);
+assert.ok(Math.abs(evaluateAST({op:"arccosDeg",arg:n(.5)})-60)<1e-12);
+assert.ok(Math.abs(evaluateAST({op:"div",left:n(8),right:{op:"sinDeg",arg:n(35)}})-13.947574364968785)<1e-10);
+const mass=evaluateAST({op:"mul",left:{op:"sub",left:n("2.015941"),right:n("2.013553")},right:n("1.66054e-27")});
+assert.ok(Math.abs(mass-3.96536952e-30)<1e-39);
+assert.equal(nuclearBalance([{A:238,Z:92,count:1}],[{A:234,Z:90,count:1},{A:4,Z:2,count:1}]).balanced,true);
+assert.equal(nuclearBalance([{A:14,Z:6,count:1}],[{A:14,Z:7,count:1},{A:0,Z:-1,count:1}]).balanced,true);
+assert.equal(nuclearBalance([{A:14,Z:6,count:1}],[{A:14,Z:7,count:1},{A:0,Z:1,count:1}]).balanced,false);
+assert.throws(()=>evaluateAST({op:"eval",value:"alert(1)"}));
+assert.throws(()=>evaluateAST({op:"div",left:n(1),right:n(0)}));
+assert.equal(figure({version:1,kind:"right-triangle",legs:[6,8]},2).result.hypotenuse,10);
+assert.throws(()=>figure({version:1,kind:"right-triangle",legs:[6,-8]},2));
+assert.equal(figure({version:1,kind:"diagram",layout:"flow",nodes:["Moderkärna","Dotterkärna"],links:[{from:0,to:1,label:"alfa"}]},0).kind,"diagram");
+assert.equal(parseOutput("Modellen följde inte formatet.").answer,"Modellen följde inte formatet.");
+assert.equal(parseOutput('{"answer":"Svar","steps":[{"title":"Test","text":"Steg"}],"suggestions":[],"figure":null}').steps.length,1);
+assert.equal(parseOutput('{"requests":[{"kind":"evaluate","expression":{"op":"number","value":"5"}}]}').requests.length,1);
+assert.equal(localCompute({kind:"evaluate",expression:n(5)}).value,5);
+assert.equal(rankExamples([{slide:0,text:"massa"},{slide:1,text:"trigonometri"}],"trigonometri",1,1)[0].slide,1);
+for(const [id,count,cards,examples] of [["fy1",14,9,156],["ma3c",10,5,108]]){
+ const pack=JSON.parse(readFileSync(new URL(id+".json",import.meta.url),"utf8"));
+ assert.equal(pack.support.length,count);assert.equal(pack.cards.length,cards);
+ assert.equal(pack.support.reduce((s,p)=>s+(p.problems??[]).flat().length,0),examples);
+ assert.ok(pack.cards.every(c=>c.path.startsWith(pack.lesson.path)));
+ assert.ok(pack.support.every(p=>p.title&&p.basic&&p.alt&&p.why&&p.prereq&&p.summary));
+}
+console.log("PASS: numerical calculations, A/Z checks, figure engine, raw answers, data scope, 24 slides and 264 source examples.");
