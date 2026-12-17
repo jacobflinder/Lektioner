@@ -1,0 +1,29 @@
+name: Jafla 1.6 – hellektionstest
+on:
+  push:
+    branches: ['test/jafla16-hela-fy1-ma3c-v2']
+    paths: ['jafla/ai-labb-hela/**', '.github/workflows/jafla16-hela.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for f in jafla/ai-labb-hela/*.mjs; do node --check "$f"; done
+          node jafla/ai-labb-hela/test-core.mjs
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8795 --bind 127.0.0.1 >/tmp/jafla-hela.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8795/jafla/ai-labb-hela/ >/dev/null && break; sleep 1; done
+          ENGINE=${{ matrix.engine }} node jafla/ai-labb-hela/check-browser.mjs
