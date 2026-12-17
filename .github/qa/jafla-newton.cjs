@@ -1,6 +1,16 @@
 const { chromium,webkit }=require('playwright');
 const assert=require('node:assert/strict');
 const path='/fy1/kapitel-4/newtons-andra-lag/';
+function contentSnapshot(el){
+ const clone=el.cloneNode(true);
+ for(const term of clone.querySelectorAll('[data-term]')){
+  if(term.classList.contains('active'))term.classList.remove('active');
+  if(term.getAttribute('class')==='')term.removeAttribute('class');
+  if(term.getAttribute('aria-describedby')==='local-term-tooltip')term.removeAttribute('aria-describedby');
+ }
+ return clone.innerHTML;
+}
+
 (async()=>{
 const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||1280);
 const browser=await engine.launch({headless:true});
@@ -24,7 +34,8 @@ for(let i=0;i<10;i++){
  await f.locator('#jafla-context').filter({hasText:'Bild '+(i+1)+' av 10 · '+await title()}).waitFor();
  await f.locator('#help-menu').waitFor();
  assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
- assert.equal(await f.locator('#actions button:visible').count(),i===9?2:8);
+ assert.equal(await f.locator('#actions button:visible').count(),i===9?2:i<8?9:8);
+ assert.equal(await f.getByRole('button',{name:'Träna med eget svar',exact:true}).isVisible(),i<8,'Own-answer support only on images 1–8');
  assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2,'Lesson width unchanged');
  assert.equal(await page.locator('.shell').evaluate(el=>el.inert),false);
  assert.equal(await page.locator('#jafla-drawer').evaluate(el=>getComputedStyle(el).position),'relative');
@@ -51,9 +62,9 @@ for(let i=0;i<10;i++){
   }
   let steps=0;const work=f.locator('#work-area');
   while(await f.locator('#solution').isEnabled()){
-    const before=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    const before=await work.evaluate((el,source)=>{const snapshot=eval('('+source+')');return {given:snapshot(el.querySelector('#figures')),steps:[...el.querySelectorAll('.solution-step')].map(snapshot)}} ,contentSnapshot.toString());
     await f.locator('#solution').click();if(++steps>10)throw Error('step limit');
-    const after=await work.evaluate(el=>({given:el.querySelector('#figures').innerHTML,steps:[...el.querySelectorAll('.solution-step')].map(x=>x.innerHTML)}));
+    const after=await work.evaluate((el,source)=>{const snapshot=eval('('+source+')');return {given:snapshot(el.querySelector('#figures')),steps:[...el.querySelectorAll('.solution-step')].map(snapshot)}} ,contentSnapshot.toString());
     assert.equal(after.given,before.given,'Initial figure must remain');
     assert.deepEqual(after.steps.slice(0,-1),before.steps,'All earlier mathematics and figures must remain verbatim');
     assert.equal(after.steps.length,before.steps.length+1,'Exactly one new step appended');

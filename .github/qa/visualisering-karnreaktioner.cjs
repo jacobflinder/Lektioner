@@ -56,7 +56,34 @@ async function chain(p,tag){
 }
 (async()=>{
  eq((await fs.readFile(file,'utf8')).replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact additive HTML change only');
- for(const name of ['karnreaktioner.js','beta-modell.js','jafla-panel.html','jafla.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ for(const name of ['karnreaktioner.js','beta-modell.js','jafla.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ // The separate support panel has an intentionally revised runtime and twelve
+ // reviewed completions of truncated explanations on slide 2.
+ const panel=await fs.readFile(root+'jafla-panel.html','utf8');
+ const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
+ const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
+ ok(panel.split(supportBlock).length===2,'exactly one shared support-order block');
+ // The current panel has separately reviewed Jafla 1.5 runtime, concise feedback,
+ // and five explicit replacement questions. Pin that exact tested revision.
+ const reviewedPanel=execFileSync('git',['show','2926e656ae31c03c19543803a7b3448194426a34:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
+ const oldCosine="m(v2,eq,minus,arc,mo('+'),degree(360),mo('≈'),minus,degree(a1),mo('+'),degree(360))",newCosine="m(v2,eq,minus,arc,mo('+'),degree(360))+m(v2,mo('≈'),minus,degree(a1),mo('+'),degree(360))";
+ ok(reviewedPanel.split(oldCosine).length===2,'known shared math-line change');
+ const oldSupport="  if(!result.hidden&&heading)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});}}));",newSupport="  // Move keyboard focus during the activation, not on a later animation frame.\n  // Delayed focus must never interrupt a learner who has already started typing.\n  if(!result.hidden&&heading){\n   heading.focus({preventScroll:true});\n   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden&&document.activeElement===heading)heading.scrollIntoView({block:'start',behavior:'instant'});}));\n  }";
+ ok(reviewedPanel.split(oldSupport).length===2,'known support focus change');
+ eq(panel,reviewedPanel.replace(oldCosine,newCosine).replace(oldSupport,newSupport),'exact reviewed panel plus explicit cosine line break and focus-race fix');
+ const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
+ const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
+ const endings={"Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?":"<p>Både protoner och neutroner deltar i den starka kärnkraften. Neutronen är elektriskt neutral och tillför därför ingen elektrisk repulsion mellan nukleonerna. Svaret är neutronen.</p>","Vilken kraft håller samman nukleoner på mycket kort avstånd?":"<p>På mycket korta avstånd mellan nukleonerna är det den starka kärnkraften som håller samman kärnan. Den elektriska kraften mellan protonerna är däremot repellerande.</p>","Varför kan fler neutroner bidra till bindningen?":"<p>Neutroner deltar i den starka kärnkraften utan att tillföra elektrisk repulsion. Därför kan fler neutroner bidra till bindningen. Det betyder inte att ett godtyckligt stort antal neutroner gör kärnan stabil.</p>","Kan man avgöra stabiliteten enbart från masstalet?":"<p>Nej. Masstalet anger bara det totala antalet protoner och neutroner. Fördelningen mellan dem spelar roll för stabiliteten. Använd kärnkartan för att avgöra om en bestämd nuklid är stabil.</p>"};
+ for(const q of before[1].problems.flat()){ok(endings[q.prompt],'known reviewed explanation');q.steps[1].body=endings[q.prompt];}
+ // Precisely five reviewed replacements of duplicate questions, all within the original topics.
+ const replacements=[[1,0,2],[1,0,3],[1,1,3],[4,1,2],[4,1,3]];
+ const expectedBank=bank(reviewedPanel);
+ for(const [i,l,j] of replacements){
+  assert.notDeepEqual(before[i].problems[l][j],expectedBank[i].problems[l][j]);
+  before[i].problems[l][j]=expectedBank[i].problems[l][j];
+ }
+ assert.deepEqual(after,before,'original bank except twelve explicit completions and five reviewed replacements');
+ for(const slide of after)for(const level of slide.problems)eq(new Set(level.map(q=>q.prompt+'\0'+q.figure)).size,level.length,'no repeated variant inside a level');
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
  for(const version of ['before','after'])for(const mode of ['classroom','repetition']){

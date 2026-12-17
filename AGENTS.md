@@ -1,5 +1,9 @@
 # Publishing lesson changes
 
+## Jafla 1.5 – referenspaket och kravbas (2026-12-16)
+
+För utveckling och granskning av de sju referenslektionerna: läs [Jafla 1.5 – kravspecifikation](jafla/pedagogik/JAFLA-1.5-KRAVSPECIFIKATION.md) och [granskningsprotokollet](granskning/jafla-v2027-02-utkast.md). J15-01–J15-24 kompletterar K01–K26. Enligt lärarens senare beslut utvecklas, granskas och rättas de sju sammanhållet före ny publicering. Detta undantag gäller referenspaketet, inte övrig lektionsproduktion. Kravbasen är ännu inte slutgodkänd som generell standard; fastställande sker efter granskning, elevprövning och lärarbeslut. Ingen publicering eller ny attest enbart på grund av denna dokumentation.
+
 ## Gemensam 26-punktschecklista (2026-12-15)
 
 Vid varje nyproduktion, ändring och retroaktiv granskning i samtliga fem kurser ska [den gemensamma granskningschecklistan K01–K26](granskning/gemensam-checklista.md) användas och varje kontroll redovisas med verifierbart belägg eller motiverad ej tillämplighet. Den samlar befintliga krav inklusive PR #562; tidigare godkännanden är inte automatiskt godkända enligt den nya versionen. Övriga detaljerade instruktioner och STOPP-regler gäller oförändrat.

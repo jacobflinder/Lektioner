@@ -11,7 +11,12 @@ for(const [id,rows] of Object.entries(map)){
  assert.equal([...current.matchAll(tag)].length,1);
  if(id==='induktion'){
   const extract=s=>{const start=s.indexOf('const pages=')+12;let end=start,depth=0,quoted=false,escaped=false;for(;end<s.length;end++){const c=s[end];if(quoted){if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c==='"')quoted=false}else if(c==='"')quoted=true;else if(c==='[')depth++;else if(c===']'&&!--depth){end++;break}}return {pages:JSON.parse(s.slice(start,end)),rest:s.slice(0,start)+s.slice(end)}};
-  const now=extract(current.replace(tag,'')),old=extract(before),reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'reviewed-induction-start.json')));
+  let merged=current.replace(tag,'');
+  for(const local of ["<link rel=\"stylesheet\" href=\"jafla.css\">","<script src=\"jafla.js\" defer></script>\n"]){
+   assert.equal(merged.split(local).length,2,'Exact additional local practice asset');
+   merged=merged.replace(local,'');
+  }
+  const now=extract(merged),old=extract(before),reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'reviewed-induction-start.json')));
   assert.deepEqual(now.pages.slice(0,2),reviewed.pages,'Teacher-selected conventional-current method from PR571');
   assert.deepEqual(now.pages.slice(2),old.pages.slice(2),'Other 22 induction slides preserved');
   assert.equal(now.rest,old.rest,'Induction engine and diagrams preserved');

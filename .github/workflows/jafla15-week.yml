@@ -1,0 +1,80 @@
+name: Jafla 1.5 – sju lektionsmoduler
+on:
+  pull_request:
+    paths:
+      - 'jafla/pedagogik/jafla15-*.js'
+      - 'jafla/pedagogik/jafla15-*.mjs'
+      - 'jafla/pedagogik/sync-jafla15.mjs'
+      - 'jafla/pedagogik/jafla-support-order.js'
+      - 'gemensamt/fokuslage.js'
+      - 'gemensamt/fokuslage.css'
+      - '.github/qa/jafla15-cas.mjs'
+      - '.github/qa/jafla15-week.cjs'
+      - '.github/workflows/jafla15-week.yml'
+      - 'mato1c/kapitel-4/ratvinkliga-trianglar/**'
+      - 'mato1c/kapitel-4/exakta-trigonometriska-varden/**'
+      - 'mato1c/kapitel-4/enhetscirkeln/**'
+      - 'fy1/kapitel-4/newtons-andra-lag/**'
+      - 'fy1/kapitel-9/karnreaktioner/**'
+      - 'fy1/kapitel-9/aktivitet-och-halveringstid/**'
+      - 'fy2/kapitel-3/induktion/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        width: [390, 768, 1280, 1920]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node jafla/pedagogik/sync-jafla15.mjs --check
+      - run: node .github/qa/jafla15-week.cjs --static
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/jafla15.log 2>&1 &
+          curl --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8123/ >/dev/null
+      - run: node .github/qa/jafla15-week.cjs
+        env:
+          ENGINE: ${{ matrix.engine }}
+          WIDTH: ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla15-${{ matrix.engine }}-${{ matrix.width }}
+          path: jafla15-qa/
+
+  cas-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned library in isolated build directory (no lifecycle scripts)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jafla-cas"
+          npm install --prefix "$RUNNER_TEMP/jafla-cas" --save-exact --ignore-scripts --no-audit --no-fund @cortex-js/compute-engine@0.224.0
+          cp jafla/pedagogik/jafla15-cas-candidate.mjs "$RUNNER_TEMP/jafla-cas/"
+          npm ls --prefix "$RUNNER_TEMP/jafla-cas" --all --json > "$RUNNER_TEMP/jafla-cas/dependency-tree.json"
+      - name: Compare exact expressions and reject invalid or uncertain equivalence
+        run: node .github/qa/jafla15-cas.mjs "$RUNNER_TEMP/jafla-cas/jafla15-cas-candidate.mjs"
+      - name: Preserve dependency lock and licenses for review
+        if: always()
+        run: |
+          mkdir -p jafla15-cas-qa
+          cp "$RUNNER_TEMP/jafla-cas/package-lock.json" "$RUNNER_TEMP/jafla-cas/dependency-tree.json" jafla15-cas-qa/ || true
+          find "$RUNNER_TEMP/jafla-cas/node_modules" -iname 'license*' -type f -print > jafla15-cas-qa/license-files.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jafla15-cas-candidate
+          path: jafla15-cas-qa/

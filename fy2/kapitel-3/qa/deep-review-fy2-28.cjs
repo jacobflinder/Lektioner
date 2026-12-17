@@ -346,7 +346,9 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
      const result=page.locator(n===6?'#rod-result':'#flux-angle-result');
      // To compare diagram and mathematics, scroll to the actual calculation,
      // NOT merely until the top of the entire results panel becomes visible.
-     await page.evaluate(()=>window.scrollTo(0,Math.max(0,document.documentElement.scrollHeight-innerHeight)));
+     // Jafla adds content below the lesson. Target the actual calculation.
+     await result.locator('.calc-chain math').first().evaluate(e=>window.scrollBy({top:e.getBoundingClientRect().top-200,behavior:'instant'}));
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      const figure=await page.locator(id+' svg').boundingBox();
      const equation=await result.locator('.calc-chain math').first().boundingBox();
      check(!!figure&&!!equation&&equation.y>=0&&equation.y+equation.height<=800&&

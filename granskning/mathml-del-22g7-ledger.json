@@ -22,7 +22,11 @@
     "approvedSources": {
       "fy1/kapitel-9/aktivitet-och-halveringstid/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/aktivitet-och-halveringstid/aktivitet-och-halveringstid.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
-    }
+    },
+    "jaflaAdditions": [
+      "<link rel=\"stylesheet\" href=\"jafla.css\">",
+      "<script src=\"jafla.js\" defer></script>\n"
+    ]
   },
   {
     "model": "elektromagnetisk-stralning",

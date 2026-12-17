@@ -11,6 +11,27 @@ for(const [i,t] of data.entries()){
  assert.equal(t.problems.length,3);
  for(const level of t.problems){assert.equal(level.length,4);for(const q of level){assert.equal(q.options.filter(o=>o.correct).length,1);assert.equal(new Set(q.options.map(o=>plain(o.text))).size,3);assert.ok(q.steps.length>=2);assert.ok(q.hint.length>0)}}
 }
+
+ // Regression: a final step must be a complete answer, not an appended one-word fragment.
+ const stabilityAnswers=new Map([
+ ['Hur påverkar två protoner varandra elektriskt?',/Båda protonerna är positivt laddade.*Lika laddningar repellerar varandra\./],
+ ['Vilka nukleoner deltar i den starka kärnkraften?',/Både protoner och neutroner deltar i den starka kärnkraften.*inte att nukleonen är elektriskt laddad\./],
+ ['Om en neutron läggs till utan att protonantalet ändras, vad händer med den elektriska repulsionen mellan protonerna?',/Neutronen har ingen elektrisk laddning.*neutronen neutraliserar inte protonerna\./],
+ ['Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?',/Neutronen är elektriskt neutral.*Svaret är neutronen\./],
+ ['Vilken kraft håller samman nukleoner på mycket kort avstånd?',/starka kärnkraften som håller samman kärnan.*repellerande\./],
+ ['Varför kan fler neutroner bidra till bindningen?',/utan att tillföra elektrisk repulsion.*inte att ett godtyckligt stort antal neutroner gör kärnan stabil\./],
+ ['Kan man avgöra stabiliteten enbart från masstalet?',/Masstalet anger bara.*Fördelningen mellan dem spelar roll.*stabil\./]
+ ]);
+ for(const q of data[1].problems.flat()){
+   const answer=q.steps.at(-1).body.replace(/<[^>]*>/g,'');
+   const expected=stabilityAnswers.get(q.prompt);
+   assert.ok(expected,'known stability question');
+   assert.match(answer,expected,'complete stability explanation: '+q.prompt);
+ }
+ for(const t of data)for(const q of t.problems.flat())for(const step of q.steps){
+   assert.ok(!/<p>[^<]*[\p{L}\d]<\/p>$/u.test(step.body),'suspected unfinished prose step: '+t.title+' / '+step.title);
+ }
+
 (async()=>{
  const engine=process.env.ENGINE==='webkit'?webkit:chromium,width=Number(process.env.WIDTH||1280);
  const browser=await engine.launch({headless:true}),page=await browser.newPage({viewport:{width,height:900}});
@@ -28,13 +49,41 @@ for(const [i,t] of data.entries()){
  for(let i=0;i<14;i++){
    await page.locator('#jump').selectOption(String(i));
    await f.locator('#context').filter({hasText:'Bild '+(i+1)+' av 14 · '+data[i].title}).waitFor();
-   assert.equal(await f.locator('#actions button').count(),i===13?2:8);
+   assert.equal(await f.locator('#actions button').count(),i===13?2:8+([0,2,7,10,11].includes(i)?1:0));
    assert.ok(Math.abs(await page.locator('#stage').evaluate(el=>el.getBoundingClientRect().width)-stageWidth)<2);
    assert.equal(await page.locator('#jafla-drawer iframe').getAttribute('sandbox'),'allow-scripts');
    await f.getByRole('button',{name:'Kan du sammanfatta?',exact:true}).click();
    assert.ok((await f.locator('#explain').textContent()).trim().length>20,'summary '+(i+1));
    await f.getByRole('button',{name:'Vad behöver jag kunna?',exact:true}).click();
    if(i===13){assert.equal(await f.locator('#nav button').count(),0);await page.locator('#jafla-drawer').screenshot({path:'jafla-karnreaktioner-qa/slide-14-'+width+'.png'});continue}
+
+   if(i===1){
+     // Visit every variant in all three difficulty banks and assert the rendered conclusion.
+     for(const mode of ['easier','example','challenge']){
+       if(mode==='easier'){
+         await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
+         await f.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
+         await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
+       }else{
+         await f.locator('#actions').getByRole('button',{name:mode==='example'?'Visa ett enklare exempel':'Utmana mig mer',exact:true}).click();
+       }
+       for(let v=0;v<4;v++){
+         const question=(await f.locator('#explain').textContent()).trim();
+         const expected=stabilityAnswers.get(question);
+         assert.ok(expected,'known rendered stability question');
+         assert.equal(await f.locator('.solution-step').count(),0);
+         await f.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
+         await f.getByRole('button',{name:'Visa nästa steg',exact:true}).click();
+         const conclusion=f.locator('.solution-step').last();
+         assert.match(await conclusion.textContent(),expected);
+         assert.equal(await f.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled(),true);
+         assert.ok(await conclusion.isVisible());
+         if(mode==='easier'&&v===0)await page.locator('#jafla-drawer').screenshot({path:'jafla-karnreaktioner-qa/stability-full-answer-'+width+'.png'});
+         if(v<3)await f.getByRole('button',{name:'Ny variant',exact:true}).click();
+       }
+     }
+   }
+
    await f.getByRole('button',{name:'Jag fattar inte',exact:true}).click();
    await f.getByRole('button',{name:'Jag fattar fortfarande inte',exact:true}).click();
    await f.getByRole('button',{name:'Visa ett ännu enklare exempel',exact:true}).click();
