@@ -3,7 +3,7 @@ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\u200
 // Frågeord styr aldrig ämneskopplingen. Modellen får pröva varje fråga.
 // En enkel lokal kontroll av uttryckliga facit-/lösningskrav används endast
 // EFTER modellens kopplingsbeslut, som ett extra skydd för elevens arbete.
-const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften))/u;
+const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|^(?:(?:kan du|vill du|skulle du kunna)\s+)?(?:lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften)))/u;
 export function isSolutionRequest(q,blocked=false){return blocked||calculation.test(normalize(q))}
 export function sourceBlocks(text){
  const chunks=[];let chunk='';
@@ -95,4 +95,34 @@ export function inspectAnswer(id,raw,context,formulas=[]){
  if(last<s.length)parts.push({text:s.slice(last)});
  if(/\[M/gu.test(parts.filter(p=>'text'in p).map(p=>p.text).join('')))return {ok:false,reason:'format'};
  return {ok:true,parts};
+}
+
+
+// En strömmande förklaring visas endast i den ogranskade lärarpiloten.
+// Visa avslutade meningar, inte halva formler eller kontrollmarkörer.
+export function completedSentences(value){
+ const s=String(value??'').trim();
+ // Kräver sluttecken före blanksteg eller slut. Decimaler delas inte.
+ const end=[...s.matchAll(/[.!?](?=\s|$)/gu)].filter(m=>!/(?:\bt\.ex|\bbl\.a|\bdvs|\bm\.fl|\bm\.m)\.$/iu.test(s.slice(0,m.index+1))).at(-1);
+ return end?s.slice(0,end.index+1).trim():'';
+}
+export function previewAnswer(raw,blocks,formulas,lessonId,context){
+ const c=candidateAnswer(raw,blocks);
+ if(!c.ok||!c.connected)return null;
+ const completed=completedSentences(c.answer);
+ if(!completed)return null;
+ const v=inspectAnswer(lessonId,completed,context,formulas);
+ return v.ok?{parts:v.parts,answer:completed}:null;
+}
+
+
+// Gemma/Qwen: håll modellens tankekanal skild från svaret.
+// I aktivt resonemangsläge krävs en igenkänd avslutning innan text får visas.
+export function visibleModelText(raw,{requireBoundary=false}={}){
+ let text=String(raw??'');
+ const thinking=/<think>|<\/think>|<\|channel>thought/u.test(text);
+ const boundary=/<\/think>|<\|channel>thought[\s\S]*?<channel\|>|<\|channel>final<channel\|>/u.test(text);
+ text=text.replace(/[\s\S]*?<\/think>/u,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/gu,'').replace(/<\|channel>final<channel\|>/gu,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>|<turn\|>|<\|turn>model|<\|think\|>/gu,'').trim();
+ const pending=/<think>|<\|channel>thought/u.test(text)||(requireBoundary&&!boundary);
+ return {text:pending?'':text,thinking,pending,boundary};
 }
