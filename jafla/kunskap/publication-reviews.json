@@ -54,6 +54,85 @@
         "fy1-force-incline-book"
       ],
       "coverage": "granskning/fy1-lutande-plan-visualisering-20261215.md – källkarta, alla åtta bilder, de tre kortens täckning och före/efter. Visuell slutkontroll hanteras separat."
+    },
+    "fy1/kapitel-9/stralning-moter-materia/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "974d77d5209d3a293625f2242d647d0c9e5098cdfdf5e840d27e0441f22a8da7",
+      "cardIds": [
+        "fy1-nuclear-charged-radiation",
+        "fy1-nuclear-gamma-interaction",
+        "fy1-nuclear-neutrons",
+        "fy1-nuclear-gm",
+        "fy1-nuclear-gm-current",
+        "fy1-nuclear-attenuation",
+        "fy1-nuclear-matter-book"
+      ],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "fy1/kapitel-9/straldoser/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1dd4600e1401deff62a13edcab271c8781740156a7341377ebf1b7f5de5a2692",
+      "cardIds": [
+        "fy1-nuclear-biological",
+        "fy1-nuclear-gray",
+        "fy1-nuclear-sievert",
+        "fy1-nuclear-effective",
+        "fy1-nuclear-dose-book"
+      ],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "mato1c/kapitel-4/trigonometriska-ekvationer/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "d4500d69e252bf47cfca3509a7d18fe9b7ceaa0b1966fc16cdf545ffa5f27927",
+      "cardIds": [
+        "ma3c-trig-trigonometriska-ekvationer-method",
+        "ma3c-trig-trigonometriska-ekvationer-quadrants",
+        "ma3c-trig-trigonometriska-ekvationer-interval",
+        "ma3c-trig-trigonometriska-ekvationer-book"
+      ],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "mato1c/kapitel-4/areasatsen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "07c4755392c87f341f0565155a3aeeed752f048ca201683d1dbafbb8590cd008",
+      "cardIds": [
+        "ma3c-trig-areasatsen-proof",
+        "ma3c-trig-areasatsen-area",
+        "ma3c-trig-areasatsen-inverse",
+        "ma3c-trig-areasatsen-book"
+      ],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "fy2/kapitel-3/induktion/index.html": {
+      "kind": "content",
+      "sourceDigest": "6a561eef815a438de2bb28742d5e17926a52b160cf2c71afac71cf61a3dfd0a9",
+      "cardIds": [
+        "fy2-motional",
+        "fy2-faraday",
+        "fy2-lenz",
+        "fy2-indgraph",
+        "fy2-indbook"
+      ],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md. Två handregelstexter samordnade med lärarens beslut i PR571 på c0903d55. Tummen följer konventionell ström och kraften vänds inte ytterligare. Övriga 22 bilder och motor bevarade.",
+      "coverage": "Källkarta support-map.json induktion 24 bilder. Befintliga fem kort genomlästa mot deras oförändrade samband U=BLv, Faraday, Lenz, grafmetod och bokarbete. Handregeländringen gäller bild 1–2 och återges i reviewed-induction-start.json; inga kort innehöll den konkurrerande metoden. Inga skyddade prov- eller exitfrågor importerade. Webblektionen används som verifierad baslinje utan ny originalfilm-/bokattest."
+    },
+    "ma5/kapitel-1/introduktion/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "59f5fe9f07a63c5330b78f21756563457939ea7de2812aac8c1825aad37bcef5",
+      "cardIds": [],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "ma5/kapitel-1/ladprincipen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1817201e2a2d18b3ba350dcb0667f31786675f4562caf6989790575d77bc1028",
+      "cardIds": [],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
+    },
+    "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "ea6f82dd8ec9ba0563ffe869d817573c7931e09a747cffb145727176de5fda54",
+      "cardIds": [],
+      "note": "Jafla vecka 3 tillagd som lokal deterministisk hjälp under lektionen. check-source.cjs verifierar bevarat lektionsinnehåll, figurer, motor och aktiviteter mot 9b5e92c. 87 bildkopplingar i support-map.json. Inga nya AI-godkännanden. Se jafla/vecka3/PROTOKOLL.md och PUBLICERINGSGRANSKNING.md."
     }
   },
   "shared": {
@@ -71,6 +150,16 @@
       "sourceDigest": "46a526edeeb9cbb7582c0635e5fd115f92030ac3632b664d25c55d7c1ec320f0",
       "kind": "technical-only",
       "note": "Testkod utanför elevlektionen. Mäter varje öppnat steg, undantar endast avsiktligt dolda lösningsled och skalkvot, öppnar och kontrollerar skalkvoten vid 1, 2 och 3. Inga ämnesändringar i övriga lektioner."
+    },
+    "fy2/kapitel-3/qa/deep-review-fy2-28.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "7273f466da65bc898c0273e8aa3a7bf0359749215cd140275673680d651d492f",
+      "note": "Enbart regressionstest. Den tidigare positiva testladdningen med efterföljande kraftvändning ersätts av kontroll av den redan beslutade konventionella strömriktningen, samtliga finger-/fältriktningar och ingen andra vändning. SVG-kontrollen av faktisk kraftpil nedåt, övriga fysik- och layoutkrav bevaras. Lokalt PASS 672 kontroller, 67 skärmbilder i installerad Chrome med lokal favicon-hantering; inga elevresurser ändras av testfilen."
+    },
+    "fy2/kapitel-3/qa/browser-smoke.cjs": {
+      "kind": "technical-only",
+      "sourceDigest": "6fab8a655371132bd9810961597ddca6bef5aac816a42a4a6f184db23105ca14",
+      "note": "Enbart testets exakta resurstillåtelselista. Jaflas launcher.js med explicit data-markör och samma-origins launcher.css tillåts endast för induktionslektionen. Exakt två Jafla-resurser krävs. Kontroll av alla andra resurser, inbäddade skript, fokusläge, geometri och interaktioner bevarad. Inga elevresurser ändras av QA-filen."
     }
   },
   "exclusions": {}

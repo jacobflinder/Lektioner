@@ -196,7 +196,10 @@
     "approvedSources": {
       "fy1/kapitel-9/straldoser/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/straldoser/straldoser.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
-    }
+    },
+    "jaflaAdditions": [
+      "<script defer src=\"../../../jafla/vecka3/launcher.js\" data-jafla15-vecka3></script>"
+    ]
   },
   {
     "model": "stralning-moter-materia",
@@ -217,6 +220,9 @@
     "approvedSources": {
       "fy1/kapitel-9/stralning-moter-materia/index.html": "27ec206b26c78b237515806dc21b5a0ca2cc4df2",
       "fy1/kapitel-9/stralning-moter-materia/stralning-moter-materia.js": "27ec206b26c78b237515806dc21b5a0ca2cc4df2"
-    }
+    },
+    "jaflaAdditions": [
+      "<script defer src=\"../../../jafla/vecka3/launcher.js\" data-jafla15-vecka3></script>"
+    ]
   }
 ]

@@ -85,6 +85,7 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och konsekvens: Lektionen instruerar först handregel för positiv laddning och sedan vändning av kraften. Laddade partiklar i magnetfält föreskriver i stället att tummen följer konventionell ström (motsatt elektronens v) och att ingen extra vändning ska göras. Fysikaliskt samma resultat, men olika arbetsgång. Samma konflikt återkommer i räknestuga-kraft-jordfalt/index.html, Återkalla innan boken och Utcheckning.
 - Föreslagen åtgärd: Kontrollera mot Jacobs original. Samordna instruktionerna med beslutad metod utan att ändra fysiken; kontrollera handfigur och återkoppling. Jafla återger den uttryckliga handregeln i huvudlektionen, inte konkurrerande instruktion.
 - Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+- 2026-12-17, vecka 3-paketet. Induktionsbild 1–2 använder nu samma beslutade konventionella strömriktning som PR571 c0903d55. Återgivna texter finns i jafla/vecka3/reviewed-induction-start.json. Övriga 22 bilder, diagram och motor är bevarade enligt check-source.cjs. Jaflas fokusförklaring samordnad. Räknestugan ligger utanför detta paket och posten hålls öppen för den. Publicerad kontroll återstår.
 
 ### FY2-004-001 – Interferens i spalt och gitter – färgbeteckning
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
@@ -94,6 +95,7 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och konsekvens: Det beräknade värdet är cirka 470 nm, vilket ligger i det blå området snarare än violett. Räknevägen och resultatet kan vara korrekta även om färgbeteckningen är missvisande.
 - Föreslagen åtgärd: Kontrollera originalets färgbeteckning, givna värden och avrundning. Ändra inte givna värden utan källkontroll. Färgexemplets tal/facit importeras inte.
 - Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+- 2026-12-17, vecka 3-paketet. Induktionsbild 1–2 använder nu samma beslutade konventionella strömriktning som PR571 c0903d55. Återgivna texter finns i jafla/vecka3/reviewed-induction-start.json. Övriga 22 bilder, diagram och motor är bevarade enligt check-source.cjs. Jaflas fokusförklaring samordnad. Räknestugan ligger utanför detta paket och posten hålls öppen för den. Publicerad kontroll återstår.
 
 ### FY2-004-002 – CD-laboration – våglängd vid spårdjup
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Fy2.
@@ -103,6 +105,7 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 - Belägg och konsekvens: Källans förenklade modell använder angiven laservåglängd direkt i h=λ/4. För verklig avläsning genom material behöver våglängd i mediet och reflektionsfas kontrolleras; källan anger redan förenkling och samma reflektionsfas. Inte ett konstaterat fel i den uttalade idealmodellen.
 - Föreslagen åtgärd: Verifiera om originalets 790 nm avser våglängden i material eller vakuum och om idealiseringen ska behållas. Jafla anger endast modellen och villkoret; ingen faktisk konstruktionsdimension.
 - Rättelse och verifiering: återstår; inga elevlektioner ändrade.
+- 2026-12-17, vecka 3-paketet. Induktionsbild 1–2 använder nu samma beslutade konventionella strömriktning som PR571 c0903d55. Återgivna texter finns i jafla/vecka3/reviewed-induction-start.json. Övriga 22 bilder, diagram och motor är bevarade enligt check-source.cjs. Jaflas fokusförklaring samordnad. Räknestugan ligger utanför detta paket och posten hålls öppen för den. Publicerad kontroll återstår.
 
 ### MA3C-003-001 – Växande och avtagande: hela uppgiftsnivåer
 - Upptäckt: 2026-12-13; källa: Jaflas genomgång av Ma3c.
@@ -171,3 +174,11 @@ Inga av ovanstående fynd är stängda.
 - Första rendering i Chromium/WebKit visade etikettkollisioner för friktion och komposanter. Dessa har korrigerats genom flyttning av etiketter och separat vinkellinje vid liten vinkel. Ny faktisk rendering krävs före stängning.
 - Andra rendering visade rättade friktionsetiketter och komposanter. Vinkelvärdet tonades dock ned i fokusläge och små vinklar behövde friare etikettplacering. Korrigerat med fokusundantag för reglagevärdet, vinkelledare vid små vinklar och kompakt projektorlayout. Ny regression för vinkelvärdets faktiska färg/opacity.
 - Slutlig etikettflytt: rampens α ska inte ligga på komposanttriangelns hjälplinje. Vid små lutningar används separat ledare. Fokusvärdet verifierat synligt i föregående WebKit-körning; ny exakt revisionskontroll krävs.
+
+
+### JAF-V3-001 – WebKit, mobilbredd i övningsbanken
+- Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, omkontroll återstår. Källa Jafla vecka 3 på 7e9a96cb, GitHub-jobb 154205065022.
+- Belägg WebKit/Linux gav horisontell överlöpning på multiplikationsprincipens första uppgift vid 390 px. Samma ordinarie prov passerade Chrome/Mac.
+- Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.
+
+- Fortsatt kontroll på c84e43e6. Linux/WebKit rapporterar dokumentbredd 431 px vid 390 px, medan samtliga elementrektanglar håller sig inom vyn. Felbild 17101268697 visar en tom sidmarginal och en redan avkortad native-select med den längsta lektionsrubriken. Flexkrympning ensam räckte inte. Väljarens etikett begränsar nu anonym horisontell överlöpning med overflow-x clip; ingen matematikkontainer klipps. Fokusramen flyttas in i själva väljaren så att tangentbordsfokus förblir synligt. Ny Linux-kontroll krävs.
