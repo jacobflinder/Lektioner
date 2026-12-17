@@ -216,7 +216,7 @@
         "repetition"
       ],
       "path": "ma5/kapitel-1/kombinationer/index.html",
-      "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
+      "blob": "640fcb452a07b2e2ddc73a298389b3562048d99e",
       "anchor": "formel",
       "location": "formel",
       "body": "n är antalet olika objekt att välja bland och k antalet valda. När ordningen saknar betydelse och repetition inte tillåts räknas varje urval exakt en gång. Använd binomialkoefficienten (n över k), n!/(k!(n−k)!) för heltal 0 ≤ k ≤ n. Fastställ ordning och repetition före metodval.",
@@ -8453,7 +8453,7 @@
         "spänning"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "blob": "9e6472f2837aa407ff3a2b2316133dbd938f6516",
       "location": "Spolens vinkel och flöde",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Φ=BA cos θ med θ mellan normal och B. Vid jämn rotation θ=ωt (vald startfas). u=−N dΦ/dt=NBAω sin θ. Maxflöde ger nollspänning, nollflöde vid 90° ger maximal positiv spänning enligt vald orientering. Stoppad spole ger ingen induktion.",
@@ -8470,7 +8470,7 @@
         "graf"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "blob": "9e6472f2837aa407ff3a2b2316133dbd938f6516",
       "location": "Sinuskurvans storheter",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "u(t)=Û sin(ωt), ω=2πf, T=1/f. Û toppvärde, u ögonblicksvärde, U_eff effektivvärde. För sinus U_eff=Û/√2 och I_eff=Î/√2. T i s, f i Hz.",
@@ -8489,7 +8489,7 @@
         "sinus"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "blob": "9e6472f2837aa407ff3a2b2316133dbd938f6516",
       "location": "Fysiken bakom effektivvärdet",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Konstant R: p(t)=u²(t)/R. sin²θ+cos²θ=1; kvadratmedelvärden över hel period lika, alltså medel(sin²)=1/2. Medeleffekt=Û²/(2R). Likställ U_eff²/R=Û²/(2R), så U_eff²=Û²/2 och U_eff=Û/√2. Medelvärdet av tecknad sinus är noll, inte dess kvadrat.",
@@ -8506,7 +8506,7 @@
         "växelström"
       ],
       "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "blob": "9e6472f2837aa407ff3a2b2316133dbd938f6516",
       "location": "Bokarbete",
       "url": "fy2/kapitel-3/avslutning-elektromagnetism/",
       "body": "Uppgifter 373–379, stöd s. 188–191. Frivillig transformator: ideal U₁/U₂=N₁/N₂; kräver växlande flöde. Uppgifter 380–385 separat fortsättning. Nästa områdes läsning/läxa bekräftas av läraren. Socrative utan frågor/svar.",
@@ -8625,7 +8625,7 @@
         "princip"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
       "location": "Vad visar att ljus har vågegenskaper?",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "I plan våg i vakuum svänger E och B i fas, vinkelrätt mot varandra och utbredningsriktningen. Huygens princip: varje punkt på vågfronten fungerar som källa till elementarvågor vars omslutande yta bildar nästa vågfront. Ljusstrålar kan överlagras och fortsätta i sina riktningar vid vanliga intensiteter.",
@@ -8644,7 +8644,7 @@
         "källa"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
       "location": "Ljusintensitet",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "I=P/A, W/m². Isotrop punktkälla: A=4πr², alltså I=P/(4πr²). Dubbelt avstånd ger fyra gånger area och en fjärdedel av intensiteten vid konstant P. Källans egna exempel P=80 W, r=2,0 m: A≈50,3 m², I≈1,6 W/m².",
@@ -8663,7 +8663,7 @@
         "brytningsindex"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
       "location": "Våglängd, frekvens och hastighet",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "c=λf i vakuum, c≈2,998·10⁸ m/s. I medium v=λf och n=c/v. Frekvensen är oförändrad vid stillastående gränsyta; större n ger mindre v och λ. Beräkna f=c/λ efter omvandling av nm till m. Källans synliga intervall cirka 400–750 nm. Numrerade bokexempel importeras inte.",
@@ -8682,7 +8682,7 @@
         "e-fält"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
       "location": "Två ytterligare vågegenskaper",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "Filter släpper igenom E-fältets komponent längs transmissionsaxeln. Två ideala filter: relativ intensitet efter andra jämfört med efter första är 100 % vid parallella axlar, 50 % vid 45° och 0 % vid vinkelräta axlar. Detta gäller inte djupseende.",
@@ -8700,7 +8700,7 @@
         "vågor"
       ],
       "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
       "location": "Socrative och bokarbete",
       "url": "fy2/kapitel-4/elektromagnetiska-vagor/",
       "body": "Läs s. 217–222; alla 401–409 på s. 222. Inför nästa gula rutorna 223–229. Socrative enligt källan; inga frågor/svar.",
@@ -13863,7 +13863,7 @@
         "höjd"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
       "location": "Sinussatsen",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "h=b sin A=a sin B. Dividera b sin A=a sin B med ab: sin A/a=sin B/b. Med annan höjd fås sin A/a=sin B/b=sin C/c. Ekvivalent a/sin A=b/sin B=c/sin C. Supplementvinkel har samma sinus vid trubbig triangel.",
@@ -13902,7 +13902,7 @@
         "vinkelsumma"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
       "location": "Vi känner en motstående sida och vinkel",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "Para sida med dess motstående vinkel. A=20°,B=30°,c=4,0 m: C=180°−20°−30°=130°. a/sin 20°=4,0/sin 130° ⇒a=4,0 sin 20°/sin 130°≈1,8 m.",
@@ -13928,7 +13928,7 @@
         "sinussatsen"
       ],
       "path": "mato1c/kapitel-4/sinussatsen/index.html",
-      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
       "location": "Sinussatsen – uppgifter s. 235",
       "url": "mato1c/kapitel-4/sinussatsen/",
       "body": "S.235. Båda hela nivåerna: 4315–4318 och 4319–4320. 4314 är genomgånget bokexempel. Socrative enligt källan, utan frågor/svar.",
@@ -13948,7 +13948,7 @@
         "höjd"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
       "location": "Vrid den motstående sidan",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "För spetsig A och känd b: h=b sin A. Punkten B måste ligga på strålen framför A. Vrid sidan a=BC runt C. Endast icke-degenererade trianglar räknas.",
@@ -13980,7 +13980,7 @@
         "trianglar"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
       "location": "Hur många trianglar kan vi få?",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "Spetsig A: a<h ger 0, a=h ger 1, h<a<b ger 2, a≥b ger 1. Trubbig A: a≤b ger 0, a>b ger 1. Tabellen återger källans sex fall.",
@@ -14009,7 +14009,7 @@
         "vinkelsumman"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
       "location": "Bestäm vinkeln C",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "A=37°, c=15 m, a=10 m. sin C/15=sin 37°/10 ⇒sin C≈0,9027. C₁=arcsin(15 sin37°/10)≈64,52°, C₂=180°−C₁≈115,48°. B₁≈78,48°,B₂≈27,52°, båda positiva. Båda trianglar möjliga.",
@@ -14044,7 +14044,7 @@
         "fall"
       ],
       "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
       "location": "Arbeta med boken",
       "url": "mato1c/kapitel-4/sinussatsens-tva-fall/",
       "body": "S.238–239. Nivå 1 4322–4327, nivå 2 4328–4336, nivå 3 4337–4338. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
@@ -14063,7 +14063,7 @@
         "specialfall"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Cosinussatsen i en triangel",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "c²=a²+b²−2ab cos C; b²=a²+c²−2ac cos B; a²=b²+c²−2bc cos A. Vinkeln motstående sidan i vänsterledet. C=90° ger cos C=0 och c²=a²+b².",
@@ -14094,7 +14094,7 @@
         "pythagoras"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Bevis när C är spetsig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "h²=a²−p² och h²=c²−(b−p)². Sätt lika: a²−p²=c²−b²+2bp−p² ⇒c²=a²+b²−2bp. p=a cos C ⇒c²=a²+b²−2ab cos C. Om p>b används samma kvadrat (p−b)²=(b−p)².",
@@ -14138,7 +14138,7 @@
         "pythagoras"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Bevis när C är trubbig",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "h²=a²−p² och h²=c²−(b+p)². Sätt lika och utveckla: c²=a²+b²+2bp. p=a cos(180°−C)=−a cos C ⇒c²=a²+b²−2ab cos C.",
@@ -14175,7 +14175,7 @@
         "sidan"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Hur lång är sidan c?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "a=5 cm,b=7 cm,C=120°. c²=25+49−70 cos 120°=25+49+35=109. c=√109≈10,44 cm. Positiv rot eftersom längd.",
@@ -14207,7 +14207,7 @@
         "sidor"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Hur stor är vinkeln C?",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "c²=a²+b²−2ab cos C ⇒2ab cos C=a²+b²−c² ⇒cos C=(a²+b²−c²)/(2ab). För a=7,b=10,c=13: cos C=−20/140=−1/7 ⇒C=arccos(−1/7)≈98,2°.",
@@ -14238,7 +14238,7 @@
         "cosinussatsen"
       ],
       "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
       "location": "Arbeta med boken",
       "url": "mato1c/kapitel-4/cosinussatsen/",
       "body": "S.242–243. Nivå 1 4341–4346, nivå 2 4347–4351, nivå 3 4352–4353. Alla uppgifter och deluppgifter på minst två hela nivåer. Socrative enligt källan, utan frågor/svar.",
@@ -19310,7 +19310,7 @@
       },
       {
         "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
-        "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+        "blob": "9e6472f2837aa407ff3a2b2316133dbd938f6516",
         "locations": [
           {
             "title": "Spolens vinkel och flöde",
@@ -19409,7 +19409,7 @@
       },
       {
         "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
-        "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+        "blob": "6b34c7ac74fa971c504259be6ecea45883b00be2",
         "locations": [
           {
             "title": "Vad visar att ljus har vågegenskaper?",
@@ -21420,7 +21420,7 @@
       },
       {
         "path": "mato1c/kapitel-4/sinussatsen/index.html",
-        "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+        "blob": "e97c0bf6457eec612ab113b5543f8ed6922375a5",
         "locations": [
           {
             "title": "Sinussatsen",
@@ -21450,7 +21450,7 @@
       },
       {
         "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
-        "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+        "blob": "b5779abb61d5fc0b1a5bc00d206d500fa706d5ec",
         "locations": [
           {
             "title": "Vrid den motstående sidan",
@@ -21487,7 +21487,7 @@
       },
       {
         "path": "mato1c/kapitel-4/cosinussatsen/index.html",
-        "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+        "blob": "b91d668e177d3f481a02ca2723902dc275c985a4",
         "locations": [
           {
             "title": "Cosinussatsen i en triangel",

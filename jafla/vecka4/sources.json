@@ -1,0 +1,289 @@
+{
+  "base": "592c6edd5fe49d9514fe96787304dff863ef68f9",
+  "versions": {
+    "fusion": [
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/demo-autoheight.js",
+        "sha256": "69ce9a4b1455bab175d9816007d174285f7259861a694ad2c5c2ffd9bfc46988"
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/elevvy.js",
+        "sha256": "d1e87a4934cab8cc01ceb60ca9f9970f68bb9134a9d9ed12763f6ab8c8e94489"
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/index.html",
+        "sha256": "cfa0f3dd5e81e3298feaad6b46d90cd0aa6f667eb69b8579ef9176cbd7ce68a9"
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/karnmodell.html",
+        "sha256": "b48d849cc132f8e5ecb71326e41c06f7415f09b6ec7616e92085288971690de3"
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+        "sha256": "28bc995a2c020bf88ca7430e476735a74a8c024b608fe269acd738adc44e7764"
+      },
+      {
+        "path": "fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js",
+        "sha256": "3404ad765c8343e640f2558859c6033bbad8ba3a0f0df8c34a94e7cce57981eb"
+      },
+      {
+        "path": "fy1/gemensamt/app.js",
+        "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+      }
+    ],
+    "medical": [
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/demo-autoheight.js",
+        "sha256": "69ce9a4b1455bab175d9816007d174285f7259861a694ad2c5c2ffd9bfc46988"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/dosmodell.html",
+        "sha256": "13d80d4666f469367a77eee8fbbd6ed21d93ac9e05b0ca73e70139f68f81418a"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/elevvy.js",
+        "sha256": "d1e87a4934cab8cc01ceb60ca9f9970f68bb9134a9d9ed12763f6ab8c8e94489"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/index.html",
+        "sha256": "c168483178e17dc08e4a2d4bcf19aa79d0117381abed584b3779bedbcb797aaa"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+        "sha256": "8442fca766c72bb7f9a5dac058dc220bcf2b6a5491140fa0c162d374313ac72b"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
+        "sha256": "092da482db44def5cc2f98780ba6c2d108f11c0646d9a9369e823c41f2aa126a"
+      },
+      {
+        "path": "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
+        "sha256": "3404ad765c8343e640f2558859c6033bbad8ba3a0f0df8c34a94e7cce57981eb"
+      },
+      {
+        "path": "fy1/gemensamt/app.js",
+        "sha256": "972661157d301438c1291eb15ae477f58f3738fae26b5bc97ed81f2f4905d094"
+      }
+    ],
+    "ac": [
+      {
+        "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+        "sha256": "c47f7189d068b34c74e9319bebba12c181b0bc8f1aa6533d5131bf9b427b04ea"
+      }
+    ],
+    "em": [
+      {
+        "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+        "sha256": "6e90c5095fdecdc80810f8bb998c122f8fa07262642c0d137bc4428a6de0d43b"
+      }
+    ],
+    "sine": [
+      {
+        "path": "mato1c/kapitel-4/sinussatsen/index.html",
+        "sha256": "991509800216fec907b561dbe36fbde4b1c5be75f821768215993e71ca366c3a"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/del14-math.js",
+        "sha256": "5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/lesson.js",
+        "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      }
+    ],
+    "ambiguous": [
+      {
+        "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+        "sha256": "c0caf3d33982437fdede8ac0d4887b13db76ff0bc263a68e13a324958a956970"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/del14-math.js",
+        "sha256": "5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/lesson.js",
+        "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/ssa-model.js",
+        "sha256": "1fd1ca41f407482b0e36beafe923b691bb66a30bf4adc623fd02251e4b172da0"
+      }
+    ],
+    "cosine": [
+      {
+        "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+        "sha256": "9221410197f270c1619f817a457b56732d68ce96b8a085560fe1631b9f566909"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/del14-math.js",
+        "sha256": "5dbd1b97ab4e2d5f157d4b0d1c16c9e5b7015f23054d5f43c847382d16ad682a"
+      },
+      {
+        "path": "mato1c/kapitel-4/assets/lesson.js",
+        "sha256": "ae412cf9d048c3f8883c370989575d990f20eebb0c2708ecb99bc7a1ac01082a"
+      }
+    ],
+    "permutation": [
+      {
+        "path": "ma5/kapitel-1/permutationer/index.html",
+        "sha256": "44645d47aff4b2d4a3887931142eb775842356c5a3ce03ebe5bb72c2688f7e9e"
+      },
+      {
+        "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+        "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+      }
+    ],
+    "combination": [
+      {
+        "path": "ma5/kapitel-1/kombinationer/index.html",
+        "sha256": "9b1dbb853358b44b7f7c5a668a5d3b116a3571ea30deb86a0a1555528075557f"
+      },
+      {
+        "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+        "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+      }
+    ],
+    "probability": [
+      {
+        "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+        "sha256": "fece450605e26af584118b011f5359002c9cccef9ece46ac7610282af807cf78"
+      },
+      {
+        "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+        "sha256": "45d749136ee9343c1a19473f9b02b6434874a243756d0377e24135d5c13456e7"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/demo-autoheight.js",
+      "blob": "ff5201e221df425b087c6cde14a271f858de8d90",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/elevvy.js",
+      "blob": "cfc8f8d84371d75ae235076336745d8b872ce1ce",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/index.html",
+      "blob": "64737857b864db22421bd59b7fa941c960fffccb",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/karnmodell.html",
+      "blob": "57d72d273695dc072fe4e7e7e7f5129c0403ead6",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/lektion.js",
+      "blob": "dbdf19b8ad433487f2ca092d1f417ee2750a0f9f",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/fusion-och-fission/val-aterkoppling.js",
+      "blob": "382d20ae0977990689f2fc8568dd4f3963d48a49",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/demo-autoheight.js",
+      "blob": "ff5201e221df425b087c6cde14a271f858de8d90",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/dosmodell.html",
+      "blob": "734f70f6bfbe6b32a9bbe671ca15506806a2c4f3",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/elevvy.js",
+      "blob": "cfc8f8d84371d75ae235076336745d8b872ce1ce",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/index.html",
+      "blob": "4d12b32158facfb35b6e0c3e137a9749c5f8ed67",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/lektion.js",
+      "blob": "485fd830ba78fb2a29957cb93946eda8c9b214b5",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/medicinsk-modell.html",
+      "blob": "fc79562ae40c0f367af841be7b99811213f772bf",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/kapitel-9/medicinska-metoder/val-aterkoppling.js",
+      "blob": "382d20ae0977990689f2fc8568dd4f3963d48a49",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+      "blob": "dfe635873240e5af31eb8d0be8ed7a43f41f5404",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+      "blob": "3486b991f4e18b7369624f917856fa7a40a1b7bf",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/sinussatsen/index.html",
+      "blob": "6a5591aca1b2cbce4e677509faedb8e404069e14",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+      "blob": "5e9417713adcfdbc7fbfebef11515f4facb16739",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "mato1c/kapitel-4/cosinussatsen/index.html",
+      "blob": "5a8d657313143854b1e4b71ea2dc3db2d5ecc207",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/permutationer/index.html",
+      "blob": "c2dae7404f9c7fcb610d67f239f3bff4a0b38db1",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/kombinationer/index.html",
+      "blob": "e25fa894f0ed2f909fe3b228d66907538db6a089",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+      "blob": "b07210bc0ea5d8c0fc364e7061d43baca1998362",
+      "status": "Webbversion läst och bevarad. Originalfilm och PDF inte nygranskade."
+    },
+    {
+      "path": "fy1/gemensamt/app.js",
+      "blob": "286a568db43af8c1e0d542768502b5f6138da366",
+      "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
+    },
+    {
+      "path": "mato1c/kapitel-4/assets/del14-math.js",
+      "blob": "893e28fbb372e7636169833382d19e917433bde8",
+      "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
+    },
+    {
+      "path": "mato1c/kapitel-4/assets/lesson.js",
+      "blob": "3839c404bfe9314e133d12aedb021b3416f8d12f",
+      "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
+    },
+    {
+      "path": "mato1c/kapitel-4/assets/ssa-model.js",
+      "blob": "ea7f314298c74e87d4060f0b837ed4f3c2fa9a6a",
+      "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
+    },
+    {
+      "path": "ma4/kapitel-1/trigonometri-och-trianglar/lesson.js",
+      "blob": "a2b808a130030ec9d9a12539d7d3636f1dbc6a42",
+      "status": "Oförändrat gemensamt renderingsberoende; versionslåst, ingen ny originalattest."
+    }
+  ]
+}

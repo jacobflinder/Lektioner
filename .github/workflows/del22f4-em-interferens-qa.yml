@@ -3,12 +3,16 @@ on:
   push:
     branches: [main, qa/del22f4-fy2-em-interferens]
     paths:
+      - '.github/qa/jafla-v4-compat.cjs'
+      - '.github/qa/jafla-v4-compat.test.cjs'
       - 'fy2/kapitel-4/**'
       - 'gemensamt/fokuslage.*'
       - '.github/qa/del22f4-em-interferens.cjs'
       - '.github/workflows/del22f4-em-interferens-qa.yml'
   pull_request:
     paths:
+      - '.github/qa/jafla-v4-compat.cjs'
+      - '.github/qa/jafla-v4-compat.test.cjs'
       - 'fy2/kapitel-4/diffraktion/**'
       - 'fy2/kapitel-4/interferens-spalt-gitter/**'
       - 'fy2/kapitel-4/elektromagnetiska-vagor/**'

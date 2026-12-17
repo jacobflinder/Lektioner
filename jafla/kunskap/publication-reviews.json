@@ -175,6 +175,109 @@
       ],
       "note": "2026-12-17: versionsbunden käll- och innehållsgranskning för Jafla 1.5 enligt lärarens uttryckliga beslut om tidigare granskad webblektion som baslinje vid saknat original. Jafla 1.5 browser-matris 49998418462 godkänd 8/8 och CAS godkänd på 2926e656ae31c03c19543803a7b3448194426a34. Koddiff, uppgiftskontroller och avgränsningar dokumenterade i granskning/jafla-v2027-02-utkast.md. Ingen ny original-/bokattest eller AI-kortattest. Denna post binder källversionen, inte slutlig visuell/didaktisk attest eller mergebeslut. Ny regression efter testsynk och full visuell kontroll kvarstår.\n2026-12-17: 63 faktiska WebKit 390-skärmbilder från run 49998418462, artifact 17093720031, visuellt genomgångna i kontaktkartor. Ett konkret högerklipp i arccos-ledet på enhetscirkelns bild 11; delat i två läsbara MathML-rader i samma steg. 36 varianter berörs, övriga generatorobjekt, facit, diagnostik och antal steg oförändrade. Sju inline-kopior versionsbundna. Ny faktisk rendering av rättelsen och återstående skärmbredder kvarstår. Ingen slutattest.\n2026-12-17: teknisk fokusreparation i gemensam stödordning. Fokus flyttas synkront när stöd väljs; uppskjuten scrollning sker enbart om rubriken fortfarande har fokus. Ingen förändring av undervisning, fråga, facit, mellanled eller källkort. Isolerad deterministisk händelse-/RAF-kontroll: tidigare kod stjäl nyare inmatningsfokus, korrigerad kod bevarar det och normal stödscrollning. Alla tidigare källdigester verifierade innan omräkning, panelernas syntax PASS. Full browserregression kvarstår.",
       "coverage": "Cirkelns ekvation, koordinater, kvadranter och symmetrier, periodicitet, trigonometriska ekvationer och bokarbete. Ordinarie innehåll bevarat bortsett från additiva Jafla-taggar."
+    },
+    "fy1/kapitel-9/fusion-och-fission/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "2a3458a4e26852bac90df0fe32ecee996c485af9fb135356f94b5a8e15d6acfd",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy1-nuclear-fission",
+        "fy1-nuclear-fusion",
+        "fy1-nuclear-fusion-book",
+        "fy1-nuclear-fusion-energy",
+        "fy1-nuclear-reactor"
+      ]
+    },
+    "fy1/kapitel-9/medicinska-metoder/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "a10a7aca1a5d242825adb76a973dd168b6331b0da99195fe2de6c2536f9136bb",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy1-nuclear-ct",
+        "fy1-nuclear-gamma-camera",
+        "fy1-nuclear-medical-book",
+        "fy1-nuclear-mr",
+        "fy1-nuclear-pet",
+        "fy1-nuclear-therapy",
+        "fy1-nuclear-xray"
+      ]
+    },
+    "fy2/kapitel-3/avslutning-elektromagnetism/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "503c8b713cbe05ff496b8f20cfaa82048a290f07a21deb298b82161fa1669172",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy2-ac",
+        "fy2-acbook",
+        "fy2-generator",
+        "fy2-rms"
+      ]
+    },
+    "fy2/kapitel-4/elektromagnetiska-vagor/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "c157ba5490284a541b5fd8854bcbbf9d7f95d32c532bd4131bf87605f0664e14",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "fy2-em-book",
+        "fy2-em-intensity",
+        "fy2-em-polarization",
+        "fy2-em-speed",
+        "fy2-em-wave"
+      ]
+    },
+    "mato1c/kapitel-4/sinussatsen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "9357c05165aabeaab61be396651658155e98374684cb6434dfcfc7abd4e66684",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-sinussatsen-book",
+        "ma3c-trig-sinussatsen-proof",
+        "ma3c-trig-sinussatsen-side"
+      ]
+    },
+    "mato1c/kapitel-4/sinussatsens-tva-fall/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "9e155d80af9758867a3ffaaff0f736d2322f257867a0267b0604f7928e0e781a",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-sinussatsens-tva-fall-book",
+        "ma3c-trig-sinussatsens-tva-fall-candidates",
+        "ma3c-trig-sinussatsens-tva-fall-cases",
+        "ma3c-trig-sinussatsens-tva-fall-height"
+      ]
+    },
+    "mato1c/kapitel-4/cosinussatsen/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "8e77dae4f3f4dc782940535d8ab412ec78e69668764861564eee4b50fd803c33",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "ma3c-trig-cosinussatsen-acute-proof",
+        "ma3c-trig-cosinussatsen-angle",
+        "ma3c-trig-cosinussatsen-book",
+        "ma3c-trig-cosinussatsen-formula",
+        "ma3c-trig-cosinussatsen-obtuse-proof",
+        "ma3c-trig-cosinussatsen-side"
+      ]
+    },
+    "ma5/kapitel-1/permutationer/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "7e8d4cac6b6ac39e7eb4ff9f86f8714a76f59b51befb4b2d0343b592dbc44c90",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": []
+    },
+    "ma5/kapitel-1/kombinationer/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "e2274df01c20f7f8a7157c4e3233e39c0a53c087e460562dac6170d7bff9004c",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": [
+        "choose"
+      ]
+    },
+    "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html": {
+      "kind": "technical-only",
+      "sourceDigest": "1fa94410b0e394d08de10a51af39cdcd66262f83a7b4b06396013cf5fa4f25d6",
+      "note": "2026-12-17: Jafla vecka 4 laddas under den befintliga lektionen. check-source.cjs verifierar att HTML och samtliga lokala JS/HTML-källor är bytebevarade efter borttagning av exakt laddningstagg. Ordinarie matematik, bildordning, bokarbete, mål, läxa och Socrative oförändrade. Nya övningar är ett separat metodtroget tillägg; 98 bildkopplingar dokumenteras i jafla/vecka4/support-map.json. Ingen ny originalfilm-/bokattest eller AI-attest.",
+      "cardIds": []
     }
   },
   "shared": {
