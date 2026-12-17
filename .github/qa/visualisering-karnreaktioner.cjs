@@ -63,14 +63,23 @@ async function chain(p,tag){
  const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
  const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
  ok(panel.split(supportBlock).length===2,'exactly one shared support-order block');
- let reviewedPanel=execFileSync('git',['show','f3ac74966f349c21901c5135c651bde4ebd64c98:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
- for(const [oldText,newText] of [["return {status:'correct',text:'Rätt! '+(q.follow||'Förklara gärna för dig själv varför sambandet fungerar innan du går vidare.')};","return {status:'correct',text:q.follow?'Rätt! '+q.follow:'Rätt!'};"],["Rätt! Du har hittat båda olika vinklarna i det angivna intervallet.","Rätt! Båda vinklarna ligger i intervallet."],[" Du har klarat två uppgifter utan ledtråd. Prova nu en ny uppgift på egen hand."," Två uppgifter utan ledtråd!"],[" Prova en ny uppgift utan ledtråd för att se om du kan själv."," Pröva en ny uppgift utan ledtråd."]]){ok(reviewedPanel.split(oldText).length===2,'known feedback-only change');reviewedPanel=reviewedPanel.replace(oldText,()=>newText);}
- eq(panel.replace(supportBlock,''),reviewedPanel,'reviewed panel plus exact support-order and concise feedback changes');
+ // The current panel has separately reviewed Jafla 1.5 runtime, concise feedback,
+ // and five explicit replacement questions. Pin that exact tested revision.
+ const reviewedPanel=execFileSync('git',['show','2926e656ae31c03c19543803a7b3448194426a34:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024});
+ eq(panel,reviewedPanel,'exact reviewed Jafla 1.5 panel; no unreviewed content or runtime changes');
  const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
  const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
  const endings={"Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?":"<p>Både protoner och neutroner deltar i den starka kärnkraften. Neutronen är elektriskt neutral och tillför därför ingen elektrisk repulsion mellan nukleonerna. Svaret är neutronen.</p>","Vilken kraft håller samman nukleoner på mycket kort avstånd?":"<p>På mycket korta avstånd mellan nukleonerna är det den starka kärnkraften som håller samman kärnan. Den elektriska kraften mellan protonerna är däremot repellerande.</p>","Varför kan fler neutroner bidra till bindningen?":"<p>Neutroner deltar i den starka kärnkraften utan att tillföra elektrisk repulsion. Därför kan fler neutroner bidra till bindningen. Det betyder inte att ett godtyckligt stort antal neutroner gör kärnan stabil.</p>","Kan man avgöra stabiliteten enbart från masstalet?":"<p>Nej. Masstalet anger bara det totala antalet protoner och neutroner. Fördelningen mellan dem spelar roll för stabiliteten. Använd kärnkartan för att avgöra om en bestämd nuklid är stabil.</p>"};
  for(const q of before[1].problems.flat()){ok(endings[q.prompt],'known reviewed explanation');q.steps[1].body=endings[q.prompt];}
- assert.deepEqual(after,before,'original support bank except twelve explicit completions');
+ // Precisely five reviewed replacements of duplicate questions, all within the original topics.
+ const replacements=[[1,0,2],[1,0,3],[1,1,3],[4,1,2],[4,1,3]];
+ const expectedBank=bank(reviewedPanel);
+ for(const [i,l,j] of replacements){
+  assert.notDeepEqual(before[i].problems[l][j],expectedBank[i].problems[l][j]);
+  before[i].problems[l][j]=expectedBank[i].problems[l][j];
+ }
+ assert.deepEqual(after,before,'original bank except twelve explicit completions and five reviewed replacements');
+ for(const slide of after)for(const level of slide.problems)eq(new Set(level.map(q=>q.prompt+'\0'+q.figure)).size,level.length,'no repeated variant inside a level');
  await fs.mkdir(dir,{recursive:true});const browser=await ({chromium,webkit}[engine]).launch();
  try{
  for(const version of ['before','after'])for(const mode of ['classroom','repetition']){

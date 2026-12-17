@@ -39,7 +39,8 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
   const force=await page.locator('#ind-electron-answer svg path[stroke="#be6a42"]').first().getAttribute('d');
   const match=force?.match(/^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)$/);
   check(!!match&&Number(match[4])>Number(match[2]),'actual SVG electron Lorentz-force arrow downward');
-  check((await slide().innerText()).includes('positiv laddning')&&(await slide().innerText()).includes('nedåt'),'right-hand rule reconciles q<0 with vector reversal');
+  const handRule=await slide().innerText();
+  check(['konventionella strömriktningen är åt vänster','Tummen följer strömmen åt vänster','Pekfingret följer magnetfältet in i bilden','Långfingret visar kraftens riktning direkt','nedåt','Vänd inte kraftpilen en gång till'].every(s=>handRule.includes(s)),'teacher hand rule: current opposite electron motion, field into page, direct downward force, no second reversal');
   // 3: learning goals and U=BLv, Faraday and Lenz.
   await goto(1);const openingGoals=await slide().locator('[data-lesson-goals]').innerText();for(const v of ['laddningsseparation','flödesändring','Lenz lag'])check(openingGoals.includes(v),'learning goal '+v);await goto(3);
   // 4: Physical welding demonstration maintained.
@@ -345,7 +346,9 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
      const result=page.locator(n===6?'#rod-result':'#flux-angle-result');
      // To compare diagram and mathematics, scroll to the actual calculation,
      // NOT merely until the top of the entire results panel becomes visible.
-     await page.evaluate(()=>window.scrollTo(0,Math.max(0,document.documentElement.scrollHeight-innerHeight)));
+     // Jafla adds content below the lesson. Target the actual calculation.
+     await result.locator('.calc-chain math').first().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      const figure=await page.locator(id+' svg').boundingBox();
      const equation=await result.locator('.calc-chain math').first().boundingBox();
      check(!!figure&&!!equation&&equation.y>=0&&equation.y+equation.height<=800&&
