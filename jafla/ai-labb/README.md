@@ -33,3 +33,11 @@ node jafla/ai-labb/run-model-test.mjs gemma
 ```
 
 Lägg till trig, induktion eller lada efter modellnamnet för att bara testa en lektion. Programmet öppnar Chrome, väljer källbilder, laddar den valda modellen, ställer de fasta frågorna och sparar råsvar, synlig kontext, svarstider och eventuella fel till en lokal JSON-fil per körning. Det stoppar återstående fall i en lektion vid tekniskt fel; inga svar fylls i på förhand. Modellrevisioner är ännu inte låsta. För rättvis jämförelse: samma dator, Chrome, lektionsrevision, reglageläge och nätverksförutsättningar; testa laddning separat från generering. Den lokala körningen och dess resultat är ännu inte genomförda i denna arbetsmiljö.
+
+## Pilot 2 – återkoppling från Jacob, 17 december 2026
+
+Observerat i faktisk testkörning av Lådprincipen bild 2: frågan ”Kan du förklara derivatans definition” fick en orelaterad derivataförklaring och rå LaTeX i svaret. Skärmbilden visar 59,11 s svarstid, 101 tokens och 180,7 s laddning; modellnamnet är inte verifierat i bilden.
+
+Åtgärd i det gemensamma labbet för båda modellerna och alla tre lektioner: lokal sidkontextkontroll före inferens (även utan laddad modell), separat kontroll av inkommande svar, referenser till faktiskt synliga källformler och säker återuppbyggnad av dessa med MathML. Okänd LaTeX eller okänd formel visas inte. Frågor utanför tillåten kontext får ett kort svenskt besked utan inferens. Råsvar sparas enbart i lokal testexport för lärarens granskning; spärrade svar återförs inte till dialogen. Pilot 2 markeras i gränssnittet.
+
+Kontrollerna är konservativa ord- och formatkontroller, inte en garanti för semantisk korrekthet eller skydd mot alla försök att få lösningar. Kan också neka relevanta frågor. Mockade modellsvar i Chromium/WebKit prövar spärr och MathML men mäter inte modellernas kvalitet; verkliga modellsvar måste fortfarande prövas. Ingen ändring av ordinarie lektion, Jafla 1.5 eller elevnavigation. Ingen elevpublicering.
