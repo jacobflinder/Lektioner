@@ -20,7 +20,7 @@ self.onmessage=async({data:d})=>{try{
  // Använd respektive modells egen chat-template, ingen thinking avsiktligt.
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false,tokenizer_kwargs:{enable_thinking:false}});
  const inputs=isQwen?await processor(prompt):await processor(prompt,null,null,{add_special_tokens:false});
- const output=await model.generate({...inputs,max_new_tokens:220,do_sample:false});
+ const output=await model.generate({...inputs,max_new_tokens:Math.min(220,Math.max(1,Number(d.maxNewTokens)||220)),do_sample:false});
  const n=inputs.input_ids.dims.at(-1),tokens=output.dims.at(-1)-n;
  let answer=processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:false})[0]||'';
  answer=answer.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/g,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>/g,'').trim();

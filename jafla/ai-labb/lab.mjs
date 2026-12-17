@@ -1,5 +1,5 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,renderMath} from './context.mjs?v=20261217-3';
-import {scopeDecision,inspectAnswer,refusal} from './guard.mjs?v=20261217-3';
+import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-4';
+import {sourceBlocks,parseLinkDecision,parseConnection,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-4';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
@@ -9,7 +9,8 @@ for(const [id,l] of Object.entries(lessons))for(const [mid,m] of Object.entries(
 if(!lesson||!model){status('Okänd testvariant. Välj en av de sex testvyerna.');throw Error('Okänd variant')}
 $('variant').textContent=model.label+' · lärartest';$('lesson-title').textContent=lesson.title;
 function buttons(){const ok=Boolean(current?.allowed);$('load').disabled=!ok||ready||busy||!navigator.gpu;$('ask').disabled=!ok||busy||!$('question').value.trim();$('question').disabled=!ok;$('stop').disabled=!worker;document.querySelectorAll('[data-question]').forEach(x=>x.disabled=!ok||busy)}
-function clearDialog(){pendingQuestion=null;history.length=0;$('answer').textContent='Inget svar ännu.';$('metrics').textContent='';last=null;$('save').disabled=true;$('rating').value=''}
+function clearEvidence(){$('connection').hidden=true;$('evidence').textContent=''}
+function clearDialog(){clearEvidence();pendingQuestion=null;history.length=0;$('answer').textContent='Inget svar ännu.';$('metrics').textContent='';last=null;$('save').disabled=true;$('rating').value=''}
 function abort(){pendingQuestion=null;request++;worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;status('Modellen är avbruten eller frigjord.');buttons()}
 function refresh(){try{
  const next=selectContext(frame.contentDocument,lesson);
@@ -23,7 +24,24 @@ function refresh(){try{
  if(!navigator.gpu)status('WebGPU saknas. Prova Chrome/Edge på en kompatibel dator.');
  buttons();
  }catch(e){if(busy)abort();current=null;$('scope').textContent='Lektionskontexten är inte åtkomlig. AI spärrad.';$('context').textContent='';buttons()}}
-function contextText(){const earlier=[...visited.entries()].filter(([i])=>i<current.index).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([i,v])=>'Tidigare bild '+(i+1)+' – '+v.title+'\n'+v.text.slice(0,1100));return 'Aktuell bild '+(current.index+1)+' – '+current.title+'\n'+current.text+'\n'+earlier.join('\n\n')+'\nSynliga källformler (använd endast dessa markörer):\n'+(current.formulas||[]).map((f,i)=>'[M'+(i+1)+'] '+f.text).join('\n')}
+function contextSnapshot(){
+ const earlier=[...visited.entries()].filter(([i])=>i<current.index).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([i,v])=>({index:i,title:v.title,text:v.text.slice(0,1100)}));
+ const entries=[{index:current.index,title:current.title,text:current.text},...earlier],blocks=[];
+ for(const entry of entries)for(const part of sourceBlocks(entry.text))blocks.push({id:'K'+(blocks.length+1),slide:entry.index+1,title:entry.title,text:part.text});
+ const formulas=(current.formulas||[]).map((f,i)=>'[M'+(i+1)+'] '+f.text).join('\n');
+ return {blocks,formulas,text:formatContext(blocks,formulas)};
+}
+function formatContext(blocks,formulas){return blocks.map(b=>'['+b.id+'] Bild '+b.slide+' – '+b.title+'\n'+b.text).join('\n\n')+'\n\nSynliga källformler på aktuell bild (endast dessa markörer):\n'+formulas}
+function contextText(){return contextSnapshot().text}
+function showEvidence(blocks){$('connection').hidden=!blocks.length;$('evidence').textContent=blocks.map(b=>'Bild '+b.slide+' – '+b.title+'\n'+b.text).join('\n\n')}
+function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer=''}){
+ busy=false;clearEvidence();
+ let answer;
+ if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – AI:s källkontroll och formatkontroll passerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
+ else{answer=reason==='solution'&&selected.length?'Jag hittar en koppling till teorin på bild '+selected[0].slide+'. '+refusal.solution:refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
+ $('metrics').textContent='Svarstid: '+(last.ms/1000).toFixed(2)+' s · '+last.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';
+ last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};results.push(last);$('save').disabled=false;$('export').disabled=false;buttons();
+}
 function schedule(){clearTimeout(scanTimer);scanTimer=setTimeout(refresh,100)}
 frame.addEventListener('load',()=>{observer?.disconnect();clearDialog();visited.clear();try{sourceDocument=frame.contentDocument;observer=new MutationObserver(schedule);observer.observe(sourceDocument.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style','open']});sourceDocument.addEventListener('input',schedule,true);sourceDocument.addEventListener('change',schedule,true);sourceDocument.addEventListener('click',schedule,true)}catch{}refresh()});
 frame.src=new URL('../../'+lesson.path,location.href).href;
@@ -33,24 +51,59 @@ $('clear').onclick=()=>{if(busy)abort();clearDialog();$('question').value='';but
 $('stop').onclick=abort;
 $('load').onclick=()=>{
  refresh();if(!current?.allowed||!navigator.gpu||busy||ready)return;
- busy=true;const start=performance.now();worker=new Worker(new URL('worker.mjs',location.href),{type:'module'});
+ busy=true;const start=performance.now();worker=new Worker(new URL('worker.mjs?v=20261217-4',location.href),{type:'module'});
  const activeWorker=worker;
  worker.onerror=e=>{if(worker!==activeWorker)return;status('Modellfel: '+e.message);worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;buttons()};
  worker.onmessage=e=>{if(worker!==activeWorker)return;const d=e.data;
  if(d.type==='progress'){status(d.text);if(Number.isFinite(d.percent)){$('progress').hidden=false;$('progress').value=d.percent}}
  if(d.type==='ready'){ready=true;busy=false;loadTime=performance.now()-start;$('progress').hidden=true;status('Modellen är laddad lokalt.');buttons();const pending=pendingQuestion;pendingQuestion=null;if(pending&&current?.allowed&&pending.index===current.index&&pending.context===contextText()&&pending.q===$('question').value.trim())$('ask').click()}
  if(d.type==='error'){if(d.request!==undefined&&d.request!==request)return;status('Modellfel: '+d.error);busy=false;$('progress').hidden=true;if(!ready){worker?.terminate();worker=null}buttons()}
- if(d.type==='answer'&&d.request===request){refresh();if(worker!==activeWorker||!current?.allowed||!last||last.index!==current.index||last.context!==contextText()){busy=false;clearDialog();buttons();return}busy=false;const rawAnswer=d.answer.trim(), verdict=inspectAnswer(params.get('lesson')||'trig',rawAnswer,last.context,current.formulas||[]);let answer;if(verdict.ok){$('answer').replaceChildren();for(const part of verdict.parts){$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));}answer=$('answer').textContent;status('Ogranskat modellsvar – passerade lokal kontroll.');}else{answer=refusal[verdict.reason];$('answer').textContent=answer;status('Modellsvar spärrat: '+verdict.reason+'.');}$('metrics').textContent='Svarstid: '+(d.ms/1000).toFixed(2)+' s · '+d.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';last={...last,answer,rawAnswer,guard:verdict.ok?'passed':verdict.reason,ms:d.ms,tokens:d.tokens,loadMs:loadTime};if(verdict.ok){history.push({q:last.question,a:rawAnswer});if(history.length>2)history.shift();}results.push(last);$('save').disabled=false;$('export').disabled=false;buttons()}
+ if(d.type==='answer'&&d.request===request){
+  refresh();if(worker!==activeWorker||!current?.allowed||!last||last.index!==current.index||last.context!==contextText()){busy=false;clearDialog();buttons();return}
+  last.ms+=Number(d.ms)||0;last.tokens+=Number(d.tokens)||0;last.timings.push({stage:last.stage,ms:Number(d.ms)||0,tokens:Number(d.tokens)||0});
+  const raw=String(d.answer??'').trim();
+  if(last.stage==='link'){
+   last.rawLink=raw;const decision=parseLinkDecision(raw,last.blocks);
+   if(!decision.ok){finishAnswer({reason:'protocol',rawAnswer:raw});return}
+   if(!decision.connected){finishAnswer({reason:'outside',rawAnswer:raw});return}
+   last.linkIds=decision.ids;
+   const selected=last.blocks.filter(b=>decision.ids.includes(b.id));
+   if(last.solutionRequest){finishAnswer({reason:'solution',selected,rawAnswer:raw});return}
+   last.stage='explain';status('Lektionskoppling hittad – formulerar förklaring …');
+   const messages=buildMessages(lesson.title,formatContext(selected,last.formulas),last.question,history);
+   worker.postMessage({type:'ask',request,messages,maxNewTokens:220});return
+  }
+  if(last.stage==='verify'){
+   last.rawVerification=raw;const candidate=last.candidate;delete last.candidate;
+   if(raw==='STODD'){finishAnswer(candidate);return}
+   if(raw==='LOSNING'){finishAnswer({reason:'solution',selected:candidate.selected,rawAnswer:candidate.rawAnswer});return}
+   finishAnswer({reason:raw==='EJ_STODD'?'ungrounded':'protocol',rawAnswer:candidate.rawAnswer});return
+  }
+  const allowed=last.blocks.filter(b=>last.linkIds.includes(b.id));
+  const decision=parseConnection(raw,allowed);
+  if(!decision.ok){finishAnswer({reason:'protocol',rawAnswer:raw});return}
+  if(!decision.connected){finishAnswer({reason:'outside',rawAnswer:raw});return}
+  const selected=allowed.filter(b=>decision.ids.includes(b.id));
+  const verdict=inspectAnswer(params.get('lesson')||'trig',decision.answer,last.context,current.formulas||[]);
+  if(!verdict.ok){finishAnswer({reason:verdict.reason,rawAnswer:raw});return}
+  last.candidate={parts:verdict.parts,selected,modelAnswer:decision.answer,rawAnswer:raw};
+  last.stage='verify';status('Kontrollerar förklaringen mot lektionsinnehållet …');
+  worker.postMessage({type:'ask',request,messages:buildVerifyMessages(lesson.title,formatContext(selected,last.formulas),last.question,decision.answer,history),maxNewTokens:16});
+ }
  };status('Laddar modellfiler – kan vara flera GB.');worker.postMessage({type:'load',model:model.id,dtype:model.dtype,revision:model.revision});buttons()
 };
 $('ask').onclick=()=>{
  refresh();if(!current?.allowed||busy)return;
  const q=$('question').value.trim();if(!q)return;
- const context=contextText();const decision=scopeDecision(params.get('lesson')||'trig',q,context,{blocked:questionBlocked(q)});if(!decision.ok){clearDialog();$('answer').textContent=refusal[decision.reason];status(decision.reason==='clarify'?'Behöver ett förtydligande – AI:n anropades inte.':'Frågan spärrad lokalt – AI:n anropades inte.');last={lesson:lesson.title,model:model.id,index:current.index,question:q,context,answer:refusal[decision.reason],guard:decision.reason,ms:0};results.push(last);$('save').disabled=false;$('export').disabled=false;return}
- if(!ready){clearDialog();pendingQuestion={q,index:current.index,context};$('answer').textContent='Jag hjälper dig gärna med '+current.title.toLowerCase()+'. Klicka på Ladda AI-modellen, så får du hjälp med frågan när modellen är klar. Din fråga finns kvar.';status('Frågan hör till lektionen – AI-modellen behöver laddas först.');return}pendingQuestion=null;const messages=buildMessages(lesson.title,context,q,history);
- busy=true;request++;$('save').disabled=true;last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,at:new Date().toISOString()};$('answer').textContent='Modellen arbetar …';status('Genererar lokalt …');worker.postMessage({type:'ask',request,messages});buttons()
+ const snapshot=contextSnapshot(),context=snapshot.text;
+ if(!snapshot.blocks.length){status('Inget tillåtet lektionsunderlag.');return}
+ if(!ready){clearDialog();pendingQuestion={q,index:current.index,context};$('answer').textContent='Jag försöker gärna koppla frågan till lektionen. Klicka på Ladda AI-modellen. Din fråga finns kvar.';status('AI-modellen behöver laddas för att pröva kopplingen.');return}
+ pendingQuestion=null;clearEvidence();$('metrics').textContent='';$('rating').value='';busy=true;request++;$('save').disabled=true;
+ last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,blocks:snapshot.blocks,formulas:snapshot.formulas,solutionRequest:isSolutionRequest(q,questionBlocked(q)),stage:'link',ms:0,tokens:0,timings:[],at:new Date().toISOString()};
+ $('answer').textContent='Modellen arbetar …';status('AI:n försöker koppla frågan till lektionen …');
+ worker.postMessage({type:'ask',request,messages:buildLinkMessages(lesson.title,context,q,history),maxNewTokens:48});buttons()
 };
 $('save').onclick=()=>{if(last){last.rating=$('rating').value;status('Bedömningen sparad i denna flik.')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-1',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-2',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.addEventListener('pagehide',()=>worker?.terminate());
 buttons();

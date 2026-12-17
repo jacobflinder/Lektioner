@@ -1,7 +1,7 @@
 name: Jafla AI-labb – lärartest
 on:
   push:
-    branches: ['test/jafla16-webblasar-ai', 'fix/jafla16-sidgrans-mathml', 'fix/jafla16-naturliga-elevfragor']
+    branches: ['test/jafla16-webblasar-ai', 'fix/jafla16-sidgrans-mathml', 'fix/jafla16-naturliga-elevfragor', 'fix/jafla16-semantisk-sidkoppling']
     paths: ['jafla/ai-labb/**', '.github/workflows/jafla-ai-labb.yml']
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           node --check jafla/ai-labb/context.mjs
           node --check jafla/ai-labb/lab.mjs
           node --check jafla/ai-labb/worker.mjs
+          node --check jafla/ai-labb/run-model-test.mjs
           python3 -m http.server 8795 --bind 127.0.0.1 >/tmp/jafla-lab-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8795/jafla/ai-labb/ >/dev/null && break; sleep 1; done
           ENGINE=${{ matrix.engine }} node jafla/ai-labb/check-browser.mjs
