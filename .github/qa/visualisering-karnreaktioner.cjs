@@ -60,7 +60,10 @@ async function chain(p,tag){
  // The separate support panel has an intentionally revised runtime and twelve
  // reviewed completions of truncated explanations on slide 2.
  const panel=await fs.readFile(root+'jafla-panel.html','utf8');
- eq(panel,execFileSync('git',['show','f3ac74966f349c21901c5135c651bde4ebd64c98:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024}),'reviewed Jafla panel revision');
+ const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
+ const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
+ ok(panel.split(supportBlock).length===2,'exactly one shared support-order block');
+ eq(panel.replace(supportBlock,''),execFileSync('git',['show','f3ac74966f349c21901c5135c651bde4ebd64c98:'+root+'jafla-panel.html'],{encoding:'utf8',maxBuffer:10*1024*1024}),'reviewed Jafla panel revision plus exact shared support-order block');
  const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
  const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
  const endings={"Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?":"<p>Både protoner och neutroner deltar i den starka kärnkraften. Neutronen är elektriskt neutral och tillför därför ingen elektrisk repulsion mellan nukleonerna. Svaret är neutronen.</p>","Vilken kraft håller samman nukleoner på mycket kort avstånd?":"<p>På mycket korta avstånd mellan nukleonerna är det den starka kärnkraften som håller samman kärnan. Den elektriska kraften mellan protonerna är däremot repellerande.</p>","Varför kan fler neutroner bidra till bindningen?":"<p>Neutroner deltar i den starka kärnkraften utan att tillföra elektrisk repulsion. Därför kan fler neutroner bidra till bindningen. Det betyder inte att ett godtyckligt stort antal neutroner gör kärnan stabil.</p>","Kan man avgöra stabiliteten enbart från masstalet?":"<p>Nej. Masstalet anger bara det totala antalet protoner och neutroner. Fördelningen mellan dem spelar roll för stabiliteten. Använd kärnkartan för att avgöra om en bestämd nuklid är stabil.</p>"};

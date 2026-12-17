@@ -7,6 +7,13 @@ const runtime=fs.readFileSync('jafla/pedagogik/jafla15-runtime.js','utf8');
 const ui=fs.readFileSync('jafla/pedagogik/jafla15-ui-template.js','utf8');
 const focusJS=fs.readFileSync('gemensamt/fokuslage.js','utf8');
 const focusCSS=fs.readFileSync('gemensamt/fokuslage.css','utf8');
+const supportOrder=fs.readFileSync('jafla/pedagogik/jafla-support-order.js','utf8');
+const supportBegin='/* Jafla support order begin */',supportEnd='/* Jafla support order end */';
+function syncSupport(html){
+ const block=supportBegin+'\n'+supportOrder+'\n'+supportEnd;
+ if(html.includes(supportBegin)){const i=html.indexOf(supportBegin),j=html.indexOf(supportEnd,i)+supportEnd.length;return html.slice(0,i)+block+html.slice(j)}
+ const i=html.lastIndexOf('</script>');if(i<0)throw Error('Missing Jafla script');return html.slice(0,i)+'\n'+block+'\n'+html.slice(i);
+}
 const focusMarker='/* Jafla shared focus begin */',focusEnd='/* Jafla shared focus end */',cssMarker='/* Jafla shared focus CSS begin */',cssEnd='/* Jafla shared focus CSS end */';
 function syncFocus(html){
  if(!/<html\b[^>]*data-focus-pedagogical="jafla-panel"/.test(html))html=html.replace(/<html\b([^>]*)>/,'<html$1 data-focus-pedagogical="jafla-panel">');
@@ -16,7 +23,7 @@ function syncFocus(html){
  const script=focusMarker+'\n'+focusJS+'\n'+focusEnd;
  if(html.includes(focusMarker)){const i=html.indexOf(focusMarker),j=html.indexOf(focusEnd,i)+focusEnd.length;html=html.slice(0,i)+script+html.slice(j)}
  else{const i=html.lastIndexOf('</script>');html=html.slice(0,i)+'\n'+script+'\n'+html.slice(i)}
- return html;
+ return syncSupport(html);
 }
 const panels=[["fy1/kapitel-9/karnreaktioner/jafla-panel.html","nuclear"],["mato1c/kapitel-4/ratvinkliga-trianglar/jafla-panel.html","triangle"],["mato1c/kapitel-4/exakta-trigonometriska-varden/jafla-v2-veckostart-utkast.html","exact"],["mato1c/kapitel-4/enhetscirkeln/jafla-v2-veckostart-utkast.html","circle"],["fy1/kapitel-9/aktivitet-och-halveringstid/jafla-v2-veckostart-utkast.html","decay"],["fy2/kapitel-3/induktion/jafla-v2-veckostart-utkast.html","flux"]];
 for(const [path,kind] of panels){
