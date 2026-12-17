@@ -55,7 +55,7 @@ function ownAnswer(){
    attempts++;
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
-    if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Du har klarat två uppgifter utan ledtråd. Prova nu en ny uppgift på egen hand.')}}else{streak=0;feedback(a.text+' Prova en ny uppgift utan ledtråd för att se om du kan själv.');}
+    if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;feedback(a.text+' Pröva en ny uppgift utan ledtråd.');}
    }else{
     streak=0;if(a.status==='wrong'){wrongAttempts++;diagnosis.start()}
     if(wrongAttempts>=2&&!lowered){level=Math.max(0,level-1);lowered=true;}

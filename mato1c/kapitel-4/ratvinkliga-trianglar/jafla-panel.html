@@ -231,7 +231,7 @@ function assessPair(q,answer){
  let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parse(x)))}catch{return {status:'unsupported',text:'Jag kan inte tolka vinklarna. Skriv dem som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
  const expected=q.pairAngles,tol=q.exact?1e-10:.0050000001,close=(a,b)=>Math.abs(a-b)<=tol;
  const match=(a)=>expected.some(b=>close(a,b));
- if(nums.length===2&&((close(nums[0],expected[0])&&close(nums[1],expected[1]))||(close(nums[0],expected[1])&&close(nums[1],expected[0]))))return {status:'correct',text:'Rätt! Du har hittat båda olika vinklarna i det angivna intervallet.'};
+ if(nums.length===2&&((close(nums[0],expected[0])&&close(nums[1],expected[1]))||(close(nums[0],expected[1])&&close(nums[1],expected[0]))))return {status:'correct',text:'Rätt! Båda vinklarna ligger i intervallet.'};
  if(nums.length===1&&match(nums[0]))return {status:'wrong',known:true,text:'Den vinkeln stämmer. Det finns också en andra lösning. Använd cirkelns symmetri och skriv båda med semikolon mellan.'};
  if(nums.length===2&&close(nums[0],nums[1])&&match(nums[0]))return {status:'wrong',known:true,text:'Du har skrivit samma lösning två gånger. Vi söker två olika punkter.'};
  if(nums.length!==2)return {status:'wrong',known:false,text:'Skriv precis två olika vinklar i intervallet. Vi undersöker vilka mellanled som behövs.'};
@@ -563,7 +563,7 @@ function assess(q,answer){
  const x=val(a),y=val(b);
  if(same(a,b)||(!q.exact&&Math.abs(x-y)<=q.tolerance)){
  if(q.rational&&a.denRoot)return {status:'form',text:'Rätt värde! Uppgiften ber om heltal i nämnaren. Förläng eller förenkla uttrycket.'};
- return {status:'correct',text:'Rätt! '+(q.follow||'Förklara gärna för dig själv varför sambandet fungerar innan du går vidare.')};
+ return {status:'correct',text:q.follow?'Rätt! '+q.follow:'Rätt!'};
  }
  if(q.exact&&Math.abs(x-y)<.005&&b.r!==1)return {status:'form',text:'Det är nära värdet, men här söker vi ett exakt uttryck. Behåll roten i svaret.'};
  // Match the task's requested rounding, not an arbitrary relative band.
@@ -718,7 +718,7 @@ function ownAnswer(){
    attempts++;
    if(a.status==='correct'){
     correct=true;diagnosis.hide();diagnoseButton.disabled=true;check.disabled=true;input.readOnly=true;tools.querySelectorAll('button').forEach(b=>b.disabled=true);
-    if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Du har klarat två uppgifter utan ledtråd. Prova nu en ny uppgift på egen hand.')}}else{streak=0;feedback(a.text+' Prova en ny uppgift utan ledtråd för att se om du kan själv.');}
+    if(attempts===1&&!usedHelp){streak++;if(streak>=2){level=Math.min(2,level+1);streak=0;feedback(a.text+' Två uppgifter utan ledtråd!')}}else{streak=0;feedback(a.text+' Pröva en ny uppgift utan ledtråd.');}
    }else{
     streak=0;if(a.status==='wrong'){wrongAttempts++;diagnosis.start()}
     if(wrongAttempts>=2&&!lowered){level=Math.max(0,level-1);lowered=true;}
