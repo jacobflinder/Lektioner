@@ -1,5 +1,5 @@
 // Lokal WebGPU-inferens. Ingen fjärrgenerering eller reserv-API.
-let processor,model,transformers,loading=false,generating=false;
+let processor,model,transformers,isQwen=false,loading=false,generating=false;
 const send=data=>self.postMessage(data);
 self.onmessage=async({data:d})=>{try{
  if(d.type==='load'){
@@ -8,7 +8,8 @@ self.onmessage=async({data:d})=>{try{
  transformers=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
  transformers.env.allowLocalModels=false;
  processor=await transformers.AutoProcessor.from_pretrained(d.model,{revision:d.revision});
- const C=d.model.includes('Qwen')?transformers.Qwen3_5ForConditionalGeneration:transformers.Gemma4ForConditionalGeneration;
+ isQwen=d.model.includes('Qwen');
+ const C=isQwen?transformers.Qwen3_5ForConditionalGeneration:transformers.Gemma4ForConditionalGeneration;
  if(!C)throw Error('Modellklassen finns inte i vald runtime.');
  model=await C.from_pretrained(d.model,{revision:d.revision,device:'webgpu',dtype:d.dtype,progress_callback:p=>{if(p.status==='progress_total'||p.status==='progress')send({type:'progress',text:'Laddar '+(p.file||'modellfiler')+' …',percent:p.progress});}});
  loading=false;send({type:'ready'});return
@@ -17,8 +18,8 @@ self.onmessage=async({data:d})=>{try{
  generating=true;const start=performance.now();
  const messages=d.messages.map(m=>({role:m.role,content:[{type:'text',text:m.content}]}));
  // Använd respektive modells egen chat-template, ingen thinking avsiktligt.
- const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false});
- const inputs=await processor(prompt,null,null,{add_special_tokens:false});
+ const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false,tokenizer_kwargs:{enable_thinking:false}});
+ const inputs=isQwen?await processor.tokenizer(prompt,{add_special_tokens:false}):await processor(prompt,null,null,{add_special_tokens:false});
  const output=await model.generate({...inputs,max_new_tokens:220,do_sample:false});
  const n=inputs.input_ids.dims.at(-1),tokens=output.dims.at(-1)-n;
  let answer=processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:true})[0]||'';
