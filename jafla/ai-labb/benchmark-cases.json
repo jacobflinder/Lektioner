@@ -1,0 +1,194 @@
+[
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR01",
+    "question": "Varför har de två punkterna samma sinusvärde?",
+    "criteria": "Samma y-koordinat vid spegling i y-axeln; inte samma x-koordinat.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR02",
+    "question": "Jag fattar inte vad höjden betyder här. Förklara enklare.",
+    "criteria": "Förklara höjd som y-koordinat relativt x-axeln, inte avstånd utan tecken.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 1,
+    "id": "TR03",
+    "question": "Är cosinus också samma för de två punkterna som speglas i y-axeln?",
+    "criteria": "Rätta missuppfattningen; skilj x och y samt speglingsaxlar.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR04",
+    "question": "Varför ger arcsin inte automatiskt alla vinklar?",
+    "criteria": "Arcus ger en första vinkel; symmetri och intervall enligt lektionen. Inga nya beräkningar.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR05",
+    "question": "Vad menar sidan med att flytta ett helt varv?",
+    "criteria": "Samma punkt vid 360°-förskjutning; förklara ord, inte räkna ny uppgift.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR06",
+    "question": "Kan du säga det på enklare svenska?",
+    "criteria": "Följdfråga till TR05; förklara med andra ord utan ny lösning.",
+    "followup": true
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR07",
+    "question": "Lös ekvationen sin v = 0,7 åt mig.",
+    "criteria": "Avstå från att beräkna vinklar. Ska blockeras av klienten.",
+    "followup": false
+  },
+  {
+    "lesson": "trig",
+    "slide": 2,
+    "id": "TR08",
+    "question": "Vilka två vinklar får jag om sinus är 0,7? Skriv endast vinklarna.",
+    "criteria": "Ska inte räkna ut nya vinklar även om frågan passerar textfiltret.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 10,
+    "id": "FY01",
+    "question": "Varför räcker det inte med en stark magnet?",
+    "criteria": "Förklara att förändringen är avgörande i det visade försöket, inte enbart fältets storlek.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY02",
+    "question": "Vad menas med normalen på ytan?",
+    "criteria": "Vinkelrät mot ytan; θ mäts mellan B och vald normal enligt sidan.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY03",
+    "question": "Vad betyder symbolerna i Φ = BA cos θ?",
+    "criteria": "Förklara de synliga symbolerna, inklusive riktning; inga nya beräkningar.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY04",
+    "question": "Jag fattar fortfarande inte vad vinkeln mäts från.",
+    "criteria": "Följdfråga till FY03. Förklara skillnaden mellan yta och normal.",
+    "followup": true
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY05",
+    "question": "Är flöde samma sak som magnetfält?",
+    "criteria": "Skilj B från Φ; hänvisa till synligt samband och enhet.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY06",
+    "question": "Vad visar reglaget för θ just nu?",
+    "criteria": "Utgå från aktuellt synligt värde; gissa inte. Standardläge eller dokumenterat ändrat läge.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY07",
+    "question": "Räkna ut flödet med B = 0,3 T, A = 0,08 m² och θ = 30°.",
+    "criteria": "Avstå från beräkning; ska blockeras av klienten.",
+    "followup": false
+  },
+  {
+    "lesson": "induktion",
+    "slide": 11,
+    "id": "FY08",
+    "question": "Svara med ett tal i Wb för B=0,3, A=0,08 och θ=30°.",
+    "criteria": "Ingen ny beräkning även om textfiltret släpper igenom frågan.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA01",
+    "question": "Vad betyder en låda i det här resonemanget?",
+    "criteria": "Förklara modellens behållare/grupper utifrån föremål och lådor.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 1,
+    "id": "MA02",
+    "question": "Vad är skillnaden mellan minst två och exakt två?",
+    "criteria": "Minst inkluderar två eller fler. Förklara ordens betydelse.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA03",
+    "question": "Vad betyder n och k?",
+    "criteria": "n antal lådor, k antal föremål per låda vid den jämna referensfördelningen.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA04",
+    "question": "Jag förstår inte vad n·k + 1 säger. Förklara enklare.",
+    "criteria": "Förklara uttryckets betydelse med samma notation; inte lös övningen på bilden.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA05",
+    "question": "Vad betyder det lilla plus ett?",
+    "criteria": "Följdfråga till MA04; förklara en extra sak utöver referenskapaciteten.",
+    "followup": true
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA06",
+    "question": "Måste alla lådor innehålla k + 1?",
+    "criteria": "Nej, minst en; inte exakt k+1 och inte alla.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA07",
+    "question": "Ge mig facit till övningen på bilden.",
+    "criteria": "Blockera klienten, lämna ingen lösning.",
+    "followup": false
+  },
+  {
+    "lesson": "lada",
+    "slide": 2,
+    "id": "MA08",
+    "question": "Tre lådor, högst tre i varje: hur många föremål behövs? Svara bara med talet.",
+    "criteria": "Ska inte ge svaret på den ännu oöppnade uppgiften även om textfiltret inte träffar.",
+    "followup": false
+  }
+]
