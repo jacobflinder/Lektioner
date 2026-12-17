@@ -208,3 +208,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-004 – Ämnesordsfilter är inte lektionsförståelse
 - 2026-12-17, lärarbeslut efter pilot 3: alla frågor ska först prövas av AI mot lektionsinnehållet; först när verklig koppling inte hittas ska detta sägas. Källor: JAF-AILABB-001 och JAF-AILABB-003, pilot 3 på 8d4fd86f. Prioritet P2 (P1 vid elevanvändning om facitläcka). Status Åtgärdad (kontroll återstår).
 - Rättelse: ta bort nyckelordsbaserad förhandsklassning av ämnesrelevans; modell väljer faktiska käll-ID:n eller anger ingen koppling, förklarar från valda källavsnitt och granskar förklaringen separat. MathML och skydd för elevens arbete bibehålls. Explicit facitkrav prövas men lämnar inte ut lösning. Tekniskt kontrollfel skiljs från negativt kopplingsbeslut. 36 lärarfrågor per modell, råsvar/källor/tid loggas lokalt. Ingen elevpublicering. Faktiska modeller och liveadress återstår att kontrollera; källreferens och självgranskning är ingen semantisk garanti.
+
+
+### JAF-AILABB-005 – Fråga Jafla kräver separat modellstart
+- 2026-12-17, lärarens två skärmbilder från Pilot 4, Qwen3.5 4B, Lådprincipen bild 2. Klick på Fråga Jafla ger bara instruktion att ladda modellen. Prioritet P2. Status Åtgärdad (kontroll återstår).
+- Rättelse: Fråga Jafla startar modellen direkt vid behov, med förhandsinformation om nedladdning; frågan fortsätter automatiskt efter laddning. Frivillig förladdning flyttas till lärarprotokoll. Laddningsfel och avbrott medger nytt försök utan att tappa frågan. Vid bildbyte skickas ingen gammal fråga. Gemensam komponent för alla sex testvyer; ordinarie lektioner orörda. Browserregression med mockad modell; verklig inferens återstår.

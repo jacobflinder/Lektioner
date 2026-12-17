@@ -36,14 +36,14 @@ try{
   // Mockad modell, endast för att kontrollera flöde, säker rendering och källgränser.
   await page.addInitScript(()=>{
    if(window!==window.top)return;
-   window.__workerCalls=[];window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='STODD';
+   window.__workerCalls=[];window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='STODD';window.__mockLoadError=false;window.__holdLoad=false;window.__releaseLoad=null;
    if(!navigator.gpu)Object.defineProperty(navigator,'gpu',{configurable:true,value:{}});
    window.Worker=class{
     postMessage(d){
      const phase=d.type==='load'?'load':d.maxNewTokens===48?'link':d.maxNewTokens===16?'verify':'explain';
      window.__workerCalls.push({phase,messages:d.messages||[]});
      const answer=phase==='link'?window.__mockLink:phase==='verify'?window.__mockVerify:window.__mockExplain;
-     queueMicrotask(()=>this.onmessage?.({data:d.type==='load'?{type:'ready'}:{type:'answer',request:d.request,answer,ms:20,tokens:10}}));
+     const deliver=()=>this.onmessage?.({data:d.type==='load'?(window.__mockLoadError?{type:'error',error:'Test av laddningsfel'}:{type:'ready'}):{type:'answer',request:d.request,answer,ms:20,tokens:10}});if(d.type==='load'&&window.__holdLoad)window.__releaseLoad=deliver;else queueMicrotask(deliver);
     }
     terminate(){}
    };
@@ -70,12 +70,16 @@ try{
   const ask=async(q)=>{await page.locator('#question').fill(q);await page.locator('#ask').click()};
   const waitStatus=async(s)=>page.waitForFunction(s=>document.querySelector('#status').textContent.includes(s),s);
   // Även uppenbart orelaterade frågor ska först nå modellen. Ingen förhandsklassning.
-  await page.evaluate(()=>window.__mockLink='INGEN_KOPPLING');
-  await ask('Kan du förklara derivatans definition');
-  await waitStatus('behöver laddas för att pröva kopplingen');
-  assert.match(await page.locator('#answer').textContent(),/försöker gärna koppla/);
+  // Ett klick startar modellen; ingen extra laddningsknapp eller automatisk nedladdning före frågan.
   assert.deepEqual(await phases(),[]);
-  await page.locator('#load').click();
+  await page.evaluate(()=>{window.__mockLink='INGEN_KOPPLING';window.__holdLoad=true});
+  await ask('Kan du förklara derivatans definition');
+  await waitStatus('Startar Jafla lokalt');
+  assert.match(await page.locator('#answer').textContent(),/behandlas automatiskt/);
+  assert.deepEqual(await phases(),['load']);
+  assert.ok(await page.locator('#ask').isDisabled());
+  assert.equal(await page.locator('#question').inputValue(),'Kan du förklara derivatans definition');
+  await page.evaluate(()=>{window.__holdLoad=false;window.__releaseLoad()});
   await waitStatus('hittade ingen lektionskoppling');
   assert.match(await page.locator('#answer').textContent(),/Jag kan inte koppla din fråga/);
   assert.deepEqual(await phases(),['load','link']);
@@ -137,7 +141,29 @@ try{
   await waitStatus('ingen lösning lämnas ut');
   assert.deepEqual((await phases()).slice(before),['link','explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Svaret är tio'));
+  // Laddningsfel: tydlig återkoppling och samma fråga kan prövas på nytt med ett klick.
+  await page.locator('#stop').click();
+  await page.evaluate(()=>{window.__mockLoadError=true;window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='STODD'});
+  await ask('Vad betyder det här?');
+  await waitStatus('Modellfel: Test av laddningsfel');
+  assert.equal(await page.locator('#question').inputValue(),'Vad betyder det här?');
+  assert.ok(await page.locator('#ask').isEnabled());
+  assert.match(await page.locator('#answer').textContent(),/försöka igen/);
+  await page.evaluate(()=>window.__mockLoadError=false);
+  before=(await phases()).length;
+  await page.locator('#ask').click();
+  await waitStatus('AI:s källkontroll och formatkontroll passerade');
+  assert.deepEqual((await phases()).slice(before),['load','link','explain','verify']);
+  // Byte till skyddad bild under laddning får aldrig skicka frågan vidare.
+  await page.locator('#stop').click();
+  await page.evaluate(()=>window.__holdLoad=true);
+  before=(await phases()).length;
+  await ask('Hjälp?');
+  await waitStatus('Startar Jafla lokalt');
   await f.locator('#jump').selectOption({index:l.count-1});
+  await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),l.count-1);
+  await page.evaluate(()=>{window.__holdLoad=false;window.__releaseLoad()});
+  assert.deepEqual((await phases()).slice(before),['load']);
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),l.count-1);
   assert.ok(await page.locator('#question').isDisabled());
   assert.ok(await page.locator('#ask').isDisabled());
