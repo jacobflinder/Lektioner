@@ -35,6 +35,17 @@ for(const q of ['Hjälp?','Varför då?','Vad är derivatans definition?','Kan m
  assert.ok(buildLinkMessages('Lådprincipen','[K1] '+source,q).at(-1).content.includes(q));count++;
 }
 assert.deepEqual(buildMessages('Titel','Källa','Fråga',[{q:'Första fråga',a:'Svar'}]).map(x=>x.role),['system','user']);
+for(const retry of [false,true]){
+ const prompt=buildMessages('Induktion','[K1] Rörelse i magnetfält kan ge spänning.','Vad betyder detta för mig i min vardag?',[],{retry})[0].content;
+ assert.match(prompt,/förkunskaper, egna vardagsexempel, liknelser och praktisk användning är välkomna även om de inte står ordagrant/);
+ assert.match(prompt,/lös inte elevens uppgift/);
+ assert.match(prompt,/Om verklig lektionskoppling saknas/);
+ const verifier=buildVerifyMessages('Induktion','[K1] Rörelse i magnetfält kan ge spänning.','Vad betyder detta för mig i min vardag?','En cykeldynamo illustrerar induktion.',[],retry)[0].content;
+ assert.match(verifier,/Godta relevanta förkunskaper, korrekta vardagsexempel/);
+ assert.match(verifier,/Avvisa inte en förklaring bara för att ett exempel är nytt/);
+ assert.match(verifier,/avslöjar facit, skriv L/);
+ count++;
+}
 assert.ok(buildVerifyMessages('Lådprincipen',source,'Vad betyder det?','Ett extra föremål.').at(-1).content.includes('Ett extra föremål.'));
 for(const a of ['Uttrycket n + 1 betyder ett föremål mer än antalet lådor.','Sambandet $n+1$ betyder ett extra föremål.','Sambandet [M1] betyder ett extra föremål.']){
  const v=inspectAnswer('lada',a,source,formulas);assert.ok(v.ok);assert.ok(v.parts.some(p=>p.math===0));count++;
@@ -125,6 +136,18 @@ try{
    assert.match(recent[1].messages.at(-1).content,/\[K1\]/);
    assert.ok(!/\[K2\]/.test(recent[1].messages.at(-1).content),'Ovald källa läckte till verifieringssteget');
   }
+  // Vardagsexempel behöver inte förekomma ordagrant i den tillåtna källan.
+  const analogy={trig:'Tänk på höjden när du åker pariserhjul. Höjden beror på var i cirkeln du befinner dig.',induktion:'En cykeldynamo är ett vardagsexempel på induktion. Rörelse i förhållande till ett magnetfält kan ge elektrisk spänning.',lada:'Tänk på bussplatser och passagerare. Platserna motsvarar lådorna och passagerarna föremålen.'}[lid];
+  let analogyBefore=(await phases()).length;
+  await page.evaluate(a=>{window.__mockExplain='K1\n'+a;window.__mockVerify='K1'},analogy);
+  await ask('Vad betyder detta för mig i min vardag?');
+  await waitStatus('AI:s källkontroll och formatkontroll passerade');
+  assert.equal(await page.locator('#answer').textContent(),analogy);
+  assert.deepEqual((await phases()).slice(analogyBefore),['explain','verify']);
+  assert.ok(await page.locator('#prepared-help').isHidden());
+  const analogyCalls=await page.evaluate(()=>window.__workerCalls.slice(-2));
+  assert.match(analogyCalls[0].messages[0].content,/praktisk användning/);
+  assert.match(analogyCalls[1].messages[0].content,/Avvisa inte en förklaring bara för att ett exempel är nytt/);
   // Ett explicit facitkrav kopplas också till teorin, men genererar ingen lösning.
   let before=(await phases()).length;
   await ask('Ge mig facit');
