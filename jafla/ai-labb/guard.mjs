@@ -35,7 +35,7 @@ export function parseConnection(raw,blocks){
 export const refusal={
  outside:'Jag kan inte koppla din fråga till lektionsinnehållet som jag har tillgång till. Jag hjälper dig gärna att förstå det som står här.',
  protocol:'Jag kunde inte kontrollera AI:ns koppling till lektionsinnehållet den här gången. Försök gärna igen.',
- solution:'Jag förklarar gärna ett begrepp eller ett redan visat samband, men räknar inte ut uppgifter eller lämnar ut facit.',
+ solution:'Jag hjälper dig gärna att förstå sambandet, men jag lämnar inte ut facit eller räknar ut uppgiften åt dig.',
  format:'AI:n formulerade matematik som inte kunde kopplas säkert till lektionssidans formler. Svaret visas inte. Be om en enklare förklaring med ord.',
  ungrounded:'AI:n gav inte en tillräckligt tydlig förklaring utifrån den aktuella lektionen. Svaret visas inte. Prova att fråga om ett specifikt begrepp på bilden.'
 };
