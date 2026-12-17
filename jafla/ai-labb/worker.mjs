@@ -29,8 +29,10 @@ self.onmessage=async({data:d})=>{try{
  // Använd respektive modells egen chat-template, ingen thinking avsiktligt.
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false,tokenizer_kwargs:{enable_thinking:false}});
  // Kontrollera den renderade mallen, inte bara den begärda inställningen.
- const thinkingPrompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:true,tokenizer_kwargs:{enable_thinking:true}});
- const openThought=/(?:<think>|<\|channel>thought)(?:(?!<\/think>|<channel\|>)[\s\S])*$/u.test(prompt);
+ let thinkingTemplateDiffers=null;
+ try{thinkingTemplateDiffers=prompt!==processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:true,tokenizer_kwargs:{enable_thinking:true}})}catch{}
+ const thoughtPrefix=prompt.match(/(<think>|<\|channel>thought)\s*$/u)?.[1]||'';
+ const openThought=Boolean(thoughtPrefix);
  const inputs=isQwen?await processor(prompt):await processor(prompt,null,null,{add_special_tokens:false});
  const n=inputs.input_ids.dims.at(-1),inputMs=performance.now()-start;
  const limit=Math.min(220,Math.max(1,Number(d.maxNewTokens)||220));
@@ -40,7 +42,7 @@ self.onmessage=async({data:d})=>{try{
   token_callback_function:()=>{if(firstTokenMs===null)firstTokenMs=performance.now()-start},
   callback_function:piece=>{
    rawStream+=piece;
-   const cleaned=visibleText(rawStream);streamThinking||=cleaned.thinking;
+   const cleaned=visibleText(thoughtPrefix+rawStream);streamThinking||=cleaned.thinking;
    // En påbörjad tankekanal eller kontrollmarkör får inte strömmas.
    if(openThought||cleaned.pending||!cleaned.text||/[<>]/u.test(cleaned.text))return;
    if(firstTextMs===null)firstTextMs=performance.now()-start;
@@ -53,8 +55,8 @@ self.onmessage=async({data:d})=>{try{
  }):null;
  const output=await model.generate({...inputs,max_new_tokens:limit,do_sample:Boolean(d.retry),...(d.retry?{temperature:0.4,top_p:0.9,top_k:20}:{}),...(streamer?{streamer}:{})});
  const tokens=output.dims.at(-1)-n;
- const cleaned=visibleText(processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:false})[0]||'');
+ const cleaned=visibleText(thoughtPrefix+(processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:false})[0]||''));
  generating=false;
- send({type:'answer',request:d.request,answer:cleaned.text,tokens,ms:performance.now()-start,inputTokens:n,inputMs,firstTokenMs,firstTextMs,hitLimit:tokens>=limit,thinkingRequested:false,thinkingTemplateDiffers:prompt!==thinkingPrompt,openThought,thinkingEmitted:cleaned.thinking||streamThinking,streamAvailable:!!streamer});
+ send({type:'answer',request:d.request,answer:cleaned.text,tokens,ms:performance.now()-start,inputTokens:n,inputMs,firstTokenMs,firstTextMs,hitLimit:tokens>=limit,thinkingRequested:false,thinkingTemplateDiffers,openThought,thinkingEmitted:cleaned.thinking||streamThinking,streamAvailable:!!streamer});
  }
  }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e)})}};
