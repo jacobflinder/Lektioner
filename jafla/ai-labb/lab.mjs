@@ -1,5 +1,5 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-5';
-import {sourceBlocks,parseLinkDecision,parseConnection,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-5';
+import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-6';
+import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-6';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
@@ -10,7 +10,7 @@ if(!lesson||!model){status('Okänd testvariant. Välj en av de sex testvyerna.')
 $('variant').textContent=model.label+' · lärartest';$('lesson-title').textContent=lesson.title;
 function buttons(){const ok=Boolean(current?.allowed);$('load').disabled=!ok||ready||busy||!navigator.gpu;$('ask').disabled=!ok||busy||!navigator.gpu||!$('question').value.trim();$('question').disabled=!ok||busy;$('stop').disabled=!worker;document.querySelectorAll('[data-question]').forEach(x=>x.disabled=!ok||busy)}
 function clearEvidence(){$('connection').hidden=true;$('evidence').textContent=''}
-function clearDialog(){clearEvidence();pendingQuestion=null;history.length=0;$('answer').textContent='Inget svar ännu.';$('metrics').textContent='';last=null;$('save').disabled=true;$('rating').value=''}
+function clearDialog(){$('diagnostic').textContent='';clearEvidence();pendingQuestion=null;history.length=0;$('answer').textContent='Inget svar ännu.';$('metrics').textContent='';last=null;$('save').disabled=true;$('rating').value=''}
 function abort(){pendingQuestion=null;request++;worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;status('Modellen är avbruten eller frigjord.');if($('answer').textContent==='Modellen arbetar …'||$('answer').textContent.startsWith('Startar Jafla'))$('answer').textContent='Avbrutet. Frågan finns kvar om du vill försöka igen.';buttons()}
 function refresh(){try{
  const next=selectContext(frame.contentDocument,lesson);
@@ -40,7 +40,7 @@ function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer=''}){
  if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – AI:s källkontroll och formatkontroll passerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
  else{answer=reason==='solution'&&selected.length?'Jag hittar en koppling till teorin på bild '+selected[0].slide+'. '+refusal.solution:refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
  $('metrics').textContent='Svarstid: '+(last.ms/1000).toFixed(2)+' s · '+last.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';
- last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};results.push(last);$('save').disabled=false;$('export').disabled=false;buttons();
+ last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};delete last.candidate;results.push(last);$('diagnostic').textContent=JSON.stringify(last.attempts,null,2);$('save').disabled=false;$('export').disabled=false;buttons();
 }
 function schedule(){clearTimeout(scanTimer);scanTimer=setTimeout(refresh,100)}
 frame.addEventListener('load',()=>{observer?.disconnect();clearDialog();visited.clear();try{sourceDocument=frame.contentDocument;observer=new MutationObserver(schedule);observer.observe(sourceDocument.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden','style','open']});sourceDocument.addEventListener('input',schedule,true);sourceDocument.addEventListener('change',schedule,true);sourceDocument.addEventListener('click',schedule,true)}catch{}refresh()});
@@ -52,7 +52,7 @@ $('stop').onclick=abort;
 function startModel(){
  refresh();if(!current?.allowed||!navigator.gpu||busy||ready)return;
  busy=true;buttons();const start=performance.now();
- try{worker=new Worker(new URL('worker.mjs?v=20261217-5',location.href),{type:'module'})}catch(e){modelError(e.message);return}
+ try{worker=new Worker(new URL('worker.mjs?v=20261217-6',location.href),{type:'module'})}catch(e){modelError(e.message);return}
  const activeWorker=worker;
  worker.onerror=e=>{if(worker!==activeWorker)return;modelError(e.message)};
  worker.onmessage=e=>{if(worker!==activeWorker)return;const d=e.data;
@@ -63,37 +63,52 @@ function startModel(){
   refresh();if(worker!==activeWorker||!current?.allowed||!last||last.index!==current.index||last.context!==contextText()){busy=false;clearDialog();buttons();return}
   last.ms+=Number(d.ms)||0;last.tokens+=Number(d.tokens)||0;last.timings.push({stage:last.stage,ms:Number(d.ms)||0,tokens:Number(d.tokens)||0});
   const raw=String(d.answer??'').trim();
+  last.attempts.push({stage:last.stage,answer:raw,tokens:d.tokens,ms:d.ms});
   if(last.stage==='link'){
-   last.rawLink=raw;const decision=parseLinkDecision(raw,last.blocks);
-   if(!decision.ok){finishAnswer({reason:'protocol',rawAnswer:raw});return}
+   const decision=parseLinkDecision(raw,last.blocks);
+   if(!decision.ok){if(retryStage())return;finishAnswer({reason:'protocol',rawAnswer:raw});return}
    if(!decision.connected){finishAnswer({reason:'outside',rawAnswer:raw});return}
-   last.linkIds=decision.ids;
-   const selected=last.blocks.filter(b=>decision.ids.includes(b.id));
-   if(last.solutionRequest){finishAnswer({reason:'solution',selected,rawAnswer:raw});return}
-   last.stage='explain';status('Lektionskoppling hittad – formulerar förklaring …');
-   const messages=buildMessages(lesson.title,formatContext(selected,last.formulas),last.question,history);
-   worker.postMessage({type:'ask',request,messages,maxNewTokens:220});return
+   finishAnswer({reason:'solution',selected:last.blocks.filter(b=>decision.ids.includes(b.id)),rawAnswer:raw});return
   }
   if(last.stage==='verify'){
-   last.rawVerification=raw;const candidate=last.candidate;delete last.candidate;
-   if(raw==='STODD'){finishAnswer(candidate);return}
-   if(raw==='LOSNING'){finishAnswer({reason:'solution',selected:candidate.selected,rawAnswer:candidate.rawAnswer});return}
-   finishAnswer({reason:raw==='EJ_STODD'?'ungrounded':'protocol',rawAnswer:candidate.rawAnswer});return
+   const candidate=last.candidate,decision=parseVerification(raw,candidate.sources);
+   if(!decision.ok){if(retryStage())return;delete last.candidate;finishAnswer({reason:'protocol',rawAnswer:candidate.rawAnswer});return}
+   delete last.candidate;
+   const selected=candidate.sources.filter(b=>decision.ids?.includes(b.id));
+   if(decision.supported){finishAnswer({parts:candidate.parts,selected,modelAnswer:candidate.modelAnswer,rawAnswer:candidate.rawAnswer});return}
+   finishAnswer({reason:decision.reason,selected,rawAnswer:candidate.rawAnswer});return
   }
-  const allowed=last.blocks.filter(b=>last.linkIds.includes(b.id));
-  const decision=parseConnection(raw,allowed);
-  if(!decision.ok){finishAnswer({reason:'protocol',rawAnswer:raw});return}
+  const decision=candidateAnswer(raw,last.blocks);
+  if(!decision.ok){if(retryStage())return;finishAnswer({reason:'protocol',rawAnswer:raw});return}
   if(!decision.connected){finishAnswer({reason:'outside',rawAnswer:raw});return}
-  const selected=allowed.filter(b=>decision.ids.includes(b.id));
   const verdict=inspectAnswer(params.get('lesson')||'trig',decision.answer,last.context,current.formulas||[]);
-  if(!verdict.ok){finishAnswer({reason:verdict.reason,rawAnswer:raw});return}
-  last.candidate={parts:verdict.parts,selected,modelAnswer:decision.answer,rawAnswer:raw};
-  last.stage='verify';status('Kontrollerar förklaringen mot lektionsinnehållet …');
-  worker.postMessage({type:'ask',request,messages:buildVerifyMessages(lesson.title,formatContext(selected,last.formulas),last.question,decision.answer,history),maxNewTokens:16});
+  if(!verdict.ok){if(retryStage())return;finishAnswer({reason:verdict.reason,rawAnswer:raw});return}
+  // Ett svar utan formell källrubrik får prövas mot hela det tillåtna
+  // underlaget. Verifieraren måste då själv identifiera en faktisk källa.
+  const sources=decision.ids.length?last.blocks.filter(b=>decision.ids.includes(b.id)):last.blocks;
+  last.candidate={parts:verdict.parts,sources,modelAnswer:decision.answer,rawAnswer:raw};
+  last.stage='verify';last.retried=false;sendStage(false);
+
  }
  };status('Startar Jafla lokalt – första gången kan flera GB behöva laddas ned.');try{worker.postMessage({type:'load',model:model.id,dtype:model.dtype,revision:model.revision})}catch(e){modelError(e.message)}buttons()
 }
 function modelError(message){pendingQuestion=null;request++;worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;status('Modellfel: '+message);$('answer').textContent='Jafla kunde inte starta eller slutföra svaret. Frågan finns kvar. Tryck på Fråga Jafla för att försöka igen.';buttons()}
+function sendStage(retry){
+ const stage=last.stage;
+ let messages,maxNewTokens;
+ if(stage==='link'){
+  status(retry?'Prövar lektionskopplingen igen …':'AI:n försöker koppla frågan till lektionen …');
+  messages=buildLinkMessages(lesson.title,last.context,last.question,history,retry);maxNewTokens=24;
+ }else if(stage==='verify'){
+  status(retry?'Kontrollerar källkopplingen igen …':'Kontrollerar förklaringen mot lektionsinnehållet …');
+  messages=buildVerifyMessages(lesson.title,formatContext(last.candidate.sources,last.formulas),last.question,last.candidate.modelAnswer,history,retry);maxNewTokens=24;
+ }else{
+  status(retry?'Försöker formulera en enklare förklaring …':'AI:n kopplar frågan till lektionen och förklarar …');
+  messages=buildMessages(lesson.title,last.context,last.question,history,{retry});maxNewTokens=160;
+ }
+ worker.postMessage({type:'ask',request,messages,maxNewTokens,stage,retry});
+}
+function retryStage(){if(last.retried)return false;last.retried=true;sendStage(true);return true}
 $('load').onclick=startModel;
 $('ask').onclick=()=>{
  refresh();if(!current?.allowed||busy)return;
@@ -102,11 +117,10 @@ $('ask').onclick=()=>{
  if(!snapshot.blocks.length){status('Inget tillåtet lektionsunderlag.');return}
  if(!ready){if(!navigator.gpu){status('WebGPU saknas. Prova Chrome/Edge på en kompatibel dator.');return}clearDialog();pendingQuestion={q,index:current.index,context};$('answer').textContent='Startar Jafla lokalt … Din fråga behandlas automatiskt när modellen är klar.';startModel();return}
  pendingQuestion=null;clearEvidence();$('metrics').textContent='';$('rating').value='';busy=true;request++;$('save').disabled=true;
- last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,blocks:snapshot.blocks,formulas:snapshot.formulas,solutionRequest:isSolutionRequest(q,questionBlocked(q)),stage:'link',ms:0,tokens:0,timings:[],at:new Date().toISOString()};
- $('answer').textContent='Modellen arbetar …';status('AI:n försöker koppla frågan till lektionen …');
- worker.postMessage({type:'ask',request,messages:buildLinkMessages(lesson.title,context,q,history),maxNewTokens:48});buttons()
+ last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,blocks:snapshot.blocks,formulas:snapshot.formulas,solutionRequest:isSolutionRequest(q,questionBlocked(q)),stage:'explain',retried:false,ms:0,tokens:0,timings:[],attempts:[],at:new Date().toISOString()};
+ $('answer').textContent='Modellen arbetar …';if(last.solutionRequest)last.stage='link';sendStage(false);buttons()
 };
 $('save').onclick=()=>{if(last){last.rating=$('rating').value;status('Bedömningen sparad i denna flik.')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-2',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Jafla-AI-labb-3',results},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jafla-ai-labb-'+model.label.replaceAll(' ','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.addEventListener('pagehide',()=>worker?.terminate());
 buttons();
