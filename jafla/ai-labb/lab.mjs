@@ -2,15 +2,15 @@ import {lessons,models,selectContext,questionBlocked,buildMessages,buildFastMess
 import {sourceBlocks,parseLinkDecision,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer,refusal,completedSentences,previewAnswer} from './guard.mjs?v=20261217-11';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
-const review=params.get('review')==='1',thinking=!review&&params.get('thinking')==='1';
+const review=params.get('review')==='1',thinking=!review&&params.get('thinking')!=='0';
 const mode=review?'review':thinking?'think':'fast';
 $('mode').value=mode;
-$('mode').onchange=()=>{const url=new URL(location.href);url.searchParams.delete('review');url.searchParams.delete('thinking');if($('mode').value==='review')url.searchParams.set('review','1');if($('mode').value==='think')url.searchParams.set('thinking','1');location.href=url.href};
+$('mode').onchange=()=>{const url=new URL(location.href);url.searchParams.delete('review');url.searchParams.delete('thinking');if($('mode').value==='review')url.searchParams.set('review','1');if($('mode').value==='fast')url.searchParams.set('thinking','0');location.href=url.href};
 $('mode-note').textContent=review?'Jämförelse med separat AI-granskning.':thinking?'En modellkörning med resonemang, samma korta elevsvar. Tankearbetet visas inte.':'En modellkörning utan avsiktligt resonemang. Läs färdiga meningar medan svaret skrivs.';
 const frame=$('lesson'),visited=new Map(),history=[],results=[];
 let worker=null,ready=false,busy=false,current=null,loadTime=0,last=null,request=0,sourceDocument=null,observer=null,scanTimer=null,pendingQuestion=null;
 const status=t=>$('status').textContent=t;
-for(const [id,l] of Object.entries(lessons))for(const [mid,m] of Object.entries(models)){const a=document.createElement('a');a.href='?lesson='+id+'&model='+mid+(review?'&review=1':thinking?'&thinking=1':'');a.textContent=l.title+' – '+m.label;$('links').append(a)}
+for(const [id,l] of Object.entries(lessons))for(const [mid,m] of Object.entries(models)){const a=document.createElement('a');a.href='?lesson='+id+'&model='+mid+(review?'&review=1':thinking?'':'&thinking=0');a.textContent=l.title+' – '+m.label;$('links').append(a)}
 if(!lesson||!model){status('Okänd testvariant. Välj en av de nio testvyerna.');throw Error('Okänd variant')}
 $('variant').textContent=model.label+' · lärartest';$('active-model').textContent=model.label;$('lesson-title').textContent=lesson.title;
 function buttons(){const ok=Boolean(current?.allowed);$('load').disabled=!ok||ready||busy||!navigator.gpu;$('ask').disabled=!ok||busy||!navigator.gpu||!$('question').value.trim();$('question').disabled=!ok||busy;$('stop').disabled=!worker;document.querySelectorAll('[data-question]').forEach(x=>x.disabled=!ok||busy)}
@@ -49,7 +49,7 @@ function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer='',veri
  else{answer=reason==='solution'&&!last.solutionRequest?'Den extra AI-granskningen bedömde att förklaringen riskerade att avslöja en lösning. Det betyder inte att du har bett om facit.':reason==='solution'&&selected.length?'Jag hittar en koppling till teorin på bild '+selected[0].slide+'. '+refusal.solution:(reason==='thinking'?'Modellen hann inte lämna en tydligt avgränsad förklaring efter sitt resonemang. Prova direktläget.':reason==='incomplete'?'Modellen hann inte avsluta förklaringen. Prova att fråga om en mindre del av bilden.':refusal[reason]||refusal.protocol);$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?(last.solutionRequest?'AI:n hittade en koppling – ingen lösning lämnas ut.':'AI-granskaren stoppade förklaringen – inte en bedömning av din fråga.'):'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
  const fallback=!parts&&['ungrounded','format','protocol','incomplete','thinking'].includes(reason)&&!last.solutionRequest?showHelp():'';
  const t=last.timings[0]||{},first=last.previewMs??null,seconds=n=>(n/1000).toFixed(2)+' s';
- $('metrics').textContent=model.label+' · '+(thinking?'Resonemang':'Direkt')+' · Svarstid: '+seconds(last.ms)+(first!==null?' · första läsbara mening: '+seconds(first):'')+(Number.isFinite(t.firstTokenMs)?' · första token: '+seconds(t.firstTokenMs):'')+(Number.isFinite(t.inputTokens)?' · '+t.inputTokens+' indatatokens':'')+' · '+last.tokens+' genererade tokens · '+last.timings.length+' modellkörning(ar) · laddning: '+(loadTime/1000).toFixed(1)+' s'+(last.truncated?' · avbruten slutmening borttagen':'');
+ $('metrics').textContent=model.label+' · '+(review?'Extra granskning':thinking?'Resonemang':'Direkt')+' · Svarstid: '+seconds(last.ms)+(first!==null?' · första läsbara mening: '+seconds(first):'')+(Number.isFinite(t.firstTokenMs)?' · första token: '+seconds(t.firstTokenMs):'')+(Number.isFinite(t.inputTokens)?' · '+t.inputTokens+' indatatokens':'')+' · '+last.tokens+' genererade tokens · '+last.timings.length+' modellkörning(ar) · laddning: '+(loadTime/1000).toFixed(1)+' s'+(last.truncated?' · avbruten slutmening borttagen':'');
  last={...last,answer,rawAnswer,guard:parts?(verified?'passed':'format-only'):reason,verified,mode,selectedSources:selected,preparedHelp:fallback,loadMs:loadTime};delete last.candidate;results.push(last);$('diagnostic').textContent=JSON.stringify(last.attempts,null,2);$('save').disabled=false;$('export').disabled=false;buttons();
 }
 function schedule(){clearTimeout(scanTimer);scanTimer=setTimeout(refresh,100)}
@@ -126,7 +126,7 @@ function sendStage(retry){
   status(retry?'Kontrollerar källkopplingen igen …':'Kontrollerar förklaringen mot lektionsinnehållet …');
   messages=buildVerifyMessages(lesson.title,formatContext(last.candidate.sources,last.formulas),last.question,last.candidate.modelAnswer,history,retry);maxNewTokens=24;
  }else{
-  status(retry?'Försöker formulera en enklare förklaring …':'AI:n kopplar frågan till lektionen och förklarar …');
+  status(retry?'Försöker formulera en enklare förklaring …':thinking?'Jafla tänker – svaret visas successivt …':'Jafla förklarar …');
   messages=review?buildMessages(lesson.title,last.context,last.question,history,{retry}):buildFastMessages(lesson.title,last.context,last.question,history);maxNewTokens=review?112:thinking?384:128;
  }
  worker.postMessage({type:'ask',request,messages,maxNewTokens,stage,retry,stream:!review&&stage==='explain',thinking:thinking&&stage==='explain'});
