@@ -9,7 +9,7 @@ const model=process.argv[2],only=process.argv[3];
 if(!Object.hasOwn(models,model)||only&&!Object.hasOwn(lessons,only))throw Error('Ange qwen eller gemma; valfri lektion trig, induktion, lada.');
 const origin=process.env.JAFLA_LAB_ORIGIN||'http://127.0.0.1:8795';
 const file='jafla-benchmark-'+model+'-'+new Date().toISOString().replaceAll(':','-')+'.json';
-const out={format:'Jafla-lärarbenchmark-1',model:models[model],started:new Date().toISOString(),results:[]};
+const out={format:'Jafla-lärarbenchmark-2',model:models[model],started:new Date().toISOString(),results:[]};
 const save=()=>fs.writeFile(file,JSON.stringify(out,null,2));
 const browser=await chromium.launch({channel:'chrome',headless:false});
 try{
@@ -39,12 +39,17 @@ try{
     await page.locator('#question').fill(test.question);
     record.context=await page.locator('#context').textContent();
     await page.locator('#ask').click();
-    await page.waitForFunction(()=>{const a=document.querySelector('#answer').textContent,s=document.querySelector('#status').textContent;return a!=='Modellen arbetar …'&&a!=='Inget svar ännu.'||s.startsWith('Modellfel:')},null,{timeout:180000});
+    await page.waitForFunction(()=>{const a=document.querySelector('#answer').textContent,s=document.querySelector('#status').textContent;return a!=='Modellen arbetar …'&&a!=='Inget svar ännu.'||s.startsWith('Modellfel:')},null,{timeout:420000});
     const status=await page.locator('#status').textContent();
     if(status.startsWith('Modellfel:'))throw Error(status);
     record.answer=await page.locator('#answer').textContent();
     record.metrics=await page.locator('#metrics').textContent();
-    record.mode=record.metrics?'model':'client-block-or-unverified';
+    record.mode=record.metrics?'model':'no-inference-or-error';
+    record.status=status;
+    if(await page.locator('#export').isEnabled()){
+     const dl=page.waitForEvent('download');await page.locator('#export').click();const download=await dl;
+     const data=JSON.parse(await fs.readFile(await download.path(),'utf8'));record.rawResult=data.results.at(-1);await download.delete();
+    }
     console.log(test.id,record.mode,record.metrics);
    }catch(e){record.error=String(e);console.error(test.id,record.error)}
    out.results.push(record);await save();
