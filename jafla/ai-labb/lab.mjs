@@ -13,7 +13,7 @@ function abort(){request++;worker?.terminate();worker=null;ready=busy=false;$('p
 function refresh(){try{
  const next=selectContext(frame.contentDocument,lesson);
  const changed=current?.index!==next.index||current?.allowed!==next.allowed;
- if(changed){if(busy)abort();clearDialog()}
+ if(changed){if(busy)abort();clearDialog();$('question').value=''}else if(current?.text!==next.text){if(busy&&last){abort();clearDialog()}else if(last){clearDialog()}}
  current=next;
  if(next.allowed)visited.set(next.index,{title:next.title,text:next.text});else if(Number.isInteger(next.index))visited.delete(next.index);
  $('slide').textContent=next.index>=0?'Bild '+(next.index+1)+' · '+next.title:'Ingen verifierad bild';
@@ -33,18 +33,19 @@ $('stop').onclick=abort;
 $('load').onclick=()=>{
  refresh();if(!current?.allowed||!navigator.gpu||busy||ready)return;
  busy=true;const start=performance.now();worker=new Worker(new URL('worker.mjs',location.href),{type:'module'});
- worker.onerror=e=>{status('Modellfel: '+e.message);worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;buttons()};
- worker.onmessage=e=>{const d=e.data;
+ const activeWorker=worker;
+ worker.onerror=e=>{if(worker!==activeWorker)return;status('Modellfel: '+e.message);worker?.terminate();worker=null;ready=busy=false;$('progress').hidden=true;buttons()};
+ worker.onmessage=e=>{if(worker!==activeWorker)return;const d=e.data;
  if(d.type==='progress'){status(d.text);if(Number.isFinite(d.percent)){$('progress').hidden=false;$('progress').value=d.percent}}
  if(d.type==='ready'){ready=true;busy=false;loadTime=performance.now()-start;$('progress').hidden=true;status('Modellen är laddad lokalt.');buttons()}
  if(d.type==='error'){if(d.request!==undefined&&d.request!==request)return;status('Modellfel: '+d.error);busy=false;$('progress').hidden=true;if(!ready){worker?.terminate();worker=null}buttons()}
- if(d.type==='answer'&&d.request===request){busy=false;refresh();if(!current?.allowed)return;const answer=d.answer.trim();$('answer').textContent=answer||'Modellen gav inget användbart svar.';status('Ogranskat modellsvar.');$('metrics').textContent='Svarstid: '+(d.ms/1000).toFixed(2)+' s · '+d.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';last={...last,answer,ms:d.ms,tokens:d.tokens,loadMs:loadTime};history.push({q:last.question,a:answer});if(history.length>2)history.shift();results.push(last);$('save').disabled=false;$('export').disabled=false;buttons()}
+ if(d.type==='answer'&&d.request===request){refresh();if(worker!==activeWorker||!current?.allowed||!last||last.index!==current.index||last.context!==contextText()){busy=false;clearDialog();buttons();return}busy=false;const answer=d.answer.trim();$('answer').textContent=answer||'Modellen gav inget användbart svar.';status('Ogranskat modellsvar.');$('metrics').textContent='Svarstid: '+(d.ms/1000).toFixed(2)+' s · '+d.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';last={...last,answer,ms:d.ms,tokens:d.tokens,loadMs:loadTime};history.push({q:last.question,a:answer});if(history.length>2)history.shift();results.push(last);$('save').disabled=false;$('export').disabled=false;buttons()}
  };status('Laddar modellfiler – kan vara flera GB.');worker.postMessage({type:'load',model:model.id,dtype:model.dtype,revision:model.revision});buttons()
 };
 $('ask').onclick=()=>{
  refresh();if(!current?.allowed||!ready||busy)return;
  const q=$('question').value.trim();if(!q)return;
- if(questionBlocked(q)){$('answer').textContent='Jafla förklarar innehållet du läser, men löser inte nya uppgifter eller lämnar ut facit. Fråga vad ett begrepp eller ett redan visat samband betyder.';return}
+ if(questionBlocked(q)){clearDialog();$('answer').textContent='Jafla förklarar innehållet du läser, men löser inte nya uppgifter eller lämnar ut facit. Fråga vad ett begrepp eller ett redan visat samband betyder.';return}
  const context=contextText();const messages=buildMessages(lesson.title,context,q,history);
  busy=true;request++;last={lesson:lesson.title,model:model.id,revision:model.revision,index:current.index,title:current.title,question:q,context,at:new Date().toISOString()};$('answer').textContent='Modellen arbetar …';status('Genererar lokalt …');worker.postMessage({type:'ask',request,messages});buttons()
 };
