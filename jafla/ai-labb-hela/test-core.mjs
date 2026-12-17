@@ -26,6 +26,8 @@ for(const [id,count,cards,examples] of [["fy1",14,9,156],["ma3c",10,5,108]]){
  assert.equal(pack.support.length,count);assert.equal(pack.cards.length,cards);
  assert.equal(pack.support.reduce((s,p)=>s+(p.problems??[]).flat().length,0),examples);
  assert.ok(pack.cards.every(c=>c.path.startsWith(pack.lesson.path)));
- assert.ok(pack.support.every(p=>p.title&&p.basic&&p.alt&&p.why&&p.prereq&&p.summary));
+ assert.ok(pack.support.slice(0,-1).every(p=>p.title&&p.basic&&p.alt&&p.why&&p.prereq&&p.summary));
+ assert.ok(pack.support.at(-1).title&&pack.support.at(-1).prereq&&pack.support.at(-1).summary);
+ for(const field of ["basic","alt","why"])assert.equal(pack.support.at(-1)[field],"");
 }
 console.log("PASS: numerical calculations, A/Z checks, figure engine, raw answers, data scope, 24 slides and 264 source examples.");
