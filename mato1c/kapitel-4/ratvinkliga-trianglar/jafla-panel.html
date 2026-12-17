@@ -329,7 +329,7 @@ function make(kind,i,serial=0,level=1){
   ]:[
    step('Arcus och två tecken',m(v,eq,mo('±'),arc,mo('≈'),mo('±'),degree(a1)),circleEquationFigure(d,1)),
    step('Första positiva vinkeln',m(v1,mo('≈'),degree(a1))),
-   step('Flytta den negativa vinkeln ett varv',m(v2,eq,minus,arc,mo('+'),degree(360),mo('≈'),minus,degree(a1),mo('+'),degree(360)),circleEquationFigure(d,2)),
+   step('Flytta den negativa vinkeln ett varv',m(v2,eq,minus,arc,mo('+'),degree(360))+m(v2,mo('≈'),minus,degree(a1),mo('+'),degree(360)),circleEquationFigure(d,2)),
    step('Svar',m(v1,mo('≈'),degree(a1))+m(v2,mo('≈'),degree(a2))+p('Båda punkterna har samma x-koordinat och vinklarna ligger i intervallet. Avrunda först i slutsvaren.'),circleEquationFigure(d,2))
   ];
  }

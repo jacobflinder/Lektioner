@@ -34,6 +34,11 @@ assert.equal(E.assess(E.make('circle',9,2,1),'23,58; 156,42').text,'Rätt! Båda
 assert.ok(E.assess(exact,'1/√2').text.length>6,'form-specific feedback remains');
 
 const sinPair=E.make('circle',9,2,1),cosPair=E.make('circle',10,0,1),periodPair=E.make('circle',13,0,1);
+for(let j=0;j<12;j++)for(const level of [0,1,2]){
+ const body=E.make('circle',10,j,level).steps[2].body;
+ assert.equal((body.match(/<math display="block">/g)||[]).length,2,'long cosine solution must have two complete mathematical lines');
+ assert.match(body,/>arccos</);
+}
 status(sinPair,'23,58; 156,42','correct');
 status(sinPair,'156,42; 23,58','correct');
 status(sinPair,'23,58','wrong');assert.equal(E.assess(sinPair,'23,58').known,true);
@@ -477,6 +482,12 @@ async function verifySharedFocus(page,frame,kind,width){
    }
    assert.ok(await frame.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
    if(i===Number(Object.keys(E.map[kind])[0])){await verifySupportOrder(frame);await verifySharedFocus(page,frame,kind,width);}
+   // A scrollable MathML container alone is not evidence that the whole expression is visible.
+   if(kind==='circle'&&i===10){
+    const lines=frame.locator('.solution-step').nth(2).locator('math[display="block"]');
+    assert.equal(await lines.count(),2,'mobile-safe full arccos chain');
+    for(const line of await lines.all())assert.ok(await line.evaluate(e=>{const b=e.getBoundingClientRect(),r=e.firstElementChild.getBoundingClientRect();return b.width>0&&r.left>=b.left-2&&r.right<=b.right+2&&e.scrollWidth<=e.clientWidth+2;}),'arccos equation clipped at '+width+'px');
+   }
    await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-'+(i+1)+'-'+width+'.png'});
    await frame.getByRole('button',{name:'Ny uppgift',exact:true}).click();
    assert.equal(await frame.locator('.solution-step').count(),0);
