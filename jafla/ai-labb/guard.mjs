@@ -6,7 +6,22 @@ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\u200
 const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften))/u;
 export function isSolutionRequest(q,blocked=false){return blocked||calculation.test(normalize(q))}
 export function sourceBlocks(text){
- return String(text??'').split(/\n+/u).map(x=>x.trim()).filter(Boolean).map((text,i)=>({id:'K'+(i+1),text}));
+ const chunks=[];let chunk='';
+ for(const line of String(text??'').split(/\n+/u).map(x=>x.trim()).filter(Boolean)){
+  if(chunk.length>=160&&chunk.length+line.length>650){chunks.push(chunk);chunk=''}
+  chunk+=(chunk?'\n':'')+line;
+ }
+ if(chunk)chunks.push(chunk);
+ return chunks.map((text,i)=>({id:'K'+(i+1),text}));
+}
+export function parseLinkDecision(raw,blocks){
+ const s=String(raw??'').trim();
+ if(s==='INGEN_KOPPLING')return {ok:true,connected:false};
+ const m=s.match(/^KOPPLING:[ \t]*(K[1-9]\d*(?:[ \t]*,[ \t]*K[1-9]\d*)*)[ \t]*$/u);
+ if(!m)return {ok:false,reason:'protocol'};
+ const ids=[...new Set(m[1].split(',').map(x=>x.trim()))];
+ if(!ids.length||ids.some(id=>!blocks.some(b=>b.id===id)))return {ok:false,reason:'protocol'};
+ return {ok:true,connected:true,ids};
 }
 export function parseConnection(raw,blocks){
  const s=String(raw??'').trim();
@@ -14,7 +29,7 @@ export function parseConnection(raw,blocks){
  const m=s.match(/^KOPPLING:\s*(K[1-9]\d*(?:\s*,\s*K[1-9]\d*)*)[ \t]*\r?\nSVAR:\s*([\s\S]+)$/u);
  if(!m)return {ok:false,reason:'protocol'};
  const ids=[...new Set(m[1].split(',').map(x=>x.trim()))];
- if(!ids.length||ids.some(id=>!blocks.some(b=>b.id===id)))return {ok:false,reason:'protocol'};
+ if(!ids.length||ids.some(id=>!blocks.some(b=>b.id===id))||!m[2].trim())return {ok:false,reason:'protocol'};
  return {ok:true,connected:true,ids,answer:m[2].trim()};
 }
 export const refusal={
