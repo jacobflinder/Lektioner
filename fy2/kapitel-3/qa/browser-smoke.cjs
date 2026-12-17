@@ -52,7 +52,7 @@ const sharedAssetLessons=new Set(['laddade-partiklar','jordens-magnetfalt','indu
        const frame=page.locator('#jafla-drawer iframe');await frame.waitFor({state:'visible'});
        check(await frame.getAttribute('sandbox')==='allow-scripts',label+' isolated Jafla frame');
        check(await frame.evaluate(e=>new URL(e.src,location.href).origin===location.origin),label+' local Jafla frame');
-       await page.locator('#jafla-close').click();
+       await page.locator('#jafla-drawer').getByRole('button',{name:'Stäng Jafla',exact:true}).click();
       }
      }
      const next=page.locator('#next-slide, #next, #next-btn').last();
