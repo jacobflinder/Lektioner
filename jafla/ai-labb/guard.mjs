@@ -14,27 +14,52 @@ export function sourceBlocks(text){
  if(chunk)chunks.push(chunk);
  return chunks.map((text,i)=>({id:'K'+(i+1),text}));
 }
+// Tillåt flera entydiga skrivsätt, inte gissningar om vad modellen menade.
+function clean(raw){
+ return String(raw??'').trim().replace(/^\s*\x60{3}(?:text|txt)?\s*\n([\s\S]*?)\n?\x60{3}\s*$/iu,'$1').trim();
+}
+function noLink(s){return /^(?:0|INGEN[_ ]KOPPLING|ingen relevant koppling)[.!]?$/iu.test(s)}
 export function parseLinkDecision(raw,blocks){
- const s=String(raw??'').trim();
- if(s==='INGEN_KOPPLING')return {ok:true,connected:false};
- const m=s.match(/^KOPPLING:[ \t]*(K[1-9]\d*(?:[ \t]*,[ \t]*K[1-9]\d*)*)[ \t]*$/u);
+ const s=clean(raw);
+ if(noLink(s))return {ok:true,connected:false};
+ const m=s.match(/^(?:KOPPLING\s*:\s*)?(\[?K[1-9]\d*\]?(?:\s*,\s*\[?K[1-9]\d*\]?)*)[.!]?$/iu);
  if(!m)return {ok:false,reason:'protocol'};
- const ids=[...new Set(m[1].split(',').map(x=>x.trim()))];
+ const ids=[...new Set(m[1].toUpperCase().match(/K\d+/gu))];
  if(!ids.length||ids.some(id=>!blocks.some(b=>b.id===id)))return {ok:false,reason:'protocol'};
  return {ok:true,connected:true,ids};
 }
 export function parseConnection(raw,blocks){
- const s=String(raw??'').trim();
- if(s==='INGEN_KOPPLING')return {ok:true,connected:false};
- const m=s.match(/^KOPPLING:\s*(K[1-9]\d*(?:\s*,\s*K[1-9]\d*)*)[ \t]*\r?\nSVAR:\s*([\s\S]+)$/u);
- if(!m)return {ok:false,reason:'protocol'};
- const ids=[...new Set(m[1].split(',').map(x=>x.trim()))];
- if(!ids.length||ids.some(id=>!blocks.some(b=>b.id===id))||!m[2].trim())return {ok:false,reason:'protocol'};
- return {ok:true,connected:true,ids,answer:m[2].trim()};
+ const s=clean(raw);
+ if(noLink(s))return {ok:true,connected:false};
+ const lines=s.split(/\r?\n/u);
+ const link=parseLinkDecision(lines[0],blocks);
+ if(link.ok&&link.connected&&lines.length>1){
+  const answer=lines.slice(1).join('\n').replace(/^SVAR\s*:\s*/iu,'').trim();
+  if(answer)return {ok:true,connected:true,ids:link.ids,answer};
+ }
+ return {ok:false,reason:'protocol'};
+}
+// Ett naturligt svar utan formell rubrik får granskas, men aldrig visas direkt.
+// Ett felaktigt/okänt käll-ID får inte tyst ersättas av en riktig referens.
+export function candidateAnswer(raw,blocks){
+ const s=clean(raw),parsed=parseConnection(s,blocks);
+ if(parsed.ok)return parsed;
+ if(!s||/^(?:KOPPLING\s*:|\[?K\d+\]?(?:\s|$)|SVAR\s*:|INGEN[_ ]KOPPLING|0$)/iu.test(s))return {ok:false,reason:'protocol'};
+ if(!/\p{L}{3}/u.test(s)||s.length<12)return {ok:false,reason:'protocol'};
+ return {ok:true,connected:true,ids:[],answer:s,unlabelled:true};
+}
+export function parseVerification(raw,blocks){
+ const s=clean(raw);
+ if(/^(?:X|EJ[_ ]STODD|EJ[_ ]STÖDD)[.!]?$/iu.test(s))return {ok:true,supported:false,reason:'ungrounded'};
+ if(/^(?:L|LOSNING|LÖSNING)[.!]?$/iu.test(s))return {ok:true,supported:false,reason:'solution'};
+ // För godkännande måste verifieraren själv ange ett verkligt käll-ID.
+ const p=parseLinkDecision(s.replace(/^ST[ÖO]DD\s*:?\s*/iu,''),blocks);
+ if(p.ok&&p.connected)return {ok:true,supported:true,ids:p.ids};
+ return {ok:false,reason:'protocol'};
 }
 export const refusal={
  outside:'Jag kan inte koppla din fråga till lektionsinnehållet som jag har tillgång till. Jag hjälper dig gärna att förstå det som står här.',
- protocol:'Jag kunde inte kontrollera AI:ns koppling till lektionsinnehållet den här gången. Försök gärna igen.',
+ protocol:'Jag kunde inte få fram en kontrollerbar förklaring den här gången. Din fråga kan fortfarande vara relevant. Försök gärna igen.',
  solution:'Jag hjälper dig gärna att förstå sambandet, men jag lämnar inte ut facit eller räknar ut uppgiften åt dig.',
  format:'AI:n formulerade matematik som inte kunde kopplas säkert till lektionssidans formler. Svaret visas inte. Be om en enklare förklaring med ord.',
  ungrounded:'AI:n gav inte en tillräckligt tydlig förklaring utifrån den aktuella lektionen. Svaret visas inte. Prova att fråga om ett specifikt begrepp på bilden.'

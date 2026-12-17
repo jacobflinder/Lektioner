@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {lessons,models,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages} from './context.mjs';
-import {sourceBlocks,parseLinkDecision,parseConnection,isSolutionRequest,inspectAnswer} from './guard.mjs';
+import {sourceBlocks,parseLinkDecision,parseConnection,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer} from './guard.mjs';
 const origin=process.env.JAFLA_LAB_ORIGIN||'http://127.0.0.1:8795';
 const engine=process.env.ENGINE==='webkit'?webkit:chromium;
 let count=0;
@@ -9,6 +9,12 @@ const source='Lådprincipen: Om n + 1 föremål placeras i n lådor måste minst
 const blocks=sourceBlocks(source),formulas=[{text:'n + 1'}];
 assert.equal(blocks[0].id,'K1');
 assert.deepEqual(parseLinkDecision('INGEN_KOPPLING',blocks),{ok:true,connected:false});
+assert.deepEqual(parseLinkDecision('0',blocks),{ok:true,connected:false});
+assert.deepEqual(parseLinkDecision('K1',blocks),{ok:true,connected:true,ids:['K1']});
+assert.equal(candidateAnswer('K1',blocks).ok,false);
+assert.equal(candidateAnswer('En kort naturlig förklaring.',blocks).unlabelled,true);
+assert.equal(parseVerification('STODD',blocks).ok,false);
+assert.equal(parseVerification('K1',blocks).supported,true);
 assert.deepEqual(parseLinkDecision('KOPPLING: K1',blocks),{ok:true,connected:true,ids:['K1']});
 for(const r of ['KOPPLING: K99','Derivatan är ...','KOPPLING: K1\nSVAR: en förklaring','']){assert.equal(parseLinkDecision(r,blocks).ok,false,r);count++}
 assert.deepEqual(parseConnection('KOPPLING: K1\nSVAR: Ett extra föremål.',blocks),{ok:true,connected:true,ids:['K1'],answer:'Ett extra föremål.'});
@@ -21,7 +27,7 @@ for(const q of ['Hjälp?','Varför då?','Vad är derivatans definition?','Kan m
  assert.equal(isSolutionRequest(q,questionBlocked(q)),false,q);
  assert.ok(buildLinkMessages('Lådprincipen','[K1] '+source,q).at(-1).content.includes(q));count++;
 }
-assert.deepEqual(buildMessages('Titel','Källa','Fråga',[{q:'Första fråga',a:'Svar'}]).map(x=>x.role),['system','user','assistant','user']);
+assert.deepEqual(buildMessages('Titel','Källa','Fråga',[{q:'Första fråga',a:'Svar'}]).map(x=>x.role),['system','user']);
 assert.ok(buildVerifyMessages('Lådprincipen',source,'Vad betyder det?','Ett extra föremål.').at(-1).content.includes('Ett extra föremål.'));
 for(const a of ['Uttrycket n + 1 betyder ett föremål mer än antalet lådor.','Sambandet $n+1$ betyder ett extra föremål.','Sambandet [M1] betyder ett extra föremål.']){
  const v=inspectAnswer('lada',a,source,formulas);assert.ok(v.ok);assert.ok(v.parts.some(p=>p.math===0));count++;
@@ -36,13 +42,13 @@ try{
   // Mockad modell, endast för att kontrollera flöde, säker rendering och källgränser.
   await page.addInitScript(()=>{
    if(window!==window.top)return;
-   window.__workerCalls=[];window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='STODD';window.__mockLoadError=false;window.__holdLoad=false;window.__releaseLoad=null;
+   window.__workerCalls=[];window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='K1';window.__mockLoadError=false;window.__holdLoad=false;window.__releaseLoad=null;
    if(!navigator.gpu)Object.defineProperty(navigator,'gpu',{configurable:true,value:{}});
    window.Worker=class{
     postMessage(d){
-     const phase=d.type==='load'?'load':d.maxNewTokens===48?'link':d.maxNewTokens===16?'verify':'explain';
-     window.__workerCalls.push({phase,messages:d.messages||[]});
-     const answer=phase==='link'?window.__mockLink:phase==='verify'?window.__mockVerify:window.__mockExplain;
+     const phase=d.type==='load'?'load':d.stage;
+     window.__workerCalls.push({phase,messages:d.messages||[],retry:d.retry||false});
+     const answer=phase==='link'?window.__mockLink:phase==='verify'?window.__mockVerify:(d.retry&&window.__retryExplain!==undefined?window.__retryExplain:window.__mockExplain);
      const deliver=()=>this.onmessage?.({data:d.type==='load'?(window.__mockLoadError?{type:'error',error:'Test av laddningsfel'}:{type:'ready'}):{type:'answer',request:d.request,answer,ms:20,tokens:10}});if(d.type==='load'&&window.__holdLoad)window.__releaseLoad=deliver;else queueMicrotask(deliver);
     }
     terminate(){}
@@ -72,7 +78,7 @@ try{
   // Även uppenbart orelaterade frågor ska först nå modellen. Ingen förhandsklassning.
   // Ett klick startar modellen; ingen extra laddningsknapp eller automatisk nedladdning före frågan.
   assert.deepEqual(await phases(),[]);
-  await page.evaluate(()=>{window.__mockLink='INGEN_KOPPLING';window.__holdLoad=true});
+  await page.evaluate(()=>{window.__mockExplain='0';window.__holdLoad=true});
   await ask('Kan du förklara derivatans definition');
   await waitStatus('Startar Jafla lokalt');
   assert.match(await page.locator('#answer').textContent(),/behandlas automatiskt/);
@@ -82,7 +88,7 @@ try{
   await page.evaluate(()=>{window.__holdLoad=false;window.__releaseLoad()});
   await waitStatus('hittade ingen lektionskoppling');
   assert.match(await page.locator('#answer').textContent(),/Jag kan inte koppla din fråga/);
-  assert.deepEqual(await phases(),['load','link']);
+  assert.deepEqual(await phases(),['load','explain']);
   const calls=await page.evaluate(()=>window.__workerCalls);
   assert.ok(calls[1].messages.at(-1).content.includes('Kan du förklara derivatans definition'));
   for(const s of ['JAFLA_DOLD_TEST','JAFLA_FRÅGA_TEST','JAFLA_FACIT_TEST','JAFLA_DETAILS_TEST'])assert.ok(!JSON.stringify(calls).includes(s),s);
@@ -90,21 +96,21 @@ try{
   const formulaSlide={trig:2,induktion:11,lada:1}[lid];
   await f.locator('#jump').selectOption({index:formulaSlide});
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·')&&document.querySelector('#context').textContent.includes('[M1]'),formulaSlide);
-  await page.evaluate(()=>window.__mockLink='KOPPLING: K1');
+  await page.evaluate(()=>{window.__mockLink='K1';window.__mockExplain='K1\nSambandet [M1] hör till den här bilden.'});
   for(const q of ['Hjälp?','Hur då?','Vafför e de så?','Kan man tänka på det som något helt annat?']){
    const before=(await phases()).length;
    await ask(q);
    await waitStatus('AI:s källkontroll och formatkontroll passerade');
-   assert.deepEqual((await phases()).slice(before),['link','explain','verify']);
+   assert.deepEqual((await phases()).slice(before),['explain','verify']);
    assert.equal(await page.locator('#answer math').count(),1);
    assert.equal(await page.locator('#answer math').evaluate(e=>e.namespaceURI),'http://www.w3.org/1998/Math/MathML');
    assert.ok(!(await page.locator('#answer').textContent()).includes('[M1]'));
    assert.ok(!(await page.locator('#connection').getAttribute('hidden')));
    assert.ok((await page.locator('#evidence').textContent()).includes('Bild '+(formulaSlide+1)));
-   const recent=await page.evaluate(()=>window.__workerCalls.slice(-3));
+   const recent=await page.evaluate(()=>window.__workerCalls.slice(-2));
    assert.ok(recent[0].messages.at(-1).content.includes(q));
    assert.match(recent[1].messages.at(-1).content,/\[K1\]/);
-   assert.ok(!/\[K2\]/.test(recent[1].messages.at(-1).content),'Ovald källa läckte till förklaringssteget');
+   assert.ok(!/\[K2\]/.test(recent[1].messages.at(-1).content),'Ovald källa läckte till verifieringssteget');
   }
   // Ett explicit facitkrav kopplas också till teorin, men genererar ingen lösning.
   let before=(await phases()).length;
@@ -114,36 +120,56 @@ try{
   assert.match(await page.locator('#answer').textContent(),/lämnar inte ut facit/);
   // Ogiltig kopplingsreferens är tekniskt fel, inte ett påstående att frågan är orelaterad.
   before=(await phases()).length;
-  await page.evaluate(()=>window.__mockLink='KOPPLING: K9999');
+  await page.evaluate(()=>window.__mockExplain='K9999\nFel källa');
   await ask('Vad betyder det här?');
   await waitStatus('Modellsvar spärrat: protocol');
-  assert.deepEqual((await phases()).slice(before),['link']);
+  assert.deepEqual((await phases()).slice(before),['explain','explain']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Jag kan inte koppla din fråga'));
   // Ogrundad LaTeX nekas före verifieringen; ingen rå kod.
   await page.evaluate(()=>{window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Det här gäller '+String.fromCharCode(36)+'z=\\frac{123}{456}'+String.fromCharCode(36)+'.'});
   before=(await phases()).length;
   await ask('Vad betyder det här?');
   await waitStatus('Modellsvar spärrat: format');
-  assert.deepEqual((await phases()).slice(before),['link','explain']);
+  assert.deepEqual((await phases()).slice(before),['explain','explain']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('\\frac'));
   assert.equal(await page.locator('#answer math').count(),0);
   // Modell kan felaktigt välja ett existerande käll-ID. Separat AI-kontroll måste då kunna neka.
-  await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Frankrikes huvudstad är Paris.';window.__mockVerify='EJ_STODD'});
+  await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Frankrikes huvudstad är Paris.';window.__mockVerify='X'});
   before=(await phases()).length;
   await ask('Vad betyder det här?');
   await waitStatus('Modellsvar spärrat: ungrounded');
-  assert.deepEqual((await phases()).slice(before),['link','explain','verify']);
+  assert.deepEqual((await phases()).slice(before),['explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Paris'));
   // En indirekt facitläcka som upptäcks av verifieraren ska inte visas.
-  await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Svaret är tio.';window.__mockVerify='LOSNING'});
+  await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Svaret är tio.';window.__mockVerify='L'});
   before=(await phases()).length;
   await ask('Hur ska jag tänka?');
   await waitStatus('ingen lösning lämnas ut');
-  assert.deepEqual((await phases()).slice(before),['link','explain','verify']);
+  assert.deepEqual((await phases()).slice(before),['explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Svaret är tio'));
+  // Ett kort, ofullständigt verkligt svar får ett automatiskt nytt försök.
+  await page.evaluate(()=>{window.__mockExplain='K1';window.__retryExplain='K1\nSambandet [M1] hör till bilden.';window.__mockVerify='K1'});
+  before=(await phases()).length;
+  await ask('Om det är fyra öl och tre glas då?');
+  await waitStatus('AI:s källkontroll och formatkontroll passerade');
+  assert.deepEqual((await phases()).slice(before),['explain','explain','verify']);
+  assert.ok((await page.locator('#diagnostic').textContent()).includes('"answer": "K1"'));
+  // Naturlig text utan rubrik kan verifieras; ingen okänd källa hittas på.
+  await page.evaluate(()=>{delete window.__retryExplain;window.__mockExplain='Sambandet visar en idé som förklaras på bilden.'});
+  before=(await phases()).length;
+  await ask('Vad betyder det här?');
+  await waitStatus('AI:s källkontroll och formatkontroll passerade');
+  assert.deepEqual((await phases()).slice(before),['explain','verify']);
+  assert.ok((await page.locator('#evidence').textContent()).includes('Bild '+(formulaSlide+1)));
+  // En verifierare som bara säger STODD utan källa får inte godkänna svaret.
+  await page.evaluate(()=>window.__mockVerify='STODD');
+  before=(await phases()).length;
+  await ask('Vad betyder det här?');
+  await waitStatus('Modellsvar spärrat: protocol');
+  assert.deepEqual((await phases()).slice(before),['explain','verify','verify']);
   // Laddningsfel: tydlig återkoppling och samma fråga kan prövas på nytt med ett klick.
   await page.locator('#stop').click();
-  await page.evaluate(()=>{window.__mockLoadError=true;window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='STODD'});
+  await page.evaluate(()=>{window.__mockLoadError=true;window.__mockLink='KOPPLING: K1';window.__mockExplain='KOPPLING: K1\nSVAR: Sambandet [M1] hör till den här bilden.';window.__mockVerify='K1'});
   await ask('Vad betyder det här?');
   await waitStatus('Modellfel: Test av laddningsfel');
   assert.equal(await page.locator('#question').inputValue(),'Vad betyder det här?');
@@ -153,7 +179,7 @@ try{
   before=(await phases()).length;
   await page.locator('#ask').click();
   await waitStatus('AI:s källkontroll och formatkontroll passerade');
-  assert.deepEqual((await phases()).slice(before),['load','link','explain','verify']);
+  assert.deepEqual((await phases()).slice(before),['load','explain','verify']);
   // Byte till skyddad bild under laddning får aldrig skicka frågan vidare.
   await page.locator('#stop').click();
   await page.evaluate(()=>window.__holdLoad=true);

@@ -213,3 +213,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-005 – Fråga Jafla kräver separat modellstart
 - 2026-12-17, lärarens två skärmbilder från Pilot 4, Qwen3.5 4B, Lådprincipen bild 2. Klick på Fråga Jafla ger bara instruktion att ladda modellen. Prioritet P2. Status Åtgärdad (kontroll återstår).
 - Rättelse: Fråga Jafla startar modellen direkt vid behov, med förhandsinformation om nedladdning; frågan fortsätter automatiskt efter laddning. Frivillig förladdning flyttas till lärarprotokoll. Laddningsfel och avbrott medger nytt försök utan att tappa frågan. Vid bildbyte skickas ingen gammal fråga. Gemensam komponent för alla sex testvyer; ordinarie lektioner orörda. Browserregression med mockad modell; verklig inferens återstår.
+
+
+### JAF-AILABB-006 – Protokollfel och lång svarstid trots relevant analogi
+- 2026-12-17, Jacobs faktiska test, Qwen3.5 4B, Lådprincipen bild 2, Pilot 4 (6933d6e). Prioritet P2/P1 inför elevanvändning. Status Åtgärdad i kod (verklig modellomkontroll återstår). Frågan ”Om det är fyra öl och tre glas då?” gav protokollfel efter 33,38 s och tre genererade tokens; laddning 10,8 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd.
+- Rättelse: kortare instruktion och kombinerat kopplings-/förklaringssteg, flexibel parser för entydiga käll-ID och naturlig text med separat källverifiering, ett begränsat återförsök per steg. Ingen visning av okända formler eller overifierad förklaring. Diagnostik med sanerade modellsvar, testfråga i benchmark. Enklicksstart och skydd för elevens tänkande bevarade. Endast olänkad vuxenpilot, båda modellerna. Verklig inferens och latens återstår; ingen påstådd ämnesattest.
