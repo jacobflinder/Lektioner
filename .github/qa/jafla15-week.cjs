@@ -29,6 +29,9 @@ status(E.make('circle',2,0,1),'1','correct');
 status(E.make('decay',3,0,1),'160','correct');
 status(E.make('flux',18,0,1),'-2','correct');
 status(E.make('flux',18,2,1),'0','correct');
+assert.equal(E.assess(exact,'√2/2').text,'Rätt!');
+assert.equal(E.assess(E.make('circle',9,2,1),'23,58; 156,42').text,'Rätt! Båda vinklarna ligger i intervallet.');
+assert.ok(E.assess(exact,'1/√2').text.length>6,'form-specific feedback remains');
 
 const sinPair=E.make('circle',9,2,1),cosPair=E.make('circle',10,0,1),periodPair=E.make('circle',13,0,1);
 status(sinPair,'23,58; 156,42','correct');
