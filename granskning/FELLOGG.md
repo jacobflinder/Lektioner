@@ -180,3 +180,5 @@ Inga av ovanstående fynd är stängda.
 - Upptäckt 2026-12-17. Prioritet P2. Status Åtgärdad, omkontroll återstår. Källa Jafla vecka 3 på 7e9a96cb, GitHub-jobb 154205065022.
 - Belägg WebKit/Linux gav horisontell överlöpning på multiplikationsprincipens första uppgift vid 390 px. Samma ordinarie prov passerade Chrome/Mac.
 - Åtgärd Lektionsväljarens flexetikett får min-width 0 och max-width 100 procent. Native select får krympa i raden; långa texter kan brytas. Inget dolt innehåll eller borttagen breddkontroll. Överlöpningstestet sparar nu screenshot och faktiska elementmått vid fel. Full omkörning krävs i WebKit/Linux före publicering.
+
+- Fortsatt kontroll på c84e43e6. Linux/WebKit rapporterar dokumentbredd 431 px vid 390 px, medan samtliga elementrektanglar håller sig inom vyn. Felbild 17101268697 visar en tom sidmarginal och en redan avkortad native-select med den längsta lektionsrubriken. Flexkrympning ensam räckte inte. Väljarens etikett begränsar nu anonym horisontell överlöpning med overflow-x clip; ingen matematikkontainer klipps. Fokusramen flyttas in i själva väljaren så att tangentbordsfokus förblir synligt. Ny Linux-kontroll krävs.
