@@ -20,11 +20,14 @@ self.onmessage=async({data:d})=>{try{
  // Använd respektive modells egen chat-template, ingen thinking avsiktligt.
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false,tokenizer_kwargs:{enable_thinking:false}});
  const inputs=isQwen?await processor(prompt):await processor(prompt,null,null,{add_special_tokens:false});
- const output=await model.generate({...inputs,max_new_tokens:Math.min(220,Math.max(1,Number(d.maxNewTokens)||220)),do_sample:false});
+ const output=await model.generate({...inputs,max_new_tokens:Math.min(220,Math.max(1,Number(d.maxNewTokens)||220)),do_sample:Boolean(d.retry),...(d.retry?{temperature:0.4,top_p:0.9,top_k:20}:{})});
  const n=inputs.input_ids.dims.at(-1),tokens=output.dims.at(-1)-n;
  let answer=processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:false})[0]||'';
- answer=answer.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/g,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>/g,'').trim();
- if(/<think>|<\|channel>thought/.test(answer))throw Error('Modellen avslutade inte sin tankedel inom tokenbudgeten.');
- send({type:'answer',request:d.request,answer,tokens,ms:performance.now()-start});generating=false;
+ // Avlägsna endast modellens kända kontrollmarkörer. En tom sluttext
+ // får hanteras som formatfel och prövas igen av klienten, inte som avslag.
+ answer=answer.replace(/[\s\S]*<\/think>/u,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/gu,'').replace(/<\|channel>final<channel\|>/gu,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>/gu,'').trim();
+ if(/<think>|<\|channel>thought/u.test(answer))answer='';
+ generating=false;
+ send({type:'answer',request:d.request,answer,tokens,ms:performance.now()-start});
  }
  }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e)})}};
