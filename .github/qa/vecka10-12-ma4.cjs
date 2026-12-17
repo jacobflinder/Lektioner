@@ -27,7 +27,8 @@ subset(await expressions(o),await expressions(p),slug+' original MathML');subset
 let details=0,proofs=0;
 for(const mode of ma?['repetition','classroom']:['lesson']){if(mode==='classroom'){await p.locator('#mode').click();await o.locator('#mode').click()}if(ma){await p.locator('#jump').selectOption({index:0});await o.locator('#jump').selectOption({index:0});}
 for(let i=0;i<n;i++){await select(p,i);await select(o,i);const s=active(p),os=active(o);const name=slug+'-'+mode+'-'+String(i+1).padStart(2,'0');assert.equal(await s.count(),1);assert.equal(await os.count(),1);await bounds(p,s,name);await shot(o,name+'-before');await shot(p,name+'-after');
-const newDetails=await s.locator('details:visible').all();
+// Stable DOM-order locators: proof-extension can hide sibling panels in classroom mode.
+const newDetails=await s.locator('details').all();
 for(const [j,d] of newDetails.entries()){if(await d.evaluate(e=>e.open))continue;const summary=d.locator(':scope > summary');if(!await summary.isVisible())continue;await summary.click();await pause(p);assert.equal(await d.evaluate(e=>e.open),true,name);await bounds(p,d,name+' details '+j);await shot(p,name+'-open-'+j);await summary.click();await pause(p);assert.equal(await d.evaluate(e=>e.open),false,name);details++;
 if(await d.getAttribute('data-reasoning')!==null||await d.getAttribute('data-start-recall')!==null){await focusProof(p,d,name+'-proof-'+j);proofs++;}
 }

@@ -18,3 +18,7 @@ Alla startmål återges ordagrant i mål–uppgift-avslutningen. Befintliga uppg
 Status: utkast, inte publicerat eller slutgodkänt. Ny kontroll i Chromium/WebKit vid 390, 768, 1280, 1920 px, inklusive källbevarande, fokus och återblick. Befintliga modell- och regressionsflöden krävs också. Visuell och ämnesmässig slutgranskning återstår.
 
 Regression: den äldre enhetscirkelkontrollen antog exakt en återkopplingspanel per bild. Nya tillägg särskiljs med data-spring-added; tidigare svar, värden, geometri och återställning kontrolleras fortfarande med de ursprungliga assertionerna, nu med entydiga selektorer. Den nya matrisen kontrollerar alla tillkommande bevis och återblickar. För additionsformler kontrolleras kravet på inga numeriska exempel i den synliga formelsamlingen, inte i ett stängt bevis. Målsidan för trigonometriska ettan kontrolleras sist efter frivilliga stöd. Ny körning krävs.
+
+## Återupptagen granskning 2026-12-17
+- Revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0, 48998576603: 4/8 miljöer godkända. Öppnad härledning ändrade synliga syskonpaneler; dynamiska details:visible-index pekade fel. Stabil DOM-ordning, fortsatt kontroll av varje synlig panels öppning/stängning, MathML, fokus och bilder. Ingen assertion eller elevkod borttagen.
+- Ordinarie kapitelregression 48998576594 stannade i trigonometriska ettan när den nya målbilden sist inte besöktes. Testet följer hela ordningen, verifierar sista bildens Nästa-knapp och behåller båda stödvägarna; även den direkta länken från bokarbete till mål testas. Ny körning krävs.
