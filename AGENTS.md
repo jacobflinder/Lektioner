@@ -123,3 +123,28 @@ Lärarbeslut 2026-12-04: Sortera repetitionsinnehållet vid rätt koll efter und
 
 
 **Förtydligande 2026-12-07:** Knappar, länkar och modellreglage har företräde framför fokusklick; förblir fullt synliga. En avsiktligt nyöppnad lösning eller ett nytt beräkningsled ska visas direkt med 100 % synlighet utan att andra fokusblock ändras. Se den bindande fokuskravspecifikationen.
+
+
+## Vårterminens granskningsordning och aktiv Jafla-version (lärarbeslut 2026-12-14)
+
+**Jafla 1.0 är elevversionen tills Jacob uttryckligen beslutar att Jafla 2.0 är färdig och får tas i bruk.** Utvecklingen av 2.0 sker parallellt och får inte stoppa ordinarie lektionsproduktion eller automatiskt ersätta, blanda in en servermodell i eller ändra den serverfria 1.0-versionen på elevwebben. Fortsätt utveckla och granska 1.0 enligt den gemensamma konstruktörsstandarden. Ett framtida versionsbyte kräver ett nytt lärarbeslut och den granskning som den nya versionen behöver; detta är inte ett godkännande av 2.0.
+
+Gäller samtliga fem kurser. Börja efter jullovet 2026/27, i faktisk undervisningsordning (Ma5 från kursstarten). Första etappen går till sportlovet; nästa etapp till påsklovet. Därefter fortsätter återstående undervisning. Ingen retroaktiv massaktivering före jul; Newtons andra lag kvar som referenspilot. Se införandeplanen i PR #558 och konstruktörsstandarden i PR #557. De befintliga lektionskraven upphävs inte.
+
+För varje berörd lektion: läs först tillgängliga original, kurskrav, aktuell webblektion och fellogg. **Prioritera Jafla 1.0 som första konstruktionsmoment**, därefter fördjupad lektionsgranskning. Följ denna sammanhållna arbetsordning:
+
+1. Jafla: bildspecifik hjälp, alternativa förklaringar, varierad övning, kumulativa lösningar, figur och lokal begreppshjälp, förkunskapsgräns.
+2. Startfråga, tänketid och klickbar återblick.
+3. Tre konkreta mål, samma mål i början och slutet, verifierade uppgifter eller aktiviteter under respektive slutmål.
+4. Centrala bevis, härledningar och motiveringar i anslutning till sambanden.
+5. Ämnesriktighet, metodtrohet, notation, fullständiga mellanled och original-till-webb-karta.
+6. Visualisering, korrekt geometri och figuretiketter, lösning intill figur.
+7. Elevaktivitet, interaktion, demonstrationer och Socrative enligt originalet.
+8. Semantisk MathML även i figurer, återkoppling och Jafla.
+9. Gemensamt fokusläge.
+10. Verifierade koll och repetition: samma motiveringar, direktlänkar och bedömningssekretess.
+11. Dokumenterad före/efter-jämförelse, inga förlorade betydelsebärande innehållspunkter.
+12. Faktisk visuell granskning och funktionstest i Chromium och WebKit på mobil, surfplatta, dator och projektor, inklusive Jaflas varianter och säkerhet.
+13. Sampublicering av lektion, Jafla, kunskapsbibliotek och berörd planering; efterkontroll på elevwebben.
+
+Ordningen är en arbetsprioritering, inte ett undantag från källgranskning, STOPP-regeln eller andra publiceringsgrindar. Om en senare granskningspunkt leder till en lektionsändring måste motsvarande Jafla-stöd kontrolleras och vid behov revideras i samma ändringspaket innan publicering. Registrera alla fynd i den gemensamma felloggen. Rapportera separat vad som är konstruerat, granskat, tekniskt verifierat, lärargodkänt och faktiskt publicerat. Inga skyddade bedömningsuppgifter eller facit får kopieras till hjälpen.
