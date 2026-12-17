@@ -347,7 +347,7 @@ const val=x=>Number(String(x).replace(/\s/g,'').replace('−','-').replace(',','
      // To compare diagram and mathematics, scroll to the actual calculation,
      // NOT merely until the top of the entire results panel becomes visible.
      // Jafla adds content below the lesson. Target the actual calculation.
-     await result.locator('.calc-chain math').first().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     await result.locator('.calc-chain math').first().evaluate(e=>window.scrollBy({top:e.getBoundingClientRect().top-200,behavior:'instant'}));
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      const figure=await page.locator(id+' svg').boundingBox();
      const equation=await result.locator('.calc-chain math').first().boundingBox();

@@ -139,8 +139,8 @@
     },
     "fy2/kapitel-3/qa/deep-review-fy2-28.cjs": {
       "kind": "technical-only",
-      "sourceDigest": "0a1907f8a8b311e31f5251d9444c5a4a26050aa52f64c03e3864ecec4764e0a1",
-      "note": "Regressionsprov utanför elevkoden. Kontroll av lärarens handregel och faktisk samvisning av figur/formel på rätt rullposition; ingen ändring av kraven på synlighet eller överlappning."
+      "sourceDigest": "2251b6309a0948e58f2a6b56a1bb769c6ae0feb800e0ad67df47ba28d00e5450",
+      "note": "Regressionsprov utanför elevkoden. Kontroll av lärarens handregel och faktisk samvisning av figur/formel på rätt rullposition; ingen ändring av kraven på synlighet eller överlappning. Omtest 50009401311 visade figurer på y=24–358/355 och första formler på y=361/360; centrering i hela viewporten placerade formeln några pixlar utanför den kortare figuren. Testet scrollar nu formeln till y=200 (inne i figurens läsområde), samma krav på faktisk synlighet och överlappning. Ingen elevkod ändrad."
     }
   },
   "exclusions": {}
