@@ -12,6 +12,24 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
+- Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
+
+### MA4-001-201 – Additionsformler: instabil bevispanel och otydlig vinkelmotivering
+- Upptäckt 2026-12-17, bild 1 och bevisbild, PR #536, ursprunglig revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0. P2. Bred klassrumsvy ändrar synliga syskonpaneler; dynamiska testindex pekade fel. Stabil DOM-ordning ersätter dynamiskt synlighetsindex utan borttagna assertions. Ordet komplement till 360° i den nya bevisförklaringen ersätts med att cosinus är jämn och periodisk. Samma beviskedja. Status: Åtgärdad (ny webbläsar- och publiceringskontroll återstår).
+
+### MA4-001-202 – Trigonometriska ettan: äldre navigationstest besökte inte sista målbilden
+- Upptäckt 2026-12-17, målbild och bokarbete, PR #536, revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0. P2. Testet följer nu hela verkliga ordningen, verifierar sista Nästa-knappen, befintliga frivilliga stödvägar och direktlänk till mål. Elevkod bevarad. Status: Åtgärdad (ny körning och livekontroll återstår).
+
+### MA5-002-201 – Geometriska talföljder: för bred härledning i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 5, PR #536, revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0, körning 48998576894. P2. WebKit 390: högerkant 396,22 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
+### MA5-002-202 – Talföljdstillämpningar: för bred matematik i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 3, samma PR, revision och körning som MA5-002-201. P2. WebKit 390: högerkant 430,19 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
+### MA5-002-203 – Induktionsbevis: för bred matematik i mobilt klassrumsläge
+- Upptäckt 2026-12-17, bild 5, samma PR, revision och körning som MA5-002-201. P2. WebKit 390: högerkant 392,20 px. Lokal mobiltypografi i öppnade matematikblock, inga uttryck eller led borttagna. Status: Åtgärdad (ny faktisk rendering och livekontroll återstår).
+
 ### JAFLA15-BASE-002 – Ämnesnotation, enheter och explicita villkor i nya basövningar
 - Upptäckt vid genomläsning av de 201 nya uppgifternas frågor, facitalternativ och avslutande lösningsled. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
 - Ändrad revision cee30b93d2c0185944a993ca2b235ff6faf05bf2: 47 uppgifter fördelade på exakta värden (13), enhetscirkeln (5), halveringstid (7), induktion (22). Längdsvar har cm; cos/sin-jämförelsen besvarar både storlek och skillnad; tan 30° rationaliseras; tydligare algebra vid omvänd höjdberäkning. Logaritmlösningar har tidsenhet i insättningen, sönderfallsindex renderas som text. Kraftbalansen använder laddningsbelopp |q| också i MathML, stavens tre vinkelräta riktningar anges, riktad normal skiljs från enbart parallellitet; positiv omloppsriktning och modellvillkor för Lenz lag anges. Oberoende beräkning av nya medelspänningsuppgifter (inte bara kontroll mot eget facit). Tidigare fasta exempel och 1.5-motor oförändrade. Ämnesgranskning av samtliga mellanled och faktiska figurer kvarstår.

@@ -195,6 +195,10 @@
       {
         "before": "<details class=\"answer\" data-start-recall>",
         "after": "<details class=\"answer\" data-spring-added data-start-recall>"
+      },
+      {
+        "before": "Om den inre vinkeln är den mindre av vinkelskillnaden och dess komplement till 360°, har den ändå samma cosinusvärde som u − v.",
+        "after": "Den inre vinkeln i triangeln har samma cosinusvärde som <math display=\"inline\"><mrow><mi>u</mi><mo>−</mo><mi>v</mi></mrow></math>, eftersom cosinus är jämn och har perioden 360°."
       }
     ],
     "ma4/kapitel-1/formler-for-dubbla-vinkeln/index.html": [
