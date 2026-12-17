@@ -5,7 +5,9 @@ on:
       - 'fy2/kapitel-4/temperaturstralning/**'
       - 'fy2/kapitel-4/fotoelektrisk-effekt/**'
       - 'fy2/kapitel-4/compton-parbildning-annihilation/**'
+      - 'fy2/kapitel-4/_shared/**'
       - 'granskning/vecka10-12-fy2-edits.json'
+      - 'granskning/vecka10-12-fy2-model-edits.json'
       - '.github/qa/vecka10-12-fy2.cjs'
       - '.github/workflows/vecka10-12-fy2.yml'
   push:

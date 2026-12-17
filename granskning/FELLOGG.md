@@ -15,6 +15,8 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 ### FY2-004-201 – Fotoelektrisk effekt: avrundning döljer tröskelvillkoret
 - Upptäckt 2026-12-17, bild 7, modellkod blob `124244c778047a811077ba2cb1af58c6fe892a57`, PR #536. P2. Vid 621 nm visades den motsägande avrundade jämförelsen 2,00 eV < 2,0 eV trots att modellen ger 1,9968 eV. Vid 619 nm doldes den positiva rörelseenergin. Rättelse: tre decimaler nära tröskeln, explicit likhetsfall 620 nm, befintlig figur och modell bevarade. Modellkoden har körts för samtliga 451 heltalsvärden med simulerad DOM; nya faktiska webbläsarkontroller för 619–621 nm tillagda. Status: Åtgärdad (rendering, webbläsare och livekontroll återstår).
 
+- Komplettering i PR #536: energibalansbildens återkoppling preciseras, den sparade modellrättelsen får en exakt separat ändringsjournal, och historiska fokusregressioner återaktiveras före merge. Nya oberoende webbläsarprov för Wien, fotoeffekt och Compton. Omtest återstår.
+
 ### MA4-001-201 – Additionsformler: instabil bevispanel och otydlig vinkelmotivering
 - Upptäckt 2026-12-17, bild 1 och bevisbild, PR #536, ursprunglig revision b07e8b4953a8b8ad0613d043921adae86ba1f5e0. P2. Bred klassrumsvy ändrar synliga syskonpaneler; dynamiska testindex pekade fel. Stabil DOM-ordning ersätter dynamiskt synlighetsindex utan borttagna assertions. Ordet komplement till 360° i den nya bevisförklaringen ersätts med att cosinus är jämn och periodisk. Samma beviskedja. Status: Åtgärdad (ny webbläsar- och publiceringskontroll återstår).
 
