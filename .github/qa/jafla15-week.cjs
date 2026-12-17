@@ -224,6 +224,7 @@ console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' c
   }
   assert.deepEqual([bank.length,expanded,independent,count],baseExpected[kind]);
  }
+ for(const q of legacyBanks.decay[10].problems.flat())assert.match(q.prompt,/10,9 %/,'Standalone potassium-argon question must supply branching share');
  const correctLegacy=(kind,i,l,j)=>legacyBanks[kind][i].problems[l][j].options.find(a=>a.correct).text;
  // Independent worked-example checkpoints, not a proof of all authored arithmetic.
  assert.equal(correctLegacy('exact',3,1,2),'4√3 cm');
