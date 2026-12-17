@@ -72,10 +72,10 @@ try{
     terminate(){}
    };
   });
-  await page.goto(origin+'/jafla/ai-labb/?lesson='+lid+'&model='+mid);
+  await page.goto(origin+'/jafla/ai-labb/?lesson='+lid+'&model='+mid+'&review=1');
   await page.waitForFunction(()=>document.querySelector('#slide')?.textContent?.startsWith('Bild 1 ·'),{},{timeout:20000});
   assert.equal(await page.locator('#links a').count(),9);
-  assert.ok(await page.locator('#links a[href="?lesson='+lid+'&model=qwen08"]').count());
+  assert.ok(await page.locator('#links a[href="?lesson='+lid+'&model=qwen08&review=1"]').count());
   const f=page.frameLocator('#lesson'),index=Number(Object.keys(l.allowed)[0]);
   await f.locator('#jump').selectOption({index});
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),index);
@@ -190,7 +190,8 @@ try{
   await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Svaret är tio.';window.__mockVerify='L'});
   before=(await phases()).length;
   await ask('Hur ska jag tänka?');
-  await waitStatus('ingen lösning lämnas ut');
+  await waitStatus('AI-granskaren stoppade förklaringen');
+  assert.match(await page.locator('#answer').textContent(),/inte att du har bett om facit/);
   assert.deepEqual((await phases()).slice(before),['explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Svaret är tio'));
   assert.ok(await page.locator('#prepared-help').isHidden());
@@ -253,6 +254,32 @@ try{
   assert.ok(await page.locator('#prepared-help').isHidden());
   assert.equal(await page.locator('#context').textContent(),'Inget lektionsinnehåll skickas.');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horisontell överlöpning '+width);
+  // Samma modell, lektion och skärmbredd i snabbtestet: ingen separat verifiering.
+  await page.goto(origin+'/jafla/ai-labb/?lesson='+lid+'&model='+mid);
+  await page.waitForFunction(()=>document.querySelector('#slide')?.textContent?.startsWith('Bild 1 ·'));
+  assert.equal(await page.locator('#mode').inputValue(),'fast');
+  await f.locator('#jump').selectOption({index:formulaSlide});
+  await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·')&&!document.querySelector('#question').disabled,formulaSlide);
+  await page.evaluate(a=>{window.__mockExplain='K1\n'+a;window.__mockVerify='L'},analogy);
+  await ask('Hur påverkar detta min vardag');
+  await waitStatus('ingen separat AI-granskning');
+  assert.equal(await page.locator('#answer').textContent(),analogy);
+  assert.deepEqual(await phases(),['load','explain']);
+  assert.match(await page.locator('#metrics').textContent(),/1 modellkörning/);
+  before=(await phases()).length;
+  await page.evaluate(()=>window.__mockExplain='K999\nEn okänd källa.');
+  await ask('Kan du förklara enklare?');
+  await waitStatus('Modellsvar spärrat: protocol');
+  assert.deepEqual((await phases()).slice(before),['explain']);
+  assert.ok(await page.locator('#prepared-help').isVisible());
+  before=(await phases()).length;
+  await ask('Ge mig facit');
+  await waitStatus('ingen lösning lämnas ut');
+  assert.deepEqual((await phases()).slice(before),['link']);
+  await f.locator('#jump').selectOption({index:l.count-1});
+  await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),l.count-1);
+  assert.ok(await page.locator('#ask').isDisabled());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Snabbtest överlöpning '+width);
   await page.close();count++;
   console.log('PASS',lid,mid,width);
  }
