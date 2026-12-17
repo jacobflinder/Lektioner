@@ -19,11 +19,12 @@ self.onmessage=async({data:d})=>{try{
  const messages=d.messages.map(m=>({role:m.role,content:[{type:'text',text:m.content}]}));
  // Använd respektive modells egen chat-template, ingen thinking avsiktligt.
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:false,tokenizer_kwargs:{enable_thinking:false}});
- const inputs=isQwen?await processor.tokenizer(prompt,{add_special_tokens:false}):await processor(prompt,null,null,{add_special_tokens:false});
+ const inputs=isQwen?await processor(prompt):await processor(prompt,null,null,{add_special_tokens:false});
  const output=await model.generate({...inputs,max_new_tokens:220,do_sample:false});
  const n=inputs.input_ids.dims.at(-1),tokens=output.dims.at(-1)-n;
- let answer=processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:true})[0]||'';
- answer=answer.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/^[\s\S]*?<\|channel>thought[\s\S]*?<channel\|>/g,'').trim();
+ let answer=processor.batch_decode(output.slice(null,[n,null]),{skip_special_tokens:false})[0]||'';
+ answer=answer.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/<\|channel>thought[\s\S]*?<channel\|>/g,'').replace(/<\|(?:im_end|im_start|endoftext|eot_id|end_of_turn)\|>|<end_of_turn>|<eos>/g,'').trim();
+ if(/<think>|<\|channel>thought/.test(answer))throw Error('Modellen avslutade inte sin tankedel inom tokenbudgeten.');
  send({type:'answer',request:d.request,answer,tokens,ms:performance.now()-start});generating=false;
  }
  }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e)})}};
