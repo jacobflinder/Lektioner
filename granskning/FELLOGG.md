@@ -223,3 +223,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-007 – Allmän hjälpfråga ger ingen användbar hjälp
 - Lärarens skärmbild 2026-12-17, Pilot 7 (4e47e3c), Qwen3.5 0.8B, Lådprincipen bild 2. ”Jag fattar inte” gav ungrounded efter 28,47 s/162 tokens; laddning 36,7 s. Råsvar ej tillgängligt; exakt grundorsak ej fastställd. Prioritet P2; status delvis åtgärdad, verklig modellomkontroll återstår.
 - Rättelse: efter underkänt svar separat förberedd orientering på aktuell tillåten bild, med verifierat källankare; inte modellgenererad och inte ett påstående om frågans koppling. Facitspärr, MathML, modellval och källkontroll oförändrade. Ingen reservhjälp vid facitkrav, skyddad bild eller explicit utebliven koppling. Testfall tillagt. Verklig modellkvalitet återstår; ingen elevpublicering.
+
+
+### JAF-AILABB-008 – Vardagsrelevans underkänns av för snävt källkrav
+- 2026-12-17, lärarens test av Pilot 7, Fy2 Induktion bild 7: ”Vad betyder detta för mig i min vardag?” gav ungrounded efter 65,75 s/113 tokens; laddning 2,3 s. Modellnamn och råsvar ej synliga. Exakt grundorsak ej fastställd; tidigare prompt förbjöd nya ämnesfakta. Status åtgärdad i instruktion (verklig modellomkontroll återstår).
+- Rättelse enligt lärarbeslut: tillåt relevanta egna exempel, förkunskaper och vardagliga tillämpningar i både förklaring och verifiering. Käll-ID förankrar lektionsidén. Ämnesriktighet, metodtrohet, MathML och facitskydd kvar. Samtliga nio olänkade lärarvyer; ordinarie lektioner oförändrade. Verklig modellkvalitet ej verifierad.
