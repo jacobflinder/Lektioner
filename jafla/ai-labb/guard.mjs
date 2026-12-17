@@ -96,3 +96,21 @@ export function inspectAnswer(id,raw,context,formulas=[]){
  if(/\[M/gu.test(parts.filter(p=>'text'in p).map(p=>p.text).join('')))return {ok:false,reason:'format'};
  return {ok:true,parts};
 }
+
+
+// En strömmande förklaring visas endast i den ogranskade lärarpiloten.
+// Visa avslutade meningar, inte halva formler eller kontrollmarkörer.
+export function completedSentences(value){
+ const s=String(value??'').trim();
+ // Kräver sluttecken före blanksteg eller slut. Decimaler delas inte.
+ const end=[...s.matchAll(/[.!?](?=\s|$)/gu)].at(-1);
+ return end?s.slice(0,end.index+1).trim():'';
+}
+export function previewAnswer(raw,blocks,formulas,lessonId,context){
+ const c=candidateAnswer(raw,blocks);
+ if(!c.ok||!c.connected)return null;
+ const completed=completedSentences(c.answer);
+ if(!completed)return null;
+ const v=inspectAnswer(lessonId,completed,context,formulas);
+ return v.ok?{parts:v.parts,answer:completed}:null;
+}
