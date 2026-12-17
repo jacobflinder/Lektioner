@@ -235,6 +235,47 @@ console.log('PASS '+diagnosticCases+' diagnostic cases and '+checkpointCount+' c
  assert.equal(correctLegacy('flux',22,1,2),'−3,0 V');
  console.log('PASS 265 legacy tasks on 64 slides; 57 expanded banks, 30 non-generator independent paths (structural checks)');
 
+// Older pilot banks must also provide meaningful non-duplicated variants.
+for(const [dir,kind,file] of lessons.filter(x=>['nuclear','triangle'].includes(x[1]))){
+ const html=fs.readFileSync(dir+'/'+file,'utf8'),bank=JSON.parse(html.match(/const data=(\[[^\n]*\]);/)[1]);
+ for(const slide of bank)for(const level of slide.problems){
+  assert.equal(new Set(level.map(q=>q.prompt+'\0'+q.figure)).size,level.length,kind+' repeated question and figure');
+  for(const q of level){assert.equal(q.options.filter(o=>o.correct).length,1);assert.equal(new Set(q.options.map(o=>o.text)).size,q.options.length);}
+ }
+}
+// Recalculate the older Newton examples independently from the numbers in the visible prompt.
+const oldProblem=vm.runInNewContext(newtonHTML.slice(newtonHTML.indexOf('const esc=s=>'),newtonHTML.indexOf('function figureText'))+'\nproblem');
+const numbers=t=>(t.replace(/m\/s²/g,'m/s').match(/[-−]?\d+(?:,\d+)?/g)||[]).map(x=>Number(x.replace('−','-').replace(',','.')));
+let oldNewtonCount=0;
+for(let i=0;i<9;i++)for(const key of ['easier','example','quiz','challenge'])for(let k=1;k<=12;k++){
+ const q=oldProblem(i,key,k),p=q.prompt,a=q.correct.text,n=numbers(p),v=numbers(a);
+ let exp=null,ok=false;
+ if(p.startsWith('En låda står still'))exp=[0];
+ else if(p.startsWith('Du trycker först'))ok=a.includes('fördubblas')&&a.includes('noll')&&n[1]===2*n[0];
+ else if(p.startsWith('Massan är'))exp=[(n[1]+(p.includes('och '+n[2]+' N åt höger')?n[2]:-n[2]))/(p.includes(' g.')?n[0]/1000:n[0])];
+ else if(p.startsWith('En kropp med massan'))exp=[n[1]/n[0]];
+ else if(p.startsWith('Vagn A'))ok=n[1]===2*n[0]&&a.includes('hälften');
+ else if(p.includes('Vilket tryck krävs för att fördubbla'))exp=[2*(n[1]-n[2])+n[2]];
+ else if(p.includes('Vilket nytt tryck krävs'))exp=[(n[0]+n[3])*(n[1]-n[2])/n[0]+n[4]];
+ else if(p.includes('Jämför accelerationerna'))ok=(n[2]-n[3])===2*(n[1]-n[3])&&a.includes('fördubblas');
+ else if(p.startsWith('En kula'))exp=[n[1]-(n[0]/1000)*n[2]];
+ else if(p.startsWith('Två vinkelräta'))exp=[Math.hypot(n[0],n[1])/n[2]];
+ else if(p.startsWith('En vagn'))exp=[n[1]*9.82/(n[0]+n[1])*(p.includes('spännkraft')?n[0]:1)];
+ else if(p.includes('Trycket tas sedan bort'))exp=[(n[1]-n[2])/n[0],n[2]/n[0]];
+ if(exp)ok=exp.length===v.length&&exp.every((x,j)=>Math.abs(x-v[j])<.005000001);
+ assert.ok(ok,'old Newton arithmetic: '+p+' => '+a);
+ const opts=[q.correct,...q.wrongs].filter(Boolean).map(x=>x.text);assert.equal(new Set(opts).size,opts.length);
+ assert.ok(q.steps.every(s=>s.math.every(m=>!/(NaN|Infinity|undefined)/.test(m))));
+ oldNewtonCount++;
+}
+assert.equal(oldNewtonCount,432);
+// On each old Newton quiz path a different problem exists within the five-variant cycle.
+for(let i=0;i<9;i++)for(const key of ['quiz','challenge']){
+ const variants=Array.from({length:5},(_,k)=>oldProblem(i,key,k+1).prompt);
+ assert.ok(new Set(variants).size>1);
+}
+console.log('PASS 432 old Newton generator cases and unique variants in older pilot banks');
+
 if(process.argv.includes('--static'))process.exit(0);
 const {chromium,webkit}=require('playwright');
 

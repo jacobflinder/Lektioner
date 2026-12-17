@@ -14,6 +14,9 @@ for(const [i,t] of data.entries()){
 
  // Regression: a final step must be a complete answer, not an appended one-word fragment.
  const stabilityAnswers=new Map([
+ ['Hur påverkar två protoner varandra elektriskt?',/Båda protonerna är positivt laddade.*Lika laddningar repellerar varandra\./],
+ ['Vilka nukleoner deltar i den starka kärnkraften?',/Både protoner och neutroner deltar i den starka kärnkraften.*inte att nukleonen är elektriskt laddad\./],
+ ['Om en neutron läggs till utan att protonantalet ändras, vad händer med den elektriska repulsionen mellan protonerna?',/Neutronen har ingen elektrisk laddning.*neutronen neutraliserar inte protonerna\./],
  ['Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?',/Neutronen är elektriskt neutral.*Svaret är neutronen\./],
  ['Vilken kraft håller samman nukleoner på mycket kort avstånd?',/starka kärnkraften som håller samman kärnan.*repellerande\./],
  ['Varför kan fler neutroner bidra till bindningen?',/utan att tillföra elektrisk repulsion.*inte att ett godtyckligt stort antal neutroner gör kärnan stabil\./],
