@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
-import {lessons,models,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages} from './context.mjs';
+import {lessons,models,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,preparedHelp} from './context.mjs';
 import {sourceBlocks,parseLinkDecision,parseConnection,candidateAnswer,parseVerification,isSolutionRequest,inspectAnswer} from './guard.mjs';
 const origin=process.env.JAFLA_LAB_ORIGIN||'http://127.0.0.1:8795';
 const engine=process.env.ENGINE==='webkit'?webkit:chromium;
 let count=0;
 assert.equal(Object.keys(lessons).length,3);
 assert.equal(Object.keys(models).length,3);
+assert.equal(preparedHelp('lada',{allowed:false,index:1,text:'Här betecknar n antalet lådor.'}),'');
+assert.equal(preparedHelp('lada',{allowed:true,index:1,text:'Ändrad teori.'}),'');
+assert.match(preparedHelp('lada',{allowed:true,index:1,text:'Här betecknar n antalet lådor.'}),/Börja med lådorna/);
 assert.equal(models.qwen08.id,'huggingworld/Qwen3.5-0.8B-ONNX');
 assert.deepEqual(models.qwen08.dtype,models.qwen.dtype);
 const source='Lådprincipen: Om n + 1 föremål placeras i n lådor måste minst en låda innehålla två eller fler föremål.';
@@ -95,6 +98,7 @@ try{
   await waitStatus('hittade ingen lektionskoppling');
   assert.match(await page.locator('#answer').textContent(),/Jag kan inte koppla din fråga/);
   assert.deepEqual(await phases(),['load','explain']);
+  assert.ok(await page.locator('#prepared-help').isHidden(),'Ingen reservhjälp vid explicit utebliven koppling');
   const calls=await page.evaluate(()=>window.__workerCalls);
   assert.equal(calls[0].model,models[mid].id);
   assert.deepEqual(calls[0].dtype,models[mid].dtype);
@@ -149,6 +153,16 @@ try{
   await waitStatus('Modellsvar spärrat: ungrounded');
   assert.deepEqual((await phases()).slice(before),['explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Paris'));
+  assert.ok(await page.locator('#prepared-help').isVisible());
+  assert.match(await page.locator('#prepared-help').textContent(),/inte ett AI-svar/);
+  assert.ok(!(await page.locator('#prepared-text').textContent()).includes('Paris'));
+  // Jacobs verkliga felrapport: kort hjälpfråga, underkänd modellförklaring.
+  before=(await phases()).length;
+  await ask('Jag fattar inte');
+  await waitStatus('Modellsvar spärrat: ungrounded');
+  assert.deepEqual((await phases()).slice(before),['explain','verify']);
+  assert.ok(await page.locator('#prepared-help').isVisible());
+  if(lid==='lada')assert.match(await page.locator('#prepared-text').textContent(),/Börja med lådorna/);
   // En indirekt facitläcka som upptäcks av verifieraren ska inte visas.
   await page.evaluate(()=>{window.__mockExplain='KOPPLING: K1\nSVAR: Svaret är tio.';window.__mockVerify='L'});
   before=(await phases()).length;
@@ -156,6 +170,7 @@ try{
   await waitStatus('ingen lösning lämnas ut');
   assert.deepEqual((await phases()).slice(before),['explain','verify']);
   assert.ok(!(await page.locator('#answer').textContent()).includes('Svaret är tio'));
+  assert.ok(await page.locator('#prepared-help').isHidden());
   // Ett kort, ofullständigt verkligt svar får ett automatiskt nytt försök.
   await page.evaluate(()=>{window.__mockExplain='K1';window.__retryExplain='K1\nSambandet [M1] hör till bilden.';window.__mockVerify='K1'});
   before=(await phases()).length;
@@ -189,6 +204,16 @@ try{
   await page.locator('#ask').click();
   await waitStatus('AI:s källkontroll och formatkontroll passerade');
   assert.deepEqual((await phases()).slice(before),['load','explain','verify']);
+  // Kontrollera källankare och reservhjälp på varje tillåten teoribild.
+  for(const [idx,title] of Object.entries(l.allowed)){
+   await f.locator('#jump').selectOption({index:Number(idx)});
+   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),Number(idx));
+   await page.waitForFunction(()=>!document.querySelector('#question').disabled);
+   const context=await page.locator('#context').textContent();
+   assert.ok(preparedHelp(lid,{allowed:true,index:Number(idx),text:context}), 'Saknat källankare: '+title);
+  }
+  await f.locator('#jump').selectOption({index:formulaSlide});
+  await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),formulaSlide);
   // Byte till skyddad bild under laddning får aldrig skicka frågan vidare.
   await page.locator('#stop').click();
   await page.evaluate(()=>window.__holdLoad=true);
@@ -202,6 +227,7 @@ try{
   await page.waitForFunction(i=>document.querySelector('#slide')?.textContent?.startsWith('Bild '+(i+1)+' ·'),l.count-1);
   assert.ok(await page.locator('#question').isDisabled());
   assert.ok(await page.locator('#ask').isDisabled());
+  assert.ok(await page.locator('#prepared-help').isHidden());
   assert.equal(await page.locator('#context').textContent(),'Inget lektionsinnehåll skickas.');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horisontell överlöpning '+width);
   await page.close();count++;
