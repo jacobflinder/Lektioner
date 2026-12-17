@@ -38,7 +38,7 @@ function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer=''}){
  busy=false;clearEvidence();
  let answer;
  if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – AI:s källkontroll och formatkontroll passerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
- else{answer=reason==='solution'&&selected.length?'Jag hittar en koppling till '+selected[0].title.toLowerCase()+'. '+refusal.solution:refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
+ else{answer=reason==='solution'&&selected.length?'Jag hittar en koppling till teorin på bild '+selected[0].slide+'. '+refusal.solution:refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
  $('metrics').textContent='Svarstid: '+(last.ms/1000).toFixed(2)+' s · '+last.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';
  last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};results.push(last);$('save').disabled=false;$('export').disabled=false;buttons();
 }
