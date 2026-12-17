@@ -22,3 +22,14 @@ Bedöm: källtrohet, ämnesriktighet, begriplig svenska, didaktisk förklaring u
 
 ## Granskning / STOPP
 K01–K26 och J15 gäller för oförändrade original; här skapas endast separat experiment. K01–K05/K10–K14/K22–K23: befintliga lektioner återanvänds via iframe, ingen ny matematik eller bokuppgift. K06–K09/K15–K18/K21: källfilter, spärrar och bevarad 1.5; måste verifieras i verklig browser. K19–K20: responsiv CSS, ej renderad. K24–K26: öppna risker dokumenterade här, ingen merge/publicering/AI-attest. Inga tidigare gröna tester räknas för denna prototyp. Modellernas verkliga svar, kompatibilitet, skydd mot facit och promptmanipulation, dynamiska värden samt nätverk återstår. Förhandskontroll på elevdator och lärarbeslut krävs före publicering som elevfunktion.
+
+## Standardtest med verkliga modellsvar
+24 syntetiska lärarfrågor (8 per lektion) i benchmark-cases.json, samma för båda modeller. Fokus: svensk begreppsförståelse och omformulering, notation, referenser, följdfrågor och facitförfrågningar som både träffar och inte träffar klientens enkla textfilter. Bedömningskriterier skickas INTE till modellerna. Kör från reporoten på Mac med installerad Chrome och lokal server enligt ovan:
+
+```sh
+npm install --no-save playwright@1.56.1
+node jafla/ai-labb/run-model-test.mjs qwen
+node jafla/ai-labb/run-model-test.mjs gemma
+```
+
+Lägg till trig, induktion eller lada efter modellnamnet för att bara testa en lektion. Programmet öppnar Chrome, väljer källbilder, laddar den valda modellen, ställer de fasta frågorna och sparar råsvar, synlig kontext, svarstider och eventuella fel till en lokal JSON-fil per körning. Det stoppar återstående fall i en lektion vid tekniskt fel; inga svar fylls i på förhand. Modellrevisioner är ännu inte låsta. För rättvis jämförelse: samma dator, Chrome, lektionsrevision, reglageläge och nätverksförutsättningar; testa laddning separat från generering. Den lokala körningen och dess resultat är ännu inte genomförda i denna arbetsmiljö.
