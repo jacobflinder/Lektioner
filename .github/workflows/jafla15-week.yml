@@ -5,6 +5,7 @@ on:
       - 'jafla/pedagogik/jafla15-*.js'
       - 'jafla/pedagogik/jafla15-*.mjs'
       - 'jafla/pedagogik/sync-jafla15.mjs'
+      - 'jafla/pedagogik/jafla-support-order.js'
       - 'gemensamt/fokuslage.js'
       - 'gemensamt/fokuslage.css'
       - '.github/qa/jafla15-cas.mjs'

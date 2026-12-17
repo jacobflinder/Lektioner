@@ -268,6 +268,15 @@ async function verifyDialogue(frame,input,checks){
 }
 
 
+async function verifySupportOrder(frame){
+ const result=frame.locator('#result'),menu=frame.locator('#actions');
+ assert.equal(await result.evaluate(e=>e.nextElementSibling?.id),'actions','activity above support menu');
+ const switcher=frame.getByRole('button',{name:'Byt stöd',exact:true});assert.ok(await switcher.isVisible());
+ const before=await result.innerHTML();await switcher.click();
+ assert.equal(await result.innerHTML(),before,'switching to support menu does not reset the activity');
+ assert.ok(await menu.locator('button').first().evaluate(e=>e===document.activeElement),'keyboard focus goes to support choices');
+}
+
 async function verifySharedFocus(page,frame,kind,width){
  const html=frame.locator('html'), panel=page.locator('#pf-panel');
  const openFocus=async()=>{if(!await panel.isVisible())await page.locator('#pf-handle').click();};
@@ -408,7 +417,7 @@ async function verifySharedFocus(page,frame,kind,width){
     assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
    }
    assert.ok(await frame.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
-   if(i===Number(Object.keys(E.map[kind])[0]))await verifySharedFocus(page,frame,kind,width);
+   if(i===Number(Object.keys(E.map[kind])[0])){await verifySupportOrder(frame);await verifySharedFocus(page,frame,kind,width);}
    await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/'+kind+'-'+(i+1)+'-'+width+'.png'});
    await frame.getByRole('button',{name:'Ny uppgift',exact:true}).click();
    assert.equal(await frame.locator('.solution-step').count(),0);
@@ -496,7 +505,7 @@ async function verifySharedFocus(page,frame,kind,width){
    assert.deepEqual(after.slice(0,-1),before);assert.equal(after.length,j+1);
   }
   assert.ok(await nf.getByRole('button',{name:'Hela lösningen visas',exact:true}).isDisabled());
-  if(i===N.supported[0])await verifySharedFocus(page,nf,'newton',width);
+  if(i===N.supported[0]){await verifySupportOrder(nf);await verifySharedFocus(page,nf,'newton',width);}
   await page.locator('#jafla-drawer').screenshot({path:'jafla15-qa/newton-'+(i+1)+'-'+width+'.png'});
   await nf.getByRole('button',{name:'Ny uppgift',exact:true}).click();
   assert.equal(await input.inputValue(),'');
