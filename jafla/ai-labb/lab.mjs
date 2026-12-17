@@ -1,4 +1,4 @@
-import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,renderMath} from './context.mjs?v=20261217-4';
+import {lessons,models,selectContext,questionBlocked,buildMessages,buildLinkMessages,buildVerifyMessages,renderMath} from './context.mjs?v=20261217-4';
 import {sourceBlocks,parseLinkDecision,parseConnection,isSolutionRequest,inspectAnswer,refusal} from './guard.mjs?v=20261217-4';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),lesson=lessons[params.get('lesson')||'trig'],model=models[params.get('model')||'qwen'];
@@ -37,7 +37,7 @@ function showEvidence(blocks){$('connection').hidden=!blocks.length;$('evidence'
 function finishAnswer({reason,parts,selected=[],modelAnswer='',rawAnswer=''}){
  busy=false;clearEvidence();
  let answer;
- if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – källhänvisning och format kontrollerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
+ if(parts){$('answer').replaceChildren();for(const part of parts)$('answer').append('text' in part?document.createTextNode(part.text):renderMath(document,current.formulas[part.math].tree));answer=$('answer').textContent;status('Ogranskat modellsvar – AI:s källkontroll och formatkontroll passerade.');history.push({q:last.question,a:modelAnswer});if(history.length>2)history.shift();showEvidence(selected)}
  else{answer=refusal[reason]||refusal.protocol;$('answer').textContent=answer;status(reason==='outside'?'AI:n hittade ingen lektionskoppling.':reason==='solution'?'AI:n hittade en koppling – ingen lösning lämnas ut.':'Modellsvar spärrat: '+reason+'.');if(reason==='solution')showEvidence(selected)}
  $('metrics').textContent='Svarstid: '+(last.ms/1000).toFixed(2)+' s · '+last.tokens+' genererade tokens · laddning: '+(loadTime/1000).toFixed(1)+' s';
  last={...last,answer,rawAnswer,guard:parts?'passed':reason,selectedSources:selected,loadMs:loadTime};results.push(last);$('save').disabled=false;$('export').disabled=false;buttons();
@@ -73,6 +73,12 @@ $('load').onclick=()=>{
    const messages=buildMessages(lesson.title,formatContext(selected,last.formulas),last.question,history);
    worker.postMessage({type:'ask',request,messages,maxNewTokens:220});return
   }
+  if(last.stage==='verify'){
+   last.rawVerification=raw;const candidate=last.candidate;delete last.candidate;
+   if(raw==='STODD'){finishAnswer(candidate);return}
+   if(raw==='LOSNING'){finishAnswer({reason:'solution',selected:candidate.selected,rawAnswer:candidate.rawAnswer});return}
+   finishAnswer({reason:raw==='EJ_STODD'?'ungrounded':'protocol',rawAnswer:candidate.rawAnswer});return
+  }
   const allowed=last.blocks.filter(b=>last.linkIds.includes(b.id));
   const decision=parseConnection(raw,allowed);
   if(!decision.ok){finishAnswer({reason:'protocol',rawAnswer:raw});return}
@@ -80,7 +86,9 @@ $('load').onclick=()=>{
   const selected=allowed.filter(b=>decision.ids.includes(b.id));
   const verdict=inspectAnswer(params.get('lesson')||'trig',decision.answer,last.context,current.formulas||[]);
   if(!verdict.ok){finishAnswer({reason:verdict.reason,rawAnswer:raw});return}
-  finishAnswer({parts:verdict.parts,selected,modelAnswer:decision.answer,rawAnswer:raw})
+  last.candidate={parts:verdict.parts,selected,modelAnswer:decision.answer,rawAnswer:raw};
+  last.stage='verify';status('Kontrollerar förklaringen mot lektionsinnehållet …');
+  worker.postMessage({type:'ask',request,messages:buildVerifyMessages(lesson.title,formatContext(selected,last.formulas),last.question,decision.answer,history),maxNewTokens:16});
  }
  };status('Laddar modellfiler – kan vara flera GB.');worker.postMessage({type:'load',model:model.id,dtype:model.dtype,revision:model.revision});buttons()
 };
