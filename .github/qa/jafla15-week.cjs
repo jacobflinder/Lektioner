@@ -564,8 +564,14 @@ async function verifySharedFocus(page,frame,kind,width){
   const input=nf.locator('.j15-form input'),feedback=nf.locator('#choices .feedback');
   // Wait for the input preview and its asynchronously resized iframe before a
   // single real pointer click; do not retry an activation that is lost.
-  await input.fill('x');
-  await nf.locator('.j15-preview').waitFor({state:'visible'});
+  // A learner may focus the new answer field before the next animation frame.
+  // Trigger a fresh support choice and focus in the same event-loop turn,
+  // then prove deferred scrolling cannot steal that focus.
+  if(i===N.supported[0]){
+   await nf.getByRole('button',{name:'Träna med eget svar',exact:true}).evaluate(b=>{b.click();document.querySelector('.j15-form input').focus();});
+   await input.evaluate(e=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   assert.equal(await input.evaluate(e=>document.activeElement===e),true,'delayed support navigation stole answer focus');
+  }
   const checkButton=nf.getByRole('button',{name:'Kontrollera',exact:true});
   await checkButton.evaluate(b=>{
    const trace=[];
@@ -577,6 +583,9 @@ async function verifySharedFocus(page,frame,kind,width){
   assert.equal(await feedback.isVisible(),false);
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   try{
+   await input.fill('x');
+   await nf.locator('.j15-preview').waitFor({state:'visible',timeout:8000});
+   assert.equal(await input.inputValue(),'x');
    await checkButton.click();
    await feedback.waitFor({state:'visible',timeout:8000});
    assert.match(await feedback.textContent(),/kan inte tolka/);

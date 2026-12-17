@@ -1512,7 +1512,12 @@ let last=0;const measure=()=>{const height=Math.max(120,Math.ceil(document.query
  actions.addEventListener('click',e=>{
   if(!e.target.closest('button:not(:disabled)'))return;
   order();
-  if(!result.hidden&&heading)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});}}));
+  // Move keyboard focus during the activation, not on a later animation frame.
+  // Delayed focus must never interrupt a learner who has already started typing.
+  if(!result.hidden&&heading){
+   heading.focus({preventScroll:true});
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!result.hidden&&document.activeElement===heading)heading.scrollIntoView({block:'start',behavior:'instant'});}));
+  }
  });
  new MutationObserver(order).observe(result,{attributes:true,attributeFilter:['hidden']});order();
 })();
