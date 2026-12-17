@@ -295,3 +295,6 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 
 ### FY2-004-203 – Små figuretiketter i mobilens reglagefigurer
 - Upptäckt 2026-12-17 i WebKit 390-skärmbilder från körning 48998576606, temperaturstrålning bild 8, fotoeffekt bild 7 och Compton bild 6. Prioritet P2. Status: Åtgärdad (kontroll återstår). SVG-text skalades ned till ungefär 7 CSS-px. Lokala mediaregler ökar texten och justerar placeringen så att den inte klipps eller ligger ovanpå närliggande etiketter. Ingen ändring av modellmatematik. Ny QA för mobil etikettstorlek och gränser vid representativa värden. Lokal isolerad Chromium-kontroll; full WebKit/Chromium-kontroll återstår.
+
+### FY2-004-204 – Öppnad härledning tränger undan huvudbilden i projektorvy
+- Upptäckt 2026-12-17 i äldre Chromium 1920-artefakt 16627925723, körning 48998576606. Berör tio motiverings-/härledningspaneler i temperaturstrålning, fotoeffekt och Compton. Prioritet P2. Status: Åtgärdad (kontroll återstår). Parbildning bild 7: fullsidesskärmbild 1542 px hög på 1080 px projektor. Lokal tvåspaltsvy när panel är öppen på bred skärm; samma huvudbild, samma samtliga led, stängd vy och mobilens ordning oförändrade. Lokalt isolerat Chromium-prov med faktisk parbildningsmarkup ryms i 1080 px respektive 800 px. Full kursmatris återstår.
