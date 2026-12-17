@@ -228,3 +228,8 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-008 – Vardagsrelevans underkänns av för snävt källkrav
 - 2026-12-17, lärarens test av Pilot 7, Fy2 Induktion bild 7: ”Vad betyder detta för mig i min vardag?” gav ungrounded efter 65,75 s/113 tokens; laddning 2,3 s. Modellnamn och råsvar ej synliga. Exakt grundorsak ej fastställd; tidigare prompt förbjöd nya ämnesfakta. Status åtgärdad i instruktion (verklig modellomkontroll återstår).
 - Rättelse enligt lärarbeslut: tillåt relevanta egna exempel, förkunskaper och vardagliga tillämpningar i både förklaring och verifiering. Käll-ID förankrar lektionsidén. Ämnesriktighet, metodtrohet, MathML och facitskydd kvar. Samtliga nio olänkade lärarvyer; ordinarie lektioner oförändrade. Verklig modellkvalitet ej verifierad.
+
+
+### JAF-AILABB-009 – Långsam kontroll stoppar legitim förklaringsfråga
+- 2026-12-17, Pilot 9, Induktion bild 7: ”Hur påverkar detta min vardag” gav facitspärr efter 118,62 s/186 tokens; laddning 2,5 s. Ingen explicit facitbegäran. Råsvar och modellnamn saknas. Status åtgärdsförsök i lärarpilot, ej verifierad modellkvalitet.
+- Rättelse: en inferens som standard, kortare prompt, inga automatiska omförsök i snabbtestet, extra AI-granskning separat valbar för jämförelse. Synliga härledningar får förklaras. Giltigt käll-ID och formatkontroll är inte garanti för ämnesriktighet. Explicit facitspärr och skyddade bilder kvar. Ingen elevpublicering; faktiska svar och latens återstår att mäta.
