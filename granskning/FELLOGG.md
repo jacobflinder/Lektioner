@@ -197,3 +197,9 @@ Inga av ovanstående fynd är stängda.
 ### JAF-AILABB-002 – Rå LaTeX i AI-panelen
 - Upptäckt 2026-12-17 i samma lärarprovning, Ma5 Lådprincipen bild 2. Prioritet P2. Status Åtgärdad (omkontroll återstår). `jafla/ai-labb/lab.mjs` på bde05835 visade modelltext via textContent, inklusive råa LaTeX-kommandon.
 - Rättelse: hämta synliga MathML-källformler, tillåt källreferenser samt exakt matchande enkla uttryck, rendera med begränsad MathML-DOM utan modellgenererad HTML. Okända formler spärras. Testa verklig MathML-rendering med kontrollerade modellsvar och blockera rå LaTeX. Ingen ändring av ordinarie lektionsmatematik. Se `jafla/ai-labb/README.md`.
+
+
+### JAF-AILABB-003 – Naturliga hjälpfrågor felaktigt nekade i pilot 2
+- Upptäckt 2026-12-17 i Jacobs faktiska test av Ma5 Lådprincipen bild 2, pilot 2 på 1737ae77. Prioritet P2. Status Åtgärdad (omkontroll återstår). Belägg: skärmbilden visar frågan ”Hjälp?” och besked om att frågan inte hör till lektionen. Modellen var inte laddad.
+- Orsak: den lokala ämnesgränsen krävde ämnesord eller en för snäv lista med generiska formuleringar. En saknad ordträff betyder inte att frågan är orelaterad.
+- Åtgärd: tillåt korta hjälpfrågor och följdfrågor på aktuell bild; oklara frågor får en förtydligandefråga, medan uttryckliga ämnesavvikelser och facitfrågor fortfarande spärras. Vid oladdad modell bekräftas frågan, ingen automatisk nedladdning; explicit laddningsklick fortsätter samma fråga om kontexten är oförändrad. Regression i alla sex testvyer, båda skärmbredder och motorer. Ingen ändring av ordinarie lektioner. Verkliga modellsvar återstår att granska.
