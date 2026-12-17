@@ -30,16 +30,10 @@ try{
     }
     if(!test.followup)await page.locator('#clear').click();
     if(!(await page.evaluate(()=>Boolean(navigator.gpu))))throw Error('WebGPU saknas');
-    if(await page.locator('#load').isEnabled()){
-      await page.locator('#load').click();
-      await page.waitForFunction(()=>/Modellen är laddad lokalt|Modellfel:/.test(document.querySelector('#status').textContent),null,{timeout:1200000});
-    }
-    const before=await page.locator('#status').textContent();
-    if(before.startsWith('Modellfel:'))throw Error(before);
     await page.locator('#question').fill(test.question);
     record.context=await page.locator('#context').textContent();
     await page.locator('#ask').click();
-    await page.waitForFunction(()=>{const a=document.querySelector('#answer').textContent,s=document.querySelector('#status').textContent;return a!=='Modellen arbetar …'&&a!=='Inget svar ännu.'||s.startsWith('Modellfel:')},null,{timeout:420000});
+    await page.waitForFunction(()=>{const a=document.querySelector('#answer').textContent,s=document.querySelector('#status').textContent;return a!=='Modellen arbetar …'&&a!=='Inget svar ännu.'||s.startsWith('Modellfel:')},null,{timeout:1200000});
     const status=await page.locator('#status').textContent();
     if(status.startsWith('Modellfel:'))throw Error(status);
     record.answer=await page.locator('#answer').textContent();
