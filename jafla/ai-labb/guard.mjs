@@ -7,6 +7,8 @@ const topics={
 };
 const foreign=[/derivat|deriver/u,/integral|integrer/u,/gränsvärd/u,/differentialekvation/u,/logaritm/u,/polynom/u,/komplexa tal/u,/sinussats|cosinussats|areasats/u,/kvadratrot/u,/kemisk|periodiska systemet/u,/huvudstad|fotboll|recept|väder|politik|president/u,/programmering|python|javascript/u];
 const generic=/^(?:(?:kan du |skulle du kunna )?(?:förklara|beskriva|berätta)(?: det(?: här|ta| där)?| bilden| figuren| formeln| sambandet| symbolen)?(?: (?:lite )?enklare| med andra ord| mer| igen| tydligare)?|vad betyder (?:det(?: här|ta| där)?| symbolen| formeln)|varför (?:gäller|är|blir) (?:det(?: här|ta| där)?| det här sambandet) (?:så)?|varför gäller det(?: här sambandet)?|hur hänger (?:det(?: här|ta)?|detta) ihop(?: med det jag redan läst i lektionen)?|jag förstår inte(?: riktigt)?|jag fattar inte(?: riktigt)?)[?.! ]*$/u;
+// Korta elevfrågor syftar naturligt på aktuell bild eller föregående godkänt svar.
+const shortHelp=/^(?:hjälp(?: mig)?|(?:snälla )?hjälp(?: mig)? (?:att förstå(?: det(?: här|ta| där)?)?|med (?:det(?: här|ta| där)?|bilden|lektionen))|(?:kan|skulle) du (?:hjälpa mig|förklara)(?: (?:det(?: här|ta| där)?|lite mer|igen|enklare|tydligare))?|(?:jag )?(?:fattar|förstår|hänger med) (?:fortfarande |riktigt )?inte(?: (?:riktigt|alls|det(?: här|ta| där)?))?|(?:jag )?(?:fattar|förstår) noll|(?:jag )?är (?:lost|helt lost|förvirrad)|varför(?: då| så)?|hur(?: då| så)?|vad(?:å| menar du| menas| innebär det)?|på vilket sätt|vad ska jag tänka på|hur ska jag tänka|hur börjar jag|var börjar jag|vad är poängen|vad är tanken|vad betyder det|(?:förklara|visa) (?:mer|igen|enklare|tydligare)|(?:lite )?enklare|en gång till|kan du ta det igen|jag behöver hjälp)[?.! ]*$/u;
 const calculation=/(?:svara (?:bara|endast|med (?:ett|en) (?:tal|siffra|värde))|skriv (?:bara|endast) (?:vinkl|tal|svar|lösning)|vilka (?:två )?vinklar får jag|hur många föremål behövs|lös (?:en |denna |min )?(?:ekvation|uppgift)|räkna ut|beräkna (?:det|värdet|svaret|flödet|uppgiften))/u;
 export function scopeHits(id,question,context){const q=normalize(question),c=normalize(context);return (topics[id]||[]).filter(r=>r.test(q)&&r.test(c)).length}
 function outside(value,context){const q=normalize(value),c=normalize(context);return foreign.some(r=>r.test(q)&&!r.test(c))}
@@ -14,11 +16,12 @@ export function scopeDecision(id,q,context,{blocked=false}={}){
  const x=normalize(q);
  if(blocked||calculation.test(x))return {ok:false,reason:'solution'};
  if(!x||!context||outside(x,context))return {ok:false,reason:'outside'};
- if(generic.test(x)||scopeHits(id,x,context)>0)return {ok:true};
- return {ok:false,reason:'outside'};
+ if(generic.test(x)||shortHelp.test(x)||scopeHits(id,x,context)>0)return {ok:true};
+ return {ok:false,reason:'clarify'};
 }
 export const refusal={
  outside:'Den frågan hör inte till innehållet på den här lektionsbilden eller de tidigare teoribilder som du har läst. Jag hjälper dig gärna att förstå det som står här. Fråga om ett begrepp, en symbol eller ett samband på sidan.',
+ clarify:'Jag är inte säker på vad du syftar på. Menar du något på den här lektionsbilden? Skriv gärna vilket ord, vilken symbol eller vilken del du undrar över.',
  solution:'Jag förklarar gärna ett begrepp eller ett redan visat samband, men räknar inte ut uppgifter eller lämnar ut facit.',
  format:'AI:n formulerade matematik som inte kunde kopplas säkert till lektionssidans formler. Svaret visas inte. Be om en enklare förklaring med ord.',
  ungrounded:'AI:n gav inte en tillräckligt tydlig förklaring utifrån den aktuella lektionen. Svaret visas inte. Prova att fråga om ett specifikt begrepp på bilden.'
