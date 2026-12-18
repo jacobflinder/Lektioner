@@ -57,6 +57,22 @@ function exactTree(tree){
  return ev(tree);
 }
 function parse(raw){return exactTree(parseTree(raw))}
+function answerTree(raw,expectedUnit=''){
+ const s=String(raw).trim();
+ if(s.length>120)throw Error('range');
+ try{return {tree:parseTree(s),writtenUnit:''}}catch(error){
+  if(!expectedUnit)throw error;
+  const aliases=new Set([expectedUnit,expectedUnit.replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁻¹/g,'^-1'),expectedUnit.replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁻¹/g,'^−1')]);
+  for(const suffix of aliases){
+   if(s.endsWith(suffix)){
+    const numeric=s.slice(0,-suffix.length).trim();
+    try{return {tree:parseTree(numeric),writtenUnit:expectedUnit}}catch{}
+   }
+  }
+  throw error;
+ }
+}
+function parseAnswer(raw,expectedUnit){return exactTree(answerTree(raw,expectedUnit).tree)}
 function mathJSON(t){
  const [op,a,b]=t;
  if(op==='num'){const v=exactTree(t);return v.d===1n?{num:String(v.n)}:['Rational',{num:String(v.n)},{num:String(v.d)}]}
@@ -67,7 +83,7 @@ function mathJSON(t){
  const heads={add:'Add',sub:'Subtract',mul:'Multiply',implicit:'Multiply',div:'Divide'};
  if(!heads[op])throw Error('syntax');return [heads[op],mathJSON(a),mathJSON(b)];
 }
-function preview(raw){
+function preview(raw,expectedUnit=''){
  function draw(t){const [op,a,b]=t;
  if(op==='num'){const [mant,e]=a.toLowerCase().split('e');return e===undefined?mn(mant.replace('.',',')):mn(mant.replace('.',','))+mo('·')+sup(mn(10),mn(e.replace('-','−')))}
  if(op==='group')return row(mo('('),draw(a),mo(')'));
@@ -78,7 +94,8 @@ function preview(raw){
  if(op==='implicit')return row(draw(a),mo('⁢'),draw(b));
  return row(draw(a),mo({add:'+',sub:'−',mul:'·'}[op]),draw(b));
  }
- return m(draw(parseTree(raw)));
+ const {tree,writtenUnit}=answerTree(raw,expectedUnit);
+ return m(draw(tree),...(writtenUnit?[unit(writtenUnit)]:[]));
 }
 const val=a=>Number(a.n)/Number(a.d)*Math.sqrt(a.r);
 const same=(a,b)=>a.n===b.n&&a.d===b.d&&a.r===b.r;
@@ -144,7 +161,7 @@ function circleEquationFigure(d,reveal){
 }
 function assessPair(q,answer){
  const raw=String(answer).trim(),parts=raw.split(';').map(x=>x.trim());
- let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parse(x)))}catch{return {status:'unsupported',text:'Skriv vinklarna som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
+ let nums;try{if(!raw||parts.some(x=>!x))throw Error('missing');nums=parts.map(x=>val(parseAnswer(x,q.unit||'°')))}catch{return {status:'unsupported',text:'Skriv vinklarna som tal i grader, åtskilda med semikolon. Decimaltecken får vara kommatecken. Ditt svar bedöms inte som fel innan det kan tolkas.'}}
  const expected=q.pairAngles,tol=q.exact?1e-10:.0050000001,close=(a,b)=>Math.abs(a-b)<=tol;
  const match=(a)=>expected.some(b=>close(a,b));
  if(nums.length===2&&((close(nums[0],expected[0])&&close(nums[1],expected[1]))||(close(nums[0],expected[1])&&close(nums[1],expected[0]))))return {status:'correct',text:'Rätt! Du har hittat båda olika vinklarna i det angivna intervallet.'};
@@ -156,10 +173,10 @@ function assessPair(q,answer){
  return {status:'wrong',known:false,text:'Vi undersöker båda vinklarna ett mellanled i taget.'};
 }
 function previewAnswer(q,raw){
- if(!q.pairAngles)return preview(raw);
+ if(!q.pairAngles)return preview(raw,q.unit);
  const parts=String(raw).split(';');
  if(parts.length>2||parts.some(x=>!x.trim()))throw Error('pair syntax');
- return parts.map((p,i)=>'<div aria-label="Vinkel '+(i+1)+'">'+preview(p)+'</div>').join('');
+ return parts.map((p,i)=>'<div aria-label="Vinkel '+(i+1)+'">'+preview(p,q.unit||'°')+'</div>').join('');
 }
 
 const map={nuclear:{0:'neutron',2:'alpha',7:'mass',10:'binding',11:'chain'},triangle:{3:'op',4:'adj',5:'hyp',7:'angle'},exact:{1:'diag',2:'exact45',4:'exact3060',5:'tan30',6:'end',7:'rational',8:'exactside'},circle:{2:'circlecheck',3:'coordinate',5:'tantwo',6:'symy',7:'symx',8:'turn',9:'sinEq',10:'cosEq',12:'turn',13:'periodPair'},decay:{3:'half',5:'half',6:'lambda',7:'activity',9:'carbon'},flux:{7:'rod',18:'flux',19:'flux',20:'flux',21:'flux'}};
@@ -470,12 +487,12 @@ function diagnose(q,kind,i,serial=0,level=1){
 }
 function checkCheckpoint(check,answer){
  if(check.type==='choice')return Number.isInteger(answer)?(answer===check.correct?'correct':'wrong'):'unsupported';
- try{const a=parse(answer),b=parse(check.expected);return same(a,b)||(check.tolerance>0&&Math.abs(val(a)-val(b))<=check.tolerance)?'correct':'wrong'}catch{return 'unsupported'}
+ try{const a=parseAnswer(answer,check.unit),b=parse(check.expected);return same(a,b)||(check.tolerance>0&&Math.abs(val(a)-val(b))<=check.tolerance)?'correct':'wrong'}catch{return 'unsupported'}
 }
 
 function assess(q,answer){
  if(q.pairAngles)return assessPair(q,answer);
- let a,b;try{a=parse(answer);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka eller kontrollera det uttrycket säkert. Kontrollera parenteser, division och rottecken. Skriv bara talet eller uttrycket i den angivna enheten; ditt svar bedöms inte som fel.'}}
+ let a,b;try{a=parseAnswer(answer,q.unit);b=parse(q.expected)}catch{return {status:'unsupported',text:'Jag kan inte tolka eller kontrollera det uttrycket säkert. Kontrollera parenteser, division och rottecken. Skriv i angiven enhet, med eller utan enhet; ditt svar bedöms inte som fel.'}}
  const x=val(a),y=val(b);
  if(same(a,b)||(!q.exact&&Math.abs(x-y)<=q.tolerance)){
  if(q.rational&&a.denRoot)return {status:'form',text:'Rätt värde! Uppgiften ber om heltal i nämnaren. Förläng eller förenkla uttrycket.'};

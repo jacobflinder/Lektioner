@@ -1,0 +1,14 @@
+.jafla-query{border:1px solid #b3cbd3;border-radius:10px;padding:12px;margin:12px 0;background:var(--panel,#fff);min-width:0}
+.jafla-query label{display:block;font-weight:650;margin-bottom:6px}
+.jafla-query-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.jafla-query input{min-width:min(100%,190px);flex:1;font:inherit;min-height:44px;padding:9px 10px;border:1px solid #829ba6;border-radius:8px;background:var(--panel,#fff);color:var(--ink,#18384a)}
+.jafla-query button{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.jafla-query-results:empty{display:none}.jafla-query-results p{margin:8px 0}
+.jafla-query-results button{margin:3px 4px 3px 0}
+.jafla-source-figures{min-width:0;display:grid;gap:12px;margin:12px 0}
+.jafla-source-figures figure{margin:0;min-width:0;padding:8px;border:1px solid #c8dce0;border-radius:8px;background:var(--panel,#fff)}
+.jafla-source-figures .jafla-figure-window{overflow:auto;max-width:100%;border-radius:5px}
+.jafla-source-figures img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.jafla-source-figures figcaption{font-size:.875em;margin-top:8px}
+.jafla-source-figures button{margin-top:8px;min-height:44px}
+.jafla-source-figures .zoomed img{width:850px;max-width:none;max-height:none}

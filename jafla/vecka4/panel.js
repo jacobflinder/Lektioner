@@ -35,14 +35,14 @@ function mountPractice(kind,model){
  const base=new URL('index.html',location.href);base.hash=sourceLesson;base.searchParams.set('embedded','1');base.searchParams.set('topic',String(model.topic));base.searchParams.set('serial',String(version));base.searchParams.set('mode',kind);base.searchParams.set('repeat',repeated?'1':'0');
  frame=document.createElement('iframe');frame.title=kind==='test'?'Eget försök utan hjälp':'Övning till '+current.title;frame.src=base.href;frame.dataset.generation=String(viewGeneration);saved.frame=frame;view.append(frame);
 }
-function sourceFigure(){const fig=document.createElement('figure');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
+function sourceFigure(){const fig=document.createElement('div');fig.id='source-figure';fig.hidden=true;$('message').insertBefore(fig,$('message').querySelector('h2')?.nextSibling||null);send('j15-request-figure',{index:current.index,generation:viewGeneration})}
 function show(kind){
  if(!current||current.protected&&!['summary','prior'].includes(kind))return;
- mode=kind;clear();const m={...J15Models[current.model],...(current.support||{}),...(current.practiceTopic!==undefined?{topic:current.practiceTopic}:{})},out=$('message');
+ mode=kind;clear();setFace(['practice','test','challenge'].includes(kind)?2:1);const m={...J15Models[current.model],...(current.support||{}),...(current.practiceTopic!==undefined?{topic:current.practiceTopic}:{})},out=$('message');
  const labels={difficult:'Vi tar det steg för steg',explain:'Förklaring till bilden',summary:'Det viktigaste här',prior:'Det här behöver du kunna',example:'Ett enklare exempel',practice:'Din egen uppgift',test:'Pröva utan hjälp',challenge:'Gå ett steg längre'};
  out.append(text('h2',labels[kind]));
- if(kind==='summary'){out.append(text('p',m.summary),text('p',current.focus));const formula=math(m.formula);if(formula)out.append(formula);return}
- if(kind==='prior'){out.append(text('p',m.prior));return}
+ if(kind==='summary'){out.append(text('p',m.summary),text('p',current.focus));const formula=math(m.formula);if(formula)out.append(formula);if(!current.protected)sourceFigure();return}
+ if(kind==='prior'){out.append(text('p',m.prior));if(!current.protected)sourceFigure();return}
  if(kind==='difficult'){
   const steps=m.stages||[m.prior,m.explain,current.focus];let index=0;
   const list=document.createElement('div');list.className='stages';const button=text('button','Nästa förklaring');button.type='button';
@@ -67,13 +67,16 @@ for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>
 $('close').onclick=()=>send('j15-close');
 window.addEventListener('message',event=>{
  if(event.origin!==origin)return;
- if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration){const fig=$('source-figure');if(fig){fig.replaceChildren();if(typeof event.data.svg==='string'){const img=document.createElement('img');img.alt='Figuren som visas på aktuell lektionsbild';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(event.data.svg);const viewport=document.createElement('div');viewport.className='source-viewport';viewport.append(img);const zoom=text('button','Förstora figuren');zoom.type='button';zoom.setAttribute('aria-pressed','false');zoom.onclick=()=>{const enlarged=viewport.classList.toggle('enlarged');zoom.setAttribute('aria-pressed',String(enlarged));zoom.textContent=enlarged?'Visa hela figuren':'Förstora figuren'};fig.append(viewport,zoom,text('figcaption','Figur från lektionsbilden. Ändra modellen i lektionen för att jämföra.'));fig.hidden=false}else fig.hidden=true}}
- if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index))setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count);
+ if(event.source===parent&&event.data?.type==='j15-source-figure'&&event.data.index===current?.index&&event.data.generation===viewGeneration&&!current.protected){const fig=$('source-figure');if(fig)JaflaLessonBridge.render(fig,event.data.figures||(event.data.svg?[{svg:event.data.svg}]:[]))}
+ if(event.source===parent&&event.data?.type==='j15-context'&&event.data.lesson===lessonId&&Number.isInteger(event.data.index)){setContext(event.data.index,event.data.reset===true,event.data.title,event.data.count);;if(current){setFace(0);localGuide.context(current.index)}else localGuide.failed()}
+ if(event.source===parent&&event.data?.type==='j15-guide-nav-failed')localGuide.failed();
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-close')send('j15-close');
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-task'&&typeof event.data.prompt==='string'&&event.data.prompt.length<1000)shownTasks.add(event.data.prompt);
  if(frame&&event.source===frame.contentWindow&&event.data?.type==='j15-practice-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(450,Math.min(8000,event.data.height))+'px';
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();send('j15-close')}});
+function setFace(n){document.querySelector('header img').src='../avatar/pose-'+n+'.jpg'}
+const localGuide=JaflaLocalGuide.mount({host:document.querySelector('main'),kind:lessonId,rows:(J15Slides[lessonId]||[]).map(r=>({title:r.title,protected:r.protected,body:[r.focus,J15Models[r.model]?.explain,J15Models[r.model]?.summary,r.support?.explain,r.support?.summary].join(' ')})),getIndex:()=>current?.index??-1,ready:()=>!!current,request:index=>send('j15-guide-nav',{index}),display:(i,m)=>show(m==='practice'?'practice':m==='summary'?'summary':'explain'),openLesson:()=>send('j15-view-slide'),face:setFace});
 send('j15-ready');
 
 let heightQueued=false,lastPanelHeight=0;

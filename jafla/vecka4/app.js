@@ -6,7 +6,9 @@ let lesson,topic=0,serial=Math.max(0,Number(params.get('serial'))||0),q,shown=0,
 const seenPrompts=new Set();
 const addOption=(el,text,value)=>{const o=document.createElement('option');o.textContent=text;o.value=value;el.append(o)};
 V4.forEach(x=>addOption($('lesson'),x.course+' · '+x.title,x.id));
+const setFace=n=>{document.querySelector(".avatar").src="../avatar/pose-"+n+".jpg"};
 function begin(solo=false){
+ setFace(2);
  independent=solo;assisted=false;shown=0;q=task(lesson.id,topic,serial++);
  if(solo){for(let i=0;i<4&&seenPrompts.has(q.prompt);i++){const candidate=task(lesson.id,topic,serial++);if(!seenPrompts.has(candidate.prompt)){q=candidate;break}}}
  repeated=seenPrompts.has(q.prompt)||initialRepeat;initialRepeat=false;seenPrompts.add(q.prompt);
@@ -32,17 +34,18 @@ $('answer').oninput=()=>{try{$('preview').innerHTML=engine.previewAnswer(q,$('an
 $('answer-form').onsubmit=e=>{e.preventDefault();let result;
  if(q.options){const selected=$('options').querySelector(':checked');if(!selected)return;result={status:Number(selected.value)===q.correct?'correct':'wrong',text:Number(selected.value)===q.correct?'Valet stämmer. Motivera varför.':'Valet stämmer inte. Jämför med definitionen eller undersök ett mellanled.'}}
  else result=engine.assess(q,$('answer').value);
+ setFace(result.status==='correct'?0:2);
  $('feedback').textContent=result.text+(result.status==='correct'?(independent&&!assisted&&repeated?' Rätt på en tidigare visad uppgift. Motivera metoden igen.':independent&&!assisted?' Du klarade just denna uppgift utan öppnad hjälp. Motivera nu metoden.':' Gör också en ny uppgift utan hjälp.'):'');
  if(result.status==='unsupported')return;
  if(result.status==='correct')$('check').disabled=true;
  if(independent&&result.status!=='correct'){$('support').hidden=false;independent=false;assisted=true;$('mode').textContent='Eget försök genomfört. Du kan nu använda stöd. Den här uppgiften räknas därefter som övning med hjälp.'}
 };
-$('hint').onclick=()=>{assisted=true;$('feedback').textContent=q.hint};
-$('step').onclick=()=>{assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.innerHTML=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.className='math-lines';div.innerHTML=s.math;section.append(div)}if(s.figure)$('visual').innerHTML=s.figure;$('steps').append(section);$('step').disabled=shown===q.steps.length};
-$('diagnose').onclick=()=>{if(!q.checkpoint)return;assisted=true;$('diagnosis').hidden=false;$('cp-prompt').textContent=q.checkpoint.prompt;$('cp-answer').focus()};
+$('hint').onclick=()=>{setFace(1);assisted=true;$('feedback').textContent=q.hint};
+$('step').onclick=()=>{setFace(1);assisted=true;if(shown>=q.steps.length)return;const s=q.steps[shown++],section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=shown+'. '+s.title;p.innerHTML=s.text;section.append(h,p);if(s.math){const div=document.createElement('div');div.className='math-lines';div.innerHTML=s.math;section.append(div)}if(s.figure)$('visual').innerHTML=s.figure;$('steps').append(section);$('step').disabled=shown===q.steps.length};
+$('diagnose').onclick=()=>{if(!q.checkpoint)return;setFace(1);assisted=true;$('diagnosis').hidden=false;$('cp-prompt').textContent=q.checkpoint.prompt;$('cp-answer').focus()};
 $('cp-back').onclick=()=>{$('diagnosis').hidden=true;$('answer').focus()};
 $('cp-help').onclick=()=>{$('cp-feedback').textContent=q.checkpoint.help};
-$('cp-form').onsubmit=e=>{e.preventDefault();const result=engine.assess({...q,pairAngles:null,exact:true,expected:q.checkpoint.expected,errors:[],follow:'Återvänd till ditt ursprungliga svar och pröva sambandet igen.'},$('cp-answer').value);$('cp-feedback').textContent=result.text+(result.status==='wrong'?' '+q.checkpoint.help:'')};
+$('cp-form').onsubmit=e=>{e.preventDefault();const result=engine.assess({...q,pairAngles:null,unit:q.checkpoint.unit||'',exact:true,expected:q.checkpoint.expected,errors:[],follow:'Återvänd till ditt ursprungliga svar och pröva sambandet igen.'},$('cp-answer').value);$('cp-feedback').textContent=result.text+(result.status==='wrong'?' '+q.checkpoint.help:'')};
 const hash=location.hash.slice(1);if(V4.some(x=>x.id===hash))$('lesson').value=hash;changeLesson(embedded?Number(params.get('topic')):0);
 
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(V4.some(x=>x.id===id)&&$('lesson').value!==id){$('lesson').value=id;changeLesson()}});
