@@ -17,6 +17,13 @@ assert.match(E.preview('2×10^(-3)'),/<msup>/);
 assert.match(E.preview('√2/2'),/<mfrac>.*<msqrt>/);
 assert.throws(()=>E.preview('<img onerror=alert(1)>'));
 assert.equal(JSON.stringify(E.mathJSON(E.parseTree('√2/2'))),JSON.stringify(['Divide',['Sqrt',{num:'2'}],{num:'2'}]));
+// Reported regression: a correct value is still correct with the displayed unit.
+const mass=E.make('nuclear',7,0,1);
+for(const a of ['0,002','0,002u','0,002 u','2e-3 u','2−1,998 u'])status(mass,a,'correct');
+for(const a of ['0,002 kg','0,002 U','0,002 uu','0,002 u kg','0,002u+1','0,002 <img>'])status(mass,a,'unsupported');
+status(mass,'0,003u','wrong');
+assert.match(E.previewAnswer(mass,'0,002u'),/>0,002<.*>u</);
+assert.throws(()=>E.previewAnswer(mass,'0,002 kg'));
 const exact=E.make('exact',2,0,1);
 status(exact,'√2/2','correct');status(exact,'1/√2','form');status(exact,'0,707','form');status(exact,'√2','wrong');status(exact,'x','unsupported');
 status(E.make('nuclear',0,0,1),'6','correct');
@@ -41,6 +48,8 @@ for(let j=0;j<12;j++)for(const level of [0,1,2]){
 }
 status(sinPair,'23,58; 156,42','correct');
 status(sinPair,'156,42; 23,58','correct');
+status(sinPair,'156,42°; 23,58 °','correct');
+status(sinPair,'156,42 rad; 23,58°','unsupported');
 status(sinPair,'23,58','wrong');assert.equal(E.assess(sinPair,'23,58').known,true);
 status(sinPair,'23,58; 23,58','wrong');
 status(sinPair,'23,58; 336,42','wrong');
@@ -115,6 +124,14 @@ let roundedWrongCount=0,roundedHandledCount=0,ambiguousCount=0;
 function verifyDiagnosis(kind,i,j,level,q){
  // A coinciding correct answer takes priority over any authored error.
  assert.equal(E.assess(q,q.expected).status,'correct');
+ if(q.unit){
+  const suffixed=q.expected.split(';').map(x=>x.trim()+' '+q.unit).join('; ');
+  assert.equal(E.assess(q,suffixed).status,'correct',kind+'/'+i+' optional unit');
+  assert.match(E.previewAnswer(q,suffixed),/<math/);
+  assert.equal(E.assess(q,q.expected+' xyz').status,'unsupported');
+  if(q.unit.includes('²'))assert.equal(E.assess(q,q.expected+' '+q.unit.replace('²','^2')).status,'correct');
+  if(q.unit.includes('⁻¹'))assert.equal(E.assess(q,q.expected+' '+q.unit.replace('⁻¹','^-1')).status,'correct');
+ }
  for(const e of q.errors){
   const actual=E.assess(q,e.value);
   if(actual.status==='correct'||actual.status==='form')continue;
@@ -138,6 +155,7 @@ function verifyDiagnosis(kind,i,j,level,q){
    assert.equal(E.checkCheckpoint(cp,(cp.correct+1)%cp.choices.length),'wrong');
   }else{
    assert.equal(E.checkCheckpoint(cp,cp.expected),'correct');
+   if(cp.unit){assert.equal(E.checkCheckpoint(cp,cp.expected+' '+cp.unit),'correct');assert.equal(E.checkCheckpoint(cp,cp.expected+' xyz'),'unsupported');}
    assert.equal(E.checkCheckpoint(cp,unusual),'wrong');
    assert.equal(E.checkCheckpoint(cp,'x'),'unsupported');
   }
@@ -471,6 +489,9 @@ async function verifySharedFocus(page,frame,kind,width){
     assert.match(await input.inputValue(),/;\s*$/);
     await input.fill(q.expected.split(';').reverse().join(';'));
     await preview.locator('[aria-label="Vinkel 2"] math').waitFor();
+   }else if(q.unit){
+    await input.fill(q.expected+q.unit);
+    await preview.locator('math mi[mathvariant="normal"]').waitFor();
    }else await input.fill(q.expected);
    await frame.getByRole('button',{name:'Kontrollera',exact:true}).click();
    assert.match(await frame.locator('#feedback').textContent(),/^Rätt!/);
@@ -597,7 +618,7 @@ async function verifySharedFocus(page,frame,kind,width){
    throw error;
   }
   await verifyDialogue(nf,input,E.diagnose(q,'newton',i,0,1));
-  await input.fill(q.expected);await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
+  await input.fill(q.expected+' '+q.unit);await nf.locator('.j15-preview math mi[mathvariant="normal"]').waitFor();await nf.getByRole('button',{name:'Kontrollera',exact:true}).click();
   assert.match(await feedback.textContent(),/^Rätt!/);
   for(let j=0;j<q.steps.length;j++){
    const before=await nf.locator('#math .solution-step').evaluateAll(a=>a.map(e=>e.innerHTML));

@@ -12,6 +12,11 @@ Lärarbeslut 2026-12-13: alla upptäckta fel och misstänkta brister ska sparas 
 
 ## Öppna fynd
 
+### JAFLA15-UNIT-001 – Rätt tal med angiven enhet tolkades inte
+- Upptäckt 2026-12-18 på lärarens skärmbild av Fy1 kapitel 9, Kärnreaktioner, bild 8, Jafla 1.5 (även inbäddad i 1.6-piloten). Gäller sju moduler med samma svarsmotor. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
+- Belägg: 2 u − 1,998 u = 0,002 u; svaret `0,002u` gav neutral tolkningsvarning trots korrekt tal och rätt enhet. Källfil `jafla/pedagogik/jafla15-runtime.js`, bas 5ddd9c14abfe7fe3155a933f5e437592f98d538e.
+- Åtgärd: godta uttryck med eller utan exakt efterfrågad enhet, inklusive gradtecken och explicita exponentvarianter. Ingen automatisk enhetsomvandling; okänd/fel enhet bedöms inte. Samma regel för förhandsvisning, mellanled och Newton. Regression i befintlig testmatris; inga ändringar i övningarnas innehåll, facit eller metoder.
+
 ### JAFLA15-BASE-002 – Ämnesnotation, enheter och explicita villkor i nya basövningar
 - Upptäckt vid genomläsning av de 201 nya uppgifternas frågor, facitalternativ och avslutande lösningsled. Prioritet P2. Status: Åtgärdad (ändring sparad, full kontroll återstår).
 - Ändrad revision cee30b93d2c0185944a993ca2b235ff6faf05bf2: 47 uppgifter fördelade på exakta värden (13), enhetscirkeln (5), halveringstid (7), induktion (22). Längdsvar har cm; cos/sin-jämförelsen besvarar både storlek och skillnad; tan 30° rationaliseras; tydligare algebra vid omvänd höjdberäkning. Logaritmlösningar har tidsenhet i insättningen, sönderfallsindex renderas som text. Kraftbalansen använder laddningsbelopp |q| också i MathML, stavens tre vinkelräta riktningar anges, riktad normal skiljs från enbart parallellitet; positiv omloppsriktning och modellvillkor för Lenz lag anges. Oberoende beräkning av nya medelspänningsuppgifter (inte bara kontroll mot eget facit). Tidigare fasta exempel och 1.5-motor oförändrade. Ämnesgranskning av samtliga mellanled och faktiska figurer kvarstår.
