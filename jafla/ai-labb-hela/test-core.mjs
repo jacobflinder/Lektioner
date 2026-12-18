@@ -129,3 +129,31 @@ const fyPack=JSON.parse(readFileSync(new URL("fy1.json",import.meta.url),"utf8")
 for(const [q,n] of [["Hur kan uran bli bly",12],["Hur fungerar massdefekt",8]])assert.equal(rankedGuideSources({lesson:"fy1",question:q,pack:fyPack,map:guideMaps.fy1})[0].n,n);
 assert.deepEqual(rankedGuideSources({lesson:"fy1",question:"Derivata?",pack:fyPack,map:guideMaps.fy1}),[]);
 console.log("PASS: direct source lookup across both lessons; reversed direction, compound and out-of-scope questions; ranked titles outrank mere mentions.");
+
+const {trainingPlan,shuffledIndices}=await import("./practice.mjs");
+const {massFromMeV,energySteps}=await import("./local-energy.mjs");
+const {templateMessages}=await import("./chat-template.mjs");
+for(const q of ["Kan du förklara skillnaden mellan B+ och B- sönderfall","Vad är β− sönderfall?","Vad är beta plus?"])assert.deepEqual(directGuideLookup("fy1",q)?.s,[4],q);
+for(const q of ["Hur mycket massa försvinner om 1.34 Mev frigörs?","Hur mycket massa försvinner om 1,34 MeV frigörs?"]){
+ const r=directGuideLookup("fy1",q);assert.deepEqual(r.s,[8]);assert.equal(r.calculation.energy,1.34);
+ const v=massFromMeV(r.calculation.energy);assert.ok(Math.abs(v.kg-2.3888e-30)<1e-34);assert.ok(Math.abs(v.u-.0014386)<1e-7);assert.equal(energySteps(v).length,5);
+}
+assert.equal(directGuideLookup("fy1","Hur mycket massa försvinner om -1.34 MeV frigörs?"),null);
+assert.equal(directGuideLookup("fy1","Hur mycket massa försvinner om 1.34 MeV frigörs i en beta plus reaktion?"),null);
+assert.throws(()=>massFromMeV(-1));
+const msgs=[{role:"system",content:"Regler"},{role:"user",content:"Fråga"}];
+assert.equal(templateMessages(msgs,{isQwen:false})[0].content,"Regler");
+assert.equal(templateMessages(msgs,{isQwen:false,hasImage:true})[1].content[0].type,"image");
+assert.equal(templateMessages(msgs,{isQwen:true})[0].content[0].text,"Regler");
+for(const lesson of ["fy1","ma3c"]){
+ const pack=JSON.parse(readFileSync(new URL(lesson+".json",import.meta.url),"utf8"));
+ for(let n=1;n<=pack.support.length;n++){
+  const plan=trainingPlan(pack,n),repeat=trainingPlan(pack,n,"repeat");
+  if(n===pack.support.length){assert.equal(plan.length,0);continue;}
+  assert.deepEqual(plan.map(p=>p.stage),["before","guided","faded","after"]);
+  assert.equal(new Set([...plan,...repeat].map(p=>p.id)).size,5);
+  for(const entry of [...plan,...repeat])assert.equal(entry.problem.options.filter(o=>o.correct).length,1);
+ }
+}
+assert.deepEqual(shuffledIndices(3,()=>0),[1,2,0]);
+console.log("PASS: reported beta and inverse energy questions, SI calculation, message format, source-based independent training.");
