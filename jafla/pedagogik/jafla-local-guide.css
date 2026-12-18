@@ -12,3 +12,8 @@
 .jafla-source-figures figcaption{font-size:.875em;margin-top:8px}
 .jafla-source-figures button{margin-top:8px;min-height:44px}
 .jafla-source-figures .zoomed img{width:850px;max-width:none;max-height:none}
+/* Override the legacy 220px cap: labels must remain readable. */
+#source-figure.jafla-source-figures img,
+#jafla-source-figures.jafla-source-figures img{width:100%;max-width:680px;height:auto;max-height:none;margin-inline:auto}
+#source-figure.jafla-source-figures .zoomed img,
+#jafla-source-figures.jafla-source-figures .zoomed img{width:850px;max-width:none;max-height:none}

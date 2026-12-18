@@ -84,6 +84,11 @@ html[data-pf-enabled="true"] [data-pf-block] a[href] {cursor:pointer}
 .jafla-source-figures figcaption{font-size:.875em;margin-top:8px}
 .jafla-source-figures button{margin-top:8px;min-height:44px}
 .jafla-source-figures .zoomed img{width:850px;max-width:none;max-height:none}
+/* Override the legacy 220px cap: labels must remain readable. */
+#source-figure.jafla-source-figures img,
+#jafla-source-figures.jafla-source-figures img{width:100%;max-width:680px;height:auto;max-height:none;margin-inline:auto}
+#source-figure.jafla-source-figures .zoomed img,
+#jafla-source-figures.jafla-source-figures .zoomed img{width:850px;max-width:none;max-height:none}
 
 /* Jafla local CSS end */
 </style></head><body><main><header><img id="face" alt=""><div><strong>Jafla</strong><p id="context" aria-live="polite"></p></div></header><div id="actions" class="actions"></div><section id="result" class="result" hidden><h2 id="heading"></h2><div id="explain"></div><div id="figure"></div><div id="choices" class="choices"></div><div id="feedback" class="feedback" aria-live="polite" hidden></div><div id="steps"></div><div id="nav" class="nav"></div><div id="follow" class="nav"></div></section><div id="tip" role="tooltip" hidden></div></main><script>
