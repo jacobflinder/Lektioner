@@ -25,6 +25,12 @@ try{
    await page.waitForFunction(ok=>document.querySelector("#status").textContent.includes(ok?"Guideval klart":"Guidefel"),ok);
   }
   if(lesson==="fy1"){
+   await guide("Hur kan bly bli uran",{s:[],a:"open"});
+   assert.match(await page.locator("#status").textContent(),/Ingen bild vald/);
+   assert.match(await page.locator("#history").textContent(),/Närliggande material \(ordsökning, inte svar på frågan\)/);
+   assert.match(await page.locator("#history").textContent(),/åtgärd utan bild/);
+   assert.match(await page.locator("#slide").textContent(),/Aktuell bild 1 av/);
+   await page.locator("#clear").click();
    await guide("Hur kan uran bli bly?",{s:[12,3,4],a:"step"});
    assert.match(await page.locator("#slide").textContent(),/Aktuell bild 12/);
    assert.equal(await frame.locator("#bild-12 .step.open").count(),0);
