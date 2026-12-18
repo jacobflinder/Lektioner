@@ -79,9 +79,9 @@ function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()
  const label=el('label','Fråga Jafla om lektionen');const input=el('input');input.type='search';input.id='jafla-free-question';input.placeholder='Skriv en fråga eller ett begrepp';input.maxLength=350;input.autocomplete='off';label.htmlFor=input.id;
  const ask=el('button','Hitta förklaring');ask.type='button';const controls=el('div');controls.className='jafla-query-controls';controls.append(input,ask);
  const feedback=el('div');feedback.className='jafla-query-results';feedback.setAttribute('aria-live','polite');group.append(label,controls,feedback);host.insertBefore(group,host.querySelector(':scope > nav,:scope > #actions')||host.firstChild);
- let pending=null,queryMode=null,question='';
+ let pending=null,queryMode=null,question='',shownIndex=null;
  function show(i,mode){if(!rows[i]||rows[i].protected||protection(rows[i].title)||getIndex()!==i)return;
-  pending=null;feedback.replaceChildren(el('p','Från bild '+(i+1)+' · '+rows[i].title));const b=el('button','Till lektionsbilden');b.type='button';b.onclick=openLesson;feedback.append(b);
+  pending=null;shownIndex=i;feedback.replaceChildren(el('p','Från bild '+(i+1)+' · '+rows[i].title));const b=el('button','Till lektionsbilden');b.type='button';b.onclick=openLesson;feedback.append(b);
   if(/\d/.test(question)&&/\b(?:berakna|hur mycket|hur stor|bestam|rakna)\b/.test(fold(question)))feedback.append(el('p','Här är lektionens metod. Jag räknar inte automatiskt med egna värden i en fri fråga.'));
   if(face)face(mode==='practice'?2:1);display(i,mode);
  }
@@ -95,7 +95,7 @@ function mount({host,kind,rows,getIndex,request,display,openLesson,face,ready=()
   for(const hit of r.hits){const b=el('button','Bild '+(hit.i+1)+' · '+rows[hit.i].title);b.type='button';b.onclick=()=>select(hit.i,queryMode);feedback.append(b);}
  }
  ask.onclick=run;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
- return {context(i){if(pending){if(i===pending.i)show(i,pending.mode);}else feedback.replaceChildren();},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
+ return {context(i){if(pending){if(i===pending.i)show(i,pending.mode);}else if(shownIndex!==null&&i!==shownIndex){shownIndex=null;feedback.replaceChildren();}},failed(){pending=null;feedback.replaceChildren(el('p','Bilden kunde inte öppnas. Använd lektionens bildväljare.'));}};
 }
 root.JaflaLocalGuide={rank,mount,protection,fold};
 if(typeof module!=='undefined'&&module.exports)module.exports=root.JaflaLocalGuide;

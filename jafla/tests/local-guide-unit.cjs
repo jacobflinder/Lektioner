@@ -17,3 +17,24 @@ for(const w of [3,4]){
 }
 for(const p of fs.readdirSync('jafla/pedagogik').filter(x=>x.endsWith('.js')&&!x.includes('template')&&!x.includes('adapter'))){new vm.Script(fs.readFileSync('jafla/pedagogik/'+p,'utf8'),{filename:p})}
 console.log('PASS',checked,'sök- och enhetskontroller');
+// Repeated parent confirmations must not erase the selected source.
+{
+ class El{
+ constructor(tag){this.tagName=tag;this.children=[];this.value='';this.listeners={};this.ownerDocument=doc;this.classList={add(){}}}
+ append(...nodes){this.children.push(...nodes)}
+ insertBefore(node){this.children.unshift(node)}
+ replaceChildren(...nodes){this.children=nodes}
+ setAttribute(){}
+ querySelector(){return null}
+ addEventListener(type,fn){this.listeners[type]=fn}
+ }
+ const doc={createElement:tag=>new El(tag)},host=new El('main');
+ let index=0,displayed=0;
+ const instance=guide.mount({host,kind:'test',rows:[{title:'Första bilden',body:''},{title:'Massdefekt',body:''}],getIndex:()=>index,request:i=>{index=i},display:()=>displayed++,openLesson:()=>{}});
+ const group=host.children[0],controls=group.children[1],feedback=group.children[2];
+ controls.children[0].value='Massdefekt';controls.children[1].onclick();
+ instance.context(1);const before=feedback.children[0].textContent;
+ instance.context(1);assert.equal(feedback.children[0].textContent,before);assert.equal(displayed,1);
+ instance.context(0);assert.equal(feedback.children.length,0);
+ console.log('PASS dubbel bildbekräftelse behåller sökresultat');
+}

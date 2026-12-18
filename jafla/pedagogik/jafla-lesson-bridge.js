@@ -33,7 +33,11 @@ function capture(slide){
     if(!copy.hasAttribute('viewBox')){const rect=src.getBoundingClientRect();copy.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height)}
     copy.removeAttribute('width');copy.removeAttribute('height');
     let bg='transparent';for(let p=src;p&&bg==='transparent';p=p.parentElement){const c=p.ownerDocument.defaultView.getComputedStyle(p).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')bg=c}
-    if(bg!=='transparent')copy.style.backgroundColor=bg;
+    if(bg!=='transparent'){
+     const v=copy.getAttribute('viewBox').split(/[ ,]+/).map(Number),rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+     for(const [k,value] of Object.entries({x:v[0],y:v[1],width:v[2],height:v[3],fill:bg}))rect.setAttribute(k,value);
+     copy.insertBefore(rect,copy.firstChild);
+    }
     const svg=new XMLSerializer().serializeToString(copy);if(svg.length<=180000)results.push({svg,alt:src.getAttribute('aria-label')||src.querySelector('title')?.textContent||'Figur från lektionsbilden'});
    }else try{
     if(src.tagName==='IMG'&&(!src.complete||!src.naturalWidth||/jafla|avatar|logo/i.test(src.currentSrc)))continue;
