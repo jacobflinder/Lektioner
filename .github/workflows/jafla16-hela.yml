@@ -1,7 +1,7 @@
 name: Jafla 1.6 – hellektionstest
 on:
   push:
-    branches: ['test/jafla16-hela-fy1-ma3c-v2', 'test/jafla16-minnesskydd-20261218']
+    branches: ['test/jafla16-hela-fy1-ma3c-v2', 'test/jafla16-minnesskydd-20261218', 'test/jafla16-dialog-20261218']
     paths: ['jafla/ai-labb-hela/**', '.github/workflows/jafla16-hela.yml']
 permissions:
   contents: read
