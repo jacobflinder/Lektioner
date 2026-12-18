@@ -70,6 +70,8 @@ try{
   assert.equal(await page.evaluate(()=>window.__calls.length),callsBeforePractice);
   if(lesson==="fy1"){
    await lookup("Kan du förklara skillnaden mellan B+ och B- sönderfall",4,/neutron blir proton/);
+   await lookup("b + b- vad är skillnaden",4,/neutron blir proton/);
+   await lookup("b\n+\nb\n- vad är skillnaden",4,/neutron blir proton/);
    const answer=await lookup("Hur mycket massa försvinner om 1.34 Mev frigörs?",8,/Dina värden · lokal beräkning/);
    assert.match(await answer.textContent(),/2,389 · 10⁻³⁰ kg/);
    await page.locator("#clear").click();

@@ -1,6 +1,6 @@
 import {trainingPlan,openTraining} from "./practice.mjs?v=20261218-training";
 import {massFromMeV,energySteps} from "./local-energy.mjs?v=20261218-training";
-import {directGuideLookup,rankedGuideSources} from "./guide-search.mjs?v=20261218-training";
+import {directGuideLookup,rankedGuideSources} from "./guide-search.mjs?v=20261218-beta-short";
 import {guideExcerpts,appendGuideSource} from "./guide-answer.mjs?v=20261218-training";
 import {guideMessages,parseGuide,guideNames,sides,relatedGuideSlides,guideMaps} from "./guide.mjs?v=20261218-retrieval";
 import {runGuideAction,clearGuideVisual} from "./guide-dom.mjs?v=20261218-nomatch";
