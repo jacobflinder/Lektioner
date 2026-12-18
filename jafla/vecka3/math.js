@@ -63,6 +63,7 @@ function answerTree(raw,expectedUnit=''){
  try{return {tree:parseTree(s),writtenUnit:''}}catch(error){
   if(!expectedUnit)throw error;
   const aliases=new Set([expectedUnit,expectedUnit.replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁻¹/g,'^-1'),expectedUnit.replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁻¹/g,'^−1')]);
+  if(expectedUnit==='grader'||expectedUnit==='°'){aliases.add('grader');aliases.add('°')}
   for(const suffix of aliases){
    if(s.endsWith(suffix)){
     const numeric=s.slice(0,-suffix.length).trim();

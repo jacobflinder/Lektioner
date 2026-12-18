@@ -38,3 +38,10 @@ console.log('PASS',checked,'sök- och enhetskontroller');
  instance.context(0);assert.equal(feedback.children.length,0);
  console.log('PASS dubbel bildbekräftelse behåller sökresultat');
 }
+for(const file of ['jafla/vecka3/math.js']){
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(file,'utf8')+';globalThis.e=createJafla15()',c);
+ const q={pairAngles:[30,150],unit:'grader',exact:true,pairLow:0,pairHigh:180};
+ for(const value of ['30;150','30°;150°','30 grader;150 grader'])assert.equal(c.e.assess(q,value).status,'correct',file+' '+value);
+ assert.notEqual(c.e.assess(q,'30 rad;150 rad').status,'correct');
+}
+console.log('PASS gradtecken och grader, utan automatisk enhetsomvandling');
