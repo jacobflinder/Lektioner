@@ -45,3 +45,13 @@ for(const file of ['jafla/vecka3/math.js']){
  assert.notEqual(c.e.assess(q,'30 rad;150 rad').status,'correct');
 }
 console.log('PASS gradtecken och grader, utan automatisk enhetsomvandling');
+for(const variant of ['active','hidden']){
+ const slides=Array.from({length:3},(_,i)=>({hidden:variant==='hidden'&&i!==0,classList:{contains:()=>variant==='active'&&i===selected},getAttribute:()=>null}));
+ let selected=0;
+ const jump={tagName:'SELECT',options:[0,1,2],selectedIndex:0,dispatchEvent(){selected=this.selectedIndex;for(let i=0;i<slides.length;i++)slides[i].hidden=variant==='hidden'&&i!==selected}};
+ const c=vm.createContext({document:{querySelectorAll:()=>slides,getElementById:id=>id==='jump'?jump:null},getComputedStyle:s=>({display:s.hidden?'none':'block'}),Event:class{}});
+ vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8'),c);
+ assert.equal(c.JaflaLessonBridge.navigate(2),true);assert.equal(selected,2);
+ assert.equal(c.JaflaLessonBridge.navigate(-1),false);
+}
+console.log('PASS bildbyte för både active-klasser och hidden-bilder');

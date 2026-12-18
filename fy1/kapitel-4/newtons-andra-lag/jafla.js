@@ -5,12 +5,15 @@ const blocked='[hidden],[aria-hidden="true"],details:not([open]),.step:not(.open
 function visible(el){if(!el||!el.getBoundingClientRect().width||!el.getBoundingClientRect().height||el.closest(blocked))return false;
  for(let p=el;p;p=p.parentElement){const s=p.ownerDocument.defaultView.getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||Number(s.opacity)===0)return false}return true}
 function navigate(i){
- const slides=[...document.querySelectorAll('.slide')],active=()=>slides.findIndex(s=>s.classList.contains('active'));
+ const slides=[...document.querySelectorAll('.slide')],active=()=>{
+  const marked=slides.findIndex(s=>s.classList.contains('active')&&!s.hidden&&getComputedStyle(s).display!=='none');
+  return marked>=0?marked:slides.findIndex(s=>!s.hidden&&s.getAttribute('aria-hidden')!=='true'&&getComputedStyle(s).display!=='none');
+ };
  if(!Number.isInteger(i)||i<0||i>=slides.length)return false;
  if(active()===i)return true;
  const jump=document.getElementById('jump');
  if(jump?.tagName==='SELECT'&&jump.options.length===slides.length){jump.selectedIndex=i;jump.dispatchEvent(new Event('change',{bubbles:true}));return active()===i}
- for(let k=0;k<slides.length&&active()>=0&&active()!==i;k++){const n=active(),b=document.getElementById(n<i?'next':'prev');if(!b||b.disabled)return false;b.click();if(active()===n)return false}
+ for(let k=0;k<slides.length&&active()>=0&&active()!==i;k++){const n=active(),b=document.getElementById(n<i?'next':'prev')||document.getElementById(n<i?'next':'previous');if(!b||b.disabled)return false;b.click();if(active()===n)return false}
  return active()===i;
 }
 function capture(slide){
@@ -59,6 +62,7 @@ function render(holder,figures){
 }
 root.JaflaLessonBridge={navigate,capture,render};
 })(globalThis);
+
 
 
 /* Jafla 1.0, one-lesson static pilot. No API, model, analytics or user data. */
