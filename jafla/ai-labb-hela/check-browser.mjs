@@ -24,7 +24,41 @@ try{
    await page.locator("#question").fill(q);await page.locator("#ask").click();
    await page.waitForFunction(ok=>document.querySelector("#status").textContent.includes(ok?"Guideval klart":"Guidefel"),ok);
   }
+  async function lookup(q,n,expected){
+   const calls=await page.evaluate(()=>window.__calls.length);
+   await page.locator("#question").fill(q);await page.locator("#ask").click();
+   await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Guideval klart"));
+   assert.equal(await page.evaluate(()=>window.__calls.length),calls,"Direkt källträff får inte använda AI");
+   const msg=page.locator(".tutor").last();assert.match(await msg.textContent(),/ingen AI-inferens/);
+   assert.match(await msg.textContent(),expected);
+   if(n){assert.match(await page.locator("#slide").textContent(),new RegExp("Aktuell bild "+n+" av"));assert.ok(await msg.locator(".guide-answer").count());}
+   const r=JSON.parse(await page.locator("#diagnostics").textContent());assert.equal(r.routeMethod,"local-search");assert.equal(r.raw.length,0);
+   return msg;
+  }
   if(lesson==="fy1"){
+   // Real reported questions, actual lesson DOM and help bank; no fabricated model output.
+   const uranium=await lookup("Hur kan uran bli bly",12,/En sönderfallskedja börjar med uran-238 och slutar med stabilt bly-206/);
+   assert.match(await uranium.textContent(),/Alfa minskar masstalet med fyra och atomnumret med två/);
+   assert.doesNotMatch(await uranium.textContent(),/8 alfasönderfall och 6 betaminussönderfall/);
+   await page.locator("#model").selectOption("qwen08");
+   const mass=await lookup("Hur fungerar massdefekt",8,/mindre massa än de fria partiklarna tillsammans/);
+   assert.match(await mass.textContent(),/Massa och energi hänger ihop/);
+   assert.doesNotMatch(await mass.textContent(),/Masstalet räknar protoner/);
+   assert.equal(await mass.locator(".guide-answer math").count(),2);
+   const shapes=await mass.locator(".guide-math-scroll math").evaluateAll(ms=>ms.map(m=>({height:m.getBoundingClientRect().height,scrollHeight:m.parentElement.clientHeight})));
+   assert.ok(shapes.length===2&&shapes.every(s=>s.height>=14&&s.scrollHeight>=s.height),"MathML ska få full höjd");
+   await page.locator("#model").selectOption("qwen");
+   await lookup("Vad är massdefekten?",8,/Skillnaden kallas massdefekt/);
+   await lookup("Hur kan bly bli uran",null,/Ingen direkt källförklaring/);
+   await page.locator("#clear").click();
+  }else{
+   await lookup("Vad är tangens?",3,/Likformighet gör kvoterna oberoende/);
+   await page.locator("#clear").click();
+  }
+  // Existing teacher comparison: raw model routing is not silently overridden.
+  await page.locator("#answer-style").selectOption("guide-ai");
+  if(lesson==="fy1"){
+   await frame.locator("#jump").selectOption("0");
    await guide("Hur kan bly bli uran",{s:[],a:"open"});
    assert.match(await page.locator("#status").textContent(),/Ingen bild vald/);
    assert.equal(await page.locator(".guide-answer").count(),0);
@@ -73,6 +107,9 @@ try{
    await guide("En stege 5 m lutar 65°",{s:[3],a:"tri",v:66,l:5,u:"m",k:"c",x:"a"},false);
    assert.equal(await frame.locator("[data-guide-adapted]").count(),0);
   }
+  await page.locator("#answer-style").selectOption("guide");
+  await guide(lesson==="fy1"?"Hur hänger massdefekt och energi ihop?":"Hur räknar jag vinkeln när två sidor är kända?",{s:[lesson==="fy1"?8:7],a:"open"});
+  const rankedCall=await page.evaluate(()=>window.__calls.at(-1));assert.match(rankedCall.messages.at(-1).content,/Lokal ordsökning/);
   await guide("Var finns exempeluppgifter?",{s:[2],a:"practice"});
   assert.match(await page.locator("#history").textContent(),/Öppna Jafla-övningar · bild 2/);
   await page.getByRole("button",{name:"Öppna Jafla-övningar · bild 2",exact:true}).click();
