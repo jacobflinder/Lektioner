@@ -27,12 +27,19 @@ try{
   if(lesson==="fy1"){
    await guide("Hur kan bly bli uran",{s:[],a:"open"});
    assert.match(await page.locator("#status").textContent(),/Ingen bild vald/);
+   assert.equal(await page.locator(".guide-answer").count(),0);
    assert.match(await page.locator("#history").textContent(),/Närliggande material \(ordsökning, inte svar på frågan\)/);
    assert.match(await page.locator("#history").textContent(),/åtgärd utan bild/);
    assert.match(await page.locator("#slide").textContent(),/Aktuell bild 1 av/);
    await page.locator("#clear").click();
    await guide("Hur kan uran bli bly?",{s:[12,3,4],a:"step"});
    assert.match(await page.locator("#slide").textContent(),/Aktuell bild 12/);
+   const answer=page.locator(".guide-answer").last();
+   assert.match(await answer.textContent(),/En sönderfallskedja börjar med uran-238 och slutar med stabilt bly-206/);
+   assert.match(await answer.textContent(),/Alfa minskar masstalet med fyra och atomnumret med två/);
+   assert.ok(await answer.locator("math").count()>0);
+   assert.doesNotMatch(await answer.textContent(),/8 alfasönderfall och 6 betaminussönderfall/);
+   assert.match(await page.locator("#history").textContent(),/Fortsätt i lektionen/);
    assert.equal(await frame.locator("#bild-12 .step.open").count(),0);
    await page.getByRole("button",{name:"Visa nästa lektionssteg",exact:true}).click();
    assert.equal(await frame.locator("#bild-12 .step.open").count(),1);
@@ -47,6 +54,9 @@ try{
   }else{
    await guide("En stege 5 m lutar 65° mot marken. Hur högt når den?",{s:[3],a:"tri",v:65,l:5,u:"m",k:"c",x:"a"});
    assert.match(await page.locator("#slide").textContent(),/Aktuell bild 3/);
+   assert.ok(await page.locator(".guide-answer math mfrac").count()>=3);
+   assert.match(await page.locator(".guide-answer").textContent(),/Likformighet gör kvoterna oberoende/);
+   assert.doesNotMatch(await page.locator(".guide-answer").textContent(),/4,53/);
    assert.equal(await frame.locator("[data-guide-adapted]").count(),0);
    await page.getByRole("button",{name:"Använd: Pröva egna triangelvärden",exact:true}).click();
    const panel=frame.locator("[data-guide-adapted]");

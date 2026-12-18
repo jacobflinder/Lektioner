@@ -1,4 +1,5 @@
-import {guideMessages,parseGuide,guideNames,sides,relatedGuideSlides} from "./guide.mjs?v=20261218-nomatch";
+import {guideExcerpts,appendGuideSource} from "./guide-answer.mjs?v=20261218-source";
+import {guideMessages,parseGuide,guideNames,sides,relatedGuideSlides} from "./guide.mjs?v=20261218-source";
 import {runGuideAction,clearGuideVisual} from "./guide-dom.mjs?v=20261218-nomatch";
 import {models} from "../ai-labb/context.mjs?v=20261217-11";
 import {figure} from "./engine.mjs";
@@ -66,7 +67,7 @@ const cite=document.createElement("div");cite.className="row";for(const id of re
 // Only the guide mode uses the compact route protocol. No invented answer or
 // automatic generative fallback; the model selection is visible and measured.
 function renderGuide(p,metric,rec,g){
- const message=addMessage("tutor",p.s.length?"Modellens förslag – kontrollera att bilden svarar på din fråga.":"Modellen hittade ingen säker bild som besvarar frågan. Ingen åtgärd utfördes.");
+ const message=addMessage("tutor",p.s.length?"":"Modellen hittade ingen säker bild som besvarar frågan. Ingen åtgärd utfördes.");
  message.querySelector("strong").textContent="Jafla · lektionsguide (ogranskad)";
  const result=document.createElement("div");result.className="muted";result.setAttribute("role","status");
  if(p.s.length){
@@ -74,7 +75,19 @@ function renderGuide(p,metric,rec,g){
   const links=document.createElement("div");links.className="row";
   const safe=(n,action)=>{if(g!==generation||busy){result.textContent="Välj aktuell lektion igen när modellen är klar.";return;}try{jumpTo(n-1);const doc=$("lesson").contentDocument,slide=[...doc.querySelectorAll(".slide")][n-1];runGuideAction({doc,slide,lesson:pack.lesson.id,proposal:p,action});result.textContent=guideNames[action]+": bild "+n+".";rec.actions.push({slide:n,action,ok:true});}catch(e){result.textContent=e.message;rec.actions.push({slide:n,action,error:e.message});}};
   for(const n of p.s)links.append(button("Bild "+n+" · "+sourcePages[n-1].title,()=>safe(n,"open")));
-  message.append(links);
+  const answer=guideExcerpts({pack,proposal:p,question:rec.question,doc:$("lesson").contentDocument});
+  rec.sourceAnswer=answer.map(({slide,origin,field,html})=>({slide,origin,field,text:fromHtml(html)}));
+  if(answer.length){
+   const answerHost=document.createElement("section");answerHost.className="guide-answer";answerHost.setAttribute("aria-label","Förklaring från lektionsmaterialet");
+   for(const n of p.s){
+    const excerpts=answer.filter(x=>x.slide===n);if(!excerpts.length)continue;
+    const h=document.createElement("h3");h.textContent=sourcePages[n-1].title;answerHost.append(h);
+    for(const part of excerpts)appendGuideSource(answerHost,part.html);
+   }
+   const note=document.createElement("p");note.className="muted";note.textContent="Hämtat ur webblektionen och befintligt Jafla-stöd. Modellens urval är inte lärargranskat.";answerHost.append(note);
+   message.append(answerHost);
+  }else{const note=document.createElement("p");note.textContent="Modellen föreslog en bild, men det finns ingen tillgänglig källförklaring att visa.";message.append(note);}
+  const further=document.createElement("h3");further.textContent="Fortsätt i lektionen";message.append(further,links);
   const chosen=p.s[0];
   const actions=document.createElement("div");actions.className="row";
   if(p.a==="tri"){
@@ -116,8 +129,8 @@ async function askGuide(q){
   }
   if(!p)throw Error("Inget giltigt guideval.");
   rec.output=p;rec.elapsedMs=performance.now()-start;
-  history.push({q,a:p.s.length?"Bild "+p.s.join(", ")+". "+guideNames[p.a]:"Ingen säker hänvisning."});
   renderGuide(p,((rec.elapsedMs-rec.loadMs)/1000).toFixed(2)+" s inferens · "+(d.tokens??"?")+" svarstokens · "+(d.inputTokens??"?")+" ingångstokens",rec,g);
+  history.push({q,a:p.s.length?"Bild "+p.s.join(", ")+". "+(rec.sourceAnswer??[]).map(x=>x.text).join(" ").slice(0,500):"Ingen säker hänvisning."});
   status(p.s.length?"Guideval klart. Lektionskopplingen är inte lärargranskad.":"Guideval klart. Ingen bild vald.");
  }catch(e){rec.error=e.message;if(!stopped()){if(memoryError(e))releaseModel();$("question").value=q;addError(e.message+" Ingen modellhänvisning eller ersättningssvar har skapats.");status("Guidefel – råsvaret finns i testprotokollet.");}}
  finally{if(!stopped()){records.push(rec);$("diagnostics").textContent=JSON.stringify(rec,null,2);busy=false;controls();}}
@@ -170,5 +183,5 @@ function discardPhoto(){photo=null;if(photoURL)URL.revokeObjectURL(photoURL);pho
 $("photo").onchange=async()=>{const f=$("photo").files[0];if(!f)return;try{if(!["image/png","image/jpeg","image/webp"].includes(f.type)||f.size>15e6)throw Error("Välj en PNG-, JPEG- eller WebP-bild på högst 15 MB");const bitmap=await createImageBitmap(f),ratio=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));if(!blob)throw Error("Bilden kunde inte avkodas");if(photoURL)URL.revokeObjectURL(photoURL);photo=blob;photoURL=URL.createObjectURL(blob);$("photo-preview").src=photoURL;$("photo-preview").hidden=false;$("image-confirm").hidden=true;controls();}catch(e){discardPhoto();status(e.message);}};
 $("read-image").onclick=async()=>{if(!photo||busy||!readySource)return;busy=true;controls();try{await loadModel();status("Försöker läsa bilden lokalt …");const d=await generate([{role:"system",content:"Transkribera bilden troget på svenska, rad för rad. Gissa inte oläsliga symboler; markera dem [osäker]. Rätta eller lös ingenting ännu."},{role:"user",content:"Läs av den här syntetiska testbilden."}],{image:photo,think:false});$("transcription").value=d.answer;$("image-confirm").hidden=false;records.push({lesson:pack.lesson.id,model:$("model").value,kind:"image-transcription",raw:d});status("Bekräfta eller rätta avläsningen innan vi diskuterar lösningen.");}catch(e){status("Experimentell bildavläsning misslyckades: "+e.message);}finally{busy=false;controls();}};
 $("confirm-image").onclick=()=>{const s=$("transcription").value.trim();if(!s)return;discardPhoto();askFollow("Bekräftad transkription av min syntetiska lösning:\n"+s+"\nAnalysera steg för steg, identifiera första eventuella felet och hjälp mig vidare.");};
-$("answer-style").onchange=()=>{$("style-note").textContent=$("answer-style").value==="guide"?"Kort direkt modellval. Guiden öppnar en relevant bild; du väljer när ett steg, en övning eller föreslagna egna värden ska visas.":$("answer-style").value==="dialog"?"Stegvis lärarsamtal med lektionsstöd. Hela lektionen är sökbar.":"Längre strukturerade svar med figur- och beräkningsverktyg (högre GPU-belastning).";controls();};$("answer-style").onchange();$("discard-image").onclick=discardPhoto;$("lesson-select").onchange=()=>{if(!busy)void chooseLesson()};$("model").onchange=()=>{abort();status("Modell vald; laddas vid nästa fråga.");};$("question").oninput=controls;$("ask").onclick=ask;$("clear").onclick=()=>{if(!busy)clear();};$("stop").onclick=()=>{abort();status("Modellen är avbruten eller frigjord.");};$("show-examples").onclick=suggestions;$("question").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void ask();}};$("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({experiment:"jafla16-hela",lesson:pack?.lesson,provenance:pack?.provenance,records},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="jafla16-hela-test-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};void chooseLesson();
+$("answer-style").onchange=()=>{$("style-note").textContent=$("answer-style").value==="guide"?"Guiden hämtar en förklaring från befintligt lektionsmaterial och öppnar bilden för vidare studier. Du väljer när steg, övningar eller egna värden visas.":$("answer-style").value==="dialog"?"Stegvis lärarsamtal med lektionsstöd. Hela lektionen är sökbar.":"Längre strukturerade svar med figur- och beräkningsverktyg (högre GPU-belastning).";controls();};$("answer-style").onchange();$("discard-image").onclick=discardPhoto;$("lesson-select").onchange=()=>{if(!busy)void chooseLesson()};$("model").onchange=()=>{abort();status("Modell vald; laddas vid nästa fråga.");};$("question").oninput=controls;$("ask").onclick=ask;$("clear").onclick=()=>{if(!busy)clear();};$("stop").onclick=()=>{abort();status("Modellen är avbruten eller frigjord.");};$("show-examples").onclick=suggestions;$("question").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();void ask();}};$("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({experiment:"jafla16-hela",lesson:pack?.lesson,provenance:pack?.provenance,records},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="jafla16-hela-test-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};void chooseLesson();
 
