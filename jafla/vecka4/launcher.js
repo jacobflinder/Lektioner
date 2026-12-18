@@ -110,7 +110,7 @@ const status=document.createElement('p');status.id='j15-source-status';status.cl
 const dialog=document.createElement('section');dialog.hidden=true;dialog.tabIndex=-1;dialog.id='j15-dialog';dialog.setAttribute('aria-label','Jafla – hjälp till aktuell lektionsbild');dialog.setAttribute('data-focus-exclude','');
 const frame=document.createElement('iframe');frame.title='Jafla – förklaring och övningar till aktuell bild';frame.referrerPolicy='no-referrer';
 const url=new URL('panel.html',base);url.searchParams.set('lesson',id);frame.src=url;dialog.append(frame);const lessonRoot=document.querySelector('main');if(lessonRoot)lessonRoot.insertAdjacentElement('afterend',dialog);else document.body.append(dialog);
-let verified=false,index=-1,ready=false,figureRequest=null,lastContextKey=null;
+let verified=false,index=-1,ready=false,figureRequest=null,lastContextKey=null,guideNavSerial=0;
 function snapshot(){
  if(!figureRequest||figureRequest.index!==index||dialog.hidden)return;
  const figures=JaflaLessonBridge.capture(current());
@@ -128,7 +128,15 @@ window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origi
  if(e.data?.type==='j15-close')close();
  if(e.data?.type==='j15-height'&&Number.isFinite(e.data.height)&&!dialog.hidden)frame.style.height=Math.max(300,Math.min(24000,Math.ceil(e.data.height)))+'px';
  if(e.data?.type==='j15-request-figure'&&e.data.index===index&&Number.isInteger(e.data.generation)){figureRequest={index,generation:e.data.generation};snapshot()}
- if(e.data?.type==='j15-guide-nav'&&verified&&!dialog.hidden){const target=e.data.index;if(JaflaLessonBridge.navigate(target)){sync();send();dialog.scrollIntoView({block:'start'})}else frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin)}
+ if(e.data?.type==='j15-guide-nav'&&verified&&!dialog.hidden){
+  const target=e.data.index,serial=++guideNavSerial;
+  if(!Number.isInteger(target)||target<0||target>=document.querySelectorAll('.slide').length){frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);return}
+  JaflaLessonBridge.navigate(target);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(serial!==guideNavSerial||dialog.hidden)return;
+   sync();if(index===target){send();dialog.scrollIntoView({block:'start'})}else frame.contentWindow.postMessage({type:'j15-guide-nav-failed'},location.origin);
+  }));
+ }
  if(e.data?.type==='j15-view-slide'){current()?.scrollIntoView({block:'start',behavior:'instant'})}
 });
 const watchedDocuments=new WeakSet();function watchFrame(child){try{const doc=child.contentDocument;if(!doc||watchedDocuments.has(doc))return;watchedDocuments.add(doc);for(const event of ['input','change','click'])doc.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true)}catch{}}
