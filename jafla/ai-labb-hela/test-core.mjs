@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {figure} from "./engine.mjs";
 import {evaluateAST,nuclearBalance,parseOutput,rankExamples,localCompute} from "./core.mjs";
-import {selectSources,selectDialogueSources,dialogueMandate,lessonAnchors,catchupRequest,dialogueHistory,dialogueDisplay,budgets,memoryError,historyContext} from "./context-budget.mjs";
+import {selectSources,selectDialogueSources,dialogueMandate,lessonAnchors,catchupRequest,briefReply,dialogueTurns,buildDialogueMessages,dialogueDisplay,budgets,memoryError,historyContext} from "./context-budget.mjs";
 const n=value=>({op:"number",value:String(value)});
 assert.ok(Math.abs(evaluateAST({op:"sinDeg",arg:n(30)})-.5)<1e-12);
 assert.ok(Math.abs(evaluateAST({op:"arccosDeg",arg:n(.5)})-60)<1e-12);
@@ -63,8 +63,16 @@ assert.match(initial.text,/Beta−: A oförändrat, Z\+1/);assert.match(initial.
 assert.match(lessonAnchors.ma3c.text,/sin v=a\/c, cos v=b\/c, tan v=a\/b/);
 assert.ok(selectDialogueSources({pages,cards,support,examples:[],active:2,question:missed,lessonId:"fy1",small:true}).text.length<=950);
 const old=[{q:"Jag missade lektionen, hjälp",a:"Förklarande mening. ".repeat(100)+"Hur många neutroner finns i kärnan?"}];
-assert.match(dialogueHistory(old,300),/Hur många neutroner finns i kärnan\?$/);assert.ok(dialogueHistory(old,300).length<=300);
+const trimmed=dialogueTurns(old,300);assert.match(trimmed.at(-1).content,/Hur många neutroner finns i kärnan\?$/);assert.ok(trimmed.reduce((n,m)=>n+m.content.length,0)<=300);
 const visible=dialogueDisplay("En korrekt mening som tar lite plats. Det viktiga att tän",true);assert.equal(visible.answer,"En korrekt mening som tar lite plats.");assert.ok(visible.cutTail);
 assert.equal(dialogueDisplay("Både A och Z måste alltid ändras. Det viktiga att tän",true).answer,"Både A och Z måste alltid ändras."); // never conceal a complete factual error
 assert.equal(dialogueDisplay("En hel mening. En oavslutad",false).cutTail,false);
 console.log("PASS: catch-up teaching route, source-checked fact anchors, last check question, incomplete-tail presentation.");
+
+const turnHistory=[{q:"Jag var sjuk under lektionen",a:"Hur många neutroner har en uran-238-kärna om atomnumret är 92?"},{q:"238",a:"238 är masstalet. Beräkna 238 minus 92 för att få antalet neutroner."}];
+assert.ok(briefReply("146",turnHistory));assert.ok(briefReply("146 neutroner",turnHistory));assert.ok(!briefReply("146",[]));assert.ok(!briefReply("Hur många?",turnHistory));
+const turns=buildDialogueMessages({lesson:"Kärnreaktioner",title:"Start",active:0,context:lessonAnchors.fy1.text,question:"146",history:turnHistory,mode:"dialog-followup"});
+assert.deepEqual(turns.map(t=>t.role),["system","user","assistant","user","assistant","user"]);
+assert.equal(turns.at(-1).content,"146");assert.equal(turns.at(-3).content,"238");assert.match(turns.at(-2).content,/238 minus 92/);assert.match(turns[0].content,/SENASTE meddelande/);
+assert.ok(!turns.at(-1).content.includes("238"));assert.ok(budgets["dialog-followup"].outputDirect<budgets.dialog.outputDirect);
+console.log("PASS: role-separated history, latest reply as final user turn, compact follow-up.");
