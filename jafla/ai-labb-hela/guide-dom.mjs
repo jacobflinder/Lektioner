@@ -50,6 +50,9 @@ function adaptedTriangle(doc,slide,p){
  panel.append(elem(doc,"h3","Dina värden – anpassad övningsfigur"),elem(doc,"p",fmt(p.v)+"°, "+sides[p.k]+": "+fmt(p.l)+" "+p.u+". Sökt: "+sides[p.x]+"."));
  const fig=root.cloneNode(true),svg=fig.querySelector("svg"),paths=svg.querySelectorAll("path"),labels=svg.querySelectorAll("text");
  if(paths.length!==3||labels.length!==4)throw Error("Källfigurens form har ändrats; ingen anpassning gjord.");
+ // Drop only the cloned, source-generated label overlays; lesson MathML enhancer
+ // will recreate them for the new labels and positions. The original remains intact.
+ svg.querySelectorAll("[data-del14-label]").forEach(n=>n.remove());for(const t of labels){t.style.removeProperty("opacity");t.removeAttribute("aria-hidden");}
  fig.removeAttribute("data-right-triangle");fig.removeAttribute("data-angle");fig.querySelector("figcaption").textContent="Samma sidroller som i definitionerna. Sök x; välj själv rätt kvot innan nästa steg.";
  const rad=p.v*Math.PI/180,baseline=290,w=Math.min(355,235/Math.tan(rad)),ax=Math.max(58,(520-w)/2-25),bx=ax+w,top=baseline-w*Math.tan(rad),r=Math.min(43,w*.65),sq=Math.min(20,w*.3,(baseline-top)*.3);
  paths[0].setAttribute("d","M "+ax+" "+baseline+" L "+bx+" "+baseline+" L "+bx+" "+top+" Z");
@@ -60,7 +63,7 @@ function adaptedTriangle(doc,slide,p){
  [fmt(p.v)+"°",roleLabel("b"),roleLabel("a"),roleLabel("c")].forEach((t,i)=>{labels[i].textContent=t;labels[i].setAttribute("x",String(positions[i][0]));labels[i].setAttribute("y",String(positions[i][1]));});
  svg.setAttribute("aria-label","Rätvinklig triangel, vinkel "+fmt(p.v)+" grader; "+sides[p.k]+" "+fmt(p.l)+" "+p.u+"; sökt "+sides[p.x]+".");
  const plan=trianglePlan(p),decide=elem(doc,"p","Vilket av sambanden sinus, cosinus eller tangens innehåller den kända och den sökta sidan?");
- const output=elem(doc,"div");output.setAttribute("aria-live","polite");let step=0;
+ const output=elem(doc,"div");output.setAttribute("data-guide-calculation","");output.setAttribute("aria-live","polite");let step=0;
  const next=btn(doc,"Visa nästa steg",()=>{step++;const ns="http://www.w3.org/1998/Math/MathML";const m=(tag,t)=>{const e=doc.createElementNS(ns,tag);if(t!==undefined)e.textContent=t;return e};const math=m("math");math.setAttribute("display","block");const row=m("mrow"),f=m("mfrac");const operand=k=>k===p.k?m("mn",fmt(p.l)):m("mi","x");
  if(step===1){const generic=m("mfrac");generic.append(m("mi",plan.top),m("mi",plan.bottom));row.append(m("mi",plan.fn),m("mi","v"),m("mo","="),generic);}
  if(step===2){f.append(operand(plan.top),operand(plan.bottom));row.append(m("mi",plan.fn),m("mn",fmt(p.v)+"°"),m("mo","="),f);}
