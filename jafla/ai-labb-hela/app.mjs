@@ -1,5 +1,5 @@
-import {guideMessages,parseGuide,guideNames,sides} from "./guide.mjs?v=20261218-guide";
-import {runGuideAction,clearGuideVisual} from "./guide-dom.mjs?v=20261218-guide";
+import {guideMessages,parseGuide,guideNames,sides,relatedGuideSlides} from "./guide.mjs?v=20261218-nomatch";
+import {runGuideAction,clearGuideVisual} from "./guide-dom.mjs?v=20261218-nomatch";
 import {models} from "../ai-labb/context.mjs?v=20261217-11";
 import {figure} from "./engine.mjs";
 import {localCompute,parseOutput,rankExamples} from "./core.mjs";
@@ -66,7 +66,7 @@ const cite=document.createElement("div");cite.className="row";for(const id of re
 // Only the guide mode uses the compact route protocol. No invented answer or
 // automatic generative fallback; the model selection is visible and measured.
 function renderGuide(p,metric,rec,g){
- const message=addMessage("tutor",p.s.length?"Modellens förslag – kontrollera att bilden svarar på din fråga.":"Ingen säker lektionshänvisning föreslagen. Du kan välja en bild själv eller använda Lärarsamtal.");
+ const message=addMessage("tutor",p.s.length?"Modellens förslag – kontrollera att bilden svarar på din fråga.":"Modellen hittade ingen säker bild som besvarar frågan. Ingen åtgärd utfördes.");
  message.querySelector("strong").textContent="Jafla · lektionsguide (ogranskad)";
  const result=document.createElement("div");result.className="muted";result.setAttribute("role","status");
  if(p.s.length){
@@ -90,6 +90,13 @@ function renderGuide(p,metric,rec,g){
   actions.append(button("Visa nästa lektionssteg",()=>safe(chosen,"step")),button("Markera synlig formel",()=>safe(chosen,"mark")));
   message.append(actions);
  }
+ if(!p.s.length){
+  if(p.warning){const note=document.createElement("p");note.className="muted";note.textContent=p.warning+" Råsvaret finns i testprotokollet.";message.append(note);}
+  const related=relatedGuideSlides(pack.lesson.id,rec.question);rec.relatedSearch=related;
+  if(related.length){const note=document.createElement("p");note.textContent="Närliggande material (ordsökning, inte svar på frågan):";message.append(note);
+   const row=document.createElement("div");row.className="row";for(const n of related)row.append(button("Bild "+n+" · "+sourcePages[n-1].title,()=>{if(g===generation&&!busy)jumpTo(n-1)}));message.append(row);}
+  message.append(button("Byt till Lärarsamtal (ogranskat)",()=>{if(g!==generation||busy)return;$("answer-style").value="dialog";$("answer-style").onchange();$("question").value=rec.question;controls();}));
+ }
  message.append(result);const met=document.createElement("p");met.className="metrics";met.textContent=metric;message.append(met);$("history").scrollTop=$("history").scrollHeight;
 }
 async function askGuide(q){
@@ -111,7 +118,7 @@ async function askGuide(q){
   rec.output=p;rec.elapsedMs=performance.now()-start;
   history.push({q,a:p.s.length?"Bild "+p.s.join(", ")+". "+guideNames[p.a]:"Ingen säker hänvisning."});
   renderGuide(p,((rec.elapsedMs-rec.loadMs)/1000).toFixed(2)+" s inferens · "+(d.tokens??"?")+" svarstokens · "+(d.inputTokens??"?")+" ingångstokens",rec,g);
-  status("Guideval klart. Lektionskopplingen är inte lärargranskad.");
+  status(p.s.length?"Guideval klart. Lektionskopplingen är inte lärargranskad.":"Guideval klart. Ingen bild vald.");
  }catch(e){rec.error=e.message;if(!stopped()){if(memoryError(e))releaseModel();$("question").value=q;addError(e.message+" Ingen modellhänvisning eller ersättningssvar har skapats.");status("Guidefel – råsvaret finns i testprotokollet.");}}
  finally{if(!stopped()){records.push(rec);$("diagnostics").textContent=JSON.stringify(rec,null,2);busy=false;controls();}}
 }
