@@ -133,7 +133,7 @@ console.log("PASS: direct source lookup across both lessons; reversed direction,
 const {trainingPlan,shuffledIndices}=await import("./practice.mjs");
 const {massFromMeV,energySteps}=await import("./local-energy.mjs");
 const {templateMessages}=await import("./chat-template.mjs");
-for(const q of ["Kan du förklara skillnaden mellan B+ och B- sönderfall","Vad är β− sönderfall?","Vad är beta plus?"])assert.deepEqual(directGuideLookup("fy1",q)?.s,[4],q);
+for(const q of ["Kan du förklara skillnaden mellan B+ och B- sönderfall","Vad är β− sönderfall?","Vad är beta plus?","b + b- vad är skillnaden","b\n+\nb\n- vad är skillnaden","Vad är skillnaden på β+ och β−?","beta plus och minus","B+ vs B−"])assert.deepEqual(directGuideLookup("fy1",q)?.s,[4],q);
 for(const q of ["Hur mycket massa försvinner om 1.34 Mev frigörs?","Hur mycket massa försvinner om 1,34 MeV frigörs?"]){
  const r=directGuideLookup("fy1",q);assert.deepEqual(r.s,[8]);assert.equal(r.calculation.energy,1.34);
  const v=massFromMeV(r.calculation.energy);assert.ok(Math.abs(v.kg-2.3888e-30)<1e-34);assert.ok(Math.abs(v.u-.0014386)<1e-7);assert.equal(energySteps(v).length,5);
@@ -157,3 +157,5 @@ for(const lesson of ["fy1","ma3c"]){
 }
 assert.deepEqual(shuffledIndices(3,()=>0),[1,2,0]);
 console.log("PASS: reported beta and inverse energy questions, SI calculation, message format, source-based independent training.");
+
+assert.equal(directGuideLookup("fy1","B+ B- vad är skillnaden i elektronmassornas korrigering?"),null);
