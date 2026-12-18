@@ -18,6 +18,12 @@ function safeNode(doc,node){
 export function appendGuideSource(host,html){
  const doc=host.ownerDocument,parsed=new doc.defaultView.DOMParser().parseFromString(html,"text/html");
  for(const node of parsed.body.childNodes){const safe=safeNode(doc,node);if(safe)host.append(safe);}
+ // Scroll the containing block, not the MathML box itself: overflow on math
+ // caused vertical clipping in real user screenshots.
+ for(const math of host.querySelectorAll('math[display="block"]')){
+  if(math.parentElement?.classList.contains("guide-math-scroll"))continue;
+  const wrap=doc.createElement("div");wrap.className="guide-math-scroll";math.replaceWith(wrap);wrap.append(math);
+ }
 }
 const hasContent=html=>typeof html==="string"&&html.replace(/<[^>]*>/g,"").trim().length>0;
 const contains=(question,pattern)=>pattern.test(question.toLocaleLowerCase("sv"));
@@ -33,9 +39,12 @@ function sourceStatements(lesson,n,question,doc){
  if(n===2&&contains(question,/moderkärn|dotterkärn|nuklidkarta/iu))selectors=[":scope > p:first-of-type"];
  if(n===2&&contains(question,/halveringstid/iu))selectors=["p.small-context"];
  if(n===4&&contains(question,/elektron|positron|partikel|antineutrino|neutrino/iu))selectors=[":scope > p:first-of-type"];
+ if(n===8)selectors=[":scope > p:first-of-type",":scope > .math-block",":scope > p:nth-of-type(2)"];
  if(n===12)selectors=[":scope > p:first-of-type",":scope > .math-block"];
  if(n===13&&contains(question,/bok|uppgift|läxa|sida/iu))selectors=[".book-note"];
- return selectors.flatMap(sel=>{const el=body.querySelector(sel);if(!el||el.closest(".step,.answer,details,[hidden],.question,.teacher-note,.lesson-action"))return [];return [{slide:n,origin:"webblektion",field:sel,html:el.outerHTML}];});
+ const selected=new Set(selectors.flatMap(sel=>[...body.querySelectorAll(sel)]));
+ // Preserve the actual lektionsordning, including equations between paragraphs.
+ return [...body.children].filter(el=>selected.has(el)&&!el.closest(".step,.answer,details,[hidden],.question,.teacher-note,.lesson-action")).map(el=>({slide:n,origin:"webblektion",field:selectors.find(sel=>el.matches(sel.replace(/^:scope > /,"")))??"body-copy",html:el.outerHTML}));
 }
 // Existing source fields are authored explanations, not generated answers.
 // Primary: clear explanation + why. Secondary: concise summary.
@@ -46,7 +55,7 @@ export function guideExcerpts({pack,proposal,question,doc}){
   const source=pack.support[n-1];if(!source)continue;
   const fragments=sourceStatements(lesson,n,question,doc);
   let fields=i===0?["basic","why"]:["summary"];
-  if(lesson==="fy1"&&n===2&&contains(question,/halveringstid/iu)&&fragments.length){result.push(...fragments);continue;}
+  if(lesson==="fy1"&&(n===8&&fragments.length>=4||n===2&&contains(question,/halveringstid/iu)&&fragments.length)){result.push(...fragments);continue;}
   if(i===0&&contains(question,/enklare|annat sätt|förstår inte|fattar inte/iu)&&hasContent(source.alt))fields=["basic","alt"];
   if(!fields.some(k=>hasContent(source[k])))fields=["summary"];
   for(const key of fields)if(hasContent(source[key]))fragments.push({slide:n,origin:"Jafla 1.0/1.5",field:key,html:source[key]});

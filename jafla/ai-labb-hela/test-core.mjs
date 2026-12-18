@@ -112,3 +112,20 @@ for(const lesson of ["fy1","ma3c"]){
  assert.deepEqual(guideExcerpts({pack,proposal:{s:[]},question:"?",doc:null}),[]);
 }
 console.log("PASS: existing source explanations on every slide, no copied exercise solutions, no answer on abstention.");
+
+const {directGuideLookup,rankedGuideSources}=await import("./guide-search.mjs");
+const {guideMaps}=await import("./guide.mjs");
+for(const [lesson,q,expected] of [
+ ["fy1","Hur kan uran bli bly",[12]],["fy1","Hur kan uran-238 sönderfalla till bly-206?",[12]],
+ ["fy1","Hur blir uran till bly?",[12]],["fy1","Hur kan bly bli uran",[]],
+ ["fy1","Hur fungerar massdefekt",[8]],["fy1","Vad menas med massdefekten?",[8]],
+ ["fy1","Vad är halveringstid?",[2]],["fy1","Vad är alfasönderfall?",[3]],
+ ["fy1","Vad betyder betasönderfall?",[4]],["fy1","Vad är elektroninfångning?",[5]],
+ ["fy1","Vad är bindningsenergi per nukleon?",[11]],["fy1","Vad är masstal?",[1]],
+ ["ma3c","Vad är tangens?",[3]],["ma3c","Vad är hypotenusan?",[2]],["ma3c","Vad betyder likformighet?",[1]],["ma3c","Vad är arccos?",[7]]
+])assert.deepEqual(directGuideLookup(lesson,q)?.s,expected,lesson+": "+q);
+for(const [lesson,q] of [["fy1","Hur fungerar massdefekt vid beta plus?"],["fy1","Är det alltid massdefekt?"],["fy1","Vad är derivatans definition?"],["fy1","Kan dotterkärnan vara tyngre?"],["ma3c",guideQ],["ma3c","Visa skalfaktor 2,5"],["fy1","Vad blir mitt betyg om jag kan massdefekt?"]])assert.equal(directGuideLookup(lesson,q),null,q);
+const fyPack=JSON.parse(readFileSync(new URL("fy1.json",import.meta.url),"utf8"));
+for(const [q,n] of [["Hur kan uran bli bly",12],["Hur fungerar massdefekt",8]])assert.equal(rankedGuideSources({lesson:"fy1",question:q,pack:fyPack,map:guideMaps.fy1})[0].n,n);
+assert.deepEqual(rankedGuideSources({lesson:"fy1",question:"Derivata?",pack:fyPack,map:guideMaps.fy1}),[]);
+console.log("PASS: direct source lookup across both lessons; reversed direction, compound and out-of-scope questions; ranked titles outrank mere mentions.");
