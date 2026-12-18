@@ -100,3 +100,15 @@ assert.deepEqual(reversed.s,[]);assert.equal(reversed.a,"none");assert.ok(revers
 assert.ok(relatedGuideSlides("fy1","Hur kan bly bli uran").includes(12));
 assert.deepEqual(relatedGuideSlides("fy1","Derivata?"),[]);
 console.log("PASS: empty model route is a safe abstention; transparent separate word search.");
+
+const {guideExcerpts}=await import("./guide-answer.mjs");
+for(const lesson of ["fy1","ma3c"]){
+ const pack=JSON.parse((await import("node:fs")).readFileSync(new URL("./"+lesson+".json",import.meta.url)));
+ for(let n=1;n<=pack.support.length;n++){
+  const rows=guideExcerpts({pack,proposal:{s:[n]},question:"Förklara detta",doc:null});
+  assert.ok(rows.length,lesson+" bild "+n+" saknar källförklaring");
+  for(const row of rows){assert.ok(["basic","why","alt","summary"].includes(row.field));assert.equal(row.html,pack.support[n-1][row.field]);assert.equal(row.slide,n);}
+ }
+ assert.deepEqual(guideExcerpts({pack,proposal:{s:[]},question:"?",doc:null}),[]);
+}
+console.log("PASS: existing source explanations on every slide, no copied exercise solutions, no answer on abstention.");
