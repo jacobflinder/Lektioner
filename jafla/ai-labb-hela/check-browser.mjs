@@ -35,6 +35,45 @@ try{
    const r=JSON.parse(await page.locator("#diagnostics").textContent());assert.equal(r.routeMethod,"local-search");assert.equal(r.raw.length,0);
    return msg;
   }
+  // No model calls for independent retrieval, figures or feedback.
+  const callsBeforePractice=await page.evaluate(()=>window.__calls.length);
+  await page.locator("#train").click();
+  const dlg=page.locator("#training");
+  assert.ok(await dlg.isVisible());
+  assert.equal(await dlg.locator(".training-option").count(),0);
+  assert.equal(await dlg.getByRole("button",{name:"Visa en ledtråd"}).count(),0);
+  assert.ok(await dlg.locator(lesson==="fy1"?"math":"svg").count()>0);
+  await dlg.getByRole("button",{name:"Jag har gjort ett eget försök"}).click();
+  await dlg.locator(".training-option").first().click();
+  await dlg.getByRole("button",{name:"Nästa övning",exact:true}).click();
+  await dlg.getByRole("button",{name:"Jag har gjort ett eget försök"}).click();
+  await dlg.getByRole("button",{name:"Visa en ledtråd"}).click();
+  await dlg.getByRole("button",{name:"Visa nästa lösningssteg"}).click();
+  await dlg.locator(".training-option").first().click();
+  await dlg.getByRole("button",{name:"Nästa övning",exact:true}).click();
+  await dlg.getByRole("button",{name:"Jag har gjort ett eget försök"}).click();
+  assert.equal(await dlg.getByRole("button",{name:"Visa nästa lösningssteg"}).count(),0);
+  await dlg.locator(".training-option").first().click();
+  await dlg.getByRole("button",{name:"Nästa övning",exact:true}).click();
+  assert.equal(await dlg.getByRole("button",{name:"Visa en ledtråd"}).count(),0);
+  await dlg.getByRole("button",{name:"Jag har gjort ett eget försök"}).click();
+  await dlg.locator(".training-option").first().click();
+  await dlg.getByRole("button",{name:"Visa sammanställning"}).click();
+  assert.match(await dlg.textContent(),/1 ledtråd, 1 visade steg/);
+  assert.match(await dlg.textContent(),/Inget betyg/);
+  await dlg.getByRole("button",{name:"Tillbaka till lektionen"}).click();
+  await page.locator("#repeat").click();
+  assert.match(await dlg.textContent(),/Repetera utan stöd/);
+  await dlg.getByRole("button",{name:"Jag kan inte ännu"}).click();
+  await dlg.getByRole("button",{name:"Visa sammanställning"}).click();
+  await dlg.getByRole("button",{name:"Tillbaka till lektionen"}).click();
+  assert.equal(await page.evaluate(()=>window.__calls.length),callsBeforePractice);
+  if(lesson==="fy1"){
+   await lookup("Kan du förklara skillnaden mellan B+ och B- sönderfall",4,/neutron blir proton/);
+   const answer=await lookup("Hur mycket massa försvinner om 1.34 Mev frigörs?",8,/Dina värden · lokal beräkning/);
+   assert.match(await answer.textContent(),/2,389 · 10⁻³⁰ kg/);
+   await page.locator("#clear").click();
+  }
   if(lesson==="fy1"){
    // Real reported questions, actual lesson DOM and help bank; no fabricated model output.
    const uranium=await lookup("Hur kan uran bli bly",12,/En sönderfallskedja börjar med uran-238 och slutar med stabilt bly-206/);
