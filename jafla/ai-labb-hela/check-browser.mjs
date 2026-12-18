@@ -45,11 +45,11 @@ try{
    await page.getByRole("button",{name:"Använd: Pröva egna triangelvärden",exact:true}).click();
    const panel=frame.locator("[data-guide-adapted]");
    assert.match(await panel.textContent(),/65°, hypotenusa: 5 m/);
-   assert.equal(await panel.locator("math").count(),0);
+   assert.equal(await panel.locator("[data-guide-calculation] math").count(),0);
    assert.equal(await frame.locator(".slide.active [data-right-triangle]").count(),1);
    for(let i=0;i<4;i++)await panel.getByRole("button",{name:"Visa nästa steg",exact:true}).click();
    assert.match(await panel.textContent(),/4,53/);
-   assert.equal(await panel.locator("math").count(),4);
+   assert.equal(await panel.locator("[data-guide-calculation] math").count(),4);
    await guide("Visa skalfaktor 2,5",{s:[1],a:"scale",k:2.5});
    await page.getByRole("button",{name:"Använd: Ändra skalfaktor",exact:true}).click();
    assert.equal(await frame.locator("#trig-scale-k").inputValue(),"2.5");
@@ -59,6 +59,8 @@ try{
   }
   await guide("Var finns exempeluppgifter?",{s:[2],a:"practice"});
   assert.match(await page.locator("#history").textContent(),/Öppna Jafla-övningar · bild 2/);
+  await page.getByRole("button",{name:"Öppna Jafla-övningar · bild 2",exact:true}).click();
+  assert.equal(await frame.locator("#jafla-launch").getAttribute("aria-expanded"),"true");
   const guideCalls=await page.evaluate(()=>window.__calls.filter(c=>c.type==="ask"));
   assert.ok(guideCalls.every(c=>c.maxNewTokens===96&&c.thinking===false));
   assert.match(guideCalls[0].messages[0].content,/Lektionskarta/);
