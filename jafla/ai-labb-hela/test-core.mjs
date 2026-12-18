@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {figure} from "./engine.mjs";
 import {evaluateAST,nuclearBalance,parseOutput,rankExamples,localCompute} from "./core.mjs";
-import {selectSources,budgets,memoryError,historyContext} from "./context-budget.mjs";
+import {selectSources,selectDialogueSources,dialogueMandate,budgets,memoryError,historyContext} from "./context-budget.mjs";
 const n=value=>({op:"number",value:String(value)});
 assert.ok(Math.abs(evaluateAST({op:"sinDeg",arg:n(30)})-.5)<1e-12);
 assert.ok(Math.abs(evaluateAST({op:"arccosDeg",arg:n(.5)})-60)<1e-12);
@@ -44,3 +44,13 @@ assert.ok(memoryError("failed to call OrtRun(). ERROR_CODE: 6, ERROR_MESSAGE: st
 assert.ok(!memoryError("syntax error"));assert.equal(historyContext([{q:"fråga",a:"a".repeat(900)}],400),"");
 assert.ok(budgets.small.inputTokens<budgets.normal.inputTokens);assert.ok(budgets.small.outputDirect<budgets.normal.outputDirect);
 console.log("PASS: whole-lesson retrieval, Swedish inflection, prompt caps and allocation-error recognition.");
+
+const brief=selectDialogueSources({pages,cards,support,examples:[],active:0,question:"Vad menas med massdefekten?"});
+assert.equal(brief.primary,"L3");assert.ok(brief.ids.includes("L3")&&brief.ids.includes("P3")&&brief.ids.includes("K2"));
+assert.ok(brief.text.length<=1900);
+const shorter=selectDialogueSources({pages,cards,support,examples:[],active:1,question:"Kan dotterkärnan vara tyngre?",small:true});
+assert.ok(shorter.text.length<=950);assert.equal(shorter.primary,"L2");
+assert.match(dialogueMandate,/egna ämneskunskaper/);assert.match(dialogueMandate,/inte JSON/);
+assert.equal(budgets.dialog.outputDirect,128);assert.equal(budgets.dialog.outputThink,384);
+assert.ok(memoryError("failed to call OrtRun(). ERROR_CODE: 1, ERROR_MESSAGE: BufferManager::Download Failed to execute 'mapAsync' on 'GPUBuffer': [Invalid Buffer (unlabeled)]"));
+console.log("PASS: minimal dialogue, native subject knowledge mandate, invalid GPU buffer recognition.");
