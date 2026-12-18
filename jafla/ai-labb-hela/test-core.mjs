@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {figure} from "./engine.mjs";
 import {evaluateAST,nuclearBalance,parseOutput,rankExamples,localCompute} from "./core.mjs";
-import {selectSources,selectDialogueSources,dialogueMandate,budgets,memoryError,historyContext} from "./context-budget.mjs";
+import {selectSources,selectDialogueSources,dialogueMandate,lessonAnchors,catchupRequest,dialogueHistory,dialogueDisplay,budgets,memoryError,historyContext} from "./context-budget.mjs";
 const n=value=>({op:"number",value:String(value)});
 assert.ok(Math.abs(evaluateAST({op:"sinDeg",arg:n(30)})-.5)<1e-12);
 assert.ok(Math.abs(evaluateAST({op:"arccosDeg",arg:n(.5)})-60)<1e-12);
@@ -50,7 +50,21 @@ assert.equal(brief.primary,"L3");assert.ok(brief.ids.includes("L3")&&brief.ids.i
 assert.ok(brief.text.length<=1900);
 const shorter=selectDialogueSources({pages,cards,support,examples:[],active:1,question:"Kan dotterkärnan vara tyngre?",small:true});
 assert.ok(shorter.text.length<=950);assert.equal(shorter.primary,"L2");
-assert.match(dialogueMandate,/egna ämneskunskaper/);assert.match(dialogueMandate,/inte JSON/);
-assert.equal(budgets.dialog.outputDirect,128);assert.equal(budgets.dialog.outputThink,384);
+assert.match(dialogueMandate,/egna ämneskunskaper/);assert.match(dialogueMandate,/Ingen JSON/);
+assert.equal(budgets.dialog.outputDirect,176);assert.equal(budgets.dialog.outputThink,384);
 assert.ok(memoryError("failed to call OrtRun(). ERROR_CODE: 1, ERROR_MESSAGE: BufferManager::Download Failed to execute 'mapAsync' on 'GPUBuffer': [Invalid Buffer (unlabeled)]"));
 console.log("PASS: minimal dialogue, native subject knowledge mandate, invalid GPU buffer recognition.");
+
+const missed="Jag var sjuk under lektionen och behöver få en tydlig förklaring. Jag tycker det är så svårt";
+assert.ok(catchupRequest(missed));
+const initial=selectDialogueSources({pages,cards,support,examples:[],active:2,question:missed,lessonId:"fy1"});
+assert.equal(initial.primary,"L1");assert.ok(initial.catchup);assert.ok(initial.ids.includes("A1")&&initial.ids.includes("P1"));
+assert.match(initial.text,/Beta−: A oförändrat, Z\+1/);assert.match(initial.text,/Gamma: A och Z oförändrade/);
+assert.match(lessonAnchors.ma3c.text,/sin v=a\/c, cos v=b\/c, tan v=a\/b/);
+assert.ok(selectDialogueSources({pages,cards,support,examples:[],active:2,question:missed,lessonId:"fy1",small:true}).text.length<=950);
+const old=[{q:"Jag missade lektionen, hjälp",a:"Förklarande mening. ".repeat(100)+"Hur många neutroner finns i kärnan?"}];
+assert.match(dialogueHistory(old,300),/Hur många neutroner finns i kärnan\?$/);assert.ok(dialogueHistory(old,300).length<=300);
+const visible=dialogueDisplay("En korrekt mening som tar lite plats. Det viktiga att tän",true);assert.equal(visible.answer,"En korrekt mening som tar lite plats.");assert.ok(visible.cutTail);
+assert.equal(dialogueDisplay("Både A och Z måste alltid ändras. Det viktiga att tän",true).answer,"Både A och Z måste alltid ändras."); // never conceal a complete factual error
+assert.equal(dialogueDisplay("En hel mening. En oavslutad",false).cutTail,false);
+console.log("PASS: catch-up teaching route, source-checked fact anchors, last check question, incomplete-tail presentation.");
