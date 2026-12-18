@@ -1,4 +1,4 @@
-import {guideNames,sides,trianglePlan} from "./guide.mjs?v=20261218-guide";
+import {guideNames,sides,trianglePlan} from "./guide.mjs?v=20261218-nomatch";
 const shown=el=>!!el&&el.getClientRects().length>0&&!el.closest("[hidden],[aria-hidden=true]")&&el.ownerDocument.defaultView.getComputedStyle(el).visibility!=="hidden";
 const fmt=v=>String(Number(v.toPrecision(8))).replace(".",",");
 const elem=(d,tag,t)=>{const e=d.createElement(tag);if(t!==undefined)e.textContent=t;return e};
