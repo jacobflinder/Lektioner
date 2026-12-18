@@ -32,7 +32,19 @@ const topics={
 const normalize=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("sv").replace(/[–−]/gu,"-").replace(/[?!.,;]+$/gu,"").trim().replace(/\s+/gu," ");
 const topic=q=>normalize(q).replace(/^(?:(?:hej|snälla) +)?(?:kan du (?:förklara|berätta om)|förklara|vad (?:är|betyder|innebär|menas med)|hur fungerar|hur kan|hur(?= blir)|berätta om|jag förstår inte|jag fattar inte) +/u,"").replace(/^blir +/u,"").replace(/ (?:snälla|tack|egentligen)$/u,"");
 export function directGuideLookup(lesson,question){
- const t=topic(question);
+ let t=topic(question);
+ // Swedish keyboard shorthand (B+/B-, β+/β-) is only normalized inside
+ // explicit beta-decay concept questions; do not reinterpret arbitrary B.
+ if(lesson==="fy1"){
+  t=t.replace(/(?:\b(?:beta|b)|β)\s*([+-])/gu,(_,sign)=>sign==="+"?"beta plus":"beta minus");
+  if(/^(?:skillnaden mellan )?beta (?:plus och beta minus|minus och beta plus)(?:[ -]?sönderfall(?:et)?)?$/u.test(t)||/^beta (?:plus|minus)(?:[ -]?sönderfall(?:et)?)?$/u.test(t)){
+   return {s:[4],a:"open",reason:"direkt begreppsträff: betasönderfall"};
+  }
+  // Strictly bounded inverse of the mass-energy relation already taught on
+  // image 8. No interpretation of additional conditions or model arithmetic.
+  const amount=t.match(/^hur mycket massa (?:försvinner|minskar|omvandlas) om (\d{1,6}(?:[.,]\d{1,8})?) mev frigörs$/u);
+  if(amount){const energy=Number(amount[1].replace(",","."));if(energy>0&&energy<=1e6)return {s:[8],a:"open",calculation:{kind:"mass-from-mev",energy},reason:"lokal beräkning ur E = Δmc²"};}
+ }
  // Direction matters: the source covers U -> Pb, not the reverse.
  if(lesson==="fy1"&&/^(?:från )?bly(?:[- ]206)? (?:bli(?:r)?|till|omvandlas till|förvandlas till|sönderfall(?:er|a) till|→) uran(?:[- ]238)?$/u.test(t))return {s:[],a:"none",reason:"riktningen stöds inte av lektionsmaterialet"};
  const hits=(topics[lesson]??[]).filter(([,re])=>re.test(t));
@@ -43,7 +55,7 @@ export function directGuideLookup(lesson,question){
 // Rank all explanatory slides before asking AI. Intro/recap are not competing
 // explanations unless explicitly requested. Title matches outweigh mentions,
 // and rare terms weigh more than generic lesson vocabulary.
-const stop=new Set("vad hur kan kunde du jag man min och eller det den de en ett är om som på av för med till från att har blir bli fungerar förklara betyder menas vilken vilket vilka visa varför räkna beräkna exempel gärna hjälp fråga svårt".split(" "));
+const stop=new Set("vad hur kan kunde du jag man min och eller det den de en ett är om som på av för med till från att har blir bli fungerar förklara betyder menas vilken vilket vilka visa varför skillnaden mellan mycket räkna beräkna exempel gärna hjälp fråga svårt".split(" "));
 const words=s=>[...new Set(normalize(String(s??"").replace(/<[^>]*>/gu," ")).match(/[\p{L}\d]+/gu)??[])].filter(x=>x.length>=3&&!stop.has(x));
 const match=(a,b)=>a===b||a.length>=4&&b.length>=4&&(a.startsWith(b)||b.startsWith(a));
 const has=(terms,t)=>terms.some(w=>match(w,t));

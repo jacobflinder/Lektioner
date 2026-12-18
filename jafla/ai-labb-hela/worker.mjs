@@ -1,3 +1,4 @@
+import {templateMessages} from "./chat-template.mjs?v=20261218-training";
 import {visibleModelText} from '../ai-labb/guard.mjs?v=20261217-11';
 // Lokal WebGPU-inferens. Ingen fjärrgenerering eller reserv-API.
 let processor,model,transformers,isQwen=false,loading=false,generating=false;
@@ -17,15 +18,16 @@ self.onmessage=async({data:d})=>{let details={phase:d.type};try{
  }
  if(d.type==='ask'&&model&&!generating){
  generating=true;const start=performance.now();
- const messages=d.messages.map(m=>({role:m.role,content:[{type:'text',text:m.content}]}));
+ const messages=templateMessages(d.messages,{isQwen,hasImage:!!d.image});
  let image=null;
  if(d.image){
   if(typeof transformers.RawImage?.fromBlob!=='function')throw Error('Den valda modellmiljön stöder inte bildinläsning här.');
   image=await transformers.RawImage.fromBlob(d.image);
-  messages[messages.length-1].content.unshift({type:'image'});
+
  }
  // Använd modellens egna resonemangsinställning; ingen extra inferens.
  const thinkingRequested=d.thinking===true&&d.stage==='explain';
+ details={phase:'chat-template',messageFormat:isQwen?'multimodal-list':'text-with-image-block'};
  const prompt=processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:thinkingRequested,tokenizer_kwargs:{enable_thinking:thinkingRequested}});
  // Kontrollera den renderade mallen, inte bara den begärda inställningen.
  let thinkingTemplateDiffers=null;
