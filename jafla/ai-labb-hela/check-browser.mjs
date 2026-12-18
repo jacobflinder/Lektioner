@@ -17,6 +17,53 @@ try{
   const coverage=await page.locator("#coverage").textContent();assert.match(coverage,new RegExp(count+" / "+count+" lektionsbilder"));assert.match(coverage,new RegExp(cards+" kunskapskort"));assert.match(coverage,new RegExp(examples+" förberedda övningar"));
   const text=await page.locator("#underlag").textContent();for(let i=1;i<=count;i++){assert.ok(text.includes("[L"+i+"]"));assert.ok(text.includes("[P"+i+"]"));}
   for(let i=1;i<=cards;i++)assert.ok(text.includes("[K"+i+"]"));
+  assert.equal(await page.locator("#answer-style").inputValue(),"guide");
+  const frame=page.frameLocator("#lesson");
+  async function guide(q,output,ok=true){
+   await page.evaluate(o=>window.__outputs.push(o),JSON.stringify(output));
+   await page.locator("#question").fill(q);await page.locator("#ask").click();
+   await page.waitForFunction(ok=>document.querySelector("#status").textContent.includes(ok?"Guideval klart":"Guidefel"),ok);
+  }
+  if(lesson==="fy1"){
+   await guide("Hur kan uran bli bly?",{s:[12,3,4],a:"step"});
+   assert.match(await page.locator("#slide").textContent(),/Aktuell bild 12/);
+   assert.equal(await frame.locator("#bild-12 .step.open").count(),0);
+   await page.getByRole("button",{name:"Visa nästa lektionssteg",exact:true}).click();
+   assert.equal(await frame.locator("#bild-12 .step.open").count(),1);
+   await page.getByRole("button",{name:"Markera synlig formel",exact:true}).click();
+   assert.ok(await frame.locator("#bild-12 [data-guide-mark]").count()>0);
+   await guide("Visa beta plus",{s:[4],a:"beta+"});
+   await page.getByRole("button",{name:"Använd: Visa beta-plus",exact:true}).click();
+   assert.equal(await frame.locator('[data-beta="plus"]').getAttribute("aria-pressed"),"true");
+   await guide("Hur korrigeras elektronmassorna vid beta plus?",{s:[10],a:"el+"});
+   await page.getByRole("button",{name:"Använd: Elektronmassor: beta-plus",exact:true}).click();
+   assert.equal(await frame.locator("[data-nuclear-electrons]").getAttribute("data-nuclear-selected"),"plus");
+  }else{
+   await guide("En stege 5 m lutar 65° mot marken. Hur högt når den?",{s:[3],a:"tri",v:65,l:5,u:"m",k:"c",x:"a"});
+   assert.match(await page.locator("#slide").textContent(),/Aktuell bild 3/);
+   assert.equal(await frame.locator("[data-guide-adapted]").count(),0);
+   await page.getByRole("button",{name:"Använd: Pröva egna triangelvärden",exact:true}).click();
+   const panel=frame.locator("[data-guide-adapted]");
+   assert.match(await panel.textContent(),/65°, hypotenusa: 5 m/);
+   assert.equal(await panel.locator("math").count(),0);
+   assert.equal(await frame.locator(".slide.active [data-right-triangle]").count(),1);
+   for(let i=0;i<4;i++)await panel.getByRole("button",{name:"Visa nästa steg",exact:true}).click();
+   assert.match(await panel.textContent(),/4,53/);
+   assert.equal(await panel.locator("math").count(),4);
+   await guide("Visa skalfaktor 2,5",{s:[1],a:"scale",k:2.5});
+   await page.getByRole("button",{name:"Använd: Ändra skalfaktor",exact:true}).click();
+   assert.equal(await frame.locator("#trig-scale-k").inputValue(),"2.5");
+   assert.equal(await frame.locator("[data-trig-triangle=scaled]").getAttribute("data-k"),"2.5");
+   await guide("En stege 5 m lutar 65°",{s:[3],a:"tri",v:66,l:5,u:"m",k:"c",x:"a"},false);
+   assert.equal(await frame.locator("[data-guide-adapted]").count(),0);
+  }
+  await guide("Var finns exempeluppgifter?",{s:[2],a:"practice"});
+  assert.match(await page.locator("#history").textContent(),/Öppna Jafla-övningar · bild 2/);
+  const guideCalls=await page.evaluate(()=>window.__calls.filter(c=>c.type==="ask"));
+  assert.ok(guideCalls.every(c=>c.maxNewTokens===96&&c.thinking===false));
+  assert.match(guideCalls[0].messages[0].content,/Lektionskarta/);
+  await page.locator("#clear").click();await page.evaluate(()=>window.__calls=[]);
+  await page.locator("#answer-style").selectOption("dialog");
   assert.equal(await page.locator("#answer-style").inputValue(),"dialog");
   await page.evaluate(()=>window.__outputs.push("Detta är ett vanligt lärarsvar."));
   await page.locator("#question").fill("Vad är derivatans definition?");await page.locator("#ask").click();
