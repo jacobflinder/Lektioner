@@ -10,7 +10,7 @@ try{
    if(window!==window.top)return;
    if(!navigator.gpu)Object.defineProperty(navigator,"gpu",{configurable:true,value:{}});
    window.__calls=[];window.__outputs=[];
-   window.Worker=class{postMessage(d){window.__calls.push({type:d.type,messages:d.messages,model:d.model,thinking:d.thinking,maxInputTokens:d.maxInputTokens,maxNewTokens:d.maxNewTokens});const answer=(d.type==="load"?null:window.__outputs.shift())??'{"outcome":"answer","answer":"Test av $x=5$.","citations":["L2"],"steps":[{"title":"Första steget","text":"Beräkna $x=5$."}],"suggestions":["Varför?"],"figure":{"version":1,"kind":"right-triangle","legs":[6,8]}}';queueMicrotask(()=>this.onmessage?.({data:d.type==="load"?{type:"ready"}:answer?.error?{type:"error",request:d.request,error:answer.error}:{type:"answer",request:d.request,answer,tokens:50,inputTokens:1000,ms:1}}));}terminate(){}};
+   window.Worker=class{postMessage(d){window.__calls.push({type:d.type,messages:d.messages,model:d.model,thinking:d.thinking,maxInputTokens:d.maxInputTokens,maxNewTokens:d.maxNewTokens});const answer=(d.type==="load"?null:window.__outputs.shift())??'{"outcome":"answer","answer":"Test av $x=5$.","citations":["L2"],"steps":[{"title":"Första steget","text":"Beräkna $x=5$."}],"suggestions":["Varför?"],"figure":{"version":1,"kind":"right-triangle","legs":[6,8]}}';queueMicrotask(()=>this.onmessage?.({data:d.type==="load"?{type:"ready"}:answer?.error?{type:"error",request:d.request,error:answer.error}:{type:"answer",request:d.request,answer:typeof answer==="object"?answer.answer:answer,hitLimit:!!answer?.hitLimit,tokens:50,inputTokens:1000,ms:1}}));}terminate(){}};
   });
   await page.goto(base+"/jafla/ai-labb-hela/?lesson="+lesson+"&model=qwen");
   await page.waitForFunction(()=>document.querySelector("#coverage")?.textContent?.includes("kunskapskort från 2.0"),{},{timeout:25000});
@@ -24,7 +24,7 @@ try{
   assert.match(await page.locator("#history").textContent(),/vanligt lärarsvar/);
   assert.ok(!(await page.locator("#history").textContent()).includes("råa svar visas ändå"));
   const plain=await page.evaluate(()=>window.__calls.find(c=>c.type==="ask"));
-  assert.equal(plain.maxNewTokens,128);assert.equal(plain.maxInputTokens,1536);
+  assert.equal(plain.maxNewTokens,176);assert.equal(plain.maxInputTokens,1536);
   assert.ok(plain.messages[0].content.includes("egna ämneskunskaper"));
   assert.ok(!plain.messages[0].content.includes("Returnera i första hand JSON"));
   const bufferErr="failed to call OrtRun(). ERROR_CODE: 1, ERROR_MESSAGE: Failed to download data from buffer. Failed to execute 'mapAsync' on 'GPUBuffer': [Invalid Buffer (unlabeled)] is invalid due to a previous error.";
@@ -34,6 +34,17 @@ try{
   const bufferRetry=await page.evaluate(()=>window.__calls.slice(-3));
   assert.deepEqual(bufferRetry.map(c=>c.type),["ask","load","ask"]);assert.equal(bufferRetry[0].maxInputTokens,1536);assert.equal(bufferRetry[2].maxInputTokens,1024);assert.equal(bufferRetry[2].maxNewTokens,128);
   assert.equal(bufferRetry[1].model,"huggingworld/Qwen3.5-4B-ONNX");
+  const missed="Jag var sjuk under lektionen och behöver få en tydlig förklaring. Jag tycker det är så svårt";
+  await page.evaluate(()=>window.__outputs.push({answer:"Här är en komplett förklarande mening. Det viktiga att tän",hitLimit:true}));
+  await page.locator("#question").fill(missed);await page.locator("#ask").click();
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Testsvaret är klart")&&document.querySelector("#history").textContent.includes("Här är en komplett"));
+  assert.match(await page.locator("#history").textContent(),/Den ofullständiga slutmeningen finns i råsvaret/);
+  assert.ok(!(await page.locator("#history").textContent()).includes("Det viktiga att tän"));
+  assert.match(await page.locator("#diagnostics").textContent(),/Det viktiga att tän/);
+  const catchup=await page.evaluate(()=>window.__calls.at(-1));
+  assert.match(catchup.messages[0].content,/Börja i lektionsbild 1/);
+  assert.match(catchup.messages.at(-1).content,/\[A1\]/);assert.match(catchup.messages.at(-1).content,/\[P1\]/);
+  if(lesson==="fy1")assert.match(catchup.messages.at(-1).content,/Gamma: A och Z oförändrade/);
   await page.locator("#clear").click();await page.evaluate(()=>window.__calls=[]);
   await page.locator("#answer-style").selectOption("structured");
   await page.locator("#question").fill("Kan du ge en fullständig lösning och visa en figur?");
