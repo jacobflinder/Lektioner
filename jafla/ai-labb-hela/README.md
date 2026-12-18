@@ -12,6 +12,11 @@ Samma pedagogiska uppdrag som Jafla 2.0: förmedla hela webblektionens innehåll
 - 2.0:s figurmotor och DOM-baserade matematikrenderare återanvänds i kopia. Numeriska beräkningar samt A/Z-balans körs lokalt med avgränsad JavaScript. 2.0:s avgränsade symboliska AST-motor är dessutom kopplad till SymPy via den befintliga Pyodide-workerprincipen; faktisk browserkörning behöver verifieras. Inget klientresultat är en oberoende serverattest. Figuren är motorberäknad, modellens val av indata kan vara fel. Experimentell bildavläsning är tvåstegad med bekräftelse; faktisk modellkompatibilitet ej verifierad.
 - Fria frågor, fullständiga vanliga övningslösningar, klickbara steg, följdfrågor, figurer, parametrar, källbildslänkar, export av råsvar och mätvärden. Ingen extra AI-svarscensur på grund av misstänkt ämnesfel. Ostrukturerat svar visas som text, aldrig modellgenererad HTML. Inga prov/Veckokoll eller privata lärarkällor.
 
+## Lärarsamtal 2026-12-18
+- Lärarens tidigare erfarenhet av lådprincipstestet är referens, inte ett godkännande. Standard är nu kort, naturlig dialog med 128 svarstokens direkt och 384 vid resonemang, liten källkontext från hela kunskapsbanken och utan JSON- eller verktygskrav. Modellen får använda egna matematik- och fysikkunskaper utan att påstå att de kommer från källan. Följ originalmetod när den finns i underlaget. Fullständiga längre lösningar, verktyg och figurer prövas i det explicita fördjupade läget.
+- WebGPU/mapAsync/Invalid Buffer är ett GPU-resursfel med okänd grundorsak; räknas nu som återhämtningsbart. En ny worker försöker igen med mindre kontext, samma modell. Vid kvarvarande fel frigörs modellen, frågan återställs och råfelet samt fas/antal indatatokens (när känt) sparas i testprotokollet. Inget förberett AI-svar. Fel återges inte som matematik.
+- Faktisk jämförelse mellan det äldre lådprincipstestet och denna körning måste göras på lärarens dator. Inga lektionsfiler, modellvikter eller kursgranskningar ändrade.
+
 ## Kör
 Från reporoten på Mac: checkout `main`; `python3 -m http.server 8795 --bind 127.0.0.1`; öppna http://127.0.0.1:8795/jafla/ai-labb-hela/ i Chrome/Edge. Välj lektion och modell (Qwen 4B, Gemma E4B, Qwen 0.8B). En modell/flik åt gången. Nedladdning och inferens kan ta lång tid. Inga personuppgifter, inga verkliga bedömningsuppgifter. Lokal export på begäran.
 
