@@ -20,7 +20,7 @@ function ownAnswer(){
   const check=document.createElement('button');check.type='button';check.textContent='Kontrollera';form.append(label,check);
   const keys=document.createElement('div');keys.className='j15-keyboard';keys.setAttribute('role','group');keys.setAttribute('aria-label','Matematiska tecken');
   const preview=document.createElement('div');preview.className='j15-preview';preview.hidden=true;
-  const refresh=()=>{preview.hidden=!input.value.trim();if(preview.hidden){preview.replaceChildren();return}try{preview.innerHTML='<small>Så läser Jafla ditt uttryck:</small>'+engine.preview(input.value)}catch{preview.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}};
+  const refresh=()=>{preview.hidden=!input.value.trim();if(preview.hidden){preview.replaceChildren();return}try{preview.innerHTML='<small>Så läser Jafla ditt uttryck:</small>'+engine.previewAnswer(q,input.value)}catch{preview.textContent='Uttrycket är ännu inte fullständigt eller entydigt.'}};
   function insert(text,offset=text.length){if(input.readOnly)return;let a=input.selectionStart??input.value.length,b=input.selectionEnd??a;if(input.value.length-b+a+text.length>input.maxLength)return;input.setRangeText(text,a,b,'end');input.focus();input.setSelectionRange(a+offset,a+offset);refresh()}
   for(const [name,desc,str,offset] of [['a/b','Infoga bråk','/()',2],['√','Infoga kvadratrot','√()',2],['²','Kvadrera','^2',2],['10ⁿ','Tiopotens','×10^()',5],['( )','Parenteser','()',1],['−','Minustecken','−',1],['·','Multiplikation','·',1],[',','Decimaltecken',',',1]]){const b=button(name,()=>insert(str,offset));b.setAttribute('aria-label',desc);b.addEventListener('pointerdown',e=>e.preventDefault());keys.append(b)}
   input.addEventListener('input',refresh);
