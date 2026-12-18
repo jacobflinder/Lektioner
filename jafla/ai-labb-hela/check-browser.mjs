@@ -44,7 +44,7 @@ try{
    assert.equal(await frame.locator("[data-guide-adapted]").count(),0);
    await page.getByRole("button",{name:"Använd: Pröva egna triangelvärden",exact:true}).click();
    const panel=frame.locator("[data-guide-adapted]");
-   assert.match(await panel.textContent(),/65°, hypotenusa: 5 m/);
+   assert.match(await panel.textContent(),/65°, hypotenusa: 5\s*m/);
    assert.equal(await panel.locator("[data-guide-calculation] math").count(),0);
    assert.equal(await frame.locator(".slide.active [data-right-triangle]").count(),1);
    for(let i=0;i<4;i++)await panel.getByRole("button",{name:"Visa nästa steg",exact:true}).click();
