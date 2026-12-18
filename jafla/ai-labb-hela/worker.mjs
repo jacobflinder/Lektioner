@@ -2,7 +2,7 @@ import {visibleModelText} from '../ai-labb/guard.mjs?v=20261217-11';
 // Lokal WebGPU-inferens. Ingen fjärrgenerering eller reserv-API.
 let processor,model,transformers,isQwen=false,loading=false,generating=false;
 const send=data=>self.postMessage(data);
-self.onmessage=async({data:d})=>{try{
+self.onmessage=async({data:d})=>{let details={phase:d.type};try{
  if(d.type==='load'){
  if(loading||model)return;loading=true;
  if(!navigator.gpu)throw Error('WebGPU är inte tillgängligt i denna webbläsare.');
@@ -32,13 +32,16 @@ self.onmessage=async({data:d})=>{try{
  try{thinkingTemplateDiffers=prompt!==processor.apply_chat_template(messages,{add_generation_prompt:true,enable_thinking:!thinkingRequested,tokenizer_kwargs:{enable_thinking:!thinkingRequested}})}catch{}
  const thoughtPrefix=prompt.match(/(<think>|<\|channel>thought)\s*$/u)?.[1]||'';
  const openThought=Boolean(thoughtPrefix);
- const inputs=isQwen?await processor(prompt,image?[image]:null):await processor(prompt,image?[image]:null,null,{add_special_tokens:false});
+ details={phase:"processor"};
+ const inputs=isQwen?(image?await processor(prompt,[image]):await processor(prompt)):await processor(prompt,image?[image]:null,null,{add_special_tokens:false});
  const n=inputs.input_ids.dims.at(-1),inputMs=performance.now()-start;
  // Tokenize before inference and refuse oversize prompts before allocating KV cache.
  const cap=Math.min(6144,Math.max(1,Number(d.maxInputTokens)||4096));
+ details={phase:"tokenized",inputTokens:n,inputLimit:cap};
  if(n>cap)throw Error("JAFLA_INPUT_LIMIT: "+n+" input tokens, gräns "+cap);
 
  const limit=Math.min(thinkingRequested?3072:2048,Math.max(1,Number(d.maxNewTokens)||128));
+ details={...details,phase:"generate",outputLimit:limit};send({type:"prepared",request:d.request,inputTokens:n,outputLimit:limit});
  let rawStream='',firstTokenMs=null,firstTextMs=null,preview='',streamThinking=false;
  const streamer=typeof transformers.TextStreamer==='function'&&processor.tokenizer?new transformers.TextStreamer(processor.tokenizer,{
   skip_prompt:true,skip_special_tokens:false,
@@ -62,5 +65,5 @@ self.onmessage=async({data:d})=>{try{
  generating=false;
  send({type:'answer',request:d.request,answer:cleaned.text,tokens,ms:performance.now()-start,inputTokens:n,inputMs,firstTokenMs,firstTextMs,hitLimit:tokens>=limit,thinkingRequested,thinkingBoundary:cleaned.boundary,thinkingTemplateDiffers,openThought,thinkingEmitted:cleaned.thinking||streamThinking,streamAvailable:!!streamer});
  }
- }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e)})}};
+ }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e),details})}};
 

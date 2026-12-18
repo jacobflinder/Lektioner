@@ -17,6 +17,25 @@ try{
   const coverage=await page.locator("#coverage").textContent();assert.match(coverage,new RegExp(count+" / "+count+" lektionsbilder"));assert.match(coverage,new RegExp(cards+" kunskapskort"));assert.match(coverage,new RegExp(examples+" förberedda övningar"));
   const text=await page.locator("#underlag").textContent();for(let i=1;i<=count;i++){assert.ok(text.includes("[L"+i+"]"));assert.ok(text.includes("[P"+i+"]"));}
   for(let i=1;i<=cards;i++)assert.ok(text.includes("[K"+i+"]"));
+  assert.equal(await page.locator("#answer-style").inputValue(),"dialog");
+  await page.evaluate(()=>window.__outputs.push("Detta är ett vanligt lärarsvar."));
+  await page.locator("#question").fill("Vad är derivatans definition?");await page.locator("#ask").click();
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Testsvaret är klart"));
+  assert.match(await page.locator("#history").textContent(),/vanligt lärarsvar/);
+  assert.ok(!(await page.locator("#history").textContent()).includes("råa svar visas ändå"));
+  const plain=await page.evaluate(()=>window.__calls.find(c=>c.type==="ask"));
+  assert.equal(plain.maxNewTokens,128);assert.equal(plain.maxInputTokens,1536);
+  assert.ok(plain.messages[0].content.includes("egna ämneskunskaper"));
+  assert.ok(!plain.messages[0].content.includes("Returnera i första hand JSON"));
+  const bufferErr="failed to call OrtRun(). ERROR_CODE: 1, ERROR_MESSAGE: Failed to download data from buffer. Failed to execute 'mapAsync' on 'GPUBuffer': [Invalid Buffer (unlabeled)] is invalid due to a previous error.";
+  await page.evaluate(err=>window.__outputs.push({error:err},"Lärarsvaret efter nytt GPU-försök."),bufferErr);
+  await page.locator("#question").fill(lesson==="fy1"?"Kan dotterkärnan vara tyngre?":"Vad är tangens?");await page.locator("#ask").click();
+  await page.waitForFunction(()=>document.querySelector("#history").textContent.includes("Lärarsvaret efter nytt GPU-försök."));
+  const bufferRetry=await page.evaluate(()=>window.__calls.slice(-3));
+  assert.deepEqual(bufferRetry.map(c=>c.type),["ask","load","ask"]);assert.equal(bufferRetry[0].maxInputTokens,1536);assert.equal(bufferRetry[2].maxInputTokens,1024);assert.equal(bufferRetry[2].maxNewTokens,128);
+  assert.equal(bufferRetry[1].model,"huggingworld/Qwen3.5-4B-ONNX");
+  await page.locator("#clear").click();await page.evaluate(()=>window.__calls=[]);
+  await page.locator("#answer-style").selectOption("structured");
   await page.locator("#question").fill("Kan du ge en fullständig lösning och visa en figur?");
   await page.locator("#ask").click();
   await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Testsvaret är klart"));
@@ -46,10 +65,10 @@ try{
   assert.equal(retry[1].model,"huggingworld/Qwen3.5-4B-ONNX");
   await page.evaluate(err=>window.__outputs.push({error:err},{error:err}),err);
   await page.locator("#question").fill("Förklara detta");await page.locator("#ask").click();
-  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("Minnesfel"));
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("GPU-/minnesfel"));
   assert.match(await page.locator("#history").textContent(),/Inget AI-svar har skapats/);
   assert.ok(await page.locator("#stop").isDisabled());
-  assert.ok(await page.locator("#ask").isDisabled());
+  assert.equal(await page.locator("#question").inputValue(),"Förklara detta");assert.ok(await page.locator("#ask").isEnabled());
   await page.locator("#question").fill("Ny fråga");assert.ok(await page.locator("#ask").isEnabled());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),"Horisontell overflow");
   assert.ok(!errors.some(x=>/SyntaxError|ReferenceError|TypeError/.test(x)),errors.join("\n"));
