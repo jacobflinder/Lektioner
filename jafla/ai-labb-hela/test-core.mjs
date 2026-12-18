@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {figure} from "./engine.mjs";
 import {evaluateAST,nuclearBalance,parseOutput,rankExamples,localCompute} from "./core.mjs";
+import {selectSources,budgets,memoryError,historyContext} from "./context-budget.mjs";
 const n=value=>({op:"number",value:String(value)});
 assert.ok(Math.abs(evaluateAST({op:"sinDeg",arg:n(30)})-.5)<1e-12);
 assert.ok(Math.abs(evaluateAST({op:"arccosDeg",arg:n(.5)})-60)<1e-12);
@@ -31,3 +32,15 @@ for(const [id,count,cards,examples] of [["fy1",14,9,156],["ma3c",10,5,108]]){
  for(const field of ["basic","alt","why"])assert.equal(pack.support.at(-1)[field],"");
 }
 console.log("PASS: numerical calculations, A/Z checks, figure engine, raw answers, data scope, 24 slides and 264 source examples.");
+
+
+const pages=[{id:"L1",slide:0,title:"Start",text:"Introduktion"},{id:"L2",slide:1,title:"Alfasönderfall",text:"Moderkärnan blir dotterkärna och alfapartikel."},{id:"L3",slide:2,title:"Massdefekt",text:"Massdefekten är skillnaden mellan nukleonernas massa och kärnans massa."}];
+const support=pages.map((p,i)=>({...p,id:"P"+(i+1),text:"Pedagogik: "+p.text})),cards=[{id:"K1",title:"Alfasönderfall",text:"A minskar med 4."},{id:"K2",title:"Massdefekt",text:"Sambandet E=mc²."}];
+const result=selectSources({pages,cards,support,examples:[],active:0,question:"Vad menas med massdefekten?"});
+assert.equal(result.primary,"L3");assert.ok(result.ids.includes("L3")&&result.ids.includes("P3")&&result.ids.includes("K2"));
+const compact=selectSources({pages,cards,support,examples:[],active:1,question:"Kan dotterkärnan vara tyngre?",small:true});
+assert.equal(compact.primary,"L2");assert.ok(compact.ids.includes("L2")&&compact.ids.includes("P2"));assert.ok(compact.text.length<=budgets.small.sourceChars);
+assert.ok(memoryError("failed to call OrtRun(). ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc"));assert.ok(memoryError("JAFLA_INPUT_LIMIT: 5661"));
+assert.ok(!memoryError("syntax error"));assert.equal(historyContext([{q:"fråga",a:"a".repeat(900)}],400),"");
+assert.ok(budgets.small.inputTokens<budgets.normal.inputTokens);assert.ok(budgets.small.outputDirect<budgets.normal.outputDirect);
+console.log("PASS: whole-lesson retrieval, Swedish inflection, prompt caps and allocation-error recognition.");

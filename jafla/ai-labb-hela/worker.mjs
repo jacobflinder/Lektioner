@@ -34,6 +34,10 @@ self.onmessage=async({data:d})=>{try{
  const openThought=Boolean(thoughtPrefix);
  const inputs=isQwen?await processor(prompt,image?[image]:null):await processor(prompt,image?[image]:null,null,{add_special_tokens:false});
  const n=inputs.input_ids.dims.at(-1),inputMs=performance.now()-start;
+ // Tokenize before inference and refuse oversize prompts before allocating KV cache.
+ const cap=Math.min(6144,Math.max(1,Number(d.maxInputTokens)||4096));
+ if(n>cap)throw Error("JAFLA_INPUT_LIMIT: "+n+" input tokens, gräns "+cap);
+
  const limit=Math.min(thinkingRequested?3072:2048,Math.max(1,Number(d.maxNewTokens)||128));
  let rawStream='',firstTokenMs=null,firstTextMs=null,preview='',streamThinking=false;
  const streamer=typeof transformers.TextStreamer==='function'&&processor.tokenizer?new transformers.TextStreamer(processor.tokenizer,{
@@ -59,3 +63,4 @@ self.onmessage=async({data:d})=>{try{
  send({type:'answer',request:d.request,answer:cleaned.text,tokens,ms:performance.now()-start,inputTokens:n,inputMs,firstTokenMs,firstTextMs,hitLimit:tokens>=limit,thinkingRequested,thinkingBoundary:cleaned.boundary,thinkingTemplateDiffers,openThought,thinkingEmitted:cleaned.thinking||streamThinking,streamAvailable:!!streamer});
  }
  }catch(e){loading=generating=false;send({type:'error',request:d.request,error:String(e?.message||e)})}};
+
