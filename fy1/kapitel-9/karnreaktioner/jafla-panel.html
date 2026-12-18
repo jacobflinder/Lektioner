@@ -1616,9 +1616,26 @@ function navigate(i){
  for(let k=0;k<slides.length&&active()>=0&&active()!==i;k++){const n=active(),b=document.getElementById(n<i?'next':'prev')||document.getElementById(n<i?'next':'previous');if(!b||b.disabled)return false;b.click();if(active()===n)return false}
  return active()===i;
 }
+function boxFigure(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a+b>3)return null;
+ const circle=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#137487" stroke="#154654" stroke-width="2"/>';
+ let body='<text x="24" y="30" font-size="18" fill="#18384a">Tre föremål fördelas i två lådor</text>';
+ const left=3-a-b;
+ for(let i=0;i<left;i++)body+=circle(145+i*46,64);
+ body+='<rect x="20" y="112" width="166" height="114" rx="10" fill="#e6f4f6" stroke="#175d8a" stroke-width="2"/><rect x="204" y="112" width="166" height="114" rx="10" fill="#e6f4f6" stroke="#175d8a" stroke-width="2"/><text x="103" y="145" text-anchor="middle" font-size="18" fill="#18384a">Låda A</text><text x="287" y="145" text-anchor="middle" font-size="18" fill="#18384a">Låda B</text>';
+ for(let i=0;i<a;i++)body+=circle(59+i*44,190);
+ for(let i=0;i<b;i++)body+=circle(243+i*44,190);
+ body+='<text x="195" y="258" text-anchor="middle" font-size="17" fill="#18384a">'+left+' föremål kvar att placera</text>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 280" role="img" aria-label="Aktuell fördelning av tre föremål i två lådor">'+body+'</svg>';
+}
 function capture(slide){
  if(!slide)return [];
  const results=[],scopes=[slide];
+ const boxes=slide.querySelector('#box-model');
+ if(visible(boxes)){
+  const a=boxes.querySelectorAll('#tokens-a .ma5-token').length,b=boxes.querySelectorAll('#tokens-b .ma5-token').length,svg=boxFigure(a,b);
+  if(svg)results.push({svg,alt:'Aktuell fördelning i lektionens lådmodell'});
+ }
  for(const f of slide.querySelectorAll('iframe'))if(visible(f))try{if(f.contentDocument?.body)scopes.push(f.contentDocument.body)}catch{}
  const styleProps=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','opacity','text-anchor','dominant-baseline','visibility','display','color'];
  for(const scope of scopes){
@@ -1660,7 +1677,7 @@ function render(holder,figures){
   caption.textContent='Figur från lektionsbilden';zoom.type='button';zoom.textContent='Förstora figur';zoom.onclick=()=>{zoom.textContent=box.classList.toggle('zoomed')?'Återställ figur':'Förstora figur'};item.append(box,caption,zoom);holder.append(item);holder.hidden=false;
  }
 }
-root.JaflaLessonBridge={navigate,capture,render};
+root.JaflaLessonBridge={navigate,capture,render,boxFigure};
 })(globalThis);
 
 

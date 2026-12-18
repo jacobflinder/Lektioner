@@ -55,3 +55,13 @@ for(const variant of ['active','hidden']){
  assert.equal(c.JaflaLessonBridge.navigate(-1),false);
 }
 console.log('PASS bildbyte för både active-klasser och hidden-bilder');
+{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync('jafla/pedagogik/jafla-lesson-bridge.js','utf8'),c);
+ for(let a=0;a<=3;a++)for(let b=0;b<=3-a;b++){
+  const svg=c.JaflaLessonBridge.boxFigure(a,b);
+  assert.equal((svg.match(/<circle /g)||[]).length,3);
+  assert.ok(svg.includes((3-a-b)+' föremål kvar att placera'));
+ }
+ assert.equal(c.JaflaLessonBridge.boxFigure(2,2),null);
+ console.log('PASS lådmodellens samtliga tio fördelningar, tre föremål bevaras');
+}
