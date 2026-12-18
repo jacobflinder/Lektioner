@@ -37,7 +37,7 @@ export function directGuideLookup(lesson,question){
  // explicit beta-decay concept questions; do not reinterpret arbitrary B.
  if(lesson==="fy1"){
   t=t.replace(/(?:\b(?:beta|b)|β)\s*([+-])/gu,(_,sign)=>sign==="+"?"beta plus":"beta minus");
-  if(/^(?:skillnaden mellan )?beta (?:plus och beta minus|minus och beta plus)(?:[ -]?sönderfall(?:et)?)?$/u.test(t)||/^beta (?:plus|minus)(?:[ -]?sönderfall(?:et)?)?$/u.test(t)){
+  if(/^(?:skillnaden (?:mellan|på) )?beta (?:plus(?:sönderfall)?(?: och | vs | eller | |, *)(?:beta )?minus(?:sönderfall)?|minus(?:sönderfall)?(?: och | vs | eller | |, *)(?:beta )?plus(?:sönderfall)?)(?:[ -]?sönderfall(?:et)?)?(?:[,;: -]* (?:vad är skillnaden|skillnaden))?$/u.test(t)||/^beta (?:plus|minus)(?:[ -]?sönderfall(?:et)?)?$/u.test(t)){
    return {s:[4],a:"open",reason:"direkt begreppsträff: betasönderfall"};
   }
   // Strictly bounded inverse of the mass-energy relation already taught on
