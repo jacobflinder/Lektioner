@@ -30,3 +30,7 @@ Jacob har uttryckligen beslutat (PR #554 kommentar 7681170274) att Jafla hjälpe
 
 ## Full funktionsomfattning (lärarbeslut 2026-12-15)
 [Gemensam kravspecifikation](../omfattning/KRAV.md) gäller samtliga befintliga och framtida kurser. En teknisk prototyp i ett område är inte en klar funktion. Jafla ska täcka varje relevant situation i undervisningen, med källbunden metod och fullständiga kvalitetsgrindar. Ingen automatisk attest, ingen ändring av säkerhetsgrindar.
+
+
+## Lektionsguide – lärarbeslut 2026-12-18
+AI tolkar elevens behov och hittar relevanta lektionsbilder, befintliga Jafla-övningar och kvalitetssäkrade visualiseringar i första hand. AI ska inte återskapa en förklaring eller lösning som redan finns. Arbetet med egna värden använder avgränsade, kontrollerade parametrar och samma notation och metod; eleven bekräftar först värden och sidroller. Originallektionen ändras inte. Steg öppnas på elevens initiativ, ett elevbeslut i taget. Eleven tränar grundkunskaper, kombinerar sedan själv och behöver successivt mindre stöd. Ingen betygsklassificering, elevprofil eller påstådd automatisk bedömning. När en passande lektionshänvisning saknas visas detta öppet; friare ämnessamtal är ett separat, ogranskat jämförelseläge. Testa först två hellektioner med små lokala modeller; skilj verifierad programfunktion från verklig pedagogisk kvalitet, modellens tolkning och svarstid.

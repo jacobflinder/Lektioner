@@ -76,3 +76,20 @@ assert.deepEqual(turns.map(t=>t.role),["system","user","assistant","user","assis
 assert.equal(turns.at(-1).content,"146");assert.equal(turns.at(-3).content,"238");assert.match(turns.at(-2).content,/238 minus 92/);assert.match(turns[0].content,/SENASTE meddelande/);
 assert.ok(!turns.at(-1).content.includes("238"));assert.ok(budgets["dialog-followup"].outputDirect<budgets.dialog.outputDirect);
 console.log("PASS: role-separated history, latest reply as final user turn, compact follow-up.");
+
+// Guide contract: genuine model proposals, no arbitrary commands or fabricated values.
+const {guideMessages,parseGuide,trianglePlan}=await import("./guide.mjs");
+const guideQ="En stege 5 m lutar 65° mot marken. Hur högt når den?";
+const guideData={s:[3],a:"tri",v:65,l:5,u:"m",k:"c",x:"a"};
+const route=parseGuide(JSON.stringify(guideData),{lesson:"ma3c",question:guideQ});
+assert.deepEqual(route,guideData);assert.ok(Math.abs(trianglePlan(route).value-4.531538935)<1e-8);
+assert.throws(()=>parseGuide(JSON.stringify({...guideData,v:66}),{lesson:"ma3c",question:guideQ}));
+assert.throws(()=>parseGuide(JSON.stringify({...guideData,u:"cm"}),{lesson:"ma3c",question:guideQ}));
+assert.throws(()=>parseGuide(JSON.stringify({...guideData,s:[4]}),{lesson:"ma3c",question:guideQ}));
+assert.throws(()=>parseGuide('{"s":[12],"a":"beta+"}',{lesson:"fy1",question:"beta plus"}));
+assert.throws(()=>parseGuide('{"s":[99],"a":"open"}',{lesson:"fy1",question:"?"}));
+assert.throws(()=>parseGuide('{"s":[3],"a":"javascript"}',{lesson:"ma3c",question:"?"}));
+assert.deepEqual(parseGuide('{"s":[],"a":"none"}',{lesson:"fy1",question:"Derivata?"}),{s:[],a:"none"});
+assert.deepEqual(parseGuide('{"s":[1],"a":"scale","k":2.5}',{lesson:"ma3c",question:"Skalfaktor 2,5"}),{s:[1],a:"scale",k:2.5});
+assert.ok(guideMessages({lesson:"fy1",active:0,question:"Hur ser kedjan ut?"})[0].content.includes("12: Uran-238 till bly-206"));
+console.log("PASS: guide routing, allowlist, source values, triangle method and unsupported action rejection.");
