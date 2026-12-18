@@ -65,3 +65,13 @@ console.log('PASS bildbyte för både active-klasser och hidden-bilder');
  assert.equal(c.JaflaLessonBridge.boxFigure(2,2),null);
  console.log('PASS lådmodellens samtliga tio fördelningar, tre föremål bevaras');
 }
+for(const w of [3,4]){
+ const source=fs.readFileSync('jafla/vecka'+w+'/launcher.js','utf8');
+ const line=source.split('\n').find(x=>x.startsWith("document.addEventListener('lesson:reset'")).replace(/;sync\(\);$/,';');
+ const slide={},sent=[];let handler,actual=2;
+ const c=vm.createContext({document:{addEventListener:(type,fn)=>handler=fn},current:()=>slide,send:reset=>sent.push({index:c.index,reset}),sync:()=>{if(c.index!==actual){c.index=actual;sent.push({index:c.index,reset:false})}},index:0});
+ vm.runInContext(line,c);handler({target:slide});
+ assert.deepEqual(sent,[{index:2,reset:false}],'Vid bildbyte får ingen gammal index/ny titel skickas');
+ sent.length=0;handler({target:slide});assert.deepEqual(sent,[{index:2,reset:true}],'Manuell återställning på samma bild bevaras');
+}
+console.log('PASS lektionsreset skickar rätt bildindex utan att radera nytt svar');

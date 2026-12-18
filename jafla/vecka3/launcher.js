@@ -126,5 +126,5 @@ window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||e.origi
 });
 for(const event of ['input','change','click'])document.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true);
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
-document.addEventListener('lesson:reset',e=>{if(e.target===current())send(true)},true);sync();
+document.addEventListener('lesson:reset',e=>{if(e.target===current()){const before=index;sync();if(index===before)send(true)}},true);sync();
 })();

@@ -143,7 +143,7 @@ const watchedDocuments=new WeakSet();function watchFrame(child){try{const doc=ch
 for(const child of document.querySelectorAll('.slide iframe')){watchFrame(child);child.addEventListener('load',()=>watchFrame(child))}
 for(const event of ['input','change','click'])document.addEventListener(event,()=>{if(!dialog.hidden&&figureRequest)setTimeout(snapshot,30)},true);
 new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
-document.addEventListener('lesson:reset',e=>{if(e.target===current())send(true)},true);sync();
+document.addEventListener('lesson:reset',e=>{if(e.target===current()){const before=index;sync();if(index===before)send(true)}},true);sync();
 const tag='<script defer src="../../../jafla/vecka4/launcher.js" data-jafla-vecka4></script>';
 Promise.all(versions[id].map(async source=>{const response=await fetch(new URL('../../'+source.path,base),{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('source');const actual=(await response.text()).replace(tag,'');if(jaflaSourceHash(actual)!==source.sha256)throw Error('changed')})).then(()=>{verified=true;status.remove();lastContextKey=null;sync();send()}).catch(()=>{button.disabled=true;status.className='';status.textContent='Jafla behöver uppdateras till den här lektionsversionen. Du kan fortsätta använda lektionen.'});
 })();
