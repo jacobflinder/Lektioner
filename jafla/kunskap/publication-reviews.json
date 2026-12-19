@@ -329,9 +329,9 @@
   },
   "exclusions": {
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html": {
-      "sourceDigest": "b29b46406bc4f5ed537f2a4c7294a0a640aa3d56eca7136331c821f8fe6d2969",
+      "sourceDigest": "9bc59d3982d3dba95e566d653349f72fe73f4c48a1e0c76a67b961d12d671cc5",
       "kind": "navigation-only",
-      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards."
+      "note": "This lesson is supported by its dedicated local week 40 Jafla package. Keep it linked from the plan, but do not publish its lesson body as shared knowledge cards. Figure labels were moved after browser geometry review; Jafla source bindings were updated."
     },
     "fy2/kapitel-2/pendlar-och-resonans/index.html": {
       "sourceDigest": "47bccb7b54c4a600d6218ebb9ce6c300313a9b3329179d676d71d9cea41ac97f",
