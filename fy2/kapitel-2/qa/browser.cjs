@@ -43,6 +43,12 @@ async function checkLesson(page, base, slug, label, failures) {
     assert.doesNotMatch(lessonText, /station/i, 'the teacher source does not describe station rotation');
   }
 
+  if (slug === 'harmoniska-svangningar-fortsattning') {
+    const lessonText = await page.locator('main').textContent();
+    assert.match(lessonText, /Kunskapsmatrisen, quizkod 57GYEP/);
+    assert.doesNotMatch(lessonText, /57GYEP.*Socrative|Socrative.*57GYEP/i);
+  }
+
   const picker = page.locator('#slide-picker');
   const count = await picker.locator('option').count();
   assert.equal(count, await page.locator('.slide').count(), slug + ' navigation must match the number of lesson slides');
