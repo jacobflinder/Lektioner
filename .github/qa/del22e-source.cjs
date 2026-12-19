@@ -90,5 +90,20 @@ const releasedWeek40={
 };
 assert.deepEqual(after.weeks[week40Index],releasedWeek40,'Week 40 replaces old page/task references with the approved lessons and current book tasks');
 before.weeks[week40Index]=releasedWeek40;
+const week41Index=before.weeks.findIndex(week=>week.year===2026&&week.week===41);
+assert.ok(week41Index>=0,'Week 41 exists in the review baseline');
+const originalWeek41=before.weeks[week41Index];
+assert.equal(originalWeek41.items.length,2);
+assert.equal(originalWeek41.items[0].title,'Vågrörelser och stående våg i sträng');
+assert.equal(originalWeek41.items[1].title,'Ljudvågor och stående våg i pipa');
+const releasedWeek41={
+ ...originalWeek41,
+ items:[
+  {...originalWeek41.items[0],tasks:'Läxa 207–214',links:[['Öppna lektionen','kapitel-2/vagrorelser-och-staende-vag-i-strang/']]},
+  {...originalWeek41.items[1],tasks:'Läxa 215–216 och 219–223',links:[['Öppna lektionen','kapitel-2/ljudvagor-och-staende-vag-i-pipa/']]},
+ ],
+};
+assert.deepEqual(after.weeks[week41Index],releasedWeek41,'Week 41 links the approved wave lessons and current book tasks');
+before.weeks[week41Index]=releasedWeek41;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');
