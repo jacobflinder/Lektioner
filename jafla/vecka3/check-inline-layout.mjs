@@ -7,6 +7,7 @@ try{let count=0;for(const width of [390,768,1280]){
  for(const [id,rows] of Object.entries(map)){
   await p.goto(origin+'/'+rows[0].sourcePath);assert.equal(await p.locator('#j15-open').textContent(),'Jafla');await p.locator('#j15-open').click();
   const panel=p.frameLocator('#j15-dialog>iframe');await panel.locator('#context').filter({hasText:'Bild 1 ·'}).waitFor();await panel.locator('[data-mode=explain]').click();await p.waitForTimeout(100);
+  await p.waitForFunction(()=>{const f=document.querySelector('#j15-dialog iframe'),main=f?.contentDocument?.querySelector('main');return !!main&&f.getBoundingClientRect().height>=Math.ceil(main.getBoundingClientRect().bottom+f.contentWindow.scrollY)},{},{timeout:5000});
   const metrics=await p.evaluate(()=>{const box=document.querySelector('#j15-dialog'),main=document.querySelector('main'),f=box.querySelector('iframe');const r=box.getBoundingClientRect(),m=main?.getBoundingClientRect();return {position:getComputedStyle(box).position,top:r.top+scrollY,lessonBottom:m?.bottom+scrollY,padding:getComputedStyle(document.body).paddingRight,frameHeight:f.getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth}});
   assert.equal(metrics.position,'static');assert.ok(metrics.top>=metrics.lessonBottom-2);assert.ok(!metrics.overflow);
   const needed=await panel.locator('main').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom+scrollY));assert.ok(metrics.frameHeight>=needed,'frame expands '+id+width);

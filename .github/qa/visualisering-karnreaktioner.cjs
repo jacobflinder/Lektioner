@@ -56,10 +56,17 @@ async function chain(p,tag){
 }
 (async()=>{
  eq((await fs.readFile(file,'utf8')).replace('\n  <script src="visualisering.js"></script>',''),old(file),'exact additive HTML change only');
- for(const name of ['karnreaktioner.js','beta-modell.js','jafla.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
+ for(const name of ['karnreaktioner.js','beta-modell.js'])eq(await fs.readFile(root+name,'utf8'),old(root+name),'original content preserved '+name);
  // The separate support panel has an intentionally revised runtime and twelve
  // reviewed completions of truncated explanations on slide 2.
  const panel=await fs.readFile(root+'jafla-panel.html','utf8');
+ const bridge=await fs.readFile('jafla/pedagogik/jafla-lesson-bridge.js','utf8');
+ const adapter=await fs.readFile('jafla/pedagogik/jafla-local-parent-adapter.js','utf8');
+ const launcher=await fs.readFile(root+'jafla.js','utf8');
+ ok(launcher.startsWith(bridge+'\n'),'exact shared figure bridge prefix');
+ eq(launcher.split(adapter).length,2,'one exact navigation adapter');
+ eq(launcher.slice(bridge.length).replace(adapter,'').trim(),old(root+'jafla.js').trim(),'preserved original guarded launcher');
+
  const supportOrder=await fs.readFile('jafla/pedagogik/jafla-support-order.js','utf8');
  const supportBlock='\n/* Jafla support order begin */\n'+supportOrder+'\n/* Jafla support order end */\n';
  ok(panel.split(supportBlock).length===2,'exactly one shared support-order block');
@@ -80,7 +87,9 @@ async function chain(p,tag){
   return h.slice(0,start)+h.slice(end);
  };
  eq(withoutRuntime(unitReviewedPanel),withoutRuntime(previousPanel),'unit repair changes only shared runtime and UI');
- eq(panel,unitReviewedPanel,'exact reviewed panel including optional expected unit');
+ const stripLocal=h=>h.replace(/\n?\/\* Jafla local CSS begin \*\/[\s\S]*?\/\* Jafla local CSS end \*\/\n?/,'').replace(/\n?\/\* Jafla local guide begin \*\/[\s\S]*?\/\* Jafla local guide end \*\/\n?/,'');
+ eq(stripLocal(panel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),stripLocal(unitReviewedPanel).replace(/\s+<\/style>/,'</style>').replace(/\s+<\/script>/,'</script>'),'preserved reviewed panel outside generated local guide');
+
  const bank=h=>JSON.parse(h.match(/const data=(\[[^\n]*\]);/)[1]);
  const before=bank(old(root+'jafla-panel.html')),after=bank(panel);
  const endings={"Vilken partikel ger inte extra elektrisk repulsion mellan nukleoner?":"<p>Både protoner och neutroner deltar i den starka kärnkraften. Neutronen är elektriskt neutral och tillför därför ingen elektrisk repulsion mellan nukleonerna. Svaret är neutronen.</p>","Vilken kraft håller samman nukleoner på mycket kort avstånd?":"<p>På mycket korta avstånd mellan nukleonerna är det den starka kärnkraften som håller samman kärnan. Den elektriska kraften mellan protonerna är däremot repellerande.</p>","Varför kan fler neutroner bidra till bindningen?":"<p>Neutroner deltar i den starka kärnkraften utan att tillföra elektrisk repulsion. Därför kan fler neutroner bidra till bindningen. Det betyder inte att ett godtyckligt stort antal neutroner gör kärnan stabil.</p>","Kan man avgöra stabiliteten enbart från masstalet?":"<p>Nej. Masstalet anger bara det totala antalet protoner och neutroner. Fördelningen mellan dem spelar roll för stabiliteten. Använd kärnkartan för att avgöra om en bestämd nuklid är stabil.</p>"};

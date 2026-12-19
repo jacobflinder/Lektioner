@@ -274,3 +274,18 @@ Alla fyra utkast är blockerade för publicering tills K01–K26 är verifierade
 ### JAF-AILABB-010 – För lång väntan och avhuggen slutmening
 - 2026-12-17, Pilot 10, Induktion bild 7: snabbtest 34,95 s, 112 tokens, relevant dynamoexempel men missvisande formulering och avhuggen slutmening. Jämförelseläget 110,22 s, 138 tokens, tre inferenser och felaktig facitspärr. Modellnamn saknas; ej kontrollerad jämförelse. Status åtgärdsförsök i lärarpilot, ej verifierad fysisk GPU.
 - Rättelse: kort naturlig snabbprompt, mindre historik, meningsvis strömning med TextStreamer, avhuggen slutmening tas bort när taket nås, mätning av första token och första läsbara mening, mallsond för thinking=false. Direkta facitkrav och skyddade bilder kvar; ingen separat AI-granskning i snabbtest. Test med mockad strömning och bildbyte; verklig prestanda och ämnesriktighet återstår. Ingen elevpublicering.
+
+### JAF-LOCAL-FIG-001 – Källfigur kan tas före matematisk etikettering
+- Upptäckt 2026-12-19 på PR #598, källrevision 7fb92a7c9cc198aa2b875d9c0ed59f645ce81cac. Prioritet P2. Status: åtgärdad, lokal Chromium verifierad; slutlig CI/Pages följs i PR #598.
+- Belägg: Chromium-jobb 155700678880 underkänner 23 av 100 fall: synliga MathML-etiketter saknas i den tidigare tagna figuren. Lokal reproduktion visar att en ny capture innehåller foreignObject medan panelen behåller föregående SVG. Lektionsformateraren skapar etiketter i requestAnimationFrame efter bildbyte; Jafla tog en engångsbild före det steget.
+- Berört: gemensam figurkopiering, sju referenspaneler och vecka 3–4. Synliga originalfigurer och lektionsmatematik ändras inte.
+- Åtgärd: observera aktuell källbild och tillåtna inbäddade modeller; samordna uppdatering till nästa renderingsram. Koppla bort föregående observer vid ny bild/förklaring. Befintliga skydd för dolda lösningar, generation och bildindex behålls.
+- Verifiering: befintliga enhetskontroller PASS; komplett Chromium/WebKit, nya regressioner, visuell kontroll och sampublicering återstår.
+
+### JAF-LOCAL-FIG-002 – Synlig fyrfältstabell saknas i källförklaringen
+- Upptäckt 2026-12-19, PR #598 på 7fb92a7. Prioritet P2. Status: åtgärdad, lokal Chromium verifierad; slutlig CI/Pages följs i PR #598.
+- Plats: Ma5 Kombinatorik och sannolikhetslära, bild 6. Belägg: lokal fyrbreddskontroll ger noll figurer trots att den synliga fyrfältstabellen är den centrala representationen.
+- Orsak: gemensam capture hämtade endast svg/img/canvas. Åtgärd: återge även synliga befintliga HTML-tabeller med samma celler, MathML och layout i en inert SVG-kopia. Dolda facit fortsätter att undantas. Ingen ny tabell, formel, metod eller bokuppgift införs.
+- Verifiering: aktuell fyrfältstabell samt regressionsprov för dolda tabellceller, fokus, förstoring och Chromium/WebKit återstår.
+
+- JAF-LOCAL-FIG-002, fortsatt visuell rättelse: källstorlek ensam krävde sidrullning även på dator. Den befintliga tabellen radbryts nu till högst 680 px, minst 18 px grundstorlek; höjden mäts så inga rader klipps. Hela tabellen ska rymmas från 768 px och faktisk skalad formelgrundstorlek ska vara minst 16 px. Nya regressioner behåller sidbreddskontrollen och förstoring.

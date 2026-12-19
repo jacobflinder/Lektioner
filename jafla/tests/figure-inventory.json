@@ -1,0 +1,1456 @@
+[
+  {
+    "lesson": "fy1/kapitel-4/newtons-andra-lag/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/aktivitet-och-halveringstid/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/fusion-och-fission/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/karnreaktioner/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/medicinska-metoder/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/straldoser/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy1/kapitel-9/stralning-moter-materia/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy2/kapitel-3/avslutning-elektromagnetism/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Varför blir spänningen en sinuskurva?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad gör generatorn?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Störst flöde är inte störst spänning",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad bestämmer växelspänningens graf?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Negativ spänning ger också värme",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad betyder 230V i vägguttaget?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bygg kunskapens karta",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative – Växelström 1",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Nu använder du boken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad kan du lösa utan stöd?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy2/kapitel-3/induktion/index.html",
+    "slides": [],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "fy2/kapitel-4/elektromagnetiska-vagor/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Elektromagnetiska vågor",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Våg eller partikel?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Ljusintensitet",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Våglängd, frekvens och hastighet",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad visar att ljus har vågegenskaper?",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Två ytterligare vågegenskaper",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vilka frekvenser har synligt ljus?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Tre våglängder – tre frekvenser",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative och bokarbete",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad kan du nu?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma4/kapitel-1/trigonometri-och-trianglar/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Trigonometri och trianglar",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "kvoter",
+        "title": "Tre kvoter i en rätvinklig triangel",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "sida",
+        "title": "Beräkna en katet",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "vinkel",
+        "title": "Beräkna en vinkel med arcus",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "din-tur",
+        "title": "Din tur · från två kateter till vinkel och hypotenusa",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "valj-kvot",
+        "title": "Välj kvot när en vinkel söks",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "bokarbete",
+        "title": "Arbeta i boken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "mal",
+        "title": "Stäm av målen med dina lösningar",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/introduktion/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Välkommen till Ma5",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "kursen",
+        "title": "Från Ma1c till Ma5",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "diskret",
+        "title": "Äpplen: diskret eller kontinuerligt?",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "platser",
+        "title": "Hur många sätt?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Arbeta med sannolikhetslära från Ma1c",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Kontrollera målen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/kombinationer/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Startfråga: samma pokerhand?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "poker",
+        "title": "Från permutation till kombination",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "formel",
+        "title": "Antalet kombinationer",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "taco",
+        "title": "Fredagstaco",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "symmetri",
+        "title": "Symmetrin i praktiken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "fest",
+        "title": "Fest: dela upp i fall",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "falltabell",
+        "title": "Gemensamt stöd: uppgift 1158",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "digital",
+        "title": "Digital beräkning när talen blir stora",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Räkna i NOKflex",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Kontrollera målen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/kombinatorik-och-sannolikhetslara/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Startfråga: vilken metod?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "begrepp",
+        "title": "Repetition från Ma1c",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "trad",
+        "title": "Två slantsinglingar",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "strumpor",
+        "title": "Två sköna strumpor",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "berakning",
+        "title": "Sannolikheten – hela uppställningen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "fyrfalt",
+        "title": "Jacobs fyrfältstabell",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "glass",
+        "title": "Med repetition, utan hänsyn till ordning",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "stolar",
+        "title": "Tre personer och tre stolar",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "poker",
+        "title": "Tema Poker",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Räkna klart i NOKflex",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Kontrollera målen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/ladprincipen/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Startfråga: pokerhänder",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "princip",
+        "title": "Lådprincipen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "generell",
+        "title": "Den generaliserade lådprincipen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "danmark",
+        "title": "Parkrutorna i Danmark",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "geometri",
+        "title": "Hur stor behöver rutan vara?",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Räkna i NOKflex",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Gemensam avslutning",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/multiplikations-och-additionsprincipen/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "Startfråga",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "multiplikation",
+        "title": "Multiplikationsprincipen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "addition",
+        "title": "Additionsprincipen",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "och-eller",
+        "title": "Samma klädval – olika villkor",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "bocker",
+        "title": "Välj böcker (1122)",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "stod",
+        "title": "Gemensamma stödexempel",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Räkna i NOKflex",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "binar",
+        "title": "Extra stöd: binära tal (1132)",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Kontrollera målen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "ma5/kapitel-1/permutationer/index.html",
+    "slides": [
+      {
+        "id": "start",
+        "title": "När ordningen spelar roll",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "fakultet",
+        "title": "Permutationer och fakultet",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "val",
+        "title": "Permutationer av k bland n",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "mellanled",
+        "title": "Beräkna P(9,3)",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "noll",
+        "title": "Varför är 0!=1?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "abc",
+        "title": "Ord med olika och identiska bokstäver",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "aabbb",
+        "title": "Fler kopior: AABBB",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "tavlan",
+        "title": "Gemensamma stödexempel",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "arbete",
+        "title": "Räkna i NOKflex",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": "avslut",
+        "title": "Kontrollera målen",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/areasatsen/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Hur kan vi räkna area utan höjden?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Höjden kan skrivas med sinus",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Areasatsen",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vi känner två sidor och vinkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Fungerar en trubbig vinkel?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Arean är känd – bestäm vinkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Ibland finns två trianglar",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "PhET och Socrative 330",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Två olika former – en och samma area",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Areasatsen – s. 233",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/cosinussatsen/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Cosinussatsen",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Cosinussatsen i en triangel",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bevis när C är spetsig",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bevis när C är trubbig",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "När C är rät",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Hur lång är sidan c?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Hur stor är vinkeln C?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative 333 – Ma3c Cosinussatsen1",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Arbeta med boken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/enhetscirkeln/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Varför behöver vi en hel cirkel?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Pythagoras ger cirkelns ekvation",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Radien 1 – enhetscirkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sinus och cosinus är koordinater",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Flytta punkten på enhetscirkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Om punkten är given",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad händer på andra sidan y-axeln?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vad händer under x-axeln?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Minus 35° och 325°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Två vinklar när sin v = 0,4",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Två vinklar när cos v = −0,2",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative 326 och bokarbete",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vi kommer tillbaka efter 360°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Flera hela varv – samma lösningar",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative 329 och bokens uppgifter",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/exakta-trigonometriska-varden/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Kan vi räkna exakt utan räknare?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "45°–45°–90°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sinus och cosinus för 45°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "30°–60°–90°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Värden för 30° och 60°",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Tangens ur sinus och cosinus",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Fyll i tabellen själv",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Två sätt att skriva samma tal",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "En triangel utan decimaler",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Förstå först – minns sedan",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Boken: exakta värden",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/ratvinkliga-trianglar/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Vilken sida behöver vi?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sidornas namn beror på vinkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sinus, cosinus och tangens",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bestäm den motstående kateten",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bestäm den närliggande kateten",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bestäm hypotenusan",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Arcusoperationerna",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Hur stor är vinkeln?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bestäm vinklarna i triangeln BCD",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Nu räknar du i boken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/sinussatsen/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Kan vi räkna utan en rät vinkel?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "En höjd – två sätt att räkna den",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sinussatsen",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vi känner en motstående sida och vinkel",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vilket par ska stå i sinussatsen?",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Se sidan och vinkeln tillsammans",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative 331 – Ma3c Areasats och Sinussatsen1",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Sinussatsen – uppgifter s. 235",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/sinussatsens-tva-fall/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "När ger sinussatsen två fall?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Vrid den motstående sidan",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Når sidan ned till höjden?",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "När finns två lägen för B?",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "När vinkeln A är trubbig",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Hur många trianglar kan vi få?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bestäm vinkeln C",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Socrative 332 – Ma3c Sinussatsen2",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Arbeta med boken",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  },
+  {
+    "lesson": "mato1c/kapitel-4/trigonometriska-ekvationer/index.html",
+    "slides": [
+      {
+        "id": null,
+        "title": "Hur många vinklar löser samma ekvation?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Samma höjd – eller samma x-värde",
+        "svg": 2,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Först en vinkel – sedan den andra",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Lös en sinusekvation",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Var finns den andra vinkeln?",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Lös en cosinusekvation",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Alla fyra kvadranterna hör ihop",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Exakta värden även efter spegling",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Hitta alla vinklar i intervallet",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Kontrollera med den rörliga cirkeln",
+        "svg": 1,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      },
+      {
+        "id": null,
+        "title": "Bokuppgifter och mål – s. 230",
+        "svg": 0,
+        "canvas": 0,
+        "img": 0,
+        "iframe": 0
+      }
+    ],
+    "note": "Endast HTML-inventering. JavaScript-genererade och villkorligt synliga figurer kräver webbläsarkontroll."
+  }
+]
