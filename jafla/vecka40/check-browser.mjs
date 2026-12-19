@@ -50,8 +50,14 @@ try {
       await panel.locator('[data-mode="practice"]').click();
       const embedded = panel.frameLocator('#practice-host iframe');
       await embedded.locator('#answer-form').waitFor();
-      const expected = await embedded.locator('#answer').evaluate(() => q.expected);
-      await embedded.locator('#answer').fill(expected);
+      const options = embedded.locator('#options input[type="radio"]');
+      if (await options.count()) {
+        const correct = await embedded.locator('#answer-form').evaluate(() => q.correct);
+        await options.nth(correct).check();
+      } else {
+        const expected = await embedded.locator('#answer').evaluate(() => q.expected);
+        await embedded.locator('#answer').fill(expected);
+      }
       await embedded.locator('#check').click();
       assert.match(await embedded.locator('#feedback').textContent(), /Rätt/);
       checks += 1;
