@@ -129,4 +129,3 @@ function render(holder,figures){
 }
 root.JaflaLessonBridge={navigate,capture,render,boxFigure,watch};
 })(globalThis);
-

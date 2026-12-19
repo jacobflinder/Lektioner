@@ -362,8 +362,8 @@
     },
     "gemensamt/fokuslage.js": {
       "kind": "technical-only",
-      "sourceDigest": "5b195ea4dda43f540e0733fa1379e6be3ca0b1bb9c63ff2db302a6840fad6bfb",
-      "note": "Fokusläge delas med flera kurser. Ändringen möjliggör Jafla i lokal file-visning utan versionshash; HTTP/Pages behåller kontrollen. Ingen lektionskunskap, elevdata eller svarspresentation ändras."
+      "sourceDigest": "f24ede99cca122aba1b6cbffeb9088fe69c524c9b6ea030689b8965405949fb4",
+      "note": "Gemensam fokusresurs: kodgranskning visar tillägg för sandlådans Jafla-panel, ursprungsvaliderade meddelanden om fokusläge, inget elevsvar eller elevdata och ingen lokal lagring i inbäddad panel. Ordinarie fokusläge bevarat. 8/8 Jafla browser-matris godkänd på 2926e656; bred kursregression omkörs. Ingen ämnesändring eller slutlig visuell attest."
     },
     "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js": {
       "sourceDigest": "bb77edd208eeb9f3f7ca0d92c579e8dcfe0d4c565056ca1e9127ecba771670d5",
