@@ -71,5 +71,24 @@ const releasedWeek39={
 };
 assert.deepEqual(after.weeks[week39Index],releasedWeek39,'Week 39 gets current book numbers and the two lesson links');
 before.weeks[week39Index]=releasedWeek39;
+const week40Index=before.weeks.findIndex(week=>week.year===2026&&week.week===40);
+assert.ok(week40Index>=0,'Week 40 exists in the review baseline');
+const originalWeek40=before.weeks[week40Index];
+assert.equal(originalWeek40.items.length,3);
+assert.equal(originalWeek40.items[0].title,'Harmoniska svängningar fortsätter');
+assert.equal(originalWeek40.items[1].title,'Stationslaboration: pendlar och resonans');
+assert.equal(originalWeek40.items[1].pages,'70–74');
+assert.equal(originalWeek40.items[1].tasks,'Läxa 218–229');
+const {pages:obsoletePages,...secondLesson}=originalWeek40.items[1];
+const releasedWeek40={
+ ...originalWeek40,
+ items:[
+  {...originalWeek40.items[0],tasks:'Läxa 154–163',links:[['Öppna lektionen','kapitel-2/harmoniska-svangningar-fortsattning/']]},
+  {...secondLesson,tasks:'Läxa 164–169',links:[['Öppna lektionen','kapitel-2/pendlar-och-resonans/']]},
+  originalWeek40.items[2],
+ ],
+};
+assert.deepEqual(after.weeks[week40Index],releasedWeek40,'Week 40 replaces old page/task references with the approved lessons and current book tasks');
+before.weeks[week40Index]=releasedWeek40;
 assert.deepEqual(after,before,'All other source data unchanged');
 console.log('PASS',ledger.length,'source entries, all original weeks, review topics and original SVG');
