@@ -38,8 +38,8 @@ async function checkLesson(page, base, slug, label, failures) {
   if (slug === 'pendlar-och-resonans') {
     const lessonText = await page.locator('main').textContent();
     assert.equal(await page.locator('h1').textContent(), 'Pendlar och resonans');
-    assert.match(lessonText, /Kunskapsmatrisen, quizkod 57gyEP/);
-    assert.doesNotMatch(lessonText, /57gyEP.*Socrative|Socrative.*57gyEP/i);
+    assert.match(lessonText, /Kunskapsmatrisen, quizkod 57GYEP/);
+    assert.doesNotMatch(lessonText, /57GYEP.*Socrative|Socrative.*57GYEP/i);
     assert.doesNotMatch(lessonText, /station/i, 'the teacher source does not describe station rotation');
   }
 
