@@ -20,7 +20,7 @@
     "harmonic-continued": [
       {
         "path": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/index.html",
-        "sha256": "38d78938644354484335012644d6c7d7271a0b03ace5a44ddf9db6f871fa4b4f"
+        "sha256": "a541a24f7b5fbe931c6a007e1365aa7d01f94d37dd52ce74a290f03cd29a2fc7"
       },
       {
         "path": "fy2/kapitel-2/harmoniska-svangningar-fortsattning/modell.js",
@@ -30,7 +30,7 @@
     "pendulum-resonance": [
       {
         "path": "fy2/kapitel-2/pendlar-och-resonans/index.html",
-        "sha256": "53afdf7ba57e1278d8671123b942d0645e12bbc5345c2a959702cfbb5f9c7c76"
+        "sha256": "7cd664d79e2525a183aa891fbc325a4f1de15354bfa84f309c9feefd99ae95b1"
       },
       {
         "path": "fy2/kapitel-2/pendlar-och-resonans/modell.js",
